@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restore previous version</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  /* one value before and after: the old one is struck through and quiet, the new one is plain text */
+  .chg { display: inline; overflow-wrap: anywhere; }
+  .chg del { color: var(--text-muted); text-decoration-thickness: 1px; }
+  .chg ins { text-decoration: none; font-weight: var(--fw-medium); }
+  .chg .ui-icon { display: inline-block; width: 14px; height: 14px; margin: 0 5px; vertical-align: -2px; color: var(--text-muted); }
+  .face { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); color: var(--text-muted); }
+  .face .ui-icon { width: 16px; height: 16px; }
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) 320px; min-height: 100vh; }
+  .main { min-width: 0; }
+  .bar { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); padding: var(--sp-4) var(--sp-8); background: var(--surface); border-bottom: 1px solid var(--line); }
+  .bar > div { flex: 1 1 220px; min-width: 0; }
+  .bar h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .bar p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .doc { max-width: 720px; margin: 0 auto; padding: var(--sp-5) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .doc:focus { outline: none; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); }
+  .group h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .f { display: grid; grid-template-columns: 24px minmax(96px, 132px) minmax(0, 1fr); gap: 0 var(--sp-2); padding: 10px 8px; margin: 0 -8px; border-bottom: 1px solid var(--line); line-height: 20px; }
+  .f:last-child { border-bottom: 0; }
+  .is-now .f { grid-template-columns: minmax(96px, 156px) minmax(0, 1fr); } .is-now .f > span:first-child { display: none; }
+  .f > span { overflow-wrap: anywhere; min-width: 0; } .f__l { color: var(--text-muted); }
+  .f small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  label.f { cursor: pointer; } label.f:hover { background: var(--wash-1); }
+  label.f.is-on { background: var(--wash-accent); } .f b { font-weight: var(--fw-strong); }
+  .vers { border-left: 1px solid var(--line); height: 100vh; position: sticky; top: 0; overflow-y: auto; padding: var(--sp-5) var(--sp-3) var(--sp-8); }
+  .vers > h2 { padding: 0 var(--sp-3) var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .v { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 var(--sp-3); width: 100%; padding: 10px var(--sp-3); border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; line-height: 20px; text-align: left; cursor: pointer; }
+  .v > :first-child { justify-self: center; align-self: center; }
+  .v:hover { background: var(--wash-1); } .v[aria-current="true"] { background: var(--wash-2); }
+  .v b { font-weight: var(--fw-medium); } .v[aria-current="true"] b { font-weight: var(--fw-strong); } .v small { display: block; color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; }
+  #pick { display: none; }
+  @media (max-width: 860px) {
+    .page { display: block; min-height: 0; } .vers { display: none; } #pick { display: inline-flex; }
+    .bar { position: static; padding: var(--sp-4); } .bar .ui-btn--primary { display: none; }
+    .doc { padding: var(--sp-4) var(--sp-4) 104px; }
+    .f { grid-template-columns: 24px minmax(0, 1fr); padding-block: 12px; } .f > span:last-child { grid-column: 2; } .is-now .f { grid-template-columns: minmax(0, 1fr); } .is-now .f > span:last-child { grid-column: 1; }
+    .foot { position: fixed; inset: auto 0 0; z-index: 4; padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+    .foot[hidden] { display: none; }
+  }
+  @media (min-width: 861px) { .foot { display: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div class="page">
+  <main class="main">
+    <header class="bar"><div><h1 id="title"></h1><p id="sub"></p></div>
+      <button class="ui-btn" id="pick" data-ui-dialog="sheet"><i data-ui-icon="history"></i>Other versions</button>
+      <button class="ui-btn" id="latest" data-ver="last">Back to now</button>
+      <button class="ui-btn ui-btn--primary" data-restore></button></header>
+    <div class="doc" id="doc" tabindex="-1"></div>
+  </main>
+  <aside class="vers" aria-label="Versions"><h2>Versions</h2><div data-list></div></aside>
+</div>
+<div class="foot" data-ui-foot hidden><button class="ui-btn ui-btn--primary ui-btn--block" data-restore></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Versions</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" data-list></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same staff record in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const dOf = (at) => ui.date.fromIso(at.slice(0, 10));
+  const clock = (at) => { const H = +at.slice(11, 13); return `${H % 12 || 12}:${at.slice(14, 16)} ${H < 12 ? 'am' : 'pm'}`; };
+  const day = (at, long) => { const d = dOf(at), n = Math.round((d - ui.date.today()) / 864e5); return n === 0 ? 'Today' : n === -1 ? 'Yesterday' : `${long ? WEEK[d.getDay()] : WEEK[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? MONTHS[d.getMonth()] : MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const when = (at) => `${day(at)}, ${clock(at)}`;
+  /* people, rules, imports and assistants never look alike: a face, or an icon */
+  const WHO = {
+    owen: { name: 'Owen Baptiste', role: 'HR administrator', face: 'OB', tone: 2 },
+    tamsin: { name: 'Tamsin Ferreira', role: 'Payroll manager', face: 'TF', tone: 5 },
+    grace: { name: 'Grace Lindqvist', role: 'Left on 30 November', face: 'GL', tone: 4 },
+    hannah: { name: 'Hannah Whitlock', role: 'In the staff app', face: 'HW', tone: 1 },
+    award: { name: 'Award rate update', role: 'Automatic rule', icon: 'bolt' },
+    agent: { name: 'Payroll assistant', role: 'AI, asked by Tamsin Ferreira', icon: 'sparkle' },
+    file: { name: 'Import of staff-update.csv', role: 'Started by Owen Baptiste', icon: 'upload' },
+  };
+  const face = (k) => WHO[k].icon ? `<span class="face" aria-hidden="true">${icon(WHO[k].icon)}</span>` : `<span class="ui-avatar ui-avatar--sm ui-avatar--${WHO[k].tone}" aria-hidden="true">${WHO[k].face}</span>`;
+  const FIELDS = [
+    ['Job', [['title', 'Job title'], ['team', 'Team'], ['manager', 'Manager'], ['start', 'Start date']]],
+    ['Pay and hours', [['rate', 'Hourly rate'], ['hours', 'Hours per week'], ['bank', 'Bank account'], ['leave', 'Annual leave']]],
+    ['Contact', [['phone', 'Phone'], ['email', 'Email'], ['address', 'Home address']]],
+  ];
+  const LABEL = Object.fromEntries(FIELDS.flatMap(([, f]) => f)), KEYS = Object.keys(LABEL);
+  const FIRST = { title: 'Warehouse assistant', team: 'Night shift', manager: 'Luca Moretti', start: '2 March 2026', rate: '$27.50', hours: '30', bank: 'Ending 4471', leave: '20 days a year', phone: '0491 570 156', email: 'hannah.whitlock@northgate.example', address: 'Flat 3, 88 Station Road, Preston 3072' };
+  /* oldest first; each save has a person or a machine behind it, and what it set */
+  const SAVES = [
+    { id: 's1', at: '2026-03-02T09:14', by: 'owen', set: {}, made: true },
+    { id: 's2', at: '2026-05-14T13:05', by: 'agent', set: { address: '14 Banksia Street, Thornbury 3071' }, why: 'From her change of address form' },
+    { id: 's3', at: '2026-07-01T00:05', by: 'award', set: { rate: '$28.40' }, why: 'New award rates from 1 July' },
+    { id: 's4', at: '2026-11-03T09:31', by: 'grace', set: { title: 'Warehouse supervisor', team: 'Day shift', manager: 'Imogen Clarke', rate: '$31.20', hours: '38' }, why: 'Promoted, letter signed 30 October' },
+    { id: 's5', at: '2026-12-01T00:05', by: 'award', set: { rate: '$32.80' }, why: 'New award rates from 1 December' },
+    { id: 's6', at: '2026-12-15T11:20', by: 'hannah', set: { bank: 'Ending 9026' } },
+    { id: 's7', at: '2026-12-22T14:02', by: 'file', set: { manager: 'Luca Moretti', phone: '491570156', address: '14 Banksia St' } },
+    { id: 's8', at: '2026-12-28T10:42', by: 'owen', set: { hours: '36' }, why: 'Finishes early on Fridays from January' },
+  ];
+  /* the whole record as it was after save number i, and what each save changed */
+  const recordAt = (i) => SAVES.slice(0, i + 1).reduce((r, s) => ({ ...r, ...s.set }), { ...FIRST });
+  const changesOf = (i) => Object.keys(SAVES[i].set).map((key) => ({ key, from: recordAt(i - 1)[key], to: SAVES[i].set[key] }));
+  const chg = (from, to) => `<span class="chg"><span class="ui-sr">was </span><del>${h(from)}</del>${icon('arrow-right', 'sm')}<span class="ui-sr">now </span><ins>${h(to)}</ins></span>`;
+  WHO.you = { name: 'You', role: 'Payroll manager', face: 'TF', tone: 5 };
+  let at = 5, off = new Set(), diffOnly = true, done = null;
+  const last = () => SAVES.length - 1, now = () => recordAt(last());
+  const differs = () => { const v = recordAt(at), n = now(); return KEYS.filter((k) => v[k] !== n[k]); };
+  /* bank details never come back this way: the person confirms them */
+  const canPut = () => differs().filter((k) => k !== 'bank'), chosen = () => canPut().filter((k) => !off.has(k));
+  const lastBy = (k) => { const s = SAVES.findLast((x) => k in x.set); return s ? `${WHO[s.by].name}, ${day(s.at).replace('Today', 'today')}` : ''; };
+  const many = (n) => `${n} ${n === 1 ? 'field' : 'fields'}`;
+  const drawList = () => $$('[data-list]').forEach((el) => { el.innerHTML = `<ul>${SAVES.map((s, i) => { const c = Object.keys(s.set);
+    return `<li><button class="v" type="button" data-ver="${i}" ${i === at ? 'aria-current="true"' : ''}>${face(s.by)}<span><b>${when(s.at)}</b><small>${i === last() ? 'How it is now. ' : ''}${h(WHO[s.by].name)}${s.made ? ' created the record' : s.why && s.back ? `: ${s.why}` : `: ${c.length > 2 ? many(c.length) : c.map((k) => LABEL[k].toLowerCase()).join(', ')}`}</small></span></button></li>`; }).reverse().join('')}</ul>`; });
+  const drawButtons = () => { const n = chosen().length, all = canPut().length, view = ui.state === 'view-only';
+    $$('[data-restore]').forEach((b) => { b.hidden = at === last() || view; b.disabled = !n; b.textContent = !n ? 'Restore' : n === all ? `Restore ${n === 1 ? '1 field' : `all ${n} fields`}` : `Restore ${n} of ${all} fields`; });
+    $('.foot').hidden = at === last() || view; $('#latest').hidden = at === last(); };
+  const row = (k, v, n) => { const same = v[k] === n[k], view = ui.state === 'view-only';
+    if (same) return `<div class="f"><span></span><span class="f__l">${LABEL[k]}</span><span>${h(v[k])}</span></div>`;
+    const what = `<span class="f__l">${LABEL[k]}</span><span><b>${h(v[k])}</b><small>Now ${h(n[k])}. ${h(lastBy(k))}</small>${k === 'bank' ? '<small>Stays as it is. Hannah confirms bank details herself.</small>' : ''}</span>`;
+    return k === 'bank' || view ? `<div class="f"><span>${k === 'bank' ? icon('lock', 'sm') : ''}</span>${what}</div>` : `<label class="f ${off.has(k) ? '' : 'is-on'}"><input class="ui-check" type="checkbox" data-k="${k}" ${off.has(k) ? '' : 'checked'}>${what}</label>`; };
+  const draw = () => { const v = recordAt(at), n = now(), d = differs(), s = SAVES[at];
+    $('#title').textContent = at === last() ? 'Hannah Whitlock' : `Hannah Whitlock on ${dOf(s.at).getDate()} ${MONTHS[dOf(s.at).getMonth()]}`;
+    $('#sub').textContent = at === last() ? 'The record as it is now' : `The record as it was after ${WHO[s.by].name} saved it at ${clock(s.at)}`;
+    $('#doc').innerHTML = `${done && at === last() ? `<div class="ui-alert ui-alert--good" role="status">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${done.n === 1 ? '1 field' : `${done.n} fields`} restored from ${done.day}</p><p>${h(done.names)}. Everything else stayed as it was.</p></div><button class="ui-btn ui-btn--sm" id="undo">Undo</button></div>` : ''}
+      ${ui.state === 'view-only' && at !== last() ? `<div class="ui-alert">${icon('lock')}<div class="ui-alert__body"><p>You can look at versions. Payroll managers can restore them.</p></div></div>` : ''}
+      ${at === last() ? (done ? '' : '<p class="ui-muted">Choose an earlier version to see what was different then.</p>') : d.length ? `<div class="tools"><p><b class="ui-strong">${many(d.length)} ${d.length === 1 ? 'was' : 'were'} different</b> then</p><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="diff" ${diffOnly ? 'checked' : ''}><span>Only what differs</span></label></div>` : '<p>Same as now. There is nothing to restore.</p>'}
+      ${FIELDS.map(([name, f]) => { const keys = f.map(([k]) => k).filter((k) => at === last() || !diffOnly || d.includes(k)); return keys.length ? `<section class="group"><h2>${name}</h2>${keys.map((k) => row(k, v, n)).join('')}</section>` : ''; }).join('')}`;
+    $('#doc').classList.toggle('is-now', at === last()); drawButtons(); };
+  const all = () => { drawList(); draw(); };
+  document.addEventListener('change', (e) => { const t = e.target;
+    if (t.dataset.k) { t.checked ? off.delete(t.dataset.k) : off.add(t.dataset.k); t.closest('.f').classList.toggle('is-on', t.checked); drawButtons(); ui.say($('[data-restore]').textContent); }
+    if (t.id === 'diff') { diffOnly = t.checked; draw(); $('#diff').focus(); } });
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.ver) { const inList = !!b.closest('.vers'), inSheet = !!b.closest('dialog'); at = b.dataset.ver === 'last' ? last() : +b.dataset.ver; off.clear(); done = null; all(); scrollTo(0, 0); if (inSheet) ui.close('sheet'); if (inList) $(`.vers [data-ver="${at}"]`).focus(); else $('#doc').focus({ preventScroll: true }); ui.say(`${$('#title').textContent}. ${differs().length} fields differ from now`); }
+    if (b.hasAttribute('data-restore')) restore();
+    if (b.id === 'undo') { SAVES.splice(done.at, 1); at = done.from; done = null; all(); $('#doc').focus({ preventScroll: true }); ui.say('Undone. The record is as it was before.'); } });
+  const restore = () => { const keys = chosen(), v = recordAt(at), s = SAVES[at], from = at, d = `${dOf(s.at).getDate()} ${MONTHS[dOf(s.at).getMonth()]}`;
+    SAVES.push({ id: 'back', at: '2026-12-28T14:52', by: 'you', set: Object.fromEntries(keys.map((k) => [k, v[k]])), why: `restored ${many(keys.length)} from ${d}`, back: true });
+    at = last(); done = { n: keys.length, day: d, names: keys.map((k) => LABEL[k]).join(', '), at, from }; off.clear(); all(); scrollTo(0, 0); $('#doc').focus({ preventScroll: true }); };
+  const keep = [...SAVES];
+  const start = () => { const s = ui.state; SAVES.splice(0, 99, ...keep); at = 5; off.clear(); done = null; diffOnly = s !== 'whole-record';
+    if (s === 'some-fields') off.add('hours');
+    if (s === 'now') at = last();
+    all(); if (s === 'restored') { off.add('hours'); restore(); } };
+  document.addEventListener('ui:state', start); start();
+}
+</script>
+</body>
+</html>

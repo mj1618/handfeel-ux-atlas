@@ -32,17 +32,17 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- field:value is, field:a,b either, -field:value is not, > >= < <= for numbers and days, 11..50 from and to, near:leeds within 40 km, quotes around spaces. Loose words search the name, once a space follows or typing pauses, so that half a field name never empties the list
+- field:value is, field:a,b either, -field:value or not field:value is not, > >= < <= for numbers and days, 11..50 from and to, near:leeds within 40 km, quotes around spaces. Loose words search the name, once a space follows or typing pauses, so that half a field name never empties the list
 - Capitals do not matter. Parts are joined with and
 - > and < leave the number itself out. >= and <= include it
-- Values already in the line are not offered again. Suggestions that begin with the letters come before those that contain them
+- Values already in the line are not offered again, but a field that is in use still is, because it can take a second value. Suggestions that begin with the letters come before those that contain them
 - While letters are being typed the first suggestion is marked, and Enter or Tab takes it. In an empty line nothing is marked, and Enter only closes the list
 - A mistake is not marked while its word is still being typed. It shows after 900 ms, on Enter, or when the line is left. As long as there are suggestions for the word it is only unfinished, not wrong
 - An unfinished part (industry:) is not a mistake. It is ignored until it has a value
 - With a mistake in the line, the last filter that worked stays, the chips get a dashed outline and the line says so
 - Suggested corrections are the nearest field or value by letters changed or swapped
 - Every change is written to the page address, so a reload, a bookmark or a sent link opens the same list. The address is replaced, not added to the history: Back leaves the page in one press.
-- People type the value, not the field. Offer the matching field:value for a loose word, with the plain name search as the last line, or "software" quietly searches names
+- People type the value, not the field. Offer the matching field:value for a loose word, days included (overdue gives call:overdue), with the plain name search as the last line, or "software" quietly searches names
 - After a finished part the list stays away until the next letter, the down arrow or a press in the line, so it does not lie over the chips
 
 ## States
@@ -63,7 +63,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The line has the full width, with the two buttons on the next line. Capitals, correction and spelling help are switched off. The suggestions carry most of the typing: field, value, done. They open below the chips, so both can be reached. If phones matter, lead with chips and keep this for the desktop.
+The line has the full width, with the two buttons on the next line. Capitals, correction and spelling help are switched off. The suggestions carry most of the typing: field, value, done. They open below the chips, so both can be reached. If phones matter, lead with chips and keep this for the desktop. They stay away while an error is shown, which would lie under them.
 
 ## Accessibility
 
@@ -92,9 +92,9 @@ The line has the full width, with the two buttons on the next line. Capitals, co
 
 ## Tested by agents, not by people
 
-- Feel: The fastest with a keyboard once suggestions do the remembering. The minus sign has to be known.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 5.4 of 7
-- Easy: A value can be typed without its field; A mistake names the word and offers the right one; Chips below repeat the filter in plain words
-- Hard: Nothing offers "either" or "not": it is only in How to write it; On a phone the line shows only its last two parts
-- Still open: For people who filter every day. Others need one of the pressed options.; Minor: while the text is being replaced the list passes through "all companies" for a moment.
+- Feel: The fastest with a keyboard once suggestions do the remembering. On a phone the line is too short to read back what was written.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 5.8 of 7
+- Easy: A value or a day can be typed without its field; A mistake names the word and offers the right one; Chips below repeat the filter in plain words
+- Hard: The signs for "at least" and "not" are only in How to write it; On a phone the line shows only its last two parts
+- Still open: For people who filter every day. Others need one of the pressed options.
 - Verdict: ship-with-caveats

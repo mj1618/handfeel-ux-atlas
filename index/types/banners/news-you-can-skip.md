@@ -33,7 +33,7 @@ Rebuild it with the product's own components.
 - It scrolls away with the page and never sticks
 - It leaves unasked after 7 days, or when the offer ends
 - Only one announcement at a time. A newer one waits until the first is closed or over
-- For half a second after closing, presses are ignored: the page has moved up and a double press would hit the header
+- After closing, a second press on the same spot within half a second is dropped: the page has moved up and it would hit the header. A press anywhere else counts at once
 - Never shown together with a warning or an error: that one goes first
 - A double press on the link opens the explanation once and leaves it open
 
@@ -79,9 +79,9 @@ Left aligned. The bold words and the link fit on one line, and the longer senten
 
 ## Tested by agents, not by people
 
-- Feel: Easy to ignore and easy to close, and the only one with a lasting place to find it again.
-- Reached 10 of 10 goals, 1.2 presses on average, ease 6.6 of 7
-- Easy: One line, also on a phone; Everything closed is under What is new
-- Hard: You have to guess that the gift button keeps the closed news; The longer sentence is left out on a phone
+- Feel: Slim, closed in one press, and it keeps a copy.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 6.4 of 7
+- Easy: One line, also on a phone; The dot on the gift button stays until the news is opened
+- Hard: You have to guess that the gift button keeps the closed news
 - Still open: In the demo the strip is back after a reload; the product has to remember the closing
 - Verdict: ship

@@ -80,7 +80,7 @@ agent-driven browser session, same goals on every option, 2026-12-28. Tests were
 - Best for Visitors who have never heard of you and have doubts: **Long scrolling landing page**. The only page where all five goals were reached at ease 5 or more: full price table, before and after figures, and questions, each one press away on a computer.
 - Best for Software that one picture explains: **Product screenshot landing page**. Understood without a press at ease 7 at 1280 px, and signed up in three presses. Weaker on proof, ease 4.
 - Best for An advert that should bring email addresses: **Lead capture page**. Finished in two presses at both widths, the fewest of all. Price and anything for employees could not be found, so do not use it as a home page.
-- Best for Several groups, not only the buyer: **Audience split home page**. The employee got a full answer with one press at ease 7, against 4 to 6 elsewhere. The buyer pays with one extra press.
+- Best for Several groups, not only the buyer: **Audience split home page**. The employee got a full answer with one press at ease 7. The long page, the picture page and the demo page answered it at ease 4 to 6, the other two not at all. The buyer pays with one extra press.
 - Best for A tool that gives a result from little input: **Interactive demo landing page**. A full week was on screen after typing four names, and three presses saved it. The email was asked for last.
 - Best for People who have already decided and must get it done: **Service start page**. The only page that gave the price for thirty people without a press. It names no customer and has nothing for employees.
 

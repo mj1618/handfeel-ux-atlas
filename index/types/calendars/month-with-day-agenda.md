@@ -4,7 +4,7 @@
 A small month with dots; choose a day and its events are listed beside it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Phones, side panels and half pages, and any product where the calendar is not the main thing.
 - Avoid when: People compare days with each other or plan by the hour.
@@ -86,3 +86,11 @@ The month is at the top, 46 px per week, and the list under it. Rows show the st
 - [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md): Only days with something on them, one under the other, starting today.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - [Date input with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-or-pick.md) in Date and time fields: A text field you can type a date into, with a button that opens a calendar.
+
+## Tested by agents, not by people
+
+- Feel: Calm and the same on every screen: choose a day, read it in full, go on.
+- Reached 10 of 10 goals, 3 presses on average, ease 5.4 of 7
+- Easy: Any day of the month is one press away, with full names; It needs no other form for the phone
+- Hard: Two days cannot be compared; Dots do not separate a busy day from a crammed one
+- Verdict: ship

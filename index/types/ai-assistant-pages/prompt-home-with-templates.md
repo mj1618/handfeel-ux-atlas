@@ -40,7 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Pick up again lists only chats with something open or stopped, newest first, three at most. It is left out when there are none.
 - Enter sends, Shift and Enter makes a new line. The question goes to the top of the view and the answer grows under it. The page does not run along; a "To the end" button appears when more than 120 px are out of sight.
 - First a line says what is being read, by name ("Reading Terms of sale 2026.pdf, section 7"), for about a second. Then the words come, with "Writing" under them.
-- Stop stands where Send was. For the first 0.6 seconds it does not react, so that a double press on Send does not stop the answer. What was written is kept, with "Go on writing" and "Start again".
+- Stop stands where Send was. For the first 0.6 seconds it does not react, so that a double press on Send does not stop the answer. What was written is kept, with "Go on writing" and "Start again". If nothing was written yet it says so, and only "Start again" is offered.
 - The pencil beside a question puts it back into the box. Answer again replaces the answer and drops everything after it.
 - Report a mistake asks for one of four kinds (wrong word or number, meaning changed, something left out, not in the source) and an optional line. The place of the button then says what was reported, with "Take it back".
 
@@ -50,7 +50,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Returning
 - Example open; with blanks missing
 - Answering and answered
-- Limit reached: a note over the box says when the next answer is free. Reading, copying and writing go on, Send is off, and "Send at 3:10 pm" holds the question until then.
+- Limit reached: a note over the box says when the next answer is free. Reading, copying and writing go on, Send is off, and "Send at 3:10 pm" holds the question until then, with Cancel, which puts it back into the box.
 - Source switched off: it says which file it cannot read and offers to switch it on. It does not answer from memory.
 - Not known: "I could not find an answer to that in what I can read here", with two things it can do.
 - At the limit examples can be filled in; Send says "Free again at 3:10 pm"
@@ -62,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Escape in an example: closes it, focus goes back to its card
 - Ctrl or Cmd+K: all chats
 - Enter: send. Shift+Enter: new line
-- Escape in the box while an answer is written: stop
+- Escape anywhere in the question form while an answer is written: stop
 
 ## On a phone
 

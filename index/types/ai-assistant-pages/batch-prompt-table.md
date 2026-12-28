@@ -16,7 +16,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. Bar: name of the table with a menu of other tables, Export
+1. Bar: name of the table with a menu that searches and opens earlier tables, Export
 2. Four figures that are also filters: All products 120, To check 6, No answer 2, Ready 112
 3. While it runs: "Filling Category: 43 of 120", a bar, Stop
 4. Table: the supplier text with the product number, the price, then one column per question (here Title, Category, Material). The head of such a column opens its question
@@ -26,7 +26,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Flow
 
-1. Press "Add a question" and write it once, with the values from the row in braces.
+1. Press "Add a question" and write it once; the column takes its name from it. Values from the row can be put in with braces, or start from an example (Dishwasher safe, Care, Short text).
 2. "Try it on 3 rows" fills the first three. Look at them. The button is now "Fill the other 117".
 3. The rows fill from the top, one after the other. Meanwhile you can check, edit and scroll.
 4. Press To check. Open the first cell: the reason stands above the answer, with one press to repair it.
@@ -38,9 +38,11 @@ Rebuild it with the product's own components. Not tested yet.
 - A cell is doubtful when a rule can say why: longer than fits, a number that changed, two categories that fit. Never only "low confidence".
 - What a person typed or approved is never written over, whatever is run again.
 - Changing a question empties nothing until you run it. It then has to be tried on three rows again.
+- If none of the three trial rows gets an answer, it says so ("The rows do not say it") and filling the rest is no longer the main button.
+- A question closed before a word was written leaves no empty column.
 - Stop ends it after the row being written; filled rows stay, "Go on" continues at the next one.
 - A row without an answer was tried twice. "Ask again" does that row alone.
-- The numbers in the figures count rows, and a row is ready when all its cells are.
+- The numbers in the figures count rows, and a row is ready when all its cells are. A column tried on three rows only is left out until the rest is filled.
 - After approving, "Row 1 saved with your text. Undo" stands in the pane, not over the button you press next.
 - It reads the row and the category list, nothing else, and says so. Rows do not know each other.
 
@@ -50,7 +52,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Trial done
 - Running
 - Stopped
-- Limit: "Paused at 43 of 120. It goes on by itself at 3:10 pm"
+- Limit: "Paused at 43 of 120. It goes on by itself at 3:10 pm". A new question can be written and held: "Try it at 3:10 pm", then Cancel
 - Some to check, some failed
 - Nothing left to check: says so, with "Show all 120"
 - All ready
@@ -64,7 +66,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-For checking, not for setting up. Each row is a small block, source above and answer below, one column at a time with a switch. Under To check and No answer the switch goes away and each block shows only its doubtful answer with the column named. A cell opens as a full screen with "Approve, next one" at the thumb.
+One column at a time with a switch, each row a small block, source above and answer below. A plus beside the switch adds a question; the three trial answers are shown under it, because the table is hidden. Under To check and No answer the switch goes away and each block shows only its doubtful answer with the column named. A cell opens as a full screen with "Approve, next one" at the thumb.
 
 ## Accessibility
 

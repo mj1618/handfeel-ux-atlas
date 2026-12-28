@@ -57,7 +57,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Above the title stands one button, 44 px high: "Customers / Bellbird Foods" and a chevron. It opens a bottom sheet with every level. The names above the page are underlined links and go there. "Change" beside a level lists its siblings in the same sheet, with search from nine items on and a way back. The search sheet keeps its full height while the list shrinks, so nothing moves under the thumb.
+Above the title stands one button, 44 px high: "Customers / Bellbird Foods" and a chevron. It opens a bottom sheet with every level. The names above the page are underlined links and go there. "Change" beside a level lists its siblings in the same sheet, with search from nine items on and a way back. The search sheet keeps its full height while the list shrinks, so nothing moves under the thumb. In the search, Enter takes the first match, which is tinted.
 
 ## Accessibility
 

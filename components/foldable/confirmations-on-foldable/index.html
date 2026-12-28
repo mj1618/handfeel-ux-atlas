@@ -26,10 +26,10 @@
   .cof[data-pose=table] .cof-side { left: 0; width: auto; top: calc(50% + 14px); }
   .cof-files h1 { margin: 0 0 2px; font-size: 24px; line-height: 30px; }
   .cof-sub { margin: 0 0 14px; color: var(--text-muted); font-size: 15px; }
-  .cof-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .cof-list li { display: grid; } .cof-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .cof[data-pose=table] .cof-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cof-file { width: 100%; min-height: 58px; display: flex; align-items: center; gap: 12px; padding: 8px 12px; text-align: left; border-radius: var(--radius); background: var(--surface) !important; box-shadow: inset 0 0 0 1px var(--border); }
-  .cof-file span { min-width: 0; flex: 1; } .cof-file b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cof-file span { min-width: 0; flex: 1; } .cof-file b { display: block; font-weight: 600; overflow-wrap: anywhere; } /* the whole name: it is the proof */
   .cof-file small { display: block; font-size: 14px; line-height: 18px; color: var(--text-muted); }
   .cof-file i { width: 24px; height: 24px; flex: none; border-radius: 50%; border: 2px solid var(--text-muted); display: grid; place-items: center; }
   .cof-file i svg { width: 16px; height: 16px; stroke-width: 2.6; visibility: hidden; }
@@ -37,6 +37,7 @@
   .cof-file[aria-pressed=true] i { background: var(--accent); border-color: var(--accent); color: var(--on-accent); } .cof-file[aria-pressed=true] i svg { visibility: visible; }
   .cof.is-asking .cof-file[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--surface)) !important; }
   .cof.is-asking .cof-file[aria-pressed=true] i { background: var(--bad); border-color: var(--bad); color: var(--bg); }
+  .cof-file[aria-pressed=true] small { color: var(--text); }
   .cof.is-asking .cof-file[aria-pressed=false] { background: none !important; }
 
   .cof-idle { margin: auto 0; text-align: center; color: var(--text-muted); }
@@ -52,17 +53,17 @@
   .cof[data-pose=table] .cof-act { grid-template-columns: 1fr 1fr; } .cof[data-pose=table] .cof-act :first-child { order: 2; }
   .cof[data-pose=table] .cof-ask ul { grid-template-columns: 1fr 1fr; }
   .cof-err { color: var(--bad); font-weight: 600; }
-  /* Flat: no separate halves, so the question is an ordinary window in the middle. */
+  /* Flat: no separate halves, so the question is an ordinary window, low enough to leave the files in sight. */
   .cof[data-pose=flat] .cof-files { width: auto; right: 0; } .cof[data-pose=flat] .cof-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cof[data-pose=flat] .cof-side { inset: auto 0 0; width: auto; top: auto; }
-  .cof[data-pose=flat] .cof-side.is-ask { inset: 0; padding: 0; background: color-mix(in srgb, var(--text) 45%, transparent); }
-  .cof[data-pose=flat] .cof-ask { flex: none; width: 440px; max-width: 90%; margin: auto; padding: 26px; background: var(--surface); border-radius: calc(var(--radius) * 1.6); box-shadow: var(--shadow); }
+  .cof[data-pose=flat] .cof-side.is-ask { inset: 0; padding: 0; background: rgb(0 0 0 / .32); }
+  .cof[data-pose=flat] .cof-ask { flex: none; width: 440px; max-width: 90%; margin: auto auto 28px; padding: 26px; background: var(--surface); border-radius: calc(var(--radius) * 1.6); box-shadow: var(--shadow); }
   .cof[data-pose=flat] .cof-idle { margin: 0 0 30px; }
   .cof-ask { animation: cof-in var(--dur-2) var(--ease-out); } @keyframes cof-in { from { transform: translateY(16px); } }
   @media (prefers-reduced-motion: reduce) { .cof * { animation: none !important; } }
 </style>
 <main class="cof" id="cof" data-pose="book">
-  <section class="cof-files" id="cof-files" aria-label="Files"><h1>Shared files</h1><p class="cof-sub" id="cof-sub"></p><ul class="cof-list" id="cof-list"></ul></section>
+  <section class="cof-files" id="cof-files" aria-label="Files"><h1 tabindex="-1" style="outline:none">Shared files</h1><p class="cof-sub" id="cof-sub"></p><ul class="cof-list" id="cof-list"></ul></section>
   <div class="cof-crease" aria-hidden="true"></div>
   <section class="cof-side" id="cof-side"></section>
 </main>
@@ -75,7 +76,10 @@
     .map(([name, when, people], id) => ({ id, name, when, people, on: id === 1 || id === 2 }));
   let asking = false, busy = false, fails = true, last = '';
   const picked = () => files.filter((f) => f.on), word = (n) => n === 1 ? '1 file' : `${n} files`;
-  const focus = (el) => { if (el && !hf.preview) el.focus({ preventScroll: true, focusVisible: false }); };
+  /* A focus ring only for somebody who uses keys. */
+  let keys = false;
+  addEventListener('keydown', () => { keys = true; }, true); addEventListener('pointerdown', () => { keys = false; }, true);
+  const focus = (el) => { if (el && !hf.preview) el.focus({ preventScroll: true, focusVisible: keys }); };
 
   function drawList() {
     $('cof-sub').textContent = files.length ? word(files.length) : '';
@@ -102,15 +106,16 @@
       <ul><li>${S(I.users)}<span>${people} people lose access</span></li><li>${S(I.link)}<span>Links to ${p.length === 1 ? 'it' : 'them'} stop working</span></li></ul>
       <div class="cof-act"><button type="button" class="cof-btn is-bad">${error ? 'Try again' : 'Delete ' + word(p.length)}</button><button type="button" class="cof-btn is-keep">Keep ${p.length === 1 ? 'it' : 'them'}</button></div></div>`;
     const [go, keep] = side.querySelectorAll('.cof-act button');
-    keep.onclick = close;
+    const born = performance.now(), early = () => performance.now() - born < 400; // the tail of a double tap is not an answer
+    keep.onclick = () => { if (!early()) close(); };
     go.onclick = () => {
-      if (busy) return;
+      if (busy || early()) return;
       busy = true; go.textContent = 'Deleting…'; go.setAttribute('aria-disabled', 'true'); keep.style.visibility = 'hidden';
       setTimeout(() => {
         busy = false;
         if (fails && p.length > 2) { fails = false; drawSide(true); hf.announce('Nothing was deleted. The connection dropped.'); focus(side.querySelector('.is-keep')); return; }
         files = files.filter((f) => !f.on); asking = false; last = word(p.length) + ' deleted';
-        drawList(); drawSide(); hf.announce(last); focus(list.querySelector('button'));
+        drawList(); drawSide(); hf.announce(last); focus(list.querySelector('button') ?? $('cof-files').querySelector('h1'));
       }, 1000);
     };
   }

@@ -23,8 +23,8 @@
   .dtg-grid span { height: 24px; font-size: 14px; text-align: center; color: var(--text-muted); }
   .dtg-grid button { height: 54px; border-radius: 12px; background: var(--surface); font-size: 20px; font-weight: 650; }
   .dtg-grid button[aria-disabled=true] { background: none; color: var(--text-muted); font-weight: 400; }
-  .dtg-grid button.is-today { box-shadow: inset 0 -4px 0 var(--accent-2); }
-  .dtg-grid button.is-picked { background: color-mix(in oklab, var(--accent) 30%, var(--surface)); }
+  .dtg-grid button.is-today { position: relative; } .dtg-grid button.is-today::after { content: ""; position: absolute; left: 32%; right: 32%; bottom: 8px; height: 3px; border-radius: 2px; background: currentColor; }
+  .dtg-grid button.is-picked { background: color-mix(in oklab, var(--accent) 22%, var(--surface)); }
   .dtg .is-on { position: relative; z-index: 1; outline: 4px solid var(--accent) !important; outline-offset: 2px; }
   .in-days .dtg-grid button.is-on { background: var(--accent); color: var(--on-accent); transform: scale(1.1); }
   .dtg-times { position: relative; margin-right: 32px; padding: 8px; border-radius: 18px; background: var(--surface); overflow: hidden; }
@@ -32,6 +32,8 @@
   .dtg-times button { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 48px; padding: 0 16px; border-radius: 12px; font-size: 20px; font-weight: 600; }
   .dtg-times button small { font-size: 15px; font-weight: 500; color: var(--text-muted); }
   .dtg-times button.is-on { background: var(--accent); color: var(--on-accent); } .dtg-times button.is-on small { color: inherit; }
+  .dtg-times button.is-set { background: color-mix(in oklab, var(--accent) 22%, var(--surface)); } .dtg-times button.is-set small { color: inherit; }
+  .dtg header p.is-bad { color: var(--warn); font-weight: 600; } .dtg footer button[aria-disabled=true] { color: var(--text-muted); }
   .in-days .dtg-times { opacity: 1; background: none; box-shadow: inset 0 0 0 2px var(--border); }
   .dtg footer { grid-column: 1 / -1; display: flex; align-items: center; gap: 26px; padding: 0 32px; font-size: 16px; font-weight: 600; background: var(--surface-2); }
   .dtg footer button { height: 44px; padding: 0; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; }
@@ -88,13 +90,13 @@
     for (let i = 0; i < Math.ceil((lead + count) / 7) * 7; i++) {
       if (i % 7 === 0) html += '<div role="row" style="display:contents">';
       const n = i - lead + 1, d = new Date(y, m, n);
-      html += n < 1 || n > count ? '<span aria-hidden="true"></span>' : `<button type="button" role="gridcell" data-n="${n}" tabindex="${+d === +cur ? 0 : -1}" aria-label="${longDay(d)}" aria-selected="${+d === +picked}" ${d < TODAY || d > LAST ? 'aria-disabled="true"' : ''} class="${+d === +TODAY ? 'is-today ' : ''}${+d === +picked ? 'is-picked ' : ''}${zone === 'days' && +d === +cur ? 'is-on' : ''}">${n}</button>`;
+      html += n < 1 || n > count ? '<span aria-hidden="true"></span>' : `<button type="button" role="gridcell" data-n="${n}" tabindex="${+d === +cur ? 0 : -1}" aria-label="${longDay(d)}" aria-selected="${+d === +picked}" ${d < TODAY || d > LAST ? 'aria-disabled="true"' : ''} class="${+d === +TODAY ? 'is-today ' : ''}${zone === 'times' && +d === +picked ? 'is-picked ' : ''}${zone === 'days' && +d === +cur ? 'is-on' : ''}">${n}</button>`;
       if (i % 7 === 6) html += '</div>';
     }
     $('grid').innerHTML = html;
     const from = Math.min(48 - 8, Math.max(0, slot - 3));
-    $('times').innerHTML = `<h2>${nearDay(cur) || shortDay(cur)}</h2>` + SLOTS.slice(from, from + 8).map((_, k) => { const i = from + k; return `<button type="button" role="option" data-i="${i}" tabindex="${i === slot ? 0 : -1}" aria-selected="${i === slot}" ${passed(i) ? 'aria-disabled="true"' : ''} class="${zone === 'times' && i === slot ? 'is-on' : ''}">${clock(at(i))}<small>${passed(i) ? 'passed' : i === 40 ? 'usual time' : ''}</small></button>`; }).join('');
-    $('sum').innerHTML = `<b>${longDay(cur)}, ${clock(at(slot))}</b>, ${away(at(slot), true)}`;
+    $('times').innerHTML = `<h2>${nearDay(cur) || shortDay(cur)}</h2>` + SLOTS.slice(from, from + 9).map((_, k) => { const i = from + k; return `<button type="button" role="option" data-i="${i}" tabindex="${i === slot ? 0 : -1}" aria-selected="${i === slot}" ${passed(i) ? 'aria-disabled="true"' : ''} class="${i === slot ? zone === 'times' ? 'is-on' : 'is-set' : ''}">${clock(at(i))}<small>${passed(i) ? 'passed' : i === 40 ? 'usual time' : ''}</small></button>`; }).join('');
+    $('sum').innerHTML = `<b>${longDay(cur)}, ${clock(at(slot))}</b>, ${passed(slot) ? 'already passed' : away(at(slot), true)}`; $('sum').classList.toggle('is-bad', passed(slot)); $('a').setAttribute('aria-disabled', zone === 'times' && passed(slot));
     $('a').lastChild.textContent = zone === 'days' ? 'Choose day' : 'Send invites'; $('b').lastChild.textContent = zone === 'days' ? 'Close' : 'Back to days'; $('b').hidden = zone === 'days';
     if (focus && !hf.preview) (zone === 'days' ? $('grid').querySelector('[tabindex="0"]') : $('times').querySelector('[tabindex="0"]'))?.focus({ preventScroll: true });
   }

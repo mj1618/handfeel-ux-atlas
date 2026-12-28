@@ -9,12 +9,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If the product has three or more levels and people land deep in it: **Breadcrumbs** (`breadcrumbs`). One quiet line shows the whole way up. Give the levels menus (breadcrumb-dropdowns) if people check the same page of many records.
-- If one page has eight or more headings and people look things up in it: **Sticky table of contents** (`sticky-table-of-contents`). Every heading stays in view, one press away. Split it into parts (guide-in-pages) if it is read in order.
+- If the product has three or more levels and people land deep in it: **Breadcrumbs** (`breadcrumbs`). One quiet line shows the whole way up, one press to any level.
+- If one page has eight or more headings and people look things up in it: **Sticky table of contents** (`sticky-table-of-contents`). Every heading stays in view, one press away, and the browser's search finds everything.
 - If people open records from a filtered list or a search: **Back link** (`back-link`). They want their list back as they left it, not the parent folder.
 - If people go back to the same few records all day, from anywhere: **Recently viewed menu** (`recently-viewed-menu`). The record before this one is always the first row, whatever kind it is.
 - If one long record or product page has three to seven parts and one main action: **Sticky section navigation** (`sticky-section-navigation`). The parts fit in one row, and the main button travels along.
 - If people leave a long form to set up or look up something on another page: **Return to draft bar** (`return-to-draft-bar`). One press leads back to the field they left, with the draft intact.
+- If people check the same page for one customer or project after another: **Breadcrumbs with dropdowns** (`breadcrumb-dropdowns`). Two presses change the customer and keep the page. Plain breadcrumbs take three.
+- If A long guide is read in order, or search brings people straight to one part: **Guide split into pages** (`guide-in-pages`). Short pages, and the next part is named where the text ends.
 
 ## Compare
 
@@ -119,6 +121,6 @@ Goals:
 
 ## Often used with it
 
-[Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md)
+[Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md), [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=wayfinding. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.json

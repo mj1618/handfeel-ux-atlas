@@ -313,7 +313,9 @@ function draw() {
   $('#list').innerHTML = list.map((x) => row(x, q)).join('') || `<li style="display:block">${nothing(q, `the ${all.length} products you have bought`).replace(': items, order numbers, references and people', '')}</li>`;
   const n = inBasket(); $('#bk').hidden = !n; $('#bk-u').hidden = !undoLast; $('#bk-t').innerHTML = n ? `${lastWords ? esc(lastWords) + '<br>' : ''}<span class="ui-num">${many(n, 'item')}, ${money(worth())}</span>` : '';
 }
-$('#q').oninput = () => draw(); $('#sort').onchange = draw;
+let told = 0;
+$('#q').oninput = () => { draw(); clearTimeout(told); told = setTimeout(() => ui.say($('#q').value.trim() ? `${many(document.querySelectorAll('#list .it').length, 'product')} found` : 'All products'), 500); };
+$('#sort').onchange = draw;
 document.addEventListener('input', (e) => { const i = e.target.closest('[data-qty]'); if (i && +i.value > 0) qty[i.dataset.qty] = Math.min(99, Math.round(+i.value)); });
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-put], [data-kind], [data-log], [data-tell]'); if (!b) return; const d = b.dataset;

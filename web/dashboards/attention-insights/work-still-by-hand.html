@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation suggestions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 880px; gap: var(--sp-5); }
+  .head h1, .head p { margin: 0; }
+  .piles { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); }
+  .pile { border-bottom: 1px solid var(--line); } .pile:focus { outline: 0; }
+  .pile__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; padding: 16px 0; }
+  .pile h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; } .pile p { margin: 0; text-wrap: pretty; }
+  .load { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 118px; gap: 16px; align-items: center; } .load b { text-align: right; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .load i { display: block; height: 12px; border-radius: 3px; width: calc(var(--v) * 1%); min-width: 4px; background: var(--c1); } .load.is-on i { background: repeating-linear-gradient(135deg, var(--line-press) 0 2px, transparent 2px 6px); box-shadow: inset 0 0 0 1px var(--line-press); }
+  .fix { display: grid; gap: 20px; margin-bottom: 20px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); } .fix h3 { margin: 0 0 6px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .rule { margin: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 6px 12px; } .rule dt { color: var(--text-muted); } .rule dd { margin: 0; }
+  .test { display: grid; gap: 10px; } .test__bar { display: flex; height: 10px; gap: 2px; } .test__bar span { flex: var(--v); border-radius: 2px; background: var(--c1); } .test__bar span + span { background: var(--warn); }
+  .odd { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .odd li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .odd small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .do { display: flex; flex-wrap: wrap; gap: 8px; } .fix .ui-choices { margin: 0; }
+  .on { display: flex; align-items: center; gap: 12px; }
+  @media (max-width: 640px) { .pile__row { grid-template-columns: minmax(0, 1fr); } .load { grid-row: 2; grid-template-columns: minmax(0, 1fr) auto; } .fix { padding: 16px; } .do > .ui-btn { flex: 1 0 auto; } .odd li { grid-template-columns: minmax(0, 1fr); gap: 8px; } .odd .ui-btn { justify-self: start; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><h1 class="ui-title" id="title"></h1><p class="ui-muted" id="lead"></p></header>
+  <ol class="piles" id="piles"></ol>
+  <section class="ui-empty" id="empty" hidden><i data-ui-art="calendar"></i><h2 class="ui-title">Little is done by hand</h2><p>Repeated steps took under an hour last week. We say something when one kind of work takes more than 30 minutes a week, 3 weeks in a row.</p></section>
+</main>
+
+<script>
+  /* Larkfield Cleaning: 240 customers, 5 teams. The same invented business in every option of this type. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state;
+  const W = [
+    { id: 'chase', name: 'Reminding people about late invoices', mins: 190, how: '21 emails last week, written by Nora and Dev.', keep: 20, when: 'An invoice is 7 days late', then: 'Send your usual reminder by email, and again after 14 days', first: 'You see each reminder and press Send',
+      test: { all: 23, same: 21, noun: 'reminders', did: 'you sent these too', odd: [['Wexford Street Early Learning Centre and Community Kitchen', 'INV-2017. You wrote “wait, they dispute it”.', 'Leave out invoices in dispute'], ['Tide Street Dental', 'INV-2044. They had paid by bank that morning.', 'Wait for the bank first']] } },
+    { id: 'receipts', name: 'Typing in supplier receipts', mins: 140, how: '46 receipts last week, typed by Dev.', keep: 25, when: 'A receipt arrives at receipts@larkfield.example', then: 'Read the supplier, date, tax and total, and file it under Supplies', first: 'You check each one before it is booked',
+      test: { all: 46, same: 43, noun: 'receipts', did: 'same as what Dev typed', odd: [['Hardware Lane', '3 receipts on thermal paper. The total could not be read.', 'Always ask for this supplier']] } },
+    { id: 'enquiry', name: 'Copying web enquiries into Customers', mins: 95, how: '34 enquiries last week, copied by Grace.', keep: 5, when: 'Somebody fills in the form on your website', then: 'Add them to Customers, or to the one with the same email', first: 'You confirm each new customer',
+      test: { all: 34, same: 34, noun: 'enquiries', did: 'same as what Grace did', odd: [] } },
+    { id: 'phone', name: 'Answering “when does the team arrive?”', mins: 80, how: '27 phone calls last week.', none: 'We cannot do this for you yet. A message on the morning of the job would need live team positions.' }];
+  const hm = (m) => { const h = Math.floor(m / 60), r = Math.round(m % 60); return [h ? `${h} h` : '', r || !h ? `${r} min` : ''].filter(Boolean).join(' '); };
+  let open = '';
+  W.forEach((w) => { w.fixed = []; w.alone = false; });
+  if (state === 'remedy') open = 'chase'; if (state === 'agreed') { W[0].on = true; W[0].fixed = [0]; } if (state === 'nothing') W.length = 0;
+  const row = (w, max) => `<li class="pile" data-id="${w.id}" tabindex="-1"><div class="pile__row"><div><h2>${esc(w.name)}</h2><p class="ui-muted">${w.on ? `On since today. ${w.alone ? 'It works alone, and lists what it did.' : `${w.first}.`}` : esc(w.none ?? w.how)}</p></div>
+      ${w.none ? '' : w.on ? `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" checked data-do="off" aria-label="${esc(w.name)}: automatic"><span>On</span></label>` : `<button class="ui-btn" data-do="open" aria-expanded="${open === w.id}" aria-controls="f-${w.id}">${open === w.id ? 'Close' : 'See suggestion'}<span class="ui-sr"> for ${esc(w.name)}</span></button>`}
+      <div class="load${w.on ? ' is-on' : ''}"><i style="--v:${w.mins / max * 100}"></i><b>${w.on ? `Saves ${hm(w.mins - w.keep)}` : hm(w.mins)}</b></div></div>${open === w.id && !w.on ? fix(w) : ''}</li>`;
+  function fix(w) {
+    const t = w.test, left = t.odd.filter((_, k) => !w.fixed.includes(k)), rest = w.id === 'receipts' ? t.all - t.same : left.length, all = t.same + rest;
+    const verdict = rest ? `${t.same} of ${all} ${t.noun}: ${t.did}. ${w.id !== 'receipts' ? `${rest} would have been wrong.` : left.length ? `It could not read the other ${rest}.` : `It asks about the other ${rest}.`}` : `All ${all} ${t.noun}: ${t.did}.`;
+    return `<div class="fix" id="f-${w.id}"><div><h3>Suggested rule</h3><dl class="rule"><dt>When</dt><dd>${esc(w.when)}</dd><dt>Do</dt><dd>${esc(w.then)}</dd>${w.fixed.map((k) => `<dt>But</dt><dd>${esc(t.odd[k][2])}</dd>`).join('')}</dl></div>
+      <div class="test"><div><h3>Tried on last week, without sending or changing anything</h3><p>${verdict}</p></div>
+        <div class="test__bar" role="img" aria-label="${rest ? `${t.same} right, ${rest} not` : 'All right'}"><span style="--v:${t.same}"></span>${rest ? `<span style="--v:${rest}"></span>` : ''}</div>
+        ${left.length ? `<ul class="odd">${t.odd.map(([n, y, f], k) => w.fixed.includes(k) ? '' : `<li><div>${esc(n)}<small>${esc(y)}</small></div><button class="ui-btn ui-btn--sm" data-fix="${k}">${esc(f)}</button></li>`).join('')}</ul>` : ''}</div>
+      <fieldset class="ui-choices"><legend>To begin with</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="ask"${w.alone ? '' : ' checked'}><span class="ui-choice__text"><span>Ask me each time</span><span class="ui-small ui-muted">${w.first}</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="alone"${w.alone ? ' checked' : ''}><span class="ui-choice__text"><span>Do it alone</span><span class="ui-small ui-muted">You find a list of what it did every evening</span></span></label></fieldset>
+      <div class="do"><button class="ui-btn ui-btn--primary" data-do="on">Turn on, saves ${hm(w.mins - w.keep)} a week</button><button class="ui-btn" data-do="hide">Keep doing it by hand</button></div></div>`;
+  }
+  function draw(focus) {
+    const list = W.filter((w) => !w.hidden), max = Math.max(1, ...list.map((w) => w.mins)), now = list.reduce((s, w) => s + (w.on ? w.keep : w.mins), 0), saved = list.reduce((s, w) => s + (w.on ? w.mins - w.keep : 0), 0);
+    $('title').textContent = W.length ? `${hm(now)} a week still done by hand` : 'Work done by hand'; $('lead').textContent = W.length ? (saved ? `${hm(saved)} less than last week. Biggest first.` : 'Repeated steps your team did last week, biggest first.') : 'Counted from the steps your team repeated last week';
+    $('piles').innerHTML = list.map((w) => row(w, max)).join(''); $('piles').hidden = !list.length; $('empty').hidden = W.length > 0;
+    if (focus) document.querySelector(focus)?.focus({ preventScroll: true, focusVisible: false });
+  }
+  $('piles').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do], [data-fix]'); if (!b) return; const w = W.find((x) => x.id === b.closest('[data-id]').dataset.id), at = `[data-id="${w.id}"]`, d = b.dataset.do;
+    if (b.dataset.fix) { w.fixed.push(+b.dataset.fix); draw(`${at} [data-fix], ${at} [name="how"]`); ui.say('Added to the rule, and tried again'); }
+    if (d === 'open') { open = open === w.id ? '' : w.id; draw(`${at} [data-do="open"]`); }
+    if (d === 'on') { w.on = true; open = ''; draw(at); ui.say(`${w.name}: turned on`); }
+    if (d === 'off') { w.on = false; draw(`${at} [data-do="open"]`); ui.toast(`Off again: ${w.name}`); }
+    if (d === 'hide') { w.hidden = true; open = ''; draw('.pile'); ui.toast(`Not suggested again: ${w.name}`, { action: 'Undo', onAction() { w.hidden = false; draw(); } }); }
+  });
+  $('piles').addEventListener('change', (e) => { if (e.target.name === 'how') W.find((w) => w.id === open).alone = e.target.value === 'alone'; });
+  draw();
+</script>
+</body>
+</html>

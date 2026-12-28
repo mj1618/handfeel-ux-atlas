@@ -34,7 +34,7 @@ Rebuild it with the product's own components.
 - Words have a fixed order, whatever order they are added in: industry, employees, founded, value, city, plan, status, next call
 - Up to three values are written out. More become "software, retail and 2 more companies"
 - "and" for things that are shown (software and retail companies), "or" for what one row can be (in Leeds or York)
-- "Within 40 km of" takes one place. Ticking another replaces it
+- "Within 40 km of" takes one place. Ticking another replaces it. The counts change with the switch: beside Leeds they are for everything within 40 km, not for Leeds alone
 - Applies at once
 - The number beside a value is how many rows it would show with every other filter still on. The filter on its own field is left out of that sum, so ticking one industry does not turn the others to 0.
 - Write each phrase as a whole with its small words, not as field plus value.
@@ -56,7 +56,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The same sentence at 18 px with 40 px between lines, so that words can be pressed without hitting the line above. Boxes open as sheets.
+The same sentence at 18 px with 40 px between lines, so that words can be pressed without hitting the line above. Boxes open as sheets. While somebody searches in it, the sheet keeps the height it opened with, so the search line stays under the thumb.
 
 ## Accessibility
 
@@ -86,8 +86,8 @@ The same sentence at 18 px with 40 px between lines, so that words can be presse
 ## Tested by agents, not by people
 
 - Feel: The clearest answer to "what am I looking at". Pressing a word is odd once, then obvious.
-- Reached 10 of 10 goals, 4.9 presses on average, ease 5.7 of 7
-- Easy: The words that can change name what can be asked; "Not lost" is said as one would say it; Nearly the same presses at both widths
-- Hard: Next call is hidden behind Add to the sentence; The words move when the sentence grows
+- Reached 10 of 10 goals, 4.7 presses on average, ease 5.5 of 7
+- Easy: The words that can change name what can be asked; "Not lost" is said as one would say it; Nearly the same steps at both widths
+- Hard: Yearly value and Next call are hidden behind Add to the sentence; The words move when the sentence grows, and there is no cross to let go of one
 - Still open: With eight conditions the sentence takes eight lines at 360 px.; Each language needs its own sentence. This was not tested.
 - Verdict: ship

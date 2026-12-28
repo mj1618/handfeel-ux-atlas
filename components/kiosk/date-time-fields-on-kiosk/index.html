@@ -20,6 +20,7 @@
   .dtk .dtk-parts button { padding: 0; display: grid; grid-template-rows: 44px 1fr; text-align: center; background: none; }
   .dtk-parts span { font-size: 24px; line-height: 52px; font-weight: 600; color: var(--text-muted); } .dtk-parts b { font-size: 58px; line-height: 104px; letter-spacing: -.02em; }
   .dtk .dtk-parts button[aria-current=step] { background: var(--surface); box-shadow: inset 0 0 0 6px var(--accent); } .dtk-parts [aria-current=step] span { color: var(--accent); }
+  .dtk .dtk-parts.is-ask button { background: var(--surface); box-shadow: inset 0 0 0 6px var(--accent); }
   .dtk .dtk-parts button.is-bad { box-shadow: inset 0 0 0 6px var(--bad); }
   .dtk .dtk-parts button:disabled { cursor: default; background: none !important; } .dtk-parts button:disabled b { color: var(--text-muted); }
   .dtk-pad { display: grid; gap: 12px; }
@@ -85,9 +86,10 @@
   function draw() {
     const [h, p] = ASK[step], full = v.day && v.month !== null && v.year.length === 4;
     $('h').textContent = step === 'check' ? `${v.day} ${MO[v.month]} ${v.year}` : h;
-    $('p').textContent = error || p; $('p').className = error ? 'is-bad' : '';
+    const off = step === 'month' && v.day > 29 ? v.day === 30 ? 'February has no 30' : 'Only the months with 31 days' : '';
+    $('p').textContent = error || off || p; $('p').className = error ? 'is-bad' : '';
     const text = { day: v.day || '', month: v.month === null ? '' : MO[v.month].slice(0, 3), year: v.year + '_'.repeat(step === 'year' ? 4 - v.year.length : 0) };
-    $('parts').hidden = step === 'done';
+    $('parts').hidden = step === 'done'; $('parts').classList.remove('is-ask');
     $('parts').innerHTML = ORDER.map((k, i) => `<button type="button" data-k="${k}" class="${bad === k ? 'is-bad' : ''}" ${k === step ? 'aria-current="step"' : ''} ${k === 'day' || v.day && (k === 'month' || v.month !== null) ? '' : 'disabled'} aria-label="${['Day', 'Month', 'Year'][i]}${text[k] ? ': ' + (k === 'month' ? MO[v.month] : v[k]) + '. Change' : ''}"><span>${['Day', 'Month', 'Year'][i]}</span><b>${text[k]}</b></button>`).join('');
     const pad = $('pad'); pad.className = 'dtk-pad is-' + step;
     const key = (val, label, on, off, name) => `<button type="button" data-v="${val}" aria-pressed="${!!on}" ${off ? 'disabled' : ''} ${name ? `aria-label="${name}"` : ''}>${label}</button>`;
@@ -110,7 +112,7 @@
       if (v.year.length === 1 && !/[12]/.test(v.year) || v.year.length === 2 && !/19|20/.test(v.year)) { v.year = v.year.length === 1 ? '' : v.year[0]; error = 'The year starts with 19 or 20'; hf.announce(error); }
       draw(); $('pad').querySelector(`[data-v="${x}"]:not(:disabled)`)?.focus({ preventScroll: true });
     } else if (x === 'yes') { go('done'); hf.announce('You are checked in. Please take a seat.'); }
-    else if (x === 'no') { error = ''; $('p').textContent = 'Touch the part that is wrong'; hf.announce('Touch the part that is wrong: day, month or year.'); $('parts').firstChild.focus(); }
+    else if (x === 'no') { error = ''; $('p').textContent = 'Touch the part that is wrong'; $('parts').classList.add('is-ask'); hf.announce('Touch the part that is wrong: day, month or year.'); $('parts').firstChild.focus(); }
   }
   function test() {
     const y = +v.year, d = new Date(y, v.month, v.day), name = `${v.day} ${MO[v.month]} ${v.year}`;

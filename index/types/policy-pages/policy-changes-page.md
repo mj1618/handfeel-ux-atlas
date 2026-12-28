@@ -4,12 +4,12 @@
 Shows only what changed, old wording beside new, and asks you to agree.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Existing customers when terms change, above all when a change needs a new yes
 - Avoid when: Somebody reads the terms for the first time, or no earlier wording was kept
 - Gains: Five clauses to read instead of 48; Honest: what gets worse is on top; The answer is given where the proof is
-- Costs: Needs the exact wording of every version; Says nothing about what did not change; Useful for a few weeks after each change; Marked text is unfamiliar to some readers
+- Costs: Needs the exact wording of every version; Slow for anything that did not change: unfold the whole text, then look; Useful for a few weeks after each change; Marked text is unfamiliar to some readers
 - Seen in: Google (comparison of each version with the one before), GitHub (changes in version control)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/policy-changes-page.html (add `?state=agreed`, `?state=closing-account`, `?state=since-version-5`, `?state=nothing-new`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/policy-changes-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/policy-changes-page-phone.jpg)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Compare with: a version. At the right a switch: Old and new, or One marked text
 4. Group "Takes something away", then group "Everything else that changed"
 5. Each change: plain title, one sentence on what it means, number of the clause, then two boxes with old and new wording. Words that went are struck through, words that came are tinted
-6. "The other 44 clauses are the same as in version 7, word for word." Under it the whole text, folded, with changed clauses labelled
+6. "The other 44 clauses are the same as in version 7, word for word." Under it the whole text, folded. Opened, it starts with country and a contents list, and changed clauses are labelled
 7. Every version, with date, the one you agreed to, and Compare
 8. Bar at the bottom that stays: "Please answer by 31 January 2027", I do not agree, Agree to version 8
 
@@ -38,12 +38,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Changes that reduce rights come first, then the others in the order of what they touch most: prices, payment, access
 - Compared are the exact words, word by word. Single words that stayed between two changes are marked too, so whole phrases stand out. Old words stand before new ones
-- Comparing with an older version shows the sum: 7 days to 30 days, not the steps between
+- Comparing with an older version shows the sum: 7 days to 30 days, not the steps between. A line above the changes gives the new number: "Since version 5 there are 7 changes in all."
 - A new clause has "There was no such clause" on the old side. A removed one has "The clause is gone" on the new side
 - The Agree button is never disabled and nobody is made to scroll. It names the version
 - Not answering is allowed until the date, and the page says which version applies until then
 - Agreeing is recorded with version and day, and a copy is emailed. Closing the account can be undone until the day
 - The notice is sent at least 30 days before the change starts
+- A link to a clause (#clause-11-2) unfolds the whole text before it goes there
 
 ## States
 
@@ -90,3 +91,12 @@ Old wording above new in one box. The switch takes the full width; one marked te
 - [Policy with table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-with-table-of-contents.md): The full text in numbered clauses, with a contents list that stays beside it.
 - [Required action banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
 - [Planned maintenance banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
+- [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and put it back if needed.
+
+## Tested by agents, not by people
+
+- Feel: Direct and fair about bad news. Excellent for the one question it answers, slow for every other.
+- Reached 8 of 8 goals, 1.8 presses on average, ease 4 of 7
+- Easy: The loss comes first, with old and new words together; Saying no is as visible as saying yes, and explains what happens
+- Hard: The whole text is folded at the end of a long page; It needs every earlier wording on file
+- Verdict: ship

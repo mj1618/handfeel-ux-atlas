@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Return inspection</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: none; }
+.head { display: grid; gap: 4px; } .head p { color: var(--text-muted); text-wrap: pretty; }
+.mute { color: var(--text-muted); } .small { font-size: var(--fs-13); line-height: var(--lh-13); } .pre { white-space: nowrap; }
+/* pictures of the goods: light-dark() keeps a dark ink and a light paper in both */
+:root { --ink: light-dark(var(--text), var(--bg)); --paper: light-dark(var(--surface), color-mix(in oklab, var(--text) 88%, var(--bg))); --tile: light-dark(var(--bg), color-mix(in oklab, var(--text) 78%, var(--bg))); }
+.pic { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--r-md); background: var(--tile); } .pic svg { width: 80%; height: 80%; display: block; } .pic--s { width: 44px; height: 44px; } .pic--l { width: 72px; height: 72px; }
+.pic .k { fill: color-mix(in oklab, var(--ink) 82%, var(--paper)); } .pic .m { fill: color-mix(in oklab, var(--ink) 52%, var(--paper)); } .pic .g { fill: color-mix(in oklab, var(--ink) 30%, var(--paper)); } .pic .gd { fill: color-mix(in oklab, var(--ink) 42%, var(--paper)); }
+.pic .n { fill: color-mix(in oklab, var(--c1) 55%, var(--ink)); } .pic .nd { fill: color-mix(in oklab, var(--c1) 34%, var(--ink)); } .pic .w { fill: var(--paper); stroke: color-mix(in oklab, var(--ink) 34%, var(--paper)); stroke-width: 1.4; stroke-linejoin: round; }
+.pic .b { fill: color-mix(in oklab, color-mix(in oklab, var(--c4) 55%, var(--c2)) 58%, var(--ink)); } .pic .t { fill: none; stroke: color-mix(in oklab, var(--ink) 34%, var(--paper)); stroke-width: 1.4; stroke-linecap: round; } .pic .tl { fill: none; stroke: color-mix(in oklab, var(--ink) 45%, var(--paper)); stroke-width: 1.4; stroke-linecap: round; } .pic .hit { fill: none; stroke: var(--paper); stroke-width: 1.8; stroke-linecap: round; } .pic .hole { fill: color-mix(in oklab, var(--ink) 88%, var(--paper)); }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+
+/* ==== This option ==== */
+.pagetop { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; } .scan { width: 300px; max-width: 100%; }
+.cols { gap: 40px; } .things { display: grid; } .thing { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: 16px 28px; padding: 24px 0; border-top: 1px solid var(--line); } .thing:last-child { border-bottom: 1px solid var(--line); }
+.said { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-content: start; } .said h2 { font-size: var(--fs-14); line-height: var(--lh-14, 20px); } .said small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); } .said q { display: block; margin-top: 6px; }
+.found { display: grid; gap: 14px; min-width: 0; align-content: start; } .cond { display: flex; flex-wrap: wrap; gap: 6px; } .cond label { position: relative; } .cond input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } .cond span { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); } .cond kbd { font: inherit; font-size: var(--fs-12); color: var(--text-muted); } .cond label:hover span { border-color: var(--text-muted); } .cond input:checked + span { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: linear-gradient(var(--wash-accent), var(--wash-accent)) var(--surface); font-weight: var(--fw-medium); } .cond input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.then { display: grid; gap: 14px; } .then:empty { display: none; } .then .res { display: flex; gap: 8px; align-items: baseline; } .proof { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; } .shot { position: relative; width: 104px; height: 78px; border-radius: var(--r-md); background: var(--tile); display: grid; place-items: center; } .shot .pic { width: 74px; height: 74px; background: none; } .shot button { position: absolute; top: -8px; right: -8px; border-radius: 50%; background: var(--surface); border-color: var(--line-press); }
+.cut { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .cut .ui-control { width: 104px; } .note { max-width: 520px; }
+.sum { display: grid; gap: 18px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); position: sticky; top: 24px; background: var(--surface); } .sum .ui-totals { width: 100%; } .sum h3 { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); margin-bottom: 4px; } .sum li { display: flex; justify-content: space-between; gap: 12px; } .sum li span:last-child { text-align: right; }
+.foot { display: none; } .after { display: grid; gap: 24px; max-width: 640px; }
+@media (max-width: 1100px) { .thing { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 860px) { .sum { position: static; } .cols { gap: 24px; } }
+@media (max-width: 640px) { .scan { width: 100%; } .cond { display: grid; grid-template-columns: 1fr 1fr; } .cond span { min-height: 44px; } .cond kbd { display: none; } .thing { padding: 20px 0; } .sum { padding: 0; border: 0; } .sum .go { display: none; } main:has(.sum) { padding-bottom: 112px; }
+  .foot:not([hidden]) { display: grid; position: fixed; z-index: 4; inset: auto 0 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" id="page"></main>
+<div class="foot" id="foot" data-ui-foot hidden><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-go></button></div>
+<script>
+// Larkfield, an online clothing shop, on Monday 28 December 2026. The same order in every option:
+// 6214 by Elena Marsh, placed 14 December, delivered 17 December, 10% code on everything but the scarf.
+const ITEMS = {
+  boots: { name: 'Leather ankle boots', ver: 'Black, size 39', price: 149, paid: 134.10, n: 1, shelf: 'F2' },
+  jumper: { name: 'Merino jumper', ver: 'Navy, size M', price: 89, paid: 80.10, n: 1, shelf: 'B4' },
+  tee: { name: 'Cotton T-shirt', ver: 'White, size M', price: 30, paid: 27, n: 3, shelf: 'A1' },
+  scarf: { name: 'Wool scarf', ver: 'Grey', price: 24, paid: 24, n: 1, shelf: 'C3', final: true } };
+const PAID = 331.20, CARD = 281.20, GIFT = 50, POSTAGE = 12, LABEL = 8;
+const ART = {
+  boots: '<path class="k" d="M20 8h20l1 24c0 4 3 6 7 7l7 2c4 1 6 4 6 8v3H18z"/><path class="m" d="M27 13h8l-1 15h-6z"/><path class="m" d="M17 52h44v4H33l-2-2-1 5H17z"/>',
+  jumper: '<path class="n" d="M23 11c4 4 14 4 18 0l9 5 8 32-8 3-5-19v23H19V32l-5 19-8-3 8-32z"/><path class="nd" d="M23 11c4 4 14 4 18 0l1 3c-5 5-15 5-20 0zM19 51h26v4H19zM6.700 45l8 3-.7 3-8-3zM57.300 45l-8 3 .7 3 8-3z"/>',
+  tee: '<path class="w" d="M23 11c4 5 14 5 18 0l15 8-6 12-6-3v26H20V28l-6 3-6-12z"/><path class="t" d="M22 13c5 5 15 5 20 0"/>',
+  scarf: '<path class="g" d="M15 12h34a5 5 0 0 1 0 12H15a5 5 0 0 1 0-12z"/><path class="gd" d="M19 22h15v29H19z"/><path class="g" d="M31 22h15v24H31z"/><path class="tl" d="M21 52v5M24.500 52v5M28 52v5M31.500 52v5M34 47v5M37.500 47v5M41 47v5M44 47v5"/>',
+  chelsea: '<path class="b" d="M20 8h20l1 24c0 4 3 6 7 7l7 2c4 1 6 4 6 8v3H18z"/><path class="k" d="M27 13h8l-1 15h-6z"/><path class="k" d="M17 52h44v4H33l-2-2-1 5H17z"/>',
+  trainers: '<path class="w" d="M6 30l12-5c3 6 9 6 12 2l14 12 10 3c4 1 6 4 6 8H6z"/><path class="g" d="M5 49h56v5H5z"/><path class="t" d="M31 32l5-3M35 36l5-3M39 40l5-3"/>' };
+const pic = (id, cls = '', mark = '') => `<span class="pic ${cls}"><svg viewBox="0 0 64 64" aria-hidden="true">${ART[id]}${mark}</svg></span>`;
+const by = (id) => document.getElementById(id), esc = ui.escape, r2 = (n) => Math.round(n * 100) / 100, money = (n) => ui.money(r2(n));
+const low = (id) => ITEMS[id].name.replace(/^./, (c) => c.toLowerCase());
+const some = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+// Back to where it came from: the card first, the gift card only for what the card did not pay
+const split = (sum, card = CARD) => { const c = Math.min(r2(sum), card); return [['Visa ending 4417', c], ['Gift card ending 8830', r2(sum - c)]].filter(([, n]) => n > 0); };
+const land = (id) => { const h = by(id); if (h) { h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'center' }); } };
+
+// ==== This option ====
+// Returns that lie on the desk this morning. "fault" means the customer says it arrived broken.
+const RETURNS = {
+  'R-1042': { who: 'Elena Marsh', first: 'Elena', order: 6214, asked: 'Friday 18 December', card: 'Visa ending 4417', items: [
+    { id: 'boots', paid: 134.10, why: 'Too small', said: 'Tried on at home, never worn outside.' },
+    { id: 'tee', paid: 27, why: 'Arrived faulty', said: 'The seam at the shoulder is open.', fault: true },
+    { id: 'jumper', paid: 80.10, why: 'Changed her mind', said: '' }] },
+  'R-1043': { who: 'Marcus Hall', first: 'Marcus', order: 6188, asked: 'Saturday 19 December', card: 'Mastercard ending 0932', items: [{ id: 'jumper', paid: 89, why: 'Too big', said: '' }] } };
+const COND = [['new', 'As new'], ['worn', 'Worn or marked'], ['bad', 'Damaged'], ['wrong', 'Wrong item'], ['none', 'Not in the parcel']];
+const FAULT = [['new', 'No fault found'], ['bad', 'Faulty, as announced'], ['wrong', 'Wrong item'], ['none', 'Not in the parcel']], conds = (i) => ok(i).fault ? FAULT : COND;
+const SCUFF = '<path class="hit" d="M43 42l7 3M46 40l5 3M30 45l6-2M31 48l4-1"/>', HOLE = '<path class="hole" d="M46 14c3-1 6 1 7 4-3 1-6-1-7-4z"/>';
+let s, code;
+function make(k) { code = 'R-1042'; s = RETURNS[code].items.map(() => ({ cond: '', cut: 20, end: 'part', photo: false, note: '' }));
+  if (k !== 'nothing-checked' && k !== 'all-as-announced') Object.assign(s[0], { cond: 'worn', photo: true, note: 'Sole is scratched, creases over the toe' }); if (k === 'all-as-announced') { s[0].cond = 'new'; s[1].cond = 'bad'; s[2].cond = 'new'; }
+  if (k === 'item-missing') { s[1].cond = 'bad'; s[2].cond = 'none'; } if (k === 'finished') { s[1].cond = 'bad'; s[2].cond = 'new'; } }
+const R = () => RETURNS[code], ok = (i) => R().items[i], proof = (i) => ['worn', 'bad'].includes(s[i].cond) && !ok(i).fault;
+// What was announced and what arrived decide together
+function result(i) { const t = ok(i), x = s[i], shelf = `${ITEMS[t.id].name}, shelf ${ITEMS[t.id].shelf}`;
+  if (!x.cond) return null; if (x.cond === 'none') return { sum: 0, text: 'No refund yet. We ask where it is and wait 7 days.', stock: null, tell: 'is not in the parcel' }; if (x.cond === 'wrong') return { sum: 0, text: 'No refund yet. It goes on the shelf for questions.', stock: `${ITEMS[t.id].name}, set aside`, tell: 'is not what was announced' };
+  if (t.fault) return x.cond === 'new' ? { sum: t.paid, text: `No fault found. ${money(t.paid)} back all the same, and the label costs $8.00 as for a change of mind.`, stock: shelf, fee: true } : { sum: t.paid, text: `As announced. ${money(t.paid)} back in full, and the label is free.`, stock: `${ITEMS[t.id].name}, written off` };
+  if (x.cond === 'new') return { sum: t.paid, text: `As announced. ${money(t.paid)} back in full.`, stock: shelf, fee: true };
+  if (x.end === 'back') return { sum: 0, text: '', stock: `${ITEMS[t.id].name}, back to the customer`, tell: 'comes back to you' }; const cut = x.end === 'part' ? x.cut : 0; return { sum: r2(t.paid * (1 - cut / 100)), cut, text: '', stock: `${ITEMS[t.id].name}, ${x.cond === 'bad' ? 'written off' : 'outlet rail'}`, fee: true, tell: cut ? `costs ${cut}% because it was ${x.cond === 'bad' ? 'damaged' : 'worn'}` : '' }; }
+const fee = () => { const a = s.map((x, i) => result(i)).filter((r) => r?.sum); return a.length && a.some((r) => r.fee) && !a.some((r, k) => r && !r.fee) ? LABEL : 0; };
+const total = () => Math.max(0, r2(s.reduce((t, x, i) => t + (result(i)?.sum ?? 0), 0) - fee())), open = () => s.filter((x) => !x.cond).length, lacks = () => s.findIndex((x, i) => proof(i) && !x.photo);
+function draw() { by('foot').hidden = false;
+  by('page').innerHTML = `<div class="pagetop"><header class="head"><h1 id="h" tabindex="-1">Check return ${code}</h1><p>${R().who}, order ${R().order}. Asked for on ${R().asked}, arrived today at 9:05 am.</p></header><form class="scan" id="scan"><div class="ui-control">${ui.icon('barcode')}<input class="ui-input" id="scanin" placeholder="Scan or type R-1043" aria-label="Scan or type a return number" autocomplete="off"></div></form></div>
+  <div class="ui-with-aside cols"><div class="things">${R().items.map((t, i) => `<section class="thing" data-i="${i}" aria-labelledby="n${i}"><div class="said">${pic(t.id)}<div><h2 id="n${i}">${ITEMS[t.id].name}</h2><small>${ITEMS[t.id].ver}, paid ${money(t.paid)}</small><small style="margin-top:6px;color:var(--text)">Announced: ${t.why.toLowerCase()}</small>${t.said ? `<q class="small">${t.said}</q>` : ''}</div></div>
+    <div class="found"><div class="cond" role="radiogroup" aria-label="What arrived: ${ITEMS[t.id].name}">${conds(i).map(([v, n], k) => `<label><input type="radio" name="c${i}" value="${v}" ${s[i].cond === v ? 'checked' : ''}><span>${n}<kbd aria-hidden="true">${k + 1}</kbd></span></label>`).join('')}</div><div class="then" id="then${i}"></div></div></section>`).join('')}</div>
+  <aside class="sum" aria-labelledby="sh"><h2 id="sh">Outcome</h2><div id="sum" class="ui-stack"></div><div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-go></button></div></aside></div>`;
+  ui.enhance(by('page')); s.forEach((x, i) => then(i)); update(); }
+function then(i) { const x = s[i], t = ok(i), box = by(`then${i}`), r = result(i); if (!r) { box.innerHTML = ''; return; }
+  if (!proof(i)) { box.innerHTML = `<p class="res">${r.text}</p>`; return; }
+  box.innerHTML = `<div class="proof">${x.photo ? `<div class="shot">${pic(t.id, '', t.id === 'boots' ? SCUFF : HOLE)}<button class="ui-btn ui-btn--icon ui-btn--sm" data-nophoto aria-label="Remove the photo">${ui.icon('x', 'sm')}</button></div>` : `<button class="ui-btn" data-photo>${ui.icon('image')}Take a photo</button><span class="ui-error" data-need hidden>${ui.icon('alert', 'sm')}<span>A photo is needed to take money off</span></span>`}<div class="ui-field note" style="flex:1 1 240px"><label class="ui-label" for="note${i}">What do you see? <span class="ui-label__hint">${R().first} reads this</span></label><input class="ui-input" id="note${i}" data-note value="${esc(x.note)}" autocomplete="off"></div></div>
+    <div class="ui-choices" role="radiogroup" aria-label="What happens with it"><div class="cut"><label class="ui-choice"><input class="ui-radio" type="radio" name="e${i}" value="part" ${x.end === 'part' ? 'checked' : ''}><span>Take off</span></label><div class="ui-control"><input class="ui-input ui-input--num" data-cut inputmode="numeric" value="${x.cut}" aria-label="Percent to take off"><span class="ui-control__affix">%</span></div><span class="small mute" data-cuttext></span></div>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="e${i}" value="full" ${x.end === 'full' ? 'checked' : ''}><span>Refund it in full all the same</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="e${i}" value="back" ${x.end === 'back' ? 'checked' : ''}><span>Send it back to ${R().first}, no refund</span></label></div>`; }
+function update() {
+  s.forEach((x, i) => { const c = document.querySelector(`[data-i="${i}"] [data-cuttext]`); if (c) c.textContent = `${money(ok(i).paid * (1 - x.cut / 100))} back. Usual here: ${x.cond === 'bad' ? '35 to 50%' : '15 to 30%'}`; });
+  const f = fee(), n = open(), t = total(), res = s.map((x, i) => [ok(i), result(i)]);
+  by('sum').innerHTML = `<dl class="ui-totals">${res.map(([a, r]) => `<dt>${ITEMS[a.id].name}${r?.cut ? `, ${r.cut}% off` : ''}</dt><dd>${!r ? 'Not checked' : r.sum || !r.tell ? money(r.sum) : r.stock ? (r.stock.endsWith('customer') ? 'Goes back' : 'On hold') : 'Not here'}</dd>`).join('')}${f ? `<dt>Return label</dt><dd>${money(-f)}</dd>` : ''}<div class="ui-totals__sum"><dt>Refund</dt><dd aria-live="polite">${money(t)}</dd></div></dl>${res.some(([, r]) => r?.stock) ? `<div><h3>Where it goes</h3><ul>${res.filter(([, r]) => r?.stock).map(([, r]) => { const [a, b] = r.stock.split(', '); return `<li><span>${a}</span><span>${b[0].toUpperCase() + b.slice(1)}</span></li>`; }).join('')}</ul></div>` : ''}<p class="small mute">${t ? `To the ${R().card}. ` : ''}${R().first} gets one email with the result${s.some((x) => x.photo) ? ', your note and the photo' : ''}.</p>`;
+  document.querySelectorAll('[data-go]').forEach((b) => { b.disabled = n > 0; const word = n ? `Check ${some(n, 'more item', 'more items')}` : t ? `Refund ${money(t)} and finish` : 'Finish without a refund'; if (b.textContent !== word) b.textContent = word; }); }
+function finished() { const t = total(), left = s.some((x) => ['none', 'wrong'].includes(x.cond)); by('foot').hidden = true; const res = s.map((x, i) => [ok(i), result(i)]);
+  by('page').innerHTML = `<div class="after"><header class="head"><h1 id="h" tabindex="-1">${t ? `${money(t)} refunded to ${R().first}` : `Return ${code} is checked`}</h1><p>Return ${code}${left ? ' stays open until the missing item is settled' : ' is finished'}. Checked today at 11:20 am by Mia Chen.</p></header><dl class="ui-dl ui-dl--rows">${res.map(([a, r]) => `<div><dt>${ITEMS[a.id].name}</dt><dd>${r.sum ? `${money(r.sum)}, ` : 'No refund, '}${r.stock ? r.stock.split(', ')[1] : 'we asked where it is'}</dd></div>`).join('')}<div><dt>Email</dt><dd>Sent to ${R().first}${s.some((x) => x.photo) ? ', with your note and the photo' : ''}</dd></div></dl><div class="ui-row ui-row--wrap">${code === 'R-1042' ? '<button class="ui-btn ui-btn--primary ui-btn--lg" data-next>Next parcel, R-1043</button>' : '<button class="ui-btn ui-btn--lg" data-restart>Back to R-1042</button>'}</div></div>`; }
+const openReturn = (c) => { code = c; s = R().items.map(() => ({ cond: '', cut: 20, end: 'part', photo: false, note: '' })); draw(); land('h'); };
+document.addEventListener('change', (e) => { const i = e.target.closest('[data-i]')?.dataset.i; if (i === undefined) return; const t = e.target, x = s[i];
+  if (t.name === `c${i}`) { x.cond = t.value; x.cut = t.value === 'bad' ? 40 : 20; then(i); } if (t.name === `e${i}`) x.end = t.value; if (t.matches('[data-cut]')) t.value = x.cut; update(); });
+document.addEventListener('input', (e) => { const i = e.target.closest('[data-i]')?.dataset.i; if (i === undefined) return; if (e.target.matches('[data-note]')) s[i].note = e.target.value; if (e.target.matches('[data-cut]')) { s[i].cut = Math.max(0, Math.min(100, Math.floor(+e.target.value) || 0)); if (s[i].end !== 'part') { s[i].end = 'part'; document.querySelector(`[name=e${i}][value=part]`).checked = true; } update(); } });
+document.addEventListener('submit', (e) => { e.preventDefault(); const v = by('scanin').value.trim().toUpperCase().replace(/^R?-?(\d{4})$/, 'R-$1'); if (RETURNS[v]) return openReturn(v); by('scanin').select(); ui.toast(v ? `No open return ${v}. Look for the order number on the packing slip` : 'Scan the label, or type a number such as R-1043', { kind: v ? 'warn' : undefined }); });
+document.addEventListener('click', (e) => { const on = (q) => e.target.closest(q), i = on('[data-i]')?.dataset.i;
+  if (on('[data-photo]')) { s[i].photo = true; then(i); update(); by(`note${i}`).focus(); } if (on('[data-nophoto]')) { s[i].photo = false; then(i); update(); document.querySelector(`[data-i="${i}"] [data-photo]`).focus(); }
+  if (on('[data-next]')) openReturn('R-1043'); if (on('[data-restart]')) { make('nothing-checked'); draw(); land('h'); }
+  const go = on('[data-go]'); if (go && !go.disabled && go.getAttribute('aria-busy') !== 'true') { const k = lacks(); if (k >= 0 && s[k].end !== 'full') { const sec = document.querySelector(`[data-i="${k}"]`); sec.querySelector('[data-need]').hidden = false; sec.querySelector('[data-photo]').focus(); return; } go.setAttribute('aria-busy', 'true'); setTimeout(() => { if (!go.isConnected) return; go.removeAttribute('aria-busy'); finished(); land('h'); }, 600); } });
+// 1 to 5 set the condition of the item in focus, or of the first one that is not checked yet
+document.addEventListener('keydown', (e) => { if (!/^[1-5]$/.test(e.key) || e.metaKey || e.ctrlKey || e.altKey || !by('scan') || e.target.matches('input:not([type=radio]), textarea, select')) return; const at = e.target.closest('[data-i]')?.dataset.i ?? s.findIndex((x) => !x.cond); if (+at < 0) return; const r = document.querySelectorAll(`[name=c${at}]`)[e.key - 1]; if (!r) return; r.click(); r.focus(); if (!proof(at)) { const n = s.findIndex((x) => !x.cond); if (n >= 0) document.querySelector(`[name=c${n}]`).focus(); else [...document.querySelectorAll('[data-go]')].find((b) => b.offsetParent)?.focus(); } });
+const show = () => { make(ui.state); if (ui.state === 'finished') finished(); else draw(); }; show(); document.addEventListener('ui:state', show);
+</script>
+</body>
+</html>

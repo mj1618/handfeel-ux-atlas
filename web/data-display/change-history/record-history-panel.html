@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record history panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  /* one value before and after: the old one is struck through and quiet, the new one is plain text */
+  .chg { display: inline; overflow-wrap: anywhere; }
+  .chg del { color: var(--text-muted); text-decoration-thickness: 1px; }
+  .chg ins { text-decoration: none; font-weight: var(--fw-medium); }
+  .chg .ui-icon { display: inline-block; width: 14px; height: 14px; margin: 0 5px; vertical-align: -2px; color: var(--text-muted); }
+  .face { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); color: var(--text-muted); }
+  .face .ui-icon { width: 16px; height: 16px; }
+  .page { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; }
+  .page.is-open { grid-template-columns: minmax(0, 1fr) minmax(360px, 420px); }
+  .rec { padding: var(--sp-6) var(--sp-8) var(--sp-10); min-width: 0; }
+  .rec__in { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); }
+  .head > .ui-two { flex: 1; } .head h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; }
+  .head p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .group h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .group .ui-dl--rows > div { transition: background var(--dur-3); padding-inline: 8px; margin-inline: -8px; }
+  .group .is-lit { background: var(--wash-accent); }
+  .tabs { display: none; }
+  .side { border-left: 1px solid var(--line); min-width: 0; height: 100vh; position: sticky; top: 0; overflow-y: auto; }
+  .side__head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-5) var(--sp-4) var(--sp-3) var(--sp-5); background: var(--surface); }
+  .side__head h2 { flex: 1; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .side__body { padding: 0 var(--sp-5) var(--sp-8); }
+  .save { padding: var(--sp-4) 0; border-top: 1px solid var(--line); }
+  .save:first-child { border-top: 0; padding-top: var(--sp-2); }
+  .by { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 var(--sp-3); align-items: center; }
+  .by > :first-child { justify-self: center; }
+  .by b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .by small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .items { padding-left: 40px; }
+  .items li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-2); align-items: start; margin-top: var(--sp-3); line-height: 20px; border-radius: var(--r-sm); }
+  .items li > span:first-child > small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .items .ui-btn--icon { margin-top: 6px; }
+  .why { margin: var(--sp-3) 0 0 40px !important; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .more { margin: var(--sp-2) 0 0 30px; }
+  .end { padding-top: var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .side__body .ui-empty { padding-inline: 0; }
+  @media (max-width: 860px) {
+    .page, .page.is-open { display: block; min-height: 0; }
+    .rec { padding: var(--sp-5) var(--sp-4) 0; } .rec__in { gap: var(--sp-5); }
+    .tabs { display: flex; } #toggle, #close, .side__head h2 { display: none; }
+    .side { height: auto; position: static; border: 0; overflow: visible; }
+    .side__head { padding: var(--sp-4) var(--sp-4) var(--sp-2); } .side__head .ui-select { flex: 1; } .side__body { padding-inline: var(--sp-4); }
+    .page.is-open #groups { display: none; } #groups { padding-bottom: var(--sp-8); }
+  }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="page is-open" id="page">
+  <div class="rec"><div class="rec__in">
+    <header class="head"><span class="ui-avatar ui-avatar--lg ui-avatar--1" aria-hidden="true">HW</span>
+      <div class="ui-two"><h1>Hannah Whitlock</h1><p id="sub"></p></div>
+      <button class="ui-btn ui-btn--toggle" id="toggle" aria-pressed="true" aria-controls="side"><i data-ui-icon="history"></i>History</button></header>
+    <div class="ui-tabs tabs" id="tabs" role="group" aria-label="Staff record"><button class="ui-tab" type="button" data-view="rec" aria-pressed="false">Details</button><button class="ui-tab" type="button" data-view="his" aria-pressed="true">History</button></div>
+    <div id="groups" class="ui-stack ui-stack--lg"></div>
+  </div></div>
+  <aside class="side" id="side" aria-label="History of this record">
+    <div class="side__head"><h2>History</h2>
+      <span class="ui-select ui-select--sm"><select id="field" aria-label="Show changes to"></select></span>
+      <button class="ui-btn ui-btn--ghost ui-btn--icon" id="close" aria-label="Close history"><i data-ui-icon="x"></i></button></div>
+    <div class="side__body" id="list"></div>
+  </aside>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same staff record in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const dOf = (at) => ui.date.fromIso(at.slice(0, 10));
+  const clock = (at) => { const H = +at.slice(11, 13); return `${H % 12 || 12}:${at.slice(14, 16)} ${H < 12 ? 'am' : 'pm'}`; };
+  const day = (at, long) => { const d = dOf(at), n = Math.round((d - ui.date.today()) / 864e5); return n === 0 ? 'Today' : n === -1 ? 'Yesterday' : `${long ? WEEK[d.getDay()] : WEEK[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? MONTHS[d.getMonth()] : MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const when = (at) => `${day(at)}, ${clock(at)}`;
+  /* people, rules, imports and assistants never look alike: a face, or an icon */
+  const WHO = {
+    owen: { name: 'Owen Baptiste', role: 'HR administrator', face: 'OB', tone: 2 },
+    tamsin: { name: 'Tamsin Ferreira', role: 'Payroll manager', face: 'TF', tone: 5 },
+    grace: { name: 'Grace Lindqvist', role: 'Left on 30 November', face: 'GL', tone: 4 },
+    hannah: { name: 'Hannah Whitlock', role: 'In the staff app', face: 'HW', tone: 1 },
+    award: { name: 'Award rate update', role: 'Automatic rule', icon: 'bolt' },
+    agent: { name: 'Payroll assistant', role: 'AI, asked by Tamsin Ferreira', icon: 'sparkle' },
+    file: { name: 'Import of staff-update.csv', role: 'Started by Owen Baptiste', icon: 'upload' },
+  };
+  const face = (k) => WHO[k].icon ? `<span class="face" aria-hidden="true">${icon(WHO[k].icon)}</span>` : `<span class="ui-avatar ui-avatar--sm ui-avatar--${WHO[k].tone}" aria-hidden="true">${WHO[k].face}</span>`;
+  const FIELDS = [
+    ['Job', [['title', 'Job title'], ['team', 'Team'], ['manager', 'Manager'], ['start', 'Start date']]],
+    ['Pay and hours', [['rate', 'Hourly rate'], ['hours', 'Hours per week'], ['bank', 'Bank account'], ['leave', 'Annual leave']]],
+    ['Contact', [['phone', 'Phone'], ['email', 'Email'], ['address', 'Home address']]],
+  ];
+  const LABEL = Object.fromEntries(FIELDS.flatMap(([, f]) => f)), KEYS = Object.keys(LABEL);
+  const FIRST = { title: 'Warehouse assistant', team: 'Night shift', manager: 'Luca Moretti', start: '2 March 2026', rate: '$27.50', hours: '30', bank: 'Ending 4471', leave: '20 days a year', phone: '0491 570 156', email: 'hannah.whitlock@northgate.example', address: 'Flat 3, 88 Station Road, Preston 3072' };
+  /* oldest first; each save has a person or a machine behind it, and what it set */
+  const SAVES = [
+    { id: 's1', at: '2026-03-02T09:14', by: 'owen', set: {}, made: true },
+    { id: 's2', at: '2026-05-14T13:05', by: 'agent', set: { address: '14 Banksia Street, Thornbury 3071' }, why: 'From her change of address form' },
+    { id: 's3', at: '2026-07-01T00:05', by: 'award', set: { rate: '$28.40' }, why: 'New award rates from 1 July' },
+    { id: 's4', at: '2026-11-03T09:31', by: 'grace', set: { title: 'Warehouse supervisor', team: 'Day shift', manager: 'Imogen Clarke', rate: '$31.20', hours: '38' }, why: 'Promoted, letter signed 30 October' },
+    { id: 's5', at: '2026-12-01T00:05', by: 'award', set: { rate: '$32.80' }, why: 'New award rates from 1 December' },
+    { id: 's6', at: '2026-12-15T11:20', by: 'hannah', set: { bank: 'Ending 9026' } },
+    { id: 's7', at: '2026-12-22T14:02', by: 'file', set: { manager: 'Luca Moretti', phone: '491570156', address: '14 Banksia St' } },
+    { id: 's8', at: '2026-12-28T10:42', by: 'owen', set: { hours: '36' }, why: 'Finishes early on Fridays from January' },
+  ];
+  /* the whole record as it was after save number i, and what each save changed */
+  const recordAt = (i) => SAVES.slice(0, i + 1).reduce((r, s) => ({ ...r, ...s.set }), { ...FIRST });
+  const changesOf = (i) => Object.keys(SAVES[i].set).map((key) => ({ key, from: recordAt(i - 1)[key], to: SAVES[i].set[key] }));
+  const chg = (from, to) => `<span class="chg"><span class="ui-sr">was </span><del>${h(from)}</del>${icon('arrow-right', 'sm')}<span class="ui-sr">now </span><ins>${h(to)}</ins></span>`;
+  WHO.you = { name: 'You', role: 'Payroll manager', face: 'TF', tone: 5 };
+  const page = $('#page'), sel = $('#field'), full = new Set(); let only = '', wait = false;
+  const now = () => recordAt(SAVES.length - 1);
+  const drawRecord = () => { const r = now(); $('#sub').textContent = `${r.title}, employee 118`;
+    $('#groups').innerHTML = FIELDS.map(([name, f]) => `<section class="group"><h2>${name}</h2><dl class="ui-dl ui-dl--rows">${f.map(([k, l]) => `<div data-f="${k}"><dt>${l}</dt><dd>${h(r[k])}</dd></div>`).join('')}</dl></section>`).join(''); };
+  const drawSelect = () => { const n = {}; SAVES.forEach((s) => Object.keys(s.set).forEach((k) => n[k] = (n[k] || 0) + 1));
+    sel.innerHTML = `<option value="">All fields</option>` + KEYS.map((k) => `<option value="${k}">${LABEL[k]}${n[k] ? ` (${n[k]})` : ''}</option>`).join(''); sel.value = only; };
+  const entry = (s, i) => { const w = WHO[s.by], cur = now();
+    let c = changesOf(i); if (only) c = c.filter((x) => x.key === only);
+    const cut = !full.has(s.id) && c.length > 4 ? 3 : 99;
+    return `<li class="save" data-save="${s.id}"><div class="by">${face(s.by)}<div><b>${h(w.name)}</b><small>${when(s.at)}. ${h(w.role)}</small></div></div>
+      ${s.made ? `<ul class="items"><li><span>${only ? `<small>${LABEL[only]}</small>${h(FIRST[only])}` : `Record created with ${KEYS.length} fields`}</span></li></ul>` : `<ul class="items">${c.slice(0, cut).map((x) => `<li tabindex="-1"><span><small>${LABEL[x.key]}</small>${chg(x.from, x.to)}</span>${x.key !== 'bank' && x.from !== cur[x.key] ? `<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-back="${x.key}" data-value="${h(x.from)}" data-ui-tip="Put back ${h(x.from)}">${icon('undo', 'sm')}</button>` : ''}</li>`).join('')}</ul>`}
+      ${c.length > cut ? `<button class="ui-btn ui-btn--ghost ui-btn--sm more" type="button" data-more="${s.id}">Show ${c.length - cut} more fields</button>` : ''}
+      ${s.why ? `<p class="why">${h(s.why)}</p>` : ''}</li>`; };
+  const draw = () => { const list = $('#list');
+    if (ui.state === 'loading-failed' && !wait) { list.innerHTML = `<div class="ui-alert ui-alert--bad" role="alert">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The history did not load</p><p>The record itself is up to date.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>`; return; }
+    const hits = SAVES.map((s, i) => [s, i]).filter(([s]) => !only || s.made || only in s.set).reverse();
+    list.innerHTML = `<ol>${hits.map(([s, i]) => entry(s, i)).join('')}</ol><p class="end">${only && hits.length === 1 ? `${LABEL[only]} has not changed since the record was created.` : ui.state === 'nothing-changed' ? 'Nothing has been changed yet. Changes show here with the old and the new value.' : 'This is the whole history. Entries cannot be edited or removed.'}</p>`; };
+  const show = (open) => { page.classList.toggle('is-open', open); $('#side').hidden = !open; $('#toggle').setAttribute('aria-pressed', open);
+    $$('#tabs .ui-tab').forEach((t) => { const on = (t.dataset.view === 'his') === open; t.setAttribute('aria-pressed', on); on ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'); }); };
+  const all = () => { drawRecord(); drawSelect(); draw(); };
+  const light = (keys, on) => $$('#groups [data-f]').forEach((e) => e.classList.toggle('is-lit', on && keys.includes(e.dataset.f)));
+  /* pointing at a save, or tabbing into it, lights the fields it changed */
+  for (const [on, off] of [['mouseover', 'mouseout'], ['focusin', 'focusout']]) {
+    $('#list').addEventListener(on, (e) => { const s = SAVES.find((x) => x.id === e.target.closest('.save')?.dataset.save); if (s) light(Object.keys(s.set), true); });
+    $('#list').addEventListener(off, () => light([], false)); }
+  sel.onchange = () => { only = sel.value; draw(); ui.say(`${$$('.save').length} entries`); };
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'toggle') show(!page.classList.contains('is-open'));
+    if (b.id === 'close') { show(false); $('#toggle').focus(); }
+    if (b.dataset.view) show(b.dataset.view === 'his');
+    if (b.id === 'again') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { wait = true; draw(); sel.focus(); }, 700); }
+    if (b.dataset.more) { const id = b.dataset.more; full.add(id); draw(); $$(`[data-save="${id}"] .items li`)[3].focus(); }
+    if (b.dataset.back) { const key = b.dataset.back, value = b.dataset.value, id = `u${Date.now()}`;
+      SAVES.push({ id, at: '2026-12-28T14:52', by: 'you', set: { [key]: value }, why: 'Put back from the history' }); all(); scrollTo(0, 0); $('#side').scrollTop = 0; $('.save .items li').focus();
+      toast(`${LABEL[key]} is ${value} again`, { action: 'Undo', onAction() { const i = SAVES.findIndex((s) => s.id === id); if (i > 0) SAVES.splice(i, 1); all(); sel.focus(); } }); } });
+  const keep = [...SAVES];
+  const start = () => { const s = ui.state; SAVES.splice(0, 99, ...keep); only = ''; wait = false; full.clear();
+    if (s === 'nothing-changed') SAVES.splice(1);
+    if (s === 'one-field') only = 'rate';
+    all(); show(s !== 'closed'); };
+  document.addEventListener('ui:state', start); start();
+}
+</script>
+</body>
+</html>

@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Press Assistant. The page gets narrower and the cursor is in the box.
 2. With no questions yet it offers two or three for this record: summarise it, write a reply, approve the return.
 3. Ask. The answer uses the record, the shop settings and the terms.
-4. Ask for a change. It answers with a card and "Nothing is changed yet".
+4. Ask for a change, in any words ("give him the money back"). It answers with a card and "Nothing changes until you press the button".
 5. Press "Change the order". The value changes on the page, the row is tinted for two seconds, and the card says "Changed at 9:42 am. Undo".
 6. Open another record. The chat stays, a thin line says "You opened order 2288", and the line above the box follows.
 
@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Enter sends, Shift and Enter makes a new line. The question goes to the top of the view and the answer grows under it. The page does not run along; a "To the end" button appears when more than 120 px are out of sight.
 - First a line says what is being read, by name ("Reading Terms of sale 2026.pdf, section 7"), for about a second. Then the words come, with "Writing" under them.
-- Stop stands where Send was. For the first 0.6 seconds it does not react, so that a double press on Send does not stop the answer. What was written is kept, with "Go on writing" and "Start again".
+- Stop stands where Send was. For the first 0.6 seconds it does not react, so that a double press on Send does not stop the answer. What was written is kept, with "Go on writing" and "Start again". If nothing was written yet it says so, and only "Start again" is offered.
 - The pencil beside a question puts it back into the box. Answer again replaces the answer and drops everything after it.
 - Report a mistake asks for one of four kinds (wrong word or number, meaning changed, something left out, not in the source) and an optional line. The place of the button then says what was reported, with "Take it back".
 - It never writes into the page by itself. One card is one change, and can be undone from the card for as long as the chat is open.
@@ -45,6 +45,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Next questions that belong to the record before are taken away when you move on.
 - Open or closed is remembered. The page can be used the whole time; the panel does not block it.
 - Between 860 and 1180 px the main menu shrinks to icons to make room.
+- Every talk of the panel is kept under Earlier chats, the clock at its top, with search. Opening one brings it back into the panel.
 
 ## States
 
@@ -53,16 +54,16 @@ Rebuild it with the product's own components. Not tested yet.
 - Proposes a change: the card with two buttons
 - Changed, with Undo. Undone and left alone both say "The order is as it was" or "Not changed", with a way to do it after all
 - Other record: the line in the chat
-- Limit reached: a note over the box says when the next answer is free. Reading, copying and writing go on, Send is off, and "Send at 3:10 pm" holds the question until then.
+- Limit reached: a note over the box says when the next answer is free. Reading, copying and writing go on, Send is off, and "Send at 3:10 pm" holds the question until then, with Cancel, which puts it back into the box.
 - Source switched off: it says which file it cannot read and offers to switch it on. It does not answer from memory.
 - Not known: "I could not find an answer to that in what I can read here", with two things it can do.
 
 ## Keyboard
 
 - Ctrl or Cmd+/: open or close
-- Escape in the panel: closes it, focus goes back to the button
+- Escape: closes an open menu or passage first; pressed again, the panel, and focus goes back to the button
 - Enter: send. Shift+Enter: new line
-- Escape in the box while an answer is written: stop
+- Escape anywhere in the question form while an answer is written: stop
 
 ## On a phone
 
@@ -79,7 +80,7 @@ The panel covers the whole screen, opened by "Assistant" in the bar at the top. 
 ## Wording
 
 - The button names the act: "Change the order", not "Accept"
-- "This is what I would change. Nothing is changed yet, and the customer is not told."
+- "This is what I would change. Nothing changes until you press the button, and the customer is not told."
 - Card titles start with the verb: "Approve the return of the kettle"
 
 ## The same job elsewhere

@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Handbooks, help articles, policies, contracts and reports with 8 to 30 headings.
 - Avoid when: The page is under about three screens long.
 - Gains: Shows the whole page before you read a word; Any heading is one press away; Shows how far you have come; The browser's search finds everything
-- Costs: Takes a column of about 250 px; On a phone the list hides behind one line that some people miss; The marking needs care at jumps and at the end of the page; Says nothing about what the page belongs to: add breadcrumbs above the title
+- Costs: Takes a column of about 250 px; On a phone the list hides behind one line that some people miss; Lines in the list move up or down when subheadings fold, so a second press in the same place can miss; The marking needs care at jumps and at the end of the page; Says nothing about what the page belongs to: add breadcrumbs above the title
 - Seen in: U.S. Web Design System, GitHub Docs, Preline
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/sticky-table-of-contents.html (add `?state=top`, `?state=end`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/sticky-table-of-contents.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/sticky-table-of-contents-phone.jpg)
@@ -36,7 +36,7 @@ Rebuild it with the product's own components.
 - At the very end of the page the last part is marked, whatever the line says. 40% of a window of empty room after the text brings a short last part well up the window; it does not reach the very top
 - After a press the pressed line stays marked until the person scrolls, touches or presses a key, so the mark does not run through every part on the way
 - Near targets (within two windows) glide, far ones are jumped to. With reduced motion everything jumps
-- The address follows: scrolling replaces it without adding to the history, a press adds an entry and stores the scroll place, so the browser's Back returns to the exact line that was being read
+- The address follows: scrolling replaces it without adding to the history, a press adds an entry and stores the scroll place, so the browser's Back returns to the exact line that was being read, with the line marked that was marked then
 - If the list is taller than the window it scrolls by itself and keeps the marked line in view
 - The list stays 24 px from the top edge while the page scrolls
 

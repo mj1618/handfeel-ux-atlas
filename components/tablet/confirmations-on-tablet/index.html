@@ -9,7 +9,7 @@
 <body>
 <!-- handfeel:component:start -->
 <style>
-  .cot { position: relative; width: 100%; height: 100%; min-height: 560px; overflow: hidden; display: grid; grid-template-rows: 64px 1fr; background: var(--surface-2); color: var(--text); font-size: 16px; user-select: none; -webkit-user-select: none; }
+  .cot { position: relative; width: 100%; height: 100%; min-height: 560px; overflow: hidden; display: grid; grid-template: 64px 1fr / minmax(0, 1fr); background: var(--surface-2); color: var(--text); font-size: 16px; user-select: none; -webkit-user-select: none; }
   .cot button { border: 0; margin: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
   .cot svg.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; display: block; flex: none; }
   .cot-bar { display: flex; align-items: center; gap: 6px; padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--border); }
@@ -19,11 +19,12 @@
   .cot-tool[aria-disabled=true] { color: var(--text-muted); cursor: default; }
   .cot-tool i { width: 24px; height: 24px; border-radius: 50%; background: var(--c); }
   .cot-gap { width: 1px; height: 28px; margin: 0 8px; background: var(--border); }
+  @media (max-width: 900px) { .cot-bar { gap: 2px; padding: 0 8px; } .cot-tool { padding: 0 9px !important; gap: 6px; } .cot-gap { margin: 0 3px; } }
   .cot-desk { position: relative; overflow: hidden; touch-action: none; cursor: crosshair; }
   .cot-paper { position: absolute; left: 50%; top: 22px; width: 760px; height: 960px; margin-left: -380px; padding: 52px 66px; background: var(--bg); box-shadow: var(--shadow); pointer-events: none; }
   .cot-paper h2 { margin: 0 0 6px; font-size: 30px; line-height: 38px; } .cot-paper .m { margin: 0 0 24px; color: var(--text-muted); }
   .cot-paper h3 { margin: 26px 0 6px; font-size: 19px; } .cot-paper p { margin: 0 0 10px; font-size: 18px; line-height: 32px; }
-  .cot-ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cot-ink { position: absolute; inset: 0; width: 100%; height: 100%; clip-path: inset(22px max(0px, 50% - 380px) 0); } /* ink stays on the paper */
   .cot-ink path { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke: var(--c); }
   .cot-ink path.is-high { stroke-width: 24; stroke-linecap: butt; opacity: .32; }
   .cot-ink path.is-back { animation: cot-back 700ms var(--ease-out); } @keyframes cot-back { from { stroke-width: 14; } }
@@ -36,11 +37,11 @@
   @media (prefers-reduced-motion: reduce) { .cot * { animation: none !important; } }
 </style>
 <main class="cot">
-  <header class="cot-bar" role="toolbar" aria-label="Markup tools">
+  <header class="cot-bar" role="group" aria-label="Markup tools">
     <h1>Supplier contract, draft 3</h1>
-    <button type="button" class="cot-tool" data-pen="0" aria-pressed="true" aria-label="Red pen" style="--c:var(--bad)"><i></i></button>
-    <button type="button" class="cot-tool" data-pen="1" aria-pressed="false" aria-label="Blue pen" style="--c:var(--c1)"><i></i></button>
-    <button type="button" class="cot-tool" data-pen="2" aria-pressed="false" aria-label="Yellow highlighter" style="--c:var(--c4)"><i style="border-radius:5px"></i></button>
+    <button type="button" class="cot-tool" data-pen="0" aria-pressed="true" aria-label="Red pen" style="--c:#d8382f"><i></i></button>
+    <button type="button" class="cot-tool" data-pen="1" aria-pressed="false" aria-label="Blue pen" style="--c:#2f74dd"><i></i></button>
+    <button type="button" class="cot-tool" data-pen="2" aria-pressed="false" aria-label="Yellow highlighter" style="--c:#e0ab00"><i style="border-radius:5px"></i></button>
     <button type="button" class="cot-tool" id="cot-rub" aria-pressed="false"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 16.500-3.800-3.800 8.300-8.300 5 5-7.100 7.100zM8 8l5 5M7 16.500h9.500"/></svg>Eraser</button>
     <span class="cot-gap"></span>
     <button type="button" class="cot-tool" id="cot-undo"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7.500h8a4 4 0 0 1 0 8H7.500M7.250 4 3.750 7.500l3.500 3.500"/></svg>Undo</button>
@@ -61,7 +62,8 @@
 <script>
 (() => {
   const $ = (i) => document.getElementById('cot-' + i), desk = $('desk'), ink = $('ink'), said = $('said');
-  const PENS = [['var(--bad)', 'red pen line'], ['var(--c1)', 'blue pen line'], ['var(--c4)', 'highlight', 1]];
+  /* Ink keeps its colour in every theme: a red mark must stay red. */
+  const PENS = [['#d8382f', 'red pen line'], ['#2f74dd', 'blue pen line'], ['#e0ab00', 'highlight', 1]];
   const UNDO = '<svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7.500h8a4 4 0 0 1 0 8H7.500M7.250 4 3.750 7.500l3.500 3.500"/></svg>', REDO = UNDO.replace('viewBox', 'style="scale:-1 1" viewBox');
   /* A step is a list of strokes that came and a list that went. Undo swaps the two, so clearing a page is one step like any other. */
   let strokes = [], past = [], future = [], pen = 0, rub = false, uid = 0, hideAt;
@@ -158,7 +160,9 @@
     else if (rub) { if (rubbed.length) { const cut = rubbed; rubbed = []; commit({ add: [], cut, name: cut.length === 1 ? 'erasing 1 mark' : `erasing ${cut.length} marks` }); strokes = strokes.filter((s) => !cut.includes(s)); draw(); } }
     else if (now) {
       const p = now.pts; dropLine();
-      if (p.length > 1) { const s = line(path(p), pen); strokes.push(s); commit({ add: [s], cut: [], name: PENS[pen][1] }); draw(); }
+      const paper = desk.querySelector('.cot-paper').getBoundingClientRect(), box = desk.getBoundingClientRect();
+      const onPaper = p.some(([x, y]) => x > paper.left - box.left && x < paper.right - box.left && y > paper.top - box.top);
+      if (p.length > 1 && onPaper) { const s = line(path(p), pen); strokes.push(s); commit({ add: [s], cut: [], name: PENS[pen][1] }); draw(); }
     }
     most = 0;
   };
@@ -175,12 +179,18 @@
     if (k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); } else if (k === 'y') { e.preventDefault(); redo(); }
   });
   sketch(); draw();
+  /* Nothing on the page shows that fingers can undo, so it is said once, until the first touch or key. */
+  if (!hf.preview) {
+    said.textContent = 'Tap with two fingers to undo, three to redo'; said.hidden = false;
+    const quiet = () => { if (said.textContent.startsWith('Tap with')) said.hidden = true; for (const t of ['pointerdown', 'keydown']) removeEventListener(t, quiet, true); };
+    for (const t of ['pointerdown', 'keydown']) addEventListener(t, quiet, true);
+  }
 
   if (hf.preview) {
     let run = true, n = 0;
-    const tap = (k) => { const c = desk.clientWidth / 2; for (let i = 0; i < k; i++) { const f = document.createElement('div'); f.className = 'cot-finger'; f.style.left = c + 60 + i * 78 + 'px'; f.style.top = 330 - (i % 2) * 34 + 'px'; desk.append(f); setTimeout(() => f.remove(), 1500); } };
+    const tap = (k) => { const c = desk.clientWidth / 2; for (let i = 0; i < k; i++) { const f = document.createElement('div'); f.className = 'cot-finger'; f.style.left = c + 60 + i * 78 + 'px'; f.style.top = 330 - (i % 2) * 34 + 'px'; desk.append(f); if (!hf.reducedMotion) setTimeout(() => f.remove(), 1500); } };
     const step = () => { if (!run) return; if (n % 4 < 2) { tap(2); undo(); } else { tap(3); redo(); } n++; };
-    step(); setInterval(step, 2600);
+    step(); if (!hf.reducedMotion) setInterval(step, 2600);
     hf.on('pause', () => { run = false; }); hf.on('resume', () => { run = true; });
   }
 })();

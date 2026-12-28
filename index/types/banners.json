@@ -120,7 +120,7 @@
     "Handle the most urgent first",
     "No",
     "As the first notice",
-    "Until the next page"
+    "While the list is open"
    ]
   }
  },
@@ -137,6 +137,7 @@
   "Using it for the result of the last press. That belongs next to the button or in a toast.",
   "A banner that comes in under the pointer and makes people press the wrong thing. Push the page once, and never while they have scrolled.",
   "Saying \"works again\" because somebody closed the explanation. Only the button that does it may change the banner.",
+  "Blocking every press for a moment to stop double presses. The next real press is lost without a word. Drop only a second press on the same spot.",
   "A cross on something that must be done. People press it, and then their work stops.",
   "A closed banner that is back on the next page or on another device.",
   "A timer that takes a banner away and makes the page jump.",
@@ -271,7 +272,7 @@
     ],
     "flow": [
      "The banner is already there when the page opens, or it comes in at the top and pushes the page down once",
-     "Press the button: it does the thing or opens the details. While it works the button shows a spinner",
+     "Press the button: it does the thing, or opens what is needed to do it. \"Choose a plan\" opens the plans and never picks one by itself. While it works the button shows a spinner",
      "When the cause is gone the same banner changes to a success line that can be closed"
     ],
     "behaviour": [
@@ -281,7 +282,7 @@
      "Mode stays until somebody leaves the mode",
      "Text wraps and is never cut off with dots",
      "Only one banner at a time. For more, see the combined banner",
-     "For half a second after the page has moved, a press is ignored, so a double press cannot hit what has come under the pointer"
+     "When a press moves the page or opens a dialog, a second press on the same spot within half a second is dropped. A press anywhere else counts at once"
     ],
     "states": [
      "Information, success, warning, error, mode, offline, long text: shown one under the other",
@@ -409,7 +410,7 @@
     "keyboard": [
      "Tab: the banner's button is the first stop on the page",
      "Escape: closes the dialog, the banner stays",
-     "When it is solved, the focus is on the green banner"
+     "When it is solved, the focus is on the green banner, also when the dialog was closed before the bank answered"
     ],
     "phone": "Text wraps, the button fills the width below it. Once it has scrolled away, a 56 px line stays at the top with \"Card declined\" and the button. A low window does the same.",
     "a11y": [
@@ -635,7 +636,7 @@
      "It scrolls away with the page and never sticks",
      "It leaves unasked after 7 days, or when the offer ends",
      "Only one announcement at a time. A newer one waits until the first is closed or over",
-     "For half a second after closing, presses are ignored: the page has moved up and a double press would hit the header",
+     "After closing, a second press on the same spot within half a second is dropped: the page has moved up and it would hit the header. A press anywhere else counts at once",
      "Never shown together with a warning or an error: that one goes first",
      "A double press on the link opens the explanation once and leaves it open"
     ],
@@ -747,7 +748,7 @@
      "The page keeps free room below, as high as the panel, so the last lines and the footer can always be reached",
      "No cross before the first answer. When it is opened again, the cross leaves everything as it was",
      "If all switches are off, saving is the same as \"Only necessary\"",
-     "When the panel changes, presses are ignored for half a second. On a phone \"Save my choices\" comes where \"Choose\" was, and a double press would save an answer nobody gave"
+     "When the panel changes, a second press on the same spot within half a second is dropped. On a phone \"Save my choices\" comes where \"Choose\" was, and a double press would save an answer nobody gave. The switches answer at once"
     ],
     "states": [
      "First visit: question and two equal buttons",
@@ -832,7 +833,8 @@
     "costs": [
      "What is behind the count is seen by fewer people",
      "Somebody has to agree on one order for all teams",
-     "To clear it all takes one press to open and one for each notice"
+     "To clear it all takes one press to open and one for each notice",
+     "A notice you hid cannot be read again once the list is closed"
     ]
    },
    "spec": {
@@ -846,16 +848,16 @@
      "Press \"2 more\": the rest fold out over the page, most urgent first. Nothing in the page moves",
      "Deal with one: a dialog explains it and has the button that does it, such as \"Sign in to your bank\". Then the row says what happened, in place",
      "Hide one: its row says Hidden, with \"Show again\"",
-     "With the next page everything dealt with is gone and the next one moves to the front"
+     "Close the list, or go to the next page: what was hidden or done in it is gone. The first notice, once dealt with, stays until the next page, and then the next one moves to the front"
     ],
     "behaviour": [
      "Order by what it costs to ignore: work has stopped, work will stop, good to know, news. Within one level the nearest date first, never the newest first",
      "The colour is that of the first notice",
      "Only one notice: no count, a plain banner",
-     "Rows never close up while the list is open, so a second press cannot hit the next notice",
+     "Rows never close up while the list is open, so nothing moves under the pointer. A double press on a cross hides the notice once and does not hit the \"Show again\" that comes in its place",
      "Hiding counts for that notice and that person. Required ones have no cross",
      "The list is at most 420 px or 60% of the window high, then it scrolls",
-     "The count tells how many are behind the first, including those just dealt with until the next page",
+     "The count tells how many are behind the first. While the list is open it stays the same. When the list closes, what was hidden or done is taken off, and with nothing left the count goes",
      "Cancel, the cross and Escape in that dialog leave the notice exactly as it was",
      "A double press on the count opens the list once"
     ],
@@ -865,7 +867,7 @@
      "One: no count",
      "Many (7): the list scrolls",
      "Done: green row with the result",
-     "Hidden: grey row with Show again"
+     "Hidden: grey row with Show again, until the list closes"
     ],
     "keyboard": [
      "Tab: button of the first, then the count, then the rows if open",
@@ -933,32 +935,32 @@
  "doc": "index/types/banners.md",
  "devices": [],
  "review": {
-  "method": "agent-driven browser session (Chromium), same goals on every option, mouse at 1280 px and touch at 390 px. Presses count clicks, taps and command keys, a double press counts as one, scrolling does not count. 0 presses means the answer was already on the screen. The numbers are for the final version.",
+  "method": "agent-driven browser session (Chromium), same goals on every option, mouse at 1280 px and touch at 390 px. A double press counts as one press, scrolling does not count, 0 presses means the answer was already on the screen. The numbers are for the final version. This is the second round, by a fresh agent.",
   "date": "2026-12-28",
-  "tester": "Claude agent (web test pass, did not build the demos)",
+  "tester": "Claude agent (second web test pass, did not build the demos)",
   "goals": [
-   "What is the matter, and does it touch me?",
-   "Deal with it, or give me the full story.",
-   "I have other things to do. Get this out of my sight.",
-   "I was too quick. Where can I read it again?",
-   "Hard: I pressed twice in a hurry, then backed out. It must not say or do anything I did not ask for."
+   "Is anything going on that I should know about, and by when?",
+   "Sort it out, or tell me the whole story.",
+   "Get it out of my way and let me finish what I came for.",
+   "It is gone. Where can I look it up again?",
+   "Hard: I press the moment the page appears, and twice by accident. Only what I asked for may happen."
   ],
   "options": {
    "basic-banner": {
-    "feel": "One line, read in a second. The answer to a press appears in the same place.",
+    "feel": "Read in one line, and the answer to a press appears in the same line.",
     "easy": [
-     "What it means and what to do fit in one line, two or three on a phone",
-     "Seven kinds can be told apart by icon, colour and words"
+     "The bold words alone say what is the matter",
+     "Icon, tint and words tell the seven kinds apart, also in the dark theme"
     ],
     "hard": [
-     "After closing there is no place to read it again"
+     "Once closed there is no place to read it again"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
      "goals": 10,
      "reached": 8,
-     "presses": 1,
+     "presses": 0.7,
      "wrongTurns": 0,
      "firstPressRight": 8,
      "ease": 5.4,
@@ -966,7 +968,7 @@
       "390": {
        "goals": 5,
        "reached": 4,
-       "presses": 1,
+       "presses": 0.8,
        "wrongTurns": 0,
        "firstPressRight": 4,
        "ease": 5.4
@@ -974,7 +976,7 @@
       "1280": {
        "goals": 5,
        "reached": 4,
-       "presses": 1,
+       "presses": 0.6,
        "wrongTurns": 0,
        "firstPressRight": 4,
        "ease": 5.4
@@ -983,14 +985,14 @@
     }
    },
    "must-act": {
-    "feel": "Firm but fair: it stays, tells you the last day, and is solved in two presses from any page.",
+    "feel": "Firm but fair: it does not leave, and it is solved in two presses.",
     "easy": [
-     "The date and the consequence are in the first sentence",
-     "On a phone the short line keeps the button in reach while scrolling",
-     "A grey Send button explains itself and offers to pay"
+     "After scrolling on a phone the short line still has the button",
+     "When sending is off, the grey Send button says why and offers to pay",
+     "The declined card gives a clear answer in the dialog"
     ],
     "hard": [
-     "Nothing removes it except solving it",
+     "Cannot be put away, not even for an hour",
      "On a phone it takes about 110 px above the header"
     ],
     "verdict": "ship",
@@ -998,43 +1000,43 @@
     "tested": {
      "goals": 10,
      "reached": 8,
-     "presses": 1,
+     "presses": 0.8,
      "wrongTurns": 0,
-     "firstPressRight": 8,
-     "ease": 5.6,
+     "firstPressRight": 10,
+     "ease": 5.8,
      "byWidth": {
       "390": {
        "goals": 5,
        "reached": 4,
-       "presses": 1,
+       "presses": 0.8,
        "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 5.6
+       "firstPressRight": 5,
+       "ease": 5.8
       },
       "1280": {
        "goals": 5,
        "reached": 4,
-       "presses": 1,
+       "presses": 0.8,
        "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 5.6
+       "firstPressRight": 5,
+       "ease": 5.8
       }
      }
     }
    },
    "ahead-of-time": {
-    "feel": "The date is the first thing you see, and Details answers the next three questions.",
+    "feel": "The date comes first, and Details answers the next three questions.",
     "easy": [
-     "What stops, what goes on and what happens to your work, one press away",
-     "During the work an invoice can still be sent; it says Goes out later"
+     "During the work Send still answers: the invoice says Goes out later and the banner counts it",
+     "Add to calendar saves a file with one press"
     ],
     "hard": [
-     "Once hidden and the message is gone, the hours cannot be looked up",
-     "On a phone the open details fill most of the first screen"
+     "Once it is hidden and the message is gone, the hours cannot be looked up",
+     "On a phone the open details push the page down by most of a screen"
     ],
     "verdict": "ship",
     "openIssues": [
-     "The minutes count down in real time; the change from one phase to the next was looked at through the demo states, not waited for"
+     "The change from one phase to the next was looked at through the demo states, not waited for"
     ],
     "tested": {
      "goals": 10,
@@ -1042,7 +1044,7 @@
      "presses": 1,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 6.2,
+     "ease": 6.1,
      "byWidth": {
       "390": {
        "goals": 5,
@@ -1050,7 +1052,7 @@
        "presses": 1,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 6.2
+       "ease": 6
       },
       "1280": {
        "goals": 5,
@@ -1064,14 +1066,13 @@
     }
    },
    "news-you-can-skip": {
-    "feel": "Easy to ignore and easy to close, and the only one with a lasting place to find it again.",
+    "feel": "Slim, closed in one press, and it keeps a copy.",
     "easy": [
      "One line, also on a phone",
-     "Everything closed is under What is new"
+     "The dot on the gift button stays until the news is opened"
     ],
     "hard": [
-     "You have to guess that the gift button keeps the closed news",
-     "The longer sentence is left out on a phone"
+     "You have to guess that the gift button keeps the closed news"
     ],
     "verdict": "ship",
     "openIssues": [
@@ -1083,7 +1084,7 @@
      "presses": 1.2,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 6.6,
+     "ease": 6.4,
      "byWidth": {
       "390": {
        "goals": 5,
@@ -1091,7 +1092,7 @@
        "presses": 1.2,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 6.6
+       "ease": 6.4
       },
       "1280": {
        "goals": 5,
@@ -1099,21 +1100,20 @@
        "presses": 1.2,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 6.6
+       "ease": 6.4
       }
      }
     }
    },
    "consent-choices": {
-    "feel": "A fair question: no is as easy as yes, and the shop works before you answer.",
+    "feel": "A fair question: no is as easy as yes, and the shop works before the answer.",
     "easy": [
-     "The two answers have the same size and style",
-     "The basket works before anything is answered",
-     "All switches start off"
+     "Both answers have the same size and style",
+     "The line after saving names exactly what was allowed"
     ],
     "hard": [
      "It cannot be put away without an answer",
-     "With the choices open it covers more than half of a phone"
+     "With the choices open it covers about three quarters of a 700 px high phone screen"
     ],
     "verdict": "ship",
     "openIssues": [
@@ -1122,7 +1122,7 @@
     "tested": {
      "goals": 10,
      "reached": 10,
-     "presses": 1.4,
+     "presses": 1,
      "wrongTurns": 0,
      "firstPressRight": 10,
      "ease": 5.9,
@@ -1130,7 +1130,7 @@
       "390": {
        "goals": 5,
        "reached": 5,
-       "presses": 1.4,
+       "presses": 1,
        "wrongTurns": 0,
        "firstPressRight": 5,
        "ease": 5.8
@@ -1138,7 +1138,7 @@
       "1280": {
        "goals": 5,
        "reached": 5,
-       "presses": 1.4,
+       "presses": 1,
        "wrongTurns": 0,
        "firstPressRight": 5,
        "ease": 6
@@ -1147,22 +1147,23 @@
     }
    },
    "several-in-one": {
-    "feel": "Calm on top, complete underneath. Seven notices cost the page one line.",
+    "feel": "Calm on top, complete underneath: seven notices cost the page one line.",
     "easy": [
-     "The most urgent of seven is in front, and the next moves up on the next page",
-     "Rows keep their place while you work through them"
+     "The worst of seven is in front, whatever came last",
+     "Rows keep their place while you work through them",
+     "The count is right again as soon as the list closes"
     ],
     "hard": [
      "What is behind the count is easy to leave unread",
      "No button to hide all of them at once",
-     "The open list covers the menu, so it has to be closed before you can change page"
+     "The open list covers the menu, so it has to be closed first"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
      "goals": 10,
      "reached": 8,
-     "presses": 2,
+     "presses": 1.8,
      "wrongTurns": 0,
      "firstPressRight": 10,
      "ease": 5.1,
@@ -1170,7 +1171,7 @@
       "390": {
        "goals": 5,
        "reached": 4,
-       "presses": 2,
+       "presses": 1.8,
        "wrongTurns": 0,
        "firstPressRight": 5,
        "ease": 5
@@ -1178,7 +1179,7 @@
       "1280": {
        "goals": 5,
        "reached": 4,
-       "presses": 2,
+       "presses": 1.8,
        "wrongTurns": 0,
        "firstPressRight": 5,
        "ease": 5.2
@@ -1191,35 +1192,83 @@
    {
     "for": "An outage, a mode or a trial that ends",
     "option": "basic-banner",
-    "why": "Understood with 0 presses and dealt with in 1, in the same line. Its weak spot is that a closed banner cannot be read again."
+    "why": "Understood with 0 presses and answered in the same line after 1 or 2. It fails \"look it up again\", so do not give a cross to anything people need later."
    },
    {
     "for": "Work stops on a date unless somebody pays or confirms",
     "option": "must-act",
-    "why": "Solved in 2 presses from any page, and the only one that nobody can lose. It fails \"get it out of my sight\", as it should."
+    "why": "Solved in 2 presses from any page, and it can always be found again with 0. It fails \"get it out of my way\" on purpose."
    },
    {
     "for": "Planned downtime",
     "option": "ahead-of-time",
-    "why": "The hours are the title (0 presses), and 1 press shows what stops, what goes on and what happens to the work."
+    "why": "Day and hours are read with 0 presses, and 1 press tells what stops, what goes on and what happens to the work."
    },
    {
     "for": "A new feature or an offer",
     "option": "news-you-can-skip",
-    "why": "1 press to close, and the only top banner with a lasting place to read it again (2 presses)."
+    "why": "1 press to close, and the only top banner that can still be read much later (2 presses)."
    },
    {
     "for": "Permission for cookies",
     "option": "consent-choices",
-    "why": "Yes and no take 1 press each, the shop works before the answer, and 1 press opens the settings again."
+    "why": "Yes and no take 1 press each, the basket works before the answer, and 1 press opens the settings again."
    },
    {
     "for": "Three or more notices at once",
     "option": "several-in-one",
-    "why": "Three or seven notices take one line. Reading all costs 1 press, clearing them one press each."
+    "why": "Three or seven notices take one line, the worst in front. All are read after 1 press; clearing takes one press each."
    }
   ],
   "fixed": [
+   {
+    "option": "basic-banner",
+    "severity": "major",
+    "what": "For half a second after the page appeared every press was ignored without a word. The news bar and the cookie banner did the same",
+    "fix": "Nothing is ignored on a fresh page. Only a second press on the same spot, within half a second of the first, is dropped"
+   },
+   {
+    "option": "consent-choices",
+    "severity": "major",
+    "what": "A switch pressed right after the choices opened did not react, and saving then stored \"only necessary\" instead of the choice made",
+    "fix": "Same rule: a press on another spot counts at once"
+   },
+   {
+    "option": "several-in-one",
+    "severity": "major",
+    "what": "After hiding both other notices and closing the list, the banner still said \"2 more\"",
+    "fix": "Closing the list takes away what was hidden or done; with nothing left the count goes"
+   },
+   {
+    "option": "several-in-one",
+    "severity": "major",
+    "what": "A double press on a cross hid the notice and brought it back, because \"Show again\" came under the pointer",
+    "fix": "The second press on the same spot is dropped"
+   },
+   {
+    "option": "basic-banner",
+    "severity": "major",
+    "what": "\"Choose a plan\" took the paid Team plan at once, without showing any plans",
+    "fix": "It opens a dialog with two plans and their prices; Cancel leaves the banner as it was"
+   },
+   {
+    "option": "must-act",
+    "severity": "minor",
+    "what": "When the dialog was closed before the bank answered, the keyboard focus was lost as the banner turned green",
+    "fix": "The focus moves to the green banner"
+   },
+   {
+    "option": "news-you-can-skip",
+    "severity": "minor",
+    "what": "On a phone the dot stood apart from the gift icon",
+    "fix": "It sits on the corner of the icon"
+   },
+   {
+    "option": "basic-banner",
+    "severity": "minor",
+    "what": "\"Show at the top\" did not line up with the right edge of the banners",
+    "fix": "The words end on the same line as the banner"
+   },
    {
     "option": "several-in-one",
     "severity": "major",

@@ -21,11 +21,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | Where the result is | What it already knows | Changing the result | Finding it later | On a phone | Work to build |
 |---|---|---|---|---|---|---|
 | Chat with a history sidebar | In the chat | Sources ticked for this chat | Ask again for all of it | Best: list and search | Very good, list in a drawer | Small |
-| Assistant side panel | In your app, once approved | Best: the record you see | One card, with Undo | On the record itself | Covers the page | Medium, pages must get narrower |
+| Assistant side panel | In your app, once approved | Best: the record you see | One card, with Undo | On the record, or earlier chats | Covers the page | Medium, pages must get narrower |
 | Chat beside a document canvas | In a document beside it | Ticked sources and the document | Best: type into it yourself | By chat, then by version | Chat or document, not both | Large: versions and comparing |
 | Prompt home with templates | In the chat it opens | Your files, in the blanks | Ask again for all of it | Three unfinished ones, then search | Very good, one column | Small, but examples need care |
 | AI project workspace | In the chat, inside the project | All project files and instructions | Ask again, or change the instructions | Good: few chats, one subject | Good, files in a sheet | Medium: files and sharing |
-| Batch prompt table | In a table cell | Only its own row | Edit the cell | By table and filter | For checking only | Large: runs, stops and retries |
+| Batch prompt table | In a table cell | Only its own row | Edit the cell | By table, then by filter | Works, one column at a time | Large: runs, stops and retries |
 
 ## Options
 
@@ -64,6 +64,7 @@ A table where the AI fills a whole column, one answer for each row. Best for: Th
 - The page runs along while the answer is written, and nobody can read the beginning. Put the question at the top and let the answer grow.
 - No word on what it can see. People then assume it knows everything, or nothing. One line at the box is enough.
 - Stop that only hides the answer, or throws away what was written.
+- Stopping scrolls the page, and "Go on writing" lands out of view. Keep the place, and move the focus to Stop when the writing goes on.
 - A Stop button that is drawn again with every new word: the press gets lost. Change the numbers beside it, not the button.
 - It answers from memory when a source is missing. Say which file it could not read.
 - It changes a record by itself, or says "Done" before anything was saved. Show the change, wait for yes, then say what happened with Undo.

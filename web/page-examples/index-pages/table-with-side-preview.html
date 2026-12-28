@@ -249,7 +249,7 @@ function readAddress() {
 }
 const remember = () => history.replaceState(history.state, '', address());
 /* Ask again: new order, first page. draw() alone keeps every row where it is. */
-let ask = function (patch = {}, keepPage) { Object.assign(S, patch); if (!keepPage && !('page' in patch)) S.page = 1; held.clear(); order = sorted(ORDERS.filter((j) => fits(j))).map((j) => j.id); remember(); draw(); };
+let ask = function (patch = {}, keepPage) { Object.assign(S, patch); if (!keepPage && !('page' in patch)) S.page = 1; held.clear(); order = (App.lay ?? ((l) => l))(sorted(ORDERS.filter((j) => fits(j)))).map((j) => j.id); remember(); draw(); };
 function draw() {
   const key = document.activeElement?.closest?.('[data-k]')?.dataset.k;
   if (gate()) return;
@@ -370,7 +370,7 @@ document.addEventListener('click', (e) => {
   if ((b = t('[data-away]'))) { e.preventDefault(); return void ui.toast(`${b.textContent.trim()} is another page. This demo has Orders only.`, { kind: 'info' }); }
   if ((b = t('[data-to]'))) return wait(() => { const id = menuFor; moveTo(id, b.dataset.to); if (openId === id) orderPage(id); if (!document.activeElement?.closest('[data-k]')) ($(`#list:not([hidden]) [data-k="s${id}"], #order:not([hidden]) [data-k="s${id}"]`))?.focus({ preventScroll: true }); });
   if ((b = t('[data-assign]'))) return wait(() => assign(whoFor, b.dataset.assign));
-  if ((b = t('[data-next]'))) { const j = byId.get(+b.dataset.next); moveTo(j.id, STATES[j.state].next); if (openId === j.id) { orderPage(j.id); ($('#order [data-k="next"]') ?? $('#order h1')).focus(); } return; }
+  if ((b = t('[data-next]'))) { if (e.detail > 1) return; /* the second half of a double press must not take the next step too */ const j = byId.get(+b.dataset.next); moveTo(j.id, STATES[j.state].next); if (openId === j.id) { orderPage(j.id); ($('#order [data-k="next"]') ?? $('#order h1')).focus(); } return; }
   if ((b = t('[data-step]'))) { const id = order[order.indexOf(openId) + +b.dataset.step]; if (id) { history.replaceState(history.state, '', address(id)); showOrder(id, false); const again = $(`#order [data-step="${b.dataset.step}"]`); (again.disabled ? $('#order h1') : again).focus({ preventScroll: true }); ui.say(byId.get(id).customer); } return; }
   if ((b = t('[data-sort]'))) { const s = b.dataset.sort; return ask({ sort: s, dir: S.sort === s ? -S.dir : ['price', 'owing', 'id'].includes(s) ? -1 : 1 }); }
   if ((b = t('[data-page]'))) { ask({ page: +b.dataset.page }, true); ($('#say') ?? $('#rows')).scrollIntoView({ block: 'nearest' }); return; }

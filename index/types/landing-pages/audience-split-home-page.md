@@ -85,6 +85,7 @@ The choices are three rows with title, one sentence and the link; the two facts 
 ## Also consider
 
 - [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md): Scroll through one page: promise, how it works, features, proof, price, questions.
+- [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
 - [Contact by topic](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
 
 ## Tested by agents, not by people

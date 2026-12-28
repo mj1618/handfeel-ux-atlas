@@ -120,7 +120,7 @@
         "Handle the most urgent first",
         "No",
         "As the first notice",
-        "Until the next page"
+        "While the list is open"
       ]
     }
   },
@@ -137,6 +137,7 @@
     "Using it for the result of the last press. That belongs next to the button or in a toast.",
     "A banner that comes in under the pointer and makes people press the wrong thing. Push the page once, and never while they have scrolled.",
     "Saying \"works again\" because somebody closed the explanation. Only the button that does it may change the banner.",
+    "Blocking every press for a moment to stop double presses. The next real press is lost without a word. Drop only a second press on the same spot.",
     "A cross on something that must be done. People press it, and then their work stops.",
     "A closed banner that is back on the next page or on another device.",
     "A timer that takes a banner away and makes the page jump.",
@@ -271,7 +272,7 @@
         ],
         "flow": [
           "The banner is already there when the page opens, or it comes in at the top and pushes the page down once",
-          "Press the button: it does the thing or opens the details. While it works the button shows a spinner",
+          "Press the button: it does the thing, or opens what is needed to do it. \"Choose a plan\" opens the plans and never picks one by itself. While it works the button shows a spinner",
           "When the cause is gone the same banner changes to a success line that can be closed"
         ],
         "behaviour": [
@@ -281,7 +282,7 @@
           "Mode stays until somebody leaves the mode",
           "Text wraps and is never cut off with dots",
           "Only one banner at a time. For more, see the combined banner",
-          "For half a second after the page has moved, a press is ignored, so a double press cannot hit what has come under the pointer"
+          "When a press moves the page or opens a dialog, a second press on the same spot within half a second is dropped. A press anywhere else counts at once"
         ],
         "states": [
           "Information, success, warning, error, mode, offline, long text: shown one under the other",
@@ -401,7 +402,7 @@
         "keyboard": [
           "Tab: the banner's button is the first stop on the page",
           "Escape: closes the dialog, the banner stays",
-          "When it is solved, the focus is on the green banner"
+          "When it is solved, the focus is on the green banner, also when the dialog was closed before the bank answered"
         ],
         "phone": "Text wraps, the button fills the width below it. Once it has scrolled away, a 56 px line stays at the top with \"Card declined\" and the button. A low window does the same.",
         "a11y": [
@@ -611,7 +612,7 @@
           "It scrolls away with the page and never sticks",
           "It leaves unasked after 7 days, or when the offer ends",
           "Only one announcement at a time. A newer one waits until the first is closed or over",
-          "For half a second after closing, presses are ignored: the page has moved up and a double press would hit the header",
+          "After closing, a second press on the same spot within half a second is dropped: the page has moved up and it would hit the header. A press anywhere else counts at once",
           "Never shown together with a warning or an error: that one goes first",
           "A double press on the link opens the explanation once and leaves it open"
         ],
@@ -715,7 +716,7 @@
           "The page keeps free room below, as high as the panel, so the last lines and the footer can always be reached",
           "No cross before the first answer. When it is opened again, the cross leaves everything as it was",
           "If all switches are off, saving is the same as \"Only necessary\"",
-          "When the panel changes, presses are ignored for half a second. On a phone \"Save my choices\" comes where \"Choose\" was, and a double press would save an answer nobody gave"
+          "When the panel changes, a second press on the same spot within half a second is dropped. On a phone \"Save my choices\" comes where \"Choose\" was, and a double press would save an answer nobody gave. The switches answer at once"
         ],
         "states": [
           "First visit: question and two equal buttons",
@@ -792,7 +793,8 @@
         "costs": [
           "What is behind the count is seen by fewer people",
           "Somebody has to agree on one order for all teams",
-          "To clear it all takes one press to open and one for each notice"
+          "To clear it all takes one press to open and one for each notice",
+          "A notice you hid cannot be read again once the list is closed"
         ]
       },
       "spec": {
@@ -806,16 +808,16 @@
           "Press \"2 more\": the rest fold out over the page, most urgent first. Nothing in the page moves",
           "Deal with one: a dialog explains it and has the button that does it, such as \"Sign in to your bank\". Then the row says what happened, in place",
           "Hide one: its row says Hidden, with \"Show again\"",
-          "With the next page everything dealt with is gone and the next one moves to the front"
+          "Close the list, or go to the next page: what was hidden or done in it is gone. The first notice, once dealt with, stays until the next page, and then the next one moves to the front"
         ],
         "behaviour": [
           "Order by what it costs to ignore: work has stopped, work will stop, good to know, news. Within one level the nearest date first, never the newest first",
           "The colour is that of the first notice",
           "Only one notice: no count, a plain banner",
-          "Rows never close up while the list is open, so a second press cannot hit the next notice",
+          "Rows never close up while the list is open, so nothing moves under the pointer. A double press on a cross hides the notice once and does not hit the \"Show again\" that comes in its place",
           "Hiding counts for that notice and that person. Required ones have no cross",
           "The list is at most 420 px or 60% of the window high, then it scrolls",
-          "The count tells how many are behind the first, including those just dealt with until the next page",
+          "The count tells how many are behind the first. While the list is open it stays the same. When the list closes, what was hidden or done is taken off, and with nothing left the count goes",
           "Cancel, the cross and Escape in that dialog leave the notice exactly as it was",
           "A double press on the count opens the list once"
         ],
@@ -825,7 +827,7 @@
           "One: no count",
           "Many (7): the list scrolls",
           "Done: green row with the result",
-          "Hidden: grey row with Show again"
+          "Hidden: grey row with Show again, until the list closes"
         ],
         "keyboard": [
           "Tab: button of the first, then the count, then the rows if open",

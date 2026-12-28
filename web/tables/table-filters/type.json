@@ -22,7 +22,11 @@
     "narrow down",
     "facet panel",
     "filter by",
-    "filter builder"
+    "filter builder",
+    "clear filters",
+    "filter dropdown",
+    "filter list",
+    "narrow a list"
   ],
   "tags": [
     "search",
@@ -132,7 +136,7 @@
         "Type, then Enter",
         "Fields, once focused",
         "Any number of fields",
-        "Yes",
+        "Yes, \"-\" or \"not\"",
         "While typing",
         "Works by tapping suggestions"
       ],
@@ -162,6 +166,9 @@
     "A field that is a column in the table but cannot be filtered. People look for it, find nothing, and sort instead",
     "A count that ignores the other filters, or that drops to 0 for every other value of the same field",
     "Hiding empty values. People then think the value does not exist",
+    "Counts that follow the list while the choice is still a draft, or count one town while the filter takes in 40 km",
+    "A sheet that shrinks while somebody types in its search line: the line jumps, and the next press misses",
+    "A way out that does not fit: \"Without Yearly value: £20,000 or more, 8 companies\" must wrap on a phone, or its number is cut off",
     "Reloading and scrolling to the top after each tick",
     "Filters that are lost on reload or on the way back from a row",
     "Showing the empty state, or the old rows without a word, when filtering has failed",
@@ -374,6 +381,7 @@
           "Ranges include both ends. From larger than To is swapped when the field is left, without a complaint",
           "Pressing the chosen range again takes it off",
           "Long lists (200 cities) are ordered by how many rows they hold. The search matches anywhere in the word and marks what matched",
+          "When more values fit than can be shown, the last one in view is cut in half, so it is plain that the list goes on.",
           "When filtering takes time, the old rows stay in view, in grey, under a thin moving line. The controls can still be used, and only the last change counts",
           "Every change is written to the page address, so a reload, a bookmark or a sent link opens the same list. The address is replaced, not added to the history: Back leaves the page in one press."
         ],
@@ -393,7 +401,7 @@
           "Escape: close and return to the button",
           "/: jump to the name search"
         ],
-        "phone": "The search box takes its own line. The filters stay one row that scrolls sideways, with the last one cut off so it is clear that there are more. \"Clear 2\" stands first, then the filters that are on, then the rest, and the row goes back to its start after a change, so what is on is seen without a swipe. A box opens from the bottom as a sheet with 48 px rows, a title and a cross. With more than five filters use one button and a sheet with a count instead.",
+        "phone": "The search box takes its own line. The filters stay one row that scrolls sideways, with the last one cut off so it is clear that there are more. \"Clear 2\" stands first, then the filters that are on, then the rest, and the row goes back to its start after a change, so what is on is seen without a swipe. A box opens from the bottom as a sheet with 48 px rows, a title and a cross. With more than five filters use one button and a sheet with a count instead. While somebody searches in it, the sheet keeps the height it opened with, so the search line stays under the thumb.",
         "a11y": [
           "The row is a group named \"Filters\". Each button says field and value, so \"Industry: Software\" is heard without opening it",
           "Buttons carry aria-expanded and aria-haspopup=\"dialog\". The box is a dialog with the field as its name",
@@ -456,7 +464,7 @@
         "gains": [
           "Takes the same small space for five fields or fifty",
           "Says \"is not\" and \"match any\", which rows of dropdowns cannot",
-          "Typing a value (\"retail\") finds it without knowing its field"
+          "Typing a value (\"retail\", \"overdue\") finds it without knowing its field"
         ],
         "costs": [
           "The possible filters are hidden behind a button",
@@ -481,12 +489,14 @@
           "Choose Industry. The box turns into the list of industries. A chip \"Industry is choose…\" appears at once, so it is clear where the answer goes",
           "Tick Software and Retail. The chip reads \"Industry is Software, Retail\" and the list follows each tick",
           "Press Done, Escape or anywhere outside. A chip without a value disappears",
-          "Shortcut: type \"retail\" in the first step and choose \"Industry is Retail\". The chip is made and the box closes",
+          "Or press Add filter again: the box goes back to the fields, for the next filter. It must not just close",
+          "Shortcut: type \"retail\" or \"overdue\" in the first step and press Enter. The chip is made and the box closes",
           "Press \"is\" on a chip and choose \"is not\". Press the value to open the same list again under the chip",
           "Press the cross to remove one. The focus goes to the next chip, or to Add filter when it was the last"
         ],
         "behaviour": [
           "One chip per field. Adding a field that is in use opens its values, with the earlier choice ticked",
+          "The first step searches everything that one press can set: values, ready ranges and ready days. What starts with the letters comes first, then the value with the most rows, so that \"milton\" and Enter gives Milton Keynes and not Hamilton",
           "Values inside one field widen (software or retail). Different fields narrow (software and 11 to 50 employees).",
           "\"Match all\" is the start. \"Match any\" changes the join between chips for all of them. For brackets (this and either of those) use a rule builder instead",
           "One and two values are written out, from three on \"Software +2\", and all but one as \"not Lost\"",
@@ -512,7 +522,7 @@
           "Backspace or Delete on any part of a chip: removes the chip",
           "Escape: closes the box"
         ],
-        "phone": "Chips wrap, 40 px high, with a 44 px cross. Add filter and every chip part open sheets from the bottom. Rows are 48 px.",
+        "phone": "Chips wrap, 40 px high, with a 44 px cross. Add filter and every chip part open sheets from the bottom. Rows are 48 px. While somebody searches in it, the sheet keeps the height it opened with, so the search line stays under the thumb. The keyboard stays down until the search line is pressed.",
         "a11y": [
           "Each chip is a group whose name is the whole condition: \"Industry: Software, Retail\"",
           "The middle button is named \"Industry: is. Change\", because \"is\" alone means nothing",
@@ -611,6 +621,7 @@
         ],
         "behaviour": [
           "The sheet works on a draft. The list behind it is never touched before the button",
+          "Every count in the sheet follows the draft, not the list behind it: ranges, days and values alike. With Milton Keynes ticked, Overdue says 1 and not 139",
           "Two levels at most: the sheet, and one field. Nothing opens on top of it",
           "Slider steps are uneven, finer where most rows are: £500, £1,000, £2,000 up to £50,000 and no limit. The two ends cannot meet",
           "An end at the edge means no limit, and its number box is empty",
@@ -734,6 +745,7 @@
           "A value that would leave nothing is grey, shows 0 and cannot be ticked. It is not hidden. One that is already ticked can always be unticked",
           "Ticks apply at once. From and To apply 350 ms after the last key. From larger than To is swapped when the field is left",
           "Show all opens the full list inside a box of its own that scrolls, so the groups below do not run away",
+          "While a value is searched for, its group keeps its height, so the groups below do not move up",
           "Which groups are open is kept while the page is open. It is not part of the address",
           "Every change is written to the page address, so a reload, a bookmark or a sent link opens the same list. The address is replaced, not added to the history: Back leaves the page in one press."
         ],
@@ -843,7 +855,7 @@
           "Press a chip that is on to turn it off. \"Clear 2\" clears them together"
         ],
         "behaviour": [
-          "A chip can stand for one value (Free plan), several (Open deals: leads and trials), a range (Over £20,000), a relative day (Call this week) or the person (Owned by me)",
+          "A chip can stand for one value (Free plan), several (Open deals: leads and trials), a range (£20,000 or more), a relative day (Call this week) or the person (Owned by me)",
           "Chips about different fields narrow together. Two about the same field replace each other",
           "The number is what you would see after pressing, with the other chips as they are",
           "A chip that would leave nothing is grey with a 0 and does nothing. It is not hidden, and the order never changes",
@@ -862,7 +874,7 @@
           "Left, Right, Home, End: move along the row",
           "Space or Enter: on or off"
         ],
-        "phone": "One row that scrolls sideways to the edge of the screen, 40 px chips with a 44 px target. A pressed chip that is half hidden is brought into view. Do not wrap: three rows of chips push the list off the screen.",
+        "phone": "One row that scrolls sideways to the edge of the screen, 40 px chips with a 44 px target. A pressed chip that is half hidden is brought into view. Do not wrap: three rows of chips push the list off the screen. A list that opens with chips already on scrolls to the first of them.",
         "a11y": [
           "Real buttons with aria-pressed inside a group named \"Quick filters\"",
           "The name includes the number while it is off: \"Free plan, 339 companies\"",
@@ -872,7 +884,8 @@
         "copy": [
           "Write what people say: \"Open deals\", \"Owned by me\". No field names",
           "At most three words",
-          "Avoid \"All\". Nothing pressed is all"
+          "Avoid \"All\". Nothing pressed is all",
+          "Say \"£20,000 or more\" when the number itself is included. \"Over £20,000\" leaves it out"
         ]
       },
       "equivalents": [
@@ -976,7 +989,7 @@
           "Up, Down, Enter: choose",
           "Escape: back to the head"
         ],
-        "phone": "The table becomes a list without heads. A button \"Sort and filter: 3 on\" opens a sheet with one row for each column and its current choice, and \"Show 126 companies\" at the foot. Each row opens the same box as a sheet. What is on also stands above the list as chips with a cross, because there are no heads to show it.",
+        "phone": "The table becomes a list without heads. A button \"Sort and filter: 3 on\" opens a sheet with one row for each column and its current choice, and \"Show 126 companies\" at the foot. Each row opens the same box as a sheet. What is on also stands above the list as chips with a cross, because there are no heads to show it. While somebody searches in it, the sheet keeps the height it opened with, so the search line stays under the thumb.",
         "a11y": [
           "Heads are real th cells with aria-sort. The button inside is named \"Employees, filtered: 11 to 50. Sort and filter\"",
           "A set filter is shown by words, a funnel and a line, not only by tint",
@@ -1074,7 +1087,9 @@
           "If the reading fails or the service is away, keep the words and offer to look for them in the names",
           "The address holds the filters, not the sentence, so a link does not depend on a second reading",
           "In the demo a small set of fixed rules stands in for the language model. It knows a limited number of phrases, and names what it does not know",
-          "Words that turn a value round (not, except, excluding, without) belong to the value behind them. Test them first: a missed \"not\" shows the exact opposite of the question"
+          "Words that turn a value round (not, except, without, minus, anything but) reach over the words between (\"not the ones we lost\") and over \"or\" (\"not in Leeds or York\"). Test them first: a missed \"not\" shows the exact opposite of the question",
+          "When a \"not\" cannot be placed, leave the value behind it out and name it under \"Not used\". Never set the value without its \"not\"",
+          "Read numbers as people say them: \"twenty grand\", \"£20k\", \"10 thousand\". A place name counts without \"in\""
         ],
         "states": [
           "Empty: three examples",
@@ -1182,17 +1197,17 @@
           "Remove a chip or change it in its box: the text is rewritten to match"
         ],
         "behaviour": [
-          "field:value is, field:a,b either, -field:value is not, > >= < <= for numbers and days, 11..50 from and to, near:leeds within 40 km, quotes around spaces. Loose words search the name, once a space follows or typing pauses, so that half a field name never empties the list",
+          "field:value is, field:a,b either, -field:value or not field:value is not, > >= < <= for numbers and days, 11..50 from and to, near:leeds within 40 km, quotes around spaces. Loose words search the name, once a space follows or typing pauses, so that half a field name never empties the list",
           "Capitals do not matter. Parts are joined with and",
           "> and < leave the number itself out. >= and <= include it",
-          "Values already in the line are not offered again. Suggestions that begin with the letters come before those that contain them",
+          "Values already in the line are not offered again, but a field that is in use still is, because it can take a second value. Suggestions that begin with the letters come before those that contain them",
           "While letters are being typed the first suggestion is marked, and Enter or Tab takes it. In an empty line nothing is marked, and Enter only closes the list",
           "A mistake is not marked while its word is still being typed. It shows after 900 ms, on Enter, or when the line is left. As long as there are suggestions for the word it is only unfinished, not wrong",
           "An unfinished part (industry:) is not a mistake. It is ignored until it has a value",
           "With a mistake in the line, the last filter that worked stays, the chips get a dashed outline and the line says so",
           "Suggested corrections are the nearest field or value by letters changed or swapped",
           "Every change is written to the page address, so a reload, a bookmark or a sent link opens the same list. The address is replaced, not added to the history: Back leaves the page in one press.",
-          "People type the value, not the field. Offer the matching field:value for a loose word, with the plain name search as the last line, or \"software\" quietly searches names",
+          "People type the value, not the field. Offer the matching field:value for a loose word, days included (overdue gives call:overdue), with the plain name search as the last line, or \"software\" quietly searches names",
           "After a finished part the list stays away until the next letter, the down arrow or a press in the line, so it does not lie over the chips"
         ],
         "states": [
@@ -1209,7 +1224,7 @@
           "Enter: take the marked one, or close the list",
           "Escape: close the suggestions, keep the text"
         ],
-        "phone": "The line has the full width, with the two buttons on the next line. Capitals, correction and spelling help are switched off. The suggestions carry most of the typing: field, value, done. They open below the chips, so both can be reached. If phones matter, lead with chips and keep this for the desktop.",
+        "phone": "The line has the full width, with the two buttons on the next line. Capitals, correction and spelling help are switched off. The suggestions carry most of the typing: field, value, done. They open below the chips, so both can be reached. If phones matter, lead with chips and keep this for the desktop. They stay away while an error is shown, which would lie under them.",
         "a11y": [
           "The line is a combobox with a listbox. aria-activedescendant follows the arrows",
           "A mistake sets aria-invalid, and the message is an alert with the wrong word in quotes",
@@ -1299,7 +1314,7 @@
           "Words have a fixed order, whatever order they are added in: industry, employees, founded, value, city, plan, status, next call",
           "Up to three values are written out. More become \"software, retail and 2 more companies\"",
           "\"and\" for things that are shown (software and retail companies), \"or\" for what one row can be (in Leeds or York)",
-          "\"Within 40 km of\" takes one place. Ticking another replaces it",
+          "\"Within 40 km of\" takes one place. Ticking another replaces it. The counts change with the switch: beside Leeds they are for everything within 40 km, not for Leeds alone",
           "Applies at once",
           "The number beside a value is how many rows it would show with every other filter still on. The filter on its own field is left out of that sum, so ticking one industry does not turn the others to 0.",
           "Write each phrase as a whole with its small words, not as field plus value.",
@@ -1317,7 +1332,7 @@
           "Up, Down, Enter: choose",
           "Escape: back to the word"
         ],
-        "phone": "The same sentence at 18 px with 40 px between lines, so that words can be pressed without hitting the line above. Boxes open as sheets.",
+        "phone": "The same sentence at 18 px with 40 px between lines, so that words can be pressed without hitting the line above. Boxes open as sheets. While somebody searches in it, the sheet keeps the height it opened with, so the search line stays under the thumb.",
         "a11y": [
           "The sentence is a group whose name is the whole sentence, so it can be read in one go",
           "Each word is a button with field and value: \"Employees: 11 to 50 employees. Change\"",

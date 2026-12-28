@@ -32,7 +32,7 @@ Rebuild it with the product's own components.
 2. Read what the records hold now, on each field
 3. Choose a new value. The field gets an accent line, "Changes 6 of 8" and its own "Leave as it is" to go back
 4. The records on the right change at the same moment
-5. Leave out a record that should not change with its cross. It moves to the end of the list, marked "left out", with Put back
+5. Leave out a record that should not change with its cross. It keeps its place, marked "left out", with Put back in the place of the cross
 6. Press "Change 7 orders". The form goes back to "Leave as it is" everywhere, with "Changed 7 orders. Undo" on top
 
 ## Behaviour
@@ -44,7 +44,8 @@ Rebuild it with the product's own components.
 - A result that makes no sense, such as a date before today, is refused in the field with the number of records it hits, and nothing is saved
 - A field that is locked for one record (label printed, so the date stays) is said on the field before and on the record after. Its other fields still change
 - Choosing a verb with a mouse or a finger puts the focus into the number, date or text. With the keyboard the focus stays, and Tab goes there: arrow keys pass through every choice
-- A record that was left out can be put back at any time. A double press on a cross takes out one record, not two. Discarding offers a way back in a toast. The last record cannot be left out
+- A record that was left out can be put back at any time. It must not move: a row that jumps away puts the next cross under the pointer. A double press on a cross takes out one record, not two. Discarding offers a way back in a toast. The last record cannot be left out
+- Undo puts the old values back into the records, and the typed changes back into the form, not saved. So one wrong number is corrected, not everything typed again
 - Not in the demo: if a record was changed by somebody else meanwhile, keep theirs and name it
 - Not in the demo: above about 20 records show the first 10 with "and 40 more like these", and always every record that is an exception
 
@@ -96,12 +97,13 @@ One column: fields first, then "What will change". The bar at the bottom always 
 - [Batch edits with review](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/change-now-apply-later.md) in Editable tables: Changes are collected and marked, reviewed as old and new, then applied together.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
 - [Apply edit to similar rows](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
+- [Import preview](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
 
 ## Tested by agents, not by people
 
 - Feel: Careful and exact. You read what each order has now, and what it will have, before anything is saved.
-- Reached 8 of 10 goals, 2 presses on average, ease 5.3 of 7
-- Easy: "2 days later" moved every order from its own date; Old and new values stood side by side for each order; The button counted 7 orders, not the 8 selected, because one had its label printed; The Undo message stayed on top until the next change
-- Hard: More records cannot be taken in here: that has to happen in the list before; On a phone the preview is far below the fields; Three presses for a change that takes one in a bar
+- Reached 8 of 10 goals, 2.6 presses on average, ease 5.1 of 7
+- Easy: "2 days later" moved every order from its own date; Old and new values stood side by side for each order; The button counted the orders that really change, not the ones selected; The order with a printed label said why its date stays, before saving; After Undo the typed changes were still in the form
+- Hard: More records cannot be taken in here: that has to happen in the list before; On a phone the preview and the crosses are far below the fields; Three presses for a change that takes one in a bar
 - Still open: Shown with 8 orders only: how it looks with 200 was not tested
 - Verdict: ship

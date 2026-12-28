@@ -30,7 +30,7 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- A chip can stand for one value (Free plan), several (Open deals: leads and trials), a range (Over £20,000), a relative day (Call this week) or the person (Owned by me)
+- A chip can stand for one value (Free plan), several (Open deals: leads and trials), a range (£20,000 or more), a relative day (Call this week) or the person (Owned by me)
 - Chips about different fields narrow together. Two about the same field replace each other
 - The number is what you would see after pressing, with the other chips as they are
 - A chip that would leave nothing is grey with a 0 and does nothing. It is not hidden, and the order never changes
@@ -53,7 +53,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-One row that scrolls sideways to the edge of the screen, 40 px chips with a 44 px target. A pressed chip that is half hidden is brought into view. Do not wrap: three rows of chips push the list off the screen.
+One row that scrolls sideways to the edge of the screen, 40 px chips with a 44 px target. A pressed chip that is half hidden is brought into view. Do not wrap: three rows of chips push the list off the screen. A list that opens with chips already on scrolls to the first of them.
 
 ## Accessibility
 
@@ -67,6 +67,7 @@ One row that scrolls sideways to the edge of the screen, 40 px chips with a 44 p
 - Write what people say: "Open deals", "Owned by me". No field names
 - At most three words
 - Avoid "All". Nothing pressed is all
+- Say "£20,000 or more" when the number itself is included. "Over £20,000" leaves it out
 
 ## The same job elsewhere
 
@@ -84,9 +85,9 @@ One row that scrolls sideways to the edge of the screen, 40 px chips with a 44 p
 
 ## Tested by agents, not by people
 
-- Feel: Unbeatable for a question it knows, useless for one it does not. Four of the five goals had no chip.
-- Reached 2 of 10 goals, 0.3 presses on average, ease 2.3 of 7
-- Easy: Overdue calls in one press; Counts on the chips show dead ends before they are pressed
-- Hard: No way to ask for an industry or a size; Pressing Open deals quietly turns Customers off, because both are about status
-- Still open: Not enough alone when people need their own values. Use it with Add filter or a dropdown bar.; Minor: on a phone a chip that is on can be out of view at the end of the row. "Clear 4" still says how many are on.
+- Feel: Unbeatable for a question it knows, useless for one it does not. Three of the five goals had no chip.
+- Reached 4 of 10 goals, 0.6 presses on average, ease 3.5 of 7
+- Easy: Counts on the chips show dead ends before they are pressed, so an empty list never comes; One press to let go, one to clear
+- Hard: No way to ask for an industry, a town or "not lost"; Pressing Open deals quietly turns Customers off, because both are about status
+- Still open: Not enough alone when people need their own values. Use it with Add filter or a dropdown bar.
 - Verdict: ship-with-caveats

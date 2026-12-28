@@ -34,6 +34,7 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - The sheet works on a draft. The list behind it is never touched before the button
+- Every count in the sheet follows the draft, not the list behind it: ranges, days and values alike. With Milton Keynes ticked, Overdue says 1 and not 139
 - Two levels at most: the sheet, and one field. Nothing opens on top of it
 - Slider steps are uneven, finer where most rows are: £500, £1,000, £2,000 up to £50,000 and no limit. The two ends cannot meet
 - An end at the edge means no limit, and its number box is empty
@@ -95,8 +96,8 @@ This is the phone form. The sheet covers all but the top 40 px and can be pulled
 ## Tested by agents, not by people
 
 - Feel: Calm on a phone. The number on the button says what comes before anything changes. On a wide screen it is a detour.
-- Reached 10 of 10 goals, 5.2 presses on average, ease 5.1 of 7
-- Easy: The count on the button after each choice; Same presses at both widths; Several filters, one change of the list
-- Hard: Taking one filter off needs the sheet again; The list is covered while choosing
+- Reached 10 of 10 goals, 5.1 presses on average, ease 5.4 of 7
+- Easy: The count on the button follows every choice; It names the filter that leaves nothing and offers to take it out; Closing by accident loses nothing: "Use the changes"
+- Hard: Letting go of one filter takes three presses, elsewhere one; The list is covered while choosing
 - Still open: Minor: one filter cannot be removed from the page itself. Chips above the list would solve it, at the price of more height.
 - Verdict: ship

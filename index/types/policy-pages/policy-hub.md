@@ -4,12 +4,12 @@
 One page lists every policy with its purpose, its readers and its date.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Companies with more than about five documents, or with customers, partners and developers to serve
 - Avoid when: There are only terms and a privacy policy. Two links in the footer do it
 - Gains: One address to give out; People who do not know the name of the document find it by what it is for; One search through all of them; New dates stand out
-- Costs: One press more before any reading; Somebody has to keep dates and readers right; Does nothing for a text that is hard to read
+- Costs: One press more before you read a long document; Somebody has to keep dates and readers right; Does nothing for a text that is hard to read
 - Seen in: Shopify, Twilio, Stripe
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/policy-hub.html (add `?state=for-developers`, `?state=searching`, `?state=nothing-found`, `?state=document-open`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/policy-hub.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/policy-hub-phone.jpg)
@@ -22,7 +22,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. Number of documents
 5. Table with three columns: Document, For, Last changed. Groups: Using Oakline, Your data and privacy, Partners and developers, The company
 6. Each row: name as a link, one sentence on what it is for, its readers, its date. Documents changed in the last 30 days have a bold date and "New this month"
-7. Page of a document: All policies to go back, name, version, date, readers, contents when it is long, numbered clauses
+7. Page of a document: All policies to go back, name, version, date, readers, What changed when it has an earlier version to compare, contents when it is long, numbered clauses
 
 ## Flow
 
@@ -38,8 +38,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Search works within the chosen reader and country. If nothing is found there, one press searches all documents
 - A document that exists only in one country is listed only there. The number says so: 11, or 12 for the United Kingdom
 - A document for four or more kinds of reader says Everybody
-- The whole row can be pressed. Each document has its own address
-- Results start at 2 letters and follow every letter
+- The whole row can be pressed. Each document has its own address, and so has each clause in it: #terms/clause-11-2
+- Results start at 2 letters, follow every letter and match from the beginning of a word: "lose" does not find "close"
 
 ## States
 
@@ -87,3 +87,11 @@ Search, country and reader one below the other, readers as a select. Each row be
 - [FAQ links to answer pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
 - [Simple results list](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/simple-results-list.md) in Search results pages: One list, best match first, with three small menus to narrow it.
+
+## Tested by agents, not by people
+
+- Feel: Orderly and quick to scan. You pick a document first, which helps when the document is short.
+- Reached 8 of 8 goals, 2 presses on average, ease 5.5 of 7
+- Easy: One sentence tells what each document is for; Search opens the document at the clause; Coming back keeps the search and the place
+- Hard: You must guess which document holds the answer; A long document still needs a good page of its own
+- Verdict: ship

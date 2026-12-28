@@ -4,7 +4,7 @@
 A month that marks the days nobody filled in; save one and the next opens.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Anything due every day: timesheets, daily checks, readings, takings, attendance.
 - Avoid when: Days can be empty for good reasons. Then the marks nag without cause.
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Title with the month: Hours in December 2026, with arrows
 2. The answer in words: “3 days have no hours, 1 has too few”, and under it “13 of 17 working days so far are complete.”
 3. Month: each day with its number and its state in words: “No hours”, “4 of 7.5 h”, a tick with “7.5 h”, “Leave”, “Closed”
-4. Key of the four marks under it
+4. Key of the four marks under it: No hours, Too few, Complete, Nothing due
 5. Form at the right for the chosen day: what the calendar has for that day, lines of work and hours, the total against a full day
 6. Buttons: “Save and go to Wed 9 Dec”, “Same as Thu 3 Dec”, “I did not work”
 
@@ -86,3 +86,11 @@ The month fits the width, with short words: “None”, “4”, a tick with “
 
 - [Month view](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-at-a-glance.md): Four to six weeks as a grid of days, with the names of events in each day.
 - [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md): Prove it is really you, with something besides a password.
+
+## Tested by agents, not by people
+
+- Feel: A different job done well: it leads from gap to gap and says when the month is complete.
+- Reached 0 of 10 goals, 0.2 presses on average, ease 1.2 of 7
+- Easy: All four open days were filled in 8 presses on a wide screen and 9 on a phone; The button names the day that comes next
+- Hard: Answers none of the planning questions; Works only where every day needs a record
+- Verdict: ship

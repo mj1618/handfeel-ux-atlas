@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recommendations ranked by impact</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 960px; gap: var(--sp-5); }
+  .head h1, .head p { margin: 0; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end; justify-content: space-between; } .bar .ui-tabs { flex: 1 1 340px; min-width: 0; }
+  .ideas { margin: 0; padding: 0; list-style: none; }
+  .idea { border-bottom: 1px solid var(--line); } .idea:focus { outline: 0; }
+  .idea__row { display: grid; grid-template-columns: 132px minmax(0, 1fr) 72px auto; gap: 0 24px; align-items: center; padding: 16px 0; }
+  .gain { display: grid; gap: 0; } .gain b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; font-variant-numeric: tabular-nums; } .gain small { font-size: var(--fs-13); color: var(--text-muted); }
+  .gain i { display: block; height: 4px; margin-top: 6px; border-radius: 2px; background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / calc(var(--v) * 1%) 100%, var(--surface-2); }
+  .idea h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; } .idea p { margin: 0; text-wrap: pretty; } .idea__what { min-width: 0; }
+  .time { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
+  .ready { display: grid; gap: 20px; margin: 0 0 20px; padding: 20px; border-radius: var(--r-lg); background: var(--bg); border: 1px solid var(--line); }
+  .ready__cols { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px 40px; } .ready h3 { margin: 0 0 6px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .ready ul { margin: 0; padding: 0; list-style: none; } .ready li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; padding: 4px 0; } .ready li .ui-icon { margin-top: 2px; color: var(--text-muted); }
+  .sum { margin: 0; } .sum > div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 4px 0; } .sum dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; } .sum .is-sum { border-top: 1px solid var(--line-press); margin-top: 4px; padding-top: 8px; font-weight: var(--fw-strong); }
+  .sum .ui-stepper { width: 132px; background: var(--surface); }
+  .do { display: flex; flex-wrap: wrap; gap: 8px; }
+  .line { display: flex; gap: 12px; align-items: center; padding: 16px 0; } .line > div { flex: 1; min-width: 0; } .line .ui-icon { flex: none; color: var(--text-muted); }
+  .res { display: grid; grid-template-columns: minmax(0, 1fr) 190px auto; gap: 0 24px; align-items: center; padding: 16px 0; }
+  .vs { display: grid; grid-template-columns: auto auto; gap: 0 12px; font-size: var(--fs-13); margin: 0; } .vs dt { color: var(--text-muted); } .vs dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; } .vs .is-real { font-weight: var(--fw-strong); color: var(--text); font-size: var(--fs-14); }
+  .res .ui-badge { margin-left: 8px; }
+  .note { margin: 0; font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 720px) { .idea__row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; } .gain { grid-column: 1; } .time { grid-column: 2; grid-row: 1; align-self: start; line-height: 28px; } .idea__what, .idea__row > .ui-btn { grid-column: 1 / -1; } .ready { padding: 16px; } .ready__cols { grid-template-columns: minmax(0, 1fr); } .res { grid-template-columns: minmax(0, 1fr); gap: 12px; } .res .ui-btn, .do > .ui-btn--primary { flex: 1 0 auto; } .bar .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><h1 class="ui-title">Ways to earn or save more</h1><p class="ui-muted">From your last 12 months. New ones on the first Monday of each month.</p></header>
+  <div class="bar"><div class="ui-tabs" role="tablist" aria-label="Recommendations"><button class="ui-tab" role="tab" aria-controls="panel" data-value="new">To consider <span class="ui-tab__n" id="n-new"></span></button><button class="ui-tab" role="tab" aria-controls="panel" data-value="on">In place <span class="ui-tab__n" id="n-on"></span></button><button class="ui-tab" role="tab" aria-controls="panel" data-value="no">Turned down <span class="ui-tab__n" id="n-no"></span></button></div>
+    <button class="ui-btn" id="sort-b" data-ui-menu="sort" data-ui-align="end"><span data-ui-label>Most money first</span><i data-ui-icon="chevron-down sm"></i></button></div>
+  <div id="panel"></div>
+</main>
+<div class="ui-menu" id="sort" popover aria-label="Order"><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-sort="gain"><i data-ui-icon="check"></i><span>Most money first</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-sort="time"><i data-ui-icon="check"></i><span>Least work first</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="why" popover aria-label="Why not"><div class="ui-menu__label">Why not?</div><button class="ui-menu__item" data-no="We do it already"><span>We do it already</span></button><button class="ui-menu__item" data-no="The figures are wrong"><span>The figures are wrong</span></button><button class="ui-menu__item" data-no="It does not suit us"><span>It does not suit us</span></button><button class="ui-menu__item" data-no="Not this year" data-back="It comes back in January 2028"><span>Not this year</span></button></div>
+
+<script>
+  /* Larkfield Cleaning: 240 customers, 5 teams. The same invented business in every option of this type. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state, money = (n) => `$${Math.round(n).toLocaleString('en-AU')}`;
+  // ask: the one guess in the sum, which people can change. rows and gain are worked out from it.
+  const ideas = [
+    { id: 'plan', title: 'Offer a fortnightly plan to 9 regular customers', short: 'Fortnightly plan offered to 9 customers', why: 'They each booked 5 or more single cleans since August.', mins: 5, ask: ['Customers who say yes', 3, 9], gain: (n) => n * 1400, rows: (n) => [['Extra cleans a year for each', '10'], ['Price on the plan', '$145'], ['Less supplies, $5 a clean', '−$50']],
+      does: ['9 emails, each with the customer’s own dates. You can read them first.', 'Whoever says yes gets the same team and day every 2 weeks.', 'The price list stays as it is.'], go: 'Send 9 offers', first: '25 January' },
+    { id: 'card', title: 'Ask for a card when people book', short: 'Card asked for at booking', why: '31 no-shows last year, and none of them paid.', mins: 2, ask: ['No-shows avoided, of 31', 20, 31], gain: (n) => n * 94, rows: () => [['Average price of a missed clean', '$94']],
+      does: ['The booking page asks for a card. Nothing is charged.', 'The $94 is only charged when nobody is home.', 'Regular customers are not asked.'], go: 'Ask for a card', first: '25 January' },
+    { id: 'oven', title: 'Raise oven cleaning from $89 to $95', short: 'Oven cleaning costs $95', why: 'Three companies near you charge $95 to $110. You last changed it in 2023.', mins: 1, ask: ['Oven cleans in a year', 175, 260], gain: (n) => n * 6, rows: () => [['More for each', '$6']],
+      does: ['The price list and the booking page change on 4 January.', '14 cleans that are already booked keep the old price.', 'Nobody gets a message about it.'], go: 'Raise to $95', first: '1 February' },
+    { id: 'leaflet', title: 'Stop the monthly leaflets', short: 'Monthly leaflets stopped', why: '12 deliveries at $80 brought 2 cleans in a year.', mins: 1, ask: ['Deliveries in a year', 12, 12], gain: (n) => Math.max(0, n * 80 - 330), rows: () => [['Cost of each', '$80'], ['Less the 2 cleans they brought', '−$330']],
+      does: ['The order with the printer ends after January.', 'We draft the email to the printer, and you send it.'], go: 'Write the email', first: '1 March' },
+    { id: 'supply', title: 'Order supplies once a month', short: 'Supplies ordered once a month', why: 'You pay $15.50 delivery every week. One order a month fits in the store room.', mins: 3, ask: ['Deliveries saved', 40, 40], gain: (n) => n * 15.5, rows: () => [['Delivery fee', '$15.50']],
+      does: ['The weekly order becomes one on the first Monday.', 'The first one is ready: 26 items for $612.'], go: 'Change to monthly', first: '1 February' }];
+  ideas.forEach((i) => { i.n = i.ask[1]; });
+  const placed = [
+    { id: 'late', short: 'Charge $15 for changes on the same day', since: 'Since 1 October', want: 240, got: 285, say: 'Works', good: true }, { id: 'morning', short: 'Shorter morning slots', since: 'Since 2 November', want: 310, got: 40, say: 'Brings little', why: 'Teams still arrive at the old times.' }];
+  let down = [{ short: 'Charge more at weekends', reason: 'It does not suit us', when: '7 December' }], tab = 'new', sort = 'gain', open = '';
+  if (state === 'nothing-new') { ideas.length = 0; }
+  if (state === 'prepared') open = 'plan';
+  if (state === 'results') tab = 'on';
+  if (state === 'accepted') accept(ideas[2]);
+  function accept(i) { i.done = true; placed.unshift({ id: i.id, short: i.short, since: 'Since today', want: i.gain(i.n), first: i.first, from: i }); }
+  const left = () => ideas.filter((i) => !i.no);
+  const sum = (i) => `<div class="is-sum"><dt>In a year, about</dt><dd id="total">${money(i.gain(i.n))}</dd></div>`;
+  const order = () => [...left()].sort((a, b) => (sort === 'gain' ? b.gain(b.n) - a.gain(a.n) : a.mins - b.mins || b.gain(b.n) - a.gain(a.n)));
+  let shownOrder = order();
+  const row = (i, max) => i.done ? `<li class="idea" data-id="${i.id}" tabindex="-1"><div class="line">${ui.icon('check')}<div><h2>${esc(i.short)}</h2><p class="ui-muted ui-small">Done at 9:12 am. The first result comes on ${i.first}, under In place.</p></div><button class="ui-btn ui-btn--sm" data-do="undo">Undo</button></div></li>`
+    : `<li class="idea" data-id="${i.id}" tabindex="-1"><div class="idea__row"><div class="gain"><b>${money(i.gain(i.n))}</b><small>a year, about</small><i style="--v:${i.gain(i.n) / max * 100}"></i></div><div class="idea__what"><h2>${esc(i.title)}</h2><p>${esc(i.why)}</p></div><span class="time">${i.mins} min</span><button class="ui-btn" data-do="open" aria-expanded="${open === i.id}" aria-controls="r-${i.id}">${open === i.id ? 'Close' : 'Review'}<span class="ui-sr"> ${esc(i.title)}</span></button></div>
+      ${open === i.id ? `<div class="ready" id="r-${i.id}"><div class="ready__cols"><div><h3>What happens when you accept</h3><ul>${i.does.map((d) => `<li>${ui.icon('check', 'sm')}<span>${esc(d)}</span></li>`).join('')}</ul></div>
+        <div><h3>How we got the figure</h3><dl class="sum"><div><dt><label for="n">${i.ask[0]}</label></dt><dd><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="n" type="number" min="0" max="${i.ask[2]}" value="${i.n}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more">${ui.icon('plus', 'sm')}</button></div></dd></div>${i.rows(i.n).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}${sum(i)}</dl></div></div>
+        <div class="do"><button class="ui-btn ui-btn--primary" data-do="accept">${i.go}</button><button class="ui-btn" data-do="no" aria-haspopup="menu">Not for us${ui.icon('chevron-down', 'sm')}</button></div></div>` : ''}</li>`;
+  const result = (p) => `<li class="idea" data-id="${p.id}" tabindex="-1"><div class="res"><div class="idea__what"><h2>${esc(p.short)}${p.say ? `<span class="ui-badge${p.good ? ' ui-badge--good' : ' ui-badge--warn'}">${p.say}</span>` : ''}</h2><p class="ui-muted ui-small">${p.kept ? 'You kept it. We stop measuring.' : `${p.since}.${p.why ? ` ${p.why}` : ''}`}</p></div><dl class="vs"><dt>${p.got == null ? 'Expected in a year' : 'Expected by now'}</dt><dd>${money(p.want)}</dd><dt class="is-real">${p.got == null ? 'First result' : 'Really'}</dt><dd class="is-real">${p.got == null ? p.first : money(p.got)}</dd></dl>
+    <div class="do">${p.got == null ? '<button class="ui-btn" data-do="back">Put it back</button>' : p.kept ? '<button class="ui-btn" data-do="unkeep">Undo</button>' : `<button class="ui-btn" data-do="keep">Keep it</button><button class="ui-btn${p.good ? ' ui-btn--ghost' : ''}" data-do="back">Put it back</button>`}</div></div></li>`;
+  function draw(focus) {
+    $('n-new').textContent = left().filter((i) => !i.done).length; $('n-on').textContent = placed.length; $('n-no').textContent = down.length; $('sort-b').hidden = tab !== 'new' || !left().length;
+    const list = shownOrder.filter((i) => !i.no), max = Math.max(1, ...list.map((i) => i.gain(i.n)));
+    $('panel').innerHTML = tab === 'new' ? (list.length ? `<ol class="ideas">${list.map((i) => row(i, max)).join('')}</ol><p class="note" style="margin-top:16px">These are estimates. Doing one can change another, so do not add them up.</p>` : `<div class="ui-empty"><i data-ui-art="done"></i><h3>No new ideas this month</h3><p>We only suggest what should bring $200 a year or more. The next look is on Monday 4 January.</p><div class="ui-empty__actions"><button class="ui-btn" id="to-on">See how the last ones did</button></div></div>`)
+      : tab === 'on' ? `<ul class="ideas">${placed.map(result).join('')}</ul>`
+        : `<ul class="ideas">${down.map((d, k) => `<li class="idea"><div class="line"><div><h2>${esc(d.short)}</h2><p class="ui-muted ui-small">${esc(d.reason)}, ${d.when}. ${d.back ?? 'We do not suggest it again'}.</p></div>${d.from ? `<button class="ui-btn ui-btn--sm" data-again="${k}">Consider again</button>` : ''}</div></li>`).join('')}</ul>`;
+    if (focus) document.querySelector(focus)?.focus({ preventScroll: true, focusVisible: false });
+  }
+  document.querySelector('[role=tablist]').addEventListener('ui:change', (e) => { if (e.detail.value !== tab) { tab = e.detail.value; draw(); } });
+  const go = (t) => document.querySelector(`[data-value="${t}"]`).click();
+  let current;
+  $('panel').addEventListener('click', (e) => {
+    if (e.target.closest('#to-on')) return go('on');
+    const a = e.target.closest('[data-again]'); if (a) { const d = down.splice(+a.dataset.again, 1)[0]; d.from.no = false; shownOrder = order(); draw(); return ui.toast(`“${d.from.title}” is back under To consider`); }
+    const b = e.target.closest('[data-do]'); if (!b) return; const id = b.closest('[data-id]').dataset.id, i = ideas.find((x) => x.id === id), p = placed.find((x) => x.id === id), d = b.dataset.do, at = `[data-id="${id}"]`;
+    if (d === 'open') { open = open === id ? '' : id; if (!open) shownOrder = order(); draw(`${at} [data-do="open"]`); }
+    if (d === 'accept') { open = ''; accept(i); draw(`${at} [data-do="undo"]`); ui.say(`${i.short}. Done.`); }
+    if (d === 'undo') { i.done = false; placed.splice(placed.indexOf(p), 1); draw(`${at} [data-do="open"]`); }
+    if (d === 'no') { current = i; ui.show($('why'), b); $('why').querySelector('button').focus({ focusVisible: false }); }
+    if (d === 'keep' || d === 'unkeep') { p.kept = d === 'keep'; draw(`${at} button`); }
+    if (d === 'back') { const k = placed.indexOf(p); placed.splice(k, 1); if (p.from) p.from.done = false; draw(); $('panel').querySelector('.idea')?.focus({ focusVisible: false }); ui.toast(`Put back: ${p.short}`, { action: 'Undo', onAction() { placed.splice(k, 0, p); if (p.from) p.from.done = true; draw(); } }); }
+  });
+  $('panel').addEventListener('input', (e) => { if (e.target.id !== 'n') return; const i = ideas.find((x) => x.id === open); i.n = Math.max(0, Math.min(i.ask[2], Math.round(+e.target.value || 0))); $('total').textContent = money(i.gain(i.n)); const g = e.target.closest('.idea').querySelector('.gain b'); g.textContent = money(i.gain(i.n)); });
+  $('why').addEventListener('click', (e) => { const x = e.target.closest('[data-no]'); if (!x) return; ui.hide($('why')); const i = current; i.no = true; open = ''; const d = { short: i.title, reason: x.dataset.no, when: 'today', back: x.dataset.back, from: i }; down.unshift(d); draw(); $('panel').querySelector('.idea [data-do]')?.focus({ focusVisible: false });
+    ui.toast(`Turned down: ${i.title}`, { action: 'Undo', onAction() { i.no = false; down = down.filter((k) => k !== d); draw(); } }); });
+  $('sort').addEventListener('click', (e) => { const x = e.target.closest('[data-sort]'); if (x) { sort = x.dataset.sort; shownOrder = order(); draw(); } });
+  if (tab === 'on') document.querySelector('[data-value="on"]').setAttribute('aria-selected', true);
+  draw();
+</script>
+</body>
+</html>

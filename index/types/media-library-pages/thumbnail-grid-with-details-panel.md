@@ -91,7 +91,7 @@ Two columns and no panel. A tap opens the picture large with all facts below it,
 
 ## The same job elsewhere
 
-- phone: Two columns of pictures. The panel becomes a full screen with the facts below the picture.
+- phone: Two columns of pictures. The panel becomes a full screen with the facts below the picture. See [Image grid library](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/pictures-first.md) in File managers: Rows of whole pictures, as large as you like. Press one to see it big.
 - tablet: On its side as on a desk with a narrower panel; upright the panel slides over the grid from the right.
 - tv: A wall of pictures; the focused one is shown large on the right with its name and right, and nothing can be edited.
 - spatial: The grid as a curved wall, and the chosen picture held beside the hand at its real print size.
@@ -101,4 +101,5 @@ Two columns and no panel. A tap opens the picture large with all facts below it,
 
 - [Faceted media search](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/faceted-media-search.md): Search on top, ticks at the side for subject, shape, colour and right, each with a count.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- [Image grid library](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/pictures-first.md) in File managers: Rows of whole pictures, as large as you like. Press one to see it big.
 - [Selectable cards](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/select-several.md) in Card grids: Tick several cards, then use one bar to change them all.

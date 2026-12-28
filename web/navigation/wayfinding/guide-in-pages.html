@@ -156,6 +156,9 @@ function guide(id) {
   </div></div>`;
 }
 addEventListener('hashchange', () => draw(true));
+/* A quick second press on Next or Previous belongs to the first one: it must not turn two parts. */
+let turned = -1000;
+document.addEventListener('click', (e) => { if (!e.detail || !e.target.closest('.turn a')) return; if (e.timeStamp - turned < 400) e.preventDefault(); else turned = e.timeStamp; });
 document.addEventListener('click', (e) => {
   const line = e.target.closest('.parts summary'); if (line) { folded = line.parentElement.open; return; }
   /* On the one-page view the list goes down the page instead of leaving it. */

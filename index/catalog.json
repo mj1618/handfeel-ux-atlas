@@ -342,11 +342,11 @@
     },
     {
      "input": "Arrow keys, Page Up / Down",
-     "does": "Move a wheel by one or by several, or walk through the days"
+     "does": "Move a wheel by one or by several, or walk through the days and months"
     },
     {
      "input": "Number keys on a wheel",
-     "does": "Go to that number"
+     "does": "Go to that number, in the same half of the day"
     },
     {
      "input": "All day",
@@ -387,8 +387,50 @@
    "demo": "components/phone/date-time-fields-on-phone/index.html",
    "preview": "components/phone/date-time-fields-on-phone/preview.jpg",
    "meta": "components/phone/date-time-fields-on-phone/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/phone/date-time-fields-on-phone/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship-with-caveats",
+    "feel": "The end time follows the start, so I only fix one thing; the wheels want a pause before you let go, or they roll one row too far.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "Moving the start keeps the length: 10:00 am to 1:00 pm took the end to 2:30 pm, and the line still said 1 h 30 min",
+     "An end earlier than the start becomes the next day, on the chip and in words: 19 h 5 min, ends Saturday 15 May",
+     "Tapping a number on a wheel lands exactly on it, also past noon",
+     "Save and Cancel both offer Undo, and Undo after Cancel brought my changes back"
+    ],
+    "hard": [
+     "Letting go of a wheel while still moving adds a row: a 120 px drag meant for 1 pm ended on 2 pm in most tries",
+     "Tapping a crossed-out day in the End month shows nothing. The reason, That is before the start, is only spoken to screen readers",
+     "On the am/pm wheel the P key does nothing; the Down arrow does change it",
+     "Undo after Save closes the message without a visible word that the visit is no longer saved"
+    ],
+    "openIssues": [
+     "No blind first-use result was available, so first presses by somebody new are untested",
+     "Minor: a refused end day gives no visible reason",
+     "Minor: Undo after Save confirms only to screen readers, and focus falls back to the page",
+     "Minor: All day on an overnight appointment shortens it to one day, as noted in round 1. Not tried again",
+     "The feel of the wheels under a real thumb, and any ticks of haptics, cannot be judged in a browser"
+    ],
+    "measured": {
+     "minTargetPx": 44,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.02
+    },
+    "tester": "field engineer rebooking a visit with one thumb between two jobs",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 6,
+    "fixed": 5
+   }
   },
   {
    "id": "settings-pages-on-phone",
@@ -2183,7 +2225,7 @@
     },
     {
      "input": "Tap a day in the week",
-     "does": "Shows that day, same time"
+     "does": "Shows that day, same time. The arrows beside it do the same a week on or back"
     },
     {
      "input": "Type in Day, Starts or Ends",
@@ -2227,8 +2269,50 @@
    "demo": "components/tablet/date-time-fields-on-tablet/index.html",
    "preview": "components/tablet/date-time-fields-on-tablet/preview.jpg",
    "meta": "components/tablet/date-time-fields-on-tablet/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/tablet/date-time-fields-on-tablet/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship-with-caveats",
+    "feel": "Dragging the block beside the other jobs shows the clash before I ask, but one wrong end time can leave a false error that stops Save.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 2,
+     "delight": 4
+    },
+    "easy": [
+     "Form and day are one thing: a drag fills the fields, and 9.30 typed as the start moves the block and keeps its length",
+     "An overlap is named with the other job and its time, and turns the block brown while it is being dragged",
+     "Typed days such as wed and next tue are understood, and a word it cannot read gets an example",
+     "Drawing on an empty stretch or tapping it places the booking at once"
+    ],
+    "hard": [
+     "After a wrong end time, choosing another day puts back the last good end but keeps the red error, and Save then does nothing until the end is typed again or the block is dragged",
+     "Past days and the week before today do nothing when tapped, with no reason given",
+     "By keyboard the block comes after the whole week strip: ten presses of Tab from Starts",
+     "Upright at 768 px the days are only 39 px wide and the block no longer shows its name"
+    ],
+    "openIssues": [
+     "Major: type 11am as the end of a 12:30 pm booking, then tap another day. The end goes back to 2:00 pm, but The end must be after 12:30 pm stays and Save refuses the valid booking. Typing the end again clears it",
+     "No blind first-use result was available, so first presses by somebody new are untested",
+     "Minor: past days and the arrow to an earlier week are silent when tapped",
+     "Minor: at 768 x 1024 the days are 39 to 40 px wide, under the 44 px minimum",
+     "Drag comfort with a real finger or stylus cannot be judged in a browser"
+    ],
+    "measured": {
+     "minTargetPx": 48,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 4.76
+    },
+    "tester": "dispatcher at a front desk, stylus in one hand, customer on the phone",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 4,
+    "fixed": 3
+   }
   },
   {
    "id": "plan-approval-prompt",
@@ -2363,7 +2447,7 @@
    "origin": "sourced",
    "equivalentOf": "confirmations",
    "summary": "Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens.",
-   "description": "The amount, the person and the card stand above one wide track. The act needs a deliberate slide across the screen, so a knock, a pocket or a double tap cannot do it. Letting go early sends the handle home. The same track then shows the work, and the page says what happened or why it did not. Two plain buttons are one tap away for anybody who cannot slide.",
+   "description": "The amount, the person and the card stand above one wide track. The act needs a deliberate slide across the screen, so a knock, a pocket or a double tap cannot do it. Letting go early sends the handle home and the line above says that nothing was refunded. The same track then shows the work, and the page says what happened or why it did not. Two plain buttons are one tap away for anybody who cannot slide.",
    "level": "component",
    "tier": "everyday",
    "usefulness": 56,
@@ -2430,15 +2514,15 @@
     "Deleting a row in a list: use a swipe with undo",
     "Large amounts that need the owner of the phone: ask for face or fingerprint"
    ],
-   "a11y": "The handle is a slider with a name and a spoken percentage. Arrow keys move it in tenths and Enter at the end confirms. Use buttons instead replaces the track with Not now and a named button. Failure is an alert. With reduced motion the handle jumps home. Known gaps: assistive tools that only send a click get the hint and must choose the buttons, and the choice of buttons is not remembered between visits.",
+   "a11y": "The handle is a slider with a name and a spoken percentage. Arrow keys move it in tenths and Enter at the end confirms. Use buttons instead replaces the track with Not now and a named button. Failure is an alert. Focus follows from the list to the amount and back to the same refund. With reduced motion the handle jumps home. Known gaps: assistive tools that only send a click get the hint and must choose the buttons, and the choice of buttons is not remembered between visits.",
    "controls": [
     {
      "input": "Drag the handle to the right end and let go",
-     "does": "Refunds. Letting go earlier does nothing"
+     "does": "Refunds. Letting go earlier refunds nothing and says so"
     },
     {
      "input": "Tap the handle or the track",
-     "does": "Nudges the handle to show the movement"
+     "does": "Nudges the handle to show the movement and says to slide all the way"
     },
     {
      "input": "Use buttons instead",
@@ -2450,7 +2534,7 @@
     },
     {
      "input": "Arrow keys, Enter",
-     "does": "Move the handle, confirm at the end"
+     "does": "Move the handle, confirm at the end. Escape sends a started slide home, and otherwise goes back"
     },
     {
      "input": "Refunds, all three done",
@@ -2478,8 +2562,49 @@
    "demo": "components/phone/confirmations-on-phone/index.html",
    "preview": "components/phone/confirmations-on-phone/preview.jpg",
    "meta": "components/phone/confirmations-on-phone/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/phone/confirmations-on-phone/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship-with-caveats",
+    "feel": "The slide asks for one deliberate movement, and the words change under it to say when letting go will send the money.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 3,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 4
+    },
+    "easy": [
+     "The words change from Keep sliding to Let go to refund, so the point of no return is clear before it is reached.",
+     "Letting go early, coming back from the end, and a touch taken over by the system all sent nothing.",
+     "A failed refund says that it never reached the bank, and the same slide tries again. A double tap on the button refunded once."
+    ],
+    "hard": [
+     "After an early release, \"Nothing was refunded\" stays on the screen during the next slide and beside \"Refunding...\". Clear the line when a new slide starts.",
+     "A flick of 120 ms over the full width sent the refund, so speed is no protection. Large sums need another check.",
+     "The End key does nothing on the handle. With keys it takes ten arrow presses and Enter, or the buttons."
+    ],
+    "openIssues": [
+     "No blind first-use result exists yet. An everyday component needs one before the verdict can be ship.",
+     "The old result line (\"Nothing was refunded\" or \"Not refunded\") stays on the screen while the next refund is running, which contradicts \"Refunding...\".",
+     "In the first part of the slide the handle covers the words \"Slide to refund\".",
+     "The End key is not supported on the slider.",
+     "The choice of buttons is not remembered between visits.",
+     "Not tested: reach of the full slide with one thumb, haptics on arrival, and a real screen reader."
+    ],
+    "measured": {
+     "minTargetPx": 44,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.19
+    },
+    "tester": "cafe owner sending refunds at the end of the day, phone in one hand",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 7,
+    "fixed": 6
+   }
   },
   {
    "id": "sign-in-on-terminal",
@@ -2844,7 +2969,7 @@
     },
     {
      "input": "30, then the months",
-     "does": "February cannot be chosen"
+     "does": "February cannot be chosen, and the line under the question says why"
     },
     {
      "input": "29, February, 1989",
@@ -2879,8 +3004,49 @@
    "demo": "components/kiosk/date-time-fields-on-kiosk/index.html",
    "preview": "components/kiosk/date-time-fields-on-kiosk/preview.jpg",
    "meta": "components/kiosk/date-time-fields-on-kiosk/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/kiosk/date-time-fields-on-kiosk/review.json",
+   "review": {
+    "score": 4,
+    "verdict": "ship-with-caveats",
+    "feel": "One large question at a time, and it reads my birthday back before it counts; I never had to look for the next step.",
+    "scores": {
+     "learnability": 5,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "Each touch answers and moves on, so a full date and the check-in took seven touches",
+     "Impossible dates are stopped with a plain reason: February has no 30, 1989 had no 29 February",
+     "Touching one box after the read-back changes only that part and returns to the question",
+     "Left alone, it asked Still there? with a countdown, then cleared the date"
+    ],
+    "hard": [
+     "A wrong year empties all four figures, so one mistyped figure means typing the whole year again",
+     "Back from the read-back also empties the year, although nothing was wrong with it",
+     "Start again looks the same as Back, sits beside it and clears everything with no undo",
+     "The reason under the question is small next to the huge figures, and touching the crossed-out February adds nothing to it"
+    ],
+    "openIssues": [
+     "No blind first-use result was available, so first presses by somebody new are untested",
+     "Minor: Start again clears everything at once, with no way back, as noted in round 1",
+     "Minor: Back from the read-back empties a valid year",
+     "Glare, reach from a wheelchair and the touch accuracy of a real kiosk screen cannot be judged in a browser"
+    ],
+    "measured": {
+     "minTargetPx": 84,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 7.79
+    },
+    "tester": "patient at a clinic entrance, reading glasses left at home",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 3,
+    "fixed": 2
+   }
   },
   {
    "id": "confirmations-on-terminal",
@@ -4557,7 +4723,7 @@
    "origin": "sourced",
    "equivalentOf": "date-time-fields",
    "summary": "Say when to wake up and read it back in huge figures; plus, minus or the dial correct it by five minutes.",
-   "description": "The voice does the work and the screen proves it: the time in figures that can be read from across the room, the day, and how long that is from now. If you say seven, it asks morning or evening with two large tiles that name the day. Plus and minus, or a dial, move the time by five minutes, and seven days stand in a row underneath.",
+   "description": "The voice does the work and the screen proves it: the time in figures that can be read from across the room, the day, and how long that is from now. If you say seven, it asks morning or evening with two large tiles that name the day. Plus and minus, or a dial, move the time by five minutes, and seven days stand in a row underneath. An alarm that is on stays on while you correct it.",
    "level": "component",
    "tier": "everyday",
    "usefulness": 50,
@@ -4643,7 +4809,7 @@
     },
     {
      "input": "Plus / minus, wheel / dial, Up / Down",
-     "does": "Five minutes later or earlier; Page Up / Down an hour"
+     "does": "Five minutes later or earlier, hold plus or minus to keep going; Page Up / Down an hour. An alarm that is on stays on"
     },
     {
      "input": "A day",
@@ -4667,7 +4833,7 @@
     },
     {
      "input": "Escape",
-     "does": "Leaves a question without setting anything"
+     "does": "Leaves a question without setting anything, as do the Cancel button and saying cancel"
     }
    ],
    "simulates": "The dial is a wheel event, 40 px for five minutes. Voice arrives through hf.on('voice'); there is no microphone, so the button plays a phrase after two seconds.",
@@ -4691,8 +4857,49 @@
    "demo": "components/home/date-time-fields-on-home/index.html",
    "preview": "components/home/date-time-fields-on-home/preview.jpg",
    "meta": "components/home/date-time-fields-on-home/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/home/date-time-fields-on-home/review.json",
+   "review": {
+    "score": 4,
+    "verdict": "ship-with-caveats",
+    "feel": "I say a time, it asks the one thing it cannot know, and the huge figures confirm it; whether the alarm is on is written far smaller.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 4
+    },
+    "easy": [
+     "An unclear phrase becomes two big answers with the day on each, and saying morning works as well as touching",
+     "One sentence set Saturday 7:15 am, and the line repeated day, time and how long until then",
+     "Changing the day or adding minutes keeps an alarm on and says so again",
+     "A phrase without a time shows what was heard and what to try"
+    ],
+    "hard": [
+     "On and off look almost the same from afar: the time stays just as large and dark, and only a small line and the button change",
+     "An alarm for tomorrow evening reads Alarm set for tomorrow at 6:45 pm, tomorrow",
+     "After setting by keyboard, focus jumps to the time, so turning it off means tabbing back to the button",
+     "An alarm for Friday 21 May shows no day marked, because the strip stops after seven days"
+    ],
+    "openIssues": [
+     "No blind first-use result was available, so first presses by somebody new are untested",
+     "Minor: Alarm set for tomorrow at 6:45 pm, tomorrow says the day twice",
+     "Minor: an alarm more than six days away has no marked day",
+     "Speech recognition was fed as text; a real microphone, noise and distance cannot be judged in a browser"
+    ],
+    "measured": {
+     "minTargetPx": 52,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.19
+    },
+    "tester": "parent setting tomorrow's alarm from across the kitchen",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 7,
+    "fixed": 7
+   }
   },
   {
    "id": "hold-slide-lock-voice-note",
@@ -5365,7 +5572,7 @@
    "origin": "sourced",
    "equivalentOf": "confirmations",
    "summary": "Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected.",
-   "description": "Something that is only yours goes at once: its row turns into the word Deleted with a large Undo in the same place. A meeting with other people opens one full-screen question that says how many get a message, with the act in red and Keep it below. A tick then confirms what happened and closes by itself.",
+   "description": "Something that is only yours goes at once: its row keeps its name, says Deleted and offers a large Undo in the same place. A meeting with other people opens one full-screen question that says how many get a message, with the act in red and Keep it below. A tick then confirms what happened and closes by itself.",
    "level": "pattern",
    "tier": "everyday",
    "usefulness": 47,
@@ -5430,7 +5637,7 @@
     "Choosing several things to delete",
     "Erasing accounts or whole projects"
    ],
-   "a11y": "Rows are buttons that announce whether the bin is open. The question is an alertdialog with its title and text, the list behind it is inert, and focus starts on Keep it. Deleting, undoing, failure and success are announced. The 10 seconds of Undo wait while keyboard focus is on it. Known gaps: after a deletion by touch the time does not wait, and there is no haptic tap on the web.",
+   "a11y": "Rows are buttons that announce whether the bin is open. The question is an alertdialog with its title and text, the list behind it is inert, and focus starts on Keep it, with a visible ring for keys. When an Undo runs out, focus moves to the next row. Deleting, undoing, failure and success are announced. The 10 seconds of Undo wait while keyboard focus is on it. Known gaps: after a deletion by touch the time does not wait, and there is no haptic tap on the web.",
    "controls": [
     {
      "input": "Swipe a row left, or tap it",
@@ -5438,7 +5645,7 @@
     },
     {
      "input": "Undo",
-     "does": "Brings the row back. Offered for 10 seconds, and it ignores the first 0.4 seconds"
+     "does": "Brings the row back. Offered for 10 seconds, longer while a finger is down or a bin is open. It ignores the first 0.4 seconds"
     },
     {
      "input": "Bin on a meeting",
@@ -5450,7 +5657,7 @@
     },
     {
      "input": "Swipe right or Escape",
-     "does": "Closes the question and keeps the meeting"
+     "does": "Closes the question and keeps the meeting. The question follows the finger, and a swipe never presses the button under it"
     },
     {
      "input": "Arrow keys, Enter, Delete",
@@ -5482,8 +5689,48 @@
    "demo": "components/watch/confirmations-on-watch/index.html",
    "preview": "components/watch/confirmations-on-watch/preview.jpg",
    "meta": "components/watch/confirmations-on-watch/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/watch/confirmations-on-watch/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship-with-caveats",
+    "feel": "Deleting is one swipe and Undo waits where the row was; a meeting stops you once and says how many people hear about it.",
+    "scores": {
+     "learnability": 3,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "Undo appears in the place of the deleted row and keeps its name, so two deletions in a row stay easy to tell apart.",
+     "The question says how many people get a message, and the failure says that nobody was told.",
+     "A swipe to the right closes the question even when it starts on the red button, by touch and with a mouse."
+    ],
+    "hard": [
+     "Nothing in the list shows that rows can be swiped or tapped to delete. Show the bin once on first use, or a short hint.",
+     "\"6 people were told\" closes by itself after about one to two seconds and leaves no trace in the list. A glance away misses it.",
+     "The Board call offers the same red bin as the others, and only the next screen says that Dana alone can cancel it."
+    ],
+    "openIssues": [
+     "No blind first-use result exists yet. An everyday component needs one before the verdict can be ship.",
+     "No visible hint that a row can be swiped or tapped to delete.",
+     "In the deleted row a longer name is still cut: \"Send invoice ...\".",
+     "The tick with the number of people told is short and cannot be seen again.",
+     "Not tested: haptics, a real crown and use with a wet or gloved finger."
+    ],
+    "measured": {
+     "minTargetPx": 54,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 4.76
+    },
+    "tester": "nurse checking the day between two rooms, one free hand",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 10,
+    "fixed": 9
+   }
   },
   {
    "id": "stat-tiles-on-watch",
@@ -6710,7 +6957,7 @@
    "origin": "sourced",
    "equivalentOf": "confirmations",
    "summary": "Tap the page with two fingers to undo and three to redo, while a line of text names what came back.",
-   "description": "Drawing and marking up produce dozens of small mistakes, so nothing is asked, not even for clearing the page. Two fingers anywhere take back the last step and three bring it again; holding them runs through the steps quickly. Each time a line at the top names the step, and the mark swells for a moment where it returns. Buttons for the same acts stand in the bar.",
+   "description": "Drawing and marking up produce dozens of small mistakes, so nothing is asked, not even for clearing the page. Two fingers anywhere take back the last step and three bring it again; holding them runs through the steps quickly. Each time a line at the top names the step, and the mark swells for a moment where it returns. Buttons for the same acts stand in the bar, and a line names the gesture until the first touch.",
    "level": "pattern",
    "tier": "everyday",
    "usefulness": 45,
@@ -6788,7 +7035,7 @@
     },
     {
      "input": "One finger, pen or mouse",
-     "does": "Draws, or erases whole marks with the eraser"
+     "does": "Draws on the paper, or erases whole marks with the eraser. Ink beside the paper is dropped"
     },
     {
      "input": "Clear page",
@@ -6824,8 +7071,47 @@
    "demo": "components/tablet/confirmations-on-tablet/index.html",
    "preview": "components/tablet/confirmations-on-tablet/preview.jpg",
    "meta": "components/tablet/confirmations-on-tablet/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/tablet/confirmations-on-tablet/review.json",
+   "review": {
+    "score": 4.2,
+    "verdict": "ship-with-caveats",
+    "feel": "Two fingers down and the last mark is gone, with its name on top, so I tried things without fear of spoiling the page.",
+    "scores": {
+     "learnability": 3,
+     "efficiency": 5,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 5,
+     "delight": 4
+    },
+    "easy": [
+     "One two-finger tap brought back a cleared page with all its marks, also after drawing a new line and undoing that first.",
+     "Fingers that landed 220 ms apart still counted as one tap, while a two-finger drag and a pinch undid nothing.",
+     "Undo and Redo are also buttons, so nobody depends on the gesture."
+    ],
+    "hard": [
+     "Two marks of the same colour are both called \"red pen line\". Name the place or highlight the mark that goes.",
+     "The hint for the gesture disappears at the first touch and is only named again after Clear page.",
+     "After undoing until nothing was left, holding three fingers also repeated the erasing, so the mark was gone again. It is easy to run past the wanted step."
+    ],
+    "openIssues": [
+     "No blind first-use result exists yet. An everyday component needs one before the verdict can be ship.",
+     "Erasing and drawing have no keyboard path, so the last task cannot be done with keys. Undo, redo and clear can.",
+     "Two marks of the same colour get the same name when they are undone.",
+     "Not tested: a real pen, a resting palm and real fingers. Touches were sent by a browser."
+    ],
+    "measured": {
+     "minTargetPx": 48,
+     "keyboardOnly": false,
+     "consoleErrors": 0,
+     "minContrast": 5.19
+    },
+    "tester": "site manager marking up a contract with a pen at a desk",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 6,
+    "fixed": 5
+   }
   },
   {
    "id": "settings-pages-on-console",
@@ -18808,7 +19094,7 @@
    "origin": "sourced",
    "equivalentOf": "confirmations",
    "summary": "The question takes the other half of the fold, so you still see what will be deleted and nothing sits on the crease.",
-   "description": "Half open like a book, the files stay on the left page and the question fills the right one, with its buttons at the bottom edge by the thumb. Stood on a table, the files are above the fold and the question with its buttons below. Opened flat, it is an ordinary window in the middle. Changing the fold with the question open moves it and keeps everything.",
+   "description": "Half open like a book, the files stay on the left page and the question fills the right one, with its buttons at the bottom edge by the thumb. Stood on a table, the files are above the fold and the question with its buttons below. Opened flat, it is an ordinary window low on the screen, below the files. Changing the fold with the question open moves it and keeps everything.",
    "level": "component",
    "tier": "specialist",
    "usefulness": 24,
@@ -18861,7 +19147,7 @@
     "The device is flat or closed: use a normal window or sheet",
     "A small loss that can be undone: do it and offer undo"
    ],
-   "a11y": "The question is an alertdialog with a title and description, the files behind it are inert, focus starts on Keep them and goes back to the list. Selected files are pressed buttons. Escape closes. Changing posture does not move the focus. Known gap: the long file name is cut in the list, with the full name only in a tooltip.",
+   "a11y": "The question is an alertdialog with a title and description, the files behind it are inert, focus starts on Keep them and goes back to the list. Selected files are pressed buttons. Escape closes. Changing posture does not move the focus. File names wrap and are never cut. Known gap: with more files than fit, a chosen file can be scrolled out of sight while the question is open.",
    "controls": [
     {
      "input": "Tap files, then Delete",
@@ -18905,8 +19191,47 @@
    "demo": "components/foldable/confirmations-on-foldable/index.html",
    "preview": "components/foldable/confirmations-on-foldable/preview.jpg",
    "meta": "components/foldable/confirmations-on-foldable/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/foldable/confirmations-on-foldable/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship",
+    "feel": "The files stay in view on one half while the other asks, so I checked the names without closing the question.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 3,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "The chosen files turn red on their own half, with full names, while the question is open.",
+     "Changing the fold with the question or its failure message open moved everything and lost nothing.",
+     "Keep them and Escape both return with the selection intact."
+    ],
+    "hard": [
+     "While trying again, \"Nothing was deleted. The connection dropped.\" stays beside \"Deleting...\". Clear it when the retry starts.",
+     "The failure message replaces \"They cannot be brought back\", so the warning is missing just before the second try.",
+     "In the book fold the question is at the top and its buttons at the bottom edge, with a large empty space between them."
+    ],
+    "openIssues": [
+     "The failure message stays on the screen while the second try is running.",
+     "The warning that files cannot be brought back disappears after a failure.",
+     "While the question is open, Tab does not reach the fold switch. On a device the hinge does this job.",
+     "Not tested: a real hinge, the crease under a finger and thumb reach in the book fold."
+    ],
+    "measured": {
+     "minTargetPx": 44,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.02
+    },
+    "tester": "project assistant clearing out shared files on a train",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 6,
+    "fixed": 5
+   }
   },
   {
    "id": "price-ladder-order-entry",
@@ -19938,7 +20263,7 @@
     },
     {
      "input": "Enter / encoder push, Next",
-     "does": "Next field, then Apply"
+     "does": "Next field, then Apply, then round again"
     },
     {
      "input": "Number keys",
@@ -19961,8 +20286,12 @@
      "does": "Sets the new start"
     },
     {
-     "input": "Escape, Discard, Put back",
-     "does": "Drops the change, or returns to the time before"
+     "input": "Escape, Discard",
+     "does": "Drops a change that is not applied yet"
+    },
+    {
+     "input": "Put back, after Apply",
+     "does": "Returns to the time before"
     }
    ],
    "simulates": "The encoder is a wheel event, 40 px per detent, and Enter for its push.",
@@ -19985,8 +20314,48 @@
    "demo": "components/panel/date-time-fields-on-panel/index.html",
    "preview": "components/panel/date-time-fields-on-panel/preview.jpg",
    "meta": "components/panel/date-time-fields-on-panel/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/panel/date-time-fields-on-panel/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship",
+    "feel": "Four figures and Apply, and the end of the run moves along as I type; only the clash makes me key in a time it has already worked out.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "0, 6, 1, 5, Apply: the field in use moves on by itself after two figures",
+     "The sentence and the bar show when the run ends before anything is applied",
+     "Put back names the time it returns to"
+    ],
+    "hard": [
+     "The two times offered in the clash message cannot be pressed: 06:40 took the hour field and four figures",
+     "29 typed as the hour becomes 09 without a word, and the entry moves on to the minutes",
+     "After a push on an Apply that is off, the day is in use, so the next figures go into the day; two steps lead back to the hour",
+     "With the encoder, 30 to 15 minutes is 15 detents: there is no larger step"
+    ],
+    "openIssues": [
+     "Put back is not in the round of the encoder push: without touch or Tab the old time has to be dialled again",
+     "An hour over 23 is turned into its last figure without a message",
+     "The suggested times cannot be pressed",
+     "The feel of real detents and use in thick gloves were not tested"
+    ],
+    "measured": {
+     "minTargetPx": 60,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 4.76
+    },
+    "tester": "shift lead in gloves setting tomorrow's first run",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 6,
+    "fixed": 5
+   }
   },
   {
    "id": "muscle-recovery-map",
@@ -21420,7 +21789,7 @@
     },
     {
      "input": "Tonight, then up to an early hour",
-     "does": "Shows passed times"
+     "does": "Shows passed times; A is off for them"
     },
     {
      "input": "Mouse or touch",
@@ -21447,8 +21816,48 @@
    "demo": "components/console/date-time-fields-on-console/index.html",
    "preview": "components/console/date-time-fields-on-console/preview.jpg",
    "meta": "components/console/date-time-fields-on-console/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/console/date-time-fields-on-console/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship",
+    "feel": "X, then A, and tonight is planned; the pad moves one solid block and the buttons at the bottom always say what A will do.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 3
+    },
+    "easy": [
+     "Saturday at 7:00 pm took five presses: Right, A, Up twice, A",
+     "Tonight at the usual time is two presses from anywhere in the picker",
+     "The shoulders keep the day of the month, there and back",
+     "A passed time is named at the top and A is dimmed"
+    ],
+    "hard": [
+     "Two quick presses of A on a day send the invites for the time already marked; nothing asks first",
+     "After Change it the screen offers Send invites again and does not say that invites have already gone out",
+     "A time far from 8:00 pm is a long walk in half hours, with no jump",
+     "The days stop on 7 November without a reason"
+    ],
+    "openIssues": [
+     "Two presses of A 120 ms apart on a day sent the invites; holding A did not",
+     "Nothing explains the last day that can be chosen",
+     "Reading from across a room and a real gamepad were not tested"
+    ],
+    "measured": {
+     "minTargetPx": 40,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.19
+    },
+    "tester": "player on the sofa fixing a night with three friends",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 7,
+    "fixed": 6
+   }
   },
   {
    "id": "confirmations-on-spatial",
@@ -22186,7 +22595,7 @@
    "origin": "sourced",
    "equivalentOf": "date-time-fields",
    "summary": "Twelve weeks on one page without scrolling: tap a day and it turns solid black. Page keys go further.",
-   "description": "Slow paper-like screens dislike scrolling and pop-ups, but they are sharp enough to show a whole season. Twelve weeks run on without a gap, with a heavy step where a month begins. Tapping a day redraws two squares and one line of text, nothing else. The page keys turn a full twelve weeks, and No date is one tap.",
+   "description": "Slow paper-like screens dislike scrolling and pop-ups, but they are sharp enough to show a whole season. Twelve weeks run on without a gap, with a heavy step where a month begins. Tapping a day redraws two squares and one line of text, nothing else. The page keys turn a full twelve weeks, and No date is one tap, with Put back in its place afterwards.",
    "level": "component",
    "tier": "specialist",
    "usefulness": 20,
@@ -22257,11 +22666,11 @@
     },
     {
      "input": "No date",
-     "does": "Removes the date"
+     "does": "Removes the date; Put back in the same place returns it"
     },
     {
      "input": "Tap 10 May",
-     "does": "Says that the day has passed"
+     "does": "Says beside the due date that the day has passed"
     },
     {
      "input": "Done",
@@ -22288,8 +22697,46 @@
    "demo": "components/eink/date-time-fields-on-eink/index.html",
    "preview": "components/eink/date-time-fields-on-eink/preview.jpg",
    "meta": "components/eink/date-time-fields-on-eink/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/eink/date-time-fields-on-eink/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship",
+    "feel": "Like marking a wall planner: 28 May was simply there to tap, and September was one page turn away. Nothing scrolls or slides.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "Any day in the next twelve weeks is one tap",
+     "The black square and the line at the top change together, with the distance in words",
+     "No date turns into Put back in the same place, and a double tap does not undo itself"
+    ],
+    "hard": [
+     "When the due date is on another page, nothing on the page shows where it is and there is no way to jump to it",
+     "The label Jun stands beside a row that starts with 31 May; only the heavy step sorts it out",
+     "The note that 10 May has passed is small and grey beside the date, easy to miss while looking at the square",
+     "With keys, a page turn puts the focus on the first day instead of the same place"
+    ],
+    "openIssues": [
+     "Walking to another page with the arrow keys does not announce the new range; the page keys do",
+     "Ghosting and refresh time of real e-paper were not tested, and each tap changes the grid and the line at the top"
+    ],
+    "measured": {
+     "minTargetPx": 44,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.19
+    },
+    "tester": "office manager with a pen and an e-ink planner",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 5,
+    "fixed": 4
+   }
   },
   {
    "id": "focus-ring-loupe-peaking",
@@ -22523,15 +22970,19 @@
     },
     {
      "input": "Friday 14 May at 2:00 pm for 1 h",
-     "does": "Shows a clash"
+     "does": "Shows a clash; the button then says Book anyway"
     },
     {
      "input": "Today with an early hour",
-     "does": "Shows a passed time"
+     "does": "Shows a passed time; Book it is off"
+    },
+    {
+     "input": "Before 8 am or after 6 pm",
+     "does": "Says that it is outside the day shown"
     },
     {
      "input": "Book it, then Undo",
-     "does": "Books and takes it back"
+     "does": "Books and takes it back; a change of posture keeps it"
     }
    ],
    "simulates": "The hinge is a two-way switch outside the component. A real app reads it from the system.",
@@ -22555,8 +23006,48 @@
    "demo": "components/foldable/date-time-fields-on-foldable/index.html",
    "preview": "components/foldable/date-time-fields-on-foldable/preview.jpg",
    "meta": "components/foldable/date-time-fields-on-foldable/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/foldable/date-time-fields-on-foldable/review.json",
+   "review": {
+    "score": 3.5,
+    "verdict": "ship",
+    "feel": "I roll the wheels below and watch the block slide along my day above; a clash shows at once, but I look for the gap myself.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 3,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "The block, the sentence and the button all change with the wheels, so a clash is seen before booking",
+     "Changing am or pm leaves the hour alone",
+     "A finished booking stays booked when the device is laid flat, with Undo beside it"
+    ],
+    "hard": [
+     "A clash names the other job but offers no free time, so finding one is trial and error",
+     "A quick drag runs on one or two rows; only a slow one stops where the finger does",
+     "Up on the keyboard goes to the earlier or smaller value, the opposite of most number fields",
+     "Laid flat, every day is its own Tab stop and the arrow keys do nothing: 28 May was about 20 Tabs from the switch"
+    ],
+    "openIssues": [
+     "No arrow keys between the days of the flat calendar",
+     "In a clash no free time is suggested",
+     "Text on the shaded fold is on a gradient, so its contrast was looked at and not measured",
+     "The fold, the reach and the stability of a real half-open device were not tested"
+    ],
+    "measured": {
+     "minTargetPx": 44,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.02
+    },
+    "tester": "heating engineer booking the next visit at a customer's table",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 9,
+    "fixed": 9
+   }
   },
   {
    "id": "opinion-group-map",

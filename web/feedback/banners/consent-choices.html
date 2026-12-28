@@ -41,7 +41,13 @@ let shop = 'desks', basket = 0;
 function drawShop() { const [name, list] = GOODS[shop]; $('#title').textContent = name; $$('.app .ui-tab').forEach((a) => a.hash === `#${shop}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); $('#goods').innerHTML = list.map(([n, p, i]) => `<li><span class="goods__pic"><svg viewBox="0 0 88 72" aria-hidden="true">${i}</svg></span><span>${n}</span><span class="ui-num">${ui.money(p)}</span><button type="button" class="ui-btn ui-btn--sm" data-add aria-label="Add ${n}">Add</button></li>`).join(''); }
 /* ---------- This option: yes and no weigh the same, and the choice stays open ---------- */
 const KINDS = [['stats', 'Counting visits', 'Which pages are used, without your name. Kept for 13 months.'], ['tips', 'Products picked for you', 'Remembers what you looked at in this shop. Kept for 6 months.'], ['ads', 'Advertising on other sites', 'Shared with 4 advertising companies. Kept for 3 months.']];
-let choice = null, view = 'ask', from = null, movedAt = 0; // choice: null until somebody answered
+let choice = null, view = 'ask', from = null; // choice: null until somebody answered
+/* On a phone "Save my choices" comes where "Choose" was, so a double press could save an answer nobody gave. Only a second press on the same spot, within half a second, is dropped. A press anywhere else counts at once. */
+let movedAt = -1e9, last = null; document.addEventListener('ui:open', () => { movedAt = performance.now(); }, true);
+for (const ev of ['mousedown', 'click']) document.addEventListener(ev, (e) => {
+  if (!e.detail) return; // from the keyboard
+  if (last && movedAt >= last.at && performance.now() - last.at < 500 && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 24) { e.stopPropagation(); e.preventDefault(); } else if (ev === 'click') last = { x: e.clientX, y: e.clientY, at: performance.now() };
+}, true);
 const box = $('#cookies'), all = (v) => Object.fromEntries(KINDS.map(([k]) => [k, v]));
 const said = () => { const on = KINDS.filter(([k]) => choice[k]).map(([, n]) => n.toLowerCase()); return !on.length ? 'Only necessary cookies are used.' : on.length === KINDS.length ? 'All cookies are allowed.' : `Necessary cookies are used, and the ones for ${on.join(' and ')}.`; };
 const cross = (l) => `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-c="close" aria-label="${l}">${ui.icon('x')}</button>`;
@@ -59,8 +65,6 @@ const room = () => document.body.style.setProperty('--room', view ? `${box.offse
 new ResizeObserver(room).observe(box);
 function answer(v) { choice = v; view = 'said'; draw(true); ui.say(`Saved. ${said()}`); }
 function leave() { const back = from; view = ''; from = null; draw(); (back || $('#title')).focus({ preventScroll: true }); }
-/* The panel has just changed: a second press meant for the old button must not hit the new one, which could save an answer nobody gave */
-for (const ev of ['mousedown', 'click']) document.addEventListener(ev, (e) => { if (e.detail && performance.now() - movedAt < 500 && box.contains(e.target)) { e.stopPropagation(); e.preventDefault(); } }, true);
 document.addEventListener('click', (e) => {
   const c = e.target.closest('[data-c]')?.dataset.c, a = e.target.closest('.app .ui-tab'), f = e.target.closest('[data-foot]');
   if (c === 'no') answer(all(false)); if (c === 'yes') answer(all(true)); if (c === 'pick') { view = 'pick'; draw(true); } if (c === 'save') answer(Object.fromEntries(KINDS.map(([k]) => [k, $(`[name=${k}]`).checked]))); if (c === 'close') leave();

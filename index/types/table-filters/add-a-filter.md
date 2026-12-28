@@ -8,7 +8,7 @@ Rebuild it with the product's own components.
 
 - Best for: Records with ten or more fields, where each person uses a different two or three
 - Avoid when: People are new to the data and need to see what can be filtered, or everybody uses the same three filters
-- Gains: Takes the same small space for five fields or fifty; Says "is not" and "match any", which rows of dropdowns cannot; Typing a value ("retail") finds it without knowing its field
+- Gains: Takes the same small space for five fields or fifty; Says "is not" and "match any", which rows of dropdowns cannot; Typing a value ("retail", "overdue") finds it without knowing its field
 - Costs: The possible filters are hidden behind a button; The slowest for a first filter: add, field, value, done; Three pressable parts and a cross in one small chip need care with fingers
 - Seen in: Linear (each part of a filter can be pressed to change it, F opens the menu), Notion, Shopify order lists
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/add-a-filter.html (add `?state=several`, `?state=none`, `?state=any`, `?state=old-value`, `?state=no-match`)
@@ -27,13 +27,15 @@ Rebuild it with the product's own components.
 2. Choose Industry. The box turns into the list of industries. A chip "Industry is choose…" appears at once, so it is clear where the answer goes
 3. Tick Software and Retail. The chip reads "Industry is Software, Retail" and the list follows each tick
 4. Press Done, Escape or anywhere outside. A chip without a value disappears
-5. Shortcut: type "retail" in the first step and choose "Industry is Retail". The chip is made and the box closes
-6. Press "is" on a chip and choose "is not". Press the value to open the same list again under the chip
-7. Press the cross to remove one. The focus goes to the next chip, or to Add filter when it was the last
+5. Or press Add filter again: the box goes back to the fields, for the next filter. It must not just close
+6. Shortcut: type "retail" or "overdue" in the first step and press Enter. The chip is made and the box closes
+7. Press "is" on a chip and choose "is not". Press the value to open the same list again under the chip
+8. Press the cross to remove one. The focus goes to the next chip, or to Add filter when it was the last
 
 ## Behaviour
 
 - One chip per field. Adding a field that is in use opens its values, with the earlier choice ticked
+- The first step searches everything that one press can set: values, ready ranges and ready days. What starts with the letters comes first, then the value with the most rows, so that "milton" and Enter gives Milton Keynes and not Hamilton
 - Values inside one field widen (software or retail). Different fields narrow (software and 11 to 50 employees).
 - "Match all" is the start. "Match any" changes the join between chips for all of them. For brackets (this and either of those) use a rule builder instead
 - One and two values are written out, from three on "Software +2", and all but one as "not Lost"
@@ -63,7 +65,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Chips wrap, 40 px high, with a 44 px cross. Add filter and every chip part open sheets from the bottom. Rows are 48 px.
+Chips wrap, 40 px high, with a 44 px cross. Add filter and every chip part open sheets from the bottom. Rows are 48 px. While somebody searches in it, the sheet keeps the height it opened with, so the search line stays under the thumb. The keyboard stays down until the search line is pressed.
 
 ## Accessibility
 
@@ -97,9 +99,9 @@ Chips wrap, 40 px high, with a 44 px cross. Add filter and every chip part open 
 
 ## Tested by agents, not by people
 
-- Feel: Slow for the first filter, then exact. The only pressed option where "not the lost ones" is said in so many words.
-- Reached 10 of 10 goals, 6 presses on average, ease 5.3 of 7
-- Easy: "is not" sits on the chip where one looks for it; Same steps at both widths; Removing one filter is a single press
-- Hard: Four presses for each filter; Nothing shows which fields exist until Add filter is pressed
+- Feel: Long-winded with the mouse, quick with the keyboard: "milton" Enter, "overdue" Enter. The chips then say exactly what was asked.
+- Reached 10 of 10 goals, 4.9 presses on average, ease 6.2 of 7
+- Easy: A value can be typed without knowing its field, days and amounts too; "is not" sits on the chip where one looks for it; Removing one filter is a single press
+- Hard: Seven to nine presses for two filters with the mouse; Nothing shows which fields exist until Add filter is pressed
 - Still open: Minor: the "is" part of a chip is 27 px wide and 38 px high on a phone.
 - Verdict: ship

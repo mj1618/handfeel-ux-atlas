@@ -111,9 +111,9 @@ Rebuild it with the product's own components.
 
 ## Tested by agents, not by people
 
-- Feel: Paste, read one line, go on. The numbers that are missing are named, so nobody counts the list a second time.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 6 of 7
-- Easy: Extra try: five order numbers from a message took three presses and a paste, and the wrong one was named at once; 40 pasted numbers became 37 ticked orders with one press; "Did they mean 4371?" put a swapped number right with one press, also in the pasted text; Orders stood in the order of the list, with the missing ones as grey lines between them; A table with four columns was read from the right column without a question; A list pasted into the search box opened the same box, filled
-- Hard: No help when the list is not written down anywhere; A whole email brings its phone number along: three pieces, listed as not found; Which orders were packed already is only counted after the run; On a phone the result starts below the box, and the list to compare with needs scrolling
+- Feel: Paste, read one line, go on. The missing numbers are named, so nobody counts the list again.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 5.8 of 7
+- Easy: 40 pasted numbers became 37 ticked orders with one press; "Did they mean 4371?" put a swapped number right with one press, also in the pasted text; The orders stood in the sequence of the list, with the missing ones as grey lines between them; Correcting, going on and selecting worked with the keyboard alone; Numbers pasted into the search box opened the same dialog, already filled
+- Hard: No help when the list is not written down anywhere; A whole email brings its phone number along: three pieces, listed as not found; Which orders were packed already is only counted after the run; On a phone the result starts below the box and needs scrolling
 - Still open: Phone numbers, dates and prices in a pasted email are listed as not found; After a correction, undo with the keyboard does not bring the old pasted text back
 - Verdict: ship

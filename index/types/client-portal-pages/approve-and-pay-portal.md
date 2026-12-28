@@ -4,12 +4,12 @@
 Open quotes and invoices with their lines, total and button on one page.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Trades, cleaners, repair and other service firms: a quote, a yes, an invoice.
 - Avoid when: Money is the smallest part, as in health or legal matters. It then feels like a till.
 - Gains: Approve and pay without opening a PDF; The whole price is in view: agreed, extras, paid, still to pay; Fewest presses for the firm to get its money
-- Costs: Says nothing about the work itself; Other requests are pushed to the side; Three or more open documents make a long page
+- Costs: Says little about the work: "on time" is a page away; Other requests are pushed to the side; Three or more open documents make a long page
 - Seen in: Jobber, YourTradebase
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/approve-and-pay-portal.html (add `?state=payment-failed`, `?state=all-paid`, `?state=new-project`, `?state=staff-view`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/approve-and-pay-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/approve-and-pay-portal-phone.jpg)
@@ -31,6 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Pay by the saved card in one press. The receipt goes into the files.
 4. Or choose bank transfer: the account and the reference appear, each with Copy. Press "I have sent the transfer".
 5. Not happy with a line? "Ask for a change" opens a message that already names the quote.
+6. Press a name in the table to read that quote or invoice with its lines, its state and Download.
 
 ## Behaviour
 
@@ -42,10 +43,13 @@ Rebuild it with the product's own components. Not tested yet.
 - After "I have sent the transfer" the state is "Transfer on its way" until the money arrives
 - What one of the two clients answers counts for both, and the line says who did it: "Daniel approved the extra lighting"
 - Prices include tax, and say so next to the total
+- After "Ask for a change" or "Ask Laura first" the request stays open and says so: "You asked for a change today. The answer comes within one working day."
+- A half-written message, a typed signature and a chosen option survive a closed window and a redraw of the page
+- For half a second after an answer the page ignores presses, so a double press cannot hit what moved up
 
 ## States
 
-- Payment failed: a red notice in the box, the card still chosen, and bank transfer as the other way
+- Payment failed: the figure on top says "The payment did not go through", with a red notice in the box, the card still chosen, and bank transfer as the other way
 - All paid: "Nothing to approve or pay", and when the last invoice comes
 - New project: one quote with its lines, no total yet
 - Finished: paid in full, all documents stay in the table
@@ -60,7 +64,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The two figures stand side by side, then the boxes, the table as cards, and the total. Both buttons of a box share one row.
+The two figures stand side by side, then the boxes, the table as cards, and the total. Both buttons of a box share one row. When a request of another kind is due earlier, it stands as one row right under the title, because the side column is far below.
 
 ## Accessibility
 
@@ -84,5 +88,14 @@ The two figures stand side by side, then the boxes, the table as cards, and the 
 
 ## Also consider
 
+- [Pay an invoice online](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages.md): Let a customer see what they owe, trust it, and pay it from a link.
 - [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md): See what you pay, fix a failed payment, get an invoice, or leave.
 - [Next step first](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/next-step-first-portal.md): The most urgent request is open on the page, ready to answer. The rest waits below.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a good invoice: the sum, the lines, the button. The work itself is elsewhere.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 5.6 of 7
+- Easy: Paying takes one press, objecting takes two: the fewest of all; Lines, total and what the whole job costs are in view before you sign; Every older quote and invoice opens from the table
+- Hard: Whether the work is on time takes a page change; On a phone the page is long, and the links stand at the end
+- Verdict: ship

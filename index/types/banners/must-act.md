@@ -53,7 +53,7 @@ Rebuild it with the product's own components.
 
 - Tab: the banner's button is the first stop on the page
 - Escape: closes the dialog, the banner stays
-- When it is solved, the focus is on the green banner
+- When it is solved, the focus is on the green banner, also when the dialog was closed before the bank answered
 
 ## On a phone
 
@@ -89,8 +89,8 @@ Text wraps, the button fills the width below it. Once it has scrolled away, a 56
 
 ## Tested by agents, not by people
 
-- Feel: Firm but fair: it stays, tells you the last day, and is solved in two presses from any page.
-- Reached 8 of 10 goals, 1 presses on average, ease 5.6 of 7
-- Easy: The date and the consequence are in the first sentence; On a phone the short line keeps the button in reach while scrolling; A grey Send button explains itself and offers to pay
-- Hard: Nothing removes it except solving it; On a phone it takes about 110 px above the header
+- Feel: Firm but fair: it does not leave, and it is solved in two presses.
+- Reached 8 of 10 goals, 0.8 presses on average, ease 5.8 of 7
+- Easy: After scrolling on a phone the short line still has the button; When sending is off, the grey Send button says why and offers to pay; The declined card gives a clear answer in the dialog
+- Hard: Cannot be put away, not even for an hour; On a phone it takes about 110 px above the header
 - Verdict: ship

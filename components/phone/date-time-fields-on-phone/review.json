@@ -1,0 +1,126 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "office manager booking a visit between two calls, one thumb",
+      "tasks": [
+        {
+          "task": "Move the start to 1:00 pm and check that the length stayed the same",
+          "completed": true,
+          "steps": 1,
+          "note": "A slow drag of three rows did it and the line still said 1 h 30 min. Doing it with taps failed: tapping two rows below 11 gave 10 pm."
+        },
+        {
+          "task": "Set the end to 8:00 am and find out what the app understood",
+          "completed": false,
+          "steps": 3,
+          "note": "With the end at 4:30 pm, tapping am gave 12:30 am, and the 8 key then gave 1:30 am. The line below did name the next day correctly."
+        },
+        {
+          "task": "Move the visit to 20 May and save it",
+          "completed": true,
+          "steps": 3,
+          "note": "Start day, 20, Save. The end moved along. Undo works."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "A tap or key that took the hour past noon, or changed am to pm, ended on a wrong hour: two rows below 11 am gave 10 pm, and am from 4:30 pm gave 12:30 am.",
+          "fixed": true,
+          "fix": "The wheels that only follow a change no longer write the values they pass on the way back into the time."
+        },
+        {
+          "severity": "minor",
+          "what": "Typing 8 on the hour wheel looked for the closest 8, which could be in the other half of the day.",
+          "fixed": true,
+          "fix": "A typed hour stays in the same half of the day."
+        },
+        {
+          "severity": "minor",
+          "what": "A drag cancelled by the system still changed the hour.",
+          "fixed": true,
+          "fix": "The wheel goes back to where the drag began."
+        },
+        {
+          "severity": "minor",
+          "what": "The saved message for an appointment that ends the next day read as if it ended before it began: 3:00 pm to 1:00 am.",
+          "fixed": true,
+          "fix": "The message adds the day it ends."
+        },
+        {
+          "severity": "minor",
+          "what": "Page Down did nothing in the month.",
+          "fixed": true,
+          "fix": "Page Up and Page Down go a month back or on."
+        },
+        {
+          "severity": "minor",
+          "what": "Turning on All day for an overnight appointment shortens it to the first day without saying so, except that the line reads 1 day.",
+          "fixed": false
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "field engineer rebooking a visit with one thumb between two jobs",
+    "feel": "The end time follows the start, so I only fix one thing; the wheels want a pause before you let go, or they roll one row too far.",
+    "easy": [
+      "Moving the start keeps the length: 10:00 am to 1:00 pm took the end to 2:30 pm, and the line still said 1 h 30 min",
+      "An end earlier than the start becomes the next day, on the chip and in words: 19 h 5 min, ends Saturday 15 May",
+      "Tapping a number on a wheel lands exactly on it, also past noon",
+      "Save and Cancel both offer Undo, and Undo after Cancel brought my changes back"
+    ],
+    "hard": [
+      "Letting go of a wheel while still moving adds a row: a 120 px drag meant for 1 pm ended on 2 pm in most tries",
+      "Tapping a crossed-out day in the End month shows nothing. The reason, That is before the start, is only spoken to screen readers",
+      "On the am/pm wheel the P key does nothing; the Down arrow does change it",
+      "Undo after Save closes the message without a visible word that the visit is no longer saved"
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 4,
+      "comfort": 3,
+      "feedback": 4,
+      "forgiveness": 4,
+      "delight": 3
+    },
+    "tasks": [
+      {
+        "task": "Move the start to 1:00 pm and check that the length stayed the same",
+        "completed": true,
+        "steps": 2,
+        "note": "The drag rolled to 2 pm, one tap on 1 corrected it. The line still said 1 h 30 min."
+      },
+      {
+        "task": "Set the end to 8:00 am and find out what the app understood",
+        "completed": true,
+        "steps": 4,
+        "note": "Open the end, tap am, drag the hour, drag the minutes. One try stopped at 8:05, the next landed on 8:00. By keyboard, 8 and then 0 did it. The line named the next day."
+      },
+      {
+        "task": "Move the visit to 20 May and save it",
+        "completed": true,
+        "steps": 3,
+        "note": "Start day, 20, Save. The end moved along and the message named both days."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 44,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 5.02
+    },
+    "openIssues": [
+      "No blind first-use result was available, so first presses by somebody new are untested",
+      "Minor: a refused end day gives no visible reason",
+      "Minor: Undo after Save confirms only to screen readers, and focus falls back to the page",
+      "Minor: All day on an overnight appointment shortens it to one day, as noted in round 1. Not tried again",
+      "The feel of the wheels under a real thumb, and any ticks of haptics, cannot be judged in a browser"
+    ],
+    "verdict": "ship-with-caveats"
+  }
+}

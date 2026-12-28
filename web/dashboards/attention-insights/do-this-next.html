@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next best action cards</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-page { max-width: 1040px; gap: var(--sp-5); }
+  .head { display: grid; gap: 2px; } .head h1 { margin: 0; } .head p { margin: 0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: var(--sp-4); margin: 0; padding: 0; list-style: none; }
+  .card { min-width: 0; display: grid; align-content: start; grid-template-rows: auto auto 1fr auto; gap: 4px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+  .card:focus { outline: 0; } .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .card__when { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .card h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; text-wrap: balance; }
+  .card__body { display: grid; align-content: start; gap: 8px; justify-items: start; }
+  .card__body > p { margin: 0; text-wrap: pretty; }
+  .card__body .ui-btn--link { margin-left: -3px; }
+  .card__do { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .card__do .is-end { margin-left: auto; }
+  .note { width: 100%; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); white-space: pre-line; }
+  .card--settled { background: var(--bg); align-content: center; grid-template-rows: none; }
+  .settled { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 12px; }
+  .settled > .ui-icon { margin-top: 1px; color: var(--text-muted); }
+  .settled h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .settled p { margin: 0; font-size: var(--fs-13); color: var(--text-muted); }
+  .settled .ui-btn { justify-self: start; margin: 8px 0 0; }
+  .whys { width: 100%; display: grid; margin: 4px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .whys button { width: 100%; min-height: 44px; display: grid; gap: 0; padding: 8px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .whys button:hover { background: var(--wash-1); } .whys small { font-size: var(--fs-13); color: var(--text-muted); }
+  .fail { width: 100%; display: flex; gap: 8px; margin: 0; color: var(--bad); font-size: var(--fs-13); } .fail .ui-icon { flex: none; }
+  .foot { display: flex; justify-content: center; }
+  .empty { border: 1px solid var(--line); border-radius: var(--r-lg); }
+  @media (max-width: 640px) { .card { padding: 16px; } .card__do > .ui-btn { flex: 1 0 auto; } .card__do .is-end { margin-left: 0; } .foot .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><h1 class="ui-title">Next steps</h1><p class="ui-muted" id="lead" aria-live="polite"></p></header>
+  <ol class="cards" id="cards"></ol>
+  <div class="foot" id="foot" hidden><button class="ui-btn" id="more"></button></div>
+  <section class="ui-empty empty" id="empty" hidden><i data-ui-art="done"></i><h2 class="ui-title">Nothing needs you right now</h2><p>We looked at 240 customers, 38 open quotes and 61 invoices at 9:00 am. The next look is at 1:00 pm.</p><div class="ui-empty__actions"><button class="ui-btn" id="finished">See what was finished today</button></div></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="later" popover aria-label="Bring it back">
+  <div class="ui-menu__label">Bring it back</div>
+  <button class="ui-menu__item" data-later="today at 1:00 pm"><i data-ui-icon="clock"></i><span>Later today</span><span class="ui-menu__end">1:00 pm</span></button>
+  <button class="ui-menu__item" data-later="tomorrow at 8:00 am"><i data-ui-icon="clock"></i><span>Tomorrow</span><span class="ui-menu__end">8:00 am</span></button>
+  <button class="ui-menu__item" data-later="on Monday 4 January"><i data-ui-icon="calendar"></i><span>Next week</span><span class="ui-menu__end">Mon 4 Jan</span></button>
+</div>
+<div class="ui-menu ui-menu--sheet" id="who" popover aria-label="Who takes the clean">
+  <div class="ui-menu__label">Free on Thursday from 5 pm</div>
+  <button class="ui-menu__item" data-who="Grace"><span class="ui-avatar ui-avatar--sm ui-avatar--1">GO</span><span class="ui-two"><span>Grace Okonjo</span><small>Has cleaned there twice</small></span></button>
+  <button class="ui-menu__item" data-who="Dev"><span class="ui-avatar ui-avatar--sm ui-avatar--3">DA</span><span class="ui-two"><span>Dev Anand</span><small>Has not been there yet</small></span></button>
+</div>
+
+<script>
+  /* Larkfield Cleaning: 240 customers, 5 teams. The same invented business in every option of this type. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, NOW = '9:12 am', state = ui.state;
+  let items = [
+    { id: 'call', when: 'Today', title: 'Call Hollis & Grant about Friday’s missed clean', why: 'The team could not get in at 6 pm. They have been a customer for 4 years and pay $680 a month.', kind: 'call', go: 'Call Ruth Hollis', phone: '0491 570 156', who: 'Hollis & Grant' },
+    { id: 'quote', when: 'By Wednesday 30 December', title: 'Follow up the $1,240 quote for Priya Raman', why: 'Sent 6 days ago and opened twice. She needs the clean done by 8 January.', kind: 'send', go: 'Send follow-up', what: 'Follow-up', who: 'Priya Raman',
+      text: 'Hi Priya,\nI can still do your end of lease clean before 8 January. Monday 4 or Tuesday 5 would work. Would you like me to hold one of them?\nNora, Larkfield Cleaning' },
+    { id: 'cover', when: 'By Thursday 31 December', title: 'Give Grace the clean at Bellamy Dental Care', why: 'Tomasz is on leave on Thursday. Grace is free from 5 pm and has cleaned there twice.', kind: 'assign', go: 'Assign Grace', who: 'Bellamy Dental Care' },
+    { id: 'match', when: 'By Thursday 31 December', title: 'Check if Northgate Physio has paid', why: 'INV-2051 for $412.50 is 9 days late. The same amount came in on Thursday without a name, so it may be theirs.', kind: 'match', go: 'Match the payment', who: 'Northgate Physio' }];
+  if (state === 'many') {
+    const people = ['Margaret Sorensen', 'The Okafor family', 'Wexford Street Early Learning Centre and Community Kitchen', 'Pilar Quintana', 'Tide Street Dental', 'Jonah Whitlock', 'Meridian Bookkeeping', 'Ellery & Sons', 'Anneke de Vries', 'Harrow Lane Vet', 'Samuel Adeyemi', 'Cobalt Studio', 'Ingrid Halvorsen'];
+    for (let n = 0; n < 26; n++) {
+      const who = people[n % 13], amount = 145 + (n * 37) % 420, days = 5 + (n * 5) % 11;
+      items.push(n % 2 ? { id: `r${n}`, when: 'This week', title: `Remind ${who} about INV-${2010 + n}`, why: `$${amount}.00, ${days} days late. No reminder has gone out yet.`, kind: 'send', go: 'Send reminder', what: 'Reminder', who, text: `Hello,\nINV-${2010 + n} for $${amount}.00 was due ${days} days ago. You can pay it from the link on the invoice.\nNora, Larkfield Cleaning` }
+        : { id: `q${n}`, when: 'This week', title: `Follow up the $${amount * 2} quote for ${who}`, why: `Sent ${days} days ago and not opened. Most people answer within 4 days.`, kind: 'send', go: 'Send follow-up', what: 'Follow-up', who, text: `Hello,\nDid my quote for $${amount * 2} reach you? I am happy to change it.\nNora, Larkfield Cleaning` });
+    }
+  }
+  if (state === 'empty') items = [];
+  const STEP = 4; let shown = STEP;
+  items.forEach((i) => { i.is = 'open'; });
+  const settle = (i, icon, title, sub, back = 'Undo') => Object.assign(i, { is: 'settled', shown: { icon, title, sub, back } });
+
+  function body(i, first) {
+    const main = `ui-btn is-main${first ? ' ui-btn--primary' : ''}`;
+    if (i.is === 'settled') {
+      const s = i.shown;
+      return `<div class="settled">${ui.icon(s.icon)}<div><h2>${esc(s.title)}</h2><p>${esc(s.sub)}</p>${s.back ? `<button class="ui-btn ui-btn--sm" data-do="back">${s.back}</button>` : ''}</div></div>`;
+    }
+    if (i.is === 'reached') return `<p class="card__when">${esc(i.who)}</p><h2>Did you reach Ruth Hollis?</h2><div class="card__body"><p>Her number is <b class="ui-num">${i.phone}</b>. The next free time for the missed clean is tomorrow at 6 pm.</p></div><div class="card__do"><button class="${main}" data-do="yes">Yes, it is sorted</button><button class="ui-btn" data-do="noanswer">No answer</button><button class="ui-btn ui-btn--ghost is-end" data-do="keep">Back</button></div>`;
+    if (i.is === 'why') return `<p class="card__when">${esc(i.title)}</p><h2>Why is it not needed?</h2><div class="card__body"><ul class="whys">
+      <li><button data-no="done"><span>It is already done</span><small>We close it</small></button></li><li><button data-no="never"><span>Not for this customer</span><small>We stop suggesting this for ${esc(i.who)}</small></button></li><li><button data-no="wrong"><span>The suggestion is wrong</span><small>We look at what we got wrong</small></button></li></ul></div><div class="card__do"><button class="ui-btn" data-do="keep">Keep it</button></div>`;
+    const extra = i.text ? `<button class="ui-btn ui-btn--link" data-do="read" aria-expanded="${!!i.read}">${i.read ? 'Hide the message' : 'Read the message'}</button>${i.read ? `<div class="note">${esc(i.text)}</div>` : ''}` : i.kind === 'assign' ? '<button class="ui-btn ui-btn--link" data-do="who" aria-haspopup="menu">Choose somebody else</button>' : '';
+    return `<p class="card__when">${i.when}</p><h2>${esc(i.title)}</h2><div class="card__body"><p>${esc(i.why)}</p>${extra}${i.failed ? `<p class="fail" role="alert">${ui.icon('alert', 'sm')}<span>Not sent: our mail service did not answer. Nothing went out.</span></p>` : ''}</div>
+      <div class="card__do"><button class="${main}" data-do="go"${i.is === 'busy' ? ' aria-busy="true"' : ''}>${i.failed ? 'Try again' : i.go}</button><button class="ui-btn" data-do="later" aria-haspopup="menu">Later</button><button class="ui-btn ui-btn--ghost" data-do="no">Not needed</button></div>`;
+  }
+  function lead() {
+    const open = items.filter((i) => i.is !== 'settled').length;
+    $('lead').textContent = !items.length ? 'Monday 28 December' : open ? `${open} ${open === 1 ? 'thing' : 'things'} worth doing, most urgent first` : 'All done. New ones appear at 1:00 pm.';
+  }
+  function draw() {
+    const top = items.find((i) => i.is !== 'settled');
+    $('cards').innerHTML = items.slice(0, shown).map((i) => `<li class="card${i.is === 'settled' ? ' card--settled' : ''}" data-id="${i.id}" tabindex="-1">${body(i, i === top)}</li>`).join('');
+    const left = items.length - shown; $('foot').hidden = left <= 0; $('more').textContent = `Show ${Math.min(STEP, left)} more of ${left}`;
+    $('empty').hidden = items.length > 0; $('cards').hidden = !items.length; lead();
+  }
+  /* Only the card that changed is drawn again. Its height is held for a second, so no button slides under the pointer. */
+  function redraw(i, focus) {
+    const el = document.querySelector(`[data-id="${i.id}"]`), was = el.offsetHeight, top = items.find((x) => x.is !== 'settled');
+    el.classList.toggle('card--settled', i.is === 'settled'); el.innerHTML = body(i, i === top);
+    clearTimeout(el.hold); el.style.minHeight = `${was}px`; el.hold = setTimeout(() => { el.style.minHeight = ''; }, 1000);
+    document.querySelectorAll('.card').forEach((c) => c.querySelector('.is-main')?.classList.toggle('ui-btn--primary', c.dataset.id === top?.id));
+    (focus && el.querySelector(focus) || el).focus({ preventScroll: true, focusVisible: false }); lead();
+    if (i.is === 'settled') ui.say(`${i.shown.title}. ${i.shown.sub}`);
+  }
+  function send(i) {
+    i.is = 'busy'; i.failed = false; redraw(i, '[data-do="go"]');
+    setTimeout(() => {
+      if (state === 'failed' && !i.tried) { i.tried = true; i.is = 'open'; i.failed = true; return redraw(i, '[data-do="go"]'); }
+      settle(i, 'send', `${i.what} to ${i.who} goes out in 10 seconds`, 'By email, from your address.', 'Stop it'); redraw(i, '[data-do="back"]');
+      i.timer = setTimeout(() => { settle(i, 'check', `${i.what} sent to ${i.who}`, `At ${NOW}, by email. We tell you when there is an answer.`, ''); redraw(i); }, 10000);
+    }, 700);
+  }
+  let current;
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.card button'); if (!b) return;
+    const i = items.find((x) => x.id === b.closest('.card').dataset.id), d = b.dataset.do; current = i;
+    if (b.dataset.no) { ({ done: () => settle(i, 'check', 'Closed as already done', i.title), never: () => settle(i, 'x', `We will not suggest this for ${i.who} again`, i.title), wrong: () => settle(i, 'flag', 'Marked as wrong', 'We check the rule behind it before it suggests anything else.') })[b.dataset.no](); return redraw(i, '[data-do="back"]'); }
+    if (d === 'go') {
+      if (i.kind === 'call') { i.is = 'reached'; redraw(i, '.is-main'); }
+      if (i.kind === 'send') send(i);
+      if (i.kind === 'assign') { settle(i, 'check', 'Grace has the clean on Thursday at 5 pm', 'It is on her schedule, and she has a message.'); redraw(i, '[data-do="back"]'); }
+      if (i.kind === 'match') { settle(i, 'check', 'INV-2051 is paid', 'Matched with $412.50 from Thursday 24 December.'); redraw(i, '[data-do="back"]'); }
+    }
+    if (d === 'yes') { settle(i, 'check', 'You spoke to Ruth Hollis', `At ${NOW}. The call is in the customer’s history.`); redraw(i, '[data-do="back"]'); }
+    if (d === 'noanswer') { settle(i, 'clock', 'No answer from Ruth Hollis', `You tried at ${NOW}. This comes back today at 1:00 pm.`); redraw(i, '[data-do="back"]'); }
+    if (d === 'no') { i.is = 'why'; redraw(i, '.whys button'); }
+    if (d === 'keep') { i.is = 'open'; redraw(i, '.is-main'); }
+    if (d === 'back') { clearTimeout(i.timer); i.is = 'open'; redraw(i, '.is-main'); ui.say('Open again'); }
+    if (d === 'read') { i.read = !i.read; redraw(i, '[data-do="read"]'); }
+    if (d === 'later') ui.show($('later'), b), $('later').querySelector('.ui-menu__item').focus({ focusVisible: false });
+    if (d === 'who') ui.show($('who'), b), $('who').querySelector('.ui-menu__item').focus({ focusVisible: false });
+  });
+  $('later').addEventListener('click', (e) => { const x = e.target.closest('[data-later]'); if (!x) return; ui.hide($('later')); settle(current, 'clock', `Back ${x.dataset.later}`, current.title); redraw(current, '[data-do="back"]'); });
+  $('who').addEventListener('click', (e) => { const x = e.target.closest('[data-who]'); if (!x) return; ui.hide($('who')); settle(current, 'check', `${x.dataset.who} has the clean on Thursday at 5 pm`, 'It is on the schedule, with a message to them.'); redraw(current, '[data-do="back"]'); });
+  $('more').onclick = () => { const from = shown; shown += STEP; draw(); document.querySelector(`[data-id="${items[from].id}"]`)?.focus({ focusVisible: false }); };
+  $('finished').onclick = () => ui.toast('The list of finished steps opens here. It is not part of this demo.', { kind: 'info' });
+
+  if (state === 'answered') {
+    settle(items[0], 'user', 'Dev already called Hollis & Grant', 'At 8:55 am. The missed clean is now tomorrow at 6 pm.', '');
+    settle(items[1], 'check', 'Follow-up sent to Priya Raman', `At ${NOW}, by email. We tell you when there is an answer.`, '');
+    settle(items[2], 'clock', 'Back tomorrow at 8:00 am', items[2].title);
+  }
+  if (state === 'not-needed') items[1].is = 'why';
+  if (state === 'failed') { items[1].failed = true; items[1].tried = true; }
+  draw();
+</script>
+</body>
+</html>

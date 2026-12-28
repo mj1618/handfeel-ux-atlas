@@ -82,3 +82,4 @@ Columns become nested boxes: what a box is made of opens right under it, a step 
 - [Metric explorer](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-explorer.md): Pick a measure, a split and limits at the side. One large chart answers.
 - [Stat with breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
 - [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
+- [To-do cards and insights](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inactive customer alerts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 1160px; gap: var(--sp-5); }
+  .head h1, .head p { margin: 0; }
+  .panes { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; align-items: start; }
+  .list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); }
+  .p { border-bottom: 1px solid var(--line); }
+  .p > button { width: 100%; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) 92px; gap: 4px 24px; align-items: center; padding: 14px 12px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .p > button:hover { background: var(--wash-1); } .p > button[aria-current] { background: var(--wash-accent); box-shadow: inset 2px 0 var(--accent); }
+  .p b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .p small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .p .end { text-align: right; font-variant-numeric: tabular-nums; }
+  .track { display: block; width: 100%; height: 26px; overflow: visible; } .track line { stroke: var(--line-press); stroke-width: 1; } .track .is-gap { stroke: var(--warn); stroke-width: 2; } .track .is-v { fill: var(--text-muted); } .track .is-miss { fill: var(--surface); stroke: var(--warn); stroke-width: 1.5; } 
+  .key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 8px; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; align-items: center; gap: 6px; } .key span { width: 9px; height: 9px; border-radius: 50%; background: var(--text-muted); } .key .is-miss { background: none; border: 1.5px solid var(--warn); }
+  .msg { position: sticky; top: 24px; display: grid; gap: 14px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .msg h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: balance; } .msg p { margin: 0; }
+  .msg .ui-textarea { min-height: 236px; } .do { display: flex; flex-wrap: wrap; gap: 8px; }
+  .settled { display: flex; align-items: center; gap: 12px; padding: 14px 12px; background: var(--bg); } .settled div { flex: 1; min-width: 0; } .settled p { margin: 0; } .settled .ui-icon { flex: none; color: var(--text-muted); }
+  .p:focus { outline: 0; } .note { margin: 0; font-size: var(--fs-13); color: var(--text-muted); }
+  .back { display: grid; grid-template-columns: minmax(0, 1fr) auto; } 
+  #phone .msg { border: 0; padding: 0; position: static; }
+  @media (max-width: 860px) { .panes { grid-template-columns: minmax(0, 1fr); } #side { display: none; } }
+  @media (max-width: 640px) { .p > button { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 0; } .p > button[aria-current] { background: none; box-shadow: none; } .p .track { grid-column: 1 / -1; grid-row: 2; } .settled { padding: 14px 0; background: none; } .msg .do .ui-btn { flex: 1 0 auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><h1 class="ui-title" id="title"></h1><p class="ui-muted" id="lead"></p></header>
+  <div class="panes" id="panes"><section aria-label="Customers who are late"><ul class="key" aria-hidden="true"><li><span></span>A booking</li><li><span class="is-miss"></span>Usual time, no booking</li></ul><ul class="list" id="list"></ul><button class="ui-btn ui-btn--block" id="more" style="margin-top:16px" hidden></button></section><aside id="side" aria-label="Message"></aside></div>
+  <section class="ui-empty" id="empty" hidden><i data-ui-art="calendar"></i><h2 class="ui-title">Everybody books as usual</h2><p>We compare 222 customers with their own habit every morning. 18 others have booked fewer than 4 times, so they have no habit yet.</p></section>
+  <p class="note" id="note">18 customers have booked fewer than 4 times. They have no habit yet, so they are never listed.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="phone" aria-label="Message"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body" id="phone-b"></div></dialog>
+<div class="ui-menu ui-menu--sheet" id="ok" popover aria-label="There is a reason"><div class="ui-menu__label">What is the reason?</div>
+  <button class="ui-menu__item" data-ok="away"><i data-ui-icon="clock"></i><span>Away for a while</span></button><button class="ui-menu__item" data-ok="rarer"><i data-ui-icon="calendar"></i><span>They now book less often</span></button><button class="ui-menu__item" data-ok="gone"><i data-ui-icon="x"></i><span>Moved or left us</span></button></div>
+
+<script>
+  /* Larkfield Cleaning: 240 customers, 5 teams. The same invented business in every option of this type. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state, T = ui.date.today(), SPAN = 44; // weeks shown
+  const ago = (w) => { const d = ui.date.addDays(T, -Math.round(w * 7)); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`; };
+  // every: usual weeks between bookings. last: weeks since the last one. each: what one booking is worth.
+  const make = (id, name, every, last, each, job, seed, extra = {}) => { const v = []; for (let w = last, k = 0; w < SPAN; w += every + ((seed + k * 7) % 5 - 2) * every * 0.05, k++) v.push(w); return { id, name, every, last, each, job, v, year: Math.round(52 / every * each / 10) * 10, late: last - every, is: '', ...extra }; };
+  let P = [
+    make('birchall', 'Tom and Edith Birchall', 5, 9, 165, 'home clean', 3), make('dental', 'Tide Street Dental', 2, 6, 210, 'evening clean', 1, { office: true, person: 'Salma' }),
+    make('quintana', 'Pilar Quintana', 4, 7, 165, 'home clean', 4), make('centre', 'Harbour Street Community Hall and Neighbourhood Learning Centre', 8, 13, 640, 'kitchen deep clean', 2, { office: true, person: 'Joan' }), make('whitlock', 'Jonah Whitlock', 6, 9, 165, 'home clean', 5)];
+  if (state === 'many') ['Anneke de Vries', 'Samuel Adeyemi', 'Cobalt Studio', 'Ingrid Halvorsen', 'Harrow Lane Vet', 'Mara Lindqvist', 'Tobias Renner', 'Leila Farahani', 'Owen Castellane', 'Ruth Abernathy-Kowalczyk', 'Hugo Marchetti', 'Beatriz Nakamura', 'Ellery & Sons', 'Meridian Bookkeeping', 'Clara Novotny', 'Ezra Lindholm', 'Ada Fitzwilliam', 'Milo Brannagh', 'Sofia Petrakis'].forEach((n, k) => P.push(make(`x${k}`, n, 3 + k % 5, Math.ceil((3 + k % 5) * 1.5) + (k % 3), 145 + (k % 4) * 20, 'home clean', k)));
+  // Worth a year times how late, counted in their own rhythm: a missed fortnight weighs more than a missed fortnight in a yearly habit.
+  P.sort((a, b) => b.year * (b.late / b.every) - a.year * (a.late / a.every));
+  if (state === 'empty') P = [];
+  const weeks = (n) => `${Math.round(n)} ${Math.round(n) === 1 ? 'week' : 'weeks'}`, first = (p) => p.person ?? p.name.split(' and ')[0].split(' ')[0];
+  const text = (p) => p.text ?? `Hi ${p.id === 'birchall' ? 'Tom and Edith' : first(p)},\n\nYour last ${p.job} was on ${ago(p.last)}, and you usually book every ${weeks(p.every)}. Would you like the same team again? Wednesday 6 or Friday 8 January are free.\n\nIf something was not right last time, please tell me.\n\nNora, Larkfield Cleaning`;
+  const x = (w) => 98 - (w / SPAN) * 96;
+  function track(p) {
+    const miss = []; for (let w = p.last - p.every; w > 0.4; w -= p.every) miss.push(w);
+    return `<svg class="track" role="img" aria-label="Last booking ${weeks(p.last)} ago, usually every ${weeks(p.every)}"><line x1="${x(SPAN)}%" x2="${x(p.last)}%" y1="13" y2="13"/><line class="is-gap" x1="${x(p.last)}%" x2="98%" y1="13" y2="13"/>${p.v.map((w) => `<circle class="is-v" cx="${x(w)}%" cy="13" r="4"/>`).join('')}${miss.map((w) => `<circle class="is-miss" cx="${x(w)}%" cy="13" r="4"/>`).join('')}</svg>`;
+  }
+  let sel = P[0]?.id, shown = 8;
+  function settle(p, icon, title, sub, undo = 'Undo') { p.is = { icon, title, sub, undo }; }
+  if (state === 'sent') { settle(P[0], 'send', `Message sent to ${P[0].name}`, 'At 9:12 am, by email. If they book, you see it here.', ''); sel = P[1].id; }
+  if (state === 'excused') { settle(P[0], 'calendar', `${P[0].name} now books every ${weeks(P[0].last)}`, `We expect them around ${ago(-2)}, and tell you if they do not come.`); sel = P[1].id; }
+  const row = (p) => p.is ? `<li class="p" data-id="${p.id}" tabindex="-1"><div class="settled">${ui.icon(p.is.icon)}<div><p>${esc(p.is.title)}</p><small>${esc(p.is.sub)}</small></div>${p.is.undo ? `<button class="ui-btn ui-btn--sm" data-undo>${p.is.undo}</button>` : ''}</div></li>`
+    : `<li class="p" data-id="${p.id}" tabindex="-1"><button${p.id === sel ? ' aria-current="true"' : ''}><span><b>${esc(p.name)}</b><small>Every ${weeks(p.every)}, now ${weeks(p.last)}</small></span>${track(p)}<span class="end">$${p.year.toLocaleString('en-AU')}<small>a year</small></span></button></li>`;
+  function draw(focus) {
+    const n = P.filter((p) => !p.is).length;
+    $('title').textContent = !P.length ? 'Late customers' : n ? `${n} regular ${n === 1 ? 'customer is' : 'customers are'} late` : 'You have answered them all'; $('lead').textContent = P.length ? 'Late against their own habit, not against an average. Most to lose first.' : 'Checked today at 6:00 am';
+    $('panes').hidden = $('note').hidden = !P.length; $('empty').hidden = P.length > 0;
+    $('list').innerHTML = P.slice(0, shown).map(row).join(''); $('more').hidden = P.length <= shown; $('more').textContent = `Show ${P.length - shown} more`;
+    if (focus) document.querySelector(focus)?.focus({ preventScroll: true, focusVisible: false });
+  }
+  function message(into) {
+    const p = P.find((k) => k.id === sel); $('side').innerHTML = ''; $('phone-b').innerHTML = ''; if (!p || p.is) return;
+    into.innerHTML = `<div class="msg" data-for="${p.id}"><div><h2>Write to ${esc(p.name)}</h2><p class="ui-small ui-muted">Last ${p.job} on ${ago(p.last)}. ${weeks(p.late)} later than usual.</p></div><div class="ui-field"><label class="ui-label" for="t">Email</label><textarea class="ui-textarea" id="t">${esc(text(p))}</textarea></div><div class="do"><button class="ui-btn ui-btn--primary" id="send">Send</button><button class="ui-btn" id="reason" aria-haspopup="menu">There is a reason${ui.icon('chevron-down', 'sm')}</button></div></div>`;
+  }
+  const narrow = () => innerWidth <= 860;
+  function answered(p) {
+    if ($('phone').open) ui.close('phone');
+    draw(`[data-id="${p.id}"]`); ui.say(p.is.title);
+    const next = P.find((k) => !k.is); sel = next?.id;
+    // The next message is offered, not opened: no new Send button lands where the pointer is.
+    $('side').innerHTML = next ? `<div class="msg"><div>${ui.icon('check')}<h2>${esc(p.is.title)}</h2></div><button class="ui-btn" id="next">Next: ${esc(next.name)}</button></div>` : '';
+  }
+  document.addEventListener('input', (e) => { if (e.target.id === 't') P.find((p) => p.id === sel).text = e.target.value; });
+  $('list').addEventListener('click', (e) => {
+    const li = e.target.closest('[data-id]'); if (!li) return; const p = P.find((k) => k.id === li.dataset.id);
+    if (e.target.closest('[data-undo]')) { clearTimeout(p.timer); if (p.was) [p.every, p.was] = [p.was, 0]; p.is = ''; sel = p.id; draw(`[data-id="${p.id}"] button`); if (!narrow()) message($('side')); return; }
+    if (p.is) return; sel = p.id; $('list').querySelectorAll('[aria-current]').forEach((b) => b.removeAttribute('aria-current')); li.querySelector('button').setAttribute('aria-current', 'true');
+    if (narrow()) { message($('phone-b')); ui.open('phone', li.querySelector('button')); } else message($('side'));
+  });
+  document.addEventListener('click', (e) => {
+    const id = e.target.closest('button')?.id, p = P.find((k) => k.id === sel);
+    if (id === 'send') { settle(p, 'send', `Message to ${p.name} goes out in 10 seconds`, 'By email, from your address.', 'Stop it'); answered(p); p.timer = setTimeout(() => { settle(p, 'send', `Message sent to ${p.name}`, 'At 9:12 am, by email. If they book, you see it here.', ''); const li = document.querySelector(`[data-id="${p.id}"]`), had = li?.contains(document.activeElement); draw(had ? `[data-id="${p.id}"]` : ''); }, 10000); }
+    if (id === 'reason') { ui.show($('ok'), e.target.closest('button'), { align: 'end' }); $('ok').querySelector('button').focus({ focusVisible: false }); }
+    if (id === 'next') { draw(); message($('side')); $('side').querySelector('.msg').tabIndex = -1; $('side').querySelector('.msg').focus({ focusVisible: false }); }
+    if (id === 'more') { shown = P.length; draw(`.p:nth-child(9) button`); }
+  });
+  $('ok').addEventListener('click', (e) => { const x = e.target.closest('[data-ok]'); if (!x) return; ui.hide($('ok')); const p = P.find((k) => k.id === sel);
+    if (x.dataset.ok === 'away') settle(p, 'clock', `${p.name}: away for a while`, `We look again on ${ago(-8)}.`);
+    if (x.dataset.ok === 'rarer') settle(p, 'calendar', `${p.name} now books every ${weeks(p.last)}`, `We expect them around ${ago(-2)}, and tell you if they do not come.`);
+    if (x.dataset.ok === 'gone') settle(p, 'x', `${p.name}: moved or left`, 'Not listed here again. Their history stays.');
+    answered(p); });
+  draw(); if (P.length && !narrow()) message($('side'));
+  addEventListener('resize', () => { if (!narrow() && !$('side').innerHTML && !$('phone').open && P.length) message($('side')); });
+</script>
+</body>
+</html>

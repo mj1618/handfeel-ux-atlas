@@ -82,9 +82,12 @@ document.addEventListener('click', (e) => {
   if (s) { const id = s.dataset.send; onSend(id); $('#title').focus({ preventScroll: true }); }
 });
 /* ---------- Paying ---------- */
-/* A double press opens a dialog once: for half a second the second press cannot close it or hit a button in it */
-let openedAt = 0; document.addEventListener('ui:open', () => { openedAt = performance.now(); }, true);
-for (const ev of ['mousedown', 'click']) document.addEventListener(ev, (e) => { if (e.detail && performance.now() - openedAt < 500 && e.target.closest?.('dialog')) { e.stopPropagation(); e.preventDefault(); } }, true);
+/* A double press opens a dialog or the list once, and hides a notice without hitting the "Show again" that takes the place of the cross. Only a second press on the same spot, within half a second, is dropped. A press anywhere else counts at once. */
+let movedAt = -1e9, last = null; document.addEventListener('ui:open', () => { movedAt = performance.now(); }, true);
+for (const ev of ['mousedown', 'click']) document.addEventListener(ev, (e) => {
+  if (!e.detail) return; // from the keyboard
+  if (last && movedAt >= last.at && performance.now() - last.at < 500 && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 24) { e.stopPropagation(); e.preventDefault(); } else if (ev === 'click') last = { x: e.clientX, y: e.clientY, at: performance.now() };
+}, true);
 let paying = false;
 $('#pay').addEventListener('ui:open', () => { $('#payerr').hidden = true; });
 $('#payform').addEventListener('submit', (e) => {
@@ -112,6 +115,7 @@ let list = [], open = false;
 function load() { list = (SETS[ui.state] || SETS.default).map((id) => ({ id, ...ALL[id], gone: '' })).sort((a, b) => a.rank - b.rank); open = ui.state === 'open'; draw(); }
 const row = (n, tail) => n.gone ? note({ id: n.id, kind: n.gone === 'done' ? 'good' : 'quiet', icon: n.gone === 'done' ? '' : 'eye-off', title: n.gone === 'done' ? n.done : 'Hidden.', text: n.gone === 'done' ? '' : n.title, actions: [...(n.gone === 'hid' ? [{ label: 'Show again', act: 'back' }] : []), ...(tail || [])] }) : note({ ...n, close: n.close && `Hide: ${n.title}`, actions: [...n.actions, ...(tail || [])] });
 function draw(focus) {
+  movedAt = performance.now();
   const slot = $('#slot'), [first, ...rest] = list; slot.classList.toggle('is-open', open && !!rest.length); rest.length ? slot.dataset.n = Math.min(rest.length, 2) : slot.removeAttribute('data-n');
   if (!rest.length) open = false; const at = $('.rest')?.scrollTop;
   slot.innerHTML = first ? row(first, rest.length ? [{ label: `${rest.length} more`, act: 'count', more: ` aria-expanded="${open}" aria-controls="rest"` }] : []) + (rest.length ? `<ul class="rest" id="rest" aria-label="Other notices, most urgent first" tabindex="-1"${open ? '' : ' hidden'}>${rest.map((n) => `<li>${row(n)}</li>`).join('')}</ul>` : '') : '';
@@ -120,19 +124,21 @@ function draw(focus) {
 }
 /* What is dealt with leaves with the next page, so nothing moves under the pointer. */
 onPage = () => { list = list.filter((n) => !n.gone); open = false; draw(); };
+/* Closing the list takes away what was hidden or done in it, so the count is true again. */
+const shut = (focus) => { open = false; list = list.filter((n, i) => !i || !n.gone); draw(focus); };
 const get = (e) => list.find((n) => n.id === e.target.closest('[data-note]')?.dataset.note);
 const finish = (n, how) => { n.gone = how; draw(`[data-note="${n.id}"]`); ui.say(how === 'done' ? n.done : `Hidden: ${n.title}`); };
 function onPaid() { finish(list.find((n) => n.id === 'card'), 'done'); }
 let reading = null;
 document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-act]'), act = b?.dataset.act; if (open && !b && !e.target.closest('#slot, dialog')) { open = false; draw(); return; } if (!act) return; const n = get(e);
-  if (act === 'count' && e.detail < 2) { /* a double press opens it once */ open = !open; draw('[data-act=count]'); }
+  const b = e.target.closest('[data-act]'), act = b?.dataset.act; if (open && !b && !e.target.closest('#slot, dialog')) { shut(); return; } if (!act) return; const n = get(e);
+  if (act === 'count') { if (open) shut('[data-act=count]'); else { open = true; draw('[data-act=count]'); } }
   if (act === 'pay') ui.open('pay', b);
   if (act === 'read' || act === 'do') { reading = act === 'do' ? n : null; $('#info-t').textContent = n.title.replace(/\.$/, ''); $('#info-p').textContent = n.about; $('#info-no').hidden = act === 'read'; $('#info-yes').textContent = act === 'read' ? 'Done' : n.go; ui.open('info', b); }
   if (act === 'close') finish(n, 'hid'); if (act === 'back') { n.gone = ''; draw(`[data-note="${n.id}"]`); }
 });
 $('#info').addEventListener('close', () => { const n = reading; reading = null; if (n && $('#info').returnValue === 'yes') finish(n, 'done'); }); // Cancel, the cross and Escape leave the notice as it was
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open && !$('dialog[open]')) { open = false; draw('[data-act=count]'); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open && !$('dialog[open]')) shut('[data-act=count]'); });
 document.addEventListener('ui:state', load); load();
 </script>
 </body>

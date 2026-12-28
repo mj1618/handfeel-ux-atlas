@@ -27,7 +27,7 @@
   #whats { width: 360px; } #whats ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; } #whats h2 { margin: 0 0 8px; font-size: var(--fs-16); }
   #whats li button { display: grid; gap: 2px; width: 100%; min-height: 44px; margin: 0; padding: 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } #whats li button:hover { background: var(--wash-1); } #whats li small { color: var(--text-muted); font-size: var(--fs-13); }
   .feature { display: grid; justify-items: center; gap: 12px; text-align: center; } .feature p { margin: 0; }
-  @media (max-width: 640px) { .bar { justify-content: flex-start; padding: 10px 60px 10px 16px; text-align: left; } .bar .ui-btn--icon { right: 8px; } button.ui-link { min-height: 44px; margin: -10px 0; } .bar .ui-btn--icon, .dot { min-width: 44px; } .bar__long { display: none; } }
+  @media (max-width: 640px) { .bar { justify-content: flex-start; padding: 10px 60px 10px 16px; text-align: left; } .bar .ui-btn--icon { right: 8px; } button.ui-link { min-height: 44px; margin: -10px 0; } .bar .ui-btn--icon, .dot { min-width: 44px; } .dot.is-new::after { right: 9px; top: 7px; } .bar__long { display: none; } }
 </style>
 </head>
 <body>
@@ -78,15 +78,16 @@ function draw() {
 }
 function leave() { if (!on) return; on = false; draw(); }
 function read(id, by) { reading = id; [$('#info-t').textContent, $('#info-p').textContent] = NEWS[id]; ui.open('info', by); if (id === 'repeat') $('.dot').classList.remove('is-new'); }
-/* A double press opens a dialog once: for half a second the second press cannot close it or hit a button in it */
-let openedAt = 0; document.addEventListener('ui:open', () => { openedAt = performance.now(); }, true);
-for (const ev of ['mousedown', 'click']) document.addEventListener(ev, (e) => { if (e.detail && performance.now() - openedAt < 500 && e.target.closest?.('dialog')) { e.stopPropagation(); e.preventDefault(); } }, true);
-let closedAt = 0;
-for (const ev of ['mousedown', 'click']) document.addEventListener(ev, (e) => { if (performance.now() - closedAt < 500 && e.detail) { e.stopPropagation(); e.preventDefault(); } }, true); // the page moved up: a second press was meant for the cross
+/* A double press opens a dialog once, and after closing the strip it does not hit the header that moved up. Only a second press on the same spot, within half a second, is dropped. A press anywhere else counts at once. */
+let movedAt = -1e9, last = null; document.addEventListener('ui:open', () => { movedAt = performance.now(); }, true);
+for (const ev of ['mousedown', 'click']) document.addEventListener(ev, (e) => {
+  if (!e.detail) return; // from the keyboard
+  if (last && movedAt >= last.at && performance.now() - last.at < 500 && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 24) { e.stopPropagation(); e.preventDefault(); } else if (ev === 'click') last = { x: e.clientX, y: e.clientY, at: performance.now() };
+}, true);
 document.addEventListener('click', (e) => {
   const act = e.target.closest('[data-act]')?.dataset.act, r = e.target.closest('[data-read]');
   if (act === 'read') read(bar().read, e.target.closest('button')); if (r) { ui.hide($('#whats')); read(r.dataset.read, $('.dot')); }
-  if (act === 'close') { closedAt = performance.now(); leave(); $('#title').focus({ preventScroll: true }); ui.say('Closed. You find it under What is new.'); }
+  if (act === 'close') { movedAt = performance.now(); leave(); $('#title').focus({ preventScroll: true }); ui.say('Closed. You find it under What is new.'); }
 });
 $('#info').addEventListener('close', () => { if (on && reading === bar().read) { leave(); setTimeout(() => $('#title').focus({ preventScroll: true })); } }); // used, so it goes
 document.addEventListener('ui:state', () => { on = true; draw(); });

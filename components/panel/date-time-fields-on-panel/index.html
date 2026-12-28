@@ -94,13 +94,14 @@
   }
   const $ = (id) => document.getElementById('dti-' + id), RUN = 200, DAYS = 6, ORDER = ['day', 'hour', 'min'];
   const STOP = [new Date(2027, 4, 12, 10), new Date(2027, 4, 12, 11)]; // planned maintenance
-  let applied = { day: 1, hour: 5, min: 30 }, before = null, v = { ...applied }, on = 'hour', buf = '';
+  let applied = { day: 1, hour: 5, min: 30 }, before = null, v = { ...applied }, on = 'hour', buf = '', no = '', dropped = 0;
   const when = (x) => { const d = addDays(midnight(NOW), x.day); d.setHours(x.hour, x.min); return d; };
   const t24 = (d) => two(d.getHours()) + ':' + two(d.getMinutes()), full = (d) => shortDay(d) + ' ' + t24(d);
   const same = (a, b) => ORDER.every((k) => a[k] === b[k]), plus = (d, m) => new Date(+d + m * 6e4);
   const cells = Object.fromEntries([...document.querySelectorAll('.dti-v')].map((c) => [c.dataset.k, c]));
   $('pad').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 'Clear', 0, 'Next'].map((k) => `<button type="button" data-n="${k}" class="${isNaN(k) ? 'is-word' : ''}">${k}</button>`).join('');
 
+  const RANGE = `Only ${NOW.getDate()} to ${addDays(NOW, DAYS).getDate()} ${MO[addDays(NOW, DAYS).getMonth()]}`;
   function problem(d) {
     if (d <= NOW) return `${full(d)} has passed. It is ${t24(NOW)} now.`;
     if (d < STOP[1] && plus(d, RUN) > STOP[0]) return `The run would still be going at ${t24(STOP[0])}, when maintenance starts. Latest start before it ${t24(plus(STOP[0], -RUN))}, first after it ${t24(STOP[1])}.`;
@@ -108,7 +109,7 @@
   }
   function draw() {
     const d = when(v), bad = problem(d), changed = !same(v, applied);
-    cells.day.innerHTML = `${shortDay(d)}<small>${nearDay(d) || away(d)}</small>`;
+    cells.day.innerHTML = on === 'day' && buf ? `${buf}_<small>${RANGE}</small>` : `${shortDay(d)}<small>${no || nearDay(d) || away(d)}</small>`;
     cells.hour.textContent = on === 'hour' && buf ? buf.padEnd(2, '_') : two(v.hour); cells.min.textContent = on === 'min' && buf ? buf.padEnd(2, '_') : two(v.min);
     for (const k of ORDER) { const c = cells[k]; c.classList.toggle('is-on', k === on); c.setAttribute('aria-valuenow', v[k]); c.setAttribute('aria-valuemin', 0); c.setAttribute('aria-valuemax', { day: DAYS, hour: 23, min: 59 }[k]); c.setAttribute('aria-valuetext', k === 'day' ? longDay(d) : String(v[k])); }
     $('say').innerHTML = bad || `Starts <b>${away(d, true)}</b>. Runs 3 h 20 min and ends <b>${full(plus(d, RUN))}</b>.${v.day < 3 ? '<span class="dti-key">Maintenance Wed 10:00 to 11:00</span>' : ''}`; $('say').className = bad ? 'is-bad' : '';
@@ -118,13 +119,13 @@
     $('old').innerHTML = changed ? `Set now: ${full(when(applied))}<br>New: <b>${full(d)}</b>` : before ? `<b>Applied.</b> Starts ${full(when(applied))}` : `Set now: <b>${full(when(applied))}</b>`;
     $('go').setAttribute('aria-disabled', !changed || !!bad); $('undo').textContent = changed || !before ? 'Discard' : `Put back ${full(when(before))}`; $('undo').setAttribute('aria-disabled', !changed && !before);
   }
-  function choose(k, focus) { if (k !== on) buf = ''; on = k; draw(); if (focus) cells[k].focus(); }
-  function by(n) { buf = ''; const top = { day: DAYS, hour: 23, min: 59 }[on]; v[on] = on === 'day' ? Math.min(top, Math.max(0, v.day + n)) : (v[on] + n % (top + 1) + top + 1) % (top + 1); draw(); if (document.activeElement !== cells[on]) hf.announce(cells[on].getAttribute('aria-valuetext')); }
+  function choose(k, focus) { if (k !== on) buf = no = ''; on = k; draw(); if (focus) cells[k].focus(); }
+  function by(n) { buf = no = ''; const top = { day: DAYS, hour: 23, min: 59 }[on]; v[on] = on === 'day' ? Math.min(top, Math.max(0, v.day + n)) : (v[on] + n % (top + 1) + top + 1) % (top + 1); draw(); if (document.activeElement !== cells[on]) hf.announce(cells[on].getAttribute('aria-valuetext')); }
   function digit(x) {
-    buf += x;
+    buf += x; no = '';
     if (on === 'day') { // the figure of the day: 1, 3 is the 13th
       const hit = Array.from({ length: DAYS + 1 }, (_, i) => i).find((i) => String(addDays(NOW, i).getDate()) === buf);
-      if (hit !== undefined) { v.day = hit; buf = ''; } else if (buf.length === 2) { buf = ''; hf.announce(`Only ${shortDay(NOW)} to ${shortDay(addDays(NOW, DAYS))}`); }
+      if (hit !== undefined) { v.day = hit; buf = ''; } else if (buf.length === 2) { buf = ''; no = RANGE; hf.announce(RANGE); }
       return draw();
     }
     const n = +buf, top = on === 'hour' ? 23 : 59;
@@ -134,8 +135,11 @@
   }
   function next() { settle(); const i = ORDER.indexOf(on); i < 2 ? choose(ORDER[i + 1], true) : $('go').focus(); }
   const settle = () => { if (buf && on !== 'day') { v[on] = +buf; } buf = ''; draw(); };
-  function apply() { settle(); if (same(v, applied) || problem(when(v))) return hf.announce($('say').textContent); before = applied; applied = { ...v }; draw(); hf.announce('Applied. Starts ' + full(when(applied))); }
-  function undo() { buf = ''; if (!same(v, applied)) v = { ...applied }; else if (before) { v = { ...before }; applied = before; before = null; } draw(); hf.announce('Set to ' + full(when(applied))); }
+  // Apply hands back to the fields, so a knob alone can go round again
+  function apply(e) { settle(); if (same(v, applied) || problem(when(v))) { hf.announce($('say').textContent); if (e.detail === 0) choose('day', true); return; } before = applied; applied = { ...v }; choose('hour', true); hf.announce('Applied. Starts ' + full(when(applied))); }
+  function drop() { if (same(v, applied) && !buf) return; buf = no = ''; v = { ...applied }; dropped = performance.now(); draw(); hf.announce('Set to ' + full(when(applied))); }
+  // Discard and Put back share a place: the second press of a double press must not undo what the machine already has
+  function undo() { if (!same(v, applied)) { drop(); return cells[on].focus(); } if (performance.now() - dropped < 700) return; buf = no = ''; if (before) { v = { ...before }; applied = before; before = null; } choose('hour', true); hf.announce('Set to ' + full(when(applied))); }
 
   $('pad').addEventListener('click', (e) => { const n = e.target.closest('button')?.dataset.n; if (n === undefined) return; n === 'Clear' ? (buf = '', draw()) : n === 'Next' ? next() : digit(n); });
   $('fields').addEventListener('click', (e) => { const b = e.target.closest('[data-by]'); if (!b) return; choose(b.closest('.dti-f').querySelector('.dti-v').dataset.k); by(+b.dataset.by); });
@@ -146,6 +150,8 @@
     c.addEventListener('pointermove', (e) => { if (!grab) return; const n = Math.trunc((grab.y - e.clientY) / 24); if (n !== grab.n) { by(n - grab.n); grab.n = n; } });
     for (const t of ['pointerup', 'pointercancel']) c.addEventListener(t, () => { grab = null; });
   }
+  // A touched key does not take the focus, so the push of the encoder still means Next
+  for (const id of ['pad', 'fields']) $(id).addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
   $('go').onclick = apply; $('undo').onclick = undo;
   onTurn(by);
   addEventListener('keydown', (e) => {
@@ -155,7 +161,7 @@
     else if (up) { e.preventDefault(); by(up); }
     else if (side) { e.preventDefault(); settle(); choose(ORDER[Math.min(2, Math.max(0, ORDER.indexOf(on) + side))], true); }
     else if (e.key === 'Backspace') { e.preventDefault(); buf = buf.slice(0, -1); draw(); }
-    else if (e.key === 'Escape') { e.preventDefault(); undo(); }
+    else if (e.key === 'Escape') { e.preventDefault(); drop(); }
     else if (e.key === 'Enter' && !button) { e.preventDefault(); if (!e.repeat) next(); } // the push of the encoder
   });
   if (hf.preview) { v.hour = 6; v.min = 15; on = 'min'; }

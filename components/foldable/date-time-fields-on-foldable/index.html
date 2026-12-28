@@ -18,7 +18,7 @@
   .dtf.is-half .dtf-up { background: linear-gradient(to top, color-mix(in oklab, var(--text) 12%, var(--bg)), var(--bg) 22%); }
   .dtf.is-half .dtf-low { background: linear-gradient(to bottom, color-mix(in oklab, var(--text) 9%, var(--surface)), var(--surface) 16%); }
   .dtf h1 { margin: 0; font-size: 15px; font-weight: 600; color: var(--text-muted); }
-  .dtf-read { margin: 2px 0 0; font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -.01em; }
+  .dtf-read { margin: 4px 0 0; font-size: 21px; line-height: 30px; font-weight: 700; letter-spacing: -.01em; }
   .is-half .dtf-read { font-size: 40px; line-height: 46px; margin-top: 6px; }
   .is-half .dtf-read span { display: block; }
   .dtf-note { margin: 4px 0 0; font-size: 17px; color: var(--text-muted); }
@@ -52,6 +52,7 @@
   .dtf-wheels i { position: absolute; left: 0; right: 0; top: 0; height: 42px; display: grid; place-items: center; font-style: normal; font-size: 19px; color: var(--text-muted); white-space: nowrap; }
   .dtf-wheels i.is-now { color: var(--text); font-weight: 650; font-size: 22px; }
   .dtf .dtf-save { margin-top: auto; height: 56px; border-radius: 16px; background: var(--accent); color: var(--on-accent); font-size: 18px; font-weight: 650; }
+  .dtf .dtf-save[aria-disabled=true] { background: var(--surface-2); color: var(--text-muted); cursor: default; }
   .dtf-saved { display: flex; align-items: center; gap: 12px; margin-top: auto; height: 56px; font-size: 18px; font-weight: 600; }
   .dtf-saved[hidden], .dtf-save[hidden] { display: none; }
   .dtf-saved svg { margin: 0; color: var(--good); } .dtf-saved span { flex: 1; }
@@ -106,7 +107,7 @@
     const cells = Array.from({ length: half * 2 + 3 }, () => { const i = document.createElement('i'); i.setAttribute('aria-hidden', 'true'); el.append(i); return i; });
     el.setAttribute('role', 'spinbutton'); el.tabIndex = 0; el.setAttribute('aria-label', o.label);
     el.style.height = row * (half * 2 + 1) + 'px';
-    let pos = o.get(), raf = 0, grab = null, typed = '', typedAt = 0;
+    let pos = o.get(), raf = 0, grab = null, quiet = null, /* where it is heading when it only follows a value set elsewhere */ typed = '', typedAt = 0;
     function draw() {
       const base = Math.round(pos);
       cells.forEach((c, k) => {
@@ -119,26 +120,27 @@
       el.setAttribute('aria-valuenow', v); el.setAttribute('aria-valuemin', 0); el.setAttribute('aria-valuemax', count - 1);
       el.setAttribute('aria-valuetext', (o.say || o.text)(v));
     }
-    const tell = () => { const v = mod(Math.round(pos)); if (v !== o.get()) o.set(v); };
-    function glide(to) {
+    const tell = () => { if (quiet !== null) return; const v = mod(Math.round(pos)); if (v !== o.get()) o.set(v); };
+    function glide(to, follow) {
       if (!wrap) to = mod(to);
+      quiet = follow ? to : null;
       cancelAnimationFrame(raf);
-      if (hf.reducedMotion) { pos = to; draw(); tell(); return; }
+      if (hf.reducedMotion) { pos = to; draw(); tell(); quiet = null; return; }
       const from = pos, t0 = performance.now(), ms = Math.min(500, 160 + Math.abs(to - from) * 40);
       const step = (t) => {
         const p = Math.min(1, Math.max(0, (t - t0) / ms));
         pos = from + (to - from) * (1 - (1 - p) ** 3);
         draw(); tell();
-        if (p < 1) raf = requestAnimationFrame(step); else pos = to;
+        if (p < 1) raf = requestAnimationFrame(step); else { pos = to; quiet = null; }
       };
       raf = requestAnimationFrame(step);
     }
-    const goal = () => Math.round(pos);
+    const goal = () => quiet ?? Math.round(pos);
     let aim = null, aimAt = 0;
     const by = (n) => { const now = performance.now(); aim = (aim !== null && now - aimAt < 400 ? aim : goal()) + n; if (!wrap) aim = mod(aim); aimAt = now; glide(aim); };
     el.addEventListener('pointerdown', (e) => {
       if (e.button || grab) return;
-      cancelAnimationFrame(raf); el.setPointerCapture(e.pointerId);
+      cancelAnimationFrame(raf); quiet = null; el.setPointerCapture(e.pointerId); el.focus({ preventScroll: true });
       grab = { id: e.pointerId, y: e.clientY, from: pos, v: 0, last: e.clientY, t: e.timeStamp, moved: false };
     });
     el.addEventListener('pointermove', (e) => {
@@ -169,24 +171,25 @@
         const now = performance.now(); typed = (now - typedAt < 900 ? typed : '') + e.key; typedAt = now;
         const list = Array.from({ length: count }, (_, i) => o.text(i).replace(/^0(?=\d)/, ''));
         const want = typed.replace(/^0(?=\d)/, '');
-        const here = mod(goal()), far = (k) => { const d = Math.abs(k - here); return wrap ? Math.min(d, count - d) : d; };
+        const here = mod(goal()), far = (k) => { const d = Math.abs(k - here); return (wrap ? Math.min(d, count - d) : d) + (o.half12 && (k < 12) !== (here < 12) ? count : 0); }; // a typed hour stays in the same half of the day
         const nearest = (test) => list.reduce((best, x, k) => test(x) && (best < 0 || far(k) < far(best)) ? k : best, -1);
         let i = nearest((x) => x === want); if (i < 0) i = nearest((x) => x.startsWith(want));
         if (i >= 0) { e.preventDefault(); aim = null; let d = i - mod(goal()); if (wrap && Math.abs(d) > count / 2) d -= Math.sign(d) * count; glide(goal() + d); }
       }
     });
     draw();
-    return { el, sync() { const v = o.get(); if (grab || v === mod(goal())) { draw(); return; } let d = v - mod(goal()); if (wrap && Math.abs(d) > count / 2) d -= Math.sign(d) * count; aim = null; glide(goal() + d); } };
+    return { el, sync() { const v = o.get(); if (grab || v === mod(goal())) { draw(); return; } let d = v - mod(goal()); if (wrap && Math.abs(d) > count / 2) d -= Math.sign(d) * count; aim = null; const to = goal() + d; if (o.text(v) === o.text(mod(goal()))) { cancelAnimationFrame(raf); quiet = null; pos = to; draw(); } else glide(to, true); } };
   }
   const $ = (id) => document.getElementById('dtf-' + id), root = document.getElementById('dtf');
   const STEP = 15, LENS = [15, 30, 45, 60, 90, 120, 180, 240], DAYS = 105, FROM = 480, TO = 1080; // the line shows 8 am to 6 pm
   const s = { day: 1, min: 840, len: 3 };
   const date = (n = s.day) => addDays(midnight(NOW), n), at = (m) => { const d = date(); d.setMinutes(m); return d; };
+  let booked = ''; const now = () => [s.day, s.min, s.len].join();
   let page = 0; // four weeks per page in the flat posture
 
   const PARTS = [
-    { label: 'Day', count: DAYS, wrap: false, leap: 7, text: (n) => nearDay(date(n)) || shortDay(date(n)), say: (n) => longDay(date(n)), get: () => s.day, set: (n) => { s.day = n; } },
-    { label: 'Hour', count: 24, leap: 3, text: (n) => String(n % 12 || 12), say: (n) => (n % 12 || 12) + (n < 12 ? ' am' : ' pm'), get: () => Math.floor(s.min / 60), set: (n) => { s.min = n * 60 + s.min % 60; } }, // 24 stops: past 11 it turns to pm
+    { label: 'Day', count: DAYS, wrap: false, leap: 7, text: (n) => nearDay(date(n)) || shortDay(date(n)), say: (n) => longDay(date(n)), get: () => s.day, set: (n) => { s.day = n; page = Math.floor((n + (NOW.getDay() + 6) % 7) / 28); } },
+    { label: 'Hour', count: 24, leap: 3, half12: true, text: (n) => String(n % 12 || 12), say: (n) => (n % 12 || 12) + (n < 12 ? ' am' : ' pm'), get: () => Math.floor(s.min / 60), set: (n) => { s.min = n * 60 + s.min % 60; } }, // 24 stops: past 11 it turns to pm
     { label: 'Minute', count: 60 / STEP, leap: 2, text: (n) => two(n * STEP), get: () => s.min % 60 / STEP, set: (n) => { s.min += n * STEP - s.min % 60; } },
     { label: 'am or pm', count: 2, wrap: false, text: (n) => ['am', 'pm'][n], get: () => +(s.min >= 720), set: (n) => { s.min = s.min % 720 + n * 720; } },
     { label: 'Length', count: LENS.length, wrap: false, leap: 2, text: (n) => span(LENS[n]), get: () => s.len, set: (n) => { s.len = n; } },
@@ -196,9 +199,9 @@
   const pct = (m) => (m - FROM) / (TO - FROM) * 100;
   function draw() {
     const d = date(), len = LENS[s.len], hit = clash(d, s.min, len), past = at(s.min) <= NOW;
-    const bad = past || hit;
+    const early = s.min < FROM, late = s.min + len > TO, bad = past || hit || early || late;
     $('read').innerHTML = `<span>${nearDay(d) ? nearDay(d) + ', ' + shortDay(d) : longDay(d)}</span> <span>${clock(at(s.min))} to ${clock(at(s.min + len))}</span>`;
-    $('note').textContent = past ? 'That time has passed.' : hit ? `At the same time as ${hit[2]}, ${clock(at(hit[0]))}.` : 'You are free then.';
+    $('note').textContent = past ? 'That time has passed.' : hit ? `At the same time as ${hit[2]}, ${clock(at(hit[0]))}.` : early ? 'Free, but before 8 am.' : late ? 'Free, but ends after 6 pm.' : 'You are free then.';
     $('note').classList.toggle('is-bad', !!bad);
     const list = diaryOf(d);
     $('line').setAttribute('aria-label', 'Already in your diary: ' + (list.length ? list.map(([a, l, t]) => `${t}, ${clock(at(a))}, ${span(l)}`).join('; ') : 'nothing'));
@@ -208,7 +211,8 @@
       + (r > l ? `<div class="is-new ${bad ? 'is-bad' : ''}" style="left:${l}%;width:${r - l}%"></div>` : '');
     calendar();
     wheels.forEach((w) => w.sync());
-    if (!$('saved').hidden) { $('saved').hidden = true; $('save').hidden = false; }
+    $('save').textContent = hit && !past ? 'Book anyway' : 'Book it'; $('save').setAttribute('aria-disabled', past);
+    if (!$('saved').hidden && now() !== booked) { $('saved').hidden = true; $('save').hidden = false; }
   }
   function calendar() {
     const monday = addDays(midnight(NOW), -((NOW.getDay() + 6) % 7) + page * 28), last = addDays(monday, 27);
@@ -216,12 +220,12 @@
     $('cal').innerHTML = `<header><b>${shortDay(monday)} to ${shortDay(last)}</b><button type="button" data-key="-1" aria-label="Four weeks before" ${page ? '' : 'disabled'}><svg width="20" height="20" viewBox="0 0 18 18"><path d="M11 3 5 9l6 6"/></svg></button><button type="button" data-key="1" aria-label="Four weeks after" ${page > 2 ? 'disabled' : ''}><svg width="20" height="20" viewBox="0 0 18 18"><path d="m7 3 6 6-6 6"/></svg></button></header><div class="dtf-days">`
       + Array.from({ length: 7 }, (_, i) => `<span aria-hidden="true">${WD[(i + 1) % 7].slice(0, 2)}</span>`).join('')
       + Array.from({ length: 28 }, (_, i) => { const d = addDays(monday, i), n = dayGap(d); return `<button type="button" data-key="d${n}" aria-label="${longDay(d)}" aria-pressed="${n === s.day}" class="${n ? '' : 'is-today'}" ${n < 0 ? 'disabled' : ''}>${d.getDate()}</button>`; }).join('') + '</div>';
-    if (focused) $('cal').querySelector(`[data-key="${focused}"]:not(:disabled)`)?.focus();
+    if (focused) ($('cal').querySelector(`[data-key="${focused}"]:not(:disabled)`) || $('cal').querySelector('header button:not(:disabled)')).focus();
   }
   $('cal').addEventListener('click', (e) => { const k = e.target.closest('button')?.dataset.key; if (!k) return; if (k[0] === 'd') s.day = +k.slice(1); else page += +k; draw(); });
   $('save').onclick = () => {
     if (at(s.min) <= NOW) return hf.announce('That time has passed.');
-    $('save').hidden = true; $('saved').hidden = false; $('undo').focus();
+    booked = now(); $('save').hidden = true; $('saved').hidden = false; $('undo').focus();
     hf.announce(`Booked, ${longDay(date())}, ${clock(at(s.min))}.`);
   };
   $('undo').onclick = () => { $('saved').hidden = true; $('save').hidden = false; $('save').focus(); hf.announce('Booking taken back.'); };

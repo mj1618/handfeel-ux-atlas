@@ -58,6 +58,11 @@
       "if": "Things last days or weeks, and the question is when there is room",
       "use": "year-planner",
       "because": "A whole year with its free weeks fits on one screen."
+    },
+    {
+      "if": "Every day needs a record, and some were missed",
+      "use": "which-days-are-missing",
+      "because": "It marks the gaps and leads from one to the next."
     }
   ],
   "compare": {
@@ -106,7 +111,7 @@
         "One day and open tasks",
         "Best: free time is labelled",
         "Good, side by side",
-        "Drag, or press a marked time",
+        "Drag, or press free time",
         "Good: choose task, then time",
         "High: dragging and free time"
       ],
@@ -114,7 +119,7 @@
         "Things of a day or longer",
         "Best for free weeks",
         "Bars stack up",
-        "Drag over days",
+        "Drag over days, drag bars",
         "Bars without words",
         "Medium"
       ],
@@ -147,7 +152,8 @@
     "Moving one of a repeating series without saying whether the others move too.",
     "Storing local times without a zone. On the day the clocks change, a 9 am meeting must stay at 9 am.",
     "Opening at midnight, or on 1 January. Open at now, with the working hours in view.",
-    "An empty screen while events are loading, or after they failed: it reads as a free day."
+    "An empty screen while events are loading, or after they failed: it reads as a free day.",
+    "Proposing 1 pm for every new event. Propose the first hour that is free on that day."
   ],
   "usedIn": [
     "booking-screen",
@@ -335,7 +341,7 @@
           "Open: this month, today marked",
           "Press an entry: a panel beside it with name, day and time, repeat, place, people, calendar, any overlap, and Edit and Delete",
           "Press “9 more” or the number of a day: a panel with everything on that day, in order of time, and Add",
-          "Press the empty part of a day: the form for a new event, with that day filled in",
+          "Press the empty part of a day: the form for a new event, with that day and its first free hour filled in",
           "Drag an entry to another day: the time stays. A label at the pointer says the new day and what it would overlap, and the days it would cover are marked",
           "After letting go, a message says “Moved Call with Avocet Theatre to Wednesday 23 December, 2 – 3 pm”, with Undo"
         ],
@@ -346,7 +352,9 @@
           "Dragging a long entry moves all its days. One of a repeating series moves alone, and the message says that the others stay",
           "Dragging starts after 5 px, so a press stays a press. Escape puts it back. With a finger there is no dragging: Edit does the same",
           "Switching a calendar off in the key hides its entries here and in the counts",
-          "Times are local to the viewer. Whole-day entries belong to a date and never shift with the time zone"
+          "Times are local to the viewer. Whole-day entries belong to a date and never shift with the time zone",
+          "The list of a full day fades at its lower edge while there is more to scroll to",
+          "The second press of a double press on Save does nothing. It must not open a new event on the day behind the form"
         ],
         "states": [
           "Default: the month with entries",
@@ -362,7 +370,7 @@
           "Page Up, Page Down: month before, next month",
           "Home, End: Monday, Sunday",
           "Enter or Space: everything on this day",
-          "N: new event on the chosen day. T: today",
+          "N: new event on the chosen day. T: today, with the focus on it",
           "Escape: close the panel, back to the day"
         ],
         "phone": "Cells are too narrow for words. Each day shows as many coloured strips as fit, then a count, with long entries running across. A tap opens the whole day in a sheet from below, with Add. New event is a round button at the bottom right. If people live in this view on a phone, use the month with day agenda.",
@@ -447,7 +455,7 @@
           "Short and overlapping entries have little room for words",
           "Shows one week, so planning ahead means paging",
           "The most work to build well: layout, dragging, keys",
-          "On a phone only one day fits"
+          "On a phone only one day fits, so gaps in a week are read day by day"
         ]
       },
       "seenIn": [
@@ -483,7 +491,8 @@
           "Near the top or bottom edge the grid scrolls by itself while dragging",
           "An entry that crosses midnight is drawn in both days, with “from 10 pm” and “until 2 am”",
           "On the day the clocks change, the grid still has 24 rows. The missing hour is marked, and the doubled hour shows its entries side by side",
-          "In another time zone the hours follow the viewer. The details also give the time at the place of the event"
+          "In another time zone the hours follow the viewer. The details also give the time at the place of the event",
+          "New event proposes the first free hour of the day, not a fixed time"
         ],
         "states": [
           "Default: a week with single, short and overlapping entries",
@@ -501,7 +510,7 @@
           "Alt + Shift + up or down: end earlier or later",
           "N: new event. T: today. Escape: cancel a drag, close a panel"
         ],
-        "phone": "One day at a time. A strip with the seven days of the week, each with a dot when something is on, sits above it and switches the day. One hour is 60 px. A tap on free time opens the form with that half hour. Times are changed in the form, not by dragging.",
+        "phone": "One day at a time. A strip with the seven days of the week, each with a dot when something is on, sits above it and switches the day. The arrows move a whole week and keep the weekday. One hour is 60 px. A tap on free time opens the form with that half hour. Times are changed in the form, not by dragging.",
         "a11y": [
           "Each day is a group with its date as the name. Each entry is a button: name, day, time, and what it overlaps",
           "The grid scrolls and can take the focus",
@@ -701,7 +710,7 @@
         "costs": [
           "Gaps and lengths have to be read, not seen",
           "A busy week is a long scroll",
-          "No moving by dragging"
+          "No moving by dragging, and a new event has no day to start from"
         ]
       },
       "seenIn": [
@@ -711,10 +720,10 @@
       ],
       "spec": {
         "anatomy": [
-          "Bar that stays: title, search, key of calendars, New event",
-          "Button for the two weeks before",
+          "Bar that stays: title, Today, search, key of calendars, New event",
+          "Button above the list: “Show earlier events”, two weeks at a time",
           "Month as a heading",
-          "One block per day: number and weekday at the left, rows at the right",
+          "One block per day: number and weekday at the left, which stay in view while the day scrolls, rows at the right",
           "Row: dot, time, name. Under the name the place, the people, the last day of long entries, and any overlap",
           "Line for longer gaps: “Nothing new for 7 days”",
           "At the end: a button for the next four weeks and how far the list goes"
@@ -724,16 +733,17 @@
           "Scroll on, or press “Show the next four weeks”",
           "Press a row: details with Edit and Delete",
           "Type in the search: past and future entries that match, the words marked, with the count above",
-          "Clear the search: the list from today is back"
+          "Clear the search: the list is back, at today"
         ],
         "behaviour": [
-          "An entry stands once, on its first day. What began earlier and is still going on stands under today as “Day 8 of 11”",
+          "An entry stands on its first day. A long one stands again under today, and under each of its days that has something else, as “Day 9 of 11”. So no day looks emptier than it is",
           "Days without entries are left out. More than 3 empty days in a row become one line. Today always shows, even when it is empty: “Nothing today”",
           "Order in a day: whole-day first, then by start time",
           "The first view covers three weeks. Each press adds four, and the focus goes to the first new row",
           "Loading earlier days must not move what is being read: keep the scroll position",
           "Search looks in names, places, people and calendars. Every word has to be found, in any order. It respects the calendars that are switched off",
-          "What is over today is grey but stays, so the day still adds up"
+          "What is over today is grey but stays, so the day still adds up",
+          "After saving, the list scrolls to the entry and the focus is on it"
         ],
         "states": [
           "Default: from today",
@@ -746,10 +756,10 @@
           "/: search",
           "Tab or arrow down, up: row by row",
           "Enter: details",
-          "N: new event",
+          "N: new event. T: today",
           "Escape: close the details, back to the row"
         ],
-        "phone": "The same list. The number and weekday stand above each other at the left, and the time goes under the name. Title, search and key stay at the top. New event is a round button at the bottom right.",
+        "phone": "The same list. The number and weekday stand above each other at the left, and the time goes under the name. Title, Today, search and key stay at the top. New event is a round button at the bottom right.",
         "a11y": [
           "Headings for months and days, so a screen reader can jump",
           "Each day is a list, each row a button that reads name, time and place",
@@ -829,7 +839,7 @@
         ],
         "costs": [
           "Every task needs a length, and people guess badly",
-          "One day at a time",
+          "One day at a time: finding a busy day or a free week means stepping",
           "Plans break: tasks have to go back to the list easily"
         ]
       },
@@ -840,9 +850,10 @@
       ],
       "spec": {
         "anatomy": [
-          "Bar: arrows, Today, the date, and at the right “4 h 45 min free until 6 pm, 7 h to schedule”",
+          "Bar: arrows, Today, a small calendar to go to any date, the date as the title, and at the right “4 h 45 min free until 6 pm, 7 h to schedule”",
           "List at the left, 340 px: heading with the number of tasks and their total. Each task: name, length, when it is due",
-          "Day at the right: working hours only, 64 px per hour, appointments as filled blocks",
+          "Day at the right: working hours only, 60 px per hour, appointments as filled blocks",
+          "Whole-day entries in a strip above the hours that stays, such as who is on leave",
           "Free stretches have a quiet label with their length. The longest one says so",
           "Tasks in the day are white with an outline and a cross, so plans and appointments look different",
           "The line for now, with the past on grey"
@@ -852,7 +863,8 @@
           "Or press a task: every free stretch that is long enough shows a box with its time. Press one and the task is there",
           "If no stretch is long enough, the list says so under the task: “Needs 3 h. The longest free time today is 1 h 30 min.” It offers the first day with enough room, or two parts",
           "Drag a placed task to another time, or back to the list. The cross does the same",
-          "Every step says what happened and offers Undo"
+          "Every step says what happened and offers Undo",
+          "Press an appointment: its details, with Edit and Delete. Press free time: the form for a new event, one hour from the half hour that was pressed"
         ],
         "behaviour": [
           "Free time runs from now, rounded up to a quarter, to the end of the working day. Weekends and closed days have none",
@@ -861,7 +873,8 @@
           "The total to schedule turns amber only when what is due by this day no longer fits",
           "Two parts: the first takes the longest free stretch, the second the rest. They are named part 1 and part 2",
           "A task that was not done by the end of the day goes back to the list by itself, marked with its old time",
-          "The list is the same on every day. Only the day changes with the arrows"
+          "The list is the same on every day. Only the day changes with the arrows",
+          "Free time is a button only while no task is chosen. With a task chosen, the marked times take over"
         ],
         "states": [
           "Default: six tasks, an hour and a half free three times",
@@ -879,10 +892,10 @@
           "Delete: back to the list",
           "Escape: give up choosing or dragging"
         ],
-        "phone": "The day fills the screen, with one button at the bottom: “Schedule a task (6)”. It opens the list as a sheet. Choose a task, the sheet closes, the free times are marked, and the bar at the bottom shows what is being placed, with Cancel. No dragging.",
+        "phone": "The day fills the screen, with one button at the bottom: “Schedule a task (6)”. It opens the list as a sheet. Choose a task, the sheet closes, the free times are marked, and the bar at the bottom shows what is being placed, with Cancel. No dragging. The date is short, Mon 28 Dec, so the bar stays on one line. Appointments side by side leave their time out.",
         "a11y": [
           "Tasks are toggle buttons with name, length and due day",
-          "Marked times are buttons that say the time",
+          "Appointments, free stretches and marked times are buttons that say their time",
           "A placed task is a group with its time in the label and the keys that work",
           "Results and undo are announced"
         ],
@@ -955,7 +968,7 @@
         "gains": [
           "Free weeks and clashes in the whole year show at once",
           "Works like the wall planner people already know",
-          "Dragging over days gives the working days straight away"
+          "Dragging sets days and moves bars, and gives the working days straight away"
         ],
         "costs": [
           "Short bars have no room for a name",
@@ -978,7 +991,7 @@
         ],
         "flow": [
           "Open: the year people plan. In the last weeks of a year that is the next one",
-          "Press a bar: details with Edit and Delete",
+          "Press a bar: details with Edit and Delete. Drag it to other days: a label says the new dates, the working days and what else is on, then a message with Undo",
           "Drag over days, or press the first and then the last: the bar at the bottom says how long it is and what else is on",
           "Press Add here: the form with both days filled in",
           "Choose “2 weeks without a job”: all such stretches are tinted, and the line says how many there are and which is the longest",
@@ -991,7 +1004,8 @@
           "Free time counts whole weeks from Monday to Friday without a job and without a closed day. Leave does not count as a job",
           "Working days leave out weekends and closed days",
           "Days can be chosen backwards. Escape or Clear ends it",
-          "Dates are plain dates. Time zones and clock changes do not matter here"
+          "Dates are plain dates. Time zones and clock changes do not matter here",
+          "Moving a bar keeps its length in days. Escape puts it back. With a finger there is no dragging: Edit does the same"
         ],
         "states": [
           "Default: next year with its bars",
@@ -1008,7 +1022,7 @@
           "Escape: give up the chosen days",
           "N: new event"
         ],
-        "phone": "One strip per month with marks at 1, 8, 15, 22 and 29, and bars without words. The whole month is one button that opens its list. Free time is tinted in the strips. Days are chosen in the form.",
+        "phone": "One strip per month with marks at 1, 8, 15, 22 and 29, and bars without words. The whole month is one button that opens its list. Free time is tinted in the strips, and the list of a month names the stretches: “Without a job: 25 Jan – 29 Jan”. Days are chosen in the form.",
         "a11y": [
           "Each month is a named section",
           "Bars are buttons that say name and dates, so the cut-off name does not matter",
@@ -1100,7 +1114,7 @@
           "Title with the month: Hours in December 2026, with arrows",
           "The answer in words: “3 days have no hours, 1 has too few”, and under it “13 of 17 working days so far are complete.”",
           "Month: each day with its number and its state in words: “No hours”, “4 of 7.5 h”, a tick with “7.5 h”, “Leave”, “Closed”",
-          "Key of the four marks under it",
+          "Key of the four marks under it: No hours, Too few, Complete, Nothing due",
           "Form at the right for the chosen day: what the calendar has for that day, lines of work and hours, the total against a full day",
           "Buttons: “Save and go to Wed 9 Dec”, “Same as Thu 3 Dec”, “I did not work”"
         ],

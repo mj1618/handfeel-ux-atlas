@@ -84,6 +84,7 @@ There is no dragging. A full-width "Upload files" button sticks to the bottom, a
 ## Also consider
 
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
+- [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md) in File managers: Folders on the left, the files of the open folder in a table on the right.
 - [Background upload queue](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/background-upload-queue.md): Uploads run in a small corner panel while you keep working on other pages.
 
 ## Tested by agents, not by people

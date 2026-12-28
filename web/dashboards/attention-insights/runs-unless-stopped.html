@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planned actions you can stop</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 880px; gap: var(--sp-6); }
+  .head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > div { flex: 1 1 360px; } .head h1, .head p { margin: 0; }
+  .plan { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); }
+  .a { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 14px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: center; } .a:focus { outline: 0; }
+  .a > .ui-icon { align-self: start; margin-top: 2px; color: var(--text-muted); } .a__what { min-width: 0; } .a h3 { margin: 0; font-size: var(--fs-14); line-height: 22px; font-weight: var(--fw-strong); } .a p { margin: 0; color: var(--text-muted); text-wrap: pretty; }
+  .a .ui-btn--link { margin-left: -3px; height: auto; min-height: 28px; font-size: var(--fs-13); }
+  .a--off h3 { font-weight: var(--fw-regular); color: var(--text-muted); text-decoration: line-through; } .a--bad > .ui-icon { color: var(--bad); }
+  .note { margin: 6px 0 2px; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); white-space: pre-line; }
+  .do { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ui-heading .ui-small { font-weight: var(--fw-regular); letter-spacing: 0; }
+  .gate { margin: 0; font-size: var(--fs-13); color: var(--text-muted); display: flex; gap: 8px; } .gate .ui-icon { flex: none; margin-top: 2px; }
+  @media (max-width: 640px) { .head .ui-btn { width: 100%; } .a--ask { grid-template-columns: 20px minmax(0, 1fr); } .a--ask .do { grid-column: 1 / -1; margin-top: 12px; } .a--ask .do .ui-btn { flex: 1 0 auto; } .a .ui-btn--link { min-height: 40px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><div><h1 class="ui-title" id="title" aria-live="polite"></h1><p class="ui-muted" id="lead"></p></div><button class="ui-btn" id="all"></button></header>
+  <div class="ui-alert ui-alert--warn" id="missed" hidden><i data-ui-icon="pause"></i><div class="ui-alert__body"><p class="ui-alert__title">Nothing went out on Thursday</p><p>Nobody opened this list that day, so its 5 actions waited. They are in today’s plan, checked again.</p></div></div>
+  <section id="ask-s" aria-labelledby="ask-h"><div class="ui-heading"><h2 id="ask-h">Needs your yes</h2></div><ul class="plan" id="ask"></ul></section>
+  <section id="run-s" aria-labelledby="run-h"><div class="ui-heading"><h2 id="run-h"></h2></div><ul class="plan" id="run"></ul></section>
+  <p class="gate" id="gate"><i data-ui-icon="eye sm"></i><span>The plan only runs on days when somebody has opened this list. You did, at 9:12 am.</span></p>
+  <section class="ui-empty" id="empty" hidden><i data-ui-art="calendar"></i><h2 class="ui-title">Nothing is planned today</h2><p>No reminder, confirmation or follow-up is due. Tomorrow’s plan is ready at 8:00 am.</p></section>
+</main>
+
+<script>
+  /* Larkfield Cleaning: 240 customers, 5 teams. The same invented business in every option of this type. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state, sig = '\nNora, Larkfield Cleaning';
+  let A = [
+    { id: 'big', ask: true, icon: 'receipt', done: 'Reminded', title: 'Remind Wexford Street Early Learning Centre and Community Kitchen', why: 'INV-2038, $1,860.00, 8 days late. Asks first because it is over $1,000.', text: `Hello Joan,\nINV-2038 for $1,860.00 was due on 20 December. You can pay it from the link on the invoice.${sig}` },
+    { id: 'north', icon: 'receipt', title: 'Remind Northgate Physio about INV-2051', why: '$412.50, 9 days late. First reminder.', text: `Hello,\nINV-2051 for $412.50 was due on 19 December. You can pay it from the link on the invoice.${sig}` },
+    { id: 'tide', icon: 'receipt', title: 'Remind Tide Street Dental about INV-2044', why: '$630.00, 14 days late. Second reminder.', text: `Hello Salma,\nThis is a second note about INV-2044 for $630.00, due on 14 December.${sig}` },
+    { id: 'priya', icon: 'send', title: 'Follow up the quote for Priya Raman', why: '$1,240.00, sent 6 days ago and opened twice.', text: `Hi Priya,\nI can still do your end of lease clean before 8 January. Would you like me to hold a day?${sig}` },
+    { id: 'conf', icon: 'calendar-check', title: 'Confirm tomorrow’s 14 cleans', why: 'A text to each customer with the time and the team.', off: 'Stopped. Nobody gets a text about tomorrow.', text: 'Your clean is tomorrow, Tuesday 29 December, between 9 and 11 am. Team 2 is coming. Reply to change it.' },
+    { id: 'review', icon: 'star', title: 'Ask 3 customers for a review', why: 'Their first clean was last week, and none of them complained.', text: `Hello,\nThank you for your first booking. How did we do?${sig}` }];
+  A.forEach((a) => { a.is = a.ask ? 'ask' : 'go'; });
+  if (state === 'stopped') { A[2].is = 'off'; A[4].is = 'off'; } if (state === 'empty') A = [];
+  if (state === 'done') { A.forEach((a) => { a.is = a.ask ? 'wait' : 'done'; }); A[3].is = 'off'; A[2].is = 'bad'; }
+  $('missed').hidden = state !== 'missed'; const over = state === 'done';
+  const item = (a) => {
+    const say = { ask: a.why, go: a.why, off: over ? 'You stopped it at 9:14 am.' : a.off ?? 'Stopped for today. It is planned again tomorrow.', done: 'Sent at 5:00 pm.', wait: 'No answer from you, so it did not go out. We ask again tomorrow.', bad: 'Not sent: the address salma@tide-street.example does not work.' }[a.is];
+    const act = { ask: '<div class="do"><button class="ui-btn" data-do="yes">Add to today</button><button class="ui-btn ui-btn--ghost" data-do="no">Not today</button></div>', go: `<button class="ui-btn ui-btn--sm" data-do="stop">Stop<span class="ui-sr">: ${esc(a.title)}</span></button>`, off: over ? '' : `<button class="ui-btn ui-btn--sm" data-do="back">Put back<span class="ui-sr">: ${esc(a.title)}</span></button>`, done: '', wait: '', bad: '<button class="ui-btn ui-btn--sm" data-do="fix">Change address</button>' }[a.is];
+    return `<li class="a a--${a.is}" data-id="${a.id}" tabindex="-1">${ui.icon({ off: 'pause', done: 'check', wait: 'pause', bad: 'alert' }[a.is] ?? a.icon)}<div class="a__what"><h3>${esc(a.title)}</h3><p>${esc(say)}</p>${a.is === 'go' || a.is === 'ask' ? `<button class="ui-btn ui-btn--link" data-do="read" aria-expanded="${!!a.read}">${a.read ? 'Hide the message' : 'Read the message'}</button>${a.read ? `<div class="note">${esc(a.text)}</div>` : ''}` : ''}</div>${act}</li>`;
+  };
+  function draw(focus) {
+    const go = A.filter((a) => a.is === 'go').length, off = A.filter((a) => a.is === 'off').length, ask = A.filter((a) => a.is === 'ask'), run = A.filter((a) => a.is !== 'ask'), n = (k) => `${k} ${k === 1 ? 'action' : 'actions'}`;
+    $('title').textContent = !A.length ? 'Today’s plan' : over ? '3 of 5 actions ran at 5:00 pm' : go ? `${n(go)} will run at 5:00 pm` : 'Nothing will run today';
+    $('lead').textContent = !A.length ? 'Monday 28 December' : over ? '1 could not be sent, and you stopped 1.' : go ? 'You do not need to do anything. Stop what should not go out.' : 'You stopped the whole plan. Put back what should go out.';
+    $('all').hidden = over || !A.length; $('all').textContent = go ? 'Stop all of today' : 'Put all back';
+    $('ask-s').hidden = !ask.length; $('ask').innerHTML = ask.map(item).join('');
+    $('run-s').hidden = $('gate').hidden = !run.length; if (over) $('gate').hidden = true; $('run-h').textContent = over ? 'What happened' : 'Today at 5:00 pm'; $('run').innerHTML = run.map(item).join(''); $('empty').hidden = A.length > 0;
+    if (focus) document.querySelector(focus)?.focus({ preventScroll: true, focusVisible: false });
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'); if (!b) return; const a = A.find((x) => x.id === b.closest('.a').dataset.id), d = b.dataset.do, at = `[data-id="${a.id}"]`;
+    if (d === 'read') { a.read = !a.read; draw(`${at} [data-do="read"]`); }
+    if (d === 'stop') { a.is = 'off'; a.read = false; draw(`${at} [data-do="back"]`); }
+    if (d === 'no') { a.is = 'off'; draw(`${at} [data-do="back"]`); }
+    if (d === 'back' || d === 'yes') { a.is = 'go'; draw(`${at} [data-do="stop"]`); }
+    if (d === 'fix') ui.toast('The customer’s contact details open here. They are not part of this demo.', { kind: 'info' });
+  });
+  $('all').onclick = () => { const run = A.filter((a) => a.is !== 'ask'), go = run.some((a) => a.is === 'go'); run.forEach((a) => { a.is = go ? 'off' : 'go'; a.read = false; }); draw(); $('all').focus({ focusVisible: false }); };
+  draw();
+</script>
+</body>
+</html>

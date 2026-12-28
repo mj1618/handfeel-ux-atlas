@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trash with restore, Fern Lane</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+  body { background: var(--surface); }
+  .brand svg { width: 22px; height: 22px; color: var(--accent); }
+  .nm { display: flex; min-width: 0; max-width: 100%; } .nm > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: pre; min-width: 0; } .nm > span + span { flex: none; white-space: pre; }
+  .mini { flex: none; display: grid; place-items: center; width: 32px; height: 32px; color: var(--text-muted); } .mini img { width: 32px; height: 32px; object-fit: cover; border-radius: var(--r-sm); display: block; }
+  .pv { position: relative; display: grid; place-items: center; min-height: 0; border-radius: var(--r-md); background: var(--surface-2); overflow: hidden; } .pv:not(.pv--none) { grid-template-rows: minmax(0, 1fr); } .pv img { display: block; min-height: 0; max-width: 100%; max-height: 100%; }
+  .pv--paper { padding: 16px; } .pv--paper img { border: 1px solid var(--line); }
+  .pv--none { gap: 8px; align-content: center; padding: 24px; text-align: center; color: var(--text-muted); font-size: var(--fs-13); } .pv--none .ui-icon { width: 32px; height: 32px; }
+  .pv__len { position: absolute; right: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: var(--fs-12); font-variant-numeric: tabular-nums; } .pv__len svg { width: 12px; height: 12px; }
+  .only-phone { display: none !important; }
+  @media (max-width: 860px) { .only-phone { display: inline-flex !important; } .not-phone { display: none !important; } }
+
+/* This option */
+  .page { max-width: 1104px; margin-inline: auto; gap: 16px; } .page .ui-pagehead { margin-bottom: 0; }
+  .bar { min-height: 44px; display: flex; align-items: center; position: sticky; top: 0; z-index: 2; background: var(--surface); padding-block: 4px; } .bar > * { flex: 1; min-width: 0; } .bar__in { display: flex; gap: 8px; align-items: center; } .bar__in[hidden] { display: none; } .bar .ui-control { flex: 0 1 280px; } #empty { margin-left: auto; }
+  .bin { table-layout: fixed; width: 100%; } .bin th:first-child, .bin td:first-child { width: 40px; } .bin .c-by { width: 172px; } .bin .c-left { width: 128px; } .bin .c-do { width: 128px; text-align: right; }
+  .cell { display: flex; align-items: center; gap: 12px; min-width: 0; } .cell > span:last-child { min-width: 0; flex: 1; } .cell b { display: block; font-weight: var(--fw-medium); } .cell small { display: block; color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; } .cell .alarm { color: var(--warn); } .bin tr > td { padding-block: 10px; height: auto; }
+  .bin tr.is-done td { background: var(--surface-2); } .done { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .done > svg { color: var(--good); flex: none; } .done p { margin: 0; flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .two > div { border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px; min-width: 0; } .two .pv { height: 120px; margin-bottom: 10px; } .two .pv--paper { padding: 8px 8px 0; place-items: start center; grid-template-rows: auto; } .two .pv--paper img { max-height: none; } .two b { display: block; } .two small { color: var(--text-muted); font-size: var(--fs-13); display: block; }
+  .ui-dialog__body fieldset { border: 0; margin: 16px 0 0; padding: 0; } .pickf { margin: 8px 0 0 28px; } .gone { margin: 0; padding: 0; list-style: none; max-height: 200px; overflow-y: auto; }  .gone li { padding: 4px 0; }
+  @media (max-width: 860px) { .bar { position: static; } .bar:has(#bulk:not([hidden])) { position: sticky; top: 56px; } .ui-bulk b { white-space: nowrap; flex: 1; } .bar__in { flex-wrap: wrap; } .bar .ui-control { flex: 1 0 100%; } }
+  @container ui-table (max-width: 640px) { .bin tbody tr:not(.ui-table__group) { grid-template-columns: 24px minmax(0, 1fr) auto !important; } .bin [data-m="title"] { grid-column: 2 / -1 !important; } .bin td { width: auto !important; } .bin [data-m="status"] { text-align: left; } .bin [data-m="meta"] { padding-left: 44px !important; } .bin [data-m="status"] { grid-column: 3 !important; grid-row: 2 !important; margin-top: 4px !important; } .bin tr.is-done { display: block !important; } .bin tr.is-done td { display: block; width: auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#files">Files</a></li><li aria-current="page">Trash</li></ol></nav><div class="ui-pagehead__title"><h1 tabindex="-1" id="h1">Trash</h1></div><p class="ui-pagehead__lead" id="lead">Deleted files wait here for 30 days. After that nobody can get them back.</p></header>
+  <div class="bar" id="bar"><div class="bar__in" id="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find in the trash" placeholder="Find in the trash" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><button class="ui-btn" data-ui-menu="m-who"><span id="who">Deleted by anyone</span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--danger-quiet" id="empty">Empty trash</button></div>
+    <div class="ui-bulk" id="bulk" hidden role="group" aria-label="With the selected files"><b id="n"></b><span class="ui-bulk__sep not-phone"></span><button class="ui-btn ui-btn--sm" id="many">Put back</button><button class="ui-btn ui-btn--sm" id="kill">Delete for good</button><button class="ui-btn ui-btn--sm ui-btn--icon" id="none" aria-label="Clear the selection" style="margin-left:auto"><i data-ui-icon="x sm"></i></button></div></div>
+  <div id="body"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="m-who" popover></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="d-place"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pl-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="pl-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" id="pl-y">Put back</button></div></dialog>
+<dialog class="ui-dialog" id="d-kill"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="k-t"></h2></div><div class="ui-dialog__body" id="k-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep in trash</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Delete for good</button></div></dialog>
+
+<script>
+  const TONE = { sand: [34, 36, 72], clay: [16, 44, 52], sage: [105, 15, 56], night: [215, 30, 27], cream: [42, 38, 87], sky: [209, 36, 60], mustard: [41, 62, 54], rose: [9, 42, 72], oak: [31, 42, 60], walnut: [23, 34, 35], coal: [220, 8, 27], chalk: [40, 14, 92], leaf: [128, 24, 36], brass: [42, 45, 52] };
+  const tint = ([h, s, l], by = 0) => `hsl(${h} ${s}% ${Math.max(3, Math.min(98, l + by))}%)`;
+  function artist() {
+    let n = 0; const defs = [];
+    const def = (make) => { const id = 'g' + ++n; defs.push(make(id)); return `url(#${id})`; };
+    const stops = (list) => list.map(([at, c, o = 1]) => `<stop offset="${at}" stop-color="${c}" stop-opacity="${o}"/>`).join('');
+    const side = (c) => def((id) => `<linearGradient id="${id}">${stops([[0, tint(c, -3)], [.28, tint(c, 7)], [.62, tint(c, -4)], [1, tint(c, -17)]])}</linearGradient>`);
+    const down = (c, a = 5, b = -9) => def((id) => `<linearGradient id="${id}" x2="0" y2="1">${stops([[0, tint(c, a)], [1, tint(c, b)]])}</linearGradient>`);
+    const ball = (c) => def((id) => `<radialGradient id="${id}" cx=".36" cy=".3" r=".8">${stops([[0, tint(c, 11)], [.5, tint(c)], [1, tint(c, -19)]])}</radialGradient>`);
+    const glow = (c, o) => def((id) => `<radialGradient id="${id}">${stops([[0, tint(c), o], [1, tint(c), 0]])}</radialGradient>`);
+    const el = (x, y, rx, ry, f) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"/>`;
+    const p = (d, f) => `<path d="${d}" fill="${f}"/>`;
+    const line = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const box = (x, y, w, h, r, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+    const shade = (w, x = 6) => el(x, -1, w, w * .13, glow([28, 30, 14], .5));
+    const sprig = (x, y, to, lean, c) => { let s = line(`M${x} ${y} Q${x + lean * .2} ${(y + to) / 2} ${x + lean} ${to}`, tint(c, -8), 1.6); for (let i = 1; i < 7; i++) { const t = i / 6, px = x + lean * t * t * .8 + lean * .2 * t, py = y + (to - y) * t, a = (i % 2 ? -1 : 1) * 48 + lean * .6; s += `<ellipse cx="0" cy="-8" rx="3.4" ry="8.5" fill="${tint(c, i % 2 ? 4 : -3)}" transform="translate(${px} ${py}) rotate(${a})"/>`; } return s; };
+    /* Each stands with its foot at 0,0 and is about 120 wide */
+    const things = {
+      sofa: (c) => el(8, -2, 172, 16, glow([28, 30, 14], .5)) + [-138, 130].map((x) => box(x, -20, 8, 20, 2, tint(TONE.walnut))).join('') + box(-150, -132, 300, 92, 20, down(c, 5, -8)) + box(-140, -78, 138, 42, 12, down(c, 10, 0)) + box(2, -78, 138, 42, 12, down(c, 8, -2)) + box(-168, -102, 40, 88, 16, side(c)) + box(128, -102, 40, 88, 16, side(c)) + box(-132, -42, 264, 28, 6, down(c, -4, -14)),
+      frame: (c, on = TONE.chalk) => box(-42, -4, 92, 118, 2, glow([28, 30, 14], .35)) + box(-46, 0, 92, 116, 2, tint(c)) + box(-40, 6, 80, 104, 1, tint(TONE.chalk, 3)) + el(6, 48, 22, 22, tint(on)) + p('M-32 96 C-14 62 6 92 32 70 V102 H-32Z', tint(on, -16)),
+      rug: (c, on = TONE.cream) => el(0, 0, 190, 26, tint(c)) + `<ellipse cx="0" cy="0" rx="172" ry="21" fill="none" stroke="${tint(on)}" stroke-width="5"/><ellipse cx="0" cy="0" rx="120" ry="13" fill="none" stroke="${tint(on)}" stroke-width="3"/>`,
+      sidetable: (c) => shade(66) + line('M-40 -92 L-50 -2 M40 -92 L50 -2', side(c), 7) + p('M-66 -100 V-92 A66 11 0 0 0 66 -92 V-100Z', side([c[0], c[1], c[2] - 6])) + el(0, -100, 66, 11, down(c, 8, 10)),
+      mug: (c) => shade(62) + line('M38 -70 h12 q20 0 20 22 t-22 24 h-12', side(c), 10) + p('M-44 -86 V-20 Q-44 0 -24 0 H24 Q44 0 44 -20 V-86Z', side(c)) + el(0, -86, 44, 9.5, tint(c, 8)) + el(0, -85.5, 39, 7, tint([24, 40, 22])) ,
+      bowl: (c) => shade(66) + p('M-20 -6 H20 L23 0 H-23Z', tint(c, -16)) + p('M-68 -56 C-64 -18 -36 -4 -18 -4 H18 C36 -4 64 -18 68 -56Z', side(c)) + el(0, -56, 68, 13, tint(c, 9)) + el(0, -55, 62, 10, down(c, -18, -2)),
+      vase: (c, dry) => shade(50) + (dry ? sprig(-2, -120, -205, -26, dry) + sprig(0, -120, -222, 4, dry) + sprig(2, -120, -200, 30, dry) : '') + p('M-13 -132 C-13 -112 -48 -98 -48 -56 C-48 -16 -30 0 -20 0 H20 C30 0 48 -16 48 -56 C48 -98 13 -112 13 -132Z', side(c)) + el(0, -132, 13, 3.6, tint(c, -22)),
+      bottle: (c, dry) => shade(34) + (dry ? sprig(0, -150, -226, 14, dry) + sprig(-1, -150, -212, -20, dry) : '') + p('M-8 -156 V-112 C-8 -98 -32 -96 -32 -74 V-12 Q-32 0 -20 0 H20 Q32 0 32 -12 V-74 C32 -96 8 -98 8 -112 V-156Z', side(c)) + el(0, -156, 8, 2.4, tint(c, -22)),
+      lamp: (c, shadeTone = TONE.cream) => shade(48) + el(0, -118, 92, 74, glow([44, 90, 82], .75)) + p('M-26 0 C-44 -14 -38 -58 -8 -68 H8 C38 -58 44 -14 26 0Z', side(c)) + box(-3, -86, 6, 20, 1, tint(TONE.brass)) + p('M-34 -166 H34 L58 -84 H-58Z', side(shadeTone)) + el(0, -166, 34, 4, tint(shadeTone, 7)) + el(0, -84, 58, 5, tint([44, 70, 90])),
+      pendant: (c) => line('M0 -230 V-150', tint(TONE.coal), 2) + el(0, -76, 80, 34, glow([44, 90, 80], .8)) + box(-7, -156, 14, 14, 3, tint(TONE.brass)) + p('M-66 -88 C-64 -128 -30 -144 0 -144 C30 -144 64 -128 66 -88Z', side(c)) + el(0, -88, 66, 9, tint(c, -16)) + el(0, -87, 20, 6, tint([46, 95, 90])),
+      chair: (c) => shade(64) + line('M-32 -76 L-38 -2 M34 -76 L42 -4', tint(c, -20), 7) + line('M-36 -74 L-40 -168 M36 -74 L40 -168', side(c), 7) + p('M-46 -176 Q0 -164 46 -176 L44 -140 Q0 -128 -44 -140Z', down(c, 6, -5)) + line('M-14 -134 L-13 -84 M14 -134 L13 -84', tint(c, -8), 5) + p('M-48 -84 Q0 -94 48 -84 L56 -66 Q0 -56 -56 -66Z', down(c, 11, 0)) + p('M-56 -66 Q0 -56 56 -66 V-59 Q0 -49 -56 -59Z', tint(c, -14)) + line('M-48 -58 L-54 0 M48 -58 L54 0', side(c), 8),
+      stool: (c) => shade(54) + line('M0 -88 L4 -6', tint(c, -20), 8) + line('M-32 -34 Q0 -22 33 -34', tint(c, -12), 5) + line('M-30 -92 L-44 0 M30 -92 L46 0', side(c), 9) + p('M-54 -108 V-98 A54 12 0 0 0 54 -98 V-108Z', side([c[0], c[1], c[2] - 8])) + el(0, -108, 54, 12, down(c, 6, 10)),
+      cushion: (c, trim) => shade(66) + p('M-68 -128 Q0 -114 68 -128 Q56 -64 66 -4 Q0 -14 -66 -4 Q-56 -64 -68 -128Z', ball(c)) + (trim ? [-34, -20, 20, 34].map((x) => line(`M${x} ${-121} Q${x * .92} -64 ${x} -9`, tint(trim), 4)).join('') : line('M-68 -128 Q0 -114 68 -128 Q56 -64 66 -4 Q0 -14 -66 -4 Q-56 -64 -68 -128', tint(c, -12), 2.5)),
+      candle: (c) => shade(42) + el(0, -112, 40, 40, glow([42, 95, 78], .85)) + p('M-36 -84 V-8 Q-36 0 -28 0 H28 Q36 0 36 -8 V-84Z', side(c)) + el(0, -84, 36, 8, tint(c, 7)) + el(0, -83, 31, 6, tint([44, 50, 90])) + line('M0 -84 V-94', tint(TONE.coal), 2) + p('M0 -122 C10 -108 8 -94 0 -94 C-8 -94 -10 -108 0 -122Z', tint([38, 98, 62])) + p('M0 -110 C5 -103 4 -96 0 -96 C-4 -96 -5 -103 0 -110Z', tint([50, 100, 86])) + box(-20, -56, 40, 32, 2, tint(TONE.chalk, 2)) + line('M-11 -45 H11 M-7 -37 H7', tint(TONE.coal, 34), 2),
+      basket: (c) => { const weave = def((id) => `<pattern id="${id}" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M0 3 h8 M8 9 h8" stroke="${tint(c, -15)}" stroke-width="4" stroke-linecap="round"/><path d="M8 3 h8 M0 9 h8" stroke="${tint(c, 9)}" stroke-width="4" stroke-linecap="round"/></pattern>`); const d = 'M-62 -92 H62 L50 -6 Q49 0 42 0 H-42 Q-49 0 -50 -6Z'; return shade(64) + line('M-30 -96 C-28 -136 28 -136 30 -96', tint(c, -16), 7) + p(d, side(c)) + `<g opacity=".7">${p(d, weave)}</g>` + p('M20 -92 H62 L50 -6 Q49 0 42 0 H14Z', def((id) => `<linearGradient id="${id}">${stops([[0, tint(c, -30), 0], [1, tint(c, -30), .45]])}</linearGradient>`)) + el(0, -92, 62, 11, tint(c, -20)) + `<ellipse cx="0" cy="-92" rx="62" ry="11" fill="none" stroke="${tint(c, 2)}" stroke-width="6"/>`; },
+      clock: (c) => el(7, -84, 74, 74, glow([28, 30, 14], .45)) + el(0, -92, 66, 66, side(c)) + el(0, -92, 56, 56, down(TONE.chalk, 4, -2)) + Array.from({ length: 12 }, (_, i) => `<rect x="-1.5" y="-50" width="3" height="${i % 3 ? 6 : 11}" rx="1" fill="${tint(TONE.coal, i % 3 ? 30 : 0)}" transform="translate(0 -92) rotate(${i * 30})"/>`).join('') + line('M0 -92 L-22 -108', tint(TONE.coal), 5) + line('M0 -92 L26 -126', tint(TONE.coal), 3.5) + el(0, -92, 4.5, 4.5, tint(TONE.clay)),
+      teapot: (c) => shade(70) + line('M46 -76 C92 -88 92 -22 44 -26', side(c), 9) + p('M-48 -62 C-66 -62 -70 -84 -84 -88 L-74 -98 C-54 -92 -48 -84 -36 -80Z', side(c)) + p('M-54 -48 C-54 -82 -30 -96 0 -96 C30 -96 54 -82 54 -48 C54 -16 34 0 20 0 H-20 C-34 0 -54 -16 -54 -48Z', ball(c)) + p('M-28 -92 C-20 -106 20 -106 28 -92Z', tint(c, 4)) + el(0, -108, 7, 7, ball(c)),
+      jug: (c) => shade(48) + line('M34 -112 C78 -118 74 -42 40 -40', side(c), 9) + p('M-42 -134 L-28 -126 H34 C30 -100 46 -78 46 -48 C46 -14 32 0 22 0 H-22 C-32 0 -46 -14 -46 -48 C-46 -78 -30 -96 -28 -118Z', side(c)) + p('M-42 -134 L-28 -126 H34 Q2 -116 -28 -120Z', tint(c, -22)),
+      blanket: (c) => shade(74) + [0, 1, 2].map((i) => { const y = -4 - i * 26, w = 68 - i * 3; return Array.from({ length: 12 }, (_, k) => line(`M${-w + 3} ${y - 21 + k * 1.7} h-9`, tint(c, -8), 1.4)).join('') + box(-w, y - 25, w * 2, 27, 12, down([c[0], c[1], c[2] + i * 2], 7, -9)) + line(`M${-w + 16} ${y - 11} H${w - 12}`, tint(c, -14), 1.6); }).join('') + box(-14, -84, 20, 84, 2, tint(TONE.chalk)) + line('M-9 -46 H1 M-9 -40 H1', tint(TONE.coal, 34), 1.6),
+      mirror: (c) => el(6, -84, 62, 92, glow([28, 30, 14], .4)) + p('M-54 0 V-116 A54 54 0 0 1 54 -116 V0Z', side(c)) + p('M-46 -8 V-116 A46 46 0 0 1 46 -116 V-8Z', def((id) => `<linearGradient id="${id}" x2="1" y2="1">${stops([[0, tint([205, 24, 90])], [.45, tint([205, 18, 80])], [.46, tint([205, 24, 88])], [.62, tint([205, 22, 86])], [.63, tint([205, 16, 76])], [1, tint([205, 16, 70])]])}</linearGradient>`)),
+      plant: (c) => { const leaf = (r, l, k) => `<path d="M0 0 C${-13 * k} ${-l * .4} ${-10 * k} ${-l * .8} 0 ${-l} C${10 * k} ${-l * .8} ${13 * k} ${-l * .4} 0 0Z" fill="${tint(TONE.leaf, k * 9 - 7)}" transform="translate(0 -72) rotate(${r})"/>`; return shade(48) + leaf(-58, 76, 1) + leaf(56, 82, .8) + leaf(-34, 104, .7) + leaf(32, 112, 1.1) + leaf(-12, 126, 1.2) + leaf(12, 100, .9) + p('M-42 -78 H42 L33 -6 Q32 0 26 0 H-26 Q-32 0 -33 -6Z', side(c)) + box(-46, -84, 92, 15, 3, side([c[0], c[1], c[2] + 4])); },
+      board: (c) => shade(44) + p('M-46 -8 V-112 Q-46 -122 -36 -124 C-14 -128 -13 -134 -13 -156 A13 13 0 0 1 13 -156 C13 -134 14 -128 36 -124 Q46 -122 46 -112 V-8 Q46 0 38 0 H-38 Q-46 0 -46 -8Z', side(c)) + [-32, -18, 2, 22, 34].map((x, i) => line(`M${x} -6 C${x + 5} -40 ${x - 6} -76 ${x + (i % 2 ? 4 : -2)} -114`, tint(c, -8), 1.3)).join('') + el(0, -156, 5, 5, tint([30, 14, 78])),
+      glasses: (c) => [[-26, 0], [24, 4]].map(([x, y]) => `<g transform="translate(${x} ${y})">${shade(28, 4)}<path d="M-25 -80 L-21 -6 Q-20 0 -14 0 H14 Q20 0 21 -6 L25 -80Z" fill="${tint(c)}" fill-opacity=".45"/><path d="M-23 -50 L-21 -6 Q-20 0 -14 0 H14 Q20 0 21 -6 L23 -50Z" fill="${tint(c, -8)}" fill-opacity=".5"/><ellipse cx="0" cy="-80" rx="25" ry="5.5" fill="${tint(c, 14)}" fill-opacity=".7" stroke="${tint(c, -8)}" stroke-width="1.5"/><ellipse cx="0" cy="-50" rx="23" ry="4.5" fill="${tint(c, 6)}" fill-opacity=".7"/><path d="M-17 -70 L-14 -14" stroke="${tint(TONE.chalk, 6)}" stroke-width="4" stroke-linecap="round" stroke-opacity=".75"/></g>`).join(''),
+      plates: (c) => shade(78) + [0, 1, 2, 3].map((i) => p(`M-72 ${-8 - i * 10} C-50 ${i * -10 + 2} 50 ${i * -10 + 2} 72 ${-8 - i * 10}Z`, side([c[0], c[1], c[2] - i]))+ el(0, -8 - i * 10, 72, 11, tint(c, 6 - (3 - i) * 5))).join('') + el(0, -38, 50, 6.5, tint(c, -5)) + el(0, -37.4, 47, 5.6, tint(c, 4)),
+    };
+    return { things, defs, def, stops, el, p, line, box, down, glow };
+  }
+  /* One product on a plain backdrop, or a scene: a wall, a table, and things standing on it */
+  const asImage = (w, h, body, defs) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><defs>${defs.join('')}</defs>${body}</svg>`);
+  /* ---- pictures drawn from a short description, so the library is as big as a real one without a single file ---- */
+  const WALL = { green: [152, 12, 72], warm: [32, 26, 84], pink: [12, 36, 82], blue: [210, 24, 76], night: [214, 24, 30], stone: [36, 8, 78], straw: [44, 46, 78], white: [40, 12, 94], rust: [14, 38, 48] };
+  const TABLE = { oak: [31, 36, 64], white: [38, 14, 92], walnut: [23, 30, 34], linen: [38, 22, 84], slate: [212, 9, 44] };
+  const SIZE = { mug: [114, 92, .82], bowl: [138, 68, .95], vase: [100, 134, 1.12], bottle: [66, 156, 1], lamp: [120, 168, 1.35], pendant: [134, 90, 1.2], chair: [116, 180, 1.9], stool: [112, 120, 1.55], cushion: [138, 130, 1.1], candle: [76, 122, .72], basket: [128, 132, 1.15], clock: [134, 158, 1], teapot: [160, 114, 1], jug: [120, 134, .95], blanket: [140, 92, 1.1], mirror: [110, 172, 1.4], plant: [130, 196, 1.05], board: [94, 168, 1.05], glasses: [100, 86, .8], plates: [146, 52, 1], sofa: [340, 134, 1.7], sidetable: [134, 106, 1.45] };
+  function drawPic(spec) {
+    const { W, H, wall, table, edge, things, zoom = 1, dx = 0, sun = 1, word } = spec, a = artist(), y = H - edge, w = WALL[wall], t = TABLE[table];
+    let body;
+    if (spec.type === 'pattern') {
+      const c = TONE[things[0]], d = TONE[things[1]], k = spec.n;
+      const id = a.def((i) => `<pattern id="${i}" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="${tint(c)}"/>${k % 3 === 0 ? `<circle cx="30" cy="30" r="13" fill="${tint(d)}"/>` : k % 3 === 1 ? `<path d="M0 30 Q15 6 30 30 T60 30" fill="none" stroke="${tint(d)}" stroke-width="7"/>` : `<path d="M30 6 C44 20 44 40 30 54 C16 40 16 20 30 6Z" fill="${tint(d)}"/>`}</pattern>`);
+      body = `<rect width="${W}" height="${H}" fill="${id}"/>`;
+    } else if (spec.type === 'mark') {
+      const c = TONE[things[0]], d = TONE[things[1]], r = H * .24;
+      body = `<rect width="${W}" height="${H}" fill="${tint(c)}"/><g transform="translate(${W > H * 1.6 ? H * .46 : W / 2} ${W > H * 1.6 ? H / 2 : H * .5})"><path d="M0 ${r} C${-r * 1.1} ${r * .3} ${-r * .7} ${-r * .8} 0 ${-r} C${r * .7} ${-r * .8} ${r * 1.1} ${r * .3} 0 ${r}Z M0 ${r * 1.25} V${-r * .3}" fill="none" stroke="${tint(d)}" stroke-width="${r * .13}" stroke-linecap="round"/></g>${W > H * 1.6 ? `<text x="${H * .8}" y="${H * .58}" font-family="Georgia, serif" font-size="${H * .24}" fill="${tint(d)}">Fern Lane</text>` : ''}`;
+    } else if (spec.type === 'card') {
+      const c = TONE[things[0]], d = TONE[things[1]];
+      body = `<rect width="${W}" height="${H}" fill="${tint(c)}"/><circle cx="${W * .86}" cy="${H * .2}" r="${H * .42}" fill="${tint(c, 7)}"/><text x="${W * .07}" y="${H * .47}" font-family="Georgia, serif" font-size="${Math.min(H * .2, W * .13)}" fill="${tint(d)}">${word[0]}</text><text x="${W * .075}" y="${H * .47 + Math.min(H * .17, W * .1)}" font-family="system-ui, sans-serif" font-size="${Math.min(H * .085, W * .05)}" fill="${tint(d)}">${word[1]}</text>`;
+    } else {
+      const light = a.def((id) => `<linearGradient id="${id}" x2="1" y2="1">${a.stops([[0, tint(w, 5)], [.6, tint(w, -2)], [1, tint(w, -11)]])}</linearGradient>`);
+      const top = a.def((id) => `<linearGradient id="${id}" x2="0" y2="1">${a.stops([[0, tint(t, 6)], [1, tint(t, -7)]])}</linearGradient>`);
+      const s0 = W * (.06 + sun * .05), sunshine = sun ? `<path d="M${s0} 0 L${s0 + H * .7} 0 L${s0 + H * 1.35} ${y} L${s0 + H * .5} ${y}Z" fill="${tint(w, 14)}" fill-opacity=".28"/>` : '';
+      const put = things.map(([kind, tone, x, s, extra, up]) => `<g transform="translate(${x} ${up !== undefined && up !== null ? up : y + edge * .36}) scale(${s})">${a.things[kind](TONE[tone], TONE[extra])}</g>`).join('');
+      body = spec.plain ? `<rect width="${W}" height="${H}" fill="${a.def((id) => `<radialGradient id="${id}" cx=".45" cy=".35" r=".95">${a.stops([[0, tint(w, 5)], [1, tint(w, -4)]])}</radialGradient>`)}"/>${put}`
+        : `<rect width="${W}" height="${H}" fill="${light}"/>${sunshine}<rect y="${y}" width="${W}" height="${edge}" fill="${top}"/><rect y="${y}" width="${W}" height="1.5" fill="${tint(t, -14)}" fill-opacity=".5"/>${put}`;
+    }
+    const vw = W / zoom, vh = H / zoom, vx = Math.min(W - vw, Math.max(0, (W - vw) / 2 + dx * W)), vy = (H - vh) * .78;
+    return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}" width="${W}" height="${H}"><defs>${a.defs.join('')}</defs>${body}</svg>`)}`;
+  }
+  const drawn = new Map();
+  /* The picture of a file. Drawn once, on demand; the oldest go when there are many */
+  function pic(f) {
+    if (f.url) return f.url;
+    const key = f.spec; if (drawn.has(key)) return drawn.get(key);
+    const url = drawPic(key); drawn.set(key, url); if (drawn.size > 500) drawn.delete(drawn.keys().next().value);
+    return url;
+  }
+  /* Stands things in a row so that they fill the picture well */
+  function arrange(W, H, edge, list, fill = .8, high = .7) {
+    const real = list.map(([k]) => SIZE[k][0] * SIZE[k][2]), tall = Math.max(...list.map(([k, , e]) => (SIZE[k][1] + (e && /vase|bottle/.test(k) ? 88 : 0)) * SIZE[k][2]));
+    const gap = W > H * 3.5 ? 70 : 16, sum = real.reduce((a, b) => a + b, 0) + gap * (list.length - 1), s = Math.min(W * fill / sum, H * high / tall);
+    let x = (W - sum * s) / 2;
+    return list.map(([k, tone, extra], i) => { const at = x + real[i] * s / 2 - (k === 'mug' || k === 'jug' ? 10 * s : 0); x += (real[i] + gap) * s; return [k, tone, Math.round(at), +(SIZE[k][2] * s).toFixed(3), extra, k === 'pendant' ? H * .1 + 150 * SIZE[k][2] * s : k === 'clock' ? Math.max(H * .12 + 158 * SIZE[k][2] * s, H * .56) : undefined]; });
+  }
+
+  const WORD = { mug: 'mug', bowl: 'bowl', vase: 'vase', bottle: 'bottle vase', lamp: 'table lamp', pendant: 'pendant light', chair: 'chair', stool: 'stool', cushion: 'cushion', candle: 'candle', basket: 'basket', clock: 'wall clock', teapot: 'teapot', jug: 'jug', blanket: 'blankets', mirror: 'mirror', plant: 'plant pot', board: 'chopping board', glasses: 'glasses', plates: 'plates', sofa: 'sofa', sidetable: 'side table' };
+  const TONEWORD = { sand: 'sand', clay: 'terracotta', sage: 'sage', night: 'navy', cream: 'cream', sky: 'blue', mustard: 'mustard', rose: 'pink', oak: 'oak', walnut: 'walnut', coal: 'black', chalk: 'white', leaf: 'green', brass: 'brass' };
+  const FITS = { mug: ['sand', 'night', 'clay', 'chalk', 'sage', 'rose'], bowl: ['clay', 'cream', 'sky', 'sage'], vase: ['cream', 'rose', 'sage', 'clay', 'night'], bottle: ['sky', 'leaf', 'clay', 'mustard'], lamp: ['sage', 'clay', 'cream', 'night', 'mustard'], pendant: ['night', 'mustard', 'cream', 'clay'], chair: ['oak', 'walnut', 'coal'], stool: ['oak', 'walnut', 'sage'], cushion: ['mustard', 'cream', 'rose', 'sky', 'sage', 'night'], candle: ['rose', 'sage', 'sand', 'coal'], basket: ['sand', 'oak'], clock: ['oak', 'night', 'clay'], teapot: ['cream', 'night', 'clay', 'sage'], jug: ['sky', 'cream', 'sage'], blanket: ['rose', 'mustard', 'sky', 'cream'], mirror: ['brass', 'oak', 'coal'], plant: ['clay', 'cream', 'coal', 'sky'], board: ['oak', 'walnut'], glasses: ['sky', 'leaf', 'rose'], plates: ['cream', 'sky', 'chalk', 'sage'], sofa: ['sage', 'sky', 'rose', 'mustard', 'sand', 'night'], sidetable: ['oak', 'walnut', 'coal'] };
+  const TABLETOP = ['mug', 'bowl', 'vase', 'teapot', 'jug', 'glasses', 'plates', 'candle', 'board', 'bottle'], ROOM = ['chair', 'stool', 'lamp', 'mirror', 'basket', 'plant', 'cushion', 'sofa', 'pendant', 'blanket', 'clock', 'sidetable'];
+  const SHAPES = { wide: [480, 320, 5400, 3600], tall: [320, 480, 3600, 5400], four: [480, 360, 4000, 3000], portrait: [360, 450, 3200, 4000], square: [400, 400, 3000, 3000], film: [480, 270, 3840, 2160], banner: [900, 300, 4800, 1600], strip: [1280, 256, 6000, 1200] };
+  function setUp(list, o) { return { list, wall: o.wall || one(['green', 'warm', 'pink', 'blue', 'stone', 'straw', 'warm', 'white']), table: o.table || one(['oak', 'white', 'walnut', 'linen', 'oak', 'slate']), plain: o.plain, room: o.room }; }
+  function specOf(set, shape, take = 0) {
+    const [W, H] = SHAPES[shape], edge = Math.round(H * (set.room ? .24 : .27));
+    let things;
+    if (set.plain) { const [k, tone, extra] = set.list[0], [sw, sh, r] = SIZE[k], tall = sh + (extra && /vase|bottle/.test(k) ? 88 : 0), s = Math.min(W * .62 / sw, H * .66 / tall); things = [[k, tone, Math.round(W / 2 - (/mug|jug|teapot/.test(k) ? 9 * s : 0)), +s.toFixed(3), extra, Math.round(H / 2 + tall * s / 2)]]; }
+    else things = arrange(W, H, edge, set.list, shape === 'tall' || shape === 'portrait' ? .68 : .8, set.room ? .6 : .7);
+    if (set.room && shape !== 'strip') { const big = set.list.some(([k]) => /chair|sofa|stool|sidetable/.test(k)); if (big) things.unshift(['rug', take % 2 ? 'cream' : 'sand', W / 2, W / 420, 'chalk', H - edge * .52]); if (set.list[0][0] === "sofa") things.unshift(['frame', 'oak', W * .3, H / 420, 'clay', H * .1], ['frame', 'oak', W * .3 + 112 * H / 420, H / 420, 'sage', H * .1]); }
+    return { W, H, wall: set.wall, table: set.table, edge, things, plain: set.plain, zoom: shape === 'tall' || shape === 'portrait' ? [1, 1.05, 1.08, 1.12][take % 4] : [1, 1.12, 1.22, 1.06][take % 4], dx: H > W ? 0 : [0, -.02, .03, .02][take % 4], sun: [1, 2, 0, 3][take % 4] };
+  }
+
+  /* ---- the files of an online homewares shop: the same in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, icon = ui.icon, num = (n) => n.toLocaleString('en-AU'), many = (n, w, p) => `${num(n)} ${n === 1 ? w : p || w + 's'}`;
+  let seed = 41; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const one = (list) => list[Math.floor(rnd() * list.length)], cap = (s) => s[0].toUpperCase() + s.slice(1);
+  const TODAY = '2026-12-28', DAY = 864e5, ms = (iso) => Date.parse(iso + 'T00:00:00Z'), addDays = (iso, n) => new Date(ms(iso) + n * DAY).toISOString().slice(0, 10), daysAgo = (iso) => Math.round((ms(TODAY) - ms(iso)) / DAY);
+  const dayText = (iso) => `${+iso.slice(8)} ${ui.date.MONTHS[+iso.slice(5, 7) - 1].slice(0, 3)}${iso.slice(0, 4) === '2026' ? '' : ' ' + iso.slice(0, 4)}`;
+  const clockText = (t) => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+  const when = (f) => { const [d, t] = f.at.split(' '), n = daysAgo(d); return n === 0 ? clockText(t) : n === 1 ? 'Yesterday' : dayText(d); };
+  const whenFull = (f) => { const [d, t] = f.at.split(' '), n = daysAgo(d); return `${n === 0 ? 'Today' : n === 1 ? 'Yesterday' : dayText(d)}, ${clockText(t)}`; };
+  const PEOPLE = { priya: 'You', noor: 'Noor Haddad', elliot: 'Elliot Vance', malik: 'Malik Osei', birch: 'Birchwell Ceramics' }, FACE = { priya: ['PR', 3], noor: ['NH', 1], elliot: ['EV', 5], malik: ['MO', 2], birch: ['BC', 6] };
+  const face = (who, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${FACE[who][1]}" aria-hidden="true">${FACE[who][0]}</span>`;
+  const size = (kb) => kb >= 1e6 ? `${(kb / 1e6).toFixed(1)} GB` : kb >= 1000 ? `${kb >= 1e4 ? Math.round(kb / 1000) : (kb / 1000).toFixed(1)} MB` : `${kb} KB`;
+  const KIND = { jpg: 'Photo', png: 'Picture', svg: 'Picture', mp4: 'Film', pdf: 'PDF', docx: 'Document', xlsx: 'Spreadsheet', csv: 'Spreadsheet', pptx: 'Slides', ai: 'Artwork', txt: 'Text' };
+  const GLYPH = { Photo: 'image', Picture: 'image', Film: 'video', PDF: 'file', Document: 'file', Spreadsheet: 'table', Slides: 'board', Artwork: 'layers', Text: 'file' };
+  const nodes = new Map(); let serial = 0;
+  function folder(id, parent, name, more = {}) { const f = { id, parent, name, dir: true, by: 'priya', at: '2026-12-01 09:00', ...more }; nodes.set(id, f); return f; }
+  function file(parent, name, kb, by, at, more = {}) { const ext = name.split('.').pop().toLowerCase(), f = { id: 'f' + ++serial, parent, name, ext, kind: KIND[ext], kb, by, at, used: [], alt: '', ...more }; nodes.set(f.id, f); return f; }
+  const pathOf = (id) => { const out = []; for (let n = nodes.get(id); n; n = nodes.get(n.parent)) out.unshift(n); return out; };
+  const inside = (id, dead) => [...nodes.values()].filter((n) => n.parent === id && (dead || !n.gone));
+  const countIn = (f) => f.total ?? inside(f.id).length;
+  const holds = (id, other) => pathOf(other).some((n) => n.id === id);
+  const rightsOn = (id) => pathOf(id).reduce((r, n) => n.rights || r, 'edit');
+  const placeOf = (f) => pathOf(f.parent).slice(1).map((n) => n.name).join(' / ') || 'Files';
+  const photo = (list, o = {}, shape = 'wide', take = 0) => ({ spec: specOf(setUp(list, { wall: 'warm', table: 'oak', ...o }), shape, take), px: SHAPES[shape].slice(2) });
+  const card = (a, b, word, W = 400, H = 400) => ({ spec: { type: 'card', W, H, things: [a, b], word }, px: [W * 5, H * 5] });
+
+  folder('root', null, 'Files');
+  folder('products', 'root', 'Products'); folder('photos', 'products', 'Photos 2026', { by: 'noor', at: '2026-12-23 15:20' }); folder('guides', 'products', 'Care guides', { at: '2026-11-18 11:05' }); folder('prices', 'products', 'Price lists', { by: 'malik', at: '2026-12-27 16:40' });
+  folder('suppliers', 'root', 'Suppliers'); folder('birch', 'suppliers', 'Birchwell Ceramics', { shared: ['noor', 'birch'], at: '2026-12-22 13:15' }); folder('birch-papers', 'birch', 'Contracts and prices', { at: '2026-12-18 09:30' }); folder('birch-photos', 'birch', 'Photos from Birchwell', { by: 'birch', at: '2026-12-22 13:15' }); folder('birch-spring', 'birch-photos', 'Spring 2027 range', { by: 'birch', at: '2026-12-22 13:15' }); folder('birch-samples', 'birch-spring', 'Glaze samples', { by: 'birch', at: '2026-12-22 13:02' }); folder('birch-orders', 'birch', 'Orders', { by: 'malik', at: '2026-12-11 10:00' });
+  folder('halden', 'suppliers', 'Halden Lighting', { at: '2026-12-10 14:00' }); folder('okafor', 'suppliers', 'Okafor and Daughters Upholstery and Soft Furnishings', { at: '2026-10-02 09:12' });
+  folder('marketing', 'root', 'Marketing'); folder('winter', 'marketing', 'Winter sale 2026', { shared: ['noor', 'elliot', 'malik'], at: '2026-12-28 09:40' }); folder('winter-news', 'winter', 'Newsletter', { by: 'noor', at: '2026-12-21 17:05' }); folder('winter-print', 'winter', 'Print', { by: 'elliot', at: '2026-12-22 10:30' });
+  folder('spring', 'marketing', 'Spring catalogue 2027', { by: 'noor', at: '2026-12-18 12:00' }); folder('logos', 'marketing', 'Logos', { at: '2026-03-04 10:00' }); folder('press', 'marketing', 'Press cuttings', { at: '2026-12-14 08:55' });
+  folder('finance', 'root', 'Finance', { by: 'malik', rights: 'view', shared: ['malik'] }); folder('bills', 'finance', 'Bills 2026', { by: 'malik', at: '2026-12-24 16:10' }); folder('tax', 'finance', 'Tax', { by: 'malik', at: '2026-10-28 09:00' });
+  folder('team', 'root', 'Team'); folder('policies', 'team', 'Policies', { at: '2026-08-12 09:00' }); folder('salaries', 'team', 'Salaries', { by: 'malik', rights: 'none', at: '2026-12-01 09:00' });
+  folder('archive', 'root', 'Photo archive', { by: 'noor', total: 5012, at: '2025-12-19 15:00' });
+
+  const HOME = 'Home page', NEWS = 'December newsletter';
+  file('winter', 'Winter sale plan.docx', 84, 'priya', '2026-12-28 09:40', { lines: ['Winter sale plan', '27 December to 10 January', '', 'Lamps and pendants are 20% off.', 'Sofas are 15% off, made to order.', 'Everything else stays at full price.', '', 'Noor changes the home page on Sunday evening.', 'Elliot hangs the posters on Monday.', 'Malik checks the stock of lamps each morning.'] });
+  file('winter', 'Discounts by product.xlsx', 212, 'malik', '2026-12-27 16:40', { used: ['Winter sale discount'], cells: [['Product', 'Price', 'Sale'], ['Sage table lamp', '$140', '$112'], ['Navy pendant light', '$185', '$148'], ['Two-seat sofa, sage', '$1,900', '$1,615'], ['Oak wall clock', '$95', '$95'], ['Mustard cushion', '$48', '$48'], ['Cream vase', '$64', '$64'], ['Terracotta bowl', '$38', '$38']] });
+  file('winter', 'winter-sale-banner.jpg', 6200, 'noor', '2026-12-23 14:10', { used: [HOME, NEWS], alt: 'A blue sofa and a cream lamp against a grey wall.', ...photo([['sofa', 'sky'], ['lamp', 'cream']], { wall: 'stone', table: 'walnut', room: true }, 'banner') });
+  file('winter', 'Shop window poster A2.pdf', 4100, 'noor', '2026-12-23 11:32', { sheet: 'poster', used: [] });
+  file('winter', 'Shop window poster A2 (1).pdf', 4100, 'elliot', '2026-12-22 10:30', { sheet: 'poster' });
+  file('winter', 'vase-cream-olive.jpg', 8300, 'elliot', '2026-12-23 09:15', { used: [HOME], alt: 'Cream vase with olive branches on a white table.', ...photo([['vase', 'cream', 'leaf']], { wall: 'warm', table: 'white' }, 'tall') });
+  file('winter', 'living-room-pan-4k.mp4', 184000, 'elliot', '2026-12-22 15:48', { secs: 24, alt: '', ...photo([['sofa', 'sage'], ['sidetable', 'oak']], { room: true }, 'film') });
+  file('winter', 'winter-sale-square-FINAL-v3-for-social-and-newsletter-december-2026.png', 940, 'noor', '2026-12-21 17:05', { used: [NEWS], alt: 'Winter sale, 20% off until 10 January.', ...card('clay', 'chalk', ['Winter sale', '20% off until 10 January']) });
+  file('winter', 'Window layout.ai', 22400, 'elliot', '2026-12-18 12:20');
+  file('winter', 'Banner sizes.txt', 2, 'priya', '2026-12-11 08:50', { lines: ['Banner sizes', 'Home page banner: 1,600 x 533', 'Newsletter header: 1,200 x 400', 'Social post: 1,080 x 1,080'] });
+  file('winter-news', 'December newsletter.docx', 96, 'noor', '2026-12-21 17:05', { lines: ['December newsletter', '', 'The winter sale starts on 27 December.', 'Lamps and pendants are 20% off.'] });
+  file('winter-news', 'candles-three-burning.jpg', 5100, 'noor', '2026-12-21 16:20', { used: [NEWS], alt: 'Three burning candles in pink, sage and sand.', ...photo([['candle', 'rose'], ['candle', 'sage'], ['candle', 'sand']], { wall: 'pink', table: 'white' }, 'four') });
+  file('winter-print', 'Shop window poster A2 print.pdf', 38200, 'elliot', '2026-12-22 10:30', { sheet: 'poster' }); file('winter-print', 'Price tags A7.pdf', 640, 'elliot', '2026-12-19 14:00', { sheet: 'poster' });
+  const P = (name, kb, by, at, list, o, shape, used = [], alt = '') => file('photos', name, kb, by, at, { used, alt, ...photo(list, o, shape) });
+  P('mugs-oak-table-01.jpg', 5400, 'noor', '2026-12-23 15:20', [['mug', 'sand'], ['mug', 'night'], ['mug', 'clay']], { wall: 'green' }, 'wide', [HOME, 'Tableware'], 'Three mugs in sand, navy and terracotta on an oak table.');
+  P('lamp-sage-lit.jpg', 6100, 'noor', '2026-12-23 15:12', [['lamp', 'sage']], { wall: 'pink', table: 'walnut' }, 'portrait', ['Lighting', 'Sage table lamp'], 'Sage table lamp, switched on, on a walnut table.');
+  P('tea-for-two.jpg', 5900, 'noor', '2026-12-23 14:58', [['teapot', 'cream'], ['mug', 'chalk'], ['mug', 'chalk']], { wall: 'night', table: 'walnut' }, 'wide');
+  P('cushions-mustard-cream.jpg', 4800, 'noor', '2026-12-22 11:40', [['cushion', 'mustard'], ['cushion', 'cream', 'night']], { wall: 'blue', table: 'linen' }, 'four', ['Mustard cushion'], 'A mustard cushion beside a cream one with navy stripes.');
+  P('kitchen-shelf-6000px.jpg', 11800, 'noor', '2026-12-22 10:15', [['jug', 'sky'], ['plates', 'cream'], ['bowl', 'clay'], ['glasses', 'sky'], ['board', 'oak'], ['candle', 'sand'], ['vase', 'sage', 'leaf']], {}, 'strip', ['Tableware'], 'A long kitchen shelf with a jug, plates, a bowl, glasses and a vase.');
+  P('chair-oak-front.jpg', 7200, 'noor', '2026-12-22 09:30', [['chair', 'oak']], { wall: 'stone', table: 'linen', room: true }, 'portrait', ['Oak chair'], 'Oak chair on a round rug, from the front.');
+  P('bowl-terracotta-cutout.jpg', 2900, 'birch', '2026-12-21 13:15', [['bowl', 'clay']], { wall: 'white', plain: true }, 'square', ['Terracotta bowl'], 'Terracotta bowl on a plain white background.');
+  P('IMG_9948.jpg', 6600, 'noor', '2026-12-21 10:02', [['plant', 'clay']], { wall: 'straw', table: 'white' }, 'portrait');
+  P('dining-corner-wide.jpg', 9100, 'elliot', '2026-12-18 16:30', [['chair', 'walnut'], ['pendant', 'night'], ['sidetable', 'oak']], { wall: 'green', table: 'oak', room: true }, 'banner', [], 'Walnut chair, navy pendant light and side table against a green wall.');
+  P('mirror-brass-stool.jpg', 7000, 'elliot', '2026-12-18 15:44', [['mirror', 'brass'], ['stool', 'oak']], { wall: 'green', room: true }, 'portrait', [], 'Brass mirror beside an oak stool.');
+  P('lunch-table-01.jpg', 5300, 'noor', '2026-12-18 12:10', [['teapot', 'night'], ['glasses', 'leaf'], ['plates', 'sky']], { wall: 'straw', table: 'slate' }, 'wide', ['Journal: a small table'], 'Navy teapot, green glasses and blue plates on a slate worktop.');
+  P('pendant-navy.jpg', 6400, 'noor', '2026-12-18 11:20', [['pendant', 'night']], { wall: 'rust' }, 'portrait', ['Navy pendant light'], 'Navy pendant light, switched on, over an oak table.');
+  P('basket-blankets.jpg', 5700, 'noor', '2026-12-17 14:25', [['basket', 'sand'], ['blanket', 'rose']], { wall: 'blue', room: true }, 'wide', [], 'Woven basket and folded pink blankets.');
+  P('bottle-vases-three.jpg', 4500, 'noor', '2026-12-17 11:00', [['bottle', 'leaf', 'leaf'], ['bottle', 'sky'], ['bottle', 'mustard']], { wall: 'white', table: 'white' }, 'four', [HOME], 'Three bottle vases in green, blue and mustard.');
+  P('clock-oak.jpg', 3900, 'noor', '2026-12-16 09:45', [['clock', 'oak']], { wall: 'green', table: 'white', room: true }, 'square', ['Oak wall clock'], 'Round oak wall clock on a green wall.');
+  P('sofa-rose-wide.jpg', 9800, 'elliot', '2026-12-15 15:05', [['sofa', 'rose'], ['basket', 'oak']], { wall: 'warm', table: 'oak', room: true }, 'banner', [], 'Pink two-seat sofa with a basket beside it.');
+  P('breakfast-tray.jpg', 5200, 'noor', '2026-12-15 10:32', [['jug', 'cream'], ['bowl', 'sky'], ['mug', 'rose']], { wall: 'blue', table: 'oak' }, 'wide');
+  file('guides', 'Oak furniture care.pdf', 380, 'priya', '2026-11-18 11:05', { sheet: 'letter', used: ['Oak chair', 'Oak wall clock'], lines: ['Caring for oak', '', 'Wipe with a dry cloth once a week.', 'Oil twice a year, in spring and autumn.', 'Keep away from radiators and direct sun.', 'Use a coaster under hot cups.'] });
+  file('guides', 'Stoneware care.pdf', 290, 'priya', '2026-10-06 10:20', { sheet: 'letter', used: ['Terracotta bowl', 'Mugs'], lines: ['Caring for stoneware', '', 'Safe in the dishwasher and the microwave.', 'Not for the oven or an open flame.'] });
+  file('guides', 'Care guide, sofas and cushions.pdf', 510, 'noor', '2026-07-21 14:12', { sheet: 'letter', used: ['Two-seat sofa'], lines: ['Sofas and cushions', '', 'Covers come off. Wash at 30 degrees.', 'Do not tumble dry.'] });
+  file('guides', 'Wiring a pendant light.pdf', 1200, 'elliot', '2026-05-12 09:40', { sheet: 'letter', used: ['Navy pendant light'], lines: ['Wiring a pendant light', '', 'Have a licensed electrician do this.'] });
+  const cells = [['Product', 'Trade', 'Shop'], ['Mug, sand', '$9.20', '$24.00'], ['Mug, navy', '$9.20', '$24.00'], ['Terracotta bowl', '$14.50', '$38.00'], ['Cream vase', '$22.00', '$64.00'], ['Cream teapot', '$31.00', '$82.00'], ['Blue plates, four', '$36.00', '$96.00']];
+  file('prices', 'Price list 2027.xlsx', 188, 'malik', '2026-12-27 15:02', { cells }); file('prices', 'Price list 2026.xlsx', 176, 'malik', '2026-01-06 09:10', { cells });
+  file('birch', 'Contacts at Birchwell.docx', 32, 'priya', '2026-09-15 10:00', { lines: ['Contacts at Birchwell', '', 'Orders and delivery: the studio, weekdays 8 to 4', 'Prices and contracts: the office'] });
+  file('birch-papers', 'Supply agreement 2027.pdf', 1300, 'birch', '2026-12-18 09:30', { sheet: 'letter', lines: ['Supply agreement 2027', 'Birchwell Ceramics and Fern Lane', '', '1. Prices are fixed until 31 December 2027.', '2. Delivery within 21 days of the order.', '3. Breakages under 3% are not credited.', '4. Payment 30 days after delivery.', '5. Either side may end this with 90 days notice.'] });
+  file('birch-papers', 'Supply agreement 2026.pdf', 1200, 'birch', '2025-12-16 11:00', { sheet: 'letter', lines: ['Supply agreement 2026', 'Birchwell Ceramics and Fern Lane', '', '1. Prices are fixed until 31 December 2026.', '2. Delivery within 28 days of the order.'] });
+  file('birch-papers', 'Price list 2027.xlsx', 94, 'birch', '2026-12-17 16:20', { cells }); file('birch-papers', 'Insurance certificate.pdf', 420, 'birch', '2026-06-30 12:00', { sheet: 'letter', lines: ['Certificate of insurance', '', 'Valid until 30 June 2027.'] });
+  file('birch-photos', 'studio-workbench.jpg', 4400, 'birch', '2026-11-04 10:11', { ...photo([['jug', 'cream'], ['vase', 'clay'], ['bowl', 'cream']], { wall: 'stone', table: 'walnut' }, 'wide') });
+  [['teapot-sage-front.jpg', [['teapot', 'sage']]], ['plates-sage-stack.jpg', [['plates', 'sage']]], ['jug-sky-front.jpg', [['jug', 'sky']]], ['vase-rose-front.jpg', [['vase', 'rose']]], ['mug-rose-front.jpg', [['mug', 'rose']]]].forEach(([n, l], i) => file('birch-spring', n, 2600 + i * 210, 'birch', `2026-12-22 13:${15 - i}`, photo(l, { wall: i % 2 ? 'stone' : 'white', plain: true }, 'square')));
+  file('birch-spring', 'Spring 2027 order form.xlsx', 58, 'birch', '2026-12-22 13:08', { cells });
+  [['glaze-night.jpg', 'night'], ['glaze-sage.jpg', 'sage'], ['glaze-mustard.jpg', 'mustard'], ['glaze-clay.jpg', 'clay']].forEach(([n, c], i) => file('birch-samples', n, 1900 + i * 80, 'birch', `2026-12-22 13:0${2 - (i >> 1)}`, photo([['plates', c], ['bowl', c]], { wall: 'white', table: 'linen' }, 'square')));
+  file('birch-orders', 'Order 1182, November.pdf', 210, 'malik', '2026-11-09 10:00', { sheet: 'invoice' }); file('birch-orders', 'Order 1207, December.pdf', 214, 'malik', '2026-12-11 10:00', { sheet: 'invoice' });
+  file('halden', 'Halden terms and delivery times.pdf', 860, 'priya', '2026-12-10 14:00', { sheet: 'letter', lines: ['Terms and delivery times', 'Halden Lighting', '', 'Lamps: 10 days. Pendants: 6 weeks.'] }); file('halden', 'Lighting range 2027.pptx', 15400, 'noor', '2026-12-08 11:25', { lines: ['Lighting range 2027', 'Halden Lighting'] });
+  file('okafor', 'Fabric swatches.pdf', 7300, 'priya', '2026-10-02 09:12', { sheet: 'letter', lines: ['Fabric swatches', 'Linen, wool and velvet'] });
+  file('spring', 'Page plan.xlsx', 61, 'noor', '2026-12-18 12:00', { cells: [['Page', 'Subject', 'State'], ['2 to 3', 'Mugs', 'Done'], ['4 to 5', 'Lighting', 'Photos'], ['6 to 7', 'Sofas', 'Text']] }); file('spring', 'Cover ideas.pptx', 28100, 'elliot', '2026-12-16 17:30', { lines: ['Cover ideas', 'Spring catalogue 2027'] });
+  file('logos', 'fern-lane-logo-green.svg', 14, 'priya', '2026-03-04 10:00', { used: ['Every page', NEWS], alt: 'Fern Lane.', spec: { type: 'mark', W: 560, H: 280, things: ['chalk', 'leaf'] }, px: [2400, 1200] }); file('logos', 'fern-lane-logo-white.svg', 14, 'priya', '2026-03-04 10:00', { alt: 'Fern Lane.', spec: { type: 'mark', W: 560, H: 280, things: ['leaf', 'chalk'] }, px: [2400, 1200] });
+  file('bills', 'Birchwell invoice 5521.pdf', 160, 'malik', '2026-12-24 16:10', { sheet: 'invoice' }); file('bills', 'Halden invoice 0917.pdf', 155, 'malik', '2026-12-15 09:20', { sheet: 'invoice' }); file('tax', 'Tax statement July to September.pdf', 300, 'malik', '2026-10-28 09:00', { sheet: 'letter', lines: ['Tax statement', 'July to September 2026'] });
+  file('policies', 'Working from home.pdf', 210, 'malik', '2026-08-12 09:00', { sheet: 'letter', lines: ['Working from home', '', 'Agree the days with the person you work with most.'] }); file('policies', 'Leave and holidays.pdf', 240, 'malik', '2026-02-02 09:00', { sheet: 'letter', lines: ['Leave and holidays'] });
+
+  /* 5,012 more, made only when somebody goes there */
+  let archived = false;
+  function fillArchive() {
+    if (archived) return; archived = true; seed = 77; const taken = new Map();
+    const table = ['mug', 'bowl', 'vase', 'teapot', 'jug', 'glasses', 'plates', 'candle', 'board', 'bottle'], room = ['chair', 'stool', 'lamp', 'mirror', 'basket', 'plant', 'cushion', 'sofa', 'pendant', 'blanket', 'clock', 'sidetable'];
+    for (let i = 0; i < 5012; i++) {
+      const at = rnd() < .5, k = one(at ? table : room), k2 = one(at ? table : room), tone = one(FITS[k]), pair = k2 !== k && rnd() < .55, plain = !pair && rnd() < .4, camera = rnd() < .12, d = addDays('2025-12-19', -Math.floor(i / 2.1));
+      const list = pair ? [[k, tone], [k2, one(FITS[k2])]] : [[k, tone]], shape = plain ? 'square' : one(['wide', 'wide', 'four', 'portrait', 'tall']), opts = { wall: one(['green', 'warm', 'pink', 'blue', 'stone', 'straw', 'white']), table: one(['oak', 'white', 'walnut', 'linen']), plain, room: !at };
+      const stem = `${TONEWORD[tone]}-${WORD[k].replace(/ /g, '-')}${pair ? `-and-${WORD[k2].replace(/ /g, '-')}` : ''}-${d.slice(2, 4)}${d.slice(5, 7)}`, nth = (taken.get(stem) || 0) + 1; if (!camera) taken.set(stem, nth);
+      const f = file('archive', camera ? `IMG_${String(9000 - i).padStart(4, '0')}.jpg` : `${stem}${nth > 1 ? `-${nth}` : ''}.jpg`, 1800 + Math.floor(rnd() * 7000), rnd() < .8 ? 'noor' : 'elliot', `${d} 1${i % 8}:${String(i % 60).padStart(2, '0')}`, { px: SHAPES[shape].slice(2), alt: camera && rnd() < .07 ? '' : `${cap(TONEWORD[tone])} ${WORD[k]}${pair ? ` and ${WORD[k2]}` : ''}.` });
+      if (rnd() < .13) f.used.push(`${cap(TONEWORD[tone])} ${WORD[k]}`);
+      let s; Object.defineProperty(f, 'spec', { get: () => s ??= specOf(setUp(list, opts), shape, i % 4) });
+    }
+  }
+
+  /* ---- pictures of papers, drawn like the first page ---- */
+  const SOFTINK = tint([210, 8, 78]), INK = tint([215, 20, 20]), PAPER = tint(TONE.chalk, 6), txt = (x, y, s, t, o = '') => `<text x="${x}" y="${y}" font-family="system-ui, sans-serif" font-size="${s}" fill="${INK}" ${o}>${esc(t)}</text>`;
+  const papers = new Map();
+  function paper(f) {
+    if (papers.has(f)) return papers.get(f);
+    const wide = f.ext === 'pptx', W = wide ? 480 : 340, H = wide ? 270 : 480, bar = (y, w) => `<rect x="34" y="${y}" width="${w}" height="5" rx="2" fill="${SOFTINK}"/>`; let b = '';
+    if (f.cells) { b = f.cells.map((r, i) => `${i ? `<path d="M30 ${54 + i * 26} H310" stroke="${SOFTINK}"/>` : `<rect x="30" y="54" width="280" height="26" fill="${tint([210, 14, 91])}"/>`}${txt(38, 72 + i * 26, 11, r[0], i ? '' : 'font-weight="600"')}${txt(222, 72 + i * 26, 11, r[1], 'text-anchor="end"')}${txt(302, 72 + i * 26, 11, r[2], 'text-anchor="end"')}`).join('') + Array.from({ length: 13 - f.cells.length }, (_, i) => `<path d="M30 ${80 + (f.cells.length - 1 + i) * 26} H310" stroke="${SOFTINK}"/>`).join('') + txt(30, 38, 14, f.name.replace(/\.\w+$/, ''), 'font-weight="600"'); }
+    else if (f.sheet === 'poster') b = `<rect width="${W}" height="${H}" fill="${tint(TONE.clay)}"/><circle cx="290" cy="90" r="170" fill="${tint(TONE.clay, 7)}"/><g fill="${tint(TONE.chalk, 4)}" font-family="Georgia, serif"><text x="30" y="300" font-size="50">Winter</text><text x="30" y="350" font-size="50">sale</text></g><text x="32" y="392" font-family="system-ui, sans-serif" font-size="17" fill="${tint(TONE.chalk, 4)}">20% off lighting until 10 January</text>`;
+    else if (f.sheet === 'invoice') b = txt(34, 60, 20, 'Tax invoice', 'font-weight="600"') + txt(34, 80, 11, f.name.replace(/\.\w+$/, '')) + bar(110, 90) + bar(122, 120) + [['Mug, sand x 48', '441.60'], ['Terracotta bowl x 24', '348.00'], ['Cream vase x 12', '264.00'], ['Freight', '60.00']].map(([a, c], i) => txt(34, 178 + i * 28, 11, a) + txt(306, 178 + i * 28, 11, c, 'text-anchor="end"') + `<path d="M34 ${186 + i * 28} H306" stroke="${SOFTINK}"/>`).join('') + txt(200, 308, 12, 'Total', 'font-weight="600"') + txt(306, 308, 12, '1,113.60', 'text-anchor="end" font-weight="600"');
+    else { const l = f.lines || [f.name], [head, ...rest] = l; b = wide ? txt(36, 130, 26, head, 'font-weight="600"') + txt(36, 158, 14, rest[0] || '') : txt(34, 64, 19, head, 'font-weight="600"') + rest.map((t, i) => txt(34, 92 + i * 22, 11, t)).join('') + Array.from({ length: Math.max(0, 13 - rest.length) }, (_, i) => bar(98 + (rest.length + i) * 22, i % 4 === 3 ? 150 : 272 - (i * 37) % 40)).join(''); }
+    const url = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="${PAPER}"/>${b}</svg>`);
+    papers.set(f, url); return url;
+  }
+  const face2 = (f) => f.dir || f.ext === 'ai' ? '' : f.spec ? pic(f) : paper(f), ratio = (f) => f.spec ? f.spec.W / f.spec.H : f.ext === 'pptx' ? 16 / 9 : 340 / 480;
+  /* a long name keeps its end, because that is where the kind and the version are */
+  const nameHtml = (n, q) => { if (q) return ui.mark(n, q); const cut = n.length > 14 ? n.length - (n.match(/\.\w{2,4}$/) ? 8 : 5) : n.length; return `<span class="nm"><span>${esc(n.slice(0, cut))}</span><span>${esc(n.slice(cut))}</span></span>`; };
+  const mini = (f) => f.dir ? `<span class="mini">${f.rights === 'none' ? icon('lock') : icon('folder')}</span>` : f.spec ? `<span class="mini mini--pic"><img src="${pic(f)}" alt=""></span>` : `<span class="mini">${icon(GLYPH[f.kind])}</span>`;
+  const preview = (f) => f.dir ? `<span class="pv pv--none">${icon('folder')}</span>` : f.ext === 'ai' ? `<span class="pv pv--none">${icon('layers')}<span>No preview for .ai files. Download it to open it.</span></span>` : `<span class="pv ${f.spec ? '' : 'pv--paper'}"><img src="${face2(f)}" alt="${esc(f.alt || (f.spec ? 'Picture without a description' : `First page of ${f.name}`))}">${f.secs ? `<span class="pv__len">${icon('play', 'sm')}0:${f.secs}</span>` : ''}</span>`;
+  const kindText = (f) => f.dir ? 'Folder' : { jpg: 'Photo, JPG', png: 'Picture, PNG', svg: 'Picture, SVG', mp4: 'Film, MP4', pdf: 'PDF', docx: 'Word document', xlsx: 'Spreadsheet, XLSX', pptx: 'Slides, PPTX', ai: 'Artwork, AI', txt: 'Plain text' }[f.ext];
+  const sentence = (l) => l.length < 2 ? l[0] || '' : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`;
+  const freeName = (name, parent) => { const m = name.match(/^(.*?)(\.\w+)?$/); let n = name, i = 2; while (inside(parent).some((x) => x.name.toLowerCase() === n.toLowerCase())) n = `${m[1]} (${i++})${m[2] || ''}`; return n; };
+  const download = (list) => ui.toast(list.length === 1 ? `Downloading ${list[0].name}, ${size(list[0].kb)}` : `Downloading ${many(list.length, 'file')}, ${size(list.reduce((a, f) => a + (f.kb || 0), 0))}`);
+
+  const NAVON = 'Files';
+  /* the shop's own frame */
+  const NAV = [['Orders', 'inbox'], ['Products', 'tag'], ['Customers', 'users'], ['Files', 'folder']], leaf = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 16.500C4 12.500 5 5.500 10 2.500c5 3 6 10 0 14ZM10 18.500V8"/></svg>';
+  document.body.insertAdjacentHTML('afterbegin', `<header class="ui-navbar"><a class="ui-navbar__brand brand" href="#home">${leaf}Fern Lane</a><nav class="ui-navbar__links" aria-label="Main">${NAV.map(([n]) => `<a class="ui-tab" href="#${n.toLowerCase()}" ${n === NAVON ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--3" role="img" aria-label="Signed in as Priya">PR</span></div></header>
+    <div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu">${icon('menu')}</button><span class="ui-truncate">Fern Lane</span></div>`);
+  document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body"><ul class="ui-nav">${NAV.map(([n, i]) => `<li><a class="ui-nav__item" href="#${n.toLowerCase()}" data-ui-close ${n === NAVON ? 'aria-current="page"' : ''}>${icon(i)}<span>${n}</span></a></li>`).join('')}</ul></div></dialog>`);
+
+  /* ---- this option ---- */
+  const byId = (id) => nodes.get(id), byName = (n) => [...nodes.values()].find((f) => f.name === n && !f.gone), KEEP = 30;
+  /* a deleted thing remembers its folder by id and by name: the folder may go as well */
+  const del = (f, day, by, more = {}) => Object.assign(f, { gone: day, goneBy: by, was: f.parent, wasPath: placeOf(f), ...more });
+  function fill() {
+    const autumn = folder('autumn', 'marketing', 'Autumn sale 2026', { by: 'noor' }), pic1 = (l, o, s = 'wide') => photo(l, o, s);
+    for (let i = 0; i < 37; i++) file('autumn', `autumn-photo-${i + 1}.jpg`, 3200, 'noor', '2026-10-04 10:00');
+    del(file('photos', 'side-table-oak.jpg', 5100, 'noor', '2026-11-20 10:12', { used: ['Oak side table'], ...pic1([['sidetable', 'oak'], ['vase', 'sage']], { wall: 'warm', room: true }) }), '2026-12-28 08:52', 'priya');
+    del(file('winter', 'Winter sale plan, first draft.docx', 71, 'priya', '2026-12-04 09:00'), '2026-12-27 17:02', 'priya');
+    del(file('prices', 'Price list 2027.xlsx', 164, 'malik', '2026-11-30 14:10', { cells: cells.map((r, i) => i ? [r[0], r[1], `$${(+r[2].slice(1) - 2).toFixed(2)}`] : r) }), '2026-12-22 11:30', 'malik');
+    del(file('autumn', 'autumn-banner-lamps.jpg', 6400, 'noor', '2026-09-14 15:30', pic1([['lamp', 'mustard'], ['pendant', 'clay'], ['chair', 'oak']], { wall: 'rust', room: true }, 'banner')), '2026-12-18 09:20', 'noor');
+    del(autumn, '2026-12-18 09:24', 'noor');
+    del(file('bills', 'Halden invoice 0899, twice.pdf', 151, 'malik', '2026-11-20 09:00', { sheet: 'invoice' }), '2026-12-15 10:00', 'malik');
+    del(file('birch-photos', 'studio-door-blurred.jpg', 2100, 'birch', '2026-11-04 10:00', pic1([['jug', 'cream'], ['bowl', 'sand']], { wall: 'night' })), '2026-12-09 09:12', 'priya');
+    del(file('spring', 'Cover ideas, first round.pptx', 19800, 'elliot', '2026-11-12 16:00', { lines: ['Cover ideas', 'First round'] }), '2026-12-03 12:00', 'elliot');
+    del(file('photos', 'candle-coal-cutout.jpg', 2400, 'noor', '2026-10-28 13:00', pic1([['candle', 'coal']], { wall: 'white', plain: true }, 'square')), '2026-11-30 15:45', 'noor', { wasGone: 'Products / Photos 2025' });
+  }
+  let who = '', q = '', sel = new Set(), order = { key: '', dir: 1 }; const done = new Map(), goneAt = (f) => f.gone || done.get(f).undo.gone, left = (f) => KEEP - daysAgo(goneAt(f).slice(0, 10)), mine = (f) => rightsOn(f.was) === 'edit';
+  const lastDay = (f) => dayText(addDays(f.gone.slice(0, 10), KEEP)), ends = (f) => left(f) <= 0 ? 'Today' : left(f) === 1 ? 'Tomorrow' : `In ${left(f)} days`;
+  const trashed = () => [...nodes.values()].filter((f) => f.gone || done.has(f)), matches = (f) => (!who || f.goneBy === who) && (!q.trim() || ui.matches(`${f.name} ${f.wasPath}`, q));
+  const home = (f) => f.wasGone ? 'never' : byId(f.was)?.gone ? 'trash' : inside(f.was).some((x) => x.name.toLowerCase() === f.name.toLowerCase()) ? 'taken' : 'there';
+  const PATH = (f) => f.wasGone || f.wasPath;
+  function row(f) {
+    if (done.has(f)) { const d = done.get(f); return `<tr class="is-done" data-id="${f.id}"><td colspan="5"><div class="done" style="min-height:${Math.max(28, (d.h || 0) - 21)}px">${icon('check-circle')}<p>${d.text}</p><button class="ui-btn ui-btn--sm" data-undo="${f.id}">Undo</button></div></td></tr>`; }
+    const h = home(f), n = f.dir ? [...nodes.values()].filter((x) => x.parent === f.id && !x.gone).length : 0;
+    const where = h === 'trash' ? `Was in ${esc(byId(f.was).name)}, which is in the trash too` : h === 'never' ? `Was in ${esc(f.wasGone)}, which no longer exists` : `Was in ${esc(PATH(f))}`;
+    return `<tr data-id="${f.id}"><td class="is-check" data-m="check">${mine(f) ? `<input class="ui-check" type="checkbox" aria-label="Select ${esc(f.name)}" ${sel.has(f.id) ? 'checked' : ''}>` : ''}</td><td data-m="title"><span class="cell">${mini(f)}<span><b title="${esc(f.name)}">${nameHtml(f.name, q.trim())}</b><small>${f.dir ? `Folder with ${many(n, 'file')}. ` : ''}${where}</small>${f.used?.length ? `<small class="alarm">Empty space on ${esc(sentence(f.used))}</small>` : ''}</span></span></td><td class="c-by"><span class="ui-two"><span>${PEOPLE[f.goneBy]}</span><small>${when({ at: f.gone })}</small></span></td><td class="c-left" data-m="meta"><span title="${lastDay(f)}">${left(f) <= 7 ? `<span class="ui-badge ui-badge--warn">${ends(f)}</span>` : ends(f)}</span></td><td class="c-do" data-m="status">${mine(f) ? `<button class="ui-btn ui-btn--sm" data-back="${f.id}" aria-label="Put ${esc(f.name)} back">Put back${h === 'there' ? '' : '...'}</button>` : `<span class="ui-small ui-muted">Only ${PEOPLE[pathOf(f.was).findLast((x) => x.rights).by].split(' ')[0]} can</span>`}</td></tr>`;
+  }
+  function draw() {
+    const l = trashed().filter(matches), all = trashed().filter((f) => !done.has(f));
+    $('#bar').hidden = !trashed().length; $('#who').textContent = `Deleted by ${who ? who === 'priya' ? 'me' : PEOPLE[who] : 'anyone'}`; $('#empty').hidden = !all.some(mine);
+    $('#m-who').innerHTML = [['', 'Anyone'], ['priya', 'Me'], ...['noor', 'elliot', 'malik'].map((k) => [k, PEOPLE[k]])].map(([k, t]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${who === k}" data-who="${k}">${icon('check')}<span>${t}</span></button>`).join('');
+    if (!trashed().length) { $('#lead').hidden = true; $('#body').innerHTML = '<div class="ui-empty"><h3>The trash is empty</h3><p>Files you delete wait here for 30 days, in case you want them back.</p></div>'; bulk(); return; } $('#lead').hidden = false;
+    if (!l.length) { $('#body').innerHTML = `<div class="ui-empty"><h3>Nothing in the trash ${q.trim() ? `for “${esc(q.trim())}”` : `from ${who === 'priya' ? 'you' : PEOPLE[who]}`}</h3><p>It may still be in its folder, or it was deleted more than 30 days ago.</p><div class="ui-empty__actions"><button class="ui-btn" id="showall">Show the whole trash</button></div></div>`; bulk(); return; }
+    const key = { name: (f) => f.name.toLowerCase(), by: goneAt, left }[order.key || 'by'], sorted = l.sort((a, b) => { const x = key(a), y = key(b); return order.key ? (x < y ? -1 : x > y ? 1 : 0) * order.dir : x < y ? 1 : -1; });
+    const soon = order.key ? [] : sorted.filter((f) => left(f) <= 7).reverse(), rest = sorted.filter((f) => !soon.includes(f)), head = (k, t, c) => `<th class="${c}" aria-sort="${order.key === k ? order.dir > 0 ? 'ascending' : 'descending' : 'none'}"><button class="ui-sort" data-sort="${k}">${t}${icon('arrow-down')}</button></th>`;
+    const g = (t, s, x) => s.length ? `<tr class="ui-table__group"><td colspan="5"><b>${t}</b> ${x}</td></tr>${s.map(row).join('')}` : '';
+    $('#body').innerHTML = `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow bin"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" id="all" aria-label="Select all"></th>${head('name', 'Name', '')}${head('by', 'Deleted', 'c-by')}${head('left', 'Gone for good', 'c-left')}<th class="c-do"><span class="ui-sr">Put back</span></th></tr></thead><tbody>${order.key ? rest.map(row).join('') : g('Last days', soon, 'gone for good within a week') + g(soon.length ? 'Later' : 'All', rest, 'newest first')}</tbody></table></div>`; bulk();
+  }
+  const able = () => trashed().filter((f) => matches(f) && mine(f) && !done.has(f));
+  function bulk() { [...sel].forEach((i) => { const f = byId(i); if (!f || !f.gone) sel.delete(i); }); const n = sel.size, a = able().length, c = $('#all'); $('#bulk').hidden = !n; $('#tools').hidden = n > 0; $('#n').textContent = `${n} selected`; if (c) { c.checked = n > 0 && n >= a; c.indeterminate = n > 0 && n < a; c.disabled = !a; } $$('.bin tr[data-id]').forEach((r) => r.setAttribute('aria-selected', sel.has(r.dataset.id))); }
+
+  /* ---- putting back ---- */
+  function back(f, how = {}) {
+    const h = $(`tr[data-id="${f.id}"]`)?.offsetHeight;
+    const undo = { gone: f.gone, name: f.name, parent: f.parent, extra: [] }; let text;
+    if (how.folder) { const d = byId(f.was); undo.extra.push([d, d.gone]); delete d.gone; if (how.folder === 'only') { const rest = [...nodes.values()].filter((x) => x.parent === d.id && x !== f && !x.gone); const twin = folder('d' + ++serial, d.parent, d.name, { gone: undo.extra[0][1], goneBy: d.goneBy, was: d.parent, wasPath: d.wasPath }); rest.forEach((x) => { x.parent = twin.id; }); undo.twin = [twin, rest, d]; } }
+    if (how.to) f.parent = how.to; else f.parent = f.was; if (how.make) { const d = folder('d' + ++serial, 'products', how.make); undo.made = d; f.parent = d.id; }
+    if (how.replace) { undo.extra.push([how.replace, how.replace.gone]); del(how.replace, '2026-12-28 10:25', 'priya'); }
+    delete f.gone; const old = f.name; if (inside(f.parent).some((x) => x !== f && x.name.toLowerCase() === f.name.toLowerCase())) { const m = f.name.match(/^(.*?)(\.\w+)?$/); f.name = `${m[1]} (from trash)${m[2] || ''}`; }
+    const p = placeOf(f), url = `<b>${esc(p)}</b>`; text = f.name !== old ? `${esc(old)} is back in ${url} as <b>${esc(f.name)}</b>` : `${esc(f.name)} is back in ${url}`; if (how.folder === 'all') text = `${esc(f.name)} and the rest of ${esc(byId(f.parent).name)} are back in ${url}`; if (f.used?.length) text += `. ${esc(sentence(f.used))} shows it again`;
+    done.set(f, { text, undo, h }); if (how.folder) { const d = byId(f.was); if (how.folder === 'all') undo.extra.forEach(([x]) => done.delete(x)); void d; } return p;
+  }
+  function undo(f) { const { undo: u } = done.get(f); done.delete(f); f.gone = u.gone; f.name = u.name; f.parent = u.parent; if (u.twin) { const [t, rest, d] = u.twin; rest.forEach((x) => { x.parent = d.id; }); nodes.delete(t.id); } u.extra.forEach(([x, g]) => { if (g) x.gone = g; else { delete x.gone; done.delete(x); } }); if (u.made) nodes.delete(u.made.id); draw(); $(`[data-back="${f.id}"]`)?.focus(); ui.say(`${f.name} is in the trash again`); }
+  let asking = null; const folders = () => [...nodes.values()].filter((f) => f.dir && !f.gone && f.id !== 'root' && f.id !== 'archive' && rightsOn(f.id) === 'edit').map((f) => [f.id, pathOf(f.id).slice(1).map((x) => x.name).join(' / ')]).sort((a, b) => a[1].localeCompare(b[1]));
+  function ask(f) {
+    const h = home(f); if (h === 'there') { back(f); draw(); $(`[data-undo="${f.id}"]`)?.focus(); ui.say(`${f.name} is back in ${placeOf(f)}`); return; }
+    asking = f; const radio = (v, t, s, on) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="${v}" ${on ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span>${s ? `<span class="ui-small ui-muted">${s}</span>` : ''}</span></label>`;
+    const other = (near) => `${radio('other', 'Put it in another folder', '')}<span class="ui-select pickf" id="pickf" hidden><select id="to" aria-label="Folder">${folders().map(([i, p]) => `<option value="${i}" ${i === near ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select></span>`;
+    $('#pl-y').textContent = 'Put back';
+    if (h === 'trash') { const d = byId(f.was), n = [...nodes.values()].filter((x) => x.parent === d.id && !x.gone).length; $('#pl-t').textContent = `The folder of ${f.name} is in the trash too`; $('#pl-b').innerHTML = `<p>It was in ${esc(f.wasPath)}. ${PEOPLE[d.goneBy]} deleted that folder on ${dayText(d.gone.slice(0, 10))}.</p><fieldset class="ui-choices"><legend class="ui-sr">Where should it go?</legend>${radio('only', `Bring back ${esc(d.name)} with only this file`, `The other ${many(n, 'file')} stay in the trash`, true)}${radio('all', `Bring back ${esc(d.name)} with everything`, many(n + 1, 'file'))}${other(d.parent)}</fieldset>`; }
+    if (h === 'never') { $('#pl-t').textContent = `The folder of ${f.name} no longer exists`; const [, name] = f.wasGone.split(' / '); $('#pl-b').innerHTML = `<p>It was in ${esc(f.wasGone)}.</p><fieldset class="ui-choices"><legend class="ui-sr">Where should it go?</legend>${radio('near', 'Put it in Products', 'The closest folder that is still there', true)}${radio('make', `Make the folder ${esc(name)} again`, 'It will hold only this file')}${other('photos')}</fieldset>`; }
+    if (h === 'taken') { const x = inside(f.was).find((y) => y.name.toLowerCase() === f.name.toLowerCase()), card = (t, y) => `<div>${preview(y)}<b>${t}</b><small>Changed ${whenFull(y)}</small><small>${size(y.kb)}, ${PEOPLE[y.by]}</small></div>`; asking.twin = x; $('#pl-t').textContent = `${f.wasPath.split(' / ').at(-1)} has a new ${f.name}`; $('#pl-b').innerHTML = `<div class="two">${card('In the trash', f)}${card('In the folder now', x)}</div><fieldset class="ui-choices"><legend class="ui-sr">What should happen?</legend>${radio('both', 'Keep both', `This one comes back as ${esc(f.name.replace(/(\.\w+)$/, ' (from trash)$1'))}`, true)}${radio('replace', 'Swap them', 'The one in the folder goes to the trash')}</fieldset>`; }
+    ui.open('d-place'); $('#pl-b input').focus({ focusVisible: false });
+  }
+  $('#pl-b').addEventListener('change', () => { const o = $('#pickf'); if (o) o.hidden = $('input[name=how]:checked').value !== 'other'; });
+  $('#d-place').addEventListener('close', () => { const f = asking; if (!f) return; asking = null; if ($('#d-place').returnValue !== 'yes') { $(`[data-back="${f.id}"]`)?.focus(); return; } const v = $('input[name=how]:checked').value; back(f, { only: { folder: 'only' }, all: { folder: 'all' }, other: { to: $('#to')?.value }, near: { to: 'products' }, make: { make: f.wasGone?.split(' / ')[1] }, both: {}, replace: { replace: f.twin } }[v]); draw(); $(`[data-undo="${f.id}"]`)?.focus(); ui.say(`${f.name} is back in ${placeOf(f)}`); });
+  $('#many').addEventListener('click', () => { const l = [...sel].map(byId), ok = l.filter((f) => home(f) === 'there'), wait = l.filter((f) => !ok.includes(f)); ok.forEach((f) => back(f)); sel = new Set(wait.map((f) => f.id)); draw(); if (wait.length) ui.toast(`${ok.length ? `${many(ok.length, 'file')} back. ` : ''}${wait.length === 1 ? `${wait[0].name} needs a place` : `${wait.length} need a place`}: answer one by one`, { kind: 'warn' }); else ui.toast(`${many(ok.length, 'file')} back where they were`); if (wait.length) ask(wait[0]); });
+
+  /* ---- for good ---- */
+  let dying = [];
+  function kill(l) { dying = l; const kb = l.reduce((a, f) => a + (f.kb || 0), 0), stay = trashed().filter((f) => !done.has(f) && !mine(f)).length, deep = l.filter((f) => f.dir).reduce((a, d) => a + [...nodes.values()].filter((x) => x.parent === d.id && !x.gone).length, 0);
+    $('#k-t').textContent = `Delete ${l.length === 1 ? l[0].name : many(l.length, 'item')} for good?`; $('#k-b').innerHTML = `<p>Nobody can get ${l.length === 1 ? 'it' : 'them'} back, not even support.${kb ? ` This frees ${size(kb)}.` : ''}</p><ul class="gone">${l.map((f) => `<li>${esc(f.name)}${f.dir ? ` <span class="ui-muted">with ${many([...nodes.values()].filter((x) => x.parent === f.id && !x.gone).length, 'file')}</span>` : ''}${f.used?.length ? ` <span class="ui-muted">leaves an empty space on ${esc(sentence(f.used))}</span>` : ''}</li>`).join('')}</ul>${l.length > 1 && stay && l.length === able().length ? `<p>${many(stay, 'item')} that only Malik can delete ${stay === 1 ? 'stays' : 'stay'}.</p>` : ''}`; void deep; ui.open('d-kill'); }
+  $('#d-kill').addEventListener('close', () => { if ($('#d-kill').returnValue !== 'yes') return; const n = dying.length, name = dying[0].name; dying.forEach((f) => { if (f.dir) [...nodes.values()].filter((x) => x.gone && x.was === f.id && !dying.includes(x)).forEach((x) => { x.wasGone = x.wasPath; }); nodes.delete(f.id); }); sel.clear(); draw(); $('#h1').focus({ preventScroll: true }); ui.toast(n === 1 ? `Deleted ${name} for good` : `Deleted ${many(n, 'item')} for good`); });
+  $('#kill').addEventListener('click', () => kill([...sel].map(byId))); $('#empty').addEventListener('click', () => { who = q = ''; $('#q').value = ''; draw(); kill(able()); }); $('#none').addEventListener('click', () => { sel.clear(); draw(); $('#q').focus(); });
+  let last = null;
+  $('#body').addEventListener('click', (e) => {
+    const t = e.target, b = t.closest('[data-back]')?.dataset.back, u = t.closest('[data-undo]')?.dataset.undo, k = t.closest('[data-sort]')?.dataset.sort; if (b) ask(byId(b)); if (u) undo(byId(u)); if (t.id === 'showall') { who = q = ''; $('#q').value = ''; draw(); $('#q').focus(); }
+    if (k) { order = order.key !== k ? { key: k, dir: k === 'by' ? -1 : 1 } : order.dir === (k === 'by' ? -1 : 1) ? { key: k, dir: -order.dir } : { key: '', dir: 1 }; draw(); $(`[data-sort=${k}]`).focus(); }
+    if (t.id === 'all') { sel = new Set(t.checked ? able().map((f) => f.id) : []); draw(); $('#all').focus(); } else if (t.matches('.ui-check')) { const ids = $$('.bin tbody .ui-check').map((c) => c.closest('tr').dataset.id), id = t.closest('tr').dataset.id, a = ids.indexOf(last), z = ids.indexOf(id); (e.shiftKey && a >= 0 ? ids.slice(Math.min(a, z), Math.max(a, z) + 1) : [id]).forEach((i) => { sel[t.checked ? 'add' : 'delete'](i); $(`tr[data-id="${i}"] .ui-check`).checked = t.checked; }); last = id; bulk(); }
+  });
+  $('#m-who').addEventListener('click', (e) => { const b = e.target.closest('[data-who]'); if (b) { const v = b.dataset.who; setTimeout(() => { who = v; draw(); ui.say(many($$('.bin tr[data-id]').length, 'item')); }); } });
+  $('#q').addEventListener('input', () => { q = $('#q').value; draw(); });
+  let filled = false; document.addEventListener('ui:state', (e) => { const s = e.detail.state; if (filled) { trashed().forEach((f) => nodes.delete(f.id)); done.clear(); [...nodes.values()].filter((f) => f.parent === 'autumn').forEach((f) => nodes.delete(f.id)); } filled = true; asking = null; for (const d of ['d-place', 'd-kill']) if ($('#' + d).open) ui.close(d); who = q = ''; sel.clear(); fill(); if (s === 'empty') trashed().forEach((f) => nodes.delete(f.id)); draw(); const f = (n) => trashed().find((x) => x.name.startsWith(n));
+    if (s === 'put-back') ask(f('side-table')); if (s === 'folder-gone') ask(f('autumn-banner')); if (s === 'name-taken') ask(f('Price list')); if (s === 'for-good') { ['Cover ideas', 'studio-door'].forEach((n) => sel.add(f(n).id)); draw(); kill([...sel].map(byId)); } });
+</script>
+</body>
+</html>

@@ -44,6 +44,7 @@ Rebuild it with the product's own components.
 - Opened directly: the plain list
 - Long search words: cut at the end with dots
 - List empty on return: says so and offers "Show all invoices"
+- Paid here: the button goes, the title row keeps its height, and a message offers Undo
 
 ## Keyboard
 

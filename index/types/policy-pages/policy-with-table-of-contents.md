@@ -4,12 +4,12 @@
 The full text in numbered clauses, with a contents list that stays beside it.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Any legal text longer than about two screens: terms, privacy, employee rules, contracts
 - Avoid when: The text is half a page. Then one column with headings is enough
 - Gains: A known section is one press away; Find counts hits for each section, so you see where to look; Works with the text exactly as the lawyer wrote it; Prints as a complete document
-- Costs: The wording stays hard to read; First-time readers do not know which section matters; On a phone the contents are behind a button, which some people miss
+- Costs: The wording stays hard to read; First-time readers do not know which section matters; On a phone the contents are behind a button
 - Seen in: Automattic (a menu of sections), Pinterest (contents on top)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/policy-with-table-of-contents.html (add `?state=linked-clause`, `?state=finding`, `?state=print-version`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/policy-with-table-of-contents.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/policy-with-table-of-contents-phone.jpg)
@@ -27,9 +27,9 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Press Your data in the contents: section 6 goes to the top and is marked in the list
-2. Or press /, type refund: hits are tinted and the contents show 4 beside Cancelling and refunds. Enter goes to the next hit
+2. Or press /, type refund: hits are tinted, the contents show 4 beside Cancelling and refunds, and the field says "5 hits, press Enter". Enter goes to the next hit
 3. Press the number 6.3: the clause is tinted and its link is copied, ready for an email
-4. Press What changed: five lines in a dialog, each with the old and new value. Press one to go to that clause
+4. Press What changed: five lines in a dialog, each with the old and new value, the one that takes something away named as such, and the day version 8 starts for existing accounts. Press one to go to that clause
 5. Choose United Kingdom: a line says which 5 clauses differ, with links to them
 
 ## Behaviour
@@ -37,11 +37,12 @@ Rebuild it with the product's own components. Not tested yet.
 - The list marks the last heading above a line a quarter of the way down the window. After a jump the target stays marked until you scroll
 - Jumps are instant, not animated, and stop 24 px below the top edge. 45% of a window is left after the last section, so every heading can reach the top
 - Every section and clause has an address (#section-6, #clause-6-3). Opening one tints the clause. The tint stays until you go to another
-- Find starts at 2 letters, 120 ms after the last one, and ignores capitals. The current hit is inverted. After the last one it starts again. Sections without hits stay in the list, in grey
+- Find starts at 2 letters, 120 ms after the last one, ignores capitals, and matches from the beginning of a word: "lose" does not find "close". The current hit is inverted. After the last one it starts again. Sections without hits stay in the list, in grey
 - Numbers in the text, such as "clause 13.1", are links
 - The country swaps the wording inside the clause. Numbers never change between countries. Finding starts again in the new wording
 - Print version shows the sheet first: title, version, contents in two columns, all clauses, the date of printing. No buttons, no colours
 - Nothing in the text is folded, so the browser finds and prints everything
+- The number of a clause is underlined and has the tip "Copy the link", so it is seen to be a control. A double press copies and answers once
 
 ## States
 
@@ -62,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column. The contents move into a bar at the bottom that says "Contents, 5 of 14" and the name of the section. Press it for a sheet with the find field and all sections, rows of 44 px. While finding, the bar also has the count and two arrows. Clause numbers have a target of 44 px.
+One column. The contents move into a bar at the bottom that says "Contents, 5 of 14" and the name of the section. Press it for a sheet with the find field and all sections, rows of 44 px. Opening the sheet does not put the cursor in the field, so no keyboard covers the list. While finding, an arrow in the sheet closes it and shows the hit; after that the bar has the count and two arrows. Clause numbers have a target of 44 px.
 
 ## Accessibility
 
@@ -89,8 +90,16 @@ One column. The contents move into a bar at the bottom that says "Contents, 5 of
 
 ## Also consider
 
-- [Plain summary beside legal text](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/plain-summary-beside-legal-text.md): Each section has one to three everyday sentences next to the exact words.
+- [Plain summary beside legal text](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/plain-summary-beside-legal-text.md): Each section has a short everyday summary next to the exact words.
 - [Layered policy page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/layered-policy-page.md): Six key points that open to more, then to the exact clauses, then the full text.
 - [Single-page manual](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/single-page-manual.md) in Documentation pages: The whole manual on one page, with a contents list and a search inside it.
 - [Article with sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
 - [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
+
+## Tested by agents, not by people
+
+- Feel: Quick and calm. You always know where you are, but you read lawyer's sentences to get an answer.
+- Reached 8 of 8 goals, 1.6 presses on average, ease 5.5 of 7
+- Easy: Any section is one press away on a wide screen; Find counts the hits for each section; The bar on the phone says which section you are in
+- Hard: Your own word may not be in the text: "lose" finds nothing; Nothing tells a first-time reader which section matters
+- Verdict: ship

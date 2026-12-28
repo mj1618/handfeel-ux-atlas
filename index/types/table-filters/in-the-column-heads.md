@@ -59,7 +59,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The table becomes a list without heads. A button "Sort and filter: 3 on" opens a sheet with one row for each column and its current choice, and "Show 126 companies" at the foot. Each row opens the same box as a sheet. What is on also stands above the list as chips with a cross, because there are no heads to show it.
+The table becomes a list without heads. A button "Sort and filter: 3 on" opens a sheet with one row for each column and its current choice, and "Show 126 companies" at the foot. Each row opens the same box as a sheet. What is on also stands above the list as chips with a cross, because there are no heads to show it. While somebody searches in it, the sheet keeps the height it opened with, so the search line stays under the thumb.
 
 ## Accessibility
 
@@ -88,8 +88,8 @@ The table becomes a list without heads. A button "Sort and filter: 3 on" opens a
 ## Tested by agents, not by people
 
 - Feel: Quick and natural for anybody used to spreadsheets: the filter is where the values are. On a phone it is a chain of sheets.
-- Reached 10 of 10 goals, 5.2 presses on average, ease 4.8 of 7
-- Easy: No searching for the right field: it is the column; The head keeps the answer in view: "11 to 50"
-- Hard: On a phone each column is a sheet inside a sheet; Nothing that is not a column can be filtered
-- Still open: Phone: 8 presses for two values, against 4 to 6 in the panel, the sheet and the dropdown bar.; Minor: a filtered column that scrolls out of view takes its filter with it. This table was not wide enough to test that.
+- Reached 10 of 10 goals, 5 presses on average, ease 5.7 of 7
+- Easy: No searching for the right field: it is the column; The head keeps the answer in view: "Milton Keynes", "Overdue"
+- Hard: On a phone each column is a sheet inside a sheet; Two industries read "Software +1" in the head: the second one is hidden; Nothing that is not a column can be filtered
+- Still open: Phone: 9 or 10 presses for two filters, against 6 to 8 in the sheet.; Minor: columns change their width when a head is filtered.; Minor: a filtered column that scrolls out of view takes its filter with it. This table was not wide enough to test that.
 - Verdict: ship-with-caveats

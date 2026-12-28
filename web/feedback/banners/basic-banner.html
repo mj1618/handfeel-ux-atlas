@@ -24,15 +24,20 @@
   }
   body { background: var(--surface); } #slot.is-stuck { position: sticky; top: 0; z-index: 5; } html { scroll-padding-top: 72px; overflow-anchor: none; }
   .kinds { display: grid; gap: 18px; margin: 0; padding: 24px 32px 56px; list-style: none; } .kind__name { display: flex; align-items: center; justify-content: space-between; min-height: 28px; margin-bottom: 4px; } .kind__name h2 { margin: 0; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
-  .kind .note { padding-inline: 16px; border-width: 1px; } .kind .note .note__x { margin-right: -6px; }
+  .kind .note { padding-inline: 16px; border-width: 1px; } .kind .note .note__x { margin-right: -6px; } .kind__name .ui-btn { margin-right: -10px; }
   .note--mode { --_c: var(--strong); background: var(--strong); color: var(--on-strong); border-color: var(--strong); } .note.note--mode > .ui-icon { color: inherit; }
-  @media (max-width: 640px) { .kind__name { min-height: 44px; margin: 0; } .kind__name .ui-btn { min-height: 44px; margin-right: -10px; } .kinds { gap: 12px; } .kinds { padding: 12px 16px 48px; } .kind .note { padding-inline: 12px; } }
+  @media (max-width: 640px) { .kind__name { min-height: 44px; margin: 0; } .kind__name .ui-btn { min-height: 44px; } .kinds { gap: 12px; } .kinds { padding: 12px 16px 48px; } .kind .note { padding-inline: 12px; } }
 </style>
 </head>
 <body>
 <section id="slot" aria-label="Message"></section>
 <main><h1 class="ui-sr">Kinds of banner</h1><ul class="kinds" id="kinds"></ul></main>
 <dialog class="ui-dialog" id="info" aria-labelledby="info-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="info-t">New prices from 1 February</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p>The Team plan is $54.00 a month for new accounts. Yours stays at $49.00 until 28 June, and we write to you a month before.</p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close autofocus>Done</button></div></dialog>
+<dialog class="ui-dialog" id="plan"><form method="dialog" id="planform"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Choose a plan</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Plan">
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="plan" value="solo"><span class="ui-choice__text"><span>Solo, $19.00 a month</span><span class="ui-small ui-muted">1 person, 20 invoices a month</span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="plan" value="team" checked autofocus><span class="ui-choice__text"><span>Team, $49.00 a month</span><span class="ui-small ui-muted">Up to 10 people, as many invoices as you like</span></span></label></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary"><span>Choose this plan</span></button></div></form></dialog>
 <script>
 const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
 const ICON = { info: 'info', good: 'check-circle', warn: 'alert', bad: 'x-circle' };
@@ -49,30 +54,32 @@ const KINDS = [
   ['Mode', { kind: 'mode', icon: 'eye', title: 'You are viewing the shop as Harbour Bakery.', text: '', actions: [{ label: 'Stop viewing', act: 'leave' }] }],
   ['Offline', { kind: 'warn', icon: 'offline', title: 'You are offline.', text: 'Changes are kept on this computer and saved when you are back.' }],
   ['Long text', { kind: 'info', title: 'Our office is closed from Thursday 24 December to Sunday 3 January.', text: 'Invoicing works as usual. We answer questions about payments every day between 10 am and 2 pm, and everything else from Monday 4 January.', close: 'Close' }]];
-const OFFLINE = 5, after = {}; // what an example turned into
+let choose = null; const OFFLINE = 5, after = {}; // what an example turned into
 const AFTER = { back: { kind: 'good', title: 'You are back online.', text: 'Everything is saved.', close: 'Close' }, plan: { kind: 'good', title: 'Team plan chosen.', text: 'The first payment is on 31 December.', close: 'Close' }, retry: { kind: 'good', title: 'Email works again.', text: 'All 4 invoices were sent.', close: 'Close' } };
 const paint = (n) => note(n).replace('ui-alert--mode', 'note--mode');
 function draw() { $('#kinds').innerHTML = KINDS.map(([name, n], i) => `<li class="kind" data-i="${i}"><div class="kind__name"><h2>${name}</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-top="${i}" aria-label="Show at the top: ${name}">Show at the top</button></div>${paint(after[i] || n)}</li>`).join(''); }
-let live = null, movedAt = 0;
-/* A double press opens a dialog once: for half a second the second press cannot close it or hit a button in it */
-let openedAt = 0; document.addEventListener('ui:open', () => { openedAt = performance.now(); }, true);
-for (const ev of ['mousedown', 'click']) document.addEventListener(ev, (e) => { if (e.detail && performance.now() - openedAt < 500 && e.target.closest?.('dialog')) { e.stopPropagation(); e.preventDefault(); } }, true);
+let live = null;
+/* A banner that arrives moves the page, and a dialog covers it: a double press must not hit what came under the pointer. Only a second press on the same spot, within half a second, is dropped. A press anywhere else counts at once. */
+let movedAt = -1e9, last = null; document.addEventListener('ui:open', () => { movedAt = performance.now(); }, true);
+for (const ev of ['mousedown', 'click']) document.addEventListener(ev, (e) => {
+  if (!e.detail) return; // from the keyboard
+  if (last && movedAt >= last.at && performance.now() - last.at < 500 && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 24) { e.stopPropagation(); e.preventDefault(); } else if (ev === 'click') last = { x: e.clientX, y: e.clientY, at: performance.now() };
+}, true);
 /* The page moves down once at its top. Further down, what you are reading stays where it is. */
 function top_(n) {
   const slot = $('#slot'), before = slot.offsetHeight, y = scrollY; live = n; movedAt = performance.now(); slot.innerHTML = n ? paint(n) : '';
   slot.classList.toggle('is-stuck', !!n && (['warn', 'bad', 'mode'].includes(n.kind) || (y > 0 && slot.classList.contains('is-stuck')))); if (y > before) scrollTo(0, y + slot.offsetHeight - before);
   if (n) ui.say(`${n.title} ${n.text}`);
 }
-/* The page has just moved: for half a second a second press cannot hit what came under the pointer */
-for (const ev of ['mousedown', 'click']) document.addEventListener(ev, (e) => { if (e.detail && performance.now() - movedAt < 500) { e.stopPropagation(); e.preventDefault(); } }, true);
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-top]'), b = e.target.closest('[data-act]'); if (t) { top_(KINDS[t.dataset.top][1]); return; } if (!b) return;
   const i = b.closest('.kind')?.dataset.i, act = b.dataset.act, put = (n) => { if (i === undefined) { top_(n); if (n) $('#slot .note').focus(); else $('#kinds button').focus({ preventScroll: true }); } else { after[i] = n; draw(); $(`.kind[data-i="${i}"] .note`).focus({ preventScroll: true }); } };
   if (act === 'details') ui.open('info', b);
-  if (act === 'plan') put(AFTER.plan);
+  if (act === 'plan') { choose = put; ui.open('plan', b); }
   if (act === 'retry') { b.setAttribute('aria-busy', 'true'); setTimeout(() => put(AFTER.retry), 1100); }
   if (act === 'leave' || act === 'close') { if (i === undefined) put(null); else { const li = b.closest('.kind'); $('.note', li).outerHTML = '<p class="ui-small ui-muted" style="margin:0">Closed. <button type="button" class="ui-btn ui-btn--link ui-btn--sm" data-again>Show again</button></p>'; $('[data-again]', li).focus(); $('[data-again]', li).onclick = () => { delete after[i]; draw(); $(`.kind[data-i="${i}"] .note`).focus({ preventScroll: true }); }; } }
 });
+$('#planform').addEventListener('submit', (e) => { e.preventDefault(); const team = $('[name=plan]:checked').value === 'team'; ui.close('plan', 'yes'); choose({ ...AFTER.plan, title: `${team ? 'Team' : 'Solo'} plan chosen.`, text: `The first payment of ${team ? '$49.00' : '$19.00'} is on 31 December.` }); });
 /* The real thing: pull the plug and it comes, plug in and it says so */
 addEventListener('offline', () => top_(KINDS[OFFLINE][1])); addEventListener('online', () => { if (live === KINDS[OFFLINE][1]) top_(AFTER.back); });
 const start = () => { draw(); top_(ui.state === 'at-the-top' ? KINDS[3][1] : null); };

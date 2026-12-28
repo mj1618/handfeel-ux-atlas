@@ -4,12 +4,12 @@
 One conversation with your contact. Requests and files appear in it as cards.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Clients with one named contact and a lot to talk about: agencies, advisers, coaches, small studios.
 - Avoid when: Many contacts, long matters with hundreds of messages, or nobody who answers within a day.
 - Gains: A request comes with the talk that led to it; Asking back is one line, in the same place; Feels like the chat apps clients already use
-- Costs: Older requests and files scroll away, so the pinned list is a must; Progress shows only when somebody writes about it; Creates the hope of a quick answer, also on Sunday
+- Costs: Older requests and files scroll away, so the pinned list is a must; The pinned list jumps to a card, so an older request takes one press more; Progress shows only when somebody writes about it; Creates the hope of a quick answer, also on Sunday
 - Seen in: YourTradebase, Basecamp
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/message-thread-portal.html (add `?state=nothing-to-do`, `?state=new-project`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/message-thread-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/message-thread-portal-phone.jpg)
@@ -40,6 +40,9 @@ Rebuild it with the product's own components. Not tested yet.
 - The line under the name says how fast that person answers. The office hours stand next to the phone number
 - A message offers Undo for 6 seconds after choosing, approving and sending a file. A card payment has no Undo, so its button carries the amount
 - What one of the two clients answers counts for both, and the line says who did it: "Daniel approved the extra lighting"
+- After "Ask for a change" or "Ask Laura first" the request stays open and says so: "You asked for a change today. The answer comes within one working day."
+- A half-written message, a typed signature and a chosen option survive a closed window and a redraw of the page
+- For half a second after an answer the page ignores presses, so a double press cannot hit what moved up
 
 ## States
 
@@ -84,3 +87,12 @@ The left column becomes one bar on top: "5 things need you", with the most urgen
 - [Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
 - [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
 - [Next step first](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/next-step-first-portal.md): The most urgent request is open on the page, ready to answer. The rest waits below.
+
+## Tested by agents, not by people
+
+- Feel: Familiar as a chat, and each request has its reason above it. Older things take a detour.
+- Reached 10 of 10 goals, 3 presses on average, ease 4.9 of 7
+- Easy: The newest request is in view on arrival, under the message that explains it; What you objected to stands in the talk, in your own words; The field to write is always there, and keeps what you typed
+- Hard: The list at the left scrolls to a card and does not open it, so older requests cost a press more; On a phone papers, dates and invoices are behind the bar on top
+- Still open: Tried with seven messages only. A thread of hundreds was not tried, and has no search
+- Verdict: ship-with-caveats

@@ -4,12 +4,12 @@
 All steps from start to finish, with dates, photos, today, and what each step needs.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Work that takes weeks or months and ends once: building, legal cases, visas, treatment plans, website projects.
 - Avoid when: Repeat services without an end, or your steps move so often that the dates are never right.
 - Gains: Answers "how is it going?" without a call; Each request stands at the step it holds up, so the reason is plain; A moved date comes with its old date and its cause
-- Costs: Delays are in plain sight, so somebody has to keep the dates right; The page gets long, and finished steps push today down; Papers and money are only links at the side
+- Costs: Delays are in plain sight, so somebody has to keep the dates right; The page gets long, and finished steps push today down; Papers and money that belong to no step are links at the side
 - Seen in: Filevine, Houzz Pro, Buildertrend
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/project-timeline-portal.html (add `?state=late`, `?state=new-project`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/project-timeline-portal.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/client-portal-pages/previews/project-timeline-portal-phone.jpg)
@@ -41,6 +41,9 @@ Rebuild it with the product's own components. Not tested yet.
 - The first request shows twice, on top and in its step. Answering one settles both
 - A message offers Undo for 6 seconds after choosing, approving and sending a file. A card payment has no Undo, so its button carries the amount
 - What one of the two clients answers counts for both, and the line says who did it: "Daniel approved the extra lighting"
+- After "Ask for a change" or "Ask Laura first" the request stays open and says so: "You asked for a change today. The answer comes within one working day."
+- A half-written message, a typed signature and a chosen option survive a closed window and a redraw of the page
+- For half a second after an answer the page ignores presses, so a double press cannot hit what moved up
 
 ## States
 
@@ -87,3 +90,12 @@ The date moves above the name of the step and the line runs down the left edge. 
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
 - [Latest status update first](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/status-update-first.md) in Project home pages: The newest signed update is the page: On track or At risk, one sentence, the reasons.
+
+## Tested by agents, not by people
+
+- Feel: The title answers the question most clients come with. The rest tells the story of the job.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 5.6 of 7
+- Easy: The end date is the title, with its state next to it; Photos and papers stand at the step they belong to; A moved date shows the old one, the cause and the price
+- Hard: Requests of the current step stand below the finished ones, so you scroll; The first request shows twice, on top and in its step
+- Still open: With many finished steps the current one moves far down. Fold finished steps in long projects
+- Verdict: ship

@@ -95,6 +95,7 @@ One difference under the other: name and old value, then the two versions as car
 ## Also consider
 
 - [Edit one section at a time](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/section-by-section.md): The page shows plain text. Edit opens one section as a form, with its own Save.
+- [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and put it back if needed.
 
 ## Tested by agents, not by people
 

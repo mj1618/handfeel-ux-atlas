@@ -26,7 +26,7 @@
   .cop-back { align-self: flex-start; display: flex; align-items: center; gap: 2px; min-height: 44px; margin-left: -8px !important; padding-right: 12px !important; color: var(--accent) !important; font-size: 17px; }
   .cop-sum { flex: 1; min-height: 0; overflow: auto; margin: 0 -20px; padding: 6px 20px 12px; }
   .cop-label { margin: 0; font-size: 17px; color: var(--text-muted); }
-  .cop-amount { margin: 2px 0 20px; font-size: 56px; line-height: 62px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .cop .cop-amount { outline: none; margin: 2px 0 20px; font-size: 56px; line-height: 62px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
   .cop dl { margin: 0; border-top: 1px solid var(--border); }
   .cop dl div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--border); }
   .cop dt { color: var(--text-muted); } .cop dd { margin: 0; overflow-wrap: anywhere; font-weight: 500; }
@@ -39,7 +39,7 @@
   .cop-track { position: relative; height: 72px; border-radius: 36px; background: var(--surface-2); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; box-shadow: inset 0 0 0 1px var(--border); }
   .cop-fill { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--x, 0px) + 68px); border-radius: 36px; background: color-mix(in srgb, var(--accent) 24%, var(--surface-2)); }
   .cop-word { position: absolute; inset: 0 24px 0 76px; display: grid; place-items: center; text-align: center; font-size: 18px; font-weight: 600; }
-  .cop-word.is-late { inset: 0 76px 0 24px; }
+  .cop-word.is-late { inset: 0 auto 0 12px; width: calc(var(--x, 0px) - 12px); white-space: nowrap; } /* in the part already covered, never behind the handle */
   .cop-knob { position: absolute !important; left: 4px; top: 4px; width: 64px; height: 64px; border-radius: 32px; display: grid; place-items: center; background: var(--accent) !important; color: var(--on-accent) !important; transform: translateX(var(--x, 0px)); touch-action: none !important; cursor: grab !important; }
   .cop-knob svg { width: 30px; height: 30px; stroke-width: 2.2; }
   .cop-track.is-free .cop-knob { transition: transform 380ms var(--ease-out); } .cop-track.is-free .cop-fill { transition: width 380ms var(--ease-out); }
@@ -71,9 +71,13 @@
     { no: 1031, name: 'The Harbour Street Community Kitchen and Bakery Cooperative', amount: '$19.50', card: 'Visa ending 9310', what: 'Tea towels, 3 items' },
   ];
   let now = null, plain = false;
-  const focus = (el) => { if (el && !hf.preview) el.focus({ preventScroll: true, focusVisible: false }); };
+  /* A focus ring only for somebody who uses keys. */
+  let keys = false;
+  addEventListener('keydown', () => { keys = true; }, true); addEventListener('pointerdown', () => { keys = false; }, true);
+  const focus = (el) => { if (el && !hf.preview) el.focus({ preventScroll: true, focusVisible: keys }); };
 
   function home() {
+    const from = orders.indexOf(now);
     now = null;
     const left = orders.filter((o) => !o.done).length;
     root.innerHTML = `<div class="cop-page"><h1>Refunds</h1><ul class="cop-orders"></ul></div>`;
@@ -84,9 +88,10 @@
       b.children[0].textContent = o.name; b.children[1].textContent = o.amount;
       b.children[2].textContent = o.done ? 'Refunded today' : `Order ${o.no}`;
       if (o.done) b.className = 'is-done';
-      b.onclick = () => (o.done ? done(o) : page(o));
+      b.onclick = () => { if (o.done) return done(o); page(o); if (!plain) focus(root.querySelector('.cop-amount')); };
       li.append(b); root.querySelector('ul').append(li);
     });
+    focus(root.querySelectorAll('li button')[from]);
   }
 
   function shell(o, head) {
@@ -99,7 +104,7 @@
 
   function page(o, failed) {
     now = o;
-    const foot = shell(o, `<p class="cop-label">Refund</p><p class="cop-amount">${o.amount}</p>`);
+    const foot = shell(o, `<p class="cop-label" aria-hidden="true">Refund</p><h1 class="cop-amount" tabindex="-1" aria-label="Refund ${o.amount}">${o.amount}</h1>`);
     foot.innerHTML = `<p class="cop-note ${failed ? 'is-bad' : ''}" ${failed ? 'role="alert"' : ''}>${S(WARN)}<span>${failed ? '<b>Not refunded.</b> The connection dropped before it reached the bank. Try again.' : 'Money you refund cannot be taken back.'}</span></p>`;
     if (plain) {
       foot.insertAdjacentHTML('beforeend', `<div class="cop-two"><button type="button">Not now</button><button type="button" class="is-go">Refund ${o.amount}</button></div><button type="button" class="cop-alt">Slide instead</button>`);
@@ -126,10 +131,12 @@
       const p = Math.round(x / far() * 100);
       track.style.setProperty('--x', x + 'px');
       knob.setAttribute('aria-valuenow', p); knob.setAttribute('aria-valuetext', p ? `${p} percent. 100 refunds ${o.amount}` : 'Not started');
-      const late = p > 45, text = p >= 98 ? 'Let go to refund' : late ? 'Keep sliding' : `Slide to refund ${o.amount}`;
+      const late = p > 56, text = p >= 98 ? (keys ? 'Press Enter to refund' : 'Let go to refund') : late ? 'Keep sliding' : `Slide to refund ${o.amount}`;
       if (word.textContent !== text) word.textContent = text;
       word.classList.toggle('is-late', late);
     };
+    /* What did not happen has to be readable too, not only seen in the handle going home. */
+    const tell = (html) => { const n = foot.querySelector('.cop-note'); n.classList.remove('is-bad'); n.lastElementChild.innerHTML = `<b>${html}</b> Money you refund cannot be taken back.`; };
     const reset = () => { track.classList.add('is-free'); put(0); };
     knob.addEventListener('pointerdown', (e) => {
       if (track.dataset.busy) return;
@@ -140,16 +147,17 @@
       if (from === null) return;
       from = null;
       if (e.type === 'pointerup' && x >= far() * .98) send(foot, o);
-      else if (x < 8) hint(); else { reset(); hf.announce('Nothing was refunded.'); }
+      else if (x < 8) hint(); else { reset(); tell('Nothing was refunded.'); hf.announce('Nothing was refunded.'); }
     };
     knob.addEventListener('pointerup', up); knob.addEventListener('pointercancel', up);
-    function hint() { reset(); track.classList.remove('is-nudge'); void track.offsetWidth; track.classList.add('is-nudge'); hf.announce('Slide all the way to the right to refund.'); }
+    function hint() { reset(); track.classList.remove('is-nudge'); void track.offsetWidth; track.classList.add('is-nudge'); tell('Slide all the way to the right.'); hf.announce('Slide all the way to the right to refund.'); }
     track.addEventListener('click', (e) => { if (!track.dataset.busy && e.target !== knob && !knob.contains(e.target)) hint(); });
     knob.addEventListener('keydown', (e) => {
       if (track.dataset.busy) return;
       const s = { ArrowRight: 10, ArrowUp: 10, ArrowLeft: -10, ArrowDown: -10 }[e.key];
       if (s) { e.preventDefault(); track.classList.add('is-free'); put(x + far() * s / 100); }
       else if (e.key === 'Home') reset();
+      else if (e.key === 'Escape' && x) { e.stopPropagation(); reset(); tell('Nothing was refunded.'); hf.announce('Nothing was refunded.'); }
       else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (e.repeat) return; if (x >= far() * .98) send(foot, o); else hint(); }
     });
     knob.addEventListener('blur', () => { if (!track.dataset.busy && from === null && x) reset(); });

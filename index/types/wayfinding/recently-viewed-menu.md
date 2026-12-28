@@ -39,7 +39,7 @@ Rebuild it with the product's own components.
 - "Only what I changed" sorts by your last change and shows the time of that change. The switch is off again the next time the menu opens, so the first row can be trusted
 - Times: "Just now", then "20 min ago" up to an hour, then "11:52 am", then "Thu 24 Dec". The full page shows clock times under the day
 - A record opens at the top. The menu does not restore a scroll place: that is the job of the back link or the browser's Back
-- The list is written when it opens and stays still while it is open
+- The list is written when it opens and stays still while it is open. With the switch on, the menu keeps its height, so the switch stays under the pointer
 - Deleted records, and those you may no longer see, are missing without a word. With Undo they return to their place
 - Kept on the server for the signed-in person, not in the browser: 50 entries or 30 days, whichever ends first
 - "Clear the list" works at once and offers Undo. It changes nothing on the records

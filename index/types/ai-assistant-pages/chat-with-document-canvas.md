@@ -35,15 +35,16 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Enter sends, Shift and Enter makes a new line. The question goes to the top of the view and the answer grows under it. The page does not run along; a "To the end" button appears when more than 120 px are out of sight.
 - First a line says what is being read, by name ("Reading Terms of sale 2026.pdf, section 7"), for about a second. Then the words come, with "Writing" under them.
-- Stop stands where Send was. For the first 0.6 seconds it does not react, so that a double press on Send does not stop the answer. What was written is kept, with "Go on writing" and "Start again".
+- Stop stands where Send was. For the first 0.6 seconds it does not react, so that a double press on Send does not stop the answer. The half text stays in the document, with "Go on writing" and "Back to version 1" over it.
 - The pencil beside a question puts it back into the box. Answer again replaces the answer and drops everything after it.
 - Report a mistake asks for one of four kinds (wrong word or number, meaning changed, something left out, not in the source) and an optional line. The place of the button then says what was reported, with "Take it back".
-- Each finished answer that changes the document is one version. A stopped or failed one is none: the last version comes back.
+- Each finished answer that changes the document is one version. A stopped one is none: the half text stays in view with "Go on writing" and "Back to version 1". A failed one brings the last version back.
 - While a new version is written, the old sentences stay in grey until each is replaced, so nothing jumps. Typing is off during that time.
 - Sentences you typed are yours. A change to the whole text leaves them alone and says so: "I left sentence 3 alone, because you wrote it yourself." Asking for that sentence by name does change it.
 - Compare is always against the version before. It is word by word, and off for version 1.
 - Close gives the whole width to the chat; any version card opens the document again.
 - Doubtful facts are marked in the text (here: 14 days, where the shop settings say 30).
+- Earlier chats come back with their document and its versions.
 
 ## States
 
@@ -52,7 +53,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Edited: the version menu says who made each: "Version 3, by you"
 - Compared
 - Older version on show
-- Limit reached: a note over the box says when the next answer is free. Reading, copying and writing go on, Send is off, and "Send at 3:10 pm" holds the question until then.
+- Limit reached: a note over the box says when the next answer is free. Reading, copying and writing go on, Send is off, and "Send at 3:10 pm" holds the question until then, with Cancel, which puts it back into the box.
 - Source switched off: it says which file it cannot read and offers to switch it on. It does not answer from memory.
 - Not known: "I could not find an answer to that in what I can read here", with two things it can do.
 - At the limit you can still type into the document yourself
@@ -60,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Enter: send. Shift+Enter: new line
-- Escape in the box while an answer is written: stop
+- Escape anywhere in the question form while an answer is written: stop
 - Ctrl or Cmd+K: earlier chats
 - Enter in a sentence: to the next one
 - Ctrl or Cmd+J in a sentence: ask for a change to it. Escape closes the small box and goes back to the number

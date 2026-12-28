@@ -4,22 +4,22 @@
 Only days with something on them, one under the other, starting today.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: What comes next, on any screen. Also for search results, printing and screen readers.
 - Avoid when: People look for free time: a list cannot show it.
 - Gains: Full names, places and people, nothing cut off; Any number of entries in a day; Search and filters fit in naturally; The least work to build
-- Costs: Gaps and lengths have to be read, not seen; A busy week is a long scroll; No moving by dragging
+- Costs: Gaps and lengths have to be read, not seen; A busy week is a long scroll; No moving by dragging, and a new event has no day to start from
 - Seen in: Google Calendar, Apple Calendar, Teamup
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/plain-agenda.html (add `?state=search`, `?state=nothing-found`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/plain-agenda.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/plain-agenda-phone.jpg)
 
 ## Anatomy
 
-1. Bar that stays: title, search, key of calendars, New event
-2. Button for the two weeks before
+1. Bar that stays: title, Today, search, key of calendars, New event
+2. Button above the list: “Show earlier events”, two weeks at a time
 3. Month as a heading
-4. One block per day: number and weekday at the left, rows at the right
+4. One block per day: number and weekday at the left, which stay in view while the day scrolls, rows at the right
 5. Row: dot, time, name. Under the name the place, the people, the last day of long entries, and any overlap
 6. Line for longer gaps: “Nothing new for 7 days”
 7. At the end: a button for the next four weeks and how far the list goes
@@ -30,17 +30,18 @@ Rebuild it with the product's own components. Not tested yet.
 2. Scroll on, or press “Show the next four weeks”
 3. Press a row: details with Edit and Delete
 4. Type in the search: past and future entries that match, the words marked, with the count above
-5. Clear the search: the list from today is back
+5. Clear the search: the list is back, at today
 
 ## Behaviour
 
-- An entry stands once, on its first day. What began earlier and is still going on stands under today as “Day 8 of 11”
+- An entry stands on its first day. A long one stands again under today, and under each of its days that has something else, as “Day 9 of 11”. So no day looks emptier than it is
 - Days without entries are left out. More than 3 empty days in a row become one line. Today always shows, even when it is empty: “Nothing today”
 - Order in a day: whole-day first, then by start time
 - The first view covers three weeks. Each press adds four, and the focus goes to the first new row
 - Loading earlier days must not move what is being read: keep the scroll position
 - Search looks in names, places, people and calendars. Every word has to be found, in any order. It respects the calendars that are switched off
 - What is over today is grey but stays, so the day still adds up
+- After saving, the list scrolls to the entry and the focus is on it
 
 ## States
 
@@ -55,12 +56,12 @@ Rebuild it with the product's own components. Not tested yet.
 - /: search
 - Tab or arrow down, up: row by row
 - Enter: details
-- N: new event
+- N: new event. T: today
 - Escape: close the details, back to the row
 
 ## On a phone
 
-The same list. The number and weekday stand above each other at the left, and the time goes under the name. Title, search and key stay at the top. New event is a round button at the bottom right.
+The same list. The number and weekday stand above each other at the left, and the time goes under the name. Title, Today, search and key stay at the top. New event is a round button at the bottom right.
 
 ## Accessibility
 
@@ -91,3 +92,12 @@ The same list. The number and weekday stand above each other at the left, and th
 - [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md): Days side by side, hours down the side; draw a box to add an event.
 - [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
 - [What’s on pages](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md): Find something to go to: on a day you can, near enough, that you would like.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a letter from the days ahead: good for what comes next, poor for finding room.
+- Reached 10 of 10 goals, 3 presses on average, ease 4.6 of 7
+- Easy: Tomorrow is on screen without a press; Search finds an event by name, place or person in the past and the future
+- Hard: Free time is only what the list leaves out; Adding takes the most presses of the options that can do it
+- Still open: Changing the date in the form keeps the first proposed time, which can then overlap; the form says so
+- Verdict: ship

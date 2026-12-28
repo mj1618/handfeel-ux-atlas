@@ -4,24 +4,25 @@
 Tasks without a time wait in a list; drag one onto a free hour of the day.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who plan their own day around fixed appointments, and jobs that still need a slot.
 - Avoid when: Everything already has a fixed time, or several people share the work: use a team planner.
 - Gains: Shows at once whether the work fits in the day; Free time is labelled with its length; Pressing a marked time is as quick as dragging
-- Costs: Every task needs a length, and people guess badly; One day at a time; Plans break: tasks have to go back to the list easily
+- Costs: Every task needs a length, and people guess badly; One day at a time: finding a busy day or a free week means stepping; Plans break: tasks have to go back to the list easily
 - Seen in: Todoist, Sunsama, Housecall Pro
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/day-and-unplanned.html (add `?state=choosing`, `?state=does-not-fit`, `?state=placed`, `?state=all-scheduled`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/day-and-unplanned.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/day-and-unplanned-phone.jpg)
 
 ## Anatomy
 
-1. Bar: arrows, Today, the date, and at the right “4 h 45 min free until 6 pm, 7 h to schedule”
+1. Bar: arrows, Today, a small calendar to go to any date, the date as the title, and at the right “4 h 45 min free until 6 pm, 7 h to schedule”
 2. List at the left, 340 px: heading with the number of tasks and their total. Each task: name, length, when it is due
-3. Day at the right: working hours only, 64 px per hour, appointments as filled blocks
-4. Free stretches have a quiet label with their length. The longest one says so
-5. Tasks in the day are white with an outline and a cross, so plans and appointments look different
-6. The line for now, with the past on grey
+3. Day at the right: working hours only, 60 px per hour, appointments as filled blocks
+4. Whole-day entries in a strip above the hours that stays, such as who is on leave
+5. Free stretches have a quiet label with their length. The longest one says so
+6. Tasks in the day are white with an outline and a cross, so plans and appointments look different
+7. The line for now, with the past on grey
 
 ## Flow
 
@@ -30,6 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. If no stretch is long enough, the list says so under the task: “Needs 3 h. The longest free time today is 1 h 30 min.” It offers the first day with enough room, or two parts
 4. Drag a placed task to another time, or back to the list. The cross does the same
 5. Every step says what happened and offers Undo
+6. Press an appointment: its details, with Edit and Delete. Press free time: the form for a new event, one hour from the half hour that was pressed
 
 ## Behaviour
 
@@ -40,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Two parts: the first takes the longest free stretch, the second the rest. They are named part 1 and part 2
 - A task that was not done by the end of the day goes back to the list by itself, marked with its old time
 - The list is the same on every day. Only the day changes with the arrows
+- Free time is a button only while no task is chosen. With a task chosen, the marked times take over
 
 ## States
 
@@ -61,12 +64,12 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The day fills the screen, with one button at the bottom: “Schedule a task (6)”. It opens the list as a sheet. Choose a task, the sheet closes, the free times are marked, and the bar at the bottom shows what is being placed, with Cancel. No dragging.
+The day fills the screen, with one button at the bottom: “Schedule a task (6)”. It opens the list as a sheet. Choose a task, the sheet closes, the free times are marked, and the bar at the bottom shows what is being placed, with Cancel. No dragging. The date is short, Mon 28 Dec, so the bar stays on one line. Appointments side by side leave their time out.
 
 ## Accessibility
 
 - Tasks are toggle buttons with name, length and due day
-- Marked times are buttons that say the time
+- Appointments, free stretches and marked times are buttons that say their time
 - A placed task is a group with its time in the label and the keys that work
 - Results and undo are announced
 
@@ -90,3 +93,12 @@ The day fills the screen, with one button at the bottom: “Schedule a task (6)�
 - [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md): Days side by side, hours down the side; draw a box to add an event.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
+
+## Tested by agents, not by people
+
+- Feel: Good company for one working day; it has no answer to questions about weeks.
+- Reached 8 of 10 goals, 3 presses on average, ease 4.3 of 7
+- Easy: A task goes to a free hour in one drag, or three presses on a phone; Says when a task is too long for the day, and offers the next day with room or two parts
+- Hard: No sign of which other days are full or free; Every task needs a length before it is any use
+- Still open: Side-by-side entries on a phone show only the start of the name
+- Verdict: ship

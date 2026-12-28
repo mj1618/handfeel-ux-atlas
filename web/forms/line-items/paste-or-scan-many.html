@@ -38,6 +38,7 @@
   .quote h2 { margin: 0 0 10px; font-size: var(--fs-16); line-height: 24px; }
   .quote h2 span { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); margin-left: 6px; }
   @media (max-width: 800px) { .paste, .scan { grid-template-columns: minmax(0, 1fr); } .in, .scan > :first-child { border-right: 0; border-bottom: 1px solid var(--line); } .in .ui-textarea { min-height: 128px; } .out .wait { padding-block: 24px; } .many { margin-inline: calc(var(--sp-4) * -1); border-radius: 0; border-inline: 0; } .fix__do .ui-input:not(.ui-input--num) { width: 100%; } .fix__do > .use { width: 100%; justify-content: flex-start; min-width: 0; } .use span { overflow: hidden; text-overflow: ellipsis; } .rows .ui-list__row { padding-inline: 0; min-height: 60px; } .go .ui-btn { flex: 1; } .last { min-height: 120px; } .ok summary { min-height: 44px; line-height: 44px; } }
+  @media (min-width: 641px) { #sheet .ui-dialog__body { padding-top: var(--sp-4); } }
 </style>
 </head>
 <body>
@@ -136,10 +137,10 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
   }
   const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
   function drawTotals(lines, { more = '' } = {}) {
-    const s = sums(lines), el = by('totals');
+    const s = sums(lines), out = s.wrong.filter((l) => l.seen).length, el = by('totals'); // a line that is still being typed is not a line to fix
     el.innerHTML = `<dt>Subtotal${s.off > .004 ? `<small>${cash(s.off)} in discounts already off</small>` : ''}</dt><dd>${cash(s.sub)}</dd>
       <dt>GST, 10% of ${cash(s.gst)}</dt><dd>${cash(s.tax)}</dd>${s.none ? `<dt>No GST on ${cash(s.none)}</dt><dd>0.00</dd>` : ''}
-      <div class="ui-totals__sum"><dt>Total AUD${s.wrong.length ? `<small style="font-weight:400">without ${s.wrong.length === 1 ? 'the line' : 'the ' + s.wrong.length + ' lines'} to fix</small>` : ''}</dt><dd>${cash(s.total)}</dd></div>${more}`;
+      <div class="ui-totals__sum"><dt>Total AUD${out ? `<small style="font-weight:400">without ${out === 1 ? 'the line' : 'the ' + out + ' lines'} to fix</small>` : ''}</dt><dd>${cash(s.total)}</dd></div>${more}`;
     by('bar-total').textContent = ui.money(s.total); return s;
   }
   /* ---- save bar: shows the total once the sums are out of sight ---- */
@@ -221,13 +222,14 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
     let loose = false; const settle = () => { if (!loose) return; loose = false; typedName(l, l.name); ['name', 'qty', 'price', 'tax'].forEach((k) => { by('s-' + k).value = l[k]; }); paint(); changed(l, 'name'); };
     d.addEventListener('close', settle);
     d.addEventListener('focusout', (e) => { const f = e.target.dataset.f; if (f === 'name') settle(); else if (f === 'qty' || f === 'price' || f === 'disc') { tidy(l, f); e.target.value = l[f]; } });
-    const ok = () => { if (blank(l) || !fault(l)) return true; l.seen = true; paint(); by('s-' + fault(l).field).focus(); return false; };
+    const neat = () => ['qty', 'price', 'disc'].map((f) => { const old = l[f]; tidy(l, f); by('s-' + f).value = l[f]; return l[f] !== old; }).some(Boolean); // Enter leaves the box without a focusout
+    const ok = () => { if (neat()) changed(l, 'price'); if (blank(l) || !fault(l)) return true; l.seen = true; paint(); by('s-' + fault(l).field).focus(); return false; };
     d.addEventListener('keydown', (e) => { if (picks.key(e)) return; if (e.key === 'Enter' && e.target.dataset.f && e.target.dataset.f !== 'tax') { e.preventDefault(); if (e.target.dataset.f === 'name') by('s-qty').select(); else by('s-next').click(); } });
     $$('[data-move]', d).forEach((b) => { b.onclick = () => { const t = move(l, +b.dataset.move); if (t) by('sheet-t').textContent = t; }; });
     by('s-done').onclick = () => { if (ok()) d.close(); };
     by('s-next').onclick = () => { if (ok()) { const n = next(l); if (n) { load(...n); by(n[0].name ? 's-qty' : 's-name').focus(); if (n[0].name) by('s-qty').select(); } else d.close(); } };
     by('s-del').onclick = () => { const x = l; d.close(); remove(x); };
-    d.addEventListener('close', () => { if (!blank(l)) l.seen = true; closed(l); });
+    d.addEventListener('close', () => { neat(); if (!blank(l)) l.seen = true; closed(l); });
     return { open(line, title) { load(line, title); ui.open('sheet'); const f = line.seen && fault(line); by(f ? 's-' + f.field : line.name ? 's-qty' : 's-name').focus(); },
       picked(x, text) { loose = false; if (x) take(l, x); else { l.name = text; l.code = l.unit = ''; l.qty ||= '1'; } load(l, by('sheet-t').textContent); changed(l, 'name'); by('s-qty').focus(); by('s-qty').select(); } };
   }
@@ -246,15 +248,15 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
     const number = (c) => num(c.replace(/^[x×]\s*|\s*[x×]$/gi, '')), k = cells.findIndex((c) => same(c)), x = k >= 0 ? same(cells[k]) : null;
     if (!x && cut.source === '\\s+' && !/^[a-z]{2}-/i.test(cells[0])) { const q0 = number(cells.at(-1)), q1 = number(cells[0]); if (!isNaN(q0)) cells = [cells.slice(0, -1).join(' '), cells.at(-1)]; else if (!isNaN(q1)) cells = [cells.slice(1).join(' '), cells[0]]; else cells = [text]; }
     const what = x ? cells[k] : cells.find((c) => isNaN(number(c))) ?? cells[0], rest = cells.filter((c) => c !== what), q = rest.find((c) => !isNaN(number(c)));
-    const r = { n, text, x: x ?? same(what) ?? null, what, qty: q !== undefined ? number(q) : rest.length ? NaN : 1, said: rest[0] ?? '' }; if (!(r.qty > 0) && !isNaN(r.qty)) r.qty = NaN; if (!r.x) r.guess = near(what); return r;
+    const r = { n, text, x: x ?? same(what) ?? null, what, qty: q !== undefined ? number(q) : rest.length ? NaN : 1, said: rest[0] ?? '', more: rest.filter((c) => !isNaN(number(c))).length > 1 }; if (!(r.qty > 0) && !isNaN(r.qty)) r.qty = NaN; if (!r.x) r.guess = near(what); return r;
   }
   const ready = () => read.filter((r) => (r.x || r.own) && !isNaN(r.qty) && !r.out), doubt = () => read.filter((r) => (!(r.x || r.own) || isNaN(r.qty)) && !r.out);
   function readAll() { const all = list.value.split(/\r?\n/); read = all.map((t, i) => ({ t: t.trim(), i })).filter(({ t, i }) => t && !(i === 0 && !same(t.split(/[\t;,]/)[0]) && /^(item|code|sku|product)\b/i.test(t))).map(({ t, i }) => readRow(t, i + 1)); drawOut(); }
   function drawOut(focusNext) {
     const ok = ready(), bad = doubt(); by('save').classList.toggle('ui-btn--primary', !ok.length);
     if (!read.length) { out.innerHTML = '<p class="wait">Each row is checked against the product list. Nothing is added until you press Add.<br><button class="ui-btn ui-btn--sm" type="button" data-do="example" style="margin-top:14px">Try a sample list</button></p>'; return; }
-    const merge = new Set(ok.filter((r) => r.x).map((r) => r.x.code)), up = [...merge].filter(has).length, twice = ok.filter((r) => r.x).length - merge.size;
-    const facts = [up ? `${up} ${up === 1 ? 'is' : 'are'} on the quote already, so the quantity goes up` : '', twice ? `${plural(twice, 'code')} came twice and ${twice === 1 ? 'is' : 'are'} added together` : ''].filter(Boolean).join('. ');
+    const merge = new Set(ok.filter((r) => r.x).map((r) => r.x.code)), up = [...merge].filter(has).length, twice = ok.filter((r) => r.x).length - merge.size, more = ok.filter((r) => r.more).length;
+    const facts = [up ? `${up} ${up === 1 ? 'is' : 'are'} on the quote already, so the quantity goes up` : '', twice ? `${plural(twice, 'row')} ${twice === 1 ? 'repeats a code and is' : 'repeat a code and are'} added together` : '', more ? `${plural(more, 'row')} ${more === 1 ? 'has' : 'have'} a second number, such as a price. It is not used, prices come from the product list` : ''].filter(Boolean).join('. ');
     out.innerHTML = `<div><h3 tabindex="-1" id="out-h">${bad.length ? `${ok.length} of ${read.filter((r) => !r.out).length} rows are ready, ${bad.length} ${bad.length === 1 ? 'needs' : 'need'} fixing` : `${ok.length === 1 ? 'The row is' : `All ${ok.length} rows are`} ready`}</h3>${facts ? `<p>${facts}.</p>` : ''}</div>
       ${bad.length ? `<ul class="fix">${bad.map((r) => { const i = read.indexOf(r), qty = r.x || r.own; return `<li data-i="${i}"><p class="fix__what">Row ${r.n} <code>${esc(r.text.replace(/\t/g, '  '))}</code><span>${qty ? `How many is “${esc(r.said)}”?` : `Nothing has the code ${esc(r.what)}`}</span></p><div class="fix__do">${qty ? `<input class="ui-input ui-input--num" inputmode="decimal" autocomplete="off" data-qty aria-label="Quantity of ${esc(r.x?.name ?? r.own)}"><span>× ${esc(r.x?.name ?? r.own)}</span><button class="ui-btn" type="button" data-do="qty">Use this number</button>` : `${r.guess ? `<button class="ui-btn use" type="button" data-do="guess"><i data-ui-icon="check"></i><span>${esc(r.guess.code)}, ${esc(r.guess.name)}</span></button>` : ''}<input class="ui-input" ${ITEM} data-find aria-label="Find the item for row ${r.n}" placeholder="${r.guess ? 'Or find another' : 'Find the item'}">`}<button class="ui-btn ui-btn--ghost" type="button" data-do="skip">Leave out</button></div></li>`; }).join('')}</ul>` : ''}
       ${ok.length ? `<div class="go"><button class="ui-btn ui-btn--primary" type="button" data-do="add">Add ${ok.length === 1 ? '1 row' : `${ok.length} rows`}</button><button class="ui-btn ui-btn--ghost" type="button" data-do="clear">Clear the list</button></div><details class="ok"><summary>See the ${plural(ok.length, 'row')} that ${ok.length === 1 ? 'is' : 'are'} ready</summary><ul tabindex="0" aria-label="Rows that are ready">${ok.map((r) => `<li><span class="ui-num">${r.qty}</span><span class="ui-truncate">${esc(r.x?.name ?? r.own)} <small>${esc(r.x?.code ?? 'one-off')}</small></span><span class="ui-num">${r.x ? cash(r.x.price * r.qty) : 'no price'}</span></li>`).join('')}</ul></details>` : bad.length ? '' : '<button class="ui-btn" style="justify-self:start" type="button" data-do="clear">Clear the list</button>'}`;

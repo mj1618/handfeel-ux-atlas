@@ -1,0 +1,161 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "office manager walking between meetings, one hand free",
+      "tasks": [
+        {
+          "task": "Delete the call with Priya Shah, then bring it back",
+          "completed": true,
+          "steps": 2,
+          "note": "One long swipe deletes, one tap on Undo in the same place restores."
+        },
+        {
+          "task": "Cancel the team meeting and say who was told",
+          "completed": true,
+          "steps": 2,
+          "note": "The tick says 6 people were told and closes by itself."
+        },
+        {
+          "task": "Cancel the stock review, although the connection fails once",
+          "completed": true,
+          "steps": 3,
+          "note": "Says that nobody was told. Try again worked."
+        },
+        {
+          "task": "Open the question for a meeting and leave it as it was",
+          "completed": true,
+          "steps": 2,
+          "note": "Only with Keep it. The swipe to the right did not close the question by touch."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "blocker",
+          "what": "With a mouse, a swipe to the right that began on the red button, meant to keep the meeting, cancelled it and told 6 people.",
+          "fixed": true,
+          "fix": "Once the pointer has moved, letting go is never a press. The question follows the finger and closes."
+        },
+        {
+          "severity": "major",
+          "what": "By touch the swipe to the right never closed the question: the browser took the movement over and cancelled it. Three tries, three failures.",
+          "fixed": true,
+          "fix": "The question now owns its touches. Swipes begun on the text and on the red button both close it; a short one leaves it open."
+        },
+        {
+          "severity": "major",
+          "what": "When an Undo ran out, the whole list was rebuilt. An open bin on another row snapped shut, the rows moved up, and keyboard focus was lost, even from the Undo of a second row, which then ran out too.",
+          "fixed": true,
+          "fix": "Only the expired row is removed, never while a finger is down or a bin is open. Focus moves to the next row."
+        },
+        {
+          "severity": "major",
+          "what": "A double tap on Undo restored the row and the second tap uncovered its bin, right under the finger.",
+          "fixed": true,
+          "fix": "A row that just came back ignores taps for 0.4 seconds."
+        },
+        {
+          "severity": "minor",
+          "what": "Two deleted rows both said only Deleted, so it was not clear which Undo belonged to what.",
+          "fixed": true,
+          "fix": "The row keeps its name above the word Deleted."
+        },
+        {
+          "severity": "minor",
+          "what": "A question opened with the keyboard showed no focus ring on Keep it.",
+          "fixed": true,
+          "fix": "The ring shows whenever the last input was a key."
+        },
+        {
+          "severity": "minor",
+          "what": "While trying again, the screen said Not cancelled and Cancelling… together.",
+          "fixed": true,
+          "fix": "The question comes back while the work runs."
+        },
+        {
+          "severity": "minor",
+          "what": "The long name was cut to Collect signed contra… and could not be read anywhere.",
+          "fixed": true,
+          "fix": "Names take up to two lines. In the deleted row a long name is still cut."
+        },
+        {
+          "severity": "minor",
+          "what": "The card kept switching by itself with reduced motion on.",
+          "fixed": true,
+          "fix": "The card holds still with reduced motion."
+        },
+        {
+          "severity": "minor",
+          "what": "Nothing in the list shows that a row can be swiped. A tap on the row does uncover the bin.",
+          "fixed": false,
+          "fix": ""
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "nurse checking the day between two rooms, one free hand",
+    "feel": "Deleting is one swipe and Undo waits where the row was; a meeting stops you once and says how many people hear about it.",
+    "easy": [
+      "Undo appears in the place of the deleted row and keeps its name, so two deletions in a row stay easy to tell apart.",
+      "The question says how many people get a message, and the failure says that nobody was told.",
+      "A swipe to the right closes the question even when it starts on the red button, by touch and with a mouse."
+    ],
+    "hard": [
+      "Nothing in the list shows that rows can be swiped or tapped to delete. Show the bin once on first use, or a short hint.",
+      "\"6 people were told\" closes by itself after about one to two seconds and leaves no trace in the list. A glance away misses it.",
+      "The Board call offers the same red bin as the others, and only the next screen says that Dana alone can cancel it."
+    ],
+    "scores": {
+      "learnability": 3,
+      "efficiency": 4,
+      "comfort": 4,
+      "feedback": 4,
+      "forgiveness": 4,
+      "delight": 3
+    },
+    "tasks": [
+      {
+        "task": "Delete the call with Priya Shah, then bring it back",
+        "completed": true,
+        "steps": 3,
+        "note": "Short swipe, bin, Undo. One long swipe also deletes, which makes it 2."
+      },
+      {
+        "task": "Cancel the team meeting and say who was told",
+        "completed": true,
+        "steps": 3,
+        "note": "Tap the row, bin, Cancel meeting. The tick said 6 people were told, then closed."
+      },
+      {
+        "task": "Cancel the stock review, although the connection fails once",
+        "completed": true,
+        "steps": 4,
+        "note": "Said Not cancelled, nobody was told. Try again worked."
+      },
+      {
+        "task": "Open the question for a meeting and leave it as it was",
+        "completed": true,
+        "steps": 3,
+        "note": "Swiped right, starting on the red button. Nothing was cancelled."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 54,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 4.76
+    },
+    "openIssues": [
+      "No blind first-use result exists yet. An everyday component needs one before the verdict can be ship.",
+      "No visible hint that a row can be swiped or tapped to delete.",
+      "In the deleted row a longer name is still cut: \"Send invoice ...\".",
+      "The tick with the number of people told is short and cannot be seen again.",
+      "Not tested: haptics, a real crown and use with a wet or gloved finger."
+    ],
+    "verdict": "ship-with-caveats"
+  }
+}

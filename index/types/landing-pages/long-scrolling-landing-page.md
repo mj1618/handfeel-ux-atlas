@@ -94,6 +94,7 @@ One column. The header keeps the name, Sign in and a menu with the four links. H
 - [Service start page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/service-start-page.md): Plain text says what it does, time, cost and what you need, then one Start button.
 - [Founder letter page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/founder-letter-page.md) in About pages: A signed letter in one column says why the company exists; plain facts follow.
 - [Us versus them page](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/us-versus-them-page.md) in Comparisons: Your product against one named rival, also where the rival is better.
+- [Scrolling story product page](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/scrolling-story-product-page.md) in Product pages: Scroll through one reason at a time. The price and buy button stay on top.
 
 ## Tested by agents, not by people
 

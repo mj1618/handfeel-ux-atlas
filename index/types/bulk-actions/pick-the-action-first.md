@@ -34,13 +34,15 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Ready is a rule in plain words that anybody can check: shipped, not invoiced, no refund open
-- All ticked at the start. This is safe because the result is a draft or can be undone. For a job that sends or pays, say "cannot be called back" beside the button
+- All ticked at the start. This is safe because the result is a draft or can be undone. For a job that sends or pays, ask once, with the number: "Send 8 reminders? An email cannot be called back"
 - Groups follow the job: customer for invoices and reminders, staff member for packing
 - Untick all of a group: its row goes quiet and says "Not this time". It is back in the list for the next run
 - Changing "one invoice per" changes the result count at once, not the ticks
 - Numbers on the jobs count ready records only, and go down when a run is finished
 - Opening "3 orders are not in this list" scrolls it into view, so the reasons are not hidden behind the bar
 - Changing the job starts fresh: nothing is remembered from the last one
+- A date that cannot be read stops the run: "Type a date, such as 28 Dec" stands under the field. Never run with the old date in silence
+- Undo brings the list back with the same ticks and a quiet line above it: "Undone. 24 orders are back in the list." Not a toast, which would lie on the main button
 
 ## States
 
@@ -92,8 +94,8 @@ The jobs stay in one row on top. Run choices stand under each other. Each group 
 ## Tested by agents, not by people
 
 - Feel: The work is laid out ready. You check a list, not hunt for rows, and press once.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 6.3 of 7
-- Easy: 24 orders became 8 invoices with one press; The button counts what comes out: "Create 7 invoices" after one customer was unticked; The result lists every invoice, with Undo this run below it
-- Hard: Taking just a few means unticking everything first; The three orders that are not ready can be read, but not put right there; On a phone a message can cover the main button for a few seconds when the list is short
+- Reached 10 of 10 goals, 2.2 presses on average, ease 6.3 of 7
+- Easy: 24 orders became 8 invoices with one press; The button counts what comes out: "Create 7 invoices" after one customer was unticked; The result lists every invoice with its date, and Undo this run stays there; Sending reminders asked once, because an email cannot be called back
+- Hard: Taking just a few means unticking everything first; The three orders that are not ready can be read, but not put right there; Only for jobs the product knows in advance
 - Still open: Reasons for orders that are not ready have no link to put them right
 - Verdict: ship

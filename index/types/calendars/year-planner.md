@@ -4,11 +4,11 @@
 Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Leave, projects, school terms, campaigns, seasons and maintenance.
 - Avoid when: Entries are meetings and calls. They are too short to see here.
-- Gains: Free weeks and clashes in the whole year show at once; Works like the wall planner people already know; Dragging over days gives the working days straight away
+- Gains: Free weeks and clashes in the whole year show at once; Works like the wall planner people already know; Dragging sets days and moves bars, and gives the working days straight away
 - Costs: Short bars have no room for a name; Says nothing about times; On a phone the bars have no words at all
 - Seen in: Teamup, Google Calendar
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/year-planner.html (add `?state=free-time`, `?state=days-chosen`, `?state=month-open`)
@@ -26,7 +26,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Open: the year people plan. In the last weeks of a year that is the next one
-2. Press a bar: details with Edit and Delete
+2. Press a bar: details with Edit and Delete. Drag it to other days: a label says the new dates, the working days and what else is on, then a message with Undo
 3. Drag over days, or press the first and then the last: the bar at the bottom says how long it is and what else is on
 4. Press Add here: the form with both days filled in
 5. Choose “2 weeks without a job”: all such stretches are tinted, and the line says how many there are and which is the longest
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Working days leave out weekends and closed days
 - Days can be chosen backwards. Escape or Clear ends it
 - Dates are plain dates. Time zones and clock changes do not matter here
+- Moving a bar keeps its length in days. Escape puts it back. With a finger there is no dragging: Edit does the same
 
 ## States
 
@@ -61,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One strip per month with marks at 1, 8, 15, 22 and 29, and bars without words. The whole month is one button that opens its list. Free time is tinted in the strips. Days are chosen in the form.
+One strip per month with marks at 1, 8, 15, 22 and 29, and bars without words. The whole month is one button that opens its list. Free time is tinted in the strips, and the list of a month names the stretches: “Without a job: 25 Jan – 29 Jan”. Days are chosen in the form.
 
 ## Accessibility
 
@@ -88,3 +89,12 @@ One strip per month with marks at 1, 8, 15, 22 and 29, and bars without words. T
 ## Also consider
 
 - [Month view](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-at-a-glance.md): Four to six weeks as a grid of days, with the names of events in each day.
+
+## Tested by agents, not by people
+
+- Feel: One look answers what the other options need paging for, and nothing else.
+- Reached 2 of 10 goals, 0.3 presses on average, ease 2 of 7
+- Easy: The free week was visible without a press; A bar moves with one drag and says the working days and what it meets
+- Hard: Useless as the only calendar of a team with appointments; On a phone the bars have no names until a month is opened
+- Still open: Marked weeks are free of jobs, not of leave, so both have to be looked at
+- Verdict: ship

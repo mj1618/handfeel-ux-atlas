@@ -87,3 +87,4 @@ The same order of things in one column. The strip with the order stays on top, b
 - [Search-first help centre](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/ask-first.md): One large search field on top; the best answer appears in full while you type.
 - [My support requests](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/your-own-requests.md): Everything you asked support, sorted by whose turn it is, with the thing they need on top.
 - [Order history pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
+- [Returns and refunds](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds.md): Take something back and return the right amount of money.

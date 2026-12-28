@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Searchable audit log</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  /* one value before and after: the old one is struck through and quiet, the new one is plain text */
+  .chg { display: inline; overflow-wrap: anywhere; }
+  .chg del { color: var(--text-muted); text-decoration-thickness: 1px; }
+  .chg ins { text-decoration: none; font-weight: var(--fw-medium); }
+  .chg .ui-icon { display: inline-block; width: 14px; height: 14px; margin: 0 5px; vertical-align: -2px; color: var(--text-muted); }
+  .face { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); color: var(--text-muted); }
+  .face .ui-icon { width: 16px; height: 16px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .top > div { flex: 1 1 240px; }
+  .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; } .top p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .filters { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .filters .ui-control { flex: 1 1 220px; max-width: 340px; } .filters .is-set { background: var(--wash-accent); }
+  .sum { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-3); min-height: 28px; font-size: var(--fs-13); color: var(--text-muted); } .sum b { color: var(--text); font-weight: var(--fw-strong); }
+  .log { border-top: 1px solid var(--line-press); }
+  .day { position: sticky; top: 0; z-index: 1; padding: var(--sp-3) 0 6px; background: var(--surface); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); }
+  .e { border-bottom: 1px solid var(--line); }
+  .e__row { display: grid; grid-template-columns: 76px minmax(150px, 210px) minmax(0, 1fr) 20px; gap: 0 var(--sp-4); align-items: start; width: calc(100% + 16px); margin: 0 -8px; padding: 10px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; line-height: 20px; text-align: left; cursor: pointer; }
+  .e__row:hover { background: var(--wash-1); }
+  .e time { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .who { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 var(--sp-2); align-items: center; min-width: 0; } .who > :first-child { justify-self: center; } .who span:last-child { overflow-wrap: anywhere; }
+  .what { min-width: 0; overflow-wrap: anywhere; } .what > b { font-weight: var(--fw-strong); } .what .chg { display: block; } .what .is-bad { color: var(--bad); }
+  .e__row > .ui-icon { color: var(--text-muted); margin-top: 2px; transition: transform var(--dur-2) var(--ease-out); } .e__row[aria-expanded="true"] > .ui-icon { transform: rotate(180deg); }
+  .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--sp-4) var(--sp-8); margin: 2px 0 var(--sp-4) 92px; padding: var(--sp-4); border-radius: var(--r-md); background: var(--wash-1); line-height: 20px; }
+  .more h3 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); margin-bottom: var(--sp-2); }
+  .more .ui-dl { grid-template-columns: 92px minmax(0, 1fr); } .more dd { overflow-wrap: anywhere; } .more .visit li { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: var(--sp-2); padding: 2px 0; } .more .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+  .end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .end p { flex: 1 1 260px; }
+  .sumup { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); margin-bottom: var(--sp-4); }
+  @media (max-width: 760px) {
+    .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .filters .ui-control { flex-basis: 100%; max-width: none; } .filters > .ui-btn { flex: 1 1 auto; max-width: 100%; padding-inline: 8px; }
+    .e__row { grid-template-columns: minmax(0, 1fr) auto 20px; gap: 4px var(--sp-2); align-items: center; padding-block: 12px; } .e__row > .ui-icon { margin: 0; } .who { order: 1; } .e__row time { order: 2; font-size: var(--fs-13); } .e__row > .ui-icon { order: 3; } .what { order: 4; grid-column: 1 / -1; padding-left: 36px; } .more { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap">
+  <header class="top"><div><h1>Audit log</h1><p>Everything people, rules and imports did in this account</p></div><button class="ui-btn" id="export" data-ui-dialog="out"><i data-ui-icon="download"></i>Export</button></header>
+  <div class="filters">
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Search the log" placeholder="Name, field or value"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <button class="ui-btn" data-ui-menu="m-who" id="b-who"><span class="ui-truncate"></span><i data-ui-icon="chevron-down sm"></i></button>
+    <button class="ui-btn" data-ui-menu="m-kind" id="b-kind"><span class="ui-truncate"></span><i data-ui-icon="chevron-down sm"></i></button>
+    <button class="ui-btn" data-ui-menu="m-time" id="b-time"><span class="ui-truncate"></span><i data-ui-icon="chevron-down sm"></i></button>
+  </div>
+  <div class="ui-menu ui-menu--sheet" id="m-who" popover></div><div class="ui-menu ui-menu--sheet" id="m-kind" popover></div><div class="ui-menu ui-menu--sheet" id="m-time" popover></div>
+  <div class="sum" id="sum"></div>
+  <div class="log" id="log"></div>
+  <div class="end" id="end"></div>
+</main>
+<dialog class="ui-dialog" id="out"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="out-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="sumup" id="out-f"></div>
+    <div class="ui-choices" role="radiogroup" aria-label="File type"><label class="ui-choice"><input class="ui-radio" type="radio" name="t" checked><span class="ui-choice__text"><span>CSV</span><span class="ui-small ui-muted">For Excel and other spreadsheets</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="t"><span class="ui-choice__text"><span>PDF</span><span class="ui-small ui-muted">For an auditor, with page numbers</span></span></label></div>
+    <p class="ui-small ui-muted" style="margin-top:var(--sp-4)">The export itself is written to the log.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="go">Export</button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same staff record in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const dOf = (at) => ui.date.fromIso(at.slice(0, 10));
+  const clock = (at) => { const H = +at.slice(11, 13); return `${H % 12 || 12}:${at.slice(14, 16)} ${H < 12 ? 'am' : 'pm'}`; };
+  const day = (at, long) => { const d = dOf(at), n = Math.round((d - ui.date.today()) / 864e5); return n === 0 ? 'Today' : n === -1 ? 'Yesterday' : `${long ? WEEK[d.getDay()] : WEEK[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? MONTHS[d.getMonth()] : MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const when = (at) => `${day(at)}, ${clock(at)}`;
+  /* people, rules, imports and assistants never look alike: a face, or an icon */
+  const WHO = {
+    owen: { name: 'Owen Baptiste', role: 'HR administrator', face: 'OB', tone: 2 },
+    tamsin: { name: 'Tamsin Ferreira', role: 'Payroll manager', face: 'TF', tone: 5 },
+    grace: { name: 'Grace Lindqvist', role: 'Left on 30 November', face: 'GL', tone: 4 },
+    hannah: { name: 'Hannah Whitlock', role: 'In the staff app', face: 'HW', tone: 1 },
+    award: { name: 'Award rate update', role: 'Automatic rule', icon: 'bolt' },
+    agent: { name: 'Payroll assistant', role: 'AI, asked by Tamsin Ferreira', icon: 'sparkle' },
+    file: { name: 'Import of staff-update.csv', role: 'Started by Owen Baptiste', icon: 'upload' },
+  };
+  const face = (k) => WHO[k].icon ? `<span class="face" aria-hidden="true">${icon(WHO[k].icon)}</span>` : `<span class="ui-avatar ui-avatar--sm ui-avatar--${WHO[k].tone}" aria-hidden="true">${WHO[k].face}</span>`;
+  const FIELDS = [
+    ['Job', [['title', 'Job title'], ['team', 'Team'], ['manager', 'Manager'], ['start', 'Start date']]],
+    ['Pay and hours', [['rate', 'Hourly rate'], ['hours', 'Hours per week'], ['bank', 'Bank account'], ['leave', 'Annual leave']]],
+    ['Contact', [['phone', 'Phone'], ['email', 'Email'], ['address', 'Home address']]],
+  ];
+  const LABEL = Object.fromEntries(FIELDS.flatMap(([, f]) => f)), KEYS = Object.keys(LABEL);
+  const FIRST = { title: 'Warehouse assistant', team: 'Night shift', manager: 'Luca Moretti', start: '2 March 2026', rate: '$27.50', hours: '30', bank: 'Ending 4471', leave: '20 days a year', phone: '0491 570 156', email: 'hannah.whitlock@northgate.example', address: 'Flat 3, 88 Station Road, Preston 3072' };
+  /* oldest first; each save has a person or a machine behind it, and what it set */
+  const SAVES = [
+    { id: 's1', at: '2026-03-02T09:14', by: 'owen', set: {}, made: true },
+    { id: 's2', at: '2026-05-14T13:05', by: 'agent', set: { address: '14 Banksia Street, Thornbury 3071' }, why: 'From her change of address form' },
+    { id: 's3', at: '2026-07-01T00:05', by: 'award', set: { rate: '$28.40' }, why: 'New award rates from 1 July' },
+    { id: 's4', at: '2026-11-03T09:31', by: 'grace', set: { title: 'Warehouse supervisor', team: 'Day shift', manager: 'Imogen Clarke', rate: '$31.20', hours: '38' }, why: 'Promoted, letter signed 30 October' },
+    { id: 's5', at: '2026-12-01T00:05', by: 'award', set: { rate: '$32.80' }, why: 'New award rates from 1 December' },
+    { id: 's6', at: '2026-12-15T11:20', by: 'hannah', set: { bank: 'Ending 9026' } },
+    { id: 's7', at: '2026-12-22T14:02', by: 'file', set: { manager: 'Luca Moretti', phone: '491570156', address: '14 Banksia St' } },
+    { id: 's8', at: '2026-12-28T10:42', by: 'owen', set: { hours: '36' }, why: 'Finishes early on Fridays from January' },
+  ];
+  /* the whole record as it was after save number i, and what each save changed */
+  const recordAt = (i) => SAVES.slice(0, i + 1).reduce((r, s) => ({ ...r, ...s.set }), { ...FIRST });
+  const changesOf = (i) => Object.keys(SAVES[i].set).map((key) => ({ key, from: recordAt(i - 1)[key], to: SAVES[i].set[key] }));
+  const chg = (from, to) => `<span class="chg"><span class="ui-sr">was </span><del>${h(from)}</del>${icon('arrow-right', 'sm')}<span class="ui-sr">now </span><ins>${h(to)}</ins></span>`;
+  WHO.luca = { name: 'Luca Moretti', role: 'Site manager', face: 'LM', tone: 3 };
+  WHO.unknown = { name: 'Not signed in', role: '', icon: 'lock' };
+  const KINDS = { details: 'Personal details', pay: 'Pay and hours', bank: 'Bank details', leave: 'Leave', access: 'Sign-ins and access', file: 'Imports and exports' };
+  const PLACE = { owen: 'Melbourne, Chrome on Windows', tamsin: 'Melbourne, Safari on Mac', grace: 'Geelong, Chrome on Windows', hannah: 'Staff app on Android', luca: 'Melbourne, Edge on Windows', award: 'Set up by Tamsin Ferreira', agent: 'Asked by Tamsin Ferreira', file: 'Melbourne, Chrome on Windows', unknown: 'Unknown place, 3 tries in a minute' };
+  const STAFF = ['Ravi Deshmukh', 'Chloe Papadakis', 'Tomasz Wieczorek', 'Aisha Rahimi', 'Ben Carmody', 'Maria-Alejandra Villanueva Castellanos', 'Jun Takeda', 'Sofia Lindgren', 'Noah Abara', 'Ella Fitzpatrick', 'Dimitri Kostas', 'Mei Huang'];
+  /* what happened, in words: verb, whose record, before, after */
+  const LOG = [];
+  const add = (at, by, kind, verb, on = '', from = '', to = '', bad = false) => LOG.push({ at, by, kind, verb, on, from, to, bad });
+  const HW = 'Hannah Whitlock', K = { rate: 'pay', hours: 'pay', bank: 'bank' };
+  SAVES.forEach((s, i) => { if (s.made) return add(s.at, s.by, 'details', 'created the record of', HW); if (s.id === 's7') return add(s.at, 'file', 'file', 'changed 254 values for 212 staff');
+    changesOf(i).forEach((c) => add(s.at, s.by, K[c.key] || 'details', `changed ${LABEL[c.key].toLowerCase()} of`, HW, c.from, c.to)); });
+  add('2026-12-28T14:20', 'tamsin', 'leave', 'approved leave for', STAFF[3], '', '4 to 8 January, 5 days');
+  add('2026-12-28T13:47', 'unknown', 'access', 'tried to sign in as Luca Moretti with a wrong password', '', '', '', true);
+  add('2026-12-28T10:39', 'owen', 'pay', 'changed hours per week of', STAFF[5], '20', '24');
+  add('2026-12-28T10:36', 'owen', 'access', 'signed in');
+  add('2026-12-28T09:02', 'tamsin', 'access', 'signed in');
+  add('2026-12-22T14:09', 'owen', 'details', 'changed phone of', STAFF[1], '491570110', '0491 570 110');
+  add('2026-12-22T13:58', 'owen', 'access', 'signed in');
+  add('2026-12-16T09:10', 'tamsin', 'bank', 'approved the new bank account of', HW, '', 'Ending 9026');
+  /* the ordinary days in between, the same every time */
+  let r = 7; const rnd = (n) => (r = (r * 1103515245 + 12345) % 2147483648) % n, pad = (n) => String(n).padStart(2, '0');
+  for (let i = 0; i < 420; i++) { const d = ui.date.addDays(ui.date.today(), -1 - Math.floor(i * .85)), wd = d.getDay(); if (!wd || wd === 6 || (d.getMonth() === 11 && d.getDate() === 25)) continue;
+    const at = `${ui.date.iso(d)}T${pad(8 + rnd(9))}:${pad(rnd(60))}`, late = at > '2026-11-30', by = [late ? 'luca' : 'grace', 'owen', 'tamsin', 'luca'][rnd(4)], who = STAFF[rnd(STAFF.length)], n = 24 + rnd(12);
+    [() => add(at, by, 'leave', 'approved leave for', who, '', `${1 + rnd(9)} days`), () => add(at, by, 'pay', 'changed hourly rate of', who, `$${n}.40`, `$${n + 1}.10`), () => add(at, by, 'pay', 'changed hours per week of', who, String(n), '38'), () => add(at, by, 'details', 'changed phone of', who, `0491 570 1${pad(rnd(50))}`, `0491 571 ${200 + rnd(600)}`), () => add(at, by, 'access', 'signed in'), () => add(at, by, 'bank', 'asked for new bank details from', who), () => add(at, by, 'file', 'exported the pay report, 214 staff')][rnd(7)](); }
+  /* one entry for 212 staff, still found by the name of each of them */
+  LOG.find((e) => e.by === 'file').has = [HW, ...STAFF];
+  LOG.sort((a, b) => a.at < b.at ? 1 : a.at > b.at ? -1 : 0); LOG.forEach((e, i) => e.id = 48210 - i);
+  const TIMES = { 7: 'Last 7 days', 30: 'Last 30 days', 90: 'Last 90 days', 365: 'Since January' };
+  const f = { q: '', who: '', kind: '', time: '30' }; let shown = 40, open = 0;
+  const text = (e) => `${WHO[e.by].name} ${e.verb} ${e.on} ${e.from} ${e.to}${e.has ? ' phone home address manager' : ''}`;
+  const inside = (e) => f.q && e.has?.find((n) => ui.matches(`${text(e)} ${n}`, f.q) && !ui.matches(text(e), f.q));
+  const age = (e) => (ui.date.today() - dOf(e.at)) / 864e5;
+  const hits = () => LOG.filter((e) => (!f.who || e.by === f.who) && (!f.kind || e.kind === f.kind) && age(e) <= +f.time && (ui.matches(text(e), f.q) || inside(e)));
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const sentence = (e) => `${e.bad ? `<span class="is-bad">${h(cap(e.verb))}</span>` : h(cap(e.verb))}${e.on ? ` <b>${ui.mark(e.on, f.q)}</b>` : ''}`;
+  const value = (e) => inside(e) ? `<span class="chg">Includes ${ui.mark(inside(e), f.q)}: phone, home address, manager</span>` : e.from ? chg(e.from, e.to) : e.to ? `<span class="chg">${h(e.to)}</span>` : '';
+  const detail = (e) => { const visit = LOG.filter((x) => x !== e && x.by === e.by && x.at.slice(0, 10) === e.at.slice(0, 10)).slice(0, 5), s = e.on === HW && SAVES.find((x) => x.at === e.at);
+    return `<div class="more" id="d${e.id}"><div><h3>This entry</h3><dl class="ui-dl ui-dl--start"><dt>Exact time</dt><dd>${WEEK[dOf(e.at).getDay()]} ${dOf(e.at).getDate()} ${MONTHS[dOf(e.at).getMonth()]} 2026, ${clock(e.at)}</dd><dt>Who</dt><dd>${h([WHO[e.by].name, WHO[e.by].role].filter(Boolean).join('. '))}</dd><dt>From</dt><dd>${h(PLACE[e.by])}</dd>${s?.why ? `<dt>Reason</dt><dd>${h(s.why)}</dd>` : ''}<dt>Entry</dt><dd class="ui-num">${e.id}</dd></dl>
+      <div class="acts">${e.on ? `<button class="ui-btn ui-btn--sm" type="button" data-q="${h(e.on)}">Everything about ${h(e.on.split(' ')[0])}</button>` : ''}<button class="ui-btn ui-btn--sm" type="button" data-ui-copy="https://pay.northgate.example/log/${e.id}">Copy link</button></div></div>
+      <div><h3>${WHO[e.by].icon ? 'Also that day' : 'Also in this visit'}</h3>${visit.length ? `<ul class="visit">${visit.map((x) => `<li><time>${clock(x.at)}</time><span>${h(cap(x.verb))}${x.on ? ` ${h(x.on)}` : ''}</span></li>`).join('')}</ul>` : '<p class="ui-muted">Nothing else</p>'}</div></div>`; };
+  const row = (e) => `<li class="e"><button class="e__row" type="button" data-id="${e.id}" aria-expanded="${open === e.id}" ${open === e.id ? `aria-controls="d${e.id}"` : ''}><time datetime="${e.at}">${clock(e.at)}</time><span class="who">${face(e.by)}<span>${ui.mark(WHO[e.by].name, f.q)}</span></span><span class="what">${sentence(e)}${value(e)}</span>${icon('chevron-down', 'sm')}</button>${open === e.id ? detail(e) : ''}</li>`;
+  const clean = () => { Object.assign(f, { q: '', who: '', kind: '', time: '30' }); $('#q').value = ''; };
+  const words = () => [f.q && `“${f.q}”`, f.who && WHO[f.who].name, f.kind && KINDS[f.kind], TIMES[f.time]].filter(Boolean);
+  const draw = () => { const list = hits(), days = []; let lastDay = '';
+    list.slice(0, shown).forEach((e) => { const d = e.at.slice(0, 10); if (d !== lastDay) { days.push([d, []]); lastDay = d; } days[days.length - 1][1].push(e); });
+    $('#log').innerHTML = list.length ? days.map(([d, es]) => `<h2 class="day">${day(d, true)}</h2><ol>${es.map(row).join('')}</ol>`).join('') : `<div class="ui-empty"><h3>No entries match</h3><p>${h(words().join(', '))}</p><div class="ui-empty__actions">${+f.time < 365 ? '<button class="ui-btn" id="wider">Look back to January</button>' : ''}<button class="ui-btn" data-clear>Clear filters</button></div></div>`;
+    const set = f.q || f.who || f.kind || f.time !== '30';
+    $('#sum').innerHTML = `<span role="status"><b>${list.length} ${list.length === 1 ? 'entry' : 'entries'}</b></span>${set ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-clear>Clear filters</button>' : ''}`;
+    $('#end').innerHTML = `<p>Times are Melbourne time. Entries are kept for 7 years, and nobody can change or delete them.</p>${list.length > shown ? `<button class="ui-btn" id="older">Show ${Math.min(40, list.length - shown)} older</button>` : ''}`;
+    for (const [k, all, set2] of [['who', 'Anyone', f.who && WHO[f.who].name], ['kind', 'Any change', f.kind && KINDS[f.kind]], ['time', '', TIMES[f.time]]]) { const b = $(`#b-${k}`); b.firstElementChild.textContent = set2 || all; b.classList.toggle('is-set', !!set2 && (k !== 'time' || f.time !== '30')); }
+    $('#out-t').textContent = `Export ${list.length} ${list.length === 1 ? 'entry' : 'entries'}`; $('#out-f').innerHTML = `<b class="ui-strong">Same filter as on screen</b><br>${h(words().join(', '))}`; $('#export').disabled = !list.length; };
+  const menu = (k, items) => { $(`#m-${k}`).innerHTML = items.map(([v, l, sub]) => `<button class="ui-menu__item" role="menuitemradio" type="button" data-set="${k}" data-v="${v}" aria-checked="${f[k] === v}">${icon('check')}<span class="ui-two"><span>${h(l)}</span>${sub ? `<small>${h(sub)}</small>` : ''}</span></button>`).join(''); };
+  const menus = () => { menu('who', [['', 'Anyone'], ...['tamsin', 'owen', 'luca', 'grace', 'hannah', 'award', 'agent', 'file', 'unknown'].map((k) => [k, WHO[k].name, WHO[k].role])]); menu('kind', [['', 'Any change'], ...Object.entries(KINDS)]); menu('time', Object.entries(TIMES)); };
+  let t; $('#q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { f.q = $('#q').value.trim(); shown = 40; open = 0; draw(); }, 200); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.set) { f[b.dataset.set] = b.dataset.v; shown = 40; open = 0; menus(); draw(); }
+    if (b.hasAttribute('data-clear')) { clean(); shown = 40; open = 0; menus(); draw(); $('#q').focus(); }
+    if (b.id === 'wider') { f.time = '365'; menus(); draw(); $('#q').focus(); }
+    if (b.dataset.id) { const id = +b.dataset.id; open = open === id ? 0 : id; const y = b.getBoundingClientRect().top; draw(); const n = $(`[data-id="${id}"]`); n.focus({ preventScroll: true }); scrollBy(0, n.getBoundingClientRect().top - y); }
+    if (b.dataset.q) { clean(); f.q = b.dataset.q; f.time = '365'; $('#q').value = f.q; shown = 40; open = 0; menus(); draw(); $('#q').focus(); scrollTo(0, 0); }
+    if (b.id === 'older') { const n = shown; shown += 40; draw(); $$('.e__row')[n]?.focus(); }
+    if (b.id === 'go') { b.setAttribute('aria-busy', 'true'); const n = hits().length; setTimeout(() => { b.removeAttribute('aria-busy'); ui.close('out'); LOG.unshift({ id: 48211 + LOG.filter((x) => x.id > 48210).length, at: '2026-12-28T14:52', by: 'tamsin', kind: 'file', verb: `exported ${n} log entries`, on: '', from: '', to: '' }); draw(); toast(`${n} entries exported`, { kind: 'good' }); }, 900); } });
+  const start = () => { const s = ui.state; clean(); shown = 40; open = 0;
+    if (s === 'filtered') { f.q = HW; f.time = '365'; }
+    if (s === 'no-match') { f.q = 'Whitelock'; }
+    if (s === 'export') { f.kind = 'bank'; f.time = '90'; queueMicrotask(() => setTimeout(() => ui.open('out'), 30)); }
+    if (s === 'entry-open') open = LOG.find((e) => e.on === HW && e.at === '2026-12-28T10:42').id;
+    $('#q').value = f.q; menus(); draw(); };
+  document.addEventListener('ui:state', start); start();
+}
+</script>
+</body>
+</html>

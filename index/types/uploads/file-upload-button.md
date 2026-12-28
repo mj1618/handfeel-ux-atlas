@@ -82,6 +82,7 @@ The same field. The system sheet offers photos, camera and files. Buttons are at
 ## Also consider
 
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
+- [File picker dialog](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/pick-one-for-here.md) in File managers: A dialog over your form that puts the files that fit this field first.
 
 ## Tested by agents, not by people
 

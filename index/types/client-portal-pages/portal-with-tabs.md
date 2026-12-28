@@ -4,7 +4,7 @@
 An overview lists what is waiting. Each kind of thing has its own tab with a count.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Long relations with many kinds of things: property managers, clinics, agencies on retainer, support customers.
 - Avoid when: One short job with two papers. Four of six tabs would be empty.
@@ -40,6 +40,10 @@ Rebuild it with the product's own components. Not tested yet.
 - After an answer the row stays in its place and turns into a line in the past tense, with a check mark. Nothing below it moves
 - A message offers Undo for 6 seconds after choosing, approving and sending a file. A card payment has no Undo, so its button carries the amount
 - What one of the two clients answers counts for both, and the line says who did it: "Daniel approved the extra lighting"
+- After "Ask for a change" or "Ask Laura first" the request stays open and says so: "You asked for a change today. The answer comes within one working day."
+- A half-written message, a typed signature and a chosen option survive a closed window and a redraw of the page
+- For half a second after an answer the page ignores presses, so a double press cannot hit what moved up
+- The Messages tab opens at the newest message, in a box that scrolls by itself, so the tabs stay in view
 
 ## States
 
@@ -84,3 +88,11 @@ The tabs become a strip that scrolls sideways and is cut in the middle of a word
 - [Next step first](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/next-step-first-portal.md): The most urgent request is open on the page, ready to answer. The rest waits below.
 - [Account overview with sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/account-overview-with-side-menu.md) in My account pages: A sidebar lists the sections. The overview shows the current order and subscription.
 - [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
+
+## Tested by agents, not by people
+
+- Feel: Orderly. State and end date stay on top on every page, and nothing is hard to place.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.2 of 7
+- Easy: State and end date are visible from every tab, at both sizes; The number on a tab says where something waits; Back goes to the tab before
+- Hard: The urgent request is a row in a list, so it takes one press more; At 390 px two of six tabs are out of sight at first
+- Verdict: ship

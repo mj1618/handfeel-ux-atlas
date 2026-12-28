@@ -77,7 +77,7 @@
   /* ---- this layout ---- */
   .cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-12); }
   .needs { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .needs > li + li { border-top: 1px solid var(--line); } .needs > li { padding: var(--sp-4); }
-  .nd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: var(--sp-2) var(--sp-6); align-items: center; } .nd h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .nd__f { display: grid; gap: var(--sp-2); min-width: 0; }  .nd p b { font-weight: var(--fw-medium); color: var(--text); } .nd.is-late p b { color: var(--bad); } .nd .ui-btn--link { justify-self: start; }
+  .nd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: var(--sp-2) var(--sp-6); align-items: center; } .nd h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .nd__f { display: grid; gap: var(--sp-2); min-width: 0; }  .nd p b { font-weight: var(--fw-medium); color: var(--text); } .nd.is-late p b { color: var(--bad); } .nd .ui-btn--link { justify-self: start; padding-inline: 0; }
   .needs .rq { padding: 0; }
   .lib { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--sp-6); } .fold { display: grid; gap: 2px; align-content: start; } .fold button { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .fold button:hover { background: var(--wash-1); } .fold button[aria-pressed="true"] { background: var(--wash-2); font-weight: var(--fw-medium); } .fold span { flex: 1; } .fold small { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .fold .ui-icon { color: var(--text-muted); }
   .tools { display: flex; gap: var(--sp-2); } .tools .ui-control { flex: 1; } .tools .ui-btn { height: auto; } .ph { display: none; } .ft { table-layout: fixed; } .ft th:nth-child(2) { width: 84px; } .ft th:nth-child(3) { width: 104px; } .name { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .name:hover .ui-two > span { text-decoration: underline; text-underline-offset: 3px; } .name .ui-icon { flex: none; color: var(--text-muted); } .name .ui-two { flex: 0 1 auto; min-width: 0; }
@@ -106,7 +106,7 @@
       const docs = listed('files'), miss = docs.filter(waiting), others = listed().filter((r) => r.at !== 'files'), n = others.filter(waiting).length;
       /* where the side stands below, what is due before the documents goes on top */
       const soon = miss.length && others.find((r) => waiting(r) && r.by < miss[0].by);
-      return `<header class="hd"><h1>${miss.length ? `${many(miss.length, 'document')} still needed` : 'Your files'}</h1><p>${miss.length ? 'Everything else we share with you is below.' : FINISHED ? 'Your project is finished. The files stay here until February 2028.' : P === K ? 'We have every document we need. Send more at any time.' : 'We ask here when we need a document from you.'}</p></header>
+      return `<header class="hd"><h1>${miss.length ? `${many(miss.length, 'document')} still needed` : 'Your files'}</h1><p>${miss.length ? 'Everything else we share with you is below.' : FINISHED ? 'Your project is finished. The files stay here until February 2028.' : docs.length ? 'You answered every request. Laura checks it and writes to you.': P === K ? 'We have every document we need. Send more at any time.' : 'We ask here when we need a document from you.'}</p></header>
         ${soon ? `<section class="soon" aria-label="Due first">${reqRow(soon, { small: true })}</section>` : ''}
       <div class="cols"><div class="main">
         ${docs.length ? `<section aria-label="Needed from you"><ul class="needs">${docs.map((r) => `<li>${this.need(r, r === miss[0])}</li>`).join('')}</ul></section>` : ''}
@@ -121,7 +121,7 @@
     },
     need(r, first) {
       if (r.state) return reqRow(r);
-      return `<div class="nd${gap(r.by) < 0 ? ' is-late' : ''}" data-need="${r.id}"><div class="nd__f"><h3>${r.back ? '<span class="ui-badge ui-badge--warn" style="margin-right:8px">Sent back</span>' : ''}${r.title.replace(/^Send (your|the) /, (m, w) => w === 'your' ? 'Your ' : 'The ').replace(/^./, (c) => c.toUpperCase())}</h3><p class="quiet"><b>${dueText(r)}</b>. ${r.back ? h(r.back) : r.why}</p><p class="quiet">${r.hint}</p><button class="ui-btn ui-btn--link" data-nofile="${r.id}">I do not have it</button></div>
+      return `<div class="nd${gap(r.by) < 0 ? ' is-late' : ''}" data-need="${r.id}"><div class="nd__f"><h3>${r.back ? '<span class="ui-badge ui-badge--warn" style="margin-right:8px">Sent back</span>' : ''}${r.title.replace(/^Send (your|the) /, (m, w) => w === 'your' ? 'Your ' : 'The ').replace(/^./, (c) => c.toUpperCase())}</h3><p class="quiet"><b>${dueText(r)}</b>. ${r.back ? h(r.back) : r.why}</p><p class="quiet">${r.hint}</p>${r.asked ? `<p class="quiet rq__asked">${askedText(r)}</p>` : ''}<button class="ui-btn ui-btn--link" data-nofile="${r.id}">I do not have it</button></div>
         <div class="nd__f">${upbox(r, true)}${r.files?.length ? `<button class="ui-btn ui-btn--primary" data-sendup="${r.id}"${STAFF ? ' disabled' : ''}>Send to Laura</button>` : ''}</div></div>`;
     },
     list() {
@@ -254,7 +254,7 @@
   /* ---- pieces every option shares ---- */
   const dueText = (r) => { const n = gap(r.by); return n < 0 ? `${day(r.by)}, ${many(-n, 'day')} late` : n < 3 ? `By ${day(r.by)}, ${n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`}` : `By ${day(r.by)}`; };
   const amount = (r) => r.amount ? ` <span class="ui-num">${money(r.amount)}</span>` : '';
-  const askedText = (r) => `${r.kind === 'approve' ? 'You asked for a change' : 'You asked Laura about this'} today. The answer comes within one working day.`;
+  const askedText = (r) => `${r.said ? `You said: ${r.said}` : r.kind === 'approve' ? 'You asked for a change today' : 'You asked Laura about this today'}. The answer comes within one working day.`;
   const reqRow = (r, { small, main } = {}) => r.state
     ? `<div class="rq is-done${r.state === 'sent' ? ' is-sent' : ''}${small ? ' rq--s' : ''}" data-done="${r.id}" tabindex="-1">${icon(r.state === 'done' ? 'check-circle' : 'clock')}<span class="rq__t"><b>${h(r.done)}</b><span class="rq__by">${h(r.note)}</span></span>${r.kind === 'choose' && !r.old ? `<button class="ui-btn ui-btn--ghost" data-req="${r.id}" aria-label="Change your benchtop">Change</button>` : ''}</div>`
     : `<div class="rq${small ? ' rq--s' : ''}${gap(r.by) < 0 ? ' is-late' : ''}">${icon(r.icon)}<span class="rq__t"><b>${r.title}${amount(r)}</b><span class="rq__by"><b>${dueText(r)}</b>${r.back ? `. ${h(r.back)}` : `<span class="why">. ${r.why}</span>`}</span>${r.asked ? `<span class="rq__by rq__asked">${askedText(r)}</span>` : ''}</span><button class="ui-btn${main ? ' ui-btn--primary' : ''}" data-req="${r.id}" aria-label="${r.btn}: ${r.title}">${r.btn}</button></div>`;
@@ -308,7 +308,7 @@
     lastDone = performance.now(); from = ''; if (dlg.open) ui.close('win'); draw();
     const row = $$(`[data-done="${r.id}"]`).find((x) => x.offsetParent) || $('h1'); row.tabIndex = -1; row.focus({ preventScroll: true });
     const back = undo || (r.fids ? () => { P.files = P.files.filter((f) => !r.fids.includes(f.id)); r.state = r.fids = null; } : null);
-    toast(r.done, back ? { action: 'Undo', onAction() { back(); draw(); ($(`[data-req="${r.id}"]`) || $(`[data-form="${r.id}"] button:has([data-go])`) || $(`[data-need="${r.id}"] :is([data-sendup], input[type=file])`))?.focus({ preventScroll: true }); } } : {});
+    toast(r.done, back ? { action: 'Undo', onAction() { back(); draw(); ($$(`[data-req="${r.id}"]`).find((x) => x.offsetParent) || $(`[data-form="${r.id}"] button:has([data-go])`) || $(`[data-need="${r.id}"] :is([data-sendup], input[type=file])`))?.focus({ preventScroll: true }); } } : {});
   }
 
   /* ---- windows ---- */
@@ -358,9 +358,11 @@
   function go(focus = true) { const r = location.hash.slice(1), was = route; if (dlg.open) { from = ''; ui.close('win'); } route = AREAS[r] && !LAYOUT.skip?.includes(r) ? r : 'home'; draw(); if (focus && was !== route) { scrollTo(0, 0); const t = $('#main h2.t') || $('#main h1') || $('#main h2'); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } } }
   addEventListener('hashchange', () => go());
 
+  /* the page gets shorter after an answer: the second half of a double press must not land on what moved up */
+  document.addEventListener('click', (e) => { if (e.detail && lastDone && performance.now() - lastDone < 500 && e.target.closest('main')) { e.preventDefault(); e.stopPropagation(); } }, true);
   document.addEventListener('click', (e) => {
     const t = e.target.closest('button, a'); if (!t) return; const d = t.dataset;
-    if ('req' in d) { if (performance.now() - lastDone < 500) return; const r = req(d.req); if (r.state) r.pick = r.saved; from = `[data-req="${r.id}"]`; windowFor(r); }
+    if ('req' in d) { const r = req(d.req); if (r.state) r.pick = r.saved; from = `[data-req="${r.id}"]`; windowFor(r); }
     else if ('file' in d) { from = `[data-file="${d.file}"]`; fileWindow(P.files.find((f) => f.id === d.file)); }
     else if ('doc' in d) { from = `[data-doc="${d.doc}"]`; docWindow([...P.quotes, ...P.invoices].find((x) => x.no === d.doc)); }
     else if ('ask' in d) { if (!dlg.open) from = `[data-ask="${CSS.escape(d.ask)}"]`; askWindow(d.ask); $('#m-text').focus(); }
@@ -383,7 +385,10 @@
     if ('form' in d) submit(f);
     else if ('send' in d) { const a = $('#m-text'), text = a.value.trim(); if (!text) { const e2 = $('[data-err]', f); e2.hidden = false; a.setAttribute('aria-invalid', 'true'); a.setAttribute('aria-describedby', 'm-err'); return a.focus(); } const ab = a.dataset.about, about = P.reqs.find((x) => ab && (ab === x.title || ab === `Change to quote ${x.doc}`)); if (about) about.asked = true; delete drafts[ab]; say(text, ab); ui.close('win'); draw(); toast('Message sent to Laura'); }
     else if ('say' in d) { const i = $('input', f), text = i.value.trim(); if (!text) return i.focus(); drafts.say = ''; say(text); draw(); $('[data-say] input').focus({ preventScroll: true }); LAYOUT.sent ? LAYOUT.sent() : scrollTo(0, document.body.scrollHeight); ui.say('Sent'); }
-    else if ('no' in d) { const r = req(d.no), x = $('input:checked', f).value; settle(r, 'sent', `You said: ${x[0].toLowerCase()}${x.slice(1)}`.replace(': i ', ': I '), `${r.title}. Laura answers within one working day.`); finish(r, () => { r.state = undefined; }); }
+    else if ('no' in d) { const r = req(d.no), x = $('input:checked', f).value;
+      /* more time, or a question: the paper is still needed, so the request stays open and says what was answered */
+      if (/time|know/.test(x)) { const was = [r.asked, r.said]; r.asked = true; r.said = x; lastDone = performance.now(); ui.close('win'); draw(); toast('Answer sent to Laura', { action: 'Undo', onAction() { [r.asked, r.said] = was; draw(); } }); return; }
+      settle(r, 'sent', `You said: ${x[0].toLowerCase()}${x.slice(1)}`.replace(': i ', ': I '), `${r.title}. Laura answers within one working day.`); finish(r, () => { r.state = undefined; }); }
     else LAYOUT.submit?.(f, d); });
   if (is('payment-failed')) { const r = K.reqs[4]; r.failed = true; }
   go(false); if (is('no-visits')) location.hash = 'visits';

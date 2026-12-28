@@ -38,7 +38,7 @@ Rebuild it with the product's own components.
 - The page keeps free room below, as high as the panel, so the last lines and the footer can always be reached
 - No cross before the first answer. When it is opened again, the cross leaves everything as it was
 - If all switches are off, saving is the same as "Only necessary"
-- When the panel changes, presses are ignored for half a second. On a phone "Save my choices" comes where "Choose" was, and a double press would save an answer nobody gave
+- When the panel changes, a second press on the same spot within half a second is dropped. On a phone "Save my choices" comes where "Choose" was, and a double press would save an answer nobody gave. The switches answer at once
 
 ## States
 
@@ -85,9 +85,9 @@ The two equal buttons share one row, Choose is below them. With the choices open
 
 ## Tested by agents, not by people
 
-- Feel: A fair question: no is as easy as yes, and the shop works before you answer.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 5.9 of 7
-- Easy: The two answers have the same size and style; The basket works before anything is answered; All switches start off
-- Hard: It cannot be put away without an answer; With the choices open it covers more than half of a phone
+- Feel: A fair question: no is as easy as yes, and the shop works before the answer.
+- Reached 10 of 10 goals, 1 presses on average, ease 5.9 of 7
+- Easy: Both answers have the same size and style; The line after saving names exactly what was allowed
+- Hard: It cannot be put away without an answer; With the choices open it covers about three quarters of a 700 px high phone screen
 - Still open: In the demo the answer is forgotten after a reload; the product has to keep it
 - Verdict: ship

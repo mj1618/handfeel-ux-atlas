@@ -4,7 +4,7 @@
 Narrow a long list, and always see which filters are on.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-9 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: filter bar, faceted search, facets, filter chips, advanced filter, query bar, refine, narrow results, filter sheet, quick filters, column filter, multi-select filter, advanced search, narrow down, facet panel, filter by, filter builder.
+9 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: filter bar, faceted search, facets, filter chips, advanced filter, query bar, refine, narrow results, filter sheet, quick filters, column filter, multi-select filter, advanced search, narrow down, facet panel, filter by, filter builder, clear filters, filter dropdown, filter list, narrow a list.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -27,19 +27,19 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Quick filter chips | 1 | Every choice | Up to 10 ready filters | No | At once | Good, but later chips hide |
 | Column header filters | 2 | Column names | Fields that are columns | No | At once | Needs another button |
 | Natural-language filter | Type, then Enter | Three examples | Any number of fields | Yes, "not" or "except" | After a short wait | Good, with dictation |
-| Query language filter | Type, then Enter | Fields, once focused | Any number of fields | Yes | While typing | Works by tapping suggestions |
+| Query language filter | Type, then Enter | Fields, once focused | Any number of fields | Yes, "-" or "not" | While typing | Works by tapping suggestions |
 | Sentence filter | 2 | Words that can change | 4 to 8 fields | Yes | At once | Good, words open sheets |
 
 ## Options
 
 ### 1. Filter dropdown bar (`row-of-dropdowns`)
 
-The usual filters sit in a row above the list; each button shows what is chosen. Best for: Lists that everybody narrows by the same few fields: orders, invoices, bookings, contacts. Avoid when: There are more than about six filters, or the useful ones differ from person to person. In the test: Nothing to work out: read the row, press the field, tick. The row itself then says why the list is short.
+The usual filters sit in a row above the list; each button shows what is chosen. Best for: Lists that everybody narrows by the same few fields: orders, invoices, bookings, contacts. Avoid when: There are more than about six filters, or the useful ones differ from person to person. In the test: Nothing to work out. Read the row, press the field, tick, press the next field. The row itself then says why the list is short.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/row-of-dropdowns.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/row-of-dropdowns-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/row-of-dropdowns.html)
 
 ### 2. Add-filter chips (`add-a-filter`)
 
-One Add filter button offers every field; each condition becomes a chip you can edit. Best for: Records with ten or more fields, where each person uses a different two or three. Avoid when: People are new to the data and need to see what can be filtered, or everybody uses the same three filters. In the test: Slow for the first filter, then exact. The only pressed option where "not the lost ones" is said in so many words.
+One Add filter button offers every field; each condition becomes a chip you can edit. Best for: Records with ten or more fields, where each person uses a different two or three. Avoid when: People are new to the data and need to see what can be filtered, or everybody uses the same three filters. In the test: Long-winded with the mouse, quick with the keyboard: "milton" Enter, "overdue" Enter. The chips then say exactly what was asked.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/add-a-filter.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/add-a-filter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/add-a-filter.html)
 
 ### 3. Filter sheet with result count (`sheet-with-a-count`)
@@ -49,12 +49,12 @@ One button opens all filters in a sheet; "Show 34 companies" applies them. Best 
 
 ### 4. Faceted filter sidebar (`panel-at-the-side`)
 
-All values are listed beside the results with counts; tick to narrow. Best for: Shops, catalogues and archives where people learn what there is by looking at the choices. Avoid when: The table needs the width, or people already know the two filters they use. In the test: The fewest presses on a desktop, and the counts tell a good deal before any press. On a phone it is a long scroll.
+All values are listed beside the results with counts; tick to narrow. Best for: Shops, catalogues and archives where people learn what there is by looking at the choices. Avoid when: The table needs the width, or people already know the two filters they use. In the test: The fewest presses for picking values on a desktop, and the counts tell a good deal before any press. On a phone it is a long scroll.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/panel-at-the-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/panel-at-the-side-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/panel-at-the-side.html)
 
 ### 5. Quick filter chips (`one-press-chips`)
 
-Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off. Best for: A handful of questions that come up every day, phones, and work done standing up. Avoid when: People need their own values or ranges, or more than about ten chips would be needed. In the test: Unbeatable for a question it knows, useless for one it does not. Four of the five goals had no chip.
+Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off. Best for: A handful of questions that come up every day, phones, and work done standing up. Avoid when: People need their own values or ranges, or more than about ten chips would be needed. In the test: Unbeatable for a question it knows, useless for one it does not. Three of the five goals had no chip.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/one-press-chips.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/one-press-chips.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/one-press-chips-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/one-press-chips.html)
 
 ### 6. Column header filters (`in-the-column-heads`)
@@ -64,12 +64,12 @@ Press a column heading to sort or filter that column, as in a spreadsheet. Best 
 
 ### 7. Natural-language filter (`ask-in-words`)
 
-Type what you want in plain words; it becomes filters you can see and correct. Best for: People who know what they want and not what the fields are called, or many fields and rare visits. Avoid when: The same filter is needed every day, or a wrong reading would be costly and hard to notice. In the test: Impressive when the words are known, and honest about the ones that are not. One still reads the chips each time.
+Type what you want in plain words; it becomes filters you can see and correct. Best for: People who know what they want and not what the fields are called, or many fields and rare visits. Avoid when: The same filter is needed every day, or a wrong reading would be costly and hard to notice. In the test: Impressive when the words are known, and honest about the ones that are not. One still reads the chips each time, and should.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/ask-in-words.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/ask-in-words.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/ask-in-words-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/ask-in-words.html)
 
 ### 8. Query language filter (`typed-query`)
 
-Type field:value in one line, with suggestions and errors at the exact word. Best for: People who filter all day and share filters as text: support, engineering, logs, large archives. Avoid when: Most people come once a week, or the list is used on phones. In the test: The fastest with a keyboard once suggestions do the remembering. The minus sign has to be known.
+Type field:value in one line, with suggestions and errors at the exact word. Best for: People who filter all day and share filters as text: support, engineering, logs, large archives. Avoid when: Most people come once a week, or the list is used on phones. In the test: The fastest with a keyboard once suggestions do the remembering. On a phone the line is too short to read back what was written.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/typed-query.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/typed-query.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/typed-query-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/typed-query.html)
 
 ### 9. Sentence filter (`a-sentence`)
@@ -85,6 +85,9 @@ The filter is a readable sentence, and its underlined words are menus. Best for:
 - A field that is a column in the table but cannot be filtered. People look for it, find nothing, and sort instead
 - A count that ignores the other filters, or that drops to 0 for every other value of the same field
 - Hiding empty values. People then think the value does not exist
+- Counts that follow the list while the choice is still a draft, or count one town while the filter takes in 40 km
+- A sheet that shrinks while somebody types in its search line: the line jumps, and the next press misses
+- A way out that does not fit: "Without Yearly value: £20,000 or more, 8 companies" must wrap on a phone, or its number is cut off
 - Reloading and scrolling to the top after each tick
 - Filters that are lost on reload or on the way back from a row
 - Showing the empty state, or the old rows without a word, when filtering has failed
@@ -95,31 +98,31 @@ The filter is a readable sentence, and its underlined words are menus. Best for:
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for A list that everybody narrows by the same few fields: **Filter dropdown bar**. First press right on every goal, 1 to 4 presses for everyday filters, and nothing to learn.
-- Best for Many fields, or filters with "is not": **Add-filter chips**. It says "Status is not Lost" outright, at the price of four presses for each filter.
-- Best for Phones and slow lists: **Filter sheet with result count**. Same presses on phone and desktop, exact numbers can be typed, and the button says what comes.
-- Best for Looking around in a large collection on a desktop: **Faceted filter sidebar**. Two presses for two values, with counts in view before the first.
-- Best for The same questions every day: **Quick filter chips**. One press, but only one of the five goals had a chip. Put it beside another option.
-- Best for Experts at a keyboard: **Query language filter**. One or two presses for every goal on the desktop, the hard one too.
+- Best for A list that everybody narrows by the same few fields: **Filter dropdown bar**. First press right on every goal, 4 to 6 presses for two filters on a desktop, and nothing to learn.
+- Best for Many fields, or filters with "is not": **Add-filter chips**. "milton" Enter, "overdue" Enter found the one company, and "Status is not Lost" is said outright. With the mouse it is slower.
+- Best for Phones and slow lists: **Filter sheet with result count**. Six presses for two filters on a phone, without a swipe, and the button says what comes.
+- Best for Looking around in a large collection on a desktop: **Faceted filter sidebar**. Three values in three presses, with counts in view before the first.
+- Best for The same questions every day: **Quick filter chips**. One press, but three of the five goals had no chip. Put it beside another option.
+- Best for Experts at a keyboard: **Query language filter**. At most four presses for any goal at the desk, the hard one too.
 
 Goals:
-1. Show only the tech firms that already buy from us.
-2. Of those, show just the ones with 50 staff or fewer.
-3. Take the staff limit off again and keep the rest.
-4. Start over. Who was I meant to ring before today?
-5. Start over. Tech firms and shops together, but not the ones that turned us down.
+1. Just the shops and tech firms that already pay us.
+2. Everyone bringing in twenty grand or more, minus the ones who walked away.
+3. Firms in Milton Keynes I was meant to ring before today.
+4. Somebody left this list short. Say why, let go of one thing, then get everybody back.
+5. Nobody turned up. Get to somebody useful again.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Filter dropdown bar | 5/5 | 4 | 5/5 | 6.2 | 5/5 | 5.4 | 5/5 | 5 | 0 |
-| Add-filter chips | 5/5 | 6 | 5/5 | 5.4 | 5/5 | 6 | 5/5 | 5.2 | 0 |
-| Filter sheet with result count | 5/5 | 5.2 | 5/5 | 4.8 | 5/5 | 5.2 | 5/5 | 5.4 | 0 |
-| Faceted filter sidebar | 5/5 | 2.8 | 5/5 | 6.2 | 5/5 | 5 | 5/5 | 4.6 | 0 |
-| Quick filter chips | 1/5 | 0.2 | 1/5 | 2.4 | 1/5 | 0.4 | 1/5 | 2.2 | 0 |
-| Column header filters | 5/5 | 4 | 5/5 | 5.4 | 5/5 | 6.4 | 5/5 | 4.2 | 0 |
-| Natural-language filter | 5/5 | 1.8 | 5/5 | 5.4 | 5/5 | 1.8 | 5/5 | 4.8 | 0 |
-| Query language filter | 5/5 | 1.8 | 5/5 | 6 | 5/5 | 2.6 | 5/5 | 4.8 | 0 |
-| Sentence filter | 5/5 | 4.8 | 5/5 | 5.8 | 5/5 | 5 | 5/5 | 5.6 | 0 |
+| Filter dropdown bar | 5/5 | 3.6 | 5/5 | 6.8 | 5/5 | 5.4 | 5/5 | 5.8 | 0 |
+| Add-filter chips | 5/5 | 4.6 | 5/5 | 6.4 | 5/5 | 5.2 | 5/5 | 6 | 0 |
+| Filter sheet with result count | 5/5 | 5 | 5/5 | 5.2 | 5/5 | 5.2 | 5/5 | 5.6 | 0 |
+| Faceted filter sidebar | 5/5 | 2.8 | 5/5 | 6.8 | 5/5 | 4.8 | 5/5 | 6 | 0 |
+| Quick filter chips | 2/5 | 0.6 | 2/5 | 3.6 | 2/5 | 0.6 | 2/5 | 3.4 | 0 |
+| Column header filters | 5/5 | 3.8 | 5/5 | 6.4 | 5/5 | 6.2 | 5/5 | 5 | 0 |
+| Natural-language filter | 5/5 | 1.8 | 5/5 | 6.4 | 5/5 | 1.8 | 5/5 | 6 | 0 |
+| Query language filter | 5/5 | 2.4 | 5/5 | 6.2 | 5/5 | 2.4 | 5/5 | 5.4 | 0 |
+| Sentence filter | 5/5 | 4 | 5/5 | 5.8 | 5/5 | 5.4 | 5/5 | 5.2 | 0 |
 
 ## Often used with it
 

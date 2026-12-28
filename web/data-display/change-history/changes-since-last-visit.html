@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changes since your last visit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  /* one value before and after: the old one is struck through and quiet, the new one is plain text */
+  .chg { display: inline; overflow-wrap: anywhere; }
+  .chg del { color: var(--text-muted); text-decoration-thickness: 1px; }
+  .chg ins { text-decoration: none; font-weight: var(--fw-medium); }
+  .chg .ui-icon { display: inline-block; width: 14px; height: 14px; margin: 0 5px; vertical-align: -2px; color: var(--text-muted); }
+  .face { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); color: var(--text-muted); }
+  .face .ui-icon { width: 16px; height: 16px; }
+  .wrap { max-width: 800px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .head { display: flex; align-items: center; gap: var(--sp-3); } .head h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; } .head p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .head > .ui-two { flex: 1; }
+  #news:has(.news) { position: sticky; top: var(--sp-3); z-index: 3; }
+  .news { border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--surface)); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); line-height: 20px; }
+  .news p { flex: 1 1 220px; } .news b { font-weight: var(--fw-strong); } .news__b { display: flex; align-items: center; gap: 4px; }
+  .quiet { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-2); min-height: 28px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .group h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .f { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 0 var(--sp-3); padding: 10px 8px; margin: 0 -8px; border-bottom: 1px solid var(--line); line-height: 20px; scroll-margin: 120px; } .f:last-child { border-bottom: 0; }
+  .f dt { color: var(--text-muted); } .f dd { overflow-wrap: anywhere; } .f small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .f.is-new { background: var(--wash-accent); } .f.is-new dt { color: var(--text); font-weight: var(--fw-medium); } .f.is-new dt::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--accent); vertical-align: 1px; }
+  .f:focus { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-sm); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .f { grid-template-columns: minmax(0, 1fr); } .f dt { font-size: var(--fs-13); } #news:has(.news) { top: var(--sp-2); } .news__b { width: 100%; } #seen { flex: 1; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap">
+  <header class="head"><span class="ui-avatar ui-avatar--lg ui-avatar--1" aria-hidden="true">HW</span><div class="ui-two"><h1>Hannah Whitlock</h1><p id="sub"></p></div></header>
+  <div id="news"></div>
+  <div id="groups" class="ui-stack ui-stack--lg"></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same staff record in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const dOf = (at) => ui.date.fromIso(at.slice(0, 10));
+  const clock = (at) => { const H = +at.slice(11, 13); return `${H % 12 || 12}:${at.slice(14, 16)} ${H < 12 ? 'am' : 'pm'}`; };
+  const day = (at, long) => { const d = dOf(at), n = Math.round((d - ui.date.today()) / 864e5); return n === 0 ? 'Today' : n === -1 ? 'Yesterday' : `${long ? WEEK[d.getDay()] : WEEK[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? MONTHS[d.getMonth()] : MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const when = (at) => `${day(at)}, ${clock(at)}`;
+  /* people, rules, imports and assistants never look alike: a face, or an icon */
+  const WHO = {
+    owen: { name: 'Owen Baptiste', role: 'HR administrator', face: 'OB', tone: 2 },
+    tamsin: { name: 'Tamsin Ferreira', role: 'Payroll manager', face: 'TF', tone: 5 },
+    grace: { name: 'Grace Lindqvist', role: 'Left on 30 November', face: 'GL', tone: 4 },
+    hannah: { name: 'Hannah Whitlock', role: 'In the staff app', face: 'HW', tone: 1 },
+    award: { name: 'Award rate update', role: 'Automatic rule', icon: 'bolt' },
+    agent: { name: 'Payroll assistant', role: 'AI, asked by Tamsin Ferreira', icon: 'sparkle' },
+    file: { name: 'Import of staff-update.csv', role: 'Started by Owen Baptiste', icon: 'upload' },
+  };
+  const face = (k) => WHO[k].icon ? `<span class="face" aria-hidden="true">${icon(WHO[k].icon)}</span>` : `<span class="ui-avatar ui-avatar--sm ui-avatar--${WHO[k].tone}" aria-hidden="true">${WHO[k].face}</span>`;
+  const FIELDS = [
+    ['Job', [['title', 'Job title'], ['team', 'Team'], ['manager', 'Manager'], ['start', 'Start date']]],
+    ['Pay and hours', [['rate', 'Hourly rate'], ['hours', 'Hours per week'], ['bank', 'Bank account'], ['leave', 'Annual leave']]],
+    ['Contact', [['phone', 'Phone'], ['email', 'Email'], ['address', 'Home address']]],
+  ];
+  const LABEL = Object.fromEntries(FIELDS.flatMap(([, f]) => f)), KEYS = Object.keys(LABEL);
+  const FIRST = { title: 'Warehouse assistant', team: 'Night shift', manager: 'Luca Moretti', start: '2 March 2026', rate: '$27.50', hours: '30', bank: 'Ending 4471', leave: '20 days a year', phone: '0491 570 156', email: 'hannah.whitlock@northgate.example', address: 'Flat 3, 88 Station Road, Preston 3072' };
+  /* oldest first; each save has a person or a machine behind it, and what it set */
+  const SAVES = [
+    { id: 's1', at: '2026-03-02T09:14', by: 'owen', set: {}, made: true },
+    { id: 's2', at: '2026-05-14T13:05', by: 'agent', set: { address: '14 Banksia Street, Thornbury 3071' }, why: 'From her change of address form' },
+    { id: 's3', at: '2026-07-01T00:05', by: 'award', set: { rate: '$28.40' }, why: 'New award rates from 1 July' },
+    { id: 's4', at: '2026-11-03T09:31', by: 'grace', set: { title: 'Warehouse supervisor', team: 'Day shift', manager: 'Imogen Clarke', rate: '$31.20', hours: '38' }, why: 'Promoted, letter signed 30 October' },
+    { id: 's5', at: '2026-12-01T00:05', by: 'award', set: { rate: '$32.80' }, why: 'New award rates from 1 December' },
+    { id: 's6', at: '2026-12-15T11:20', by: 'hannah', set: { bank: 'Ending 9026' } },
+    { id: 's7', at: '2026-12-22T14:02', by: 'file', set: { manager: 'Luca Moretti', phone: '491570156', address: '14 Banksia St' } },
+    { id: 's8', at: '2026-12-28T10:42', by: 'owen', set: { hours: '36' }, why: 'Finishes early on Fridays from January' },
+  ];
+  /* the whole record as it was after save number i, and what each save changed */
+  const recordAt = (i) => SAVES.slice(0, i + 1).reduce((r, s) => ({ ...r, ...s.set }), { ...FIRST });
+  const changesOf = (i) => Object.keys(SAVES[i].set).map((key) => ({ key, from: recordAt(i - 1)[key], to: SAVES[i].set[key] }));
+  const chg = (from, to) => `<span class="chg"><span class="ui-sr">was </span><del>${h(from)}</del>${icon('arrow-right', 'sm')}<span class="ui-sr">now </span><ins>${h(to)}</ins></span>`;
+  /* you were last here on Mon 14 Dec: compare the record then with the record now */
+  const VISITS = { visit: ['your last visit', 4], pay: ['the last pay run, Fri 4 Dec', 4], quarter: ['1 October', 2] };
+  let since = 'visit', fresh = false, seen = false, step = -1;
+  const from = () => fresh ? SAVES.length - 1 : VISITS[since][1];
+  const news = () => { const a = recordAt(from()), b = recordAt(SAVES.length - 1); return KEYS.filter((k) => a[k] !== b[k]); };
+  const lastSave = (k) => SAVES.findLast((s) => k in s.set);
+  const times = (k) => SAVES.slice(from() + 1).filter((s) => k in s.set).length;
+  const draw = () => { const a = recordAt(from()), b = recordAt(SAVES.length - 1), n = news(); $('#sub').textContent = `${b.title}, employee 118`;
+    const label = since === 'visit' ? 'since your last visit on Mon 14 Dec' : `since ${VISITS[since][0]}`;
+    $('#news').innerHTML = seen || !n.length ? `<div class="quiet" tabindex="-1" id="quiet">${icon('check', 'sm')}<span>${seen ? 'All changes seen.' : fresh ? 'Nothing has changed since your last visit today, 11:05 am.' : 'Nothing has changed.'}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="again">${seen ? 'Show them again' : 'Look back further'}</button></div>`
+      : `<div class="news"><p><b>${n.length} ${n.length === 1 ? 'field' : 'fields'} changed</b> ${label}</p><div class="news__b"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-step="-1" aria-label="Change before">${icon('chevron-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-step="1" aria-label="Next change">${icon('chevron-down')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-menu="m" data-ui-align="end" aria-label="Compare with another day">${icon('calendar')}</button><button class="ui-btn" type="button" id="seen">Mark as seen</button></div></div>`;
+    $('#groups').innerHTML = FIELDS.map(([name, f]) => `<section class="group"><h2>${name}</h2><dl>${f.map(([k]) => { const on = !seen && n.includes(k), s = on && lastSave(k), t = on && times(k);
+      return `<div class="f ${on ? 'is-new' : ''}" data-f="${k}" ${on ? 'tabindex="-1"' : ''}><dt>${LABEL[k]}</dt><dd>${on ? chg(a[k], b[k]) : h(b[k])}${on ? `<small>${h(WHO[s.by].name)}, ${day(s.at).replace('Today', 'today')}${t > 1 ? `. Changed ${t} times` : ''}${s.why ? `. ${h(s.why)}` : ''}</small>` : ''}</dd></div>`; }).join('')}</dl></section>`).join(''); };
+  document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet" id="m" popover><div class="ui-menu__label">Show changes since</div>${Object.entries({ visit: 'My last visit, Mon 14 Dec', pay: 'The last pay run, Fri 4 Dec', quarter: '1 October' }).map(([k, l]) => `<button class="ui-menu__item" role="menuitemradio" type="button" data-since="${k}" aria-checked="${k === 'visit'}">${icon('check')}<span>${l}</span></button>`).join('')}</div>`);
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.step) { const l = $$('.f.is-new'); step = (step + +b.dataset.step + (step < 0 && b.dataset.step < 0 ? 1 : 0) + l.length) % l.length; l[step].focus({ preventScroll: true }); l[step].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); ui.say(`Change ${step + 1} of ${l.length}`); }
+    if (b.id === 'seen') { seen = true; step = -1; draw(); $('#again').focus(); ui.say('All changes marked as seen'); }
+    if (b.id === 'again') { if (fresh) { fresh = false; since = 'pay'; } seen = false; draw(); $('#seen').focus(); }
+    if (b.dataset.since) { fresh = false; since = b.dataset.since; step = -1; $$('[data-since]').forEach((x) => x.setAttribute('aria-checked', x === b)); draw(); $('.news [data-ui-menu]')?.focus(); ui.say($('.news p').textContent); } });
+  const start = () => { const s = ui.state; fresh = s === 'nothing-new'; since = s === 'since-october' ? 'quarter' : 'visit'; seen = s === 'seen'; step = -1; $$('[data-since]').forEach((x) => x.setAttribute('aria-checked', x.dataset.since === since)); draw(); };
+  document.addEventListener('ui:state', start); start();
+}
+</script>
+</body>
+</html>

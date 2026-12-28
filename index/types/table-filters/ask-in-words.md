@@ -43,7 +43,9 @@ Rebuild it with the product's own components.
 - If the reading fails or the service is away, keep the words and offer to look for them in the names
 - The address holds the filters, not the sentence, so a link does not depend on a second reading
 - In the demo a small set of fixed rules stands in for the language model. It knows a limited number of phrases, and names what it does not know
-- Words that turn a value round (not, except, excluding, without) belong to the value behind them. Test them first: a missed "not" shows the exact opposite of the question
+- Words that turn a value round (not, except, without, minus, anything but) reach over the words between ("not the ones we lost") and over "or" ("not in Leeds or York"). Test them first: a missed "not" shows the exact opposite of the question
+- When a "not" cannot be placed, leave the value behind it out and name it under "Not used". Never set the value without its "not"
+- Read numbers as people say them: "twenty grand", "£20k", "10 thousand". A place name counts without "in"
 
 ## States
 
@@ -94,9 +96,9 @@ The line fills the width and the keyboard's own key says Search. Long sentences 
 
 ## Tested by agents, not by people
 
-- Feel: Impressive when the words are known, and honest about the ones that are not. One still reads the chips each time.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 5.1 of 7
-- Easy: The hard goal in one sentence; Words that were not used are quoted, never dropped in silence; The result is ordinary chips
+- Feel: Impressive when the words are known, and honest about the ones that are not. One still reads the chips each time, and should.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.2 of 7
+- Easy: Every goal in one line and one Enter; Words that were not used are quoted, never dropped in silence; Guesses are shown: "Shops is read as retail."
 - Hard: Which words work is found by trying; On a phone only half of a long question can be seen
-- Still open: The demo reads fixed phrases, and some were added because of this test. The results say nothing about how well a real language model would read them.; Minor: the line does not grow with a long question on a phone.
+- Still open: The demo reads fixed phrases, and some were added because of these tests. The results say nothing about how well a real language model would read them.; Minor: the line does not grow with a long question on a phone.
 - Verdict: ship-with-caveats

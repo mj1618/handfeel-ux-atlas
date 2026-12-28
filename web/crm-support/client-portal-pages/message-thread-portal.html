@@ -241,7 +241,7 @@
   /* ---- pieces every option shares ---- */
   const dueText = (r) => { const n = gap(r.by); return n < 0 ? `${day(r.by)}, ${many(-n, 'day')} late` : n < 3 ? `By ${day(r.by)}, ${n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`}` : `By ${day(r.by)}`; };
   const amount = (r) => r.amount ? ` <span class="ui-num">${money(r.amount)}</span>` : '';
-  const askedText = (r) => `${r.kind === 'approve' ? 'You asked for a change' : 'You asked Laura about this'} today. The answer comes within one working day.`;
+  const askedText = (r) => `${r.said ? `You said: ${r.said}` : r.kind === 'approve' ? 'You asked for a change today' : 'You asked Laura about this today'}. The answer comes within one working day.`;
   const reqRow = (r, { small, main } = {}) => r.state
     ? `<div class="rq is-done${r.state === 'sent' ? ' is-sent' : ''}${small ? ' rq--s' : ''}" data-done="${r.id}" tabindex="-1">${icon(r.state === 'done' ? 'check-circle' : 'clock')}<span class="rq__t"><b>${h(r.done)}</b><span class="rq__by">${h(r.note)}</span></span>${r.kind === 'choose' && !r.old ? `<button class="ui-btn ui-btn--ghost" data-req="${r.id}" aria-label="Change your benchtop">Change</button>` : ''}</div>`
     : `<div class="rq${small ? ' rq--s' : ''}${gap(r.by) < 0 ? ' is-late' : ''}">${icon(r.icon)}<span class="rq__t"><b>${r.title}${amount(r)}</b><span class="rq__by"><b>${dueText(r)}</b>${r.back ? `. ${h(r.back)}` : `<span class="why">. ${r.why}</span>`}</span>${r.asked ? `<span class="rq__by rq__asked">${askedText(r)}</span>` : ''}</span><button class="ui-btn${main ? ' ui-btn--primary' : ''}" data-req="${r.id}" aria-label="${r.btn}: ${r.title}">${r.btn}</button></div>`;
@@ -295,7 +295,7 @@
     lastDone = performance.now(); from = ''; if (dlg.open) ui.close('win'); draw();
     const row = $$(`[data-done="${r.id}"]`).find((x) => x.offsetParent) || $('h1'); row.tabIndex = -1; row.focus({ preventScroll: true });
     const back = undo || (r.fids ? () => { P.files = P.files.filter((f) => !r.fids.includes(f.id)); r.state = r.fids = null; } : null);
-    toast(r.done, back ? { action: 'Undo', onAction() { back(); draw(); ($(`[data-req="${r.id}"]`) || $(`[data-form="${r.id}"] button:has([data-go])`) || $(`[data-need="${r.id}"] :is([data-sendup], input[type=file])`))?.focus({ preventScroll: true }); } } : {});
+    toast(r.done, back ? { action: 'Undo', onAction() { back(); draw(); ($$(`[data-req="${r.id}"]`).find((x) => x.offsetParent) || $(`[data-form="${r.id}"] button:has([data-go])`) || $(`[data-need="${r.id}"] :is([data-sendup], input[type=file])`))?.focus({ preventScroll: true }); } } : {});
   }
 
   /* ---- windows ---- */
@@ -345,9 +345,11 @@
   function go(focus = true) { const r = location.hash.slice(1), was = route; if (dlg.open) { from = ''; ui.close('win'); } route = AREAS[r] && !LAYOUT.skip?.includes(r) ? r : 'home'; draw(); if (focus && was !== route) { scrollTo(0, 0); const t = $('#main h2.t') || $('#main h1') || $('#main h2'); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } } }
   addEventListener('hashchange', () => go());
 
+  /* the page gets shorter after an answer: the second half of a double press must not land on what moved up */
+  document.addEventListener('click', (e) => { if (e.detail && lastDone && performance.now() - lastDone < 500 && e.target.closest('main')) { e.preventDefault(); e.stopPropagation(); } }, true);
   document.addEventListener('click', (e) => {
     const t = e.target.closest('button, a'); if (!t) return; const d = t.dataset;
-    if ('req' in d) { if (performance.now() - lastDone < 500) return; const r = req(d.req); if (r.state) r.pick = r.saved; from = `[data-req="${r.id}"]`; windowFor(r); }
+    if ('req' in d) { const r = req(d.req); if (r.state) r.pick = r.saved; from = `[data-req="${r.id}"]`; windowFor(r); }
     else if ('file' in d) { from = `[data-file="${d.file}"]`; fileWindow(P.files.find((f) => f.id === d.file)); }
     else if ('doc' in d) { from = `[data-doc="${d.doc}"]`; docWindow([...P.quotes, ...P.invoices].find((x) => x.no === d.doc)); }
     else if ('ask' in d) { if (!dlg.open) from = `[data-ask="${CSS.escape(d.ask)}"]`; askWindow(d.ask); $('#m-text').focus(); }
@@ -370,7 +372,10 @@
     if ('form' in d) submit(f);
     else if ('send' in d) { const a = $('#m-text'), text = a.value.trim(); if (!text) { const e2 = $('[data-err]', f); e2.hidden = false; a.setAttribute('aria-invalid', 'true'); a.setAttribute('aria-describedby', 'm-err'); return a.focus(); } const ab = a.dataset.about, about = P.reqs.find((x) => ab && (ab === x.title || ab === `Change to quote ${x.doc}`)); if (about) about.asked = true; delete drafts[ab]; say(text, ab); ui.close('win'); draw(); toast('Message sent to Laura'); }
     else if ('say' in d) { const i = $('input', f), text = i.value.trim(); if (!text) return i.focus(); drafts.say = ''; say(text); draw(); $('[data-say] input').focus({ preventScroll: true }); LAYOUT.sent ? LAYOUT.sent() : scrollTo(0, document.body.scrollHeight); ui.say('Sent'); }
-    else if ('no' in d) { const r = req(d.no), x = $('input:checked', f).value; settle(r, 'sent', `You said: ${x[0].toLowerCase()}${x.slice(1)}`.replace(': i ', ': I '), `${r.title}. Laura answers within one working day.`); finish(r, () => { r.state = undefined; }); }
+    else if ('no' in d) { const r = req(d.no), x = $('input:checked', f).value;
+      /* more time, or a question: the paper is still needed, so the request stays open and says what was answered */
+      if (/time|know/.test(x)) { const was = [r.asked, r.said]; r.asked = true; r.said = x; lastDone = performance.now(); ui.close('win'); draw(); toast('Answer sent to Laura', { action: 'Undo', onAction() { [r.asked, r.said] = was; draw(); } }); return; }
+      settle(r, 'sent', `You said: ${x[0].toLowerCase()}${x.slice(1)}`.replace(': i ', ': I '), `${r.title}. Laura answers within one working day.`); finish(r, () => { r.state = undefined; }); }
     else LAYOUT.submit?.(f, d); });
   if (is('payment-failed')) { const r = K.reqs[4]; r.failed = true; }
   go(false); if (is('no-visits')) location.hash = 'visits';

@@ -35,9 +35,10 @@ Rebuild it with the product's own components.
 - On a wide screen the list is open. If the reader folds it, it stays folded on the parts that follow. On a phone it is folded on every part but the first, so the text starts high on the page
 - The current part is in the list as text and not as a link
 - Part 1 has only Next, on the right where it always is. The last part has only Previous
+- A second press on Next or Previous within 0.4 s is ignored, so a double press turns one part
 - Every part is a page: own address, own title in the browser tab ("Pay (5 of 14), Employee handbook"), own entry in the history
 - Opening a part starts at the top, with the guide's title, the list and the part's heading all in view
-- The one-page view has every part in order and a link back to parts. Its address can be shared. There the list goes down the page instead of opening a part
+- The one-page view has every part in order. "Show one part at a time" stands under the title and again at the end. Its address can be shared. There the list goes down the page instead of opening a part
 - A part longer than about five screens should be split, or get its own contents list
 
 ## States

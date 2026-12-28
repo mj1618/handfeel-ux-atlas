@@ -3,53 +3,53 @@
 
 Understand what I agree to, find one clause, and see what changed.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: privacy policy, terms and conditions, terms of service, terms of use, legal page, legal text, cookie policy, returns policy, refund policy, privacy notice, plain language terms, TL;DR terms, layered privacy notice, terms update, redline, legal centre, trust centre, policy library.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+5 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: privacy policy, terms and conditions, terms of service, terms of use, legal page, legal text, cookie policy, returns policy, refund policy, privacy notice, plain language terms, TL;DR terms, layered privacy notice, terms update, redline, legal centre, trust centre, policy library, changelog of terms, terms summary, legal hub.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If you have one long legal text and nothing else decided: **Policy with table of contents** (`policy-with-table-of-contents`). It works with any text as the lawyer wrote it, and every other option needs this page behind it.
-- If the text is for the public and somebody will keep a second, plain version right: **Plain summary beside legal text** (`plain-summary-beside-legal-text`). People read the easy sentence and can check it against the exact words without leaving the line.
-- If most people read on a phone and ask the same five or six things: **Layered policy page** (`layered-policy-page`). The answers fit on one screen. The exact words are two presses away.
-- If people already agreed and you changed the text: **Policy changes page** (`policy-changes-page`). Nobody reads the whole text twice. Show old and new wording, the date, and ask for the answer there.
-- If you have more than about five documents, or several kinds of reader: **Policy hub** (`policy-hub`). One address holds them all. Each document still needs one of the pages above.
+- If you have one long legal text and nothing else decided: **Policy with table of contents** (`policy-with-table-of-contents`). A clause was one press away on a wide screen and two on a phone, with the text as the lawyer wrote it.
+- If the text is for the public and somebody will keep a second, plain version right: **Plain summary beside legal text** (`plain-summary-beside-legal-text`). People read the easy sentence and check it against the exact words beside it, for every section.
+- If most people read on a phone and ask the same five or six things: **Layered policy page** (`layered-policy-page`). All six answers fit on one phone screen, and one press gives the detail. The exact words are two presses away.
+- If people already agreed and you changed the text: **Policy changes page** (`policy-changes-page`). It is the only one that shows old and new wording together, puts the loss first and takes the answer there.
+- If you have more than about five documents, or several kinds of reader: **Policy hub** (`policy-hub`). One address and one search for them all. A short policy of its own answered fastest; long ones still need a page above.
 
 ## Compare
 
 | Option | First thing you see | Finding one clause | Getting the gist | Seeing what changed | On a phone | Upkeep |
 |---|---|---|---|---|---|---|
-| Policy with table of contents | Contents list and section 1 | Best: list, find field, links | Poor: legal wording only | Short list, links to clauses | Contents in a sheet below | Lowest: one text |
-| Plain summary beside legal text | Everyday sentence beside each section | Good: section menu, then scan | Best: covers every section | Short list, links to clauses | Longest page: summary, then text | High: two texts in step |
-| Layered policy page | Six points, one line each | Fair: point first, or full text | Fastest, but only six points | Button below the points | Best: fits on one screen | Medium: points and links |
-| Policy changes page | What changed, and from when | Changed clauses only | Good, for the changes | Best: old beside new | Good: old above new | High: every version kept |
-| Policy hub | List of all documents | Search across all documents | One line about each document | Dates only | Good: plain list | Medium: dates and audiences |
+| Policy with table of contents | Contents list and section 1 | Best: one or two presses | Fair: legal wording only | Short list, links to clauses | Contents in a sheet below | Lowest: one text |
+| Plain summary beside legal text | Everyday sentence beside each section | Good: section menu, two presses | Best: covers every section | Short list, links to clauses | Longest page: summary, then text | High: two texts in step |
+| Layered policy page | Six points, one line each | Fair: key points, or full text | Fastest, but only six points | Short list, links to clauses | Best: fits on one screen | Medium: points and links |
+| Policy changes page | What changed, and from when | Slow: unfold whole text first | Good, for the changes | Best: old beside new | Good: old above new | High: every version kept |
+| Policy hub | List of all documents | Good: search across all documents | One line about each document | Date, then list in document | Good: plain list | Medium: dates and audiences |
 
 ## Options
 
 ### 1. Policy with table of contents (`policy-with-table-of-contents`)
 
-The full text in numbered clauses, with a contents list that stays beside it. Best for: Any legal text longer than about two screens: terms, privacy, employee rules, contracts. Avoid when: The text is half a page. Then one column with headings is enough.
+The full text in numbered clauses, with a contents list that stays beside it. Best for: Any legal text longer than about two screens: terms, privacy, employee rules, contracts. Avoid when: The text is half a page. Then one column with headings is enough. In the test: Quick and calm. You always know where you are, but you read lawyer's sentences to get an answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-with-table-of-contents.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/policy-with-table-of-contents.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/policy-with-table-of-contents-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/policy-with-table-of-contents.html)
 
 ### 2. Plain summary beside legal text (`plain-summary-beside-legal-text`)
 
-Each section has one to three everyday sentences next to the exact words. Best for: Products for the public, and terms that people should understand before they agree. Avoid when: Nobody will check the summary again each time a clause changes.
+Each section has a short everyday summary next to the exact words. Best for: Products for the public, and terms that people should understand before they agree. Avoid when: Nobody will check the summary again each time a clause changes. In the test: Reassuring: the easy sentence and the exact one sit side by side, so nothing has to be taken on trust.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/plain-summary-beside-legal-text.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/plain-summary-beside-legal-text.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/plain-summary-beside-legal-text-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/plain-summary-beside-legal-text.html)
 
 ### 3. Layered policy page (`layered-policy-page`)
 
-Six key points that open to more, then to the exact clauses, then the full text. Best for: Privacy notices and consumer terms that are mostly read on phones, just before saying yes. Avoid when: Readers must work through all of it, such as lawyers, buyers and auditors.
+Six key points that open to more, then to the exact clauses, then the full text. Best for: Privacy notices and consumer terms that are mostly read on phones, just before saying yes. Avoid when: Readers must work through all of it, such as lawyers, buyers and auditors. In the test: The friendliest first screen: six answers, not six topics. Less sure-footed once your question is not one of them.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/layered-policy-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/layered-policy-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/layered-policy-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/layered-policy-page.html)
 
 ### 4. Policy changes page (`policy-changes-page`)
 
-Shows only what changed, old wording beside new, and asks you to agree. Best for: Existing customers when terms change, above all when a change needs a new yes. Avoid when: Somebody reads the terms for the first time, or no earlier wording was kept.
+Shows only what changed, old wording beside new, and asks you to agree. Best for: Existing customers when terms change, above all when a change needs a new yes. Avoid when: Somebody reads the terms for the first time, or no earlier wording was kept. In the test: Direct and fair about bad news. Excellent for the one question it answers, slow for every other.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-changes-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/policy-changes-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/policy-changes-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/policy-changes-page.html)
 
 ### 5. Policy hub (`policy-hub`)
 
-One page lists every policy with its purpose, its readers and its date. Best for: Companies with more than about five documents, or with customers, partners and developers to serve. Avoid when: There are only terms and a privacy policy. Two links in the footer do it.
+One page lists every policy with its purpose, its readers and its date. Best for: Companies with more than about five documents, or with customers, partners and developers to serve. Avoid when: There are only terms and a privacy policy. Two links in the footer do it. In the test: Orderly and quick to scan. You pick a document first, which helps when the document is short.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-hub.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/policy-hub.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/policy-hub-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/policy-hub.html)
 
 ## Pitfalls
@@ -64,9 +64,34 @@ One page lists every policy with its purpose, its readers and its date. Best for
 - Announcing "we have updated our terms" without saying what is different.
 - An Agree button with no way to say no, or no word on what happens then.
 - One page for all countries with "if you live in..." in every clause. Let people choose the country and show the clauses that differ.
+- Clause numbers that copy a link but look like plain text. Underline them, or nobody finds it.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One long legal text and people who look for a certain clause: **Policy with table of contents**. One press to a section on a wide screen and two on a phone, two to three to copy a clause. No option was quicker at both.
+- Best for The public must understand all of it before agreeing: **Plain summary beside legal text**. The only one with a plain sentence for every section, including the hard question about courts, which the six points leave out.
+- Best for Phone readers with the usual questions: **Layered policy page**. One press and ease 7 for money back at both widths, the best result on that goal. For a question outside the points it fell to 5.
+- Best for Existing customers when the terms change: **Policy changes page**. No press at all to see what changed and what is worse, ease 7. The others needed one or two presses and showed no old wording. It was the weakest at everything else, ease 3.
+- Best for More than about five documents or several kinds of reader: **Policy hub**. Search went straight to the clause about courts in two presses, and a short policy of its own answered the money question in one.
+
+Goals:
+1. I stop halfway through a month. Do I get anything back?
+2. My lawyer wants the precise sentence on the most they would owe me if they mess up. Send her straight to it.
+3. What is different from what I said yes to last time, and is any of it worse for me?
+4. Hard one: if we fall out, which place's judges would hear it?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Policy with table of contents | 4/4 | 1.3 | 4/4 | 5.8 | 4/4 | 2 | 4/4 | 5.3 | 0 |
+| Plain summary beside legal text | 4/4 | 2 | 4/4 | 5.8 | 4/4 | 2 | 4/4 | 5.3 | 0 |
+| Layered policy page | 4/4 | 1.5 | 4/4 | 5.8 | 4/4 | 1.5 | 4/4 | 5.5 | 0 |
+| Policy changes page | 4/4 | 1.8 | 4/4 | 4 | 4/4 | 1.8 | 4/4 | 4 | 0 |
+| Policy hub | 4/4 | 2 | 4/4 | 5.5 | 4/4 | 2 | 4/4 | 5.5 | 0 |
 
 ## Often used with it
 
-[Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Shop home pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md), [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md)
+[Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Shop home pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md), [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=policy-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages.json

@@ -133,10 +133,10 @@ SV-CAR|Extended warranty, 3 years|each|149|Services|care support`
   }
   const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
   function drawTotals(lines, { more = '' } = {}) {
-    const s = sums(lines), el = by('totals');
+    const s = sums(lines), out = s.wrong.filter((l) => l.seen).length, el = by('totals'); // a line that is still being typed is not a line to fix
     el.innerHTML = `<dt>Subtotal${s.off > .004 ? `<small>${cash(s.off)} in discounts already off</small>` : ''}</dt><dd>${cash(s.sub)}</dd>
       <dt>GST, 10% of ${cash(s.gst)}</dt><dd>${cash(s.tax)}</dd>${s.none ? `<dt>No GST on ${cash(s.none)}</dt><dd>0.00</dd>` : ''}
-      <div class="ui-totals__sum"><dt>Total AUD${s.wrong.length ? `<small style="font-weight:400">without ${s.wrong.length === 1 ? 'the line' : 'the ' + s.wrong.length + ' lines'} to fix</small>` : ''}</dt><dd>${cash(s.total)}</dd></div>${more}`;
+      <div class="ui-totals__sum"><dt>Total AUD${out ? `<small style="font-weight:400">without ${out === 1 ? 'the line' : 'the ' + out + ' lines'} to fix</small>` : ''}</dt><dd>${cash(s.total)}</dd></div>${more}`;
     by('bar-total').textContent = ui.money(s.total); return s;
   }
   /* ---- save bar: shows the total once the sums are out of sight ---- */

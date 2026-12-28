@@ -75,7 +75,7 @@ Search takes its own line. Category, order and the toggle share the next one, an
 - phone: Rows with a picture; the toggle shrinks to two icons. See [Two-line mobile rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
 - tablet: The list at the left with the item beside it often replaces the toggle. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - tv: No toggle: pictures only, details for the card in focus. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
-- desktop: File managers add a third view with columns of folders.
+- desktop: File managers add a third view with columns of folders. See [Column browser](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/column-browser.md) in File managers: Each folder opens as a new column to the right, so the whole way stays in view.
 
 ## Also consider
 

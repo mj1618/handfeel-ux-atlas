@@ -80,9 +80,12 @@ document.addEventListener('click', (e) => {
   if (s) { const id = s.dataset.send; onSend(id); $('#title').focus({ preventScroll: true }); }
 });
 /* ---------- Paying ---------- */
-/* A double press opens a dialog once: for half a second the second press cannot close it or hit a button in it */
-let openedAt = 0; document.addEventListener('ui:open', () => { openedAt = performance.now(); }, true);
-for (const ev of ['mousedown', 'click']) document.addEventListener(ev, (e) => { if (e.detail && performance.now() - openedAt < 500 && e.target.closest?.('dialog')) { e.stopPropagation(); e.preventDefault(); } }, true);
+/* A double press opens a dialog once and does not close it again. Only a second press on the same spot, within half a second, is dropped. A press anywhere else counts at once. */
+let movedAt = -1e9, last = null; document.addEventListener('ui:open', () => { movedAt = performance.now(); }, true);
+for (const ev of ['mousedown', 'click']) document.addEventListener(ev, (e) => {
+  if (!e.detail) return; // from the keyboard
+  if (last && movedAt >= last.at && performance.now() - last.at < 500 && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 24) { e.stopPropagation(); e.preventDefault(); } else if (ev === 'click') last = { x: e.clientX, y: e.clientY, at: performance.now() };
+}, true);
 let paying = false;
 $('#pay').addEventListener('ui:open', () => { $('#payerr').hidden = true; });
 $('#payform').addEventListener('submit', (e) => {
@@ -112,7 +115,7 @@ function draw() {
 }
 const send0 = onSend;
 onSend = (id) => { if (sendOff()) { ui.toast('Not sent. Pay for the plan first.', { kind: 'bad', action: 'Pay $49.00', onAction: () => ui.open('pay') }); return; } send0(id); };
-function onPaid(open) { now = 'paid'; shown = true; draw(); if (open) { scrollTo(0, 0); $('#slot .note').focus(); } ui.say('49 dollars paid. Thank you.'); }
+function onPaid(open) { const held = $('#slot').contains(document.activeElement); now = 'paid'; shown = true; draw(); if (open) scrollTo(0, 0); if (open || held) $('#slot .note').focus({ preventScroll: true }); ui.say('49 dollars paid. Thank you.'); }
 onPage = () => { if (now === 'paid') { shown = false; draw(); } };
 document.addEventListener('click', (e) => {
   const act = e.target.closest('[data-act]')?.dataset.act;

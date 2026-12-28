@@ -26,7 +26,7 @@ Rebuild it with the product's own components.
 1. Read the rule and the total of a group
 2. Open it if in doubt: press anywhere on the row except the button. Untick the one that looks wrong; the button now says "Approve 18"
 3. Press it. The row turns into "18 requests approved, $1,042.18" with Undo, in the same place
-4. The unticked one moves to the list below, marked "You took it out of its group"
+4. The unticked one moves to the list below, marked "You took it out of its group" with a neutral sign. The warning sign is only for requests that are odd in themselves
 5. Answer the odd ones. Decline asks for one of four reasons, Ask sends a question to the customer
 6. When nothing waits, the page sums up what was approved, declined and asked
 
@@ -95,8 +95,8 @@ Each group is a block with a full-width Approve button. Opened, its table become
 ## Tested by agents, not by people
 
 - Feel: Quick on the dull ones, honest about the odd ones. The rule can be read before you trust it.
-- Reached 10 of 10 goals, 2.8 presses on average, ease 5.8 of 7
-- Easy: 31 refunds were settled with three presses; Each odd request says what is odd and what is usual; A request that was unticked moved to the single ones by itself; Undo stood in the same row and did not go away
+- Reached 10 of 10 goals, 2.4 presses on average, ease 6.2 of 7
+- Easy: 31 refunds were settled with three presses; Each odd request says what is odd and what is usual; A request that was unticked moved to the single ones by itself; Undo stood in the same row and did not go away; All of it worked with the keyboard alone
 - Hard: Approve 19 can be pressed without opening the group: nothing slows you down; You cannot make a group of your own
 - Still open: Easy to approve a group unseen. Use it only where a wrong yes is cheap or can be undone
 - Verdict: ship-with-caveats

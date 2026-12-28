@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anomaly insight card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-page { max-width: 960px; gap: var(--sp-6); }
+  .head { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: end; justify-content: space-between; } .head > div { flex: 1 1 320px; } .head h1, .head p { margin: 0; }
+  #cards { display: grid; gap: var(--sp-5); } #cards:empty { display: none; }
+  .shift { min-width: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px 24px; display: grid; gap: 16px; } .shift:focus { outline: 0; }
+  .shift h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; font-weight: var(--fw-strong); text-wrap: balance; } .shift p { margin: 0; text-wrap: pretty; }
+  .shift__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 32px; align-items: start; }
+  .plot { margin: 0; min-width: 0; } .plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .plot__band { fill: var(--surface-2); } .plot__line { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linejoin: round; } .plot__out { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+  .plot circle { fill: var(--accent); stroke: var(--surface); stroke-width: 2; } .plot text { font: 12px var(--font-ui); fill: var(--text-muted); font-variant-numeric: tabular-nums; } .plot .is-now { fill: var(--text); font-weight: 600; font-size: 13px; }
+  .why { display: grid; gap: 10px; } .why h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .parts { margin: 0; display: grid; gap: 8px; } .parts > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; font-size: var(--fs-13); } .parts dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .parts i { grid-column: 1 / -1; display: block; height: 6px; border-radius: 3px; background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / calc(var(--v) * 1%) 100%, var(--surface-2); }
+  .do { display: flex; flex-wrap: wrap; gap: 8px; }
+  .know { display: grid; gap: 14px; padding-top: 16px; border-top: 1px solid var(--line); max-width: 520px; }
+  .fig { display: grid; grid-template-columns: minmax(0, 1.3fr) 96px minmax(0, 1fr) 190px; gap: 4px 20px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); min-height: 44px; }
+  .fig > * { min-width: 0; } .fig b { font-weight: var(--fw-medium); text-align: right; } .fig small { font-size: var(--fs-13); color: var(--text-muted); } .figs { margin: 0; padding: 0; list-style: none; }
+  .figs__head { display: grid; min-height: 32px; font-size: var(--fs-13); color: var(--text-muted); border-bottom-color: var(--line-press); } .figs__head span:nth-child(2) { text-align: right; }
+  .range { position: relative; height: 16px; background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat; } .range::before { content: ""; position: absolute; inset: 5px 20%; border-radius: 3px; background: color-mix(in oklab, var(--text-muted) 34%, var(--surface)); } .range::after { content: ""; position: absolute; left: calc(var(--x) * 1%); top: 3px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 2px var(--surface); } .range.is-out::after { background: var(--accent); }
+  .fig .is-out { color: var(--text); }
+  .calm { display: flex; gap: 12px; align-items: start; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); } .calm p { margin: 0; } .calm .ui-icon { flex: none; margin-top: 1px; color: var(--text-muted); } .calm .ui-btn { margin-left: auto; }
+  @media (max-width: 760px) { .shift { padding: 16px; } .shift__grid { grid-template-columns: minmax(0, 1fr); gap: 20px; } .fig { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; } .fig .range { grid-column: 1 / -1; margin-top: 4px; order: 5; } .fig small { grid-column: 1 / -1; } .figs__head { display: none; } .calm { flex-wrap: wrap; } .calm > div { flex: 1; } .do .ui-btn { flex: 1 0 auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="head"><div><h1 class="ui-title" id="title" tabindex="-1"></h1><p class="ui-muted" id="lead"></p></div>
+    <button class="ui-btn" data-ui-menu="after" data-ui-align="end"><span id="after-l"></span><i data-ui-icon="chevron-down sm"></i></button></header>
+  <div id="cards"></div>
+  <section aria-labelledby="rest-h" id="rest"><div class="ui-heading"><h2 id="rest-h"></h2></div><ul class="figs" id="figs"></ul><button class="ui-btn ui-btn--link" id="all" style="margin-top:8px"></button></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="after" popover aria-label="When to tell me">
+  <div class="ui-menu__label">Tell me when a figure stays unusual for</div>
+  <button class="ui-menu__item" role="menuitemradio" data-w="2"><i data-ui-icon="check"></i><span>2 weeks in a row</span></button>
+  <button class="ui-menu__item" role="menuitemradio" data-w="3"><i data-ui-icon="check"></i><span>3 weeks in a row</span></button>
+  <button class="ui-menu__item" role="menuitemradio" data-w="4"><i data-ui-icon="check"></i><span>4 weeks in a row</span></button>
+</div>
+<div class="ui-menu ui-menu--sheet" id="quiet" popover aria-label="Hide this">
+  <button class="ui-menu__item" data-hide="4 weeks"><i data-ui-icon="clock"></i><span>Say nothing for 4 weeks</span></button>
+  <button class="ui-menu__item" data-hide="for good"><i data-ui-icon="eye-off"></i><span>Stop watching this figure</span></button>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer" id="cleans" aria-labelledby="cl-h"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cl-h">38 cleans on the Aldermoor route</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p class="ui-muted" style="margin-top:0">Longest drive first. Before the route, the drive took 14 minutes on average.</p><table class="ui-table ui-table--compact"><thead><tr><th>Clean</th><th class="is-num">Drive</th></tr></thead><tbody id="rows"></tbody></table><p class="ui-small ui-muted">The first 12 of 38</p></div></dialog>
+
+<script>
+  /* Larkfield Cleaning: 240 customers, 5 teams. The same invented business in every option of this type. */
+  const $ = (id) => document.getElementById(id), esc = ui.escape, state = ui.state;
+  // Each figure has 16 full weeks, the last one from 21 December. usual: what 8 in 10 weeks before the change looked like.
+  const F = [
+    { id: 'time', name: 'Time per home clean, with the drive', unit: ' min', usual: [98, 114], v: [104, 109, 101, 106, 111, 103, 107, 105, 110, 102, 108, 104, 107, 126, 131, 129],
+      title: 'Home cleans take 23 minutes longer', since: 'Since the week of 7 December, 3 weeks in a row. It is now 129 minutes, and usually 98 to 114.',
+      whyTitle: 'Where the 23 minutes come from', parts: [['Driving between homes', 18, '+18 min'], ['Cleaning', 3, '+3 min'], ['Keys and parking', 2, '+2 min']],
+      why: '<b style="font-weight:600">Probably the new Aldermoor route.</b> It started in the same week. 38 of 87 cleans are on it, and each needs 41 minutes more driving.', see: 'See the 38 cleans', chips: ['New Aldermoor route', 'Road works', 'New staff'] },
+    { id: 'cancel', name: 'Cancelled cleans', unit: '', usual: [2, 7], v: [4, 5, 3, 6, 4, 5, 7, 3, 4, 6, 5, 4, 3, 5, 11, 12],
+      title: 'Twice as many cleans are cancelled', since: 'Since the week of 14 December, 2 weeks in a row. It was 12 last week, and usually 2 to 7.',
+      whyTitle: 'What we looked at', parts: [['Homes', 58, '7 of 12'], ['Offices', 42, '5 of 12']],
+      why: '<b style="font-weight:600">We found no clear cause.</b> It is spread over all teams, days and suburbs. Two weeks before Christmas may be reason enough: we have no earlier December to compare with.', chips: ['Christmas', 'Weather'] },
+    { id: 'orders', name: 'New bookings', unit: '', usual: [31, 46], v: [38] }, { id: 'income', name: 'Income', unit: '$', usual: [15200, 18900], v: [17340] }, { id: 'late', name: 'Invoices paid late', unit: '%', usual: [8, 15], v: [11] }, { id: 'stars', name: 'Average review', unit: ' of 5', usual: [4.6, 4.9], v: [4.8] },
+    { id: 'quotes', name: 'Quotes accepted', unit: '%', usual: [41, 56], v: [47] }, { id: 'again', name: 'Cleans done again', unit: '', usual: [0, 4], v: [3] }, { id: 'supplies', name: 'Supplies per clean', unit: '$', usual: [5.1, 6.4], v: [5.6] }, { id: 'sick', name: 'Sick days', unit: '', usual: [0, 5], v: [2] },
+    { id: 'answer', name: 'Time to answer an enquiry', unit: ' min', usual: [25, 55], v: [34] }, { id: 'leave', name: 'Customers who left', unit: '', usual: [0, 3], v: [1] }];
+  const val = (f, n) => (f.unit === '$' ? `$${n.toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0 })}` : `${n.toLocaleString('en-AU')}${f.unit}`);
+  const both = (f) => (f.unit === '$' ? `${val(f, f.usual[0])} to ${val(f, f.usual[1])}` : `${f.usual[0].toLocaleString('en-AU')} to ${val(f, f.usual[1])}`);
+  const last = (f) => f.v.at(-1), out = (f) => { let n = 0; for (let k = f.v.length - 1; k >= 0 && (f.v[k] > f.usual[1] || f.v[k] < f.usual[0]); k--) n++; return n; };
+  let after = state === 'no-cause' ? 2 : 3, open = false;
+  if (state === 'quiet') F[0].v = F[0].v.slice(0, 13).concat(105, 109, 103), F[1].v = F[1].v.slice(0, 14).concat(6, 5);
+  if (state === 'explained') explain(F[0], 'New Aldermoor route', true);
+  function explain(f, text, stays) { f.was = f.usual; f.note = text; f.stays = stays; if (stays) f.usual = [120, 136]; f.settled = true; }
+
+  function plot(f) {
+    const small = innerWidth <= 760, W = small ? 326 : 560, H = small ? 190 : 210, L = 2, R = 62, T = 18, B = 26, n = f.v.length, k = out(f), lo = Math.min(...f.v, f.usual[0]), hi = Math.max(...f.v), pad = (hi - lo) * 0.16;
+    const x = (i) => L + (i / (n - 1)) * (W - L - R), y = (v) => T + (1 - (v - lo + pad) / (hi - lo + pad * 2)) * (H - T - B), pts = (a, b) => f.v.slice(a, b).map((v, i) => `${x(a + i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    return `<figure class="plot"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(f.name)}, last 16 weeks. Usually ${both(f)}. The last ${k} weeks: ${f.v.slice(-k).map((v) => val(f, v)).join(', ')}.">
+      <rect class="plot__band" x="${L}" width="${W - L - R}" y="${y(f.usual[1])}" height="${y(f.usual[0]) - y(f.usual[1])}" rx="4"/><text x="${L + 10}" y="${y(f.usual[0]) + 17}">Usually ${both(f)}</text>
+      <polyline class="plot__line" points="${pts(0, n - k + 1)}"/><polyline class="plot__out" points="${pts(n - k - 1, n)}"/>${f.v.slice(-k).map((v, i) => `<circle cx="${x(n - k + i)}" cy="${y(v)}" r="5"/>`).join('')}
+      <text class="is-now" x="${x(n - 1) + 12}" y="${y(last(f)) + 4}">${val(f, last(f))}</text><text x="${L}" y="${H - 4}">7 September</text><text x="${x(n - 1)}" y="${H - 4}" text-anchor="end">21 December</text></svg></figure>`;
+  }
+  const card = (f, first) => `<article class="shift" data-id="${f.id}" tabindex="-1" aria-labelledby="h-${f.id}"><div><h2 id="h-${f.id}">${f.title}</h2><p>${f.since}</p></div>
+    <div class="shift__grid">${plot(f)}<div class="why"><h3>${f.whyTitle}</h3><dl class="parts">${f.parts.map(([n, v, t]) => `<div><dt>${n}</dt><dd>${t}</dd><i style="--v:${v / f.parts.reduce((s, p) => s + p[1], 0) * 100}"></i></div>`).join('')}</dl><p class="ui-small">${f.why}</p></div></div>
+    <div class="do">${f.see ? `<button class="ui-btn${first ? ' ui-btn--primary' : ''}" data-ui-dialog="cleans">${f.see}</button>` : ''}<button class="ui-btn" data-do="know" aria-expanded="false">I know why</button><button class="ui-btn ui-btn--ghost" data-do="hide" aria-haspopup="menu">Not useful</button></div></article>`;
+  const calm = (f) => `<section class="calm" data-id="${f.id}" tabindex="-1">${ui.icon(f.off ? 'eye-off' : 'check')}<div><p><b style="font-weight:600">${f.off ? `${esc(f.name)}: ${f.off === 'for good' ? 'no longer watched' : `silent for ${f.off}`}` : `${esc(f.name)}: ${esc(f.note)}`}</b></p><p class="ui-small ui-muted">${f.off ? `It is still at ${val(f, last(f))}.` : f.stays ? `We now expect ${both(f)}, and speak up if it leaves that.` : `We expect it to be back at ${both(f)} by 25 January, and tell you if it is not.`}</p></div><button class="ui-btn ui-btn--sm" data-do="undo">Undo</button></section>`;
+  const learning = state === 'learning';
+  function draw() {
+    const told = learning ? [] : F.filter((f) => out(f) >= after && !f.settled && !f.off), n = told.length, near = learning ? 0 : F.filter((f) => !told.includes(f) && !f.off && !f.settled && out(f)).length;
+    $('title').textContent = learning ? 'Learning what is usual' : n ? `${n} of 12 figures ${n === 1 ? 'has' : 'have'} shifted` : near ? 'Nothing has shifted for long' : 'Everything is as usual';
+    $('lead').textContent = learning ? 'Week 5 of 8. Until then we show the figures, but do not call anything unusual.' : !n && near ? `${near} ${near === 1 ? 'figure is' : 'figures are'} unusual, for less than ${after} weeks. Next check on Monday 4 January.` : 'Checked today at 6:00 am. Next check on Monday 4 January.';
+    $('after-l').textContent = `Tell me after ${after} weeks`; document.querySelectorAll('[data-w]').forEach((b) => b.setAttribute('aria-checked', +b.dataset.w === after));
+    document.querySelector('.head .ui-btn').hidden = learning;
+    const rest = F.filter((f) => !told.includes(f)), some = n || F.some((f) => f.settled || f.off);
+    $('cards').innerHTML = F.filter((f) => told.includes(f) || f.settled || f.off).map((f) => (told.includes(f) ? card(f, f === told[0]) : calm(f))).join('');
+    $('rest-h').textContent = n ? 'The other figures' : learning ? 'Figures so far' : 'What we watch';
+    const list = some && !open ? rest.slice(0, 4) : rest;
+    $('figs').innerHTML = `<li class="fig figs__head" aria-hidden="true"><span>Figure</span><span>Last week</span><span>Usually</span><span></span></li>` + list.map((f) => { const k = out(f), [a, b] = f.usual, x = Math.max(3, Math.min(97, 20 + ((last(f) - a) / (b - a)) * 60));
+      return `<li class="fig"><span>${f.name}</span><b class="ui-num">${val(f, last(f))}</b><small class="${k && !learning ? 'is-out' : ''}">${learning ? 'Not known yet' : k ? `Unusual for ${k} ${k === 1 ? 'week' : 'weeks'}` : both(f)}</small>${learning ? '<span></span>' : `<span class="range${k ? ' is-out' : ''}" style="--x:${x}"></span>`}</li>`; }).join('');
+    $('all').hidden = !some; $('all').textContent = open ? 'Show fewer' : `Show all ${rest.length}`; $('all').setAttribute('aria-expanded', open);
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]'); if (!b) return; const box = b.closest('[data-id]'), f = F.find((x) => x.id === box.dataset.id), d = b.dataset.do;
+    if (d === 'know') {
+      const had = box.querySelector('.know'); if (had) { had.remove(); b.setAttribute('aria-expanded', false); return; } b.setAttribute('aria-expanded', true);
+      box.insertAdjacentHTML('beforeend', `<form class="know"><div class="ui-field"><label class="ui-label" for="r">What is the reason?</label><input class="ui-input" id="r" autocomplete="off" aria-describedby="r-e"><div class="ui-row ui-row--wrap">${f.chips.map((c) => `<button type="button" class="ui-btn ui-btn--sm" data-chip>${c}</button>`).join('')}</div><p class="ui-error" id="r-e" hidden>${ui.icon('alert', 'sm')}<span>Write a word or two, so the team knows later.</span></p></div>
+        <fieldset class="ui-choices"><legend>Will it stay like this?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="s" value="stay" checked><span class="ui-choice__text"><span>Yes, this is the new normal</span><span class="ui-small ui-muted">We compare with the last weeks from now on</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="s" value="pass"><span class="ui-choice__text"><span>No, it will pass</span><span class="ui-small ui-muted">We look again in 4 weeks</span></span></label></fieldset><div class="ui-row"><button class="ui-btn ui-btn--primary">Save reason</button><button class="ui-btn" type="button" data-do="know">Cancel</button></div></form>`);
+      box.querySelector('#r').focus({ focusVisible: false });
+    }
+    if (d === 'hide') { $('quiet').dataset.for = f.id; ui.show($('quiet'), b); $('quiet').querySelector('button').focus({ focusVisible: false }); }
+    if (d === 'undo') { if (f.was) f.usual = f.was; f.settled = f.off = false; draw(); document.querySelector(`[data-id="${f.id}"]`)?.focus({ focusVisible: false }); }
+  });
+  document.addEventListener('click', (e) => { const c = e.target.closest('[data-chip]'); if (c) { const r = $('r'); r.value = c.textContent; r.focus({ focusVisible: false }); } });
+  document.addEventListener('submit', (e) => { e.preventDefault(); const f = F.find((x) => x.id === e.target.closest('[data-id]').dataset.id), text = $('r').value.trim();
+    if (!text) { $('r-e').hidden = false; $('r').setAttribute('aria-invalid', true); return $('r').focus(); }
+    const stays = e.target.s.value === 'stay'; explain(f, text, stays); if (f.id === 'cancel' && stays) f.usual = [9, 14]; draw(); document.querySelector(`.calm[data-id="${f.id}"]`).focus({ focusVisible: false }); ui.say('Saved'); });
+  $('quiet').addEventListener('click', (e) => { const x = e.target.closest('[data-hide]'); if (!x) return; ui.hide($('quiet')); const f = F.find((k) => k.id === $('quiet').dataset.for); f.off = x.dataset.hide; draw(); document.querySelector(`.calm[data-id="${f.id}"]`).focus({ focusVisible: false }); });
+  $('after').addEventListener('click', (e) => { const x = e.target.closest('[data-w]'); if (!x) return; after = +x.dataset.w; ui.hide($('after')); draw(); ui.say($('title').textContent); });
+  $('all').onclick = () => { open = !open; draw(); $('all').focus({ focusVisible: false }); };
+  $('rows').innerHTML = [['Pilar Quintana', '21 Dec', 74], ['Jonah Whitlock', '16 Dec', 71], ['Ingrid Halvorsen', '9 Dec', 69], ['Samuel Adeyemi', '22 Dec', 66], ['Anneke de Vries', '14 Dec', 63], ['Mara Lindqvist', '8 Dec', 61], ['Tobias Renner', '23 Dec', 58], ['Leila Farahani', '17 Dec', 57], ['Owen Castellane', '10 Dec', 55], ['Ruth Abernathy-Kowalczyk', '15 Dec', 52], ['Hugo Marchetti', '18 Dec', 49], ['Beatriz Nakamura', '11 Dec', 48]].map(([n, d, m]) => `<tr><td><span class="ui-two"><span>${n}</span><small>${d}</small></span></td><td class="is-num">${m} min</td></tr>`).join('');
+  draw();
+  // The chart is drawn for the width it has, so its text stays 12 px on a phone.
+  let was = innerWidth <= 760; addEventListener('resize', () => { const is = innerWidth <= 760; if (is === was) return; was = is; document.querySelectorAll('.shift').forEach((c) => { c.querySelector('.plot').outerHTML = plot(F.find((f) => f.id === c.dataset.id)); }); });
+</script>
+</body>
+</html>

@@ -12,8 +12,8 @@
 <style>
   body { background: var(--surface); }
   .ui-page { display: flex; flex-direction: column; gap: var(--sp-5); min-height: 100dvh; padding-bottom: 0; --cols: minmax(0, 1fr) 144px 96px 136px 36px; }
-  html { scroll-padding-bottom: calc(var(--bar, 56px) + 90px); }
-  html.is-typing { scroll-padding-bottom: calc(var(--kb, 0px) + 90px); } .is-typing .ui-page { padding-bottom: var(--kb, 0px); }
+  html:has(.left):has(.ui-savebar) { scroll-padding-bottom: calc(var(--bar, 56px) + 90px); } /* as strong as the rule in the kit, so it wins */
+  html.is-typing:has(.left):has(.ui-savebar) { scroll-padding-bottom: calc(var(--kb, 0px) + 90px); } .is-typing .ui-page { padding-bottom: var(--kb, 0px); }
   .ui-pagehead h1 { font-size: var(--fs-20); line-height: 28px; }
   .total { display: grid; grid-template-columns: var(--cols); gap: 0 var(--sp-2); align-items: center; }
   .total .ui-label, .total .err { grid-column: 1 / -1; } .total .ui-label { margin-bottom: 6px; }
@@ -34,7 +34,7 @@
   .left b { font-size: var(--fs-16); font-weight: var(--fw-strong); } .left strong { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
   .left p { grid-column: 1 / -1; margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
   .left:focus { outline: 0; } .left.is-over strong { color: var(--bad); } .left strong .ui-icon { color: var(--good); }
-  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding-bottom: var(--sp-5); } .tools p { flex: 1 1 220px; margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding-bottom: var(--sp-5); } .tools p:empty { flex: 0 0 0; } .tools p:not(:empty) + .hint { display: none; } .tools p { flex: 1 1 220px; margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
   .ui-savebar { margin-top: auto; } #bar-say { color: var(--text-muted); } #bar-say.is-bad { color: var(--bad); }
   .ui-toasts { bottom: calc(var(--bar, 56px) + 104px); }
   .is-posted .total .ui-help span { display: none; } .is-posted :is(.slot, .x, .tools) { visibility: hidden; }
@@ -44,7 +44,7 @@
     .total { display: block; } .total .ui-label { display: block; } .total .ui-help { padding: 0; margin-top: 6px; }
     .head { display: none; } .lines { gap: 0; }
     .row { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--sp-2); padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
-    .row .name { grid-column: 1 / 3; } .row .x { grid-area: 1 / 3; justify-self: end; margin-right: -12px; min-height: 44px; min-width: 44px; } .slot .ui-btn { min-height: 44px; padding: 4px; } .slot span { padding: 0; }
+    .row .name { grid-area: 1 / 1 / 2 / -1; width: calc(100% - 40px); } .row .x { grid-area: 1 / 3; justify-self: end; margin-right: -12px; min-height: 44px; min-width: 44px; } .slot .ui-btn { min-height: 44px; padding: 4px; } .slot span { padding: 0; }
     .row .ui-control { padding-inline: 9px; gap: 5px; } .row .ui-kbd { display: none !important; } .row .err { padding-top: 0; }
     .left { display: block; padding: 8px 0; } .left > div { padding-right: 0; }
     .ui-savebar { flex-wrap: wrap; } #bar-say { flex: 1 1 100%; } #bar-say:empty { display: none; } .ui-savebar .ui-btn { flex: 1; }
@@ -65,7 +65,7 @@
   </div>
   <div class="lines" id="lines" role="group" aria-label="What the total is for"></div>
   <div class="left" id="left" tabindex="-1"></div>
-  <div class="tools"><button class="ui-btn" type="button" id="add"><i data-ui-icon="plus"></i>Add line</button><button class="ui-btn" type="button" id="even">Split evenly</button><p id="tool-say" role="status"></p></div>
+  <div class="tools"><button class="ui-btn" type="button" id="add"><i data-ui-icon="plus"></i>Add line</button><button class="ui-btn" type="button" id="even">Split evenly</button><p id="tool-say" role="status"></p><p class="hint">Rows from a spreadsheet can be pasted in</p></div>
   <div class="ui-savebar"><p id="bar-say" role="status"></p><button class="ui-btn" type="button" id="save"><span>Save as draft</span></button><button class="ui-btn ui-btn--primary" type="button" id="post"><span>Post bill</span></button></div>
 </main>
 <script>
@@ -152,7 +152,7 @@
       if (posted) return;
       const find = (list, l) => list.find((x) => x.id === l.id);
       const kept = old.flatMap((o) => { const m = find(mid, o), now = find(lines, o); return !m ? [o] : !now ? [] : [now[now.side] === m[m.side] && now.side === m.side ? { ...now, ...sums(o) } : now]; });
-      lines = [...kept, ...lines.filter((l) => !find(old, l) && !blank(l))]; if (!lines.length) lines.push(fresh());
+      lines = [...kept, ...lines.filter((l) => { const m = find(mid, l); return !find(old, l) && !blank(l) && !(m && m.name === l.name && m[m.side] === l[l.side]); })]; if (!lines.length) lines.push(fresh());
       lines.forEach(follow); draw(); spare(); say('Not saved yet'); by('tool-say').textContent = ''; tellLeft(); const l = back && find(lines, back); (l ? $('.x', row(l)) : by('even')).focus();
     } });
   }
@@ -187,6 +187,15 @@
     const n = num(l[f]); if (f === 'amt' && !isNaN(n)) l.amt = fixed(cents(l.amt)); if (f === 'pct' && l.side === 'pct' && !isNaN(n)) l.pct = String(n);
     e.target.value = l[f]; const edited = was !== l[f]; l.seen = true;
     setTimeout(() => { if (!lines.includes(l) || !row(l)) return; paint(); spare(); if (edited) tellLeft(); }, 180); // a moment later, so nothing moves under a press
+  });
+  /* Rows copied from a spreadsheet: the first words are the purpose, the last number is the amount. A heading row is skipped. */
+  by('lines').addEventListener('paste', (e) => {
+    const l = lineOf(e.target), text = e.clipboardData?.getData('text/plain') ?? ''; if (!l || posted || !/[\t\n]/.test(text.trim())) return;
+    const rows = text.split(/\r?\n/).filter((r) => r.trim()).map((r) => { const c = r.split(/\t|;|\s{2,}/).map((x) => x.trim()).filter(Boolean), n = c.filter((x) => !isNaN(num(x))); return { name: c.find((x) => isNaN(num(x))) ?? '', amt: n.length ? fixed(cents(n.at(-1))) : '' }; });
+    if (rows.length > 1 && !rows[0].amt && rows[1].amt) rows.shift(); if (!rows.length) return;
+    e.preventDefault(); const add = rows.map((r) => fresh(r.name, r.amt)); here = null;
+    act(`${plural(add.length, 'line')} pasted`, () => { lines.splice(lines.indexOf(l) + (blank(l) ? 0 : 1), blank(l) ? 1 : 0, ...add); draw(); }, l);
+    spare(); const n = left() > 0 && lines.find(empty), x = n || add.at(-1); go(x, n && !n.name ? 'name' : 'amt'); tellLeft();
   });
   by('total').addEventListener('input', (e) => { total = e.target.value; changed(); });
   by('total').addEventListener('focusout', () => { if (!isNaN(num(total))) total = fixed(sum()); by('total').value = total; if (total.trim() && !okTotal()) by('total').setAttribute('aria-invalid', true); lines.forEach(follow); paint(); });

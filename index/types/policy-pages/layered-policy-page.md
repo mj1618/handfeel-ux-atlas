@@ -4,24 +4,24 @@
 Six key points that open to more, then to the exact clauses, then the full text.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Privacy notices and consumer terms that are mostly read on phones, just before saying yes
 - Avoid when: Readers must work through all of it, such as lawyers, buyers and auditors
 - Gains: The main points fit on one screen; Each reader goes only as deep as needed; Titles are answers, so many never open one; The best fit for a phone
-- Costs: What is not among the points is easily missed; Somebody decides what is important, and that can look like hiding; More presses to reach a clause that you already know; The browser cannot find words in folded parts
+- Costs: What is not among the points is easily missed; Somebody decides what is important, and that can look like hiding; Three presses to copy a clause, two with a contents list; The browser cannot find words in folded parts
 - Seen in: Microsoft (summary, then learn more)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/layered-policy-page.html (add `?state=one-open`, `?state=exact-words`, `?state=full-text`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/layered-policy-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/policy-pages/previews/layered-policy-page-phone.jpg)
 
 ## Anatomy
 
-1. One column of 720 px. Title, version, then one sentence: these are the points people ask about most, and the full text is what counts
+1. One column of 720 px. Title, version, then country and What changed, then one sentence: these are the points people ask about most, and the full text is what counts
 2. Six rows with a hairline between. Each has a bold statement, one quiet line under it, and a chevron
 3. Open row: two short paragraphs, then the button "Show the exact words (6.1 to 6.4)"
 4. Exact words: a quiet box with those clauses, numbers included, and "See this in the full text"
 5. Under the rows: "Not in the points above", with a link to each section that no point covers
-6. Two buttons: Read the full text, 6 minutes, and What changed
+6. One button: Read the full text, 6 minutes
 7. The full text is a view of its own: bar with "Main points" to go back, title, country, contents, all clauses
 
 ## Flow
@@ -41,6 +41,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Each point has an address (#data) and opens when you arrive with it
 - The browser's Back works between the points and the full text, and your place is kept
 - Printing always gives the full text, whatever is open
+- A clause number copies the link to that clause where you are, underlined and with the tip "Copy the link". That link opens the full text at the clause
+- The country is chosen above the points and changes the explanations, the exact words and the full text together
 
 ## States
 
@@ -48,7 +50,7 @@ Rebuild it with the product's own components. Not tested yet.
 - One open
 - Exact words shown
 - Full text, at the top or at a section
-- Other country, in the full text: line with the clauses that differ
+- Other country: the wording changes in the points and in the full text, where a line lists the clauses that differ
 
 ## Keyboard
 
@@ -58,7 +60,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The same column with 16 px at the sides. All six points fit on about one screen. The two buttons at the end take the full width, and contents rows are 44 px high.
+The same column with 16 px at the sides. All six points fit on about one screen. The word Country is left out so that the select and What changed share one row. The button at the end takes the full width, and contents rows are 44 px high.
 
 ## Accessibility
 
@@ -82,8 +84,16 @@ The same column with 16 px at the sides. All six points fit on about one screen.
 
 ## Also consider
 
-- [Plain summary beside legal text](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/plain-summary-beside-legal-text.md): Each section has one to three everyday sentences next to the exact words.
+- [Plain summary beside legal text](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/plain-summary-beside-legal-text.md): Each section has a short everyday summary next to the exact words.
 - [Policy with table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-with-table-of-contents.md): The full text in numbered clauses, with a contents list that stays beside it.
 - [Accordion with value summary](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
 - [FAQ accordion](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-accordion.md) in FAQ pages: Questions are closed lines; press one and its answer opens right below.
 - [Cookie consent banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/consent-choices.md) in Banners and site-wide notices: A panel at the bottom asks about cookies, with equal buttons for yes and no.
+
+## Tested by agents, not by people
+
+- Feel: The friendliest first screen: six answers, not six topics. Less sure-footed once your question is not one of them.
+- Reached 8 of 8 goals, 1.5 presses on average, ease 5.6 of 7
+- Easy: Common questions answered by the titles alone; All six points on one phone screen; Going back returns to the same row, still open
+- Hard: A question outside the six points needs scrolling and then the full text; Finding on the page does not reach folded text
+- Verdict: ship

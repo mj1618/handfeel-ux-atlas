@@ -4,12 +4,12 @@
 Days side by side, hours down the side; draw a box to add an event.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Days made of appointments, where length, gaps and overlaps matter: visits, meetings, lessons, treatments.
 - Avoid when: There are only a few entries a month, or most of them last whole days.
 - Gains: Free time can be seen without reading; Overlaps are visible at once; Drawing, moving and stretching set the time without typing
-- Costs: Short and overlapping entries have little room for words; Shows one week, so planning ahead means paging; The most work to build well: layout, dragging, keys; On a phone only one day fits
+- Costs: Short and overlapping entries have little room for words; Shows one week, so planning ahead means paging; The most work to build well: layout, dragging, keys; On a phone only one day fits, so gaps in a week are read day by day
 - Seen in: Google Calendar, Outlook, Apple Calendar, Todoist, Teamup
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/week-with-hours.html (add `?state=overlap`, `?state=drawing`, `?state=empty`, `?state=could-not-load`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/week-with-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/week-with-hours-phone.jpg)
@@ -43,6 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - An entry that crosses midnight is drawn in both days, with “from 10 pm” and “until 2 am”
 - On the day the clocks change, the grid still has 24 rows. The missing hour is marked, and the doubled hour shows its entries side by side
 - In another time zone the hours follow the viewer. The details also give the time at the place of the event
+- New event proposes the first free hour of the day, not a fixed time
 
 ## States
 
@@ -64,7 +65,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One day at a time. A strip with the seven days of the week, each with a dot when something is on, sits above it and switches the day. One hour is 60 px. A tap on free time opens the form with that half hour. Times are changed in the form, not by dragging.
+One day at a time. A strip with the seven days of the week, each with a dot when something is on, sits above it and switches the day. The arrows move a whole week and keep the weekday. One hour is 60 px. A tap on free time opens the form with that half hour. Times are changed in the form, not by dragging.
 
 ## Accessibility
 
@@ -92,3 +93,12 @@ One day at a time. A strip with the seven days of the week, each with a dot when
 - [Day view with unscheduled tasks](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/day-and-unplanned.md): Tasks without a time wait in a list; drag one onto a free hour of the day.
 - [Month view](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-at-a-glance.md): Four to six weeks as a grid of days, with the names of events in each day.
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
+
+## Tested by agents, not by people
+
+- Feel: The most direct of all on a wide screen: gaps, lengths and clashes are simply there to see.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 5.6 of 7
+- Easy: Two free hours are seen and drawn in one movement; Moving an event takes one drag and says where it lands
+- Hard: Looking weeks ahead is paging; On a phone the other days are only dots
+- Still open: On a phone the strip gives every busy day the same dot, one event or twelve
+- Verdict: ship

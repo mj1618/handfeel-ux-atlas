@@ -38,6 +38,7 @@ Rebuild it with the product's own components.
 - A value that would leave nothing is grey, shows 0 and cannot be ticked. It is not hidden. One that is already ticked can always be unticked
 - Ticks apply at once. From and To apply 350 ms after the last key. From larger than To is swapped when the field is left
 - Show all opens the full list inside a box of its own that scrolls, so the groups below do not run away
+- While a value is searched for, its group keeps its height, so the groups below do not move up
 - Which groups are open is kept while the page is open. It is not part of the address
 - Every change is written to the page address, so a reload, a bookmark or a sent link opens the same list. The address is replaced, not added to the history: Back leaves the page in one press.
 
@@ -89,9 +90,8 @@ Under 860 px the panel leaves the page. A "Filters: 3 on" button opens the same 
 
 ## Tested by agents, not by people
 
-- Feel: The fewest presses on a desktop, and the counts tell a good deal before any press. On a phone it is a long scroll.
-- Reached 10 of 10 goals, 3.9 presses on average, ease 5.4 of 7
-- Easy: Both values of the first goal in two presses; Chips and ticks are always in step; Every value shows its count before it is pressed
-- Hard: Fields low in the panel need scrolling; On a phone every choice starts with opening the sheet
-- Still open: Minor: after a double press on the name of a value the keyboard focus is lost.
+- Feel: The fewest presses for picking values on a desktop, and the counts tell a good deal before any press. On a phone it is a long scroll.
+- Reached 10 of 10 goals, 3.8 presses on average, ease 6.4 of 7
+- Easy: Two industries and a status in three presses; Chips and ticks are always in step; Every value shows its count before it is pressed
+- Hard: City and Next call are below the fold at 760 px; On a phone every choice starts with opening the sheet
 - Verdict: ship

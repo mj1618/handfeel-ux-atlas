@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Open the project and ask. A new chat starts in it, with all files and instructions.
 2. The answer follows the instructions without being told: here it writes 30 days and says that the instructions ask for it.
-3. The files used move to the top of the side column, tinted, with "Used in this answer".
+3. The files used move to the top of the side column, tinted, with "Used in this answer". Pressing one opens the passage.
 4. Press Edit at Instructions, change them where they stand, Save. New answers follow at once; press "Answer again" to redo one.
 5. Open a chat of a colleague: you can read it, and "Go on in a copy" makes it yours.
 
@@ -35,14 +35,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Enter sends, Shift and Enter makes a new line. The question goes to the top of the view and the answer grows under it. The page does not run along; a "To the end" button appears when more than 120 px are out of sight.
 - First a line says what is being read, by name ("Reading Terms of sale 2026.pdf, section 7"), for about a second. Then the words come, with "Writing" under them.
-- Stop stands where Send was. For the first 0.6 seconds it does not react, so that a double press on Send does not stop the answer. What was written is kept, with "Go on writing" and "Start again".
+- Stop stands where Send was. For the first 0.6 seconds it does not react, so that a double press on Send does not stop the answer. What was written is kept, with "Go on writing" and "Start again". If nothing was written yet it says so, and only "Start again" is offered.
 - The pencil beside a question puts it back into the box. Answer again replaces the answer and drops everything after it.
 - Report a mistake asks for one of four kinds (wrong word or number, meaning changed, something left out, not in the source) and an optional line. The place of the button then says what was reported, with "Take it back".
 - Instructions go to every chat and every person in the project. Answers that exist stay as they are, and the form says so.
 - Taking a file out works at once, with Undo. If a question then needs it, the assistant says it is not among the files and offers to add it.
 - Only the person who started a chat writes in it.
 - Two rights: can change it (files, instructions, people) and can ask. Those who can only ask do not see Edit, Add or the file menu.
-- The search field appears from six chats on, and finds title, result and person.
+- The search field appears from six chats on. It finds title, result, person and the words in the chat, counts ("1 of 10 chats"), and Enter opens the first.
 
 ## States
 
@@ -51,7 +51,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Chat open
 - Shared, can only ask
 - Answering, stopped
-- Limit reached: a note over the box says when the next answer is free. Reading, copying and writing go on, Send is off, and "Send at 3:10 pm" holds the question until then.
+- Limit reached: a note over the box says when the next answer is free. Reading, copying and writing go on, Send is off, and "Send at 3:10 pm" holds the question until then, with Cancel, which puts it back into the box.
 - Source switched off: it says which file it cannot read and offers to switch it on. It does not answer from memory.
 - Not known: "I could not find an answer to that in what I can read here", with two things it can do.
 - Full: the bar shows the room used; adding more than fits names the file that did not fit
@@ -59,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Enter: send. Shift+Enter: new line
-- Escape in the box while an answer is written: stop
+- Escape anywhere in the question form while an answer is written: stop
 - Tab order: box, chats, instructions, files
 
 ## On a phone
@@ -90,4 +90,5 @@ One column. The side column becomes one row under the box, "14 files and instruc
 
 - [Chat with a history sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md): One conversation fills the page. All earlier ones are in a list at the side.
 - [Chat beside a document canvas](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-document-canvas.md): The text it writes opens beside the chat, and you can edit it there yourself.
+- [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
 - [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.

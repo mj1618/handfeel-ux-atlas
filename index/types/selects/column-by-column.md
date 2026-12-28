@@ -99,6 +99,7 @@ Not columns: one level per screen in a sheet that keeps one height (74% of the s
 - [Tree select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/tree-in-a-list.md): A folder tree inside a dropdown; pick any level, wide or exact.
 - [Barcode and code lookup field](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- [File picker dialog](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/pick-one-for-here.md) in File managers: A dialog over your form that puts the files that fit this field first.
 
 ## Tested by agents, not by people
 

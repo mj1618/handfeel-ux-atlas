@@ -24,7 +24,7 @@
   .dte-week > b { align-self: center; font-size: 18px; }
   .dte-week button { padding: 0; font-size: 20px; min-height: 44px; border-left: 1px solid var(--border); }
   /* The step between two months is one heavy line */
-  .dte-week button.is-first { border-left: 3px solid var(--text); } .dte-week button.is-new { border-top: 3px solid var(--text); }
+  .dte-week button.is-new { box-shadow: inset 0 3px 0 var(--text); } .dte-week button.is-first { box-shadow: inset 3px 0 0 var(--text), inset 0 3px 0 var(--text); }
   .dte-week button.is-today { font-weight: 800; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
   .dte-week button[aria-disabled=true] { color: var(--text-muted); text-decoration: line-through; }
   .dte-week button[aria-pressed=true] { background: var(--text); color: var(--bg); font-weight: 800; }
@@ -65,7 +65,7 @@
     return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n <= 20 ? 'in ' + n + ' days' : n <= 60 ? 'in about ' + Math.round(n / 7) + ' weeks' : 'in about ' + Math.round(n / 30.4) + ' months';
   };
   const $ = (id) => document.getElementById('dte-' + id), TODAY = midnight(NOW), MONDAY = addDays(TODAY, -1), WEEKS = 12, PAGES = 5;
-  let due = new Date(2027, 4, 14), page = 0, spot = due, saved = false;
+  let due = new Date(2027, 4, 14), page = 0, spot = due, saved = false, gone = null, goneAt = 0;
   const first = () => addDays(MONDAY, page * WEEKS * 7);
 
   /* A page is drawn once. After that only the squares that change are touched, because every redraw is a flicker on this screen. */
@@ -88,16 +88,17 @@
   const cell = (d) => d && $('weeks').querySelector(`[data-d="${+d}"]`);
   function mark() {
     $('weeks').querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed', 'false'); cell(due)?.setAttribute('aria-pressed', 'true');
-    $('day').textContent = due ? longDay(due) : 'no date'; $('far').textContent = due ? away(due) : ''; $('none').hidden = !due;
+    $('day').textContent = due ? longDay(due) : 'no date'; $('far').textContent = due ? away(due) : ''; $('none').hidden = !due && !gone; $('none').textContent = due ? 'No date' : 'Put back';
     $('ok').textContent = saved ? 'Saved' : 'Done';
   }
   function stop(d, focus) { const old = $('weeks').querySelector('[tabindex="0"]'); if (old) old.tabIndex = -1; spot = d; const c = cell(d); if (c) { c.tabIndex = 0; if (focus) c.focus(); } }
-  function pick(d) { if (d < TODAY) return hf.announce(longDay(d) + ' has passed'); due = d; saved = false; stop(d, true); mark(); hf.announce(`Due ${longDay(d)}, ${away(d)}`); }
-  function turn(n, focus) { const to = Math.min(PAGES - 1, Math.max(0, page + n)); if (to === page) return; page = to; drawPage(focus); hf.announce($('page').textContent); }
+  function pick(d) { if (d < TODAY) { $('far').textContent = `${d.getDate()} ${MO[d.getMonth()]} has passed`; return hf.announce(longDay(d) + ' has passed'); } due = d; saved = false; stop(d, true); mark(); hf.announce(`Due ${longDay(d)}, ${away(d)}`); }
+  function turn(n, focus) { const to = Math.min(PAGES - 1, Math.max(0, page + n)); if (to === page) return; page = to; const key = document.activeElement; drawPage(focus); if (key?.disabled) $(key.id === 'dte-next' ? 'prev' : 'next').focus(); hf.announce($('page').textContent); }
 
   $('weeks').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pick(new Date(+b.dataset.d)); });
   $('prev').onclick = () => turn(-1); $('next').onclick = () => turn(1);
-  $('none').onclick = () => { due = null; saved = false; mark(); $('ok').focus(); hf.announce('No due date'); };
+  // The same place takes the date off and puts it back. A slow screen invites a second tap: that one does not count.
+  $('none').onclick = () => { if (performance.now() - goneAt < 700) return; goneAt = performance.now(); if (due) { gone = due; due = null; } else due = gone; saved = false; mark(); hf.announce(due ? `Due ${longDay(due)}, ${away(due)}` : 'No due date'); };
   $('ok').onclick = () => { saved = true; mark(); hf.announce(due ? `Saved, due ${longDay(due)}` : 'Saved without a date'); };
   // Page keys: left and right turn the page. Once a day has focus, the arrows walk through the days.
   addEventListener('keydown', (e) => {

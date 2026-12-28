@@ -3,7 +3,7 @@
 
 See what is on which day, find a gap, and move things.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 73 of 100, which is how likely a normal product needs this. Also called: event calendar, calendar view, month view, week view, day view, agenda, schedule view, scheduler, time grid, year view, planner, time blocking, timeboxing.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people only ask what comes next: **Agenda list** (`plain-agenda`). It skips empty days and is easy to search and read aloud.
 - If work has a length but no time yet: **Day view with unscheduled tasks** (`day-and-unplanned`). The list of open tasks and the free hours stand side by side.
 - If things last days or weeks, and the question is when there is room: **Year planner** (`year-planner`). A whole year with its free weeks fits on one screen.
+- If every day needs a record, and some were missed: **Calendar of missing entries** (`which-days-are-missing`). It marks the gaps and leads from one to the next.
 
 ## Compare
 
@@ -24,45 +25,45 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Week time grid | Hours, length and overlaps | Best for hours | Side by side, gets narrow | Draw, drag, pull the end | One day at a time | High: layout, dragging, keys |
 | Month with day agenda | Busy days, one in full | Free days, one press each | Good: a list has no limit | Form only | Best: made for it | Low |
 | Agenda list | What comes next | Poor: only long gaps | Good: a list has no limit | Form only | Very good | Low |
-| Day view with unscheduled tasks | One day and open tasks | Best: free time is labelled | Good, side by side | Drag, or press a marked time | Good: choose task, then time | High: dragging and free time |
-| Year planner | Things of a day or longer | Best for free weeks | Bars stack up | Drag over days | Bars without words | Medium |
+| Day view with unscheduled tasks | One day and open tasks | Best: free time is labelled | Good, side by side | Drag, or press free time | Good: choose task, then time | High: dragging and free time |
+| Year planner | Things of a day or longer | Best for free weeks | Bars stack up | Drag over days, drag bars | Bars without words | Medium |
 | Calendar of missing entries | Days without a record | Shows gaps in records | One total per day | Form, one day after another | Good: form in a sheet | Low |
 
 ## Options
 
 ### 1. Month view (`month-at-a-glance`)
 
-Four to six weeks as a grid of days, with the names of events in each day. Best for: Whole-day things and an overview: deadlines, deliveries, campaigns, leave, and a few appointments a day. Avoid when: Days hold more than about five entries, or people need to see free hours. Use the week time grid.
+Four to six weeks as a grid of days, with the names of events in each day. Best for: Whole-day things and an overview: deadlines, deliveries, campaigns, leave, and a few appointments a day. Avoid when: Days hold more than about five entries, or people need to see free hours. Use the week time grid. In the test: Familiar and quick for whole days; every question about hours sends you into the panel of a day.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-at-a-glance.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/month-at-a-glance.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/month-at-a-glance-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/month-at-a-glance.html)
 
 ### 2. Week time grid (`week-with-hours`)
 
-Days side by side, hours down the side; draw a box to add an event. Best for: Days made of appointments, where length, gaps and overlaps matter: visits, meetings, lessons, treatments. Avoid when: There are only a few entries a month, or most of them last whole days.
+Days side by side, hours down the side; draw a box to add an event. Best for: Days made of appointments, where length, gaps and overlaps matter: visits, meetings, lessons, treatments. Avoid when: There are only a few entries a month, or most of them last whole days. In the test: The most direct of all on a wide screen: gaps, lengths and clashes are simply there to see.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/week-with-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/week-with-hours-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/week-with-hours.html)
 
 ### 3. Month with day agenda (`month-with-day-agenda`)
 
-A small month with dots; choose a day and its events are listed beside it. Best for: Phones, side panels and half pages, and any product where the calendar is not the main thing. Avoid when: People compare days with each other or plan by the hour.
+A small month with dots; choose a day and its events are listed beside it. Best for: Phones, side panels and half pages, and any product where the calendar is not the main thing. Avoid when: People compare days with each other or plan by the hour. In the test: Calm and the same on every screen: choose a day, read it in full, go on.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-with-day-agenda.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/month-with-day-agenda.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/month-with-day-agenda-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/month-with-day-agenda.html)
 
 ### 4. Agenda list (`plain-agenda`)
 
-Only days with something on them, one under the other, starting today. Best for: What comes next, on any screen. Also for search results, printing and screen readers. Avoid when: People look for free time: a list cannot show it.
+Only days with something on them, one under the other, starting today. Best for: What comes next, on any screen. Also for search results, printing and screen readers. Avoid when: People look for free time: a list cannot show it. In the test: Reads like a letter from the days ahead: good for what comes next, poor for finding room.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/plain-agenda.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/plain-agenda-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/plain-agenda.html)
 
 ### 5. Day view with unscheduled tasks (`day-and-unplanned`)
 
-Tasks without a time wait in a list; drag one onto a free hour of the day. Best for: People who plan their own day around fixed appointments, and jobs that still need a slot. Avoid when: Everything already has a fixed time, or several people share the work: use a team planner.
+Tasks without a time wait in a list; drag one onto a free hour of the day. Best for: People who plan their own day around fixed appointments, and jobs that still need a slot. Avoid when: Everything already has a fixed time, or several people share the work: use a team planner. In the test: Good company for one working day; it has no answer to questions about weeks.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/day-and-unplanned.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/day-and-unplanned.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/day-and-unplanned-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/day-and-unplanned.html)
 
 ### 6. Year planner (`year-planner`)
 
-Twelve months in twelve rows, with a bar for everything that lasts days or weeks. Best for: Leave, projects, school terms, campaigns, seasons and maintenance. Avoid when: Entries are meetings and calls. They are too short to see here.
+Twelve months in twelve rows, with a bar for everything that lasts days or weeks. Best for: Leave, projects, school terms, campaigns, seasons and maintenance. Avoid when: Entries are meetings and calls. They are too short to see here. In the test: One look answers what the other options need paging for, and nothing else.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/year-planner.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/year-planner.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/year-planner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/year-planner.html)
 
 ### 7. Calendar of missing entries (`which-days-are-missing`)
 
-A month that marks the days nobody filled in; save one and the next opens. Best for: Anything due every day: timesheets, daily checks, readings, takings, attendance. Avoid when: Days can be empty for good reasons. Then the marks nag without cause.
+A month that marks the days nobody filled in; save one and the next opens. Best for: Anything due every day: timesheets, daily checks, readings, takings, attendance. Avoid when: Days can be empty for good reasons. Then the marks nag without cause. In the test: A different job done well: it leads from gap to gap and says when the month is complete.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/which-days-are-missing.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/which-days-are-missing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/previews/which-days-are-missing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/calendars/which-days-are-missing.html)
 
 ## Pitfalls
@@ -76,6 +77,36 @@ A month that marks the days nobody filled in; save one and the next opens. Best 
 - Storing local times without a zone. On the day the clocks change, a 9 am meeting must stay at 9 am.
 - Opening at midnight, or on 1 January. Open at now, with the working hours in view.
 - An empty screen while events are loading, or after they failed: it reads as a free day.
+- Proposing 1 pm for every new event. Propose the first hour that is free on that day.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Days made of appointments, on a wide screen: **Week time grid**. Two free hours were found and booked in 2 presses, against 6 to 8 elsewhere; moving a call took 1 drag, against 5 or 6 presses.
+- Best for Whole-day things and an overview of the month: **Month view**. The crammed day and the free week were each found in 1 press, at both sizes.
+- Best for Phones, side panels and half pages: **Month with day agenda**. All five goals took the same presses at 390 px as at 1280 px, and the chosen day showed full names, which the month view cannot do at that width.
+- Best for Only what comes next, and looking something up: **Agenda list**. Tomorrow was answered with 0 presses, but adding an event took 8, the most of all.
+- Best for Fitting open tasks around fixed appointments: **Day view with unscheduled tasks**. A task went to a free hour in 1 drag, or 3 presses on a phone. The free week could not be found.
+- Best for Leave, projects and free weeks across a year: **Year planner**. The free week was visible with 0 presses. The four questions about single days had no answer.
+- Best for Finding and filling days without a record: **Calendar of missing entries**. Four open days were completed in 8 presses. It answered none of the planning goals.
+
+Goals:
+1. What have we got on tomorrow?
+2. Find two quiet hours on Wednesday and put a staff catch-up there.
+3. The insurer rang: shift today's chat with them to Thursday, same time.
+4. One day in the middle of this month was crammed. What came last on it?
+5. Find the first five working days in a row next year with nobody off and no fit-out running.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Month view | 5/5 | 3.2 | 5/5 | 5.6 | 5/5 | 3.2 | 5/5 | 5.4 | 0 |
+| Week time grid | 5/5 | 1.8 | 5/5 | 6.4 | 5/5 | 3.8 | 5/5 | 4.8 | 0 |
+| Month with day agenda | 5/5 | 3 | 5/5 | 5.4 | 5/5 | 3 | 5/5 | 5.4 | 0 |
+| Agenda list | 5/5 | 3 | 5/5 | 4.8 | 5/5 | 3 | 5/5 | 4.4 | 0 |
+| Day view with unscheduled tasks | 4/5 | 3.2 | 4/5 | 4.2 | 4/5 | 2.8 | 4/5 | 4.4 | 2 |
+| Year planner | 1/5 | 0 | 1/5 | 2.2 | 1/5 | 0.6 | 1/5 | 1.8 | 0 |
+| Calendar of missing entries | 0/5 | 0.2 | 1/5 | 1.2 | 0/5 | 0.2 | 1/5 | 1.2 | 0 |
 
 ## Often used with it
 

@@ -137,6 +137,7 @@
       <div><h1 tabindex="-1">We stopped everything</h1><p class="lead"><span id="cause">Somebody pressed “This was not me” on your phone</span> at <span data-at></span>.</p></div>
       <dl class="ui-dl ui-dl--start"><dt>This payment</dt><dd>Stopped. $420.00 never left Everyday.</dd><dt>Other payments</dt><dd>Nobody can pay online. Bills that are set up still go out.</dd><dt><span class="diff">This computer</span><span class="same">This phone</span></dt><dd>Signed out</dd></dl>
       <p>Was it you after all? Unlock payments in the app on your phone.</p>
+      <span class="ui-row same"><button class="ui-btn" id="reopen">Open the app</button></span>
       <p class="ui-small ui-muted">Not sure? Call us on 1800 555 014, day and night.</p>
     </section>
   </main>
@@ -206,6 +207,7 @@
   }
 
   const ASKS = [{ n: '73', of: ['28', '73', '56'] }, { n: '19', of: ['64', '37', '19'] }, { n: '82', of: ['82', '45', '61'] }], CODE = '305772', LASTS = 120;
+  const sameDevice = () => getComputedStyle(id('open-app')).display !== 'none';
   let view = 'waiting', phone = 'lock', sent = 0, until = 0, tries = 5, busy = false;
   const ask = () => ASKS[(sent - 1) % 3], pretty = (c) => c.slice(0, 3) + '\u00a0' + c.slice(3);
 
@@ -218,10 +220,10 @@
       lock: () => `<p class="lock-time"><b>${clock(now()).replace(/\s?[ap]m$/, '')}</b>Monday 28 December</p><div class="notes">${view === 'waiting' ? `<button class="note" data-ph="open"><span class="note__top">${ui.icon('bank', 'sm')}<span>Pebblecroft</span><span>now</span></span><span><b>Pay $420.00 to Fennel Garage?</b><br>Press to check it and answer.</span></button>` : ''}</div>`,
       ask: () => `<div class="app"><div class="brand">${MARK}Pebblecroft</div><div><h3>Pay $420.00 to Fennel Garage?</h3></div>${facts(here)}${here ? '' : `<p>Which number is on the screen where you pay?</p><div class="nums">${ask().of.map((n) => `<button class="ui-btn" data-n="${n}">${n}</button>`).join('')}</div>`}<div class="app__end">${here ? '<button class="ui-btn ui-btn--primary ui-btn--xl" data-ph="yes">Pay $420.00</button>' : ''}<button class="ui-btn ui-btn--danger-quiet ui-btn--xl" data-ph="notme">This was not me</button></div></div>`,
       code: () => `<div class="app"><div class="brand">${MARK}Pebblecroft</div><h3>Code without signal</h3><p class="quiet">For one payment of $420.00 to Fennel Garage. Type it on the screen where you pay, and tell it to nobody.</p><b class="offline">${pretty(CODE)}</b>${here ? '<div class="app__end"><button class="ui-btn ui-btn--xl" data-ph="copy">Copy and go back</button></div>' : ''}</div>`,
-      yes: () => end('check', 'Approved', '$420.00 to Fennel Garage. You can go back to the other screen.'),
+      yes: () => end('check', 'Approved', '$420.00 to Fennel Garage. ' + (here ? 'Going back to your browser.' : 'You can go back to the other screen.')),
       wrong: () => end('x', 'The numbers did not match', 'Nothing was paid. If you are not paying anybody now, press the button below.', '<div class="app__end"><button class="ui-btn ui-btn--danger-quiet ui-btn--xl" data-ph="notme">This was not me</button></div>'),
       out: () => end('clock', 'This request ran out', 'Nothing was paid. Nothing to do here.'),
-      notme: () => end('lock', 'Payments are locked', 'The payment was stopped and the screen that asked is signed out. Nobody can pay online until you unlock it here.', '<div class="app__end"><button class="ui-btn ui-btn--xl" data-ph="unlock">It was me, unlock</button></div>')
+      notme: () => end('lock', 'Payments are locked', 'The payment was stopped and ' + (here ? 'your browser' : 'the screen that asked') + ' is signed out. Nobody can pay online until you unlock it here.', '<div class="app__end"><button class="ui-btn ui-btn--xl" data-ph="unlock">It was me, unlock</button>' + (here ? '<button class="ui-btn ui-btn--ghost ui-btn--xl" data-ui-close>Back to the browser</button>' : '') + '</div>')
     })[phone]();
     id('desk').className = 'screen' + (phone === 'lock' ? ' screen--lock' : ''); id('desk').innerHTML = screens(false); id('hand').innerHTML = phone === 'lock' ? '' : screens(true);
   }
@@ -256,10 +258,12 @@
   id('f').onsubmit = (e) => { e.preventDefault(); check(field.text); };
   id('pay').onclick = () => { sent = 0; send(); };
   id('open-app').onclick = () => { phone = 'ask'; drawPhone(); ui.open('pocket', id('open-app')); };
+  id('pocket').addEventListener('close', () => { if (phone !== 'code') [...document.querySelectorAll('#v-' + view + ' h1')].find((x) => x.offsetParent)?.focus(); }); /* back in the browser: start at what is new */
+  id('reopen').onclick = () => { drawPhone(); ui.open('pocket', id('reopen')); };
   id('see-code').onclick = () => { drawPhone(); ui.open('pocket', id('see-code')); };
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-do]')?.dataset.do, p = e.target.closest('[data-ph]')?.dataset.ph, n = e.target.closest('[data-n]')?.dataset.n;
-    if (a === 'again') { send(); ui.say('Sent again, with a new number'); }
+    if (a === 'again') { send(); if (view === 'waiting') ui.toast(sameDevice() ? 'Sent again. Look for it in the app.' : 'Sent again, with a new number'); }
     if (a === 'retry') send();
     if (a === 'code') code();
     if (a === 'cancel') { show('review', 'lock'); ui.toast('Cancelled. Nothing was paid.'); }

@@ -111,5 +111,6 @@ Album covers in two columns, and the tabs scroll sideways. Inside an album the n
 ## Also consider
 
 - [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md): Pictures on the left; press one and the panel on the right says all about it.
+- [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md) in File managers: Folders on the left, the files of the open folder in a table on the right.
 - [Share link with expiry and password](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
 - [Portfolio pages](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages.md): Judge somebody’s work in a minute, and get in touch.

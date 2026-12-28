@@ -60,7 +60,7 @@ Rebuild it with the product's own components.
 ## Keyboard
 
 - /: search. Arrow keys move, Enter opens, Escape closes
-- Tab: skip link, header, page tree, text, page list
+- Tab: skip link, header, page tree, page list, then the text. The page list comes before the text it leads to
 - Enter on a link in either list: goes there, and the focus moves to the heading
 - Enter or Space on a group: folds and unfolds it
 

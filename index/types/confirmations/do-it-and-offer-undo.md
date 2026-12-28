@@ -83,6 +83,7 @@ The table becomes a two-line list with a 40 px bin that takes touches in 44 px. 
 
 ## Also consider
 
+- [Trash with restore](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/bin-with-days.md) in File managers: A list of deleted files with the days left, and Put back on every row.
 - [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/wait-then-gone.md): It is erased on a set date, and anyone can stop it until then.
 - [Popover confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/ask-beside-the-button.md): A small question opens right at the delete button.
 - [Reassign before delete](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/move-things-first.md): You choose where the contents go, then it is deleted.

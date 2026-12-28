@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Head of the page: name, one line, main button
-2. The bar, 52 px, full width, with one word for each section in page order
+2. The bar, 52 px, full width, with one word for each section in page order, each at least 44 px wide
 3. A 2 px line under the current section
 4. At the right end of the bar the name of the record and the main button, only while the button in the head is out of view
 5. Sections, each with its heading on the left, content on the right and a thin line between
@@ -35,7 +35,7 @@ Rebuild it with the product's own components.
 - After a press the pressed part stays marked until the person scrolls, so the line does not run through the parts between
 - The button in the bar shows only when the button in the head has left the window: never two at once. It takes no room from the words, so nothing shifts
 - The address follows without adding to the history; a press adds one entry and stores the scroll place, so the browser's Back returns to the exact place
-- One word for each section, the same word as its heading. The order is always the same
+- After a tap on a touch screen no hover mark stays behind: only one word looks marked. One word for each section, the same word as its heading. The order is always the same
 - A part with nothing in it is left out of both the bar and the page
 
 ## States

@@ -4,7 +4,7 @@
 Four to six weeks as a grid of days, with the names of events in each day.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Whole-day things and an overview: deadlines, deliveries, campaigns, leave, and a few appointments a day.
 - Avoid when: Days hold more than about five entries, or people need to see free hours. Use the week time grid.
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Open: this month, today marked
 2. Press an entry: a panel beside it with name, day and time, repeat, place, people, calendar, any overlap, and Edit and Delete
 3. Press “9 more” or the number of a day: a panel with everything on that day, in order of time, and Add
-4. Press the empty part of a day: the form for a new event, with that day filled in
+4. Press the empty part of a day: the form for a new event, with that day and its first free hour filled in
 5. Drag an entry to another day: the time stays. A label at the pointer says the new day and what it would overlap, and the days it would cover are marked
 6. After letting go, a message says “Moved Call with Avocet Theatre to Wednesday 23 December, 2 – 3 pm”, with Undo
 
@@ -41,6 +41,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Dragging starts after 5 px, so a press stays a press. Escape puts it back. With a finger there is no dragging: Edit does the same
 - Switching a calendar off in the key hides its entries here and in the counts
 - Times are local to the viewer. Whole-day entries belong to a date and never shift with the time zone
+- The list of a full day fades at its lower edge while there is more to scroll to
+- The second press of a double press on Save does nothing. It must not open a new event on the day behind the form
 
 ## States
 
@@ -58,7 +60,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Page Up, Page Down: month before, next month
 - Home, End: Monday, Sunday
 - Enter or Space: everything on this day
-- N: new event on the chosen day. T: today
+- N: new event on the chosen day. T: today, with the focus on it
 - Escape: close the panel, back to the day
 
 ## On a phone
@@ -92,3 +94,12 @@ Cells are too narrow for words. Each day shows as many coloured strips as fit, t
 - [Month with day agenda](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-with-day-agenda.md): A small month with dots; choose a day and its events are listed beside it.
 - [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md): Days side by side, hours down the side; draw a box to add an event.
 - [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
+
+## Tested by agents, not by people
+
+- Feel: Familiar and quick for whole days; every question about hours sends you into the panel of a day.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 5.5 of 7
+- Easy: A crowded day stands out before anything is pressed; A free week shows as an empty row
+- Hard: Most names are cut, and on a full day three of twelve show; An entry behind “more” has to be moved through the form
+- Still open: Names that start the same look the same in the narrow cells
+- Verdict: ship

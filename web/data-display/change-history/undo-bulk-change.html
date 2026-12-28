@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undo an import or bulk change</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  /* one value before and after: the old one is struck through and quiet, the new one is plain text */
+  .chg { display: inline; overflow-wrap: anywhere; }
+  .chg del { color: var(--text-muted); text-decoration-thickness: 1px; }
+  .chg ins { text-decoration: none; font-weight: var(--fw-medium); }
+  .chg .ui-icon { display: inline-block; width: 14px; height: 14px; margin: 0 5px; vertical-align: -2px; color: var(--text-muted); }
+  .face { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); color: var(--text-muted); }
+  .face .ui-icon { width: 16px; height: 16px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .wrap:focus { outline: none; }
+  .top h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; } .top p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .top .ui-btn { margin: 0 0 var(--sp-2) -8px; }
+  .cols { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: var(--sp-5) var(--sp-8); align-items: start; }
+  .cols h2, .job h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); margin-bottom: var(--sp-2); }
+  .pick { display: grid; gap: 2px; } .pick .ui-choice { padding: 6px 0; } .pick .ui-choice > span { flex: 1; display: flex; justify-content: space-between; gap: var(--sp-3); }
+  .note { margin-top: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .ui-table td { overflow-wrap: anywhere; } .ui-table .is-back { font-weight: var(--fw-strong); }
+  .ui-table th:nth-child(1) { width: 32%; } .ui-table th:nth-child(4) { width: 32%; }
+  .rest { padding: var(--sp-3) 0 0; font-size: var(--fs-13); color: var(--text-muted); }
+  .foot { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--sp-3); padding: var(--sp-4) 0; background: var(--surface); border-top: 1px solid var(--line); } .foot p { flex: 1 1 240px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .foot[hidden] { display: none; }
+  .jobs .ui-list__row { min-height: 64px; } .jobs button.ui-list__row { width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .jobs button.ui-list__row:hover { background: var(--wash-1); }
+  .run { max-width: 480px; padding: var(--sp-10) 0; display: grid; gap: var(--sp-3); }
+  .res { display: grid; gap: var(--sp-5); padding-bottom: var(--sp-8); }
+  @media (max-width: 760px) { .wrap { padding: var(--sp-5) var(--sp-4) 0; } .cols { grid-template-columns: minmax(0, 1fr); } .foot { margin: 0 calc(-1 * var(--sp-4)); padding: var(--sp-3) var(--sp-4); } .foot .ui-btn { flex: 1 1 100%; } .foot p { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap" id="app" tabindex="-1"></main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same staff record in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const dOf = (at) => ui.date.fromIso(at.slice(0, 10));
+  const clock = (at) => { const H = +at.slice(11, 13); return `${H % 12 || 12}:${at.slice(14, 16)} ${H < 12 ? 'am' : 'pm'}`; };
+  const day = (at, long) => { const d = dOf(at), n = Math.round((d - ui.date.today()) / 864e5); return n === 0 ? 'Today' : n === -1 ? 'Yesterday' : `${long ? WEEK[d.getDay()] : WEEK[d.getDay()].slice(0, 3)} ${d.getDate()} ${long ? MONTHS[d.getMonth()] : MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const when = (at) => `${day(at)}, ${clock(at)}`;
+  /* people, rules, imports and assistants never look alike: a face, or an icon */
+  const WHO = {
+    owen: { name: 'Owen Baptiste', role: 'HR administrator', face: 'OB', tone: 2 },
+    tamsin: { name: 'Tamsin Ferreira', role: 'Payroll manager', face: 'TF', tone: 5 },
+    grace: { name: 'Grace Lindqvist', role: 'Left on 30 November', face: 'GL', tone: 4 },
+    hannah: { name: 'Hannah Whitlock', role: 'In the staff app', face: 'HW', tone: 1 },
+    award: { name: 'Award rate update', role: 'Automatic rule', icon: 'bolt' },
+    agent: { name: 'Payroll assistant', role: 'AI, asked by Tamsin Ferreira', icon: 'sparkle' },
+    file: { name: 'Import of staff-update.csv', role: 'Started by Owen Baptiste', icon: 'upload' },
+  };
+  const face = (k) => WHO[k].icon ? `<span class="face" aria-hidden="true">${icon(WHO[k].icon)}</span>` : `<span class="ui-avatar ui-avatar--sm ui-avatar--${WHO[k].tone}" aria-hidden="true">${WHO[k].face}</span>`;
+  const FIELDS = [
+    ['Job', [['title', 'Job title'], ['team', 'Team'], ['manager', 'Manager'], ['start', 'Start date']]],
+    ['Pay and hours', [['rate', 'Hourly rate'], ['hours', 'Hours per week'], ['bank', 'Bank account'], ['leave', 'Annual leave']]],
+    ['Contact', [['phone', 'Phone'], ['email', 'Email'], ['address', 'Home address']]],
+  ];
+  const LABEL = Object.fromEntries(FIELDS.flatMap(([, f]) => f)), KEYS = Object.keys(LABEL);
+  const FIRST = { title: 'Warehouse assistant', team: 'Night shift', manager: 'Luca Moretti', start: '2 March 2026', rate: '$27.50', hours: '30', bank: 'Ending 4471', leave: '20 days a year', phone: '0491 570 156', email: 'hannah.whitlock@northgate.example', address: 'Flat 3, 88 Station Road, Preston 3072' };
+  /* oldest first; each save has a person or a machine behind it, and what it set */
+  const SAVES = [
+    { id: 's1', at: '2026-03-02T09:14', by: 'owen', set: {}, made: true },
+    { id: 's2', at: '2026-05-14T13:05', by: 'agent', set: { address: '14 Banksia Street, Thornbury 3071' }, why: 'From her change of address form' },
+    { id: 's3', at: '2026-07-01T00:05', by: 'award', set: { rate: '$28.40' }, why: 'New award rates from 1 July' },
+    { id: 's4', at: '2026-11-03T09:31', by: 'grace', set: { title: 'Warehouse supervisor', team: 'Day shift', manager: 'Imogen Clarke', rate: '$31.20', hours: '38' }, why: 'Promoted, letter signed 30 October' },
+    { id: 's5', at: '2026-12-01T00:05', by: 'award', set: { rate: '$32.80' }, why: 'New award rates from 1 December' },
+    { id: 's6', at: '2026-12-15T11:20', by: 'hannah', set: { bank: 'Ending 9026' } },
+    { id: 's7', at: '2026-12-22T14:02', by: 'file', set: { manager: 'Luca Moretti', phone: '491570156', address: '14 Banksia St' } },
+    { id: 's8', at: '2026-12-28T10:42', by: 'owen', set: { hours: '36' }, why: 'Finishes early on Fridays from January' },
+  ];
+  /* the whole record as it was after save number i, and what each save changed */
+  const recordAt = (i) => SAVES.slice(0, i + 1).reduce((r, s) => ({ ...r, ...s.set }), { ...FIRST });
+  const changesOf = (i) => Object.keys(SAVES[i].set).map((key) => ({ key, from: recordAt(i - 1)[key], to: SAVES[i].set[key] }));
+  const chg = (from, to) => `<span class="chg"><span class="ui-sr">was </span><del>${h(from)}</del>${icon('arrow-right', 'sm')}<span class="ui-sr">now </span><ins>${h(to)}</ins></span>`;
+  const JOBS = [
+    { id: 'pay', icon: 'edit', title: 'Undo the bulk edit of hourly rates', name: 'Hourly rate changed for 18 staff', who: 'Tamsin Ferreira, today, 11:30 am', n: 18 },
+    { id: 'file', icon: 'upload', title: 'Undo the import of staff-update.csv', name: 'Import of staff-update.csv', who: 'Owen Baptiste, Tue 22 Dec, 2:02 pm', n: 212, note: 'The import also added 4 new staff. They stay.' },
+    { id: 'award', icon: 'bolt', title: 'Undo the award rate update', name: 'Award rate update', who: 'Automatic rule, Tue 1 Dec, 12:05 am', n: 164, note: 'Payslips that used the new rates do not change.' },
+    { id: 'old', icon: 'upload', name: 'Import of new-starters.xlsx', who: 'Grace Lindqvist, Mon 9 Nov, 10:15 am', n: 31, no: true },
+  ];
+  /* 212 staff; the import took the first 0 off every phone number, cut 36 addresses short and brought back old managers for 6 */
+  const FIRSTN = ['Hannah', 'Ravi', 'Chloe', 'Tomasz', 'Aisha', 'Ben', 'Jun', 'Sofia', 'Noah', 'Ella', 'Dimitri', 'Mei', 'Oscar', 'Leila', 'Patrick', 'Yara', 'Samuel', 'Ingrid'];
+  const LASTN = ['Whitlock', 'Deshmukh', 'Papadakis', 'Wieczorek', 'Rahimi', 'Carmody', 'Takeda', 'Lindgren', 'Abara', 'Fitzpatrick', 'Kostas', 'Huang'];
+  const STREET = ['Banksia Street, Thornbury 3071', 'Station Road, Preston 3072', 'Mill Lane, Coburg 3058', 'Park Avenue, Reservoir 3073'], CUT = ['Banksia St', 'Station Rd', 'Mill Ln', 'Park Ave'];
+  const nameOf = (i) => i === 5 ? 'Maria-Alejandra Villanueva Castellanos' : `${FIRSTN[i % 18]} ${LASTN[(i + Math.floor(i / 36) * 5) % 12]}`;
+  const rate = (n) => `$${n.toFixed(2)}`;
+  const fill = { file: (i) => { const name = nameOf(i), e = [2, 9, 31, 44, 58, 77, 90, 121, 160].includes(i), p = i ? 110 + i : 156, s = i / 6 % 4, n = i ? 3 + i : 14;
+      return [{ name, k: 'phone', now: e ? `0491 571 ${300 + i}` : `491570${p}`, back: `0491 570 ${p}`, later: e ? (i % 2 ? 'Owen Baptiste, Wed 23 Dec' : 'In the staff app, Thu 24 Dec') : '' },
+        ...(i % 6 ? [] : [{ name, k: 'address', now: `${n} ${CUT[s]}`, back: `${n} ${STREET[s]}` }]), ...(i % 6 || i > 35 ? [] : [{ name, k: 'manager', now: 'Luca Moretti', back: 'Imogen Clarke' }])]; },
+    pay: (i) => [{ name: nameOf(i + 18), k: 'rate', now: rate(29.9 + i * .4), back: rate(28.7 + i * .4) }],
+    award: (i) => [{ name: nameOf(i), k: 'rate', now: i % 60 === 7 ? rate(36) : rate(32.8 + i % 5), back: rate(31.2 + i % 5), later: i % 60 === 7 ? 'Tamsin Ferreira, Mon 7 Dec' : '' }] };
+  let job, ROWS, FK; const load = (id) => { job = JOBS.find((j) => j.id === id); ROWS = Array.from({ length: job.n }, (_, i) => fill[id](i)).flat(); FK = [...new Set(ROWS.map((r) => r.k))]; on = new Set(FK); tab = 'back'; };
+  const app = $('#app'); let view = 'preview', on, tab = 'back', shown = 8, timer;
+  const back = () => ROWS.filter((r) => on.has(r.k) && !r.later), later = () => ROWS.filter((r) => on.has(r.k) && r.later);
+  const values = (n) => `${n} ${n === 1 ? 'value' : 'values'}`;
+  const head = (back2, title, sub) => `<header class="top">${back2 ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="tolist">${icon('arrow-left', 'sm')}Imports and bulk changes</button>` : ''}<h1>${title}</h1><p>${sub}</p></header>`;
+  const table = () => { const l = tab === 'back' ? back() : later();
+    return l.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Staff member</th><th>Field</th><th>Now</th><th>${tab === 'back' ? 'Goes back to' : 'Changed since by'}</th></tr></thead><tbody>${l.slice(0, shown).map((r) => `<tr><td data-m="title">${h(r.name)}</td><td data-m="end"><span class="ui-muted ui-num">${LABEL[r.k]}</span></td><td data-m="meta">${tab === 'back' ? `<del class="ui-muted">${h(r.now)}</del>` : h(r.now)}</td><td data-m="status" ${tab === 'back' ? 'class="is-back"' : ''}>${h(tab === 'back' ? r.back : r.later)}</td></tr>`).join('')}</tbody></table></div>${l.length > shown ? `<div class="rest"><button class="ui-btn ui-btn--sm" type="button" id="rest">Show ${Math.min(50, l.length - shown)} more</button> ${shown} of ${l.length} shown</div>` : ''}` : `<p class="rest">${on.size ? 'Nobody has changed these since.' : 'Tick at least one field.'}</p>`; };
+  const drawTable = () => { const b = back().length, l = later().length; $('#t-back').querySelector('b').textContent = b; $('#t-later').querySelector('b').textContent = l; $('#table').innerHTML = table();
+    const go = $('#go'); go.disabled = !b; go.textContent = b ? `Put back ${values(b)}` : 'Put back'; $('#say').textContent = b ? `${l ? `${values(l)} changed since then ${l === 1 ? 'stays as it is' : 'stay as they are'}. ` : ''}You can undo this for 30 days.` : ''; };
+  const draw = () => { clearInterval(timer);
+    if (view === 'list') app.innerHTML = `${head(false, 'Imports and bulk changes', 'Anything that changed many records at once can be undone for 30 days')}<ul class="ui-list ui-list--flush jobs">${JOBS.map((j) => { const inner = `<span class="face">${icon(j.icon)}</span><span class="ui-two ui-two--wrap"><span>${j.name}</span><small>${j.who}. ${j.n} staff${j.no ? ', older than 30 days' : ''}</small></span><span class="ui-list__end">${j.no ? '<span class="ui-muted ui-small">Too old to undo</span>' : icon('chevron-right', 'sm')}</span>`; return `<li>${j.no ? `<div class="ui-list__row">${inner}</div>` : `<button class="ui-list__row" type="button" data-job="${j.id}">${inner}</button>`}</li>`; }).join('')}</ul>`;
+    if (view === 'preview') { app.innerHTML = `${head(true, job.title, `${job.who}. It changed ${job.n} staff.`)}
+      <div class="cols"><section aria-labelledby="f-t"><h2 id="f-t">Fields to put back</h2><div class="pick">${FK.map((k) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-k="${k}" ${on.has(k) ? 'checked' : ''}><span>${LABEL[k]} <span class="ui-muted ui-num">${ROWS.filter((r) => r.k === k).length}</span></span></label>`).join('')}</div>${job.note ? `<p class="note">${job.note}</p>` : ''}</section>
+      <section><div class="ui-figs" role="tablist" aria-label="What happens to the values"><button class="ui-fig" role="tab" id="t-back" data-value="back" aria-controls="table" aria-selected="${tab === 'back'}"><b></b><span>Go back</span></button><button class="ui-fig" role="tab" id="t-later" data-value="later" aria-controls="table" aria-selected="${tab === 'later'}"><b></b><span>Changed since, stay</span></button></div><div id="table"></div></section></div>
+      <div class="foot" data-ui-foot><p id="say"></p><button class="ui-btn ui-btn--primary" type="button" id="go"></button></div>`; drawTable(); }
+    if (view === 'running') { let n = 0; const all = back().length; app.innerHTML = `${head(false, job.title, 'You can leave this page. It goes on by itself.')}<div class="run"><progress class="ui-progress" max="${all}" value="0" aria-label="Putting values back"></progress><p id="n" class="ui-num">0 of ${all} values put back</p></div>`;
+      if (ui.state === 'running') { $('progress').value = 96; $('#n').textContent = `96 of ${all} values put back`; } else timer = setInterval(() => { n = Math.min(all, n + 12); $('progress').value = n; $('#n').textContent = `${n} of ${all} values put back`; if (n === all) { view = 'done'; draw(); app.focus(); } }, 90); }
+    if (view === 'done') { const b = back(), l = later(); app.innerHTML = `${head(true, job.name, job.who)}<div class="res"><div class="ui-alert ui-alert--good" role="status">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${b.length} values are back as they were before</p><p>${FK.filter((k) => on.has(k)).map((k) => LABEL[k]).join(', ')}. By you, today, 2:52 pm.</p></div><button class="ui-btn ui-btn--sm" type="button" id="redo">Undo this</button></div>
+      ${l.length ? `<section class="job"><h2>${l.length} values stayed, because somebody changed them since</h2><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Staff member</th><th>Field</th><th>Now</th><th>Changed since by</th></tr></thead><tbody>${l.map((r) => `<tr><td data-m="title">${h(r.name)}</td><td data-m="end"><span class="ui-muted ui-num">${LABEL[r.k]}</span></td><td data-m="meta">${h(r.now)}</td><td data-m="status">${h(r.later)}</td></tr>`).join('')}</tbody></table></div></section>` : ''}</div>`; } };
+  const go = (v) => { view = v; shown = 8; draw(); scrollTo(0, 0); app.focus(); };
+  app.addEventListener('change', (e) => { const k = e.target.dataset.k; if (!k) return; e.target.checked ? on.add(k) : on.delete(k); shown = 8; drawTable(); ui.say(`${back().length} values go back`); });
+  app.addEventListener('ui:change', (e) => { if (e.target.closest('.ui-figs')) { tab = e.detail.value; shown = 8; drawTable(); } });
+  app.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'tolist') go('list');
+    if (b.dataset.job) { load(b.dataset.job); go('preview'); }
+    if (b.id === 'rest') { const n = shown; shown += 50; drawTable(); const tr = $$('#table tbody tr')[n]; tr.tabIndex = -1; tr.focus(); }
+    if (b.id === 'go') go('running');
+    if (b.id === 'redo') { go('preview'); toast('The changed values are in place again'); } });
+  const start = () => { const s = ui.state; load('file'); if (s === 'one-field') on = new Set(['phone']); shown = 8; view = { 'choose-change': 'list', running: 'running', done: 'done' }[s] || 'preview'; if (s === 'changed-since') tab = 'later'; draw(); };
+  document.addEventListener('ui:state', start); start();
+}
+</script>
+</body>
+</html>

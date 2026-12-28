@@ -23,7 +23,7 @@ Rebuild it with the product's own components.
 ## Flow
 
 1. The banner is already there when the page opens, or it comes in at the top and pushes the page down once
-2. Press the button: it does the thing or opens the details. While it works the button shows a spinner
+2. Press the button: it does the thing, or opens what is needed to do it. "Choose a plan" opens the plans and never picks one by itself. While it works the button shows a spinner
 3. When the cause is gone the same banner changes to a success line that can be closed
 
 ## Behaviour
@@ -34,7 +34,7 @@ Rebuild it with the product's own components.
 - Mode stays until somebody leaves the mode
 - Text wraps and is never cut off with dots
 - Only one banner at a time. For more, see the combined banner
-- For half a second after the page has moved, a press is ignored, so a double press cannot hit what has come under the pointer
+- When a press moves the page or opens a dialog, a second press on the same spot within half a second is dropped. A press anywhere else counts at once
 
 ## States
 
@@ -80,8 +80,8 @@ Text wraps to 2 or 3 lines with the button below it, at the left. The cross stay
 
 ## Tested by agents, not by people
 
-- Feel: One line, read in a second. The answer to a press appears in the same place.
-- Reached 8 of 10 goals, 1 presses on average, ease 5.4 of 7
-- Easy: What it means and what to do fit in one line, two or three on a phone; Seven kinds can be told apart by icon, colour and words
-- Hard: After closing there is no place to read it again
+- Feel: Read in one line, and the answer to a press appears in the same line.
+- Reached 8 of 10 goals, 0.7 presses on average, ease 5.4 of 7
+- Easy: The bold words alone say what is the matter; Icon, tint and words tell the seven kinds apart, also in the dark theme
+- Hard: Once closed there is no place to read it again
 - Verdict: ship

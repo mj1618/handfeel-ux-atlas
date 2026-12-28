@@ -4,7 +4,7 @@
 The most urgent request is open on the page, ready to answer. The rest waits below.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Clients who visit a few times, from an email, to do one thing: trades, accountants, lawyers, agencies, clinics.
 - Avoid when: Clients work in it every day, or mostly come to look something up.
@@ -35,12 +35,15 @@ Rebuild it with the product's own components. Not tested yet.
 
 - The request with the earliest date is the next step. A late one is always first
 - The next request does not open by itself. The client presses Next, so the page never changes under the pointer
-- For half a second after an answer the page ignores a second press, so a double-click cannot answer the next request
+- For half a second after an answer the page ignores presses, so a double press cannot hit what moved up
 - A message offers Undo for 6 seconds after choosing, approving and sending a file. A card payment has no Undo, so its button carries the amount
 - Order button names the choice: "Order light stone". A choice can be changed until the order goes out, and the line says until when
 - The second button is always a way out: "Ask Laura first", "Ask for a change", "I do not have it"
 - What one of the two clients answers counts for both, and the line says who did it: "Daniel approved the extra lighting"
 - Sent is not checked, and a bank transfer on its way is not paid. Each has its own words
+- After "Ask for a change" or "Ask Laura first" the request stays open and says so: "You asked for a change today. The answer comes within one working day."
+- A half-written message, a typed signature and a chosen option survive a closed window and a redraw of the page
+- "I need more time" and "I do not know what you mean" keep the request open with that answer on it. "Sent another way" and "does not apply" take it off the count
 
 ## States
 
@@ -88,3 +91,11 @@ One column: title, next step, after that, what we are doing, links, contact. The
 - [Portal with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/portal-with-tabs.md): An overview lists what is waiting. Each kind of thing has its own tab with a count.
 - [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+
+## Tested by agents, not by people
+
+- Feel: You arrive and the question is already in front of you. Everything else waits quietly.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 5.9 of 7
+- Easy: The urgent request needs no press to open and two to answer, the fewest of all; The box says what happened and offers the next one by name; With nothing to do, the page says so and shows what the firm is doing
+- Hard: On a phone the state of the work and the files are below the five requests; Every other request opens in a window, so there are two ways to answer
+- Verdict: ship

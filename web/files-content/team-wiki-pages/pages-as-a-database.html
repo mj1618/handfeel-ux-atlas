@@ -45,7 +45,7 @@ h1.is-edit { margin: -4px -8px !important; padding: 4px 8px; border-radius: var(
   .only-phone { display: inline-flex; } .top { padding: 0 var(--sp-3); gap: var(--sp-1); } .top .find, .top .not-phone { display: none; }
   .wiki h1 { font-size: 22px; line-height: 28px; }
 }
-@media (max-width: 560px) { .wiki__top { flex-direction: column; } .wiki__name { flex: none; } .keep { flex-wrap: wrap; } .keep .ui-input { flex: 1 0 100%; } .keep .ui-btn { flex: 1; } }
+@media (max-width: 560px) { .wiki__crumbs [aria-current] { display: none; } .wiki__top { flex-direction: column; } .wiki__name { flex: none; } .keep { flex-wrap: wrap; } .keep .ui-input { flex: 1 0 100%; } .keep .ui-btn { flex: 1; } }
 
 /* ---- this option: Wiki pages as a database table ---- */
 main { outline: 0; min-width: 0; } .bar { padding: var(--sp-5) var(--sp-6) 0; } .bar h1 { margin: 0 0 var(--sp-3); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
@@ -212,25 +212,28 @@ function blocksHtml(p) {
     : `<${k}>${a.map((x, n) => `<li data-b="${i}.${n}">${inline(x)}</li>`).join('')}</${k}>`).join('');
 }
 const bodyHtml = (p) => p.html ?? blocksHtml(p);
-function lines(p) { if (p.html) { const d = document.createElement('div'); d.innerHTML = p.html; return $$('p, li, tr, h2, div', d).map((e) => e.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean); } return p.blocks.flatMap(([k, a, b]) => k === 't' ? b.map((r) => r.map(plain).join(': ')) : Array.isArray(a) ? a.map(plain) : [plain(a)]); }
+function lines(p) { if (p.html) { const d = document.createElement('div'); d.innerHTML = p.html; return $$('p, li, tr, h2, div', d).map((e) => (e.matches('tr') ? [...e.cells].map((c) => c.textContent).join(': ') : e.textContent).replace(/\s+/g, ' ').trim()).filter(Boolean); } return p.blocks.flatMap(([k, a, b]) => k === 't' ? b.map((r) => r.map(plain).join(': ')) : Array.isArray(a) ? a.map(plain) : [plain(a)]); }
 
-/* search: every word must be in the page. Title first, then the one line, then the text. */
+/* search: small words do not count, and a word counts from its start. Pages with every word come first: title, then the one line, then the text. Under them the pages with some of the words. */
+const asWords = (q) => { const w = q.toLowerCase().match(/[\p{L}\p{N}$][\p{L}\p{N}$-]*/gu) ?? [], few = w.filter((x) => !/^(a|an|the|to|of|in|on|at|it|is|are|be|and|or|how|do|does|did|i|we|you|my|our|me|for|from|can|could|may|must|should|what|when|where|who|which|why|with|has|have|this|that|now)$/.test(x)); return [...new Set(few.length ? few : w)]; };
+const hasWord = (t, w) => { const l = ` ${t.toLowerCase()}`, x = w.length > 4 ? w.replace(/s$/, '') : w; return [' ', '-', '(', '$', '"'].some((c) => l.includes(c + x)); };
 function search(q) {
-  const words = q.toLowerCase().split(/\s+/).filter((w) => w && !/^(a|the|to|of|how|do|i|my|for|is|what|when)$/.test(w)); if (!words.length) return [];
-  const all = (t) => words.every((w) => t.toLowerCase().includes(w));
-  return P.map((p) => {
-    const text = p.lock ? [] : lines(p), hay = [p.title, p.aka ?? '', p.lock ? '' : p.sum, topic(p.topic).name, name(p.owner), ...text].join(' '); if (!all(hay)) return null;
-    const inTitle = all(p.title), t = p.title.toLowerCase(), score = (t.startsWith(words[0]) && inTitle ? 60 : inTitle ? 45 : all(`${p.title} ${p.aka ?? ''}`) ? 30 : all(`${p.title} ${p.sum}`) ? 20 : 5) + Math.min(9, p.reads / 25) - (stateOf(p) === 'none' ? 12 : 0);
-    const best = !inTitle && text.find(all) || !inTitle && text.find((l) => words.some((w) => l.toLowerCase().includes(w)));
-    return { p, score, line: best || p.sum };
-  }).filter(Boolean).sort((a, b) => b.score - a.score);
+  const words = asWords(q); if (!words.length) return [];
+  const all = (t) => words.every((w) => hasWord(t, w)), found = P.map((p) => {
+    const text = p.lock ? [] : lines(p), hay = [p.title, p.aka ?? '', p.lock ? '' : p.sum, topic(p.topic).name, name(p.owner), STATES[stateOf(p)][0], ...text].join(' '), n = words.filter((w) => hasWord(hay, w)).length; if (!n) return null;
+    const inTitle = all(p.title), few = n < words.length, score = few ? 10 * n / words.length + words.filter((w) => hasWord(p.title, w)).length + p.reads / 250 : (inTitle ? hasWord(p.title.split(' ')[0], words[0]) ? 60 : 45 : all(`${p.title} ${p.aka ?? ''}`) ? 30 : all(`${p.title} ${p.sum}`) ? 20 : 5) + Math.min(9, p.reads / 25) - (stateOf(p) === 'none' ? 12 : 0);
+    const best = !inTitle && text.find(all) || !inTitle && text.find((l) => words.some((w) => hasWord(l, w)));
+    return { p, score, few, line: best || p.sum };
+  }).filter(Boolean).sort((a, b) => a.few - b.few || b.score - a.score), full = found.filter((h) => !h.few);
+  return full.length > 2 ? full : [...full, ...found.filter((h) => h.few).slice(0, 4 - full.length)];
 }
-const hitHtml = ({ p, line }, q) => `<span class="hit"><b>${ui.mark(p.title, q)}</b><small>${ui.mark(line, q)}</small><small>${esc(topic(p.topic).name)}${p.lock ? ', only for some people' : stateOf(p) === 'ok' ? '' : `, ${STATES[stateOf(p)][0].toLowerCase()}`}</small></span>`;
+const hitHtml = ({ p, line }, q) => `<span class="hit"><b>${ui.mark(p.title, asWords(q).join(' '))}</b><small>${ui.mark(line, asWords(q).join(' '))}</small><small>${esc(topic(p.topic).name)}${p.lock ? ', only for some people' : stateOf(p) === 'ok' ? '' : `, ${STATES[stateOf(p)][0].toLowerCase()}`}</small></span>`;
 const findIn = $('#find-in'), findList = $('#find-list');
 const findNav = ui.listbox(findIn, findList, { first: true, pick(o) { if (!o.dataset.id) return; ui.close('find'); go(`p/${o.dataset.id}`); } });
 function drawFind() {
   const q = findIn.value.trim(), hits = q ? search(q) : [...P].sort((a, b) => b.reads - a.reads).slice(0, 6).map((p) => ({ p, line: p.sum }));
-  findList.innerHTML = hits.length ? `<div class="ui-listbox__label">${q ? `${hits.length} ${hits.length === 1 ? 'page' : 'pages'}` : 'Read most this month'}</div>${hits.map((h) => `<div class="ui-option" role="option" data-id="${h.p.id}">${h.p.lock ? `<span class="mark">${ui.icon('lock', 'sm')}</span>` : mark(h.p, false)}${hitHtml(h, q)}</div>`).join('')}` : `<div class="none"><b>Nothing written about “${esc(q)}”</b>Try one other word, or start the page yourself.</div>`;
+  const opt = (h) => `<div class="ui-option" role="option" data-id="${h.p.id}">${h.p.lock ? `<span class="mark">${ui.icon('lock', 'sm')}</span>` : mark(h.p, false)}${hitHtml(h, q)}</div>`, full = hits.filter((h) => !h.few), few = hits.filter((h) => h.few), head = (t) => `<div class="ui-listbox__label">${t}</div>`;
+  findList.innerHTML = hits.length ? `${full.length ? head(q ? `${full.length} ${full.length === 1 ? 'page' : 'pages'}` : 'Read most this month') : ''}${full.map(opt).join('')}${few.length ? head(full.length ? 'With some of the words' : 'No page has all these words. Closest:') : ''}${few.map(opt).join('')}` : `<div class="none"><b>Nothing written about “${esc(q)}”</b>Try one other word, or start the page yourself.</div>`;
   $('#find-foot').innerHTML = q ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="find-new">${ui.icon('plus', 'sm')}New page “${esc(q)}”</button>` : `Looks inside all ${P.length} pages`; findNav.refresh();
 }
 findIn.oninput = drawFind; $('#find').addEventListener('ui:open', () => { findIn.value = ''; drawFind(); findIn.focus(); });
@@ -258,7 +261,7 @@ function noticeHtml(p, only = ['draft', 'none', 'twin', 'late', 'due', 'report']
   if (only.includes('draft') && p.draft) out.push(`<div class="ui-alert ui-alert--info">${ui.icon('edit')}<div class="ui-alert__body"><p class="ui-alert__title">You have changes here that are not saved</p></div><button class="ui-btn ui-btn--sm" data-do="resume">Go on writing</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-do="drop">Throw away</button></div>`);
   if (only.includes('none') && s === 'none') out.push(`<div class="ui-alert ui-alert--bad">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Nobody looks after this page</p><p>It was last checked on ${day(p.checked, true)}. ${twin ? `<a class="ui-link" href="#/p/${twin.id}">${esc(twin.title)}</a> covers the same thing and was checked on ${day(twin.checked)}.` : `Ask ${first(topic(p.topic).keeper)} before you rely on it.`}</p></div><button class="ui-btn ui-btn--sm" data-do="take">Take it over</button></div>`);
   if (only.includes('twin') && twin && s !== 'none') out.push(`<div class="ui-alert ui-alert--info">${ui.icon('copy')}<div class="ui-alert__body"><p class="ui-alert__title">There are two pages on this</p><p>The other one is <a class="ui-link" href="#/p/${twin.id}">${esc(twin.title)}</a>, checked on ${day(twin.checked)}. Keep one of them.</p></div></div>`);
-  if (only.includes('late') && s === 'late') out.push(`<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">This page may be out of date</p><p>${p.owner === YOU ? 'You were' : `${first(p.owner)} was`} to check it by ${day(nextCheck(p))}.</p></div>${p.owner === YOU ? '<button class="ui-btn ui-btn--sm" data-do="right">Still right</button>' : p.asked ? '<span class="ui-small">Asked just now</span>' : `<button class="ui-btn ui-btn--sm" data-do="ask">Ask ${first(p.owner)} to check</button>`}</div>`);
+  if (only.includes('late') && s === 'late') out.push(`<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">This page may be out of date</p><p>${p.by !== p.owner ? 'Its check was due on' : `${p.owner === YOU ? 'You were' : `${first(p.owner)} was`} to check it by`} ${day(nextCheck(p))}.</p></div>${p.owner === YOU ? '<button class="ui-btn ui-btn--sm" data-do="right">Still right</button>' : p.asked ? '<span class="ui-small">Asked just now</span>' : `<button class="ui-btn ui-btn--sm" data-do="ask">Ask ${first(p.owner)} to check</button>`}</div>`);
   if (only.includes('due') && s === 'due' && p.owner === YOU) out.push(`<div class="ui-alert ui-alert--info">${ui.icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">Check this by ${day(nextCheck(p))}</p></div><button class="ui-btn ui-btn--sm" data-do="right">Still right</button></div>`);
   if (only.includes('report') && p.reported) out.push(`<div class="ui-alert ui-alert--info">${ui.icon('flag')}<div class="ui-alert__body"><p class="ui-alert__title">You told ${first(p.reported.to)} about a problem</p><p>“${esc(p.reported.text)}”</p></div></div>`);
   return out.join('');

@@ -88,9 +88,9 @@ The date tile stays at the left and the text wraps next to it, with Details belo
 
 ## Tested by agents, not by people
 
-- Feel: The date is the first thing you see, and Details answers the next three questions.
-- Reached 10 of 10 goals, 1 presses on average, ease 6.2 of 7
-- Easy: What stops, what goes on and what happens to your work, one press away; During the work an invoice can still be sent; it says Goes out later
-- Hard: Once hidden and the message is gone, the hours cannot be looked up; On a phone the open details fill most of the first screen
-- Still open: The minutes count down in real time; the change from one phase to the next was looked at through the demo states, not waited for
+- Feel: The date comes first, and Details answers the next three questions.
+- Reached 10 of 10 goals, 1 presses on average, ease 6.1 of 7
+- Easy: During the work Send still answers: the invoice says Goes out later and the banner counts it; Add to calendar saves a file with one press
+- Hard: Once it is hidden and the message is gone, the hours cannot be looked up; On a phone the open details push the page down by most of a screen
+- Still open: The change from one phase to the next was looked at through the demo states, not waited for
 - Verdict: ship

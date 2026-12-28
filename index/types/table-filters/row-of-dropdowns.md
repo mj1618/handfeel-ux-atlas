@@ -41,6 +41,7 @@ Rebuild it with the product's own components.
 - Ranges include both ends. From larger than To is swapped when the field is left, without a complaint
 - Pressing the chosen range again takes it off
 - Long lists (200 cities) are ordered by how many rows they hold. The search matches anywhere in the word and marks what matched
+- When more values fit than can be shown, the last one in view is cut in half, so it is plain that the list goes on.
 - When filtering takes time, the old rows stay in view, in grey, under a thin moving line. The controls can still be used, and only the last change counts
 - Every change is written to the page address, so a reload, a bookmark or a sent link opens the same list. The address is replaced, not added to the history: Back leaves the page in one press.
 
@@ -64,7 +65,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The search box takes its own line. The filters stay one row that scrolls sideways, with the last one cut off so it is clear that there are more. "Clear 2" stands first, then the filters that are on, then the rest, and the row goes back to its start after a change, so what is on is seen without a swipe. A box opens from the bottom as a sheet with 48 px rows, a title and a cross. With more than five filters use one button and a sheet with a count instead.
+The search box takes its own line. The filters stay one row that scrolls sideways, with the last one cut off so it is clear that there are more. "Clear 2" stands first, then the filters that are on, then the rest, and the row goes back to its start after a change, so what is on is seen without a swipe. A box opens from the bottom as a sheet with 48 px rows, a title and a cross. With more than five filters use one button and a sheet with a count instead. While somebody searches in it, the sheet keeps the height it opened with, so the search line stays under the thumb.
 
 ## Accessibility
 
@@ -95,9 +96,9 @@ The search box takes its own line. The filters stay one row that scrolls sideway
 
 ## Tested by agents, not by people
 
-- Feel: Nothing to work out: read the row, press the field, tick. The row itself then says why the list is short.
-- Reached 10 of 10 goals, 4.7 presses on average, ease 5.6 of 7
-- Easy: The first press was right for every goal; Set filters read as field and value: "Employees: 50 or fewer"; The empty list names the filter to take out and how many companies come back
-- Hard: Leaving a value out means ticking all the others; On a phone the fields at the end of the row take one or two swipes
-- Still open: Minor: with three long filters set, the row breaks into two lines at 768 px.
+- Feel: Nothing to work out. Read the row, press the field, tick, press the next field. The row itself then says why the list is short.
+- Reached 10 of 10 goals, 4.5 presses on average, ease 6.3 of 7
+- Easy: The next dropdown opens with one press while the last one is still open; Set filters read as field and value: "Yearly value: £20,000 or more"; The empty list says what to take out and how many companies come back
+- Hard: Leaving a value out means ticking all the others; On a phone the later fields and the third filter that is on take a swipe
+- Still open: Minor: with three long filters set, the row breaks into two lines at 768 px.; Minor: buttons grow when they are set, so the ones after them move sideways.
 - Verdict: ship

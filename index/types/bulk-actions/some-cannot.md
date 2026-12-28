@@ -38,7 +38,7 @@ Rebuild it with the product's own components.
 - One reason per record: the first that applies, the most final one first (done already, not your right, too early, something missing)
 - Reasons that can be mended here come first in the right list
 - More than 7 under one heading: the first 5 and "Show 4 more"
-- Unticking in the dialog is the same as unticking the row in the table. Closing keeps it. With nothing ticked the main button is off
+- Unticking in the dialog is the same as unticking the row in the table. Closing keeps it. So does a half-typed postcode while other things change. With nothing ticked the main button is off
 - Not in the demo: check the same rules again on the server. A record that changed in between is left out and the result says so
 - Never grey out an action without saying why
 
@@ -50,17 +50,18 @@ Rebuild it with the product's own components.
 - Mended: the record moves across and the numbers change
 - Wrong postcode typed: message beside the field, nothing moves
 - Asked: the button becomes "Asked"
+- Selection cleared: a toast with Bring back
 - Done: toast with the count and Undo, left-outs still selected
 
 ## Keyboard
 
-- Tab: through what can be mended, then the foot
+- Tab: Close, the checkboxes on the left, what can be mended, then the foot. On a phone what can be mended comes first
 - Enter in the postcode field: add it; the focus goes to the main button
 - Space on a checkbox: leave that one out, or take it back. Escape: close without shipping; once more: clear the selection
 
 ## On a phone
 
-The dialog is a sheet. The left-out list comes first, because it is the news; the button with the count stays at the bottom. The bar at the bottom edge keeps "Ship 6 of 10".
+The dialog is a sheet. The left-out list comes first, because it is the news; the title and the button, both with the count, stay in place while the lists scroll. The sheet always opens at its top. The bar at the bottom edge keeps "Ship 6 of 10".
 
 ## Accessibility
 
@@ -93,8 +94,8 @@ The dialog is a sheet. The left-out list comes first, because it is the news; th
 ## Tested by agents, not by people
 
 - Feel: The awkward questions are answered before the press, and what is left over is still ticked afterwards.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 6.5 of 7
-- Easy: "Ship 6 of 10" was in the bar before anything was opened; Four orders, four reasons, each with its name; A missing postcode was typed right there and the order joined the others
-- Hard: An extra dialog each time the selection is mixed; On a phone the title scrolls away with the list. The button still says how many; "Ask them" sends at once and cannot be taken back; Four order numbers from a message had to be found by eye: there is no search
-- Still open: On a phone the sheet's title scrolls out of sight with the content
+- Reached 10 of 10 goals, 2 presses on average, ease 6.5 of 7
+- Easy: "Ship 6 of 10" was in the bar before anything was opened; Four orders, four reasons, each with its name; A missing postcode was typed right there and the order joined the others; The left-out orders stayed ticked for the next step
+- Hard: An extra dialog each time the selection is mixed; "Ask them" sends at once and cannot be taken back; On a phone the orders that will go are below the reasons, so leaving one out needs scrolling
+- Still open: "Ask them" has no way back
 - Verdict: ship

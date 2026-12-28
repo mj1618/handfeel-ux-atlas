@@ -4,7 +4,7 @@
 Missing documents on top, each with its own upload box. Shared folders below.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Accountants, lawyers, lenders and HR, where work waits for papers and both sides send files.
 - Avoid when: Files play a small part. Then a Files page behind another layout is enough.
@@ -37,13 +37,16 @@ Rebuild it with the product's own components. Not tested yet.
 - PDF or photo up to 20 MB. A larger file is refused at once, with its name and a way out
 - A sent file also lands in the folder "From you"
 - Files sort by date, newest first. "New" goes away when the file is opened
-- Search looks in name, kind and folder, inside the chosen folder, and marks what it found
+- Search looks in name, kind, folder and other words people use, so "agreement" finds the contract. It stays inside the chosen folder and marks what it found
 - A message offers Undo for 6 seconds after choosing, approving and sending a file. A card payment has no Undo, so its button carries the amount
-- After "I do not have it" the line keeps the answer and says when the contact replies
+- "I need more time" and "I do not know what you mean" keep the request open with that answer on it. "Sent another way" and "does not apply" take it off the count
+- After "Ask for a change" or "Ask Laura first" the request stays open and says so: "You asked for a change today. The answer comes within one working day."
+- A half-written message, a typed signature and a chosen option survive a closed window and a redraw of the page
+- For half a second after an answer the page ignores presses, so a double press cannot hit what moved up
 
 ## States
 
-- All in: "Your files", and "We have every document we need"
+- All in: "Your files", and "We have every document we need". Just after the last one is sent: "You answered every request. Laura checks it and writes to you."
 - Sent back: badge "Sent back" and the reason from the firm in place of the usual one
 - New project: one folder, no requests, and a line that says when documents are asked for
 - No search result: the words that were searched and "Show all files"
@@ -58,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Each request stacks, with the upload as a button that says "Choose a file or photo" and opens camera or files. Folders become a strip of buttons that scrolls. Table rows become two lines.
+Each request stacks, with the upload as a button that says "Choose a file or photo" and opens camera or files. Folders become a strip of buttons that scrolls. Table rows become two lines. When a request of another kind is due earlier, it stands as one row right under the title, because the side column is far below.
 
 ## Accessibility
 
@@ -82,6 +85,15 @@ Each request stacks, with the upload as a button that says "Choose a file or pho
 
 ## Also consider
 
+- [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
 - [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
 - [Files with a readme](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/readme-and-files.md) in Project home pages: Folders and files come first, and the readme below them explains where to start.
 - [Next step first](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/next-step-first-portal.md): The most urgent request is open on the page, ready to answer. The rest waits below.
+
+## Tested by agents, not by people
+
+- Feel: A clear list of what is missing, and a tidy shelf below it. Other matters feel like guests.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.1 of 7
+- Easy: Each missing paper has its own box, its date and what counts as right; Search and folders narrow the list at once; "I do not have it" gives an honest way out, and more time keeps the request open
+- Hard: On a phone, approving and paying come after the whole list of files; Whether the work is on time takes a page change
+- Verdict: ship

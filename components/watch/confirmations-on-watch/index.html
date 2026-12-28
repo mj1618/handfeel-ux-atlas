@@ -19,25 +19,26 @@
   .cow-list::-webkit-scrollbar { display: none; }
   .cow-list h1 { margin: 0 8px 6px; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--accent); }
   .cow-list ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
-  .cow-row { position: relative; height: 54px; border-radius: 14px; overflow: hidden; }
+  .cow-row { position: relative; min-height: 54px; border-radius: 14px; overflow: hidden; }
   .cow-row.is-drag, .cow-row.is-open { background: var(--bad); }
-  .cow-main { position: absolute; inset: 0; width: 100%; padding: 0 12px; text-align: left; border-radius: 14px; background: var(--surface-2) !important; touch-action: pan-y !important; transition: transform var(--dur-2) var(--ease-out); }
+  .cow-main { position: relative; display: block; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; border-radius: 14px; background: var(--surface-2) !important; touch-action: pan-y !important; transition: transform var(--dur-2) var(--ease-out); }
   .cow-row.is-drag .cow-main { transition: none; }
   .cow-main b, .cow-main small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .cow-main b { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .cow-main b { font-size: 15px; line-height: 20px; font-weight: 600; white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   .cow-main small { font-size: 13px; line-height: 17px; color: var(--text-muted); }
   .cow-bin { position: absolute; right: 0; top: 0; bottom: 0; width: 64px; display: grid; place-items: center; color: var(--bg) !important; visibility: hidden; }
   .is-drag .cow-bin, .is-open .cow-bin { visibility: visible; }
-  .cow-gone { background: none; border: 1.5px dashed var(--border); display: flex; align-items: center; justify-content: space-between; padding-left: 11px; font-size: 14px; color: var(--text-muted); }
-  .cow-gone button { height: 100%; min-width: 88px; color: var(--accent); font-size: 16px; font-weight: 700; }
+  .cow-gone { background: none; border: 1.5px dashed var(--border); display: flex; align-items: center; justify-content: space-between; padding-left: 11px; font-size: 13px; line-height: 17px; color: var(--text-muted); }
+  .cow-gone span { flex: 1; min-width: 0; } .cow-gone b { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14px; font-weight: 500; color: var(--text); }
+  .cow-gone button { align-self: stretch; border-radius: 13px; min-width: 74px; color: var(--accent); font-size: 16px; font-weight: 700; }
   .cow-none { padding: 40px 16px; text-align: center; font-size: 15px; color: var(--text-muted); }
 
-  .cow-ask { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 14px 10px 14px; background: var(--bg); text-align: center; animation: cow-up var(--dur-2) var(--ease-out); }
+  .cow-ask { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 14px 10px 14px; background: var(--bg); text-align: center; touch-action: none; animation: cow-up var(--dur-2) var(--ease-out); }
   @keyframes cow-up { from { transform: translateY(24px); } }
   .cow-words { flex: 1; display: flex; flex-direction: column; justify-content: center; }
   .cow-ask h2 { margin: 0 4px 4px; font-size: 18px; line-height: 21px; font-weight: 700; text-wrap: balance; }
   .cow-ask p { margin: 0 4px; font-size: 14px; line-height: 18px; color: var(--text-muted); text-wrap: balance; }
-  .cow-ask button { height: 46px; flex: none; border-radius: 23px; font-size: 16px; font-weight: 600; background: var(--surface-2); }
+  .cow-ask button { touch-action: none !important; height: 46px; flex: none; border-radius: 23px; font-size: 16px; font-weight: 600; background: var(--surface-2); }
   .cow-ask .cow-do { background: var(--bad); color: var(--bg); }
   .cow-ask button:focus-visible { outline-offset: 2px; outline-width: 2px; }
   .cow-ask button[aria-disabled=true] { cursor: default; }
@@ -53,7 +54,7 @@
 
 <script>
 (() => {
-  const $ = (id) => document.getElementById('cow-' + id);
+  const cow = document.getElementById('cow'), $ = (id) => document.getElementById('cow-' + id);
   const list = $('list'), ul = $('ul'), ask = $('ask');
   const BIN = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.75h13M7.75 5.5V3.25h4.5V5.5M5 5.75l.75 11h8.5l.75-11M8.5 9v4.5M11.5 9v4.5"/></svg>';
 
@@ -66,7 +67,10 @@
     { id: 5, name: 'Board call', when: '16:00', owner: 'Dana' },
     { id: 6, name: 'Collect signed contract from Harbour Bakery', when: '17:30' },
   ].map((o) => ({ ...o, state: 'here' }));
-  let open = null, back = null;
+  let open = null, back = null, held = false;
+  /* A focus ring only for somebody who uses keys. */
+  let keys = false;
+  addEventListener('keydown', () => { keys = true; }, true); addEventListener('pointerdown', () => { keys = false; }, true);
 
   /* ---- the list ---- */
   function draw() {
@@ -78,7 +82,9 @@
       li.dataset.id = o.id;
       if (o.state === 'gone') {
         li.className = 'cow-row cow-gone';
-        li.innerHTML = '<span>Deleted</span><button type="button">Undo</button>';
+        li.innerHTML = '<span><b></b>Deleted</span><button type="button">Undo</button>';
+        li.querySelector('b').textContent = o.name;
+        if (o.tall) li.style.height = o.tall + 'px'; // the rows below stay where they are
         li.lastChild.setAttribute('aria-label', 'Undo, bring back ' + o.name);
         li.lastChild.onclick = () => { if (performance.now() - o.at > 400) restore(o); }; // the tail of a double tap is not an answer
       } else {
@@ -121,33 +127,37 @@
       if (x0 === null) return;
       x0 = null; li.classList.remove('is-drag');
       if (!moved) return;
+      setTimeout(() => { moved = false; }); // after the click this drag may bring along
       const at = base + dx;
       if (e.type === 'pointercancel') reveal(li, base < 0);
       else if (at < -130) remove(o);           // all the way: no second tap
       else reveal(li, at < -32);
     };
     main.addEventListener('pointerup', end); main.addEventListener('pointercancel', end);
-    main.addEventListener('click', () => { if (moved) { moved = false; return; } const on = open !== li; reveal(li, on); });
+    main.addEventListener('click', () => { if (moved) { moved = false; return; } if (performance.now() - (o.home || 0) < 400) return; const on = open !== li; reveal(li, on); }); // nor is it a wish to open the row that just came back
   }
 
   /* ---- small loss: do it, offer undo in the same place ---- */
   function remove(o) {
     if (o.people || o.owner) { question(o); return; }
-    const keys = document.activeElement?.matches(':focus-visible');
-    o.state = 'gone'; o.at = performance.now(); open = null;
+    o.tall = rowOf(o).offsetHeight; o.state = 'gone'; o.at = performance.now(); open = null;
     draw();
     if (!hf.preview) rowOf(o).lastChild.focus({ preventScroll: true, focusVisible: keys });
     hf.announce(o.name + ' deleted. Undo.');
-    const wait = () => { o.timer = setTimeout(() => {
+    const wait = (ms = 10000) => { o.timer = setTimeout(() => {
       if (o.state !== 'gone') return;
-      if (rowOf(o)?.lastChild.matches(':focus-visible')) return wait();  // still being considered
-      o.state = 'out'; draw();
-    }, 10000); };
-    wait();
+      const li = rowOf(o), here = li.contains(document.activeElement);
+      if (here && li.lastChild.matches(':focus-visible')) return wait();  // still being considered
+      if (held || open) return wait(1000);                                // never move the rows under a finger
+      const next = li.nextElementSibling ?? li.previousElementSibling;
+      o.state = 'out'; li.remove(); $('none').hidden = items.some((i) => i.state !== 'out');
+      if (here && !hf.preview) next?.lastChild.focus({ preventScroll: true, focusVisible: false });
+    }, ms); };
+    wait(10000);
   }
   function restore(o) {
-    clearTimeout(o.timer); o.state = 'here'; draw();
-    if (!hf.preview) rowOf(o).lastChild.focus({ preventScroll: true });
+    clearTimeout(o.timer); o.state = 'here'; o.home = performance.now(); open = null; draw();
+    if (!hf.preview) rowOf(o).lastChild.focus({ preventScroll: true, focusVisible: keys });
     hf.announce(o.name + ' is back.');
   }
 
@@ -167,13 +177,14 @@
     });
     if (ask.hidden) { ask.hidden = false; }
     list.inert = true;
-    if (!hf.preview) ask.lastChild.focus({ preventScroll: true, focusVisible: false }); // the safe one
+    if (!hf.preview) ask.lastChild.focus({ preventScroll: true, focusVisible: keys }); // the safe one
   }
   function work(o) {
     const [doIt, keep] = ask.querySelectorAll('button');
     if (doIt.getAttribute('aria-disabled')) return;
     doIt.setAttribute('aria-disabled', 'true'); doIt.textContent = 'Cancelling…'; keep.style.visibility = 'hidden';
-    if (!hf.preview) doIt.focus({ preventScroll: true, focusVisible: false });
+    $('h').textContent = `Cancel ${o.name.toLowerCase()}?`; $('p').textContent = `${o.people} people get a message.`;
+    if (!hf.preview) doIt.focus({ preventScroll: true, focusVisible: keys });
     setTimeout(() => {
       if (o.failsOnce) { o.failsOnce = false; question(o, true); hf.announce('Not cancelled. No connection.'); return; }
       o.state = 'out'; draw();
@@ -189,7 +200,7 @@
     ask.hidden = true; list.inert = false;
     const li = back && rowOf(back);
     if (li) reveal(li, false);
-    if (!hf.preview) (li?.lastChild ?? ul.querySelector('button.cow-main'))?.focus({ preventScroll: true, focusVisible: false });
+    if (!hf.preview) (li?.lastChild ?? ul.querySelector('button.cow-main'))?.focus({ preventScroll: true, focusVisible: keys });
   }
 
   /* ---- crown, keys, swipe back ---- */
@@ -206,9 +217,24 @@
     next?.focus({ preventScroll: true, focusVisible: true });
     if (ask.hidden) next?.closest('li').scrollIntoView({ block: 'nearest' });
   });
-  let sx = null;
-  ask.addEventListener('pointerdown', (e) => { sx = e.clientX; });
-  ask.addEventListener('pointerup', (e) => { if (sx !== null && e.clientX - sx > 60 && !busy()) close(); sx = null; });
+  /* The question follows the finger. Once it has moved, letting go is never a press, whatever button lies under it. */
+  let sx = null, sd = 0, slid = false;
+  ask.addEventListener('pointerdown', (e) => { sx = busy() ? null : e.clientX; sd = 0; slid = false; });
+  addEventListener('pointermove', (e) => {
+    if (sx === null) return;
+    sd = e.clientX - sx; if (Math.abs(sd) > 8) slid = true;
+    ask.style.transform = slid && sd > 0 ? `translateX(${sd}px)` : '';
+  });
+  const drop = (e) => {
+    if (sx === null) return;
+    sx = null; ask.style.transform = '';
+    if (e.type === 'pointerup' && sd > 60 && !busy()) close();
+  };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  addEventListener('keydown', () => { slid = false; }, true);
+  cow.addEventListener('click', (e) => { if (slid) { slid = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  addEventListener('pointerdown', (e) => { held = true; if (!ask.contains(e.target)) slid = false; }, true);
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { held = false; }, true);
 
   draw();
 
@@ -223,7 +249,7 @@
       if (n % 4 === 3) remove(items[0]);
       n++;
     };
-    step(); setInterval(step, 2600);
+    step(); if (!hf.reducedMotion) setInterval(step, 2600);
     hf.on('pause', () => { on = false; }); hf.on('resume', () => { on = true; });
   }
 })();

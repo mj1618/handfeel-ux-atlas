@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Products where several teams or systems put up notices: payments, bank links, storage, maintenance, news.
 - Avoid when: There is hardly ever more than one. Then a basic banner is enough.
 - Gains: The page loses one line, however many notices there are; The one that costs most to ignore is always in front; A clear place to go through them all
-- Costs: What is behind the count is seen by fewer people; Somebody has to agree on one order for all teams; To clear it all takes one press to open and one for each notice
+- Costs: What is behind the count is seen by fewer people; Somebody has to agree on one order for all teams; To clear it all takes one press to open and one for each notice; A notice you hid cannot be read again once the list is closed
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/several-in-one.html (add `?state=open`, `?state=one`, `?state=many`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/several-in-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/several-in-one-phone.jpg)
 
@@ -25,17 +25,17 @@ Rebuild it with the product's own components.
 2. Press "2 more": the rest fold out over the page, most urgent first. Nothing in the page moves
 3. Deal with one: a dialog explains it and has the button that does it, such as "Sign in to your bank". Then the row says what happened, in place
 4. Hide one: its row says Hidden, with "Show again"
-5. With the next page everything dealt with is gone and the next one moves to the front
+5. Close the list, or go to the next page: what was hidden or done in it is gone. The first notice, once dealt with, stays until the next page, and then the next one moves to the front
 
 ## Behaviour
 
 - Order by what it costs to ignore: work has stopped, work will stop, good to know, news. Within one level the nearest date first, never the newest first
 - The colour is that of the first notice
 - Only one notice: no count, a plain banner
-- Rows never close up while the list is open, so a second press cannot hit the next notice
+- Rows never close up while the list is open, so nothing moves under the pointer. A double press on a cross hides the notice once and does not hit the "Show again" that comes in its place
 - Hiding counts for that notice and that person. Required ones have no cross
 - The list is at most 420 px or 60% of the window high, then it scrolls
-- The count tells how many are behind the first, including those just dealt with until the next page
+- The count tells how many are behind the first. While the list is open it stays the same. When the list closes, what was hidden or done is taken off, and with nothing left the count goes
 - Cancel, the cross and Escape in that dialog leave the notice exactly as it was
 - A double press on the count opens the list once
 
@@ -46,7 +46,7 @@ Rebuild it with the product's own components.
 - One: no count
 - Many (7): the list scrolls
 - Done: green row with the result
-- Hidden: grey row with Show again
+- Hidden: grey row with Show again, until the list closes
 
 ## Keyboard
 
@@ -85,8 +85,8 @@ The count is at the right of the button, under the text. The list covers the pag
 
 ## Tested by agents, not by people
 
-- Feel: Calm on top, complete underneath. Seven notices cost the page one line.
-- Reached 8 of 10 goals, 2 presses on average, ease 5.1 of 7
-- Easy: The most urgent of seven is in front, and the next moves up on the next page; Rows keep their place while you work through them
-- Hard: What is behind the count is easy to leave unread; No button to hide all of them at once; The open list covers the menu, so it has to be closed before you can change page
+- Feel: Calm on top, complete underneath: seven notices cost the page one line.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 5.1 of 7
+- Easy: The worst of seven is in front, whatever came last; Rows keep their place while you work through them; The count is right again as soon as the list closes
+- Hard: What is behind the count is easy to leave unread; No button to hide all of them at once; The open list covers the menu, so it has to be closed first
 - Verdict: ship

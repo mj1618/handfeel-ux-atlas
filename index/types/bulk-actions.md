@@ -31,7 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Bulk action bar (`bar-over-the-list`)
 
-Tick rows, and the table head turns into a bar with the count and the actions. Best for: Almost every table where people act on rows: orders, contacts, tickets, files. Avoid when: Selecting is rare (use the menu on the row), or the selected rows are usually in different states: then use the bulk action with exceptions. In the test: Nothing to learn. The count and the actions sit where the eye already is, and no row ever moves.
+Tick rows, and the table head turns into a bar with the count and the actions. Best for: Almost every table where people act on rows: orders, contacts, tickets, files. Avoid when: Selecting is rare (use the menu on the row), or the selected rows are usually in different states: then use the bulk action with exceptions. In the test: Tick, press, done. The count and the actions sit where the eye already is, and no row ever moves.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/bar-over-the-list.html)
 
 ### 2. Bulk edit form (`change-many-at-once`)
@@ -46,7 +46,7 @@ Before it runs, it shows which records will go, which will not, and why. Best fo
 
 ### 4. Paste a list to select rows (`paste-a-list`)
 
-Paste order numbers from an email: matching rows are ticked, missing ones are named. Best for: Lists that arrive from outside: a courier, a warehouse, finance or a customer sends 10 to 500 numbers. Avoid when: The list holds only names, which match several records. Or people can describe the rows with a filter. In the test: Paste, read one line, go on. The numbers that are missing are named, so nobody counts the list a second time.
+Paste order numbers from an email: matching rows are ticked, missing ones are named. Best for: Lists that arrive from outside: a courier, a warehouse, finance or a customer sends 10 to 500 numbers. Avoid when: The list holds only names, which match several records. Or people can describe the rows with a filter. In the test: Paste, read one line, go on. The missing numbers are named, so nobody counts the list again.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/paste-a-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/paste-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/paste-a-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/paste-a-list.html)
 
 ### 5. Batch run (choose the job first) (`pick-the-action-first`)
@@ -76,29 +76,29 @@ Similar requests are grouped for one decision; unusual ones are listed separatel
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Ticking some rows and doing one simple thing: **Bulk action bar**. One press for eight ticked orders and one to put them back. The bulk edit form needed three for one change.
-- Best for Everything in a long list, across pages: **Bulk action bar**. The only option that reached all 230 orders: four presses, with a count, Stop and Undo.
-- Best for Changing several fields, or moving dates by some days: **Bulk edit form**. The only one that shows old and new values for each record before saving. Seven dates moved from their own day in one save.
-- Best for Selections where some records are not allowed: **Bulk action with exceptions**. The hard goal took one press and the reasons were on screen before it. In the plain bar it took five, and they came afterwards.
-- Best for Numbers that somebody sent in an email or a spreadsheet: **Paste a list to select rows**. In an extra try with five order numbers it took three presses and a paste, and named the wrong one. The bulk action bar took 11 presses and a search for each number.
-- Best for The same job every day or week: **Batch run (choose the job first)**. One press for all 24 ready orders, against four in the bar. It is the slowest for a handful of your own choice: four presses.
-- Best for A queue of small requests, mostly routine: **Batch similar items (grouped approval)**. 31 of 35 requests were settled with three presses, and the four odd ones stood apart with their reason.
+- Best for Ticking some rows and doing one simple thing: **Bulk action bar**. One press for the ticked orders and one to put them back. The bulk edit form needed three for one change. Build this first.
+- Best for Everything in a long list, across pages: **Bulk action bar**. All 230 orders took four presses, with a count, Stop, and an Undo that stays until Done. The bulk edit form could not reach them at all.
+- Best for Changing several fields, or moving dates by some days: **Bulk edit form**. The only one that shows old and new values for each record before saving. Undo brings the typed changes back, so one wrong number is quickly corrected.
+- Best for Selections where some records are not allowed: **Bulk action with exceptions**. One press, with the reasons on the screen before it, and a missing postcode filled in on the spot. In the plain bar the same took five presses, and the reason came afterwards.
+- Best for Numbers that somebody sent in an email or a spreadsheet: **Paste a list to select rows**. 40 pasted numbers became 37 ticked orders with one press, the other three named. In an extra try with five numbers it took three presses and a paste, the bulk action bar 11 presses. Use it next to the bar, not in its place.
+- Best for The same job every day or week: **Batch run (choose the job first)**. One press for all 24 ready orders, against four in the bar. It is slow for a few of your own choice: four presses for two customers.
+- Best for A queue of small requests, mostly routine: **Batch similar items (grouped approval)**. 31 of 35 requests were settled with three presses, and the four odd ones stood apart with their reason. Not where a wrong yes is costly.
 
 Goals:
-1. I have a handful here. Treat them all the same, in a single go.
-2. Now the entire pile, also what I cannot see from here.
-3. Hang on, keep this particular record out of it.
-4. Oops. Put everything back how it was.
-5. Hard: a few of them can't go through. Tell me which and why, and get the others done anyway.
+1. Do the same thing to a handful of these, in one go
+2. The same again, but two particular ones have to stay as they are
+3. Do it to everything it applies to, also what is not on the screen
+4. That was the wrong lot. Put it back how it was
+5. Hard: some of them can't go through. Find out which and why, and get the rest done
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Bulk action bar | 5/5 | 2.4 | 5/5 | 6 | 5/5 | 2.4 | 5/5 | 6 | 0 |
-| Bulk edit form | 4/5 | 2 | 4/5 | 5.6 | 4/5 | 2 | 4/5 | 5 | 2 |
-| Bulk action with exceptions | 5/5 | 1.6 | 5/5 | 6.6 | 5/5 | 1.6 | 5/5 | 6.4 | 0 |
-| Paste a list to select rows | 5/5 | 2.2 | 5/5 | 6 | 5/5 | 2.2 | 5/5 | 6 | 0 |
-| Batch run (choose the job first) | 5/5 | 1.8 | 5/5 | 6.4 | 5/5 | 1.8 | 5/5 | 6.2 | 0 |
-| Batch similar items (grouped approval) | 5/5 | 2.8 | 5/5 | 5.8 | 5/5 | 2.8 | 5/5 | 5.8 | 0 |
+| Bulk action bar | 5/5 | 2.8 | 5/5 | 6 | 5/5 | 2.8 | 5/5 | 6 | 0 |
+| Bulk edit form | 4/5 | 2.6 | 4/5 | 5.4 | 4/5 | 2.6 | 4/5 | 4.8 | 0 |
+| Bulk action with exceptions | 5/5 | 2 | 5/5 | 6.6 | 5/5 | 2 | 5/5 | 6.4 | 0 |
+| Paste a list to select rows | 5/5 | 2.8 | 5/5 | 5.8 | 5/5 | 2.8 | 5/5 | 5.8 | 0 |
+| Batch run (choose the job first) | 5/5 | 2.2 | 5/5 | 6.4 | 5/5 | 2.2 | 5/5 | 6.2 | 0 |
+| Batch similar items (grouped approval) | 5/5 | 2.4 | 5/5 | 6.2 | 5/5 | 2.4 | 5/5 | 6.2 | 0 |
 
 ## Often used with it
 
