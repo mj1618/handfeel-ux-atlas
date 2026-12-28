@@ -89,6 +89,7 @@ Each group is a block with a full-width Approve button. Opened, its table become
 ## Also consider
 
 - [Batch run (choose the job first)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/pick-the-action-first.md): Choose a job and get only the records that are ready for it, already ticked.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 
 ## Tested by agents, not by people
 

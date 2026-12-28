@@ -82,3 +82,4 @@ Reason and evidence stack under the name, with the buttons below across the widt
 
 - [Offboard a member](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/someone-is-leaving.md) in Team members and invitations: Choose who takes over the work and when access ends, then remove the person.
 - [Permission matrix](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/grid-of-rights.md): Permissions down, roles across. Press a cell to change it.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.

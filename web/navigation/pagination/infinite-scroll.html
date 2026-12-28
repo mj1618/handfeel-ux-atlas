@@ -166,6 +166,7 @@
   function say() {
     here = view.scrollTop >= reach() - 2 && view.scrollTop > 0 ? found.length - 1 : indexAt(view.scrollTop); const o = found[here], y = railAt(view.scrollTop / reach());
     $('#when').textContent = long(o); $('#nth').textContent = `${num(here + 1)} of ${num(found.length)}`;
+    { const up = $('#up'); if (up && up !== document.activeElement) up.tabIndex = view.scrollTop + view.clientHeight > wall.offsetHeight ? 0 : -1; } /* else Tab from a row would run to the end of the list */
     knob.style.top = `${y}px`; knob.textContent = short(o); knob.setAttribute('aria-valuemax', found.length); knob.setAttribute('aria-valuenow', here + 1); knob.setAttribute('aria-valuetext', `${long(o)}, order ${num(here + 1)} of ${num(found.length)}`);
     rail.querySelectorAll('.rail__mark').forEach((m) => { m.style.visibility = Math.abs(parseFloat(m.style.top) - y) < 24 ? 'hidden' : ''; });
     clearTimeout(say.t); say.t = setTimeout(() => { if (!$('#list').hidden) address.replace({ at: view.scrollTop > 4 ? found[here].no : null }); }, 250);
@@ -179,9 +180,13 @@
   function offer() { const far = from != null && Math.abs(topOf(from) - view.scrollTop) > view.clientHeight * 2; $('#undo').hidden = !far; if (far) { $('#undo').textContent = `Back to ${short(found[from])}`; $('#undo').dataset.to = from; } }
   const jump = (i) => { from = here; view.scrollTop = topOf(i); draw(); offer(); };
   $('#undo').onclick = () => { const to = +$('#undo').dataset.to; from = null; view.scrollTop = topOf(to); draw(); $('#undo').hidden = true; $('#place').focus({ preventScroll: true, focusVisible: false }); ui.say(`Back at ${long(found[to])}`); };
-  const drag = (e) => { const b = rail.getBoundingClientRect(); view.scrollTop = Math.min(1, Math.max(0, (e.clientY - b.top - PAD) / (b.height - PAD * 2))) * reach(); draw(); };
-  rail.onpointerdown = (e) => { if (e.button) return; e.preventDefault(); from = here; held = true; rail.setPointerCapture(e.pointerId); rail.classList.add('is-held'); if (!e.target.closest('#knob')) drag(e); };
-  rail.onpointermove = (e) => { if (held) drag(e); };
+  let down = null; /* a press on the rail lands on the start of the nearest month; only a drag stops anywhere */
+  const drag = (e, snap) => {
+    const b = rail.getBoundingClientRect(), y = e.clientY - b.top; let to = Math.min(1, Math.max(0, (y - PAD) / (b.height - PAD * 2))) * reach();
+    if (snap) { const far = (g) => Math.abs(railAt(Math.min(1, g.top / reach())) - y), g = months.reduce((x, m) => (far(m) < far(x) ? m : x)); if (y >= b.height - PAD) to = reach(); else if (far(g) <= 8) to = g.top; }
+    view.scrollTop = to; draw(); };
+  rail.onpointerdown = (e) => { if (e.button) return; e.preventDefault(); from = here; held = true; down = e.clientY; rail.setPointerCapture(e.pointerId); rail.classList.add('is-held'); if (!e.target.closest('#knob')) drag(e, true); };
+  rail.onpointermove = (e) => { if (!held || (down != null && Math.abs(e.clientY - down) < 4)) return; down = null; drag(e); };
   rail.onpointerup = rail.onpointercancel = () => { if (!held) return; held = false; rail.classList.remove('is-held'); offer(); ui.say(long(found[here])); };
   /* The list runs from new to old: the first order of that month, or of the next older month that has one */
   const toMonth = (k) => { const i = found.findIndex((o) => key(o) <= k); return i < 0 ? found.length - 1 : i; };

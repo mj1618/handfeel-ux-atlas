@@ -92,6 +92,8 @@ The list is one screen, with the line under each title on two lines, the item th
 ## Also consider
 
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md): A list opens under the bell, new ones first. Press one to go there.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- [Snooze until date or reply](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 
 ## Tested by agents, not by people

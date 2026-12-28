@@ -26,7 +26,8 @@ h1, h2, h3, p, ul, ol, dl, figure, fieldset { margin: 0; } ul, ol { padding: 0; 
 .foot { display: flex; flex-wrap: wrap; gap: 4px 24px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
 .linkish { padding: 2px 0; margin-block: -2px; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
 .name { padding: 3px 0; margin-block: -3px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .name:hover { text-decoration: underline; text-underline-offset: 3px; }
-h1:focus, h2:focus { outline: none; }
+h1:focus, h2:focus { outline: none; } [data-row] { cursor: pointer; }
+.goods__end { display: grid; justify-items: end; gap: 6px; }
 /* pictures of the goods */
 /* light-dark() follows the theme: drawings keep a dark ink and a light paper in both */
 :root { --ink: light-dark(var(--text), var(--bg)); --paper: light-dark(var(--surface), color-mix(in oklab, var(--text) 88%, var(--bg))); --tile: light-dark(var(--bg), color-mix(in oklab, var(--text) 78%, var(--bg))); }
@@ -42,7 +43,7 @@ h1:focus, h2:focus { outline: none; }
 .steps .is-done { border-color: color-mix(in oklab, var(--text) 45%, var(--surface)); } .steps .is-now { border-color: var(--text); color: var(--text); } .steps .is-now b { font-weight: var(--fw-strong); } .steps .is-warn { border-color: var(--warn); } .steps b { font-weight: var(--fw-regular); }
 /* order drawer and small dialogs */
 #order { --drawer: 480px; } #order .ui-dialog__body { display: grid; gap: 24px; align-content: start; }
-.od__say { display: grid; gap: 4px; } .od__say h3 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .od__say p { color: var(--text-muted); }
+.od__say { display: grid; gap: 4px; } .od__say h3 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .od__say p { color: var(--text-muted); } .od__slip { margin-top: 8px; }
 .goods li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } .goods li:last-child { border-bottom: 0; } .goods small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); } .goods .ui-small { color: var(--text-muted); }
 .pick { display: grid; gap: 16px; } .pick .goods li { grid-template-columns: auto auto minmax(0, 1fr) auto; } .pick .goods .ui-select { width: 72px; }
 .sum { display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); }
@@ -62,7 +63,7 @@ h1:focus, h2:focus { outline: none; }
 .op__top { display: flex; justify-content: space-between; align-items: start; gap: 16px 24px; } .op__say { display: grid; gap: 2px; min-width: 0; } .op h3 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .op--first h3 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .op__say p { color: var(--text-muted); text-wrap: pretty; }
 .op__acts { flex: none; display: flex; gap: 8px; } .op:not(.op--first) .op__top:last-child { align-items: center; }
 .op__in { display: flex; align-items: center; gap: 12px; color: var(--text-muted); font-size: var(--fs-13); } .op__pics { display: flex; gap: 6px; } .op__in p { min-width: 0; }
-.past { border-top: 1px solid var(--line-press); } .past li { display: grid; grid-template-columns: 40px minmax(0, 1fr) 150px 92px 104px; align-items: center; gap: 16px; min-height: 60px; border-bottom: 1px solid var(--line); } .past__end { text-align: right; } .past .ui-two .name { overflow: hidden; text-overflow: ellipsis; } .past li:hover { background: var(--wash-1); }
+.past { border-top: 1px solid var(--line-press); } .past li { display: grid; grid-template-columns: 40px minmax(0, 1fr) 140px 92px 116px; align-items: center; gap: 16px; min-height: 60px; border-bottom: 1px solid var(--line); } .past__end { text-align: right; } .past .ui-two .name { overflow: hidden; text-overflow: ellipsis; } .op:hover { border-color: var(--line-press); } .past [data-row]:hover { background: var(--wash-1); }
 .more { justify-self: center; }
 .calm { padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; } .calm p { flex: 1 1 300px; } .calm b { font-weight: var(--fw-strong); }
 @media (max-width: 720px) {
@@ -168,14 +169,16 @@ if (STATE !== 'none') (function fill() {
 const get = (n) => ORDERS.find((o) => o.n === +n);
 const OPEN = ['pay', 'missed', 'late', 'approval', 'preparing', 'shipped'], isOpen = (o) => OPEN.includes(o.st), needs = (o) => o.st === 'pay' || o.st === 'missed';
 const paidFor = (o) => (o.st === 'cancelled' || o.st === 'approval' || o.st === 'declined' ? 0 : o.total), count = (o) => o.items.reduce((a, i) => a + i.q, 0);
-const canReturn = (o) => o.st === 'delivered' && !o.back && ago(o.got) <= 30 && o.items.some((i) => G[i.id].aisle !== 'Kitchen');
+/* o.back = sent back and paid out, o.asked = return requested. What is left of the order can still go back */
+const wentBack = (o, id) => [o.back, o.asked].reduce((a, r) => a + (r ? r.items.reduce((n, [x, q]) => n + (x === id ? q : 0), 0) : 0), 0);
+const canReturn = (o) => o.st === 'delivered' && ago(o.got) <= 30 && o.items.some((i) => G[i.id].aisle !== 'Kitchen' && wentBack(o, i.id) < i.q);
 const by = (o) => (o.by === ME ? 'you' : o.by);
 if (STATE === 'late') Object.assign(get(48015), { st: 'late', was: '2026-12-23' });
 if (STATE === 'needs-you') { Object.assign(get(48015), { st: 'missed', due: '', tried: '2026-12-24' }); Object.assign(get(48213), { st: 'pay', due: '' }); }
 
 /* What each order says: st = short status, title = the answer, sub = why or when */
 function says(o) {
-  const back = o.back && (o.back.on ? `${o.back.items.reduce((a, [, q]) => a + q, 0)} item returned, ${money(o.back.sum)} refunded on ${day(o.back.on)}` : `Return requested. ${money(o.back.sum)} comes back once the parcel is with us`);
+  const back = [o.back && `${many(o.back.items.reduce((a, [, q]) => a + q, 0), 'item')} returned, ${money(o.back.sum)} refunded on ${day(o.back.on)}`, o.asked && `Return requested. ${money(o.asked.sum)} comes back once the parcel is with us`].filter(Boolean).join('. ');
   return {
     preparing: () => ({ look: '', st: 'Preparing', title: 'Arrives ' + long(o.due), sub: 'We are packing it. You can still cancel it today' }),
     shipped: () => ({ look: 'part', st: 'On its way', title: 'Arrives ' + long(o.due), sub: 'Between 9 am and 1 pm, says the courier' }),
@@ -183,19 +186,19 @@ function says(o) {
     missed: () => ({ look: 'part ui-status--bad', st: 'Delivery missed', title: 'Choose a new delivery day', sub: `Nobody was in on ${long(o.tried)}. Without a new day it goes back to us on Thursday 31 December` }),
     pay: () => ({ look: 'ui-status--bad', st: 'Payment failed', title: `Pay ${money(o.total)} to get this order`, sub: 'The card ending 4471 was declined. We keep the goods for you until Wednesday 30 December' }),
     approval: () => ({ look: '', st: 'Waiting for you', title: 'Waiting for your approval', sub: o.why }),
-    delivered: () => ({ look: 'done', st: o.back ? (o.back.on ? 'Part refunded' : 'Return requested') : 'Delivered', title: 'Delivered ' + (ago(o.got) < 7 ? long(o.got) : day(o.got)), sub: back || '' }),
+    delivered: () => ({ look: 'done', st: o.asked ? 'Return requested' : o.back ? (o.back.sum < o.goods ? 'Part refunded' : 'Refunded') : 'Delivered', title: 'Delivered ' + (ago(o.got) < 7 ? long(o.got) : day(o.got)), sub: back || '' }),
     cancelled: () => ({ look: 'stopped', st: 'Cancelled', title: 'Cancelled ' + day(o.got), sub: o.paidBack ? `${money(o.total)} is back on your card within 3 days` : 'Nothing was charged' }),
     declined: () => ({ look: 'stopped', st: 'Not approved', title: 'Not approved', sub: 'Nothing was ordered or charged' }),
   }[o.st]();
 }
 const status = (o) => { const s = says(o); return `<span class="ui-status${s.look ? ' ' + (s.look.startsWith('ui-') ? s.look : 'ui-status--' + s.look) : ''}">${s.st}</span>`; };
-const low = (t) => t[0].toLowerCase() + t.slice(1), itemsText = (o) => { const a = o.items.map((i) => G[i.id].name.split(',')[0]); return a.length < 3 ? a[0] + (a[1] ? ' and ' + low(a[1]) : '') : `${a[0]}, ${low(a[1])} and ${a.length - 2} more`; };
+const low = (t) => (/^English/.test(t) ? t : t[0].toLowerCase() + t.slice(1)), itemsText = (o) => { const a = o.items.map((i) => G[i.id].name.split(',')[0]); return a.length < 3 ? a[0] + (a[1] ? ' and ' + low(a[1]) : '') : `${a[0]}, ${low(a[1])} and ${a.length - 2} more`; };
 const textOf = (o) => [o.n, o.ref, o.by, o.by === ME ? 'you' : '', o.to, says(o).st, MON[D(o.placed).getMonth()], D(o.placed).getFullYear(), ...o.items.map((i) => G[i.id].name)].join(' ');
 const hits = (o, q) => !q || ui.matches(textOf(o), q);
 /* The one useful thing to do with an order, and the second one */
 function acts(o, opt) {
   const b = (what, words, kind) => `<button class="ui-btn ${kind || ''} ${(opt && opt.size) || ''}" data-do="${what}" data-n="${o.n}" data-fk="${what}-${o.n}">${words}</button>`;
-  const again = o.items.some((i) => !G[i.id].gone) ? [b('again', 'Buy again')] : [];
+  const again = o.items.some((i) => !G[i.id].gone) ? [b('again', o.items.length > 1 ? 'Buy all again' : 'Buy again')] : [];
   return { pay: () => [b('pay', 'Pay ' + money(o.total), 'ui-btn--primary'), b('cancel', 'Cancel order')], missed: () => [b('missed', 'Choose a day', 'ui-btn--primary'), b('open', 'Track')], late: () => [b('late', 'Ask us to find it'), b('open', 'Track')], preparing: () => [b('open', 'Track'), b('cancel', 'Cancel order')], shipped: () => [b('open', 'Track')],
     delivered: () => (canReturn(o) ? [...again, b('return', 'Return items')] : again), cancelled: () => again, approval: () => [], declined: () => [] }[o.st]();
 }
@@ -210,14 +213,15 @@ const shut = '<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close ar
 let shown = 0;
 function orderPage(o) {
   const s = says(o), live = isOpen(o) && o.st !== 'approval';
-  const line = (i) => { const r = o.back && o.back.items.find(([id]) => id === i.id), g = G[i.id]; return `<li>${pic(i.id)}<div>${esc(g.name)}<small>${i.q} at ${money(i.p)}${r ? `. ${r[1]} ${o.back.on ? 'returned' : 'going back'}` : ''}${g.gone ? '. No longer sold' : ''}</small></div><span class="ui-num">${money(i.q * i.p)}</span></li>`; };
+  const line = (i) => { const r = [[o.back, 'returned'], [o.asked, 'going back']].map(([x, w]) => { const n = x ? x.items.reduce((a, [id, q]) => a + (id === i.id ? q : 0), 0) : 0; return n ? `. ${n} ${w}` : ''; }).join(''), g = G[i.id], one = o.items.length > 1 && ['delivered', 'cancelled'].includes(o.st) && !g.gone && !g.out;
+    return `<li>${pic(i.id)}<div>${esc(g.name)}<small>${i.q} at ${money(i.p)}${r}${g.gone ? '. No longer sold' : g.out ? '. Back on ' + g.out : ''}</small></div><span class="goods__end"><span class="ui-num">${money(i.q * i.p)}</span>${one ? `<button class="ui-btn ui-btn--sm" data-do="one" data-n="${o.n}" data-id="${i.id}" data-fk="one-${o.n}-${i.id}" aria-label="Buy again: ${i.q} x ${esc(g.name)}">Buy again</button>` : ''}</span></li>`; };
   $('#order').innerHTML = `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="order-h" tabindex="-1">Order ${o.n}</h2>${shut}</div>
-  <div class="ui-dialog__body"><div class="od__say"><h3>${s.title}</h3>${s.sub ? `<p>${s.sub}.</p>` : ''}</div>${live ? steps(o) : ''}
+  <div class="ui-dialog__body"><div class="od__say"><h3>${s.title}</h3>${s.sub ? `<p>${s.sub}.</p>` : ''}${o.asked ? `<div><button class="ui-btn ui-btn--sm od__slip" data-do="slip" data-n="${o.n}" data-fk="ds-${o.n}"><i data-ui-icon="printer sm"></i>Print return label</button></div>` : ''}</div>${live ? steps(o) : ''}
     <ul class="goods">${o.items.map(line).join('')}</ul>
-    <dl class="ui-totals"><dt>Goods</dt><dd>${money(o.goods)}</dd><dt>Delivery</dt><dd>${o.ship ? money(o.ship) : 'Free'}</dd><div class="ui-totals__sum"><dt>Total with GST</dt><dd>${money(o.total)}</dd></div>${o.back && o.back.on ? `<dt>Refunded ${short(o.back.on)}</dt><dd>${money(-o.back.sum)}</dd>` : ''}</dl>
+    <dl class="ui-totals"><dt>Goods</dt><dd>${money(o.goods)}</dd><dt>Delivery</dt><dd>${o.ship ? money(o.ship) : 'Free'}</dd><div class="ui-totals__sum"><dt>Total with GST</dt><dd>${money(o.total)}</dd></div>${o.back && o.back.on ? `<dt>Refunded ${short(o.back.on)}</dt><dd>${money(-o.back.sum)}</dd><dt>Paid in the end</dt><dd>${money(o.total - o.back.sum)}</dd>` : ''}</dl>
     <dl class="ui-dl ui-dl--start"><dt>Placed</dt><dd>${day(o.placed)} by ${by(o)}</dd><dt>Reference</dt><dd>${o.ref || 'None'}</dd><dt>Goes to</dt><dd>${esc(o.to)}</dd><dt>Paid with</dt><dd>${o.st === 'pay' || !paidFor(o) ? 'Not charged' : 'Card ending ' + (o.card || '4471')}</dd></dl>
-    ${o.st === 'delivered' && !o.back && !canReturn(o) ? `<p class="ui-small ui-muted">${ago(o.got) > 30 ? `Returns closed on ${day(plus(o.got, 30))}.` : 'Food and drink cannot be sent back.'} If something was broken, write to us.</p>` : ''}</div>
-  <div class="ui-dialog__foot">${paidFor(o) && !['pay', 'preparing'].includes(o.st) ? `<button class="ui-btn is-start" data-do="invoice" data-n="${o.n}" data-fk="di-${o.n}"><i data-ui-icon="file"></i>Invoice</button>` : ''}${o.back && !o.back.on ? `<button class="ui-btn" data-do="slip" data-n="${o.n}" data-fk="ds-${o.n}">Print return label</button>` : ''}${acts(o).filter((x) => !x.includes('data-do="open"')).reverse().join('')}</div>`;
+    ${o.st === 'delivered' && !canReturn(o) && (ago(o.got) > 30 || !o.back && !o.asked) ? `<p class="ui-small ui-muted">${ago(o.got) > 30 ? `Returns closed on ${day(plus(o.got, 30))}.` : 'Food and drink cannot be sent back.'} If something was broken, write to us.</p>` : ''}</div>
+  <div class="ui-dialog__foot">${paidFor(o) && !['pay', 'preparing'].includes(o.st) ? `<button class="ui-btn is-start" data-do="invoice" data-n="${o.n}" data-fk="di-${o.n}"><i data-ui-icon="file"></i>Invoice</button>` : ''}${acts(o).filter((x) => !x.includes('data-do="open"')).reverse().join('')}</div>`;
   ui.enhance($('#order'));
 }
 /* ---- focus survives a redraw: every control has data-fk ---- */
@@ -231,9 +235,10 @@ function showOrder(n, el) { shown = +n; orderPage(get(n)); openIt('order', el); 
 
 /* ---- basket ---- */
 let BASKET = {};
+const setQty = (id, q) => { BASKET = Object.fromEntries(Object.entries({ ...BASKET, [id]: q }).filter(([, n]) => n > 0)); };
 const inBasket = () => Object.values(BASKET).reduce((a, q) => a + q, 0), worth = () => sum(Object.keys(BASKET), (id) => BASKET[id] * G[id].price);
 function cart() { const n = inBasket(); $('#cartn').textContent = n || ''; $('#cart').setAttribute('aria-label', n ? 'Basket, ' + many(n, 'item') : 'Basket, empty'); }
-function add(list, words) { const was = { ...BASKET }; list.forEach(([id, q]) => { BASKET[id] = (BASKET[id] || 0) + q; }); const undo = () => { BASKET = was; cart(); redraw(); }; if (window.added) added(words, undo); cart(); redraw(); if (!window.added) ui.toast(words, { action: 'Undo', onAction: undo }); }
+function add(list, words) { list.forEach(([id, q]) => { BASKET[id] = (BASKET[id] || 0) + q; }); const undo = () => { list.forEach(([id, q]) => setQty(id, (BASKET[id] || 0) - q)); cart(); redraw(); }; if (window.added) added(words, undo); cart(); redraw(); if (!window.added || $('#order').open) ui.toast(words, { action: 'Undo', replace: 'basket', onAction: undo }); }
 function again(o) { const ok = o.items.filter((i) => !G[i.id].gone && !G[i.id].out), not = o.items.filter((i) => G[i.id].gone || G[i.id].out), n = ok.reduce((a, i) => a + i.q, 0), left = not.map((i) => `${G[i.id].name.split(',')[0]}: ${G[i.id].gone ? 'no longer sold' : 'back on ' + G[i.id].out}`).join('. '); if (!n) return ui.toast(`Nothing added. ${left}.`, { kind: 'warn' }); add(ok.map((i) => [i.id, i.q]), `${many(n, 'item')} added to your basket.${left ? ' ' + left + '.' : ''}`); }
 
 /* ---- small dialogs ---- */
@@ -243,6 +248,8 @@ const errBox = (id) => `<p class="ui-error" id="${id}-e" hidden><i data-ui-icon=
 const DO = {
   open: (n, el) => showOrder(n, el),
   again: (n) => again(get(n)),
+  one: (n, el) => { const i = get(n).items.find((x) => x.id === el.dataset.id); add([[i.id, i.q]], `${i.q} x ${G[i.id].name.split(',')[0]} added to your basket.`); },
+  out: (id) => { const q = BASKET[id], at = Object.keys(BASKET).indexOf(id); setQty(id, 0); if (window.added) added('', null); cart(); redraw(); DO.basket(); const x = $$('#ask [data-do="out"]'); (x[Math.min(at, x.length - 1)] || $('#ask form [data-ui-close]')).focus(); ui.toast(`${G[id].name.split(',')[0]} taken out.`, { action: 'Undo', replace: 'basket', onAction() { setQty(id, q); cart(); redraw(); if ($('#ask').open) DO.basket(); } }); },
   shop: () => ui.toast('This demo shows the orders page. The rest of the shop is not here.', { kind: 'info' }),
   invoice: (n, el) => papers([get(n)], el),
   slip: (n, el) => { const o = get(n); $('#paper').innerHTML = `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="paper-h">Return label</h2>${shut}</div><div class="ui-dialog__body papers"><article class="ui-paper"><h3 class="ui-title">Tillbrook Supplies, Returns</h3><p>Dock 4, 77 Quarry Road, Laverton</p><p>Return for order ${o.n}<br>From ${esc(o.to)}</p><p>Stick this on the parcel and hand it in at any post office by ${day(plus(iso(NOW), 14))}. It costs you nothing.</p></article></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-do="print">Print</button></div>`; ui.enhance($('#paper')); openIt('paper', el); },
@@ -252,9 +259,9 @@ const DO = {
   missed: (n, el) => { const o = get(n); ask('Choose a new delivery day', `<div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Day">${['2026-12-29', '2026-12-30', '2027-01-04'].map((d, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="${d}"${i ? '' : ' checked'}><span class="ui-choice__text"><span>${long(d).replace(/^t/, 'T')}</span><span class="ui-small ui-muted">9 am to 1 pm</span></span></label>`).join('')}</div><p class="ui-small ui-muted">To ${esc(o.to)}</p>`, ['Deliver on this day'], (f) => { o.st = 'shipped'; o.due = new FormData(f).get('d'); ui.toast(`Order ${o.n} comes ${long(o.due)}.`); }, el); },
   pay: (n, el) => { const o = get(n); ask(`Pay ${money(o.total)}`, `<p>For order ${o.n}. The card ending 4471 was declined on ${day(o.placed)}.</p><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Card"><label class="ui-choice"><input class="ui-radio" type="radio" name="c" value="0925" checked><span class="ui-choice__text"><span>Card ending 0925</span><span class="ui-small ui-muted">Expires 08/28</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="c" value="4471"><span class="ui-choice__text"><span>Try the card ending 4471 again</span><span class="ui-small ui-muted">If your bank has cleared it</span></span></label></div>`, [`Pay ${money(o.total)}`], (f) => { o.card = new FormData(f).get('c'); o.st = 'preparing'; o.due = '2026-12-31'; ui.toast(`Paid ${money(o.total)}. Order ${o.n} arrives ${long(o.due)}.`); }, el); },
   return: (n, el) => {
-    const o = get(n); ask('Return items', `<p>From order ${o.n}. You can send things back until ${day(plus(o.got, 30))}, free of charge.</p><fieldset><legend class="ui-sr">Items to return</legend><ul class="goods">${o.items.map((i, k) => { const no = G[i.id].aisle === 'Kitchen'; return `<li><input class="ui-check" type="checkbox" id="r${k}" ${no ? 'disabled' : ''}>${pic(i.id, 's')}<label for="r${k}">${esc(G[i.id].name)}<small>${no ? 'Food cannot be sent back' : money(i.p) + ' each'}</small></label>${i.q > 1 && !no ? `<span class="ui-select ui-select--sm"><select id="q${k}" aria-label="How many: ${esc(G[i.id].name)}">${Array.from({ length: i.q }, (_, x) => `<option>${x + 1}</option>`).join('')}</select></span>` : `<span class="ui-num ui-muted">1</span>`}</li>`; }).join('')}</ul></fieldset>${errBox('r0')}<div class="ui-field"><label class="ui-label" for="why">Reason</label><span class="ui-select"><select id="why"><option>No longer needed</option><option>Broken or damaged</option><option>Not what I ordered</option><option>Ordered too many</option></select></span></div><p class="sum"><span>You get back</span><span class="ui-num" id="rsum" aria-live="polite">$0.00</span></p>`, ['Request return'], () => {
+    const o = get(n); ask('Return items', `<p>From order ${o.n}. You can send things back until ${day(plus(o.got, 30))}, free of charge.</p><fieldset><legend class="ui-sr">Items to return</legend><ul class="goods">${o.items.map((i, k) => { const left = i.q - wentBack(o, i.id), no = G[i.id].aisle === 'Kitchen' || !left; return `<li><input class="ui-check" type="checkbox" id="r${k}" ${no ? 'disabled' : ''}>${pic(i.id, 's')}<label for="r${k}">${esc(G[i.id].name)}<small>${!left ? 'Already sent back' : no ? 'Food cannot be sent back' : money(i.p) + ' each'}</small></label>${left > 1 && !no ? `<span class="ui-select ui-select--sm"><select id="q${k}" aria-label="How many: ${esc(G[i.id].name)}">${Array.from({ length: left }, (_, x) => `<option>${x + 1}</option>`).join('')}</select></span>` : `<span class="ui-num ui-muted">${no ? '' : 1}</span>`}</li>`; }).join('')}</ul></fieldset>${errBox('r0')}<div class="ui-field"><label class="ui-label" for="why">Reason</label><span class="ui-select"><select id="why"><option>No longer needed</option><option>Broken or damaged</option><option>Not what I ordered</option><option>Ordered too many</option></select></span></div><p class="sum"><span>You get back</span><span class="ui-num" id="rsum" aria-live="polite">$0.00</span></p>`, ['Request return'], () => {
       const l = o.items.map((i, k) => [i, $('#r' + k).checked ? +($('#q' + k) ? $('#q' + k).value : 1) : 0]).filter((x) => x[1]); if (!l.length) return err('r0', 'Tick at least one item');
-      o.back = { items: l.map(([i, q]) => [i.id, q]), sum: sum(l, ([i, q]) => i.p * q) }; ui.toast('Return requested. The label is in the order.', { action: 'Print label', onAction() { DO.slip(o.n); } });
+      o.asked = { items: [...(o.asked ? o.asked.items : []), ...l.map(([i, q]) => [i.id, q])], sum: round((o.asked ? o.asked.sum : 0) + sum(l, ([i, q]) => i.p * q)) }; ui.toast('Return requested. The label is in the order.', { action: 'Print label', onAction() { DO.slip(o.n); } });
     }, el);
     $('#ask form').onchange = () => { $('#rsum').textContent = money(sum(o.items.map((i, k) => ($('#r' + k).checked ? i.p * +($('#q' + k) ? $('#q' + k).value : 1) : 0)), (x) => x)); err('r0', ''); };
   },
@@ -263,7 +270,7 @@ const DO = {
     order(+v, '2026-10-06', ME, 'delivered', [['notes', 1], ['pens', 1]], { got: '2026-10-08', ref: '' }); ORDERS.sort((a, b) => (a.placed < b.placed ? 1 : -1)); ui.toast(`Order ${v} from 6 October is in your list.`);
   }, el),
   basket: (n, el) => {
-    const l = Object.keys(BASKET); ask('Basket', l.length ? `<ul class="goods">${l.map((id) => `<li style="grid-template-columns:auto minmax(0,1fr) auto">${pic(id, 's')}<div>${esc(G[id].name)}<small>${BASKET[id]} at ${money(G[id].price)}</small></div><span class="ui-num">${money(BASKET[id] * G[id].price)}</span></li>`).join('')}</ul><p class="sum"><span>Total with GST</span><span class="ui-num">${money(worth())}</span></p>` : '<p>Your basket is empty. Press Buy again on something you had before.</p>', [l.length ? 'Go to checkout' : '', l.length ? 'Keep shopping' : 'Close'], () => DO.shop(), el);
+    const l = Object.keys(BASKET); ask('Basket', l.length ? `<ul class="goods">${l.map((id) => `<li style="grid-template-columns:auto minmax(0,1fr) auto auto">${pic(id, 's')}<div>${esc(G[id].name)}<small>${BASKET[id]} at ${money(G[id].price)}</small></div><span class="ui-num">${money(BASKET[id] * G[id].price)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="out" data-n="${id}" aria-label="Take out ${esc(G[id].name)}"><i data-ui-icon="trash"></i></button></li>`).join('')}</ul><p class="sum"><span>Total with GST</span><span class="ui-num">${money(worth())}</span></p>` : '<p>Your basket is empty. Press Buy again on something you had before.</p>', [l.length ? 'Go to checkout' : '', l.length ? 'Keep shopping' : 'Close'], () => DO.shop(), el);
   },
 };
 function papers(list, el) {
@@ -273,6 +280,8 @@ function papers(list, el) {
   $('#paper').innerHTML = `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="paper-h">${list.length === 1 ? 'Invoice for order ' + list[0].n : many(list.length, 'invoice')}</h2>${shut}</div><div class="ui-dialog__body papers">${list.map(one).join('')}</div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-do="print">Print or save as PDF</button></div>`; ui.enhance($('#paper')); openIt('paper', el);
 }
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b && DO[b.dataset.do]) { e.preventDefault(); DO[b.dataset.do](b.dataset.n, b); } });
+/* The whole card or row opens its order. The button in it does the same for the keyboard */
+document.addEventListener('click', (e) => { const r = e.target.closest('[data-row]'); if (r && !e.target.closest('button, a, input, select, label, .is-check') && !String(getSelection())) showOrder(r.dataset.row, $('.name', r)); });
 function csv(list, name) { const q = (s) => `"${String(s).replace(/"/g, '""')}"`, rows = [['Order', 'Invoice', 'Placed', 'Ordered by', 'Reference', 'Delivered to', 'Status', 'Total', 'Refunded'], ...list.map((o) => [o.n, 'INV-' + o.n, o.placed, o.by, o.ref, o.to, says(o).st, paidFor(o).toFixed(2), (o.back && o.back.on ? o.back.sum : 0).toFixed(2)])].map((r) => r.map(q).join(',')).join('\r\n'), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows], { type: 'text/csv' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e3); ui.toast(`${many(list.length, 'order')} saved as ${name}.`); }
 const NONE = '<div class="ui-empty"><i data-ui-art="box"></i><h2 class="ui-title">No orders yet</h2><p>After your first order you can follow it, send things back and buy them again from here.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-do="shop">See all products</button></div></div>';
 const nothing = (q, all) => `<div class="ui-empty"><i data-ui-icon="search"></i><h2 class="ui-title">Nothing found for “${esc(q)}”</h2><p>We looked through ${all}: items, order numbers, references and people.</p><div class="ui-empty__actions"><button class="ui-btn" id="clearq">Clear search</button></div></div>`;
@@ -284,10 +293,10 @@ if (STATE === 'none-open') ORDERS = ORDERS.filter((o) => !isOpen(o));
 const inside = (o, first) => `<div class="op__in"><span class="op__pics">${o.items.slice(0, 4).map((i) => pic(i.id, 's')).join('')}</span><p>${many(count(o), 'item')}, <span class="ui-num">${money(o.total)}</span><br>Order ${o.n} by ${by(o)}${first ? ', to ' + esc(o.to.split(', ').pop()) : ''}</p></div>`;
 function big(o, first) {
   const s = says(o);
-  return `<li class="ui-card op${first ? ' op--first' : ''}${needs(o) ? ' op--bad' : o.st === 'late' ? ' op--late' : ''}"><div class="op__top"><div class="op__say"><h3><button class="name" data-do="open" data-n="${o.n}" data-fk="o-${o.n}">${s.title}</button></h3><p>${s.sub}.</p></div>${first ? `<div class="op__acts">${acts(o).reverse().join('')}</div>` : ''}</div>${steps(o)}<div class="op__top">${inside(o, first)}${first ? '' : `<div class="op__acts">${acts(o)[0].replace('ui-btn--primary', '')}</div>`}</div></li>`;
+  return `<li data-row="${o.n}" class="ui-card op${first ? ' op--first' : ''}${needs(o) ? ' op--bad' : o.st === 'late' ? ' op--late' : ''}"><div class="op__top"><div class="op__say"><h3><button class="name" data-do="open" data-n="${o.n}" data-fk="o-${o.n}">${s.title}</button></h3><p>${s.sub}.</p></div>${first ? `<div class="op__acts">${acts(o).reverse().join('')}</div>` : ''}</div>${steps(o)}<div class="op__top">${inside(o, first)}${first ? '' : `<div class="op__acts">${acts(o)[0].replace('ui-btn--primary', '')}</div>`}</div></li>`;
 }
 const hit = (o, q) => (q && o.items.find((i) => ui.matches(G[i.id].name, q))) || o.items[0];
-const row = (o, q) => `<li>${pic(hit(o, q).id, 's')}<span class="ui-two"><button class="name" data-do="open" data-n="${o.n}" data-fk="o-${o.n}">${q ? ui.mark(ui.matches(G[hit(o, q).id].name, q) ? G[hit(o, q).id].name.split(',')[0] + (o.items.length > 1 ? ` and ${o.items.length - 1} more` : '') : itemsText(o), q) : esc(itemsText(o))}</button><small>${short(o.placed)}, order ${o.n}, ${by(o)}</small></span><span class="past__st">${status(o)}</span><span class="past__end ui-num">${paidFor(o) ? money(o.total) : '<span class="ui-muted">Not charged</span>'}</span><span class="past__act past__end">${acts(o, { size: 'ui-btn--sm' }).slice(0, 1).join('')}</span></li>`;
+const row = (o, q) => `<li data-row="${o.n}">${pic(hit(o, q).id, 's')}<span class="ui-two"><button class="name" data-do="open" data-n="${o.n}" data-fk="o-${o.n}">${q ? ui.mark(ui.matches(G[hit(o, q).id].name, q) ? G[hit(o, q).id].name.split(',')[0] + (o.items.length > 1 ? ` and ${o.items.length - 1} more` : '') : itemsText(o), q) : esc(itemsText(o))}</button><small>${short(o.placed)}, order ${o.n}, ${by(o)}</small></span><span class="past__st">${status(o)}</span><span class="past__end ui-num">${paidFor(o) ? money(o.total) : '<span class="ui-muted">Not charged</span>'}</span><span class="past__act past__end">${acts(o, { size: 'ui-btn--sm' }).slice(0, 1).join('')}</span></li>`;
 function draw() {
   if (!ORDERS.length) { $('#then').hidden = true; $('#now').innerHTML = NONE; return; }
   const q = $('#q').value.trim(), rank = (o) => (needs(o) ? 0 : o.st === 'late' ? 1 : 2), live = ORDERS.filter(isOpen).sort((a, b) => rank(a) - rank(b) || (a.due || '').localeCompare(b.due || '')), past = ORDERS.filter((o) => !isOpen(o)), last = past.filter((o) => o.st === 'delivered')[0];

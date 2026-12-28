@@ -3,7 +3,7 @@
 
 A Browse button opens a searchable table with columns and filters.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Finding by city, date or number, or by several facts at once

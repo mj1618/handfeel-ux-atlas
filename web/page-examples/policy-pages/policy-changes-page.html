@@ -39,7 +39,7 @@ h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-32); line-
 html { scroll-padding-bottom: 116px; }
 .doc { max-width: 960px; margin: 0 auto; padding: 40px var(--sp-8) var(--sp-16); }
 .lead { margin: var(--sp-3) 0 0; max-width: 62ch; font-size: var(--fs-16); line-height: 25px; text-wrap: pretty; } #status .ui-alert { margin-top: var(--sp-4); }
-.view { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-6); padding-bottom: var(--sp-4); } .view label { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); } .view .ui-segment { margin-left: auto; }
+.view { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-6); padding-bottom: var(--sp-4); } .view label { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); } .view .ui-segment { margin-left: auto; } #sum { margin: 0; }
 .group { margin: var(--sp-4) 0 0; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.01em; font-weight: var(--fw-strong); } .group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; } .group small { letter-spacing: 0; color: var(--text-muted); font-size: var(--fs-14); font-weight: var(--fw-regular); }
 .chg { padding: var(--sp-5) 0 var(--sp-6); } .group + .chg { padding-top: var(--sp-3); } .chg + .chg { border-top: 1px solid var(--line); } .chg + .group { padding-top: var(--sp-6); border-top: 1px solid var(--line); }
 .chg h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: balance; } .chg > p { margin: 2px 0 var(--sp-3); max-width: 66ch; font-size: var(--fs-16); line-height: 24px; }
@@ -70,6 +70,7 @@ html { scroll-padding-bottom: 116px; }
 <div id="status" role="status"></div></header>
 <div class="view"><label><span>Compare with</span><span class="ui-select ui-select--sm"><select id="from"><option value="7">Version 7, 2 June 2025</option><option value="6">Version 6, 1 July 2024</option><option value="5">Version 5, 1 August 2023</option></select></span></label>
 <span class="ui-segment" role="group" aria-label="Show the wording" id="how"><button aria-pressed="true" value="two">Old and new</button><button aria-pressed="false" value="one">One marked text</button></span></div>
+<p class="ui-muted" id="sum" hidden></p>
 <div id="list"></div>
 <p class="same" id="same"></p>
 <details class="whole" id="whole"><summary class="ui-btn">Read the whole text of version 8<i data-ui-icon="chevron-down sm"></i></summary>
@@ -350,7 +351,7 @@ function draw() {
   $('#doc').classList.toggle('is-one', how === 'one');
   $('#list').innerHTML = (ask.length ? `<h2 class="group">Takes something away ${asking ? '<small>This is why we ask you</small>' : ''}</h2>${ask.map(item).join('')}` : '') + `<h2 class="group">Everything else that changed <small>${rest.length} ${rest.length === 1 ? 'clause' : 'clauses'}</small></h2>${rest.map(item).join('')}`;
   $('#same').textContent = `The other ${COUNT - list.filter((c) => c.now !== null).length} clauses are the same as in version ${from}, word for word.`;
-  $('#from').value = from; return list.length;
+  $('#from').value = from; $('#sum').hidden = from === 7; $('#sum').textContent = `Since version ${from} there are ${list.length} changes in all.`; return list.length;
 }
 const setFrom = (v, say) => { from = +v; const n = draw(); if (say) ui.say(`${n} changes since version ${from}`); };
 $('#from').onchange = (e) => setFrom(e.target.value, true); $('#how').addEventListener('ui:change', (e) => { how = e.detail.value; draw(); });

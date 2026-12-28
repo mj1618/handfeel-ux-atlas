@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company lookup that fills the form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-combo > :is(.ui-help, .ui-error) { min-height: 18px; margin-top: 6px; }
+  .ui-combo > .ui-control > input { text-overflow: ellipsis; }
+  /* The list: a thin busy line, the rows, and one line that says how many there are */
+  .pick { position: relative; display: flex; flex-direction: column; min-height: 0; background: var(--surface-float); }
+  .pick[popover] { position: fixed; inset: auto; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); color: var(--text); max-height: min(var(--tall, 500px), var(--room, 100dvh)); overflow: hidden; }
+  .pick[popover]:not(:popover-open) { display: none; }
+  .ui-combo:has(> .pick:popover-open) > :is(.ui-help, .ui-error) { visibility: hidden; }
+  .pick .ui-listbox { flex: 1; min-height: 0; background: inherit; }
+  .pick [role="group"] { background: inherit; }
+  .pick [role="group"] + [role="group"] { margin-top: 4px; }
+  .pick .ui-option { min-height: 48px; }
+  .pick .ui-option[aria-disabled="true"]:hover { background: none; }
+  .pick .ui-two > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pick .ui-option__end { max-width: 44%; white-space: normal; text-align: right; line-height: 18px; }
+  /* A row that is always in sight, whatever the list above it does */
+  .pick .pick__last { position: sticky; bottom: -4px; z-index: 1; margin: 4px -4px -4px; padding: 4px; border-top: 1px solid var(--line); }
+  .pick [role="group"]:first-child.pick__last { margin-top: -4px; border-top: 0; }
+  .pick__foot { margin: 0; padding: 8px 12px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .pick__foot:empty { display: none; }
+  .pick__busy { position: absolute; inset: 0 0 auto; height: 2px; z-index: 2; overflow: hidden; background: var(--wash-2); }
+  .pick__busy::after { content: ""; position: absolute; inset: 0; width: 30%; background: var(--accent); animation: slide 1s linear infinite; }
+  @keyframes slide { from { translate: -100% 0; } to { translate: 340% 0; } }
+  @media (prefers-reduced-motion: reduce) { .pick__busy::after { width: 100%; animation: none; opacity: .6; } }
+  .pick .ui-option__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .ui-option--note { cursor: default; color: var(--text-muted); }
+  .full .ui-command__head { padding-left: 4px; }
+  /* On a phone the count goes above the rows: the keyboard covers the bottom of the screen */
+  @media (max-width: 640px) {
+    .pick .ui-option { min-height: 60px; } .pick .ui-two > small { white-space: normal; }
+    .full .ui-command__head { height: 60px; padding-right: 4px; } .full .pick__foot { order: -1; padding: 8px 16px; border-top: 0; border-bottom: 1px solid var(--line); background: var(--bg); }
+  }
+  main { display: grid; grid-template-columns: repeat(2, minmax(0, 440px)); justify-content: center; align-items: start; gap: 24px 64px; min-height: 560px; padding: 40px 24px 48px; }
+  main.is-one { grid-template-columns: minmax(0, 440px); }
+  .cell { min-width: 0; } .cell > h2 { margin: 0 0 16px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .pick .ui-option[data-i] > .ui-icon:first-child { flex: none; }
+  .pick .ui-two > span, .pick .ui-option--note .ui-two > * { white-space: normal; } /* legal names often differ only at the end */
+  .ui-help button { margin: -4px 0; padding: 4px 0; border: 0; background: none; font: inherit; cursor: pointer; }
+  /* What the lookup fills: plain fields, or folded into a card once they are filled */
+  .details { margin-top: var(--sp-4); }
+  .details__head { display: flex; align-items: center; gap: var(--sp-3); }
+  .details__head > p { flex: 1; min-width: 0; margin: 0; font-weight: var(--fw-strong); line-height: 20px; }
+  .card { padding: var(--sp-3) var(--sp-4) var(--sp-1); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .card dl { margin: var(--sp-2) 0 0; }
+  .fact { padding: 10px 0; border-top: 1px solid var(--line); }
+  .fact dt { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .fact dd { margin: 0; line-height: 20px; overflow-wrap: anywhere; }
+  .fact dd.other { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .fact dd.other > span { flex: 1 1 180px; }
+  .card .ui-alert { margin: var(--sp-3) 0 var(--sp-1); }
+  .card__note { margin: 0; padding: 10px 0; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .plain .details__head { margin-bottom: var(--sp-3); }
+  .plain .ui-fields, .where { gap: var(--sp-4) var(--sp-3); }
+  .where { margin-top: var(--sp-4); }
+  .same { margin-top: 6px; }
+  @media (max-width: 860px) { main, main.is-one { grid-template-columns: minmax(0, 480px); gap: 40px; padding: 24px 16px 40px; } }
+  @media (max-width: 640px) { .ui-help button { min-height: 44px; margin: -13px 0; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="cell"><h2>Typing</h2><form id="live" novalidate></form></section>
+  <section class="cell" id="second" hidden><h2>After choosing a company</h2><form id="after" novalidate></form></section>
+</main>
+<script>
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = ui.escape, D = ui.date, at = (id) => document.getElementById(id);
+
+  /* ---------- Matching: every word must start a word of the record, in any order. Digits match anywhere. Accents do not matter. ---------- */
+  const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const split = (q) => fold(q).split(/[\s\-,.·’'&]+/).filter(Boolean);
+  const digits = (s) => s.replace(/\D/g, '');
+  /** The words of a record, once with apostrophes and hyphens as spaces and once without them: O’Brien is found by "brien" and by "obrien". */
+  const words = (s) => ` ${split(s).join(' ')} ${fold(s).replace(/[’'\-]/g, '')} `;
+  /** The text as safe HTML with the matching word starts in <mark>. */
+  function hit(text, q) {
+    const w = split(q).sort((a, b) => b.length - a.length); if (!w.length) return esc(text);
+    const plain = [...text].map((c) => fold(c)[0] ?? c).join(''), at = new RegExp(`(^|[^a-z0-9])(${w.map((x) => x.replace(/[^a-z0-9]/g, '\\$&')).join('|')})`, 'g');
+    let out = '', from = 0;
+    for (const m of plain.matchAll(at)) { const a = m.index + m[1].length, b = a + m[2].length; if (a < from) continue; out += `${esc(text.slice(from, a))}<mark>${esc(text.slice(a, b))}</mark>`; from = b; }
+    return out + esc(text.slice(from));
+  }
+  const count = (n) => n.toLocaleString('en-AU');
+
+  /* ---------- The field. A list under it on a wide screen, a full screen with its own text box on a phone. ----------
+     Two sources. o.search(q) answers { mine, later }: your own records at once, and a promise for the register.
+     o.view(q, mine, register) says what to show; register is { rows, total }, 'waiting' or 'down'. */
+  function combo(root, o) {
+    const id = o.id;
+    root.innerHTML = `<div class="ui-control${o.small ? ' ui-control--sm' : ''}">${o.icon ? ui.icon(o.icon) : ''}<input class="ui-input" id="${id}" placeholder="${esc(o.placeholder)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-clear tabindex="-1" aria-label="Clear ${esc(o.name)}" hidden>${ui.icon('x', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-arrow tabindex="-1" aria-label="Show ${esc(o.many)}">${ui.icon('chevron-down', 'sm')}</button></div>
+      <div class="pick" popover="manual"><div class="pick__busy" hidden></div><div class="ui-listbox" role="listbox" id="${id}-list" aria-label="${esc(o.many)}"></div><p class="pick__foot"></p></div>
+      <p class="ui-help" id="${id}-help"></p>
+      <dialog class="ui-dialog ui-dialog--command full" aria-label="Choose ${esc(o.name)}">
+        <div class="ui-command__head"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Back to the form">${ui.icon('arrow-left')}</button><input class="ui-command__input" type="search" enterkeyhint="search" placeholder="${esc(o.placeholder)}" aria-label="Choose ${esc(o.name)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-wipe aria-label="Clear the text" hidden>${ui.icon('x')}</button></div>
+        <div class="pick ui-command"><div class="pick__busy" hidden></div><div class="ui-listbox" role="listbox" id="${id}-full" aria-label="${esc(o.many)}"></div><p class="pick__foot"></p></div>
+      </dialog>`;
+    const input = $('.ui-control > input', root), box = $('.ui-control', root), help = $('.ui-help', root), clear = $('[data-clear]', root), arrow = $('[data-arrow]', root), dialog = $('dialog', root), narrow = matchMedia('(max-width: 640px)');
+    let value = null, typed = false, kept = '', live = null; // live: the surface that is open; kept: words typed on the full screen and not used yet
+    const surface = (text, wrap) => {
+      const list = $('[role="listbox"]', wrap), foot = $('.pick__foot', wrap), busy = $('.pick__busy', wrap);
+      let job = 0, wait, slow, speak, rows = [], pending = false, queued = false;
+      const nav = ui.listbox(text, list, { first: false, pick: (el) => run(rows[+el.dataset.i]) });
+      const run = (r) => r.run(me);
+      const draw = ({ groups, foot: line = '', first = true, go, current, say }, keep) => {
+        const held = keep && nav.active ? rows[+nav.active.dataset.i] : null; rows = []; list.innerHTML = groups.map((g) => {
+          const html = g.rows.map((r) => { const i = rows.push(r) - 1; return `<div class="ui-option${r.note ? ' ui-option--note' : ''}" role="option" id="${list.id}-${i}" data-i="${i}" aria-selected="${!!r.on}"${r.off || r.note ? ' aria-disabled="true"' : ''}>${r.html}</div>`; }).join('');
+          return `<div role="group"${g.last ? ' class="pick__last"' : ''}${g.label ? ` aria-label="${esc(g.label)}"` : ''}>${g.label ? `<div class="ui-listbox__label" aria-hidden="true">${esc(g.label)}</div>` : ''}${html}</div>`;
+        }).join('');
+        foot.textContent = line; list.scrollTop = 0; const now = held ? rows.findIndex((r) => (held.record ? r.record === held.record : r.key && r.key === held.key)) : current ? rows.findIndex((r) => r.record === current) : -1;
+        if (me.popup) fit();
+        const start = go ? rows.findIndex((r) => r.key === go) : -1;
+        nav.set(now >= 0 ? list.querySelector(`[data-i="${now}"]`) : start >= 0 ? list.querySelector(`[data-i="${start}"]`) : first ? nav.all()[0] : null, now >= 0);
+        clearTimeout(speak); if (say) speak = setTimeout(() => hf.announce(say), 500);
+        if (pending) return; const only = rows.filter((r) => r.record && !r.off), hurry = queued; queued = false;
+        // Enter came before the answer: a sure match is taken, anything else is only highlighted.
+        if (hurry && first && rows[+nav.active?.dataset.i]?.record) run(rows[+nav.active.dataset.i]); else if (hurry && !nav.active && only.length) { nav.set(nav.all()[0]); hf.announce(o.checkFirst); }
+      };
+      /** Asks 100 ms after the last key. The old rows stay until the new ones are there; an answer to an older question is thrown away. */
+      const ask = (q, now) => {
+        const mine = ++job; clearTimeout(wait); clearTimeout(slow); busy.hidden = true;
+        if (!q.trim()) { pending = false; draw(o.before(value)); return; }
+        pending = true; slow = setTimeout(() => { busy.hidden = false; }, 400);
+        wait = setTimeout(async () => {
+          const { mine: own, later } = o.search(q), limit = (ms, v) => new Promise((yes) => setTimeout(yes, ms, v)), old = () => mine !== job;
+          let far = await Promise.race([later, limit(400)]); if (old()) return;
+          // A slow register never holds back your own customers. After two seconds it counts as silent.
+          const slowly = !far; if (slowly) { draw(o.view(q, own, 'waiting')); far = await Promise.race([later, limit(1600, 'down')]); if (old()) return; }
+          if (far === 'down') o.down(); clearTimeout(slow); busy.hidden = true; pending = false; draw(o.view(q, own, far), slowly);
+        }, now ? 0 : 100);
+      };
+      text.addEventListener('keydown', (e) => {
+        if (e.isComposing || !me.isOpen()) return;
+        if (e.key === 'Enter' && pending && !nav.active) { e.preventDefault(); e.stopImmediatePropagation(); queued = true; }
+        else if (e.key === 'Enter' && !nav.active) { e.preventDefault(); e.stopImmediatePropagation(); if (nav.all().length) { nav.set(nav.all()[0]); if (o.checkFirst) hf.announce(o.checkFirst); } }
+        else if (e.key === 'Tab' && !e.shiftKey && !pending && nav.active && rows[+nav.active.dataset.i].record && me.popup) run(rows[+nav.active.dataset.i]);
+      }, true);
+      const me = { text, wrap, list, nav, ask, draw, stop: () => { job++; clearTimeout(wait); clearTimeout(slow); clearTimeout(speak); busy.hidden = true; pending = queued = false; nav.set(null); }, isOpen: () => live === me };
+      return me;
+    };
+
+    /** The list never covers the field: it is as tall as the larger space above or below it, and it has a limit. */
+    const fit = () => { const b = box.getBoundingClientRect(); under.wrap.style.setProperty('--room', `${Math.max(innerHeight - b.bottom, b.top) - 16}px`); under.wrap.style.width = `${b.width}px`; ui.place(under.wrap, box, { width: true }); };
+    const under = surface(input, $('.pick', root)), over = surface($('input', dialog), $('.pick', dialog)); under.popup = true;
+    input.setAttribute('aria-describedby', help.id);
+    const setMode = () => { input.readOnly = narrow.matches; input.setAttribute('aria-haspopup', narrow.matches ? 'dialog' : 'listbox'); if (live) shut(); };
+    const wipe = $('[data-wipe]', dialog), paint = () => { clear.hidden = !input.value; arrow.hidden = !!input.value; };
+    const put = (q) => { over.text.value = q; kept = q; wipe.hidden = !q; };
+    wipe.addEventListener('click', () => { put(''); over.text.focus(); over.ask('', true); });
+    const tell = (text = '', bad) => { help.className = bad ? 'ui-error' : 'ui-help'; help.innerHTML = bad ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : text; input.setAttribute('aria-invalid', !!bad); };
+
+    function open(q = '', quiet) {
+      if (live) return; input.setAttribute('aria-expanded', true);
+      if (narrow.matches) { live = over; q ||= kept; ui.open(dialog, input); put(q); if (!quiet) over.text.select(); over.text.focus(); over.ask(q, true); return; }
+      live = under; fit(); ui.show(under.wrap, box, { width: true, manual: true }); under.ask(q, true);
+    }
+    function shut() {
+      const was = live; if (!was) return; live = null; was.stop(); input.setAttribute('aria-expanded', false);
+      if (was === over) { ui.close(dialog); input.focus({ preventScroll: true }); } else ui.hide(under.wrap);
+    }
+    function set(record, quiet) {
+      value = record; typed = false; kept = ''; input.value = record ? o.label(record) : ''; paint(); shut();
+      tell(record ? o.after(record) : o.hint); if (!quiet) o.change?.(record); rest();
+    }
+    /** A chosen record is one piece: it is selected, so the next letter starts a new search instead of being added to the name. Its start stays in sight. */
+    const rest = () => { if (!value || document.activeElement !== input) return; input.setSelectionRange(0, narrow.matches ? 0 : input.value.length, 'backward'); input.scrollLeft = 0; };
+    under.text.addEventListener('input', () => { typed = true; paint(); tell(o.hint); if (live) under.ask(input.value); else open(input.value); });
+    over.text.addEventListener('input', () => { put(over.text.value); over.ask(kept); });
+    input.addEventListener('keydown', (e) => {
+      if (/^Arrow(Down|Up)$/.test(e.key) && !live) { e.preventDefault(); e.stopImmediatePropagation(); open(typed ? input.value : ''); }
+      else if (narrow.matches && !live && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(''); }
+      else if (e.key === 'Escape' && live) { e.preventDefault(); shut(); }
+      else if (e.key === 'Escape' && typed) { e.preventDefault(); set(value, true); }
+    }, true);
+    box.addEventListener('click', (e) => {
+      if (e.target.closest('[data-clear]')) return; const by = e.target.closest('[data-arrow]');
+      if (by && live) { shut(); input.focus(); return; }
+      if (!narrow.matches) { input.focus(); if (!typed) input.select(); } open(typed ? input.value : '');
+    });
+    clear.addEventListener('click', () => { o.cleared(); input.focus(); });
+    for (const b of [clear, arrow]) b.addEventListener('pointerdown', (e) => e.preventDefault()); // keep the focus in the text box
+    input.addEventListener('blur', (e) => {
+      if (live === over || document.activeElement === input) return; if (live) shut(); leave();
+      const to = e.relatedTarget; if (to && root.closest('form').contains(to) && !to.getClientRects().length) o.lost(); // Tab went to a button that leaving has just taken away
+    });
+    document.addEventListener('pointerdown', (e) => { if (live === under && document.activeElement !== input && !root.contains(e.target)) shut(); });
+    /** Leaving never picks and never throws the words away. An empty box means: nobody chosen. */
+    const leave = () => { if (!typed) return; if (!input.value.trim()) { if (value) o.cleared(); else set(null, true); } else o.leave(input.value.trim()); };
+    dialog.addEventListener('close', () => { if (live === over) { live = null; over.stop(); input.setAttribute('aria-expanded', false); } });
+    for (const s of [under, over]) for (const [k, v] of Object.entries({ role: 'combobox', autocomplete: 'off', autocapitalize: 'off', spellcheck: false, 'aria-autocomplete': 'list', 'aria-controls': s.list.id })) s.text.setAttribute(k, v);
+    over.text.setAttribute('aria-expanded', true); input.setAttribute('aria-expanded', false);
+    addEventListener('resize', () => { if (live === under) fit(); });
+    document.addEventListener('focusin', (e) => { if (live === under && !root.contains(e.target)) shut(); });
+    narrow.addEventListener('change', setMode); setMode(); tell(o.hint); paint();
+    return { set, get words() { return live === over ? kept : typed ? input.value : ''; }, keep(q) { value = null; typed = false; kept = ''; shut(); input.value = q; paint(); }, focus() { input.focus({ preventScroll: true }); rest(); }, hold(q, keep) { if (!keep) value = null; typed = true; shut(); input.value = q; paint(); }, open, shut, tell, input, box, get value() { return value; }, get narrow() { return narrow.matches; }, get cut() { return input.scrollWidth > input.clientWidth; },
+      /** As if somebody typed q. quiet: when the page opens with it. */
+      type(q, quiet) { if (!narrow.matches) { typed = true; input.value = q; paint(); } open(q, quiet); }, again() { live?.ask(live.text.value, true); } };
+  }
+  /** The first look at the page: the list is already open. On a phone that would cover everything, so there it waits for a press. */
+  const showing = (state) => hf.preview || state !== 'default' || !matchMedia('(max-width: 640px)').matches;
+
+  /* ---------- Customers: a few written by hand, the rest made up from word lists so that a long list is really long ---------- */
+  const CITIES = [['Sydney', 2000, '02'], ['Melbourne', 3000, '03'], ['Brisbane', 4000, '07'], ['Perth', 6000, '08'], ['Adelaide', 5000, '08'], ['Hobart', 7000, '03'], ['Newcastle', 2300, '02'], ['Geelong', 3220, '03']];
+  const customer = (name, company, email, phone, city, postcode, last, more) => ({ name, company, email, phone, city, postcode: String(postcode), last, ...more });
+  const TOWNS = new Set(CITIES.map(([city]) => fold(city)));
+  const CUSTOMERS = [
+    customer('Sarah Mitchell', 'Bright Dental', 'sarah@brightdental.example', '0491 570 156', 'Perth', 6000, '2026-12-18'),
+    customer('Sarah Mitchell', 'Mitchell Plumbing', 'office@mitchellplumbing.example', '0491 570 157', 'Sydney', 2010, '2026-11-14'),
+    customer('Sarah Mitchell-Hughes', 'Harbour View Hotel', 's.mitchell@harbourview.example', '0491 570 158', 'Newcastle', 2300, '2025-09-02'),
+    customer('Daniel Cartner', 'Cartner Electrical', 'daniel@cartner.example', '0491 570 159', 'Melbourne', 3000, '2026-12-22'),
+    customer('Danielle Carter', 'Northside Physio', 'danielle@northside.example', '0491 570 110', 'Brisbane', 4005, '2026-12-28'),
+    customer('John Stevens', 'Stevens Catering', 'john@stevenscatering.example', '0491 570 111', 'Melbourne', 3053, '2026-12-20'),
+    customer('Joan Stephens', 'Parkside Books', 'joan@parksidebooks.example', '0491 570 112', 'Geelong', 3220, '2026-10-05'),
+    customer('Rachel Adams', 'Greenleaf Cafe', 'rachel@greenleaf.example', '0491 570 313', 'Perth', 6003, '2026-12-28'),
+    customer('David Lee', 'Lee and Partners Accounting', 'david@leepartners.example', '0491 570 737', 'Sydney', 2000, '2026-12-27'),
+    customer('Seán O’Connor', 'O’Connor Joinery', 'sean@oconnor.example', '0491 571 266', 'Hobart', 7000, '2026-12-23'),
+    customer('Alexandra Papadopoulos-Fitzgerald', 'International Office Furniture and Interiors', 'alexandra@officefurniture.example', '0491 571 491', 'Melbourne', 3004, '2026-12-11'),
+    customer('Robert Kelly', 'Kelly Motors', 'robert@kellymotors.example', '0491 571 804', 'Perth', 6050, '2026-03-03', { stop: 'Account closed' }),
+    customer('Linda Tran', 'Citywide Health', 'linda@citywide.example', '0491 572 549', 'Adelaide', 5000, '2026-12-19', { stop: 'Finance team only' }),
+    customer('Zoë Martin', 'Studio Martin', 'zoe@studiomartin.example', '0491 572 665', 'Adelaide', 5006, '2026-08-17'),
+  ];
+  {
+    let seed = 41; const num = (n) => (seed = (seed * 16807) % 2147483647) % n, any = (list) => list[num(list.length)];
+    const first = 'Aaron Alice Amanda Andrew Anna Anthony Ben Beth Brian Carlos Caroline Chloe Chris Claire David Deepa Diana Elena Eric Fatima Frank George Hannah Helen Ian Isabel Jack Jane Jason Jessica John Julia Karen Kevin Laura Leo Lucy Maria Mark Matthew Megan Michael Mina Nathan Nicole Paul Peter Rebecca Richard Ruth Samuel Sofia Stephen Susan Thomas Victor Wendy William Yusuf'.split(' ');
+    const last = 'Allen Anderson Baker Bennett Brown Campbell Clark Collins Cooper Davis Edwards Evans Foster Garcia Gray Green Hall Harris Hill Hughes Jackson Johnson Jones King Lewis Lopez Martin Martinez Moore Morgan Morris Murphy Nelson Nguyen Parker Phillips Price Reed Roberts Robinson Rogers Scott Shah Singh Smith Stewart Taylor Thompson Turner Walker Ward Watson White Williams Wilson Wood Wright Young'.split(' ');
+    const what = 'Bakery Books Builders Catering Cleaning Clinic Coffee Consulting Dental Design Electrical Fitness Flowers Garage Gardens Homewares Hotel Kitchens Legal Logistics Painting Pharmacy Photography Plumbing Printing Roofing School Security Studio Travel'.split(' ');
+    const where = 'Bayside Central City Coastal Eastside Hillside Lakeside Metro Northern Parkside Riverside Southern Station Sunrise Village Westgate'.split(' ');
+    while (CUSTOMERS.length < 12480) { const a = any(first), b = any(last), [city, code, area] = any(CITIES), firm = `${num(3) ? any(where) : b} ${any(what)}`;
+      CUSTOMERS.push(customer(`${a} ${b}`, firm, `${a}.${b}@${firm.replace(' ', '')}.example`.toLowerCase(), `(${area}) 5550 ${String(num(1e4)).padStart(4, '0')}`, city, code + num(60), D.iso(D.addDays(D.today(), -5 - num(900))))); }
+  }
+  CUSTOMERS.forEach((r, i) => { r.id = i; r.no = `C-${10042 + ((i * 7919) % 89993)}`; r.text = words(`${r.name} ${r.company} ${r.city}`) + r.email; r.nums = `${digits(r.phone)}|${r.no.slice(2)}|${r.postcode}`; });
+  const day = (iso) => (iso === D.iso(D.today()) ? 'Today' : D.text(D.fromIso(iso), iso.slice(0, 4) !== '2026'));
+
+  /** Text matches word starts of name, company, city and the email; a number matches anywhere in phone, customer number or postcode. */
+  function matching(q) {
+    const w = split(q), n = /[a-z]/i.test(q) ? '' : digits(q), mail = q.includes('@') ? fold(q.trim()) : '', no = /^c-?(\d+)$/i.exec(q.trim())?.[1];
+    return CUSTOMERS.filter((r) => (no ? r.no.slice(2).startsWith(no) : n ? r.nums.includes(n) : mail ? r.email.includes(mail) : w.every((x) => r.text.includes(` ${x}`) || (/\d/.test(x) && r.nums.includes(x)))));
+  }
+  function find(q, max = 8) {
+    const w = split(q), all = matching(q), whole = w.join(' ');
+    // The field asks for a company, so a company name counts before the name of a contact
+    const score = (r) => { const n = split(r.company).join(' '); return (r.stop ? 8 : 0) + (n === whole ? 0 : n.startsWith(whole) ? 1 : w.some((x) => ` ${n}`.includes(` ${x}`)) ? 2 : 4); };
+    return { total: all.length, rows: all.map((r) => [score(r), r]).sort((a, b) => a[0] - b[0] || (a[1].last < b[1].last ? 1 : -1)).slice(0, max).map((x) => x[1]) };
+  }
+  /** How many letters must change to get from one word to the other. */
+  function apart(a, b) {
+    let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) { let prev = row[0]; row[0] = i; for (let j = 1; j <= b.length; j++) { const keep = row[j]; row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] !== b[j - 1])); prev = keep; } }
+    return row[b.length];
+  }
+  function hitNumber(text, q) {
+    const want = digits(q); let seen = ''; const at = []; [...text].forEach((c, i) => { if (/\d/.test(c)) { seen += c; at.push(i); } });
+    const from = want.length > 1 ? seen.indexOf(want) : -1; if (from < 0) return esc(text);
+    const a = at[from], b = at[from + want.length - 1] + 1; return `${esc(text.slice(0, a))}<mark>${esc(text.slice(a, b))}</mark>${esc(text.slice(b))}`;
+  }
+  /** The second line of a row. When something else than the name was typed (a phone, an email), it shows that, so the match can be seen. */
+  function detail(r, q) {
+    const n = digits(q), t = q.trim();
+    if (t.includes('@')) { const i = r.email.indexOf(fold(t)); return `${esc(r.email.slice(0, i))}<mark>${esc(r.email.slice(i, i + t.length))}</mark>${esc(r.email.slice(i + t.length))}`; }
+    if (n.length > 1 && !/[abd-z]/i.test(t)) return `${esc(r.company)} · ${/^c/i.test(t) || r.no.includes(n) ? hitNumber(r.no, q) : digits(r.phone).includes(n) ? hitNumber(r.phone, q) : hitNumber(r.postcode, q)}`;
+    return hit(r.company, q);
+  }
+  const customerRow = (r, q = '', on, pick) => ({ record: r, off: !!r.stop, on, run: () => pick(r),
+    html: `<span class="ui-two"><span>${hit(r.name, q)}</span><small>${detail(r, q)}</small></span><span class="ui-option__end">${r.stop ? esc(r.stop) : hit(r.city, q)}${on ? ui.icon('check', 'sm') : ''}</span>` });
+
+  /* ---------- The business register: a few companies written by hand, the rest made up. The numbers fail the official check sum on purpose, so none can belong to a real company. ---------- */
+  const three = (s) => s.replace(/(\d{3})(?=\d)/g, '$1 ');
+  const listed = (name, no, street, city, code, closed = '') => {
+    let n = String(no).padStart(9, '0'); const sum = [...n].slice(0, 8).reduce((t, d, i) => t + d * (8 - i), 0);
+    if ((10 - (sum % 10)) % 10 === +n[8]) n = n.slice(0, 8) + ((+n[8] + 1) % 10);
+    const ok = (t) => [...t].reduce((s, d, i) => s + (d - (i ? 0 : 1)) * [10, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19][i], 0) % 89 === 0;
+    let front = 11 + (no % 80); if (ok(`${front}${n}`)) front += 1;
+    return { name, number: three(n), tax: `${front} ${three(n)}`, street, city, code: String(code), closed, text: words(`${name} ${city}`), nums: `${n}|${front}${n}` };
+  };
+  const REGISTER = [
+    listed('Greenleaf Catering Pty Ltd', 604118372, '14 Harbour Street', 'Perth', 6000),
+    listed('Greenleaf Catering Services Pty Ltd', 611902457, 'Unit 3, 88 Foundry Road', 'Melbourne', 3000),
+    listed('Greenleaf Gardens Pty Ltd', 598340216, '5 Orchard Lane', 'Newcastle', 2300, '2025-03-14'),
+    listed('Whitcombe and Daughters Joinery Pty Ltd', 623771048, '27 Timberyard Road', 'Hobart', 7000),
+    listed('International Office Furniture and Interiors Installation and Maintenance Pty Ltd', 617205933, 'Level 12, Tower B, 400 Exhibition Parade', 'Melbourne', 3004),
+  ];
+  {
+    let seed = 97; const num = (n) => (seed = (seed * 16807) % 2147483647) % n, any = (l) => l[num(l.length)];
+    const where = 'Amber Bluegum Cedar Copper Eastgate Fernhill Goldfield Highland Ironbark Juniper Kingsway Longreach Maple Northpoint Oakfield Pinnacle Quarry Redgum Silver Tallow Union Vista Wattle Yarrow'.split(' ');
+    const what = 'Bakery Books Builders Catering Cleaning Coffee Consulting Dental Design Electrical Fitness Flowers Foods Garage Gardens Homewares Joinery Legal Logistics Painting Pharmacy Photography Plumbing Printing Roofing Security Studio Travel'.split(' ');
+    const tail = ['', '', '', ' Group', ' Holdings', ' Services', ' Australia'], roads = ['Station Street', 'High Street', 'Mill Road', 'Park Avenue', 'Wharf Road', 'Church Street', 'Railway Parade', 'Garden Lane'];
+    for (let i = 0; i < 3200; i++) { const [city, code] = any(CITIES); REGISTER.push(listed(`${any(where)} ${any(what)}${any(tail)} Pty Ltd`, 600000000 + num(7e7), `${1 + num(180)} ${any(roads)}`, city, code + num(60), num(12) ? '' : D.iso(D.addDays(D.today(), -40 - num(2400))))); }
+  }
+  /** A company that is already a customer shows once, as your customer. */
+  const known = new Set([listed('Greenleaf Cafe Pty Ltd', 602447190, '9 Beaufort Lane', 'Perth', 6003)]);
+  for (const r of known) { REGISTER.push(r); CUSTOMERS[7].nums += `|${r.nums}`; }
+  const legal = (s) => split(s).join(' ').replace(/( pty)?( ltd)?$/, '');
+  /** The register as a service: name words in any order, a town to narrow it, or the start of either number. */
+  function lookUp(q) {
+    const w = split(q), n = /[a-z]/i.test(q) ? '' : digits(q);
+    const all = REGISTER.filter((r) => !known.has(r) && (n ? r.nums.split('|').some((x) => x.startsWith(n)) : w.every((x) => r.text.includes(` ${x}`))));
+    const score = (r) => (r.closed ? 8 : 0) + (legal(r.name) === legal(q) ? 0 : legal(r.name).startsWith(w.join(' ')) ? 1 : 2);
+    const rows = all.map((r) => [score(r), r]).sort((a, b) => a[0] - b[0] || a[1].name.length - b[1].name.length || a[1].name.localeCompare(b[1].name)).map((x) => x[1]);
+    // One or two wrong letters, only when nothing fits
+    const near = rows.length || n ? [] : REGISTER.filter((r) => { const have = split(r.name); return w.join('').length > 4 && w.every((x) => have.some((h) => h.startsWith(x) || (x.length > 3 && Math.abs(h.length - x.length) < 3 && apart(x, h) <= (x.length > 5 ? 2 : 1)))); }).sort((a, b) => !!a.closed - !!b.closed);
+    return { rows: rows.slice(0, 5), total: rows.length, near: near.slice(0, 3) };
+  }
+
+  /* ---------- One form: the lookup, what it fills, and one thing the register cannot know ---------- */
+  const GROUPS = { number: ['number'], tax: ['tax'], place: ['street', 'city', 'code'] }, CALLED = { number: 'company number', tax: 'tax number', place: 'address' };
+  const inWords = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`), big = (s) => s[0].toUpperCase() + s.slice(1);
+  const longDay = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+
+  function Lookup(form, { signUp = false, silent = false } = {}) {
+    const id = form.id, f = (k, label, cls = '', more = '') => `<div class="ui-field ${cls}"><label class="ui-label" for="${id}-${k}">${label} <span class="ui-label__hint" data-by="${k}"></span></label><input class="ui-input" id="${id}-${k}" autocomplete="off"${more}></div>`;
+    form.innerHTML = `<div class="ui-field"><label class="ui-label" for="${id}-company">${signUp ? 'Your company’s name or number' : 'Company name or number'}</label><div class="ui-combo"></div></div>
+      <section class="details card" aria-label="Company details" hidden></section>
+      <section class="details plain" aria-label="Company details"><div class="details__head" hidden><p></p><button class="ui-btn ui-btn--sm" type="button" data-done>Done</button></div>
+        <div class="ui-fields">${f('number', 'Company number', 'is-half is-keep', ' inputmode="numeric"')}${f('tax', 'Tax number', 'is-half is-keep', ' inputmode="numeric"')}${f('street', 'Street address')}${f('city', 'City', 'is-half is-keep')}${f('code', 'Postcode', 'is-half is-keep', ' inputmode="numeric"')}</div></section>
+      <div class="where"${signUp ? ' hidden' : ''}><div class="ui-field"><label class="ui-label" for="${id}-drop">Delivery address</label><input class="ui-input" id="${id}-drop" autocomplete="off"><div class="same"><button class="ui-btn ui-btn--sm" type="button" data-same hidden></button></div></div></div>`;
+    form.addEventListener('submit', (e) => e.preventDefault());
+    const el = (k) => at(`${id}-${k}`), card = $('.card', form), plain = $('.plain', form), where = $('.where', form), sameBtn = $('[data-same]', form);
+    const get = () => Object.fromEntries(Object.values(GROUPS).flat().concat('drop').map((k) => [k, el(k).value]));
+    let chosen = null, editing = false, by = { number: '', tax: '', place: '' }, copied = '', before = null, quietTill = 0; // by: '' nobody, 'you', 'register', or 'edited': from the register, then changed by you
+    const yours = (g) => by[g] === 'you' || by[g] === 'edited';
+    const line = (o) => [o.street, [o.city, o.code].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+    const has = (g) => GROUPS[g].some((k) => el(k).value.trim()), text = (g, o) => (g === 'place' ? line(o) : o[g]);
+
+    function paint() {
+      const reg = chosen && !chosen.email ? chosen : null, mine = chosen?.email ? chosen : null;
+      card.hidden = !mine && (!reg || editing); plain.hidden = !card.hidden; where.hidden = signUp || !!mine;
+      $('.details__head', plain).hidden = !reg; $('.details__head p', plain).textContent = 'From the business register today';
+      for (const [g, keys] of Object.entries(GROUPS)) $(`[data-by="${keys[0]}"]`, form).textContent = reg && yours(g) ? 'Yours' : '';
+      const place = line(get()); sameBtn.hidden = !place || el('drop').value.trim() !== ''; sameBtn.textContent = reg && by.place === 'register' ? 'Same as registered address' : 'Same as the address above';
+      if (card.hidden) return;
+      const fact = (dt, dd, more = '') => `<div class="fact"><dt>${dt}</dt><dd>${dd}</dd>${more}</div>`;
+      if (mine) { card.innerHTML = `<div class="details__head"><p>Already your customer</p></div><dl>${fact('Contact', esc(mine.name))}${fact('Phone', `<span class="ui-num">${esc(mine.phone)}</span>`)}${fact('Email', esc(mine.email))}${fact('City', `${esc(mine.city)} ${mine.postcode}`)}</dl>`; return; }
+      const now = get();
+      card.innerHTML = `<div class="details__head"><p>From the business register today</p><button class="ui-btn ui-btn--sm" type="button" data-edit aria-label="Edit company details">Edit</button></div>
+        ${reg.closed ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">This company closed on ${longDay(reg.closed)}</p><p>Check that it is the right one before you invoice it.</p></div></div>` : ''}
+        <dl>${field.cut ? fact('Legal name', esc(reg.name)) : ''}${Object.keys(GROUPS).map((g) => { const own = yours(g), label = g === 'place' ? (own ? 'Address' : 'Registered address') : big(CALLED[g]);
+          return fact(`${label}${own ? ', yours' : ''}`, esc(text(g, now)) || 'Empty', own && text(g, now) !== text(g, reg) ? `<dd class="other"><span>The register has ${esc(text(g, reg))}</span><button class="ui-btn ui-btn--sm" type="button" data-take="${g}" aria-label="Use this ${CALLED[g]} from the register">Use this</button></dd>` : ''); }).join('')}</dl>
+        ${signUp ? '<p class="card__note">Next, we check that you work there. Choosing a company does not prove it.</p>' : ''}`;
+    }
+    const remember = (typed) => { before = { typed, chosen, editing, by: { ...by }, copied, values: get() }; };
+    /** What the register filled in belongs to that company only, also when you changed it afterwards. What you typed yourself stays. */
+    const empty = () => { for (const [g, keys] of Object.entries(GROUPS)) if (by[g] === 'register' || by[g] === 'edited') { keys.forEach((k) => { el(k).value = ''; }); by[g] = ''; } if (copied && el('drop').value === copied) el('drop').value = ''; copied = ''; };
+    const undo = ' <button type="button" class="ui-link" data-undo>Undo</button>';
+
+    const said = () => { const of = (own) => Object.keys(GROUPS).filter((g) => yours(g) === own).map((g) => CALLED[g]), filled = of(false), kept = of(true); return `${filled.length ? `${big(inWords(filled))} filled in.` : ''}${kept.length ? ` Your ${inWords(kept)} kept.` : ''}`; };
+    function choose(r) {
+      if (r === chosen) { field.set(r); return; }
+      remember(field.words || ''); empty(); chosen = r; editing = false;
+      if (!r.email) for (const [g, keys] of Object.entries(GROUPS)) {
+        if (by[g] === 'you' && has(g) && text(g, get()) !== text(g, r)) continue;
+        keys.forEach((k) => { el(k).value = r[k]; }); by[g] = 'register';
+      }
+      const says = r.email ? 'Nothing to fill in: their details are on file.' : said();
+      field.set(r); field.tell(says + undo); paint(); hf.announce(`${r.email ? r.company : r.name}. ${r.closed ? `This company closed on ${longDay(r.closed)}. ` : ''}${says}`);
+    }
+    /** The name as typed, and nothing in the fields that belongs to another company. */
+    function byHand(name, go) {
+      const old = chosen; if (old) remember(name); empty(); chosen = null; editing = false; field.keep(name); paint();
+      field.tell(old ? `Details of ${esc(old.email ? old.company : old.name)} taken out.${undo}` : name && /\p{L}/u.test(name) ? (Date.now() < quietTill ? 'The register is not answering. Enter the details below.' : 'Not taken from the business register') : '');
+      if (!go) return;
+      if (!/\p{L}/u.test(name) && digits(name)) { el(digits(name).length > 9 ? 'tax' : 'number').value = name; by[digits(name).length > 9 ? 'tax' : 'number'] = 'you'; field.keep(''); field.tell('Number moved to its field below. Now type the company name.'); field.input.focus(); paint(); return; }
+      (name ? ['number', 'tax', 'street', 'city', 'code'].map(el).find((x) => !x.value) ?? el('drop') : field.input).focus();
+    }
+
+    const own = (r, q) => ({ record: r, off: !!r.stop, on: r === chosen, run: () => choose(r),
+      html: `<span class="ui-two"><span>${hit(r.company, q)}</span><small>${/\d{2}/.test(q) && !/[abd-z]/i.test(q) ? hitNumber(r.phone, q) : hit(r.name, q)}</small></span><span class="ui-option__end">${r.stop ? esc(r.stop) : hit(r.city, q)}${r === chosen ? ui.icon('check', 'sm') : ''}</span>` });
+    const row = (r, q) => { const n = /[a-z]/i.test(q) ? '' : digits(q), tax = n && !digits(r.number).startsWith(n);
+      return { record: r, on: r === chosen, run: () => choose(r), html: `<span class="ui-two"><span>${hit(r.name, q)}</span><small>${hit(r.city, q)} · <span class="ui-num">${tax ? `Tax no. ${hitNumber(r.tax, q)}` : hitNumber(r.number, n)}</span></small></span><span class="ui-option__end">${r.closed ? `Closed ${r.closed.slice(0, 4)}` : 'Active'}${r === chosen ? ui.icon('check', 'sm') : ''}</span>` }; };
+    const last = () => ({ last: true, rows: [{ key: 'hand', run: () => { const name = field.words.trim(); field.shut(); byHand(name, true); }, html: `${ui.icon('edit')}<span class="ui-option__text">Enter it myself</span>` }] });
+    const note = (a, b = '') => ({ note: true, html: `<span class="ui-two ui-two--wrap"><span>${a}</span>${b ? `<small>${b}</small>` : ''}</span>` });
+
+    const field = combo($('.ui-combo', form), {
+      id: `${id}-company`, name: 'company', many: 'Companies', placeholder: 'Name, company number or tax number', hint: 'Fills in the company number, tax number and address',
+      label: (r) => (r.email ? r.company : r.name), after: () => '',
+      search: (q) => {
+        const few = !/[a-z]/i.test(q) && digits(q).length < 5, mine = signUp || few ? { rows: [], total: 0 } : find(q, 2), short = q.replace(/\s/g, '').length < 3;
+        const later = short ? Promise.resolve('short') : Date.now() < quietTill ? Promise.resolve('down') : new Promise((yes) => { if (!silent) setTimeout(() => yes(lookUp(q)), 220); });
+        return { mine, later };
+      },
+      down() { if (Date.now() >= quietTill) quietTill = Date.now() + 30000; },
+      before: () => ({ first: false, foot: 'Type three letters or digits to search the register', groups: [...(chosen ? [{ label: 'Chosen', rows: [chosen.email ? own(chosen, '') : row(chosen, '')] }] : []), ...(signUp ? [] : [{ label: 'Your recent customers', rows: [7, 5, 0].map((i) => CUSTOMERS[i]).filter((r) => r !== chosen).map((r) => own(r, '')) }]), last()] }),
+      view(q, mine, far) {
+        const label = 'Business register', reg = far.rows ? (far.rows.length ? { label, rows: far.rows.map((r) => row(r, q)) } : far.near.length ? { label: `${label}, similar names`, rows: far.near.map((r) => row(r, '')) }
+          : { label, rows: [note(`Nothing for “${esc(q.trim())}”`, /[a-z]/i.test(q) ? 'Try the number. People who trade under their own name may not be listed.' : 'Check the number, or try the name.')] })
+          : far === 'waiting' ? { label, rows: [note('Searching the register')] } : far === 'short' ? { label, rows: [note('Type three letters or digits')] }
+          : { label, rows: [note('The register is not answering', 'You can enter the details yourself.'), { key: 'again', run: () => { quietTill = 0; field.again(); }, html: `${ui.icon('refresh')}<span class="ui-option__text">Try the register again</span>` }] };
+        const top = mine.rows[0] && !mine.rows[0].stop ? mine.rows[0] : far.rows?.[0], n = /[a-z]/i.test(q) ? '' : digits(q), all = mine.rows.length + (far.rows?.length || 0);
+        // Highlighted at once only when it cannot be another company: the whole name, the whole number, or the only match. Never a closed one.
+        const exact = top && !top.closed && (legal(top.email ? top.company : top.name) === legal(q) || (n && top.nums.split('|').includes(n)) || (all === 1 && !!far.rows));
+        const count = far.rows ? far.total : 0;
+        return { first: !!exact, go: !all && (far.rows ? !far.near.length : far === 'down') ? 'hand' : '', groups: [...(mine.rows.length ? [{ label: mine.total > mine.rows.length ? `Your customers, first ${mine.rows.length} of ${mine.total.toLocaleString('en-AU')}` : 'Your customers', rows: mine.rows.map((r) => own(r, q)) }] : []), reg, last()],
+          foot: count > far.rows?.length ? `First ${far.rows.length} of ${count.toLocaleString('en-AU')} in the register. Add ${split(q).some((x) => TOWNS.has(x)) ? 'part of the name' : 'the town'} to narrow it.` : '',
+          say: far === 'waiting' ? '' : far.rows ? `${mine.total} of your customers, ${count || 'none'} in the register${!count && far.near.length ? `, ${far.near.length} similar` : ''}` : far === 'down' ? 'The register is not answering. You can enter the details yourself.' : '' };
+      },
+      leave: (name) => byHand(name), lost: () => (['number', 'tax', 'street', 'city', 'code'].map(el).find((x) => !x.value) ?? el('drop')).focus(), checkFirst: 'Check that this is the right one.',
+      cleared() { const old = chosen; if (old) remember(''); empty(); chosen = null; editing = false; field.set(null); if (old) field.tell(`Details of ${esc(old.email ? old.company : old.name)} taken out.${undo}`); paint(); },
+    });
+    form.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      if ('undo' in b.dataset) { const p = before; before = null; // what was typed since then stays
+        for (const [g, keys] of Object.entries(GROUPS)) if (by[g] !== 'you') { keys.forEach((k) => { el(k).value = p.values[k]; }); by[g] = p.by[g]; }
+        if (!el('drop').value || el('drop').value === copied) { el('drop').value = p.values.drop; copied = p.copied; } else copied = '';
+        editing = p.editing; chosen = p.chosen; if (chosen) field.set(chosen); else { field.set(null); field.keep(p.typed); } paint(); field.input.focus(); field.input.select(); hf.announce('Undone'); }
+      if ('edit' in b.dataset) { editing = true; paint(); el('number').focus(); }
+      if ('done' in b.dataset) { editing = false; paint(); $('[data-edit]', card).focus(); }
+      if (b.dataset.take) { const g = b.dataset.take; GROUPS[g].forEach((k) => { el(k).value = chosen[k]; }); by[g] = 'register'; paint(); field.tell(said() + undo); $('[data-edit]', card).focus(); hf.announce(`${big(CALLED[g])} from the register`); }
+      if ('same' in b.dataset) { copied = el('drop').value = line(get()); paint(); el('drop').focus(); }
+    });
+    plain.addEventListener('input', (e) => { const k = e.target.id.slice(id.length + 1), g = Object.keys(GROUPS).find((x) => GROUPS[x].includes(k)); by[g] = has(g) && chosen && text(g, get()) === text(g, chosen) ? 'register' : by[g] === 'register' || by[g] === 'edited' ? 'edited' : has(g) || chosen ? 'you' : ''; paint(); });
+    el('drop').addEventListener('input', paint);
+    paint();
+    return { field, choose, form, own(values) { for (const [k, v] of Object.entries(values)) { el(k).value = v; el(k).dispatchEvent(new Event('input', { bubbles: true })); } }, edit() { $('[data-edit]', card).click(); } };
+  }
+
+  const state = ui.state === 'typing' ? 'default' : ui.state, form = Lookup(at('live'), { signUp: state === 'sign-up', silent: state === 'register-silent' }), title = $('.cell > h2');
+  if (state === 'default') { at('second').hidden = false; Lookup(at('after')).choose(REGISTER[0]); } else $('main').classList.add('is-one');
+  title.textContent = { default: matchMedia('(max-width: 640px)').matches ? 'Try it' : 'Typing', empty: 'Empty', chosen: 'After choosing a company', 'own-address-kept': 'An address was typed before', editing: 'Editing what was filled in', 'closed-company': 'A company that has closed', 'already-customer': 'Already a customer', 'no-match': 'Not in the register', 'register-silent': 'The register does not answer', 'sign-up': 'In a sign-up form' }[state];
+  if (state === 'own-address-kept') form.own({ street: '8 Wharf Road', city: 'Fremantle', code: '6160' });
+  if (['chosen', 'own-address-kept', 'editing', 'sign-up'].includes(state)) form.choose(REGISTER[0]);
+  if (state === 'editing') form.edit();
+  if (state === 'closed-company') form.choose(REGISTER[2]);
+  if (state === 'already-customer') form.choose(CUSTOMERS[7]);
+  addEventListener('DOMContentLoaded', () => {
+    const start = { default: 'greenleaf', 'no-match': 'Ngozi Whitcombe Tutoring', 'register-silent': 'greenleaf' }[state];
+    if (!start || !showing(state)) return;
+    if (hf.preview) form.field.box.classList.add('is-focus'); else if (state !== 'default') form.field.input.focus({ preventScroll: true });
+    form.field.type(start, true);
+  });
+</script>
+</body>
+</html>

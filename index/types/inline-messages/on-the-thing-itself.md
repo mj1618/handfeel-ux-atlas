@@ -84,6 +84,7 @@ The count stays at the top of the screen with the text, the position and one 'Ne
 - [Alert box](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/note-in-the-section.md): A box above the content with an icon, a title, one line of text and an action.
 - [Expandable alert](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/opens-to-the-list.md): One line says how many failed. Open it to see each one with its reason and fix.
 - [Error summary with links](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/list-that-jumps.md) in Validation and errors: After Save, a list at the top names every problem and links to its field.
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 
 ## Tested by agents, not by people
 

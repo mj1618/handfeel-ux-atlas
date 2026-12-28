@@ -79,6 +79,7 @@ One column. Time above the title, button full width under the text, menu beside 
 ## Also consider
 
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
+- [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 - [Notification inbox page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
 
 ## Tested by agents, not by people

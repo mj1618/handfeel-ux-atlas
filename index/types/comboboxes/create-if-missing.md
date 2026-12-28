@@ -3,7 +3,7 @@
 
 The last row adds what you typed as a new record, after similar names.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Forms where new customers, suppliers or items turn up mid-task
@@ -85,6 +85,7 @@ The search is a full screen with the add row under the results. Adding closes it
 ## Also consider
 
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md): Type a few letters and the list narrows; Enter takes the highlighted row.
+- [Company lookup that fills the form](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/company-lookup.md): Pick a company from the public register; its number and address fill in.
 - [Tag picker](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.
 - [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
 
@@ -93,6 +94,6 @@ The search is a full screen with the add row under the results. Adding closes it
 - Feel: The plain field with a way out. A new customer took three presses, and changing your mind lost nothing.
 - Reached 8 of 10 goals, 2 presses on average, ease 5.6 of 7
 - Easy: Name already split, cursor in Email, Enter to finish; “Jon Stevens” offered John Stevens before a second record was made; Undo sits right where the new customer appeared
-- Hard: The add row is there in every search, also when it is not wanted; A city or a date finds no more than in the plain field
+- Hard: The add row is there in every search, also when it is not wanted; A city or a date finds no more than in the plain field; A company typed as the customer is split into a first and a last name, and its number and address are not asked for
 - Still open: The similar-name rule was tried with English names only
 - Verdict: ship

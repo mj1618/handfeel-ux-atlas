@@ -85,6 +85,7 @@ Previous, "7 of 23" and Next sit in a bar at the bottom, within reach of the thu
 
 ## Also consider
 
+- [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - [Previous and next only](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/next-and-previous.md) in Pagination and loading more: Two buttons, Newer and Older, with the dates you are looking at between them.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md): Activity in the wide column, editable details in a sidebar next to it.

@@ -23,6 +23,7 @@
   .order .ui-table { margin-top: var(--sp-5); }
   @media (max-width: 640px) { .stage { padding: var(--sp-4); } }
   .step { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-6); padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line-press); }
+  .step nav small { display: none; }
   .step__at { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .near { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); margin-top: var(--sp-8); }
   .near a { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); color: var(--text); text-decoration: none; } .near a:hover { background: var(--wash-1); }
@@ -34,8 +35,11 @@
     #one { padding-bottom: 96px; } .step { padding-bottom: var(--sp-2); margin-bottom: var(--sp-4); }
     /* Both buttons at the bottom, under the thumb, always in the same place */
     .step nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; padding: 8px var(--sp-4) calc(8px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line-press); }
-    .step nav .ui-btn { flex: 1; --_h: 48px; justify-content: center; }
-    .near { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .near a[rel="next"], .near p { grid-column: 1; }
+    .step nav .ui-btn { flex: 1 1 0; --_h: 56px; }
+    /* One set of buttons on a phone: they carry the name of the neighbour, and the blocks go */
+    .step nav .ui-btn { gap: var(--sp-2); min-width: 0; padding-inline: var(--sp-3); line-height: 1.3; } .step nav .ui-btn > span { flex: 1; min-width: 0; text-align: left; } .step nav #next > span { text-align: right; }
+    .step nav small { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .near { display: block; margin-top: var(--sp-6); } .near a { display: none; } .near p { text-align: left; }
   }
 </style>
 </head>
@@ -44,7 +48,7 @@
   <div class="step">
     <button class="ui-btn ui-btn--ghost" id="back" style="margin-left:-10px"><i data-ui-icon="chevron-left sm"></i><span id="backTo"></span></button>
     <span class="step__at" id="where"></span>
-    <nav class="ui-btn-group" id="steps" aria-label="Previous and next order"><button class="ui-btn" id="prev" data-ui-tip="Previous order" data-ui-tip-key="k"><i data-ui-icon="chevron-left sm"></i>Previous</button><button class="ui-btn" id="next" data-ui-tip="Next order" data-ui-tip-key="j">Next<i data-ui-icon="chevron-right sm"></i></button></nav>
+    <nav class="ui-btn-group" id="steps" aria-label="Previous and next order"><button class="ui-btn" id="prev" data-ui-tip="Previous order" data-ui-tip-key="k"><i data-ui-icon="chevron-left sm"></i><span>Previous<small></small></span></button><button class="ui-btn" id="next" data-ui-tip="Next order" data-ui-tip-key="j"><span>Next<small></small></span><i data-ui-icon="chevron-right sm"></i></button></nav>
   </div>
   <div id="one-body"></div>
   <nav class="near" id="near" aria-label="Orders before and after this one"></nav>
@@ -108,6 +112,7 @@
     $('#list').hidden = true; $('#one').hidden = false; $('#backTo').textContent = at.from ? listName() : 'All orders';
     $('#where').textContent = at.from ? `${num(i + 1)} of ${num(found.length)}` : ''; $('#steps').style.display = at.from ? '' : 'none';
     $('#prev').setAttribute('aria-disabled', !before); $('#next').setAttribute('aria-disabled', !after);
+    $('#prev small').textContent = before?.who || 'This is the first'; $('#next small').textContent = after?.who || 'This is the last';
     $('#one-body').innerHTML = gone ? `<article class="order gone"><h2 tabindex="-1">Order #${here.no} was deleted</h2><p>It was deleted today at 1:52 pm. The orders before and after it are still here.</p></article>` : orderHtml(here);
     const side = (o, rel, word) => (o ? `<a href="${link(o)}" rel="${rel}" data-step="${rel}">${rel === 'prev' ? ui.icon('chevron-left', 'sm') : ''}<span><small>${word}</small><b>${ui.escape(o.who)}</b><small class="ui-num">#${o.no}, ${ui.money(o.total)}</small></span>${rel === 'next' ? ui.icon('chevron-right', 'sm') : ''}</a>` : '');
     $('#near').innerHTML = !at.from ? '' : side(before, 'prev', 'Previous') + (side(after, 'next', 'Next') || `<p>That is the last of ${num(found.length)}.<br><button class="ui-btn ui-btn--link" type="button" id="leave">Back to the list</button></p>`);

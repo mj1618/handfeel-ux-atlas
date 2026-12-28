@@ -4,7 +4,7 @@
   "section": "inputs",
   "usefulness": 90,
   "job": "Find one record or person in a long list by typing a little, and pick it.",
-  "summary": "Type a little to find a record: plain, with create, by availability, in a table, or by code.",
+  "summary": "Type a little to find a record: plain, with create, by availability, in a table, from a register, or by code.",
   "aka": [
     "combobox",
     "autocomplete",
@@ -17,7 +17,10 @@
     "creatable select",
     "filter as you type",
     "barcode field",
-    "SKU lookup"
+    "SKU lookup",
+    "company lookup",
+    "business search",
+    "company autofill"
   ],
   "tags": [
     "search",
@@ -50,6 +53,11 @@
       "if": "The thing has a barcode, or people type its exact code",
       "use": "paste-or-scan-to-find",
       "because": "A code has one answer, so there is no list to read."
+    },
+    {
+      "if": "A form asks for a company’s legal name, number and address",
+      "use": "company-lookup",
+      "because": "A public register already holds them, so one choice fills what people would look up and retype."
     }
   ],
   "compare": {
@@ -95,6 +103,13 @@
         "Offers codes that nearly match",
         "Asks when two share a code",
         "Camera replaces the scanner"
+      ],
+      "company-lookup": [
+        "Company name, or its number",
+        "Two, plus typing",
+        "Plain fields, typed by hand",
+        "Town, number, active or closed",
+        "Full-screen list, card in page"
       ]
     }
   },
@@ -117,7 +132,8 @@
     "Matching only from the start of the whole name: “mitchell sarah” has to find Sarah Mitchell.",
     "Hiding records people may not use. They think it is gone and make another. Show it, with the reason.",
     "A create row with no look at similar names, which fills the list with duplicates.",
-    "Enter picking Danielle Carter for somebody who typed Daniel Carter."
+    "Enter picking Danielle Carter for somebody who typed Daniel Carter.",
+    "Filling a form from a lookup over what the person typed, or leaving the last company’s number behind when they choose another."
   ],
   "usedIn": [
     "form-layouts",
@@ -125,7 +141,8 @@
     "invoice-editors",
     "booking-screen",
     "health-screen",
-    "crm-screen"
+    "crm-screen",
+    "sign-up"
   ],
   "goesWith": [
     "selects",
@@ -181,6 +198,46 @@
       "url": "https://base-ui.com/react/components/autocomplete.md",
       "publisher": "Base UI",
       "howUsed": "Free text with suggestions and a remembered selection are two different fields: use a combobox when the value must be one of the records.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Business Search for Inquiries",
+      "url": "https://help.withpersona.com/articles/Rkf1b0Dxer0JwC0tUPYYqZ/",
+      "publisher": "Persona",
+      "howUsed": "A search by name or registration number returns up to about five companies and fills the form’s fields. It can always be skipped, and it is a selection aid, not proof of anything.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "SwiftCheck Live Contacts for Xero",
+      "url": "https://www.equifax.com.au/swiftcheck/xero",
+      "publisher": "Equifax",
+      "howUsed": "While a contact is being created, a matching business is suggested and its name, address and business number are filled in.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Enrich contacts with partner autocomplete",
+      "url": "https://www.odoo.com/documentation/18.0/applications/sales/crm/optimize/partner_autocomplete.html",
+      "publisher": "Odoo",
+      "howUsed": "Typing a company name or a VAT number in the customer field suggests companies and fills tax ID, address, phone and email. For companies only, not for people.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Companies House lookup",
+      "url": "https://help.getuku.com/en/clients-and-contacts/companies-house-lookup/",
+      "publisher": "Uku",
+      "howUsed": "Fills number, registered address, type and status. Dissolved companies are flagged, sole traders are not listed, and the register is not asked again after saving.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Companies House data import",
+      "url": "https://help.sbc.sage.com/en-gb/accounts-production/CompaniesHouseDataImport/CompaniesHouseDataImport.html",
+      "publisher": "Sage",
+      "howUsed": "Shows the danger of overwriting: existing data is replaced unless each item is unticked, after a warning.",
       "accessed": "2026-12-28",
       "verified": true
     }
@@ -319,6 +376,7 @@
         "who-is-free",
         "table-lookup",
         "paste-or-scan-to-find",
+        "company-lookup",
         "search-boxes/suggests-as-you-type",
         "launchers/jump-box"
       ]
@@ -432,6 +490,7 @@
       ],
       "alternatives": [
         "filter-as-you-type",
+        "company-lookup",
         "multi-selects/shared-tags",
         "form-layouts/quick-then-more"
       ]
@@ -658,6 +717,145 @@
         "data-tables",
         "table-filters/row-of-dropdowns",
         "multi-selects/two-lists"
+      ]
+    },
+    {
+      "id": "company-lookup",
+      "name": "Company lookup that fills the form",
+      "usefulness": 52,
+      "width": "container",
+      "height": 620,
+      "apps": [
+        "accounting",
+        "crm",
+        "commerce",
+        "banking"
+      ],
+      "states": [
+        "typing",
+        "empty",
+        "chosen",
+        "own-address-kept",
+        "editing",
+        "closed-company",
+        "already-customer",
+        "no-match",
+        "register-silent",
+        "sign-up"
+      ],
+      "idea": "Pick a company from the public register; its number and address fill in.",
+      "bestFor": "New business customers, suppliers and company sign-ups where legal details matter",
+      "avoidWhen": "Customers are mostly private people, or your countries have no register you can search",
+      "origin": "sourced",
+      "tradeoffs": {
+        "gains": [
+          "Five fields filled by one choice, with the spelling and numbers of the register",
+          "Shows a company you already have before a second record is made",
+          "A closed company is seen before the first invoice"
+        ],
+        "costs": [
+          "Needs a source, and often a fee, for each country",
+          "The registered address is often the accountant’s, not where people work or take deliveries",
+          "Does nothing for private people and for traders who are not listed"
+        ]
+      },
+      "seenIn": [
+        "Persona Business Search",
+        "Equifax SwiftCheck for Xero",
+        "Odoo Partner Autocomplete",
+        "Uku Companies House lookup"
+      ],
+      "spec": {
+        "anatomy": [
+          "Field “Company name or number” with the placeholder “Name, company number or tax number”",
+          "One line under it that promises the result: “Fills in the company number, tax number and address”",
+          "The fields it fills, in sight from the start: Company number, Tax number, Street address, City, Postcode",
+          "One field it cannot fill: Delivery address. A button under it, “Same as registered address”, shows once there is an address",
+          "List under the field, in two groups: “Your customers” (two at most: company, contact, city), then “Business register” (five at most: legal name; town and company number; “Active” or “Closed 2025” at the end)",
+          "Last row, always in sight under a line: pencil and “Enter it myself”",
+          "Card that takes the place of the five fields after a choice: “From the business register today” with Edit, then Company number, Tax number, Registered address. Legal name comes first when it is too long for the field"
+        ],
+        "flow": [
+          "Type part of the name, or either number",
+          "Choose a row. The list closes, the field holds the legal name, and the five fields fold into the card. The line below reads “Company number, tax number and address filled in. Undo”",
+          "Press “Same as registered address”, or type where deliveries go",
+          "Edit opens the fields again with the values in them; Done folds them back",
+          "Choosing one of your own customers fills nothing: the card reads “Already your customer” with contact, phone, email and city"
+        ],
+        "behaviour": [
+          "The register is asked from three letters or digits, 100 ms after the last key. Your own customers are searched from the first letter; by number from five digits",
+          "Every typed word must start a word in the legal name or the town. A number matches from the start of the company number or the tax number, spaces ignored",
+          "Order: whole name, name that starts with the text, any match; closed companies last. Among your customers a company name comes before the name of a contact. More than five: “First 5 of 120 in the register. Add the town to narrow it.” Once a town is typed it asks for part of the name instead",
+          "When nothing fits, companies one or two letters off show under “Business register, similar names”",
+          "A company that is already a customer shows once, under Your customers, even when its number is typed",
+          "Highlighted at once only when it cannot be another: the whole name (“Pty Ltd” may be left out), the whole number, or the only match. Otherwise the first Enter highlights the first row and the second takes it. A closed company is never highlighted at once",
+          "A long legal name wraps in the list and is never cut: two companies often differ only at the end",
+          "Filled by group: company number, tax number, address. A group with anything typed in it is kept whole, so no street ends up with another company’s postcode",
+          "A kept group is marked “yours”, with what the register has below it and “Use this”",
+          "Choosing another company, or clearing the field, takes out what the register filled in, also where it was corrected afterwards, and keeps what the person typed before. A delivery address copied with the button goes too",
+          "Undo puts back what was there before the choice. Fields the register did not fill, such as a delivery address typed since then, stay",
+          "Leaving the field with a name that was not chosen is fine: the name stays, and the line reads “Not taken from the business register”. If a company had been chosen, its details are taken out, with Undo, and Tab lands in the first empty field",
+          "“Enter it myself” keeps the typed name and moves the cursor to the first empty field. A typed number goes to its own field",
+          "The register gets 400 ms before your customers are shown without it, with “Searching the register” below them. After two seconds it counts as silent, and is not asked again for 30 seconds or until “Try the register again”",
+          "A closed company can be chosen. The card warns with the date, and nothing is blocked",
+          "Save the date with the details: they are a copy from that day and do not follow the register",
+          "With several countries, ask for the country first and use that country’s register and number names"
+        ],
+        "states": [
+          "Typing: both groups",
+          "Empty: five plain fields. Opening the list shows three recent customers",
+          "Chosen: the card, with Undo above it",
+          "Own address kept: “Address, yours”, and the register’s with “Use this”",
+          "Editing: the fields, with “Yours” beside the label of a changed one",
+          "Closed: “This company closed on 14 March 2025. Check that it is the right one before you invoice it.”",
+          "Already a customer",
+          "No match: “Nothing for “Ngozi Whitcombe Tutoring”. Try the number. People who trade under their own name may not be listed.” “Enter it myself” is highlighted",
+          "Register silent: “The register is not answering. You can enter the details yourself.” and “Try the register again”. Your customers still show",
+          "Sign-up: “Your company’s name or number”, no group of your customers, no delivery address, and “Next, we check that you work there. Choosing a company does not prove it.”"
+        ],
+        "keyboard": [
+          "As in Autocomplete combobox",
+          "Up from the first row, or from none: “Enter it myself”",
+          "Enter before the answer is there: a sure match is taken when it comes, anything else is only highlighted",
+          "Escape: close the list and keep the text; once more puts back the earlier company"
+        ],
+        "phone": "The search opens as a full screen: back arrow, text box, both groups, then “Enter it myself”. After a choice it closes and the card stands in the page. City and Postcode, and the two numbers, stay side by side.",
+        "a11y": [
+          "Combobox and listbox as in Autocomplete combobox; the two groups are role group with a name",
+          "After a choice the company and what was filled in are announced; for a closed one the date too",
+          "Focus stays in the field after a choice, goes to the first field after Edit and back to Edit after Done",
+          "Active and closed are words, never only a colour",
+          "The card is a region named Company details"
+        ],
+        "copy": [
+          "Say where it comes from and when: “From the business register today”, never “Verified”",
+          "“Registered address”, not “Address”, so nobody takes it for the delivery address",
+          "“Enter it myself” is an equal way, not an error",
+          "In sign-up never say that a company already has an account"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Full-screen search with both groups, then the card in the page. Built into this option."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Same as desktop. At a front desk, photographing a business card can type the name for you; the choice stays with the person."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“Greenleaf Catering in Perth, or Greenleaf Catering Services in Melbourne?” Then read back the last three digits of the number."
+        }
+      ],
+      "alternatives": [
+        "create-if-missing",
+        "filter-as-you-type",
+        "address-fields/search-then-check",
+        "sign-up/finds-your-team"
       ]
     },
     {

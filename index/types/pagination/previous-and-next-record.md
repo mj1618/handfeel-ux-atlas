@@ -81,6 +81,7 @@ Previous and Next move to a bar at the bottom edge, half the width each, 48 px h
 
 - [Numbered pages](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/numbered-pages.md): The list is cut into pages, and you press a number or Next.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
 
 ## Tested by agents, not by people

@@ -83,13 +83,14 @@ The four numbers scroll sideways. Rights: picture and name, then what is wrong, 
 
 ## The same job elsewhere
 
-- phone: One picture at a time: the suggestion, Use it, or write another. Good for a few spare minutes.
+- phone: One picture at a time: the suggestion, Use it, or write another. Good for a few spare minutes. See [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - tablet: The same rows; copies are compared by laying one over the other.
 - watch: One message only: "A right ends in 6 days on 2 pages", with Remind me tomorrow.
 - voice: Descriptions can be spoken: it shows the picture and writes what you say.
 
 ## Also consider
 
+- [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md): Pictures on the left; press one and the panel on the right says all about it.
 - [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
 - [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.

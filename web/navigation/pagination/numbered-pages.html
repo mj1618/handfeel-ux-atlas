@@ -14,7 +14,7 @@
   .stage { max-width: 1020px; margin-inline: auto; padding: var(--sp-8) var(--sp-6); }
   .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 44px; margin-bottom: var(--sp-2); }
   .top p { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .top .ui-select { width: auto; }
-  .is-back { background: var(--wash-accent) !important; }
+  .is-back { --tint: var(--wash-accent); background: var(--tint) !important; }
   .ui-table [data-order] { padding-block: 6px; }
   [data-order] { color: var(--text); text-decoration: none; } tr:hover [data-order] { text-decoration: underline; }
   #rows tr:has([data-order]) { cursor: pointer; } /* the whole row opens the order */
@@ -24,7 +24,7 @@
   .order .ui-table { margin-top: var(--sp-5); }
   @media (max-width: 640px) { .stage { padding: var(--sp-4); } }
   .ui-table .ui-status { white-space: nowrap; } .ui-table--reflow td { height: 44px; }
-  @media (max-width: 640px) { .ui-table--reflow tbody tr { padding-inline: 0; } .ui-table--reflow tbody :is([data-m="title"], [data-m="meta"]) { grid-column: 1 / 3; } }
+  @media (max-width: 640px) { .ui-table--reflow tbody tr { padding-inline: 0; } .ui-table--reflow tbody :is([data-m="title"], [data-m="meta"]) { grid-column: 1 / 3; } /* a tint reaches past the text */ .ui-table--reflow tbody tr:is(.is-back) { box-shadow: -10px 0 0 var(--tint), 10px 0 0 var(--tint); } }
   /* The pager. Every place is as wide as the longest number, so nothing moves under the pointer */
   .pager { display: flex; align-items: center; gap: 2px; font-variant-numeric: tabular-nums; }
   .pager ul { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
@@ -74,7 +74,7 @@
 </main>
 <form class="ui-popover" id="jump" popover aria-label="Go to a page" novalidate>
   <div class="ui-stack ui-stack--sm">
-    <div class="jump"><div class="ui-field"><label class="ui-label" for="to">Go to page <span class="ui-label__hint" id="of"></span></label><input class="ui-input" id="to" inputmode="numeric" autocomplete="off" aria-describedby="to-e"></div><button class="ui-btn ui-btn--primary">Go</button></div>
+    <div class="jump"><div class="ui-field"><label class="ui-label" for="to">Go to page <span class="ui-label__hint" id="of"></span></label><input class="ui-input" id="to" inputmode="numeric" autocomplete="off" aria-describedby="to-e"></div><button class="ui-btn ui-btn--primary ui-btn--lg">Go</button></div>
     <p class="ui-error" id="to-e" hidden></p>
     <div class="ui-field jump__size"><label class="ui-label" for="size2">Orders on a page</label><span class="ui-select"><select id="size2"><option>5</option><option>10</option><option>25</option></select></span></div>
   </div>
@@ -173,8 +173,8 @@
   const rangeText = () => `${num(first() + 1)} to ${num(Math.min(first() + at.size, found.length))} of ${num(found.length)}`;
   const look = () => { found = live(at.pay); pages = Math.max(1, Math.ceil(found.length / at.size)); };
 
-  function draw({ quiet, note = '', done } = {}) {
-    const mine = ++ticket, key = [at.pay, at.size, at.page].join('|'), rows = found.slice(first(), first() + at.size);
+  function draw({ quiet, note = '', done, turn } = {}) {
+    const mine = ++ticket, key = [at.pay, at.size, at.page].join('|'), rows = found.slice(first(), first() + at.size), tall = turn ? $('#wrap').offsetHeight : 0;
     $('#total').textContent = `${num(found.length)} ${at.pay ? `${at.pay.toLowerCase()} ` : ''}orders`; $('#trouble').innerHTML = note; $('#range').textContent = rangeText();
     document.title = `Orders${pages > 1 ? `, page ${num(at.page)} of ${num(pages)}` : ''}`; $('#bar').style.display = pages < 2 ? 'none' : '';
     pager($('#main'), { page: at.page, pages, go: toPage, here: rangeText(), link: (n) => address.href({ page: n > 1 ? n : null }) });
@@ -186,17 +186,19 @@
         $('#again').onclick = () => { draw(); $('#main [data-go="next"]').focus({ preventScroll: true, focusVisible: false }); }; return;
       }
       seen.add(key); $('#trouble').style.minHeight = ''; $('#wrap').hidden = false; $('#rows').innerHTML = rows.map(row).join('');
+      $('#wrap').style.minHeight = tall && rows.length < at.size ? `${tall}px` : ''; /* a short last page does not pull the pager up from under the pointer */
       if (!quiet) ui.say(pages > 1 ? `Page ${num(at.page)} of ${num(pages)}, orders ${rangeText()}` : `${num(found.length)} orders`);
       done?.();
     };
     /* Under a second the old rows stay. After that, grey rows in the same number, so the pager does not jump */
-    const slow = setTimeout(() => { if (mine === ticket) { $('#wrap').hidden = false; $('#rows').innerHTML = ghost.repeat(rows.length); } }, 1000);
+    const grey = () => { if (mine === ticket) { $('#wrap').hidden = false; $('#rows').innerHTML = ghost.repeat(rows.length); } }, slow = setTimeout(grey, 1000);
     if (quiet || seen.has(key)) return show();
+    if (!$('#rows').children.length) grey(); /* first visit: there are no old rows to keep */
     $('#rows').setAttribute('aria-busy', 'true'); setTimeout(show, wait);
   }
   const toTop = () => { const y = $('.top').getBoundingClientRect().top + scrollY - 12; if (scrollY > y) scrollTo(0, y); };
-  const go = (change) => { address.push(change); look(); draw({ done: toTop }); };
-  const toPage = (n) => { at.page = n; go({ page: n > 1 ? n : null }); };
+  const go = (change, turn) => { address.push(change); look(); draw({ done: toTop, turn }); };
+  const toPage = (n) => { at.page = n; go({ page: n > 1 ? n : null }, true); };
   $('#pay').innerHTML = PAYS;
   /* A new filter starts again at page 1 */
   $('#pay').onchange = (e) => { at.pay = e.target.value; at.page = 1; go({ pay: at.pay, page: null }); };

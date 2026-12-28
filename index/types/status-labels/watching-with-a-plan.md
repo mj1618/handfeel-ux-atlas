@@ -82,6 +82,7 @@ The badge goes under the name, full width and 44 px high. The panel is almost as
 ## Also consider
 
 - [Status badge with reason](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/state-with-reason.md): Shows why and since when under the badge. Press it for details and the next step.
+- [Snooze until date or reply](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
 
 ## Tested by agents, not by people
 

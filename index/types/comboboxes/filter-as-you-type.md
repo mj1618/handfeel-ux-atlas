@@ -3,7 +3,7 @@
 
 Type a few letters and the list narrows; Enter takes the highlighted row.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md
 Rebuild it with the product's own components. 
 
 - Best for: Any list over about 15 entries where people know part of the name
@@ -98,6 +98,7 @@ The field opens a full screen: back arrow, text box, the count, then rows of 60 
 - [Assignee picker with availability](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/who-is-free.md): People listed with status and workload, best choice suggested first.
 - [Table lookup dialog](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/table-lookup.md): A Browse button opens a searchable table with columns and filters.
 - [Barcode and code lookup field](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/paste-or-scan-to-find.md): Scan, paste or type a code and the record opens at once, with no list.
+- [Company lookup that fills the form](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/company-lookup.md): Pick a company from the public register; its number and address fill in.
 - [Search with autosuggest](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 

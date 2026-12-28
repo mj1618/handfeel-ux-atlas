@@ -86,3 +86,4 @@ The figures scroll sideways. Every order is two or three lines with its button a
 - [Live order board](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/live-order-board.md): Orders move across four columns as the team packs them, live on every screen.
 - [Packing queue with a van line](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/courier-cut-off-line.md): A line in the packing queue shows which orders will still make today's van.
 - [Stat tiles as filters](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.

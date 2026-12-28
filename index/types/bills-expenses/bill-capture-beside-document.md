@@ -85,4 +85,5 @@ The document is a strip of 216 px that stays under the top bar and scrolls to th
 
 - [Auto-approval rules](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/auto-approval-rules.md): Set a limit for a supplier and see which past bills it would have approved.
 - [Three-way match](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/three-way-match.md): Order, delivery and bill are compared; only the line that differs is open.
+- [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.

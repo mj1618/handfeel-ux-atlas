@@ -14,12 +14,12 @@ For somebody building a whole page. Most useful first. Each id has a page: https
 - Settings pages (settings-pages): text-fields, form-layouts, app-shells, checkboxes-switches, selects, search-boxes, form-validation, inline-messages, page-headers, confirmations, choice-lists, saving-changes, description-lists, switchers, wayfinding, plan-pickers, extra-checks, accordions, team-members, setup-checklists, profile-security, notification-preferences, billing-pages, imports-exports, permissions, integrations
 - Search and results (search-boxes): data-tables, navbars, empty-states, comboboxes, table-filters, launchers, pagination, saved-views
 - Validation and errors (form-validation): text-fields, inline-messages, number-fields, confirmations, saving-changes, date-ranges, long-jobs
-- Sign-up and joining (sign-up): sign-in, form-validation, multi-step-forms, address-fields, account-recovery, extra-checks, team-members, first-run, policy-pages
+- Sign-up and joining (sign-up): sign-in, comboboxes, form-validation, multi-step-forms, address-fields, account-recovery, extra-checks, team-members, first-run, policy-pages
 - Filters (table-filters): data-tables, empty-states, checkboxes-switches, selects, search-boxes, pagination, small-screen-tables, multi-selects, bulk-actions, saved-views
 - Page headers (page-headers): buttons, menus, app-shells, tabs, table-filters, record-pages, stat-tiles, segmented-controls, wayfinding
 - Record pages and their headers (record-pages): buttons, text-fields, menus, form-layouts, app-shells, status-labels, selects, tabs, inline-messages, page-headers, loading, list-and-detail, saving-changes, popovers-tooltips, description-lists, pagination, avatars, error-pages, wayfinding, timelines, message-composers, prompt-boxes, pipelines
 - List with detail and split views (list-and-detail): data-tables, sidebars, app-shells, empty-states, stacked-lists, search-boxes, table-filters, record-pages, toasts
-- Dashboards (dashboards): app-shells, empty-states, page-headers, loading, stat-tiles, popovers-tooltips, segmented-controls, error-pages, date-ranges, trend-charts, setup-checklists, bar-share-charts
+- Dashboards (dashboards): app-shells, empty-states, page-headers, loading, stat-tiles, popovers-tooltips, segmented-controls, error-pages, date-ranges, trend-charts, setup-checklists, triage-queues, bar-share-charts
 - Multi-step forms (multi-step-forms): text-fields, form-layouts, form-validation, choice-lists, saving-changes, setup-checklists
 - App home pages (app-home-pages): sidebars, app-shells, empty-states, stacked-lists, loading, dashboards, launchers, switchers, notification-centres, banners, card-grids, setup-checklists, task-lists, first-run, prompt-boxes, bills-expenses, pipelines, social-feeds, changelog-pages, template-gallery-pages
 - Landing pages (landing-pages): navbars, sign-up, plan-pickers, footers, faq-pages, policy-pages, contact-pages, comparisons, about-pages, blog-index-pages, event-pages, local-business-pages, changelog-pages, case-study-pages, job-board-pages, portfolio-pages, event-discovery-pages
@@ -28,7 +28,7 @@ For somebody building a whole page. Most useful first. Each id has a page: https
 - Bulk actions (bulk-actions): data-tables, checkboxes-switches, table-filters, inline-messages, confirmations, pagination, toasts, long-jobs
 - Pricing and plan pickers (plan-pickers): number-fields, confirmations, choice-lists, segmented-controls, accordions, billing-pages, checkouts, faq-pages, comparisons
 - Repeating rows and line items (line-items): comboboxes, form-validation, number-fields, toasts, editable-grids, imports-exports
-- Notification centres (notification-centres): navbars, empty-states, popovers-tooltips, toasts, banners, notification-preferences
+- Notification centres (notification-centres): navbars, empty-states, popovers-tooltips, toasts, banners, notification-preferences, triage-queues
 - Line charts and trends (trend-charts): dashboards, stat-tiles, segmented-controls, date-ranges, bar-share-charts
 - Team members and invitations (team-members): data-tables, sign-up, page-headers, confirmations, avatars, multi-selects, bulk-actions, extra-checks, billing-pages, share-dialogs, permissions
 - Inbox pages (mail-inbox): sidebars, empty-states, stacked-lists, list-and-detail, toasts, bulk-actions, notification-centres, message-composers, message-threads
@@ -63,6 +63,7 @@ For somebody building a whole page. Most useful first. Each id has a page: https
 - Orders and dispatch (order-handling): data-tables, status-labels, inline-messages, record-pages, stat-tiles, description-lists, toasts, address-fields, drawers, bulk-actions, timelines, status-trackers
 - Documentation pages (docs-pages): sidebars, tabs, launchers, wayfinding, accordions, footers, ratings, changelog-pages, video-pages
 - Integrations, API keys and webhooks (integrations): empty-states, checkboxes-switches, description-lists, card-grids, notification-preferences, imports-exports, permissions, docs-pages, rule-builders, directory-pages, bank-reconciliation, changelog-pages, status-pages
+- Product and variant editors (product-editors): selects, comboboxes, number-fields, saving-changes, bulk-actions, uploads, editable-grids, product-listings, product-pages, text-editors, imports-exports, order-handling, media-library-pages
 - Order history pages (order-history-pages): data-tables, empty-states, search-boxes, table-filters, pagination, drawers, status-trackers, baskets, customer-account-pages, order-confirmation-pages, ratings, chat-widgets, seller-shop-pages
 - Shop home pages (shop-home-pages): navbars, search-boxes, banners, footers, product-listings, product-pages, baskets, policy-pages, order-history-pages
 - Project home pages (project-home-pages): form-layouts, status-labels, empty-states, tabs, page-headers, stat-tiles, task-lists, kanban, first-run, share-dialogs, template-gallery-pages

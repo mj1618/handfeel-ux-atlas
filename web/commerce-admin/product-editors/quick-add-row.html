@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick add product</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by every option of this type ---- */
+  html { scroll-padding-block: 76px 84px; }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1 { margin: 0; min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .top > .ui-badge, .top > .ui-status { flex: none; }
+  .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; flex: none; } .top__say { margin-right: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  :root { --ink: var(--text); --paper: var(--surface); --tile: color-mix(in oklab, var(--c4) 5%, var(--surface-2)); }
+  :root[data-dark] { --ink: var(--bg); --paper: color-mix(in oklab, var(--text) 92%, var(--bg)); --tile: color-mix(in oklab, var(--text) 30%, var(--bg)); }
+  :root { --g-white: color-mix(in oklab, var(--paper) 98%, var(--ink)); --g-black: color-mix(in oklab, var(--ink) 86%, var(--paper)); --g-grey: color-mix(in oklab, var(--ink) 32%, var(--paper));
+    --g-navy: color-mix(in oklab, color-mix(in oklab, var(--c1) 40%, var(--c3)) 46%, var(--ink)); --g-sky: color-mix(in oklab, var(--c1) 42%, var(--paper)); --g-forest: color-mix(in oklab, var(--c6) 52%, var(--ink));
+    --g-sage: color-mix(in oklab, color-mix(in oklab, var(--c6) 66%, var(--ink)) 48%, var(--paper)); --g-rust: color-mix(in oklab, var(--c2) 82%, var(--ink)); --g-mustard: color-mix(in oklab, var(--c4) 82%, var(--paper));
+    --g-burgundy: color-mix(in oklab, color-mix(in oklab, var(--c2) 48%, var(--c5)) 54%, var(--ink)); --g-sand: color-mix(in oklab, color-mix(in oklab, var(--c4) 68%, var(--c2)) 30%, var(--paper)); --g-plum: color-mix(in oklab, color-mix(in oklab, var(--c3) 46%, var(--c5)) 58%, var(--ink)); }
+  .pic { display: block; width: 100%; height: 100%; background: var(--tile); } .pic .b { fill: var(--g); } .pic .d { fill: color-mix(in oklab, var(--g) 84%, var(--ink)); } .pic .dd { fill: color-mix(in oklab, var(--g) 66%, var(--ink)); } .pic .s { fill: color-mix(in oklab, var(--ink) 12%, var(--tile)); } .pic .p { fill: var(--g-white); } .pic .k { fill: color-mix(in oklab, var(--c4) 34%, color-mix(in oklab, var(--c2) 40%, var(--paper))); } .pic .h { fill: color-mix(in oklab, var(--c2) 26%, var(--ink)); }
+  .pic .l { fill: none; stroke: color-mix(in oklab, var(--g) 70%, var(--ink)); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; } .pic .e { stroke: color-mix(in oklab, var(--g) 80%, var(--ink)); stroke-width: 1; stroke-linejoin: round; } .pic text { fill: var(--ink); font: 600 11px/1 var(--font-ui); text-anchor: middle; }
+  .pic .w { fill: none; stroke: color-mix(in oklab, var(--g) 90%, var(--ink)); stroke-width: 1; }
+  .thumb { display: block; flex: none; width: 40px; height: 40px; border-radius: 6px; overflow: hidden; } .thumb--none { display: grid; place-items: center; background: var(--surface-2); color: var(--text-muted); }
+  .sw { display: inline-block; flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--g); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 28%, transparent); vertical-align: -3px; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .ui-error > span { min-width: 0; } .hint { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .ui-help b { color: var(--text); font-weight: var(--fw-medium); }
+  .bar { display: none; }
+  @media (max-width: 860px) { .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); } .top__say, .top .w-only { display: none; } .bar { display: flex; position: sticky; bottom: 0; z-index: 5; margin: 0; } .bar[hidden] { display: none; } .ui-toasts { bottom: 84px; } }
+
+  /* ---- this option ---- */
+body { background: var(--surface); }
+  .page { max-width: 1080px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-5); } .page > * { min-width: 0; }
+  .page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; }
+  .add { padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); display: grid; gap: var(--sp-3); background: var(--surface); }
+  .add__row { display: grid; grid-template-columns: 64px minmax(0, 1fr) 124px 92px 168px auto; gap: var(--sp-3); align-items: end; } .add__row > * { min-width: 0; }
+  .shot { display: grid; place-items: center; width: 64px; height: 62px; padding: 0; border: 1px dashed var(--line-field); border-radius: var(--r-md); background: none; color: var(--text-muted); overflow: hidden; cursor: pointer; } .shot.is-on { border-style: solid; border-color: var(--line-press); } .shot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .shot:hover { border-color: var(--text-muted); color: var(--text); }
+.unit { display: none; } .add__row > .ui-btn { height: var(--h-lg); }
+  .same { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--warn); }
+  .add .hint kbd { margin: 0 1px; }
+  .ui-table td { white-space: nowrap; } .ui-table td[data-m="title"] { white-space: normal; } .prod { display: flex; align-items: center; gap: 12px; min-width: 0; } .prod > span:last-child { min-width: 0; } .prod button { min-height: 24px; padding: 2px 0; border: 0; background: none; font: inherit; font-weight: var(--fw-medium); color: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .prod button:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .grp { display: flex; align-items: center; gap: 12px; width: 100%; } .grp .ui-btn { margin-left: auto; }
+  @keyframes in { from { background: color-mix(in oklab, var(--accent) 18%, var(--surface)); } } tr.is-in { animation: in 1.4s var(--ease-out); } @media (prefers-reduced-motion: reduce) { tr.is-in { animation: none; } }
+  .paste { display: grid; gap: var(--sp-3); } .paste h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .prow { display: grid; grid-template-columns: minmax(0, 1fr) 124px 92px 36px; gap: 6px var(--sp-2); align-items: start; } .prow > * { min-width: 0; } .prow .ui-error { grid-column: 1 / -1; margin: 0; } .prow--h { color: var(--text-muted); font-size: var(--fs-13); } .prow--h span:nth-child(n+2):nth-child(-n+3) { text-align: right; padding-right: 12px; } .prows { display: grid; gap: var(--sp-2); }
+  .dpics { display: flex; gap: 8px; } .dpics .shot, .dpics .thumb { width: 72px; height: 72px; border-radius: var(--r-md); }
+  @media (max-width: 860px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-10); } .add__row { grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); } .add__row .f-name { grid-column: 2 / -1; } .add__row .f-cat { grid-column: 1 / 3; } .add__row .f-price { grid-column: 1 / 3; } .add__row .ui-btn { width: 100%; } .add .hint { display: none; } }
+  @media (max-width: 640px) { .unit { display: inline; } }
+  @media (max-width: 480px) { .prow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; } .prow > :first-child { grid-column: 1 / -1; } .prow--h { display: none; } .prow + .prow { border-top: 1px solid var(--line); padding-top: 10px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="ui-spread"><h1>Products</h1><span class="ui-muted" id="total"></span></div>
+  <form class="add" id="add" aria-label="Add a product" novalidate>
+    <div class="add__row"><button class="shot" type="button" id="shot" aria-label="Add a picture"></button>
+      <div class="ui-field f-name"><label class="ui-label" for="name">New product</label><input class="ui-input" id="name" autocomplete="off" placeholder="Name" aria-describedby="add-e same"></div>
+      <div class="ui-field f-price"><label class="ui-label" for="price">Price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="price" inputmode="decimal" autocomplete="off" aria-describedby="add-e"></div></div>
+      <div class="ui-field f-stock"><label class="ui-label" for="stock">Stock</label><input class="ui-input ui-input--num" id="stock" inputmode="numeric" autocomplete="off" aria-describedby="add-e"></div>
+      <div class="ui-field f-cat"><label class="ui-label" for="cat">Category</label><span class="ui-select"><select id="cat"></select></span></div>
+      <button class="ui-btn ui-btn--primary" id="go">Add</button></div>
+    <p class="ui-error" id="add-e" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+    <p class="same" id="same" role="status" hidden></p>
+    <p class="hint"><kbd class="ui-kbd">Enter</kbd> adds it and starts the next one. Many at once? Paste them from a spreadsheet into the name.</p>
+  </form>
+  <form class="add paste" id="paste" aria-labelledby="paste-t" novalidate hidden></form>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="box"></i><h3>Your products appear here</h3><p>A name is enough to start. Pictures and text can come later.</p></div>
+  <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow" aria-label="Products"><thead><tr><th>Product</th><th>Category</th><th>State</th><th class="is-num">Stock</th><th class="is-num">Price</th></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="more" aria-labelledby="more-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="more-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="more-b"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="cut">Delete</button><button class="ui-btn" type="button" id="keep">Save</button><button class="ui-btn ui-btn--primary" type="button" id="sell">Put on sale</button></div></dialog>
+<script>
+{
+  /* ---- shared by every option of this type: the product, its versions, the drawings ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape;
+  /* Drawings stand in for photographs: ink stays dark and paper light in a dark theme. */
+  const tone = () => document.documentElement.toggleAttribute('data-dark', getComputedStyle(document.documentElement).colorScheme.includes('dark')); tone(); hf.on('theme', tone);
+  const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+  const SHOP = 'Alder Road';
+  const COLOURS = [['white', 'White'], ['black', 'Black'], ['grey', 'Grey marle'], ['navy', 'Navy'], ['sky', 'Sky blue'], ['forest', 'Forest green'], ['sage', 'Sage'], ['rust', 'Rust'], ['mustard', 'Mustard'], ['burgundy', 'Burgundy'], ['sand', 'Sand'], ['plum', 'Plum']].map(([id, name]) => ({ id, name }));
+  const SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL'], NOT_MADE = ['mustard-2XL', 'plum-XS', 'plum-2XL'];
+  const g = (id) => `--g:var(--g-${id},var(--surface-2))`, sw = (id) => `<span class="sw" style="${g(id)}"></span>`;
+  const TEE = { name: 'Organic cotton T-shirt', desc: 'A midweight T-shirt in 180 gsm organic cotton, with a neck that keeps its shape. Regular fit and a straight hem. The fabric is washed before it is cut, so it does not shrink.', price: '39.00', was: '', cost: '12.40', sku: 'TEE-ORG' };
+  /* Every colour in every size. Stock looks random but is the same each time. */
+  const stockOf = (c, s) => { const n = (COLOURS.findIndex((x) => x.id === c) * 7 + SIZES.indexOf(s) * 11 + 5) % 23, mid = [6, 14, 22, 20, 12, 4][SIZES.indexOf(s)]; return n < 2 ? 0 : mid + (n % 9); };
+  /* What was typed stays text until it is a number: NaN means "cannot read this". */
+  const num = (s) => { const t = String(s ?? '').trim().replace(/^\$\s*/, '').replace(/[,\s](?=\d{3}(\D|$))/g, ''); return t !== '' && /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN; };
+  const money = (n) => ui.money(n), cash = (n) => ui.money(n, '');
+  /* Prices are typed with GST in them, the way shoppers see them. The cost is before GST. */
+  const sums = (price, cost) => { const ex = Math.round(price / 1.1 * 100) / 100, keep = Math.round((ex - cost) * 100) / 100; return { ex, keep, part: ex ? Math.round(keep / ex * 100) : 0 }; };
+  const ART = {
+    tee: '<ellipse class="s" cx="100" cy="174" rx="54" ry="5"/><path class="b e" d="M74 38C82 50 118 50 126 38L150 46L180 84L157 99L147 87V167C130 171 70 171 53 167V87L43 99L20 84L50 46Z"/><path class="d" d="M74 38C80 59 120 59 126 38L120 36C113 50 87 50 80 36Z"/><path class="l" d="M147 87L144 66M53 87L56 66M55 161C72 165 128 165 145 161M25 81L46 94M175 81L154 94"/>',
+    back: '<ellipse class="s" cx="100" cy="174" rx="54" ry="5"/><path class="b e" d="M74 38C84 43 116 43 126 38L150 46L180 84L157 99L147 87V167C130 171 70 171 53 167V87L43 99L20 84L50 46Z"/><path class="d" d="M74 38C84 48 116 48 126 38L121 35C112 41 88 41 79 35Z"/><path class="l" d="M147 87L144 66M53 87L56 66M55 161C72 165 128 165 145 161M62 58C84 64 116 64 138 58M25 81L46 94M175 81L154 94"/>',
+    worn: '<path class="k" d="M88 26H112V54H88Z"/><ellipse class="k" cx="100" cy="16" rx="17" ry="21"/><path class="h" d="M82 14C80-12 120-12 118 14C112 4 92 4 82 14Z"/><path class="k" d="M34 96L22 178H38L52 100ZM166 96L178 178H162L148 100Z"/><path class="b e" d="M80 46C88 58 112 58 120 46L148 56C160 62 166 78 172 98L148 108L145 96V200H55V96L52 108L28 98C34 78 40 62 52 56Z"/><path class="d" d="M80 46C85 64 115 64 120 46L115 44C109 56 91 56 85 44Z"/><path class="l" d="M145 96L141 78M55 96L59 78M34 94L53 102M166 94L147 102M78 120C84 140 80 160 86 186"/>',
+    scene: '<path class="s" d="M0 176H320V200H0Z"/><path style="fill:color-mix(in oklab,var(--c4) 30%,var(--tile))" d="M204 118H300V126H204ZM212 126H218V176H212ZM286 126H292V176H286Z"/><g style="--g:var(--g-sand)"><path class="b e" d="M218 102H284V118H218Z"/><path class="l" d="M218 110H278"/></g><g style="--g:var(--g-sage)"><path class="b e" d="M220 86H282V102H220Z"/><path class="l" d="M220 94H276"/></g><g style="--g:var(--g-rust)"><path class="b e" d="M218 70H284V86H218Z"/><path class="l" d="M218 78H278"/></g><g transform="translate(4 14)"><path class="k" d="M88 26H112V54H88Z"/><ellipse class="k" cx="100" cy="16" rx="17" ry="21"/><path class="h" d="M82 14C80-12 120-12 118 14C112 4 92 4 82 14Z"/><path class="k" d="M34 96L22 186H38L52 100ZM166 96L178 186H162L148 100Z"/><path class="b e" d="M80 46C88 58 112 58 120 46L148 56C160 62 166 78 172 98L148 108L145 96V200H55V96L52 108L28 98C34 78 40 62 52 56Z"/><path class="d" d="M80 46C85 64 115 64 120 46L115 44C109 56 91 56 85 44Z"/><path class="l" d="M145 96L141 78M55 96L59 78M34 94L53 102M166 94L147 102M78 120C84 140 80 160 86 186"/></g>',
+    label: '<path class="b" d="M0 0H200V200H0Z"/><path class="w" d="M0 20H200M0 40H200M0 60H200M0 80H200M0 100H200M0 120H200M0 140H200M0 160H200M0 180H200"/><path class="d" d="M-6 34C40 104 160 104 206 34V66C160 134 40 134-6 66Z"/><path class="l" d="M-6 70C40 138 160 138 206 70M-6 30C40 100 160 100 206 30"/><path class="p" d="M66 104H134V152H66Z"/><text x="100" y="124">Alder Road</text><text x="100" y="141" style="font-weight:400;font-size:9px">Size M</text>',
+    folded: '<ellipse class="s" cx="100" cy="160" rx="66" ry="6"/><path class="b e" d="M46 60C46 52 50 48 58 48H142C150 48 154 52 154 60V152C154 156 152 158 148 158H52C48 158 46 156 46 152Z"/><path class="d" d="M76 48C80 72 120 72 124 48H117C113 62 87 62 83 48Z"/><path class="l" d="M46 132H154M66 50C62 80 62 110 64 131M134 50C138 80 138 110 136 131"/>',
+    long: '<ellipse class="s" cx="100" cy="174" rx="54" ry="5"/><path class="b e" d="M74 38C82 50 118 50 126 38L150 46C160 51 164 60 167 74L184 160L164 165L147 94V167C130 171 70 171 53 167V94L36 165L16 160L33 74C36 60 40 51 50 46Z"/><path class="d" d="M74 38C80 59 120 59 126 38L120 36C113 50 87 50 80 36Z"/><path class="l" d="M147 94L144 66M53 94L56 66M55 161C72 165 128 165 145 161M18 151L38 156M182 151L162 156"/>',
+    hoodie: '<ellipse class="s" cx="100" cy="176" rx="56" ry="5"/><path class="b e" d="M66 58C54 8 146 8 134 58L100 84Z"/><path class="dd" d="M78 56C72 22 128 22 122 56C114 68 86 68 78 56Z"/><path class="b e" d="M66 47C76 66 90 70 100 74C110 70 124 66 134 47L152 53C162 57 166 66 168 78L184 156L163 161L148 98V160H52V98L37 161L16 156L32 78C34 66 38 57 48 53Z"/><path class="d" d="M52 158H148V170H52ZM16 154L37 159L35 169L14 164ZM184 154L163 159L165 169L186 164Z"/><path class="d" d="M74 118H126L136 146H64Z"/><path class="l" d="M74 118H126L136 146H64ZM148 98L144 74M52 98L56 74"/><path class="l" style="stroke:var(--g-white);stroke-width:2.4" d="M92 69L90 98M108 69L110 94"/><path class="p" d="M91 44H109V56H91Z"/><path style="fill:none;stroke:color-mix(in oklab,var(--ink) 60%,var(--paper));stroke-width:1" d="M94 48H106M94 52H102"/>',
+    cap: '<ellipse class="s" cx="104" cy="146" rx="70" ry="6"/><path class="b e" d="M40 124C36 72 70 50 98 50C130 50 154 78 152 124C120 112 72 112 40 124Z"/><path class="d" d="M40 124C72 110 122 110 152 124C176 126 188 134 190 142C150 134 90 132 46 136C40 134 38 130 40 124Z"/><path class="l" d="M98 50C86 70 80 92 80 115M98 50C116 70 124 92 124 116"/><circle class="d" cx="98" cy="50" r="4"/><path class="p" d="M90 78H116V96H90Z"/>',
+    tote: '<ellipse class="s" cx="100" cy="178" rx="56" ry="5"/><path class="l" style="stroke-width:7;stroke:color-mix(in oklab,var(--g) 84%,var(--ink))" d="M74 76C74 14 126 14 126 76"/><path class="b e" d="M48 70H152L158 172C130 176 70 176 42 172Z"/><path class="l" d="M49 80H151M70 70V84H79V70M121 70V84H130V70"/><path class="dd" d="M100 104L118 138H82ZM97 138H103V150H97Z"/>',
+    beanie: '<ellipse class="s" cx="100" cy="164" rx="58" ry="6"/><path class="b e" d="M44 126C40 66 68 40 100 40C132 40 160 66 156 126Z"/><path class="l" d="M70 116C68 86 76 60 90 44M130 116C132 86 124 60 110 44M100 116V42"/><path class="d" d="M40 114C40 110 44 108 48 108H152C156 108 160 110 160 114V148C160 152 156 154 152 154H48C44 154 40 152 40 148Z"/><path class="l" d="M56 110V152M72 110V152M88 110V152M104 110V152M120 110V152M136 110V152M150 110V152"/>',
+    mug: '<ellipse class="s" cx="96" cy="162" rx="54" ry="6"/><path class="l" style="stroke-width:11;stroke:color-mix(in oklab,var(--g) 84%,var(--ink))" d="M136 78C176 72 176 130 134 126"/><path class="b e" d="M52 54H140V146C140 156 134 160 126 160H66C58 160 52 156 52 146Z"/><ellipse class="dd" cx="96" cy="54" rx="44" ry="8"/><path class="l" d="M54 132H138"/>'
+  };
+  /* box: the part that shows. fit "slice" crops to the frame, "meet" shows all of it. */
+  const pic = (kind, colour, { alt = '', box = '0 0 200 200', fit = 'slice' } = {}) => `<svg class="pic" style="${g(colour)}" viewBox="${box}" preserveAspectRatio="xMidYMid ${fit}" ${alt ? `role="img" aria-label="${esc(alt)}"` : 'aria-hidden="true"'}>${ART[kind]}</svg>`;
+  const thumb = (kind, colour) => (kind ? `<span class="thumb">${pic(kind, colour)}</span>` : `<span class="thumb thumb--none">${ui.icon('image', 'sm')}</span>`);
+  const VIEWS = { scene: 'Worn, with the shelf', tee: 'From the front', back: 'From the back', worn: 'Worn', label: 'Neck and label', folded: 'Folded' };
+
+  /* The kit announces the state once the page is ready, and again when it changes. */
+  const onState = (load) => { let seen; const go = () => { if (seen === ui.state && !go.ready) return; seen = ui.state; load(); }; document.addEventListener('ui:state', () => { go(); }); const first = () => { go(); setTimeout(() => (go.ready = true)); }; if (document.readyState === 'complete') first(); else addEventListener('load', first); };
+
+  /* ---- this option ---- */
+const CATS = ['T-shirts', 'Long-sleeve tops', 'Hoodies', 'Hats', 'Bags', 'Kitchen'], DRAW = { 'T-shirts': 'tee', 'Long-sleeve tops': 'long', Hoodies: 'hoodie', Hats: 'cap', Bags: 'tote', Kitchen: 'mug' };
+  let list, seq = 0, shot = null, sure = '', editing = null, pasted = [];
+  const item = (name, price, stock, cat, art, live = true, now = false, desc = '') => ({ id: ++seq, name, price, stock, cat, art, live, now, desc });
+  const shop = () => [item(TEE.name, 39, 1088, 'T-shirts', ['tee', 'navy'], true, false, TEE.desc), item('Organic cotton long-sleeve top', 49, 412, 'Long-sleeve tops', ['long', 'forest'], true, false, 'As the T-shirt, with long sleeves and a ribbed cuff.'), item('Brushed cotton hoodie', 89, 156, 'Hoodies', ['hoodie', 'burgundy'], true, false, 'Brushed inside, with a lined hood.'), item('Canvas tote bag', 24, 63, 'Bags', ['tote', 'sand'], true, false, 'Holds 14 litres.'), item('Ribbed beanie', 29, 0, 'Hats', ['beanie', 'rust'], true, false, 'One size.'), item('Enamel mug', 18, 40, 'Kitchen', ['mug', 'white'], true, false, 'Holds 350 ml.'), item('Heavyweight pocket T-shirt with contrast stitching, limited run', 45, 18, 'T-shirts', ['tee', 'black'], false, false, '')];
+  const needs = (x) => [x.art ? '' : 'picture', x.price === null ? 'price' : '', x.desc ? '' : 'text'].filter(Boolean);
+  const join = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
+  const state = (x) => (x.live ? '<span class="ui-status ui-status--done">On sale</span>' : `<span class="ui-status">Draft</span>${needs(x).length ? ` <span class="ui-small ui-muted">needs ${join(needs(x))}</span>` : ''}`);
+  const row = (x) => `<tr data-id="${x.id}"><td data-m="title"><span class="prod">${thumb(...(x.art || []))}<span><button type="button" data-open="${x.id}">${esc(x.name)}</button></span></span></td><td data-m="meta">${x.cat}</td><td data-m="status">${state(x)}</td><td class="is-num ${x.stock === 0 && x.live ? 'bad' : ''}" data-m="meta-end">${x.stock === null ? '–' : `${x.stock.toLocaleString('en-AU')}<span class="unit"> in stock</span>`}</td><td class="is-num" data-m="end">${x.price === null ? '–' : money(x.price)}</td></tr>`;
+  const plain = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\b(the|a|with|and)\b/g, '').replace(/s\b/g, '').trim();
+  const twin = (n) => { const w = plain(n); return w.length > 3 && list.find((x) => plain(x.name) === w); };
+  function draw(hot = []) {
+    const now = list.filter((x) => x.now), old = list.filter((x) => !x.now), ready = now.filter((x) => !x.live && x.price !== null);
+    by('rows').innerHTML = (now.length ? `<tr class="ui-table__group"><td colspan="5"><span class="grp"><span><b>Added now</b> ${now.length}</span>${ready.length ? `<button class="ui-btn ui-btn--sm" type="button" id="all">Put ${ready.length === 1 ? 'it' : ready.length === now.length ? `all ${ready.length}` : ready.length} on sale</button>` : ''}</span></td></tr>${now.map(row).join('')}${old.length ? '<tr class="ui-table__group"><td colspan="5"><b>Earlier</b></td></tr>' : ''}` : '') + old.map(row).join('');
+    hot.forEach((id) => $(`tr[data-id="${id}"]`)?.classList.add('is-in')); by('total').textContent = plural(list.length, 'product'); by('wrap').hidden = !list.length; by('none').hidden = !!list.length;
+  }
+  const drawShot = () => { by('shot').innerHTML = shot ? pic(...shot) : ui.icon('image'); by('shot').classList.toggle('is-on', !!shot); by('shot').setAttribute('aria-label', shot ? 'Remove the picture' : 'Add a picture'); };
+  const wrong = (el, t) => { by('add-e').hidden = !t; $('span', by('add-e')).textContent = t || ''; ['name', 'price', 'stock'].forEach((k) => by(k).removeAttribute('aria-invalid')); if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); } };
+  function same() { const t = twin(by('name').value), s = by('same'); s.hidden = !t; if (t) s.innerHTML = `<span>You already have “${esc(t.name)}”${t.price === null ? '' : ` at ${money(t.price)}`}, ${t.stock ?? 0} in stock.</span><button class="ui-btn ui-btn--sm" type="button" data-open="${t.id}">Open it</button>`; return t; }
+  function add(e) {
+    e?.preventDefault(); const name = by('name').value.trim(), p = by('price').value.trim(), s = by('stock').value.trim();
+    if (!name) return wrong(by('name'), 'Type a name first.'); if (p && isNaN(num(p))) return wrong(by('price'), `“${p}” is not a price. Type it like 39.00.`); if (s && (isNaN(num(s)) || num(s) % 1)) return wrong(by('stock'), `“${s}” is not a whole number.`);
+    wrong(); const t = same(); if (t && sure !== plain(name)) { sure = plain(name); by('name').focus(); by('name').select(); by('go').textContent = 'Add anyway'; ui.say(`You already have ${t.name}. Press Enter again to add another.`); return; }
+    const x = item(name, p ? num(p) : null, s ? num(s) : null, by('cat').value, shot, false, true); list.unshift(x); draw([x.id]); clear(); by('name').focus(); ui.say(`${name} added as a draft`); flash();
+  }
+  let back; function flash() { clearTimeout(back); by('go').innerHTML = `${ui.icon('check', 'sm')}Added`; back = setTimeout(() => (by('go').textContent = 'Add'), 1200); }
+  /* The category stays, because the next product is usually of the same kind. */
+  function clear() { ['name', 'price', 'stock'].forEach((k) => (by(k).value = '')); shot = null; sure = ''; drawShot(); by('same').hidden = true; }
+  by('add').addEventListener('submit', add);
+  by('name').addEventListener('input', () => { if (sure) { sure = ''; by('go').textContent = 'Add'; } if (!by('add-e').hidden) wrong(); by('same').hidden = by('same').hidden || !twin(by('name').value); });
+  by('name').addEventListener('change', same); by('price').addEventListener('change', (e) => { const n = num(e.target.value); if (!isNaN(n)) e.target.value = cash(n); });
+  by('name').addEventListener('paste', (e) => { const t = e.clipboardData.getData('text'); if (!/\n./.test(t.trim())) return; e.preventDefault(); take(t); });
+
+  /* ---- many at once: name, price and stock in columns, with a tab, a semicolon or a comma between them ---- */
+  function take(t) { pasted = t.trim().split(/\r?\n/).filter((l) => l.trim()).map((l) => { const c = l.split(/\t|;|,(?=\s*\$?[\d.]*\s*(?:,|$))/).map((x) => x.trim()); return { name: c[0] || '', price: c[1] || '', stock: c[2] || '' }; }); if (/name|product/i.test(pasted[0]?.name) && isNaN(num(pasted[0].price))) pasted.shift(); drawPaste(); by('add').hidden = true; by('paste').hidden = false; $('h2', by('paste')).focus(); }
+  const fault = (r) => (!r.name.trim() ? ['name', 'Type a name, or remove this row.'] : r.price.trim() && isNaN(num(r.price)) ? ['price', `“${r.price}” is not a price. Type it like 39.00.`] : r.stock.trim() && (isNaN(num(r.stock)) || num(r.stock) % 1) ? ['stock', `“${r.stock}” is not a whole number.`] : null);
+  const warnOf = (r) => { const t = twin(r.name); return t ? `You already have “${t.name}”. This adds a second one.` : ''; };
+  function drawPaste() {
+    by('paste').innerHTML = `<div class="ui-spread"><h2 id="paste-t" tabindex="-1" style="outline:none"></h2><span class="ui-select" style="width:200px"><select id="pcat" aria-label="Category for all of them">${CATS.map((c) => `<option ${c === by('cat').value ? 'selected' : ''}>${c}</option>`).join('')}</select></span></div><div class="prows"><div class="prow prow--h" aria-hidden="true"><span>Name</span><span>Price</span><span>Stock</span></div>${pasted.map((r, i) => `<div class="prow" data-i="${i}"><input class="ui-input" data-f="name" aria-label="Name, row ${i + 1}" value="${esc(r.name)}"><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" data-f="price" inputmode="decimal" aria-label="Price, row ${i + 1}" value="${esc(isNaN(num(r.price)) ? r.price : cash(num(r.price)))}"></div><input class="ui-input ui-input--num" data-f="stock" inputmode="numeric" aria-label="Stock, row ${i + 1}" value="${esc(r.stock)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-drop="${i}" aria-label="Remove row ${i + 1}">${ui.icon('x', 'sm')}</button><p class="ui-error" hidden>${ui.icon('alert', 'sm')}<span></span></p></div>`).join('')}</div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="padd"></button><button class="ui-btn" type="button" id="pno">Cancel</button></div>`; markPaste(); }
+  function markPaste() { let bad = 0; pasted.forEach((r, i) => { const el = $(`.prow[data-i="${i}"]`), f = fault(r), w = f ? '' : warnOf(r), e = $('.ui-error', el); bad += !!f; e.hidden = !(f || w); $('span', e).textContent = f?.[1] || w; e.style.color = w ? 'var(--warn)' : ''; $$('[data-f]', el).forEach((x) => (f?.[0] === x.dataset.f ? x.setAttribute('aria-invalid', 'true') : x.removeAttribute('aria-invalid'))); }); by('paste-t').textContent = `${plural(pasted.length, 'product')} pasted${bad ? `, ${bad} to fix` : ''}`; by('padd').textContent = `Add ${pasted.length === 1 ? 'it' : `all ${pasted.length}`} as drafts`; by('padd').disabled = !pasted.length; }
+  by('paste').addEventListener('input', (e) => { const f = e.target.dataset.f; if (f) { pasted[+e.target.closest('.prow').dataset.i][f] = e.target.value; markPaste(); } });
+  const endPaste = () => { by('paste').hidden = true; by('add').hidden = false; by('name').focus(); };
+  by('paste').addEventListener('submit', (e) => { e.preventDefault(); const i = pasted.findIndex(fault); if (i >= 0) return $(`.prow[data-i="${i}"] [data-f="${fault(pasted[i])[0]}"]`).focus(); const cat = by('pcat').value, xs = pasted.map((r) => item(r.name.trim(), r.price.trim() ? num(r.price) : null, r.stock.trim() ? num(r.stock) : null, cat, null, false, true)); list.unshift(...xs); by('cat').value = cat; draw(xs.map((x) => x.id)); endPaste(); ui.toast(`${plural(xs.length, 'product')} added as drafts`, { action: 'Undo', onAction() { list = list.filter((x) => !xs.includes(x)); draw(); } }); });
+
+  function openOne(id) { const x = (editing = list.find((y) => y.id === id)); by('more-t').textContent = x.name;
+    by('more-b').innerHTML = `<div class="dpics">${x.art ? thumb(...x.art) : ''}<button class="shot" type="button" id="dshot" aria-label="Add a picture">${ui.icon('plus')}</button></div><div class="ui-field"><label class="ui-label" for="d-name">Name</label><input class="ui-input" id="d-name" autocomplete="off" value="${esc(x.name)}"></div><div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="d-price">Price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="d-price" inputmode="decimal" autocomplete="off" value="${x.price === null ? '' : cash(x.price)}" aria-describedby="d-e"></div></div><div class="ui-field is-half is-keep"><label class="ui-label" for="d-stock">Stock</label><input class="ui-input ui-input--num" id="d-stock" inputmode="numeric" autocomplete="off" value="${x.stock ?? ''}"></div></div><p class="ui-error" id="d-e" hidden>${ui.icon('alert', 'sm')}<span></span></p><div class="ui-field"><label class="ui-label" for="d-desc">Description</label><textarea class="ui-textarea" id="d-desc" rows="5">${esc(x.desc)}</textarea></div>`;
+    by('sell').hidden = x.live; by('keep').className = `ui-btn ${x.live ? 'ui-btn--primary' : ''}`; ui.open('more', $(`[data-open="${id}"]`)); }
+  function store(sell) { const x = editing, p = by('d-price').value.trim(), s = by('d-stock').value.trim(), e = by('d-e'), n = by('d-name').value.trim(), say = !n ? ['d-name', 'Give it a name.'] : p && isNaN(num(p)) ? ['d-price', `“${p}” is not a price. Type it like 39.00.`] : sell && !p ? ['d-price', 'Add a price before it goes on sale, or 0 if it is free.'] : s && (isNaN(num(s)) || num(s) % 1) ? ['d-stock', `“${s}” is not a whole number.`] : null;
+    e.hidden = !say; if (say) { $('span', e).textContent = say[1]; by(say[0]).focus(); return; } Object.assign(x, { name: n, price: p ? num(p) : null, stock: s ? num(s) : null, desc: by('d-desc').value.trim() }); if (sell) x.live = true; ui.close('more'); draw([x.id]); $(`[data-open="${x.id}"]`)?.focus(); ui.toast(sell ? `${x.name} is on sale` : 'Saved'); }
+  document.addEventListener('click', (e) => { const b = (s) => e.target.closest(s); let x;
+    if (b('#shot')) { shot = shot ? null : [DRAW[by('cat').value], COLOURS[(seq * 5 + 6) % 12].id]; drawShot(); by('name').focus(); } else if ((x = b('[data-open]'))) openOne(+x.dataset.open);
+    else if (b('#all')) { const xs = list.filter((y) => y.now && !y.live && y.price !== null); xs.forEach((y) => (y.live = true)); draw(); by('name').focus({ preventScroll: true }); const bare = xs.filter((y) => !y.art).length; ui.toast(`${plural(xs.length, 'product')} on sale${bare ? `, ${bare} without a picture` : ''}`, { action: 'Undo', onAction() { xs.forEach((y) => (y.live = false)); draw(); } }); }
+    else if ((x = b('[data-drop]'))) { pasted.splice(+x.dataset.drop, 1); if (!pasted.length) endPaste(); else { drawPaste(); $('h2', by('paste')).focus(); } } else if (b('#pno')) endPaste();
+    else if (b('#dshot')) { editing.art = [DRAW[editing.cat], 'sage']; by('more-b').querySelector('.dpics').innerHTML = thumb(...editing.art); draw(); by('d-name').focus(); } else if (b('#keep')) store(false); else if (b('#sell')) store(true);
+    else if (b('#cut')) { const i = list.indexOf(editing), y = editing; list.splice(i, 1); ui.close('more'); draw(); by('name').focus({ preventScroll: true }); ui.toast(`${y.name} deleted`, { action: 'Undo', onAction() { list.splice(i, 0, y); draw([y.id]); } }); } });
+  by('cat').innerHTML = CATS.map((c) => `<option>${c}</option>`).join('');
+  onState(() => { const s = ui.state; list = s === 'first-product' ? [] : shop(); by('cat').value = 'Hats'; clear(); wrong(); by('go').textContent = 'Add'; by('paste').hidden = true; by('add').hidden = false;
+    if (s === 'several-added') { list.unshift(item('Corduroy cap', 34, 12, 'Hats', ['cap', 'mustard'], false, true), item('Wool beanie', 32, null, 'Hats', ['beanie', 'forest'], false, true), item('Bucket hat', null, 20, 'Hats', null, false, true)); }
+    if (s === 'same-name') { by('name').value = 'Canvas tote bags'; by('price').value = '26.00'; by('stock').value = '40'; by('cat').value = 'Bags'; same(); sure = plain('Canvas tote bags'); by('go').textContent = 'Add anyway'; }
+    draw(); if (s === 'pasted') take('Name\tPrice\tStock\nCorduroy cap\t34\t12\nWool beanie\t32\t25\nBucket hat\tTBC\t20\nCanvas tote bag\t26\t40\nFleece headband\t19\t'); });
+}
+</script>
+</body>
+</html>

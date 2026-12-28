@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-at-a-time review</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+  .facts { display: grid; gap: 6px; margin: 0; } .facts > div { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 12px; }
+  .facts dt { color: var(--text-muted); } .facts dd { margin: 0; text-wrap: pretty; }
+  .is-late { color: var(--bad); font-weight: var(--fw-medium); }
+  .said { display: flex; align-items: center; gap: 12px; min-width: 0; color: var(--text-muted); } .said > .ui-icon { flex: none; color: var(--good); } .said > span { flex: 1; min-width: 0; }
+  @media (max-width: 640px) { .ui-btn { min-height: 44px; } .ui-control > .ui-btn { min-height: 0; } .facts > div { grid-template-columns: 104px minmax(0, 1fr); } }
+
+/* This option */
+  body { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; }
+  .bar, .stage, .answers { width: 100%; max-width: 1040px; margin-inline: auto; padding-inline: var(--sp-8); }
+  .bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-5); align-items: center; padding-block: var(--sp-4) var(--sp-3); }
+  .bar h1 { margin: 0; font-size: var(--fs-16); } .bar .ui-row { gap: 12px; } .bar progress { flex: 1; }
+  .last { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-height: 36px; overflow-x: auto; scrollbar-width: none; color: var(--text-muted); font-size: var(--fs-13); } .last > span { flex: none; }
+  .last .ui-btn { flex: none; font-weight: var(--fw-regular); gap: 6px; } .last .ui-btn[aria-current] { background: var(--wash-3); }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-content: start; align-items: start; padding-block: var(--sp-5); } .stage > [hidden] { display: none; }
+  .shot { position: relative; aspect-ratio: 1; border-radius: var(--r-lg); background: var(--surface-2); overflow: hidden; display: grid; place-items: center; margin: 0; }
+  .shot svg.photo { width: 100%; height: 100%; } .shot.is-none { border: 1px dashed var(--line-field); background: none; color: var(--text-muted); } .shot.is-none div { display: grid; justify-items: center; gap: 8px; }
+  .case { display: grid; gap: var(--sp-5); align-content: start; } .case h2 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; overflow-wrap: anywhere; } .case h2:focus { outline: 0; } .case p { margin: 0; }
+  .case__top { display: grid; gap: 6px; } .case blockquote { margin: 0; font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; }
+  .tests { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .tests li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 40px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .tests .ui-icon { color: var(--text-muted); } .tests .is-no .ui-icon { color: var(--warn); } .tests .is-no { font-weight: var(--fw-medium); } .tests small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); text-align: right; }
+  .answers { position: sticky; bottom: 0; background: var(--bg); padding-block: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); z-index: 2; } .answers[hidden] { display: none; }
+  .answers__row { display: grid; grid-template-columns: 1fr repeat(3, 176px); gap: 12px; } .answers .ui-btn { justify-content: center; } .answers .ui-btn kbd { margin-left: 4px; } .answers .is-skip { justify-self: start; }
+  .answers .ui-btn--primary kbd { color: inherit; border-color: color-mix(in oklab, currentColor 45%, transparent); background: none; }
+  .answers .ui-btn.is-chosen { box-shadow: inset 0 0 0 2px var(--accent); }
+  .end { grid-column: 1 / -1; display: grid; gap: var(--sp-5); max-width: 720px; width: 100%; margin-inline: auto; } .end h2 { margin: 0; } .end h2:focus { outline: 0; } .end .ui-list__end b { font-weight: var(--fw-medium); }
+  .end__lead { margin: -12px 0 0; color: var(--text-muted); }
+  @media (max-width: 760px) {
+    .bar, .stage, .answers { padding-inline: var(--sp-4); } .bar { gap: 8px 12px; grid-template-columns: minmax(0, 1fr) auto; } .bar > .ui-row { grid-column: 1 / -1; grid-row: 2; } .last { min-height: 44px; }
+    .stage { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); align-content: start; padding-block: var(--sp-2) var(--sp-4); } .shot { aspect-ratio: 16 / 9; } .shot.is-none { aspect-ratio: auto; min-height: 72px; } .shot.is-none div { display: flex; align-items: center; } .case { gap: var(--sp-4); }
+    .case h2 { font-size: var(--fs-20); line-height: 28px; }
+    .answers { padding-block: 8px 12px; } .answers__row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .answers .ui-btn { min-height: 48px; padding-inline: 8px; } .answers kbd { display: none; } .answers .is-skip { grid-column: 1 / -1; min-height: 44px; justify-self: center; order: 9; }
+  }
+</style>
+</head>
+<body>
+<header class="bar"><h1>Refund requests</h1><div class="ui-row"><progress class="ui-progress" id="prog" aria-label="Answered"></progress><span class="ui-num ui-small ui-muted" id="where"></span></div><button class="ui-btn ui-btn--ghost" id="stop">Stop for now</button><div class="last" id="last" role="group" aria-label="Your last answers"></div></header>
+<main class="stage" id="stage"></main>
+<footer class="answers" id="answers"><div class="answers__row">
+  <button class="ui-btn ui-btn--ghost is-skip" id="skip" data-ui-key="s">Skip for now<kbd class="ui-kbd">S</kbd></button>
+  <button class="ui-btn ui-btn--lg" id="no" data-ui-menu="nos" data-ui-key="d">Decline<kbd class="ui-kbd">D</kbd></button>
+  <button class="ui-btn ui-btn--lg" id="askit" data-ui-menu="asks" data-ui-key="q">Ask first<kbd class="ui-kbd">Q</kbd></button>
+  <button class="ui-btn ui-btn--lg ui-btn--primary" id="yes" data-ui-key="a">Refund<kbd class="ui-kbd">A</kbd></button></div></footer>
+<div class="ui-menu" id="nos" popover aria-label="Reason the customer will read"><div class="ui-menu__label">Reason the customer will read</div><button class="ui-menu__item"><span>Asked for after 30 days</span><kbd>1</kbd></button><button class="ui-menu__item"><span>The item has been used</span><kbd>2</kbd></button><button class="ui-menu__item"><span>The photo shows no damage</span><kbd>3</kbd></button></div>
+<div class="ui-menu" id="asks" popover aria-label="Ask the customer for"><div class="ui-menu__label">Ask the customer for</div><button class="ui-menu__item"><span>A photo</span><kbd>1</kbd></button><button class="ui-menu__item"><span>What happened</span><kbd>2</kbd></button><button class="ui-menu__item"><span>The item back first</span><kbd>3</kbd></button></div>
+<script>
+/* ---- The shop's work, the same in every option of this type. Monday 28 December, 10:25 am. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money, date: D } = ui;
+const TODAY = D.today(), NOW = '2026-12-28T10:25', DAY = 864e5;
+const PEOPLE = { malik: ['Malik Osei', 'MO', 2], priya: ['Priya Raghunathan', 'PR', 5], tess: ['Tess Vandermeer', 'TV', 3] };
+const face = (id, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${PEOPLE[id][1]}</span>`;
+const KINDS = { refund: ['Refunds', 'undo', 4], order: ['Held orders', 'lock', 6], bill: ['Bills', 'receipt', 8], message: ['Messages', 'chat', 5], stock: ['Suggestions', 'bulb', 2] };
+/* who, order, what, sum, what the customer wrote, bought days ago, rule that held it, reason, due, photo, refunds this year */
+const REFUNDS = [
+  ['Rosa Delgado', 4163, 'Stoneware dinner set, 16 pieces', 248, 'Four of the bowls arrived cracked. The box was crushed on one side.', 9, 'over', 'Over $200, so a person decides', '28T12:00', 'bowl', 0],
+  ['Tomasz Wierzbicki', 4098, 'Oak wall shelf, 90 cm', 129, 'It is too long for our wall. I put it back in its box and never used it.', 43, 'days', 'Bought 43 days ago, the limit is 30', '24T17:00', '', 0],
+  ['Hye-jin Park', 4151, 'Linen quilt cover, queen', 189, 'The colour is much darker than in your pictures.', 14, 'often', 'Fourth refund this year', '29T12:00', 'cloth', 3],
+  ['Owen Achterberg', 4139, 'Brass table lamp', 96, 'The switch does not work. I tried two different bulbs.', 17, 'photo', 'No photo was sent', '29T12:00', '', 1],
+  ['Nadia Haddad', 4170, 'Stoneware jug, 1.2 litres', 42.5, 'The handle came off the first time I filled it.', 6, 'same', 'Third broken jug this month', '29T17:00', 'jug', 0],
+  ['Anneliese Vandersloot-Papadimitriou', 4087, 'Wool rug, 160 x 230 cm', 412, 'A thread is pulled along one edge and it is getting longer every week.', 26, 'over', 'Over $200, so a person decides', '29T17:00', 'rug', 0],
+  ['Callum Reid', 4122, 'Water glasses, set of 6', 54, 'Two of the six were broken when I opened the box.', 20, 'photo', 'No photo was sent', '30T12:00', '', 0],
+  ['Priyanka Nair', 4060, 'Cast iron pan, 28 cm', 118, 'It went rusty after one wash.', 58, 'days', 'Bought 58 days ago, the limit is 30', '30T12:00', 'pan', 1],
+  ['Lucas Ferreira', 4166, 'Bath towels, set of 4', 78, 'I ordered grey and got sand.', 8, 'same', 'Second wrong item on this order', '30T17:00', 'towels', 1],
+  ['Moana Tuhoe', 4144, 'Floor mirror, 160 cm', 265, 'One corner is cracked. The delivery driver saw it too.', 15, 'over', 'Over $200, so a person decides', '30T17:00', 'mirror', 0],
+  ['Ben Castellanos', 4110, 'Seagrass storage basket', 36, 'It smells of smoke, even after a week outside.', 24, 'often', 'Fifth refund this year', '31T12:00', 'basket', 4],
+  ['Ingrid Solheim', 4155, 'Dining chair, ash', 219, 'One leg is shorter than the others, so it rocks.', 12, 'over', 'Over $200, so a person decides', '31T12:00', 'chair', 0],
+];
+/* kind, who, what to do, sum, rule, reason, due, facts */
+const OTHERS = [
+  ['order', 'Derek Mbeki', 'Check the payment for order 4197', 684, 'pay', 'Card from Ireland, delivery in Perth', '28T15:00', [['Card', 'Issued in Ireland'], ['Delivery', 'Mount Lawley, Perth'], ['Customer since', '26 December, first order']]],
+  ['order', 'Samira Voss', 'Check the payment for order 4193', 1120, 'pay', 'Three cards tried in two minutes', '28T15:00', [['Cards tried', '3, the last one was accepted'], ['Delivery', 'Same address as 4 earlier orders'], ['Customer since', 'March 2024']]],
+  ['order', 'Joel Whitcombe', 'Fix the address of order 4201', 59, 'address', 'No house number in the address', '29T15:00', [['Address', 'Merri Parade, Northcote'], ['Phone', '0491 570 156'], ['Courier', 'Turns parcels back without a number']]],
+  ['order', 'Greta Lindholm', 'Check the payment for order 4188', 312, 'pay', 'Card and delivery names differ', '29T15:00', [['Name on card', 'H. Lindholm'], ['Delivery to', 'Greta Lindholm'], ['Customer since', 'June 2025']]],
+  ['order', 'Fatima El-Amin', 'Choose what to send for order 4204', 95, 'part', 'One of its two items is sold out', '30T15:00', [['In stock', 'Tea towels, set of 3'], ['Sold out', 'Oven mitt, back on 11 January'], ['She wrote', 'Nothing about waiting']]],
+  ['bill', 'Norrland Ceramics', 'Approve the Norrland Ceramics bill', 1480, 'match', 'Bill is $240.00 more than the order', '28T17:00', [['Ordered', '$1,240.00'], ['Billed', '$1,480.00'], ['Not ordered', '24 side plates, $240.00']]],
+  ['bill', 'Paperbark Packaging', 'Approve the Paperbark Packaging bill', 386.4, 'match', 'Same bill number as on 2 December', '30T17:00', [['Bill number', 'PB-7731, used twice'], ['Paid on 2 December', '$386.40'], ['Goods', 'One delivery received']]],
+  ['bill', 'Coastline Freight', 'Approve the Coastline Freight bill', 912, 'match', 'No order found for this bill', '31T17:00', [['Billed', '$912.00'], ['Order', 'None found'], ['Last month', '$874.00']]],
+  ['bill', 'Tidewell Linen', 'Approve the Tidewell Linen bill', 2305, 'large', 'Over $2,000, so two people approve', '35T17:00', [['Billed', '$2,305.00'], ['Ordered', '$2,305.00'], ['Approved by', 'Malik Osei, this morning']]],
+  ['bill', 'Maker & Moss', 'Approve the Maker & Moss bill', 148, 'new', 'First bill from this supplier', '36T17:00', [['Billed', '$148.00'], ['Bank account', 'Not checked yet'], ['Ordered by', 'Tess Vandermeer']]],
+  ['message', 'Harriet Blackwood', 'Answer Harriet Blackwood', 0, 'wait', 'Asked twice, waiting since Wednesday', '24T17:00', [['She wrote', 'Where is my order? It was due on the 22nd.'], ['Order 4119', 'With the courier since 19 December'], ['Last seen', 'Dandenong depot, 23 December']]],
+  ['message', 'Yusuf Demir', 'Answer Yusuf Demir', 0, 'wait', 'His order is packed at 1:00 pm today', '28T13:00', [['He wrote', 'Can you send it to my work address instead?'], ['Order 4199', 'Packed today at 1:00 pm'], ['New address', '88 Lygon Street, Carlton']]],
+  ['message', 'Clementine Achebe', 'Answer Clementine Achebe', 0, 'wait', 'New customer, waiting since Sunday', '29T17:00', [['She wrote', 'Do you have trade prices for a cafe with 40 seats?'], ['Orders so far', 'None']]],
+  ['message', 'Pavel Novotny', 'Answer Pavel Novotny', 0, 'wait', 'Cannot build the shelf without it', '29T17:00', [['He wrote', 'The assembly instructions are missing from the box.'], ['Order 4148', 'Oak wall shelf, 90 cm']]],
+  ['message', 'Zoe Hartnett', 'Answer Zoe Hartnett', 0, 'wait', 'Asked for a gift receipt', '30T17:00', [['She wrote', 'Could I have a receipt without the prices?'], ['Order 4177', 'Delivered 23 December']]],
+  ['message', 'Marcus Adeyemi', 'Answer Marcus Adeyemi', 0, 'wait', 'Says a plate is chipped, no photo yet', '31T17:00', [['He wrote', 'One plate is chipped. I will send you a photo tonight.'], ['Order 4181', 'Delivered 24 December']]],
+  ['stock', 'Norrland Ceramics', 'Order 48 more stoneware bowls', 432, 'low', '9 left, about 4 sold each day', '30T12:00', [['In stock', '9'], ['Sold a day', 'About 4'], ['Arrives', '5 days after ordering']]],
+  ['stock', 'Tidewell Linen', 'Order 30 more linen napkins', 210, 'low', '12 left, about 2 sold each day', '31T17:00', [['In stock', '12'], ['Sold a day', 'About 2'], ['Arrives', '4 days after ordering']]],
+  ['stock', 'Brightside Lighting', 'Order 24 more string lights', 336, 'low', '3 left, 61 sold in December', '36T17:00', [['In stock', '3'], ['Sold in December', '61'], ['Sold last January', '2']]],
+  ['stock', 'Brightside Lighting', 'Order 20 more plug-in timers', 180, 'low', '5 left, 34 sold in December', '36T17:00', [['In stock', '5'], ['Sold in December', '34'], ['Sold last January', '1']]],
+  ['stock', 'Brightside Lighting', 'Order 12 more outdoor lanterns', 408, 'low', '4 left, 9 sold in December', '37T17:00', [['In stock', '4'], ['Sold in December', '9'], ['Sold last January', '8']]],
+  ['stock', 'Paperbark Packaging', 'Order 60 rolls of tissue paper', 96, 'low', '14 rolls left, you usually keep 40', '37T17:00', [['In stock', '14 rolls'], ['Used a week', 'About 10'], ['Arrives', '2 days after ordering']]],
+  ['stock', 'Wool throw', 'Lower the wool throw to $79.00', 79, 'price', 'Two other shops sell it for less', '38T17:00', [['Your price', '$89.00'], ['Other shops', '$78.00 and $79.00'], ['Sold this month', '6, last month 11']]],
+  ['stock', 'Hollis Green', 'Write to Hollis Green about a full basket', 312, 'basket', 'Left $312.00 in the basket on Saturday', '38T17:00', [['In the basket', 'Floor lamp, two cushions'], ['Orders so far', '3']]],
+  ['stock', 'Anya Petrova', 'Write to Anya Petrova about a full basket', 88, 'basket', 'Left $88.00 in the basket on Sunday', '38T17:00', [['In the basket', 'Glass vase'], ['Orders so far', 'None']]],
+];
+const stamp = (s) => { const [d, t] = s.split('T'), n = +d; return n > 31 ? `2027-01-${String(n - 31).padStart(2, '0')}T${t}` : `2026-12-${d}T${t}`; };   // 35 is 4 January
+const ITEMS = [
+  ...REFUNDS.map(([who, order, what, sum, wrote, ago, rule, why, due, photo, before]) => ({ kind: 'refund', who, order, what, sum, wrote, ago, rule, why, due: stamp(due), photo, before, title: `Refund ${who} ${money(sum)}`,
+    facts: [['Item', what], ['Wrote', wrote], ['Bought', `${ago} days ago, order ${order}`], ['Photo', photo ? 'Shows the item' : 'None sent'], ['Refunds this year', before ? String(before) : 'None']] })),
+  ...OTHERS.map(([kind, who, title, sum, rule, why, due, facts]) => ({ kind, who, title, sum, rule, why, due: stamp(due), facts })),
+].map((x, i) => ({ id: `i${i}`, mins: KINDS[x.kind][2], ...x })).sort((a, b) => a.due.localeCompare(b.due));
+const byWho = (who) => ITEMS.find((x) => x.who === who);
+const day = (iso) => D.fromIso(iso.slice(0, 10)), ahead = (iso) => Math.round((day(iso) - TODAY) / DAY);
+const clock = (iso) => { const [h, m] = iso.slice(11).split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const dayText = (iso) => { const n = ahead(iso), d = day(iso); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const isLate = (x) => x.due < NOW;
+const when = (iso) => `${dayText(iso)}, ${clock(iso)}`;
+const by = (x) => (isLate(x) ? `${-ahead(x.due)} days late` : when(x.due));
+const low = (s) => s.replace(/^(Today|Tomorrow)/, (w) => w.toLowerCase());
+const span = (min) => (min < 60 ? `${min} min` : `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60} min` : ''}`);
+const first = (x) => x.who.split(' ')[0];
+const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+/* what can be answered, and what is said afterwards */
+const ANSWERS = {
+  refund: (x) => [[`Refund ${money(x.sum)}`, `Refunded ${money(x.sum)} to ${x.who}`], ['Decline', `Refund for ${x.who} declined`]],
+  order: (x) => [[/address/.test(x.title) ? 'Ask for the number' : /Choose/.test(x.title) ? 'Send what is in stock' : 'Release the order', /address/.test(x.title) ? `Asked ${first(x)} for the house number` : `Order for ${x.who} released`], ['Cancel the order', `Order for ${x.who} cancelled`]],
+  bill: (x) => [[`Approve ${money(x.sum)}`, `Approved ${money(x.sum)} for ${x.who}`], ['Send it back', `Bill sent back to ${x.who}`]],
+  message: (x) => [['Send this answer', `Answer sent to ${x.who}`]],
+  stock: (x) => [[/^Order/.test(x.title) ? `Order for ${money(x.sum)}` : /^Lower/.test(x.title) ? 'Lower the price' : 'Send the usual email', /^Order/.test(x.title) ? `${x.title.replace(/^Order /, '').replace(/^\d/, (c) => c)} ordered` : /^Lower/.test(x.title) ? 'Price lowered' : `Email sent to ${x.who}`], ['No thanks', 'Suggestion dismissed']],
+};
+const REPLY = { 'Harriet Blackwood': 'Hello Harriet, sorry about the wait. Your parcel has been at the Dandenong depot since 23 December. I have asked the courier to find it and will write again tomorrow by noon.', 'Yusuf Demir': 'Hello Yusuf, done: order 4199 now goes to 88 Lygon Street, Carlton.', 'Clementine Achebe': 'Hello Clementine, yes, we do. For 40 seats you would get 15% off everything on the table. Shall I send you the list?', 'Pavel Novotny': 'Hello Pavel, sorry about that. The instructions are attached to this email.', 'Zoe Hartnett': 'Hello Zoe, here is a receipt for order 4177 without the prices.', 'Marcus Adeyemi': 'Hello Marcus, sorry about the plate. Send the photo when you can and I will post a new one the same day.' };
+const factsHtml = (x) => `<dl class="facts">${x.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${/wrote$/i.test(k) && v !== 'Nothing about waiting' ? `“${esc(v)}”` : esc(v)}</dd></div>`).join('')}</dl>`;
+/* a double click must not leave words selected in a row that has just changed */
+document.addEventListener('mousedown', (e) => { if (e.detail > 1 && !e.target.closest('input, textarea')) e.preventDefault(); });
+
+/* ---- This option ---- */
+/* What the customers photographed, drawn */
+const A = 'var(--ph1)', B = 'var(--ph2)', C = 'var(--ph3)', crack = (d) => `<path d="${d}" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/>`;
+const PHOTOS = {
+  bowl: `<ellipse cx="160" cy="196" rx="86" ry="12" fill="${C}"/><path d="M70 112h180c0 50-38 84-90 84s-90-34-90-84Z" fill="${A}"/><ellipse cx="160" cy="112" rx="90" ry="20" fill="${B}"/>${crack('M196 128l-10 18 9 12-13 20 5 14')}${crack('M186 146l-16 4')}`,
+  cloth: `<path d="M60 92l96-34 104 30-98 40Z" fill="${B}"/><path d="M60 92l102 36v74L60 162Z" fill="${A}"/><path d="M162 128l98-40v70l-98 44Z" fill="${C}"/><path d="M60 126l102 38 98-42M60 144l102 38 98-42" fill="none" stroke="${B}" stroke-width="3"/>`,
+  jug: `<ellipse cx="140" cy="214" rx="70" ry="10" fill="${C}"/><path d="M96 66h84l-6 40c18 24 22 60 8 104H92c-14-44-10-80 10-104Z" fill="${A}"/><path d="M96 66h84l-3 18H99Z" fill="${B}"/><path d="M178 112l10-3M184 178l10 2" stroke="var(--text)" stroke-width="5"/><path d="M232 176c26-6 34 14 18 30-8 8-20 10-30 8" fill="none" stroke="${A}" stroke-width="13"/>`,
+  rug: `<path d="M44 176L96 74h140l44 102Z" fill="${A}"/><path d="M66 166l40-80h120l32 80Z" fill="none" stroke="${B}" stroke-width="6"/><path d="M104 150l22-46h82l18 46Z" fill="${C}"/>${crack('M244 92c14 8 2 16 14 24s-2 14 12 22-4 12 10 22 14 2 20 12')}`,
+  pan: `<path d="M196 132l92-46 8 14-90 52Z" fill="${C}"/><circle cx="136" cy="138" r="78" fill="${C}"/><circle cx="136" cy="138" r="64" fill="${A}"/><g fill="color-mix(in oklab, var(--warn) 55%, var(--ph1))"><ellipse cx="112" cy="118" rx="22" ry="13"/><ellipse cx="156" cy="156" rx="28" ry="16"/><circle cx="154" cy="106" r="8"/><circle cx="104" cy="160" r="9"/></g>`,
+  towels: ['148', '118', '88', '58'].map((y, i) => `<rect x="${72 + i * 3}" y="${y}" width="${176 - i * 6}" height="34" rx="14" fill="${i % 2 ? A : B}"/><path d="M${96 + i * 3} ${+y + 11}h${120 - i * 6}" stroke="${C}" stroke-width="3"/>`).join('') + `<ellipse cx="160" cy="194" rx="96" ry="8" fill="${C}"/>`,
+  mirror: `<path d="M114 26h92v186h-92Z" fill="${C}"/><path d="M122 34h76v170h-76Z" fill="${B}"/><path d="M128 120l64-66M128 150l40-42" stroke="${A}" stroke-width="5"/>${crack('M198 172l-20 8-10-12-14 24-8 12M178 180l4 24M168 168l-8-18')}`,
+  basket: `<ellipse cx="160" cy="202" rx="80" ry="10" fill="${C}"/><path d="M74 92h172l-20 108H94Z" fill="${A}"/><path d="M80 120h160M84 146h152M90 172h140" stroke="${C}" stroke-width="5" stroke-dasharray="14 8"/><ellipse cx="160" cy="92" rx="86" ry="16" fill="${B}"/><path d="M104 82c0-40 112-40 112 0" fill="none" stroke="${A}" stroke-width="8"/>`,
+  chair: `<g transform="rotate(-4 160 200)"><path d="M112 40h88v18h-88ZM112 70h88v12h-88Z" fill="${A}"/><path d="M112 36h12v90h-12ZM188 36h12v90h-12Z" fill="${C}"/><path d="M98 122h118v16H98Z" fill="${B}"/><path d="M102 138h12v72h-12ZM200 138h12v72h-12ZM126 138h10v58h-10ZM178 138h10v46h-10Z" fill="${C}"/></g><path d="M60 214h200" stroke="${C}" stroke-width="4"/>`,
+};
+const picture = (x) => (x.photo ? `<figure class="shot"><svg class="photo" viewBox="0 0 320 240" role="img" aria-label="Photo from ${esc(x.who)}: ${esc(x.what)}" style="--ph1:color-mix(in oklab, var(--text) 26%, var(--surface));--ph2:color-mix(in oklab, var(--text) 12%, var(--surface));--ph3:color-mix(in oklab, var(--text) 44%, var(--surface))">${PHOTOS[x.photo]}</svg></figure>` : `<figure class="shot is-none"><div>${icon('image')}<span>No photo was sent</span></div></figure>`);
+
+const pile = ITEMS.filter((x) => x.kind === 'refund'), given = new Map(); let at = 0, order = [...pile], back = null, quiet = 0, mode = 'case';
+const left = () => order.filter((x) => !given.has(x.id)), now = () => back ?? left()[0];
+const answer = (x, how, why = '') => given.set(x.id, { how, why });
+const WORD = { yes: 'Refund', no: 'Decline', ask: 'Ask first' };
+const tests = (x) => [[x.ago <= 30, x.ago <= 30 ? 'Within 30 days' : 'After 30 days', `Bought ${x.ago} days ago`], [!!x.photo, x.photo ? 'Photo sent' : 'No photo', x.photo ? '1 photo' : 'None sent'], [x.sum <= 200, x.sum <= 200 ? 'Under $200' : 'Over $200', money(x.sum)], [x.before < 3, x.before < 3 ? 'Few refunds before' : 'Many refunds before', x.before ? `${x.before} this year` : 'None this year']];
+function strip() {
+  const last = [...given.keys()].slice(-5).reverse().map((id) => pile.find((x) => x.id === id));
+  $('#last').innerHTML = last.length ? `<span>Your last answers</span>${last.map((x) => `<button class="ui-btn ui-btn--sm" data-back="${x.id}" ${back === x ? 'aria-current="true"' : ''} aria-label="${esc(x.who)}: ${WORD[given.get(x.id).how]}. Change">${icon({ yes: 'check', no: 'x', ask: 'help' }[given.get(x.id).how], 'sm')}${esc(first(x))}</button>`).join('')}` : '<span>Answers are sent when you finish, so you can still change them.</span>';
+}
+function draw(focus) {
+  const x = now(), done = given.size; mode = x ? 'case' : 'end'; $('#prog').max = pile.length; $('#prog').value = done; $('#where').textContent = x ? (back ? 'Looking back' : `${done + 1} of ${pile.length}`) : `${done} of ${pile.length}`;
+  $('#answers').hidden = !x; $('#stop').hidden = !x; $('#last').hidden = !x; strip(); if (!x) return finish(focus);
+  const g = given.get(x.id); $('#stop').textContent = back ? (left().length ? 'Back to the next one' : 'Back to the list') : 'Stop for now'; $('#skip').style.visibility = back ? 'hidden' : '';
+  $('#stage').innerHTML = `${picture(x)}<div class="case"><div class="case__top"><h2 tabindex="-1">Refund ${esc(x.who)} ${money(x.sum)}?</h2><p class="ui-muted">${esc(x.what)}, order ${x.order}</p></div><blockquote>“${esc(x.wrote)}”</blockquote>
+    <ul class="tests" aria-label="Checked against the refund rules">${tests(x).map(([ok, name, says]) => `<li class="${ok ? '' : 'is-no'}">${icon(ok ? 'check' : 'alert')}<span>${name}<span class="ui-sr">${ok ? '' : ', look at this'}</span></span><small>${says}</small></li>`).join('')}</ul>
+    ${g ? `<p>You chose <b>${WORD[g.how].toLowerCase()}</b>${g.why ? `: ${esc(g.why.toLowerCase())}` : ''}. Choose again to change it.</p>` : `<p class="ui-muted ui-small ${isLate(x) ? 'is-late' : ''}">${isLate(x) ? `Answer was due ${-ahead(x.due)} days ago` : `Answer by ${low(dayText(x.due))}, ${clock(x.due)}`}</p>`}</div>`;
+  [['yes', '#yes'], ['no', '#no'], ['ask', '#askit']].forEach(([k, s]) => $(s).classList.toggle('is-chosen', g?.how === k));
+  if (focus) { scrollTo(0, 0); $('#stage h2').focus({ preventScroll: true, focusVisible: false }); }
+}
+function decide(how, why) {
+  if (Date.now() < quiet || !now()) return; quiet = Date.now() + 500;      // a double press answers one case, not two
+  const x = now(), was = back ? 'Changed. ' : ''; answer(x, how, why); back = null; draw(true); ui.say(`${was}${WORD[how]}: ${x.who}. ${now() ? `Next: ${now().who}, ${money(now().sum)}` : 'That was the last one'}`);
+}
+function finish(focus) {
+  const of = (h) => pile.filter((x) => given.get(x.id)?.how === h), sum = of('yes').reduce((n, x) => n + x.sum, 0);
+  $('#stage').innerHTML = `<div class="end"><h2 class="ui-title" tabindex="-1">All ${pile.length} are answered</h2><p class="end__lead">Nothing is sent yet. Look it over, then send.</p>${[['yes', 'Refund', money(sum)], ['no', 'Decline', ''], ['ask', 'Ask first', '']].map(([h, name, end]) => (of(h).length ? `<section><h3 class="ui-list__group"><b>${name}</b> ${of(h).length} <span class="ui-num">${end}</span></h3><ul class="ui-list">${of(h).map((x) => `<li><button class="ui-list__row" data-back="${x.id}"><span class="ui-two"><span>${esc(x.who)}</span><small>${esc(given.get(x.id).why || x.what)}</small></span><span class="ui-list__end"><span class="ui-num">${money(x.sum)}</span>${icon('chevron-right', 'sm')}</span></button></li>`).join('')}</ul></section>` : '')).join('')}<div class="ui-row"><button class="ui-btn ui-btn--primary" id="send">Send ${pile.length} answers</button></div></div>`;
+  if (focus) $('#stage h2').focus({ preventScroll: true, focusVisible: false }); scrollTo(0, 0);
+}
+function pause() {
+  mode = 'pause'; $('#answers').hidden = $('#last').hidden = $('#stop').hidden = true; $('#where').textContent = `${given.size} of ${pile.length}`; $('#prog').max = pile.length; $('#prog').value = given.size;
+  $('#stage').innerHTML = `<div class="end"><h2 class="ui-title" tabindex="-1">You stopped at ${given.size} of ${pile.length}</h2><p class="end__lead">Your ${count(given.size, 'answer')} ${given.size === 1 ? 'is' : 'are'} kept, not sent. Next is ${esc(left()[0].who)}, ${money(left()[0].sum)}.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="go">Carry on with number ${given.size + 1}</button>${given.size ? `<button class="ui-btn" id="part">Send the ${given.size} now</button>` : ''}</div></div>`; $('#stage h2').focus({ focusVisible: false });
+}
+const sent = (n) => { mode = 'sent'; $('#answers').hidden = $('#last').hidden = $('#stop').hidden = true; $('#stage').innerHTML = `<div class="end"><div class="ui-empty"><i data-ui-art="done"></i><h2 class="ui-title" tabindex="-1">${count(n, 'answer')} sent</h2><p>Refunds reach a card in 3 to 5 days.${left().length ? ` ${left().length} requests are still waiting.` : ' No refund requests are waiting.'}</p></div></div>`; $('#stage h2').focus({ focusVisible: false }); };
+$('#yes').onclick = () => decide('yes'); $('#skip').onclick = () => { if (Date.now() < quiet) return; quiet = Date.now() + 400; const x = now(); order = [...order.filter((i) => i !== x), x]; draw(true); ui.say(`Skipped. It comes back at the end. Next: ${now().who}`); };
+$$('#nos .ui-menu__item').forEach((b) => { b.onclick = () => decide('no', $('span', b).textContent); }); $$('#asks .ui-menu__item').forEach((b) => { b.onclick = () => decide('ask', `Ask for ${$('span', b).textContent.toLowerCase()}`.replace('Ask for what', 'Ask what')); });
+$$('#nos, #asks').forEach((m) => m.addEventListener('keydown', (e) => { if (/^[123]$/.test(e.key)) { e.preventDefault(); $$('.ui-menu__item', m)[e.key - 1].click(); } }));
+$('#stop').onclick = () => { if (back) { back = null; draw(true); } else pause(); };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-back]'); if (b) { back = pile.find((x) => x.id === b.dataset.back); draw(true); } if (e.target.closest('#go')) draw(true); if (e.target.closest('#send')) sent(pile.length); if (e.target.closest('#part')) { const n = given.size; sent(n); } });
+document.addEventListener('keydown', (e) => { if (mode !== 'case' || e.target.closest('.ui-menu') || e.metaKey || e.ctrlKey) return; if (e.key === 'z' || e.key === 'ArrowLeft') { const ids = [...given.keys()], i = back ? ids.indexOf(back.id) : ids.length; if (i > 0) { back = pile.find((x) => x.id === ids[i - 1]); draw(true); } } if ((e.key === 'ArrowRight' || e.key === 'Escape') && back) { const ids = [...given.keys()], i = ids.indexOf(back.id); back = e.key === 'ArrowRight' && ids[i + 1] ? pile.find((x) => x.id === ids[i + 1]) : null; draw(true); } });
+
+const who = (n) => pile.find((x) => x.who.startsWith(n));
+answer(who('Tomasz'), 'no', 'Asked for after 30 days');
+if (ui.state === 'default') order = [who('Rosa'), ...order.filter((x) => x !== who('Rosa'))];
+if (ui.state === 'back') { answer(who('Rosa'), 'yes'); answer(who('Hye'), 'ask', 'Ask what happened'); back = who('Tomasz'); }
+if (ui.state === 'interrupted' || ui.state === 'finished') { answer(who('Rosa'), 'yes'); answer(who('Hye'), 'ask', 'Ask what happened'); answer(who('Owen'), 'ask', 'Ask for a photo'); }
+if (ui.state === 'finished') { ['Nadia', 'Anneliese', 'Lucas', 'Moana', 'Ingrid'].forEach((n) => answer(who(n), 'yes')); answer(who('Priyanka'), 'no', 'Asked for after 30 days'); answer(who('Callum'), 'ask', 'Ask for a photo'); answer(who('Ben'), 'yes'); }
+if (ui.state === 'interrupted') pause(); else draw();
+</script>
+</body>
+</html>

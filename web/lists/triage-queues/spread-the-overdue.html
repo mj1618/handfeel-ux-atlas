@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reschedule overdue items</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+  .facts { display: grid; gap: 6px; margin: 0; } .facts > div { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 12px; }
+  .facts dt { color: var(--text-muted); } .facts dd { margin: 0; text-wrap: pretty; }
+  .is-late { color: var(--bad); font-weight: var(--fw-medium); }
+  .said { display: flex; align-items: center; gap: 12px; min-width: 0; color: var(--text-muted); } .said > .ui-icon { flex: none; color: var(--good); } .said > span { flex: 1; min-width: 0; }
+  @media (max-width: 640px) { .ui-btn { min-height: 44px; } .ui-control > .ui-btn { min-height: 0; } .facts > div { grid-template-columns: 104px minmax(0, 1fr); } }
+
+/* This option */
+  .plan { max-width: 1240px; margin-inline: auto; width: 100%; padding-bottom: 96px; }
+  .days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-5); align-items: start; }
+  .col { display: grid; gap: 12px; align-content: start; min-width: 0; border-radius: var(--r-md); } .col.is-over { outline: 2px dashed var(--accent); outline-offset: 6px; }
+  .col__head { display: grid; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid var(--line-press); } .col__head h2 { margin: 0; font-size: var(--fs-16); display: flex; justify-content: space-between; gap: 8px; align-items: baseline; } .col__head h2 span { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); }
+  .load { display: flex; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); } .load i { background: var(--line-field); } .load i + i { background: var(--primary); } .is-full .load i + i { background: var(--warn); }
+  .col__head small { color: var(--text-muted); font-size: var(--fs-13); min-height: 40px; text-wrap: pretty; } .is-full .col__head small { color: var(--warn); }
+  .cards { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; min-height: 40px; }
+  .card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 28px; gap: 2px 4px; padding: 10px 6px 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); overflow-wrap: anywhere; } .card[draggable] { cursor: grab; } .card.is-drag { border-style: dashed; }
+  .card b { font-weight: var(--fw-medium); text-wrap: pretty; } .card small { grid-column: 1; color: var(--text-muted); font-size: var(--fs-13); } .card .ui-btn { grid-column: 2; grid-row: 1; } .card > .ui-icon { grid-column: 2; grid-row: 1; color: var(--text-muted); margin: 2px; } .card.is-moved small { color: var(--text); }
+  .foot { position: fixed; inset: auto 0 0; z-index: 3; background: var(--bg); border-top: 1px solid var(--line-press); } .foot > div { max-width: 1240px; margin-inline: auto; padding: 12px var(--sp-8); display: flex; align-items: center; gap: 12px; } .foot .ui-choice { flex: 1; min-width: 0; } .foot[hidden] { display: none; }
+  .gone { display: grid; gap: 4px; } .gone .said > .ui-icon { color: var(--text-muted); } .old { max-width: 760px; margin-inline: auto; width: 100%; }
+  .old .ui-list__row b { font-weight: var(--fw-medium); }
+  @media (max-width: 960px) { .days { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .col__head small { min-height: 0; } .cards { gap: 0; min-height: 0; } .col { gap: 0; } .card { border-width: 0 0 1px; border-radius: 0; border-color: var(--line); padding: 10px 0; background: none; grid-template-columns: minmax(0, 1fr) 44px; min-height: 60px; } .card .ui-btn { grid-row: 1 / 3; align-self: center; } }
+  @media (max-width: 640px) { .plan { padding-bottom: 150px; } .ui-pagehead__title { flex-basis: 100%; } #per { flex: 0 0 100%; order: 3; justify-content: space-between; margin-top: 8px; width: 100%; } .foot > div { padding: 8px 16px 12px; flex-wrap: wrap; } .foot .ui-choice { flex: 1 0 100%; } .foot .ui-btn { flex: 1; justify-content: center; } }
+</style>
+</head>
+<body>
+<main class="ui-page plan" id="plan">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" id="h"></h1></div><div class="ui-pagehead__actions" id="per"><span class="ui-small ui-muted" id="perl">Late work a day</span><span class="ui-segment" role="group" aria-labelledby="perl"><button aria-pressed="false" data-value="15">15 min</button><button aria-pressed="true" data-value="30">30 min</button><button aria-pressed="false" data-value="60">1 hour</button></span></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="days" id="days"></div><div class="gone" id="gone"></div>
+</main>
+<main class="ui-page old" id="old" hidden></main>
+<footer class="foot" id="foot"><div><label class="ui-choice"><input class="ui-check" type="checkbox" id="tell" checked><span id="tellt"></span></label><button class="ui-btn" id="cancel">Keep the old dates</button><button class="ui-btn ui-btn--primary" id="move"></button></div></footer>
+<div class="ui-menu ui-menu--sheet" id="to" popover aria-label="Move to"></div>
+<script>
+/* ---- The shop's work, the same in every option of this type. Monday 28 December, 10:25 am. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money, date: D } = ui;
+const TODAY = D.today(), NOW = '2026-12-28T10:25', DAY = 864e5;
+const PEOPLE = { malik: ['Malik Osei', 'MO', 2], priya: ['Priya Raghunathan', 'PR', 5], tess: ['Tess Vandermeer', 'TV', 3] };
+const face = (id, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${PEOPLE[id][1]}</span>`;
+const KINDS = { refund: ['Refunds', 'undo', 4], order: ['Held orders', 'lock', 6], bill: ['Bills', 'receipt', 8], message: ['Messages', 'chat', 5], stock: ['Suggestions', 'bulb', 2] };
+/* who, order, what, sum, what the customer wrote, bought days ago, rule that held it, reason, due, photo, refunds this year */
+const REFUNDS = [
+  ['Rosa Delgado', 4163, 'Stoneware dinner set, 16 pieces', 248, 'Four of the bowls arrived cracked. The box was crushed on one side.', 9, 'over', 'Over $200, so a person decides', '28T12:00', 'bowl', 0],
+  ['Tomasz Wierzbicki', 4098, 'Oak wall shelf, 90 cm', 129, 'It is too long for our wall. I put it back in its box and never used it.', 43, 'days', 'Bought 43 days ago, the limit is 30', '24T17:00', '', 0],
+  ['Hye-jin Park', 4151, 'Linen quilt cover, queen', 189, 'The colour is much darker than in your pictures.', 14, 'often', 'Fourth refund this year', '29T12:00', 'cloth', 3],
+  ['Owen Achterberg', 4139, 'Brass table lamp', 96, 'The switch does not work. I tried two different bulbs.', 17, 'photo', 'No photo was sent', '29T12:00', '', 1],
+  ['Nadia Haddad', 4170, 'Stoneware jug, 1.2 litres', 42.5, 'The handle came off the first time I filled it.', 6, 'same', 'Third broken jug this month', '29T17:00', 'jug', 0],
+  ['Anneliese Vandersloot-Papadimitriou', 4087, 'Wool rug, 160 x 230 cm', 412, 'A thread is pulled along one edge and it is getting longer every week.', 26, 'over', 'Over $200, so a person decides', '29T17:00', 'rug', 0],
+  ['Callum Reid', 4122, 'Water glasses, set of 6', 54, 'Two of the six were broken when I opened the box.', 20, 'photo', 'No photo was sent', '30T12:00', '', 0],
+  ['Priyanka Nair', 4060, 'Cast iron pan, 28 cm', 118, 'It went rusty after one wash.', 58, 'days', 'Bought 58 days ago, the limit is 30', '30T12:00', 'pan', 1],
+  ['Lucas Ferreira', 4166, 'Bath towels, set of 4', 78, 'I ordered grey and got sand.', 8, 'same', 'Second wrong item on this order', '30T17:00', 'towels', 1],
+  ['Moana Tuhoe', 4144, 'Floor mirror, 160 cm', 265, 'One corner is cracked. The delivery driver saw it too.', 15, 'over', 'Over $200, so a person decides', '30T17:00', 'mirror', 0],
+  ['Ben Castellanos', 4110, 'Seagrass storage basket', 36, 'It smells of smoke, even after a week outside.', 24, 'often', 'Fifth refund this year', '31T12:00', 'basket', 4],
+  ['Ingrid Solheim', 4155, 'Dining chair, ash', 219, 'One leg is shorter than the others, so it rocks.', 12, 'over', 'Over $200, so a person decides', '31T12:00', 'chair', 0],
+];
+/* kind, who, what to do, sum, rule, reason, due, facts */
+const OTHERS = [
+  ['order', 'Derek Mbeki', 'Check the payment for order 4197', 684, 'pay', 'Card from Ireland, delivery in Perth', '28T15:00', [['Card', 'Issued in Ireland'], ['Delivery', 'Mount Lawley, Perth'], ['Customer since', '26 December, first order']]],
+  ['order', 'Samira Voss', 'Check the payment for order 4193', 1120, 'pay', 'Three cards tried in two minutes', '28T15:00', [['Cards tried', '3, the last one was accepted'], ['Delivery', 'Same address as 4 earlier orders'], ['Customer since', 'March 2024']]],
+  ['order', 'Joel Whitcombe', 'Fix the address of order 4201', 59, 'address', 'No house number in the address', '29T15:00', [['Address', 'Merri Parade, Northcote'], ['Phone', '0491 570 156'], ['Courier', 'Turns parcels back without a number']]],
+  ['order', 'Greta Lindholm', 'Check the payment for order 4188', 312, 'pay', 'Card and delivery names differ', '29T15:00', [['Name on card', 'H. Lindholm'], ['Delivery to', 'Greta Lindholm'], ['Customer since', 'June 2025']]],
+  ['order', 'Fatima El-Amin', 'Choose what to send for order 4204', 95, 'part', 'One of its two items is sold out', '30T15:00', [['In stock', 'Tea towels, set of 3'], ['Sold out', 'Oven mitt, back on 11 January'], ['She wrote', 'Nothing about waiting']]],
+  ['bill', 'Norrland Ceramics', 'Approve the Norrland Ceramics bill', 1480, 'match', 'Bill is $240.00 more than the order', '28T17:00', [['Ordered', '$1,240.00'], ['Billed', '$1,480.00'], ['Not ordered', '24 side plates, $240.00']]],
+  ['bill', 'Paperbark Packaging', 'Approve the Paperbark Packaging bill', 386.4, 'match', 'Same bill number as on 2 December', '30T17:00', [['Bill number', 'PB-7731, used twice'], ['Paid on 2 December', '$386.40'], ['Goods', 'One delivery received']]],
+  ['bill', 'Coastline Freight', 'Approve the Coastline Freight bill', 912, 'match', 'No order found for this bill', '31T17:00', [['Billed', '$912.00'], ['Order', 'None found'], ['Last month', '$874.00']]],
+  ['bill', 'Tidewell Linen', 'Approve the Tidewell Linen bill', 2305, 'large', 'Over $2,000, so two people approve', '35T17:00', [['Billed', '$2,305.00'], ['Ordered', '$2,305.00'], ['Approved by', 'Malik Osei, this morning']]],
+  ['bill', 'Maker & Moss', 'Approve the Maker & Moss bill', 148, 'new', 'First bill from this supplier', '36T17:00', [['Billed', '$148.00'], ['Bank account', 'Not checked yet'], ['Ordered by', 'Tess Vandermeer']]],
+  ['message', 'Harriet Blackwood', 'Answer Harriet Blackwood', 0, 'wait', 'Asked twice, waiting since Wednesday', '24T17:00', [['She wrote', 'Where is my order? It was due on the 22nd.'], ['Order 4119', 'With the courier since 19 December'], ['Last seen', 'Dandenong depot, 23 December']]],
+  ['message', 'Yusuf Demir', 'Answer Yusuf Demir', 0, 'wait', 'His order is packed at 1:00 pm today', '28T13:00', [['He wrote', 'Can you send it to my work address instead?'], ['Order 4199', 'Packed today at 1:00 pm'], ['New address', '88 Lygon Street, Carlton']]],
+  ['message', 'Clementine Achebe', 'Answer Clementine Achebe', 0, 'wait', 'New customer, waiting since Sunday', '29T17:00', [['She wrote', 'Do you have trade prices for a cafe with 40 seats?'], ['Orders so far', 'None']]],
+  ['message', 'Pavel Novotny', 'Answer Pavel Novotny', 0, 'wait', 'Cannot build the shelf without it', '29T17:00', [['He wrote', 'The assembly instructions are missing from the box.'], ['Order 4148', 'Oak wall shelf, 90 cm']]],
+  ['message', 'Zoe Hartnett', 'Answer Zoe Hartnett', 0, 'wait', 'Asked for a gift receipt', '30T17:00', [['She wrote', 'Could I have a receipt without the prices?'], ['Order 4177', 'Delivered 23 December']]],
+  ['message', 'Marcus Adeyemi', 'Answer Marcus Adeyemi', 0, 'wait', 'Says a plate is chipped, no photo yet', '31T17:00', [['He wrote', 'One plate is chipped. I will send you a photo tonight.'], ['Order 4181', 'Delivered 24 December']]],
+  ['stock', 'Norrland Ceramics', 'Order 48 more stoneware bowls', 432, 'low', '9 left, about 4 sold each day', '30T12:00', [['In stock', '9'], ['Sold a day', 'About 4'], ['Arrives', '5 days after ordering']]],
+  ['stock', 'Tidewell Linen', 'Order 30 more linen napkins', 210, 'low', '12 left, about 2 sold each day', '31T17:00', [['In stock', '12'], ['Sold a day', 'About 2'], ['Arrives', '4 days after ordering']]],
+  ['stock', 'Brightside Lighting', 'Order 24 more string lights', 336, 'low', '3 left, 61 sold in December', '36T17:00', [['In stock', '3'], ['Sold in December', '61'], ['Sold last January', '2']]],
+  ['stock', 'Brightside Lighting', 'Order 20 more plug-in timers', 180, 'low', '5 left, 34 sold in December', '36T17:00', [['In stock', '5'], ['Sold in December', '34'], ['Sold last January', '1']]],
+  ['stock', 'Brightside Lighting', 'Order 12 more outdoor lanterns', 408, 'low', '4 left, 9 sold in December', '37T17:00', [['In stock', '4'], ['Sold in December', '9'], ['Sold last January', '8']]],
+  ['stock', 'Paperbark Packaging', 'Order 60 rolls of tissue paper', 96, 'low', '14 rolls left, you usually keep 40', '37T17:00', [['In stock', '14 rolls'], ['Used a week', 'About 10'], ['Arrives', '2 days after ordering']]],
+  ['stock', 'Wool throw', 'Lower the wool throw to $79.00', 79, 'price', 'Two other shops sell it for less', '38T17:00', [['Your price', '$89.00'], ['Other shops', '$78.00 and $79.00'], ['Sold this month', '6, last month 11']]],
+  ['stock', 'Hollis Green', 'Write to Hollis Green about a full basket', 312, 'basket', 'Left $312.00 in the basket on Saturday', '38T17:00', [['In the basket', 'Floor lamp, two cushions'], ['Orders so far', '3']]],
+  ['stock', 'Anya Petrova', 'Write to Anya Petrova about a full basket', 88, 'basket', 'Left $88.00 in the basket on Sunday', '38T17:00', [['In the basket', 'Glass vase'], ['Orders so far', 'None']]],
+];
+const stamp = (s) => { const [d, t] = s.split('T'), n = +d; return n > 31 ? `2027-01-${String(n - 31).padStart(2, '0')}T${t}` : `2026-12-${d}T${t}`; };   // 35 is 4 January
+const ITEMS = [
+  ...REFUNDS.map(([who, order, what, sum, wrote, ago, rule, why, due, photo, before]) => ({ kind: 'refund', who, order, what, sum, wrote, ago, rule, why, due: stamp(due), photo, before, title: `Refund ${who} ${money(sum)}`,
+    facts: [['Item', what], ['Wrote', wrote], ['Bought', `${ago} days ago, order ${order}`], ['Photo', photo ? 'Shows the item' : 'None sent'], ['Refunds this year', before ? String(before) : 'None']] })),
+  ...OTHERS.map(([kind, who, title, sum, rule, why, due, facts]) => ({ kind, who, title, sum, rule, why, due: stamp(due), facts })),
+].map((x, i) => ({ id: `i${i}`, mins: KINDS[x.kind][2], ...x })).sort((a, b) => a.due.localeCompare(b.due));
+const byWho = (who) => ITEMS.find((x) => x.who === who);
+const day = (iso) => D.fromIso(iso.slice(0, 10)), ahead = (iso) => Math.round((day(iso) - TODAY) / DAY);
+const clock = (iso) => { const [h, m] = iso.slice(11).split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const dayText = (iso) => { const n = ahead(iso), d = day(iso); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const isLate = (x) => x.due < NOW;
+const when = (iso) => `${dayText(iso)}, ${clock(iso)}`;
+const by = (x) => (isLate(x) ? `${-ahead(x.due)} days late` : when(x.due));
+const low = (s) => s.replace(/^(Today|Tomorrow)/, (w) => w.toLowerCase());
+const span = (min) => (min < 60 ? `${min} min` : `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60} min` : ''}`);
+const first = (x) => x.who.split(' ')[0];
+const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+/* what can be answered, and what is said afterwards */
+const ANSWERS = {
+  refund: (x) => [[`Refund ${money(x.sum)}`, `Refunded ${money(x.sum)} to ${x.who}`], ['Decline', `Refund for ${x.who} declined`]],
+  order: (x) => [[/address/.test(x.title) ? 'Ask for the number' : /Choose/.test(x.title) ? 'Send what is in stock' : 'Release the order', /address/.test(x.title) ? `Asked ${first(x)} for the house number` : `Order for ${x.who} released`], ['Cancel the order', `Order for ${x.who} cancelled`]],
+  bill: (x) => [[`Approve ${money(x.sum)}`, `Approved ${money(x.sum)} for ${x.who}`], ['Send it back', `Bill sent back to ${x.who}`]],
+  message: (x) => [['Send this answer', `Answer sent to ${x.who}`]],
+  stock: (x) => [[/^Order/.test(x.title) ? `Order for ${money(x.sum)}` : /^Lower/.test(x.title) ? 'Lower the price' : 'Send the usual email', /^Order/.test(x.title) ? `${x.title.replace(/^Order /, '').replace(/^\d/, (c) => c)} ordered` : /^Lower/.test(x.title) ? 'Price lowered' : `Email sent to ${x.who}`], ['No thanks', 'Suggestion dismissed']],
+};
+const REPLY = { 'Harriet Blackwood': 'Hello Harriet, sorry about the wait. Your parcel has been at the Dandenong depot since 23 December. I have asked the courier to find it and will write again tomorrow by noon.', 'Yusuf Demir': 'Hello Yusuf, done: order 4199 now goes to 88 Lygon Street, Carlton.', 'Clementine Achebe': 'Hello Clementine, yes, we do. For 40 seats you would get 15% off everything on the table. Shall I send you the list?', 'Pavel Novotny': 'Hello Pavel, sorry about that. The instructions are attached to this email.', 'Zoe Hartnett': 'Hello Zoe, here is a receipt for order 4177 without the prices.', 'Marcus Adeyemi': 'Hello Marcus, sorry about the plate. Send the photo when you can and I will post a new one the same day.' };
+const factsHtml = (x) => `<dl class="facts">${x.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${/wrote$/i.test(k) && v !== 'Nothing about waiting' ? `“${esc(v)}”` : esc(v)}</dd></div>`).join('')}</dl>`;
+/* a double click must not leave words selected in a row that has just changed */
+document.addEventListener('mousedown', (e) => { if (e.detail > 1 && !e.target.closest('input, textarea')) e.preventDefault(); });
+
+/* ---- This option ---- */
+/* 14 of the shop's things as they look after ten days away */
+const LATE = [['Harriet Blackwood', 18, 'She was promised an answer today'], ['Norrland Ceramics', 18, 'Last day to pay without a fee'], ['Tomasz Wierzbicki', 18], ['Rosa Delgado', 18], ['Clementine Achebe', 19], ['Samira Voss', 21], ['Hye-jin Park', 21], ['Pavel Novotny', 21], ['Owen Achterberg', 22], ['Paperbark Packaging', 22], ['Greta Lindholm', 22], ['Zoe Hartnett', 23], ['Coastline Freight', 23], ['Anneliese Vandersloot-Papadimitriou', 24]]
+  .map(([w, was, fixed]) => ({ ...ITEMS.find((x) => x.who === w && x.kind !== 'stock'), was, fixed: fixed ?? '' }));
+const DAYS = [['2026-12-28', 135], ['2026-12-29', 95], ['2026-12-30', 170], ['2026-12-31', 60], ['2027-01-04', 40]], FULL = 180;     // minutes already planned; three hours a day are for this work
+let per = 30, mode = 'plan', moved = new Map(), dropped = new Set(), place = new Map(), active = null;
+const dayName = (iso, long) => { const n = ahead(iso); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : long ? dayText(iso) : D.DAYS[day(iso).getDay()]; }, wasText = (x) => `Was due ${dayText(`2026-12-${x.was}`)}`;
+/* Fixed dates first, on today. Then the oldest, each on the first day that still has room. */
+function lay() {
+  place = new Map(); const used = DAYS.map(() => 0), put = (x, i) => { place.set(x.id, i); used[i] += x.mins; };
+  LATE.filter((x) => x.fixed).forEach((x) => put(x, 0)); LATE.filter((x) => moved.has(x.id) && !dropped.has(x.id)).forEach((x) => put(x, moved.get(x.id)));
+  LATE.filter((x) => !place.has(x.id) && !dropped.has(x.id)).forEach((x) => { let i = DAYS.findIndex(([, busy], d) => used[d] + x.mins <= per && busy + used[d] + x.mins <= FULL); put(x, i < 0 ? DAYS.length - 1 : i); });
+}
+const on = (i) => LATE.filter((x) => place.get(x.id) === i), here = () => LATE.filter((x) => !dropped.has(x.id));
+function draw() {
+  const plan = mode === 'plan'; $('#plan').hidden = !plan && mode !== 'done'; $('#old').hidden = mode !== 'pile'; $('#foot').hidden = !plan; $('#per').hidden = !plan; if (mode === 'pile') return pile();
+  const n = here().length;
+  $('#h').textContent = plan ? `New dates for ${n} late things` : 'Nothing is late any more'; $('#lead').innerHTML = plan ? `Nothing has changed yet. 2 cannot wait, so they stay on today.` : `${n - 2} things have a new date${$('#tell').checked ? `, and ${told()} customers were told` : ''}. <button class="ui-btn ui-btn--sm" id="undo">Undo</button>`;
+  $('#days').innerHTML = DAYS.map(([iso, busy], i) => { const list = on(i), add = list.reduce((s, x) => s + x.mins, 0), over = busy + add - FULL, d = day(iso);
+    return `<section class="col ${over > 0 ? 'is-full' : ''}" data-day="${i}" aria-label="${dayName(iso, true)}"><header class="col__head"><h2>${dayName(iso)}<span>${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}</span></h2><div class="load" aria-hidden="true"><i style="width:${Math.min(100, busy / FULL * 100)}%"></i><i style="width:${Math.min(100 - busy / FULL * 100, add / FULL * 100)}%"></i></div><small>${over > 0 ? `${over} min more than your 3 hours` : `${span(busy)} planned${add ? `, ${add} min added` : ''}`}${iso === '2027-01-04' ? '. Friday is a holiday' : ''}</small></header>
+      <ul class="cards">${list.map((x) => `<li class="card ${moved.has(x.id) ? 'is-moved' : ''}" data-id="${x.id}" ${plan && !x.fixed ? 'draggable="true"' : ''}><b>${esc(x.title)}</b><small>${x.fixed ? esc(x.fixed) : moved.has(x.id) ? `Moved by you. ${wasText(x)}` : wasText(x)}</small>${plan ? (x.fixed ? `<svg class="ui-icon" role="img" aria-label="Cannot be moved"><use href="#i-pin"/></svg>` : `<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-menu="to" data-ui-align="end" aria-label="Move ${esc(x.title)}">${icon('more', 'sm')}</button>`) : ''}</li>`).join('')}</ul></section>`; }).join('');
+  $('#gone').innerHTML = [...dropped].map((id) => { const x = LATE.find((i) => i.id === id); return `<p class="said">${icon('x')}<span>${esc(x.title)}: not needed any more</span>${plan ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-put="${id}">Put it back</button>` : ''}</p>`; }).join('');
+  $('#move').textContent = `Move ${n - 2} to new dates`; $('#tellt').textContent = `Tell the ${told()} customers who are waiting`;
+}
+const told = () => here().filter((x) => !x.fixed && ['message', 'refund', 'order'].includes(x.kind)).length;
+function pile() { $('#old').innerHTML = `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${LATE.length} things are late</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="start">Plan new dates</button></div><p class="ui-pagehead__lead">You were away from 18 to 27 December. You see every new date before anything changes.</p></header><ul class="ui-list ui-list--flush">${LATE.map((x) => `<li class="ui-list__row">${icon(KINDS[x.kind][1])}<span class="ui-two ui-two--wrap"><b>${esc(x.title)}</b><small>${esc(x.fixed || x.why)}</small></span><span class="ui-list__end is-late ui-small">${28 - x.was} days late</span></li>`).join('')}</ul>`; }
+const cardBtn = (id) => $(`[data-id="${id}"] .ui-btn`);
+function shift(id, i) { moved.set(id, i); dropped.delete(id); place.set(id, i); draw(); cardBtn(id)?.focus({ focusVisible: false }); const x = LATE.find((v) => v.id === id); ui.say(`${x.title} moved to ${dayName(DAYS[i][0], true)}`); }
+/* the menu of one card */
+document.addEventListener('click', (e) => { const b = e.target.closest('.card [data-ui-menu]'); if (!b) return; active = b.closest('.card').dataset.id; const x = LATE.find((v) => v.id === active), at = place.get(active);
+  $('#to').innerHTML = `<div class="ui-menu__label">${esc(x.title)}</div>${DAYS.map(([iso, busy], i) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${i === at}" data-i="${i}">${icon('check')}<span>${dayName(iso, true)}</span><small class="ui-muted ui-small">${(() => { const room = FULL - busy - on(i).reduce((s, v) => s + v.mins, 0); return room >= 5 ? `${span(room)} free` : 'Full'; })()}</small></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-drop>${icon('x')}<span>Not needed any more</span></button>`; }, true);
+$('#to').addEventListener('click', (e) => { const b = e.target.closest('.ui-menu__item'); if (!b) return; const id = active; setTimeout(() => { if (b.matches('[data-drop]')) { dropped.add(id); moved.delete(id); lay(); draw(); $(`[data-put="${id}"]`).focus({ focusVisible: false }); } else shift(id, +b.dataset.i); }); });
+/* or drag it to another day */
+let drag = null; const days = $('#days');
+days.addEventListener('dragstart', (e) => { const c = e.target.closest('.card'); drag = c.dataset.id; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', drag); c.classList.add('is-drag'); });
+days.addEventListener('dragover', (e) => { const c = e.target.closest('.col'); if (!drag || !c) return; e.preventDefault(); $$('.col').forEach((x) => x.classList.toggle('is-over', x === c)); });
+days.addEventListener('drop', (e) => { const c = e.target.closest('.col'); if (!drag || !c) return; e.preventDefault(); const id = drag; drag = null; shift(id, +c.dataset.day); });
+days.addEventListener('dragend', () => { drag = null; $$('.is-over, .is-drag').forEach((x) => x.classList.remove('is-over', 'is-drag')); });
+$('.ui-segment').addEventListener('ui:change', (e) => { per = +e.detail.value; lay(); draw(); });
+document.addEventListener('click', (e) => {
+  const put = e.target.closest('[data-put]'); if (put) { dropped.delete(put.dataset.put); lay(); draw(); cardBtn(put.dataset.put)?.focus({ focusVisible: false }); }
+  if (e.target.closest('#move')) { mode = 'done'; draw(); scrollTo(0, 0); $('#h').focus({ focusVisible: false }); }
+  if (e.target.closest('#undo')) { mode = 'plan'; draw(); $('#move').focus({ focusVisible: false }); ui.say('The old dates are back'); }
+  if (e.target.closest('#cancel')) { mode = 'pile'; moved.clear(); dropped.clear(); lay(); draw(); scrollTo(0, 0); $('#start').focus({ focusVisible: false }); }
+  if (e.target.closest('#start')) { mode = 'plan'; draw(); scrollTo(0, 0); $('#h').focus({ focusVisible: false }); }
+});
+if (ui.state === 'pile' || ui.state === 'done') mode = ui.state;
+if (ui.state === 'adjusted') { [['Anneliese', 2], ['Coastline', 2], ['Zoe', 0]].forEach(([w, i]) => moved.set(LATE.find((x) => x.who.startsWith(w)).id, i)); }
+lay(); draw();
+</script>
+</body>
+</html>
