@@ -6,7 +6,7 @@
 import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, listComponents, taxonomy, devices, TIERS, tierOf, usefulness, byUsefulness, USEFUL_BANDS, writeAtomic, parseArgs, rejectUnknown } from './lib/components.mjs';
-import { readStatus, statusMd } from './lib/status.mjs';
+import { readStatus, statusMd, areaPages } from './lib/status.mjs';
 import { createRefs } from './lib/web.mjs';
 import { SITE, readKit, kitJson, kitLines, kitFacets, kitLlms, kitLists, kitFull, kitTables, typePages, typeJson, linkBack } from './lib/web-index.mjs';
 
@@ -231,6 +231,7 @@ ${c.usefulness === null ? '' : `- Usefulness: ${c.usefulness} of 100\n`}- Tier: 
 - Origin: ${c.origin}${c.sources.map((s) => `\n- Source: ${s.title} (${s.url}). ${s.howUsed ?? ''}`).join('')}${c.inspiration ? `\n- Idea: ${c.inspiration}` : ''}
 ${lines('\nUse it when', c.whenToUse)}${lines('\nAvoid it when', c.whenNotToUse)}${c.a11y ? `\nAccessibility: ${c.a11y}\n` : ''}${c.portingNotes ? `\nNative: ${c.portingNotes}\n` : ''}${c.review ? `\nTested: ${c.review.score}/5, ${c.review.verdict}. ${c.review.feel}\n${lines('Easy', c.review.easy)}${lines('Hard', c.review.hard)}${lines('Open issues', c.review.openIssues)}` : '\nNot user-tested yet.\n'}`).join('')}`;
 
+const status = readStatus();
 const files = {
   'index/catalog.json': `${JSON.stringify({ name: 'handfeel-ui-library', total: components.length, components }, null, 1)}\n`,
   'index/webkit.json': kitJson(kit),
@@ -242,7 +243,7 @@ const files = {
   'index/by-screen.md': byScreen,
   'index/by-app.md': byApp,
   'index/specialist.md': specialist,
-  'index/status.md': statusMd(readStatus()),
+  'index/status.md': statusMd(status), ...areaPages(status),
   'llms.txt': llms,
   'llms-full.txt': full,
 };

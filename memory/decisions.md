@@ -13,3 +13,10 @@ All from 2026-12-28, the first day. The reason settles the cases nobody thought 
 - **The skill asks its questions once** and saves the answers in the user's own `AGENTS.md` and `CLAUDE.md`. Effort fits the task; in doubt, what the user asks for.
 - **The yardstick is Tailwind Plus:** the owner used it, liked it and found it far too small. It may be read for missing ideas. Its designs, code, pictures and texts are licensed and never go in here.
 - **The name is handfeel-ui-library**, never plain "Handfeel" in new text. The markers `handfeel:component:*` in the demos and the temporary names in `scripts/lib/live.mjs` still have the old name. Rename them in one go, when no agent is building.
+
+## Pieces, mapping and statuses (owner, 2026-12-28)
+
+- The word for any UI thing is **piece**. Three statuses: mapped, built, reviewed. They live in the repo so that others can take part.
+- **Map everything first**, then set priorities: only who knows the whole list can say what is left. Obscure and niche pieces belong in it just as much. Pieces mainly for show are mapped and marked `showy`, and built later.
+- Nobody can prove that a map is complete. We measure it: agents take sources nobody used for the map and count how many of the pieces there it already has. The number stands in `map/README.md`.
+- References are links and our own words. No screenshots of other people's products in the repo.

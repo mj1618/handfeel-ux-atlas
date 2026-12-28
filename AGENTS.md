@@ -9,6 +9,10 @@ Two parts, in this order:
 1. `web/`: **the web index.** Types ("Launchers and command menus", "Bank reconciliation"), each with its options.
 2. `components/`: **specialist and experimental** pieces for 14 kinds of device, from watch to instrument panel.
 
+**Our word is "piece":** any UI thing with a job of its own, from a button to a whole page or flow. The different ways to do that job are its **ways** (sign-in is a piece; password, magic link and passkey are ways). In `web/` a piece is a type and its ways are the options; in `components/` each folder is one piece. "Pattern" and "component" are only two of the levels a piece can have.
+
+**Every piece has one of three statuses:** **mapped** (we know it exists: it is listed in `map/`), **built** (it is live here and passes the check), **reviewed** (agents have tested it). See [index/status.md](index/status.md).
+
 Everything has a `usefulness` from 0 to 100: how likely a normal product needs it. Lists start with the most useful.
 
 ## You are building something
@@ -62,6 +66,8 @@ MIT licensed. The patterns come from the products in `sources`; the code and art
 **Working on this library?** Read [memory/README.md](memory/README.md) first, `memory/state.md` above all: the goals, the owner's decisions, known pitfalls, what is open and what comes next. Update it before you stop.
 
 **From another project?** Made something other products could use, or found advice here that is wrong? Ask your user, then follow https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/references/contribute.md: fork, rebuild with invented content, check, open a pull request. Every pull request needs its own yes. Nothing from your user's product goes in.
+
+**Looking for something to do?** `node scripts/status.mjs --build` lists the pieces that are mapped and not built, `--review` those that are built and not reviewed, most useful first. The status is read from the files, so there is nothing to tick off: a piece is built when its folder is there and reviewed when its test record is. Mapping, building and reviewing are separate jobs, by different people or agents if you like. Say what you take, so nobody does it twice: look through the open pull requests, then open a draft titled `Build: <piece id>` or `Review: <piece id>` before you start. Missing from the map? Add it to `map/<area>.json`; that alone is a welcome pull request.
 
 1. Read the contract: [docs/webkit-spec.md](docs/webkit-spec.md) for `web/`, [docs/component-spec.md](docs/component-spec.md) for `components/`. It wins over every other document. Read [docs/PRINCIPLES.md](docs/PRINCIPLES.md) too.
 2. Search first. An option must be a different UX: another structure, flow, input or order of information. A different look is a line in `smallVariations`.

@@ -6,6 +6,8 @@ handfeel-ui-library is open: everybody's agents use what is added. Repo: <https:
 
 - **A new option or type:** a way to do a page, layout or component that the library does not have, that works differently, and that would help other products too.
 - **A better answer:** your tests showed that a "Choose" line, a trade-off or a described behaviour is wrong or incomplete.
+- **A piece from the list:** [index/status.md](https://mj1618.github.io/handfeel-ui-library/index/status.md) shows what is mapped but not built, and what is built but not reviewed. Take one, and open a draft pull request `Build: <piece id>` or `Review: <piece id>` first, so nobody does it twice.
+- **A piece missing from the map:** one entry in `map/<area>.json` with its name, its job and a link.
 - **Not:** another look, something that only makes sense in this product, or an option that lost its tests.
 
 Search first: `https://mj1618.github.io/handfeel-ui-library/index/catalog.jsonl`, and the open pull requests.
@@ -40,7 +42,7 @@ The pull request shows the user's GitHub name, so readers can connect the idea w
    ```
 3. **Read** `AGENTS.md`, `docs/webkit-spec.md`, `kit/ui.md`, and one finished type close to yours. An option goes into the type whose job it does; a new type only when no job fits.
 4. **Rebuild, do not copy.** Write the demo new, with the library's own kit and invented content from **another trade** than the user's. Describe the behaviour in `type.json` so exactly that somebody can rebuild it without the demo. Set `origin`: `sourced` with the pages you opened, or `original` with `newIdea`. Steps 2 to 4 of `prompts/web-build.md` say how good it has to be.
-5. **Test it** with a fresh agent that has only the goals: your option and the two closest to it. If the type has a `review.json`, use its goals and add your option's results. If it has none, put the results in the pull request. Leave the other options as they are, and mention what is wrong with them. Not tested? Say so; a failed check "no results for <option>" is then expected.
+5. **Test it** with a fresh agent that has only the goals: your option and the two closest to it. If the type has a `review.json`, use its goals and add your option's results. If it has none, put the results in the pull request. Leave the other options as they are, and mention what is wrong with them. Not tested? Say so; it is then listed as built and not reviewed, and the check only warns.
    From the user's product, at most a general sentence: "won against a filter menu in one product, 4 fresh agents".
 6. **Check:** `node scripts/check.mjs <type>` and `node scripts/shots.mjs <type>/<option>`. It must show no FAIL; warnings about types that do not exist yet, or about other options, are not yours.
 7. **Add only your own files,** then read everything that will be public: the diff, the pictures, the commit message and the text of the pull request. Look for names, addresses, prices, keys, paths and anything else of the user's.
