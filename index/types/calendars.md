@@ -110,7 +110,7 @@ Goals:
 
 ## On other devices
 
-[Watch](https://mj1618.github.io/handfeel-ui-library/components/watch/calendars-on-watch/component.json), [Phone](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/component.json), [Tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/component.json), [Car](https://mj1618.github.io/handfeel-ui-library/components/car/calendars-on-car/component.json), [TV](https://mj1618.github.io/handfeel-ui-library/components/tv/calendars-on-tv/component.json), [Kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/calendars-on-kiosk/component.json)
+[Watch](https://mj1618.github.io/handfeel-ui-library/components/watch/calendars-on-watch/component.json), [Phone](https://mj1618.github.io/handfeel-ui-library/components/phone/calendars-on-phone/component.json), [Tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/calendars-on-tablet/component.json), [Car](https://mj1618.github.io/handfeel-ui-library/components/car/calendars-on-car/component.json), [TV](https://mj1618.github.io/handfeel-ui-library/components/tv/calendars-on-tv/component.json), [Kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/calendars-on-kiosk/component.json), [Home](https://mj1618.github.io/handfeel-ui-library/components/home/calendars-on-home/component.json)
 
 ## Often used with it
 

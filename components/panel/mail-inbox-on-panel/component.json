@@ -3,7 +3,7 @@
   "name": "Inbox on a machine panel",
   "origin": "sourced",
   "summary": "Messages for this machine, each open until the operator answers with one of three large keys.",
-  "description": "The office writes to the machine, and whoever runs it answers. Open messages wait in a queue on the left, the urgent one first and then the oldest, and one stands open in large type. There is no free text: the operator picks Can do, Cannot with a reason, or Wait, checks the words on the send key, and sends. The panel then opens the urgent message, or the oldest, and names the answer that has just gone out. A message of two pages cannot be answered before the last page, and new messages never replace the one on screen.",
+  "description": "The office writes to the machine, and whoever runs it answers. Open messages wait in a queue on the left, the urgent one first and then the oldest, and one stands open in large type. There is no free text: the operator picks Can do, Cannot with a reason, or Wait, checks the words on the send key, and sends. The panel then opens the urgent message, or the oldest, and names the answer that has just gone out, with a key to take it back. A message of two pages cannot be answered before the last page, and new messages never replace the one on screen.",
   "level": "pattern",
   "tier": "specialist",
   "usefulness": 27,
@@ -64,9 +64,9 @@
     "Conversation is needed: use a call or a radio",
     "Office mail: do not send it to a machine"
   ],
-  "a11y": "Keys are 84 to 96 px high with a symbol and a word. Urgent and waiting are written out, not only coloured. All of it works with an encoder, with arrow keys and Enter, and with number keys. New messages, page turns, sent answers and loss of the link are announced. When keys change place, a second press within 0.4 seconds is ignored, so a double press does not choose an answer nobody read. Known gaps: a sent answer cannot be taken back on the panel, and a new message makes no sound in the demo, while a noisy hall needs a light on the machine.",
+  "a11y": "Keys are 84 to 96 px high with a symbol and a word, the smaller ones 48 to 60 px. Urgent, waiting and not sent are written out, not only coloured. All of it works with an encoder, with arrow keys and Enter, and with number keys. The focus starts on the open message and is never lost, so the encoder always has something to press. After a choice it stands on Send. New messages, page turns, sent answers and loss of the link are announced. When keys change place or the focus jumps, a second press on the same spot within about half a second is ignored, and a held press counts once. Known gap: a new message makes no sound in the demo, while a noisy hall needs a light on the machine.",
   "simulates": "The encoder is a wheel event, and its press is Enter. The link and the clock are pretended.",
-  "portingNotes": "Qt or a web view on the panel, with the queue kept on the device in a store that survives a power cut. Give each message an id and send answers until they are confirmed, since the same answer may arrive twice. Keep it apart from the machine controls and the alarm system. For vehicles, lock everything but the current message while moving.",
+  "portingNotes": "Qt or a web view on the panel, with the queue kept on the device in a store that survives a power cut. Give each message an id and send answers until they are confirmed, since the same answer may arrive twice. Send an answer that is taken back as a message of its own, because the office may have read the first. Keep it apart from the machine controls and the alarm system. For vehicles, lock everything but the current message while moving.",
   "tasks": [
     "Tell Marcus that you can stop the saw",
     "Answer the message about the fire drill",
@@ -76,19 +76,23 @@
   "controls": [
     {
       "input": "Tap a message, encoder or arrow keys",
-      "does": "Opens it"
+      "does": "Opens it. A choice that was not sent stays with its message and is written in the queue"
     },
     {
       "input": "Encoder press (Enter)",
-      "does": "Goes to the answers. Turning then moves between them"
+      "does": "On the open message: goes to Read on, to the answers, or to Send if one is chosen. Turning then moves between them, and turning back past the first returns to the queue"
     },
     {
       "input": "Can do, Cannot, Wait (keys 1 to 3)",
-      "does": "Chooses an answer. Cannot asks why"
+      "does": "Chooses an answer and moves on to Send. Cannot asks why first, with keys 1 to 4"
     },
     {
       "input": "Send",
       "does": "Sends the answer that is written on the key, then opens the urgent or oldest message"
+    },
+    {
+      "input": "Take back",
+      "does": "Opens the message again with the same choice, until another is opened or a new answer is chosen. The log keeps the line, marked Taken back"
     },
     {
       "input": "Read on, Back",

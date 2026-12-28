@@ -14,7 +14,7 @@ behaviour description, a picture, a live demo to try, and evidence from testing.
 **The filter for including an option: is the UX different enough that choosing it changes how a person does the job?**
 Different structure, flow, input model, information order or trade-off: yes. A different colour, size, icon, corner, column count,
 an extra field, with or without an avatar: no. Any agent can do that alone; mention it in one line under `smallVariations`.
-Where an older brief asks for a number of variants, this rule wins. Expect 3 to 6 options per type, 2 when only 2 exist, up to 9 for
+Where an older brief asks for a number of variants, this rule wins. Expect 3 to 6 options per type, 2 when only 2 exist, up to 12 for
 the richest (tables, navigation, sign-in, search, launchers, filters, editors). About 130 types and 450 to 600 options.
 The scope is everything needed to build complete web applications of any category (shop admin, accounting, CRM, help desk, projects,
 booking, banking, HR, analytics, content, health, education, AI...). Specialist and novelty pieces live in `components/` and come last.

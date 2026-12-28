@@ -8,6 +8,9 @@ import path from 'node:path';
 const DIR = path.join(os.tmpdir(), `handfeel-ui-library-turns-${os.userInfo().uid ?? 0}`);
 const cores = os.availableParallelism?.() ?? os.cpus().length;
 const LIMIT = Number(process.env.HF_BROWSERS) || Math.max(3, cores);
+// other work on this machine counts too: when it is overloaded, half as many start and they wait longer
+const busy = () => os.loadavg()[0] > cores * 1.5; // always 0 on Windows, so never busy there
+const limit = () => (busy() ? Math.max(2, Math.ceil(LIMIT / 2)) : LIMIT);
 const WAIT = 60_000;  // then go ahead anyway: slow is better than stuck
 const HELD = 120_000; // nobody blocks the others for longer
 const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (err) { return err.code === 'EPERM'; } };
@@ -20,9 +23,9 @@ export const give = () => { if (mine) { try { if (fs.readFileSync(mine, 'utf8') 
 export async function takeTurn() {
   if (mine) return () => {};
   try { fs.mkdirSync(DIR, { recursive: true }); } catch { return () => {}; }
-  const until = Date.now() + WAIT;
+  const until = Date.now() + (busy() ? WAIT * 1.5 : WAIT);
   do {
-    for (let n = 0; n < LIMIT; n++) {
+    for (let n = 0, max = limit(); n < max; n++) {
       const file = path.join(DIR, `turn-${n}`);
       try {
         fs.writeFileSync(file, String(process.pid), { flag: 'wx' });
