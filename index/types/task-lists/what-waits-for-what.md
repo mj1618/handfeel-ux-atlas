@@ -73,12 +73,15 @@ No map. Three groups instead: Can start now, Waiting (with what for), Done. A ta
 
 - desktop: The same idea for open questions: the one with the most work resting on it comes first. See [Ripening Question Tray](https://mj1618.github.io/handfeel-ui-library/components/desktop/ripening-question-tray/component.json): See which of an agent's guesses has the most work resting on it, and answer that one before it gets expensive to change. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/ripening-question-tray/)
 - email: A mail to the next person: you can start now, with a link to the task.
+- Equivalent to [Project timeline with dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/project-timeline-with-dependencies.md) in Project management pages: Tasks as bars on a calendar; move one and see what else moves before you save.
 
 ## Also consider
 
 - [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ui-library/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
 - [Task detail page](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/a-page-for-a-task.md): One page for one task: description, subtasks, files, comments and history.
 - [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
+- Alternative to [Relative date](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/relative-date.md) in Date and time fields: Set 3 days before Launch, and the date moves when Launch moves.
+- Alternative to [Gantt chart with dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/bars-and-links.md) in Gantt charts, roadmaps and goals: Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
 
 ## Tested by agents, not by people
 

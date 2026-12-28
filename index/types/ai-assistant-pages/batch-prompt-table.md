@@ -92,6 +92,8 @@ One column at a time with a switch, each row a small block, source above and ans
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - [Chat with a history sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md): One conversation fills the page. All earlier ones are in a list at the side.
+- Alternative to [Interactive answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/interactive-answer.md) in AI answers and sources: The answer is one sentence and a live table you can filter, sort and act on.
+- Alternative to [Search across documents with AI](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/ask-the-whole-archive.md) in AI answers and sources: One question reads every document and shows how many say what. Press a number to read them.
 
 ## Tested by agents, not by people
 

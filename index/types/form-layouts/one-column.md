@@ -91,6 +91,9 @@ The same column at full width. Fields are 44 px high with 16 px text. Start and 
 - [Form with section descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/explained-sections.md): Each group has a short explanation on the left and its fields on the right.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md): A small dialog asks for two things. The full form is one press away.
+- Alternative to [Address form](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/address-form.md) in Address and place fields: One field per part. The country decides which fields there are and what they are called.
+- Alternative to [Form with live summary](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/with-live-summary.md): A summary beside the form shows price and date changing as you answer.
+- Alternative to [Accordion form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
 
 ## Tested by agents, not by people
 

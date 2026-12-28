@@ -102,6 +102,8 @@ One column. The video runs edge to edge under the bar and stays there while you 
 - [Split-screen lesson with exercise](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/split-screen-lesson-with-exercise.md): Explanation and task on the left, the place to do it on the right, answers at once.
 - [Watch page with up next list](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-up-next-list.md) in Video and audio pages: The player and its facts on the left, a list of what to watch next on the right.
 - [Player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
+- Alternative to [Recording with chapters](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
+- Alternative to [Live class page](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/live-class-page.md): The teacher’s screen large, questions and people beside it, the recording there later.
 
 ## Tested by agents, not by people
 

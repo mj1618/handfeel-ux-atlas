@@ -79,3 +79,4 @@ Under 860 px nothing sticks. Each text is followed by its own picture; from the 
 - [How it works steps](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/how-it-works-steps.md): Three or four numbered steps from start to result, each with its time.
 - [Feature tabs with screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-tabs-with-screenshot.md): Press a feature on the left and the large picture on the right changes.
 - [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
+- Alternative to [Alternating feature rows](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/alternating-feature-rows.md): Text and picture side by side, one feature per row, changing sides.

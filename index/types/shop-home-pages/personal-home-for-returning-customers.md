@@ -95,6 +95,8 @@ The running-low box with its full-width button fills the first screen. The parce
 - [Order history pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
 - [Saved items and wish list pages](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
 - [Hero banner with product rows](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md): One big offer on top, then rows of products you can add straight away.
+- Alternative to [Purchased items list](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/purchased-items-list.md) in Order history pages: Every product you ever bought, once, with how often, your quantity and Buy again.
+- Alternative to [Reorder home page](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/reorder-home-page.md) in Storefront: finding and buying: The shop opens with your last order filled in. Change the numbers and send it.
 
 ## Tested by agents, not by people
 

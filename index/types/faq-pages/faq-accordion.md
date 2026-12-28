@@ -93,6 +93,9 @@ The same single column with 16 px at the edges. Lines are 56 px and wrap to two 
 - [FAQ with topic sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-with-topic-sidebar.md): A list of topics stays beside the questions; press one to jump to its group.
 - [Accordion](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
 - [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+- Alternative to [FAQ links to answer pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-links-to-answer-pages.md): The page lists only questions, and each one links to a page with the full answer.
+- Alternative to [Layered policy page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/layered-policy-page.md) in Legal and policy pages: Six key points that open to more, then to the exact clauses, then the full text.
+- Alternative to [Objection-handling FAQ with proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/doubts-answered.md) in Testimonials and social proof: The five worries people have, each with a short answer and its proof in the same row.
 
 ## Tested by agents, not by people
 

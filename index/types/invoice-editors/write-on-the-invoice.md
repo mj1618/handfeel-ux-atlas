@@ -86,6 +86,7 @@ The page takes the full width. Dates and customer open beside their place as bef
 - [Invoice form with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/form-beside-the-paper.md): Fill in a short form on the left and watch the finished invoice on the right.
 - [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
 - [Full-page invoice form](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/full-page-form.md): Fill in customer, dates and a wide table of lines on one page, then review and send.
+- Alternative to [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
 
 ## Tested by agents, not by people
 

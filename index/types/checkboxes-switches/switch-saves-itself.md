@@ -86,6 +86,9 @@ The same rows at full width, at least 64 px high and pressed anywhere. The messa
 - [Multi-select toggle group](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/many-on-at-once.md) in Segmented controls and toggles: Each button turns on or off by itself, so several can be on together.
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
 - [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
+- Alternative to [Notification switch list](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/switch-list.md) in Notification preferences: One switch for each kind of notification, and all go to the same places.
+- Alternative to [Toggle button (Follow, Following)](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/stays-on.md) in Buttons: Press once and it stays on. Press again and it is off.
+- Alternative to [Cycle button (click for the next value)](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/press-to-cycle.md) in Segmented controls and toggles: One button shows the current value; each click moves to the next one.
 
 ## Tested by agents, not by people
 

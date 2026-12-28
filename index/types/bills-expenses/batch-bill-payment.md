@@ -81,9 +81,11 @@ Account and what is left on top, then the bills as cards, then the settings. The
 - phone: The second person releases from a notice: total, number of payments, then face or code. See [Slide to confirm on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/confirmations-on-phone/component.json): Slide a round handle the whole way to send money that cannot be taken back; let go early and nothing happens. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/confirmations-on-phone/)
 - watch: Total and who asks. Release only small runs here, larger ones open on the phone. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
 - voice: Ask what is due this week and what is left. It never pays by voice.
+- Equivalent to [Statement with several invoices](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/statement-pick-invoices.md) in Pay an invoice online: All open invoices with tick boxes. Pay one, some or all of them in one payment.
 
 ## Also consider
 
 - [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
 - [Account statement](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/several-to-pay.md) in Billing, payment methods and cancelling: All open invoices to tick and pay together, and a running balance of everything below.
+- Alternative to [Cash flow planner](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/cash-flow-planner.md) in Accounting screens: Six weeks side by side; drag a bill to a later week and see if the money lasts.

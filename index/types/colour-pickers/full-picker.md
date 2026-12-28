@@ -89,6 +89,7 @@ The panel is a sheet from the bottom with a higher area (200 px), a thumb of 28 
 - [Brand colour with contrast check](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/contrast-checked.md): Says where text in or on your colour is hard to read, and fixes it in one press.
 - [Colours from your logo](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/from-logo.md): Upload your logo and choose from the colours found in it.
 - [Swatch palette](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/preset-swatches.md): A small grid of ready colours. Press one and it is chosen.
+- Alternative to [Text colour menu](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/text-colour-menu.md): A toolbar button puts on the last colour. Its arrow opens brand and standard colours.
 
 ## Tested by agents, not by people
 

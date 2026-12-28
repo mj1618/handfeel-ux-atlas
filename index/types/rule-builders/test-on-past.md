@@ -84,3 +84,6 @@ The three figures stay side by side with shorter lines, then the orders, then th
 - [Condition rows with live count](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/condition-rows.md): Field, comparison and value in rows, with the number and names that match beside them.
 - [Automation builders](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
 - [AI approvals and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md): Let an AI assistant do work for you, and be asked before it does something that matters.
+- Alternative to [Approval thresholds](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
+- Alternative to [Automation test run](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/try-it-first.md) in Automation builders: Choose a real person and see every email and task they would get, with nothing sent.
+- Alternative to [Discount tester](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/discount-tester.md) in Discounts and gift cards: Fill a test basket and see which discounts count, and why the others do not.

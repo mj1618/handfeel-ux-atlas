@@ -80,6 +80,7 @@ Below 768 px a 56 px bar holds a menu button and the shop name. The button opens
 - tablet: Lying down it stays open beside the page. Upright it is a drawer that slides over. See [Sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md) in App shells: All places in a list at the left, the page at the right.
 - tv: A short column of words that widens when focus moves left into it. Keep it under seven entries, because every step is a press. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
 - voice: No list at all: people say the name of the page. See [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
+- Equivalent to [Bottom tab bar](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
 
 ## Also consider
 
@@ -87,6 +88,7 @@ Below 768 px a 56 px bar holds a menu button and the shop name. The button opens
 - [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md): Sections open in place to show the pages inside them, up to three levels deep.
 - [Simple navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/links-and-account.md) in Navbars: Logo, a few links with the current one marked, and your account on the right.
 - [Header and sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sections-on-top-pages-at-side.md) in App shells: The top bar picks an area, the sidebar shows the pages of that area.
+- Alternative to [Vertical tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/down-the-side.md) in Tabs: Section names in a list on the left, with groups and a tick when complete.
 
 ## Tested by agents, not by people
 

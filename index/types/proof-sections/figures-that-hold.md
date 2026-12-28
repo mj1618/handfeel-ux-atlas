@@ -82,3 +82,4 @@ One figure per row with a line between. The explanation opens right below its ow
 - [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
 - [Uptime history page](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/uptime-history-page.md) in Service status pages: Each service has a row of 90 daily bars; press a day to read what went wrong.
 - [Customer logo strip](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/customer-logo-strip.md): A row of customer logos under one sentence; press a logo to see who they are.
+- Alternative to [Mission and impact page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/mission-and-impact-page.md) in About pages: One aim on top, then yearly figures against goals, each with how it was counted.

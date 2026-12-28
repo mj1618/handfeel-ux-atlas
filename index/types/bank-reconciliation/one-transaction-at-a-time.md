@@ -83,8 +83,11 @@ The same page. Answers are full width and at least 56 px high, "Something else" 
 - watch: Right after paying by card: "Tinsmith $38.20, what was it?" with two answers and Later.
 - voice: Reads name, sum and day, takes the answer in own words and repeats it.
 - email: One question per message with the answers as links, without signing in.
+- Equivalent to [Bank reconciliation workspace](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/bank-reconciliation-workspace.md) in Accounting screens: Bank lines and books in one dense table; Enter accepts, and the difference is always in view.
 
 ## Also consider
 
 - [Exceptions-only review](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/exceptions-only-review.md): Sure lines are done for you; you only see the few that need a decision.
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- Alternative to [Bookkeeping to-do list](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/bookkeeping-to-do-list.md) in Accounting screens: Everything open in the books as one list, each with proof, a button, or "Ask Ruth".
+- Alternative to [Variance review (flux analysis)](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/variance-review.md) in Financial reports and ledgers: Bars lead from last year’s profit to this one; you write why each large change happened.

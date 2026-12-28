@@ -92,6 +92,9 @@ Update goes under the text of its row and "Use for payments" lives in the menu, 
 - [Billing overview](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/next-charge-on-top.md): Your next payment in large type, who pays and how beside it, and all invoices below.
 - [Failed payment recovery](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/payment-failed.md): Says what failed and until when all works, with a box beside it to pay right there.
 - [Radio with conditional fields](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
+- Alternative to [Saved cards with new card option](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/saved-card-picker.md) in Payment fields: Pick a card you used before, renew its date, or add a new one.
+- Alternative to [Share checkout with the payer](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/share-checkout-with-payer.md) in Pricing and plan pickers: Pick the plan, then send a link so the person with the company card can pay.
+- Alternative to [Prepaid credit with auto top-up](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/prepaid-credits.md) in Usage and limits: You pay in advance, see how long the credit lasts, and let your card refill it below a set amount.
 
 ## Tested by agents, not by people
 

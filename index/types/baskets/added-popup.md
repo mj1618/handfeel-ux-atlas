@@ -78,3 +78,4 @@ The card sits at the bottom, 8 px from the edges, above the thumb. The page gets
 - [Cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/drawer-after-adding.md): Adding slides the whole cart in from the side, over the page you were on.
 - [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
 - [Quick add from the list](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
+- Alternative to [Product listing with cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-listing-with-cart-drawer.md) in Storefront: finding and buying: Filter a grid of products. Add one, and the basket slides in with the total.

@@ -83,6 +83,8 @@ Under 760 px it is one list with two views: "All 42", where a tick adds and remo
 - [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
 - [Search and add to a list](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/rows-under-the-search.md): A search box on top; each pick becomes a row below with its own settings.
 - [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md): Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
+- Alternative to [Checkbox group with select all](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
+- Alternative to [Table lookup dialog](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/table-lookup.md) in Search and pick fields: A Browse button opens a searchable table with columns and filters.
 
 ## Tested by agents, not by people
 

@@ -94,6 +94,7 @@ One column. Save draft and Send invoice share a row, the line stands under them.
 - [Disabled button with reason](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/says-why-not-ready.md) in Buttons: Greyed out, with the reason and what to do about it right below.
 - [Draft and publish](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
 - [Error summary with links](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/list-that-jumps.md): After Save, a list at the top names every problem and links to its field.
+- Alternative to [Required fields per stage](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/asks-at-the-door.md) in Sales pipelines: Pick the next stage and fill in only what it needs. Losing a deal asks why.
 
 ## Tested by agents, not by people
 

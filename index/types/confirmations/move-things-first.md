@@ -89,6 +89,7 @@ A sheet of nearly full height. Each choice moves under its row, the count stands
 - [Offboard a member](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/someone-is-leaving.md) in Team members and invitations: Choose who takes over the work and when access ends, then remove the person.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md): A dialog lists what will be lost and who is affected before you confirm.
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md): It is deleted at once, and the row offers Undo.
+- Alternative to [Delete account flow](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/leaving.md) in Profile and account security: See what is deleted and what stays, confirm, then have 30 days to come back.
 
 ## Tested by agents, not by people
 

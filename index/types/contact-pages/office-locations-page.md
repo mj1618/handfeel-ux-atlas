@@ -90,6 +90,9 @@ The list alone, with Show the map above it. The map opens in place, square, with
 - [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
 - [Opening hours and address first](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
 - [Contact form with details beside](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-form-with-details-beside.md): A short form on one side, with phone, email, hours and addresses beside it.
+- Alternative to [List first with map toggle](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/list-first-with-map-toggle.md) in Map and list search pages: A full-width list sorted by distance. One button swaps it for the map.
+- Alternative to [Contact and opening hours footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/contact-and-hours.md) in Footers: Open now or closed, a number to call, this week's hours and a map on every page.
+- Alternative to [Walk-in page with live wait times](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/walk-in-wait-times-page.md) in Small business website pages: Shows the wait at each branch now, and lets you join the queue from home.
 
 ## Tested by agents, not by people
 

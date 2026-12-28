@@ -93,6 +93,8 @@ The field stays at the top edge, and typing brings it there so that three result
 - tv: Typing is slow there: the microphone key first, then the six asked most.
 - car: By voice only, one short answer, the rest is sent to the phone.
 - terminal: Type to narrow at the left, the answer at the right. See [Fuzzy Finder with Live Preview](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/)
+- Equivalent to [Search-first community home](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/search-first-community-home.md) in Forum and community home pages: One large search field on top; results show the answer, and asking comes last.
+- Equivalent to [Help widget with search first](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/help-first-widget.md) in Chat widgets and live chat: Opens on a search and articles for this page. A person is one press below.
 
 ## Also consider
 

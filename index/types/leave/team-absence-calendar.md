@@ -87,3 +87,4 @@ Opens as the list, by day. The calendar is one press away and shows two weeks wi
 
 - [Year planner](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/year-planner.md) in Calendars: Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
 - [Leave approval with team calendar](https://mj1618.github.io/handfeel-ui-library/index/types/leave/leave-approval-with-team-calendar.md): The request drawn on the team's calendar, with how many people are in each day.
+- Alternative to [Workload heatmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.

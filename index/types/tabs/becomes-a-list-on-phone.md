@@ -76,6 +76,8 @@ This is the phone form: 60 px headings over the full width, open parts between t
 - tv: Always tabs. There is width enough and folding is slow with a remote.
 - watch: A list of the names with their one-line answers, each opening its own screen.
 - email: No folding: headings with their one-line answers and a link to each part.
+- Equivalent to [Page header with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
+- Equivalent to [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 
 ## Also consider
 
@@ -83,6 +85,7 @@ This is the phone form: 60 px headings over the full width, open parts between t
 - [Accordion with value summary](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
 - [Single-page record with section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.
 - [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
+- Alternative to [Accordion](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
 
 ## Tested by agents, not by people
 

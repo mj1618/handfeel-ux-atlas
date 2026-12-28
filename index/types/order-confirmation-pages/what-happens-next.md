@@ -96,6 +96,8 @@ One column. The date moves above each title, on one line with the time, and the 
 - [Thank-you page with add-on offer](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-one-next-offer.md): After the order facts comes one extra that you add or decline with one press.
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
+- Alternative to [Find one booking by its number](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/find-by-reference.md) in My bookings and trips pages: No account: type the booking number and last name, and that one booking opens.
+- Alternative to [Confirmation with order editing](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-order-editing.md): Each part of the order has a Change button until packing starts: size, quantity, address, day.
 
 ## Tested by agents, not by people
 

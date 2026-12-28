@@ -87,6 +87,9 @@ Fills the screen. The preview takes the top 38 percent and the fields scroll bel
 
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - [Small form dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md): A small window with a few fields and one button that saves.
+- Alternative to [Link preview hover card](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/preview-the-link.md) in Tooltips and popovers: Rest on a link to a record and a small card shows its main facts.
+- Alternative to [Publish to the web](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/publish-to-web.md) in Sharing and access: Make a public page from a private document, with a preview of what everybody will see.
+- Alternative to [Quick view over the list](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/quick-view.md) in Product pages: A dialog over the product list shows enough to choose and buy, then closes.
 
 ## Tested by agents, not by people
 

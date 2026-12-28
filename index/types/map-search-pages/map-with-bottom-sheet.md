@@ -84,12 +84,15 @@ Made for it. The zoom buttons are left out, because two fingers do it; "Show eve
 - desktop: There is room for both in full: use the split. See [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
 - tablet: The sheet becomes a card at the left edge, 380 px wide, with the same three heights.
 - car: No dragging: a fixed list of six beside the map.
+- Equivalent to [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
+- Equivalent to [Events map with a list](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/events-map-with-list.md) in Event listing pages: A map with the number of events at each place, and beside it a list of what the map shows.
 
 ## Also consider
 
 - [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
 - [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
 - [List first with map toggle](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/list-first-with-map-toggle.md): A full-width list sorted by distance. One button swaps it for the map.
+- Alternative to [Full-screen map with floating cards](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/full-screen-map-with-floating-cards.md): The map is the page. Press a price and one home opens as a card beside it.
 
 ## Tested by agents, not by people
 

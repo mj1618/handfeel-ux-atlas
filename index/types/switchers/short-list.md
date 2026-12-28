@@ -90,6 +90,9 @@ The name sits in the top bar with its arrow. The list comes up as a sheet from t
 - [Workspace rail](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/workspace-rail.md): All your companies stay in a strip at the left, with a count of what is new in each.
 - [Workspace picker page](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/picker-page.md): After sign-in, a full page asks which company to open.
 - [Breadcrumbs with dropdowns](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/breadcrumb-dropdowns.md) in Breadcrumbs and page contents: Each level has a menu, so you can switch customer and stay on the same page.
+- Alternative to [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- Alternative to [No results here, found elsewhere](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/found-elsewhere.md) in Empty states: Nothing in this list, but it says where matches are: archive, trash, another account.
+- Alternative to [Mode banner (test or view-as)](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/marked-mode.md): A coloured band and edge say you are in test mode or viewing as a customer.
 
 ## Tested by agents, not by people
 

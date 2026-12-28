@@ -73,6 +73,7 @@ One column in order of importance: Orders, Sales, Low stock. Heights are kept, s
 - phone: Parts further down load when they come near the edge of the screen, with their height already kept.
 - tablet: The list is usable first, and the detail beside it fills in on its own.
 - tv: The first row of tiles fills before the ones below.
+- Equivalent to [Section error with retry](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/one-part-failed.md) in Error and no-access pages: Only the failed block shows an error and Try again; the rest still works.
 
 ## Also consider
 

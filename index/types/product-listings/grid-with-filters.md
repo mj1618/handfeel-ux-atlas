@@ -79,6 +79,7 @@ Two columns. Filters and Sort are two equal buttons in a bar that stays at the t
 - tablet: Three columns; the filter column folds away to a button in portrait.
 - tv: Rows of large pictures moved through with the remote; two or three filters at most. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
 - kiosk: Large cards, six on a screen, categories in place of filters.
+- Equivalent to [Storefront with product grid](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-storefront-with-product-grid.md) in Seller pages in a marketplace: A slim header with the seller, then all their products with kinds beside them.
 
 ## Also consider
 
@@ -87,3 +88,5 @@ Two columns. Filters and Sort are two equal buttons in a bar that stays at the t
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
 - [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
 - [Results with filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
+- Alternative to [Search results page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/results-page.md) in Search and results: Results get their own page, with filters, sorting and a link to share.
+- Alternative to [Mega menu](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.

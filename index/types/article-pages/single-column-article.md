@@ -95,6 +95,9 @@ Same order at 390 px. Text at 18 px with 16 px at the sides, picture from edge t
 - [Article with sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sidebar.md): A side column shows the series, related articles, a sign-up and the author.
 - [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
 - [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
+- Alternative to [Problem, solution, result case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/problem-solution-result-story.md) in Case study and customer story pages: Tells one customer’s story in three parts, with a box of facts at the side.
+- Alternative to [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/full-width-visual-story.md): One large picture stays and changes while short texts scroll over it.
+- Alternative to [Newsletter archive with sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/newsletter-archive-with-sign-up.md) in Blog and news front pages: Read the latest issue in full beside the sign-up form, with past issues below.
 
 ## Tested by agents, not by people
 

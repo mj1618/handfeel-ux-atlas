@@ -83,3 +83,4 @@ Length on top, the two months beside each other. The strip takes the full width;
 - [Year calendar leave planner](https://mj1618.github.io/handfeel-ui-library/index/types/leave/year-calendar-leave-planner.md): The whole year on one page: drag over days, add several leaves, request them together.
 - [Leave request with balance](https://mj1618.github.io/handfeel-ui-library/index/types/leave/leave-request-with-balance.md): A short form; beside it the days it costs, what is left, and who else is away.
 - [Travel and availability results pages](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages.md): Choose a flight, train or room by time, price and what is included.
+- Alternative to [Leave balance over time](https://mj1618.github.io/handfeel-ui-library/index/types/leave/leave-balance-over-time.md): A line shows the balance day by day: earned, taken, and what ends with the leave year.

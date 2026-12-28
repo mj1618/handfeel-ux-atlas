@@ -90,6 +90,9 @@ This is the phone form. Rows are at least 64 px high and the whole row is the ta
 - phone: When rows need one quick action each, a swipe can do it without opening them. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
 - watch: Name and one figure on a row, the next five by date only. No search, no totals.
 - voice: Ask for one record by name and hear its first line; “more” reads the other facts in the order of the record.
+- Equivalent to [Members table with roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/list-with-roles.md) in Team members and invitations: Everyone in one table. Change a role in the row, and see open invitations on top.
+- Equivalent to [Transaction table with running balance](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transaction-table-with-running-balance.md) in Transaction history pages: One month as a table: date, name, out, in, and the balance after every line.
+- Equivalent to [Grid and list toggle](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/grid-or-list.md) in Card grids: One button switches the same items between picture cards and rows.
 
 ## Also consider
 

@@ -94,6 +94,9 @@ Same card, 12 px from the edge. The time moves under the name, the picture goes,
 - [Required steps, then optional ones](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/musts-then-extras.md): Three required steps, then “You can start now”, with the optional ones kept quiet below.
 - [Set-up guide as home](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/set-up-guide-as-home.md) in App home pages: Shows the set-up steps that are left until the account is ready to use.
 - [First-use empty state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
+- Alternative to [Sample workspace](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/sample-workspace.md) in First-run questions and templates: Look around a filled example company first, then start your own account.
+- Alternative to [Task list form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
+- Alternative to [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
 
 ## Tested by agents, not by people
 

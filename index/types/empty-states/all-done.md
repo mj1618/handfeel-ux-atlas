@@ -79,6 +79,7 @@ The same. Picture, title and line fit without scrolling.
 - [Snooze until date or reply](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
 - [Notification inbox page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
 - [First-use empty state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/first-use-one-step.md): Says nothing is here yet and gives one button to add the first item.
+- Alternative to [Status headline header](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-answers.md) in Page headers: The heading says what needs doing now, with one button that does it.
 
 ## Tested by agents, not by people
 

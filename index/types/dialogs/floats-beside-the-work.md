@@ -88,11 +88,14 @@ Nothing floats. It is a panel at the bottom edge that takes less than half the s
 - tablet: A window over the app that can be pushed to the side, or two apps side by side.
 - tv: Picture in picture: a small window in a corner and a button on the remote to swap.
 - spatial: A second window beside the main one, where it covers nothing.
+- Equivalent to [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/launcher-messenger.md) in Chat widgets and live chat: A round button in the corner opens a small chat that stays open as you browse.
 
 ## Also consider
 
 - [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
 - [Small form dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md): A small window with a few fields and one button that saves.
+- Alternative to [Email compose window](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/email-compose-window.md) in Message composers: A window in the corner with To, Subject and text, while the page behind stays usable.
+- Alternative to [Settings dialog](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/in-a-window.md) in Settings pages: Settings open in a dialog, and the page behind shows each change at once.
 
 ## Tested by agents, not by people
 

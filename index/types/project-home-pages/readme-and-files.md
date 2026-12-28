@@ -86,6 +86,7 @@ One row with the state, then the files in rows of two lines with the date at the
 - [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
 - [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
 - [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
+- Alternative to [Shared files with document requests](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/shared-files-portal.md) in Client portal pages: Missing documents on top, each with its own upload box. Shared folders below.
 
 ## Tested by agents, not by people
 

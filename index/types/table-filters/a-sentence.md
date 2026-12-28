@@ -76,6 +76,7 @@ The same sentence at 18 px with 40 px between lines, so that words can be presse
 - voice: The sentence is what the assistant repeats before it reads the results.
 - email: The first line of a scheduled report: "Software companies with 11 to 50 employees near Leeds that are not lost. 6 today.".
 - phone: The same sentence with more room between the lines. Words open sheets.
+- Equivalent to [Sentence rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/sentence.md) in Rule and condition builders: The rule is one readable sentence; press an underlined word to change it.
 
 ## Also consider
 
@@ -83,6 +84,8 @@ The same sentence at 18 px with 40 px between lines, so that words can be presse
 - [Natural-language filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/ask-in-words.md): Type what you want in plain words; it becomes filters you can see and correct.
 - [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
 - [Report builders](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders.md): Get the figures you need from your data, trust them, and use them again next month.
+- Alternative to [Inline select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/quiet-in-the-sentence.md) in Selects: Looks like text; click it, pick another value, and it is saved.
+- Alternative to [Relative date range](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/moving-window.md) in Date ranges and periods: A rule, such as the last 14 days, that moves forward by itself every day.
 
 ## Tested by agents, not by people
 

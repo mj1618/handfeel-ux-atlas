@@ -86,6 +86,9 @@ The name of the fact stands above, both cards stay next to each other below it, 
 
 - [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
 - [Before and after comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/before-and-after.md): One place at two moments; drag the divider or read the list of changes.
+- Alternative to [Field mapping](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/match-the-fields.md) in Integrations, API keys and webhooks: Say which field goes where, and see a real record change as you choose.
+- Alternative to [Merge duplicate contacts](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/merge-duplicate-contacts.md) in Customer profiles and duplicates: Two contacts side by side: choose between what differs and see the result.
+- Alternative to [Duplicate review list](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/duplicate-review-list.md) in Customer profiles and duplicates: All suspected duplicates in one list: merge the certain ones together, check the rest.
 
 ## Tested by agents, not by people
 

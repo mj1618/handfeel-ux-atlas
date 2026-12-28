@@ -99,6 +99,9 @@ A sheet from the bottom. The role moves under the field at full width, rows are 
 - [Access by source](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/where-access-comes-from.md): Shows how each person gets in: added, through the project, or by working here.
 - [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
 - [Multi-select with chips](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
+- Alternative to [Members table with roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/list-with-roles.md) in Team members and invitations: Everyone in one table. Change a role in the row, and see open invitations on top.
+- Alternative to [Search and add to a list](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/rows-under-the-search.md) in Multi-selects and tag inputs: A search box on top; each pick becomes a row below with its own settings.
+- Alternative to [Avatar stack with list](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/stack-that-opens.md) in People and avatars: Overlapping avatars and “+9”; press them to see, add or remove everybody.
 
 ## Tested by agents, not by people
 

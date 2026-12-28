@@ -76,6 +76,7 @@ Most people open it here. One column, both buttons full width and at least 44 px
 - phone: The same page, opened from the mail app. The mail app’s own Unsubscribe is nearer to the thumb.
 - email: The way in: a button beside the sender and a link at the end of the message.
 - text message: Reply STOP to end one kind of message. The answer names what was stopped and how to start again.
+- Equivalent to [Single-page account](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/single-page-account.md) in My account pages: All sections on one page. Press Change to edit a line in place.
 
 ## Also consider
 

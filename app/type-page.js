@@ -73,7 +73,7 @@ export function createTypePage({ main, kit, type: t, theme, start, onPick, onCom
   }
   function paintNotes() {
     const v = now, r = tested(t, v.id), { gains, costs } = v.tradeoffs ?? {};
-    const other = [...v.equivalents.map((e) => ({ ref: e.ref, form: kit.formName(e.formFactor), how: e.how })), ...v.from.map((f) => ({ ref: `${f.v.type.id}/${f.v.id}`, form: f.v.type.name, how: f.v.idea }))];
+    const other = [...v.equivalents.map((e) => ({ ref: e.ref, form: kit.formName(e.formFactor), how: e.how })), ...(v.linkedFrom ?? []).filter((l) => l.as === 'equivalent').map((l) => ({ l, x: kit.find(l.ref) })).filter(({ x }) => x?.v).map(({ l, x }) => ({ ref: l.ref, form: x.t.name, how: x.v.idea }))];
     const name = (e) => { const x = kit.find(e.ref, t); return x ? option(x.v ? `${x.t.id}/${x.v.id}` : x.t.id) : `<a href="./?c=${esc(e.ref)}" data-piece="${esc(e.ref)}">${esc(words(e.ref))}</a>`; };
     const col = (title, body) => (body ? `<div><h3>${title}</h3>${body}</div>` : '');
     notes.innerHTML = `${v.newIdea ? `<div class="idea"><h3>The idea</h3><p>${esc(v.newIdea)}</p></div>` : ''}<div class="four">${col('Good for', v.bestFor && `<p>${esc(v.bestFor)}</p>`)}${col('Not so good when', v.avoidWhen && `<p>${esc(v.avoidWhen)}</p>`)}${col('You gain', list(gains))}${col('It costs', list(costs))}</div>
@@ -108,7 +108,7 @@ export function createTypePage({ main, kit, type: t, theme, start, onPick, onCom
     const crit = t.compare?.criteria ?? [], results = t.variants.map((v) => tested(t, v.id)), any = results.some((r) => r?.n);
     const chosen = [...(t.decide ?? []).map((d) => [esc(d.if), option(d.use), esc(d.because)]), ...(t.review?.best ?? []).map((b) => [esc(b.for), option(b.option), esc(b.why)])];
     const rows = t.variants.map((v, i) => [option(v.id), ...crit.map((c, j) => esc(t.compare.rows?.[v.id]?.[j] ?? '')), ...(any ? [results[i]?.n ? `${results[i].first} of ${results[i].n}` : 'Not tested', results[i]?.n ? `${results[i].ease.toFixed(1)} of 7` : 'Not tested'] : [])]);
-    const near = [...new Set([...(kit.screens.get(t) ?? []), ...t.near, ...t.screens])].map((x) => `<a href="${toUrl({ type: x.id })}">${esc(x.name)}</a>`).join('');
+    const near = [...new Set([...t.usedIn, ...t.goesWith, ...(t.linkedFrom ?? [])].map((r) => kit.find(r)?.t))].filter((x) => x && x !== t).map((x) => `<a href="${toUrl({ type: x.id })}">${esc(x.name)}</a>`).join('');
     const sources = (t.sources ?? []).map((s) => { const u = safeUrl(s.url); return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>` : esc(s.title)}${s.publisher ? `, ${esc(s.publisher)}` : ''}<p class="fine">${esc(s.howUsed)}${s.verified === false ? ' This page could not be opened to confirm it.' : ''}</p></li>`; }).join('');
     return `${chosen.length ? `<section><h2>How your agent chooses</h2>${table(['When', 'It takes', 'Because'], chosen, 'choose')}</section>` : ''}
       ${crit.length ? `<section><div class="t-bar"><h2>All ${n} compared</h2>${n > 1 ? '<button type="button" class="link" id="try-two">Put two next to each other</button>' : ''}</div>${table(['', ...crit, ...(any ? ['First press right', 'Ease in tests'] : [])], rows)}${any ? '<p class="fine">AI agents tried the same goals on every one, on a wide and a narrow screen. No people were involved.</p>' : ''}</section>` : ''}

@@ -85,6 +85,8 @@ A press opens the card as a sheet at the bottom with a cross and the two buttons
 - [Avatar with name and detail](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/person-line.md): A picture or initials, the name beside it, and one detail under it.
 - [Link preview hover card](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/preview-the-link.md) in Tooltips and popovers: Rest on a link to a record and a small card shows its main facts.
 - [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
+- Alternative to [Profile form with preview](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/profile-with-preview.md) in Profile and account security: Edit your photo and details, and see the card that others see change beside it.
+- Alternative to [Customer context panel](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-context-panel.md) in Customer profiles and duplicates: A narrow panel beside the message shows who is writing and what is open.
 
 ## Tested by agents, not by people
 

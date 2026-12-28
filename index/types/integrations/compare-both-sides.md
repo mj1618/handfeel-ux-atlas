@@ -88,3 +88,4 @@ The two columns stay side by side, because that is the point. Each record takes 
 - [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/sync-errors-by-reason.md): Records that did not arrive, grouped by cause. Fix the cause once and send them all.
 - [Conflicting record comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
 - [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
+- Alternative to [Connection status list](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/health-of-connections.md): One row per connection: working or not, what waits, and the button that repairs it.

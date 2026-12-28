@@ -76,6 +76,9 @@ The edge stays. The bar with the "Sample" label stays at the top while scrolling
 - [First-use empty state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/first-use-one-step.md): Says nothing is here yet and gives one button to add the first item.
 - [Waiting for data state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/waiting-for-data.md): Shows that it is connected, when to expect data, and how to test it.
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
+- Alternative to [Try first, sign up later](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/after-the-first-use.md) in Sign-up and joining: Use the product without an account. Enter an email to save your work.
+- Alternative to [Sample workspace](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/sample-workspace.md) in First-run questions and templates: Look around a filled example company first, then start your own account.
+- Alternative to [Locked feature with upgrade](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/locked-but-visible.md) in Usage and limits: A paid feature stays in its place and shows part of your own data, with a trial or a request.
 
 ## Tested by agents, not by people
 

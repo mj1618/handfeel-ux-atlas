@@ -82,3 +82,4 @@ Each kind is a block: name and “opened 1 of 46”, the bar with its count, the
 - [Notification level presets](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/three-levels.md): Pick one of three levels, and see which of last week’s news it lets through.
 - [Notification switch list](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/switch-list.md): One switch for each kind of notification, and all go to the same places.
 - [Grouped notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
+- Alternative to [Unsubscribe page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/from-the-message.md): A link in the email opens a page to stop that kind, or get it less often.

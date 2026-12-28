@@ -85,6 +85,7 @@ One column of answers with at least 52 px each. The panel with answers goes belo
 - voice: The four questions by telephone or speaker, then the three names, and "Shall I call the first?".
 - chat: An assistant asks the same questions and shows the three as cards. See [AI assistant pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md): Ask an AI for something, follow the answer, and find it again later.
 - kiosk: Large answers, one question per screen, and the result printed or sent to a phone.
+- Equivalent to [Project matcher](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/projects-like-yours.md) in Portfolio pages: Say what you plan and the budget; the closest projects come first, with the reason.
 
 ## Also consider
 
@@ -92,6 +93,7 @@ One column of answers with at least 52 px each. The panel with answers goes belo
 - [Product finder quiz](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [AI assistant pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md): Ask an AI for something, follow the answer, and find it again later.
+- Alternative to [Matched jobs feed](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/matched-jobs-feed.md) in Job board and careers pages: Jobs picked for you, each with what fits and what does not.
 
 ## Tested by agents, not by people
 

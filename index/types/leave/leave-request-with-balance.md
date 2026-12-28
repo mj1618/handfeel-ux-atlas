@@ -96,3 +96,4 @@ One column: form, then the sum, then the team. A bar at the bottom always shows 
 - [Suggested leave dates](https://mj1618.github.io/handfeel-ui-library/index/types/leave/suggested-leave-dates.md): Say how long you want to be away; get dates that use the fewest leave days and fit the team.
 - [Year calendar leave planner](https://mj1618.github.io/handfeel-ui-library/index/types/leave/year-calendar-leave-planner.md): The whole year on one page: drag over days, add several leaves, request them together.
 - [Start and end date fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/start-and-end-fields.md) in Date ranges and periods: Two date fields side by side, typed or filled one after the other from one calendar.
+- Alternative to [Leave balance over time](https://mj1618.github.io/handfeel-ui-library/index/types/leave/leave-balance-over-time.md): A line shows the balance day by day: earned, taken, and what ends with the leave year.

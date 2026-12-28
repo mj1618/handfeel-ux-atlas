@@ -85,6 +85,9 @@ This is the phone form. On a wide screen the same rows open as a dropdown menu a
 - phone: When the page behind must stay in use, a sheet that rests at several heights. See [Three-Stop Map Sheet](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/component.json): Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/detent-place-sheet/)
 - desktop: The same rows in a small panel at the button. See [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md): Press a button, and a short list of actions opens under it.
 - watch: A full screen with two to four large buttons, closed with a swipe to the right.
+- Equivalent to [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+- Equivalent to [Row action with overflow menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/actions-on-the-row.md): Each row shows its main action as a button, with the rest behind three dots.
+- Equivalent to [Click-to-edit values](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
 
 ## Also consider
 

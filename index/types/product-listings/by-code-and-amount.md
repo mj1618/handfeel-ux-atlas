@@ -79,6 +79,7 @@ Each line is a small block: code, quantity and remove in one row, the product an
 - desktop: The same lines as a grid with arrow keys between all cells. See [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
 - voice: "Twelve Alder lamps in brass", repeated back with the price.
 - terminal: One command that takes codes and quantities, or a file.
+- Equivalent to [Variant order table](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
 
 ## Also consider
 
@@ -86,3 +87,5 @@ Each line is a small block: code, quantity and remove in one row, the product an
 - [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
 - [Quick add from the list](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/buy-from-the-list.md): Choose version, pack and quantity on the card. The basket stays open beside it.
 - [Orders table for business buyers](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/orders-table-for-business-buyers.md) in Order history pages: A table with buyer, reference, status, total and invoice, to filter, tick and export.
+- Alternative to [Reorder home page](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/reorder-home-page.md) in Storefront: finding and buying: The shop opens with your last order filled in. Change the numbers and send it.
+- Alternative to [Shopping list to basket](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/shopping-list-to-basket.md) in Storefront: finding and buying: Paste a list in your own words. Each line becomes a product; correct what is wrong.

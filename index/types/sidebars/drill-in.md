@@ -78,6 +78,9 @@ The same thing in a drawer with rows of 44 px. Going into a section and back kee
 - phone: A swipe from the edge shows the level above before you let go. See [Predictive Back Peek](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/component.json): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/)
 - watch: The only form that fits: one short list per screen, a swipe to go back.
 - tv: Right goes in, left goes back; the level above stays visible as a narrow strip.
+- Equivalent to [Mega menu](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
+- Equivalent to [Tree view](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.
+- Equivalent to [Three-column docs](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/three-column-docs.md) in Documentation pages: All pages on the left, the text in the middle, this page's contents on the right.
 
 ## Also consider
 

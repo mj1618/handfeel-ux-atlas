@@ -83,6 +83,9 @@ The two boxes stay side by side. The list is as wide as its box and at least 224
 - [Duration field](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/how-long.md): Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min.
 - [Segmented date and time input](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/fixed-parts.md): One box split into day, month, year, hour and minute; type or step each part.
 - [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
+- Alternative to [Start and end date fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/start-and-end-fields.md) in Date ranges and periods: Two date fields side by side, typed or filled one after the other from one calendar.
+- Alternative to [Full event form](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/full-event-form.md) in Event forms and repeats: One page with every field: title, time, repeat, place and notes, with the people beside it.
+- Alternative to [Timer with idle correction](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/timer-that-forgives.md) in Time tracking and timesheets: Press Start and Stop. If it ran too long, it asks when you really stopped.
 
 ## Tested by agents, not by people
 

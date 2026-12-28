@@ -83,3 +83,4 @@ One step per screen, "Step 2 of 5" with a bar on top, and Back and Next fixed at
 - [Two-column product editor](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/page-with-side-facts.md): What shoppers see on the left. Status, places to sell and grouping on the right.
 - [Duplicate and edit the differences](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/copy-and-change.md): Copy a similar product, then see what must differ and what still fits the old one.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- Alternative to [Product from photo](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/photo-first.md): Drop photos in. Each becomes a filled-in draft that you correct and put on sale.

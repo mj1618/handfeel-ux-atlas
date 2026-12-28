@@ -85,6 +85,8 @@ Groups stack, with full-width rows of at least 44 px. The foot with Save sticks 
 - [Transfer list](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/two-lists.md) in Multi-selects and tag inputs: Available on the left, selected on the right; move items across and put them in order.
 - [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
 - [Permission matrix](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
+- Alternative to [Notification matrix](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/grid-of-kinds.md) in Notification preferences: A table: kinds of notifications down, channels across, a box where they meet.
+- Alternative to [Multi-select toggle group](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/many-on-at-once.md) in Segmented controls and toggles: Each button turns on or off by itself, so several can be on together.
 
 ## Tested by agents, not by people
 

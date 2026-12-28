@@ -90,6 +90,7 @@ One column at a time. The folder is a button above the list ("Sales (14)") that 
 - [Table with side preview](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
 - [Reports by category](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/reports-by-category.md): Every report is a line of text under a heading such as Sales or Money.
 - [Report gallery with previews](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-gallery-with-previews.md): Each report is a card with a small picture of its result, from your own data.
+- Alternative to [Report table with owners](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-table-with-owners.md): A sortable table shows who owns each report, who reads it and when it is sent.
 
 ## Tested by agents, not by people
 

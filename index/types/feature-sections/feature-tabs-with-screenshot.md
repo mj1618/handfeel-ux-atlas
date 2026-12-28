@@ -81,3 +81,5 @@ Under 860 px an accordion with the same buttons: title, line and an arrow, and t
 - [Sticky scroll features](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/sticky-scroll-features.md): Texts scroll past while one picture stays in place and changes with them.
 - [Vertical tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/down-the-side.md) in Tabs: Section names in a list on the left, with groups and a tick when complete.
 - [Tabs that become an accordion](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/becomes-a-list-on-phone.md) in Tabs: Tabs on a wide screen, an accordion of the same sections on a narrow one.
+- Alternative to [Product screenshot landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/product-screenshot-landing-page.md) in Landing pages: A large product picture fills the first screen, and each section shows another part.
+- Alternative to [Testimonial tabs](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/testimonial-tabs.md) in Testimonials and social proof: Press the customer most like you; one large quote and one figure change below.

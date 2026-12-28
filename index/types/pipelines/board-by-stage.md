@@ -84,6 +84,7 @@ Columns are 84 percent wide and snap, so the next one shows at the edge. The car
 - tablet: Drag with one hand, tap more deals with the other and drop them together. See [Board on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/)
 - tv: The board on the wall in the weekly meeting, walked through deal by deal with a remote. See [Board on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/component.json): The team board on the office wall, and a stand-up that walks it card by card with one remote. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/kanban-on-tv/)
 - watch: Only the open total and the number of deals that need attention. See [Figures on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/)
+- Equivalent to [Record page with stage path](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/stage-on-top.md) in Record pages and their headers: The steps of the work across the top, with what the current step still needs.
 
 ## Also consider
 
@@ -91,6 +92,8 @@ Columns are 84 percent wide and snap, so the next one shows at the edge. The car
 - [Deal list by next activity](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/list-by-next-step.md): Deals listed by what to do next and when: overdue, today, nothing planned, later.
 - [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
 - [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/one-column-at-a-time.md) in Kanban boards: Tabs pick one column. Each card has a button that sends it to the next.
+- Alternative to [Required fields per stage](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/asks-at-the-door.md): Pick the next stage and fill in only what it needs. Losing a deal asks why.
+- Alternative to [Forecast by close date](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-will-come-in.md): One column per month against its goal. Drag a deal to the month it will close.
 
 ## Tested by agents, not by people
 

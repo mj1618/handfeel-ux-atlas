@@ -84,6 +84,8 @@ Rows are at least 48 px high with the date under the title. The Add button stays
 - [Grouped issue list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
 - [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
 - [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- Alternative to [Nested tasks (outline)](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/nested-subtasks.md): Tasks inside tasks: Tab moves one level in, Enter starts the next.
+- Alternative to [Live shared checklist](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/shared-list-that-holds-still.md): Several people tick one list at once; rows never move, each tick shows who.
 
 ## Tested by agents, not by people
 

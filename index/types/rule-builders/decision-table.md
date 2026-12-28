@@ -85,3 +85,5 @@ Each rule is a block: number, what happens and the count in the first line, then
 - [Condition rows with live count](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/condition-rows.md): Field, comparison and value in rows, with the number and names that match beside them.
 - [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
 - [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+- Alternative to [Approval thresholds](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
+- Alternative to [Workflow canvas](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.

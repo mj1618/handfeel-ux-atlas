@@ -83,6 +83,7 @@ Almost full screen. Answers are at least 44 px high and wrap. They sit right abo
 - phone: The same in a messaging app: ready-made replies above the keyboard, a new name in the header after the handover.
 - voice: Speak instead of pressing, cut in at any time, and say "a person" to be connected with the facts. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/)
 - kiosk: Three large questions, then a call to staff who see the answers on their own device.
+- Equivalent to [Contact form with topic routing](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/contact-that-sorts.md) in Calls to action, newsletter and contact: Pick a topic above the message: it shows a quick answer, the right field and who will reply.
 
 ## Also consider
 
@@ -90,6 +91,7 @@ Almost full screen. Answers are at least 44 px high and wrap. They sit right abo
 - [Contextual help on an order](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/contextual-help.md): Press Get help on the order itself, pick the problem and choose a solution there.
 - [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/launcher-messenger.md): A round button in the corner opens a small chat that stays open as you browse.
 - [Assistant side panel](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/assistant-side-panel.md) in AI assistant pages: A chat panel beside your app knows the open record and can change it.
+- Alternative to [Leave a message when closed](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/offline-message.md): Outside hours the chat becomes a short form that says when the answer comes.
 
 ## Tested by agents, not by people
 

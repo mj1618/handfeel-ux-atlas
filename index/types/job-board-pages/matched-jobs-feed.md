@@ -100,6 +100,7 @@ Rebuild it with the product's own components.
 - [Job search with filters](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/job-search-with-filters.md): Search by word and town, then tick pay, hours and team to shorten the list.
 - [Matching questionnaire directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/matching-questionnaire-directory.md) in Directory pages: Four short questions, then three entries, each with the reasons why it fits.
 - [Swipe actions list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
+- Alternative to [Job list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/job-list-with-detail-panel.md): Jobs in a list at the left. Press one and all of it opens at the right.
 
 ## Tested by agents, not by people
 

@@ -79,11 +79,13 @@ Rebuild it with the product's own components.
 - watch: Turn the crown to move ahead in time and read the expected value there. See [Solar Crown Time Scrubber](https://mj1618.github.io/handfeel-ui-library/components/watch/solar-crown-time-scrubber/component.json): Turn the crown to roll the sun through the day and read when dawn, sunset and dusk happen. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/solar-crown-time-scrubber/)
 - voice: Gives the range, not one number: between three hundred and seventy and four hundred and fifteen thousand dollars.
 - email: A weekly line: expected, range, and how last week came out.
+- Equivalent to [Cash flow overview](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/business-cash-overview.md) in Bank account overview pages: Shows the lowest day in the next six weeks, and what comes in and goes out each week.
 
 ## Also consider
 
 - [Period comparison line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
 - [Stat with goal progress](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
+- Alternative to [Forecast by close date](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-will-come-in.md) in Sales pipelines: One column per month against its goal. Drag a deal to the month it will close.
 
 ## Tested by agents, not by people
 

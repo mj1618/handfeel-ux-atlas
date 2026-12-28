@@ -94,3 +94,5 @@ The window covers the screen: bar at the top, Send at the bottom above the keybo
 - [Auto-growing chat input](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/line-that-grows.md): One line that grows as you type. Enter sends, Shift+Enter starts a new line.
 - [Reply and internal note composer](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/reply-or-note.md): One box, two sides: a reply the customer gets, or a tinted note only the team sees.
 - [Toast with undo](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/toast-with-undo.md) in Toasts and undo messages: Says what happened and gives you a few seconds to take it back.
+- Alternative to [Send later and undo send](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/when-and-how.md): An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
+- Alternative to [Reply with pre-send checks](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/checks-before-you-send.md): Beside your text: what does not match the order, and which questions are still open.

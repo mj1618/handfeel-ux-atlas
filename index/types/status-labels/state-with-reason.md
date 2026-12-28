@@ -83,6 +83,7 @@ Name on the first line, badge on the second, reason on the third at full width. 
 - [Status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/quiet-dot-and-word.md): A small coloured label, or a dot and a word, that says what state something is in.
 - [Status dropdown badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/change-from-the-label.md): The badge is a menu button: press it and pick the next status.
 - [Approval chain tracker](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/who-has-it-now.md) in Progress and status trackers: The steps are people: who said yes, whose turn it is and how long they have had it.
+- Alternative to [Watch status with review date](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/watching-with-a-plan.md): Says what is watched and until when. Then it changes to Decide now.
 
 ## Tested by agents, not by people
 

@@ -96,6 +96,9 @@ The card runs from edge to edge and loses its corners. The count goes under the 
 - car: Fewer rows and shorter text while the car moves. See [Driving-State List](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/)
 - tv: One column, 80 px rows, the row in focus is lifted and shows the support line; Left goes back to the menu.
 - voice: Say how many there are, read three names with their one fact, then ask 'more, or open one?'.
+- Equivalent to [Status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/quiet-dot-and-word.md) in Status badges: A small coloured label, or a dot and a word, that says what state something is in.
+- Equivalent to [Avatar with name and detail](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/person-line.md) in People and avatars: A picture or initials, the name beside it, and one detail under it.
+- Equivalent to [Simple list with search and filters](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
 
 ## Also consider
 

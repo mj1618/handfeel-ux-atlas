@@ -92,3 +92,6 @@ One column. Status comes first, then name, pictures, price and versions. A bar w
 - [Quick add product](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/quick-add-row.md): A row above the product list. Type a name and a price, press Enter, type the next.
 - [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
 - [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
+- Alternative to [Two-column edit page](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/two-column-edit-page.md) in Form layouts: Main fields in a wide column, status, dates and owner in a narrow one beside it.
+- Alternative to [Step-by-step product form](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/category-first-steps.md): Choose the category first. It decides which details the next steps ask for.
+- Alternative to [Duplicate and edit the differences](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/copy-and-change.md): Copy a similar product, then see what must differ and what still fits the old one.

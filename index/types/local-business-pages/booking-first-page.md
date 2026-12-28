@@ -87,6 +87,8 @@ The settings shrink to one box, "Cut and blow-dry, $95, shoulder hair, Northcote
 - [Week availability grid](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/week-in-columns.md) in Booking pages and time slots: Seven days side by side with all free times, so the whole week is seen at once.
 - [Book a call page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/book-a-call-page.md) in Contact pages: Pick a free time with a named person, and they call you.
 - [Service and price list page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/service-and-price-list-page.md): Every service with its time and price. Add one or more, see the total, then pick a time.
+- Alternative to [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
+- Alternative to [Walk-in page with live wait times](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/walk-in-wait-times-page.md): Shows the wait at each branch now, and lets you join the queue from home.
 
 ## Tested by agents, not by people
 

@@ -78,12 +78,14 @@ The people list is the first screen, a conversation the second, with Back, Later
 - phone: The same two screens; this is the usual form of a phone messenger.
 - watch: Last message of a person, answer by voice or a ready line.
 - car: Reads new messages aloud and takes a spoken answer.
+- Equivalent to [Community spaces with chat](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/community-spaces-with-chat.md) in Forum and community home pages: A list of rooms at the left; each opens as a running chat, with threads and kept answers.
 
 ## Also consider
 
 - [Three-pane inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/three-pane.md): Folders, message list and the open message sit side by side.
 - [Kanban inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/board-by-stage.md): Messages are cards in columns: New, To answer, Waiting, Done.
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
+- Alternative to [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
 
 ## Tested by agents, not by people
 

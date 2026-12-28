@@ -86,6 +86,7 @@ Odd ones become cards with their buttons across the full width. The table become
 
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
 - [Recurring invoice](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/by-itself-every-month.md): Set the lines and the rhythm once, and see the real dates and amounts to come.
+- Alternative to [Invoice from unbilled work](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/from-work-done.md): Tick the hours, products and costs not billed yet, and the invoice writes itself.
 
 ## Tested by agents, not by people
 

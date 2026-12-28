@@ -91,6 +91,9 @@ One column, fields 44 px high with 16 px text. The postcode field stays short. N
 - [Postcode lookup](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/postcode-lookup.md): Type your postcode, press Find address, and choose your house from the list.
 - [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
+- Alternative to [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
+- Alternative to [Country, language and currency dialog](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/region-language-currency-dialog.md) in Language and region pickers: Three choices in one dialog, with a real price and delivery date before you save.
+- Alternative to [Paste an address](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/paste-and-split.md): Paste a whole address from an email. It is split into the fields for you.
 
 ## Tested by agents, not by people
 

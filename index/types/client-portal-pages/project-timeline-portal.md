@@ -90,6 +90,9 @@ The date moves above the name of the step and the line runs down the left edge. 
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
 - [Latest status update first](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/status-update-first.md) in Project home pages: The newest signed update is the page: On track or At risk, one sentence, the reasons.
+- Alternative to [Deposit and instalments](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/part-payment-schedule.md) in Pay an invoice online: The price as a list of dated payments. The one due now is open, ready to pay.
+- Alternative to [Project timeline with dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/project-timeline-with-dependencies.md) in Project management pages: Tasks as bars on a calendar; move one and see what else moves before you save.
+- Alternative to [Client status report](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/client-status-report.md) in Project management pages: One page behind a link: how it goes, what the client must do, and what comes next.
 
 ## Tested by agents, not by people
 

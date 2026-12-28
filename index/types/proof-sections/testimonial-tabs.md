@@ -79,3 +79,4 @@ The tabs become boxes in two columns, all in sight, the chosen one with a thick 
 - [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md): Switch between sections of the same page or record.
 - [Feature tabs with screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-tabs-with-screenshot.md) in Feature sections: Press a feature on the left and the large picture on the right changes.
 - [Audience split hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/which-one-are-you.md) in Hero sections: Asks what brings you here; your choice changes the headline, facts and button.
+- Alternative to [Featured customer story](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/one-story.md): One customer: the result, their quote, and what it looked like before and after.

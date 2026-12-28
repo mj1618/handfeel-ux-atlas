@@ -91,3 +91,5 @@ No margin handles. A bar at the bottom always has Add, the kind of this block, m
 
 - [Slash menu](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.
+- Alternative to [Floating toolbar on selection](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/selection-toolbar.md): A clean page with no toolbar. Select words and a small one appears above them.
+- Alternative to [Markdown editor with preview](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/markdown-with-preview.md): Type plain text with signs such as ## on the left, and see the page on the right.

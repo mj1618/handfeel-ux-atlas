@@ -78,12 +78,15 @@ Tiles two by two, count 24 px, no sideways scroll. The search is above them. Row
 - watch: One count per page, the most urgent first; a tap opens those rows.
 - tv: The four counts fill the wall, without the list and without pressing. See [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - voice: Asked what is open, it reads the counts and asks which ones to go through.
+- Equivalent to [List with summary figures on top](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/list-with-summary-figures-on-top.md) in List pages (index pages): Totals over the list. Click one to see the rows behind it.
 
 ## Also consider
 
 - [Page header with key figures](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-with-figures.md) in Page headers: Up to four counts under the title. Press one to filter the list to those rows.
 - [Saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
+- Alternative to [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
+- Alternative to [Order list by next action](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/by-next-step.md) in Orders and dispatch: Orders are sorted by what they need next, with one button per row for that step.
 
 ## Tested by agents, not by people
 

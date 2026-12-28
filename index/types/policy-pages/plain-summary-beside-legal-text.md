@@ -85,6 +85,7 @@ One column. In each section: heading, box with the summary, then the clauses in 
 - [Layered policy page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/layered-policy-page.md): Six key points that open to more, then to the exact clauses, then the full text.
 - [Policy with table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-with-table-of-contents.md): The full text in numbered clauses, with a contents list that stays beside it.
 - [Article with margin notes (sidenotes)](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-margin-notes.md) in Article and blog post pages: Footnotes stand in the margin, next to the line they belong to.
+- Alternative to [Guided contract signing](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
 
 ## Tested by agents, not by people
 

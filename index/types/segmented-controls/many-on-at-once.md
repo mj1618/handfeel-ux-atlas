@@ -83,6 +83,8 @@ Four toggles with words become two columns, 44 px high. Seven weekday letters fi
 - [Single-select segmented control](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/choose-one-view.md): All choices sit in one row; click one and the view changes at once.
 - [Checkbox group with select all](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
 - [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md): Let someone pick several things from a list, and see what they picked.
+- Alternative to [Toggle switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-saves-itself.md) in Checkboxes and switches: Slide it on or off; it saves by itself, so there is no Save button.
+- Alternative to [Toggle button (Follow, Following)](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/stays-on.md) in Buttons: Press once and it stays on. Press again and it is off.
 
 ## Tested by agents, not by people
 

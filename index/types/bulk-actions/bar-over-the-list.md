@@ -101,6 +101,9 @@ The bar moves to the bottom edge in two lines: count and Clear, then two actions
 - [Contextual toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/changes-with-selection.md) in Toolbars and menu bars: The row shows only the tools for the thing you selected: text, table or picture.
 - [Paste a list to select rows](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/paste-a-list.md): Paste order numbers from an email: matching rows are ticked, missing ones are named.
 - [Apply edit to similar rows](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
+- Alternative to [Row action with overflow menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/actions-on-the-row.md) in Menus: Each row shows its main action as a button, with the rest behind three dots.
+- Alternative to [Checkbox group with select all](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
+- Alternative to [Grouped issue list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/issue-list.md) in Task lists and task pages: One line per task, grouped by status, with every field changed in the row.
 
 ## Tested by agents, not by people
 

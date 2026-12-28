@@ -101,6 +101,9 @@ The field opens a full screen: back arrow, text box, the count, then rows of 60 
 - [Company lookup that fills the form](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/company-lookup.md): Pick a company from the public register; its number and address fill in.
 - [Search with autosuggest](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- Alternative to [Native select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
+- Alternative to [Search field](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/search-field.md) in Search and results: A box with a magnifier: type, press Enter, get results.
+- Alternative to [Live list filter](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/narrows-the-list.md) in Search and results: The list below gets shorter with every letter you type.
 
 ## Tested by agents, not by people
 

@@ -87,6 +87,7 @@ Pictures are square, from edge to edge, and one below the other. Side by side be
 - [Selected case studies](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/selected-case-studies.md): Three to five projects told in full on the page, each beside a large picture.
 - [Project thumbnail grid](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/project-thumbnail-grid.md): All projects as pictures of one size, each opening its own page.
 - [Request a quote page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
+- Alternative to [Before and after comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
 
 ## Tested by agents, not by people
 

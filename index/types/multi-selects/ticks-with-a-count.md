@@ -96,6 +96,9 @@ The panel is a sheet from the bottom, 88% high, with a title, rows of 48 px and 
 - [Checkbox group with select all](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
+- Alternative to [Checkbox](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/plain-checkbox.md) in Checkboxes and switches: Tick as many as you like; nothing changes until you press Save.
+- Alternative to [Checkbox menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/stays-open.md) in Menus: Tick several options in a row. The page updates at once and the menu stays open.
+- Alternative to [Picker dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/choose-from-a-list.md) in Dialogs: Search a long list, tick what you want and add it all at once.
 
 ## Tested by agents, not by people
 

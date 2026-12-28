@@ -94,6 +94,9 @@ For looking something up only: rows 40 px high, SKU fixed, a tap puts the cursor
 
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md): Click a column header to sort. Header, first column and totals stay in view.
 - [Spreadsheet grid](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
+- Alternative to [Transaction table with running balance](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transaction-table-with-running-balance.md) in Transaction history pages: One month as a table: date, name, out, in, and the balance after every line.
+- Alternative to [General ledger account view](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/general-ledger-account-view.md) in Financial reports and ledgers: One account at a time: every entry in date order, with the balance after it.
+- Alternative to [Column header menu](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/from-the-column-itself.md) in Saved views and columns: Press a column heading to sort, move, pin, fit or hide it. Drag its edge to resize.
 
 ## Tested by agents, not by people
 

@@ -91,6 +91,7 @@ Rows turn into two-line entries: number and total, then date, buyer and invoice,
 - [Simple list with search and filters](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
 - [Transaction history pages](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md): Find a payment, understand what it was, and sort or prove it.
 - [Orders and dispatch](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md): Get every order packed, sent and settled on time, and notice the few that need a decision.
+- Alternative to [Quick order form](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/by-code-and-amount.md) in Product lists and shop filters: Type a code and a quantity per line, paste a list, or load an earlier order.
 
 ## Tested by agents, not by people
 

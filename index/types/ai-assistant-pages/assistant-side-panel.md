@@ -96,6 +96,9 @@ The panel covers the whole screen, opened by "Assistant" in the bar at the top. 
 - [AI approvals and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md): Let an AI assistant do work for you, and be asked before it does something that matters.
 - [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
 - [Writing and filling-in help](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md): Let someone get help with words or form fields right where they type, and stay in charge of the result.
+- Alternative to [Context-aware prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/it-knows-where-you-are.md) in Prompt boxes: A chip in the box names the record you are looking at; remove it to ask about everything.
+- Alternative to [Interactive answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/interactive-answer.md) in AI answers and sources: The answer is one sentence and a live table you can filter, sort and act on.
+- Alternative to [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/bot-to-human.md) in Chat widgets and live chat: A bot asks short questions, looks things up, then passes it all to a person.
 
 ## Tested by agents, not by people
 

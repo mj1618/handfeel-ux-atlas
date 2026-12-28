@@ -87,3 +87,5 @@ Boxes stand below each other. The field and the button are full width. Each orde
 - [Compare both systems](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/compare-both-sides.md): Put both systems side by side and see which records are missing or different.
 - [Webhook delivery log](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/what-was-sent.md): Every message sent to another system: open it, read the answer, send it again.
 - [Partial success result](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
+- Alternative to [Connection status list](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/health-of-connections.md): One row per connection: working or not, what waits, and the button that repairs it.
+- Alternative to [Automation run history](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.

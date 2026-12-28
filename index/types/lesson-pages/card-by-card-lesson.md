@@ -91,6 +91,7 @@ The card is the screen, without a frame. The buttons stay at the bottom, 48 px h
 - voice: One thought, one question, wait for the answer, then the reason. "Go on" and "again" are enough.
 - tablet: Your own notes with parts covered, to recall before you look. See [Study Tape](https://mj1618.github.io/handfeel-ui-library/components/tablet/study-tape-recall/component.json): Lay patterned tape over parts of your notes, try to recall what is beneath, then tap to reveal and check. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/study-tape-recall/)
 - kiosk: A two-minute safety lesson before a badge is printed, with a question that has to be answered.
+- Equivalent to [Split-screen lesson with exercise](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/split-screen-lesson-with-exercise.md): Explanation and task on the left, the place to do it on the right, answers at once.
 
 ## Also consider
 

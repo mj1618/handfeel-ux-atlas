@@ -80,9 +80,12 @@ The same order in one column. The two buttons share the width, days are listed o
 - phone: Say it aloud and cut in to correct it; still confirm on the screen. See [Voice Barge-In Live](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/component.json): Talk with an assistant that yields the moment you cut in, with mute and hold as two clearly different states. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/voice-barge-in-live/)
 - terminal: An agent shows its plan and waits until it is approved. See [Plan Approval Prompt](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/component.json): Read an agent's plan in the terminal, comment on a line, then choose how much freedom it gets to carry it out. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/plan-approval-prompt/)
 - home: A speaker shows that it is listening. Limit it to changes that are easy to undo. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/)
+- Equivalent to [Grouped sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
 
 ## Also consider
 
 - [Prompt suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/start-from-examples.md) in Prompt boxes: Real requests under the box. Press one, change the marked word, send.
 - [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+- Alternative to [Prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/standard-prompt-box.md) in Prompt boxes: A box that grows as you type, takes files, and swaps Send for Stop while it works.
+- Alternative to [Context-aware prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/it-knows-where-you-are.md) in Prompt boxes: A chip in the box names the record you are looking at; remove it to ask about everything.

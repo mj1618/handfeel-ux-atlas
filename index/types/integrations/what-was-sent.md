@@ -88,3 +88,4 @@ First the list only. A message opens in its place with a way back, and the numbe
 
 - [Sync errors grouped by cause](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/sync-errors-by-reason.md): Records that did not arrive, grouped by cause. Fix the cause once and send them all.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- Alternative to [Automation run history](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/run-history.md) in Automation builders: One row per person, one column per step: see who got what, who is stuck, and carry on.

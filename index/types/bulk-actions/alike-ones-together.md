@@ -92,6 +92,9 @@ Each group is a block with a full-width Approve button. Opened, its table become
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - [Apply edit to similar rows](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
+- Alternative to [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
+- Alternative to [Approvals inbox](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
+- Alternative to [Suggested matches side by side](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
 
 ## Tested by agents, not by people
 

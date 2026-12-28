@@ -84,3 +84,4 @@ A strip at the bottom edge, full width, with the same content, not a full sheet.
 - [Star rating with follow-up](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/score-then-why.md): Press a star and it is saved. Then a short question appears that fits your score.
 - [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
 - [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
+- Alternative to [Was this helpful](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/helpful-or-not.md): Yes and No under the content. Only No opens a short question.

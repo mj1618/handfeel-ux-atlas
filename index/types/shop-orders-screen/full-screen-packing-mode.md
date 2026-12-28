@@ -94,3 +94,4 @@ The note stands above the items. Tiles are 88 px high with a 72 px picture. Box,
 - [Batch picking list](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/batch-picking.md) in Orders and dispatch: Fetch items for 20 orders in one walk; the screen says which box gets how many.
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - [Daily dispatch checklist](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/daily-dispatch-checklist.md): The day in five steps, from stuck orders to counting parcels with the courier.
+- Alternative to [Call queue, one contact at a time](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/call-queue.md) in CRM screens: One person fills the screen; press a number for the result and the next call starts.

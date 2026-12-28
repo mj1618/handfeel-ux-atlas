@@ -85,6 +85,7 @@ The line fills the width and the keyboard's own key says Search. Long sentences 
 - voice: Say the sentence. The answer repeats the filters and the number: "Software customers over £5,000 a year: 30. Shall I read the first three?".
 - phone: The same line, usually filled by dictation.
 - car: Voice only, and at most three results read out.
+- Equivalent to [Search with filter tokens](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/words-become-filters.md) in Search and results: Type status:unpaid and it turns into a filter chip inside the search field.
 
 ## Also consider
 
@@ -93,6 +94,8 @@ The line fills the width and the keyboard's own key says Search. Long sentences 
 - [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
 - [AI answers and sources](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md): Get an answer from an AI, see how far to trust it, and use it.
 - [Sentence filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/a-sentence.md): The filter is a readable sentence, and its underlined words are menus.
+- Alternative to [Natural-language report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/ask-and-check.md) in Report builders: Ask in your own words; next to the answer you see how each word was understood.
+- Alternative to [AI rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/describe-in-words.md) in Rule and condition builders: Type the rule in your own words and check how each phrase was understood.
 
 ## Tested by agents, not by people
 

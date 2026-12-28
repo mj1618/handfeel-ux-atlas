@@ -89,6 +89,7 @@ The same single column. Questions keep the quote above the answer. In the folded
 - [AI field suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/drafts-in-the-fields.md) in Writing and filling-in help: Empty fields get a suggested answer with its source; accept them one by one or all at once.
 - [Partial submit with held rows](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/hold-only-the-doubtful.md) in Validation and errors: Good rows are sent; the few that look wrong wait in a list for your answer.
 - [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
+- Alternative to [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
 
 ## Tested by agents, not by people
 

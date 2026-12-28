@@ -83,3 +83,4 @@ The same five buttons, 44 px each, stay on top of the box. Text is 16 px so the 
 - [Textarea with counter](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/grows-and-counts.md) in Text fields: The box grows as you type and counts. Text over the limit is marked, not cut off.
 - [Floating toolbar on selection](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/selection-toolbar.md): A clean page with no toolbar. Select words and a small one appears above them.
 - [Markdown editor with preview](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/markdown-with-preview.md): Type plain text with signs such as ## on the left, and see the page on the right.
+- Alternative to [Basic toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/basic-toolbar.md) in Toolbars and menu bars: One row of grouped tools above the content. All of them are always in sight.

@@ -94,6 +94,8 @@ The four figures become two by two. The request box becomes a bar at the bottom,
 - [One-page profile with sections](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/one-page-profile-with-sections.md): Everything on one long page: about, work, services and reviews under each other.
 - [Property and rental listing pages](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md): Judge a home, room, vehicle or thing to hire from its page, then ask for it, book it or go and see it.
 - [Testimonials and social proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.
+- Alternative to [Team page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/team-page.md) in About pages: Photos, names and job titles fill the page, grouped by department.
+- Alternative to [Service packages page](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/service-packages-seller-page.md) in Seller pages in a marketplace: Two or three services as cards with price and days, and one request form.
 
 ## Tested by agents, not by people
 

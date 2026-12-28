@@ -95,6 +95,9 @@ The line becomes one row under the header, 48 px: “Step 4 of 7 Payments”, mi
 - [Accordion form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/folds-as-you-go.md): All steps on one page; a finished one folds to a summary and the next one opens.
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md): Each page asks one question, and your answer decides the next one.
 - [Long form with section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/long-form-with-contents.md) in Form layouts: One long page with a section menu that shows what is done and what is wrong.
+- Alternative to [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
+- Alternative to [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
+- Alternative to [Multi-step checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/multi-step-checkout.md) in Checkouts: Details, delivery and payment are separate pages, with the steps shown on top.
 
 ## Tested by agents, not by people
 

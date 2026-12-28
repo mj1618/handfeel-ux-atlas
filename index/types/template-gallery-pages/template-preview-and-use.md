@@ -84,6 +84,9 @@ The list is the first page, one row per template with two lines. A press opens t
 - [Describe it to start](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/describe-it-to-start.md): Say what you need in a sentence, get three drafts, with close templates under them.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - [Results with preview pane](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-preview-pane.md) in Search results pages: The list stays at the left; the chosen result is open beside it.
+- Alternative to [Template categories sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-categories-sidebar.md): Purposes at the left; the chosen one lists its templates with a line on when to use each.
+- Alternative to [Template picker](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/choose-a-template.md) in First-run questions and templates: Pick a ready set-up for your trade, look inside first, or start empty.
+- Alternative to [Automation templates](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/ready-recipes.md) in Automation builders: Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
 
 ## Tested by agents, not by people
 

@@ -85,6 +85,9 @@ This is the phone form. Sideways, the words move beside the icons and the bar is
 - watch: A vertical list, or pages turned with the crown. No bar: there is no room.
 - tv: A row of words at the top, moved through with left and right.
 - car: At most four large places at the side, words always shown.
+- Equivalent to [Simple navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/links-and-account.md) in Navbars: Logo, a few links with the current one marked, and your account on the right.
+- Equivalent to [Top navigation layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/top-bar-only.md) in App shells: Up to five links on top, the page in a centred column below.
+- Equivalent to [Three-column social layout](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/three-column-social-layout.md) in Feed pages: Groups at the left, the feed in the middle, events and people at the right.
 
 ## Also consider
 

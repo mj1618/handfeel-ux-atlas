@@ -92,3 +92,4 @@ Same order, with expiry and code still side by side. Number keypad for the three
 - [Single-line card field](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/single-line-card-field.md): Number, expiry and code in one box that moves on by itself.
 - [Payment method list](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/payment-method-list.md): Choose card, wallet, bank or invoice; only the chosen one opens.
 - [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
+- Alternative to [Saved cards with new card option](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/saved-card-picker.md): Pick a card you used before, renew its date, or add a new one.

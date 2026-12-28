@@ -91,6 +91,7 @@ Average and stars side by side, then the five bars with 40 px each, then the mar
 - [Trust profile](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/trust-profile.md) in Public profile pages: Rating, finished jobs, answer time and checks first, with a booking box beside them.
 - [Seller panel on the product page](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-panel-on-product-page.md): Press "Sold by" and the seller opens beside the product, not on a new page.
 - [Seller page with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-page-with-tabs.md): Cover and name on top; shop, services, reviews and about in tabs below.
+- Alternative to [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
 
 ## Tested by agents, not by people
 

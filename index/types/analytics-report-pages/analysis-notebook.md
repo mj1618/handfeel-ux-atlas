@@ -82,6 +82,7 @@ One column, no contents list. Edit stands beside the way back. While editing, th
 - [Metric tree](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-tree.md): One figure splits into its causes, column by column, the largest first.
 - [Metric explorer](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-explorer.md): Pick a measure, a split and limits at the side. One large chart answers.
 - [Article and blog post pages](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
+- Alternative to [Step-by-step query builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/step-by-step-query-builder.md) in Report builders: Stack steps such as keep, summarise and sort; each one shows how many rows are left.
 
 ## Tested by agents, not by people
 

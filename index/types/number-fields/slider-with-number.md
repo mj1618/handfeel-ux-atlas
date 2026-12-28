@@ -84,6 +84,8 @@ The thumb grows to 24 px in a strip 44 px high. The box is above the track, so a
 - [Number stepper](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/step-or-type.md): Minus and plus buttons around a number you can also type.
 - [Preset amounts](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
 - [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
+- Alternative to [Pricing calculator](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
+- Alternative to [Range slider with histogram](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/range-over-stock.md): Two handles under a bar chart that shows how many items sit at each price.
 
 ## Tested by agents, not by people
 

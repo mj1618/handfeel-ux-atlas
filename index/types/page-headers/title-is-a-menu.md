@@ -87,6 +87,7 @@ The heading takes the whole row and breaks before the second part, never inside 
 - [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
 - [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
 - [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md): Let people see what they can do with something, and do it.
+- Alternative to [Previous and next period stepper](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/step-through-periods.md) in Date ranges and periods: The period stands between two arrows, so last week is one press away.
 
 ## Tested by agents, not by people
 

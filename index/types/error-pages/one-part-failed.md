@@ -83,6 +83,7 @@ Blocks stand one under the other in the usual order. A failed block shrinks to i
 - [500 page with retry and saved work](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/broken-try-again.md): Shows your unsaved work, keeps it, and tries again by itself.
 - [Progressive loading](https://mj1618.github.io/handfeel-ui-library/index/types/loading/piece-by-piece.md) in Loading states: Each part of the page appears as soon as it is ready, without waiting for the rest.
 - [Alert box](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
+- Alternative to [First-use empty state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
 
 ## Tested by agents, not by people
 

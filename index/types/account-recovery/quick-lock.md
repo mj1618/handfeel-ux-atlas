@@ -89,6 +89,8 @@ The clock shrinks to a bar on top, and the pad gets the space, with keys 76 by 5
 - [Session timeout warning](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/about-to-sign-out.md): A countdown asks if you are still there before it signs you out.
 - [Account chooser](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
 - [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
+- Alternative to [Active sessions list](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
+- Alternative to [Step-up authentication](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
 
 ## Tested by agents, not by people
 

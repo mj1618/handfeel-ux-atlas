@@ -97,6 +97,7 @@ Names on top, the week below with days as rows and morning, midday, evening as c
 - [Interactive hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/try-it-right-here.md) in Hero sections: A small working tool in the hero: move a slider and your own price changes at once.
 - [Try first, sign up later](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/after-the-first-use.md) in Sign-up and joining: Use the product without an account. Enter an email to save your work.
 - [Describe it to start](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/describe-it-to-start.md) in Template gallery pages: Say what you need in a sentence, get three drafts, with close templates under them.
+- Alternative to [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md): One offer and one email field, with no menu and nothing else to click.
 
 ## Tested by agents, not by people
 

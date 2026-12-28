@@ -88,6 +88,9 @@ The preview becomes a low strip that sticks to the top edge while the choices sc
 - [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md): Each option is a card with its price and details, side by side.
 - [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
 - [Appearance settings with previews](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
+- Alternative to [Profile form with preview](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/profile-with-preview.md) in Profile and account security: Edit your photo and details, and see the card that others see change beside it.
+- Alternative to [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
+- Alternative to [Swatch palette](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/preset-swatches.md) in Colour pickers: A small grid of ready colours. Press one and it is chosen.
 
 ## Tested by agents, not by people
 

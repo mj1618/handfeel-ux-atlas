@@ -86,6 +86,9 @@ The new collection fills the first screen: picture, name, line, button, then the
 - [Template gallery pages](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
 - [Hero banner with product rows](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md) in Shop home pages: One big offer on top, then rows of products you can add straight away.
 - [Featured post with card grid](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/featured-post-and-grid.md) in Blog and news front pages: One large post at the top, then all others as cards with pictures.
+- Alternative to [Editorial template collections](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/editorial-template-collections.md) in Template gallery pages: A magazine front: picked sets, new ones and the people who made them.
+- Alternative to [Editor’s weekend picks](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/editor-s-weekend-picks.md) in Event listing pages: Ten events chosen by a named person, each with a reason to go, new every week.
+- Alternative to [Ranked list by votes](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/ranked-list-by-votes.md): Entries are numbered by votes, for the week, the month or the year.
 
 ## Tested by agents, not by people
 

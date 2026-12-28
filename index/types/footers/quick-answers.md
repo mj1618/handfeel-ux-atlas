@@ -84,6 +84,7 @@ The cells become a list: question left, answer right, 60 px or higher. The panel
 - [Multi-column footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/named-columns.md): Contact details first, then three to five groups of links under plain headings.
 - [Accordion](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
 - [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
+- Alternative to [Footer with feedback and next steps](https://mj1618.github.io/handfeel-ui-library/index/types/footers/end-that-helps.md): Asks whether the page helped, offers the next page, then a person to ask.
 
 ## Tested by agents, not by people
 

@@ -88,6 +88,9 @@ Two-line rows: title, then marks, person and date. A Select button shows the box
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
 - [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
+- Alternative to [Task detail page](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/a-page-for-a-task.md): One page for one task: description, subtasks, files, comments and history.
+- Alternative to [Now, next, later roadmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/rough-road-map.md) in Gantt charts, roadmaps and goals: Three columns say what comes first, without promising dates. Customers see the same page.
+- Alternative to [Sprint planning from backlog](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/what-fits-in.md): Move tasks from the backlog into the next two weeks until the days are full.
 
 ## Tested by agents, not by people
 

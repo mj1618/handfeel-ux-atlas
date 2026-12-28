@@ -89,6 +89,9 @@ The last bills come above the form. The box is as wide as the field and its two 
 - [Cross-field validation](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-between-fields.md): When two fields clash, one message joins both and offers ways to settle it.
 - [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md): Delete something without losing the wrong thing.
 - [Duplicate check while creating](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/duplicate-check.md): Existing records that match appear beside the form as you type. Pick one instead.
+- Alternative to [Address verification](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/suggested-correction.md) in Address and place fields: After Continue, the corrected address stands beside yours, with the changes marked.
+- Alternative to [Required fields per stage](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/asks-at-the-door.md) in Sales pipelines: Pick the next stage and fill in only what it needs. Losing a deal asks why.
+- Alternative to [Reply with pre-send checks](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/checks-before-you-send.md) in Message composers: Beside your text: what does not match the order, and which questions are still open.
 
 ## Tested by agents, not by people
 

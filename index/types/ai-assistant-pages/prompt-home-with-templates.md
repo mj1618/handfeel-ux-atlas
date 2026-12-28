@@ -88,6 +88,7 @@ The same order in one column. Cards become rows with lines between them, blanks 
 - kiosk: Only the examples, as large buttons, and blanks as steps with one choice each. No typing.
 - home: It names two things it can do after a request it did not understand, and never reads out a list.
 - email: A weekly mail with one example made from your own work, with a link that opens it filled in.
+- Equivalent to [Prompt suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/start-from-examples.md) in Prompt boxes: Real requests under the box. Press one, change the marked word, send.
 
 ## Also consider
 
@@ -96,6 +97,7 @@ The same order in one column. Cards become rows with lines between them, blanks 
 - [Template gallery pages](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md): Pick a good starting point instead of an empty page.
 - [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md): Tell people why nothing is here, and what to do next.
 - [AI project workspace](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/ai-project-workspace.md): One page holds the files, instructions and chats of one project.
+- Alternative to [Describe it to start](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/describe-it-to-start.md) in Template gallery pages: Say what you need in a sentence, get three drafts, with close templates under them.
 
 ## Tested by agents, not by people
 

@@ -88,3 +88,5 @@ The row holds four or five tools of 40 px and More. The menu comes up from the b
 - [Priority-plus navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/keeps-the-important.md) in Navbars: Links that do not fit move into a More menu, least used first.
 - [Tabs with a More menu](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/rest-under-more.md) in Tabs: Tabs that do not fit go into a More menu at the end of the row.
 - [Ribbon (tabbed toolbar)](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/ribbon.md): Tabs such as Home and Insert, each showing large named tools in labelled groups.
+- Alternative to [Contextual toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/changes-with-selection.md): The row shows only the tools for the thing you selected: text, table or picture.
+- Alternative to [Menu bar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/everything-by-name.md): A row of words such as File, Edit and View, each opening a menu of commands.

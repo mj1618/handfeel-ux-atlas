@@ -90,12 +90,14 @@ The player stays at the top, the search field sticks under it, and the text scro
 - eink: The transcript as an article with times, for reading without the film.
 - voice: Ask "where do they talk about returns" and the player goes there.
 - desktop: Meeting notes in which each line leads back to what was said. See [Ink Authorship Notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/ink-authorship-notes/component.json): Meeting notes that keep your words in dark ink and AI words in grey, with a lens on each line to see its source. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/ink-authorship-notes/)
+- Equivalent to [Video lesson with outline](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/video-lesson-with-outline.md) in Lesson pages: The video on top, its transcript, practice and notes in tabs, all lessons beside it.
 
 ## Also consider
 
 - [Recording with chapters](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md): The recording is a list of named parts with pictures. Press one to play only that.
 - [Player with timed comments](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-timed-comments.md): Comments hang at their second: faces on the time line, the talk beside the video.
 - [Audio player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
+- Alternative to [Customer interview page](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/customer-interview-page.md) in Case study and customer story pages: Questions and answers in the customer’s words, with a film that follows the text.
 
 ## Tested by agents, not by people
 

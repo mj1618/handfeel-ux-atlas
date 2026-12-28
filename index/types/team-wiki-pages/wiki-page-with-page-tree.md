@@ -99,6 +99,7 @@ One column with the page. The tree is behind the menu button at the top left and
 - [Three-column docs](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/three-column-docs.md) in Documentation pages: All pages on the left, the text in the middle, this page's contents on the right.
 - [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
 - [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
+- Alternative to [Verified pages with owners](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/verified-knowledge-pages.md): A bar on each page says who checked it and when. Old pages go back to their owner.
 
 ## Tested by agents, not by people
 

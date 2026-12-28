@@ -90,6 +90,9 @@ The field stays at the top while the list scrolls. The filters share the line be
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
 - [Search with filter tokens](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/words-become-filters.md): Type status:unpaid and it turns into a filter chip inside the search field.
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- Alternative to [Search field](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/search-field.md): A box with a magnifier: type, press Enter, get results.
+- Alternative to [No results state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/nothing-matches.md) in Empty states: Says what was not found and offers to remove one filter at a time.
+- Alternative to [Searchable FAQ](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/searchable-faq.md) in FAQ pages: A search field on top narrows the questions as you type and marks the words.
 
 ## Tested by agents, not by people
 

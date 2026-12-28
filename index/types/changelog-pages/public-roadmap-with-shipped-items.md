@@ -90,6 +90,7 @@ One stage at a time, chosen in tabs with numbers that stay under the header. It 
 - [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
 - [Ranked list by votes](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/ranked-list-by-votes.md) in Directory pages: Entries are numbered by votes, for the week, the month or the year.
 - [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ui-library/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
+- Alternative to [Now, next, later roadmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/rough-road-map.md) in Gantt charts, roadmaps and goals: Three columns say what comes first, without promising dates. Customers see the same page.
 
 ## Tested by agents, not by people
 

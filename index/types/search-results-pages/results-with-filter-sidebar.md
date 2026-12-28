@@ -79,6 +79,9 @@ The sidebar goes. A Filters button with the number in use, and the sort order, s
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
 - [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
 - [Simple results list](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/simple-results-list.md): One list, best match first, with three small menus to narrow it.
+- Alternative to [Tabs by result type](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/tabs-by-result-type.md): One tab per kind of result, each with its own layout and its own count.
+- Alternative to [Product grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- Alternative to [Resource library with filters](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/library-with-filters.md) in Blog and news front pages: Search and tick boxes at the side narrow a long list of posts.
 
 ## Tested by agents, not by people
 

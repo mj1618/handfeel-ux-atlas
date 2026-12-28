@@ -82,6 +82,7 @@ The same popover, as wide as the column, under the field. The ? gets a target of
 - [Show details link](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/details-link.md) in Accordions and show more: One small link in the page; press it and a short explanation opens right below.
 - [Tooltip](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/name-of-the-icon.md): Point at an icon or focus it, and a small label says its name and shortcut.
 - [Alert dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-thing-to-know.md) in Dialogs: One important message in the middle, with a button to answer it.
+- Alternative to [Help widget](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/in-the-corner.md) in Help centres, articles and portals: A Help button in the corner opens answers for this page, and a person if they fail.
 
 ## Tested by agents, not by people
 

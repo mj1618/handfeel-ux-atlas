@@ -89,6 +89,9 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 - [Progress and long jobs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
 - [Buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md): Let someone press to do something, and see that it worked.
 - [Persistent error toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/persistent-error-toast.md): An error stays until you retry or close it, and is kept in a Messages list.
+- Alternative to [Loading button](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/reports-its-own-progress.md) in Buttons: Shows a spinner while it works, then says it is done or failed.
+- Alternative to [Inline progress bar with count](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/count-in-place.md) in Progress and long jobs: A bar where you pressed the button, with "340 of 1,250" and the time left.
+- Alternative to [Background task tray](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/goes-to-the-tray.md) in Progress and long jobs: A button in the top bar lists every running job, on whichever page you are.
 
 ## Tested by agents, not by people
 

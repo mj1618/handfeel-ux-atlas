@@ -86,6 +86,7 @@ Two columns, no more. Two selects on top choose who is left and right, with name
 - foldable: One product on each half, rows level with each other across the fold.
 - kiosk: In the shop: scan two products and see them side by side on the screen.
 - voice: "The Halden is 70 dollars more than the Otto. Its guarantee is 10 years instead of 5." One difference at a time.
+- Equivalent to [Specification-first product page](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.
 
 ## Also consider
 
@@ -95,6 +96,7 @@ Two columns, no more. Two selects on top choose who is left and right, with name
 - [Product list with specs](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
 - [Feature comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
 - [Key facts first listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/key-facts-first-listing.md) in Property and rental listing pages: A table of costs, size, rules and gaps comes first; pictures stand beside it.
+- Alternative to [Compare with similar products](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/compare-with-similar-products.md) in Related products and add-ons: A table with this product first and three similar ones beside it, line by line.
 
 ## Tested by agents, not by people
 

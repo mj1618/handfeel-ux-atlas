@@ -83,6 +83,8 @@ One field per row: name left, figure right, the line below at 60 px over the ful
 - [Metric tabs over a chart](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/tiles-switch-the-chart.md): Press a number and the large chart below switches to it.
 - [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md): A number with one line that says better or worse than before, and by how much.
 - [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
+- Alternative to [Line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
+- Alternative to [Small multiples](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/small-multiples.md) in Line charts and trends: One small chart for each thing, in a grid; pointing at one reads the same week in all.
 
 ## Tested by agents, not by people
 

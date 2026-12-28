@@ -85,12 +85,15 @@ This is the phone form. Sideways the bar is 44 px high and the sheet scrolls. On
 - watch: The two or three favourites first, then one row that says All.
 - car: Four fixed places. No changing while driving.
 - tv: Favourites first in the row, All as the last one.
+- Equivalent to [Collapsible icon sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folds-to-icons.md) in Sidebars: One click shrinks the menu to icons. Hover an icon to see its name.
+- Equivalent to [Responsive sidebar and bottom bar](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/tabs-below-on-phone.md) in App shells: A sidebar on a computer, a bar with four places at the bottom of a phone.
 
 ## Also consider
 
 - [Bottom tab bar](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bottom-bar.md): Three to five main places in a fixed bar at the bottom, always in view.
 - [Hamburger menu](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/menu-drawer.md): A Menu button opens a panel from the side with every place in it.
 - [Tabs with a More menu](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/rest-under-more.md) in Tabs: Tabs that do not fit go into a More menu at the end of the row.
+- Alternative to [Scrollable tabs at the top](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/scrolling-row.md): All places in one row at the top. Scroll the row or swipe the page to the next.
 
 ## Tested by agents, not by people
 

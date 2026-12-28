@@ -100,6 +100,9 @@ The same bar at the bottom, 64 px high, above the keyboard when it is open. It s
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md): No Save button. A line beside the title says Saving, Saved or Not saved.
 - [Toggle switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-saves-itself.md) in Checkboxes and switches: Slide it on or off; it saves by itself, so there is no Save button.
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
+- Alternative to [Save and Cancel buttons](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/save-button.md): Save and Cancel stand under the form. The result appears right beside them.
+- Alternative to [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- Alternative to [Two-column edit page](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/two-column-edit-page.md) in Form layouts: Main fields in a wide column, status, dates and owner in a narrow one beside it.
 
 ## Tested by agents, not by people
 

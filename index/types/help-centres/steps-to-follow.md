@@ -79,6 +79,7 @@ The picture stands above its text at full width. The bar sits at the lower edge 
 - watch: One step at a time, turn the crown for the next, a tap on the wrist when a waiting time is over.
 - voice: “Next”, “back”, “say that again”, with the hands busy.
 - spatial: The arrow stands on the real part.
+- Equivalent to [FAQ links to answer pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
 
 ## Also consider
 
@@ -86,6 +87,7 @@ The picture stands above its text at full width. The bar sits at the lower edge 
 - [Guided troubleshooter](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/guided-troubleshooter.md): One question at a time leads to the likely cause and its cure, or to a person.
 - [How-to page (task recipe)](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/task-recipe-page.md) in Documentation pages: One question per page: the working answer first, the explanation below it.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- Alternative to [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
 
 ## Tested by agents, not by people
 

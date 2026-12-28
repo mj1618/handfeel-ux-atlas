@@ -92,6 +92,8 @@ One column. The side column becomes one row under the box, "14 files and instruc
 - [Chat beside a document canvas](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-document-canvas.md): The text it writes opens beside the chat, and you can edit it there yourself.
 - [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
 - [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
+- Alternative to [Prompt home with templates](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/prompt-home-with-templates.md): A start page with one large question box and ready-made examples to fill in.
+- Alternative to [Prompt with attached context](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/choose-what-it-reads.md) in Prompt boxes: Type @ to add customers, reports or files to the question, and see how much still fits.
 
 ## Tested by agents, not by people
 

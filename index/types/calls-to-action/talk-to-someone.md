@@ -87,3 +87,4 @@ One column: person first, then the panel. Three times in a row, 44 px high, all 
 - [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
 - [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
 - [Contact form with topic routing](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/contact-that-sorts.md): Pick a topic above the message: it shows a quick answer, the right field and who will reply.
+- Alternative to [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.

@@ -90,6 +90,7 @@ The same order in one column, with the two buttons side by side. Cancel stays wh
 - [Spinner](https://mj1618.github.io/handfeel-ui-library/index/types/loading/spinner.md): A small turning circle where the content or the result will appear.
 - [Inline progress bar with count](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/count-in-place.md) in Progress and long jobs: A bar where you pressed the button, with "340 of 1,250" and the time left.
 - [Notify when ready](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
+- Alternative to [Waiting for data state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/waiting-for-data.md) in Empty states: Shows that it is connected, when to expect data, and how to test it.
 
 ## Tested by agents, not by people
 

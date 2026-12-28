@@ -87,6 +87,8 @@ The link gets the full width with two buttons below. The role gets a full line, 
 - [Sign-up with team discovery](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/finds-your-team.md) in Sign-up and joining: After you confirm your work email, it lists the teams you can join.
 - [Share link with expiry and password](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
 - [Request access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/ask-to-get-in.md) in Sharing and access: Somebody without access asks for it. The owner lets them in or says no.
+- Alternative to [Invitation sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/by-invitation.md) in Sign-up and joining: Shows who invited you and to what. You only choose a password.
+- Alternative to [General access selector](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/audience-first.md) in Sharing and access: One sentence says who can open it. Choose a wider or narrower audience below.
 
 ## Tested by agents, not by people
 

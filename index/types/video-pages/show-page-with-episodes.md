@@ -98,6 +98,7 @@ Picture 96 px beside the name, text and buttons below. Each row has picture, tit
 - [Recording with chapters](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md): The recording is a list of named parts with pictures. Press one to play only that.
 - [Course modules list](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/course-modules-list.md) in Course home pages: All modules in order; the current one is open and every lesson shows done, next or locked.
 - [Blog and news front pages](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md): See what is new and pick something worth reading.
+- Alternative to [Audio player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
 
 ## Tested by agents, not by people
 

@@ -81,12 +81,15 @@ The summary leaves the page. A bar at the bottom shows the amount, "so far, befo
 - phone: A bar with the amount and the button, and a sheet with the lines.
 - phone: The thing itself is the form: press a part of the picture to change it, the price follows. See [Half-and-Half Pizza Builder](https://mj1618.github.io/handfeel-ui-library/components/phone/half-and-half-pizza-builder/component.json): Build a pizza by putting each topping on the left half, the whole or the right half, and watch it land there. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/half-and-half-pizza-builder/)
 - kiosk: The picture is large and on top, choices are big tiles below, the total stays at the foot.
+- Equivalent to [Accordion form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
 
 ## Also consider
 
 - [Quote builder with margin](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/lines-and-margin.md) in Quotes and approvals by customers: Type the lines of a quote and see beside them what you earn. The customer never does.
 - [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
 - [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
+- Alternative to [Full-page invoice form](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/full-page-form.md) in Invoice editors: Fill in customer, dates and a wide table of lines on one page, then review and send.
+- Alternative to [Invoice form with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/form-beside-the-paper.md) in Invoice editors: Fill in a short form on the left and watch the finished invoice on the right.
 
 ## Tested by agents, not by people
 

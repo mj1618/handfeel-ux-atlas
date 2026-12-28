@@ -82,3 +82,4 @@ The versions open in a sheet from "Other versions". The restore button is fixed 
 - [Record history panel](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/record-history-panel.md): A panel beside the record lists each save: who, when, and every old and new value.
 - [Draft and publish](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
 - [Undo an import or bulk change](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/undo-bulk-change.md): Choose a past import, see what each record goes back to, and put hundreds back at once.
+- Alternative to [Version history](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/version-history.md) in Versions and suggested changes: Pick an earlier version from a list, see what changed, and restore all or one paragraph.

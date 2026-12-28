@@ -93,6 +93,7 @@ One column: text box, role, then the groups. The bar with the cost and a full-wi
 - [Invite link and domain join](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/link-or-domain.md): Share one link, or let anybody with your company email join, within limits you set.
 - [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md): Give each company directory group a role. People come, change and go with the group.
 - [Invitation sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/by-invitation.md) in Sign-up and joining: Shows who invited you and to what. You only choose a password.
+- Alternative to [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
 
 ## Tested by agents, not by people
 

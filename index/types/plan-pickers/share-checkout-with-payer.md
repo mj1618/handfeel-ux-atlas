@@ -112,6 +112,8 @@ One column: plans, who pays, address, note, then the email folded to its heading
 - [Purchase order checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
 - [Share link with expiry and password](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
 - [Payment method manager](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/cards-on-file.md) in Billing, payment methods and cancelling: A list of saved cards that says which one is charged next and which one is the backup.
+- Alternative to [Payment link page](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/amount-first-payment-link.md) in Pay an invoice online: The amount in large figures, who asks for it, and one button to pay. Details are folded.
+- Alternative to [Forward to the person who pays](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/approve-then-pay.md) in Pay an invoice online: Check the invoice, add a note, and send it to a colleague who pays.
 
 ## Tested by agents, not by people
 

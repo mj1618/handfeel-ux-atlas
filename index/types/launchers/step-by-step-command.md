@@ -83,3 +83,4 @@ Fills the screen. Tokens wrap onto more lines and are 44 px high. If most people
 - [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md): Press Cmd+K, type a few letters, and open a page or start an action.
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- Alternative to [Searchable menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.

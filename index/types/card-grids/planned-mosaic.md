@@ -77,12 +77,15 @@ Two columns. The large and wide tiles take the full width, the two number tiles 
 - tablet: Three or four columns, planned separately for upright and sideways.
 - tv: Six tiles at most, moved through with the arrows, large text.
 - watch: One tile per screen, in order of importance.
+- Equivalent to [Portfolio grid profile](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/portfolio-grid-profile.md) in Public profile pages: A page full of work pictures, with the person in one slim line on top.
 
 ## Also consider
 
 - [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md): Cards of one size, with picture, name and facts always in the same place.
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
 - [Customisable widget dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
+- Alternative to [Featured post with card grid](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/featured-post-and-grid.md) in Blog and news front pages: One large post at the top, then all others as cards with pictures.
+- Alternative to [Bento feature grid](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/bento-feature-grid.md) in Feature sections: Tiles of different sizes, each with a cropped picture; the biggest matters most.
 
 ## Tested by agents, not by people
 

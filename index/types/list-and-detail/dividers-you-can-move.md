@@ -86,6 +86,7 @@ No lines to drag. The list is one screen. The item is the next, with two tabs, M
 - foldable: The fold is the divider. See [Off-Screen App Canvas](https://mj1618.github.io/handfeel-ui-library/components/foldable/offscreen-app-canvas/component.json): Three full-size apps share a canvas wider than the screen; tap the sliver at the edge to slide it into view. [Demo](https://mj1618.github.io/handfeel-ui-library/components/foldable/offscreen-app-canvas/)
 - desktop: Whole windows share the screen and slide instead of shrinking. See [Scrolling Tile Strip](https://mj1618.github.io/handfeel-ui-library/components/desktop/scrolling-tile-strip/component.json): Tile windows in columns on an endless sideways strip, so opening one more never shrinks the ones you are using. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/scrolling-tile-strip/)
 - phone: Two tabs take the place of two panes. See [Segmented controls and toggles](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md): Switch between a few close choices, or turn several on and off.
+- Equivalent to [Board with backlog panel](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/backlog-beside-board.md) in Kanban boards: A ranked list of later work sits beside the board. Send tasks over when ready.
 
 ## Also consider
 

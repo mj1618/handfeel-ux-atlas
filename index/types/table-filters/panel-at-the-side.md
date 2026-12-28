@@ -87,6 +87,9 @@ Under 860 px the panel leaves the page. A "Filters: 3 on" button opens the same 
 - [Filter sheet with result count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/sheet-with-a-count.md): One button opens all filters in a sheet; "Show 34 companies" applies them.
 - [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
 - [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
+- Alternative to [Simple list with search and filters](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
+- Alternative to [Results with filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
+- Alternative to [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
 
 ## Tested by agents, not by people
 

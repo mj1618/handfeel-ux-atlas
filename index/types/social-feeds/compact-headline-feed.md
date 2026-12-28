@@ -75,12 +75,14 @@ Two or three lines for each row: title (two lines at most), then answers, age an
 - phone: Rows of two lines; a swipe votes or saves. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
 - eink: Works as it is: text only, one page of titles after another.
 - terminal: A numbered list; type the number to open it.
+- Equivalent to [Latest discussions list](https://mj1618.github.io/handfeel-ui-library/index/types/forum-home-pages/latest-discussions-list.md) in Forum and community home pages: All topics in one table, the last answered on top, with a line at your last visit.
 
 ## Also consider
 
 - [Single-column feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/single-column-feed.md): One post under another, newest first, with a clear end after the new ones.
 - [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
 - [Daily digest](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/daily-digest-feed.md): Once a day, one finished page: open questions, the best posts, the rest as titles.
+- Alternative to [Multi-column deck](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/multi-column-deck.md): Several feeds side by side, each scrolling on its own; you choose the columns.
 
 ## Tested by agents, not by people
 

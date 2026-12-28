@@ -87,6 +87,8 @@ The line keeps both rows and goes under the title of the item at full width. The
 - [Profile hover card](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/card-on-hover-or-press.md): Hover or press a name to see a small card with role, local time and contact buttons.
 - [Searchable staff directory](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/search-by-what-they-do.md) in Staff directories and org charts: One search over all staff by name, job or topic, with who is working today in each row.
 - [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- Alternative to [Avatar stack with list](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/stack-that-opens.md): Overlapping avatars and “+9”; press them to see, add or remove everybody.
+- Alternative to [Staff photo grid by team](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/staff-photo-grid-by-team.md) in Staff directories and org charts: Large photos with name and job, grouped by team, your own team first.
 
 ## Tested by agents, not by people
 

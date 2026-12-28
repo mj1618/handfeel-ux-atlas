@@ -88,6 +88,7 @@ The tabs become a strip that scrolls sideways and is cut in the middle of a word
 - [Next step first](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/next-step-first-portal.md): The most urgent request is open on the page, ready to answer. The rest waits below.
 - [Account overview with sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/account-overview-with-side-menu.md) in My account pages: A sidebar lists the sections. The overview shows the current order and subscription.
 - [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
+- Alternative to [Project timeline](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/project-timeline-portal.md): All steps from start to finish, with dates, photos, today, and what each step needs.
 
 ## Tested by agents, not by people
 

@@ -92,6 +92,9 @@ Open orders one under the other, title in 20 px, buttons full width right under 
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
 - [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
 - [Sections by status](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/sections-by-status.md) in List pages (index pages): Rows grouped under their status, each with a button for the next step.
+- Alternative to [Upcoming and past list](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/upcoming-and-past-list.md) in My bookings and trips pages: Tabs for coming up, past and cancelled. One row per booking, grouped by date.
+- Alternative to [Confirmation with order editing](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-order-editing.md) in Order confirmation and thank-you pages: Each part of the order has a Change button until packing starts: size, quantity, address, day.
+- Alternative to [Contextual help on an order](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/contextual-help.md) in Chat widgets and live chat: Press Get help on the order itself, pick the problem and choose a solution there.
 
 ## Tested by agents, not by people
 

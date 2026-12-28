@@ -88,6 +88,8 @@ Three lines per row: name with the difference at the right, the bar with its mar
 
 - [Stat with goal progress](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
+- Alternative to [Comparative statement](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/comparative-statement.md) in Financial reports and ledgers: The statement with last year, last month or the plan beside it, and large changes marked.
+- Alternative to [Forecast by close date](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-will-come-in.md) in Sales pipelines: One column per month against its goal. Drag a deal to the month it will close.
 
 ## Tested by agents, not by people
 

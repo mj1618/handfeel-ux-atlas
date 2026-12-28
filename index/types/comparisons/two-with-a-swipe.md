@@ -77,6 +77,8 @@ This is the phone form. Name of the fact above, two values below it side by side
 - foldable: One on each side of the fold, values lined up across it.
 - watch: One fact on each screen, two values one above the other; turn the crown for the next fact.
 - tv: Left and right change the right side, up and down move through the facts.
+- Equivalent to [Compare with similar products](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/compare-with-similar-products.md) in Related products and add-ons: A table with this product first and three similar ones beside it, line by line.
+- Equivalent to [Compare both systems](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/compare-both-sides.md) in Integrations, API keys and webhooks: Put both systems side by side and see which records are missing or different.
 
 ## Also consider
 
@@ -84,6 +86,7 @@ This is the phone form. Name of the fact above, two values below it side by side
 - [Us versus them page](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/us-versus-them-page.md): Your product against one named rival, also where the rival is better.
 - [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
 - [Feature comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
+- Alternative to [Side-by-side diff](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/side-by-side-diff.md) in Versions and suggested changes: Old version left, new version right, line by line, with unchanged lines folded away.
 
 ## Tested by agents, not by people
 

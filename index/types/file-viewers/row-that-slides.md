@@ -84,3 +84,4 @@ One card and a bit of the next, moved with the thumb. The two buttons and the co
 - [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/image-gallery-with-thumbnails.md): One large picture in the page with small ones below it; press a small one to swap.
 - [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
 - [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
+- Alternative to [Masonry grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.

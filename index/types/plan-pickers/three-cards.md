@@ -93,6 +93,9 @@ The columns become one stacked frame in the same order. Name and price share the
 - [Trial timeline](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/trial-as-a-line.md): See the dates of the free days, the reminder and the first charge on one line.
 - [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
 - [Share checkout with the payer](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/share-checkout-with-payer.md): Pick the plan, then send a link so the person with the company card can pay.
+- Alternative to [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
+- Alternative to [Fare and room rate table](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/room-and-rate-table.md) in Travel and availability results pages: Flights or rooms down, rates across: press the price with the conditions you want.
+- Alternative to [Audience split home page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/audience-split-home-page.md) in Landing pages: Visitors pick their group first, and each group gets its own page and button.
 
 ## Tested by agents, not by people
 

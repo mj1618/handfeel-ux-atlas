@@ -95,6 +95,7 @@ Cover of 112 px, logo of 64 px beside the name, two equal buttons, facts in two 
 - [Storefront with product grid](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-storefront-with-product-grid.md): A slim header with the seller, then all their products with kinds beside them.
 - [Profile header with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/profile-header-with-tabs.md) in Public profile pages: Name and picture on top; projects, services, reviews and more in tabs below.
 - [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
+- Alternative to [Reviews-first seller page](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/reviews-first-seller-page.md): Score, star bars and newest reviews come first; products stand beside them.
 
 ## Tested by agents, not by people
 

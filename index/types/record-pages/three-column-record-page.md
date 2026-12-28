@@ -90,6 +90,7 @@ Header, next step, then three equal tabs: Activity, Details, Related. Activity i
 - [Customer context panel](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-context-panel.md) in Customer profiles and duplicates: A narrow panel beside the message shows who is writing and what is open.
 - [Three-pane layout](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
 - [Record page with related documents bar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/related-documents-bar.md): Quote, order, invoice and payment in one row, with the missing one marked.
+- Alternative to [Company page with contacts by role](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/company-page-with-contacts.md) in Customer profiles and duplicates: One page per company: who to contact for what, filtered by location.
 
 ## Tested by agents, not by people
 

@@ -89,12 +89,14 @@ No bar of tabs. On top is the name of what is open and a button with the number 
 - desktop: Small windows docked at the bottom, for writing while looking at something else. See [Docked windows](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
 - terminal: A line of numbered names. Alt and the number goes there.
 - tv: Not used. A row of recent things on the start screen does this job.
+- Equivalent to [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 
 ## Also consider
 
 - [Docked windows](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
 - [Customizable sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
+- Alternative to [Workspace rail](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/workspace-rail.md) in Account and workspace switchers: All your companies stay in a strip at the left, with a count of what is new in each.
 
 ## Tested by agents, not by people
 

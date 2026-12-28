@@ -89,6 +89,9 @@ The list is one column; every question is a line of 48 px with 16 px text. The a
 - [FAQ accordion](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-accordion.md): Questions are closed lines; press one and its answer opens right below.
 - [Article and blog post pages](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
 - [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+- Alternative to [Best answer first (Q&A)](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/best-answer-first.md) in Discussion and question pages: The accepted answer comes right under the question, the others follow by votes.
+- Alternative to [Help topics grid](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-topics-grid.md) in Help centres, articles and portals: Eight topics as cards, each with the three articles people read most.
+- Alternative to [FAQ with all answers open](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/open-question-list.md): Every answer is open on one page, with a list of links to jump from on top.
 
 ## Tested by agents, not by people
 

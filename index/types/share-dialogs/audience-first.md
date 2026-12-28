@@ -87,6 +87,8 @@ A sheet from the bottom. The sentence stays on top, the role takes a line of its
 - [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
 - [Publish to the web](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/publish-to-web.md): Make a public page from a private document, with a preview of what everybody will see.
 - [Invite link and domain join](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
+- Alternative to [Named collections](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/named-collections.md) in Saved items and wish list pages: Saved things sit in lists you name, each shown as a card with four pictures.
+- Alternative to [Share link with expiry and password](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-with-limits.md): One link with an end date and a password. See how often it was opened, or turn it off.
 
 ## Tested by agents, not by people
 

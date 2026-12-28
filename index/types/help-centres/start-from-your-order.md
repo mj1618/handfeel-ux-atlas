@@ -89,6 +89,8 @@ The same order of things in one column. The strip with the order stays on top, b
 - [My support requests](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/your-own-requests.md): Everything you asked support, sorted by whose turn it is, with the thing they need on top.
 - [Order history pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
 - [Returns and refunds](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds.md): Take something back and return the right amount of money.
+- Alternative to [Self-service return request](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/self-service-return-request.md) in Returns and refunds: The customer picks items, a reason and what they want, and gets a return code at once.
+- Alternative to [Help centre by product or audience](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-centre-by-product-or-audience.md): First pick your product or your role; then you see only the articles that fit.
 
 ## Tested by agents, not by people
 

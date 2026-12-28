@@ -85,3 +85,4 @@ One column in the same order, reasons as large buttons that wrap, Last changes a
 - [Barcode stocktake](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/count-with-a-scanner.md): Scan item after item along the shelf; only at the end you see which counts differ.
 - [Stock by location](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/counts-by-place.md): Every product shows what can be sold; open it to see where it is and what is promised.
 - [Number stepper](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/step-or-type.md) in Number, money and slider fields: Minus and plus buttons around a number you can also type.
+- Alternative to [Receive purchase order](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/what-arrived.md): The order is the checklist: press All here, and type only what is missing or damaged.

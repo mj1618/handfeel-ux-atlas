@@ -91,6 +91,7 @@ Under 980 px the file goes. Each step shows only its new lines in a box, with Wh
 - [Split-screen lesson with exercise](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/split-screen-lesson-with-exercise.md) in Lesson pages: Explanation and task on the left, the place to do it on the right, answers at once.
 - [Checklist card on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
 - [Step-by-step help article](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/steps-to-follow.md) in Help centres, articles and portals: Every step has a picture; the current one is marked and a bar takes you to the next.
+- Alternative to [Reading lesson page](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/reading-lesson-page.md) in Lesson pages: One text from top to bottom, with a short check between the parts and practice at the end.
 
 ## Tested by agents, not by people
 

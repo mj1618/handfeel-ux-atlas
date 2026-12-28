@@ -90,6 +90,7 @@ The same steps, one per screen. The address line may wrap to two lines instead o
 - [Single sign-on (SSO)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/company-sign-in.md): Type your work email and sign in on your company’s own page.
 - [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
 - [Sign-up with team discovery](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/finds-your-team.md) in Sign-up and joining: After you confirm your work email, it lists the teams you can join.
+- Alternative to [Social sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/providers-first.md): Buttons to continue with an account you already have, with the last used one marked.
 
 ## Tested by agents, not by people
 

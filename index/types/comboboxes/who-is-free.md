@@ -80,6 +80,7 @@ Full screen with the same groups in one scroll, 60 px rows. The question about a
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md): Type a few letters and the list narrows; Enter takes the highlighted row.
 - [Reschedule overdue items](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/spread-the-overdue.md) in Work queues and triage: Late work is laid over the coming days that have room. You see every new date first.
 - [Meeting time finder](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
+- Alternative to [Assignee picker](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/assignee-picker.md) in People and avatars: Press the avatar to search people and give the task to somebody else.
 
 ## Tested by agents, not by people
 

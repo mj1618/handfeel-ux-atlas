@@ -98,6 +98,9 @@ The picture is left out. One column, controls 44 px high, field text 16 px so th
 - [Email-first sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-first.md) in Sign-in: Type your email first, then get the right next step: password, SSO or sign-up.
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
 - [Application with approval](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/steps-with-approval.md): Apply in steps, then follow a status page until someone approves you.
+- Alternative to [Email and password sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-and-password.md) in Sign-in: Type email and password in one form, then sign in.
+- Alternative to [Social sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/providers-first.md) in Sign-in: Buttons to continue with an account you already have, with the last used one marked.
+- Alternative to [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
 
 ## Tested by agents, not by people
 

@@ -78,6 +78,8 @@ Both columns stay next to each other with smaller pictures and short lists. In t
 - [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md): Tell a visitor what this is, who it is for and what to do next.
 - [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
 - [Verdict-first comparison page](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/verdict-first-comparison-page.md): Says which one is best for whom at the top; table and reasons follow.
+- Alternative to [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
+- Alternative to [Objection-handling FAQ with proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/doubts-answered.md) in Testimonials and social proof: The five worries people have, each with a short answer and its proof in the same row.
 
 ## Tested by agents, not by people
 

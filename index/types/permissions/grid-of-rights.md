@@ -87,3 +87,6 @@ One role at a time, chosen at the top, with its value at the right of each permi
 - [Predefined roles](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/ready-roles.md): Pick a role by reading what it can and cannot do, then give it to someone.
 - [Member page with access by location](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/member-page.md) in Team members and invitations: Open one person, set what they may do in each location, then save.
 - [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md): Let someone turn things on or off, or tick any number of choices.
+- Alternative to [Checkbox group with select all](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
+- Alternative to [API key manager](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/keys-shown-once.md) in Integrations, API keys and webhooks: Create a named key with limits, copy it once, and replace it without a gap.
+- Alternative to [View as another user](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/view-as-user.md): See the product with somebody else’s access, and ask why something is hidden.

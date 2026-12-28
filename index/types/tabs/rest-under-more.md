@@ -87,6 +87,9 @@ The same rule leaves three or four names and More at 390 px. The menu has 44 px 
 - [Vertical tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/down-the-side.md): Section names in a list on the left, with groups and a tick when complete.
 - [Overflow toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/folds-into-more.md) in Toolbars and menu bars: When the row gets narrow, the least used tools move into a More menu.
 - [Bottom tab bar with More](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bar-with-more.md) in Phone navigation: Four places in the bar, the rest in a sheet under More. You choose which four.
+- Alternative to [Saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-as-tabs.md) in Saved views and columns: Saved views stand as tabs above the table. A dot marks one you changed.
+- Alternative to [Priority-plus navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/keeps-the-important.md) in Navbars: Links that do not fit move into a More menu, least used first.
+- Alternative to [Segmented control that becomes a dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/folds-to-a-menu.md) in Segmented controls and toggles: A row of choices when there is room; one dropdown button when there is not.
 
 ## Tested by agents, not by people
 

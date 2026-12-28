@@ -98,3 +98,4 @@ The tree fills the screen with rows of 46 px and a 44 px arrow. Choosing opens t
 - [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
 - [Tree select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/tree-in-a-list.md) in Selects: A folder tree inside a dropdown; pick any level, wide or exact.
 - [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/nested-drag.md): Drag up or down to change the order, and right to put a row inside the one above.
+- Alternative to [Move-to dialog](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pick-a-new-place.md): Choose the new folder in a dialog, with recent ones first and the full path shown.

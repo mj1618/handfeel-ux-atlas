@@ -87,6 +87,9 @@ It fills the width in equal parts, 44 px high. Three or four short words fit at 
 - [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md): Switch between sections of the same page or record.
 - [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing from a list.
 - [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md): Let someone choose one of a few options, with all of them in view.
+- Alternative to [Native select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
+- Alternative to [Radio button list](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
+- Alternative to [Grid and list toggle](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/grid-or-list.md) in Card grids: One button switches the same items between picture cards and rows.
 
 ## Tested by agents, not by people
 

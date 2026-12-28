@@ -82,6 +82,7 @@ The panel is a sheet at the bottom with the task as its title, a close button an
 - [Date input with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
 - [Tasks grouped by due date](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
 - [Relative date](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/relative-date.md): Set 3 days before Launch, and the date moves when Launch moves.
+- Alternative to [Send later and undo send](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/when-and-how.md) in Message composers: An arrow beside Send: tomorrow morning, or send and close. Undo for 10 seconds.
 
 ## Tested by agents, not by people
 

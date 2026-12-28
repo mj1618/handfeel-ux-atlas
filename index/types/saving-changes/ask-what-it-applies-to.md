@@ -110,6 +110,7 @@ The panel is a sheet from the bottom with the same order. Back and the button sh
 - [Draft and publish](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md): Edits go into a draft. The live page changes only when you press Publish.
 - [Apply edit to similar rows](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
 - [Inherited settings with overrides](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
+- Alternative to [Effective-dated rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/from-a-date.md) in Shipping zones and tax rates: Every rate is a line in time: plan the next one now, and old orders keep theirs.
 
 ## Tested by agents, not by people
 

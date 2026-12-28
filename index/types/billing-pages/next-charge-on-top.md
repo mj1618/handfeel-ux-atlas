@@ -92,6 +92,9 @@ One column: payment, the three rows, invoices as cards with number and amount on
 - [Itemised usage bill](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/bill-so-far.md): The bill of the running month, item by item, with an estimate of where it will end.
 - [Subscription management page](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/subscription-control-page.md) in My account pages: Opens on the next delivery: swap, skip, reschedule or pause it, and see the price.
 - [Plan change with proration](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.
+- Alternative to [Payment method manager](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/cards-on-file.md): A list of saved cards that says which one is charged next and which one is the backup.
+- Alternative to [Trial timeline](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/trial-as-a-line.md) in Pricing and plan pickers: See the dates of the free days, the reminder and the first charge on one line.
+- Alternative to [Recurring invoice](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/by-itself-every-month.md) in Invoice editors: Set the lines and the rhythm once, and see the real dates and amounts to come.
 
 ## Tested by agents, not by people
 

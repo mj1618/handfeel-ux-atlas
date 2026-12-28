@@ -82,6 +82,7 @@ The same. The mail app is on the phone, so the link is the main way and the code
 - phone: A text with a code instead of a mail, filled in by the keyboard.
 - email: The mail is half of the design: button first, code second, how long, and what if it was not you.
 - tv: The code goes the other way: shown on the TV, typed on the phone. See [QR code sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/scan-with-your-phone.md): Scan a code with a phone that is already signed in, and confirm there.
+- Equivalent to [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
 
 ## Also consider
 
@@ -89,6 +90,8 @@ The same. The mail app is on the phone, so the link is the main way and the code
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
 - [Password reset by email link](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
 - [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
+- Alternative to [Password reset by code](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/code-on-the-same-page.md) in Password reset and session timeout: Type a six-digit code and a new password without leaving the page.
+- Alternative to [Find one booking by its number](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/find-by-reference.md) in My bookings and trips pages: No account: type the booking number and last name, and that one booking opens.
 
 ## Tested by agents, not by people
 

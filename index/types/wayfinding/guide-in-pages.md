@@ -80,6 +80,7 @@ Same order, but the list is folded to its line and opens in place, one column wi
 - eink: Turn by chapter, with your place pinned. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/)
 - watch: One card for each part; swipe for the next.
 - voice: Reads one part, then asks "Next is Pay. Go on?".
+- Equivalent to [Single-page manual](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/single-page-manual.md) in Documentation pages: The whole manual on one page, with a contents list and a search inside it.
 
 ## Also consider
 
@@ -87,6 +88,7 @@ Same order, but the list is folded to its line and opens in place, one column wi
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md): Let someone move through a long list and find their place again.
 - [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+- Alternative to [Recording with chapters](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
 
 ## Tested by agents, not by people
 

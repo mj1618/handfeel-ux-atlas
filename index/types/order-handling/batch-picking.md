@@ -75,9 +75,11 @@ Made for it. The shelf code, the number and the cart fill one screen without scr
 ## The same job elsewhere
 
 - watch: Shelf code and number on the wrist, with both hands free. See [List on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/component.json): Turn the crown through today's few rows, open one, and keep turning to read the next without going back. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stacked-lists-on-watch/)
+- Equivalent to [Full-screen packing mode](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/full-screen-packing-mode.md) in Shop admin order pages: One box fills the screen; press each item as it goes in, print, next box.
 
 ## Also consider
 
 - [Scan-to-pack station](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/scan-to-pack.md): Scan each item as it goes in the box; a wrong or extra item is caught at once.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
+- Alternative to [Daily dispatch checklist](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/daily-dispatch-checklist.md) in Shop admin order pages: The day in five steps, from stuck orders to counting parcels with the courier.

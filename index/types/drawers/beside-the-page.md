@@ -83,6 +83,7 @@ Under 860 px the panel covers the list like a page, with "Orders" and a back arr
 - phone: The record is its own page, with previous and next in the head so nobody has to go back to the list each time. See [Menu as the home screen](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/one-list-then-in.md) in Phone navigation: The first screen is a list of all places. Each one opens full screen, with Back.
 - tablet: List and detail as two fixed panes in landscape, one at a time in portrait. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - desktop: An inspector pane or a second window that follows the selection.
+- Equivalent to [Help widget with search first](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/help-first-widget.md) in Chat widgets and live chat: Opens on a search and articles for this page. A person is one press below.
 
 ## Also consider
 
@@ -91,6 +92,8 @@ Under 860 px the panel covers the list like a page, with "Orders" and a back arr
 - [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - [Record page with previous and next](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
+- Alternative to [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
+- Alternative to [Edit form in side panel](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/beside-the-list.md) in Form layouts: The form opens in a panel on the right while the list stays in view.
 
 ## Tested by agents, not by people
 

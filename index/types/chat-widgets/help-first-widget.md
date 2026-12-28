@@ -86,6 +86,7 @@ Almost full screen, like the chat window. The field is 16 px text so the page do
 - [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/bot-to-human.md): A bot asks short questions, looks things up, then passes it all to a person.
 - [Searchable FAQ](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/searchable-faq.md) in FAQ pages: A search field on top narrows the questions as you type and marks the words.
 - [FAQ links to answer pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
+- Alternative to [Contextual help on an order](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/contextual-help.md): Press Get help on the order itself, pick the problem and choose a solution there.
 
 ## Tested by agents, not by people
 

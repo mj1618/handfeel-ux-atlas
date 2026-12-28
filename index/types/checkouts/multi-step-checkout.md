@@ -86,6 +86,7 @@ The steps shrink to lines, with words only on the present one: "2 Delivery". The
 - [Accordion checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/accordion-checkout.md): All steps on one page, one open at a time. Finished ones fold to a line.
 - [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md): Contact, address, delivery and payment on one page, with one Pay button.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
+- Alternative to [Cart grouped by seller](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/split-by-seller.md) in Shopping carts: Lines are grouped by seller; tick what to buy now, and the rest stays in the cart.
 
 ## Tested by agents, not by people
 

@@ -82,12 +82,14 @@ One column: headline, first branch with Directions and the number side by side, 
 - car: Name, open or closed at the time of arrival, and two large buttons: Navigate and Call.
 - voice: "Are you open today?" is answered with the hours of today and, when closed, the next opening.
 - kiosk: The sign on the door: hours of this week, days that differ, and the wait for walk-ins. See [Figures on a kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/stat-tiles-on-kiosk/component.json): Show a stranger how long the wait is now, whether that is usual, and when it will be shorter. [Demo](https://mj1618.github.io/handfeel-ui-library/components/kiosk/stat-tiles-on-kiosk/)
+- Equivalent to [Contact and opening hours footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/contact-and-hours.md) in Footers: Open now or closed, a number to call, this week's hours and a map on every page.
 
 ## Also consider
 
 - [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
 - [Walk-in page with live wait times](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/walk-in-wait-times-page.md): Shows the wait at each branch now, and lets you join the queue from home.
 - [Service and price list page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/service-and-price-list-page.md): Every service with its time and price. Add one or more, see the total, then pick a time.
+- Alternative to [Photo-led one-page site](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/photo-led-one-page-site.md): Large photos of the place and the work, with a booking bar that stays in view.
 
 ## Tested by agents, not by people
 

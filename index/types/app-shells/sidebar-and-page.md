@@ -86,6 +86,9 @@ A 56 px bar with Menu, the company name and search. The bar shows the page title
 - tv: The list opens when focus reaches the left edge and leaves again. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
 - spatial: Icons beside the window that show names when looked at. See [Gaze-Expand Tab Rail](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/component.json): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/)
 - foldable: Folded it is the phone form, open it is the sidebar beside the page. See [Off-Screen App Canvas](https://mj1618.github.io/handfeel-ui-library/components/foldable/offscreen-app-canvas/component.json): Three full-size apps share a canvas wider than the screen; tap the sliver at the edge to slide it into view. [Demo](https://mj1618.github.io/handfeel-ui-library/components/foldable/offscreen-app-canvas/)
+- Equivalent to [Grouped sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
+- Equivalent to [Bottom tab bar](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
+- Equivalent to [Icon rail with second panel](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
 
 ## Also consider
 

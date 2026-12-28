@@ -83,6 +83,7 @@ Search and the toggle share the first line of the toolbar, and the toggle shows 
 - [Single-select segmented control](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/choose-one-view.md) in Segmented controls and toggles: All choices sit in one row; click one and the view changes at once.
 - [Simple table with clickable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
 - [Product list with specs](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
+- Alternative to [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
 
 ## Tested by agents, not by people
 

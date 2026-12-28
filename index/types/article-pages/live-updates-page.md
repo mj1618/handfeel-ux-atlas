@@ -90,6 +90,7 @@ The strip shows two facts and stays at the top, with a short button "3 new" at i
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
 - [Feed pages](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
 - [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md): Title, picture and text in one centred column, with nothing beside them.
+- Alternative to [News front page](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/newspaper-front-page.md) in Blog and news front pages: Stories in different sizes, placed by an editor: the biggest matters most.
 
 ## Tested by agents, not by people
 

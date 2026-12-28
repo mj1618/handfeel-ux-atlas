@@ -93,6 +93,7 @@ A bottom sheet as wide as the screen, over a dimmed page. Fields and buttons are
 - [Click-to-edit values](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
 - [Popover confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/ask-beside-the-button.md) in Confirmations and undo: A small question opens right at the delete button.
 - [Row edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/one-row-at-a-time.md) in Editable tables: Press Edit and the whole row turns into fields, with Save and Cancel.
+- Alternative to [Quick event popover](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/name-it-in-place.md) in Event forms and repeats: Click or drag in the calendar, type a title in the small box beside it, and press Enter.
 
 ## Tested by agents, not by people
 

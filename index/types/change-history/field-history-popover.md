@@ -78,3 +78,4 @@ The popover comes up as a sheet from the bottom, so the thumb reaches "Use again
 - [Record history panel](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/record-history-panel.md): A panel beside the record lists each save: who, when, and every old and new value.
 - [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
 - [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
+- Alternative to [Visible corrections](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/visible-corrections.md): The wrong figure stays, struck through, beside the new one, with the reason under it.

@@ -96,6 +96,7 @@ Two columns on a phone, three on an upright tablet, and no panel. A tap opens th
 - tv: A wall of pictures; the focused one is shown large on the right with its name and licence, and nothing can be edited.
 - spatial: The grid as a curved wall, and the chosen picture held beside the hand at its real print size.
 - desktop: The same as a window: files can be dragged out into other programs.
+- Equivalent to [Project thumbnail grid](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/project-thumbnail-grid.md) in Portfolio pages: All projects as pictures of one size, each opening its own page.
 
 ## Also consider
 
@@ -103,6 +104,8 @@ Two columns on a phone, three on an upright tablet, and no panel. A tap opens th
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - [Image grid library](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/pictures-first.md) in File managers: Rows of whole pictures, as large as you like. Press one to see it big.
 - [Selectable cards](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/select-several.md) in Card grids: Tick several cards, then use one bar to change them all.
+- Alternative to [Albums and collections](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/albums-and-collections.md): You see named sets with a cover first; open one to see, add and share its pictures.
+- Alternative to [Image lightbox](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
 
 ## Tested by agents, not by people
 

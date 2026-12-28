@@ -93,6 +93,9 @@ Still a table. The name column is 160 px with the name on up to two lines, the r
 - [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/dense-for-experts.md): A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
 - [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
 - [Column picker table](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/pick-the-column.md) in Tables on small screens: Shows names and one figure. A menu switches which figure.
+- Alternative to [List with summary figures on top](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/list-with-summary-figures-on-top.md) in List pages (index pages): Totals over the list. Click one to see the rows behind it.
+- Alternative to [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md): Rows sit under group headings that show a count and totals and can be collapsed.
+- Alternative to [Product list with specs](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
 
 ## Tested by agents, not by people
 

@@ -87,6 +87,7 @@ Field and button on one line. The list is 300 px high with rows of 48 px and scr
 - [Address autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
 - [Address form](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/address-form.md): One field per part. The country decides which fields there are and what they are called.
 - [Native select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
+- Alternative to [Delivery and pickup options](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.
 
 ## Tested by agents, not by people
 

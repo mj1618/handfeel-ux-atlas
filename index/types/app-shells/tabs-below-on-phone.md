@@ -86,6 +86,7 @@ This option is the phone form: five entries, each at least 64 by 56 px, names al
 - [Sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
 - [Bottom tab bar](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
 - [Hamburger menu](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
+- Alternative to [Top navigation layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/top-bar-only.md): Up to five links on top, the page in a centred column below.
 
 ## Tested by agents, not by people
 

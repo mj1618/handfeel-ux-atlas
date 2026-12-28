@@ -76,6 +76,7 @@ Left aligned. The bold words and the link fit on one line, and the longer senten
 
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
 - [Basic banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/basic-banner.md): One line across the top of every page, with a colour, a message and at most one button.
+- Alternative to [Slide-in newsletter sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/slide-in-sign-up.md) in Calls to action, newsletter and contact: A small card slides into the corner once you have read most of the page. Reading goes on.
 
 ## Tested by agents, not by people
 

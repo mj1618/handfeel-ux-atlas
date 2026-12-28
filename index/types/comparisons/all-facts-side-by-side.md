@@ -89,6 +89,9 @@ The name of each fact stands above its values and keeps its place at the left. C
 - [Weighted scoring comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/weighted-scoring.md): Say how much each point matters, and the list sorts itself by score.
 - [Feature comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
+- Alternative to [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
+- Alternative to [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+- Alternative to [Comparative statement](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/comparative-statement.md) in Financial reports and ledgers: The statement with last year, last month or the plan beside it, and large changes marked.
 
 ## Tested by agents, not by people
 

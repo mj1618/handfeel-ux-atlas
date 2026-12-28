@@ -85,3 +85,4 @@ The box keeps its place under the name, with the two buttons side by side below 
 - [Alert on the row](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/on-the-thing-itself.md) in Alerts and inline messages: Each row with a problem shows its own warning and fix. A line on top counts them.
 - [AI answers and sources](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md): Get an answer from an AI, see how far to trust it, and use it.
 - [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
+- Alternative to [Inactive customer alerts](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/gone-quiet.md): Lists regulars who are late against their own habit, with the message ready to send.

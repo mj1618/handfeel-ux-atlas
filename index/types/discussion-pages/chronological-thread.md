@@ -92,3 +92,4 @@ The bar becomes a strip at the bottom: "#12 of 38" and Reply, with a thin line f
 - [Nested replies](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/nested-replies.md): Each reply is indented under the post it answers, and branches fold away.
 - [Summary on top](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/summarised-discussion.md): A short summary with links to the posts comes first, the discussion follows.
 - [Channel message list](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/channel-message-list.md) in Conversations and threads: One row per message, all on the left, with name and time.
+- Alternative to [Comment thread](https://mj1618.github.io/handfeel-ui-library/index/types/comments/under-the-record.md) in Comments and mentions: A list of comments under the page, oldest first, with one level of replies.

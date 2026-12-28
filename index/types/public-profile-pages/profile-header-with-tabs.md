@@ -94,6 +94,8 @@ Picture of 72 px beside the name, then line, counts, people in common and two eq
 - [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 - [Page header with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
 - [Seller pages in a marketplace](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages.md): See whether a seller can be trusted, and what else they sell.
+- Alternative to [Seller page with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-page-with-tabs.md) in Seller pages in a marketplace: Cover and name on top; shop, services, reviews and about in tabs below.
+- Alternative to [Link in bio page](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/link-in-bio-page.md): One narrow column: picture, one line and a short list of large links.
 
 ## Tested by agents, not by people
 

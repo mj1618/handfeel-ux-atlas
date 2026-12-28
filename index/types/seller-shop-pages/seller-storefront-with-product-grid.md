@@ -98,6 +98,8 @@ One column. Kinds become a row that scrolls sideways, and the links to repairs a
 - [Seller panel on the product page](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-panel-on-product-page.md): Press "Sold by" and the seller opens beside the product, not on a new page.
 - [All products grid](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/all-products-on-the-front-page.md) in Shop home pages: The whole shop as one grid with prices; pressing a category filters it.
 - [Product grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
+- Alternative to [Portfolio grid profile](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/portfolio-grid-profile.md) in Public profile pages: A page full of work pictures, with the person in one slim line on top.
+- Alternative to [Maker story page](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/maker-story-page.md): The workshop and how things are made come first, with products in the story.
 
 ## Tested by agents, not by people
 

@@ -97,3 +97,4 @@ The card fills the width and the three buttons stack: Allow once, Always allow, 
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md) in Approvals: One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
 - [Autonomy level per task](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/autonomy-per-task.md) in Roles and permissions: Choose per task whether the assistant acts alone, tells you, asks first or never does it.
+- Alternative to [Memory approval prompt](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/remember-this.md): The assistant offers one sentence to remember. You keep it, reword it or refuse it.

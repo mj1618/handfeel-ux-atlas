@@ -86,6 +86,7 @@ Its home. The buttons share one row, the menu comes up from the bottom, the bar 
 - [Accounts beside transactions](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-beside-transactions.md): Accounts stay on the left. The chosen one shows its balance and payments on the right.
 - [Safe to spend overview](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/safe-to-spend-overview.md): One figure: what is free until payday, after the bills that are sure to come.
 - [Transactions grouped by day](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transactions-grouped-by-day.md) in Transaction history pages: Payments listed under their day, newest first, with what came in and went out that day.
+- Alternative to [Accounts list page](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-list-page.md): Every account with its balance, in groups. Press one to open its payments.
 
 ## Tested by agents, not by people
 

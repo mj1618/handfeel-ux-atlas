@@ -84,6 +84,7 @@ One column in the same order. Yes and No share the width, 48 px high, next steps
 - [Contact by topic](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
 - [Multi-column footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/named-columns.md): Contact details first, then three to five groups of links under plain headings.
 - [Footer with quick answers](https://mj1618.github.io/handfeel-ui-library/index/types/footers/quick-answers.md): Shows delivery cost, return time and phone as answers. Press one for the details.
+- Alternative to [Contact form with details beside](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
 
 ## Tested by agents, not by people
 

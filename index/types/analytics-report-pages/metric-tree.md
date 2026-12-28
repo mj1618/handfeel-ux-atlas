@@ -85,6 +85,9 @@ Columns become nested boxes: what a box is made of opens right under it, a step 
 - [Stat with breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
 - [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
 - [To-do cards and insights](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
+- Alternative to [Goals scorecard](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/goals-scorecard.md): One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
+- Alternative to [Anomaly insight card](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.
+- Alternative to [Analysis notebook](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/analysis-notebook.md): A document of text and live charts that explains one question from top to bottom.
 
 ## Tested by agents, not by people
 

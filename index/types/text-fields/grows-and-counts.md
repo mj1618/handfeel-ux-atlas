@@ -85,6 +85,8 @@ Full width, 16 px text. The box grows to at most 44% of the screen height, so th
 - [Textarea with templates](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/filled-from-a-template.md): Pick a ready-made text, then press Tab to jump from blank to blank.
 - [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md): Let someone write a message to the right person and send it without regret.
 - [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
+- Alternative to [Prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/standard-prompt-box.md) in Prompt boxes: A box that grows as you type, takes files, and swaps Send for Stop while it works.
+- Alternative to [Basic rich text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/rich-text-field.md) in Text and block editors: A text box with five buttons on top: bold, italic, two lists and link.
 
 ## Tested by agents, not by people
 

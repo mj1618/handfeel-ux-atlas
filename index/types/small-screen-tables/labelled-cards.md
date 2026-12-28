@@ -87,6 +87,7 @@ This is the phone form, with 12 px at the edges and between cards. From about 56
 - desktop: The labels go back into the column heads and the button becomes the last column. See [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - watch: One card per screen, turned with the crown; four fields at most, the button last.
 - print: Two cards abreast that never break over a page, for a driver’s clipboard.
+- Equivalent to [Product list with specs](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
 
 ## Also consider
 

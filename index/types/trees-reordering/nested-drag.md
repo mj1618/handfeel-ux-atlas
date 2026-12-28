@@ -82,6 +82,7 @@ Rebuild it with the product's own components. Not tested yet.
 - tablet: As on a desktop, with a handle of 44 px; a keyboard case adds the arrow keys.
 - terminal: An outline: Tab moves a line in, Shift + Tab out.
 - desktop: The same, with Alt + arrow keys on the marked row.
+- Equivalent to [Category tree editor](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/category-tree-editor.md) in Categories and tags: Drag categories into one another; the menu beside it shows what customers will see.
 
 ## Also consider
 

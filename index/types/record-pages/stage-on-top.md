@@ -93,6 +93,7 @@ All five steps stay visible as five equal cells with the mark above a 12 px name
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
 - [Record page with related documents bar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/related-documents-bar.md): Quote, order, invoice and payment in one row, with the missing one marked.
+- Alternative to [Deal page with closing plan](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen/deal-page-with-closing-plan.md) in CRM screens: Dated steps to the start, in two columns: what we do and what the customer does.
 
 ## Tested by agents, not by people
 

@@ -89,6 +89,8 @@ One column. After the purpose comes one row with the state and the launch date, 
 - [Files with a readme](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/readme-and-files.md): Folders and files come first, and the readme below them explains where to start.
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
 - [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
+- Alternative to [Task list with a details panel](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/task-list-with-details-panel.md): The project opens on its open tasks. A side panel holds purpose, status, plan and files.
+- Alternative to [Project tool tiles](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/project-tool-tiles.md): Status, tasks, messages, files, calendar and budget each get a tile with the latest lines.
 
 ## Tested by agents, not by people
 

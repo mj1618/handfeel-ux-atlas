@@ -82,6 +82,7 @@ The list first, with the search always in view, then the person as a page of its
 
 - phone: The list, then a page per person with the same rows and a bar at the bottom.
 - tablet: List and person side by side, as on a desktop. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- Equivalent to [Access level per area](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/access-levels-by-area.md) in Roles and permissions: Set None, View, Edit or Full for each area of the product.
 
 ## Also consider
 
@@ -89,6 +90,8 @@ The list first, with the search always in view, then the person as a page of its
 - [Permission matrix](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
 - [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md): Give each company directory group a role. People come, change and go with the group.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- Alternative to [Employee profile](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/everything-about-one.md) in Staff directories and org charts: One page per person; every group of facts says who can see it.
+- Alternative to [Access by source](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/where-access-comes-from.md) in Sharing and access: Shows how each person gets in: added, through the project, or by working here.
 
 ## Tested by agents, not by people
 

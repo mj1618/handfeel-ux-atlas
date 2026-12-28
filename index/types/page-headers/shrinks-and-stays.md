@@ -76,6 +76,7 @@ The app bar scrolls away and the slim line takes its place, still 56 px: title, 
 - tablet: The same line. With a keyboard attached, Enter goes to the next field here as well.
 - watch: The title fades on scrolling and the time stays. The finishing button is the last row.
 - eink: Nothing sticks on a screen that is slow to change. The place is kept with a pin instead. See [E-ink Page Flip With Pinned Place](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/component.json): Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away. [Demo](https://mj1618.github.io/handfeel-ui-library/components/eink/eink-page-flip-pin/)
+- Equivalent to [Shrinking sticky navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/slims-down.md) in Navbars: Shrinks to a slim title bar as you scroll down, and returns when you scroll up.
 
 ## Also consider
 

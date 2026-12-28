@@ -82,6 +82,9 @@ The picture has the full width, 4 to 3, and is dragged with the thumb. Side by s
 - [Before and after gallery](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/before-and-after-gallery.md) in Portfolio pages: Each project is one picture with a handle; drag it to see the old state.
 - [Conflicting record comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/which-one-is-right.md): Two sources disagree: pick the right value for each fact that differs.
 - [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md): Show a visitor how a customer like them used the product, and what came of it.
+- Alternative to [Results-first case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/results-first-case-study.md) in Case study and customer story pages: Three large figures come first; charts and text below explain each one.
+- Alternative to [Featured customer story](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/one-story.md) in Testimonials and social proof: One customer: the result, their quote, and what it looked like before and after.
+- Alternative to [Quote with change requests](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/ask-for-a-change.md) in Quotes and approvals by customers: Press a line to say what should differ. The next version shows only what changed.
 
 ## Tested by agents, not by people
 

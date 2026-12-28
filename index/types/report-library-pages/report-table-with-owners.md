@@ -95,6 +95,8 @@ Each row becomes a card: tick box, name with "Checked" and a star if you starred
 - [List with summary figures on top](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/list-with-summary-figures-on-top.md) in List pages (index pages): Totals over the list. Click one to see the rows behind it.
 - [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
 - [Report folders with preview pane](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-folders-with-preview-pane.md): Folders at the left, their reports in the middle, the chosen report at the right.
+- Alternative to [Goals scorecard](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
+- Alternative to [Scheduled export](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/scheduled-export.md) in Imports and exports: Set the days, time and people once; the file is sent by itself.
 
 ## Tested by agents, not by people
 

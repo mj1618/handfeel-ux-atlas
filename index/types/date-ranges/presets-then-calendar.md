@@ -97,6 +97,7 @@ The button takes the full width with the name over the dates. It opens a bottom 
 - [Relative date range](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/moving-window.md): A rule, such as the last 14 days, that moves forward by itself every day.
 - [Date input with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-or-pick.md) in Date and time fields: A text field you can type a date into, with a button that opens a calendar.
 - [Line chart with range zoom](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/zoom-into-a-stretch.md) in Line charts and trends: A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
+- Alternative to [Period comparison picker](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/against-another-period.md): Two pickers side by side: the period, and the one it is compared with.
 
 ## Tested by agents, not by people
 

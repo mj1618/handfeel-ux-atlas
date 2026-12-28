@@ -91,6 +91,7 @@ Save and leave, the time of saving and help stay in the top bar. The name of the
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - [Full-screen editor layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/full-screen-tool.md): The document fills the screen, with tools around it that you can hide.
 - [Sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
+- Alternative to [Distraction-free editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/distraction-free-editor.md) in Text and block editors: All buttons fade away while you type, and only the current paragraph stays dark.
 
 ## Tested by agents, not by people
 

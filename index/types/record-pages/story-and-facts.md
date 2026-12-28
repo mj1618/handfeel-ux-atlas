@@ -96,6 +96,9 @@ One column in this order: name and state, next step, four details (when it is du
 - [Click-to-edit values](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
 - [Activity timeline with notes](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
 - [Record page with changes since your last visit](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/changes-since-last-visit.md): A line says what others changed since you last opened it, and marks each change.
+- Alternative to [Grouped description list](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
+- Alternative to [Three-column record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/three-column-record-page.md): Details at the left, activity in the middle, related records at the right.
+- Alternative to [Conversation inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/chat-style.md) in Inbox pages: People on the left, one running chat with each person on the right.
 
 ## Tested by agents, not by people
 

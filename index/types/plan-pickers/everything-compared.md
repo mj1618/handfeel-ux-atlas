@@ -86,6 +86,9 @@ Two plans at a time. The head becomes two pickers with price and button. Picking
 - [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
 - [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
 - [Pricing calculator](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/say-how-much-you-use.md): Enter your team size and see the cheapest plan and its full price.
+- Alternative to [Fare and room rate table](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/room-and-rate-table.md) in Travel and availability results pages: Flights or rooms down, rates across: press the price with the conditions you want.
+- Alternative to [Grouped feature list](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/grouped-feature-list.md) in Feature sections: Every feature by name and one line, in groups, with a search box.
+- Alternative to [Shortlist comparison page](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/shortlist-comparison-page.md) in Saved items and wish list pages: Saved things of one kind stand side by side, with the facts that decide in rows.
 
 ## Tested by agents, not by people
 

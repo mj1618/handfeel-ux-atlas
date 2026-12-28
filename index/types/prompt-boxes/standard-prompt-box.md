@@ -98,6 +98,9 @@ Same box at full width, fixed at the bottom of a conversation above the keyboard
 - [Interrupt and redirect](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/steer-while-it-works.md): Type while it works to change what comes next, or stop it and keep what is done.
 - [Voice input](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/talk-to-it.md): Press Speak, see your words appear, fix the doubtful one, then send.
 - [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/shows-its-assumptions.md): While you type, it lists what it will use, marks what it assumed, and lets you change it.
+- Alternative to [AI chat answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
+- Alternative to [AI-drafted reply](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/draft-to-check.md) in Message composers: The reply is already written. You read it, say what to change, and send it.
+- Alternative to [Permission mode switch](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/permission-mode.md) in AI approvals and permissions: A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
 
 ## Tested by agents, not by people
 

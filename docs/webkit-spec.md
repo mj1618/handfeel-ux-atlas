@@ -117,7 +117,8 @@ projects, files-content, people-hr, ai, marketing, page-examples.
 ```
 
 **Links are a feature.** Every option links to its equivalents on phone, tablet, watch, TV, car, voice and so on where they exist or
-make sense, to its real alternatives, and to the screens it belongs in. Links go both ways. If the equivalent is missing and matters, build it.
+make sense, to its real alternatives, and to the screens it belongs in. Write a link once, in your own folder: the index
+shows it at the other end too, after that page's own links and only the most useful few. If the equivalent is missing and matters, build it.
 
 ### 3.1 Every type gets its device versions
 

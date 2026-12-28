@@ -96,6 +96,9 @@ The stages run down the page, name above date, with the line at the left. This h
 - [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
 - [Record page with stage path](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/stage-on-top.md) in Record pages and their headers: The steps of the work across the top, with what the current step still needs.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
+- Alternative to [What happens next page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/what-happens-next.md) in Order confirmation and thank-you pages: A dated list shows every step after the order, and marks the ones you have to do.
+- Alternative to [Latest order first](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/latest-order-first.md) in My account pages: Opens on the current order: delivery date, tracking and items. The rest is below.
+- Alternative to [Open orders first, then past orders](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
 
 ## Tested by agents, not by people
 

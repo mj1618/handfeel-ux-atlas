@@ -63,13 +63,33 @@ function jpegSize(file) {
   return null;
 }
 
+/**
+ * A link is written at one end only, because the other end is often somebody else's folder. This adds it at that other end:
+ * `linkedFrom` holds what links here and is not linked back, most useful first, and only the first few so that pages stay short.
+ */
+export function linkBack({ types, refs }) {
+  const MAX_TYPES = 6, MAX_OPTIONS = 3;
+  const toTypes = (t) => new Set([...strings(t.meta.usedIn), ...strings(t.meta.goesWith)].map((r) => refs(r, t)).filter((h) => h?.kind === 'type').map((h) => h.id));
+  const toOptions = (v) => [['equivalent', arr(v.meta.equivalents).map((e) => e?.ref)], ['alternative', arr(v.meta.alternatives)]]
+    .flatMap(([as, list]) => list.map((r) => refs(r, v.type)).filter((h) => h?.kind === 'web' && h.id !== v.id).map((h) => ({ as, to: h.item })));
+  const byUse = (a, b) => (usefulness(b.meta) ?? -1) - (usefulness(a.meta) ?? -1) || a.id.localeCompare(b.id);
+  const options = types.flatMap((t) => t.variants).sort(byUse), ranked = [...types].sort(byUse), own = new Map(types.map((t) => [t, toTypes(t)]));
+  for (const t of types) t.linkedFrom = ranked.filter((x) => x !== t && own.get(x).has(t.id) && !own.get(t).has(x.id)).slice(0, MAX_TYPES);
+  const links = new Map(options.map((v) => [v, toOptions(v)]));
+  for (const v of options) v.linkedFrom = [];
+  for (const from of options) for (const { as, to } of links.get(from)) {
+    const list = to.linkedFrom;
+    if (list.length < MAX_OPTIONS && !list.some((l) => l.from === from) && !links.get(to).some((l) => l.to === from)) list.push({ as, from });
+  }
+}
+
 /** Everything about one type as data. The site fetches it when somebody opens the type. */
 const entry = (t) => {
   const { $schema, ...m } = t.meta;
   const r = t.review;
   return {
-    ...m, usefulness: usefulness(m), path: t.dir, doc: `index/types/${t.id}.md`,
-    variants: t.variants.map((v) => ({ ...v.meta, origin: v.meta.origin === 'original' ? 'original' : 'sourced', usefulness: usefulness(v.meta), path: v.file, preview: v.hasPreview ? v.preview : null, previewSize: v.hasPreview ? jpegSize(v.preview) : null, previewPhone: v.hasPhone ? v.phone : null })),
+    ...m, linkedFrom: arr(t.linkedFrom).map((x) => x.id), usefulness: usefulness(m), path: t.dir, doc: `index/types/${t.id}.md`,
+    variants: t.variants.map((v) => ({ ...v.meta, linkedFrom: arr(v.linkedFrom).map((l) => ({ ref: l.from.id, as: l.as })), origin: v.meta.origin === 'original' ? 'original' : 'sourced', usefulness: usefulness(v.meta), path: v.file, preview: v.hasPreview ? v.preview : null, previewSize: v.hasPreview ? jpegSize(v.preview) : null, previewPhone: v.hasPhone ? v.phone : null })),
     devices: arr(t.devices).map((c) => ({ id: c.id, form: c.form, name: c.meta.name, idea: c.meta.summary, path: c.dir, preview: c.hasPreview ? `${c.dir}/preview.jpg` : null, viewport: c.meta.viewport ?? null })),
     // Single results stay in review.json; here they are summed up.
     review: r ? { ...r, options: Object.fromEntries(Object.entries(obj(r.options)).map(([id, o]) => { const { results, ...rest } = obj(o); return [id, { ...rest, tested: tested(o) }]; })) } : null,
@@ -79,8 +99,8 @@ export const typeJson = (t) => `${JSON.stringify(entry(t), null, 1)}\n`;
 
 /** Enough to list, search, link and draw every type. The long parts are only in index/types/<type>.json. */
 const brief = (t) => {
-  const { decide, compare, smallVariations, pitfalls, sources, created, review, variants, devices, ...rest } = entry(t);
-  return { ...rest, tested: !!review, variants: variants.map(({ spec, tradeoffs, avoidWhen, states, ...v }) => v) };
+  const { decide, compare, smallVariations, pitfalls, sources, created, review, variants, devices, linkedFrom, ...rest } = entry(t);
+  return { ...rest, tested: !!review, variants: variants.map(({ spec, tradeoffs, avoidWhen, states, linkedFrom: _, ...v }) => v) };
 };
 
 export function kitJson({ types }) {
@@ -145,6 +165,9 @@ export function typePages(t, { refs }) {
       pictures(v).length && `- See it: ${pictures(v).join(', ')}`,
     ].filter(Boolean).join('\n');
     const equivalents = arr(o.equivalents).filter((e) => e && (e.how || (e.ref && link(e.ref)))).map((e) => { const to = e.ref && link(e.ref); return `- ${line(e.formFactor) || 'Elsewhere'}: ${e.how ? stop(e.how) : ''}${to ? ` See ${to}` : ''}`; }).join('\n');
+    // Links that were written at the other end only. Nobody gave a reason there for this side, so none is made up.
+    const back = (as) => arr(v.linkedFrom).filter((l) => l.as === as).map((l) => `- ${as === 'alternative' ? 'Alternative' : 'Equivalent'} to ${link(l.from.id)}`).join('\n');
+    const both = (...parts) => parts.filter(Boolean).join('\n');
     const evidence = rev ? [
       rev.feel && `- Feel: ${line(rev.feel)}`, n && `- Reached ${n.reached} of ${count(n.goals, 'goal')}, ${n.presses} presses on average, ease ${n.ease} of 7`,
       strings(rev.easy).length && `- Easy: ${strings(rev.easy).map(line).join('; ')}`, strings(rev.hard).length && `- Hard: ${strings(rev.hard).map(line).join('; ')}`,
@@ -161,7 +184,7 @@ ${o.origin === 'original' ? `
 A new idea of this library, not seen in a product yet.${o.newIdea ? ` ${stop(o.newIdea)}` : ''}
 ` : ''}
 ${facts}
-${block('Anatomy', steps(spec.anatomy))}${block('Flow', steps(spec.flow))}${block('Behaviour', bullets(spec.behaviour))}${block('States', bullets(spec.states))}${block('Keyboard', bullets(spec.keyboard))}${block('On a phone', line(spec.phone))}${block('Accessibility', bullets([spec.a11y].flat()))}${block('Wording', bullets(spec.copy))}${block('The same job elsewhere', equivalents)}${block('Also consider', links(o.alternatives))}${block('Tested by agents, not by people', evidence)}`;
+${block('Anatomy', steps(spec.anatomy))}${block('Flow', steps(spec.flow))}${block('Behaviour', bullets(spec.behaviour))}${block('States', bullets(spec.states))}${block('Keyboard', bullets(spec.keyboard))}${block('On a phone', line(spec.phone))}${block('Accessibility', bullets([spec.a11y].flat()))}${block('Wording', bullets(spec.copy))}${block('The same job elsewhere', both(equivalents, back('equivalent')))}${block('Also consider', both(links(o.alternatives), back('alternative')))}${block('Tested by agents, not by people', evidence)}`;
   };
 
   let results = '';
@@ -176,7 +199,7 @@ ${block('Anatomy', steps(spec.anatomy))}${block('Flow', steps(spec.flow))}${bloc
         ...table.map(([v, n]) => `| ${cell(v.meta.name)} | ${widths.map((w) => { const x = n.byWidth[w]; return x ? `${x.reached}/${x.goals} | ${x.presses ?? ''} | ${x.firstPressRight}/${x.goals} | ${x.ease ?? ''}` : ' | | | '; }).join(' | ')} | ${n.wrongTurns} |`)].join('\n'),
     ].filter(Boolean).join('\n\n');
   }
-  const near = [...new Set([...strings(m.usedIn), ...strings(m.goesWith)].map((x) => refs(x, t)).filter((h) => h?.kind === 'type' && h.id !== t.id).map((h) => `[${line(h.item.meta?.name ?? h.id)}](${docUrl(h.id)})`))].join(', ');
+  const near = [...new Set([...[...strings(m.usedIn), ...strings(m.goesWith)].map((x) => refs(x, t)).filter((h) => h?.kind === 'type' && h.id !== t.id).map((h) => h.item), ...arr(t.linkedFrom)])].map((x) => `[${line(x.meta?.name ?? x.id)}](${docUrl(x.id)})`).join(', ');
   const others = arr(t.devices).map((c) => `[${devices[c.form]?.label ?? c.form}](${url(`${c.dir}/component.json`)})`).join(', '); // links only: their notes are in those files
   const page = `<!-- Generated by scripts/build-index.mjs from ${t.dir}/. Do not edit. -->
 # ${line(m.name)}

@@ -88,3 +88,4 @@ Kinds become a strip of buttons that scrolls sideways. Cards become plain rows. 
 - [Category directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
 - [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
 - [Automation templates](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/ready-recipes.md) in Automation builders: Pick a ready-made automation written as a sentence, fill in the blanks and turn it on.
+- Alternative to [API key manager](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/keys-shown-once.md): Create a named key with limits, copy it once, and replace it without a gap.

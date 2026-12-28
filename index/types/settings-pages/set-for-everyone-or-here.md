@@ -86,6 +86,9 @@ The tabs scroll sideways and show only the number of changes. Each row has three
 - [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md): Topics at the side, one page of fields each, and a save bar when something changed.
 - [Roles and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/permissions.md): Decide who may see and do what, and check that it is right.
 - [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
+- Alternative to [Ask what the change applies to](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/ask-what-it-applies-to.md) in Saving changes: Save asks how far the change goes: new orders only, existing quotes too, or from a date.
+- Alternative to [Customizable sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
+- Alternative to [Per-project notification settings](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/default-with-exceptions.md) in Notification preferences: One level for all projects, and a different one for the few that need it.
 
 ## Tested by agents, not by people
 

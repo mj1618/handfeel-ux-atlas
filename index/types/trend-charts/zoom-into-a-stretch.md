@@ -88,6 +88,7 @@ Quick buttons over the full width, then the dates and the comparison. The handle
 - [Period comparison line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
 - [Annotated line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/with-what-happened.md): Notes above the line mark what happened; press one to compare before and after.
 - [Relative date range](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/moving-window.md) in Date ranges and periods: A rule, such as the last 14 days, that moves forward by itself every day.
+- Alternative to [Date range picker with presets](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/presets-then-calendar.md) in Date ranges and periods: A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
 
 ## Tested by agents, not by people
 

@@ -92,6 +92,8 @@ Posts run from edge to edge with 8 px of page colour between them. The order and
 - [Three-column social layout](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/three-column-social-layout.md): Groups at the left, the feed in the middle, events and people at the right.
 - [Compact headline feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/compact-headline-feed.md): One text line per post with votes and answers, about 22 on a screen.
 - [Feed with new-posts button](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
+- Alternative to [Profile sidebar with activity](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/profile-sidebar-with-activity.md) in Public profile pages: Who they are in a left column, what they did lately beside it, month by month.
+- Alternative to [Masonry picture feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/masonry-picture-feed.md): A wall of pictures in columns; press one to read it, or save it for later.
 
 ## Tested by agents, not by people
 

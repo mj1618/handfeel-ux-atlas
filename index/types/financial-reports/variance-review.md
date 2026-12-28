@@ -88,3 +88,4 @@ First the bridge, with the bar under the name. A press opens the line as a page 
 - [Waterfall chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/how-it-got-here.md) in Bar and share charts: Steps up and down lead from the old total to the new one.
 - [Metric tree](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-tree.md) in Analytics report pages: One figure splits into its causes, column by column, the largest first.
 - [One transaction at a time](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation/one-transaction-at-a-time.md) in Bank reconciliation: One payment fills the screen: what was this? Tap an answer and the next one comes.
+- Alternative to [Period close checklist](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports/period-close-checklist.md): A list of checks with proof under each, and a lock on the month when all are done.

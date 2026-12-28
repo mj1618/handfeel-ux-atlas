@@ -80,6 +80,9 @@ This is the phone form. On a wide screen the list stays at the side and the chos
 - watch: The same thing: one list, crown to scroll, press to go in.
 - kiosk: The rows become large buttons on the first screen.
 - voice: "3 orders to pack, 2 returns to approve. Which one first?".
+- Equivalent to [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- Equivalent to [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
+- Equivalent to [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
 
 ## Also consider
 

@@ -88,3 +88,4 @@ The facts come first, with the name of each above its value, and the preview bel
 - [Import from another app](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/import-from-another-app.md) in Imports and exports: Connect your old app and tick what should come over: customers, orders, notes.
 - [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/questions-that-change-it.md): Answer three short questions; a preview of your workspace changes with every answer.
 - [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md): Let someone create an account and start using the product quickly.
+- Alternative to [Colours from your logo](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/from-logo.md) in Colour pickers: Upload your logo and choose from the colours found in it.

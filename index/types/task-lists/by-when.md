@@ -77,6 +77,7 @@ The same groups with two-line rows. The date button opens the choices; the key h
 - watch: Up and down walk through the day from now. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/)
 - phone: Swipe a row to finish it or move it to tomorrow. See [Swipe actions list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
 - home: Ask what is due today and hear the first three. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/)
+- Equivalent to [My tasks with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/my-tasks-with-calendar.md) in Project management pages: Your tasks from every project, next to today’s calendar, with the free hours added up.
 
 ## Also consider
 
@@ -84,6 +85,8 @@ The same groups with two-line rows. The date button opens the choices; the key h
 - [Grouped issue list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
 - [My work today](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- Alternative to [Quick date menu](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/quick-days.md) in Date and time fields: A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
+- Alternative to [Sections by status](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/sections-by-status.md) in List pages (index pages): Rows grouped under their status, each with a button for the next step.
 
 ## Tested by agents, not by people
 

@@ -88,6 +88,9 @@ A sheet from the bottom edge, full width, with two equal 40 px buttons. It moves
 
 - [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
 - [Scrollable dialog with sticky footer](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/long-with-fixed-ends.md): Long text scrolls in the middle while the title and buttons stay in place.
+- Alternative to [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
+- Alternative to [Picker dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/choose-from-a-list.md): Search a long list, tick what you want and add it all at once.
+- Alternative to [Change link on each row](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/change-each-row.md) in Details and inline editing: Each row has a Change link. It opens a small dialog for that one value.
 
 ## Tested by agents, not by people
 

@@ -85,6 +85,8 @@ Rows below the text with the origin under each value. Choices open as a sheet. T
 - [Search with filter tokens](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/words-become-filters.md) in Search and results: Type status:unpaid and it turns into a filter chip inside the search field.
 - [Prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
 - [Interrupt and redirect](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/steer-while-it-works.md): Type while it works to change what comes next, or stop it and keep what is done.
+- Alternative to [Natural-language report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/ask-and-check.md) in Report builders: Ask in your own words; next to the answer you see how each word was understood.
+- Alternative to [Memory approval prompt](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions/remember-this.md) in AI approvals and permissions: The assistant offers one sentence to remember. You keep it, reword it or refuse it.
 
 ## Tested by agents, not by people
 

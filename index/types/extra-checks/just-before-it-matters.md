@@ -94,6 +94,8 @@ The dialog is a sheet from below with full-width buttons, near the thumb and the
 - [Push approval with number matching](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/approve-on-your-phone.md): The screen shows a number; press the same number in the app on your phone.
 - [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md): Type or paste the 6 digits we texted you, and you are signed in.
 - [Screen lock with PIN](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/quick-lock.md) in Password reset and session timeout: Lock a shared screen, and unlock it or switch person with four digits.
+- Alternative to [Sign-in methods and password](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/sign-in-methods.md) in Profile and account security: One list of every way into the account, and the last one cannot be removed.
+- Alternative to [Session expired dialog](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/sign-in-again-in-place.md) in Password reset and session timeout: Your session ended: sign in again in a dialog, and nothing you typed is lost.
 
 ## Tested by agents, not by people
 

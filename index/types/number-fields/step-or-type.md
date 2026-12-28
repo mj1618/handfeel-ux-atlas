@@ -85,6 +85,9 @@ The same control with larger buttons. The number keypad opens only when the numb
 - [Number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/number-input.md): A plain box for typing a number, with a unit or prefix and a short hint.
 - [Preset amounts](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
 - [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
+- Alternative to [Slider with number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/slider-with-number.md): Drag for a rough number or type the exact one; the result updates as you go.
+- Alternative to [Stock adjustment with reason](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/change-with-a-reason.md) in Stock and receiving: Remove, add or set the count, say why, and see the new number before you save.
+- Alternative to [Duration field](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/how-long.md) in Date and time fields: Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min.
 
 ## Tested by agents, not by people
 

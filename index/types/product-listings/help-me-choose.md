@@ -78,6 +78,7 @@ Answers with pictures two in a row, or as rows with the picture at the left when
 - kiosk: The same questions in the shop, and the result shows where the product stands.
 - voice: The same three questions asked aloud, then one suggestion with its reason and "another one".
 - tv: Four large answers, one press of the remote each.
+- Equivalent to [Verdict-first comparison page](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/verdict-first-comparison-page.md) in Comparisons: Says which one is best for whom at the top; table and reasons follow.
 
 ## Also consider
 
@@ -85,3 +86,5 @@ Answers with pictures two in a row, or as rows with the picture at the left when
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Conflicting record comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
 - [Search and product finder](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/search-and-filter-home.md) in Shop home pages: A large search box and a size finder take the place of the banner.
+- Alternative to [Auto-advance choices](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/answer-moves-on.md) in Radio groups and choice cards: Click an answer and the next question appears. No Continue button.
+- Alternative to [Weighted scoring comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/weighted-scoring.md) in Comparisons: Say how much each point matters, and the list sorts itself by score.

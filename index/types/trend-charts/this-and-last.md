@@ -84,6 +84,8 @@ The two switches share a line, the legend and the menu follow, then the chart at
 - [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
 - [Metric tabs over a chart](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
 - [Period comparison picker](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/against-another-period.md) in Date ranges and periods: Two pickers side by side: the period, and the one it is compared with.
+- Alternative to [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md): Each line has its name and value at its end; press one to turn the others grey.
+- Alternative to [Forecast chart with range](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/what-may-come.md): The line goes on past today as a dashed line inside a band that gets wider.
 
 ## Tested by agents, not by people
 

@@ -88,3 +88,4 @@ Indent of 16 px, and the text uses the full width of its level under the avatar.
 
 - [Chronological thread](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/chronological-thread.md): All replies in the order they came, with a bar at the side that jumps in time.
 - [Split view](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/split-view-discussion.md): All answers in a list on the left; the one you pick is open on the right.
+- Alternative to [Thread side panel](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/thread-side-panel.md) in Conversations and threads: Replies to one message open beside the channel, not in it.

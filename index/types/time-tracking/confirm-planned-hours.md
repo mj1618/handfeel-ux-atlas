@@ -87,3 +87,4 @@ Rows become two lines, with the hours at the right and Change under them. Total 
 - [Weekly timesheet](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/fill-in-the-week.md): One table for the week: jobs down, days across, type the hours.
 - [Clock-in kiosk](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/clock-in-here.md): Tap your name on a shared tablet, enter a PIN, and press one large button.
 - [Timesheet exceptions review](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/only-the-odd-ones.md): For the approver: one press for all weeks that match the plan, a closer look at the rest.
+- Alternative to [Weekly date check-in](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/weekly-date-check.md) in Gantt charts, roadmaps and goals: Every Monday each person says yes or later to their next dates. The plan stays true without a meeting.

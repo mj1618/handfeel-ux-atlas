@@ -94,6 +94,7 @@ One column. Try again and Leave it for later take the full width, one under the 
 - [Section error with retry](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/one-part-failed.md): Only the failed block shows an error and Try again; the rest still works.
 - [Maintenance page with return time](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/down-for-work.md): Says until when, what still works, and opens by itself when it is over.
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
+- Alternative to [Status page with connection check](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/status-page-with-connection-check.md) in Service status pages: Tests your connection and puts it beside the service status: is it you or them?
 
 ## Tested by agents, not by people
 

@@ -92,6 +92,9 @@ Groups stack, one category per row. Icons, counts and jobs stay. On the category
 - [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
 - [Shop by category tiles](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/category-tiles-first.md) in Shop home pages: A picture tile for each category, with links to its subcategories.
 - [Integration directory](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/directory-and-page.md) in Integrations, API keys and webhooks: Browse or search apps, read what each may read and change, then connect.
+- Alternative to [Template categories sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-categories-sidebar.md) in Template gallery pages: Purposes at the left; the chosen one lists its templates with a line on when to use each.
+- Alternative to [Event cards by category](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/event-cards-by-category.md) in Event listing pages: Pictures in rows, one row for each kind of event, with tiles to open a whole kind.
+- Alternative to [Wiki home by topic](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/handbook-home-by-topic.md) in Team wiki pages: A front page with one search field and eight topics, each with its most-read pages.
 
 ## Tested by agents, not by people
 

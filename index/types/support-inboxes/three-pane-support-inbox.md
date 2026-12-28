@@ -90,3 +90,5 @@ One pane at a time: list, then conversation with a back arrow. Customer and orde
 - [Auto-assigned next ticket](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/auto-assigned-next-ticket.md): No list to choose from: the most urgent ticket opens by itself, then the next one.
 - [Three-pane inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/three-pane.md) in Inbox pages: Folders, message list and the open message sit side by side.
 - [Three-pane layout](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/three-panes.md) in List with detail and split views: Folders, then the list, then the item, all side by side.
+- Alternative to [Ticket table for managers](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/ticket-table-for-managers.md): All open tickets in a table, with each person’s load beside it, to share out the work.
+- Alternative to [Question-by-question reply](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/question-by-question-reply.md): A long message is split into its questions, and each one gets its own answer.

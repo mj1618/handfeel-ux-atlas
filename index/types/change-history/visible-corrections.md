@@ -81,3 +81,4 @@ Day and figure on the first line, times and Correct on the second, the reason be
 - [Field history popover](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/field-history-popover.md): A clock button beside a value opens its earlier values, with "Use again".
 - [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
 - [Basic vertical timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
+- Alternative to [Suggested edits](https://mj1618.github.io/handfeel-ui-library/index/types/comments/suggested-edits.md) in Comments and mentions: Change the text yourself. The owner accepts or declines each change.

@@ -89,6 +89,9 @@ One pane at a time. The list is first, folders are a menu on the title, "Select"
 - [Full-width list](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/full-width-list.md): One line per message across the page; a message opens as its own page.
 - [Split inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/split-by-kind.md): Tabs for People, Updates, Receipts and Reading, each shown its own way.
 - [Record page with previous and next](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
+- Alternative to [Three-pane support inbox](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/three-pane-support-inbox.md) in Support inboxes and tickets: Waiting tickets at the left, the conversation in the middle, customer and order at the right.
+- Alternative to [Conversation inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/chat-style.md): People on the left, one running chat with each person on the right.
+- Alternative to [Collapsed email thread](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/collapsed-email-thread.md) in Conversations and threads: Older emails fold to one line each; the newest is open to read.
 
 ## Tested by agents, not by people
 

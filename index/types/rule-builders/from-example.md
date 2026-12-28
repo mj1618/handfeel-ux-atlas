@@ -81,3 +81,4 @@ Facts stay one list: name and value on the left, how common on the right, and th
 - [Condition rows with live count](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/condition-rows.md): Field, comparison and value in rows, with the number and names that match beside them.
 - [AI rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/describe-in-words.md): Type the rule in your own words and check how each phrase was understood.
 - [Bank reconciliation](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md): Say what each bank line was, and prove that the books and the bank agree.
+- Alternative to [Automation suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/work-still-by-hand.md) in To-do cards and insights: Shows the hours spent on repeated steps, and a rule for each, tried on last week’s work.

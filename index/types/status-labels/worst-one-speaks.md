@@ -84,6 +84,7 @@ The badge goes under the name. In an open group each problem has its name first,
 - [Status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/quiet-dot-and-word.md): A small coloured label, or a dot and a word, that says what state something is in.
 - [Two-part status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/several-parts-of-one-state.md): Two statuses in one badge: payment on the left, delivery on the right.
 - [Multi-parcel tracker](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/parts-travel-apart.md) in Progress and status trackers: One order in several parcels: each has its own date, progress and contents.
+- Alternative to [Order list with progress bars](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/progress-in-a-list.md) in Progress and status trackers: Many orders in one list, a small progress bar in each row, late ones first.
 
 ## Tested by agents, not by people
 

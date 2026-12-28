@@ -94,6 +94,7 @@ The window fills the screen up to 40 px below the top, and the page behind is di
 - [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/bot-to-human.md): A bot asks short questions, looks things up, then passes it all to a person.
 - [Docked support panel](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/side-panel-chat.md): Support opens as a column beside the page, so you follow steps while reading.
 - [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
+- Alternative to [Leave a message when closed](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/offline-message.md): Outside hours the chat becomes a short form that says when the answer comes.
 
 ## Tested by agents, not by people
 

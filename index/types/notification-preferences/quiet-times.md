@@ -89,3 +89,4 @@ Day buttons share the width, From and To stand side by side, each bar has its ti
 - [Timed switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/on-for-a-while.md) in Checkboxes and switches: Choose for how long when you turn it on; it turns itself off again.
 - [Notification level presets](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/three-levels.md): Pick one of three levels, and see which of last week’s news it lets through.
 - [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
+- Alternative to [Weekly hours form](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/rows-per-day.md) in Opening hours and booking rules: Seven rows with opening and closing times, breaks, and copy to other days.

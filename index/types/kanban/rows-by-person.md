@@ -90,6 +90,9 @@ The table turns into one list of people. Unassigned is open and everybody else i
 - [Workload heatmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
 - [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md): Show who somebody is, and let people get to them.
 - [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+- Alternative to [Ticket table for managers](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/ticket-table-for-managers.md) in Support inboxes and tickets: All open tickets in a table, with each person’s load beside it, to share out the work.
+- Alternative to [Team board with task panel](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/team-board-with-task-panel.md) in Project management pages: Tasks as cards in status columns; the one you press opens beside the board.
+- Alternative to [Avatar filter](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/faces-that-filter.md) in People and avatars: A row of avatars above a list; press one to show only that person’s items.
 
 ## Tested by agents, not by people
 

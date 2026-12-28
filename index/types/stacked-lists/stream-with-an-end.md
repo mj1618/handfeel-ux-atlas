@@ -90,6 +90,9 @@ Posts run from edge to edge with a gap of page colour between them. The pill sta
 - [While you were away summary](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
 - [Activity timeline with notes](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
 - [Load more button](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/load-more.md) in Pagination and loading more: A button at the end adds the next rows under the ones you have.
+- Alternative to [Single-column feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/single-column-feed.md) in Feed pages: One post under another, newest first, with a clear end after the new ones.
+- Alternative to [Previous and next only](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/next-and-previous.md) in Pagination and loading more: Two buttons, Newer and Older, with the dates you are looking at between them.
+- Alternative to [Team activity feed](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/team-activity-feed.md) in App home pages: Shows what your colleagues changed since your last visit, by project.
 
 ## Tested by agents, not by people
 

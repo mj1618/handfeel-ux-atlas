@@ -76,6 +76,8 @@ Previous and Next move to a bar at the bottom edge, half the width each, 56 px h
 - phone: When every record needs a yes or a no, a swipe answers and brings the next one in a single move. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
 - tv: Left and right on the remote walk along the row, and the screen shows the title you are on. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
 - tablet: For long pages read in order: a tap brings the top of the next one while the end of this one is still there. See [Half-Page Score Turn](https://mj1618.github.io/handfeel-ui-library/components/tablet/half-page-score-turn/component.json): Tap once to bring in the top of the next page while you finish the bottom of this one, then again to complete it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/half-page-score-turn/)
+- Equivalent to [Table with side preview](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
+- Equivalent to [Results with preview pane](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-preview-pane.md) in Search results pages: The list stays at the left; the chosen result is open beside it.
 
 ## Also consider
 
@@ -83,6 +85,7 @@ Previous and Next move to a bar at the bottom edge, half the width each, 56 px h
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
+- Alternative to [Back link](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/back-link.md) in Breadcrumbs and page contents: One link that returns to the list you came from, with its filter and scroll place.
 
 ## Tested by agents, not by people
 

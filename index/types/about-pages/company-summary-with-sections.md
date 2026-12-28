@@ -95,6 +95,7 @@ One column, the text and the button before the picture. The links stand in two c
 - [Founder letter page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/founder-letter-page.md): A signed letter in one column says why the company exists; plain facts follow.
 - [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
 - [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
+- Alternative to [One-page profile with sections](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/one-page-profile-with-sections.md) in Public profile pages: Everything on one long page: about, work, services and reviews under each other.
 
 ## Tested by agents, not by people
 

@@ -95,6 +95,9 @@ The trips are a row to swipe, and the open one is brought into view. The days be
 - [Bookings on a calendar](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/bookings-calendar.md): Five weeks as a calendar with your bookings in it. Press a day to see them beside it.
 - [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
+- Alternative to [Event list by day](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/events-list-by-day.md) in Event listing pages: A row of days with counts, and under it every event of each day in order of time.
+- Alternative to [Departure list with ticket panel](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/departure-list-with-ticket-panel.md) in Travel and availability results pages: Departures in time order, earlier and later; the chosen one’s tickets stay beside it.
+- Alternative to [Schedule-first event page](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/schedule-first-event-page.md) in Event pages: The programme by time and room fills the page; mark the talks you want.
 
 ## Tested by agents, not by people
 

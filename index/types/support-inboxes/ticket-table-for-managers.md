@@ -87,3 +87,4 @@ The people become a menu at the top right. Rows turn into cards: tick, name, sub
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - [Swimlane board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
+- Alternative to [Linked incident tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/linked-incident-tickets.md): Tickets about the same fault are linked, and one answer goes to all of them.

@@ -99,6 +99,7 @@ The list fills the screen; a payment replaces it, with a back arrow, "2 of 21" a
 - phone: Turn it round: ask for the photo right after the card was used, so there is no pile at the end of the month. See [Receipt photo expense claim](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/receipt-photo-claim.md) in Bills, receipts and expense claims: Photograph a receipt, check what was read, and send the claim.
 - tablet: The same two parts, the list 320 px wide; the camera adds the receipt. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - watch: A note after paying: "Corner Press Cafe, $18.50. Receipt?" with Later and No receipt.
+- Equivalent to [Transactions grouped by day](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transactions-grouped-by-day.md): Payments listed under their day, newest first, with what came in and went out that day.
 
 ## Also consider
 
@@ -106,6 +107,7 @@ The list fills the screen; a payment replaces it, with a back arrow, "2 of 21" a
 - [Table with side preview](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
 - [Bill capture with document view](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- Alternative to [Accounts beside transactions](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-beside-transactions.md) in Bank account overview pages: Accounts stay on the left. The chosen one shows its balance and payments on the right.
 
 ## Tested by agents, not by people
 

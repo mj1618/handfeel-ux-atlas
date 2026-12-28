@@ -92,6 +92,8 @@ The menu comes up from the bottom with the same search and groups. Rows are at l
 - [Saved views sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-the-sidebar.md): All views are listed on the left with live counts: favourites, mine and shared.
 - [Recent views history](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/recent-views.md): Every filter and layout you use is kept by itself. Pick one to go back, or pin it.
 - [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- Alternative to [Table with saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-saved-view-tabs.md) in List pages (index pages): Tabs over the table hold the filters people use every day, each with its count.
+- Alternative to [Relative date range](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/moving-window.md) in Date ranges and periods: A rule, such as the last 14 days, that moves forward by itself every day.
 
 ## Tested by agents, not by people
 

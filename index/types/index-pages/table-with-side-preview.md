@@ -103,6 +103,9 @@ No pane under 900 px. A press opens the record as a page with the same head: bac
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- Alternative to [Transaction list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transaction-list-with-detail-panel.md) in Transaction history pages: A list at the left; the chosen payment with receipt, category and note at the right.
+- Alternative to [Order table with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/order-table-with-detail-panel.md) in Shop admin order pages: A table of orders by step, with the chosen order open beside it.
+- Alternative to [Report folders with preview pane](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-folders-with-preview-pane.md) in Report library pages: Folders at the left, their reports in the middle, the chosen report at the right.
 
 ## Tested by agents, not by people
 

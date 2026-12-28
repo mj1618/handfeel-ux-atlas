@@ -85,6 +85,9 @@ Pictures fill the width and swipe sideways with "1 of 9" in the corner. Then the
 - [Listing with section menu](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/listing-with-section-menu.md): One long page; a bar that stays on top jumps to pictures, facts, costs and place.
 - [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
 - [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
+- Alternative to [Event details with ticket box](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
+- Alternative to [Fare and room rate table](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/room-and-rate-table.md) in Travel and availability results pages: Flights or rooms down, rates across: press the price with the conditions you want.
+- Alternative to [Viewing request listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/viewing-request-listing.md): Free viewing times stand beside the picture: pick one, and it is booked.
 
 ## Tested by agents, not by people
 

@@ -94,6 +94,8 @@ One column in this order: title, sentence, the three short parts as rows, pictur
 - [Featured customer story](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/one-story.md) in Testimonials and social proof: One customer: the result, their quote, and what it looked like before and after.
 - [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
 - [Selected case studies](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/selected-case-studies.md) in Portfolio pages: Three to five projects told in full on the page, each beside a large picture.
+- Alternative to [Customer story index with filters](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/story-index-with-filters.md): Lists all stories as cards; filter by trade, size and use to find one like you.
+- Alternative to [Customer interview page](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/customer-interview-page.md): Questions and answers in the customer’s words, with a film that follows the text.
 
 ## Tested by agents, not by people
 

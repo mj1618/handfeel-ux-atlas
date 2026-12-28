@@ -81,3 +81,4 @@ One side at a time: Write or Preview. The buttons sit at the bottom above the ke
 - [Block editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/block-editor.md): Every paragraph, list point and picture is a block you can add with /, move or change.
 - [Basic rich text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/rich-text-field.md): A text box with five buttons on top: bold, italic, two lists and link.
 - [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+- Alternative to [Distraction-free editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/distraction-free-editor.md): All buttons fade away while you type, and only the current paragraph stays dark.

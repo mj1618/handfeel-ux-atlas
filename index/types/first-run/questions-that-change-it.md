@@ -88,3 +88,6 @@ The preview becomes a strip on top: the first two lines of the page and a menu o
 - [Describe it, get a draft](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/describe-it.md): Write what your business does in a sentence, then correct the draft set-up.
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Swatch picker with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
+- Alternative to [Sample workspace](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/sample-workspace.md): Look around a filled example company first, then start your own account.
+- Alternative to [Set up from your website](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/from-your-website.md): Enter your web address; name, logo, hours and services are found for you to check.
+- Alternative to [Interest picker](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/interest-picker.md): Press the topics you like; your home page fills with more of the same.

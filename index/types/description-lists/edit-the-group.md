@@ -87,6 +87,7 @@ Labels stand above the fields. Save and Cancel share a bar that stays at the bot
 - [Grouped description list](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/facts-in-groups.md): Labels and values in titled groups. One Edit button opens a form.
 - [Form with section descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/explained-sections.md) in Form layouts: Each group has a short explanation on the left and its fields on the right.
 - [Cross-field validation](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-between-fields.md) in Validation and errors: When two fields clash, one message joins both and offers ways to settle it.
+- Alternative to [Accordion with value summary](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
 
 ## Tested by agents, not by people
 

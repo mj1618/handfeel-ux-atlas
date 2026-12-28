@@ -85,3 +85,4 @@ Rows become cards with rights, last use and end below each other. The grid of ri
 - [Integration directory](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/directory-and-page.md): Browse or search apps, read what each may read and change, then connect.
 - [Permission matrix](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/grid-of-rights.md) in Roles and permissions: Permissions down, roles across. Press a cell to change it.
 - [Active sessions list](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
+- Alternative to [Two-column API reference](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/two-column-api-reference.md) in Documentation pages: The explanation on the left, the matching request and response on the right.

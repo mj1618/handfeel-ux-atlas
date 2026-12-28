@@ -85,6 +85,7 @@ The same row, 44 px high, slides sideways. The edge where more waits fades out a
 - watch: Pages one below the other, turned with the crown, each with its name at the top.
 - car: At most four fixed tabs at the edge of the screen, icon and word, none that slide.
 - voice: Name the sections once: Details, orders, invoices, files or activity?.
+- Equivalent to [Profile header with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/profile-header-with-tabs.md) in Public profile pages: Name and picture on top; projects, services, reviews and more in tabs below.
 
 ## Also consider
 
@@ -93,6 +94,8 @@ The same row, 44 px high, slides sideways. The edge where more waits fades out a
 - [Single-page record with section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.
 - [Page header with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
 - [Workspace dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/short-list.md) in Account and workspace switchers: Press the company name, pick another, and stay on the same page.
+- Alternative to [Accordion](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
+- Alternative to [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 
 ## Tested by agents, not by people
 

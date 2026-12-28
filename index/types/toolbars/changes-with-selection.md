@@ -91,3 +91,4 @@ The bar is fixed at the bottom, above the keyboard. The name of the selection is
 - [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
 - [Overflow toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/folds-into-more.md): When the row gets narrow, the least used tools move into a More menu.
 - [Ribbon (tabbed toolbar)](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/ribbon.md): Tabs such as Home and Insert, each showing large named tools in labelled groups.
+- Alternative to [Tool palette](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/tool-palette.md): Pick a tool from a strip at the side, then press or drag on the page to use it.

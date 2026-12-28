@@ -88,6 +88,8 @@ Themes stand in rows, picture left and name right. Text sizes and row heights ar
 - [Swatch picker with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
 - [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
+- Alternative to [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
+- Alternative to [Ready-made colour themes](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/ready-made-themes.md) in Colour pickers: Choose a finished set of four matching colours, then change one if you like.
 
 ## Tested by agents, not by people
 

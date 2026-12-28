@@ -86,3 +86,5 @@ The same list. Thumbs up and Reply move into the menu behind three dots, which s
 - [Channel with topics](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/topics-in-a-channel.md): Every message belongs to a named topic; read one topic at a time.
 - [Chat bubbles](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/chat-bubbles.md): Your messages on the right, theirs on the left, like on a phone.
 - [Chronological thread](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/chronological-thread.md) in Discussion and question pages: All replies in the order they came, with a bar at the side that jumps in time.
+- Alternative to [Reactions and quick poll](https://mj1618.github.io/handfeel-ui-library/index/types/comments/quick-voices.md) in Comments and mentions: One press answers: a thumb under a comment, or a vote in a small poll.
+- Alternative to [Chat with open questions on top](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/open-questions.md): Questions to you stay on top of the chat until you answer them.

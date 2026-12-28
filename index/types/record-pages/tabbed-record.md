@@ -91,6 +91,9 @@ The tabs become one row that scrolls sideways and stays under the top bar. The c
 - [Page header with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
 - [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
 - [Sticky section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-section-navigation.md) in Breadcrumbs and page contents: A row of section links stays at the top and marks the section in view.
+- Alternative to [Profile header with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/profile-header-with-tabs.md) in Public profile pages: Name and picture on top; projects, services, reviews and more in tabs below.
+- Alternative to [Three-column record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/three-column-record-page.md): Details at the left, activity in the middle, related records at the right.
+- Alternative to [Seller page with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-page-with-tabs.md) in Seller pages in a marketplace: Cover and name on top; shop, services, reviews and about in tabs below.
 
 ## Tested by agents, not by people
 

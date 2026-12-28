@@ -102,6 +102,7 @@ The search band stacks. Under it a bar with "Filters, 2 on" and the order stays 
 - [Results with filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
 - [Filterable directory list](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
 - [Travel-time search](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/travel-time-search.md) in Map and list search pages: Say where you need to be and how fast. The map shows every place that works.
+- Alternative to [Matched jobs feed](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/matched-jobs-feed.md): Jobs picked for you, each with what fits and what does not.
 
 ## Tested by agents, not by people
 

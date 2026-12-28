@@ -79,6 +79,8 @@ The month is at the top, 46 px per week, and the list under it. Rows show the st
 - watch: The list of today first; the month is one swipe away.
 - home: A display in the kitchen or at reception: today in large type, and the next two days small.
 - desktop: A panel from the clock in the menu bar, with the same month and list.
+- Equivalent to [Month calendar of events](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/month-calendar-of-events.md) in Event listing pages: A whole month with event names in each day, and the chosen day in full beside it.
+- Equivalent to [Bookings on a calendar](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/bookings-calendar.md) in My bookings and trips pages: Five weeks as a calendar with your bookings in it. Press a day to see them beside it.
 
 ## Also consider
 
@@ -86,6 +88,7 @@ The month is at the top, 46 px per week, and the list under it. Rows show the st
 - [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md): Only days with something on them, one under the other, starting today.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - [Date input with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-or-pick.md) in Date and time fields: A text field you can type a date into, with a button that opens a calendar.
+- Alternative to [Planned maintenance calendar](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/planned-maintenance-calendar.md) in Service status pages: Coming work in a month calendar, with what stops, how long, and Add to calendar.
 
 ## Tested by agents, not by people
 

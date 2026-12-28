@@ -85,6 +85,7 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 - [Toast with undo](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/toast-with-undo.md): Says what happened and gives you a few seconds to take it back.
 - [Inline confirmation](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/inline-confirmation.md): No toast: the row or button you pressed says it worked, with Undo beside it.
 - [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- Alternative to [Combined banner with count](https://mj1618.github.io/handfeel-ui-library/index/types/banners/several-in-one.md) in Banners and site-wide notices: Shows only the most urgent notice. "2 more" opens the rest underneath.
 
 ## Tested by agents, not by people
 

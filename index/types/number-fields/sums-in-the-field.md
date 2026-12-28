@@ -82,6 +82,7 @@ The decimal keypad opens, and the row of signs appears under the field in use. P
 
 - [Currency input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/typed-money.md): Type or paste an amount any way; it is formatted as money when you leave.
 - [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
+- Alternative to [Amount keypad](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/amount-keypad.md) in Point of sale and till screens: Type each price on a large number pad and charge the sum; no product list needed.
 
 ## Tested by agents, not by people
 

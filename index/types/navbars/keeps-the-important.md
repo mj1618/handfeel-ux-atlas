@@ -81,6 +81,7 @@ The same bar: logo, two or three links, More and the account. The list under Mor
 - [Simple navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/links-and-account.md): Logo, a few links with the current one marked, and your account on the right.
 - [Tabs with a More menu](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/rest-under-more.md) in Tabs: Tabs that do not fit go into a More menu at the end of the row.
 - [Overflow toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/folds-into-more.md) in Toolbars and menu bars: When the row gets narrow, the least used tools move into a More menu.
+- Alternative to [Sticky header that shrinks](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/shrinks-and-stays.md) in Page headers: Scroll down and the header stays on top as one slim line with the main button.
 
 ## Tested by agents, not by people
 

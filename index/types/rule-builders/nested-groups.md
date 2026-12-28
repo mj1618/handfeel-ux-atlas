@@ -83,3 +83,4 @@ No handles: moving goes through More. The words and, or stand between the condit
 - [Condition rows with live count](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/condition-rows.md): Field, comparison and value in rows, with the number and names that match beside them.
 - [Decision table](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/decision-table.md): Every rule is a table row; the first row that fits decides what happens.
 - [Query language filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/typed-query.md) in Filters: Type field:value in one line, with suggestions and errors at the exact word.
+- Alternative to [Workflow canvas](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/free-canvas.md) in Automation builders: Boxes and lines on a large map; drag from a box to link it, even where paths meet again.

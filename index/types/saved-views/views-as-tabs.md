@@ -91,6 +91,9 @@ One or two tabs fit, always with the open one; the rest are under "more" with se
 - [Saved views sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-the-sidebar.md): All views are listed on the left with live counts: favourites, mine and shared.
 - [Quick filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/one-press-chips.md) in Filters: Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
 - [Tabs with a More menu](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/rest-under-more.md) in Tabs: Tabs that do not fit go into a More menu at the end of the row.
+- Alternative to [Table with saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-saved-view-tabs.md) in List pages (index pages): Tabs over the table hold the filters people use every day, each with its count.
+- Alternative to [Stat tiles as filters](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
+- Alternative to [Avatar filter](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/faces-that-filter.md) in People and avatars: A row of avatars above a list; press one to show only that person’s items.
 
 ## Tested by agents, not by people
 

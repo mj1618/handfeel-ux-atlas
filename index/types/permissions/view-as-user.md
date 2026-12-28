@@ -86,3 +86,4 @@ The bar takes two lines, with the three buttons in a row. Hidden menu items show
 - [Permission matrix](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/grid-of-rights.md): Permissions down, roles across. Press a cell to change it.
 - [Predefined roles](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/ready-roles.md): Pick a role by reading what it can and cannot do, then give it to someone.
 - [No-access page with request](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
+- Alternative to [Rate tester](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/try-one-case.md) in Shipping zones and tax rates: Type one order and see what it costs, which rule decided, and why the others did not.

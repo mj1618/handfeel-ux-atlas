@@ -85,6 +85,9 @@ Made for it. On a wide screen it becomes a 400 px card at the bottom left with t
 - tablet: A card at the left edge with the same stops, or a fixed list beside the map in landscape.
 - car: No dragging: a short list next to the map, and one large button for the next stop.
 - desktop: A list beside the map, both in full. There is room, so nothing has to move.
+- Equivalent to [Checkbox menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/stays-open.md) in Menus: Tick several options in a row. The page updates at once and the menu stays open.
+- Equivalent to [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
+- Equivalent to [Help popover](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
 
 ## Also consider
 

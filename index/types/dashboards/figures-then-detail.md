@@ -85,6 +85,9 @@ Figures in two by two. The chart labels every second day. The table keeps the na
 - [Dashboard with tabs by area](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/dashboard-with-tabs-by-area.md): One tab per area, such as Money or Teachers, under one shared period.
 - [Cross-filter dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/press-to-narrow.md): Press a bar in one chart and all the other charts show only that.
 - [Stat tiles as filters](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
+- Alternative to [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
+- Alternative to [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md) in Analytics report pages: Figures, one chart and four ranked lists. Press a row and the whole page follows.
+- Alternative to [Metric tabs over a chart](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
 
 ## Tested by agents, not by people
 

@@ -82,3 +82,4 @@ The question stands above two buttons that share the width, 44 px high. The rest
 - [In-app survey card](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/in-app-survey.md): After a task, a small card in the corner asks one question. You can ignore or close it.
 - [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
 - [AI chat answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
+- Alternative to [Reactions and quick poll](https://mj1618.github.io/handfeel-ui-library/index/types/comments/quick-voices.md) in Comments and mentions: One press answers: a thumb under a comment, or a vote in a small poll.

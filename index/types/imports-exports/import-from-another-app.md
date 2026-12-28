@@ -88,3 +88,4 @@ Everything in one column. The time span goes under its kind, and progress bars u
 
 - [Column mapping import](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/match-check-import.md): Each column of the file gets a dropdown for its field; then you fix the bad rows.
 - [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md): Connect other systems, see that they work, and repair them when they do not.
+- Alternative to [Set up from your website](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/from-your-website.md) in First-run questions and templates: Enter your web address; name, logo, hours and services are found for you to check.

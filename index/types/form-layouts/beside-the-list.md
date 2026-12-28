@@ -85,6 +85,7 @@ The panel covers the whole screen and the list waits behind it. The head keeps "
 - phone: Full-screen form with "3 of 9" and a wide Save and next at the bottom.
 - phone: When the change is one decision per record, swipe the rows instead of opening a form. See [Two-Stage Swipe Triage](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/)
 - tablet: List and form side by side when held sideways, one at a time when upright. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- Equivalent to [Row edit mode](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/one-row-at-a-time.md) in Editable tables: Press Edit and the whole row turns into fields, with Save and Cancel.
 
 ## Also consider
 

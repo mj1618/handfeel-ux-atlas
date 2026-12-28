@@ -86,6 +86,8 @@ The header has a second row that stays: a contents button and the find field ove
 - [Three-column docs](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/three-column-docs.md): All pages on the left, the text in the middle, this page's contents on the right.
 - [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
 - [Policy with table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-with-table-of-contents.md) in Legal and policy pages: The full text in numbered clauses, with a contents list that stays beside it.
+- Alternative to [Two-column API reference](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/two-column-api-reference.md): The explanation on the left, the matching request and response on the right.
+- Alternative to [Version list by change type](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/version-list-with-change-types.md) in Changelog and release pages: Every version has its number, with changes under Added, Changed, Removed and Fixed.
 
 ## Tested by agents, not by people
 

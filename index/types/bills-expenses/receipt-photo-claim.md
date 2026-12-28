@@ -81,9 +81,12 @@ This is the main form. The photo fills the width at the top, the send button sta
 - phone: It is made for the phone. In a native app, use the camera with edge detection and open straight into it from a home screen shortcut.
 - watch: For the approver only: amount, person and reason, with approve and ask. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
 - voice: Say amount, shop and reason. It saves a claim that waits for its photo.
+- Equivalent to [Bill capture with document view](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md): The bill is on the left, the fields read from it are on the right, ready to check.
 
 ## Also consider
 
 - [Receipt matching for card purchases](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/card-receipt-matching.md): The card lists every purchase; add receipts and each finds its own.
 - [Expense report](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/expense-report.md): All costs of a trip in one table with one total, sent for approval together.
 - [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
+- Alternative to [File upload button](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/file-upload-button.md) in File uploads: Press "Choose file"; the file and its actions take the button's place.
+- Alternative to [Upload from phone by QR code](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/upload-from-phone-by-qr-code.md) in File uploads: Scan a code with your phone, take a photo there, and it appears in the form on your computer.

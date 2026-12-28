@@ -86,3 +86,4 @@ The table keeps its columns and scrolls sideways. "Columns" at the bottom opens 
 - [Metric and dimension report builder](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/choose-the-parts.md): Pick a measure, a split and filters in a side panel; the chart follows at once.
 - [Export dialog](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/take-it-out.md) in Imports and exports: Choose which rows, columns and file type, and see the first lines of the file.
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- Alternative to [Report rebuilt from your spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/rebuild-from-a-spreadsheet.md): Paste the table you make by hand; its figures show which live report it is.

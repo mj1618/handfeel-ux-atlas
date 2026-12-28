@@ -90,6 +90,9 @@ The best place for it: the finger is already on the sensor. The code to scan is 
 - [Account chooser](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/pick-your-account.md): Pick your name from the accounts on this device, then enter your password or PIN.
 - [QR code sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/scan-with-your-phone.md): Scan a code with a phone that is already signed in, and confirm there.
 - [Alternative verification methods](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/choose-another-way.md) in Second factor and extra checks: A list of every way to sign in, with what you need and how long each takes.
+- Alternative to [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
+- Alternative to [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
+- Alternative to [Social sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/providers-first.md): Buttons to continue with an account you already have, with the last used one marked.
 
 ## Tested by agents, not by people
 

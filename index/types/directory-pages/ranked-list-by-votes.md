@@ -87,6 +87,8 @@ Trade above the tabs. Initials go, place and vote button stay at the left and ri
 - [Discussion and question pages](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages.md): Read what was said, find the answer that counts, and add mine.
 - [Feed pages](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
 - [Filterable directory list](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/filterable-directory-list.md): Every entry in one table, with filters at the side to make it short.
+- Alternative to [Public roadmap with shipped items](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/public-roadmap-with-shipped-items.md) in Changelog and release pages: Ideas, plans, current work and shipped items stand side by side, and people vote.
+- Alternative to [Shared shortlist with votes](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/shared-shortlist.md) in Saved items and wish list pages: Several people say yes or no and comment on each item until one is chosen.
 
 ## Tested by agents, not by people
 

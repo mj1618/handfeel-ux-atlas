@@ -87,6 +87,7 @@ Handle with a 44 px target at the left, number, name, price and the more button;
 - watch: Choose a row, then turn the crown to move it, tap to set it down.
 - tv: Press and hold on a tile, move it with the arrows, press again.
 - terminal: J and K move the marked line down and up.
+- Equivalent to [Transfer list](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/two-lists.md) in Multi-selects and tag inputs: Available on the left, selected on the right; move items across and put them in order.
 
 ## Also consider
 
@@ -96,3 +97,4 @@ Handle with a 44 px target at the left, number, name, price and the more button;
 - [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/nested-drag.md): Drag up or down to change the order, and right to put a row inside the one above.
 - [Customizable sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
 - [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
+- Alternative to [Priority order at the limit](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/priority-at-the-limit.md) in Usage and limits: Put your automations in order. A line shows which ones the remaining runs are enough for.

@@ -93,6 +93,9 @@ The field spans the page and the list below it is at most 300 px high, so it sta
 - [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
 - [Shop by category tiles](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/category-tiles-first.md): A picture tile for each category, with links to its subcategories.
 - [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
+- Alternative to [Search hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/search-hero.md) in Hero sections: A large search bar under the headline; its button says how many results are waiting.
+- Alternative to [Product finder quiz](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
+- Alternative to [Size line-up](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/size-line-up.md) in Product lists and shop filters: All products at one scale on a ruled shelf. Set your space to see what fits.
 
 ## Tested by agents, not by people
 

@@ -82,6 +82,7 @@ Rows are at least 64 px high and the whole row is the target. Name and time stan
 
 - [Quick-add to-do list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/type-and-tick.md): Type a task with its date in one line, press Enter, tick it when done.
 - [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- Alternative to [Shared queue with claim](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/take-the-next.md) in Work queues and triage: A team works from one list. Take one, and your name on it tells the others.
 
 ## Tested by agents, not by people
 

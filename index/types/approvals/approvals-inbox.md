@@ -99,3 +99,5 @@ First only the list. A press opens the request on the full screen, with All requ
 - [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - [Notification inbox page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+- Alternative to [Leave approval with team calendar](https://mj1618.github.io/handfeel-ui-library/index/types/leave/leave-approval-with-team-calendar.md) in Leave and absence: The request drawn on the team's calendar, with how many people are in each day.
+- Alternative to [Return request review](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/return-request-review.md) in Returns and refunds: Requests that fit your rules are approved together; the rest you decide one by one.

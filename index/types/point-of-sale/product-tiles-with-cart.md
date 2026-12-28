@@ -88,3 +88,4 @@ Tiles in three columns with the search above. The cart is a bar at the bottom: n
 - [Amount keypad](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/amount-keypad.md): Type each price on a large number pad and charge the sum; no product list needed.
 - [Table plan with open bills](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/table-plan-with-open-bills.md): Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.
 - [Cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
+- Alternative to [Payment screen with change](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/payment-with-change.md): Card is one button; cash has one button per likely note, each showing the change to give.

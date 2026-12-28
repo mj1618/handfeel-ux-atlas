@@ -85,6 +85,8 @@ Telephone keyboard for the number. The result takes the place of the hint under 
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
 - [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md): Let someone give a correct address with little typing.
 - [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
+- Alternative to [Currency input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
+- Alternative to [Type or paste hours](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/typed-hours.md) in Opening hours and booking rules: Write the hours in one text, as on a door sign, and check the week it makes.
 
 ## Tested by agents, not by people
 

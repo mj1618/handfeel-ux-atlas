@@ -90,3 +90,4 @@ The text stays on top. Below it stands one card with "4 of 8" and arrows. "List"
 - [Select and request a change](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/select-and-request-change.md): Select words, say what should change, and see old and new right there before you use it.
 - [Track changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/track-changes.md): Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
 - [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md): Show people what is wrong in a form and how to fix it.
+- Alternative to [Underlined corrections](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/underlined-corrections.md) in Writing and filling-in help: Mistakes are underlined as you write; press one to see the fix and change or ignore it.

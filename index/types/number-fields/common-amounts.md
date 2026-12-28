@@ -81,6 +81,9 @@ Two amounts per row, Other across the full width below them.
 - [Number stepper](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/step-or-type.md): Minus and plus buttons around a number you can also type.
 - [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
 - [Radio with conditional fields](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
+- Alternative to [Slider with number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/slider-with-number.md): Drag for a rough number or type the exact one; the result updates as you go.
+- Alternative to [Amount or percent field](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/amount-or-percent.md): One field with a $ and % switch that always shows the other value.
+- Alternative to [Payment screen with change](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/payment-with-change.md) in Point of sale and till screens: Card is one button; cash has one button per likely note, each showing the change to give.
 
 ## Tested by agents, not by people
 

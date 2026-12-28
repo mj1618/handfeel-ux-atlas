@@ -82,12 +82,15 @@ The same list. Rows are 64 px high, the four choices take the full width, and "S
 - car: One time read out, with yes, next and stop as large buttons.
 - phone: The same list in a sheet from a Book button.
 - kiosk: Walk-in: the next free time today, and take a number.
+- Equivalent to [Inline calendar with availability](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
 
 ## Also consider
 
 - [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
 - [Preferred time calendar](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/nearest-time-calendar.md): Set the time that suits you; every day shows its free time closest to it.
 - [Booking calendar on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
+- Alternative to [Public booking page](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/public-booking-page.md) in Appointment booking pages: Four questions on one page; each folds to one line when it is answered.
+- Alternative to [Departure list with ticket panel](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/departure-list-with-ticket-panel.md) in Travel and availability results pages: Departures in time order, earlier and later; the chosen one’s tickets stay beside it.
 
 ## Tested by agents, not by people
 

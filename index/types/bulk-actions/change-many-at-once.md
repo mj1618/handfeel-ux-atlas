@@ -98,6 +98,9 @@ One column: fields first, then "What will change". The bar at the bottom always 
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
 - [Apply edit to similar rows](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/same-for-similar-rows.md) in Editable tables: Change one price and the table offers the same change for similar rows.
 - [Import preview](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
+- Alternative to [Assignee picker](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/assignee-picker.md) in People and avatars: Press the avatar to search people and give the task to somebody else.
+- Alternative to [Tag picker](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.
+- Alternative to [Fill from examples](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/show-it-how.md) in Editable tables: Type two values by hand and the rest of the column is suggested in grey.
 
 ## Tested by agents, not by people
 

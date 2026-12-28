@@ -83,3 +83,4 @@ The box comes first with a full-width button, then the table with four weeks ins
 - [Trial timeline](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/trial-as-a-line.md) in Pricing and plan pickers: See the dates of the free days, the reminder and the first charge on one line.
 - [Sample data state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/example-filled-in.md) in Empty states: Fills the page with marked sample data until the first real data arrives.
 - [Limit warning in context](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/told-in-time.md): When an upload will not fit, it says so before it starts and offers ways to finish.
+- Alternative to [Plan change with proration](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.

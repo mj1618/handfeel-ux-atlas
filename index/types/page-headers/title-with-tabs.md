@@ -79,6 +79,9 @@ Title and main button in one row, the tabs in a 44 px row below. Four short name
 - [Title as view switcher](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-is-a-menu.md): Press the title to change the view, press the month to change the period.
 - [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md): Switch between sections of the same page or record.
 - [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md): Show people where they are, and take them a level up, back, or to a part of the page.
+- Alternative to [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+- Alternative to [Profile header with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/profile-header-with-tabs.md) in Public profile pages: Name and picture on top; projects, services, reviews and more in tabs below.
+- Alternative to [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 
 ## Tested by agents, not by people
 

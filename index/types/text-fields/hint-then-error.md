@@ -89,6 +89,7 @@ Same order at full width, one field in a row. 16 px text so the page does not zo
 - [Auto-formatting field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/tidies-what-you-type.md): Type or paste it any way you like. When you leave the box, it is written neatly.
 - [Inline edit](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/edits-in-place.md): Looks like text. Click it and it becomes a box, with Save and Cancel beside it.
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
+- Alternative to [Number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/number-input.md) in Number, money and slider fields: A plain box for typing a number, with a unit or prefix and a short hint.
 
 ## Tested by agents, not by people
 

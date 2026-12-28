@@ -86,6 +86,7 @@ The list fills the width and each line is at least 40 px high with a rule betwee
 - phone: Same list at the top; the bar with Next one does most of the work, above the keyboard.
 - kiosk: No list: show the screens with a problem one after the other, with 1 of 3 at the top.
 - terminal: Print all problems with their field names at once, then ask only those questions again.
+- Equivalent to [Disabled button with reason](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/says-why-not-ready.md) in Buttons: Greyed out, with the reason and what to do about it right below.
 
 ## Also consider
 
@@ -93,6 +94,8 @@ The list fills the width and each line is at least 40 px high with a rule betwee
 - [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
 - [Expandable alert](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/opens-to-the-list.md) in Alerts and inline messages: One line says how many failed. Open it to see each one with its reason and fix.
 - [Save as draft, required to send](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/save-now-send-later.md): Save works with gaps. Fields tagged Needed to send only hold back Send.
+- Alternative to [Scrollable dialog with sticky footer](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/long-with-fixed-ends.md) in Dialogs: Long text scrolls in the middle while the title and buttons stay in place.
+- Alternative to [Alert on the row](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/on-the-thing-itself.md) in Alerts and inline messages: Each row with a problem shows its own warning and fix. A line on top counts them.
 
 ## Tested by agents, not by people
 

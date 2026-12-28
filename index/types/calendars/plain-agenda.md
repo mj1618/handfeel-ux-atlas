@@ -85,6 +85,7 @@ The same list. The number and weekday stand above each other at the left, and th
 - car: The next two entries, large, with a button to navigate there.
 - terminal: One line per entry: date, time, name, ready to be filtered.
 - eink: A printed day sheet: today only, changed once an hour.
+- Equivalent to [Event list by day](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/events-list-by-day.md) in Event listing pages: A row of days with counts, and under it every event of each day in order of time.
 
 ## Also consider
 
@@ -92,6 +93,8 @@ The same list. The number and weekday stand above each other at the left, and th
 - [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md): Days side by side, hours down the side; draw a box to add an event.
 - [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
 - [Event listing pages](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages.md): Find an event to go to, on a day that suits you and near enough.
+- Alternative to [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- Alternative to [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
 
 ## Tested by agents, not by people
 

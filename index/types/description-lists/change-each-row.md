@@ -84,6 +84,8 @@ Label above value, Change at the right edge, 44 px high. "Changed just now" and 
 - [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
 - [Small form dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md) in Dialogs: A small window with a few fields and one button that saves.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
+- Alternative to [Account details with inline edit](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/account-details.md) in Profile and account security: Each detail is a row with an Edit button; the email changes only after a code.
+- Alternative to [Customer details to confirm](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/details-to-confirm.md) in Customer profiles and duplicates: During a call, asks you to check the three details that are old and needed soon.
 
 ## Tested by agents, not by people
 

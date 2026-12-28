@@ -107,6 +107,8 @@ The strip scrolls sideways, two and a half figures wide and about 90 px high; th
 - [Table with saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-saved-view-tabs.md): Tabs over the table hold the filters people use every day, each with its count.
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
+- Alternative to [Invoice list with detail](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen/invoice-list-with-detail.md) in Accounting screens: Invoices on the left; the chosen one beside it, with what is owed and what happened.
+- Alternative to [Report table with owners](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-table-with-owners.md) in Report library pages: A sortable table shows who owns each report, who reads it and when it is sent.
 
 ## Tested by agents, not by people
 

@@ -89,6 +89,7 @@ Full width with 16 px text. Whole numbers open the number keypad, decimals the o
 - [Number stepper](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/step-or-type.md): Minus and plus buttons around a number you can also type.
 - [Currency input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/typed-money.md): Type or paste an amount any way; it is formatted as money when you leave.
 - [Text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/hint-then-error.md) in Text fields: A label, a box and a hint. If the answer is wrong, the error replaces the hint.
+- Alternative to [Slider with number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/slider-with-number.md): Drag for a rough number or type the exact one; the result updates as you go.
 
 ## Tested by agents, not by people
 

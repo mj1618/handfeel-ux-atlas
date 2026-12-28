@@ -76,6 +76,7 @@ Each goal is a card: name and value, then target and gap, then the eight bars in
 - tv: In the meeting room: only the goals that are behind, large. See [Figures on a TV](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/component.json): Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/stat-tiles-on-tv/)
 - watch: Your own goals only, one per screen. See [Figures on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/stat-tiles-on-watch/)
 - email: Before the weekly meeting: goals that are behind, each with a link to add a note.
+- Equivalent to [Mission and impact page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/mission-and-impact-page.md) in About pages: One aim on top, then yearly figures against goals, each with how it was counted.
 
 ## Also consider
 
@@ -83,6 +84,8 @@ Each goal is a card: name and value, then target and gap, then the eight bars in
 - [One-page overview](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/one-page-overview.md): Figures, one chart and four ranked lists. Press a row and the whole page follows.
 - [Metric tree](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/metric-tree.md): One figure splits into its causes, column by column, the largest first.
 - [Report table with owners](https://mj1618.github.io/handfeel-ui-library/index/types/report-library-pages/report-table-with-owners.md) in Report library pages: A sortable table shows who owns each report, who reads it and when it is sent.
+- Alternative to [Recommendations ranked by impact](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/ranked-by-what-it-brings.md) in To-do cards and insights: Ideas in order of the money they bring, each ready to accept, with its real result later.
+- Alternative to [Goals and OKR tracker](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/goals-and-how-they-go.md) in Gantt charts, roadmaps and goals: Each goal has a few numbers with a start and a target. A line on the bar says where they should be today.
 
 ## Tested by agents, not by people
 

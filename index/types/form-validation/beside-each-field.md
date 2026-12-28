@@ -94,6 +94,9 @@ One column, message under its field. Short fields such as postcode may stay two 
 - [Live availability check](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/checks-while-you-type.md) in Text fields: Pause typing and the field says "free" or "taken", and offers free ones.
 - [Non-blocking warning](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md): An unusual value gets a warning with two buttons: change it or keep it.
 - [Duplicate check while creating](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/duplicate-check.md): Existing records that match appear beside the form as you type. Pick one instead.
+- Alternative to [Text field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/hint-then-error.md) in Text fields: A label, a box and a hint. If the answer is wrong, the error replaces the hint.
+- Alternative to [Save and Cancel buttons](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/save-button.md) in Saving changes: Save and Cancel stand under the form. The result appears right beside them.
+- Alternative to [Address form](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/address-form.md) in Address and place fields: One field per part. The country decides which fields there are and what they are called.
 
 ## Tested by agents, not by people
 

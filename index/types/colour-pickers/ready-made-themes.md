@@ -84,6 +84,7 @@ The invoice is a low strip that sticks to the top. Cards stand three across, two
 - [Appearance settings with previews](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
 - [Colours from your logo](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/from-logo.md): Upload your logo and choose from the colours found in it.
 - [Swatch picker with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
+- Alternative to [Brand colour with contrast check](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/contrast-checked.md): Says where text in or on your colour is hard to read, and fixes it in one press.
 
 ## Tested by agents, not by people
 

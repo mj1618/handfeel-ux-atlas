@@ -83,6 +83,7 @@ No header and no columns. Each row is a list item: name with the price at the ri
 - car: A few large rows with one line each, fewer still while driving. See [Driving-State List](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/)
 - watch: The three newest records, name and state only. A press sends the record to the phone.
 - voice: Say how many there are, read the first three names, then ask whether to go on.
+- Equivalent to [Two-line mobile rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/two-line-rows.md) in Tables on small screens: Each row becomes a two-line list item. Press it to see every field.
 
 ## Also consider
 
@@ -90,6 +91,8 @@ No header and no columns. Each row is a list item: name with the price at the ri
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md): Click a row to unfold its details underneath, without leaving the table.
 - [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
 - [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- Alternative to [Status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/quiet-dot-and-word.md) in Status badges: A small coloured label, or a dot and a word, that says what state something is in.
+- Alternative to [Simple list with search and filters](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
 
 ## Tested by agents, not by people
 

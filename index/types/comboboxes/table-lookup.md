@@ -83,6 +83,9 @@ The dialog is the whole screen. Filters fold behind a button that says how many 
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
 - [Transfer list](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/two-lists.md) in Multi-selects and tag inputs: Available on the left, selected on the right; move items across and put them in order.
+- Alternative to [Select with descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/selects/rich-rows.md) in Selects: Each option shows a second line, a price, or why it is unavailable.
+- Alternative to [Search and add to a list](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/rows-under-the-search.md) in Multi-selects and tag inputs: A search box on top; each pick becomes a row below with its own settings.
+- Alternative to [Product picker](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/pick-from-price-list.md) in Repeating rows and line items: Products on the left, the quote on the right; press Add to put one on it.
 
 ## Tested by agents, not by people
 

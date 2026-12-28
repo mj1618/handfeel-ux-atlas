@@ -91,3 +91,4 @@ One button, Menu, opens a sheet with the seven names. Each opens its list in the
 - [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 - [Nested submenus](https://mj1618.github.io/handfeel-ui-library/index/types/menus/submenus-you-can-reach.md) in Menus: Some rows open a second menu to the side, such as Move to or Export as.
 - [Overflow toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/folds-into-more.md): When the row gets narrow, the least used tools move into a More menu.
+- Alternative to [Key tips on the controls](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/keys-shown-in-place.md) in Tooltips and popovers: Hold Alt and every button shows its letter. Press the letter to use the button.

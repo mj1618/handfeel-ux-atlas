@@ -81,3 +81,4 @@ Settings in two columns, questions as blocks with full-width fields. Ready order
 - [Scan-to-pack station](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/scan-to-pack.md): Scan each item as it goes in the box; a wrong or extra item is caught at once.
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
 - [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
+- Alternative to [Order table with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/order-table-with-detail-panel.md) in Shop admin order pages: A table of orders by step, with the chosen order open beside it.

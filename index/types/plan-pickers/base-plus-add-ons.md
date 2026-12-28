@@ -87,6 +87,7 @@ One column with the bill at the end. A bar at the bottom shows the number of ext
 - [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
 - [Pricing calculator](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/say-how-much-you-use.md): Enter your team size and see the cheapest plan and its full price.
 - [Plan change with proration](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/change-with-the-sum.md): Pick another plan and see what you pay today, what you pay next and what you lose.
+- Alternative to [One pick per need, with total](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/one-pick-per-need.md) in Saved items and wish list pages: Saved things sort themselves by need; pick one of each and see the total.
 
 ## Tested by agents, not by people
 

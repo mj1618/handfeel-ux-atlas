@@ -93,6 +93,9 @@ The same list under the field, rows 56 px high. The list may cover the fields be
 - [Postcode lookup](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/postcode-lookup.md): Type your postcode, press Find address, and choose your house from the list.
 - [Address form](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/address-form.md): One field per part. The country decides which fields there are and what they are called.
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+- Alternative to [Saved address picker](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/saved-first.md): Your saved addresses are a list. Pick one, edit it in place, or add another.
+- Alternative to [Address verification](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/suggested-correction.md): After Continue, the corrected address stands beside yours, with the changes marked.
+- Alternative to [Company lookup that fills the form](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/company-lookup.md) in Search and pick fields: Pick a company from the public register; its number and address fill in.
 
 ## Tested by agents, not by people
 

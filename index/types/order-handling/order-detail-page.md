@@ -83,3 +83,5 @@ One column: next step, items, payment, story, customer. The main button stays at
 - [Order list by next action](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/by-next-step.md): Orders are sorted by what they need next, with one button per row for that step.
 - [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
+- Alternative to [Record page with related documents bar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/related-documents-bar.md) in Record pages and their headers: Quote, order, invoice and payment in one row, with the missing one marked.
+- Alternative to [Item-by-item refund](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/item-by-item-refund.md) in Returns and refunds: Set how many of each item come back, and the refund adds itself up beside them.

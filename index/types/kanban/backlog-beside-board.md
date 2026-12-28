@@ -94,6 +94,8 @@ Backlog and Board become two halves of a switch under the head, each with its co
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- Alternative to [Now, next, later roadmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/rough-road-map.md) in Gantt charts, roadmaps and goals: Three columns say what comes first, without promising dates. Customers see the same page.
+- Alternative to [Packing queue with a van line](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/courier-cut-off-line.md) in Orders and dispatch: A line in the packing queue shows which orders will still make today's van.
 
 ## Tested by agents, not by people
 

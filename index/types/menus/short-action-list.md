@@ -91,6 +91,9 @@ The same menu under the button, floating over the page, with rows of 44 px. From
 - [Split button](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/split-with-default.md) in Buttons: Press the button for the usual action, or the arrow for other versions of it.
 - [Row action with overflow menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/actions-on-the-row.md): Each row shows its main action as a button, with the rest behind three dots.
 - [Command palette with action panel](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/action-panel.md) in Launchers and command menus: Find a record, then press Cmd+K again to see everything you can do to it.
+- Alternative to [Primary, secondary and quiet buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/ranked-actions.md) in Buttons: One filled button for the main action, outlined and plain ones for the rest.
+- Alternative to [Account menu](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/your-menu.md) in Account and workspace switchers: Press your picture for your profile, theme, notifications and Sign out.
+- Alternative to [Status dropdown badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/change-from-the-label.md) in Status badges: The badge is a menu button: press it and pick the next status.
 
 ## Tested by agents, not by people
 

@@ -91,6 +91,8 @@ Cards in one column. The total stands beside the date, number and buyer below. T
 - [Purchased items list](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/purchased-items-list.md): Every product you ever bought, once, with how often, your quantity and Buy again.
 - [Latest order first](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/latest-order-first.md) in My account pages: Opens on the current order: delivery date, tracking and items. The rest is below.
 - [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- Alternative to [Receipt confirmation page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/receipt-confirmation.md) in Order confirmation and thank-you pages: The page is the receipt: number, items, tax and address on one sheet you can print.
+- Alternative to [Order cards by ship-by date](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/order-cards-by-ship-by-date.md) in Shop admin order pages: Each order is a card with pictures, address and label button, sorted by its ship-by date.
 
 ## Tested by agents, not by people
 

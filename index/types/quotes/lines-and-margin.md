@@ -92,3 +92,5 @@ Each line is a row with name, total, quantity and margin. Press it to open a she
 - [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
 - [Full-page invoice form](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/full-page-form.md) in Invoice editors: Fill in customer, dates and a wide table of lines on one page, then review and send.
 - [Good, better, best packages](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/good-better-best.md): Three versions side by side, extras to tick, and a total that follows.
+- Alternative to [Form with live summary](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
+- Alternative to [Line items with sections and subtotals](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/sections-and-extras.md) in Repeating rows and line items: Lines are grouped under headings with subtotals; some can be optional extras.

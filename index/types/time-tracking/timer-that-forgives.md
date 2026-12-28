@@ -85,6 +85,7 @@ What, job, then the time beside a wide button, one under the other. The three an
 - watch: Start and stop on the wrist, and turn the crown to correct the end. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/)
 - desktop: Start a timer from the keyboard, without opening the page. See [Launcher with Action Panel](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/component.json): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/)
 - voice: "Stop the timer", or "I stopped at half past four".
+- Equivalent to [Duration field](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/how-long.md) in Date and time fields: Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min.
 
 ## Also consider
 
@@ -92,3 +93,4 @@ What, job, then the time beside a wide button, one under the other. The three an
 - [Log time on a task](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/log-time-on-a-task.md): Type "1h 30m" on the task itself and see what is left of the estimate.
 - [Clock-in kiosk](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/clock-in-here.md): Tap your name on a shared tablet, enter a PIN, and press one large button.
 - [Time picker with durations](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/times-that-make-sense.md) in Date and time fields: Start and end times, where each end time in the list shows how long it makes it.
+- Alternative to [Weekly timesheet](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/fill-in-the-week.md): One table for the week: jobs down, days across, type the hours.

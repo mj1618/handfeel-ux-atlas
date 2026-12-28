@@ -88,6 +88,9 @@ The search is a full screen with the add row under the results. Adding closes it
 - [Company lookup that fills the form](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/company-lookup.md): Pick a company from the public register; its number and address fill in.
 - [Tag picker](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/shared-tags.md) in Multi-selects and tag inputs: Tick tags from a shared list, or type a new one; near matches are shown first.
 - [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
+- Alternative to [Duplicate check while creating](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/duplicate-check.md) in Validation and errors: Existing records that match appear beside the form as you type. Pick one instead.
+- Alternative to [Searchable menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
+- Alternative to [Stacked drawers](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/drawer-over-drawer.md) in Drawers and sheets: A second drawer opens on top. The first one waits at its edge, unchanged.
 
 ## Tested by agents, not by people
 

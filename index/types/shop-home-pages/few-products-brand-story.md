@@ -87,6 +87,8 @@ Picture on top at 290 px, then name, price, colours, three sizes side by side an
 - [Hero banner with product rows](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md): One big offer on top, then rows of products you can add straight away.
 - [All products grid](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/all-products-on-the-front-page.md): The whole shop as one grid with prices; pressing a category filters it.
 - [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
+- Alternative to [Scrolling story product page](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/scrolling-story-product-page.md) in Product pages: Scroll through one reason at a time. The price and buy button stay on top.
+- Alternative to [Maker story page](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/maker-story-page.md) in Seller pages in a marketplace: The workshop and how things are made come first, with products in the story.
 
 ## Tested by agents, not by people
 

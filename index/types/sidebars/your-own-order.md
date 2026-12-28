@@ -88,6 +88,8 @@ The menu is a drawer without the three dots: there is no hover, and a wrong pres
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Inherited settings with overrides](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
 - [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
+- Alternative to [Closable document tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/open-documents.md) in Tabs: Each record you open gets a tab you can close, pin, move and reopen.
+- Alternative to [Pin to top, sort the rest](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/pin-and-sort-the-rest.md) in Trees and reordering: Pin a few items at the top in your own order. A rule sorts everything below.
 
 ## Tested by agents, not by people
 

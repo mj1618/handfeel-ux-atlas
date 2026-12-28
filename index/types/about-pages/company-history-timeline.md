@@ -84,6 +84,8 @@ The list turns into a strip of years that stays under the top bar and scrolls si
 - [Company summary with sections](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-summary-with-sections.md): Two sentences say what you do; short blocks cover team, history, figures and jobs.
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
 - [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
+- Alternative to [Horizontal timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/horizontal-timeline.md) in Activity and timelines: Events sit left to right on a date scale, so gaps between them are visible.
+- Alternative to [Implementation timeline case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/implementation-timeline-case-study.md) in Case study and customer story pages: Shows the switch week by week: what was done, by whom, and what went wrong.
 
 ## Tested by agents, not by people
 

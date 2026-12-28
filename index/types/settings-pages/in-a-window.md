@@ -78,6 +78,7 @@ It fills the screen. First the topics as rows with the line “Only for you. Cha
 - desktop: A separate preferences window that can stay open beside the work. There Cmd or Ctrl and comma is the expected key.
 - tv: A panel at the right while the picture goes on, for subtitles, sound and picture.
 - tablet: The same dialog centred in landscape; in portrait a sheet that leaves the top of the page visible.
+- Equivalent to [Single-page account](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/single-page-account.md) in My account pages: All sections on one page. Press Change to edit a line in place.
 
 ## Also consider
 

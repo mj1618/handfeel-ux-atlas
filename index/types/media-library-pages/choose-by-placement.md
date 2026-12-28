@@ -107,6 +107,7 @@ The places scroll sideways as cards. Search and dates are below each other. Bann
 - [Faceted media search](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/faceted-media-search.md): Search on top, ticks at the side for subject, shape, colour and licence, each with a count.
 - [Image slots with crop](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
 - [File picker dialog](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/pick-one-for-here.md) in File managers: A dialog over your form that puts the files that fit this field first.
+- Alternative to [Product editor with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/beside-the-shop-page.md) in Product and variant editors: The form on the left, the shop page on the right. It changes while you type.
 
 ## Tested by agents, not by people
 

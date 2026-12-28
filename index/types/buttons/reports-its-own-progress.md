@@ -78,6 +78,9 @@ The button takes the full width of its form and the line sits under it.
 
 - [Progress toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/progress-toast.md) in Toasts and undo messages: One toast counts up while the job runs, then shows the result.
 - [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
+- Alternative to [Optimistic update](https://mj1618.github.io/handfeel-ui-library/index/types/loading/optimistic-update.md) in Loading states: Your change shows at once, with a small mark if saving takes a while.
+- Alternative to [Disabled button with reason](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/says-why-not-ready.md): Greyed out, with the reason and what to do about it right below.
+- Alternative to [Inline progress bar with count](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/count-in-place.md) in Progress and long jobs: A bar where you pressed the button, with "340 of 1,250" and the time left.
 
 ## Tested by agents, not by people
 

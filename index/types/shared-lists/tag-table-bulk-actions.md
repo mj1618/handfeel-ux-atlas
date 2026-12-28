@@ -86,3 +86,4 @@ Rows become cards with checkbox, name, number and last use. The bar stands at th
 - [Merge duplicate tags](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/merge-duplicate-tags.md): Tags that look alike are put side by side: choose the name to keep, then merge or say they differ.
 - [Category list with side form](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/category-list-side-form.md): The list on the left, one small form beside it to add a category or edit the chosen one.
 - [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
+- Alternative to [Tag groups](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/tag-groups.md): Tags sorted into groups such as Material and Room, each with a rule: one or several per product.

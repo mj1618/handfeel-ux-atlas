@@ -88,6 +88,7 @@ The same steps. If the company has an app for signing in, its page opens that ap
 - [Account chooser](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/pick-your-account.md): Pick your name from the accounts on this device, then enter your password or PIN.
 - [Sign-up with team discovery](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/finds-your-team.md) in Sign-up and joining: After you confirm your work email, it lists the teams you can join.
 - [Invitation sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/by-invitation.md) in Sign-up and joining: Shows who invited you and to what. You only choose a password.
+- Alternative to [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md) in Team members and invitations: Give each company directory group a role. People come, change and go with the group.
 
 ## Tested by agents, not by people
 

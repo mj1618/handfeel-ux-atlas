@@ -84,6 +84,8 @@ This is the phone form. The sheet covers all but the top 40 px and can be pulled
 - tablet: Held sideways there is room for the filters beside the list, so changes can apply at once. See [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md): All values are listed beside the results with counts; tick to narrow.
 - kiosk: One question for each screen ("How long?"), with the count on the Next button and a large Start again.
 - watch: No filter sheet. Offer two or three ready lists, such as Today and Late, and set them on the phone.
+- Equivalent to [No results state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/nothing-matches.md) in Empty states: Says what was not found and offers to remove one filter at a time.
+- Equivalent to [Results with filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
 
 ## Also consider
 
@@ -92,6 +94,7 @@ This is the phone form. The sheet covers all but the top 40 px and can be pulled
 - [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md): The usual filters sit in a row above the list; each button shows what is chosen.
 - [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md): One Add filter button offers every field; each condition becomes a chip you can edit.
+- Alternative to [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
 
 ## Tested by agents, not by people
 

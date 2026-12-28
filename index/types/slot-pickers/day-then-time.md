@@ -81,6 +81,7 @@ Calendar on top with 48 px days, times below in three columns. After a press on 
 - kiosk: Today and the next six days as large tiles, then the times as large tiles, one step per screen.
 - voice: Ask for the day, then offer at most three times of it.
 - email: Three suggested times as links, and one link to the full calendar.
+- Equivalent to [Booking calendar on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/booking-first-page.md) in Small business website pages: The next free times are on the first screen. Press one, add name and mobile, done.
 
 ## Also consider
 
@@ -90,6 +91,8 @@ Calendar on top with 48 px days, times below in three columns. After a press on 
 - [Week availability grid](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/week-in-columns.md): Seven days side by side with all free times, so the whole week is seen at once.
 - [Arrival window picker](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/arrival-windows.md): Pick a two-hour window for a visit or delivery, with the price of each one.
 - [Inline calendar with availability](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
+- Alternative to [Time picker with durations](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/times-that-make-sense.md) in Date and time fields: Start and end times, where each end time in the list shows how long it makes it.
+- Alternative to [Price calendar](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/flexible-dates-price-calendar.md) in Travel and availability results pages: A month with the lowest price on each day; press a day to see its flights beside it.
 
 ## Tested by agents, not by people
 

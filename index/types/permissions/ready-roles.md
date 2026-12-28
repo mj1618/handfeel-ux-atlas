@@ -84,3 +84,6 @@ First the list of roles with their sentences. A role opens as its own page with 
 - [Custom role editor](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/custom-role-editor.md): Copy a role, tick and untick permissions by area, and see what differs.
 - [Access level per area](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/access-levels-by-area.md): Set None, View, Edit or Full for each area of the product.
 - [Members table with roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/list-with-roles.md) in Team members and invitations: Everyone in one table. Change a role in the row, and see open invitations on top.
+- Alternative to [Permission matrix](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/grid-of-rights.md): Permissions down, roles across. Press a cell to change it.
+- Alternative to [View as another user](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/view-as-user.md): See the product with somebody else’s access, and ask why something is hidden.
+- Alternative to [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md) in Team members and invitations: Give each company directory group a role. People come, change and go with the group.

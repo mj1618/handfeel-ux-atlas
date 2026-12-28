@@ -87,6 +87,8 @@ The sentence breaks into rows: the direction, then number and unit, then where i
 - [Sentence filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/a-sentence.md) in Filters: The filter is a readable sentence, and its underlined words are menus.
 - [Saved views dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-a-menu.md) in Saved views and columns: The page title is a button that opens all views, with search and who made each.
 - [Scheduled reports and alerts](https://mj1618.github.io/handfeel-ui-library/index/types/report-builders/sent-by-itself.md) in Report builders: A saved report goes out by email on set days, or only when a figure crosses a limit.
+- Alternative to [Relative date](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/relative-date.md) in Date and time fields: Set 3 days before Launch, and the date moves when Launch moves.
+- Alternative to [Line chart with range zoom](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/zoom-into-a-stretch.md) in Line charts and trends: A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
 
 ## Tested by agents, not by people
 

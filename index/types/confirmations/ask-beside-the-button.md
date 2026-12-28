@@ -83,6 +83,7 @@ Stays beside the button, that is the point of it: same 300 px panel (272 px on t
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md): It is deleted at once, and the row offers Undo.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md): A dialog lists what will be lost and who is affected before you confirm.
 - [Popover form](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/tiny-form.md) in Tooltips and popovers: Press a button and one or two fields open right beside it. Save, and you carry on.
+- Alternative to [Two-press confirm button](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/press-again-to-confirm.md) in Buttons: The first press turns it red and asks. The second press does it.
 
 ## Tested by agents, not by people
 

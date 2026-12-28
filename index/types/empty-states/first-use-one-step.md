@@ -84,6 +84,9 @@ The same block at full width. The form opens as a sheet from the bottom.
 - [Checklist card on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/card-with-one-open.md) in Setup checklists: All steps in one card on the home page, with the next one open.
 - [No-access page with request](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
 - [Section error with retry](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/one-part-failed.md) in Error and no-access pages: Only the failed block shows an error and Try again; the rest still works.
+- Alternative to [No results state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/nothing-matches.md): Says what was not found and offers to remove one filter at a time.
+- Alternative to [Simple error page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/simple-error-page.md) in Error and no-access pages: One heading, one line of help and a button back to the dashboard.
+- Alternative to [All caught up state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/all-done.md): Says that everything is done, and asks for nothing.
 
 ## Tested by agents, not by people
 

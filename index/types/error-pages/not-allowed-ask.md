@@ -95,6 +95,8 @@ One column. The account row keeps its button on a second line if the email is lo
 - [404 page with suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-found-with-ways-on.md): Offers the page closest to the address you typed, then a search box.
 - [Request access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/ask-to-get-in.md) in Sharing and access: Somebody without access asks for it. The owner lets them in or says no.
 - [Account chooser](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
+- Alternative to [First-use empty state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
+- Alternative to [View as another user](https://mj1618.github.io/handfeel-ui-library/index/types/permissions/view-as-user.md) in Roles and permissions: See the product with somebody else’s access, and ask why something is hidden.
 
 ## Tested by agents, not by people
 

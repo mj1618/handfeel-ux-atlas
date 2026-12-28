@@ -83,3 +83,4 @@ One column at a time, chosen with tabs that show the counts. Tickets fill the wi
 - [Order list by next action](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/by-next-step.md): Orders are sorted by what they need next, with one button per row for that step.
 - [Packing queue with a van line](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/courier-cut-off-line.md): A line in the packing queue shows which orders will still make today's van.
 - [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
+- Alternative to [Table plan with open bills](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/table-plan-with-open-bills.md) in Point of sale and till screens: Start from a plan of the room; press a table to see its bill, add to it, split it or take payment.

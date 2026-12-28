@@ -7,7 +7,7 @@ import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, listComponents, taxonomy, devices, TIERS, tierOf, usefulness, byUsefulness, USEFUL_BANDS, writeAtomic, parseArgs, rejectUnknown } from './lib/components.mjs';
 import { createRefs } from './lib/web.mjs';
-import { SITE, readKit, kitJson, kitLines, kitFacets, kitLlms, kitLists, kitFull, kitTables, typePages, typeJson } from './lib/web-index.mjs';
+import { SITE, readKit, kitJson, kitLines, kitFacets, kitLlms, kitLists, kitFull, kitTables, typePages, typeJson, linkBack } from './lib/web-index.mjs';
 
 const opts = parseArgs(process.argv.slice(2), ['check', 'strict']);
 rejectUnknown(opts, ['check', 'strict']);
@@ -43,6 +43,7 @@ usable.sort((a, b) => byUsefulness(a.meta, b.meta) || TIERS.indexOf(tierOf(a.met
 
 // A component with "equivalentOf" is that type's version for its device. The link is written only there.
 kit.refs = createRefs(kit.types, usable); // no links to folders that are still being written
+linkBack(kit);
 for (const t of kit.types) t.devices = usable.filter((c) => c.meta.equivalentOf === t.id).sort((a, b) => forms.indexOf(a.form) - forms.indexOf(b.form));
 for (const c of usable) if (c.meta.equivalentOf && !kit.types.some((t) => t.id === c.meta.equivalentOf)) warnings.push(`${c.dir}: its type "${c.meta.equivalentOf}" is not in the index yet`);
 

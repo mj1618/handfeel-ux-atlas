@@ -88,6 +88,8 @@ The four tabs fit in one row; a fifth would scroll sideways. Receipts turn into 
 - [AI summary inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/summary-first.md): A page of things to do and to know, each linked to its message.
 - [Full-width list](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/full-width-list.md): One line per message across the page; a message opens as its own page.
 - [Grouped notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
+- Alternative to [Three-pane inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/three-pane.md): Folders, message list and the open message sit side by side.
+- Alternative to [Message requests](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/message-requests.md) in Conversations and threads: A new person waits until you accept, decline or block them.
 
 ## Tested by agents, not by people
 

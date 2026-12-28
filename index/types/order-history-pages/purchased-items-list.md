@@ -84,6 +84,7 @@ Picture at the left. Name and price, then how often, then quantity and Buy again
 - home: "We are out of coffee." "Three bags of house blend again, for $96?" Yes adds it, nothing is paid by voice alone.
 - watch: The five things bought most, one tap adds the usual quantity to the basket.
 - kiosk: After the loyalty card, big tiles with the usual things before the full menu.
+- Equivalent to [Reorder home page](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/reorder-home-page.md) in Storefront: finding and buying: The shop opens with your last order filled in. Change the numbers and send it.
 
 ## Also consider
 

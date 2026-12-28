@@ -84,6 +84,8 @@ The menu is a sheet from the bottom. A row with an arrow slides its rows over th
 - [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md): Press a button, and a short list of actions opens under it.
 - [Searchable menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/with-search-inside.md): A search field on top of the menu. Type a few letters, press Enter.
 - [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+- Alternative to [Mega menu](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
+- Alternative to [Menu bar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/everything-by-name.md) in Toolbars and menu bars: A row of words such as File, Edit and View, each opening a menu of commands.
 
 ## Tested by agents, not by people
 

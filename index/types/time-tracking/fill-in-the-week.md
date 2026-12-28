@@ -96,3 +96,6 @@ Under 960 px the table becomes one day at a time: a strip of seven days with the
 - [Timer with idle correction](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/timer-that-forgives.md): Press Start and Stop. If it ran too long, it asks when you really stopped.
 - [Spreadsheet grid](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
 - [Calendar of missing entries](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/which-days-are-missing.md) in Calendars: A month that marks the days nobody filled in; save one and the next opens.
+- Alternative to [Duration field](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/how-long.md) in Date and time fields: Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min.
+- Alternative to [Invoice from unbilled work](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/from-work-done.md) in Invoice editors: Tick the hours, products and costs not billed yet, and the invoice writes itself.
+- Alternative to [Log time on a task](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/log-time-on-a-task.md): Type "1h 30m" on the task itself and see what is left of the estimate.

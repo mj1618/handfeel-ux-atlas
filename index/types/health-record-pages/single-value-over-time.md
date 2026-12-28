@@ -90,6 +90,7 @@ The list of measurements becomes a menu above the title. The chart is 260 px hig
 - [Results table by date](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/results-table-by-date.md): One row per test, one column per date. Values outside the usual range say low or high.
 - [Annotated line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/with-what-happened.md) in Line charts and trends: Notes above the line mark what happened; press one to compare before and after.
 - [Line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
+- Alternative to [Test results in plain words](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/results-explained.md): Each result says what it means and what to do. The number and its range come after.
 
 ## Tested by agents, not by people
 

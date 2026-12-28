@@ -91,3 +91,6 @@ Each condition takes two lines: field and remove, then comparison and value (thr
 - [Nested AND/OR groups](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/nested-groups.md): Conditions sit in boxes; each box says all or any, and boxes can hold boxes.
 - [Sentence rule builder](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/sentence.md): The rule is one readable sentence; press an underlined word to change it.
 - [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
+- Alternative to [Vertical step builder](https://mj1618.github.io/handfeel-ui-library/index/types/automation-builders/steps-downwards.md) in Automation builders: Steps in one line from top to bottom; press a plus to add one, press a step to change it.
+- Alternative to [Create rule from example](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/from-example.md): Start from one record and tick which of its facts make the rule.
+- Alternative to [Rule test on past records](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/test-on-past.md): Before it goes live, see which past records the rule would have caught, held or missed.

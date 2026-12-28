@@ -94,6 +94,9 @@ The search box takes its own line. The filters stay one row that scrolls sideway
 - [Saved views and columns](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md): Come back to the same way of looking at a list, with only the columns you need.
 - [Toolbars and menu bars](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars.md): Reach the tools for what is on screen, with the most used closest.
 - [Column header filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/in-the-column-heads.md): Press a column heading to sort or filter that column, as in a spreadsheet.
+- Alternative to [Live list filter](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/narrows-the-list.md) in Search and results: The list below gets shorter with every letter you type.
+- Alternative to [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
+- Alternative to [Checkbox menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/stays-open.md) in Menus: Tick several options in a row. The page updates at once and the menu stays open.
 
 ## Tested by agents, not by people
 

@@ -91,3 +91,4 @@ Each row is a card: time, name, then the open buttons side by side. Search and t
 - [Visit status board](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/visit-status-board.md): Four columns from Expected to To pay show where everybody is and how long they wait.
 - [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
 - [Resource day schedule](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/resource-day-schedule.md): One column per person or room over the day, with the waiting list beside it.
+- Alternative to [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.

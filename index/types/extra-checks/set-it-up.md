@@ -94,6 +94,7 @@ Nobody can scan their own screen. Step 1 is a full-width button "Open my authent
 ## Also consider
 
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
+- Alternative to [Sign-in methods and password](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/sign-in-methods.md) in Profile and account security: One list of every way into the account, and the last one cannot be removed.
 
 ## Tested by agents, not by people
 

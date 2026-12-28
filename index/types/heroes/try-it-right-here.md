@@ -82,3 +82,4 @@ The inputs come first and the result below them. A bar with the price and the bu
 - [Search hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/search-hero.md): A large search bar under the headline; its button says how many results are waiting.
 - [Pricing and plan pickers](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md): Let someone compare plans, see the full price and choose or change one.
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
+- Alternative to [Hero with product screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/see-it-at-work.md): Headline and button on top, a large picture of the product below that plays on request.

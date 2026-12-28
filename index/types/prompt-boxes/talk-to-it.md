@@ -77,6 +77,7 @@ The main form. Speak is a large button in reach of the thumb; Done takes its pla
 - home: No screen: light shows that it listens, thinks and answers. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/)
 - watch: Raise the wrist and speak; the words show with Send and Again.
 - car: Speak only; the request is read back and a yes sends it.
+- Equivalent to [Write with AI button](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/write-with-ai-button.md) in Writing and filling-in help: Press a button in an empty field, give a few words, and get a draft to use or discard.
 
 ## Also consider
 

@@ -92,6 +92,9 @@ The same list in one column. Rows grow from 34 to 44 px and marks from 16 to 20 
 - [Native select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
 - [Single-select segmented control](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/choose-one-view.md) in Segmented controls and toggles: All choices sit in one row; click one and the view changes at once.
 - [Checkbox group with None of these](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/none-of-these.md) in Checkboxes and switches: A separate last box says no to all of them, and unticks the rest.
+- Alternative to [Checkbox](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/plain-checkbox.md) in Checkboxes and switches: Tick as many as you like; nothing changes until you press Save.
+- Alternative to [Split button](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/split-with-default.md) in Buttons: Press the button for the usual action, or the arrow for other versions of it.
+- Alternative to [Star rating](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/star-rating.md) in Ratings and reviews: Five stars in a row. Press one to give your score, press another to change it.
 
 ## Tested by agents, not by people
 

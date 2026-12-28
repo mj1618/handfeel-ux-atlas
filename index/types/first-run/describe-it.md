@@ -87,3 +87,4 @@ The text on top, the draft below; the page moves to the draft when it starts. Th
 - [Set up from your website](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/from-your-website.md): Enter your web address; name, logo, hours and services are found for you to check.
 - [Describe it to start](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/describe-it-to-start.md) in Template gallery pages: Say what you need in a sentence, get three drafts, with close templates under them.
 - [Prompt boxes](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
+- Alternative to [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/questions-that-change-it.md): Answer three short questions; a preview of your workspace changes with every answer.

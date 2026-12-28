@@ -92,6 +92,7 @@ Days are 52 px high and show "5:30" without pm. The chosen day sticks to the bot
 - [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
 - [Week availability grid](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/week-in-columns.md): Seven days side by side with all free times, so the whole week is seen at once.
 - [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md): The next few free times as large buttons, with no calendar to search.
+- Alternative to [Month calendar of events](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/month-calendar-of-events.md) in Event listing pages: A whole month with event names in each day, and the chosen day in full beside it.
 
 ## Tested by agents, not by people
 

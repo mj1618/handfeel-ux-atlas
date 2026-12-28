@@ -83,12 +83,15 @@ The tabs scroll sideways. Rows keep icon, name and detail at the left, and put t
 - desktop: The same search in a window over any page, with actions among the results. See [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 - watch: Recent records only, picked from a list.
 - voice: "Two customers and 41 orders. Which one?".
+- Equivalent to [Grouped results by type](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/grouped-results-by-type.md) in Search results pages: The best three or four of every kind on one page, each group with See all.
 
 ## Also consider
 
 - [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Search results page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/results-page.md): Results get their own page, with filters, sorting and a link to share.
+- Alternative to [Search-centred navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/search-in-the-middle.md) in Navbars: A wide search field fills the middle, with only a few links beside it.
+- Alternative to [No results here, found elsewhere](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/found-elsewhere.md) in Empty states: Nothing in this list, but it says where matches are: archive, trash, another account.
 
 ## Tested by agents, not by people
 

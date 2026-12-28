@@ -98,6 +98,8 @@ One column. Date and version stand in one line above the entry. Kind and part of
 - [Blog list by year](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/dated-text-list.md) in Blog and news front pages: All posts as plain dated rows under their year, with no pictures.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
 - [What changed since you last read](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/changes-since-last-read.md) in Team wiki pages: Only the lines that changed in pages you know, old crossed out and new marked.
+- Alternative to [Public roadmap with shipped items](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/public-roadmap-with-shipped-items.md): Ideas, plans, current work and shipped items stand side by side, and people vote.
+- Alternative to [Release story page](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/release-story-page.md): One big release gets its own page: why it changed, pictures, and parts you can try.
 
 ## Tested by agents, not by people
 

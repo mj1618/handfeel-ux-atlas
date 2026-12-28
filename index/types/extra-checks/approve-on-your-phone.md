@@ -87,12 +87,14 @@ Paying on the phone that has the app: the title is "Approve it in the Pebblecrof
 - watch: Tells that a request waits, and hands over to the phone. The number is not answered there.
 - car: Nothing while driving. The request waits, or runs out and can be sent again.
 - email: A link that shows the act first, for people without the app.
+- Equivalent to [Sign-in methods and password](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/sign-in-methods.md) in Profile and account security: One list of every way into the account, and the last one cannot be removed.
 
 ## Also consider
 
 - [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md): Type or paste the 6 digits we texted you, and you are signed in.
 - [Step-up authentication](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/just-before-it-matters.md): A dialog asks you to confirm it is you, only when you do something risky.
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
+- Alternative to [QR code sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
 
 ## Tested by agents, not by people
 

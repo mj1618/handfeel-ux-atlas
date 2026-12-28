@@ -87,6 +87,9 @@ The table becomes a two-line list with a 40 px bin that takes touches in 44 px. 
 - [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/wait-then-gone.md): It is erased on a set date, and anyone can stop it until then.
 - [Popover confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/ask-beside-the-button.md): A small question opens right at the delete button.
 - [Reassign before delete](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/move-things-first.md): You choose where the contents go, then it is deleted.
+- Alternative to [Save and Cancel buttons](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/save-button.md) in Saving changes: Save and Cancel stand under the form. The result appears right beside them.
+- Alternative to [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
+- Alternative to [Message beside the button](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/at-the-control.md) in Alerts and inline messages: The result appears next to the button you pressed, with Undo or a fix.
 
 ## Tested by agents, not by people
 

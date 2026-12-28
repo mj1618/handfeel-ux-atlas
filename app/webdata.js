@@ -33,13 +33,9 @@ export async function loadKit() {
     return own ? { t: home, v: own } : t ? { t } : null;
   };
 
-  /* Links are written once and shown at both ends. */
   const screens = new Map(); // the screen -> what goes into it
-  for (const t of types) { t.near = new Set(); t.screens = new Set(); for (const v of t.variants) v.from = []; }
   for (const t of types) {
-    for (const r of t.goesWith) { const x = find(r)?.t; if (x && x !== t) { t.near.add(x); x.near.add(t); } }
-    for (const r of t.usedIn) { const x = find(r)?.t; if (x && x !== t) { t.screens.add(x); if (!screens.has(x)) screens.set(x, new Set()); screens.get(x).add(t); } }
-    for (const v of t.variants) for (const e of v.equivalents) { const x = find(e.ref, t); if (x?.v && x.v !== v) x.v.from.push({ v, how: e.how }); }
+    for (const r of t.usedIn) { const x = find(r)?.t; if (x && x !== t) { if (!screens.has(x)) screens.set(x, new Set()); screens.get(x).add(t); } }
   }
   const used = new Set(types.flatMap((t) => t.variants.flatMap((v) => v.apps)));
   return {

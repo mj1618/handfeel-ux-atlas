@@ -91,6 +91,9 @@ This is the phone form. Turned sideways it shows more columns by itself, but it 
 - tablet: The same form with six or seven columns visible; the arrows can go.
 - desktop: For hundreds of rows at once: thin bars, with a lens that shows the real values. See [Table Lens Data Grid](https://mj1618.github.io/handfeel-ui-library/components/desktop/table-lens-grid/component.json): See 240 rows at once as thin bars, and push a lens over them to read the real values in place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/table-lens-grid/)
 - tv: Arrow keys of the remote move by one column, the focused row is marked, and nothing scrolls until the focus reaches the edge.
+- Equivalent to [Comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
+- Equivalent to [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/dense-for-experts.md) in Data tables: A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
+- Equivalent to [Orders table for business buyers](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/orders-table-for-business-buyers.md) in Order history pages: A table with buyer, reference, status, total and invoice, to filter, tick and export.
 
 ## Also consider
 

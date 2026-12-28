@@ -83,6 +83,7 @@ The table stays a table: the first column is fixed and the rest scrolls sideways
 - [Column chooser panel](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/pick-and-order-columns.md): A panel beside the table lists every column: tick, drag into order, pin to the left.
 - [Column header filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/in-the-column-heads.md) in Filters: Press a column heading to sort or filter that column, as in a spreadsheet.
 - [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/dense-for-experts.md) in Data tables: A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
+- Alternative to [Display options menu](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/display-options.md): One menu sets grouping, sorting, row height and, with on-off buttons, the columns.
 
 ## Tested by agents, not by people
 

@@ -81,3 +81,4 @@ The chart stays, lower. Entries are cards: what happened and the change on top, 
 - [Stock difference finder](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/find-the-difference.md): For each count that differs it names the likely cause, and one press repairs it.
 - [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and put it back if needed.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+- Alternative to [Stock by location](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/counts-by-place.md): Every product shows what can be sold; open it to see where it is and what is promised.

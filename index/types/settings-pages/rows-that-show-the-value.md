@@ -79,12 +79,15 @@ Name and value on two lines, an arrow at the right, rows at least 64 px. The row
 - watch: One setting per screen with its value large, changed with the crown or a tap. Keep to the five that matter most. See [Crown Value Scrubber](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/)
 - tv: Rows with values, and the choices in a panel at the right. Saved on press, Back returns to the row.
 - voice: “The return window is 30 days. What should it be?” One setting at a time, value first, confirmed by repeating it.
+- Equivalent to [Account overview with sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/account-overview-with-side-menu.md) in My account pages: A sidebar lists the sections. The overview shows the current order and subscription.
 
 ## Also consider
 
 - [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md): Topics at the side, one page of fields each, and a save bar when something changed.
 - [Searchable settings](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/find-the-setting.md): Type a word, see matching settings with their values, and jump to the right row.
 - [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md): Show the details of one record, and let people correct them.
+- Alternative to [Account details with inline edit](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/account-details.md) in Profile and account security: Each detail is a row with an Edit button; the email changes only after a code.
+- Alternative to [Notification switch list](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/switch-list.md) in Notification preferences: One switch for each kind of notification, and all go to the same places.
 
 ## Tested by agents, not by people
 

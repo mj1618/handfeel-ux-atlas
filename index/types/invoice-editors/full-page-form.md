@@ -91,6 +91,9 @@ Facts stack, two per row where they are short. The table becomes a list with one
 - [Line item grid](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
 - [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
 - [Form with live summary](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
+- Alternative to [WYSIWYG invoice editor](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/write-on-the-invoice.md): Click any part of the finished invoice and type there. There is no separate form.
+- Alternative to [Quote builder with margin](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/lines-and-margin.md) in Quotes and approvals by customers: Type the lines of a quote and see beside them what you earn. The customer never does.
+- Alternative to [Invoice from unbilled work](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/from-work-done.md): Tick the hours, products and costs not billed yet, and the invoice writes itself.
 
 ## Tested by agents, not by people
 

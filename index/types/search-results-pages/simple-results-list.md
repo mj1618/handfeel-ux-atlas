@@ -86,6 +86,9 @@ The search field gets its own row under the logo. The menus and the sort order b
 - [Search results page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/results-page.md) in Search and results: Results get their own page, with filters, sorting and a link to share.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Results with filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-filter-sidebar.md): Filters with counts stay open beside the list; tick several to narrow it.
+- Alternative to [Results with preview pane](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-preview-pane.md): The list stays at the left; the chosen result is open beside it.
+- Alternative to [AI answer above results](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/answer-above-results.md): Ask a question: a short written answer with its sources stands above the list.
+- Alternative to [Results on a map](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-on-a-map.md): List at the left, pins at the right; move the map and the list follows.
 
 ## Tested by agents, not by people
 

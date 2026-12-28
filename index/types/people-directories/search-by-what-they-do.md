@@ -91,3 +91,6 @@ Search on top, the three filters in one row, then rows with photo, name, job, to
 - [Staff photo grid by team](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/staff-photo-grid-by-team.md): Large photos with name and job, grouped by team, your own team first.
 - [Members table with roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/list-with-roles.md) in Team members and invitations: Everyone in one table. Change a role in the row, and see open invitations on top.
 - [Directory pages](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages.md): Find the right business, app or service among many you do not know.
+- Alternative to [Avatar with name and detail](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/person-line.md) in People and avatars: A picture or initials, the name beside it, and one detail under it.
+- Alternative to [Employee profile](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/everything-about-one.md): One page per person; every group of facts says who can see it.
+- Alternative to [Org chart](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/tree-of-teams.md): Boxes joined by lines from the top down; press a number to open one team at a time.

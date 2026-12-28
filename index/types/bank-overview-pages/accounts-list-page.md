@@ -87,6 +87,7 @@ One column. A line keeps the name and one amount with a word under it: available
 - [Accounts beside transactions](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-beside-transactions.md): Accounts stay on the left. The chosen one shows its balance and payments on the right.
 - [Single account feed](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/single-account-feed.md): One balance in large type, buttons to pay, and the newest payments right below.
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- Alternative to [Net worth overview](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/net-worth-overview.md): Everything you have less everything you owe, month by month, with each part below.
 
 ## Tested by agents, not by people
 

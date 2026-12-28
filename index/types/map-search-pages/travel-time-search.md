@@ -82,12 +82,15 @@ The trips are two lines in words: "Central Station, 20 min by train", each with 
 - desktop: The same shading for a group: where can all of us be in 30 minutes. See [Transit Reach and Meet-up Map](https://mj1618.github.io/handfeel-ui-library/components/desktop/transit-reach-meetup-map/component.json): Drag a pin and a minutes slider to light up everywhere transit can take you, then overlap two people. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/transit-reach-meetup-map/)
 - voice: "Homes up to 700, at most 20 minutes by train to Central Station": one sentence, then the count and the best three.
 - tablet: As on a computer, with the trips folded to one line each in portrait.
+- Equivalent to [Search by free time](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/search-by-free-time.md) in Event listing pages: Say when you are free and see only the events you can reach and be back from in time.
 
 ## Also consider
 
 - [Transit Reach and Meet-up Map](https://mj1618.github.io/handfeel-ui-library/components/desktop/transit-reach-meetup-map/component.json): Drag a pin and a minutes slider to light up everywhere transit can take you, then overlap two people. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/transit-reach-meetup-map/)
 - [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
 - [Browse by area page](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/browse-by-area-page.md): Choose an area first: each has a sentence, usual rent and travel time to the centre.
+- Alternative to [Job search with filters](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/job-search-with-filters.md) in Job board and careers pages: Search by word and town, then tick pay, hours and team to shorten the list.
+- Alternative to [Jobs by weekly availability](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/jobs-by-weekly-availability.md) in Job board and careers pages: Tick when you are free, and see each job’s shifts against your week.
 
 ## Tested by agents, not by people
 

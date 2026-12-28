@@ -85,6 +85,9 @@ Full width, decimal keypad. The currency list opens as the list of the phone.
 - [Calculator field](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/sums-in-the-field.md): Type a sum such as 12*45+20 and the field works it out.
 - [Amount or percent field](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/amount-or-percent.md): One field with a $ and % switch that always shows the other value.
 - [Auto-formatting field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/tidies-what-you-type.md) in Text fields: Type or paste it any way you like. When you leave the box, it is written neatly.
+- Alternative to [Preset amounts](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/common-amounts.md): A few ready amounts to press, and Other to type your own.
+- Alternative to [Split a total with amount remaining](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/split-a-total.md) in Repeating rows and line items: Type the total first, then share it over lines until “Left to place” is $0.00.
+- Alternative to [Amount keypad](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/amount-keypad.md) in Point of sale and till screens: Type each price on a large number pad and charge the sum; no product list needed.
 
 ## Tested by agents, not by people
 

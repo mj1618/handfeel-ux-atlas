@@ -95,6 +95,8 @@ One column. The contents move into a bar at the bottom that says "Contents, 5 of
 - [Single-page manual](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/single-page-manual.md) in Documentation pages: The whole manual on one page, with a contents list and a search inside it.
 - [Article with sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
 - [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
+- Alternative to [Policy changes page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-changes-page.md): Shows only what changed, old wording beside new, and asks you to agree.
+- Alternative to [Policy hub](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-hub.md): One page lists every policy with its purpose, its readers and its date.
 
 ## Tested by agents, not by people
 

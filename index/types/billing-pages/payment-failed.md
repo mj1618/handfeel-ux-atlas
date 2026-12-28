@@ -89,6 +89,9 @@ Title and reason, then the pay box, then the dates. The button is on the first s
 
 - [Payment method manager](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/cards-on-file.md): A list of saved cards that says which one is charged next and which one is the backup.
 - [Payment pending page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/payment-pending-page.md) in Order confirmation and thank-you pages: Says it is not paid yet, how to pay or what we wait for, and until when.
+- Alternative to [Required action banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
+- Alternative to [Single-line card field](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/single-line-card-field.md) in Payment fields: Number, expiry and code in one box that moves on by itself.
+- Alternative to [Prepaid credit with auto top-up](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/prepaid-credits.md) in Usage and limits: You pay in advance, see how long the credit lasts, and let your card refill it below a set amount.
 
 ## Tested by agents, not by people
 

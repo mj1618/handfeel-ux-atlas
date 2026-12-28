@@ -87,6 +87,7 @@ The invoice becomes a low strip that sticks to the top: header, amount, button a
 - [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/full-picker.md): Type or paste a colour code, or press the square and drag to a colour.
 - [Swatch picker with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
 - [Ready-made colour themes](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/ready-made-themes.md): Choose a finished set of four matching colours, then change one if you like.
+- Alternative to [Colours from your logo](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/from-logo.md): Upload your logo and choose from the colours found in it.
 
 ## Tested by agents, not by people
 

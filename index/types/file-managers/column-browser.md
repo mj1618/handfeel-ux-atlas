@@ -82,8 +82,10 @@ One column at a time over the full width, with the folder name and a back arrow 
 - tv: Two columns: Right goes in, Left goes back, and the picture fills the rest.
 - terminal: Three columns in text: the folder above, this one, and a preview, moved through with h j k l.
 - console: Left and Right walk through the levels, and the shoulder buttons jump a page.
+- Equivalent to [Grid and list toggle](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/grid-or-list.md) in Card grids: One button switches the same items between picture cards and rows.
 
 ## Also consider
 
 - [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md): Folders on the left, the files of the open folder in a table on the right.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- Alternative to [Tree view](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering/folders-that-open.md) in Trees and reordering: Folders inside folders. The arrow opens one; pressing the name chooses it.

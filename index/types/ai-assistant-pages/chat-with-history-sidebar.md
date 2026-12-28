@@ -90,6 +90,7 @@ Only the conversation is on the page. A menu button at the top left opens the wh
 - home: No list and no page: a light shows that it listens, and the talk turns up in the history on the phone. See [Voice Attention Ring](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/component.json): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/)
 - watch: One spoken question and an answer of two lines. "Open on phone" for the rest; earlier chats are not shown.
 - terminal: The conversation is the scrollback. A resume command lists earlier ones, newest first, filtered as you type.
+- Equivalent to [AI chat answer](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers/chat-answer.md) in AI answers and sources: Your question, then a written answer you can stop, retry, copy or ask differently.
 
 ## Also consider
 
@@ -98,6 +99,8 @@ Only the conversation is on the page. A menu button at the top left opens the wh
 - [AI project workspace](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/ai-project-workspace.md): One page holds the files, instructions and chats of one project.
 - [AI answers and sources](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md): Get an answer from an AI, see how far to trust it, and use it.
 - [App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md): Move around the product and still have room for the work.
+- Alternative to [Assistant side panel](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/assistant-side-panel.md): A chat panel beside your app knows the open record and can change it.
+- Alternative to [Batch prompt table](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/batch-prompt-table.md): A table where the AI fills a whole column, one answer for each row.
 
 ## Tested by agents, not by people
 

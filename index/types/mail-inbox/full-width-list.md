@@ -87,6 +87,7 @@ Rows get three lines: sender and time, subject, one line of text. A "Select" but
 - [Three-pane inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/three-pane.md): Folders, message list and the open message sit side by side.
 - [Split inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/split-by-kind.md): Tabs for People, Updates, Receipts and Reading, each shown its own way.
 - [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
+- Alternative to [One message at a time](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/one-at-a-time.md): Shows one new message with four large buttons, then the next.
 
 ## Tested by agents, not by people
 

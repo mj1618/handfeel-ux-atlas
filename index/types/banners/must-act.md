@@ -87,6 +87,9 @@ Text wraps, the button fills the width below it. Once it has scrolled away, a 56
 - [Limit warning in context](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/told-in-time.md) in Usage and limits: When an upload will not fit, it says so before it starts and offers ways to finish.
 - [Dialogs](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md): Let someone finish one short job without leaving the page.
 - [Actionable notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/answer-on-the-spot.md) in Notification centres: Approve, decline or reply with buttons in the row.
+- Alternative to [Upcoming changes by deadline](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/upcoming-changes-by-deadline.md) in Changelog and release pages: Only changes you must act on, sorted by the day they stop working, with a checklist.
+- Alternative to [Policy changes page](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/policy-changes-page.md) in Legal and policy pages: Shows only what changed, old wording beside new, and asks you to agree.
+- Alternative to [Incident timeline page](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/incident-timeline-page.md) in Service status pages: One problem fills the page: the latest news, what still works, and every update by time.
 
 ## Tested by agents, not by people
 

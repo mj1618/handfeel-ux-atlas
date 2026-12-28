@@ -91,6 +91,9 @@ One column: title, next step, after that, what we are doing, links, contact. The
 - [Portal with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/portal-with-tabs.md): An overview lists what is waiting. Each kind of thing has its own tab with a count.
 - [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+- Alternative to [Next booking first](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
+- Alternative to [Shared files with document requests](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/shared-files-portal.md): Missing documents on top, each with its own upload box. Shared folders below.
+- Alternative to [Message thread with requests](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/message-thread-portal.md): One conversation with your contact. Requests and files appear in it as cards.
 
 ## Tested by agents, not by people
 

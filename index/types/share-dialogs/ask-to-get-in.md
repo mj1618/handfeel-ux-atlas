@@ -89,6 +89,8 @@ One column. The owner answers from the notification: Let in, Say no. Opening it 
 - [No-access page with request](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
 - [Access check in a message](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/check-before-you-send.md): Put a link in a message and see who cannot open it, before you send it.
 - [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
+- Alternative to [Invite link and domain join](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
+- Alternative to [Message requests](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/message-requests.md) in Conversations and threads: A new person waits until you accept, decline or block them.
 
 ## Tested by agents, not by people
 

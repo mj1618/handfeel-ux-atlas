@@ -95,6 +95,7 @@ Two pages. The list takes the whole width, with "Email me" beside the number of 
 - [Matched jobs feed](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/matched-jobs-feed.md): Jobs picked for you, each with what fits and what does not.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - [Results with preview pane](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-preview-pane.md) in Search results pages: The list stays at the left; the chosen result is open beside it.
+- Alternative to [Open roles by department](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/open-roles-by-department.md): One page with every open job, in rows under the name of its team.
 
 ## Tested by agents, not by people
 

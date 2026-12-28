@@ -100,6 +100,8 @@ The list becomes a sheet from the bottom edge with the label as its title, a han
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
 - [Table lookup dialog](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/table-lookup.md) in Search and pick fields: A Browse button opens a searchable table with columns and filters.
 - [Tree select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/tree-in-a-list.md): A folder tree inside a dropdown; pick any level, wide or exact.
+- Alternative to [Status dropdown badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/change-from-the-label.md) in Status badges: The badge is a menu button: press it and pick the next status.
+- Alternative to [Inline select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/quiet-in-the-sentence.md): Looks like text; click it, pick another value, and it is saved.
 
 ## Tested by agents, not by people
 

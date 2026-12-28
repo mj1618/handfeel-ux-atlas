@@ -82,6 +82,8 @@ The card runs edge to edge. By day, the jump list becomes one row of days, 52 px
 - tv: Letters or days in a column at the left; Right moves into the rows of the one in focus.
 - car: No strip to aim at: say the name, or turn the knob letter by letter. See [Driving-State List](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/)
 - voice: 'Tomorrow has fourteen, the first at nine. Shall I read them?'.
+- Equivalent to [Transactions grouped by day](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages/transactions-grouped-by-day.md) in Transaction history pages: Payments listed under their day, newest first, with what came in and went out that day.
+- Equivalent to [Accounts list page](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/accounts-list-page.md) in Bank account overview pages: Every account with its balance, in groups. Press one to open its payments.
 
 ## Also consider
 
@@ -89,6 +91,7 @@ The card runs edge to edge. By day, the jump list becomes one row of days, 52 px
 - [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
 - [Activity timeline with notes](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
 - [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
+- Alternative to [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
 
 ## Tested by agents, not by people
 

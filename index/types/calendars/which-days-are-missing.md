@@ -87,6 +87,8 @@ The month fits the width, with short words: “None”, “4”, a tick with “
 - [Time tracking and timesheets](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking.md): Record how long work took, correct it easily, and get it approved.
 - [Month view](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-at-a-glance.md): Four to six weeks as a grid of days, with the names of events in each day.
 - [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md): Prove it is really you, with something besides a password.
+- Alternative to [Weekly timesheet](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/fill-in-the-week.md) in Time tracking and timesheets: One table for the week: jobs down, days across, type the hours.
+- Alternative to [Calendar time entry](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/calendar-time-entry.md) in Time tracking and timesheets: Drag over the hours you worked. Your meetings are there already, one press logs them.
 
 ## Tested by agents, not by people
 

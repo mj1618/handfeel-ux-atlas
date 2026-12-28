@@ -80,12 +80,15 @@ Its best form. Four buttons with icon and word along the bottom, under the thumb
 - phone: One message with large actions, from the lock screen. See [Peek and Drag Lock Screen](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/component.json): Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/peek-hold-notifications/)
 - watch: One message for each screen, two buttons.
 - car: Reads one, asks "Reply, later or next?".
+- Equivalent to [Auto-assigned next ticket](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/auto-assigned-next-ticket.md) in Support inboxes and tickets: No list to choose from: the most urgent ticket opens by itself, then the next one.
 
 ## Also consider
 
 - [Full-width list](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/full-width-list.md): One line per message across the page; a message opens as its own page.
 - [AI summary inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/summary-first.md): A page of things to do and to know, each linked to its message.
 - [Swipe actions list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
+- Alternative to [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
+- Alternative to [Full-screen one-at-a-time feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/full-screen-one-at-a-time-feed.md) in Feed pages: One post or film fills the screen; swipe up for the next.
 
 ## Tested by agents, not by people
 

@@ -83,6 +83,7 @@ The same link, 44 px high, above the title. Rows in the list become two lines.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
 - [Recently viewed menu](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/recently-viewed-menu.md): A clock button on every page lists the last ten records you opened.
+- Alternative to [Return to draft bar](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/return-to-draft-bar.md): Leave a half-filled form to fix something, and a bar takes you back to it.
 
 ## Tested by agents, not by people
 

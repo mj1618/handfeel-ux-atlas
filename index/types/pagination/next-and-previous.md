@@ -84,6 +84,7 @@ The span sits above two buttons that share the width, 48 px high. Newest becomes
 - [Numbered pages](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/numbered-pages.md): The list is cut into pages, and you press a number or Next.
 - [Infinite scroll with position](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/infinite-scroll.md): Scrolling loads more by itself, and a rail shows the month you are at and lets you jump.
 - [Feed with new-posts button](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
+- Alternative to [Record page with previous and next](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
 
 ## Tested by agents, not by people
 

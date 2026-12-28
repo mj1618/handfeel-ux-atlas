@@ -89,9 +89,12 @@ Each column becomes a block: heading and samples, below them the dropdown and th
 - tablet: The same page. A file can be dragged in from another app.
 - desktop: A file dropped on the app opens the same steps in a window.
 - terminal: A command with the file and a mapping file, a dry run that prints counts and bad rows, then the same command without dry run.
+- Equivalent to [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
 
 ## Also consider
 
 - [Import preview](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/see-the-result-first.md): See the finished list before saving, with new, changed and troubled rows marked.
 - [Sample record mapping](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/sample-record-mapping.md): Check three finished records and fix what is wrong; all rows follow.
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md) in File uploads: Drop files on one area or press it; each file gets its own row below.
+- Alternative to [Empty state with starting options](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/pick-a-way-to-start.md) in Empty states: Offers three cards: import a file, use a template, or start from scratch.
+- Alternative to [Paste from spreadsheet](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/paste-it.md): Copy cells, paste them into a box, and see them as rows right below.

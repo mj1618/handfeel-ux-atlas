@@ -85,6 +85,9 @@ The same list. Fields take the full width left after the indent, 44 px high, wit
 - [Auto-advance choices](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/answer-moves-on.md): Click an answer and the next question appears. No Continue button.
 - [Switch that reveals settings](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-opens-its-settings.md) in Checkboxes and switches: Turn it on and its settings open underneath; turn it off and they fold away.
 - [Accordion form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
+- Alternative to [Payment method list](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/payment-method-list.md) in Payment fields: Choose card, wallet, bank or invoice; only the chosen one opens.
+- Alternative to [Preset amounts](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/common-amounts.md) in Number, money and slider fields: A few ready amounts to press, and Other to type your own.
+- Alternative to [Payment method manager](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/cards-on-file.md) in Billing, payment methods and cancelling: A list of saved cards that says which one is charged next and which one is the backup.
 
 ## Tested by agents, not by people
 

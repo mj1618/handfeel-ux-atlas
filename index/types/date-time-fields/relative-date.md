@@ -99,6 +99,7 @@ One column. The rule under the box is a 44 px target. The panel is a sheet at th
 - [Quick date menu](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/quick-days.md): A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
 - [Relative date range](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/moving-window.md) in Date ranges and periods: A rule, such as the last 14 days, that moves forward by itself every day.
 - [Task dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/what-waits-for-what.md) in Task lists and task pages: A map of which task waits for which, and the one that holds up the most.
+- Alternative to [Natural language quick add](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/type-a-sentence.md) in Event forms and repeats: Type “Lunch with Priya tomorrow 12:30” and watch it turn into an event below.
 
 ## Tested by agents, not by people
 

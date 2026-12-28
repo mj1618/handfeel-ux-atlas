@@ -85,3 +85,4 @@ Days show weekday and date, with the arrows under them. The answer opens under t
 - [Booking rules with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/rules-with-preview.md): Change notice, gaps or limits and see at once which times patients lose or gain.
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
+- Alternative to [Inline calendar with availability](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.

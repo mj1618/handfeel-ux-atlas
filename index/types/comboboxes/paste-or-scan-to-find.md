@@ -75,12 +75,15 @@ Same order, full width, with the camera in place of the scanner. After a result 
 - phone: The camera is the scanner; a buzz stands in for the beep where the device allows it.
 - tablet: On a stand at the counter with a wireless scanner, the same page with a larger answer.
 - kiosk: The customer scans the product and sees its price: one code, one large answer.
+- Equivalent to [Scan-to-pack station](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
 
 ## Also consider
 
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md): Type a few letters and the list narrows; Enter takes the highlighted row.
 - [Barcode stocktake](https://mj1618.github.io/handfeel-ui-library/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
 - [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
+- Alternative to [Paste a list to select rows](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/paste-a-list.md) in Bulk actions: Paste order numbers from an email: matching rows are ticked, missing ones are named.
+- Alternative to [Cascading select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/column-by-column.md) in Selects: Pick a level and the next one opens in a column beside it.
 
 ## Tested by agents, not by people
 

@@ -87,6 +87,7 @@ Main photo across the full width, the others two in a row. No dragging between p
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
 - [Product from photo](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/photo-first.md) in Product and variant editors: Drop photos in. Each becomes a filled-in draft that you correct and put on sale.
 - [Document checklist](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/document-checklist.md): A list of the documents you need, each with its own upload button and status.
+- Alternative to [Choose by placement and size](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/choose-by-placement.md) in Media library pages: First say where the picture will go; then see only those that fit, as they will be cut.
 
 ## Tested by agents, not by people
 

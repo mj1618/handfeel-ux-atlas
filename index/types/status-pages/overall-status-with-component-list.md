@@ -92,6 +92,9 @@ The same column with 16 px at the edges. Notes wrap under the name, the state st
 - [Service status by region](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/service-by-region-grid.md): A table with services down and regions across; only cells with trouble have colour.
 - [Personal service status](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/personal-service-status.md): Signed in, it says whether you are affected, and shows only the services you use.
 - [Basic banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
+- Alternative to [Connection status list](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
+- Alternative to [Slim footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/slim-line.md) in Footers: One quiet line with five or six small links, and whether everything is working.
+- Alternative to [Uptime history page](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/uptime-history-page.md): Each service has a row of 90 daily bars; press a day to read what went wrong.
 
 ## Tested by agents, not by people
 

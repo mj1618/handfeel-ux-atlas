@@ -80,6 +80,7 @@ First row: logo, name and account. Second row: the area as a menu button on the 
 - phone: Areas move to the bar at the bottom, pages stay as a row that scrolls sideways at the top. See [Bottom tab bar](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
 - tablet: Areas in a narrow strip at the side, pages in a second column. See [Icon rail with second panel](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
 - desktop: In a native app the areas become a segmented control in the title bar and the pages a source list.
+- Equivalent to [Scrollable tabs at the top](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/scrolling-row.md) in Phone navigation: All places in one row at the top. Scroll the row or swipe the page to the next.
 
 ## Also consider
 

@@ -83,3 +83,4 @@ The sentence, the people and the warning come first. The queue shows the first t
 - [Order list by next action](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/by-next-step.md): Orders are sorted by what they need next, with one button per row for that step.
 - [Live order board](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling/live-order-board.md): Orders move across four columns as the team packs them, live on every screen.
 - [Board with backlog panel](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/backlog-beside-board.md) in Kanban boards: A ranked list of later work sits beside the board. Send tasks over when ready.
+- Alternative to [Daily dispatch checklist](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen/daily-dispatch-checklist.md) in Shop admin order pages: The day in five steps, from stuck orders to counting parcels with the courier.

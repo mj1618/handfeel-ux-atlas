@@ -173,7 +173,7 @@ A finding that can pass by itself (low contrast, a missing name, a page that is 
 **Components:** three themes, `paper`, `blueprint` and `phosphor` (light, mid-tone, near-black), and the gallery card. `measure.mjs` covers every theme.
 
 **Web kit.** For a type: `type.json` and `review.json` against their schemas, listed options against files, comparison rows against criteria, every link
-(`decide`, `compare`, `usedIn`, `goesWith`, `alternatives`, `equivalents`), and links without a way back (always a warning). For an option:
+(`decide`, `compare`, `usedIn`, `goesWith`, `alternatives`, `equivalents`). A link needs only one end: the index shows it at the other end too. For an option:
 
 - kit files loaded with relative paths, no network, no other files, colours that do not come from tokens (warning)
 - at 1280 px: names of controls, duplicate ids, targets under 24 px, contrast in `paper`, `ink`, `blueprint` and `phosphor`

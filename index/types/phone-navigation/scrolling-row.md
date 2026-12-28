@@ -84,6 +84,7 @@ This is the phone form. Sideways the row is 44 px high. When all words fit, the 
 - watch: Pages turned sideways or with the crown, with dots instead of words.
 - tv: A row at the top that moves with the remote and changes what is below. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
 - eink: Pressing the word only; no sliding, because each change redraws the screen.
+- Equivalent to [Multi-column deck](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/multi-column-deck.md) in Feed pages: Several feeds side by side, each scrolling on its own; you choose the columns.
 
 ## Also consider
 

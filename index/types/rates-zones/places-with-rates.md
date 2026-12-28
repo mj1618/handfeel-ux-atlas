@@ -90,3 +90,5 @@ One column: zone name and places, then its rates over the full width. The zone p
 - [Rate table by weight and zone](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/weight-by-zone-grid.md): Weights down the side, zones across the top; type prices or paste them from a spreadsheet.
 - [Automatic rates with overrides](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/automatic-with-overrides.md): Say where you are registered; the tax rates fill themselves in, and you add only exceptions.
 - [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
+- Alternative to [Rate tester](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/try-one-case.md): Type one order and see what it costs, which rule decided, and why the others did not.
+- Alternative to [Map pin picker](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/point-on-the-map.md) in Address and place fields: Drag the map under a pin to show the exact gate or door.

@@ -90,6 +90,8 @@ Columns are 84% wide and snap, one per swipe. It opens on the first column that 
 - [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md): One column per status, one card per task. Drag a card to move it on.
 - [Board with backlog panel](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/backlog-beside-board.md): A ranked list of later work sits beside the board. Send tasks over when ready.
 - [Swimlane board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/rows-by-person.md): Statuses across, people down. Drop a card in another row to give it to them.
+- Alternative to [Visit status board](https://mj1618.github.io/handfeel-ui-library/index/types/booking-screen/visit-status-board.md) in Appointment booking pages: Four columns from Expected to To pay show where everybody is and how long they wait.
+- Alternative to [Hill chart](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/hill-chart.md) in Gantt charts, roadmaps and goals: Each part of a project is a dot on a hill: up while you work it out, down when it is only doing.
 
 ## Tested by agents, not by people
 

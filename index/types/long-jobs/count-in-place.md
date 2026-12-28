@@ -91,3 +91,5 @@ The same. Count and time left wrap to two lines when they do not fit. Buttons ar
 - [Progress toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/progress-toast.md) in Toasts and undo messages: One toast counts up while the job runs, then shows the result.
 - [Long-wait loading message](https://mj1618.github.io/handfeel-ui-library/index/types/loading/slow-and-honest.md) in Loading states: After 5 seconds it says how long it usually takes, with Cancel and Notify me.
 - [Loading button](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/reports-its-own-progress.md) in Buttons: Shows a spinner while it works, then says it is done or failed.
+- Alternative to [Test run first](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/try-a-few-first.md): Run 10 first, look at the results, then run the other 1,240 or change something.
+- Alternative to [Fix problems while it runs](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/fix-while-it-runs.md): Failed ones show under the bar at once. Fix one and it goes back into the queue.

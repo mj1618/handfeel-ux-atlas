@@ -84,6 +84,7 @@ A window fills the screen, and the phone's own Back minimises it. Minimised, all
 - tablet: A second app in a narrow window beside the first. See [Off-Screen App Canvas](https://mj1618.github.io/handfeel-ui-library/components/foldable/offscreen-app-canvas/component.json): Three full-size apps share a canvas wider than the screen; tap the sliver at the edge to slide it into view. [Demo](https://mj1618.github.io/handfeel-ui-library/components/foldable/offscreen-app-canvas/)
 - desktop: A small window that stays on top, such as the controls of a running call.
 - car: The call stays as one line at the edge of the map.
+- Equivalent to [Return to draft bar](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/return-to-draft-bar.md) in Breadcrumbs and page contents: Leave a half-filled form to fix something, and a bar takes you back to it.
 
 ## Also consider
 
@@ -91,6 +92,8 @@ A window fills the screen, and the phone's own Back minimises it. Minimised, all
 - [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md): List on the left, the chosen item on the right.
 - [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
+- Alternative to [Email compose window](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/email-compose-window.md) in Message composers: A window in the corner with To, Subject and text, while the page behind stays usable.
+- Alternative to [Ticket workspace with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/tickets-in-tabs.md) in Support inboxes and tickets: Each ticket opens in its own tab, with its draft kept and a dot when the customer writes.
 
 ## Tested by agents, not by people
 

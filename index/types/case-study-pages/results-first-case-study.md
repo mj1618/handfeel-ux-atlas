@@ -83,6 +83,7 @@ Figures become three rows: the figure at the left (34 px, 138 px wide), what it 
 - presentation: One slide with the three figures and a footnote with periods and sources, ready for the meeting where the price is discussed.
 - email: The copied text itself: customer, three lines, periods, cost.
 - print: One page: figures, how it was counted, cost.
+- Equivalent to [Selected case studies](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/selected-case-studies.md) in Portfolio pages: Three to five projects told in full on the page, each beside a large picture.
 
 ## Also consider
 
@@ -90,6 +91,7 @@ Figures become three rows: the figure at the left (34 px, 138 px wide), what it 
 - [Stats strip with sources](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/figures-that-hold.md) in Testimonials and social proof: Four large figures in a row; press "How we count" to see what each one is based on.
 - [Before and after comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
 - [Mission and impact page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/mission-and-impact-page.md) in About pages: One aim on top, then yearly figures against goals, each with how it was counted.
+- Alternative to [Featured customer story](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/one-story.md) in Testimonials and social proof: One customer: the result, their quote, and what it looked like before and after.
 
 ## Tested by agents, not by people
 

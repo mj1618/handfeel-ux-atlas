@@ -78,27 +78,20 @@ export function checkType(t, { types, componentIds, refs, fail, warn, broken }) 
 
   /* links */
   const look = (where, ref) => { const hit = refs(ref, t); if (!hit) broken(`${where}: "${ref}" does not exist`); return hit; };
-  const refsOf = (v) => [...arr(v?.alternatives), ...arr(v?.equivalents).map((e) => e?.ref)].filter(Boolean);
   arr(m.decide).forEach((d, i) => { if (d?.use) look(`decide[${i}]`, d.use); });
   const advised = new Set(arr(m.decide).map((d) => d?.use));
   const unadvised = arr(m.variants).map((v) => v?.id).filter((id) => id && !advised.has(id));
   if (unadvised.length) warn(`type.json decide: no line leads to ${unadvised.join(', ')}. Every option needs a line that says when to choose it`);
   arr(m.usedIn).forEach((r) => look('usedIn', r));
-  const oneWay = [];
-  for (const r of arr(m.goesWith)) {
-    const hit = look('goesWith', r);
-    if (hit?.kind === 'type' && hit.item.meta && !arr(hit.item.meta.goesWith).some((b) => refs(b, hit.item)?.id === t.id)) oneWay.push(`goesWith ${hit.id}`);
-  }
+  arr(m.goesWith).forEach((r) => look('goesWith', r)); // the index shows a link at the other end too
   for (const v of arr(m.variants)) {
     for (const [field, list] of [['alternatives', arr(v?.alternatives)], ['equivalents', arr(v?.equivalents).map((e) => e?.ref).filter(Boolean)]]) {
       for (const r of list) {
         const hit = look(`${v.id} ${field}`, r);
         if (hit?.id === `${t.id}/${v.id}`) broken(`${v.id} ${field}: links to itself`);
-        else if (hit?.kind === 'web' && hit.item.meta && !refsOf(hit.item.meta).some((b) => [`${t.id}/${v.id}`, t.id].includes(refs(b, hit.item.type)?.id))) oneWay.push(`${v.id} to ${hit.id}`);
       }
     }
   }
-  if (oneWay.length) warn(`${oneWay.length} link(s) without a way back: ${some(oneWay)}`);
 
   /* the test record */
   const r = t.review;

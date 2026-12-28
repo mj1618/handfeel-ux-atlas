@@ -82,3 +82,4 @@ One card under the other, details stacked, and Two people and Merge side by side
 - [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - [Conflicting record comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
+- Alternative to [Merge duplicate tags](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/merge-duplicate-tags.md) in Categories and tags: Tags that look alike are put side by side: choose the name to keep, then merge or say they differ.

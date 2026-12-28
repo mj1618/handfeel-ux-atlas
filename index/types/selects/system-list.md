@@ -92,6 +92,9 @@ Nothing to do: the phone shows its own wheel or list. The field is 44 px high an
 - [Radio button list](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
 - [Single-select segmented control](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/choose-one-view.md) in Segmented controls and toggles: All choices sit in one row; click one and the view changes at once.
+- Alternative to [Postcode lookup](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/postcode-lookup.md) in Address and place fields: Type your postcode, press Find address, and choose your house from the list.
+- Alternative to [Language menu](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/language-menu.md) in Language and region pickers: A button with the current language opens a short list, each written in its own words.
+- Alternative to [Time zone picker by city](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/time-zone-picker.md) in Language and region pickers: Type a city and see the time there now, so you know it is the right one.
 
 ## Tested by agents, not by people
 

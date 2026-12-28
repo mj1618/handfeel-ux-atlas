@@ -88,12 +88,15 @@ Cells are too narrow for words. Each day shows as many coloured strips as fit, t
 - watch: Only the month with marked days; turning the crown goes from month to month, and a tap opens the day as a list.
 - eink: The same grid without colour: bars get patterns, and the page changes only when an entry does.
 - tv: A shared wall view that nobody operates: this week large, the weeks after it small.
+- Equivalent to [Month calendar of events](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/month-calendar-of-events.md) in Event listing pages: A whole month with event names in each day, and the chosen day in full beside it.
 
 ## Also consider
 
 - [Month with day agenda](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-with-day-agenda.md): A small month with dots; choose a day and its events are listed beside it.
 - [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md): Days side by side, hours down the side; draw a box to add an event.
 - [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
+- Alternative to [Bookings on a calendar](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/bookings-calendar.md) in My bookings and trips pages: Five weeks as a calendar with your bookings in it. Press a day to see them beside it.
+- Alternative to [Year planner](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/year-planner.md): Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
 
 ## Tested by agents, not by people
 

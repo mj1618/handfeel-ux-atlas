@@ -88,6 +88,8 @@ One column with answers of 56 px. “Your answers” stands below the question, 
 - [Search-first help centre](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/ask-first.md): One large search field on top; the best answer appears in full while you type.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md): Reach the right person and know when they will answer.
+- Alternative to [Contact by topic](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
+- Alternative to [Grouped by solution](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/grouped-by-solution.md) in Discussion and question pages: Each suggestion once, with how many tried it and how many it worked for.
 
 ## Tested by agents, not by people
 
