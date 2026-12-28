@@ -4,23 +4,23 @@
 Four big figures: done, late, launch date, budget. Press one to see what is behind it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Leads who answer for a date and a budget, where tasks and costs are recorded every week.
 - Avoid when: Tasks are not ticked off reliably, or the work is loose and has no dates.
 - Gains: Trouble shows as a number before anybody writes about it; Each figure opens its own list, so there is no searching; The same four figures work for every project, so projects compare
-- Costs: Only as good as the records; Figures say that something slips, not why; Means little to a newcomer or a client; Useless in the first weeks
+- Costs: Only as good as the records; Figures say that something slips, not why; Means little to a newcomer or a client; Useless in the first weeks; Your own tasks and the files come last: half a screen down on a desktop, through the tabs on a phone
 - Seen in: Jira
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/project-figures-overview.html (add `?state=over-budget`, `?state=no-data`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/project-figures-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/project-figures-overview-phone.jpg)
 
 ## Anatomy
 
-1. Header: name and purpose in one line, then the project tabs
+1. Header: name and purpose in one line. After it the link "What counts as done", which opens the checks and what is not part of it. Then the project tabs
 2. Strip of four figures between two lines: Tasks done "62 of 90", Late "4", Launch "11 May", Budget spent "71%". Name on top, figure at 32 px, what it is compared with below
 3. What is behind the chosen figure, right under the strip
-4. Done: table part by part (done, late, until), a chart of done against the plan, and who has most to do
-5. Late: the late tasks, oldest first, to tick here
+4. Done: table part by part (done, late, until), a chart of done against the plan, and the seven people with most to do
+5. Late: "Late tasks, oldest first", with person and days, to tick here
 6. Launch: each step with first plan and now, and the reason in words
 7. Budget: planned, spent, still to come and left over for each part, with a total
 8. Last row, always the same: how it is going, your next tasks, key files
@@ -41,7 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Money says how old it is: "Figures from Sofia, as at Fri 18 December"
 - The chosen figure is in the address, so a link can point at the late tasks
 - Pressing the name of a part opens its open tasks
-- Ticking a task strikes it through in place and changes every count on the page. A message offers Undo for 6 seconds
+- Ticking a task strikes it through in place and changes every count on the page. A message offers Undo for 6 seconds. The next tick replaces it, so messages never pile up
 
 ## States
 
@@ -89,3 +89,11 @@ The figures stand two by two across the full width. Tables lose their least impo
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
 - [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
 - [Record page with highlights strip](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/summary-strip.md) in Record pages and their headers: Six key details in a strip under the title. Click one to see more or change it.
+
+## Tested by agents, not by people
+
+- Feel: Precise. You see where it hurts, press it and get the list. Your own work feels like an afterthought.
+- Reached 10 of 10 goals, 1.3 presses on average, ease 5.6 of 7
+- Easy: Finding the most overdue task and its owner; Seeing which steps moved and by how much
+- Hard: Own tasks and files are in the last row; Three presses to your own task on a phone
+- Verdict: ship

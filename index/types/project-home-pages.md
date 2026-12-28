@@ -3,60 +3,60 @@
 
 Open a project and see what it is for, how it is going and where everything is.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 65 of 100, which is how likely a normal product needs this. Also called: project overview, project dashboard, project page, project summary, workspace page, team page, repository page, project hub.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If new members, partners or managers often open the project and ask what it is: **Project brief with key links** (`project-brief-with-key-links`). Purpose, links, plan and people are on one page. It is the safe default.
-- If the same people open it every day to work on tasks: **Task list with a details panel** (`task-list-with-details-panel`). The work is there without a press, and the project facts stay beside it.
-- If managers or clients follow the project from outside: **Latest status update first** (`status-update-first`). One signed sentence says how it is going, and earlier updates show whether that changed.
-- If clients or people new to such tools share it with the team: **Tool tiles** (`project-tool-tiles`). Six named boxes explain themselves, and each shows its latest lines.
-- If A lead answers for dates and money, and the records are kept up to date: **Key figures overview** (`project-figures-overview`). Late, over budget and behind plan show at once, with the tasks behind each figure.
-- If the files are the result: code, research, designs, contracts: **Files with a readme** (`readme-and-files`). People get to the right file in one press, and the readme says which one counts.
+- If new members, partners or managers often open the project and ask what it is: **Project brief with key links** (`project-brief-with-key-links`). Purpose, finish line, key files and state are all on the first screen. It is the safe default.
+- If the same people open it every day to work on tasks: **Task list with a details panel** (`task-list-with-details-panel`). Doing your own task and finding the most overdue one took one press each, also on a phone.
+- If managers or clients follow the project from outside: **Latest status update first** (`status-update-first`). The new date and the reason for it are read without a press. Everything else costs more on a phone.
+- If clients or people new to such tools share it with the team: **Project tool tiles** (`project-tool-tiles`). Named boxes explain themselves, and every question was answered in one press at both widths.
+- If A lead answers for dates and money, and the records are kept up to date: **Key figures overview** (`project-figures-overview`). Late work, moved dates and money open from their own figure. Own tasks and files are far down.
+- If the files are the result: code, research, designs, contracts: **Files with a readme** (`readme-and-files`). The newest version is one press away on a desktop, two on a phone, and the readme says which one counts.
 
 ## Compare
 
-| Option | First thing you see | New member understands it | Presses to a task | Shows trouble early | Upkeep | On a phone |
+| Option | First thing you see | New member understands it | Tick your own task | Shows trouble early | Upkeep | On a phone |
 |---|---|---|---|---|---|---|
-| Project brief with key links | Purpose and key links | Best: reads like a page | One for yours, two for others | Status at the side | Somebody re-checks the text | Long, status near the top |
-| Task list with a details panel | The open tasks | Weak: purpose is at the side | Best: none | Late tasks are red | Only the tasks | List first, details in a sheet |
-| Latest status update first | One sentence on the state | Good: state, then plan | One for yours, two for others | Best, if written honestly | One update every two weeks | Reads like a message |
-| Tool tiles | Six boxes, latest lines | Good: every tool has a name | None for yours, one for others | Small: a line per tile | None | Tiles stack, two lines each |
-| Key figures overview | Four figures | Weak: numbers without a story | One, via a figure | Best, if records are right | Tasks, dates and money, always | Two by two, details below |
-| Files with a readme | Folders and files | Good, if the readme is written | One for yours, two for others | Weak: only at the side | The readme | Files first, then the readme |
+| Project brief with key links | Purpose and key links | Best: purpose and finish line shown | 1 press, phone: scroll first | Good: status at the side | Somebody re-checks the text | Long, status near the top |
+| Task list with a details panel | The open tasks | Weak: purpose is at the side | Best: 1 press, no scrolling | Good: late tasks are red | Only the tasks | List first, details in a sheet |
+| Latest status update first | One sentence on the state | Good: state, reason, then plan | 1 press, phone: 3 | Best: date, reason, next step | One update every two weeks | Reads like a message |
+| Project tool tiles | Six boxes, latest lines | Good: every tool has a name | Best: 1 press, no scrolling | Good: the status tile is first | None | Tiles stack, two lines each |
+| Key figures overview | Four figures | Fair: one line, then numbers | Scroll, 1 press, phone: 3 | Best for dates, late work, money | Tasks, dates and money, always | Two by two, details below |
+| Files with a readme | Folders and files | Good, if the readme is written | Scroll, 1 press, phone: 3 | Weak: low at the side | The readme | Files first, then the readme |
 
 ## Options
 
 ### 1. Project brief with key links (`project-brief-with-key-links`)
 
-A written page: why, key links, what counts as done, the plan. Work sits in tabs. Best for: Projects with several teams, partners or new members, and as the default when you do not know who will visit. Avoid when: Two people work in it all day, or nobody will keep the text right.
+A written page: why, key links, what counts as done, the plan. Work sits in tabs. Best for: Projects with several teams, partners or new members, and as the default when you do not know who will visit. Avoid when: Two people work in it all day, or nobody will keep the text right. In the test: Like the first page of a good handover. You know what it is before you look for anything.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/project-brief-with-key-links.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/project-brief-with-key-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/project-brief-with-key-links-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/project-brief-with-key-links.html)
 
 ### 2. Task list with a details panel (`task-list-with-details-panel`)
 
-The project opens on its open tasks. A side panel holds purpose, status, plan and files. Best for: Teams that open the project several times a day to do and update tasks. Avoid when: Most visitors come to read, not to work, or the work does not consist of tasks.
+The project opens on its open tasks. A side panel holds purpose, status, plan and files. Best for: Teams that open the project several times a day to do and update tasks. Avoid when: Most visitors come to read, not to work, or the work does not consist of tasks. In the test: You are at work the moment it opens. As a newcomer you stand in the middle of other people's tasks.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/task-list-with-details-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/task-list-with-details-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/task-list-with-details-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/task-list-with-details-panel.html)
 
 ### 3. Latest status update first (`status-update-first`)
 
-The newest signed update is the page: On track or At risk, one sentence, the reasons. Best for: Projects that managers, clients or other teams follow without working in them. Avoid when: A team of two or three that talks every day, or nobody will write an update every two weeks.
+The newest signed update is the page: On track or At risk, one sentence, the reasons. Best for: Projects that managers, clients or other teams follow without working in them. Avoid when: A team of two or three that talks every day, or nobody will write an update every two weeks. In the test: Like reading a short, honest message from the lead. For anything but the state you go somewhere else.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/status-update-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/status-update-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/status-update-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/status-update-first.html)
 
-### 4. Tool tiles (`project-tool-tiles`)
+### 4. Project tool tiles (`project-tool-tiles`)
 
-Tasks, messages, files, calendar, status and budget each get a tile with the latest lines. Best for: Mixed groups: clients, volunteers, classes, small offices that use a project tool now and then. Avoid when: People live in one tool all day, or the project has more than about eight tools.
+Status, tasks, messages, files, calendar and budget each get a tile with the latest lines. Best for: Mixed groups: clients, volunteers, classes, small offices that use a project tool now and then. Avoid when: People live in one tool all day, or the project has more than about eight tools. In the test: Plain and calm. Nothing is explained and nothing needs to be, and every answer was one press away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/project-tool-tiles.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/project-tool-tiles.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/project-tool-tiles-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/project-tool-tiles.html)
 
 ### 5. Key figures overview (`project-figures-overview`)
 
-Four big figures: done, late, launch date, budget. Press one to see what is behind it. Best for: Leads who answer for a date and a budget, where tasks and costs are recorded every week. Avoid when: Tasks are not ticked off reliably, or the work is loose and has no dates.
+Four big figures: done, late, launch date, budget. Press one to see what is behind it. Best for: Leads who answer for a date and a budget, where tasks and costs are recorded every week. Avoid when: Tasks are not ticked off reliably, or the work is loose and has no dates. In the test: Precise. You see where it hurts, press it and get the list. Your own work feels like an afterthought.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/project-figures-overview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/project-figures-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/project-figures-overview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/project-figures-overview.html)
 
 ### 6. Files with a readme (`readme-and-files`)
 
-Folders and files come first, and the readme below them explains where to start. Best for: Code, research, design and contract work, where the files are what the project produces. Avoid when: Most of the work is tasks and talk, or visitors want to know how it is going.
+Folders and files come first, and the readme below them explains where to start. Best for: Code, research, design and contract work, where the files are what the project produces. Avoid when: Most of the work is tasks and talk, or visitors want to know how it is going. In the test: Like opening a well kept folder. Good for finding things, poor for hearing how it goes.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/readme-and-files.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/readme-and-files.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/readme-and-files-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/readme-and-files.html)
 
 ## Pitfalls
@@ -65,10 +65,39 @@ Folders and files come first, and the readme below them explains where to start.
 - An old update looks like a new one. Say how old it is, and take the "On track" away when the next one is overdue.
 - Everything has a block, so nothing stands out. Pick one main thing and make the rest a side column.
 - The new date replaces the old one without a word. Show "was Tue 20 April" until the launch.
+- The purpose is there but not when it is finished. Keep what counts as done one press away.
 - A new project shows charts with nothing in them. Say what belongs there and offer the first step.
 - Percent done from ticked tasks is sold as the truth. Put the plan for today beside it.
 - Guests meet locked doors. Leave out what they may not see, and say so once at the top.
 - A finished project still asks for tasks and updates. Say when it finished and take the buttons away.
+- Messages with Undo pile up over the next task on a phone. Show one at a time.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for People who are new to the project, or when you do not know who will visit: **Project brief with key links**. The only one that showed purpose and checks without a press on a desktop, and the drawings were one press away at both widths.
+- Best for A team that works in the project every day: **Task list with a details panel**. Own task ticked and the most overdue one found with one press each at both widths, without scrolling. It was the weakest for a newcomer on a phone.
+- Best for Managers and clients who only want to know how it is going: **Latest status update first**. New day, old day and reason were read with no press at 1280 and 390 px. No other option managed that.
+- Best for Mixed groups, and people who mostly use a phone: **Project tool tiles**. The only one where all five goals took one press at both widths. Four of them needed no scrolling on a phone.
+- Best for A lead who looks for what is overdue, moved or over budget: **Key figures overview**. The figure names the age of the oldest task before any press, and one press shows its owner. Own tasks and files needed half a screen of scrolling.
+- Best for Projects whose result is the files themselves: **Files with a readme**. It names the version that counts and opens it with one press on a desktop. It was slower than the others for state and own tasks.
+
+Goals:
+1. You join on Monday. Find out what all this is meant to achieve, and how anyone will know it succeeded.
+2. A customer asks when they can use it. Say the day, whether it slipped, and the reason.
+3. Open the most recent drawings by the designer.
+4. Deal with the most urgent thing that is waiting for you personally, and cross it off.
+5. Hard one: somebody is holding everything up. Who has the piece of work that is most overdue?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Project brief with key links | 5/5 | 1 | 5/5 | 6.2 | 5/5 | 1 | 5/5 | 5.6 | 0 |
+| Task list with a details panel | 5/5 | 1 | 5/5 | 6 | 5/5 | 1.6 | 5/5 | 5.4 | 0 |
+| Latest status update first | 5/5 | 1 | 5/5 | 5.4 | 5/5 | 1.6 | 5/5 | 5.4 | 0 |
+| Project tool tiles | 5/5 | 1 | 5/5 | 6.6 | 5/5 | 1 | 5/5 | 6.4 | 0 |
+| Key figures overview | 5/5 | 1 | 5/5 | 5.6 | 5/5 | 1.6 | 5/5 | 5.6 | 0 |
+| Files with a readme | 5/5 | 1.2 | 5/5 | 5.4 | 5/5 | 1.6 | 5/5 | 5 | 0 |
 
 ## Often used with it
 

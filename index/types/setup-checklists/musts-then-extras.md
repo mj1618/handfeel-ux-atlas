@@ -4,24 +4,25 @@
 Three required steps, then “You can start now”, and only then the optional ones.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products with a clear minimum: sending an invoice, opening a shop, taking a booking.
 - Avoid when: Every step is optional, or people can use the product without any setup.
 - Gains: Says exactly what stands between them and the first result; A real moment of “ready”, early; Optional work never looks like a duty; Still useful weeks later as a short list of ideas
-- Costs: You have to decide what is truly required, and stay honest about it; Optional steps are seen later, so fewer people do them at once; Needs a page of its own, or much of the home page
+- Costs: You have to decide what is truly required, and stay honest about it; Optional steps are seen later, so fewer people do them at once; Needs a page of its own, or much of the home page; Optional steps wait behind every required one, so somebody who came for one of them has a longer way
 - Seen in: Stripe, Square
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/musts-then-extras.html (add `?state=problem`, `?state=ready`, `?state=later`, `?state=finished`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/musts-then-extras.html (add `?state=problem`, `?state=ready`, `?state=later`, `?state=finished`, `?state=away`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/musts-then-extras.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/musts-then-extras-phone.jpg)
 
 ## Anatomy
 
 1. Title that answers “can I start?”: “2 more steps before you can send invoices”, with the minutes below
-2. Required: a card of 2 to 4 rows with mark, name, reason and a button; “1 of 3 done” at the right
-3. Optional: names only, with a lock, and “Opens when you can send invoices”
-4. When ready: a card with a green tick, “You can send invoices now” and the button that does the real thing
-5. Then Optional as rows with “Turn on” and “Not now”
-6. At the end “3 required steps, done”, folded, with a Change button in each
+2. Beside the title: “Finish later”
+3. Required: a card of 2 to 4 rows with mark, name, reason and a button; “1 of 3 done” at the right
+4. Optional: names only, with a lock, and “Opens when you can send invoices”
+5. When ready: a card with a green tick, “You can send invoices now” and the button that does the real thing
+6. Then Optional as rows with “Turn on” and “Not now”
+7. At the end “3 required steps, done”, folded, with a Change button in each
 
 ## Flow
 
@@ -30,6 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. With the last required step the title turns into “You can send invoices now”, with New invoice beside it
 4. The optional steps get their buttons. Do one, or press “Not now” and it moves to Settings, with undo
 5. Coming back later, the page starts with the main button and what has been done with it
+6. “Finish later” opens the product itself. A strip on top says “2 steps left before you can send invoices” with “Continue setup”
 
 ## Behaviour
 
@@ -40,11 +42,15 @@ Rebuild it with the product's own components. Not tested yet.
 - Optional steps are never counted, have no bar and no reminder
 - “Not now” is remembered for good. When none is left, one line says where they are
 - If a required step breaks later, for instance the bank refuses the name, the page goes back to “1 more step” with that step marked in red and its button filled
+- The minutes are the sum of the steps that are left
+- The form for a fix opens with the refused value selected and the reason under the field. The same value is not accepted again
+- Required does not mean trapped: the page can always be left, and the strip stays until the last required step. It turns red when a step needs a fix
 
 ## States
 
 - 1 of 3 done (how the demo opens): title, required rows, optional names
 - Problem: one required row in red, with what to correct
+- Put away: the Invoices page with the strip on top
 - Ready: green tick, main button, four optional rows, the required part folded
 - Weeks later: “14 sent”, what is on, two or three ideas left
 - Nothing left: “Nothing else to set up. The optional steps are in Settings.”
@@ -87,3 +93,12 @@ One column. The button goes under the text of its row, 44 px high. In the ready 
 - [Setup page grouped by area](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/setup-page-by-area.md): Areas on the left with their progress, the tasks of one area on the right.
 - [Application with approval](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.
 - [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
+
+## Tested by agents, not by people
+
+- Feel: The title answers “can I start?” before the list is read, and “You can send invoices now” comes early.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 6.2 of 7
+- Easy: Knowing what is left, and for what; Seeing that the rest can wait; Correcting what the bank refused
+- Hard: Reaching an optional step early: every required one comes first; Locked optional lines do nothing when pressed
+- Still open: Pressing a locked optional line gives no answer; the reason is in the heading above it.
+- Verdict: ship

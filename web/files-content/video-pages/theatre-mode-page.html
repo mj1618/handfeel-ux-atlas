@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping prices that don’t lose you money, over the whole width</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .site { display: flex; align-items: center; gap: var(--sp-6); height: 56px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; color: var(--text); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; } .brand span:last-child span { color: var(--text-muted); font-weight: 400; }
+  .site nav { display: flex; gap: var(--sp-5); flex: 1; } .site nav a { padding: 8px 0; color: var(--text-muted); text-decoration: none; } .site nav a:is(:hover, [aria-current]) { color: var(--text); } .site nav a[aria-current] { font-weight: 500; }
+  .burger { display: none; }
+  h1 { margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
+  .facts { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; color: var(--text-muted); font-size: var(--fs-14); } .facts a { color: inherit; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .acts [aria-pressed="true"] svg { fill: currentColor; }
+  #share { width: min(340px, calc(100vw - 32px)); } #share .ui-control { width: 100%; } #share .ui-choice { margin-block: var(--sp-3); }
+  .pic { display: block; position: relative; overflow: hidden; border-radius: var(--r-md); aspect-ratio: 16 / 9; }
+  .seen { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: color-mix(in oklab, var(--night) 40%, var(--day)); } .seen i { display: block; height: 100%; background: var(--c2); }
+
+  .pl { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r-lg); background: var(--night); color: var(--day); box-shadow: 0 0 0 1px var(--line); container-type: inline-size; }
+  .pl-film { position: relative; aspect-ratio: 16 / 9; overflow: hidden; } .pl-pic { position: absolute; inset: 0; }
+  .pl-hit { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; border: 0; background: none; color: var(--day); cursor: pointer; } .pl-hit[hidden] { display: none; } .pl-hit:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .pl-big { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--night); transition: scale var(--dur-2), opacity var(--dur-2); } .pl-big svg { width: 32px; height: 32px; fill: currentColor; } .pl-hit:hover .pl-big { scale: 1.06; } .pl:is(.is-playing, .is-begun) .pl-big { opacity: 0; }
+  .pl-cap { position: absolute; left: 6%; right: 6%; bottom: 4%; margin: 0; text-align: center; font-size: clamp(14px, 2.6cqw, 26px); line-height: 1.4; pointer-events: none; text-wrap: balance; } .pl-cap span { padding: 2px 8px; border-radius: 4px; background: var(--night); color: var(--day); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .pl-over { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: var(--sp-3); padding: var(--sp-4); background: var(--night); text-align: center; overflow: auto; } .pl-over[hidden] { display: none; } .pl-over p { margin: 0; max-width: 46ch; } .pl-over .q { color: var(--day-2); } .pl-over h2 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600; }
+  .pl-over .ui-btn { --_line: color-mix(in oklab, var(--day) 40%, var(--night)); --_bg: var(--night); --_fg: var(--day); --_mix: var(--day); } .pl-over .ui-btn--primary { --_bg: var(--day); --_fg: var(--night); --_line: var(--day); --_mix: var(--night); } .pl-over .ui-btn:focus-visible { outline-color: var(--day); }
+  .pl-bar { position: relative; padding: 0 var(--sp-2) 4px; }
+  .pl-line { position: relative; height: 24px; margin: 0 var(--sp-2); } .pl-segs { position: absolute; inset: 9px 0; display: flex; gap: 3px; } .pl-segs i { position: relative; overflow: hidden; border-radius: 2px; background: color-mix(in oklab, var(--day) 34%, var(--night)); } .pl-segs i::after { content: ""; position: absolute; inset: 0; background: var(--day); transform-origin: left; scale: var(--v, 0) 1; }
+  .pl-segs::after { content: ""; position: absolute; left: calc(var(--at, 0) * 100%); top: 50%; width: 14px; height: 14px; border-radius: 50%; background: var(--day); translate: -50% -50%; }
+  .pl-line input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .pl-line:has(input:focus-visible) .pl-segs { outline: 2px solid var(--day); outline-offset: 5px; border-radius: 2px; }
+  .pl-marks u { position: absolute; top: 1px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: color-mix(in oklab, var(--c4) 70%, var(--day)); }
+  .pl-tip { position: absolute; z-index: 3; bottom: 26px; width: 176px; padding: 4px 4px 6px; border-radius: var(--r-md); background: var(--night); box-shadow: 0 0 0 1px color-mix(in oklab, var(--day) 30%, var(--night)); font-size: 12px; line-height: 16px; text-align: center; pointer-events: none; } .pl-tip[hidden] { display: none; } .pl-tip svg { height: 95px; border-radius: 4px; margin-bottom: 4px; } .pl-tip b, .pl-tip span { display: block; }
+  .pl-row { display: flex; align-items: center; } .pl-b { position: relative; display: grid; place-items: center; flex: none; min-width: 40px; height: 40px; padding: 0 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--day); font-size: var(--fs-13); font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .pl-b:hover { background: color-mix(in oklab, var(--day) 16%, var(--night)); } .pl-b:focus-visible { outline-color: var(--day); outline-offset: -2px; } .pl-b text { font: 700 7px var(--font-ui); fill: currentColor; stroke: none; } .pl-b[data-p="play"] svg { fill: currentColor; } .pl-b:disabled { color: color-mix(in oklab, var(--day) 58%, var(--night)); cursor: not-allowed; background: none; } .pl-b[data-p="cc"][aria-pressed="true"]:not(:disabled)::after, .pl-b.is-on::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 5px; height: 2px; border-radius: 1px; background: currentColor; }
+  .pl-time { padding: 0 8px; font-size: var(--fs-13); white-space: nowrap; font-variant-numeric: tabular-nums; } .pl-time b { font-weight: 600; } .pl-time span, .pl-part { color: var(--day-2); } .pl-part { flex: 1; overflow: hidden; font-size: var(--fs-13); text-overflow: ellipsis; white-space: nowrap; }
+  @container (max-width: 480px) { .pl-mute { display: none; } .pl-part { font-size: 0; } .pl-big { width: 60px; height: 60px; } } @container (max-width: 372px) { .pl-time span { display: none; } }
+  .pl:fullscreen { justify-content: center; border-radius: 0; } .pl:fullscreen .pl-film { width: min(100vw, (100vh - 72px) * 16 / 9); margin-inline: auto; }
+
+  .w-h { margin: var(--sp-6) 0 var(--sp-2); font-size: var(--fs-16); line-height: var(--lh-16); font-weight: 600; } .w-h:first-child { margin-top: 0; }
+  .w-p { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: baseline; } .w-p p { margin: 0 0 10px; font-size: 15px; line-height: 24px; text-wrap: pretty; } .w-p b { display: block; font-weight: 600; } .w-p:has(b) { align-items: start; }
+  .w-t { justify-self: start; margin-left: -6px; padding: 2px 6px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; cursor: pointer; } .w-t:hover { background: var(--wash-2); color: var(--text); }
+  .w-s { border-radius: 3px; cursor: pointer; } .w-s:hover { background: var(--wash-2); } .w-s.is-said { background: color-mix(in oklab, var(--accent) 18%, var(--surface)); box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent) 18%, var(--surface)); }
+  .w-from { margin: 0 0 var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 860px) {
+    html { scroll-padding-top: var(--keep, 0px); }
+    .burger { display: inline-flex; } .site { gap: 4px; padding: 0 var(--sp-2) 0 var(--sp-1); } .site nav { display: none; } .brand { flex: 1; } h1 { font-size: 20px; }
+    .pl-b { min-width: 44px; height: 44px; } .w-t { min-height: 44px; margin: -10px 0 -10px -6px; } .w-p { grid-template-columns: 48px minmax(0, 1fr); } .w-p p { font-size: 16px; }
+  }
+
+  /* This layout */
+  .hall { position: relative; background: var(--night); color: var(--day); } .hall .site { position: relative; z-index: 4; border: 0; background: var(--night); } .hall .brand, .hall .site nav a:is(:hover, [aria-current]) { color: var(--day); } .hall .brand span:last-child span, .hall .site nav a { color: var(--day-2); } .hall .site .ui-btn { --_fg: var(--day); --_mix: var(--day); } .hall .site .ui-btn:hover { background: color-mix(in oklab, var(--day) 16%, var(--night)); } .hall .ui-avatar--mark { background: var(--day); color: var(--night); } .hall .site :focus-visible { outline-color: var(--day); }
+  .stage { position: relative; width: 100%; height: calc(100vh - 56px - 64px); min-height: 300px; } .stage .pl { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
+  .stage .pl-film { flex: 1; min-height: 0; aspect-ratio: auto; } .stage .pl-pic { display: grid; place-items: center; } .stage .pl-pic svg { width: min(100%, (100vh - 120px) * 16 / 9); height: 100%; background: none; } .stage .pl:not(.is-mini) .pl-bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px max(8px, (100% - (100vh - 120px) * 16 / 9) / 2) 8px; background: linear-gradient(transparent, color-mix(in oklab, var(--night) 72%, transparent) 40%, var(--night)); transition: opacity var(--dur-3); }
+  .stage .pl-cap { bottom: 28px; font-size: clamp(16px, 2.2cqw, 32px); transition: bottom var(--dur-2); } .stage .pl:not(.is-idle, .is-mini) .pl-cap { bottom: 104px; } .pl.is-idle:not(.is-mini) .pl-bar { opacity: 0; } .pl.is-idle:not(.is-mini) { cursor: none; } .pl.is-idle .pl-hit { cursor: none; } .pl-bar:focus-within { opacity: 1 !important; }
+  .stage .pl-tip { bottom: 30px; } .stage .pl-big { width: 88px; height: 88px; } .stage .pl-big svg { width: 40px; height: 40px; }
+  .stage .pl.is-mini { position: fixed; z-index: 30; right: 20px; bottom: 20px; width: 380px; height: auto; border-radius: var(--r-lg); box-shadow: var(--shadow); } .is-mini .pl-film { flex: none; aspect-ratio: 16 / 9 !important; } .is-mini .pl-pic svg { width: 100% !important; } .is-mini .pl-big { width: 56px !important; height: 56px !important; } .is-mini .pl-cap { bottom: 8px !important; font-size: 14px !important; } .is-mini :is([data-p="fwd"], [data-p="back"], [data-p="mute"], .pl-speed, .pl-part) { display: none; } .is-mini .pl-time { margin-right: auto; } .pl:not(.is-mini) :is([data-p="up"], [data-p="shut"]) { display: none; } .is-mini [data-p="full"] { display: none; }
+  .ghost { position: absolute; inset: 0; display: grid; place-items: center; background: var(--night); color: var(--day-2); }
+  .under { max-width: 1120px; margin: 0 auto; padding: 0 var(--sp-6) var(--sp-16); } .title { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); min-height: 64px; padding: var(--sp-2) 0; } .title h1 { font-size: 20px; line-height: 26px; } .title .facts { font-size: var(--fs-13); }
+  .about { max-width: 68ch; margin: var(--sp-4) 0 var(--sp-8); font-size: 16px; line-height: 26px; } .under h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: 600; }
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-4); margin: 0 0 var(--sp-10); padding: 0; list-style: none; } .strip button { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; } .strip button:hover b { text-decoration: underline; text-underline-offset: 3px; } #parts .pic { aspect-ratio: 3 / 2; } .strip .pic { margin-bottom: 8px; border: 1px solid var(--line); } .strip b { display: block; font-size: var(--fs-14); line-height: 20px; font-weight: 600; } .strip small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; } .strip [aria-current] .pic { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .fold { max-width: 72ch; margin-bottom: var(--sp-10); border-block: 1px solid var(--line); } .fold > summary { display: flex; align-items: center; min-height: 48px; font-weight: 600; cursor: pointer; list-style: none; } .fold > summary::-webkit-details-marker { display: none; } .fold > summary svg { margin-left: auto; } .fold[open] > summary svg { rotate: 180deg; } .fold > div { padding-bottom: var(--sp-5); }
+  .pl:fullscreen .pl-pic svg { width: 100% !important; }
+  @media (max-width: 860px) {
+    .stage { height: auto; min-height: 0; aspect-ratio: auto; } .stage .pl { height: auto; } .stage .pl-film { flex: none; aspect-ratio: 16 / 9; } .stage .pl-pic svg { width: 100%; } .stage .pl:not(.is-mini) .pl-bar { position: relative; padding: 0 var(--sp-2) 4px; background: none; opacity: 1; } .stage .pl .pl-cap { bottom: 8px !important; font-size: 15px; } .stage .pl-big { width: 60px; height: 60px; } .stage .pl-big svg { width: 28px; height: 28px; }
+    .stage { min-height: calc(100vw * 9 / 16 + 72px); } .hall { padding-bottom: 0; } .stage .pl.is-mini { width: 216px; right: 12px; bottom: 12px; } .is-mini .pl-time, .is-mini .pl-line, .is-mini [data-p="cc"] { display: none !important; } .is-mini .pl-row { justify-content: space-between; }
+    .under { padding: 0 var(--sp-4) 200px; } .title { flex-wrap: wrap; padding: var(--sp-4) 0 0; } .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .title > div:first-child { flex-basis: 100%; }
+  }
+
+  /* The film: always light, in the theme's own colours. --night and --day keep the player dark in every theme. */
+  :root { --night: light-dark(var(--text), var(--bg)); --day: light-dark(var(--surface), var(--text)); --day-2: color-mix(in oklab, var(--day) 72%, var(--night)); }
+  .fm { display: block; width: 100%; height: 100%; font-family: var(--font-ui); background: var(--day); }
+  .fm text { fill: var(--night); } .fm .b { font-weight: 650; letter-spacing: -.015em; } .fm .m { fill: color-mix(in oklab, var(--night) 68%, var(--day)); } .fm .e { text-anchor: end; font-variant-numeric: tabular-nums; }
+  .fm .hi { fill: color-mix(in oklab, var(--c1) 48%, var(--night)); } .fm .hi2 { fill: color-mix(in oklab, var(--c2) 56%, var(--night)); }
+  .fm .paper { fill: color-mix(in oklab, var(--c1) 4%, var(--day)); } .fm .ln { stroke: color-mix(in oklab, var(--night) 16%, var(--day)); stroke-width: 2; } .fm .card { fill: color-mix(in oklab, var(--night) 5%, var(--day)); } .fm .tint { fill: color-mix(in oklab, var(--c1) 18%, var(--day)); }
+  .fm .f0 { fill: color-mix(in oklab, var(--night) 14%, var(--day)); } .fm .f1 { fill: color-mix(in oklab, var(--c1) 82%, var(--day)); } .fm .f2 { fill: var(--c2); } .fm .tick { fill: none; stroke: var(--day); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; } .fm .pot { fill: none; stroke: color-mix(in oklab, var(--night) 70%, var(--day)); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .fm .room { fill: color-mix(in oklab, var(--c1) 22%, var(--day)); } .fm .wall { fill: color-mix(in oklab, var(--c1) 30%, var(--day)); } .fm .shelf { fill: color-mix(in oklab, var(--c1) 48%, var(--day)); } .fm .tag { fill: var(--night); } .fm .tagt { fill: var(--day); font-weight: 500; }
+  .fm .skin { fill: var(--skin); } .fm .shade { fill: color-mix(in oklab, var(--night) 14%, var(--skin)); } .fm .hair { fill: var(--hair); } .fm .shirt { fill: var(--shirt); } .fm .collar { fill: color-mix(in oklab, var(--night) 20%, var(--shirt)); } .fm .ink { fill: var(--night); }
+  .fm .brow, .fm .nose, .fm .smile, .fm .glasses { fill: none; stroke: color-mix(in oklab, var(--night) 78%, var(--skin)); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; } .fm .nose { stroke: color-mix(in oklab, var(--night) 30%, var(--skin)); } .fm .glasses { stroke: var(--night); } .fm .mouth { fill: color-mix(in oklab, var(--c2) 40%, var(--night)); }
+  .fm .sk1 { --skin: color-mix(in oklab, color-mix(in oklab, var(--c2) 55%, var(--c4)) 34%, var(--day)); } .fm .sk2 { --skin: color-mix(in oklab, color-mix(in oklab, var(--c2) 45%, var(--c4)) 50%, var(--day)); } .fm .sk3 { --skin: color-mix(in oklab, color-mix(in oklab, var(--c2) 55%, var(--c4)) 82%, var(--day)); } .fm .sk4 { --skin: color-mix(in oklab, color-mix(in oklab, var(--c2) 60%, var(--c4)) 66%, var(--night)); }
+  .fm .ht1 { --hair: color-mix(in oklab, var(--c2) 9%, var(--night)); } .fm .ht2 { --hair: color-mix(in oklab, var(--c2) 42%, var(--night)); } .fm .ht3 { --hair: color-mix(in oklab, var(--c4) 72%, var(--day)); }
+  .fm .sh1 { --shirt: color-mix(in oklab, var(--c1) 78%, var(--night)); } .fm .sh2 { --shirt: var(--c2); } .fm .sh3 { --shirt: var(--c3); } .fm .sh4 { --shirt: var(--c4); } .fm .sh5 { --shirt: color-mix(in oklab, var(--c5) 82%, var(--night)); } .fm .sh6 { --shirt: color-mix(in oklab, var(--c6) 80%, var(--night)); }
+  .fm .ground { fill: color-mix(in oklab, var(--_c) 22%, var(--day)); } .fm .disc { fill: color-mix(in oklab, var(--_c) 38%, var(--day)); } .fm--1 { --_c: var(--c1); } .fm--2 { --_c: var(--c2); } .fm--3 { --_c: var(--c3); } .fm--4 { --_c: var(--c4); } .fm--5 { --_c: var(--c5); } .fm--6 { --_c: var(--c6); }
+</style>
+</head>
+<body>
+<div class="hall">
+<header class="site"><button class="ui-btn ui-btn--ghost ui-btn--icon burger" type="button" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button>
+<a class="brand" href="#x" data-away><span class="ui-avatar ui-avatar--square ui-avatar--mark">H</span><span>Harrow <span>Learn</span></span></a>
+<nav aria-label="Main"><a href="#x" data-away aria-current="true">Sessions</a><a href="#x" data-away>Guides</a><a href="#x" data-away>Templates</a></nav>
+<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Search" data-away><i data-ui-icon="search"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Your account" data-away><span class="ui-avatar ui-avatar--sm ui-avatar--4">HC</span></button></header>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Harrow Learn</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-nav"><li><a class="ui-nav__item" href="#x" data-away aria-current="true"><span>Sessions</span></a></li><li><a class="ui-nav__item" href="#x" data-away><span>Guides</span></a></li><li><a class="ui-nav__item" href="#x" data-away><span>Templates</span></a></li></ul></div></dialog>
+<div class="stage" id="stage"><div class="ghost" id="ghost" hidden>Playing in the corner</div><div id="player"></div></div>
+</div>
+<main class="under">
+  <div class="title"><div><h1>Shipping prices that don’t lose you money</h1><p class="facts"><span>Shop Sessions, no. 21</span><span>With Malik Osei</span><span>26 November 2026</span></p></div><div class="acts"><button class="ui-btn" type="button" data-save aria-pressed="false"><i data-ui-icon="bookmark"></i><span>Save</span></button><button class="ui-btn" type="button" data-ui-popover="share" data-ui-align="end"><i data-ui-icon="link"></i><span>Share</span></button></div></div>
+  <p class="about" id="about"></p>
+  <h2>Parts</h2><ol class="strip" id="parts"></ol>
+  <details class="fold"><summary>Everything that is said<i data-ui-icon="chevron-down sm"></i></summary><div id="words"></div></details>
+  <h2>Next in Shop Sessions</h2><ol class="strip" id="next"></ol>
+</main>
+<div class="ui-popover" id="share" popover aria-label="Share"><div class="ui-field"><label class="ui-label" for="share-url">Link to this session</label><div class="ui-control"><input class="ui-input" id="share-url" readonly value="learn.harrow.example/s/21"></div></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="share-at"><span>Start at <span class="ui-num" id="share-t">0:00</span></span></label><button class="ui-btn ui-btn--primary" type="button" data-ui-copy="#share-url">Copy link</button></div>
+<script>
+/* The recording: parts, who speaks, and every sentence. Times are worked out from the number of words. */
+const SCRIPT = `
+# What this session covers | Who it is for, and the three things you will be able to do afterwards. | title
+P: Welcome to Shop Sessions. I am Priya, and today we talk about shipping prices. It is the question we get most from people who run an online shop.
+P: With me is Malik Osei. He runs the packing room at Okafor and Daughters, who sell things for the kitchen and send about 900 parcels a month.
+M: Thanks, Priya. I should say that we got this wrong for two years. We lost money on every third parcel and nobody noticed.
+P: That is why you are here. By the end you will know what a parcel really costs you. You will have an amount for free shipping. And you will know where on your site to say it.
+# What a parcel really costs | Postage is only part of it. With box, time and mistakes, $9.80 becomes $13.97. | cost
+P: So start with the thing everybody gets wrong. What does one parcel cost you?
+M: Most people read the price on the courier's label and stop there. For us that is $9.80 for one kilo in the same state.
+M: Then there is the box, the paper and the tape. We counted, and it is $1.40 a parcel.
+M: Then somebody packs it. Five minutes, at 30 dollars an hour, is another $2.50.
+P: And nobody puts that down as a cost, because the person is there anyway.
+M: Right. But if you send 900 parcels a month, that is 75 hours. That is half a person.
+M: The last one is mistakes. About one parcel in fifty goes out twice, because the address was wrong or something broke. Spread over all parcels that is 27 cents.
+P: So if I add it up, your $9.80 is really $13.97.
+M: Yes. Call it 14 dollars. That is the number to keep in your head for the rest of this session.
+P: If you do one thing today, do this. Take ten parcels from last week and work out the same four lines for each one.
+# Three ways to charge | One price for all, a price by weight, or free over an amount, and what each does to an order. | ways
+P: Now you know the cost. How do you charge for it? There are really only three ways.
+M: The first is one price for everybody. We charge $9. It is easy to understand, and people see it before they start.
+M: You do not get everything back. We pay about $5 on every order. But we know it is $5, and we put it in our product prices.
+P: The second way is a price by weight.
+M: That is the fair one. A tea towel costs $7 to send, and a cast iron pot costs $19. If you sell very light and very heavy things, use it.
+M: The trouble is that nobody knows the price until they have put in an address. We saw people leave at exactly that point.
+P: And the third is free over a certain amount.
+M: That is the one customers ask for. It also makes orders bigger. But only if the amount is right, and most shops guess it.
+P: You can mix them. One price up to the amount, and free above it. That is what most of our shops end up with.
+# Finding your free shipping amount | Take your average order, add a quarter, then check that what is left still covers the parcel. | amount
+P: So let us find the amount. Malik, how did you do it?
+M: We looked at our average order. It was $64. If you set free shipping at 60, most people get it without doing anything, and you have just given away 14 dollars.
+M: If you set it at 150, nobody tries. It is too far away.
+P: So what is the rule?
+M: Take the average order and add a quarter. 64 and a quarter of 64 is 80. So our amount is $80. For most people that is one more thing in the basket.
+P: And then you check it.
+M: Then you check it. We keep 45 cents of every dollar after we pay for the goods. On an $80 order that is $36. Take away 14 for the parcel, and 22 is left.
+M: Now do the same with a $50 order. You keep $22.50, take away 14, and you have $8.50. That is why it is not free for everybody.
+P: What happened to your orders?
+M: In three months the average went from 64 to 71 dollars. Not a miracle. But it paid for all the free parcels.
+P: One warning. Look at the amount again when the courier changes its prices. For most of you that is in January.
+# Remote areas and heavy items | Six orders in a hundred go far away and cost $24. Charge extra for those, not for everybody. | far
+P: Let us talk about the orders that hurt. The ones that go a long way.
+M: With us it is six in a hundred. They cost 24 dollars each to send instead of $9.80.
+M: You have three choices. You take the loss, you raise the price for everybody, or you charge more for those postcodes.
+P: Which one did you choose?
+M: More for those postcodes. It is $18, and we say why. We wrote one sentence: it goes by truck and then by plane, so it costs us more.
+M: We were afraid people would complain. In a year we had two messages about it.
+P: And the heavy things?
+M: Same idea. Everything over five kilos has its own price, and it is on the product page. A pot is not free to send, even in an order over 80 dollars.
+P: So the exception is on the product, and not a surprise at the end.
+M: That is the whole trick, really.
+# Say it before the checkout | Put price and free amount on the product page. In Malik's shop fewer people left at the last step. | early
+P: That brings us to where you say it. This part costs nothing, and it does the most.
+M: We had the shipping price on the last page only. Out of 100 people who got there, 31 left.
+M: Then we put one line under the price of every product. Shipping $9, free over $80. That is all it says.
+P: And then?
+M: Then it was 22 out of 100. Same prices, same products. They just knew.
+P: People do not mind paying for shipping nearly as much as they mind finding out late.
+M: The second place is the basket. If somebody has $68 in it, it says: 12 dollars more for free shipping. And under it are three small things for about that price.
+P: Please do not put a countdown there. Just the amount that is missing.
+M: No. Ours is one grey line. It works because it is true.
+# Questions from viewers | Returns, express and sending abroad, answered in a minute each. | asked
+P: We have a few questions from people watching. The first is from Hannah. Who pays when something comes back?
+M: If we made the mistake, we do. If you changed your mind, you pay $9, and it comes off the refund. We say that on the product page too.
+P: Wei asks about express. Should it be free as well?
+M: Never. Express is for people who are in a hurry, and they expect to pay. We charge what it costs us and add a dollar.
+P: And the last one. Is it worth sending abroad?
+M: Begin with one country. We chose New Zealand, with one price, $24. We learned about customs forms there, and only then we opened the next one.
+P: And say who pays the customs duty. Say it before they order, please.
+# What to do this week | Weigh ten parcels, set your amount, and add the line to your product page. | todo
+P: Let us finish with three things you can do this week. Malik?
+M: One. Take ten parcels and write down the four costs. Postage, box, time and mistakes. It takes about an hour.
+M: Two. Take your average order, add a quarter, and make that your amount for free shipping. Then check that you still earn something.
+M: Three. Put the line on your product page. Price, and free over how much.
+P: The sheet Malik uses is under this recording. Copy it and put in your own numbers.
+P: Next time we talk about photos you can take with your phone. Malik, thank you.
+M: Thank you. Go and weigh something.
+`;
+const WHO = { P: { name: 'Priya Raghunathan', first: 'Priya', job: 'Shop adviser at Harrow', look: 0 }, M: { name: 'Malik Osei', first: 'Malik', job: 'Packing room manager, Okafor and Daughters', look: 1 } };
+const PARTS = [], PARAS = [], CUES = [];
+(() => {
+  let t = 0;
+  for (const line of SCRIPT.trim().split('\n')) {
+    if (line[0] === '#') { const [name, sum, slide] = line.slice(2).split(' | '); t = PARTS.length ? Math.ceil(t + .4) : 0; PARTS.push({ i: PARTS.length, name, sum, slide, at: t }); t += .8; continue; }
+    const para = { i: PARAS.length, who: line[0], part: PARTS.length - 1, at: Math.floor(t), cues: [] };
+    for (const text of line.slice(3).match(/[^.?!]+(?:[.](?=\d)[^.?!]+)*[.?!]+\s*/g)) {
+      const len = Math.max(1.4, text.trim().split(/\s+/).length / 2.35) + .25;
+      const cue = { i: CUES.length, at: t, end: t + len, text: text.trim(), who: line[0], para: para.i, part: para.part }; CUES.push(cue); para.cues.push(cue); t += len;
+    }
+    t += .5; PARAS.push(para);
+  }
+  const end = Math.ceil(t + 1); PARTS.forEach((p, i) => { p.end = PARTS[i + 1]?.at ?? end; });
+})();
+const LENGTH = PARTS.at(-1).end, NOW = 21;
+/* The series. seen is a share of the length, 1 = finished. look = the person in the picture. */
+const E = (n, title, big, guest, min, date, seen, look, c, line) => ({ n, title, big, guest, sec: min * 60, date, seen, look, c, line, season: Math.ceil(n / 8) });
+const SESSIONS = [
+  E(24, 'Plan the first three months of the year', 'Your next\nthree months', 'Imogen Kerr', 26, '17 December 2026', 0, 5, 3, 'One page with dates, stock and offers, and what to leave out.'),
+  E(23, 'Answer customers faster with saved replies', 'Saved\nreplies', 'Daniel Moreau', 12, '10 December 2026', .4, 4, 6, 'Which ten questions to write down first, and how to keep them sounding like you.'),
+  E(22, 'Product photos with your phone', 'Photos with\nyour phone', 'Rosa Lindqvist', 18, '3 December 2026', 0, 2, 5, 'A window, a sheet of paper and four pictures for every product.'),
+  E(21, 'Shipping prices that don’t lose you money', 'Shipping\nprices', 'Malik Osei', 0, '26 November 2026', 0, 1, 1, 'Work out what a parcel really costs, set an amount for free shipping, and say it in the right place.'),
+  E(20, 'Get ready for a sale weekend', 'Ready for\na sale', 'Imogen Kerr', 21, '19 November 2026', .62, 5, 2, 'Stock, staff and the three pages to check on Friday morning.'),
+  E(19, 'Returns that people don’t dread', 'Easy\nreturns', 'Hannah Cole', 16, '12 November 2026', .7, 3, 4, 'A page with four sentences, one label and a refund within two days.'),
+  E(18, 'Write product descriptions that answer questions', 'Better\ndescriptions', 'Wei Tan', 14, '5 November 2026', 1, 6, 1, 'Start from the messages customers send you, not from the maker’s leaflet.'),
+  E(17, 'Your first 100 email subscribers', 'First 100\nsubscribers', 'Daniel Moreau', 19, '29 October 2026', 1, 4, 3, 'Where to ask, what to promise, and what the first message says.'),
+  E(16, 'Count your stock without closing the shop', 'Count your\nstock', 'Malik Osei', 17, '25 June 2026', 1, 1, 4, 'One shelf a day, in the hour before opening.'),
+  E(15, 'Sell gift cards all year', 'Gift cards', 'Rosa Lindqvist', 11, '18 June 2026', 0, 2, 5, 'Amounts people choose, and how to book the money.'),
+  E(14, 'Set prices when costs go up', 'When costs\ngo up', 'Imogen Kerr', 23, '11 June 2026', 1, 5, 2, 'Raise a few prices now or all of them later, with the sums for both.'),
+  E(13, 'Accept payments in more ways', 'More ways\nto pay', 'Wei Tan', 13, '4 June 2026', 0, 6, 1, 'Cards, wallets and pay later: what each costs you.'),
+  E(12, 'Hire your first helper', 'Your first\nhelper', 'Hannah Cole', 28, '28 May 2026', .2, 3, 6, 'What to hand over first, and what the first week looks like.'),
+  E(11, 'Find out why people leave the basket', 'Left in the\nbasket', 'Daniel Moreau', 15, '21 May 2026', 1, 4, 3, 'Five orders to place yourself, on your own phone.'),
+  E(10, 'Work with a second supplier', 'A second\nsupplier', 'Malik Osei', 20, '14 May 2026', 0, 1, 4, 'When one is not enough, and how to begin with a small order.'),
+  E(9, 'Make a home page in an afternoon', 'A home page\ntoday', 'Rosa Lindqvist', 24, '7 May 2026', 1, 2, 5, 'Four blocks, in this order, with the photos you already have.'),
+  E(8, 'Read your sales report in five minutes', 'Read your\nreport', 'Imogen Kerr', 9, '26 March 2026', 1, 5, 1, 'Three figures to look at on Mondays and the rest to ignore.'),
+  E(7, 'Sell at a market and online', 'Market and\nonline', 'Hannah Cole', 18, '19 March 2026', 1, 3, 2, 'One stock list for both, and a card reader that works outdoors.'),
+  E(6, 'Get reviews without begging', 'More\nreviews', 'Wei Tan', 12, '12 March 2026', 1, 6, 3, 'One message, eight days after the parcel arrives.'),
+  E(5, 'Discounts that still earn money', 'Discounts\nthat pay', 'Imogen Kerr', 16, '5 March 2026', 1, 5, 4, 'What 20% off does to what you keep.'),
+  E(4, 'Tax settings, step by step', 'Tax\nsettings', 'Daniel Moreau', 22, '26 February 2026', 1, 4, 6, 'With GST or without, and where it shows on the invoice.'),
+  E(3, 'Name and group your products', 'Name your\nproducts', 'Rosa Lindqvist', 14, '19 February 2026', 1, 2, 5, 'Words that customers type, in groups they expect.'),
+  E(2, 'Choose a plan for your shop', 'Choose\na plan', 'Wei Tan', 10, '12 February 2026', 1, 6, 1, 'What you need on the first day, and what can wait.'),
+  E(1, 'Open your shop in one week', 'Open in\none week', 'Hannah Cole', 31, '5 February 2026', 1, 3, 2, 'Seven evenings, one task each, and an order at the end.')
+];
+const session = (n) => SESSIONS.find((s) => s.n === n);
+session(NOW).sec = LENGTH;
+const ABOUT = 'Priya Raghunathan talks with Malik Osei, who runs the packing room at Okafor and Daughters. They work out what a parcel really costs, find the amount for free shipping, and show where to say it so that fewer people leave at the checkout.';
+
+/* ---- The film. There is no video file: slides and speakers are drawn for any second. ---- */
+const LOOKS = [ /* skin 1-4, hair, hair colour 1-3, shirt */
+  { skin: 3, hair: 'long', tone: 1, shirt: 5 }, { skin: 4, hair: 'short', tone: 1, shirt: 1, beard: true }, { skin: 1, hair: 'bun', tone: 3, shirt: 2 },
+  { skin: 1, hair: 'bob', tone: 2, shirt: 6 }, { skin: 2, hair: 'short', tone: 2, shirt: 3, glasses: true }, { skin: 2, hair: 'curls', tone: 1, shirt: 4 }, { skin: 2, hair: 'side', tone: 1, shirt: 6, glasses: true }];
+const HAIR = {
+  long: ['M112 214C96 96 142 66 200 66S304 96 288 214C292 276 300 312 306 350H94C100 312 108 276 112 214Z', 'M122 196C120 120 150 90 204 90C254 92 282 124 278 196C262 176 238 150 214 128C194 156 156 178 122 196Z'],
+  short: ['', 'M122 194C112 112 146 78 200 78S288 112 278 194C274 170 268 150 256 138C222 150 178 150 144 138C132 150 126 170 122 194Z'],
+  bun: ['M200 24a36 32 0 1 1 0 64a36 32 0 1 1 0-64Z', 'M121 200C112 112 148 80 200 80S288 112 279 200C268 158 246 134 200 132C154 134 132 158 121 200Z'],
+  bob: ['M108 262C92 110 138 68 200 68S308 110 292 262C288 284 262 288 252 272H148C138 288 112 284 108 262Z', 'M121 206C116 126 150 92 210 92C256 94 284 126 279 206C268 176 252 160 236 142C204 160 150 160 134 166C126 178 122 190 121 206Z'],
+  curls: ['M200 48c26-14 54 0 60 22c28 2 44 28 34 52c18 18 16 46-2 58c4 26-16 44-36 40H144c-20 4-40-14-36-40c-18-12-20-40-2-58c-10-24 6-50 34-52c6-22 34-36 60-22Z', 'M122 196c-4-18 2-30 12-38c-2-20 14-34 32-30c10-16 36-18 48-4c20-8 40 4 42 24c14 8 22 26 22 48c-8-14-18-22-32-24c-34 6-68 6-92-2c-14 4-26 12-32 26Z'],
+  side: ['', 'M121 192C108 116 142 76 206 76C262 76 292 116 279 192C276 172 270 158 262 148C222 152 178 142 160 118C150 140 130 160 121 192Z']
+};
+function person(i, mouth = 0, shut = false) {
+  const l = LOOKS[i], [back, front] = HAIR[l.hair];
+  return `<g class="sk${l.skin} ht${l.tone} sh${l.shirt}">${back ? `<path class="hair" d="${back}"/>` : ''}
+<path class="shirt" d="M16 520C16 408 78 372 152 354L200 376L248 354C322 372 384 408 384 520Z"/><path class="skin" d="M166 272H234V350C234 372 166 372 166 350Z"/><path class="shade" d="M166 300C184 316 216 316 234 300V318C216 334 184 334 166 318Z"/>
+<path class="collar" d="M150 352L166 342C172 372 228 372 234 342L250 352C240 398 160 398 150 352Z"/>
+<circle class="skin" cx="121" cy="212" r="15"/><circle class="skin" cx="279" cy="212" r="15"/><path class="skin" d="M122 190C122 116 152 92 200 92S278 116 278 190C278 262 244 302 200 302S122 262 122 190Z"/>
+${l.beard ? '<path class="hair" d="M122 204C130 226 146 236 166 234C184 228 216 228 234 234C254 236 270 226 278 204C280 268 246 312 200 312S120 268 122 204Z"/>' : ''}
+<path class="brow" d="M154 176q14-9 30-2M216 174q16-7 30 2"/>${shut ? '<path class="brow" d="M160 200q9 5 18 0M222 200q9 5 18 0"/>' : '<circle class="ink" cx="169" cy="199" r="6"/><circle class="ink" cx="231" cy="199" r="6"/>'}
+<path class="nose" d="M201 204c4 12 8 20 2 24h-8"/>${mouth ? `<ellipse class="mouth" cx="200" cy="256" rx="${mouth === 2 ? 13 : 18}" ry="${mouth === 2 ? 11 : 6}"/>` : '<path class="smile" d="M178 253q22 15 44 0"/>'}
+<path class="hair" d="${front}"/>${l.glasses ? '<path class="glasses" d="M144 188h48v16a24 20 0 0 1-48 0ZM208 188h48v16a24 20 0 0 1-48 0ZM192 194q8-5 16 0"/>' : ''}</g>`;
+}
+const T = (x, y, size, text, cls = '') => `<text x="${x}" y="${y}" font-size="${size}" class="${cls}">${text}</text>`;
+const on = (b, at, svg) => b >= at ? svg : '';
+/* One slide per part. b runs from 0 to 1 through the part, so lines appear as they are said. */
+const SLIDES = {
+  title: () => T(70, 232, 74, 'Shipping prices', 'b') + T(70, 316, 74, 'that don’t lose', 'b') + T(70, 400, 74, 'you money', 'b') + T(70, 486, 32, 'Shop Sessions, no. 21', 'm') + `<path class="f1" d="M70 118h64v12H70z"/>`,
+  cost: (b) => T(70, 128, 46, 'One parcel, 1 kg', 'b') + [['Courier', '9.80', .14], ['Box, paper and tape', '1.40', .2], ['Packing, 5 minutes', '2.50', .3], ['One in fifty sent twice', '0.27', .6]].map((r, i) => on(b, r[2], T(70, 222 + i * 72, 34, r[0]) + T(740, 222 + i * 72, 34, r[1], 'e') + `<path class="ln" d="M70 ${244 + i * 72}H740"/>`)).join('') + on(b, .7, T(70, 536, 44, 'Really costs', 'b') + T(740, 536, 60, '$13.97', 'b e hi')),
+  ways: (b) => T(70, 128, 46, 'Three ways to charge', 'b') + [['One price', '$9', 'for everybody', .1], ['By weight', '$7 to $19', 'light to heavy', .36], ['Free over', '$80', 'and $9 below it', .69]].map((r, i) => on(b, r[3], `<rect class="card" x="70" y="${180 + i * 134}" width="670" height="114" rx="14"/>` + T(100, 250 + i * 134, 34, r[0], 'b') + T(712, 236 + i * 134, 42, r[1], 'b e hi') + T(712, 272 + i * 134, 24, r[2], 'm e'))).join(''),
+  amount: (b) => T(70, 128, 46, 'Average order, plus a quarter', 'b') + T(70, 214, 34, '$64 + $16 =') + on(b, .37, T(278, 216, 54, '$80', 'b hi')) + on(b, .54, [['$80 order', 36, '22.00 left', 0], ['$50 order', 22.5, '8.50 left', 1]].map((r) => on(b, r[3] ? .63 : .54, T(70, 318 + r[3] * 130, 30, r[0]) + `<rect class="f0" x="70" y="${336 + r[3] * 130}" width="${14 * 15}" height="50"/><rect class="f1" x="${70 + 14 * 15 + 4}" y="${336 + r[3] * 130}" width="${(r[1] - 14) * 15}" height="50"/>` + T(84, 370 + r[3] * 130, 24, 'Parcel 14.00') + T(84 + r[1] * 15, 371 + r[3] * 130, 30, r[2], 'b'))).join('')),
+  far: (b) => T(70, 128, 46, '6 in 100 orders go far away', 'b') + Array.from({ length: 100 }, (_, i) => `<rect class="${i > 93 ? 'f2' : 'f0'}" x="${70 + (i % 10) * 36}" y="${176 + Math.floor(i / 10) * 36}" width="28" height="28" rx="4"/>`).join('') + T(476, 236, 30, 'Near', 'm') + T(476, 288, 50, '$9.80', 'b') + on(b, .15, T(476, 378, 30, 'Far away', 'm') + T(476, 430, 50, '$24', 'b hi2')) + on(b, .4, T(476, 498, 28, 'They pay $18')),
+  early: (b) => T(70, 128, 46, 'Say it on the product page', 'b') + `<rect class="card" x="70" y="176" width="340" height="360" rx="14"/><rect class="f0" x="94" y="200" width="292" height="150" rx="8"/><path class="pot" d="M176 262h128v40a28 28 0 0 1-28 28h-72a28 28 0 0 1-28-28ZM166 262h148M158 282h18M304 282h18M226 246h28"/>` + T(94, 394, 26, 'Cast iron pot', 'b') + T(94, 430, 26, '$119.00') + on(b, .24, `<rect class="tint" x="82" y="452" width="316" height="54" rx="8"/>` + T(94, 487, 23, 'Shipping $9, free over $80', 'b hi')) + T(462, 214, 28, 'Leave at the last step', 'm') + T(462, 300, 72, '31', 'b') + T(556, 300, 28, 'in 100 before', 'm') + on(b, .41, T(462, 416, 72, '22', 'b hi') + T(556, 416, 28, 'in 100 after', 'm')),
+  asked: (b) => { const q = b < .36 ? ['Who pays when', 'something comes back?', 'Hannah'] : b < .63 ? ['Should express', 'be free as well?', 'Wei'] : ['Is it worth', 'sending abroad?', 'Rosa']; return T(70, 128, 46, 'Questions from viewers', 'b') + `<path class="card" d="M84 190H726a14 14 0 0 1 14 14V416a14 14 0 0 1-14 14H190l-44 46V430H84a14 14 0 0 1-14-14V204a14 14 0 0 1 14-14Z"/>` + T(110, 290, 50, q[0], 'b') + T(110, 354, 50, q[1], 'b') + T(110, 400, 26, q[2], 'm'); },
+  todo: (b) => T(70, 128, 46, 'This week', 'b') + [['Weigh ten parcels', 'Postage, box, time, mistakes', .13], ['Set your amount', 'Average order plus a quarter', .31], ['Add the line', 'Price, and free over how much', .51]].map((r, i) => on(b, r[2], `<circle class="f1" cx="98" cy="${222 + i * 128}" r="28"/><path class="tick" d="M85 ${222 + i * 128}l9 9 17-19"/>` + T(150, 220 + i * 128, 40, r[0], 'b') + T(150, 260 + i * 128, 27, r[1], 'm'))).join('')
+};
+const partAt = (t) => PARTS[Math.max(0, PARTS.findLastIndex((p) => t >= p.at))];
+const cueAt = (t) => CUES[Math.max(0, CUES.findLastIndex((c) => t >= c.at - .05))];
+const slide = (t) => { const p = partAt(t); return SLIDES[p.slide]((t - p.at) / (p.end - p.at)); };
+const speaker = (who, mouth, shut) => `<rect class="room" x="820" width="460" height="720"/><path class="wall" d="M820 470H1280V720H820Z"/><path class="shelf" d="M862 168H1238v10H862zM884 96h22v72h-22zM910 108h18v60h-18zM932 90h24v78h-24zM1160 118h52v50h-52z"/><g transform="translate(850 196) scale(1)">${person(WHO[who].look, mouth, shut)}</g><rect class="tag" x="844" y="24" width="${WHO[who].name.length * 12.6 + 36}" height="46" rx="8"/><text x="861" y="55" font-size="26" class="tagt">${WHO[who].name}</text>`;
+/* A still from our recording, or the title picture of another session. */
+const still = (t) => `<svg class="fm" viewBox="0 0 1280 720" aria-hidden="true"><rect class="paper" width="1280" height="720"/>${slide(t)}${speaker(cueAt(t).who, 0)}</svg>`;
+const slideOnly = (p) => `<svg class="fm" viewBox="0 26 820 547" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="paper" width="1280" height="720"/>${SLIDES[p.slide](p.slide === 'asked' ? .1 : 1)}</svg>`;
+const cover = (s, mouth = 0, shut = false) => `<svg class="fm fm--${s.c}" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="ground" width="1280" height="720"/><circle class="disc" cx="980" cy="420" r="330"/><g transform="translate(720 92) scale(1.3)">${person(s.look, mouth, shut)}</g>${s.big.split('\n').map((l, i) => T(72, 330 + i * 124, 108, l, 'b')).join('')}</svg>`;
+
+/* ---- The player: a clock instead of a video, everything else is real ---- */
+const fmt = (s) => { s = Math.max(0, Math.floor(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const spoken = (s) => { s = Math.floor(s); const m = Math.floor(s / 60); return `${m} minute${m === 1 ? '' : 's'} ${s % 60} seconds`; };
+const mins = (s) => `${Math.max(1, Math.round(s / 60))} min`;
+const leftOf = (s) => `${Math.max(1, Math.round(s.sec * (1 - s.seen) / 60))} min left`;
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const own = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">${d}</svg>`;
+const PAUSE = own('<path fill="currentColor" d="M6 4.5h2.4v11H6ZM11.6 4.5H14v11h-2.4Z"/>');
+const SPEEDS = [.75, 1, 1.25, 1.5, 1.75, 2];
+function Player(root, o = {}) {
+  const heard = [], P = { t: 0, playing: false, rate: 1, muted: false, captions: !!o.captions, n: NOW, sec: LENGTH, stopAt: null, words: o.words !== false, ended: false };
+  const say = (type) => heard.forEach((fn) => fn(type, P));
+  P.on = (fn) => { heard.push(fn); return P; };
+  root.classList.add('pl'); root.setAttribute('role', 'region'); root.setAttribute('aria-label', 'Player');
+  root.innerHTML = `<div class="pl-film"><div class="pl-pic"><svg class="fm" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+<button class="pl-hit" type="button" aria-label="Play the film"><span class="pl-big">${ui.icon('play')}</span></button><p class="pl-cap" hidden></p><div class="pl-over" hidden></div></div>
+<div class="pl-bar"><div class="pl-line"><div class="pl-marks"></div><div class="pl-segs"></div><input type="range" min="0" step="1" value="0" aria-label="Place in the recording"><div class="pl-tip" hidden></div></div>
+<div class="pl-row"><button class="pl-b" type="button" data-p="play" aria-label="Play">${ui.icon('play')}</button>
+<button class="pl-b" type="button" data-p="back" aria-label="Back 10 seconds">${own('<path d="M4.2 6.2A7 7 0 1 1 3 10M4 2.8v3.6h3.6"/><text x="10" y="12.6" text-anchor="middle">10</text>')}</button>
+<button class="pl-b" type="button" data-p="fwd" aria-label="Forward 10 seconds">${own('<path d="M15.8 6.2A7 7 0 1 0 17 10M16 2.8v3.6h-3.6"/><text x="10" y="12.6" text-anchor="middle">10</text>')}</button>
+<button class="pl-b pl-mute" type="button" data-p="mute" aria-pressed="false" aria-label="Mute"></button>
+<span class="pl-time"><b>0:00</b><span> / 0:00</span></span><span class="pl-part"></span>
+<button class="pl-b" type="button" data-p="cc" aria-pressed="false" aria-label="Captions">${own('<rect x="2" y="4" width="16" height="12" rx="2"/><path d="M8.6 8.6a2 2 0 1 0 0 2.8M14.6 8.6a2 2 0 1 0 0 2.8"/>')}</button>
+<button class="pl-b pl-speed" type="button" data-ui-menu="speeds" data-ui-align="end" aria-label="Speed, normal">1×</button>${o.buttons || ''}
+<button class="pl-b" type="button" data-p="full" aria-label="Full screen">${ui.icon('maximize')}</button></div></div>`;
+  const film = $('.pl-film', root), svg = $('.pl-pic svg', root), range = $('input', root), cap = $('.pl-cap', root), over = $('.pl-over', root), tip = $('.pl-tip', root), segs = $('.pl-segs', root), hit = $('.pl-hit', root);
+  const B = (k) => $(`[data-p="${k}"]`, root);
+  let lastSlide, lastFace, lastCue = -1, lastPart = -1, last = 0, beat = 0;
+  const parts = () => (P.n === NOW ? PARTS : []);
+  P.draw = () => {
+    beat = Math.floor(performance.now() / 130);
+    const talk = P.playing && !hf.reducedMotion, mouth = talk ? [0, 1, 2, 1, 0, 2][(beat * 7 + (beat >> 2)) % 6] : 0, shut = talk && beat % 31 === 0;
+    if (P.n !== NOW) { const k = `${P.n}${mouth}${shut}`; if (k !== lastFace) { svg.className.baseVal = `fm fm--${session(P.n).c}`; svg.innerHTML = cover(session(P.n), mouth, shut).replace(/^<svg[^>]*>|<\/svg>$/g, ''); lastFace = k; lastSlide = ''; } return; }
+    const s = slide(P.t), who = cueAt(P.t).who, k = who + mouth + shut;
+    if (s !== lastSlide) { svg.className.baseVal = 'fm'; svg.innerHTML = `<rect class="paper" width="1280" height="720"/>${s}<g class="who"></g>`; lastSlide = s; lastFace = ''; }
+    if (k !== lastFace) { $('.who', svg).innerHTML = speaker(who, mouth, shut); lastFace = k; }
+  };
+  const paint = () => {
+    P.draw(); const t = P.t;
+    range.value = t; range.setAttribute('aria-valuetext', `${spoken(t)} of ${spoken(P.sec)}${parts().length ? ', ' + partAt(t).name : ''}`);
+    $$('i', segs).forEach((el) => { const a = +el.dataset.a, b = +el.dataset.b; el.style.setProperty('--v', Math.min(1, Math.max(0, (t - a) / (b - a)))); });
+    $('.pl-time b', root).textContent = fmt(t); segs.style.setProperty('--at', t / P.sec);
+    $('.pl-part', root).textContent = parts().length ? partAt(t).name : '';
+    const live = P.n === NOW && P.words, cue = live ? cueAt(t) : null;
+    if (P.captions && cue && (P.playing || t > 0)) { cap.hidden = false; if (cap.dataset.c !== String(cue.i)) { cap.dataset.c = cue.i; cap.innerHTML = `<span>${ui.escape(cue.text)}</span>`; } } else cap.hidden = true;
+  };
+  const news = () => { if (P.n !== NOW) return; const c = cueAt(P.t).i, p = partAt(P.t).i; if (c !== lastCue) { lastCue = c; say('cue'); } if (p !== lastPart) { lastPart = p; say('part'); } };
+  const look = () => {
+    root.classList.toggle('is-playing', P.playing); root.classList.toggle('is-begun', !!P.begun); const word = P.playing ? 'Pause' : 'Play', icon = P.playing ? PAUSE : ui.icon('play');
+    B('play').setAttribute('aria-label', word); B('play').innerHTML = icon; hit.setAttribute('aria-label', `${word} the film`); $('.pl-big', root).innerHTML = icon;
+  };
+  P.play = () => { if (P.blocked) return; if (P.ended || P.t >= P.sec) { P.t = 0; P.ended = false; } P.cover(null); P.playing = P.begun = true; last = performance.now(); look(); paint(); say('play'); };
+  P.pause = () => { if (!P.playing) return; P.playing = false; look(); paint(); say('pause'); };
+  P.toggle = () => (P.playing ? P.pause() : P.play());
+  P.seek = (t, play) => { P.t = Math.min(P.sec, Math.max(0, t)); P.ended = false; if (P.stopAt !== null && (t >= P.stopAt || t < (P.stopFrom ?? 0))) P.stopAt = null; if (!P.playing) P.cover(null); paint(); say('seek'); news(); if (play && !P.playing) P.play(); };
+  P.load = (n, t = 0) => { P.playing = false; P.n = n; P.sec = session(n).sec; P.t = t; P.ended = P.begun = false; P.stopAt = null; lastSlide = lastFace = undefined; lastCue = lastPart = -1; P.cover(null); build(); look(); say('load'); };
+  P.cover = (html) => { over.hidden = !html; hit.hidden = !!html; if (html !== null) over.innerHTML = html; root.classList.toggle('is-covered', !!html); };
+  P.setRate = (r) => { P.rate = r; const b = $('.pl-speed', root); b.textContent = `${r}×`; b.setAttribute('aria-label', `Speed, ${r === 1 ? 'normal' : r + ' times'}`); $$('#speeds [role=menuitemradio]').forEach((m) => m.setAttribute('aria-checked', +m.dataset.r === r)); };
+  P.setCaptions = (v) => { P.captions = v; B('cc').setAttribute('aria-pressed', v); paint(); say('captions'); };
+  P.setWords = (v) => { P.words = v; B('cc').disabled = !v; if (!v) P.captions = false; build(); };
+  P.mute = () => { P.muted = !P.muted; B('mute').setAttribute('aria-pressed', P.muted); B('mute').innerHTML = own(P.muted ? '<path d="M3 8v4h3l4 3.5v-11L6 8ZM13 8l4 4M17 8l-4 4"/>' : '<path d="M3 8v4h3l4 3.5v-11L6 8ZM13 7.5a3.6 3.6 0 0 1 0 5M15.4 5.2a7 7 0 0 1 0 9.6"/>'); };
+  P.hits = (times) => { $('.pl-marks', root).innerHTML = times.map((t) => `<u style="left:${t / P.sec * 100}%"></u>`).join(''); };
+  P.full = () => { if (document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen?.().catch(() => ui.toast('This browser does not allow full screen here')); };
+  P.root = root; P.film = film; P.range = range;
+  function build() {
+    range.max = P.sec; B('cc').disabled = !P.words || P.n !== NOW; B('cc').setAttribute('aria-label', B('cc').disabled ? 'This recording has no captions' : 'Captions'); const ps = parts().length ? parts() : [{ at: 0, end: P.sec }];
+    segs.innerHTML = ps.map((p) => `<i style="flex:${p.end - p.at}" data-a="${p.at}" data-b="${p.end}"></i>`).join(''); $('.pl-time span', root).textContent = ` / ${fmt(P.sec)}`; paint();
+  }
+  const actions = { play: P.toggle, back: () => P.seek(P.t - 10), fwd: () => P.seek(P.t + 10), mute: P.mute, cc: () => P.setCaptions(!P.captions), full: P.full };
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b && actions[b.dataset.p]) actions[b.dataset.p](); if (e.target.closest('.pl-hit')) P.toggle(); });
+  range.addEventListener('input', () => P.seek(+range.value));
+  range.addEventListener('keydown', (e) => { const by = { ArrowLeft: -5, ArrowRight: 5, PageDown: -30, PageUp: 30 }[e.key]; if (by && !e.altKey) { e.preventDefault(); P.seek(P.t + by); } if (e.key === ' ') { e.preventDefault(); P.toggle(); } });
+  const line = $('.pl-line', root);
+  line.addEventListener('pointermove', (e) => {
+    const r = range.getBoundingClientRect(), t = Math.min(P.sec, Math.max(0, (e.clientX - r.left) / r.width * P.sec)); tip.hidden = false;
+    tip.innerHTML = `${P.n === NOW ? still(t) : ''}<b>${P.n === NOW ? ui.escape(partAt(t).name) : ''}</b><span>${fmt(t)}</span>`;
+    const w = tip.offsetWidth; tip.style.left = `${Math.min(r.width - w, Math.max(0, e.clientX - r.left - w / 2))}px`;
+  });
+  ['pointerleave', 'pointerup', 'pointercancel'].forEach((n) => line.addEventListener(n, () => { tip.hidden = true; }));
+  setInterval(() => {
+    const now = performance.now(), dt = (now - last) / 1000; last = now; if (!P.playing || hf.paused) return;
+    P.t += Math.min(dt, .5) * P.rate;
+    if (P.stopAt !== null && P.t >= P.stopAt) { P.t = P.stopAt - .1; P.stopAt = null; P.pause(); say('stop'); return; }
+    if (P.t >= P.sec) { P.t = P.sec; P.playing = false; P.ended = true; look(); paint(); say('end'); return; }
+    paint(); news(); say('time');
+  }, 100);
+  document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu" id="speeds" popover aria-label="Speed"><div class="ui-menu__label">Speed</div>${SPEEDS.map((r) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${r === 1}" data-r="${r}">${ui.icon('check')}<span>${r === 1 ? 'Normal' : r + '×'}</span></button>`).join('')}</div>
+<dialog class="ui-dialog ui-dialog--sm" id="keys"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Keys for the player</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows">${[['Play or pause', 'Space or K'], ['Back or forward 10 seconds', 'J, L'], ['Back or forward 5 seconds', '← →'], ['Part before, next part', 'P, N'], ['Captions', 'C'], ['Mute', 'M'], ['Slower, faster', '&lt; &gt;'], ['Full screen', 'F'], ...(o.keys || [])].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></dialog>`);
+  $('#speeds').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (b) P.setRate(+b.dataset.r); });
+  P.step = (d) => { const ps = parts(); if (!ps.length) return; const i = partAt(P.t).i; P.seek(d < 0 && P.t - ps[i].at > 3 ? ps[i].at : (ps[i + d] ?? ps[i]).at); };
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input:not([type=range]), textarea, select, dialog, [popover], [role=tablist]')) return;
+    const press = e.target.closest('button, a, summary, input'), k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    const act = { k: P.toggle, j: actions.back, l: actions.fwd, n: () => P.step(1), p: () => P.step(-1), c: () => !B('cc').disabled && actions.cc(), m: P.mute, f: P.full, '?': () => ui.open('keys'), '<': () => P.setRate(SPEEDS[Math.max(0, SPEEDS.indexOf(P.rate) - 1)]), '>': () => P.setRate(SPEEDS[Math.min(5, SPEEDS.indexOf(P.rate) + 1)]), ...(press ? {} : { ' ': P.toggle, ArrowLeft: () => P.seek(P.t - 5), ArrowRight: () => P.seek(P.t + 5) }) }[k];
+    if (act) { e.preventDefault(); act(); }
+  });
+  P.mute(); P.mute(); B('cc').setAttribute('aria-pressed', P.captions); build(); return P;
+}
+/* ---- The words: every sentence jumps to its moment and is marked while it is said ---- */
+const wordsHtml = (part) => PARAS.filter((p) => part === undefined || p.part === part).map((p, i, all) => `${part === undefined && all[i - 1]?.part !== p.part ? `<h3 class="w-h" data-part="${p.part}">${ui.escape(PARTS[p.part].name)}</h3>` : ''}<div class="w-p" data-p="${p.i}"><button class="w-t" type="button" data-t="${p.at}" aria-label="Play from ${fmt(p.at)}">${fmt(p.at)}</button><p>${all[i - 1]?.who !== p.who || all[i - 1]?.part !== p.part ? `<b>${WHO[p.who].first}</b>` : ''}${p.cues.map((c) => `<span class="w-s" data-c="${c.i}">${ui.escape(c.text)}</span>`).join(' ')}</p></div>`).join('');
+function wireWords(el, P, jumped) {
+  el.addEventListener('click', (e) => {
+    const t = e.target.closest('.w-t'), s = e.target.closest('.w-s'); if (!t && (!s || !getSelection().isCollapsed)) return;
+    P.seek(t ? +t.dataset.t : CUES[s.dataset.c].at, true); jumped?.();
+  });
+  const mark = () => { $$('.is-said', el).forEach((n) => n.classList.remove('is-said')); if (P.n === NOW && (P.playing || P.t > 0)) $(`[data-c="${cueAt(P.t).i}"]`, el)?.classList.add('is-said'); };
+  P.on((type) => { if (/cue|seek|play|load|end/.test(type)) mark(); }); mark();
+}
+const shareUrl = (t, n = NOW) => `learn.harrow.example/s/${n}${t ? `?t=${Math.floor(t)}` : ''}`;
+function wireShare(P) { /* the link starts at the moment you are looking at, unless you say otherwise */
+  const box = $('#share'); if (!box) return; const at = $('#share-at'), url = $('#share-url');
+  const fill = () => { $('#share-t').textContent = fmt(P.t); url.value = shareUrl(at.checked ? P.t : 0, P.n); };
+  document.addEventListener('ui:open', fill); box.addEventListener('toggle', () => { at.checked = P.t > 1; at.disabled = P.t <= 1; fill(); }); at.addEventListener('change', fill);
+}
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast('That page is not part of this demo'); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-save]'); if (!b) return; const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v); $('span', b).textContent = v ? 'Saved' : 'Save'; ui.say(v ? 'Saved to your list' : 'Taken off your list'); });
+
+/* ---- This layout ---- */
+const player = Player($('#player'), { buttons: `<button class="pl-b" type="button" data-p="up" aria-label="Back to the large film">${ui.icon('chevron-up')}</button><button class="pl-b" type="button" data-p="shut" aria-label="Close the small film">${ui.icon('x')}</button>` });
+const root = player.root, stage = $('#stage'); $('#about').textContent = ABOUT; wireShare(player);
+$('#parts').innerHTML = PARTS.map((p) => `<li><button type="button" data-at="${p.at}"><span class="pic">${slideOnly(p)}</span><b>${ui.escape(p.name)}</b><small>${fmt(p.at)}</small></button></li>`).join('');
+$('#next').innerHTML = [22, 23, 24].map(session).map((s) => `<li><button type="button" data-away><span class="pic">${cover(s)}</span><b>${ui.escape(s.title)}</b><small>${s.guest}, ${mins(s.sec)}</small></button></li>`).join('');
+$('#words').innerHTML = '<p class="w-from">Written by software and corrected by Harrow.</p>' + wordsHtml(); wireWords($('#words'), player);
+/* The controls leave after three quiet seconds of playing, and come back with any move, key or tap */
+let quiet = 0; const wake = () => { root.classList.remove('is-idle'); clearTimeout(quiet); if (player.playing) quiet = setTimeout(() => { if (player.playing && !$(':popover-open') && !$('.pl-bar', root).matches(':hover') && !$('.pl-bar', root).contains(document.activeElement?.matches(':focus-visible') ? document.activeElement : null)) root.classList.add('is-idle'); else wake(); }, 3000); };
+['pointermove', 'pointerdown'].forEach((n) => root.addEventListener(n, wake)); root.addEventListener('pointerleave', wake); document.addEventListener('keydown', wake);
+/* While it plays, scrolling past the film puts it into the corner. Closing it there pauses. */
+let shut = false; const mini = (v) => { if (root.classList.contains('is-mini') === v) return; root.classList.toggle('is-mini', v); $('#ghost').hidden = !v; root.classList.remove('is-idle'); player.draw(); };
+const check = () => { const gone = stage.getBoundingClientRect().bottom < 120; if (!gone) shut = false; mini(gone && !shut && (player.playing || root.classList.contains('is-mini'))); };
+addEventListener('scroll', check, { passive: true });
+const top0 = () => scrollTo({ top: 0, behavior: hf.reducedMotion ? 'auto' : 'smooth' });
+root.addEventListener('click', (e) => { if (e.target.closest('[data-p="up"]')) top0(); if (e.target.closest('[data-p="shut"]')) { shut = true; player.pause(); mini(false); $('h1').tabIndex = -1; $('h1').focus({ preventScroll: true }); } });
+player.on((type) => { if (/play|pause|end|seek/.test(type)) { wake(); if (type === 'play') check(); } if (/part|load|play/.test(type)) $$('#parts button').forEach((b, i) => (i === partAt(player.t).i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'))); if (type === 'end') player.cover(`<h2>The end</h2><p class="q">Next: ${ui.escape(session(22).title)}, ${mins(session(22).sec)}</p><div class="ui-row"><button class="ui-btn ui-btn--primary" type="button" data-away>Play next</button><button class="ui-btn" type="button" id="again">Watch again</button></div>`); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-at]'); if (b) { player.seek(+b.dataset.at, true); top0(); } if (e.target.closest('#again')) player.seek(0, true); });
+if (ui.state === 'playing' || ui.state === 'captions') { player.seek(ui.state === 'captions' ? 444 : 300); player.setCaptions(ui.state === 'captions'); player.play(); root.classList.add('is-idle'); }
+if (ui.state === 'small-player') addEventListener('load', () => { player.seek(118); player.play(); scrollTo(0, stage.offsetHeight + 60); });
+</script>
+</body>
+</html>

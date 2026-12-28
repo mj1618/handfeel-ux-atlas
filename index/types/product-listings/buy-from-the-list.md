@@ -84,3 +84,4 @@ Cards become rows: picture left, name, price and button right. The choices open 
 - [Quick order form](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/by-code-and-amount.md): Type a code and a quantity per line, paste a list, or load an earlier order.
 - [Product grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/grid-with-filters.md): Pictures in a grid. Tick filters at the side and the grid narrows at once.
 - [Purchased items list](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/purchased-items-list.md) in Order history pages: Every product you ever bought, once, with how often, your quantity and Buy again.
+- [Cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.

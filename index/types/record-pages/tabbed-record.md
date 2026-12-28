@@ -37,6 +37,7 @@ Rebuild it with the product's own components.
 - The overview never shows more than three lines of one kind
 - The long tab loads when it is first opened. It shows 25 rows, newest first, and "Show 25 more" with "25 of 412 shown"
 - Search in that tab filters as you type over thing, fault, number and year, and the line beside it says "31 of 412"
+- A half-written reply or note is still there after a look at another tab
 - A tab with nothing in it stays and shows 0, so its place never moves
 - A locked tab stays too, with a padlock
 - A recorded answer can be corrected later: the menu then has "Correct their answer", long after Undo has gone
@@ -48,7 +49,7 @@ Rebuild it with the product's own components.
 - Empty tab: what is missing, why it matters now and the one thing to do ("Lend them laptop 16")
 - Loading: grey rows under the tabs, the header is already there
 - No match: "No job matches ..." with what to try
-- Locked tab: "Prices are for the office", who can open it, and a button to ask them
+- Locked tab: "Prices are for the office", who can open it, and a button to ask them. The amounts are gone from the overview, the messages, the history and the files too
 - Archived: notice under the tabs and no actions in any of them
 
 ## Keyboard
@@ -92,8 +93,8 @@ The tabs become one row that scrolls sideways and stays under the top bar. The c
 
 ## Tested by agents, not by people
 
-- Feel: Calm start page with the main points of every part. Real lists are one press away.
-- Reached 10 of 10 goals, 2 presses on average, ease 6.3 of 7
-- Easy: All five goals were done on the overview, without another tab; 412 other jobs can be searched, and nothing found says what to try
-- Hard: The place to write is the last part of the overview on a phone; Later tabs are off screen on a phone
+- Feel: Calm. The overview answers most things, and a tab is worth it for real lists.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 6.1 of 7
+- Easy: A dot on Parts leads straight to what has to be bought; A half-written reply is still there after a look at another tab
+- Hard: On a phone the latest changes are the last block of the overview, a long scroll away; The next step is only on the overview tab
 - Verdict: ship

@@ -33,6 +33,8 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
+- Opening a second value saves the first. A half-typed value stays when something else on the page changes
+- After a button in a card, the focus is on the heading of that card
 - The page scrolls as one. The columns do not scroll on their own, so the wheel always does the same
 - A hidden column leaves a 32 px edge with the arrow to bring it back. Remember the choice for each person
 - A card shows the three rows that matter most now: open first, then newest
@@ -89,9 +91,9 @@ Header, next step, then three equal tabs: Activity, Details, Related. Activity i
 
 ## Tested by agents, not by people
 
-- Feel: Dense but orderly. Details, activity and parts are all in view, and the middle column feels narrow.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 6.2 of 7
-- Easy: Parts, files and the contact are usable without leaving the activity; Details change in place
-- Hard: Values wrap often in the 280 px column; On a phone details and related things cost one more press
+- Feel: Dense, but the most complete picture on a wide screen. Buying the part took one press.
+- Reached 10 of 10 goals, 1.3 presses on average, ease 6.5 of 7
+- Easy: Parts and their button are in view beside the activity; Details change in place
+- Hard: Amounts wrap onto a second line in the narrow left column; On a phone handing over takes three presses because details are a tab
 - Still open: Under 1161 px related records drop below the details, so the third column is lost on small laptops
-- Verdict: ship-with-caveats
+- Verdict: ship

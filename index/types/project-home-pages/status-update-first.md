@@ -4,19 +4,19 @@
 The newest signed update is the page: On track or At risk, one sentence, the reasons.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Projects that managers, clients or other teams follow without working in them.
 - Avoid when: A team of two or three that talks every day, or nobody will write an update every two weeks.
 - Gains: An honest state in ten seconds, with a name under it; Explains why a date moved, which no figure can; Earlier updates show how it went, without a meeting
-- Costs: Somebody has to write it, again and again; Worse than nothing when it is old; Rosy updates hide trouble that figures would show
+- Costs: Somebody has to write it, again and again; Worse than nothing when it is old; Rosy updates hide trouble that figures would show; On a phone your own tasks and files are under everything else: two or three presses through the tabs
 - Seen in: Linear, Asana
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/status-update-first.html (add `?state=on-track`, `?state=update-overdue`, `?state=first-update`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/status-update-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/status-update-first-phone.jpg)
 
 ## Anatomy
 
-1. Header: name, purpose in one line, and Write an update as the main button
+1. Header: name, Write an update as the main button, and the purpose in one line. After it the link "What counts as done", which opens the checks and what is not part of it
 2. Project tabs: Status, Tasks, Messages, Files, Calendar, Budget
 3. The latest update: health word, name, date and age, then one sentence at 28 px, then one to three short paragraphs
 4. Table "What moved": step, was, now. Only when dates moved
@@ -90,3 +90,11 @@ The update comes first and reads like a message. Replies and earlier updates fol
 - [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
 - [Changelog and release pages](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+
+## Tested by agents, not by people
+
+- Feel: Like reading a short, honest message from the lead. For anything but the state you go somewhere else.
+- Reached 10 of 10 goals, 1.3 presses on average, ease 5.4 of 7
+- Easy: Day, slip and reason without a press at both widths; Comparing with earlier updates
+- Hard: Files and own tasks are low in the side column; Three presses to your own task on a phone
+- Verdict: ship

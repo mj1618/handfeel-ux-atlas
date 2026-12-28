@@ -89,6 +89,7 @@ Fills the screen. Head and footer stay fixed. Status and delivery still share a 
 - [Scrollable dialog with sticky footer](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/long-with-fixed-ends.md) in Dialogs: Long text scrolls in the middle while the title and buttons stay in place.
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
 - [Filter sheet with result count](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/sheet-with-a-count.md) in Filters: One button opens all filters in a sheet; "Show 34 companies" applies them.
+- [Cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
 
 ## Tested by agents, not by people
 

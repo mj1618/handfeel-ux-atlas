@@ -19,8 +19,8 @@ Rebuild it with the product's own components.
 1. A bar that stays at the top: back to the list by its name, "7 of 23", a place for news about the list, the name of the next one, then Previous and Next at the far right
 2. Title, number, customer and date of the record
 3. The question of this list with its answers as equal buttons: "Did Tomas say yes to $486.00?" Yes, No, Not yet
-4. What is needed to decide: what the customer wrote last, the price in parts, the fault, earlier repairs, who has it and the phone number
-5. A note for the team
+4. What is needed to decide: what the customer wrote last, the price in lines with what is paid and what is left, the fault, the parts, earlier repairs, who has it and the phone number
+5. A note for the team, and under it a short activity list, newest first
 
 ## Flow
 
@@ -61,7 +61,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Previous, "7 of 23" and Next sit in a bar at the bottom, within reach of the thumb. The top bar takes the way back to the list. The three answers share the width under the question. News about the list appears under the top bar.
+Previous, "7 of 23" and Next sit in a bar at the bottom, within reach of the thumb. The top bar takes the way back to the list. The three answers share the width under the question. News about the list appears under the top bar. Price and details come after the note and the activity.
 
 ## Accessibility
 
@@ -91,8 +91,8 @@ Previous, "7 of 23" and Next sit in a bar at the bottom, within reach of the thu
 
 ## Tested by agents, not by people
 
-- Feel: Fast and steady for the same question many times. Nothing moves until Next is pressed.
-- Reached 10 of 10 goals, 1.2 presses on average, ease 6.8 of 7
-- Easy: One press to answer, one press to take it back; A half written note is still there after going to other records and back
-- Hard: Shows only what this question needs, not the whole record; On a phone price, fault and person are below the note box
+- Feel: Quick and still. One press answers, and nothing moves until Next is pressed.
+- Reached 10 of 10 goals, 0.8 presses on average, ease 5.9 of 7
+- Easy: One press to record the answer, one to take it back; Two records were answered and passed with four presses and key strokes
+- Hard: On a phone the balance, person and parts come after the note and the activity
 - Verdict: ship

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forum categories table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every layout: top bar, one topic, dialogs, plain topic rows ---- */
+body { background: var(--surface); min-height: 100dvh; }
+.top { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 40px; margin-right: auto; border: 0; background: none; padding: 0; font: inherit; font-weight: var(--fw-strong); color: var(--text); white-space: nowrap; cursor: pointer; }
+.brand span { overflow: hidden; text-overflow: ellipsis; } .brand > i { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 6px; background: var(--strong); color: var(--on-strong); font-style: normal; }
+.finder { display: flex; align-items: center; gap: 8px; width: 260px; min-height: var(--h-md); padding: 0 8px 0 10px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); color: var(--text-muted); font: inherit; text-align: left; cursor: pointer; } .finder:hover { background: var(--wash-1); } .finder span { flex: 1; }
+button.ui-link.plainbtn { padding: 2px 0; }
+.me { border: 0; background: none; padding: 4px; border-radius: 50%; cursor: pointer; }
+.only-phone { display: none; }
+.plainbtn { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; } .plainbtn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; min-width: 0; }
+.meta > * { min-width: 0; } .meta > :not(:last-child)::after { content: "·"; margin: 0 6px; color: var(--text-muted); font-weight: var(--fw-regular); }
+
+.solved { display: inline-flex; align-items: center; color: var(--good); font-weight: var(--fw-medium); white-space: nowrap; } .solved .ui-icon { margin-right: 3px; }
+.newtag { color: var(--accent); font-weight: var(--fw-strong); white-space: nowrap; }
+.none { color: var(--text); font-weight: var(--fw-strong); white-space: nowrap; }
+h1:focus, h2:focus { outline: none; }
+/* plain rows of topics */
+.lrows { list-style: none; margin: 0; padding: 0; } .lrows > li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 84px 64px; gap: 0 16px; align-items: center; min-height: 58px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.lrows > li:has(.t:hover) { background: var(--wash-1); }
+.t { display: inline; border: 0; background: none; padding: 0; font: inherit; line-height: 20px; color: var(--text); text-align: left; cursor: pointer; overflow-wrap: anywhere; text-wrap: pretty; } .t::after { content: ""; position: absolute; inset: 0; } .t:focus-visible { outline: 0; } .t:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -1px; border-radius: var(--r-sm); }
+.is-new .t { font-weight: var(--fw-strong); } .is-seen .t { color: var(--text-muted); }
+.lrows .num, .num { text-align: right; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.above { position: relative; z-index: 1; }
+.pin { display: inline-flex; margin-right: 6px; vertical-align: -3px; color: var(--text-muted); }
+/* one topic */
+.topic { width: 100%; max-width: 760px; margin: 0 auto; padding: 16px 0 72px; } .topic__bar { display: flex; align-items: center; gap: 4px; margin: 0 -8px 12px -10px; } .topic__bar > :nth-child(2) { margin-left: auto; }
+.topic h1 { margin: 0 0 6px; font-size: var(--fs-24); line-height: 31px; font-weight: var(--fw-strong); letter-spacing: -.016em; text-wrap: pretty; overflow-wrap: anywhere; }
+.topic h2 { margin: 28px 0 4px; font-size: var(--fs-16); line-height: 22px; }
+.post { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 4px 12px; padding: 18px 0; } .post + .post { border-top: 1px solid var(--line); }
+.post__by { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-height: 20px; font-size: var(--fs-13); color: var(--text-muted); } .post__by b { font-size: var(--fs-14); color: var(--text); font-weight: var(--fw-strong); } .post > .ui-avatar { grid-row: span 3; }
+.post p { margin: 2px 0 0; line-height: 22px; max-width: 66ch; text-wrap: pretty; overflow-wrap: anywhere; }
+.post__do { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 4px 0 0 -10px; } .post__do .ui-btn { color: var(--text-muted); font-variant-numeric: tabular-nums; } .post__do .ui-btn[aria-pressed="true"] { color: var(--accent); }
+.answer { margin: 8px 0 0; padding: 2px 20px 6px; border: 1px solid color-mix(in oklab, var(--good) 45%, var(--line)); border-radius: var(--r-lg); } .answer__head { display: flex; align-items: center; gap: 6px; padding: 12px 0 0; font-size: var(--fs-13); } .answer .post { padding-top: 12px; }
+.gone { padding: 14px 0 14px 44px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+.newline { display: flex; align-items: center; gap: 12px; color: var(--accent); font-size: var(--fs-13); font-weight: var(--fw-strong); } .newline::before, .newline::after { content: ""; flex: 1; height: 1px; background: color-mix(in oklab, var(--accent) 45%, var(--surface)); } .newline + .post { border-top: 0; }
+.write { display: grid; gap: 8px; margin-top: 20px; } .write__foot { display: flex; align-items: center; gap: 12px; }
+.next { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); } .next p { margin: 0 0 2px; }
+/* asking */
+.same { border: 1px solid var(--line-press); border-radius: var(--r-md); } .same > p { margin: 0; padding: 10px 12px 6px; font-weight: var(--fw-strong); } .same ul { list-style: none; margin: 0; padding: 0; } .same li { border-top: 1px solid var(--line); } .same li button { display: grid; gap: 2px; width: 100%; padding: 9px 12px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .same li button:hover { background: var(--wash-1); } .same .meta { pointer-events: none; }
+.rules { margin: 0; padding-left: 20px; display: grid; gap: 10px; } .rules li { padding-left: 4px; }
+.closed { max-width: 520px; padding: 24px 0; display: grid; gap: 12px; justify-items: start; } .closed p { margin: 0; line-height: 22px; } .closed h2 { margin: 0; font-size: var(--fs-16); } .closed .ui-field { width: 100%; }
+.found { padding: 4px 0; } .found .ui-option .ui-two { flex: 1; min-width: 0; }
+@media (max-width: 859px) {
+  .top { padding: 0 8px 0 16px; gap: 0; } .only-phone { display: inline-flex; } .only-desk { display: none; }
+  #newtopic { width: 40px; padding: 0; justify-content: center; margin: 0 4px; } #newtopic span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .topic { padding: 8px 16px 64px; } .topic h1 { font-size: 22px; line-height: 28px; } .answer { padding-inline: 14px; }
+}
+@media (max-width: 639px) {
+  .lrows .by { display: none; }
+  .lrows > li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; min-height: 64px; padding: 11px 0; } .lrows > li > :first-child { grid-row: span 2; } .lrows .num:nth-child(2) { align-self: end; } .lrows .num:nth-child(3) { align-self: start; }
+  .above.plainbtn, .topic .plainbtn { min-height: 0; } .brand { font-size: var(--fs-14); }
+}
+/* ---- this layout ---- */
+.page { max-width: 1160px; margin: 0 auto; padding: 24px 32px 64px; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 20px; } .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .head p { flex-basis: 100%; margin: 0; color: var(--text-muted); } .head .end { margin-left: auto; }
+.boards { width: 100%; border-collapse: collapse; table-layout: fixed; } .boards th { height: 32px; padding: 0 16px 0 0; font-size: var(--fs-12); font-weight: var(--fw-regular); color: var(--text-muted); text-align: left; } .boards .c-n { width: 104px; text-align: right; padding-right: 32px; } .boards .c-l { width: 40%; }
+.boards tbody th { height: auto; padding: 18px 0 6px; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); color: var(--text); border-bottom: 1px solid var(--line-press); } .boards tbody:first-of-type th { padding-top: 4px; }
+.boards td { padding: 9px 16px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; } .boards tr.b { position: relative; } .boards tr.b:has(.bname:hover) { background: var(--wash-1); }
+.bname { border: 0; background: none; padding: 0; font: inherit; font-weight: var(--fw-strong); line-height: 20px; color: var(--text); text-align: left; cursor: pointer; } .bname:hover { text-decoration: underline; text-underline-offset: 3px; } .bname::after { content: ""; position: absolute; inset: 0 40% 0 0; }
+.bname .ui-icon { margin-left: 6px; vertical-align: -3px; color: var(--text-muted); } .about { margin: 1px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.boards .n { text-align: right; padding-right: 32px; font-variant-numeric: tabular-nums; } .boards .n .newtag { display: block; font-size: var(--fs-13); line-height: 18px; }
+.lt { position: relative; z-index: 1; display: block; max-width: 100%; border: 0; background: none; margin: -2px 0; padding: 2px 0; font: inherit; line-height: 20px; color: var(--text); text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .lt:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lt.is-seen { color: var(--text-muted); }
+.foot { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 20px 0 0; color: var(--text-muted); font-size: var(--fs-13); }
+.inboard { max-width: 860px; } .inboard .topic__bar { margin-bottom: 4px; } .inboard .topic__bar > :nth-child(2) { margin-left: auto; }
+.lead { margin: 0 0 12px; color: var(--text-muted); }
+@media (max-width: 859px) { .page { padding: 16px 16px 48px; } .head h1 { font-size: 22px; } .boards, .boards tbody, .boards tr { display: block; } .boards thead { display: none; } .boards tbody th { display: block; padding: 20px 0 8px; } .boards tr.b { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 11px 0; border-bottom: 1px solid var(--line); } .boards td { padding: 0; border: 0; } .boards .n { padding: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .boards .l { grid-column: 1 / -1; padding-top: 6px; } .bname::after { inset: 0 0 34px 0; } .lt { min-height: 24px; } }
+</style>
+</head>
+<body>
+<div id="home"></div>
+<script>
+/* The same community in every layout: customers of an accounting product who help each other. */
+const NOW = new Date('2026-12-28T10:30'), LAST = new Date('2026-12-27T16:10');
+const at = (s) => new Date(s.length > 6 ? '2026-' + s : '2026-12-28T' + s);
+const P = {
+  me: ['Erin Walsh', 'Walsh Plumbing', 1], tomas: ['Tomas Lindgren', 'Lindgren Cabinets', 2], amara: ['Amara Obi', 'Obi Catering', 3], grace: ['Grace Whitlock', 'Whitlock Hardware', 4],
+  rohan: ['Rohan Mehta', 'Mehta Dental', 5], sofia: ['Sofia Marchetti', 'Marchetti Tiles', 6], ben: ['Ben Halloran', 'Halloran Electrical', 2], mei: ['Mei Tanaka', 'Bookkeeper', 5], joanne: ['Joanne Pryce', 'BAS agent, moderator', 4],
+  luka: ['Luka Novak', 'Works at Fernbook', 1, 1], hana: ['Hana Okabe', 'Works at Fernbook', 6, 1], caleb: ['Caleb Stone', 'Stone Landscaping', 3], yusuf: ['Yusuf Demir', 'Demir Print', 1],
+  ingrid: ['Ingrid Blackwood-Sorensen', 'Upper Valley Community Childcare Cooperative', 6], wes: ['Wes Karlsen', 'Joined 3 days ago', 5] };
+const GROUPS = ['Using Fernbook', 'Tax and reports', 'The community'];
+const BOARDS = [
+  { id: 'start', g: 0, name: 'Getting started', about: 'Set up your books, bring in old data, take the first steps.', n: 412 },
+  { id: 'inv', g: 0, name: 'Invoices and quotes', about: 'Sending, reminders, deposits, credit notes.', n: 1236 },
+  { id: 'bank', g: 0, name: 'Bank feeds', about: 'Connecting a bank, matching, missing or double payments.', n: 874 },
+  { id: 'bills', g: 0, name: 'Bills and expenses', about: 'Supplier bills, receipts, splitting costs over jobs.', n: 539 },
+  { id: 'pay', g: 0, name: 'Payroll and leave', about: 'Pay runs, leave, casuals, public holidays.', n: 688 },
+  { id: 'gst', g: 1, name: 'GST and tax time', about: 'BAS, GST codes, end of year.', n: 902 },
+  { id: 'rep', g: 1, name: 'Reports', about: 'Reading, changing and sharing reports.', n: 317 },
+  { id: 'apps', g: 1, name: 'Apps and connections', about: 'Card readers, online shops, imports from other tools.', n: 264 },
+  { id: 'idea', g: 2, name: 'Ideas for Fernbook', about: 'Say what you miss and back the ideas of others.', n: 421 },
+  { id: 'talk', g: 2, name: 'Business talk', about: 'Everything around running a small business.', n: 156 },
+  { id: 'nfp', g: 2, name: 'Clubs and not-for-profits', about: 'Grants, donations, committees.', n: 41, quiet: 1 },
+  { id: 'pro', g: 2, name: 'Accountants and bookkeepers', about: 'For people who keep books for others.', closed: 1, members: 203 }];
+const ALL = '5,850', PEOPLE = '5,214';
+/* kind: q question, t talk, i idea, n news. seen: when I last opened it. r: replies; ok marks the answer. */
+const T = [
+  { id: 't2', b: 'bank', k: 'q', by: 'tomas', at: at('12-23T17:20'), seen: at('12-27T16:00'), v: 412, up: 31, t: 'Bank feed stopped on 23 December. Anyone else?', x: 'No new payments since Wednesday morning. The connection still says "Active" and I have refreshed it twice. Is this my bank or Fernbook?', r: [
+    ['grace', at('12-23T18:05'), 'Same here since Wednesday, 11 am. My other bank account is fine.'], ['yusuf', at('12-23T19:40'), 'Same for us.'], ['luka', at('12-24T09:15'), 'We see it too. It affects accounts connected before June 2025. I will write here as soon as I know more.'],
+    ['luka', at('12-24T17:30'), 'Found it. The bank ended all permissions older than 18 months. Go to Bank accounts, open the account, press "Renew permission" and sign in at your bank. The missing days come in within an hour, without doubles.', { ok: 1, up: 27 }],
+    ['tomas', at('12-24T18:02'), 'That was it. All payments are there.', { up: 4 }], ['wes', at('12-26T11:12'), '', { gone: 'Removed by a moderator: advertising.' }], ['sofia', at('12-27T08:48'), 'Worked for one account. For the second one my bank asked for a new sign-in first.', { up: 6 }], ['mei', at('10:18'), 'If you keep books for clients: they have to press the button themselves. You can send them the link from the same page.', { up: 9 }]] },
+  { id: 't24', b: 'inv', k: 'q', by: 'grace', at: at('10:05'), v: 9, up: 1, t: 'A reminder went out although the invoice was paid', x: 'A customer paid on Saturday. This morning she got a reminder for the same invoice. The payment is in the bank feed but I had not matched it yet. Can reminders wait for that?', r: [] },
+  { id: 't3', b: 'pay', k: 'q', by: 'amara', at: at('09:41'), v: 14, up: 3, t: 'Public holiday on a casual’s day off: do I pay it?', x: 'One of my casuals usually works Tuesday to Thursday. The holiday was on a Friday. Fernbook added the hours to her pay on its own and I am not sure that is right.', r: [] },
+  { id: 't7', b: 'apps', k: 'q', by: 'yusuf', at: at('08:55'), v: 21, up: 5, t: 'Card reader fees appear twice since the update', x: 'Each sale now has two fee lines of the same amount. It started on Sunday after the app updated.', r: [['hana', at('09:20'), 'Thanks, we can repeat this. Please do not delete the lines by hand: we will take the extra ones out and write here when it is done.', { up: 3 }]] },
+  { id: 't11', b: 'talk', k: 't', by: 'grace', at: at('12-26T10:00'), v: 187, up: 22, t: 'What will you do differently in January?', x: 'I will send invoices on the day the job ends, not on Fridays. What about you?', r: [
+    ['caleb', at('12-26T12:30'), 'Ask for a deposit on every job over $2,000. Two late payers were enough.', { up: 11 }], ['amara', at('12-26T18:45'), 'One hour for the books every Monday, in the calendar like a customer.', { up: 14 }], ['wes', at('12-27T21:10'), 'If you still do your own books you deserve the fines. Get a real accountant.'], ['ben', at('12-27T21:42'), 'Photograph receipts at the counter, not in March.', { up: 8 }], ['me', at('12-26T20:10'), 'Raise my call-out fee. It has been the same since 2022.', { up: 5 }]] },
+  { id: 't4', b: 'inv', k: 'q', by: 'caleb', at: at('12-27T14:10'), v: 63, up: 7, t: 'Can I send one invoice to two email addresses?', x: 'The site manager and the office both want it.', r: [['sofia', at('12-27T14:32'), 'Yes. In "Send to", type the first address, a comma, then the second. Fernbook remembers both for that customer.', { ok: 1, up: 6 }], ['caleb', at('12-27T15:01'), 'Works, thank you.']] },
+  { id: 't8', b: 'start', k: 'q', by: 'ingrid', at: at('12-27T15:00'), v: 48, up: 4, t: 'Moving from spreadsheets: what should I bring in first?', x: 'We have six years of sheets, 140 families and one person with two hours a week.', r: [
+    ['mei', at('12-27T16:20'), 'Not the six years. Customers, unpaid invoices and the bank balance on the day you start. Keep the old sheets as they are.', { up: 12 }], ['rohan', at('12-27T19:05'), 'Agree. We brought in everything and spent weeks fixing it.', { up: 3 }], ['ingrid', at('09:02'), 'That sounds possible. We will start on 1 January.']] },
+  { id: 't17', b: 'pay', k: 'q', by: 'rohan', at: at('12-27T11:30'), v: 37, up: 6, t: 'Can two people approve a pay run?', x: 'My partner and I both have to say yes before wages go out. Now one of us can do it alone.', r: [] },
+  { id: 't18', b: 'rep', k: 'q', by: 'sofia', at: at('12-27T09:05'), v: 29, up: 2, t: 'Is there a way to see the same sales report for three showrooms next to each other, without exporting it and joining the files by hand?', x: 'I need it every Monday. Each showroom is a location in Fernbook.', r: [] },
+  { id: 't5', b: 'gst', k: 'q', by: 'ben', at: at('12-26T13:40'), v: 118, up: 9, t: 'GST on a deposit: now, or when the job is finished?', x: 'A customer pays 30% before we start. The job ends in February.', r: [
+    ['caleb', at('12-26T15:10'), 'I always do it at the end.'], ['joanne', at('12-26T17:25'), 'It depends on whether it is a part payment or a security deposit you may have to give back. A part payment usually counts when you are paid or send the invoice, whichever comes first. Check with your own adviser.', { up: 16 }], ['ben', at('12-27T08:10'), 'It is a part payment, so now. That helps.'], ['caleb', at('12-27T09:30'), 'Then I have been doing it wrong. Good to know.', { up: 7 }]] },
+  { id: 't6', b: 'idea', k: 'i', by: 'sofia', at: at('12-20T10:15'), seen: at('12-22T09:00'), v: 340, up: 58, t: 'Pause all reminders over the holidays', x: 'One switch with two dates, so nobody gets a reminder on 25 December.', r: [
+    ['grace', at('12-20T11:00'), 'Yes please.', { up: 5 }], ['tomas', at('12-20T15:20'), 'Per customer as well.'], ['yusuf', at('12-21T08:30'), 'Until then: turn reminders off under Invoice settings and put a note in your calendar.', { up: 12 }], ['ben', at('12-21T20:00'), 'Backed.'], ['hana', at('12-28T08:30'), 'This is on our list for the first half of 2027. I cannot promise a date.', { up: 19 }], ['sofia', at('12-28T08:52'), 'Good to hear.']] },
+  { id: 't1', b: 'gst', k: 'n', by: 'hana', at: at('12-21T09:00'), seen: at('12-27T16:05'), pin: 1, v: 655, up: 40, t: 'Live question hour on GST: Thursday 7 January, 2 pm', x: 'Joanne Pryce, a BAS agent, answers your questions for an hour. Write them below so she can prepare. The recording will be posted here.', r: [
+    ['caleb', at('12-21T10:12'), 'Please cover deposits.', { up: 8 }], ['ingrid', at('12-21T14:40'), 'And grants, if there is time.', { up: 3 }], ['joanne', at('12-24T19:00'), 'Both are on my list.', { up: 6 }]] },
+  { id: 't10', b: 'rep', k: 'q', by: 'rohan', at: at('12-23T10:45'), v: 52, up: 4, t: 'Profit and loss shows the dates of last year', x: 'Whatever I pick, it goes back to July 2025.', r: [['mei', at('12-23T11:20'), 'Open the report, choose the dates, then press the star. That saves it with the new dates. The old star keeps the old ones.', { ok: 1, up: 8 }], ['rohan', at('12-23T11:41'), 'Solved.']] },
+  { id: 't9', b: 'bills', k: 'q', by: 'caleb', at: at('12-22T07:50'), seen: at('12-22T09:10'), v: 71, up: 6, t: 'How do I split one bill across two jobs?', x: 'One delivery of gravel, two gardens.', r: [['ben', at('12-22T08:15'), 'Open the bill and press "Split" beside the amount. Give each part its job. The parts have to add up before you can save.', { ok: 1, up: 10 }], ['caleb', at('12-22T08:22'), 'Found it, thanks.']] },
+  { id: 't13', b: 'bank', k: 'q', by: 'me', at: at('12-19T16:05'), seen: at('12-20T09:00'), v: 88, up: 12, t: 'Matching one deposit to three invoices', x: 'A builder paid three invoices in one go. Fernbook only suggests the largest.', r: [['grace', at('12-19T17:30'), 'Press "Find others" under the suggestion and tick all three. The total turns black when it fits.', { ok: 1, up: 15 }], ['me', at('12-19T18:02'), 'Exactly what I needed.']] },
+  { id: 't14', b: 'inv', k: 'q', by: 'me', at: at('12-18T09:20'), seen: at('12-18T17:00'), v: 95, up: 5, t: 'Quote accepted, then the customer changed the quantity. New quote or edit?', x: 'They signed for four taps and now want six.', r: [['tomas', at('12-18T10:00'), 'I make a second quote for the extra two.', { up: 2 }], ['sofia', at('12-18T13:45'), 'New version of the same quote. It keeps the number and the customer signs again, so you have it in writing.', { up: 9 }], ['mei', at('12-18T15:30'), 'Same as Sofia. Never change what somebody signed.', { up: 7 }]] },
+  { id: 't15', b: 'pay', k: 'q', by: 'amara', at: at('12-17T12:00'), v: 60, up: 3, t: 'Leave balance is 4 hours short after I undid a pay run', x: 'I undid the run of 11 December and did it again.', r: [['luka', at('12-17T13:10'), 'Undoing gives the leave back at midnight. Look again tomorrow.', { up: 2 }], ['amara', at('12-18T08:00'), 'Still short.'], ['luka', at('12-18T10:30'), 'Then open the person, press Leave, then "Count again".', { ok: 1, up: 11 }], ['amara', at('12-18T10:44'), 'Now it is right.']] },
+  { id: 't16', b: 'gst', k: 't', by: 'joanne', at: at('12-16T08:30'), seen: at('12-17T10:00'), v: 1204, up: 84, t: 'My checklist for the December quarter', x: '1. Match every bank line up to 31 December. 2. Look for bills without a GST code. 3. Compare wages with the payroll report. 4. Only then open the BAS. The BAS for this quarter is due on 28 February, but ask your agent, because dates differ.', r: [
+    ['grace', at('12-16T09:15'), 'Printed. Thank you.', { up: 9 }], ['caleb', at('12-16T12:00'), 'Step 2 found eleven bills.', { up: 13 }], ['ingrid', at('12-17T09:20'), 'Is it the same for a cooperative?'], ['joanne', at('12-17T09:50'), 'Yes, if you are registered for GST.', { up: 4 }]] },
+  { id: 't19', b: 'bills', k: 't', by: 'ben', at: at('12-14T19:30'), v: 143, up: 17, t: 'Photos of receipts: what works for you?', x: 'I have a shoebox. Tell me there is a better way.', r: [['yusuf', at('12-14T20:05'), 'The phone app, at the till. It reads the total and the shop.', { up: 12 }], ['grace', at('12-15T07:40'), 'One person per week photographs the shoebox.', { up: 6 }]] },
+  { id: 't20', b: 'apps', k: 'q', by: 'yusuf', at: at('12-12T11:00'), v: 57, up: 4, t: 'Orders from the online shop arrive without postage', x: 'The order total and the invoice differ by the postage.', r: [['hana', at('12-12T14:15'), 'In the settings of the connection, tick "Bring in postage as its own line".', { ok: 1, up: 6 }]] },
+  { id: 't25', b: 'bank', k: 'q', by: 'amara', at: at('12-11T08:40'), v: 76, up: 8, t: 'Feed shows a card payment twice', x: 'Once as pending and once as final.', r: [['mei', at('12-11T09:30'), 'Leave the pending one alone. It disappears when the bank confirms it, usually after two days.', { ok: 1, up: 13 }]] },
+  { id: 't23', b: 'talk', k: 't', by: 'sofia', at: at('12-10T18:00'), seen: at('12-11T10:00'), v: 92, up: 15, t: 'Hello from a small tile business with three showrooms', x: 'We moved to Fernbook in October. Happy to answer questions about running several locations.', r: [['ben', at('12-10T19:20'), 'Welcome.', { up: 2 }], ['tomas', at('12-11T08:00'), 'Welcome. I will have questions.']] },
+  { id: 't21', b: 'idea', k: 'i', by: 'caleb', at: at('12-09T21:15'), v: 210, up: 46, t: 'Dark screen for the phone app', x: 'I do quotes in the van at six in the morning.', r: [['ben', at('12-09T21:50'), 'Backed.'], ['hana', at('12-10T09:10'), 'Noted. We are not working on it yet.', { up: 5 }]] },
+  { id: 't12', b: 'nfp', k: 'q', by: 'ingrid', at: at('12-04T10:20'), v: 44, up: 3, t: 'Does a donation need GST on the receipt?', x: 'We got $500 from a local shop. They got nothing for it.', r: [['joanne', at('12-04T12:50'), 'A gift with nothing in return usually has no GST. Use the code "No GST" and write "Donation" on the receipt.', { ok: 1, up: 7 }]] }];
+const OLD = [['inv', 'q', 'tomas', '12-03T09:00', 'Can I hide the item prices on a quote?', 'The customer should only see the total.', 'grace', 'Yes: in the quote, press "Columns" and untick Price.', 1], ['pay', 'q', 'grace', '12-02T14:00', 'Pay slips in one file for the whole team', 'I print them for people without email.', 'mei', 'Open the pay run, press Print, choose "All".', 1], ['start', 'q', 'yusuf', '12-01T11:00', 'Which starting balance do I type in?', 'The bank or the book?', 'mei', 'The bank, on the evening before your first day.', 1], ['bank', 'q', 'ben', '11-30T16:00', 'Rules for fuel and tolls', 'The same twenty payments every week.', 'yusuf', 'Match one, then tick "Do this every time".', 1], ['bills', 'q', 'sofia', '11-28T10:00', 'Bill in euros, paid in dollars', 'The amounts differ by a few dollars.', 'joanne', 'Fernbook books the rest as an exchange difference. That is right.', 1], ['idea', 'i', 'rohan', '11-26T09:30', 'Attach X-ray lab bills to a patient job', 'Drag and drop would be enough.', 'hana', 'Thanks, noted.', 0], ['gst', 'q', 'amara', '11-25T13:00', 'Is bread GST-free when I cater an event?', 'Bread alone is, but a served lunch?', 'joanne', 'Food as part of catering has GST.', 1], ['rep', 'q', 'caleb', '11-24T08:00', 'Send a report by email every month', 'To my adviser, on the 1st.', 'luka', 'Open the report, press Share, then "Every month".', 1]]
+  .map(([b, k, by, d, t, x, who, a, ok], i) => ({ id: 'o' + i, b, k, by, at: at(d), v: 40 + i * 13, up: 2 + i, t, x, r: [[who, new Date(+at(d) + 5.4e6), a, { ok, up: 3 + i }]], old: 1 }));
+
+/* ---- the same in every layout ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, B = (id) => BOARDS.find((b) => b.id === id), who = (p) => P[p][0], first = (p) => p === 'me' ? 'You' : who(p).split(' ')[0];
+const MON = ui.date.MONTHS.map((m) => m.slice(0, 3)), nf = (n) => n.toLocaleString('en-AU'), many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const ago = (d) => { const m = Math.round((NOW - d) / 6e4); return m < 1 ? 'Now' : m < 60 ? `${m} min` : m < 600 ? `${Math.floor(m / 60)} h` : d.toDateString() === new Date(NOW - 864e5).toDateString() ? 'Yesterday' : `${d.getDate()} ${MON[d.getMonth()]}`; };
+const when = (d) => { const h = d.getHours(), t = `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; return d.toDateString() === NOW.toDateString() ? `Today, ${t}` : `${d.getDate()} ${MON[d.getMonth()]}, ${t}`; };
+const face = (p, s = '') => `<span class="ui-avatar ${s} ui-avatar--${P[p][2]}" aria-hidden="true">${who(p).split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>`;
+let topics = T.concat(OLD), H = {}, away = null;
+T.forEach((t) => { t.r.sort((a, b) => a[1] - b[1]); });
+const replies = (t) => t.r.filter((r) => !r[3]?.gone && !r[3]?.hid), last = (t) => t.r.length ? t.r.filter((r) => !r[3]?.gone).at(-1) || [t.by, t.at] : [t.by, t.at];
+const answer = (t) => t.r.find((r) => r[3]?.ok), isNewTopic = (t) => !t.seen && t.by !== 'me' && t.at > LAST;
+const freshReplies = (t) => isNewTopic(t) ? 0 : replies(t).filter((r) => r[0] !== 'me' && r[1] > (t.seen || LAST)).length, isNews = (t) => isNewTopic(t) || freshReplies(t) > 0;
+const byLast = (a, b) => last(b)[1] - last(a)[1], news = (list = topics) => list.filter(isNews);
+const boardNews = (id) => news().filter((t) => t.b === id).length;
+const cls = (t) => isNews(t) ? 'is-new' : t.seen ? 'is-seen' : '';
+const W = (n) => many(n, ...(H.word || ['reply', 'replies'])), No = () => `No ${(H.word || ['reply'])[0]} yet`;
+const newTag = (t) => isNewTopic(t) ? `<span class="newtag">New ${H.word ? 'question' : 'topic'}</span>` : freshReplies(t) ? `<span class="newtag">${many(freshReplies(t), 'new ' + (H.word || ['reply'])[0], 'new ' + (H.word || ['', 'replies'])[1])}</span>` : '';
+const solvedTag = () => `<span class="solved">${ui.icon('check', 'sm')}Solved</span>`;
+const title = (t) => `<button class="t" type="button" data-open="${t.id}">${t.pin ? `<span class="pin" title="Kept on top">${ui.icon('pin', 'sm')}<span class="ui-sr">Kept on top: </span></span>` : ''}${esc(t.t)}</button>`;
+const count = (t) => { const n = replies(t).length; return n ? W(n) : t.k === 'q' ? `<span class="none">${No()}</span>` : 'No replies'; };
+const rowsOf = (list, { board = true, plain = false } = {}) => `<ul class="lrows">${list.map((t) => `<li class="${plain ? '' : cls(t)}"><div>${title(t)}<div class="meta"><span${board ? ' class="by"' : ''}>${esc(who(t.by))}</span>${board ? `<span>${B(t.b).name}</span>` : ''}${answer(t) ? solvedTag() : ''}${plain ? '' : newTag(t)}</div></div><span class="num">${count(t)}</span><span class="num">${ago(last(t)[1])}</span></li>`).join('')}</ul>`;
+
+document.body.insertAdjacentHTML('afterbegin', `<header class="top"><button class="brand" type="button" data-home><i>${ui.icon('receipt', 'sm')}</i><span>Fernbook Community</span></button>
+  <button class="finder only-desk" type="button" data-find data-ui-key="/"><i data-ui-icon="search sm"></i><span>Search topics</span><kbd class="ui-kbd">/</kbd></button>
+  <button class="ui-btn ui-btn--ghost ui-btn--icon only-phone" type="button" data-find aria-label="Search topics"><i data-ui-icon="search"></i></button>
+  <button class="ui-btn ui-btn--primary" type="button" data-ask id="newtopic"><i data-ui-icon="plus"></i><span>New topic</span></button>
+  <button class="me" type="button" data-ui-menu="mine" data-ui-align="end" aria-label="Erin Walsh, menu">${face('me')}</button></header>
+  <div class="ui-menu" id="mine" popover><button class="ui-menu__item" data-allread><i data-ui-icon="check"></i><span>Mark everything as read</span></button><button class="ui-menu__item" data-rules><i data-ui-icon="shield"></i><span>Community rules</span></button></div>`);
+document.body.insertAdjacentHTML('beforeend', `<main class="topic" id="topic" hidden></main>
+<dialog class="ui-dialog ui-dialog--command" id="find" aria-label="Search topics"><div class="ui-command"><div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="find-in" type="search" role="combobox" aria-expanded="true" aria-controls="find-list" aria-label="Search topics" placeholder="Search ${ALL} topics" autocomplete="off" autofocus></div><div class="ui-listbox found" id="find-list" role="listbox" aria-label="Topics"></div><div class="ui-command__foot" id="find-foot"></div></div></dialog>
+<dialog class="ui-dialog ui-dialog--lg" id="ask" data-ui-strict><form id="ask-form" novalidate style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title">New topic</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="a-t">Title</label><input class="ui-input" id="a-t" maxlength="140" autocomplete="off" autofocus aria-describedby="a-th"><p class="ui-help" id="a-th">Say the whole question. People choose by the title.</p><p class="ui-error" id="a-te" hidden><i data-ui-icon="alert sm"></i><span>Write a title, such as “Can I split one bill across two jobs?”</span></p></div>
+  <div class="same" id="a-same" aria-live="polite" hidden></div>
+  <div class="ui-field"><label class="ui-label" for="a-b">Board</label><span class="ui-select"><select id="a-b" aria-describedby="a-be"><option value="">Choose a board</option>${BOARDS.filter((b) => !b.closed).map((b) => `<option value="${b.id}">${b.name}</option>`).join('')}</select></span><p class="ui-error" id="a-be" hidden><i data-ui-icon="alert sm"></i><span>Choose where it belongs. A moderator can move it later.</span></p></div>
+  <div class="ui-field"><label class="ui-label" for="a-x">Details <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="a-x" rows="4" aria-describedby="a-xh"></textarea><p class="ui-help" id="a-xh">Leave out customer names and account numbers. Anyone can read this. <button class="ui-link plainbtn" type="button" data-rules>All rules</button></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Post topic</button></div></form></dialog>
+<dialog class="ui-dialog" id="rules"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Community rules</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><ol class="rules"><li>Search first. Your question may have an answer already.</li><li>One question per topic, with a title that says it.</li><li>No customer names, bank details or pictures that show them.</li><li>Argue about the books, never about the person.</li><li>No advertising.</li></ol><p class="ui-small ui-muted">A moderator reads every report. Moderators: Luka Novak and Hana Okabe from Fernbook, and Joanne Pryce.</p></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="report"><div class="ui-dialog__head"><h2 class="ui-dialog__title">What is wrong with it?</h2></div><div class="ui-dialog__body"><div class="ui-choices" role="radiogroup" aria-label="Reason">${['Rude or hurtful', 'Advertising', 'Wrong advice that could cost money', 'Something else'].map((s, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="why"${i ? '' : ' checked'}><span>${s}</span></label>`).join('')}</div><p class="ui-small ui-muted">The writer does not see who reported it.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Send report</button></div></dialog>
+<div class="ui-menu" id="more" popover><button class="ui-menu__item" data-copylink><i data-ui-icon="link"></i><span>Copy link</span></button><button class="ui-menu__item" data-report><i data-ui-icon="flag"></i><span>Report</span></button></div>`);
+
+/* asked before? words that mean the same count as one */
+const SAME = { wages: 'pay', wage: 'pay', salary: 'pay', payrun: 'pay', paid: 'pay', pays: 'pay', paying: 'pay', payment: 'payment', payments: 'payment', stopped: 'stop', stops: 'stop', broken: 'stop', missing: 'stop', updating: 'stop', working: 'stop', double: 'twice', duplicate: 'twice', duplicated: 'twice', feeds: 'feed', connection: 'feed', invoices: 'invoice', bills: 'bill', receipts: 'receipt', holidays: 'holiday', reminders: 'reminder', deposits: 'deposit', emails: 'email', quotes: 'quote', reports: 'report', splitting: 'split', casuals: 'casual', 'casual’s': 'casual', jobs: 'job', donations: 'donation', shops: 'showroom', locations: 'showroom', showrooms: 'showroom' };
+const DULL = new Set('a an and the is it its my i to for of on in at do does did how can we one two when what with or not no has have be are if from this that you me am why there way any get got new use after since will as but by should'.split(' '));
+const words = (s) => [...new Set(s.toLowerCase().replace(/[^a-z0-9’ ]+/g, ' ').split(/\s+/).map((w) => w.replace(/'/g, '’')).filter((w) => w.length > 1 && !DULL.has(w)).map((w) => SAME[w] || w))];
+const similar = (text, max = 3, only = () => true) => { const q = words(text); if (!q.length) return []; return topics.filter(only).map((t) => { const a = words(t.t), b = words(t.x + ' ' + t.r.map((r) => r[2]).join(' ')); let hit = 0, s = 0; for (const w of q) { const near = (l) => l.some((x) => x === w || (w.length > 3 && x.startsWith(w))); if (near(a)) { hit++; s += 3; } else if (near(b)) { hit++; s += 1; } } return { t, hit, s }; }).filter((x) => x.hit >= Math.min(2, q.length) && x.s >= Math.min(4, q.length * 2 + 1) && x.hit / q.length >= .5).sort((a, b) => b.s - a.s || +!!answer(b.t) - +!!answer(a.t)).slice(0, max).map((x) => x.t); };
+const metaOf = (t) => `<span class="meta"><span>${B(t.b).name}</span>${answer(t) ? solvedTag() : `<span>${count(t)}</span>`}<span>${ago(last(t)[1])}</span></span>`;
+
+function go(id) { if (H.go) return H.go(id); away ??= { y: scrollY, id }; $('home').hidden = true; $('topic').hidden = false; drawTopic(topics.find((t) => t.id === id)); scrollTo(0, 0); $('topic').querySelector('h1').focus({ preventScroll: true }); }
+function back(focus = true) { if ($('topic').hidden) return false; $('topic').hidden = true; $('home').hidden = false; const a = away; away = null; H.draw(); if (a && focus) { scrollTo(0, a.y); (document.querySelector(`#home [data-open="${a.id}"]`) || document.querySelector('#home h1'))?.focus({ preventScroll: true }); } return true; }
+const post = (t, r, i) => { const o = r[3] || {}; if (o.gone) return `<p class="gone">${o.gone}</p>`; if (o.hid) return `<p class="gone">You reported this reply. It is hidden for you. <button class="ui-link plainbtn" data-unhide="${i}">Show it again</button></p>`;
+  return `<article class="post" id="r${i}">${face(r[0])}<div class="post__by"><b>${esc(who(r[0]))}</b><span>${esc(P[r[0]][1])}</span><span>${when(r[1])}</span></div><p>${esc(r[2])}</p><div class="post__do">${r[0] === 'me' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-up="${i}" aria-pressed="${!!o.mine}">${ui.icon('thumb-up', 'sm')}Helpful${o.up ? ` ${o.up}` : ''}</button>`}${t.by === 'me' && t.k === 'q' && !answer(t) && r[0] !== 'me' ? `<button class="ui-btn ui-btn--sm" data-ok="${i}">${ui.icon('check', 'sm')}This is the answer</button>` : ''}<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-which="${i}" aria-label="More about the reply of ${esc(who(r[0]))}">${ui.icon('more', 'sm')}</button></div></article>`; };
+let cur = null, seenBefore = null, which = null;
+function drawTopic(t, again) {
+  if (!again) { seenBefore = isNewTopic(t) ? null : (t.seen || LAST); t.seen = NOW; }
+  cur = t; const ok = answer(t), rest = t.r.map((r, i) => [r, i]).filter(([r]) => r !== ok), fresh = seenBefore && rest.find(([r]) => r[1] > seenBefore && r[0] !== 'me' && r[1] < NOW)?.[1], after = news().filter((x) => x !== t).sort(byLast)[0];
+  const mine = t.by === 'me', upWord = t.k === 'q' ? 'I have this too' : t.k === 'i' ? 'I want this too' : 'Helpful', n = rest.filter(([r]) => !r[3]?.gone && !r[3]?.hid).length;
+  $('topic').innerHTML = `<div class="topic__bar"><button class="ui-btn ui-btn--ghost" data-back>${ui.icon('arrow-left')}${H.label}</button><button class="ui-btn ui-btn--ghost" data-follow aria-pressed="${!!t.follow || mine}">${ui.icon('bell')}${t.follow || mine ? 'Following' : 'Follow'}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-which="topic" aria-label="More about this topic">${ui.icon('more')}</button></div>
+    <h1 tabindex="-1">${esc(t.t)}</h1><div class="meta"><button class="plainbtn" data-board="${t.b}">${B(t.b).name}</button>${ok ? solvedTag() : `<span>${count(t)}</span>`}<span>${t.v === 1 ? '1 view' : `${nf(t.v)} views`}</span></div>
+    <article class="post">${face(t.by)}<div class="post__by"><b>${esc(who(t.by))}</b><span>${esc(P[t.by][1])}</span><span>${when(t.at)}</span></div>${t.x ? `<p>${esc(t.x)}</p>` : ''}<div class="post__do">${mine ? `<span class="ui-small ui-muted" style="padding:4px 10px">${t.up ? many(t.up, 'person has', 'people have') + ' this too' : 'You get an email when somebody replies'}</span>` : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-up="t" aria-pressed="${!!t.mineUp}">${ui.icon(t.k === 'q' ? 'plus' : 'thumb-up', 'sm')}${upWord}${t.up ? ` ${t.up}` : ''}</button>`}</div></article>
+    ${ok ? `<section class="answer" aria-label="The answer"><div class="answer__head">${solvedTag()}<span class="ui-muted">Marked as the answer by ${mine ? 'you' : esc(first(t.by))}</span>${ok[3].undo ? `<button class="ui-link plainbtn" data-notok style="margin-left:auto">Undo</button>` : ''}</div>${post(t, ok, t.r.indexOf(ok))}</section>` : ''}
+    <section>${n || rest.length ? `<h2>${ok ? `${n} more ${W(n).replace(/^\S+ /, '')}` : W(n)}</h2>` : `<h2>${ok ? 'No other replies' : No()}</h2>${ok ? '' : mine ? '' : `<p class="ui-muted" style="margin:0">You could be the first.</p>`}`}
+    ${rest.map(([r, i]) => `${i === fresh ? `<div class="newline">New since yesterday</div>` : ''}${post(t, r, i)}`).join('')}</section>
+    <form class="write" id="reply"><label class="ui-label" for="rx">Your ${(H.word || ['reply'])[0]}</label><textarea class="ui-textarea" id="rx" rows="3">${esc(t.draft || '')}</textarea><p class="ui-error" id="rxe" hidden>${ui.icon('alert', 'sm')}<span>Write something first.</span></p><div class="write__foot"><button class="ui-btn ui-btn--primary">Post ${(H.word || ['reply'])[0]}</button><span class="ui-small ui-muted">Anyone can read it.</span></div></form>
+    ${after ? `<nav class="next" aria-label="Next"><p class="ui-small ui-muted">Next new topic</p><button class="plainbtn ui-strong" data-go="${after.id}">${esc(after.t)}</button></nav>` : ''}`;
+}
+const topicBoard = () => $('home').hidden ? null : H.current?.();
+function ask(prefill = '', board) { $('ask-form').reset(); $('a-t').value = prefill; $('a-b').value = board || topicBoard() || (prefill && similar(prefill, 1)[0]?.b) || ''; $('a-te').hidden = true; $('a-t').removeAttribute('aria-invalid'); $('a-be').hidden = true; $('a-b').removeAttribute('aria-invalid'); same(); ui.open('ask'); }
+function same() { const l = similar($('a-t').value); $('a-same').hidden = !l.length; $('a-same').innerHTML = l.length ? `<p>${l.length === 1 ? 'This looks the same' : `These ${l.length} look the same`}</p><ul>${l.map((t) => `<li><button type="button" data-peek="${t.id}"><span>${esc(t.t)}</span>${metaOf(t)}</button></li>`).join('')}</ul>` : ''; }
+function addTopic(t, b, x, k = 'q') { const n = { id: 'n' + topics.length, b, k, by: 'me', at: NOW, seen: NOW, v: 1, up: 0, t, x, r: [] }; topics.unshift(n); return n; }
+const looked = () => { const q = $('find-in').value.trim(), l = q ? topics.filter((t) => ui.matches(`${t.t} ${t.x} ${B(t.b).name} ${t.r.map((r) => r[2]).join(' ')}`, q)).concat(similar(q, 6)).filter((t, i, a) => a.indexOf(t) === i).sort((a, b) => +ui.matches(b.t, q) - +ui.matches(a.t, q)).slice(0, 7) : topics.slice().sort((a, b) => b.up - a.up).slice(0, 5);
+  $('find-list').innerHTML = l.length ? `<div class="ui-listbox__label">${q ? many(l.length, 'topic') : 'Read most'}</div>${l.map((t) => `<div class="ui-option" role="option" data-id="${t.id}"><span class="ui-two"><span>${ui.mark(t.t, q)}</span><small>${B(t.b).name}, ${ago(last(t)[1])}</small></span>${answer(t) ? `<span class="ui-option__end">${solvedTag()}</span>` : ''}</div>`).join('')}` : `<div class="ui-empty"><p>Nothing about “${esc(q)}”.</p></div>`;
+  $('find-foot').innerHTML = q ? `<button class="ui-btn ui-btn--sm" type="button" data-asknow>Ask: “${esc(q.slice(0, 40))}”</button>` : 'Enter to open'; };
+const finder = ui.listbox($('find-in'), $('find-list'), { first: true, pick(o) { ui.close('find'); go(o.dataset.id); } });
+$('find-in').oninput = () => { looked(); finder.refresh(); }; $('find').addEventListener('ui:open', () => { $('find-in').value = ''; looked(); finder.refresh(); });
+$('a-t').oninput = () => { same(); $('a-te').hidden = true; $('a-t').removeAttribute('aria-invalid'); };
+$('a-b').onchange = () => { $('a-be').hidden = true; $('a-b').removeAttribute('aria-invalid'); };
+$('ask-form').onsubmit = (e) => { e.preventDefault(); const t = $('a-t').value.trim(); if (!t) { $('a-te').hidden = false; $('a-t').setAttribute('aria-invalid', 'true'); $('a-t').focus(); return; } if (!$('a-b').value) { $('a-be').hidden = false; $('a-b').setAttribute('aria-invalid', 'true'); $('a-b').focus(); return; } ui.close('ask'); const n = addTopic(t, $('a-b').value, $('a-x').value.trim(), $('a-b').value === 'idea' ? 'i' : $('a-b').value === 'talk' ? 't' : 'q'); (H.posted || ((x) => go(x.id)))(n); ui.toast(`Posted in ${B(n.b).name}`); };
+const closedPanel = (b) => b.asked ? `<div class="closed"><h2>You asked to join</h2><p>Hana or Joanne will read it and answer by email. Until then you see only the name of this group.</p><button class="ui-btn" data-join="${b.id}">Take the request back</button></div>` : `<div class="closed"><h2>Only members can read this</h2><p>${b.members} people who keep books for others talk here about clients and practice. To join, say whose books you keep.</p><div class="ui-field"><label class="ui-label" for="join">Whose books do you keep?</label><input class="ui-input" id="join" placeholder="Four cafes and a gym"><p class="ui-error" id="join-e" hidden>${ui.icon('alert', 'sm')}<span>Write a few words, so a moderator can decide.</span></p></div><button class="ui-btn ui-btn--primary" data-join="${b.id}">Ask to join</button></div>`;
+document.addEventListener('click', (e) => {
+  const q = (s) => e.target.closest(s); let x;
+  if ((x = q('[data-which]'))) which = x.dataset.which;
+  if ((x = q('[data-open]'))) go(x.dataset.open);
+  else if ((x = q('[data-go]'))) { drawTopic(topics.find((t) => t.id === x.dataset.go)); scrollTo(0, 0); $('topic').querySelector('h1').focus({ preventScroll: true }); }
+  else if (q('[data-back]')) back();
+  else if (q('[data-home]')) { back(false); H.home?.(); scrollTo(0, 0); }
+  else if (q('[data-find]')) ui.open('find');
+  else if (q('[data-asknow]')) { const v = $('find-in').value; ui.close('find'); (H.ask || ask)(v); }
+  else if (q('[data-ask]')) (H.ask || ask)();
+  else if (q('[data-rules]')) ui.open('rules');
+  else if (q('[data-allread]')) { const keep = topics.map((t) => t.seen); topics.forEach((t) => { t.seen = NOW; }); H.draw(); ui.toast('Everything is marked as read', { action: 'Undo', onAction() { topics.forEach((t, i) => { t.seen = keep[i]; }); H.draw(); } }); }
+  else if ((x = q('[data-peek]'))) { ui.close('ask'); go(x.dataset.peek); }
+  else if ((x = q('[data-board]'))) { const id = x.dataset.board; back(false); H.board(id); }
+  else if ((x = q('[data-follow]'))) { cur.follow = !cur.follow; const on = cur.follow; x.setAttribute('aria-pressed', on); x.innerHTML = `${ui.icon('bell')}${on ? 'Following' : 'Follow'}`; ui.say(on ? 'You get an email when somebody replies' : 'No more emails about this topic'); }
+  else if ((x = q('#topic [data-up]'))) { const i = x.dataset.up, o = i === 't' ? cur : (cur.r[i][3] ??= {}), k = i === 't' ? 'mineUp' : 'mine'; o[k] = !o[k]; o.up = (o.up || 0) + (o[k] ? 1 : -1); redraw(`[data-up="${i}"]`); }
+  else if ((x = q('[data-ok]'))) { (cur.r[x.dataset.ok][3] ??= {}).ok = 1; cur.r[x.dataset.ok][3].undo = 1; redraw('[data-notok]'); ui.toast('Marked as the answer. It is on top now.'); }
+  else if (q('[data-notok]')) { const a = answer(cur); a[3].ok = 0; redraw('[data-ok]'); }
+  else if ((x = q('[data-unhide]'))) { cur.r[x.dataset.unhide][3].hid = 0; redraw(`#r${x.dataset.unhide} [data-which]`); }
+  else if (q('[data-copylink]')) { navigator.clipboard?.writeText(`https://community.fernbook.example/${cur?.id || ''}`).catch(() => {}); ui.toast('Link copied'); }
+  else if (q('[data-report]')) ui.open('report');
+  else if ((x = q('[data-join]'))) { const b = B(x.dataset.join); if (!b.asked && !$('join').value.trim()) { $('join-e').hidden = false; $('join').setAttribute('aria-invalid', 'true'); $('join').focus(); return; } b.asked = !b.asked; H.draw(); document.querySelector('[data-join]')?.focus(); ui.say(b.asked ? 'Request sent' : 'Request taken back'); }
+});
+/* one filled button per view: New topic steps back when the view has its own */
+const calm = () => $('newtopic').classList.toggle('ui-btn--primary', !document.querySelector('.closed .ui-btn--primary, #topic:not([hidden]), .askit, #askpage:not([hidden])'));
+new MutationObserver(calm).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+const redraw = (sel) => { const y = scrollY; drawTopic(cur, true); scrollTo(0, y); document.querySelector(`#topic ${sel}`)?.focus({ preventScroll: true }); };
+$('report').addEventListener('close', () => { if ($('report').returnValue !== 'yes') return; $('report').returnValue = ''; if (H.reported?.(which)) return; if (which !== 'topic' && cur?.r[which]) { (cur.r[which][3] ??= {}).hid = 1; redraw(`[data-unhide="${which}"]`); } ui.toast('Reported. A moderator will read it.'); });
+$('topic').addEventListener('input', (e) => { if (e.target.id === 'rx') { cur.draft = e.target.value; $('rxe').hidden = true; } });
+$('topic').addEventListener('submit', (e) => { e.preventDefault(); const v = $('rx').value.trim(); if (!v) { $('rxe').hidden = false; $('rx').focus(); return; } cur.r.push(['me', NOW, v]); cur.draft = ''; cur.follow = true; redraw('h1'); const p = [...document.querySelectorAll('#topic section .post')].at(-1); p?.scrollIntoView({ block: 'center' }); p?.querySelector('[data-which]').focus({ preventScroll: true }); ui.toast('Reply posted'); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('topic').hidden && !document.querySelector('dialog[open], [popover]:not(.ui-toasts):popover-open') && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) back(); });
+
+/* ---- this layout ---- */
+let inside = '';
+const latest = (id) => topics.filter((t) => t.b === id).sort(byLast)[0];
+const brow = (b) => { const t = latest(b.id), n = boardNews(b.id); return `<tr class="b"><td><button class="bname" data-into="${b.id}">${b.name}${b.closed ? ui.icon('lock', 'sm') : ''}</button><p class="about">${b.about}</p></td><td class="n">${b.closed ? '' : `${nf(b.n)}${n ? `<span class="newtag">${n} new</span>` : ''}`}</td><td class="l">${b.closed ? `<span class="ui-muted">${b.asked ? 'You asked to join' : `Closed group, ${b.members} members`}</span>` : `<button class="lt ${cls(t)}" data-open="${t.id}">${esc(t.t)}</button><span class="meta"><span>${esc(who(last(t)[0]))}</span><span>${ago(last(t)[1])}</span>${answer(t) ? solvedTag() : ''}</span>`}</td></tr>`; };
+H = { label: 'All boards', current: () => inside, board(id) { inside = id; H.draw(); scrollTo(0, 0); $('home').querySelector('h1').focus({ preventScroll: true }); }, home() { inside = ''; H.draw(); },
+  draw() {
+    H.label = inside ? B(inside)?.name : 'All boards';
+    if (!inside) { const nn = news().length;
+      $('home').innerHTML = `<main class="page"><div class="head"><h1 tabindex="-1">Boards</h1>${nn ? `<button class="ui-btn end" data-into="new">${nn} new since yesterday</button>` : '<span class="end ui-small ui-muted">Nothing new since your last visit</span>'}</div>
+        <table class="boards"><thead><tr><th scope="col">Board</th><th scope="col" class="c-n">Topics</th><th scope="col" class="c-l">Latest</th></tr></thead>${GROUPS.map((g, i) => `<tbody><tr><th colspan="3" scope="colgroup">${g}</th></tr>${BOARDS.filter((b) => b.g === i).map(brow).join('')}</tbody>`).join('')}</table>
+        <p class="foot"><span>${PEOPLE} members</span><span>${ALL} topics</span><button class="ui-link plainbtn" data-rules>Community rules</button></p></main>`; return; }
+    if (inside === 'new') { const l = news().sort(byLast); H.label = 'New since yesterday';
+      $('home').innerHTML = `<main class="page inboard"><div class="topic__bar"><button class="ui-btn ui-btn--ghost" data-out>${ui.icon('arrow-left')}All boards</button></div><div class="head"><h1 tabindex="-1">New since yesterday</h1></div>${l.length ? rowsOf(l) : `<div class="ui-empty"><i data-ui-art="done"></i><h3>You have seen everything</h3><p>New topics and replies turn up here.</p></div>`}</main>`; return; }
+    const b = B(inside), l = topics.filter((t) => t.b === inside && !t.old).sort((x, y) => +!!y.pin - +!!x.pin || byLast(x, y)), old = OLD.filter((t) => t.b === inside);
+    $('home').innerHTML = `<main class="page inboard"><div class="topic__bar"><button class="ui-btn ui-btn--ghost" data-out>${ui.icon('arrow-left')}All boards</button>${b.closed ? '' : `<button class="ui-btn ui-btn--ghost" data-mail aria-pressed="${!!b.mail}">${ui.icon('bell')}${b.mail ? 'Following' : 'Follow board'}</button>`}</div>
+      <div class="head"><h1 tabindex="-1">${b.name}</h1><p>${b.about}</p></div>${b.closed ? closedPanel(b) : (b.quiet ? `<p class="lead">A small board. 28 people get an email about every new topic, so a question here is read.</p>` : '') + rowsOf(l.concat(old), { board: false }) + `<p class="foot"><span>The newest ${l.length + old.length} of ${nf(b.n)}</span><button class="ui-link plainbtn" data-find>Search for older ones</button></p>`}</main>`;
+  } };
+document.addEventListener('click', (e) => { const x = e.target.closest('[data-into], [data-out], [data-mail]'); if (!x) return;
+  if (x.dataset.into) { H.y = scrollY; H.from = x.dataset.into; H.board(x.dataset.into); } else if ('out' in x.dataset) { inside = ''; H.draw(); scrollTo(0, H.y || 0); document.querySelector(`[data-into="${H.from}"]`)?.focus({ preventScroll: true }); }
+  else { const b = B(inside); b.mail = !b.mail; H.draw(); document.querySelector('[data-mail]').focus({ preventScroll: true }); ui.toast(b.mail ? `You get an email about every new topic in ${b.name}` : `No more emails about ${b.name}`); } });
+if (ui.state === 'board-open') inside = 'pay'; if (ui.state === 'closed-board') inside = 'pro'; if (ui.state === 'quiet-board') inside = 'nfp'; if (ui.state === 'up-to-date') topics.forEach((t) => { t.seen = NOW; });
+H.draw();
+</script>
+</body>
+</html>

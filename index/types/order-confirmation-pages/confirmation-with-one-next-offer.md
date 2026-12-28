@@ -89,3 +89,4 @@ The three facts become three rows. The picture turns into a strip of 132 px abov
 - [Receipt confirmation page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/receipt-confirmation.md): The page is the receipt: number, items, tax and address on one sheet you can print.
 - [What happens next page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/what-happens-next.md): A dated list shows every step after the order, and marks the ones you have to do.
 - [Try first, sign up later](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/after-the-first-use.md) in Sign-up and joining: Use the product without an account. Enter an email to save your work.
+- [Full cart page](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.

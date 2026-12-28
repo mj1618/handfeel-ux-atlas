@@ -4,7 +4,7 @@
 All steps in one card on the home page, with the next one open.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: New accounts with 4 to 7 short steps and a home page people come back to.
 - Avoid when: There are more than 7 steps, or people spend their day on other pages than home.
@@ -41,13 +41,15 @@ Rebuild it with the product's own components. Not tested yet.
 - When the answer arrives, its row changes and a message offers the step it unlocked. An open step the person could be working on stays open
 - Optional steps say so and have “Skip this step”, with undo. Skipped counts as settled, not as done
 - “Hide steps” folds the card to one line with the count and the next step. It stays folded on the next visit and stays on the page until the end
+- Folded, the line turns red when something is wrong: “Needs a fix: connect your bank account”
 - Closing the finished guide removes it for good, after an undo of 6 seconds
+- The form for a fix opens with the refused value selected and the reason under the field. The same value is not accepted again
 
 ## States
 
 - First visit: 1 of 6 done, second step open
 - Half done: a step done by a colleague says “Done by Marcus Lee”
-- Waiting: everything else done, bank row with a clock, the locked step says what it waits for
+- Waiting: everything else done, the bank row open with a clock, when it was sent and “Nothing for you to do”; the locked step says what it waits for
 - Problem: red mark, “Needs a fix”, what the bank refused, and a button that opens the form with the old value
 - Hidden: one line, “2 of 6 done. Next: connect your bank account”, and “Show steps”
 - Done: what is set up, what was skipped and where to find it, one button
@@ -92,3 +94,11 @@ Same card, 12 px from the edge. The time moves under the name, the picture goes,
 - [Required steps, then optional ones](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/musts-then-extras.md): Three required steps, then “You can start now”, and only then the optional ones.
 - [Set-up guide as home](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/set-up-guide-as-home.md) in App home pages: Shows the set-up steps that are left until the account is ready to use.
 - [First-use empty state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
+
+## Tested by agents, not by people
+
+- Feel: Calm and direct: one button to press, and even a locked row gives a useful answer.
+- Reached 10 of 10 goals, 2.3 presses on average, ease 6.8 of 7
+- Easy: The next thing to do is open, with its button; A locked row links to what it waits for; Folding and unfolding
+- Hard: Six rows and an open step push the figures of the home page below 600 px
+- Verdict: ship

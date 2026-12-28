@@ -136,7 +136,7 @@ const money = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2 
 const $ = (id) => document.getElementById(id);
 const LONG = ['Today', 'Tomorrow', 'Wednesday', 'Thursday', 'Saturday', 'Monday 4 January', 'Tuesday 5 January'];
 /* zone: days | rows | open. place remembers the row of every day. */
-let zone = 'rows', day = 0, dayAt = 0, place = {}, act = 0, failOnce = true, ready = { 0: 1, 1: 1, 2: 1 }, state = '', wait = 0, sayT = 0, opened = null;
+let zone = 'rows', day = 0, dayAt = 0, place = {}, act = 0, failOnce = true, ready = { 0: 1, 1: 1, 2: 1 }, state = '', wait = 0, sayT = 0, opened = null, enter = false, changed = 0;
 let lists = {};
 const rowsOf = (d) => (lists[d] ??= ORDERS.filter((o) => o.day === d && !o.done));
 const left = (d) => rowsOf(d).filter((o) => !o.done).length;
@@ -146,12 +146,12 @@ function paintDays() {
     + `<button class="lt-mic" data-d="7" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>Say a customer</button>`;
 }
 function load(d) {
-  day = d; clearTimeout(wait);
+  day = d; enter = false; clearTimeout(wait);
   if (ready[d]) { state = ''; paintRows(); return; }
   state = 'loading'; paintRows();
   wait = setTimeout(() => {
     if (d === 5 && failOnce) { failOnce = false; state = 'error'; } else { ready[d] = 1; state = ''; }
-    paintRows(); focus();
+    paintRows(); if (enter && zone === 'days') zone = 'rows'; enter = false; focus();
   }, 900);
 }
 function paintRows() {
@@ -178,28 +178,31 @@ function focus(real = true) {
   }
 }
 function openOrder(o) {
-  opened = o; zone = 'open'; act = 0; $('open').hidden = $('dim').hidden = false;
+  opened = o; changed = Date.now(); clearTimeout(sayT); $('say').hidden = true; zone = 'open'; act = 0; $('open').hidden = $('dim').hidden = false;
   $('open').innerHTML = `<h2 id="oName">${o.name}</h2><dl><dt>Order</dt><dd>#${o.id}, ${money(o.total)}</dd><dt>Pack</dt><dd>${items(o.items)}</dd><dt>Deliver</dt><dd>${LONG[o.day]}</dd>${o.note ? `<dt>Note</dt><dd>${o.note}</dd>` : ''}</dl><div class="lt-acts"><button class="lt-btn" tabindex="-1">${o.done ? 'Not packed yet' : 'Mark as packed'}</button><button class="lt-btn" tabindex="-1">Close</button></div>`;
   focus();
 }
 function close() { zone = 'rows'; $('open').hidden = $('dim').hidden = true; focus(); }
 function toggle() {
-  const o = opened; o.done = !o.done; const keep = $('rows').style.transform;
+  const o = opened; o.done = !o.done; changed = Date.now(); const keep = $('rows').style.transform;
   paintDays(); paintRows(); $('rows').style.transform = keep; close(); say(o.done ? `${o.name} is packed` : `${o.name} is back on the list`);
 }
 function say(t, ms = 3200) { clearTimeout(sayT); $('say').textContent = t; $('say').hidden = false; hf.announce(t); sayT = setTimeout(() => { $('say').hidden = true; }, ms); }
 function ok() {
+  /* The second press of a double press must not pack an order nobody has seen yet, or open it again. */
+  if (Date.now() - changed < 500) return;
   if (zone === 'open') return act ? close() : toggle();
   if (zone === 'days') { if (dayAt === 7) return say('Listening. Say a customer or a day', 5000); return right(); }
   if (state === 'error') return load(day);
   const o = rowsOf(day)[place[day] || 0]; if (o && !state) openOrder(o);
 }
-function right() { if (zone === 'days' && dayAt < 7 && state !== 'loading' && (state === 'error' || rowsOf(day).length)) { zone = 'rows'; focus(); } }
+/* Right while a day still loads is not lost: the focus goes in as soon as the rows are there. */
+function right() { if (zone !== 'days') return; if (state === 'loading') { enter = true; return; } if (state === 'error' || rowsOf(day).length) { zone = 'rows'; focus(); } }
 function move(key) {
   if (zone === 'open') { act = key === 'ArrowLeft' ? 0 : key === 'ArrowRight' ? 1 : act; return focus(); }
   if (key === 'ArrowRight') return right();
   if (key === 'ArrowLeft') { if (zone === 'rows') { zone = 'days'; dayAt = day; focus(); } return; }
-  const d = key === 'ArrowDown' ? 1 : -1;
+  const d = key === 'ArrowDown' ? 1 : -1; enter = false;
   if (zone === 'days') { const to = Math.max(0, Math.min(7, dayAt + d)); if (to === dayAt) return; dayAt = to; if (to < 7) { load(to); paintDays(); } }
   else if (!state) place[day] = Math.max(0, Math.min(rowsOf(day).length - 1, (place[day] || 0) + d));
   focus();
@@ -207,7 +210,7 @@ function move(key) {
 addEventListener('keydown', (e) => {
   if (e.key.startsWith('Arrow')) { e.preventDefault(); move(e.key); }
   else if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) ok(); }
-  else if (e.key === 'Escape') { if (zone === 'open') close(); else if (zone === 'rows') move('ArrowLeft'); }
+  else if (e.key === 'Escape') { if (zone === 'open') close(); else if (zone === 'rows') move('ArrowLeft'); else if (dayAt === 7) { dayAt = day; focus(); } }
   else if (e.key === 'Tab') { e.preventDefault(); if (zone === 'open') act = 1 - act; else if (zone === 'rows') { zone = 'days'; dayAt = day; } else return right(); focus(); }
 });
 $('lt').addEventListener('click', (e) => {

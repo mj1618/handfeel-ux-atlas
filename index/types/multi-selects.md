@@ -3,14 +3,14 @@
 
 Let someone pick several things from a list, and see what they picked.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 80 of 100, which is how likely a normal product needs this. Also called: multi select, multiselect dropdown, checkbox dropdown, tag input, token field, chips input, label picker, recipients field, transfer list, dual list box.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If people read through the options, as in a filter or a setting: **Checkbox dropdown** (`ticks-with-a-count`). It stays one line high however many are ticked. With fewer than about eight options, show the checkboxes on the page instead.
-- If people know the names and pick up to about ten: **Multi-select with chips** (`chips-in-the-field`). Three letters and Enter adds one, and every choice stays readable.
+- If people read through the options, as in a filter or a setting: **Checkbox dropdown** (`ticks-with-a-count`). One line high however many are ticked, and a search plus one press takes a whole team. Under eight options, show the checkboxes on the page.
+- If people know the names and pick up to about ten: **Multi-select with chips** (`chips-in-the-field`). Three letters and Enter adds one, and every choice stays readable. For whole teams use the checkbox dropdown.
 - If each pick needs its own role, quantity or date: **Search and add to a list** (`rows-under-the-search`). A row has room for the detail and for a long name.
 - If A team shares the labels and may add new ones: **Tag picker** (`shared-tags`). It shows a near match before it makes a duplicate, and tags several records at once.
 - If the names arrive as text from an email or a spreadsheet: **Paste a list of emails** (`paste-a-messy-list`). One paste adds everybody and holds back only the entries that are wrong.
@@ -20,43 +20,43 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | You see without opening | Comfortable number | Add one | Add many | Add something new | On a phone |
 |---|---|---|---|---|---|---|
-| Checkbox dropdown | A count, or one name | 1 to all | Open, press | Select all, or all matches | No | Sheet from below |
-| Multi-select with chips | Every name, up to two rows | 1 to 12 | Type, Enter | Paste exact names | No | Same field, list under it |
-| Search and add to a list | Every name and its role | 1 to 40 | Type, Enter | One at a time | No | Same, in smaller rows |
+| Checkbox dropdown | A count, or one name | 1 to all | Open, press | Search, one tick for all | No | Sheet from below |
+| Multi-select with chips | Every name, up to two rows | 1 to 12 | Type, Enter | Retype for each, or paste names | No | Same field, list under it |
+| Search and add to a list | Every name and its role | 1 to 40 | Type, Enter | Retype for each person | No | Same, in smaller rows |
 | Tag picker | Every tag | 1 to 8 | Open, type, Enter | One tag on many records | Yes, after near matches | Sheet from below |
 | Paste a list of emails | Every name | 1 to 50 | Type, Enter | Paste any text | Yes, any valid email | One column, Paste button |
-| Transfer list | Both sides, in order | 5 to 100 | Double-click | Tick several, Add | No | One list, two views |
+| Transfer list | Both sides, in order | 5 to 100 | Search, Enter | Search, tick all, Add | No | One list, two views |
 
 ## Options
 
 ### 1. Checkbox dropdown (`ticks-with-a-count`)
 
-Closed, it says "6 people selected". Open, it is a searchable list of checkboxes. Best for: Filters, settings and form fields where people read through many options. Avoid when: The chosen names must be readable at all times, or each pick needs a detail.
+Closed, it says "6 people selected". Open, it is a searchable list of checkboxes. Best for: Filters, settings and form fields where people read through many options. Avoid when: The chosen names must be readable at all times, or each pick needs a detail. In the test: Calm and predictable. The best at taking many, the worst at a quick look: the names are always two presses away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/ticks-with-a-count.html)
 
 ### 2. Multi-select with chips (`chips-in-the-field`)
 
-Every pick becomes a removable chip inside the text field. Best for: Up to about ten picks that people can name from memory. Avoid when: Dozens of picks, long names, or options people have to browse to discover.
+Every pick becomes a removable chip inside the text field. Best for: Up to about ten picks that people can name from memory. Avoid when: Dozens of picks, long names, or options people have to browse to discover. In the test: The quickest for a few names you know, and nothing is hidden. For a whole team it turns into work.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/chips-in-the-field.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/chips-in-the-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/chips-in-the-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/chips-in-the-field.html)
 
 ### 3. Search and add to a list (`rows-under-the-search`)
 
-A search box on top; each pick becomes a row below with its own settings. Best for: Picks that each need a role, quantity, date or note: people with access, order lines, products in a bundle. Avoid when: A pick is just a name and space is short, or people want to tick ten in one go.
+A search box on top; each pick becomes a row below with its own settings. Best for: Picks that each need a role, quantity, date or note: people with access, order lines, products in a bundle. Avoid when: A pick is just a name and space is short, or people want to tick ten in one go. In the test: The clearest picture of who is in and with which role. It asks for a page of its own.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/rows-under-the-search.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/rows-under-the-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/rows-under-the-search-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/rows-under-the-search.html)
 
 ### 4. Tag picker (`shared-tags`)
 
-Tick tags from a shared list, or type a new one; near matches are shown first. Best for: Labels that many people use to find things again: customers, tickets, files, products. Avoid when: A record needs exactly one value from a fixed set; use a select or a status.
+Tick tags from a shared list, or type a new one; near matches are shown first. Best for: Labels that many people use to find things again: customers, tickets, files, products. Avoid when: A record needs exactly one value from a fixed set; use a select or a status. In the test: Quick, and careful about duplicates. A word it does not know is one Enter away from being a tag for everyone.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/shared-tags.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/shared-tags.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/shared-tags-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/shared-tags.html)
 
 ### 5. Paste a list of emails (`paste-a-messy-list`)
 
-Paste names and emails in any format; each becomes a chip, and bad ones are listed. Best for: Invitations, email recipients, adding a team, anything that arrives as text from somewhere else. Avoid when: Picks must come from a fixed list; use chips or ticks.
+Paste names and emails in any format; each becomes a chip, and bad ones are listed. Best for: Invitations, email recipients, adding a team, anything that arrives as text from somewhere else. Avoid when: Picks must come from a fixed list; use chips or ticks. In the test: One paste does the work of a dozen searches, and it says plainly what it could not read.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/paste-a-messy-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/paste-a-messy-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/paste-a-messy-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/paste-a-messy-list.html)
 
 ### 6. Transfer list (`two-lists`)
 
-Available on the left, selected on the right; move items across and put them in order. Best for: Long, careful choices where the order counts: columns of a report, a call rota, approval steps. Avoid when: Quick picks, fewer than about 20 options, or a narrow panel.
+Available on the left, selected on the right; move items across and put them in order. Best for: Long, careful choices where the order counts: columns of a report, a call rota, approval steps. Avoid when: Quick picks, fewer than about 20 options, or a narrow panel. In the test: Slow but sure. You see both sides and the order, and pay for it with half a page.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/two-lists.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/two-lists.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/two-lists-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/two-lists.html)
 
 ## Pitfalls
@@ -64,12 +64,39 @@ Available on the left, selected on the right; move items across and put them in 
 - The list closes after each pick, so five picks cost five openings. Keep it open.
 - Rows jump to the top when they are ticked, and the next press lands on the wrong one. Fix the order while the list is open.
 - Backspace deletes a whole chip without warning. Let the first press highlight it and the second remove it, and ignore a held key.
-- Select all ticks things that a search has hidden. Say what it covers: "Select the 8 that match".
+- Select all ticks things that a search has hidden. Say what it covers: "Select all 8 matches".
 - Clear all without a way back. Offer "Bring back 6" instead of asking for confirmation.
 - A limit that is only an error at the end. Say "2 more can be added" before it is reached.
 - One bad address in a pasted list throws the whole paste away.
 - Somebody who has left vanishes silently from a saved choice. Show them, say what happened, and offer Remove.
 - "All" is unclear: does it include who joins next month? Write "All 42 people" for today's, or offer "Everybody, also new people" as its own choice.
+
+## Test results
+
+agent-driven browser session, same goals on every option. Presses count clicks, taps and Enter or Escape, not typing. Numbers are for the version after the fixes, continuing from one goal to the next., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Taking a whole team or many at once: **Checkbox dropdown**. Seven people with three presses, on both widths. Chips and rows needed six and seven, and the same search typed every time.
+- Best for A few people whose names you know: **Multi-select with chips**. Three names with four presses, checked with none, and one press took a mistake back.
+- Best for Checking who is in, with a role for each: **Search and add to a list**. Names, emails and roles were on the page without a press, and a removed row became Undo in place.
+- Best for Labels a whole company shares: **Tag picker**. "remotee" led to Remote before a new tag was offered, and one press tagged three records.
+- Best for A list that already exists as text: **Paste a list of emails**. One paste added five people and counted the two who were in already.
+- Best for The order counts, or somebody may be forgotten: **Transfer list**. The only option that shows who is left out. It took the most room, and the most presses on a phone.
+
+Goals:
+1. Put three people on it whose names you know.
+2. One of them was a mistake. Take that one off and keep the rest.
+3. Before you go on, check by name everybody who is on it.
+4. Hard: get the whole engineering team on it.
+5. Look for somebody who is not there, and leave with nothing changed.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Checkbox dropdown | 5/5 | 3 | 5/5 | 6.2 | 5/5 | 3.4 | 5/5 | 6 | 0 |
+| Multi-select with chips | 5/5 | 2.6 | 5/5 | 6 | 5/5 | 2.4 | 5/5 | 5.8 | 1 |
+| Search and add to a list | 5/5 | 2.8 | 5/5 | 6 | 5/5 | 2.6 | 5/5 | 5.8 | 0 |
+| Tag picker | 5/5 | 2.2 | 5/5 | 5.8 | 5/5 | 2.2 | 5/5 | 6 | 0 |
+| Paste a list of emails | 5/5 | 1.6 | 5/5 | 6.4 | 5/5 | 1.8 | 5/5 | 5.6 | 0 |
+| Transfer list | 5/5 | 2.2 | 5/5 | 6.2 | 5/5 | 3 | 5/5 | 6 | 0 |
 
 ## Often used with it
 

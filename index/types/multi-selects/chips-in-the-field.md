@@ -4,12 +4,12 @@
 Every pick becomes a removable chip inside the text field.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Up to about ten picks that people can name from memory
 - Avoid when: Dozens of picks, long names, or options people have to browse to discover
 - Gains: Fastest for people who know the names; All choices readable without opening anything; Removing one takes one press
-- Costs: The field grows and pushes the form down; Weak for browsing: chosen and possible are in two places; Chip keys (Backspace, arrows) have to be learned
+- Costs: The field grows and pushes the form down, and it is weak for browsing; A whole team is slow: the text empties after each pick, so it is typed again for every person; Chip keys (Backspace, arrows) have to be learned
 - Seen in: Material UI autocomplete
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/chips-in-the-field.html (add `?state=typing`, `?state=already-added`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/chips-in-the-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/chips-in-the-field-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. One field that holds: the chips in the order they were picked, then the text cursor
 3. Each chip: name, cut off at 220 px with the full name and team on hover, and an x
 4. "+7 more" after two rows of chips, while the field is not in use
-5. Clear all (x) at the top right from two chips on
+5. One x at the top right: Clear all from two chips on; while something is typed it only clears the text
 6. Line under the field: the limit, and Undo after a removal
 7. Suggestion list under the field: name, and team at the end of the row
 
@@ -35,10 +35,10 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Order while typing: names that start with the text, then surnames, then the text anywhere in the name, then the team
-- Chosen people are listed too, greyed, with "Already added". When one of them is the best match they come first, their chip gets an outline, and no suggestion is current, so Enter cannot add the next name by mistake
+- Chosen people are listed too, greyed, with "Already added", and a team name finds them too. When one of them is the best match they come first, their chip gets an outline, and no suggestion is current, so Enter cannot add the next name by mistake
 - With nothing typed no suggestion is current, so Enter never adds one by accident
 - Folding: at most two rows including "+7 more". Pressing it, or the field, shows all; leaving folds again
-- After a removal the line says "Emma Wilson removed. Undo" until the next addition; Undo restores the old position
+- After a removal the list closes and the line says "Emma Wilson removed. Undo" until the next addition; Undo restores the old position. A double press on an x removes one, not the neighbour that slides into its place
 - Limit: "Up to 12 people" from the start, "2 more can be added" from ten, "That is all 12. Remove one to add another." at twelve; the list then shows only that
 - Pasting text with commas, semicolons, tabs or line ends adds every exact name; what is unknown stays in the box and is named in an error. What does not fit under the limit is counted
 - Text left behind on leaving is kept, with the error "Nobody is called “emm”. Pick a name from the list."
@@ -58,10 +58,10 @@ Rebuild it with the product's own components. Not tested yet.
 - Enter: add the current suggestion
 - Comma: add, when the text is exactly a name
 - Backspace or Left at the start of the text: step onto the last chip
-- On a chip: Left, Right, Home move; Backspace removes it and steps left, Delete removes it and steps right; End or Escape goes back to the text; typing a letter does too
+- On a chip: Left, Right, Home move; Backspace removes it and steps left, Delete removes it and steps right; End, Escape or a letter goes back to the text
 - A held Backspace stops at the highlight and removes nothing
 - Ctrl or Cmd Z with no text: undo the last removal
-- Escape: close the list
+- Escape: close the list, then empty the text
 
 ## On a phone
 
@@ -90,3 +90,12 @@ Same field with taller chips and rows of 48 px. The list opens directly under it
 - [Search and add to a list](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/rows-under-the-search.md): A search box on top; each pick becomes a row below with its own settings.
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
 - [Search with filter tokens](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/words-become-filters.md) in Search and results: Type status:unpaid and it turns into a filter chip inside the search field.
+
+## Tested by agents, not by people
+
+- Feel: The quickest for a few names you know, and nothing is hidden. For a whole team it turns into work.
+- Reached 10 of 10 goals, 2.5 presses on average, ease 5.9 of 7
+- Easy: Every pick is on show and one press from gone; Undo appears where you are looking; Backspace marks a chip before it removes it
+- Hard: Seven people meant typing the same three letters six times; The field had grown to six rows on the phone with eleven people
+- Still open: No way to add a whole team at once
+- Verdict: ship

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test results by date</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); min-height: 100dvh; display: flex; flex-direction: column; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } p, h1, h2, h3 { text-wrap: pretty; } h1 { text-wrap: balance; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); }
+  h1 { font-size: 28px; line-height: 34px; letter-spacing: -.02em; } h2 { font-size: var(--fs-16); line-height: 24px; } h3 { font-size: var(--fs-14); line-height: 20px; }
+  .ti { font-weight: var(--fw-medium); line-height: 20px; }
+  h1:focus, h2:focus, h3:focus { outline: 0; }
+  ul.bare, ol.bare { list-style: none; padding: 0; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; }
+  .fine { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .topline { border-bottom: 1px solid var(--line); } .topline .wrap { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; font-size: 15px; font-weight: var(--fw-strong); letter-spacing: -.01em; min-width: 0; } .brand svg { width: 24px; height: 24px; flex: none; color: var(--accent); }
+  .who { height: auto; min-height: 44px; padding: 4px 8px; } .who .ui-two { text-align: left; }
+  .other { border-bottom: 1px solid var(--line); background: var(--wash-accent); } .other .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-4); min-height: 44px; }
+  .head { display: grid; gap: var(--sp-2); padding: var(--sp-8) 0 var(--sp-6); } .head > p { color: var(--text-muted); line-height: 20px; max-width: 76ch; }
+  main { padding-bottom: var(--sp-12); }
+  .foot { margin-top: auto; border-top: 1px solid var(--line); padding: var(--sp-4) 0; } .foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-5); } .foot p { order: 2; margin-left: auto; } .foot .ui-btn:first-of-type { margin-left: -10px; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-12); align-items: start; } .side { display: grid; gap: var(--sp-8); }
+  .part { display: grid; gap: var(--sp-3); align-content: start; min-width: 0; } .parts { display: grid; gap: var(--sp-10); }
+  .val { font-size: var(--fs-20); line-height: 26px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; } .val small { white-space: normal; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .rows > li { border-bottom: 1px solid var(--line); } .rows > li:last-child { border-bottom: 0; }
+  .line { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 52px; padding: 8px 0; } .line > .grow { flex: 1; min-width: 0; display: grid; gap: 2px; line-height: 20px; } .line b { font-weight: var(--fw-medium); }
+  button.line { border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } button.line:hover b { text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; } button.line .ui-icon { color: var(--text-muted); flex: none; } button.line:focus-visible { outline-offset: 2px; }
+  /* where a value lies: the block is the usual range */
+  .rb { position: relative; height: 58px; margin: 0; } .rb i { position: absolute; top: 26px; height: 10px; border-radius: 5px; } .rb .t { inset-inline: 0; background: var(--surface-2); } .rb .u { background: color-mix(in oklab, var(--accent) 34%, var(--surface)); }
+  .rb .m { width: 4px; height: 20px; top: 21px; margin-left: -2px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); } .rb .f { width: 1px; height: 18px; top: 22px; border-radius: 0; background: var(--line-field); }
+  .rb span { position: absolute; font-size: var(--fs-12); line-height: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text-muted); top: 41px; transform: translateX(-50%); } .rb .v { top: 0; color: var(--text); font-size: var(--fs-13); font-weight: var(--fw-strong); } .rb .fl { transform: none; padding-left: 5px; }
+  .rb--mini { width: 112px; height: 10px; flex: none; } .rb--mini i { top: 2px; height: 6px; } .rb--mini .m { height: 14px; top: -2px; }
+  .todo { display: grid; gap: var(--sp-2); } .todo li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; line-height: 20px; } .todo .ui-icon { color: var(--text-muted); }
+  .btns { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+  .said { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); line-height: 18px; } .said .ui-icon { color: var(--text-muted); }
+  .body { display: grid; gap: var(--sp-4); line-height: 20px; } .body .ui-dl { gap: 4px var(--sp-4); }
+  .prev { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); font-size: var(--fs-13); line-height: 18px; } .prev li { white-space: nowrap; font-variant-numeric: tabular-nums; } .prev span { color: var(--text-muted); }
+  .danger { color: var(--bad); }
+  .tc { position: relative; overflow: clip; overflow-clip-margin: 4px; } .tc svg { display: block; width: 100%; overflow: visible; touch-action: pan-y; border-radius: var(--r-sm); } .tc .band { fill: color-mix(in oklab, var(--accent) 13%, var(--surface)); } .tc .goal { stroke: var(--accent); stroke-width: 1.500; opacity: .7; } .tc .goalt { fill: var(--text-muted); font: 12px var(--font-ui); } .tc .ev { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; } .tc .evn { fill: var(--text); font: 12px var(--font-ui); } .tc .cur { stroke: var(--line-field); stroke-width: 1; }
+  .tc .ui-chart__tip { min-width: 150px; }
+  dialog .err { margin-top: var(--sp-2); }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 24px; line-height: 30px; } .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); } .head { padding: var(--sp-5) 0; } .foot .ui-btn { margin-left: -10px; } }
+  @media (max-width: 560px) { .topline .see, .who .ui-two small { display: none; } .topline .wrap { min-height: 56px; } .brand { font-size: 14px; line-height: 18px; } .who { padding-inline: 4px; } .who .ui-two { display: none; } .foot p { flex-basis: 100%; order: 0; } .topline .wrap { gap: var(--sp-2); } }
+  @media print { .topline .ui-btn, .foot, .head .btns, .noprint { display: none !important; } .split { display: block; } }
+  .ui-btn--link.in, .said .ui-btn--link { display: inline-flex; height: auto; min-height: 24px; padding: 0; margin: 0; font-size: inherit; line-height: inherit; vertical-align: baseline; }
+
+  .body, .top, .part, .block { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .sum { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .sum > div:first-child { flex: 1 1 320px; display: grid; gap: 2px; line-height: 20px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); margin: var(--sp-6) 0 var(--sp-3); }
+  .grid { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: auto; } .grid table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+  .grid :is(th, td) { padding: 8px 14px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font-weight: var(--fw-regular); line-height: 18px; vertical-align: middle; } .grid thead th { color: var(--text-muted); font-size: var(--fs-13); border-bottom-color: var(--line-press); } .grid thead th b { display: block; color: var(--text); font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .grid tr > :first-child { position: sticky; left: 0; z-index: 1; width: 230px; text-align: left; background: var(--surface); box-shadow: inset -1px 0 var(--line); } .grid td:nth-child(2) { color: var(--text-muted); } .grid .new { background: var(--wash-accent); } .grid tr.g > * { padding: 14px 14px 6px; font-size: var(--fs-13); color: var(--text-muted); } .grid tr.g > :first-child { font-weight: var(--fw-strong); color: var(--text); } .grid tbody tr:last-child > * { border-bottom: 0; } .grid tr.g .new { background: var(--wash-accent); }
+  .grid tr.what td { white-space: normal; font-size: var(--fs-12); line-height: 16px; color: var(--text); width: 118px; vertical-align: top; } .grid :is(td, th):nth-child(n+3) { width: 118px; min-width: 104px; } .grid tr.what th { vertical-align: top; color: var(--text-muted); font-size: var(--fs-13); } .grid small { font-size: var(--fs-12); }
+  .grid.few { width: fit-content; max-width: 100%; } .grid.few td:nth-child(2) { min-width: 130px; }
+  .tn { display: grid; gap: 1px; width: 100%; min-height: 36px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; align-content: center; cursor: pointer; white-space: normal; } .tn b { font-weight: var(--fw-medium); } .tn:hover b { text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; } .tn .fine .u { display: none; }
+  .out { display: inline-grid; justify-items: end; } .out b { font-weight: var(--fw-strong); } .out small { color: var(--text); padding: 0 5px; margin-right: -5px; border-radius: var(--r-sm); background: var(--surface-2); } .new .out small { background: var(--surface); }
+  .note { margin-top: var(--sp-3); } .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-10) var(--sp-12); margin-top: var(--sp-10); }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .grid { margin: 0 -16px; border-inline: 0; border-radius: 0; } .grid tr > :first-child { width: 148px; min-width: 148px; padding-left: 16px; } .grid :is(th, td):nth-child(2):not([colspan]) { display: none; } .tn { min-height: 44px; } .tn .fine .u { display: block; } .tools .ui-segment { display: flex; flex: 1 1 100%; } .tools .ui-segment button { flex: 1; padding: 0 6px; } .sum { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<div id="page" style="display:contents"></div>
+<div class="ui-menu ui-menu--sheet" id="people" popover aria-label="Whose record"></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="panel" aria-label="Details"></dialog>
+<dialog class="ui-dialog" id="box" aria-label="Form"></dialog>
+<script>
+/* This layout */
+function setup(state) { S.f = state === 'outside-only' ? 'out' : 'all'; if (state === 'first-test') { P.tests.forEach((t) => { t.v = t.v.slice(-1); }); P.did = P.did.slice(-1); P.bp = P.bp.slice(-1); } }
+function switched() { S.f = 'all'; }
+function gridData() {
+  const dates = [...new Set(P.tests.flatMap((t) => t.v.map((x) => x.d)))].sort().reverse();
+  const rows = P.tests.map((t) => ({ id: t.id, t, name: t.name, tech: t.tech, unit: t.unit, usual: usual(t), group: t.group, at: (d) => { const p = t.v.find((x) => x.d === d); if (!p) return null; if (p === last(t) && t.state === 'lab') return { wait: 'At the lab' }; if (p === last(t) && hidden(t)) return { wait: t.state === 'call' ? 'We call you' : 'Not read yet' }; return { text: num(p.v, t.dp), side: side(t, p.v) }; } }));
+  if (P.bp.length) rows.push({ id: 'bp', name: 'Blood pressure', tech: 'at the visit', unit: 'mmHg', usual: 'under 140/90', group: 'Heart and sugar', at: (d) => { const p = P.bp.find((x) => x.at === 'at the clinic' && (x.d === d || (x.d === '2026-12-18' && d === dates[0]))); return p ? { text: `${p.v}/${p.v2}`, side: p.v >= 140 || p.v2 >= 90 ? 'high' : '' } : null; } });
+  return { dates, rows };
+}
+function view() {
+  const { dates, rows } = gridData(), act = P.tests.find((t) => t.state === 'act'), call = P.tests.find((t) => t.state === 'call'), wait = P.tests.filter((t) => t.state === 'wait'), n = P.tests.length;
+  const isOut = (r) => { const c = r.at(dates[0]); return c && c.side; }, shown = rows.filter((r) => S.f === 'all' || (S.f === 'out' ? isOut(r) : dates.some((d) => r.at(d)?.side))), groups = [...new Set(shown.map((r) => r.group))], nOut = rows.filter(isOut).length;
+  const did = P.did.map((e) => ({ ...e, col: [...dates].reverse().find((d) => ms(d) + 14 * 864e5 >= ms(e.d)) ?? dates[0] })), next = (d) => did.filter((e) => e.col === d);
+  const cell = (c, i) => `<td class="${i ? '' : 'new'}">${!c ? '<span class="ui-muted" role="img" aria-label="Not tested">·</span>' : c.wait ? `<span class="ui-muted">${c.wait}</span>` : c.side ? `<span class="out"><b>${c.text}</b><small>${c.side}</small></span>` : c.text}</td>`;
+  const tsv = [['Test', 'Unit', 'Usual', ...dates], ...rows.map((r) => [r.name, r.unit, r.usual, ...dates.map((d) => { const c = r.at(d); return c ? c.text ? c.text + (c.side ? ` (${c.side})` : '') : c.wait : ''; })])].map((r) => r.join('\t')).join('\n');
+  return `<div class="head"><h1 tabindex="-1">${P.id === 'helen' ? 'Your' : P.his} test results by date</h1><p>${count(n, 'test')}${P.bp.length ? ' and blood pressure' : ''}, ${count(dates.length, 'date')}${dates.length > 1 ? ', newest first' : ''}. ${S.waiting ? 'The newest results are not read yet.' : `${P.doctor} read the newest ones on ${day(P.read)}.`}</p></div>
+    ${act || call ? `<section class="sum"><div><b>${call ? call.head : `1 of ${n} needs something from you: your iron is low, ${num(last(act).v)} ${act.unit}`}</b><span class="fine">${call ? 'She calls you today between 4 and 5 pm' : S.booked ? `Blood test booked for ${S.booked}` : 'Take one tablet every second day, and have the test again in the week of 22 March'}</span></div><div class="btns">${act && !S.booked && !call ? '<button class="ui-btn ui-btn--primary" data-act="book">Book the March blood test</button>' : ''}<button class="ui-btn" data-act="test:${(call || act).id}">What it means</button></div></section>` : ''}
+    <div class="tools"><span class="ui-segment" role="group" aria-label="Rows"><button type="button" aria-pressed="${S.f === 'all'}" data-act="rows:all">All ${rows.length}</button><button type="button" aria-pressed="${S.f === 'out'}" data-act="rows:out">Outside usual ${nOut}</button><button type="button" aria-pressed="${S.f === 'ever'}" data-act="rows:ever">Ever outside ${rows.filter((r) => dates.some((d) => r.at(d)?.side)).length}</button></span><button class="ui-btn" data-ui-copy="${esc(tsv)}">${ui.icon('copy')}Copy table</button></div>
+    ${shown.length ? `<div class="grid ${dates.length < 4 ? 'few' : ''}" tabindex="0" role="region" aria-label="Results by date, scrolls sideways"><table><thead><tr><th scope="col">Test</th><th scope="col">Usual</th>${dates.map((d, i) => `<th scope="col" class="${i ? '' : 'new'}"><b>${month(d)}</b>${dt(d).getDate()} ${MON[dt(d).getMonth()]}</th>`).join('')}</tr></thead><tbody>
+      ${did.length ? `<tr class="what"><th scope="row">What was done</th><td></td>${dates.map((d, i) => `<td class="${i ? '' : 'new'}">${next(d).map((e) => e.t.replace('Dose raised to 5 mg', 'Blood pressure dose raised to 5&nbsp;mg').replace(/^Tablets/, 'Blood pressure tablets').replace('Daily walk started', 'Daily walks')).join('<br>')}</td>`).join('')}</tr>` : ''}
+      ${groups.map((g) => `<tr class="g"><th scope="rowgroup">${g}</th><td></td>${dates.map((d, i) => `<td class="${i ? '' : 'new'}"></td>`).join('')}</tr>${shown.filter((r) => r.group === g).map((r) => `<tr><th scope="row"><button type="button" class="tn" data-act="${r.id === 'bp' ? 'topic:bp' : `test:${r.id}`}" data-from="grid"><b>${r.name}</b><span class="fine">${r.tech === r.name ? '' : `${r.tech}, `}${r.unit}<span class="u">usual ${r.usual}</span></span></button></th><td>${r.usual}</td>${dates.map((d, i) => cell(r.at(d), i)).join('')}</tr>`).join('')}`).join('')}</tbody></table></div>`
+      : '<div class="ui-empty"><h3>Nothing is outside the usual range</h3><p>Every result that has been read is where it should be.</p><div class="ui-empty__actions"><button class="ui-btn" data-act="rows:all">Show all tests</button></div></div>'}
+    <p class="fine note">“Low” and “high” mean outside the range of most healthy people. It does not always mean that something is wrong. Press a test to read what yours means.${wait.length === 1 ? ' Vitamin D came yesterday and has not been read by a doctor yet.' : ''}</p>
+    <div class="cols">${nextList()}${restList(P.bp.length ? ['bp', 'medicines', 'allergies', 'conditions', 'vaccines', 'history'] : ['medicines', 'allergies', 'conditions', 'vaccines', 'history'])}</div>`;
+}
+function after() { ACT.rows = (f) => { S.f = f; draw(); ui.say(`${count(document.querySelectorAll('.tn').length, 'test')} shown`); }; }
+
+/* The same record, dialogs and small parts in every layout of this type */
+const esc = ui.escape, ic = (n, s) => ui.icon(n, s || 'sm'), $ = (s, r = document) => r.querySelector(s), byId = (id) => document.getElementById(id);
+const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), DOW = 'Sun Mon Tue Wed Thu Fri Sat'.split(' '), TODAY = '2026-12-28';
+const dt = (iso) => ui.date.fromIso(iso), ms = (iso) => +dt(iso);
+const day = (iso, year = true) => { const d = dt(iso); return `${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}${year ? ' ' + d.getFullYear() : ''}`; };
+const month = (iso) => `${MON[dt(iso).getMonth()]} ${iso.slice(0, 4)}`;
+
+/* ---- The record. One set of data for every layout of this type ---- */
+const D6 = ['2022-12-05', '2023-12-04', '2024-12-09', '2025-12-08', '2026-06-15', '2026-12-21'];
+const vals = (...v) => v.map((x, i) => x === null ? null : { d: D6[i], v: x }).filter(Boolean);
+const record = () => ({
+  helen: {
+    id: 'helen', name: 'Helen Marsh', you: 'You', init: 'HM', tone: 4, born: '1972-03-12', age: 54, his: 'Your', doctor: 'Dr Nair', taken: '2026-12-21', read: '2026-12-22',
+    allergies: [{ name: 'Penicillin', what: 'Rash and swollen face within an hour. Do not take it, or amoxicillin.', since: '2003', serious: true }],
+    allergiesAsked: '2026-12-18',
+    conditions: [{ name: 'High blood pressure', line: 'Since December 2022. Under control since September.', now: true }, { name: 'Mild asthma', line: 'Since childhood. Only in cold air.', now: true }, { name: 'Low iron', line: 'Found on 22 December 2026. Treated with tablets.', now: true, fresh: true }, { name: 'Broken left wrist', line: 'September to November 2019. Healed.' }, { name: 'Sore right shoulder', line: 'July to September 2026. Better after physio.' }],
+    medicines: [{ id: 'per', name: 'Perindopril 5 mg', how: 'One tablet every morning', why: 'For blood pressure', since: '2026-06-15', by: 'Dr Nair' }, { id: 'iron', name: 'Iron tablets, 325 mg', how: 'One tablet every second day', why: 'For low iron', since: '2026-12-22', by: 'Dr Nair', fresh: true }, { id: 'sal', name: 'Salbutamol puffer', how: 'Two puffs when you cough in cold air', why: 'For the airways', since: '2021-05-03', by: 'your old clinic' }],
+    past: [{ name: 'Perindopril 2.5 mg', line: 'December 2022 to June 2026. Replaced by 5 mg.' }, { name: 'Paracetamol with codeine', line: 'Two weeks in October 2019, for the wrist.' }],
+    vaccines: [{ name: 'Flu', last: '2026-04-20', next: 'Again in April 2027' }, { name: 'COVID-19', last: '2025-10-15', next: 'Ask us if you want one' }, { name: 'Tetanus', last: '2019-09-30', next: 'Again in September 2029' }],
+    tests: [
+      { id: 'iron', name: 'Iron stores', tech: 'Ferritin', group: 'Blood and iron', unit: 'µg/L', lo: 30, hi: 200, min: 0, max: 250, state: 'act', head: 'Your iron is low', word: 'Low',
+        mean: 'Your body is running short of stored iron. This is common, and it explains why you have been tired since October. Your blood itself is still fine.',
+        todo: ['Take one iron tablet every second day. The prescription went to your pharmacy on 22 December.', 'Have this blood test again in the week of 22 March.'],
+        trend: 'Your iron stores have gone down for four years', trendMore: 'From 62 to 18. Tablets started on 22 December, and the next test in March shows if they work.', v: vals(62, 55, 41, 33, null, 18) },
+      { id: 'vitd', name: 'Vitamin D', tech: '25-hydroxy vitamin D', group: 'Thyroid and vitamins', unit: 'nmol/L', lo: 50, min: 0, max: 150, state: 'wait', arrived: '2026-12-27', head: 'Vitamin D has not been read yet', word: 'Just under',
+        mean: 'It came from the lab yesterday. Dr Nair reads it by Wed 30 December and writes what it means for you.', trend: 'Your vitamin D was in the usual range until last year', trendMore: 'The newest result has not been read by a doctor yet.', v: vals(null, null, 61, 57, null, 46) },
+      { id: 'liver', name: 'Liver', tech: 'ALT', group: 'Kidneys and liver', unit: 'U/L', hi: 35, min: 0, max: 160, far: 100, farText: 'looked into from 100', state: 'fine', head: 'Your liver is fine', word: 'Slightly high',
+        mean: 'It is 3 points above the usual range. That happens after a cold or a hard walk, and nobody needs to do anything. We look again at your next yearly check.', trend: 'Your liver value has hardly moved', trendMore: 'Three points above the usual range is nothing to treat.', v: vals(24, 26, 25, 29, null, 38) },
+      { id: 'hb', name: 'Red blood', tech: 'Haemoglobin', group: 'Blood and iron', unit: 'g/L', lo: 115, hi: 160, min: 80, max: 180, state: 'fine', head: 'Your red blood is fine', word: 'Usual', mean: 'You have enough red blood cells to carry oxygen, although your iron stores are low.', trend: 'Your red blood is inside the usual range', trendMore: 'It has gone down a little together with your iron.', v: vals(134, 133, 131, 129, null, 124) },
+      { id: 'sugar', name: 'Blood sugar over 3 months', tech: 'HbA1c', group: 'Heart and sugar', unit: 'mmol/mol', hi: 42, min: 20, max: 70, far: 48, farText: 'diabetes from 48', alt: { unit: '%', f: (x) => x * .0915 + 2.15, dp: 1 }, state: 'fine', head: 'Your blood sugar is fine', word: 'Usual', mean: 'No sign of diabetes. It is the same as in June.', trend: 'Your blood sugar is steady', trendMore: 'It has moved by 4 points in four years.', v: vals(37, 38, 39, 41, 40, 40) },
+      { id: 'ldl', name: 'Cholesterol', tech: 'LDL', group: 'Heart and sugar', unit: 'mmol/L', dp: 1, hi: 3, min: 0, max: 6, alt: { unit: 'mg/dL', f: (x) => x * 38.67, dp: 0 }, state: 'fine', head: 'Your cholesterol is fine', word: 'Usual', mean: 'This is the kind that can block blood vessels. Yours has gone down a little each year.', trend: 'Your cholesterol is going down', trendMore: 'It has been in the usual range since December 2025.', v: vals(3.3, 3.2, 3.1, 2.9, null, 2.8) },
+      { id: 'kidney', name: 'Kidneys', tech: 'eGFR', group: 'Kidneys and liver', unit: 'mL/min', lo: 60, min: 0, max: 120, state: 'fine', head: 'Your kidneys are fine', word: 'Usual', mean: 'They clean your blood well. We check this every year because of your blood pressure tablets.', trend: 'Your kidneys are steady', trendMore: 'The higher dose of June made no difference to them.', v: vals(91, 90, 90, 88, 88, 88) },
+      { id: 'pot', name: 'Potassium', tech: 'Potassium', group: 'Kidneys and liver', unit: 'mmol/L', dp: 1, lo: 3.5, hi: 5.2, min: 2.5, max: 6.5, state: 'fine', head: 'Your potassium is fine', word: 'Usual', mean: 'A salt that your blood pressure tablets can push up. They have not.', trend: 'Your potassium is steady', trendMore: 'It has stayed in the usual range on the higher dose.', v: vals(4.3, 4.4, 4.2, 4.5, 4.6, 4.5) },
+      { id: 'tsh', name: 'Thyroid', tech: 'TSH', group: 'Thyroid and vitamins', unit: 'mU/L', dp: 1, lo: .4, hi: 4, min: 0, max: 8, state: 'fine', head: 'Your thyroid is fine', word: 'Usual', mean: 'We looked because you were tired. Your thyroid is not the reason.', trend: 'Your thyroid is steady', trendMore: 'Both results are in the usual range.', v: vals(2.1, null, null, null, null, 2.3) }
+    ],
+    bp: [['2022-12-05', 158, 98, 1], ['2023-12-04', 144, 92, 1], ['2024-12-09', 148, 93, 1], ['2025-12-08', 152, 94, 1], ['2026-01-12', 150, 92], ['2026-02-09', 151, 93], ['2026-03-16', 148, 92], ['2026-04-13', 149, 93], ['2026-05-11', 150, 92], ['2026-06-15', 152, 94, 1], ['2026-07-06', 146, 90], ['2026-08-03', 142, 88], ['2026-09-07', 139, 87], ['2026-10-05', 138, 86], ['2026-11-02', 136, 85], ['2026-12-07', 135, 84], ['2026-12-18', 132, 84, 1]].map(([d, v, v2, c]) => ({ d, v, v2, at: c ? 'at the clinic' : 'at home' })),
+    did: [{ d: '2022-12-12', t: 'Tablets started', on: 'bp' }, { d: '2026-06-15', t: 'Dose raised to 5 mg', on: 'bp' }, { d: '2026-08-10', t: 'Daily walk started', on: 'bp' }, { d: '2026-12-22', t: 'Iron tablets started', on: 'iron' }],
+    next: [{ id: 'read', d: '2026-12-30', when: 'By Wed 30 Dec', t: 'Dr Nair reads your vitamin D result', s: 'You get a message.' }, { id: 'nurse', d: '2027-01-19', when: 'Tue 19 Jan 2027, 9:20 am', t: 'Blood pressure check', s: 'With nurse Femi Adeyemi, 10 minutes. Bring your home readings.' }, { id: 'iron', d: '2027-03-22', when: 'Week of 22 Mar 2027', t: 'Iron blood test', s: 'Shows if the tablets work.', book: true }, { id: 'year', d: '2027-12-06', when: 'December 2027', t: 'Yearly check', s: 'We write to you in November.' }],
+    events: [
+      ['2026-12-27', 'test', 'Vitamin D result arrived', 'Not read by a doctor yet', 'Meadow Street', 'test:vitd'],
+      ['2026-12-22', 'medicine', 'Iron tablets started', 'One every second day, for low iron', 'Dr Priya Nair', 'topic:medicines'],
+      ['2026-12-21', 'test', 'Yearly blood test, 9 results', 'Iron is low. The others are fine, one is not read yet', 'Meadow Street', 'topic:results'],
+      ['2026-12-18', 'visit', 'Yearly check', 'Tired since October. Blood pressure 132/84, which is good', 'Dr Priya Nair', '', 'You said that you have been tired since October and sleep well. Dr Nair ordered a blood test with iron and thyroid. Your blood pressure is under the goal, so the dose stays the same.'],
+      ['2026-09-09', 'letter', 'Letter from the physiotherapist', 'Six sessions finished. The shoulder moves freely again', 'Eastgate Physio', '', 'Helen can lift the right arm fully and without pain. She goes on with two exercises at home. No further sessions are needed.'],
+      ['2026-08-10', 'visit', 'Phone call about blood pressure', 'Agreed on a 20 minute walk each day', 'Nurse Femi Adeyemi', '', 'Home readings are falling since the higher dose. You chose walking as the thing to add.'],
+      ['2026-07-20', 'visit', 'Sore right shoulder', 'Sent to the physiotherapist. No scan needed', 'Dr Tom Albrecht', '', 'Pain when lifting the arm, for three weeks, after painting a ceiling. Rest from lifting and six sessions of physio.'],
+      ['2026-06-15', 'medicine', 'Perindopril raised to 5 mg', 'Blood pressure was 152/94 on the lower dose', 'Dr Priya Nair', 'topic:medicines'],
+      ['2026-06-15', 'test', 'Blood test, 3 results', 'Kidneys, potassium and blood sugar were fine', 'Meadow Street', 'topic:results'],
+      ['2026-04-20', 'vaccine', 'Flu vaccination', 'Left arm', 'Meadow Street', 'topic:vaccines'],
+      ['2025-12-08', 'visit', 'Yearly check', 'Blood pressure 152/94. Home readings agreed', 'Dr Priya Nair', '', 'Blood tests were all in the usual range. You borrowed a blood pressure meter to measure at home once a month.'],
+      ['2025-10-15', 'vaccine', 'COVID-19 vaccination', 'Left arm', 'Station Pharmacy', 'topic:vaccines'],
+      ['2025-04-14', 'vaccine', 'Flu vaccination', 'Right arm', 'Meadow Street', 'topic:vaccines'],
+      ['2024-12-09', 'visit', 'Yearly check', 'Blood pressure 148/93. Blood tests fine', 'Dr Priya Nair', '', 'The dose stayed the same. Dr Nair asked you to use less salt.'],
+      ['2023-12-04', 'visit', 'Yearly check', 'Blood pressure 144/92. Blood tests fine', 'Dr Priya Nair', '', 'You had no side effects from the tablets.'],
+      ['2022-12-12', 'medicine', 'Perindopril 2.5 mg started', 'For high blood pressure', 'Dr Priya Nair', 'topic:medicines'],
+      ['2022-12-05', 'visit', 'First visit at Meadow Street', 'High blood pressure found, 158/98', 'Dr Priya Nair', '', 'Three readings on the same day were high. Blood and urine tests showed no damage.'],
+      ['2019-11-12', 'letter', 'Letter from the fracture clinic', 'The wrist has healed. No more visits', 'Northside Hospital', '', 'The X-ray shows that the bone has joined in a good position. Helen can use the hand as before.'],
+      ['2019-09-30', 'vaccine', 'Tetanus vaccination', 'Given in the emergency department', 'Northside Hospital', 'topic:vaccines'],
+      ['2019-09-30', 'hospital', 'Broken left wrist', 'Fell from a bicycle. Six weeks in plaster', 'Northside Hospital', '', 'X-ray: a clean break close to the hand. Set without an operation, home on the same day.'],
+      ['2003-05-14', 'hospital', 'Allergic reaction to penicillin', 'Rash and swollen face, one night in hospital', 'Northside Hospital', 'topic:allergies']
+    ],
+    gaps: { '2022-12-05': { t: 'Nothing here for 3 years', s: 'December 2019 to November 2022. You went to another clinic then, and its records were never sent to us.', ask: true }, '2019-11-12': null, '2019-09-30': { t: 'Nothing here for 16 years', s: 'June 2003 to August 2019. Older visits were kept on paper.' } }
+  },
+  oscar: {
+    id: 'oscar', name: 'Oscar Marsh', you: 'Your son', init: 'OM', tone: 2, born: '2017-08-04', age: 9, his: 'Oscar\'s', doctor: 'Dr Albrecht', taken: '2026-11-05', read: '2026-11-06',
+    allergies: [], allergiesAsked: '2026-11-02', conditions: [{ name: 'Hay fever', line: 'Since spring 2023', now: true }],
+    medicines: [{ id: 'syr', name: 'Cetirizine syrup', how: '5 ml in the evening, on days with a runny nose', why: 'For hay fever', since: '2023-09-18', by: 'Dr Albrecht' }], past: [],
+    vaccines: [{ name: 'Flu', last: '2026-04-20', next: 'Again in April 2027' }, { name: 'Whooping cough, tetanus, diphtheria', last: '2021-08-16', next: 'At school, in year 7' }],
+    tests: [{ id: 'iron', name: 'Iron stores', tech: 'Ferritin', group: 'Blood and iron', unit: 'µg/L', lo: 20, hi: 140, min: 0, max: 200, state: 'fine', head: 'Oscar\'s iron is fine', word: 'Usual', mean: 'We looked because he was pale after a cold. He has plenty of iron.', trend: 'One result so far', trendMore: 'It is in the usual range for his age.', v: [{ d: '2026-11-05', v: 44 }] }],
+    bp: [], did: [], next: [{ id: 'flu', d: '2027-04-19', when: 'April 2027', t: 'Flu vaccination', s: 'We write to you in March.' }],
+    events: [['2026-11-05', 'test', 'Iron blood test', 'In the usual range', 'Meadow Street', 'topic:results'], ['2026-11-02', 'visit', 'Pale and tired after a cold', 'Blood test ordered. Nothing else found', 'Dr Tom Albrecht', '', 'Ears, throat and chest are clear. He is growing well, 134 cm and 29 kg.'], ['2026-04-20', 'vaccine', 'Flu vaccination', 'Nose spray', 'Meadow Street', 'topic:vaccines'], ['2023-09-18', 'visit', 'Runny nose and itchy eyes', 'Hay fever. Syrup for bad days', 'Dr Tom Albrecht', '', 'Worse outdoors in spring. No sign of asthma.'], ['2023-09-18', 'medicine', 'Cetirizine syrup started', '5 ml when needed', 'Dr Tom Albrecht', 'topic:medicines']], gaps: {}
+  }
+});
+const own = (d) => `<svg class="ui-icon ui-icon--sm" viewBox="0 0 20 20" aria-hidden="true">${d}</svg>`, PILL = own('<rect x="2.500" y="6.500" width="15" height="7" rx="3.500" transform="rotate(-45 10 10)"/><path d="m7.500 7.500 5 5"/>'), TUBE = own('<path d="M7 2.500v12a3 3 0 0 0 6 0v-12M5.500 2.500h9M7 10h6"/>');
+const KIND = { visit: ['Visits', 'user', 'Visit'], test: ['Tests', TUBE, 'Test'], medicine: ['Medicines', PILL, 'Medicine'], letter: ['Letters', 'mail', 'Letter'], vaccine: ['Vaccinations', 'shield', 'Vaccination'], hospital: ['Hospital', 'building', 'Hospital'] };
+
+let ALL, P, S;
+function fresh(state) {
+  ALL = record(); S = { open: new Set(), shown: new Set(), booked: null, asked: [], reported: {}, shares: { hosp: true, physio: true, family: true }, error: false, called: false };
+  P = ALL[state === 'child' ? 'oscar' : 'helen']; const T = (id) => ALL.helen.tests.find((t) => t.id === id);
+  if (state === 'error') S.error = true;
+  if (state === 'all-fine') {
+    Object.assign(T('iron'), { state: 'fine', head: 'Your iron is fine', word: 'Usual', mean: 'You have enough stored iron.', todo: null, trend: 'Your iron stores are steady', trendMore: '' }); T('iron').v.at(-1).v = 58;
+    Object.assign(T('vitd'), { state: 'fine', head: 'Your vitamin D is fine', word: 'Usual', mean: 'You get enough sun and food for strong bones.' }); T('vitd').v.at(-1).v = 62;
+    P.next = P.next.filter((n) => n.id === 'nurse' || n.id === 'year'); P.medicines = P.medicines.filter((m) => m.id !== 'iron'); P.conditions = P.conditions.filter((c) => c.name !== 'Low iron');
+    P.events = P.events.slice(2); P.events[0][3] = 'All fine'; P.did = P.did.filter((e) => e.on !== 'iron');
+  }
+  if (state === 'waiting') {
+    P.taken = '2026-12-24'; P.read = null; S.waiting = true; P.medicines = P.medicines.filter((m) => m.id !== 'iron'); P.conditions = P.conditions.filter((c) => c.name !== 'Low iron');
+    P.tests.forEach((t) => { t.v.at(-1).d = '2026-12-24'; t.arrived = ['iron', 'hb', 'sugar'].includes(t.id) ? '2026-12-27' : null; t.state = t.arrived ? 'wait' : 'lab'; t.todo = null; t.mean = t.arrived ? 'It came from the lab yesterday. Dr Nair reads it by Wed 30 December.' : 'Still at the lab. Expected by Tue 29 December.'; });
+    P.next = P.next.filter((n) => n.id === 'nurse' || n.id === 'year'); P.next.unshift({ id: 'read', d: '2026-12-30', when: 'By Wed 30 Dec', t: 'Dr Nair reads your results', s: 'You get a message.' });
+    P.events = [['2026-12-24', 'test', 'Yearly blood test, 9 results', '3 have arrived. None is read yet', 'Meadow Street', 'topic:results'], ...P.events.slice(3)]; P.did = P.did.filter((e) => e.on !== 'iron');
+  }
+  if (state === 'call-us') {
+    P.events[2][3] = 'Iron is low, and Dr Nair calls you about one result'; P.next.unshift({ id: 'call', d: TODAY, when: 'Today, 4 to 5 pm', t: 'Dr Nair calls you', s: '' });
+    Object.assign(T('kidney'), { state: 'call', head: 'Dr Nair wants to talk with you about your kidneys', word: 'Lower than before', mean: 'One result has changed since June. It is important, and it is not an emergency. She wants to explain it to you herself, and to ask you a few questions.' }); T('kidney').v.at(-1).v = 52;
+  }
+  if (typeof setup === 'function') setup(state);
+}
+const T = (id) => P.tests.find((t) => t.id === id);
+const last = (t) => t.v.at(-1), hidden = (t) => (t.state === 'wait' || t.state === 'call') && !S.shown.has(t.id);
+const num = (x, dp = 0) => x.toFixed(dp);
+const usual = (t, u) => { const a = u && t.alt ? t.alt : { f: (x) => x, dp: t.dp }; const n = (x) => num(a.f(x), a.dp); return t.lo && t.hi ? `${n(t.lo)} to ${n(t.hi)}` : t.hi ? `under ${n(t.hi)}` : `${n(t.lo)} or more`; };
+const side = (t, v) => (t.lo && v < t.lo ? 'low' : t.hi && v >= t.hi + (t.lo ? .001 : 0) ? 'high' : '');
+const count = (n, one, many) => `${n} ${n === 1 ? one : many || one + 's'}`;
+
+function rangeBar(t, mini) {
+  const v = last(t).v, p = (x) => Math.max(0, Math.min(100, (x - t.min) / (t.max - t.min) * 100)), a = p(t.lo || t.min), b = p(t.hi || t.max);
+  const label = `${num(v, t.dp)} ${t.unit}. Usual is ${usual(t)}.`;
+  const bar = `<i class="t"></i><i class="u" style="left:${a}%;width:${b - a}%"></i>`;
+  if (mini) return `<span class="rb rb--mini" aria-hidden="true">${bar}<i class="m" style="left:${p(v)}%"></i></span>`;
+  return `<div class="rb" role="img" aria-label="${label}">${bar}${t.far ? `<i class="f" style="left:${p(t.far)}%"></i><span class="fl" style="left:${p(t.far)}%">${t.farText}</span>` : ''}<i class="m" style="left:${p(v)}%"></i>
+    <span class="v" style="left:clamp(14px, ${p(v)}%, calc(100% - 14px))">${P.id === 'helen' ? 'You' : 'Oscar'}</span>${t.lo ? `<span style="left:${a}%">${num(t.lo, t.dp)}</span>` : ''}<span style="left:${(a + b) / 2}%">usual</span>${t.hi ? `<span style="left:${b}%">${num(t.hi, t.dp)}</span>` : ''}</div>`;
+}
+const askedLine = (id) => S.asked.filter((q) => q.id === id).map((q) => `<div class="said">${ic('chat')}<p>You asked today: “${esc(q.text)}” The answer comes by Wed 30 Dec.</p></div>`).join('') + (S.reported[id] ? `<div class="said">${ic('flag')}<p>You reported a mistake here today. The clinic looks at it by Thu 7 Jan and writes to you. Until then it stays as it is.</p></div>` : '');
+const bookLine = () => S.booked ? `<div class="said">${ic('calendar-check')}<p>Your blood test is booked for ${S.booked}. <button class="ui-btn ui-btn--link" data-act="unbook">Cancel it</button></p></div>` : '';
+const prev = (t) => t.v.length > 1 ? `<ul class="prev bare" aria-label="Earlier results">${t.v.slice(0, -1).reverse().map((x) => `<li>${num(x.v, t.dp)} <span>${month(x.d)}</span></li>`).join('')}</ul>` : `<p class="fine">This was the first time.</p>`;
+const doing = (t) => t.todo ? `<ul class="todo bare" aria-label="What to do">${t.todo.map((x, i) => `<li>${ic(i ? 'calendar' : 'check-circle')}<span>${x}</span></li>`).join('')}</ul>` : '';
+function testBody(t, { full = true, primary = true } = {}) {
+  const name = t.name.toLowerCase();
+  if (t.state === 'lab') return `<div class="body"><p>${t.mean}</p>${prev(t)}</div>`;
+  if (t.state === 'call') return `<div class="body"><p>${t.mean}</p><ul class="todo bare"><li>${ic('phone')}<span>${S.called ? 'You asked for a call tomorrow, Tue 29 December, between 9 and 10 am.' : 'She calls you today between 4 and 5 pm on the number ending in 218.'}</span></li></ul>
+    ${hidden(t) ? '' : `<div><p class="val">${num(last(t).v, t.dp)} <small>${t.unit}, usual is ${usual(t)}</small></p>${rangeBar(t)}<p class="fine">It was 88 in June. One reading does not tell the reason, so please wait for the call.</p></div>`}
+    <div class="btns">${S.called ? '' : `<button class="ui-btn ui-btn--primary" data-act="later">Choose another time</button>`}<a class="ui-btn" href="tel:0355500142">${ui.icon('phone')}Call 03 5550 0142</a>${hidden(t) ? `<button class="ui-btn ui-btn--ghost" data-act="show:${t.id}">Show the number now</button>` : ''}</div>${askedLine(t.id)}</div>`;
+  if (hidden(t)) return `<div class="body"><p>${t.mean}</p><div class="btns"><button class="ui-btn" data-act="show:${t.id}">Show the number now</button></div>${askedLine(t.id)}</div>`;
+  return `<div class="body"><p>${t.mean}</p>${doing(t)}<div><p class="val">${num(last(t).v, t.dp)} <small>${t.unit}, usual is ${usual(t)}</small></p>${rangeBar(t)}</div>${full ? prev(t) : ''}
+    ${t.state === 'act' ? bookLine() : ''}<div class="btns">${t.state === 'act' && !S.booked ? `<button class="ui-btn ${primary ? 'ui-btn--primary' : ''}" data-act="book">Book the March blood test</button>` : ''}<button class="ui-btn" data-act="ask:${t.id}">Ask ${P.doctor}</button>${full && t.v.length > 1 ? '' : ''}</div>${askedLine(t.id)}</div>`;
+}
+const bpLevel = () => { const b = P.bp.at(-1); return !b ? '' : b.v >= 180 || b.v2 >= 110 ? 'danger' : b.v >= 140 || b.v2 >= 90 ? 'above' : 'under'; }, bpWord = () => ({ danger: 'very high, measure again', above: 'above your goal', under: 'under your goal' })[bpLevel()];
+const AGAIN = 'Sit still for five minutes and measure again. If it is still above 180/110, call us now: 03 5550 0142.';
+const bpNow = () => P.bp.at(-1), bpText = () => P.bp.length ? `${bpNow().v}/${bpNow().v2}` : '';
+
+/* ---- What each topic holds: used in blocks, side lists and the panel ---- */
+const TOPIC = {
+  results: { name: 'Test results', now: () => { const a = P.tests.filter((t) => t.state === 'act').length, w = P.tests.filter((t) => t.state === 'wait').length, c = P.tests.some((t) => t.state === 'call'), f = P.tests.filter((t) => t.state === 'fine').length; return [c && 'Dr Nair calls you about one', a && `${T('iron').word} iron`, w && `${w} not read yet`, f && `${f} fine`].filter(Boolean).join(', '); } },
+  bp: { name: 'Blood pressure', now: () => P.bp.length ? `${bpText()}, ${bpWord()}` : 'Never measured' },
+  medicines: { name: 'Medicines', now: () => P.medicines.length ? P.medicines.map((m) => m.name.replace(/[ ,]+\d.*$/, '').replace(' puffer', '')).join(', ') : 'None' },
+  allergies: { name: 'Allergies', now: () => P.allergies.length ? P.allergies.map((a) => a.name).join(', ') : 'None known' },
+  conditions: { name: 'Conditions', now: () => P.conditions.filter((c) => c.now).map((c) => c.name).join(', ') || 'None' },
+  vaccines: { name: 'Vaccinations', now: () => P.vaccines.length ? P.vaccines[0].next.replace('Again', `${P.vaccines[0].name} again`) : 'None recorded' },
+  history: { name: 'Visits and letters', now: () => `${P.events.length} entries since ${P.events.at(-1)[0].slice(0, 4)}` }
+};
+const line = (b, s, end = '', act = '') => act ? `<li><button class="line" type="button" data-act="${act}"><span class="grow"><b>${b}</b><span class="fine">${s}</span></span>${end}${ic('chevron-right')}</button></li>` : `<li><div class="line"><span class="grow"><b>${b}</b><span class="fine">${s}</span></span>${end}</div></li>`;
+const testLine = (t) => line(t.name, t.state === 'fine' ? (side(t, last(t).v) ? `${t.word}, and that is fine` : 'In the usual range') : t.state === 'act' ? 'Low. Something to do' : t.state === 'call' ? 'Dr Nair calls you today' : t.state === 'lab' ? 'Still at the lab' : 'Not read by a doctor yet', hidden(t) || t.state === 'lab' ? '' : `<span class="ui-num">${num(last(t).v, t.dp)} <span class="ui-muted">${t.unit}</span></span>`, `test:${t.id}`);
+const ORDER = { call: 0, act: 1, wait: 2, lab: 3, fine: 4 }, sorted = () => [...P.tests].sort((a, b) => ORDER[a.state] - ORDER[b.state]);
+const foldPast = (title, items) => items.length ? `<details class="past"><summary>${title}</summary><ul class="rows bare">${items.map((x) => line(x.name, x.line)).join('')}</ul></details>` : '';
+function topicBody(id, short) {
+  if (id === 'results') return `<ul class="rows bare">${(short ? sorted().slice(0, 4) : sorted()).map(testLine).join('')}</ul>`;
+  if (id === 'bp') return P.bp.length ? `<div class="body"><p class="val">${bpText()} <small>mmHg on ${day(bpNow().d, false)}, goal is under 140/90</small></p><p>${{ danger: AGAIN, above: 'One reading above your goal is no reason to worry. Measure again in a few days.', under: 'It has come down since the dose was raised in June. No change is needed.' }[bpLevel()]}</p><div class="tc" data-chart="bp" data-h="${short ? 160 : 210}" ${short ? 'data-from="2025-12-01"' : ''}></div></div>` : `<p class="ui-muted">Not needed at this age.</p>`;
+  if (id === 'medicines') return `<ul class="rows bare">${P.medicines.map((m) => line(esc(m.name), `${m.how}. ${m.why}, since ${month(m.since)}`, m.fresh ? '<span class="ui-badge">New</span>' : '')).join('')}</ul>${foldPast('No longer taken', P.past)}`;
+  if (id === 'allergies') return P.allergies.length ? `<ul class="rows bare">${P.allergies.map((a) => line(`<span class="danger">${a.name}</span>`, `${a.what} Known since ${a.since}.`, '<span class="ui-badge ui-badge--bad">Serious</span>')).join('')}</ul><p class="fine">You confirmed this on ${day(P.allergiesAsked)}.</p>` : `<div class="body"><p><b>None known.</b> You told us so on ${day(P.allergiesAsked)}.</p><p class="fine">If that has changed, press “Report a mistake”.</p></div>`;
+  if (id === 'conditions') return `<ul class="rows bare">${P.conditions.filter((c) => c.now).map((c) => line(c.name, c.line, c.fresh ? '<span class="ui-badge">New</span>' : '')).join('')}</ul>${foldPast('In the past', P.conditions.filter((c) => !c.now))}`;
+  if (id === 'vaccines') return `<ul class="rows bare">${P.vaccines.map((v) => line(v.name, `Last on ${day(v.last)}. ${v.next}.`)).join('')}</ul>`;
+  if (id === 'history') return `<ul class="rows bare">${(short ? P.events.slice(0, 4) : P.events).map((e, i) => line(e[2], `${day(e[0])}, ${e[4]}. ${e[3]}.`)).join('')}</ul>`;
+}
+const restList = (ids, title = 'The rest of your record') => `<section class="part"><h2>${title}</h2><ul class="rows bare">${ids.map((id) => line(TOPIC[id].name, TOPIC[id].now(), '', `topic:${id}`)).join('')}</ul></section>`;
+const nextList = (title = 'What comes next') => `<section class="part"><h2>${title}</h2><ul class="rows bare">${P.next.map((n) => { const b = n.book && S.booked; return `<li><div class="line"><span class="grow"><b>${n.t}</b><span class="fine">${b ? `Booked for ${S.booked}` : n.when}</span></span>${n.book && !S.booked ? '<button class="ui-btn ui-btn--sm" data-act="book" data-from="next">Book</button>' : ''}</div></li>`; }).join('')}</ul></section>`;
+
+/* ---- One value over time ---- */
+const measure = (id) => id === 'bp' ? { id: 'bp', name: 'Blood pressure', tech: 'Upper and lower value', unit: 'mmHg', hi: 140, hi2: 90, two: true, v: P.bp, trend: { danger: 'This reading is very high', above: 'Your last reading is above your goal', under: 'Your blood pressure is coming down' }[bpLevel()], trendMore: { danger: AGAIN, above: 'The months before were coming down, and one reading does not change that. Measure again in a few days.', under: `It went from 152/94 in June to ${bpText()} now, after the dose was raised. The goal is under 140/90.` }[bpLevel()] } : T(id);
+function drawCharts(root = document) { root.querySelectorAll('[data-chart]').forEach((el) => chart(el, el.dataset.chart, { h: +el.dataset.h || 220, from: el.dataset.from || '', alt: el.dataset.unit === 'alt', marks: el.dataset.marks === '1' })); }
+function chart(host, id, { h = 220, from = '', alt = false, marks = false } = {}) {
+  const m = measure(id), W = Math.max(240, host.clientWidth || 300), two = m.two, f = alt && m.alt ? m.alt.f : (x) => x, dp = alt && m.alt ? m.alt.dp : m.dp || 0;
+  const pts = m.v.filter((p) => p.d >= from && !(p === m.v.at(-1) && m.state === 'wait' && hidden(m))); if (pts.length < 2) { host.innerHTML = ''; return; }
+  const ev = marks ? P.did.filter((e) => e.on === id && e.d >= (from || '0')) : [], top = marks ? 14 + ev.length * 18 : 12, L = 40, R = W < 420 ? 34 : 60, B = 26;
+  const all = pts.flatMap((p) => two ? [p.v, p.v2] : [p.v]).map(f).concat([m.lo, m.hi, two && m.hi2].filter(Boolean).map(f));
+  let lo = Math.min(...all), hi = Math.max(...all); const raw = (hi - lo) / 4 || 1, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 5, 10].map((k) => k * mag).find((s) => s >= raw); lo = Math.floor((lo - step * .3) / step) * step; hi = Math.ceil((hi + step * .1) / step) * step; if (lo < 0) lo = 0;
+  const t0 = ms(pts[0].d), t1 = Math.max(ms(pts.at(-1).d), ev.length ? ms(ev.at(-1).d) : 0), X = (d) => L + (ms(d) - t0) / (t1 - t0 || 1) * (W - L - R), Y = (v) => top + (hi - v) / (hi - lo) * (h - top - B);
+  let g = '', ndp = step < 1 ? 1 : 0;
+  const bl = m.lo && !two ? f(m.lo) : lo, bh = m.hi ? f(m.hi) : hi;
+  if (!two) g += `<rect class="band" x="${L}" width="${W - L - R}" y="${Y(bh)}" height="${Math.max(0, Y(bl) - Y(bh))}"/>`;
+  for (let v = lo; v <= hi + step / 9; v += step) g += `<line class="ui-chart__grid" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${num(v, ndp)}</text>`;
+  if (two) [[140, 'upper'], [90, 'lower']].forEach(([v, n]) => { g += `<line class="goal" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/>${h > 200 ? `<text class="goalt" x="${L + 6}" y="${Y(v) + 16}">${W < 480 ? 'Goal' : `Goal: ${n} number`} under ${v}</text>` : ''}`; });
+  const span = (t1 - t0) / 864e5, ticks = []; { const d = new Date(t0); d.setDate(1); const every = span > 800 ? 12 : span > 250 ? (W < 480 ? 3 : 2) : 1; while (+d <= t1) { if (+d >= t0 - 15 * 864e5 && (every < 12 ? d.getMonth() % every === 0 : d.getMonth() === 0)) ticks.push(new Date(d)); d.setMonth(d.getMonth() + 1); } }
+  let lx = -99; ticks.forEach((d) => { const x = Math.max(L, L + (+d - t0) / (t1 - t0) * (W - L - R)); if (x - lx < 46 || x > W - R + 4) return; lx = x; g += `<text class="ui-chart__tick" x="${x}" y="${h - 6}" text-anchor="${x < L + 12 ? 'start' : 'middle'}">${span > 800 ? d.getFullYear() : MON[d.getMonth()]}${span <= 800 && d.getMonth() === 0 ? ' ' + d.getFullYear() : ''}</text>`; });
+  ev.forEach((e, i) => { const x = X(e.d), y = 12 + i * 18, right = x + 10 + e.t.length * 6.4 > W; g += `<line class="ev" x1="${x}" x2="${x}" y1="${y - 8}" y2="${h - B}"/><text class="evn" x="${x + (right ? -6 : 6)}" y="${y}" text-anchor="${right ? 'end' : 'start'}">${e.t}</text>`; });
+  const path = (k) => pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.d).toFixed(1)} ${Y(f(p[k])).toFixed(1)}`).join('');
+  (two ? ['v', 'v2'] : ['v']).forEach((k) => { g += `<path class="ui-chart__line ui-s1" d="${path(k)}"/>` + pts.map((p) => `<circle class="ui-chart__dot ui-s1" cx="${X(p.d)}" cy="${Y(f(p[k]))}" r="4"/>`).join(''); const p = pts.at(-1); g += `<text class="ui-chart__label" x="${X(p.d) + 9}" y="${Y(f(p[k])) + 4}">${num(f(p[k]), dp)}</text>`; });
+  host.innerHTML = `<svg height="${h}" viewBox="0 0 ${W} ${h}" role="img" tabindex="0" aria-label="${m.name}, ${pts.length} readings from ${month(pts[0].d)} to ${month(pts.at(-1).d)}. Use the arrow keys to read them.">${g}<line class="cur" y1="${top}" y2="${h - B}" hidden/></svg><div class="ui-chart__tip" hidden></div>`;
+  const svg = $('svg', host), tip = $('.ui-chart__tip', host), cur = $('.cur', host); let at = -1;
+  const show = (i, say) => { at = Math.max(0, Math.min(pts.length - 1, i)); const p = pts[at], x = X(p.d); cur.removeAttribute('hidden'); cur.setAttribute('x1', x); cur.setAttribute('x2', x); const text = two ? `${p.v}/${p.v2}` : num(f(p.v), dp); tip.innerHTML = `<b class="ui-num">${text} ${alt && m.alt ? m.alt.unit : m.unit}</b><span class="ui-muted">${day(p.d)}${p.at ? ', ' + p.at : ''}</span>`; tip.hidden = false; const w = tip.offsetWidth; tip.style.left = `${Math.max(0, Math.min(W - w, x + 12 + w > W ? x - w - 12 : x + 12))}px`; tip.style.top = `${top + 4}px`; if (say) ui.say(`${text}, ${day(p.d)}`); };
+  const hide = () => { at = -1; tip.hidden = true; cur.setAttribute('hidden', ''); };
+  const near = (e) => { const x = (e.clientX - svg.getBoundingClientRect().left) * W / svg.getBoundingClientRect().width; show(pts.reduce((b, p, i) => Math.abs(X(p.d) - x) < Math.abs(X(pts[b].d) - x) ? i : b, 0)); };
+  svg.onpointermove = near; svg.onpointerdown = near; svg.onpointerleave = (e) => { if (e.pointerType === 'mouse') hide(); }; svg.onblur = hide;
+  svg.onkeydown = (e) => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k) { e.preventDefault(); show(at < 0 ? (k > 0 ? 0 : pts.length - 1) : at + k, true); } if (e.key === 'Home') { e.preventDefault(); show(0, true); } if (e.key === 'End') { e.preventDefault(); show(pts.length - 1, true); } if (e.key === 'Escape') hide(); };
+}
+
+/* ---- Page frame, panel and dialogs ---- */
+const SHARE = { hosp: ['Northside Hospital', 'Emergency and wards, when you are treated there'], physio: ['Eastgate Physio', 'Letters about your shoulder. Last visit in September'], family: ['Sam Marsh, your husband', 'Appointments and medicines, not test results'] };
+const LOOKS = [['Today, 7:52 am', 'You'], ['Tue 22 Dec, 5:10 pm', 'Dr Priya Nair, read your blood test'], ['Fri 18 Dec, 10:05 am', 'Dr Priya Nair, yearly check'], ['Wed 9 Sep, 2:30 pm', 'Eastgate Physio, added a letter']];
+function frame(main) {
+  const child = P.id !== 'helen';
+  byId('page').innerHTML = `<header class="topline"><div class="wrap"><span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="currentColor"/><path d="M12 6.500v11M6.500 12h11" stroke="var(--surface)" stroke-width="3" stroke-linecap="round"/></svg>Meadow Street Medical Centre</span>
+    <button class="ui-btn ui-btn--ghost see" data-act="access">${ui.icon('lock')}Who can see this</button><button class="ui-btn ui-btn--ghost who" data-ui-menu="people" data-ui-align="end" aria-label="Whose record: ${P.name}"><span class="ui-avatar ui-avatar--sm ui-avatar--${P.tone}">${P.init}</span><span class="ui-two"><span>${P.name}</span><small>${P.you}, ${P.age}</small></span>${ic('up-down')}</button></div></header>
+    ${child ? `<div class="other"><div class="wrap"><p>You are looking at <b>${P.name}'s</b> record, as his parent.</p><button class="ui-btn ui-btn--link" data-act="person:helen">Back to yours</button></div></div>` : ''}
+    <main class="wrap" id="main">${S.error ? `<div class="head"><h1 tabindex="-1">We could not load ${P.id === 'helen' ? 'your' : P.his} record</h1><p>This says nothing about your health. Nothing is lost, and nothing has changed.</p></div><div class="btns"><button class="ui-btn ui-btn--primary" data-act="retry">Try again</button><a class="ui-btn" href="tel:0355500142">${ui.icon('phone')}Call 03 5550 0142</a></div>` : main}</main>
+    <footer class="foot"><div class="wrap"><p class="fine">Questions: 03 5550 0142, weekdays 8 am to 6 pm. In an emergency call 000.</p><button class="ui-btn ui-btn--ghost ui-btn--sm" data-act="access" data-from="foot">Who can see this</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-act="report:record">Report a mistake</button></div></footer>`;
+}
+let stack = [], opener = null, busy = 0;
+const selOf = (el) => { if (el?.tagName === 'H1') return 'h1'; const a = el?.closest?.('[data-act]'); return a ? `[data-act="${a.dataset.act}"]${a.dataset.from ? `[data-from="${a.dataset.from}"]` : ''}` : el?.id ? `#${el.id}` : ''; };
+function draw(focus) {
+  const a = document.activeElement, inPanel = a?.closest('#panel'), keep = focus || (a?.closest('.ui-toast') ? 'h1' : a && a !== document.body ? selOf(a) : ''), y = scrollY;
+  frame(S.error ? '' : view()); if (typeof after === 'function' && !S.error) after(); drawCharts(byId('main'));
+  if (byId('panel').open && stack.length) fillPanel();
+  scrollTo(0, y); if (keep) { const el = $(keep, inPanel ? byId('panel') : document); if (el && el !== document.activeElement) el.focus({ preventScroll: true }); else if (!el && focus !== false) { const h = $('h1'); if (!inPanel) h?.focus({ preventScroll: true }); } }
+}
+function fillPanel() {
+  const [kind, id] = stack.at(-1).split(':'), t = kind === 'test' ? T(id) : null, title = t ? (t.state === 'fine' || t.state === 'act' ? t.head : t.name) : id === 'event' ? '' : TOPIC[id].name;
+  byId('panel').innerHTML = `<div class="ui-dialog__head">${stack.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-act="back" aria-label="Back">${ui.icon('arrow-left')}</button>` : ''}<h2 class="ui-dialog__title" tabindex="-1">${title}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div>
+    <div class="ui-dialog__body"><div class="body">${t ? `<p class="fine">${t.name} (${t.tech}), blood test of ${day(P.taken)}</p>${testBody(t)}` : topicBody(id) + askedLine(id)}</div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--ghost is-start" data-act="report:${t ? t.id : id}">${ui.icon('flag')}Report a mistake</button></div>`;
+  drawCharts(byId('panel'));
+}
+function openPanel(what, el) { const p = byId('panel'); if (p.open) { stack.push(what); fillPanel(); $('h2', p).focus(); return; } stack = [what]; opener = selOf(el); fillPanel(); ui.open('panel', el); drawCharts(p); }
+const nameOf = (id) => T(id)?.name || TOPIC[id]?.name || (id === 'record' ? 'the record' : S.names?.[id] || id);
+function dialog(title, body, foot, el, ready) { const d = byId('box'); if (!byId('panel').open) opener = selOf(el); d.innerHTML = `<form method="dialog" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">${title}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><div class="ui-dialog__body"><div class="body">${body}</div></div><div class="ui-dialog__foot">${foot}</div></form>`; ui.open('box', el); ready?.($('form', d)); }
+const done = (text, undo) => { ui.close('box'); draw(); ui.toast(text, undo ? { action: 'Undo', onAction() { undo(); draw(); } } : {}); };
+const ACT = {
+  topic: (id, el) => openPanel(`topic:${id}`, el), test: (id, el) => openPanel(`test:${id}`, el), back: () => { stack.pop(); fillPanel(); $('h2', byId('panel')).focus(); },
+  person: (id) => { P = ALL[id]; if (typeof switched === 'function') switched(); byId('people').hidePopover?.(); draw('h1'); scrollTo(0, 0); ui.say(`${P.name}'s record`); },
+  show: (id) => { S.shown.add(id); const t = T(id), v = last(t).v; if (t.state === 'wait') t.mean = `Dr Nair has not read this yet. ${side(t, v) ? `The number is ${side(t, v) === 'low' ? 'a little under' : 'a little above'} the usual range, which is common.` : 'The number is in the usual range.'} She writes what it means for you by Wed 30 December.`; const p = byId('panel').open; draw(p ? '.ui-dialog__title' : $(`[data-act="fold:${id}"]`) ? `[data-act="fold:${id}"]` : 'h1'); ui.say(`${t.name}: ${num(v, t.dp)} ${t.unit}, usual is ${usual(t)}`); },
+  retry: (_, el) => { el.setAttribute('aria-busy', 'true'); el.innerHTML = '<span>Loading</span>'; setTimeout(() => { S.error = false; draw('h1'); }, 700); },
+  book: (_, el) => dialog('Book the iron blood test', `<p>It takes 5 minutes. You can eat and drink before. Do not take an iron tablet that morning.</p><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Time">${['Mon 22 Mar 2027, 8:20 am', 'Tue 23 Mar 2027, 12:40 pm', 'Thu 25 Mar 2027, 5:10 pm'].map((x, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="t" value="${x}" ${i ? '' : 'checked autofocus'}><span>${x}</span></label>`).join('')}</div><p class="fine">No time suits you? Call 03 5550 0142.</p>`, '<button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Book this time</button>', el, (f) => f.onsubmit = (e) => { e.preventDefault(); S.booked = new FormData(f).get('t'); done(`Booked for ${S.booked}`, () => { S.booked = null; }); }),
+  unbook: () => { const b = S.booked; S.booked = null; draw('[data-act="book"]'); ui.toast('Blood test cancelled', { action: 'Undo', onAction() { S.booked = b; draw(); } }); },
+  ask: (id, el) => dialog(`Ask ${P.doctor} about ${nameOf(id).toLowerCase()}`, `<div class="ui-field"><label class="ui-label" for="q">Your question</label><textarea class="ui-textarea" id="q" rows="4" autofocus aria-describedby="q-e"></textarea><p class="ui-error" id="q-e" hidden>${ic('alert')}<span>Write your question first</span></p></div><p class="fine">You get an answer here by Wed 30 December. If you feel very unwell, do not wait: call 000.</p>`, '<button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Send question</button>', el, (f) => f.onsubmit = (e) => { e.preventDefault(); const t = f.querySelector('textarea'), v = t.value.trim(); if (!v) { t.setAttribute('aria-invalid', 'true'); byId('q-e').hidden = false; t.focus(); return; } const q = { id, text: v }; S.asked.push(q); done(`Question sent to ${P.doctor}`, () => { S.asked = S.asked.filter((x) => x !== q); }); }),
+  report: (id, el) => dialog('Report a mistake', `<p>About: <b>${nameOf(id)}</b></p><div class="ui-choices" role="radiogroup" aria-label="What is wrong">${['This is not about me', 'A date or detail is wrong', 'Something is missing', 'It is right, but should not be shown'].map((x) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${x}"><span>${x}</span></label>`).join('')}</div><p class="ui-error" id="w-e" hidden>${ic('alert')}<span>Choose what is wrong</span></p><div class="ui-field"><label class="ui-label" for="w">What should it say? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="w" rows="3"></textarea></div><p class="fine">The clinic checks it and writes to you by Thu 7 January. Nothing is changed or deleted before that.</p>`, '<button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Send report</button>', el, (f) => f.onsubmit = (e) => { e.preventDefault(); if (!new FormData(f).get('w')) { byId('w-e').hidden = false; f.querySelector('input').focus(); return; } S.reported[id] = true; done('Report sent. You get an answer by Thu 7 Jan', () => { delete S.reported[id]; }); }),
+  access: (_, el) => { const list = () => `<ul class="rows bare"><li><div class="line"><span class="grow"><b>Meadow Street Medical Centre</b><span class="fine">Doctors and nurses who treat ${P.id === 'helen' ? 'you' : 'him'}</span></span></div></li>${P.id === 'helen' ? Object.entries(SHARE).map(([k, [n, s]]) => `<li><div class="line"><span class="grow"><b>${n}</b><span class="fine">${S.shares[k] ? s : 'Stopped today. They see nothing from now on'}</span></span><button class="ui-btn ui-btn--sm" type="button" data-share="${k}" aria-label="${S.shares[k] ? 'Stop sharing with' : 'Share again with'} ${n}">${S.shares[k] ? 'Stop' : 'Share again'}</button></div></li>`).join('') : '<li><div class="line"><span class="grow"><b>You and Sam Marsh</b><span class="fine">As his parents, until he is 14</span></span></div></li>'}</ul>`;
+    dialog(`Who can see ${P.id === 'helen' ? 'your' : P.his} record`, `<div id="shares">${list()}</div><div class="part"><h3>Who looked, last 6 months</h3><ul class="rows bare">${LOOKS.slice(0, P.id === 'helen' ? 4 : 1).map(([w, n]) => `<li><div class="line" style="min-height:40px"><span class="grow">${n}</span><span class="fine">${w}</span></div></li>`).join('')}</ul></div>`, '<button class="ui-btn" type="button" data-ui-close>Close</button>', el, (f) => { f.onclick = (e) => { const b = e.target.closest('[data-share]'); if (!b) return; const k = b.dataset.share; S.shares[k] = !S.shares[k]; byId('shares').innerHTML = list(); $(`[data-share="${k}"]`, f).focus(); ui.say(S.shares[k] ? `Shared again with ${SHARE[k][0]}` : `Stopped sharing with ${SHARE[k][0]}`); }; }); },
+  later: () => { S.called = true; draw('h1'); ui.toast('Dr Nair calls you on Tue 29 Dec, 9 to 10 am', { action: 'Undo', onAction() { S.called = false; draw(); } }); },
+  print: () => print()
+};
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b) return; const [name, ...rest] = b.dataset.act.split(':'); ACT[name]?.(rest.join(':'), b, e); });
+const people = () => { byId('people').innerHTML = '<div class="ui-menu__label">Whose record</div>' + Object.values(ALL).map((p) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${p === P}" data-act="person:${p.id}">${ui.icon('check')}<span class="ui-two"><span>${p.name}</span><small>${p.you}, ${p.age}</small></span></button>`).join(''); };
+document.addEventListener('ui:state', (e) => { fresh(ui.state); draw(false); });
+let lastW = innerWidth; addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; drawCharts(byId('main')); } });
+document.addEventListener('DOMContentLoaded', () => {
+  fresh(ui.state); draw(false); people(); byId('people').addEventListener('beforetoggle', people);
+  ['panel', 'box'].forEach((id) => byId(id).addEventListener('close', () => setTimeout(() => { const a = document.activeElement; if (a && a !== document.body && a.isConnected) return; if (id === 'panel') stack = []; const el = opener && $(opener); (el || $('h1'))?.focus({ preventScroll: true }); }, 30)));
+});
+</script>
+</body>
+</html>

@@ -4,12 +4,12 @@
 A search box on top; each pick becomes a row below with its own settings.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Picks that each need a role, quantity, date or note: people with access, order lines, products in a bundle
 - Avoid when: A pick is just a name and space is short, or people want to tick ten in one go
 - Gains: Room for long names and a detail for each pick; Everything chosen is on the page, ready to check; One box both adds and finds what is already there
-- Costs: Takes the most height; One at a time: no select all; The search closes after each pick
+- Costs: Takes the most height; One at a time: a team of seven is seven searches; The results close and the text empties after each pick
 - Seen in: Shopify draft orders
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/rows-under-the-search.html (add `?state=many`, `?state=search`, `?state=removed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/rows-under-the-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/rows-under-the-search-phone.jpg)
@@ -78,3 +78,12 @@ Same order. Avatars are left out and the role select is narrower, so name and em
 - [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
 - [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
 - [Table lookup dialog](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/table-lookup.md) in Search and pick fields: A Browse button opens a searchable table with columns and filters.
+
+## Tested by agents, not by people
+
+- Feel: The clearest picture of who is in and with which role. It asks for a page of its own.
+- Reached 10 of 10 goals, 2.7 presses on average, ease 5.9 of 7
+- Easy: A removed row becomes Undo in the same place; Picking somebody twice leads to their row instead of adding them again; Works the same on a phone
+- Hard: A whole team is one search per person; Thirteen people no longer fit on one screen
+- Still open: No way to add a whole team at once
+- Verdict: ship

@@ -4,12 +4,12 @@
 Folders and files come first, and the readme below them explains where to start.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Code, research, design and contract work, where the files are what the project produces.
 - Avoid when: Most of the work is tasks and talk, or visitors want to know how it is going.
-- Gains: The thing itself is in front, one press from the right file; Shows what changed last and who did it; The readme answers which version counts and who to ask; Easy for outsiders to pick up later
-- Costs: Says little about progress; Without a readme it is only a list of folders; The readme sits below the files and can be missed
+- Gains: The thing itself is in front, one or two presses from the right file; Shows what changed last and who did it; The readme answers which version counts and who to ask; Easy for outsiders to pick up later
+- Costs: Says little about progress; Without a readme it is only a list of folders; The readme sits below the files and can be missed; On a desktop the state and your own tasks start at the lower edge of the screen
 - Seen in: GitHub
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/readme-and-files.html (add `?state=no-readme`, `?state=locked-folders`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/readme-and-files.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/readme-and-files-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Project tabs: Files, Tasks, Messages, Calendar, Updates, Budget
 3. File box. Its head: who changed what last, when, and the number of files
 4. Rows: icon, name, what changed last in it, date. Folders first, then the few files at the top level
-5. Readme box under it: "Read me first" with Edit, then the text at 15 px, at most 760 px wide
+5. Readme box under it: "Read me first" with Edit, then the text at 15 px (purpose, "It is done when", where to find what, naming, who to ask), at most 760 px wide
 6. Side column: about in one sentence with the launch date, headings of the readme, newest versions, how it is going, your next tasks, messages, people
 
 ## Flow
@@ -37,9 +37,10 @@ Rebuild it with the product's own components. Not tested yet.
 - The text in the middle column is the last change, not a description
 - Old versions stay, and the side names the one that counts
 - The readme is plain text with # for headings and - for lists. The list of headings comes from it
-- Without files to show in full, a folder still says how many it holds and what is newest
+- An open folder says how many files it holds and lists the last changed ones: "23 files. These 3 were changed last."
 - A locked folder stays in the list with a padlock and the names of those who can open it
 - Every page and filter has its own address, so Back, reload and shared links work
+- Files that were just added stand on top in their folder
 
 ## States
 
@@ -57,7 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One row with the state, then the files in rows of two lines with the date at the right, then the readme. The rest of the side column follows.
+One row with the state, then the files in rows of two lines with the date at the right, then the readme. The rest of the side column follows, without the list of headings.
 
 ## Accessibility
 
@@ -68,8 +69,8 @@ One row with the state, then the files in rows of two lines with the date at the
 
 ## Wording
 
-- A readme has four parts: what it is, where to find what, how files are named, who to ask
-- Last changes are short and concrete: "Version 3 of the product page"
+- A readme has five parts: what it is, when it is done, where to find what, how files are named, who to ask
+- Last changes are short and concrete: "Design files, version 3"
 
 ## The same job elsewhere
 
@@ -83,3 +84,11 @@ One row with the state, then the files in rows of two lines with the date at the
 - [Project brief with key links](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/project-brief-with-key-links.md): A written page: why, key links, what counts as done, the plan. Work sits in tabs.
 - [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
 - [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
+
+## Tested by agents, not by people
+
+- Feel: Like opening a well kept folder. Good for finding things, poor for hearing how it goes.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.2 of 7
+- Easy: The right version is named and one press away on a desktop; The readme says who to ask
+- Hard: The state sits at the lower edge of a desktop screen; On a phone the purpose is below all files
+- Verdict: ship

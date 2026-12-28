@@ -4,19 +4,19 @@
 Areas on the left with their progress, the tasks of one area on the right.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Larger setups of 8 to 20 tasks, done over days or by different people.
 - Avoid when: There are fewer than 8 tasks, or they have to be done in one order.
 - Gains: A long setup looks like four short ones; Different people can take different areas; Shows half-done and waiting work without mixing it up; Stays useful afterwards as an overview of the settings
 - Costs: One press more to see what is in an area; No single path, so it needs a “Next” button; Needs its own page, which people must find again
 - Seen in: GOV.UK services (grouped task lists)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/setup-page-by-area.html (add `?state=new`, `?state=waiting`, `?state=done`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/setup-page-by-area.html (add `?state=new`, `?state=waiting`, `?state=done`, `?state=away`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/setup-page-by-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/setup-page-by-area-phone.jpg)
 
 ## Anatomy
 
-1. Title, “3 of 11 done. Any area, any order.”, and one filled button that names the next task
+1. Title, “3 of 11 done. Any area, any order.”, “Finish later”, and one filled button that names the next task
 2. Left, 280 px: areas with a ring, a name and “1 of 3 done”
 3. Right: the area’s name, one line on what it is for, then its tasks
 4. Task row of 60 px, all of it pressable: mark, name, a grey line below, time or status, arrow
@@ -28,6 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. A short form opens on top. Save it, and the row shows the answer in short
 3. A task may be saved half done. It then says what is missing: “39 of 40 ready, 1 has no email”
 4. Areas fill their ring. When all are full, the title says “Setup is complete”
+5. “Finish later” goes to the home page, where one line with the count, the next task and “Continue setup” leads back
 
 ## Behaviour
 
@@ -45,6 +46,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Part done (how the demo opens): one task in progress, one area untouched
 - New: 0 of 11, first area open
+- Put away: the home page with one line about the setup
 - Waiting: 8 of 10, one task waiting, one locked, no filled button
 - Done: “Setup is complete”, all rings full, everything still editable
 
@@ -85,3 +87,12 @@ Areas become folding rows with their tasks right under them, one open at a time.
 - [Required steps, then optional ones](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/musts-then-extras.md): Three required steps, then “You can start now”, and only then the optional ones.
 - [Shared onboarding plan](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/shared-between-people.md): Every task has a person and a date, and both companies see the same page.
 - [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+
+## Tested by agents, not by people
+
+- Feel: A long list that does not feel long. The area names do the sorting.
+- Reached 10 of 10 goals, 2 presses on average, ease 6 of 7
+- Easy: Finding a task by its subject; Leaving a task half done and seeing what is missing; The filled button when no area stands out
+- Hard: Judging how long the rest takes; Areas that are closed hide their waiting tasks behind a short “1 waiting”
+- Still open: No total time for the tasks that are left.
+- Verdict: ship

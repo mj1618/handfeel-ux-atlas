@@ -82,5 +82,6 @@ Under 860 px one line above the title says "Part 3 of 5: Running a sale" and jum
 ## Also consider
 
 - [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md): Title, picture and text in one centred column, with nothing beside them.
+- [Lesson pages](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages.md): Follow one lesson, try it out, and move on once I have got it.
 - [Blog and news front pages](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md): See what is new and pick something worth reading.
 - [Article with sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sticky-contents.md): A list of the headings stays beside the text and marks the part you are reading.

@@ -15,17 +15,19 @@
   .fok-card { display: grid; grid-template-columns: 1fr 226px; align-items: center; min-height: 148px; padding: 12px 26px; border: 0; border-radius: 26px; background: var(--surface); box-shadow: 0 0 0 2px var(--border); text-align: left; cursor: pointer; touch-action: manipulation; transition: transform var(--dur-1); } .fok-card:active { transform: scale(.985); }
   .fok-n { display: block; margin: 0 0 8px; font-weight: 700; font-size: 32px; line-height: 38px; } .fok-p { display: block; font-size: 24px; line-height: 32px; font-weight: 650; } .fok-p.plain { font-weight: 500; }
   .fok-card strong { justify-self: end; font-size: 88px; line-height: 80px; letter-spacing: -.05em; font-weight: 750; font-variant-numeric: tabular-nums; text-align: right; } .fok-card strong small { display: block; font-size: 24px; line-height: 28px; letter-spacing: 0; font-weight: 600; } .fok-card strong.words { font-size: 30px; line-height: 38px; letter-spacing: -.01em; }
-  .fok-card[aria-disabled=true] { background: transparent; cursor: default; } .fok-card[aria-disabled=true]:active { transform: none; }
+  .fok-card[aria-disabled=true] { background: transparent; cursor: default; } .fok-card[aria-disabled=true]:active { transform: none; } .fok-card.told { background: var(--surface); box-shadow: 0 0 0 5px var(--text); } .fok-card.told .fok-p { font-weight: 750; }
   .good { color: var(--good); } .bad { color: var(--bad); }
   .fok-foot { margin-top: auto; font-size: 22px; line-height: 30px; }
-  .fok-page { position: absolute; inset: 0; padding: 40px 44px; background: var(--surface); display: flex; flex-direction: column; transition: transform var(--dur-3) var(--ease-out), visibility var(--dur-3); } .fok-page.shut { transform: translateX(100%); visibility: hidden; }
+  .fok-page { position: absolute; inset: 0; padding: 40px 44px; background: var(--surface); display: flex; flex-direction: column; transition: transform var(--dur-3) var(--ease-out); } .fok-page.shut { transform: translateX(100%); visibility: hidden; transition: transform var(--dur-3) var(--ease-out), visibility var(--dur-3); }
   .fok-back { align-self: flex-start; min-height: 68px; margin-bottom: 24px; padding: 0 28px 0 20px; border: 0; border-radius: 34px; background: var(--surface-2); font-size: 24px; font-weight: 650; display: flex; align-items: center; gap: 10px; cursor: pointer; }
   .fok-now { display: flex; align-items: baseline; gap: 16px; margin: 14px 0 4px; font-size: 40px; font-weight: 700; } .fok-now b { font-size: 170px; line-height: 160px; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
-  .fok-word { font-size: 30px; line-height: 40px; font-weight: 700; } .fok-word span { color: var(--text); font-weight: 500; }
+  .fok-word { font-size: 30px; line-height: 40px; font-weight: 700; } .fok-word span { color: var(--text); font-weight: 500; } .fok-word .q { white-space: nowrap; }
   .fok-h { margin: 40px 0 0; font-size: 28px; } .fok-hours { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; height: 270px; margin-top: 12px; } .fok-hours div { display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-size: 22px; line-height: 32px; font-variant-numeric: tabular-nums; } .fok-hours i { border-radius: 10px; background: color-mix(in srgb, var(--accent) 40%, var(--surface)); } .fok-hours .now i { background: var(--accent); } .fok-hours .now, .fok-hours .low { font-weight: 750; }
   .fok-tip { margin: 18px 0 0; font-size: 26px; line-height: 34px; font-weight: 600; }
   .fok-main { min-height: 104px; margin-top: auto; border: 0; border-radius: 26px; background: var(--accent); color: var(--on-accent); font-size: 34px; font-weight: 700; cursor: pointer; }
-  .fok-ticket { margin: auto 0; text-align: center; font-size: 30px; line-height: 42px; } .fok-ticket b { display: block; font-size: 190px; line-height: 210px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .fok-ticket { margin: auto 0 0; text-align: center; font-size: 30px; line-height: 42px; } .fok-ticket b { display: block; font-size: 190px; line-height: 210px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  /* Not where "Take a number" was: the second press of a double press would send the number away. */
+  .fok-ticket + .fok-main { margin: 48px 0 auto; }
   @media (prefers-reduced-motion: reduce) { .fok * { transition: none !important; } }
 </style>
 
@@ -48,14 +50,14 @@
   ];
   const HOURS = ['Now', '3 pm', '4 pm', '5 pm', '6 pm'], people = (n) => n === 0 ? 'Nobody waiting' : `${n} ${n === 1 ? 'person' : 'people'} waiting`;
   const word = (s) => s.wait === null ? ['', s.note] : s.wait < s.usual * .8 ? ['good', 'Shorter than usual'] : s.wait > s.usual * 1.2 ? ['bad', 'Longer than usual'] : ['', 'About as usual'];
-  let cur = 0, home, back;
+  let cur = 0, back, left = -1000, told;
   function draw() {
     $('list').innerHTML = S.map((s, i) => { const [t, w] = s.closed ? ['', s.closed] : word(s); return `<button type="button" class="fok-card" data-i="${i}" ${s.closed ? 'aria-disabled="true"' : ''}><span><span class="fok-n">${s.name}</span><span class="fok-p ${t || 'plain'}">${w}</span>${s.closed ? '' : `<span class="fok-p plain">${people(s.line)}</span>`}</span>${s.closed ? '<strong class="words">Closed</strong>' : s.wait === null ? '<strong class="words">Not known</strong>' : `<strong>${s.wait}<small>minutes</small></strong>`}</button>`; }).join('');
   }
   $('foot').textContent = 'Worked out from the last hour. Counted at 2:40 pm.';
   function page(on) {
     $('page').classList.toggle('shut', !on); $('page').inert = !on; $('home').inert = on; clearTimeout(back);
-    if (!on) { $('list').children[cur].focus({ preventScroll: true }); return; }
+    if (!on) { left = performance.now(); $('list').children[cur].focus({ preventScroll: true }); return; }
     alone();
   }
   /* Strangers walk away. A screen left alone goes back to the start. */
@@ -64,7 +66,7 @@
   const BACK = '<button type="button" class="fok-back" data-do="back"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M17 6 9 14l8 8" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg>All waiting times</button>';
   function open(i, quiet) {
     cur = i; const s = S[i], [t, w] = word(s), top = s.later && Math.max(...s.later), low = s.later && Math.min(...s.later), k = s.later?.indexOf(low);
-    $('page').innerHTML = `${BACK}<h1 tabindex="-1">${s.name}</h1>${s.wait === null ? `<div class="fok-now">Waiting time not known</div>` : `<div class="fok-now"><b>${s.wait}</b>minutes</div>`}<div class="fok-word ${t}">${w}<span>${s.usual ? `. Usually ${s.usual} at this time.` : '.'} ${people(s.line)}.</span></div>
+    $('page').innerHTML = `${BACK}<h1 tabindex="-1">${s.name}</h1>${s.wait === null ? `<div class="fok-now">Waiting time not known</div>` : `<div class="fok-now"><b>${s.wait}</b>minutes</div>`}<div class="fok-word ${t}">${w}<span>${s.usual ? `. Usually ${s.usual} at this time.` : '.'} <span class="q">${people(s.line)}.</span></span></div>
       ${s.later ? `<h2 class="fok-h">If you come back later today</h2><div class="fok-hours" role="img" aria-label="${s.later.map((n, j) => `${HOURS[j]}: about ${n} minutes`).join(', ')}">${s.later.map((n, j) => `<div class="${j ? '' : 'now'} ${j === k ? 'low' : ''}">${n} min<i style="height:${n / top * 190}px"></i>${HOURS[j]}</div>`).join('')}</div><p class="fok-tip">${k === 0 ? 'Now is the best time today.' : `Shortest at ${HOURS[k]}, about ${low} minutes.`}</p>` : ''}
       <button type="button" class="fok-main" data-do="take">${s.wait === null ? 'Take a number' : 'Take a number now'}</button>`;
     page(true); if (!quiet) $('page').querySelector('h1').focus({ preventScroll: true });
@@ -72,9 +74,9 @@
   function take() {
     const s = S[cur], no = s.code + String(s.next++).padStart(2, '0'); s.line++;
     $('page').innerHTML = `<div class="fok-ticket" role="status">Your number is <b>${no}</b> ${s.name}.<br> ${s.wait === null ? 'We will call your number.' : `About ${s.wait} minutes. We will call your number.`}</div><button type="button" class="fok-main" data-do="back">Done</button>`;
-    draw(); $('page').querySelector('button').focus({ preventScroll: true }); alone(); clearTimeout(home);
+    draw(); $('page').querySelector('button').focus({ preventScroll: true }); alone();
   }
-  $('list').addEventListener('click', (e) => { const c = e.target.closest('[data-i]'); if (!c) return; if (c.getAttribute('aria-disabled')) { hf.announce(`${S[c.dataset.i].name} is closed. ${S[c.dataset.i].closed}`); return; } open(+c.dataset.i); });
+  $('list').addEventListener('click', (e) => { const c = e.target.closest('[data-i]'); if (!c || performance.now() - left < 800) return; if (c.getAttribute('aria-disabled')) { c.classList.add('told'); clearTimeout(told); told = setTimeout(() => c.classList.remove('told'), 1800); hf.announce(`${S[c.dataset.i].name} is closed. ${S[c.dataset.i].closed}`); return; } open(+c.dataset.i); });
   $('page').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (d === 'back') page(false); else if (d === 'take') take(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('page').inert) page(false); });
   draw();

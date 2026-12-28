@@ -4,12 +4,12 @@
 A written page: why, key links, what counts as done, the plan. Work sits in tabs.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Projects with several teams, partners or new members, and as the default when you do not know who will visit.
 - Avoid when: Two people work in it all day, or nobody will keep the text right.
 - Gains: Answers "what is this?" without asking anybody; The five papers people always look for are one press away; Says what is not part of the project, which saves long talks; Can be sent to a partner as it is
-- Costs: The text gets old without anybody noticing, unless it carries a date; People who come to work have to press once more; Somebody has to write it in the first week
+- Costs: The text gets old without anybody noticing, unless it carries a date; On a phone your own tasks are more than a screen further down; Somebody has to write it in the first week
 - Seen in: Asana, Linear
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/project-brief-with-key-links.html (add `?state=new-project`, `?state=out-of-date`, `?state=guest`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/project-brief-with-key-links.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/project-brief-with-key-links-phone.jpg)
@@ -38,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - After 60 days without either, a notice at the top says since when nobody has checked it
 - Facts are never typed into the brief. Launch, tasks and budget come from the project itself
 - Your next tasks are the three due first, with a link to all of them
-- Ticking a task strikes it through in place and changes every count on the page. A message offers Undo for 6 seconds
+- Ticking a task strikes it through in place and changes every count on the page. A message offers Undo for 6 seconds. The next tick replaces it, so messages never pile up
 - A status always has a word, a name, a date and an age: "At risk, Hannah Reid, Tue 22 Dec, 6 days ago". Only At risk and Off track have colour
 - Every page and filter has its own address, so Back, reload and shared links work
 
@@ -87,3 +87,11 @@ One column. After the purpose comes one row with the state and the launch date, 
 - [Files with a readme](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/readme-and-files.md): Folders and files come first, and the readme below them explains where to start.
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
 - [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
+
+## Tested by agents, not by people
+
+- Feel: Like the first page of a good handover. You know what it is before you look for anything.
+- Reached 10 of 10 goals, 1 presses on average, ease 5.9 of 7
+- Easy: Purpose, checks and key files without a press; The newest drawings at both widths
+- Hard: Own tasks on a phone are more than a screen down; Overdue work does not show on this page
+- Verdict: ship

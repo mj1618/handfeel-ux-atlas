@@ -4,12 +4,12 @@
 Tick tags from a shared list, or type a new one; near matches are shown first.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Labels that many people use to find things again: customers, tickets, files, products
 - Avoid when: A record needs exactly one value from a fixed set; use a select or a status
 - Gains: Stops "Remote", "remotee" and "remotes" from living side by side; One press tags many records and leaves the others alone; New words without a trip to settings
-- Costs: Needs somebody to merge and prune now and then; The half tick has to be understood; Changes apply at once, so Undo has to be good
+- Costs: Needs somebody to merge and prune now and then; A typo is one Enter away from a new tag for everyone, when nothing is near it; Changes apply at once, so Undo has to be good
 - Seen in: GitHub labels, Front, HubSpot
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/shared-tags.html (add `?state=mixed`, `?state=near-duplicate`, `?state=new-tag`, `?state=no-permission`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/shared-tags.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/shared-tags-phone.jpg)
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Press the field
-2. The panel opens with the tags these records have on top, then the most used
+2. The panel opens with the tags these records have on top, then the most used. It moves down when the field grows, so the new tags are never covered
 3. Press a tag: it is added at once, the panel stays open, and the field behind changes
 4. Type to find. If nothing fits exactly, near matches come first under "Did you mean", then the row that makes a new tag
 5. Done, Escape or a press outside closes
@@ -88,3 +88,11 @@ The panel is a sheet from the bottom, 84% high, with rows of 52 px; the cursor d
 - [Combobox with create option](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/create-if-missing.md) in Search and pick fields: The last row adds what you typed as a new record, after similar names.
 - [Bulk edit form](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
 - [Multi-select with chips](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/chips-in-the-field.md): Every pick becomes a removable chip inside the text field.
+
+## Tested by agents, not by people
+
+- Feel: Quick, and careful about duplicates. A word it does not know is one Enter away from being a tag for everyone.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.9 of 7
+- Easy: The typed word stays selected, so the next one replaces it; Did you mean comes before the new tag; A half tick goes to all, none and back to exactly who had it
+- Hard: An unknown word has no "not found", only an offer to make it
+- Verdict: ship

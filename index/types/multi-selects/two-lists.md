@@ -4,40 +4,41 @@
 Available on the left, selected on the right; move items across and put them in order.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Long, careful choices where the order counts: columns of a report, a call rota, approval steps
 - Avoid when: Quick picks, fewer than about 20 options, or a narrow panel
-- Gains: Shows what is left out, which no other option does; Order is part of the choice; Several at a time in both directions
-- Costs: Half a page, and a different form on a phone; Two steps for each pick: tick, then Add; More work than a quick choice deserves
+- Gains: Shows what is left out, which no other option does; Order is part of the choice; A whole team in one go: search, tick all, Add
+- Costs: Half a page, and a different form on a phone; Two steps to pick by eye: tick, then Add; More work than a quick choice deserves
 - Seen in: PatternFly dual list selector, Salesforce dueling picklist
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/two-lists.html (add `?state=start`, `?state=everyone`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/two-lists.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/two-lists-phone.jpg)
 
 ## Anatomy
 
-1. Left list: heading "Available 36", search, rows with a checkbox, name and team
+1. Left list: heading with a tick for all of them and "Available 36", search, rows with a checkbox, name and team
 2. Middle: Add and Remove, with the number that will move: "Add 3"
-3. Right list: heading "Selected 6", then To the top, up and down
+3. Right list: the same tick for all, "Selected 6", then To the top, up and down
 4. Right rows: checkbox, number, name, team, and a grip for dragging
 5. Under both: what just happened, with Undo
 
 ## Flow
 
 1. Tick rows on the left; no Ctrl or Shift needed
-2. Press Add 3: they join the end of the right list, still ticked, and scroll into view
-3. Move them up while they are ticked, or drag one
+2. Press Add 3: they join the end of the right list, lit for a moment, and scroll into view
+3. Tick and move them up, or drag one
 4. Read down the right list, then the left one for what was missed
 
 ## Behaviour
 
 - Left is A to Z, right is in the order the person gives it. What is removed goes back to its place on the left
 - Double-click moves one row across
-- Shift and a press ticks everything in between
-- Search filters the left list only; ticks outside the search are kept and move too. With one match left, Enter in the search adds it and empties the search
+- Shift and a press ticks everything in between. The tick in a heading takes everything that is shown, so during a search only the matches
+- Search filters the left list only; ticks outside the search are kept and move too. With one match left, Enter in the search adds it and empties the search; adding the last match empties it too
 - Ticked rows that are apart come together when they are moved
 - Buttons that would do nothing are off: up when the ticked rows are first, Add with nothing ticked
 - Locked row: a lock instead of the grip, the reason as its second line, cannot be ticked, removed or passed
+- What was added is not left ticked on the other side. Otherwise ticking one person and pressing Remove takes the new ones away with them
 - Undo reverses the last add, removal or move
 
 ## States
@@ -48,8 +49,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Tab: search, left list, Add, Remove, order buttons, right list
-- In a list: Up, Down, Home, End, Page keys move; Space ticks; Shift and an arrow ticks on the way; Ctrl or Cmd A ticks all; Escape unticks
+- Tab: tick all, search, left list, Add, Remove, tick all, order buttons, right list
+- In a list: Up, Down, Home, End, Page keys move; in the left list a letter goes to the search; Space ticks; Shift and an arrow ticks on the way; Ctrl or Cmd A ticks all; Escape unticks
 - Enter in the left list: add the ticked rows, or the current one
 - Delete in the right list: remove them
 - Alt with Up or Down in the right list: move them
@@ -58,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Under 760 px it is one list with two views: "All 42", where a tick adds and removes at once, and "Selected 6", numbered, with up, down and x on every row. No dragging. The line with Undo stays at the bottom.
+Under 760 px it is one list with two views: "All 42", where a tick adds and removes at once and a search with several matches gets a button "Add all 7" or "Add the other 5", and "Selected 6", numbered, with up, down and x on every row. No dragging. The line with Undo stays at the bottom.
 
 ## Accessibility
 
@@ -81,3 +82,12 @@ Under 760 px it is one list with two views: "All 42", where a tick adds and remo
 - [Column chooser panel](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/pick-and-order-columns.md) in Saved views and columns: A panel beside the table lists every column: tick, drag into order, pin to the left.
 - [Search and add to a list](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/rows-under-the-search.md): A search box on top; each pick becomes a row below with its own settings.
 - [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md): Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
+
+## Tested by agents, not by people
+
+- Feel: Slow but sure. You see both sides and the order, and pay for it with half a page.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 6.1 of 7
+- Easy: The only one that shows who is left out; The number on Add and Remove says what will happen; Moving, removing and adding all work from the keyboard and can be undone
+- Hard: Two steps to pick by eye; On a phone it becomes a different component, without the two lists side by side
+- Still open: After Add, focus is in the right list, where typing does not search
+- Verdict: ship

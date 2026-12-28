@@ -72,6 +72,6 @@ Lessons are stops on one path. Each opens the next, and a check opens the next l
 
 ## Often used with it
 
-[Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md), [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md)
+[Lesson pages](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages.md), [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md), [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=course-home-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages.json

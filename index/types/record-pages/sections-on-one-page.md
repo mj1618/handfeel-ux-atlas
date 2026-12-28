@@ -35,7 +35,7 @@ Rebuild it with the product's own components.
 - The marked part is the last one whose heading passed the top 140 px. At the very end of the page it is the last part
 - A part that was pressed stays marked until the next scroll, even if the page is too short to bring it to the top
 - Text in a folded part is still found by the search of the browser, which opens that part, where the browser supports it
-- One part can be edited at a time. Nothing is saved until Save, and the note with Undo names the part
+- One part can be edited at a time. Pressing Edit on another one while there are changes goes to Save and says "Save or cancel The laptop first". The note with Undo names the part
 - Collapse all turns into Expand all
 - Move a part that passes about fifty rows to a page of its own and keep its newest five here
 - A recorded answer can be corrected later: the menu then has "Correct their answer", long after Undo has gone
@@ -88,9 +88,9 @@ The list becomes one line that stays under the top bar: "Section: Parts, 5 of 9"
 
 ## Tested by agents, not by people
 
-- Feel: Reads like a complete file. Good to check from top to bottom, slower to change one thing.
-- Reached 10 of 10 goals, 2.7 presses on average, ease 5.8 of 7
-- Easy: Everything is on the page, and the list jumps to any section; Collapsed sections still show their main fact
-- Hard: Handing over means editing a whole section, four presses; Writing a note starts with a jump to the last section
+- Feel: Reads like a complete file. Good for checking, slow for one small change.
+- Reached 10 of 10 goals, 2.3 presses on average, ease 5.5 of 7
+- Easy: The section list says 1 to order, so the missing part is found from the top; Edit on a second section does not lose what was typed in the first
+- Hard: Handing over opens the form of a whole section, four presses; Balance and changes need a jump, two presses on a phone
 - Still open: Changing one detail takes about twice the presses of the options that edit in place
 - Verdict: ship-with-caveats

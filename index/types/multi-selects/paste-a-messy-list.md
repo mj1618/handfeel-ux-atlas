@@ -4,7 +4,7 @@
 Paste names and emails in any format; each becomes a chip, and bad ones are listed.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Invitations, email recipients, adding a team, anything that arrives as text from somewhere else
 - Avoid when: Picks must come from a fixed list; use chips or ticks
@@ -38,9 +38,9 @@ Rebuild it with the product's own components. Not tested yet.
 - Held back: no ending, nothing after the @, two @, two dots in a row, an unknown name, or somebody who already has an invitation
 - A held-back entry that is up to three letters from a known person gets "Use laura.gomez@example.com"
 - Undo takes back the whole paste
-- Typing: suggestions from the contacts after the first letter, six at most. Enter, comma, semicolon, a space after a complete address, or leaving the field adds it
+- Typing: suggestions from the contacts after the first letter, six at most, or "Nobody matches “zoltan”. Type a full email address to invite somebody new." Enter, comma, semicolon, a space after a complete address, or leaving the field adds it
 - Pressing the name on a chip turns it back into text for editing; it returns to its place
-- The field scrolls after about six rows
+- The field scrolls after about six rows, and what was just added is scrolled into sight
 - Sending is stopped while an address is broken, not because somebody was already invited
 
 ## States
@@ -49,7 +49,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Pasted: chips, result line, rows to check
 - Duplicates: "Nobody new. 12 were there already."
 - Many: 41 people, the field scrolls
-- Paste a list with an empty clipboard: "Nothing is copied yet. Copy a list first."
+- Paste a list with an empty clipboard: "Nothing is copied yet. Copy a list first." When the browser refuses the clipboard: the cursor goes into the field, with "This browser does not allow that. Press ⌘V now to paste."
 - Sending too early: "One email is not ready. Fix it or leave it out." and focus on that row
 
 ## Keyboard
@@ -58,11 +58,12 @@ Rebuild it with the product's own components. Not tested yet.
 - Backspace or Left at the start of the text: step onto the last chip
 - On a chip: Left and Right move, Enter edits it, Backspace or Delete removes it
 - Ctrl or Cmd Z in the empty box: undo the last paste or removal
+- Escape: close the suggestions, then empty the text
 - In Edit of a held-back row: Enter adds, Escape cancels
 
 ## On a phone
 
-One column. Paste a list is the main way in, because pasting by long press is fiddly; where the browser does not hand over the clipboard it says to press in the field and paste there. Buttons in the rows wrap, the main button is full width.
+One column. Paste a list is the main way in, because pasting by long press is fiddly; where the browser does not hand over the clipboard it says "Hold a finger on the field and choose Paste.". Buttons in the rows wrap, the main button is full width.
 
 ## Accessibility
 
@@ -87,3 +88,12 @@ One column. Paste a list is the main way in, because pasting by long press is fi
 - [Multi-select with chips](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/chips-in-the-field.md): Every pick becomes a removable chip inside the text field.
 - [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
 - [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
+
+## Tested by agents, not by people
+
+- Feel: One paste does the work of a dozen searches, and it says plainly what it could not read.
+- Reached 10 of 10 goals, 1.7 presses on average, ease 6 of 7
+- Easy: Seven names in three formats went in at once and the two duplicates were counted; Each problem has its own fix beside it; Sending too early leads to the row that needs attention
+- Hard: Two places to look: the field and the list to check; Only as good as the list you were given
+- Still open: The Paste a list button could not be tested with a full clipboard, because the test browser refuses it. Its fallback message was seen
+- Verdict: ship-with-caveats

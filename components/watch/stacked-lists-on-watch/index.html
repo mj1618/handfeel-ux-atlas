@@ -146,7 +146,7 @@ function paintList(state) {
   $('listView').hidden = false; $('oneView').hidden = true;
   const list = $('list');
   if (state === 'days') {
-    $('dayBtn').innerHTML = 'Pick a day'; $('count').textContent = '';
+    $('dayBtn').innerHTML = 'Pick a day' + CHEV('M3 9l4-4 4 4'); $('dayBtn').setAttribute('aria-label', 'Pick a day. Close'); $('count').textContent = '';
     list.innerHTML = DAYS.map(([w, d], i) => `<li><button class="lw-row" data-day="${i}"><b>${w}</b><small>${d}</small><em>${open(i).length || 'None'}</em></button></li>`).join('');
     cur = day; mark(); return;
   }
@@ -213,6 +213,9 @@ function openOne(i) { one = cur = i; paintOne(); hf.announce(`${rows[i].name}, $
 function back() { cur = one; paintList(); if (!hf.preview) $('list').querySelectorAll('.lw-row')[cur]?.focus({ preventScroll: true, focusVisible: shown }); }
 function step(d) {
   if (view === 'one') {
+    /* A long order is read to its end first. Only then does the crown go to the next one. */
+    const t = $('page').firstElementChild, most = t.scrollHeight - t.clientHeight;
+    if (!fits && (d > 0 ? t.scrollTop < most - 1 : t.scrollTop > 1)) { t.scrollTop += d * 38; return; }
     const to = one + d; if (to < 0 || to >= rows.length) return;
     one = to; paintOne(d); hf.announce(`${rows[one].name}, ${items(rows[one].items)}`); return;
   }
@@ -235,13 +238,14 @@ addEventListener('keydown', (e) => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); step(e.key === 'ArrowDown' ? 1 : -1); }
   else if (e.key === 'Escape' || e.key === 'ArrowLeft') { if (view === 'one') back(); else if (view === 'days') paintList(); }
   else if (e.key === 'Enter' && document.activeElement === document.body) {
+    e.preventDefault(); /* or the button that gets focus next is pressed too */
     if (view === 'one') $('pack')?.click(); else { shown = true; $('list').querySelectorAll('.lw-row')[cur]?.click(); }
   }
 });
 /* A finger swipe up or down on an order also goes to the next one, unless the text itself scrolls. */
 let from = null;
-$('page').addEventListener('pointerdown', (e) => { from = fits ? { y: e.clientY, x: e.clientX } : null; });
-addEventListener('pointerup', (e) => { if (!from) return; const y = e.clientY - from.y, x = e.clientX - from.x; from = null; if (view !== 'one') return; if (Math.abs(y) > 40 && Math.abs(y) > Math.abs(x)) step(y < 0 ? 1 : -1); else if (x > 60) back(); });
+$('page').addEventListener('pointerdown', (e) => { from = { y: e.clientY, x: e.clientX }; });
+addEventListener('pointerup', (e) => { if (!from) return; const y = e.clientY - from.y, x = e.clientX - from.x; from = null; if (view !== 'one') return; if (Math.abs(y) > Math.abs(x)) { if (fits && Math.abs(y) > 40) step(y < 0 ? 1 : -1); } else if (x > 60) back(); });
 addEventListener('pointercancel', () => { from = null; });
 $('page').style.touchAction = 'none';
 

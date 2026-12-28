@@ -4,12 +4,12 @@
 Every task has a person and a date, and both companies see the same page.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Paid onboarding with a setup team, client onboarding, and new staff with a manager.
 - Avoid when: One person can do everything alone in an hour.
 - Gains: Shows at once whose turn it is; A late task shows what it does to the start date; Questions and files stay with the task instead of in email; Works for ten tasks or thirty
-- Costs: Somebody has to keep the plan and the dates true; Needs invitations, emails and rights for people outside; A long list to look at on a phone; Too heavy for a simple account
+- Costs: Somebody has to keep the plan and the dates true; Needs invitations, emails and rights for people outside; A long list to look at on a phone; Too heavy for a simple account; It tracks the work but does not do it: connecting a bank still happens elsewhere, then somebody ticks it
 - Seen in: Appian
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/shared-between-people.html (add `?state=theirs`, `?state=late`, `?state=nothing`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/shared-between-people.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/shared-between-people-phone.jpg)
@@ -50,7 +50,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Yours: two tasks for you, one for a colleague, one for the setup team
 - Theirs: the same page seen by the setup team
-- Late: alert with old and new date, late row in red
+- Late: red alert with old and new date and the task that causes it, late row in red
+- Moved: nothing is late any more, or a date was changed. The alert turns amber and names the task that moved the date
 - Nothing for you: “Nothing. It is the setup team’s turn, and you get an email when that changes.”
 - No file: “Add the list first” when it is sent without one
 - Done: “Everything is ready for Monday 11 January”, and who stays the contact
@@ -95,3 +96,12 @@ Each task is two lines: name and date, then the person, with the action below. T
 - [Next step first](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
 - [Task dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/what-waits-for-what.md) in Task lists and task pages: A map of which task waits for which, and the one that holds up the most.
 - [Latest status update first](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/status-update-first.md) in Project home pages: The newest signed update is the page: On track or At risk, one sentence, the reasons.
+
+## Tested by agents, not by people
+
+- Feel: Clear about whose turn it is and what a delay costs. More a small project than a checklist.
+- Reached 6 of 10 goals, 1.6 presses on average, ease 4.4 of 7
+- Easy: Finding your own tasks among ten; Seeing what a late task does to the date; Moving a date and reading the effect at once
+- Hard: It tracks a bank connection but cannot start it; A long page on a phone; the other side starts below the fold
+- Still open: Tasks done in the product, such as the bank, have no link to the place where they are done.; No way to put the plan away.
+- Verdict: ship-with-caveats

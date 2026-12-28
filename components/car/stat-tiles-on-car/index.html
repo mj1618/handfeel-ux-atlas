@@ -49,12 +49,12 @@
   const $ = (id) => document.getElementById('foc-' + id);
   /* Three figures, rounded, each with one word. Everything else waits for the phone. */
   const FIGS = [
-    { name: 'Sales today', num: '$814', tone: 'good', up: true, word: 'Better', than: 'than most Mondays by now', say: 'Sales today are 814 dollars. That is better than most Mondays by now, by about 100 dollars.', keys: /today|now/ },
+    { name: 'Sales today', num: '$814', tone: 'good', up: true, word: 'Better', than: 'than most Mondays by now', say: 'Sales today are 814 dollars. That is better than most Mondays by now, by about 100 dollars.', keys: /today|\bnow\b|sale|sold|money/ },
     { name: 'Orders to send', num: '31', tone: 'bad', up: true, word: 'Too many', than: 'usually 12', say: 'There are 31 orders to send. That is too many. Usually there are 12.', keys: /order|send|pack|dispatch|wait/ },
-    { name: 'Sales this month', num: '$48k', tone: 'good', up: true, word: 'Better', than: 'than last December', say: 'Sales this month are about 48 thousand dollars. That is 10 percent better than last December.', keys: /month|december|sale|sold|money/ }
+    { name: 'Sales this month', num: '$48k', tone: 'good', up: true, word: 'Better', than: 'than last December', say: 'Sales this month are about 48 thousand dollars. That is 10 percent better than last December.', keys: /month|december/ }
   ];
   const arrow = (up) => `<svg width="36" height="36" viewBox="0 0 18 18" aria-hidden="true"><path d="${up ? 'M9 15V3.5M4 8.200 9 3.200l5 5' : 'M9 3v11.500M4 9.800l5 5 5-5'}" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  let at = 0, timer;
+  let at = 0, timer, listening = false;
   $('stack').innerHTML = FIGS.map((f) => `<article class="foc-one"><h2>${f.name}</h2><div class="foc-num">${f.num}</div><div class="foc-word ${f.tone}">${f.tone ? arrow(f.up) : ''}${f.word}</div><div class="foc-than">${f.than}</div></article>`).join('');
   $('dots').innerHTML = FIGS.map(() => '<i></i>').join('');
   function place() {
@@ -67,24 +67,26 @@
     const talking = !$('said').classList.contains('off'); hush(); at = to; place();
     if (talking) read(); else if (!quiet && !hf.preview) hf.announce(`${FIGS[at].name}, ${FIGS[at].num}. ${FIGS[at].word} ${FIGS[at].than}`);
   }
-  function hush() { clearTimeout(timer); $('said').classList.add('off'); $('read').classList.remove('foc-talk'); $('label').textContent = 'Read aloud'; }
-  function say(text) { $('said').textContent = text; $('said').classList.remove('off'); $('read').classList.add('foc-talk'); $('label').textContent = 'Stop'; hf.announce(text); clearTimeout(timer); timer = setTimeout(hush, 1200 + text.length * 60); }
+  function hush() { clearTimeout(timer); listening = false; $('said').classList.add('off'); $('read').classList.remove('foc-talk'); $('label').textContent = 'Read aloud'; }
+  function say(text) { listening = false; $('said').textContent = text; $('said').classList.remove('off'); $('read').classList.add('foc-talk'); $('label').textContent = 'Stop'; hf.announce(text); clearTimeout(timer); timer = setTimeout(hush, 1200 + text.length * 60); }
   const read = () => say(FIGS[at].say);
   $('read').addEventListener('click', () => $('label').textContent === 'Stop' ? hush() : read());
   $('up').addEventListener('click', () => go(at - 1)); $('down').addEventListener('click', () => go(at + 1));
 
+  /* Pressing the knob must always mean the figure, also after a finger was on another button. */
+  const knob = () => { const f = document.activeElement; if (f !== $('read') && f?.closest('.foc-keys')) $('read').focus({ preventScroll: true }); };
   /* Knob: a notch is a figure, pressing it reads the figure out. */
   let sum = 0, last = 0, rest;
-  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); clearTimeout(rest); rest = setTimeout(() => { sum = 0; }, 200); sum += e.deltaY; const now = performance.now(); if (Math.abs(sum) < 36 || now - last < 220) return; last = now; go(at + Math.sign(sum)); sum = 0; }, { passive: false });
+  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); clearTimeout(rest); rest = setTimeout(() => { sum = 0; }, 200); sum += e.deltaY; const now = performance.now(); if (Math.abs(sum) < 36 || now - last < 220) return; last = now; knob(); go(at + Math.sign(sum)); sum = 0; }, { passive: false });
   addEventListener('keydown', (e) => {
     const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-    if (d) { e.preventDefault(); go(at + d); } else if (e.key === 'Enter' && !e.target.closest?.('button')) $('read').click(); else if (e.key === 'Escape') hush();
+    if (d) { e.preventDefault(); knob(); go(at + d); } else if (e.key === 'Enter' && !e.target.closest?.('button')) $('read').click(); else if (e.key === 'Escape') hush();
   });
-  $('mic').addEventListener('click', () => { say('Listening. Ask about sales or orders.'); $('label').textContent = 'Stop'; clearTimeout(timer); timer = setTimeout(() => say('I did not hear anything. Press the microphone to try again.'), 6000); });
+  $('mic').addEventListener('click', () => { if (listening) return hush(); say('Listening. Ask about sales or orders.'); listening = true; clearTimeout(timer); timer = setTimeout(() => say('I did not hear anything. Press the microphone to try again.'), 6000); });
   hf.on('voice', (t) => {
-    t = t.toLowerCase(); const i = FIGS.findIndex((f) => f.keys.test(t));
+    t = t.toLowerCase(); knob(); const all = /how.*(day|shop|business|going)|everything|all/.test(t) && !/sale|order|month/.test(t), i = all ? -1 : [2, 1, 0].find((n) => FIGS[n].keys.test(t)) ?? -1;
     if (/stop|quiet/.test(t)) return hush();
-    if (/how.*(day|shop|business|going)|everything|all/.test(t) && i < 0) return say('Sales are better than most Mondays. But 31 orders are waiting to be sent, and that is too many.');
+    if (all) { hush(); at = 0; place(); return say('Sales are better than most Mondays. But 31 orders are waiting to be sent, and that is too many.'); }
     if (i < 0) return say('I can tell you about sales today, orders to send, and sales this month.');
     hush(); at = i; place(); read();
   });

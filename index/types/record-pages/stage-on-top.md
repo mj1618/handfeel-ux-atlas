@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Work with a known path: repairs, sales, hiring, claims, permits, onboarding.
 - Avoid when: The state jumps about, or people care about the person and not about the process.
 - Gains: Anybody can take over: what is missing is written down; Time spent in a step is visible, so stuck work shows; Moving on without something leaves a reason behind; Past steps can be opened to see who did what; A wrong answer can be changed where it stands, even one step later
-- Costs: Takes the best part of the page, even when nothing is wrong; Needs one agreed path, and exceptions feel like mistakes; Six or more steps do not fit on a phone
+- Costs: Takes the best part of the page, even when nothing is wrong; Needs one agreed path, and exceptions feel like mistakes; Six or more steps do not fit on a phone; Something that belongs to a later step, such as ordering a part, waits until that step starts
 - Seen in: Salesforce
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/stage-on-top.html (add `?state=early`, `?state=late`, `?state=skipped`, `?state=stopped`, `?state=closed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/stage-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/stage-on-top-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. One box. Its top edge is the path: five equal steps with a round mark, the name, and a line under it: the date it was finished, how long it has been there, or how long it usually takes
 3. The chosen step opens downwards into the same box: a title, the list of what is needed, and a last line with the way on
 4. Each need: a mark, what it is, who did it and when, or the button that does it
-5. Below, two columns: a line to add a note with the last three things that happened, and the details. Who has the job is changed there with a press
+5. Below, two columns: a line to add a note with the last three things that happened, and the details, with what is left to pay and which part is missing. Who has the job is changed there with a press
 
 ## Flow
 
@@ -40,6 +40,7 @@ Rebuild it with the product's own components.
 - Steps are never moved by pressing them. Pressing only shows them
 - The step that is looked at and the step the record is in are drawn differently: raised cell for the first, filled dot for the second
 - A no from the customer stops the path where it is. The steps after it stay grey
+- The second press of a double press never counts on the button that took the place of the first
 
 ## States
 
@@ -56,6 +57,7 @@ Rebuild it with the product's own components.
 - Enter or Space on a step: look at it
 - Space on a need: tick it
 - Enter in the reason: move on
+- Escape in the reason: stay in this step
 - After moving on, the focus is on the title of the new step
 
 ## On a phone
@@ -92,9 +94,9 @@ All five steps stay visible as five equal cells with the mark above a 12 px name
 
 ## Tested by agents, not by people
 
-- Feel: Always clear what is missing. The path takes the top half, and plain facts come after it.
-- Reached 10 of 10 goals, 2.1 presses on average, ease 5.7 of 7
-- Easy: What is still needed is written as a short list with its button; A wrong answer can be changed right beside the tick
-- Hard: Recording the yes does not start the repair, that is one more press; Facts and older repairs are low on the page
-- Still open: An answer can be corrected until Repairing is finished, not after
+- Feel: Clear about what is missing now, slow for anything that belongs to a later step.
+- Reached 10 of 10 goals, 2 presses on average, ease 5 of 7
+- Easy: The open need and its button are found at once; Escape or Stay here leaves the reason form without a change
+- Hard: Looking ahead at Repairing shows the missing part, but no way to order it yet; Balance and person are below the path, a long scroll on a phone
+- Still open: A part can only be ordered once the repairing step has started; An answer can be corrected until Repairing is finished, not after
 - Verdict: ship-with-caveats

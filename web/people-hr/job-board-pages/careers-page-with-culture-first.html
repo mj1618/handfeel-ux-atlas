@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Careers page, culture first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the page around the jobs, and the job itself: the same in every option of this type */
+  body { background: var(--surface); }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); height: 64px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); font-weight: var(--fw-strong); text-decoration: none; white-space: nowrap; }
+  .brand svg { width: 28px; height: 28px; } .brand rect { fill: var(--text); } .brand path { fill: none; stroke: var(--surface); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .brand span { font-weight: var(--fw-regular); color: var(--text-muted); } .top .ui-btn { margin-left: auto; margin-right: -12px; }
+  .mine { width: 340px; } .mine h2 { margin: 0 0 2px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .mine ul + h2 { margin-top: var(--sp-4); } .mine .ui-list__row { width: 100%; text-align: left; }
+  h1:focus, h2:focus { outline: 0; }
+  .mark { white-space: nowrap; font-size: var(--fs-13); line-height: 20px; color: var(--text); font-weight: var(--fw-medium); }
+  .mark .ui-icon { display: inline-block; vertical-align: -3px; margin-right: 4px; }
+  .save[aria-pressed="true"] .ui-icon { fill: currentColor; }
+  .ui-btn.save[aria-pressed="true"] { color: var(--text); background-color: transparent; }
+  .soon { color: var(--warn); font-weight: var(--fw-medium); }
+  .jobpage { max-width: 760px; margin: 0 auto; padding: var(--sp-5) var(--sp-6) 96px; } .back { margin-left: -12px; margin-bottom: var(--sp-4); }
+  .jobtext { display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); } .jobtext section > :is(h2, h3) { margin: 0 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .jobtext p { margin: 0; text-wrap: pretty; } .jobtext section > p { max-width: 64ch; line-height: 22px; }
+  .jobtitle { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; overflow-wrap: anywhere; text-wrap: balance; }
+  .jobacts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); } .jobacts .ui-btn { min-width: 88px; }
+  .facts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); } .facts > div { padding: var(--sp-3) var(--sp-4) var(--sp-3) 0; border-bottom: 1px solid var(--line); min-width: 0; } .facts dt { font-size: var(--fs-13); color: var(--text-muted); } .facts dd { margin: 0; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .facts dd span { font-weight: var(--fw-regular); white-space: nowrap; } .facts small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 19px; font-weight: var(--fw-regular); color: var(--text-muted); text-wrap: pretty; }
+  .lead { font-size: var(--fs-16); line-height: 25px; } .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6) var(--sp-8); }
+  .dots { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; } .dots li { position: relative; padding-left: 16px; line-height: 21px; text-wrap: pretty; } .dots li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--line-field); }
+  .jobtext .nice { margin-top: 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; }
+  .next { margin: 0; padding: 0; list-style: none; } .next li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--sp-3); padding: 8px 0; border-top: 1px solid var(--line); } .next li:first-child { border-top: 0; padding-top: 0; } .next b { font-weight: var(--fw-medium); }
+  .alike { margin: 6px 0 0; padding: 0; list-style: none; } .alike .ui-link { min-height: 28px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; }
+  .thumb { display: none; }
+  button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+  .none { display: grid; gap: var(--sp-3); justify-items: start; padding: var(--sp-6) 0; max-width: 560px; } .none h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .none p { margin: 0; color: var(--text-muted); }
+  @media (max-width: 860px) {
+    .top { height: 56px; padding: 0 var(--sp-4); } .jobpage { padding: var(--sp-2) var(--sp-4) 112px; } .back { margin-bottom: var(--sp-2); }
+    .cols2 { grid-template-columns: minmax(0, 1fr); } .jobtitle { font-size: 22px; line-height: 29px; }
+    .jobpage .jobacts:has([data-apply]) { display: none; }
+    .thumb { position: fixed; inset: auto 0 0; z-index: 7; display: flex; gap: var(--sp-2); padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .thumb .ui-btn--primary { flex: 1; } .thumb .save { min-width: 48px; min-height: 48px; border: 1px solid var(--line-press); }
+    .next li { grid-template-columns: 104px minmax(0, 1fr); } .mine { width: calc(100vw - 32px); }
+  }
+
+  /* this option: what it is like to work here, then the jobs */
+  .in { max-width: 1120px; margin: 0 auto; padding: 0 var(--sp-8); }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 560px; gap: var(--sp-12); align-items: center; padding-top: var(--sp-10); padding-bottom: var(--sp-10); } .hero h1 { margin: 0; font-size: 44px; line-height: 50px; font-weight: var(--fw-strong); letter-spacing: -.03em; text-wrap: balance; } .hero > div > p { margin: var(--sp-4) 0 0; font-size: var(--fs-16); line-height: 26px; color: var(--text-muted); text-wrap: pretty; } .hero .ui-row { margin-top: var(--sp-6); }
+  .faces { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4) var(--sp-3); } .faces b { display: block; margin-top: 8px; font-weight: var(--fw-medium); line-height: 20px; } .faces small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .pic { display: block; width: 100%; height: auto; border-radius: var(--r-lg); --a: var(--accent); --b: var(--accent-2); } .pic .bg { fill: oklch(from var(--a) .9 .028 h); } .pic .bg2 { fill: oklch(from var(--a) .84 .036 h); } .pic .bg3 { fill: oklch(from var(--a) .76 .045 h); } .pic .ink { fill: oklch(from var(--a) .27 .035 h); } .pic .paper { fill: oklch(from var(--a) .97 .01 h); } .pic .blue { fill: oklch(from var(--a) .48 .075 h); } .pic .wood { fill: oklch(from var(--b) .72 .07 calc(h + 24)); } .pic .glow { fill: oklch(from var(--b) .9 .075 calc(h + 45)); } .pic .vest { fill: oklch(from var(--b) .8 .135 calc(h + 42)); } .pic .leaf { fill: oklch(from var(--good) .56 .075 h); } .pic .red { fill: oklch(from var(--b) .58 .115 h); }
+  .pic .s1 { fill: oklch(from var(--b) .84 .052 calc(h + 14)); } .pic .s2 { fill: oklch(from var(--b) .52 .066 calc(h + 12)); } .pic .s3 { fill: oklch(from var(--b) .72 .07 calc(h + 16)); } .pic .d1 { fill: oklch(from var(--b) .76 .064 calc(h + 14)); } .pic .d2 { fill: oklch(from var(--b) .44 .06 calc(h + 12)); } .pic .d3 { fill: oklch(from var(--b) .64 .072 calc(h + 16)); } .pic .h2 { fill: oklch(from var(--b) .42 .06 calc(h + 12)); } .pic .h3 { fill: oklch(from var(--a) .78 .012 h); }
+  .pic .ln { fill: none; stroke: oklch(from var(--a) .27 .035 h); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .pic .ln.pale { stroke: oklch(from var(--a) .97 .01 h); } .pic .ln.mid { stroke: oklch(from var(--a) .6 .05 h); }
+  .strip { border-block: 1px solid var(--line); } .strip dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-6); padding-top: var(--sp-5); padding-bottom: var(--sp-5); margin-block: 0; } .strip dt { font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .strip dd { margin: 0 0 2px; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; font-variant-numeric: tabular-nums; } .strip dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  .sec { padding-top: var(--sp-16); } .sec > h2 { margin: 0; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .sec > h2 + p { margin: 6px 0 0; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; max-width: 62ch; }
+  .day { margin-top: var(--sp-5); } .dayin { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: var(--sp-10); padding-top: var(--sp-6); } .dayin blockquote { margin: var(--sp-4) 0 0; font-size: var(--fs-16); line-height: 25px; text-wrap: pretty; } .dayin blockquote + p { margin: var(--sp-2) 0 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .hours { margin: 0; padding: 0; list-style: none; } .hours li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: var(--sp-3); padding: 11px 0; border-top: 1px solid var(--line); line-height: 22px; } .hours li:first-child { border-top: 0; padding-top: 0; } .hours time { color: var(--text-muted); font-variant-numeric: tabular-nums; } .dayin .go { margin-top: var(--sp-4); }
+  .honest { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-10); margin-top: var(--sp-6); } .honest h3 { margin: 0; padding-bottom: 10px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); border-bottom: 1px solid var(--text); } .honest ul { margin: 0; padding: 0; list-style: none; } .honest li { padding: 12px 0; border-bottom: 1px solid var(--line); line-height: 22px; text-wrap: pretty; } .honest b { font-weight: var(--fw-medium); } .honest li span { color: var(--text-muted); } .from { margin: var(--sp-3) 0 0; font-size: var(--fs-13); color: var(--text-muted); }
+  .hire { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-6); margin: var(--sp-6) 0 0; padding: 0; list-style: none; counter-reset: s; } .hire li { counter-increment: s; padding-top: var(--sp-3); border-top: 1px solid var(--text); line-height: 21px; } .hire li::before { content: counter(s); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .hire b { display: block; margin: 2px 0; font-size: var(--fs-16); line-height: 24px; } .hire span { color: var(--text-muted); }
+  .jobs { scroll-margin-top: 56px; } .jobsbar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3); } .jobsbar h2 { margin: 0; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .jobsbar .ui-select { width: 200px; }
+  .teams { margin-top: var(--sp-5); border-bottom: 1px solid var(--line); } .teams summary { display: grid; grid-template-columns: 232px minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; min-height: 60px; border-top: 1px solid var(--line); cursor: pointer; list-style: none; } .teams summary::-webkit-details-marker { display: none; } .teams summary b { font-size: var(--fs-16); font-weight: var(--fw-strong); } .teams summary span { color: var(--text-muted); } .teams summary i, .teams summary .ui-icon { transition: transform var(--dur-1); } .teams summary .r { display: flex; gap: var(--sp-2); align-items: center; font-variant-numeric: tabular-nums; } .teams details[open] summary .ui-icon { transform: rotate(180deg); }
+  .teams ul { margin: 0; padding: 0 0 var(--sp-4); list-style: none; } .teams li a { display: grid; grid-template-columns: minmax(0, 1fr) 160px 128px 196px 112px; gap: var(--sp-4); align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line); color: var(--text); text-decoration: none; font-variant-numeric: tabular-nums; } .teams li a:hover b { text-decoration: underline; text-underline-offset: 3px; } .teams li b { font-weight: var(--fw-medium); } .teams li .pay { text-align: right; } .teams li .end { text-align: right; font-size: var(--fs-13); color: var(--text-muted); } .teams li .end.soon { color: var(--warn); } .teams li .mark { margin-left: 8px; }
+  .foot { padding-top: var(--sp-6); padding-bottom: 96px; color: var(--text-muted); } .stay { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--sp-10); margin-top: var(--sp-5); } .stay p { margin: 0 0 10px; line-height: 23px; max-width: 54ch; } .stay form { display: grid; gap: var(--sp-4); } .stay form h3 { margin: 0; font-size: var(--fs-16); }
+  .tobar { position: fixed; inset: auto 0 0; z-index: 5; border-top: 1px solid var(--line); background: var(--surface); transform: translateY(100%); visibility: hidden; transition: transform var(--dur-2) var(--ease-out), visibility var(--dur-2); } .tobar.on { transform: none; visibility: visible; } .tobar .in { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 60px; } .tobar p { margin: 0; }
+  @media (max-width: 1080px) { .hero { grid-template-columns: minmax(0, 1fr) 420px; gap: var(--sp-8); } .hero h1 { font-size: 36px; line-height: 42px; } .teams li a { grid-template-columns: minmax(0, 1fr) 150px 190px 108px; } .teams li .hrs { display: none; } }
+  @media (max-width: 860px) {
+    .in { padding: 0 var(--sp-4); } .hero { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); padding-top: var(--sp-6); padding-bottom: var(--sp-6); } .hero h1 { font-size: 32px; line-height: 38px; } .hero .ui-row .ui-btn { flex: 1; }
+    .strip dl { grid-template-columns: 1fr 1fr; gap: var(--sp-4); } .strip dd { font-size: 20px; line-height: 28px; } .sec { padding-top: var(--sp-10); } .sec > h2, .jobsbar h2 { font-size: 23px; line-height: 30px; } .sec > h2 + p { font-size: var(--fs-14); line-height: 21px; }
+    .dayin { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); padding-top: var(--sp-4); } .honest { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .hire { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .hire li { display: grid; grid-template-columns: 24px minmax(0, 1fr); } .hire li::before { grid-row: 1 / span 2; line-height: 28px; } .hire span { grid-column: 2; }
+    .jobsbar .ui-select { width: 100%; } .jobsbar .ui-field { width: 100%; } .teams summary { grid-template-columns: minmax(0, 1fr) auto; } .teams summary > span:nth-child(2) { display: none; }
+    .teams li a { grid-template-columns: minmax(0, 1fr) auto; gap: 1px var(--sp-3); font-size: var(--fs-13); line-height: 20px; padding: 11px 0; } .teams li .name { grid-column: 1 / -1; } .teams li b { font-size: var(--fs-16); line-height: 22px; } .teams li .hrs { display: block; text-align: right; } .teams li .pay { text-align: left; }
+    .stay { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .foot { padding-bottom: 110px; } .tobar p { display: none; } .tobar .ui-btn { flex: 1; min-height: 48px; }
+  }
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="#jobs" data-homepage><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6"/><path d="M14 6v3M9 16l2.500-7h6l2.500 7zM14 16v5M11 21h6"/></svg>Tillworth Home <span>Careers</span></a>
+  <button type="button" class="ui-btn ui-btn--ghost" data-ui-popover="mine" data-ui-align="end">My jobs <span class="ui-count" id="mine-n">0</span></button></header>
+<div class="ui-popover mine" id="mine" popover aria-label="My jobs"><div id="mine-body"></div></div>
+
+<main id="list">
+<div class="in hero"><div><h1 tabindex="-1">Work at Tillworth Home</h1><p>1,900 of us sell, move and look after furniture and lighting. Most started without knowing a thing about sofas.</p><p>You get your rota four weeks ahead, and an answer to every application.</p>
+  <div class="ui-row"><button type="button" class="ui-btn ui-btn--primary ui-btn--xl" id="see"></button></div></div>
+  <ul class="faces" id="faces"></ul></div>
+<div class="strip"><dl class="in"><div><dt>the lowest pay in any job here</dt><dd>$27.10 an hour</dd></div><div><dt>you know which days you work</dt><dd>4 weeks ahead</dd></div><div><dt>of paid holiday, for everybody</dt><dd>5 weeks</dd></div><div><dt>store managers were sales assistants</dt><dd>9 of 12</dd></div></dl></div>
+<section class="in sec" aria-labelledby="h-day"><h2 id="h-day">What a day looks like</h2><p>Told by people who do the job, last month.</p><div class="ui-tabs day" role="tablist" aria-label="Whose day" id="tabs"></div><div id="panels"></div></section>
+<section class="in sec" aria-labelledby="h-hon"><h2 id="h-hon">The good and the hard</h2><p>From our staff survey in October, which 1,412 of 1,900 people answered.</p>
+  <div class="honest"><div><h3>What people like</h3><ul><li><b>The people they work with.</b> <span>Named by 81%.</span></li><li><b>Knowing the rota early.</b> <span>You can plan a dentist, a holiday, a school play.</span></li><li><b>Moving on.</b> <span>One in three changed job inside the company in the past three years.</span></li></ul></div>
+  <div><h3>What people find hard</h3><ul><li><b>Weekends.</b> <span>Shop staff work two in three. Swapping is easy, being off every Saturday is not.</span></li><li><b>Being on your feet.</b> <span>Six hours or more in shops and warehouses.</span></li><li><b>January.</b> <span>Sale and returns come together. No holidays in the first two weeks.</span></li></ul></div></div></section>
+<section class="in sec" aria-labelledby="h-hire"><h2 id="h-hire">How hiring works</h2><ol class="hire"><li><b>You apply</b><span>Five minutes. A CV helps, but you can do without one.</span></li><li><b>Somebody reads it</b><span>A person, within three weeks. You get a yes or a no.</span></li><li><b>We talk</b><span>40 minutes in the shop, or by video for office jobs. You get the questions the day before.</span></li><li><b>You try it</b><span>Three paid hours with the team. Then you both decide.</span></li></ol></section>
+<section class="in sec jobs" id="jobs" aria-labelledby="h-jobs"><div class="jobsbar"><h2 id="h-jobs" tabindex="-1"></h2><div class="ui-field" id="townbox"><label class="ui-label" for="town">Where</label><span class="ui-select"><select id="town"></select></span></div></div><div id="teams"></div></section>
+<div class="tobar" id="tobar"><div class="in"><p id="tobar-t"></p><button type="button" class="ui-btn ui-btn--primary" id="see2"></button></div></div>
+</main>
+<main id="page" hidden></main>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="apply" data-ui-strict aria-labelledby="apply-t"><form id="apply-f" novalidate><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="apply-t">Apply</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack" id="apply-b"></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="apply-send"><span>Send application</span></button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="alert" aria-labelledby="al-t"><form id="alert-f" novalidate><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="al-t">Email me new jobs</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p>For: <b id="al-what"></b></p>
+    <div class="ui-field"><label class="ui-label" for="al-mail">Email</label><input class="ui-input" id="al-mail" type="email" value="leah@novak.example" autocomplete="email" aria-describedby="al-mail-e"><p class="ui-error" id="al-mail-e" hidden><i data-ui-icon="alert sm"></i><span>Write an email address, such as name@mail.example</span></p></div>
+    <fieldset class="ui-choices"><legend>How often</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="often" value="Mondays, if there is something new" checked><span>Mondays, if there is something new</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="often" value="on the day a job opens"><span>On the day a job opens</span></label></fieldset></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Turn on</button></div></form></dialog>
+
+<script>
+/* ---- Tillworth Home, an invented furniture and lighting shop, and its open jobs. The same in every option of this type. ---- */
+const TEAMS = {
+  shops: ['Shops', 'Selling, advising and keeping twelve shops looking right.'],
+  warehouse: ['Warehouse and delivery', 'Getting sofas and lamps to shops and homes in one piece.'],
+  care: ['Customer care', 'Answering calls and messages, most of it from home.'],
+  office: ['Office', 'Buying, money and people, in the Carrow office.'],
+  tech: ['Technology', 'The online shop, the tills and everything with a cable.'],
+  studio: ['Design and marketing', 'Pictures, words and what goes in the window.'],
+};
+/* where each town lies, in km from Carrow */
+const TOWNS = { Carrow: [0, 0], Brightwater: [58, 8], Denholm: [-40, 22], Eastmere: [22, -6], Fairlea: [5, -12], Hartwell: [31, 15], Kingsford: [-28, -12], Millbrook: [9, 4], Oakhurst: [12, 27], 'Port Lindley': [46, -20], Redcliff: [-9, -34], Stonebridge: [-14, 8] };
+const HOME = 'From home', MF = [0, 1, 2, 3, 4], ALL7 = [0, 1, 2, 3, 4, 5, 6];
+/* shift: [days it can be on, from, to, how many of those days]. pay: [from, to, per], or null when it is not stated. need: "key|text" when a profile can answer it. */
+const JOBS = [
+  { id: 'sales-assistant', t: 'Sales assistant', team: 'shops', at: ['Millbrook', 'Carrow', 'Brightwater', 'Denholm', 'Eastmere', 'Fairlea', 'Hartwell', 'Kingsford', 'Oakhurst', 'Port Lindley', 'Redcliff'], h: 22, w: [ALL7, 10, 18, 3], pay: [27.4, 29.1, 'hour'], on: '2026-12-21', by: '2027-01-17',
+    line: 'Help people choose furniture and lighting, and take the order.', do: ['Ask what people need, and show them two or three things that fit', 'Take orders and payments, and book deliveries', 'Keep one corner of the shop looking the way it should', 'Unpack and price new stock on Tuesdays'], need: ['retail|Some time behind a counter: a shop, a café or a front desk', 'Happy to talk to strangers all day'], nice: ['An eye for what goes together'] },
+  { id: 'assistant-store-manager', t: 'Assistant store manager', team: 'shops', at: ['Fairlea'], h: 38, w: [ALL7, 9, 18, 5], pay: [68000, 72000, 'year'], on: '2026-12-07', by: '2027-01-08',
+    line: 'Run the shop on the days the manager is off.', do: ['Open or close the shop, and count the tills', 'Plan the rota for 14 people, four weeks ahead', 'Coach new starters in their first month', 'Sort out late deliveries before the customer calls'], need: ['retail|Two years in a shop', 'lead|You have led a shift or a small team'], nice: ['You know a stock system'] },
+  { id: 'store-manager', t: 'Store manager', team: 'shops', at: ['Brightwater', 'Denholm'], h: 38, w: [ALL7, 8.5, 17, 5], pay: [84000, 92000, 'year'], on: '2026-12-14', by: '2027-01-24',
+    line: 'Lead a shop of about 20 people, and answer for its figures.', do: ['Hire, train and look after the team', 'Decide what stands in the front third of the shop', 'Go through sales, returns and costs with the area manager every Monday'], need: ['lead|Three years leading a shop or a restaurant', 'You can read a profit and loss sheet'], nice: ['You have opened a new shop'] },
+  { id: 'kitchen-design-consultant', t: 'Kitchen design consultant', team: 'shops', at: ['Carrow', 'Port Lindley'], h: 38, w: [[2, 3, 4, 5, 6], 10, 18, 5], pay: [66000, 74000, 'year'], on: '2026-12-18', by: '2027-01-15',
+    line: 'Plan a kitchen with a customer, from first sketch to fitting.', do: ['Measure, draw and price about four kitchens a week', 'Visit homes with the fitter before anything is ordered', 'Stay the one contact until the last door is on'], need: ['retail|You have sold something that takes more than one meeting', 'drive|A driving licence', 'design|You can use a drawing program, any of them'], nice: ['You have worked with fitters or builders'] },
+  { id: 'visual-merchandiser', t: 'Visual merchandiser', team: 'shops', at: ['Carrow'], h: 32, w: [[0, 1, 2, 3], 7, 15.5, 4], pay: [34.5, 37.2, 'hour'], on: '2026-12-11', by: '2027-01-11',
+    line: 'Build the room sets and windows for four shops.', do: ['Build five room sets each season', 'Travel to Millbrook, Fairlea and Eastmere, one day each', 'Write the guide the other shops copy'], need: ['design|Photos of windows or rooms you have built', 'drive|A driving licence'], nice: ['You can hang wallpaper'] },
+  { id: 'sales-assistant-school-hours', t: 'Sales assistant, school hours', team: 'shops', at: ['Millbrook', 'Fairlea', 'Carrow'], h: 22, w: [MF, 9.5, 14.5, 5], pay: [27.4, 29.1, 'hour'], on: '2026-12-22', by: '2027-01-13',
+    line: 'The same work on weekdays between school runs. Off in school holidays.', do: ['Help people choose, and take the order', 'Answer the shop phone', 'Prepare orders for collection'], need: ['retail|Some time behind a counter: a shop, a café or a front desk', 'Happy to talk to strangers all day'], nice: ['You have used a till'] },
+  { id: 'weekend-sales-assistant', t: 'Weekend sales assistant', team: 'shops', at: ['Millbrook', 'Fairlea', 'Oakhurst', 'Port Lindley'], h: 16, w: [[5, 6], 9, 17.5, 2], pay: [28.9, 30.6, 'hour'], on: '2026-12-22', by: '2027-01-10',
+    line: 'Saturday and Sunday on the shop floor, our two busiest days.', do: ['Greet people and find out what they are looking for', 'Take payments and book deliveries', 'Tidy the shop at closing time'], need: ['Free on Saturdays and Sundays, except for five weekends a year'], nice: ['You are studying design'] },
+  { id: 'evening-stock-assistant', t: 'Evening stock assistant', team: 'shops', at: ['Carrow', 'Millbrook', 'Eastmere'], h: 18, w: [MF, 17, 21.5, 4], pay: [28.9, 30.1, 'hour'], on: '2026-12-16', by: null,
+    line: 'Bring in the delivery and fill the shop after closing.', do: ['Unload the lorry with one other person', 'Put stock away and fill the shelves', 'Report what arrived broken, with a photo'], need: ['You can lift 20 kg, with a trolley for the rest'], nice: ['fork|A forklift licence'] },
+  { id: 'early-stock-assistant', t: 'Early morning stock assistant', team: 'shops', at: ['Carrow', 'Hartwell'], h: 16, w: [[1, 2, 3, 4], 6, 10, 4], pay: [28.9, 30.1, 'hour'], on: '2026-12-09', by: '2027-01-20',
+    line: 'Get the shop full and tidy before it opens at 10.', do: ['Fill shelves from the night delivery', 'Build one display piece a day', 'Clear packaging and sort it for recycling'], need: ['You can lift 20 kg, with a trolley for the rest', 'Here at 6 am without a bus, or live close by'], nice: ['Good with an Allen key'] },
+  { id: 'cafe-team-member', t: 'Café team member', team: 'shops', at: ['Carrow', 'Eastmere'], h: 20, w: [ALL7, 8, 15, 3], pay: [27.1, 28.2, 'hour'], on: '2026-12-01', by: '2026-12-29',
+    line: 'Coffee, soup and cake for people who need to sit down first.', do: ['Make coffee and simple food', 'Serve and take payments', 'Keep the kitchen ready for an inspection on any day'], need: ['retail|Some time behind a counter: a shop, a café or a front desk', 'food|A food safety certificate. We pay for the course if you have none'], nice: ['You can make good coffee'] },
+
+  { id: 'warehouse-team-member-nights', t: 'Warehouse team member, nights', team: 'warehouse', at: ['Stonebridge'], h: 30, w: [[0, 1, 2, 3], 22, 30, 4], pay: [34.8, 36.2, 'hour'], on: '2026-12-19', by: '2027-01-12',
+    line: 'Pick and load shop orders between 10 pm and 6 am.', do: ['Pick orders with a hand scanner', 'Load lorries in the order they unload', 'Check every pallet before it leaves'], need: ['You can lift 20 kg, with a trolley for the rest', 'You have worked nights, or know why you want to'], nice: ['fork|A forklift licence'] },
+  { id: 'warehouse-team-member-early', t: 'Warehouse team member, early shift', team: 'warehouse', at: ['Stonebridge', 'Eastmere'], h: 38, w: [MF, 6, 14.5, 5], pay: [30.6, 32, 'hour'], on: '2026-12-14', by: null,
+    line: 'Receive, check and store what comes in from our makers.', do: ['Unload containers with a team of three', 'Count and check against the order', 'Store it where the system says, or say why not'], need: ['You can lift 20 kg, with a trolley for the rest'], nice: ['fork|A forklift licence', 'You have used a scanner'] },
+  { id: 'weekend-warehouse-team-member', t: 'Weekend warehouse team member', team: 'warehouse', at: ['Eastmere'], h: 19, w: [[5, 6], 7, 17, 2], pay: [36.7, 38, 'hour'], on: '2026-12-20', by: '2027-01-14',
+    line: 'Two long days that keep Monday’s deliveries on time.', do: ['Pick and pack online orders', 'Load the vans for Monday morning', 'Count one part of the store each week'], need: ['You can lift 20 kg, with a trolley for the rest', 'Free on Saturdays and Sundays'], nice: ['You have used a scanner'] },
+  { id: 'forklift-operator', t: 'Forklift operator', team: 'warehouse', at: ['Stonebridge'], h: 38, w: [MF, 14, 22.5, 5], pay: [33.9, 35.4, 'hour'], on: '2026-12-10', by: '2027-01-09',
+    line: 'Move pallets between the dock and nine metres up.', do: ['Unload lorries and stack the high shelves', 'Check your truck at the start of each shift', 'Show new people the safe walking routes'], need: ['fork|A forklift licence', 'A year on a reach truck'], nice: ['You can train others'] },
+  { id: 'delivery-driver', t: 'Delivery driver', team: 'warehouse', at: ['Carrow', 'Eastmere', 'Hartwell', 'Kingsford'], h: 38, w: [[1, 2, 3, 4, 5], 7, 16, 5], pay: [32.8, 34.5, 'hour'], on: '2026-12-15', by: '2027-01-19',
+    line: 'Bring furniture to about eleven homes a day, always in pairs.', do: ['Load the van with your partner', 'Carry, unpack and take the boxes back', 'Call each customer half an hour before'], need: ['drive|A driving licence', 'You can lift 30 kg between two people'], nice: ['You know the roads around Carrow'] },
+  { id: 'furniture-assembler', t: 'Furniture assembler', team: 'warehouse', at: ['Carrow', 'Millbrook'], h: 30, w: [[0, 1, 2, 3, 4, 5], 8, 16, 4], pay: [31.5, 33.8, 'hour'], on: '2026-12-17', by: '2027-01-22',
+    line: 'Build wardrobes, beds and tables in people’s homes.', do: ['Build four to six pieces a day', 'Fix small damage on the spot', 'Leave the room cleaner than you found it'], need: ['build|You build things well, for work or for yourself', 'drive|A driving licence'], nice: ['You own a good drill'] },
+  { id: 'shift-supervisor', t: 'Shift supervisor', team: 'warehouse', at: ['Eastmere'], h: 38, w: [MF, 13.5, 22, 5], pay: [76000, 80000, 'year'], on: '2026-12-08', by: '2027-01-16',
+    line: 'Lead 18 people on the late shift.', do: ['Give out the work at the start of each shift', 'Keep the dock moving when two lorries come at once', 'Hold the safety talk every Monday'], need: ['lead|Two years leading a warehouse team', 'fork|A forklift licence'], nice: ['A first aid certificate'] },
+  { id: 'transport-planner', t: 'Transport planner', team: 'warehouse', at: ['Stonebridge'], h: 38, w: [MF, 7.5, 16, 5], pay: [72000, 79000, 'year'], on: '2026-12-04', by: '2027-01-07',
+    line: 'Plan the routes for 26 vans and four lorries.', do: ['Plan tomorrow’s routes by 3 pm', 'Move deliveries when a van breaks down', 'Work out why a route runs late'], need: ['You have planned routes, shifts or rooms', 'sheets|Confident with spreadsheets'], nice: ['You have driven for a living'] },
+  { id: 'returns-assistant', t: 'Returns assistant', team: 'warehouse', at: ['Stonebridge'], h: 20, w: [MF, 10, 14, 5], pay: [29.2, 30.4, 'hour'], on: '2026-12-21', by: '2027-01-18',
+    line: 'Decide what can be sold again, repaired or recycled.', do: ['Unpack and check about 40 returns a day', 'Take photos and note what is wrong', 'Release the refund the same day'], need: ['You notice small things', 'sheets|You can fill in a simple computer form'], nice: ['You like repairing things'] },
+
+  { id: 'customer-care-adviser', t: 'Customer care adviser', team: 'care', at: [HOME], h: 38, w: [MF, 9, 17.5, 5], pay: [30.2, 32.1, 'hour'], on: '2026-12-18', by: '2027-01-21',
+    line: 'Answer about 45 calls and messages a day, and close most of them yourself.', do: ['Find orders, move deliveries and give refunds up to $200', 'Write replies that need no second reply', 'Tell the buyers when three people report the same fault'], need: ['care|You have helped customers by phone or in writing', 'A quiet room and a steady connection at home'], nice: ['You speak a second language'] },
+  { id: 'customer-care-adviser-part-time', t: 'Customer care adviser, part time', team: 'care', at: [HOME, 'Carrow'], h: 15, w: [[0, 1, 2, 3, 4, 5], 9, 14, 3], pay: [30.2, 32.1, 'hour'], on: '2026-12-22', by: '2027-01-15',
+    line: 'The same work on three mornings. You pick the days a month ahead.', do: ['Find orders, move deliveries and give refunds up to $200', 'Write replies that need no second reply'], need: ['care|You have helped customers by phone or in writing', 'A quiet room and a steady connection at home'], nice: ['You speak a second language'] },
+  { id: 'customer-care-adviser-evenings', t: 'Customer care adviser, evenings', team: 'care', at: [HOME], h: 22, w: [[0, 1, 2, 3, 6], 17, 21.5, 5], pay: [33.6, 35, 'hour'], on: '2026-12-15', by: '2027-01-12',
+    line: 'Chat and email from 5 pm, when most people shop.', do: ['Answer up to three chats at a time', 'Help people finish an order that got stuck', 'Write the hand-over note for the morning'], need: ['care|You have helped customers by phone or in writing', 'You type fast without looking'], nice: ['You know our furniture'] },
+  { id: 'customer-care-team-leader', t: 'Customer care team leader', team: 'care', at: ['Carrow'], mix: 1, h: 38, w: [MF, 9.5, 18, 5], pay: [74000, 79000, 'year'], on: '2026-12-11', by: '2027-01-11',
+    line: 'Look after twelve advisers, and take the hardest calls.', do: ['Listen in and give feedback every week', 'Plan who works when, four weeks ahead', 'Take over when a customer asks for a manager'], need: ['lead|A year leading a team', 'care|You have worked in customer care'], nice: ['sheets|You can build a simple report'] },
+  { id: 'complaints-specialist', t: 'Complaints specialist', team: 'care', at: [HOME], h: 38, w: [MF, 9, 17.5, 5], pay: [36.1, 38.4, 'hour'], on: '2026-12-02', by: '2027-01-06',
+    line: 'Own the complaints nobody else could solve, until they are solved.', do: ['Carry about 25 cases, each with a promised date', 'Decide on repairs, refunds and replacements up to $4,000', 'Write one page a month on what we should stop doing'], need: ['care|Two years in customer care', 'You write clearly and kindly'], nice: ['You know consumer law'] },
+
+  { id: 'payroll-officer', t: 'Payroll officer', team: 'office', at: ['Carrow'], mix: 1, h: 28, w: [[0, 1, 2, 3], 8.5, 16, 4], pay: [39.5, 42, 'hour'], on: '2026-12-17', by: '2027-01-14',
+    line: 'Pay 1,900 people on time, every second Thursday.', do: ['Run the pay every two weeks with one colleague', 'Answer questions about payslips within a day', 'Handle new starters and leavers'], need: ['pay|Two years in payroll', 'sheets|Confident with spreadsheets'], nice: ['You know the retail award'] },
+  { id: 'management-accountant', t: 'Management accountant', team: 'office', at: ['Carrow'], mix: 1, h: 38, w: [MF, 9, 17.5, 5], pay: [98000, 108000, 'year'], on: '2026-12-10', by: '2027-01-17',
+    line: 'Tell the shops what their month really cost.', do: ['Close the month in five working days', 'Explain the figures to twelve store managers', 'Build the budget with the buying team'], need: ['account|You are a qualified accountant, or nearly', 'sheets|Confident with spreadsheets'], nice: ['You have worked in retail'] },
+  { id: 'people-adviser', t: 'People adviser', team: 'office', at: ['Carrow'], mix: 1, h: 38, w: [MF, 9, 17.5, 5], pay: [82000, 88000, 'year'], kind: '12 months, parental leave cover', on: '2026-12-15', by: '2027-01-10',
+    line: 'Help store managers with contracts, sick leave and hard talks.', do: ['Answer questions from eight shops', 'Write contracts and letters', 'Visit two shops a month'], need: ['hr|Three years in a people or HR team', 'drive|A driving licence'], nice: ['You have worked in a shop'] },
+  { id: 'buyer-lighting', t: 'Buyer, lighting', team: 'office', at: ['Carrow'], h: 38, w: [MF, 9, 17.5, 5], pay: [95000, 110000, 'year'], on: '2026-12-08', by: '2027-01-15',
+    line: 'Choose the 140 lamps we sell, and agree what they cost.', do: ['Travel to makers four times a year', 'Agree prices, quantities and dates', 'Take lamps out of the range when they stop selling'], need: ['buy|Three years in buying', 'You can say no politely'], nice: ['You know electrical safety rules'] },
+  { id: 'property-coordinator', t: 'Property and leases coordinator', team: 'office', at: ['Carrow'], mix: 1, h: 38, w: [MF, 9, 17.5, 5], pay: [78000, 84000, 'year'], on: '2026-12-03', by: '2027-01-08',
+    line: 'Keep fifteen buildings open, safe and paid for.', do: ['Track leases, rent and renewal dates', 'Get repairs done, with photos before and after', 'Prepare the move of the Redcliff shop in June'], need: ['You have managed buildings, events or projects', 'sheets|Confident with spreadsheets'], nice: ['drive|A driving licence'] },
+  { id: 'receptionist', t: 'Receptionist', team: 'office', at: ['Carrow'], h: 25, w: [MF, 8, 13, 5], pay: [30.8, 32, 'hour'], on: '2026-12-21', by: '2027-01-12',
+    line: 'The first person visitors and new colleagues meet.', do: ['Welcome visitors and sign them in', 'Look after nine meeting rooms', 'Sort post and parcels before 11'], need: ['retail|Some time behind a counter: a shop, a café or a front desk', 'On time, every time: you open the door'], nice: ['A first aid certificate'] },
+  { id: 'head-of-buying', t: 'Head of buying', team: 'office', at: ['Carrow'], h: 38, w: [MF, 9, 17.5, 5], pay: null, on: '2026-12-16', by: '2027-01-29',
+    line: 'Lead nine buyers and decide what Tillworth Home stands for.', do: ['Set the range for the next two years', 'Lead and develop nine buyers', 'Report to the managing director'], need: ['lead|Five years leading a buying team', 'buy|You have built a range from nothing'], nice: ['You have worked abroad'] },
+
+  { id: 'senior-front-end-developer', t: 'Senior front-end developer', team: 'tech', at: ['Carrow', HOME], mix: 1, h: 38, w: [MF, 9.5, 18, 5], pay: [135000, 150000, 'year'], on: '2026-12-14', by: '2027-01-31',
+    line: 'Make the online shop fast, clear and usable for everyone.', do: ['Own the product and checkout pages', 'Review the work of two other developers', 'Test with real customers once a month'], need: ['code|Five years building for the web', 'You care about accessibility and can show it'], nice: ['You have worked on a shop'] },
+  { id: 'data-analyst', t: 'Data analyst', team: 'tech', at: ['Carrow'], mix: 1, h: 38, w: [MF, 9, 17.5, 5], pay: [96000, 106000, 'year'], on: '2026-12-09', by: '2027-01-13',
+    line: 'Find out why the grey sofa sells in Hartwell and nowhere else.', do: ['Answer two or three real questions a week', 'Keep the sales figures right', 'Say what you do not know'], need: ['code|You write SQL without looking it up', 'You explain figures to people who dislike them'], nice: ['You have worked in retail'] },
+  { id: 'it-support-technician', t: 'IT support technician, shops', team: 'tech', at: ['Eastmere'], h: 38, w: [MF, 8, 16.5, 5], pay: [71000, 76000, 'year'], on: '2026-12-18', by: '2027-01-16',
+    line: 'Keep tills, scanners and phones working in five shops.', do: ['Fix things by phone in the morning, on site in the afternoon', 'Set up new starters', 'Replace all tills in Port Lindley this spring'], need: ['it|You have repaired computers for other people', 'drive|A driving licence'], nice: ['You know network cabling'] },
+  { id: 'product-designer', t: 'Product designer, online shop', team: 'tech', at: ['Carrow', HOME], mix: 1, h: 24, w: [[0, 1, 2], 9, 17.5, 3], pay: [62, 68, 'hour'], on: '2026-12-20', by: '2027-01-20',
+    line: 'Design how people search, compare and pay. Three days a week.', do: ['Lead one part of the shop from research to release', 'Watch five customers use it each month', 'Look after our set of components'], need: ['design|Three pieces of work you can talk about', 'You have worked closely with developers'], nice: ['You have worked in a small team'] },
+
+  { id: 'product-photographer', t: 'Product photographer', team: 'studio', at: ['Carrow'], h: 24, w: [[1, 2, 3], 9, 17.5, 3], pay: [44, 48.5, 'hour'], on: '2026-12-12', by: '2027-01-09',
+    line: 'Photograph furniture so the colour on the screen is the colour at home.', do: ['Shoot about 25 pieces a week', 'Correct colour against the real thing', 'Look after the studio in the Carrow office'], need: ['design|Product photos you have lit yourself', 'You can move a sofa, with help'], nice: ['You also make short films'] },
+  { id: 'email-marketing-specialist', t: 'Email marketing specialist', team: 'studio', at: ['Carrow'], mix: 1, h: 38, w: [MF, 9, 17.5, 5], pay: [84000, 90000, 'year'], on: '2026-12-16', by: '2027-01-18',
+    line: 'Write to 410,000 customers, and only when it is worth it.', do: ['Plan and write two emails a week', 'Test one idea at a time, and keep what works', 'Clean out addresses that never open anything'], need: ['You have run emails for a shop or a club', 'You write short'], nice: ['design|You can lay out a page'] },
+  { id: 'copywriter-product-pages', t: 'Copywriter, product pages', team: 'studio', at: [HOME], h: 20, w: [MF, 10, 14, 5], pay: [41, 44, 'hour'], on: '2026-12-19', by: '2027-01-14',
+    line: 'Say what a chair is like to sit in, in 60 words.', do: ['Write about 30 product pages a week', 'Ask the buyers what customers always ask', 'Rewrite the ten pages with most returns'], need: ['Three short texts you are proud of', 'You check facts and sizes'], nice: ['You know furniture or fabrics'] },
+  { id: 'interior-stylist', t: 'Interior stylist, by project', team: 'studio', at: ['Carrow', 'Port Lindley'], h: 16, w: [MF, 9, 17.5, 2], pay: null, kind: 'By project, about two a month', on: '2026-12-05', by: null,
+    line: 'Style rooms for the catalogue and the website.', do: ['Plan a room with the photographer', 'Borrow, buy and return what goes in it', 'Be there on the day'], need: ['design|Photos of rooms you have styled', 'drive|A driving licence and a car'], nice: ['You know small local makers'] },
+
+  { id: 'area-manager-west', t: 'Area manager, west', team: 'shops', at: ['Denholm', 'Kingsford', 'Stonebridge'], h: 38, w: [MF, 9, 17.5, 5], pay: [112000, 120000, 'year'], on: '2026-11-23', by: '2026-12-22', closed: 1,
+    line: 'Look after three shops and their managers.', do: ['Visit each shop every week', 'Hire and coach store managers', 'Agree the figures for each shop'], need: ['lead|Five years leading more than one shop', 'drive|A driving licence'], nice: ['You live west of Carrow'] },
+];
+
+/* ---- shared by every option: dates and words, the job page, applying, saving, email alerts ---- */
+const $ = (s, root = document) => root.querySelector(s), $$ = (s, root = document) => [...root.querySelectorAll(s)], esc = ui.escape;
+const TODAY = '2026-12-28', DAY = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const ME = { first: 'Leah Novak', mail: 'leah@novak.example', phone: '0491 570 156', town: 'Millbrook', has: ['retail', 'food', 'drive', 'care', 'sheets'] };
+const gap = (iso) => Math.round((Date.parse(iso) - Date.parse(TODAY)) / 864e5);
+const day = (iso, long) => { const d = new Date(iso + 'T00:00Z'); return `${long ? DAY[(d.getUTCDay() + 6) % 7] + ' ' : ''}${d.getUTCDate()} ${MON[d.getUTCMonth()]}`; };
+const clock = (h) => { h %= 24; const n = Math.floor(h) % 12 || 12, m = Math.round(h % 1 * 60); return `${n}${m ? ':' + String(m).padStart(2, '0') : ''}`; };
+const ampm = (h) => `${clock(h)} ${h % 24 < 12 ? 'am' : 'pm'}`;
+const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+const OPEN = JOBS.filter((j) => !j.closed), job = (id) => JOBS.find((j) => j.id === id);
+const money = (n) => n < 1000 ? '$' + n.toFixed(2) : '$' + n.toLocaleString('en-AU');
+const payRange = (j) => j.pay ? `${money(j.pay[0])} to ${money(j.pay[1])}` : 'Not stated';
+const payUnit = (j) => j.pay ? (j.pay[2] === 'hour' ? 'an hour' : 'a year') : 'Ask before you apply';
+const perHour = (j, i = 1) => !j.pay ? 0 : j.pay[2] === 'hour' ? j.pay[i] : j.pay[i] / 52 / 38;
+const perWeek = (j) => j.pay ? Math.round(perHour(j, 0) * j.h / 10) * 10 : 0;
+const isPart = (j) => j.h < 35;
+const daysText = (j) => { const [d, , , n] = j.w; const run = d.length === 7 ? '7' : d.every((x, i) => !i || x === d[i - 1] + 1) && d.length > 2 ? `${DAY[d[0]]} to ${DAY[d[d.length - 1]]}` : d.length === 2 ? `${DAY[d[0]]} and ${DAY[d[1]]}` : d.map((x) => DAY[x]).join(', '); return n === d.length ? run : d.length === 7 ? `Any ${n} days of 7` : `Any ${n} days, ${run}`; };
+const timeText = (j) => `${ampm(j.w[1])} to ${ampm(j.w[2])}`;
+const km = (a, b) => Math.round(Math.hypot(TOWNS[a][0] - TOWNS[b][0], TOWNS[a][1] - TOWNS[b][1]) * 1.2);
+const nearest = (j, town) => { const real = j.at.filter((t) => t !== HOME); if (j.at.includes(HOME)) return { town: HOME, km: 0 }; return real.map((t) => ({ town: t, km: town ? km(t, town) : 0 })).sort((a, b) => a.km - b.km)[0]; };
+const placeText = (j, town) => { const at = town && j.at.includes(town) ? [town] : j.at; return at.length === 1 ? at[0] : at.length === 2 ? `${at[0]} or ${at[1] === HOME ? 'from home' : at[1]}` : `${at.length} towns`; };
+const closes = (j) => { if (j.closed) return { t: `Closed ${day(j.by)}`, k: 'off' }; if (!j.by) return { t: 'Open until filled', k: '' }; const n = gap(j.by); return n <= 1 ? { t: n ? 'Closes tomorrow' : 'Closes today', k: 'soon' } : { t: `Closes ${day(j.by)}`, k: '' }; };
+
+/* what this person did: kept while the page is open */
+const mine = { applied: { 'assistant-store-manager': { on: '2026-12-14', at: 'Fairlea' } }, saved: new Set(['furniture-assembler', 'area-manager-west']), alert: null };
+const mark = (j) => mine.applied[j.id] ? `<span class="mark"><i data-ui-icon="check sm"></i>Applied ${mine.applied[j.id].on === TODAY ? 'today' : day(mine.applied[j.id].on)}</span>` : mine.saved.has(j.id) ? '<span class="mark"><i data-ui-icon="bookmark sm"></i>Saved</span>' : '';
+const saveBtn = (j, words) => { const on = mine.saved.has(j.id); return `<button type="button" class="ui-btn ${words ? '' : 'ui-btn--ghost ui-btn--icon '}save" data-save="${j.id}" aria-pressed="${on}" ${words ? '' : `aria-label="Save ${esc(j.t)}"`}><i data-ui-icon="bookmark"></i>${words ? `<span>${on ? 'Saved' : 'Save'}</span>` : ''}</button>`; };
+const applyBtn = (j) => mine.applied[j.id] ? `<button type="button" class="ui-btn" data-sent="${j.id}"><i data-ui-icon="check"></i>Applied ${mine.applied[j.id].on === TODAY ? 'today' : day(mine.applied[j.id].on)}</button>` : j.closed ? '' : `<button type="button" class="ui-btn ui-btn--primary" data-apply="${j.id}">Apply</button>`;
+
+/* the whole job, the same words in every option */
+function jobText(j, { h = 'h1', head = true } = {}) {
+  const sub = h === 'h1' ? 'h2' : 'h3', c = closes(j), sent = mine.applied[j.id], list = (a) => `<ul class="dots">${a.map((x) => `<li>${esc(x.includes('|') ? x.split('|')[1] : x)}</li>`).join('')}</ul>`;
+  const like = OPEN.filter((o) => o.team === j.team && o.id !== j.id).slice(0, 3);
+  return `${head ? `<header class="jobhead"><${h} class="jobtitle" tabindex="-1">${esc(j.t)}</${h}><p class="ui-muted">${TEAMS[j.team][0]}, Tillworth Home</p><div class="jobacts" data-acts="${j.id}">${applyBtn(j)}${saveBtn(j, 1)}</div></header>` : ''}
+    ${j.closed ? `<div class="ui-alert"><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">This job closed on ${day(j.by, 1)}</p><p>You can still read it, but not apply. These are open in the same team:</p><ul class="alike">${like.map((o) => `<li><button type="button" class="ui-link" data-open="${o.id}">${esc(o.t)}</button></li>`).join('')}</ul></div></div>` : ''}
+    ${sent ? `<div class="ui-alert"><i data-ui-icon="check"></i><div class="ui-alert__body"><p class="ui-alert__title">You applied ${sent.on === TODAY ? 'today' : 'on ' + day(sent.on, 1)}, for ${sent.at === HOME ? 'working from home' : esc(sent.at)}</p><p>${sent.on === TODAY ? 'You get an answer by Mon 18 Jan, whatever it is.' : 'Not opened by anybody yet. You get an answer by Mon 4 Jan, whatever it is.'}</p></div></div>` : ''}
+    <dl class="facts"><div><dt>Pay</dt><dd>${payRange(j)} <span>${j.pay ? payUnit(j) : ''}</span><small>${j.pay ? `About $${perWeek(j).toLocaleString('en-AU')} a week before tax, at the lower end` : 'It depends on what you bring. Ask us before you apply: jobs@tillworth.example'}</small></dd></div>
+      <div><dt>Hours</dt><dd>${j.h} a week<small>${daysText(j)}, ${timeText(j)}</small></dd></div>
+      <div><dt>Where</dt><dd>${j.at.length > 2 ? `${j.at.length} towns` : esc(placeText(j))}<small>${j.at.length > 2 ? esc(j.at.join(', ')) : j.at.length > 1 ? 'You choose when you apply' : j.mix ? 'Two days a week in the office, the rest where you like' : j.at[0] === HOME ? 'Anywhere in the country' : 'At the workplace'}</small></dd></div>
+      <div><dt>${j.closed ? 'Closed' : 'Closes'}</dt><dd class="${c.k}">${j.by ? day(j.by, 1) : 'Open until filled'}<small>${esc(j.kind || 'Permanent')}</small></dd></div></dl>
+    <p class="lead">${esc(j.line)}</p>
+    <div class="cols2"><section><${sub}>What you do</${sub}>${list(j.do)}</section><section><${sub}>What you need</${sub}>${list(j.need)}<p class="nice">Good to have: ${esc(j.nice.map((x) => x.split('|').pop()).map((x) => x[0].toLowerCase() + x.slice(1)).join(', '))}.</p></section></div>
+    <section><${sub}>What you get</${sub}><p>Five weeks of holiday, 25% off everything we sell, and your rota four weeks ahead. Pay goes up every July, for everybody at once.</p></section>
+    <section><${sub}>What happens after you apply</${sub}><ol class="next"><li><b>Same day</b> An email says we have it</li><li><b>Within 3 weeks</b> A person reads it, and you get a yes or a no</li><li><b>Then</b> ${['shops', 'warehouse'].includes(j.team) ? 'A 40-minute talk, and a paid trial of three hours' : 'Two talks of an hour, both by video if you prefer'}</li></ol></section>`;
+}
+
+/* going to a job page and back to the same place */
+const listEl = $('#list'), pageEl = $('#page');
+let backTo = null, current = null;
+const backWords = () => window.BACK || 'All jobs';
+function drawPage(j) { pageEl.innerHTML = `<div class="jobpage"><button type="button" class="ui-btn ui-btn--ghost back" data-back><i data-ui-icon="arrow-left"></i>${backWords()}</button><article class="jobtext">${jobText(j)}</article></div>${j.closed || mine.applied[j.id] ? '' : `<div class="thumb"><button type="button" class="ui-btn ui-btn--primary ui-btn--xl" data-apply="${j.id}">Apply</button>${saveBtn(j)}</div>`}`; }
+function openPage(id, by, push = true) {
+  const j = job(id); if (!j) return;
+  if (!current) backTo = { y: scrollY, id, by };
+  current = id; drawPage(j); listEl.hidden = true; pageEl.hidden = false; scrollTo(0, 0); $('.jobtitle', pageEl).focus({ preventScroll: true });
+  if (push) try { history.pushState({ job: id }, '', '#' + id); } catch { }
+}
+function closePage(push = true) {
+  if (!current) return; const id = current; current = null; pageEl.hidden = true; pageEl.innerHTML = ''; listEl.hidden = false; window.redraw?.(); scrollTo(0, backTo.y);
+  ($(`#list [data-open="${id}"]`) || $('#list h1'))?.focus({ preventScroll: true });
+  if (push) try { history.pushState({}, '', '#jobs'); } catch { }
+}
+history.scrollRestoration = 'manual'; /* closePage puts the list back where it was */
+addEventListener('load', () => { const id = location.hash.slice(1); if (id && job(id)) window.openJob(id); });
+addEventListener('popstate', (e) => e.state?.job ? openPage(e.state.job, null, false) : closePage(false));
+window.openJob = (id, by) => openPage(id, by);
+
+/* after saving or applying: everything that shows this job says so */
+function refresh(id) {
+  const j = job(id), keep = document.activeElement?.closest?.('[data-save],[data-apply]')?.dataset, inPage = document.activeElement && pageEl.contains(document.activeElement);
+  if (current === id) { const y = scrollY; drawPage(j); scrollTo(0, y); }
+  window.redraw?.(id); drawMine();
+  if (keep) { const s = keep.save ? `[data-save="${id}"]` : `[data-sent="${id}"]`; ($$(s, inPage ? pageEl : listEl).find((el) => el.offsetParent))?.focus({ preventScroll: true }); }
+}
+function drawMine() {
+  const row = (j, small) => `<li><button type="button" class="ui-list__row" data-open="${j.id}" data-ui-close><span class="ui-two"><span>${esc(j.t)}</span><small>${small}</small></span></button></li>`;
+  const a = Object.keys(mine.applied).map(job), s = [...mine.saved].map(job).filter((j) => !mine.applied[j.id]);
+  $('#mine-n').textContent = a.length + s.length;
+  $('#mine-body').innerHTML = `<h2>Applied</h2><ul class="ui-list ui-list--flush">${a.map((j) => row(j, `${mine.applied[j.id].on === TODAY ? 'Today' : day(mine.applied[j.id].on, 1)}, answer by ${mine.applied[j.id].on === TODAY ? 'Mon 18 Jan' : 'Mon 4 Jan'}`)).join('')}</ul>
+    <h2>Saved</h2>${s.length ? `<ul class="ui-list ui-list--flush">${s.map((j) => row(j, `${esc(placeText(j))}. ${closes(j).t}`)).join('')}</ul>` : '<p class="ui-muted ui-small">Press the bookmark on a job to keep it here.</p>'}`;
+}
+
+/* applying: one short form, filled in from last time */
+function applyTo(id) {
+  const j = job(id), d = $('#apply'), town = window.townNow?.() || ME.town, first = j.at.includes(town) ? town : j.at[0];
+  $('#apply-t').textContent = `Apply: ${j.t}`;
+  $('#apply-b').innerHTML = `${j.at.length > 1 ? `<div class="ui-field"><label class="ui-label" for="ap-at">Where</label><span class="ui-select"><select id="ap-at">${j.at.map((t) => `<option ${t === first ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>` : ''}
+    <div class="ui-field"><label class="ui-label" for="ap-name">Name</label><input class="ui-input" id="ap-name" value="${ME.first}" autocomplete="name"></div>
+    <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="ap-mail">Email</label><input class="ui-input" id="ap-mail" type="email" value="${ME.mail}" autocomplete="email" aria-describedby="ap-mail-e"><p class="ui-error" id="ap-mail-e" hidden><i data-ui-icon="alert sm"></i><span>Write an email address, such as name@mail.example</span></p></div>
+    <div class="ui-field is-half"><label class="ui-label" for="ap-tel">Phone</label><input class="ui-input" id="ap-tel" type="tel" value="${ME.phone}" autocomplete="tel"></div></div>
+    <fieldset class="ui-choices"><legend>CV</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="cv" value="old" checked><span class="ui-choice__text"><span>leah-novak-cv.pdf</span><span class="ui-small ui-muted">The one you sent on 14 Dec</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="cv" value="none"><span class="ui-choice__text"><span>No CV</span><span class="ui-small ui-muted">We call you and ask instead</span></span></label></fieldset>
+    <div class="ui-field"><label class="ui-label" for="ap-why">Why this job? <span class="ui-label__hint">Optional, two sentences are enough</span></label><textarea class="ui-textarea" id="ap-why" maxlength="400"></textarea></div>`;
+  $('#apply-send').dataset.id = id; ui.open('apply');
+}
+$('#apply-f').addEventListener('submit', (e) => {
+  e.preventDefault(); const b = $('#apply-send'), m = $('#ap-mail'), id = b.dataset.id; if (b.getAttribute('aria-busy')) return;
+  const bad = !/^\S+@\S+\.\S+$/.test(m.value); m.setAttribute('aria-invalid', bad); $('#ap-mail-e').hidden = !bad; if (bad) { m.focus(); return; }
+  b.setAttribute('aria-busy', 'true'); const at = $('#ap-at')?.value || job(id).at[0];
+  setTimeout(() => { b.removeAttribute('aria-busy'); mine.applied[id] = { on: TODAY, at }; ui.close('apply'); refresh(id); $$(`[data-sent="${id}"]`).find((el) => el.offsetParent)?.focus({ preventScroll: true });
+    ui.toast(`Application sent: ${job(id).t}`, { action: 'Take it back', onAction() { delete mine.applied[id]; refresh(id); ui.toast('Taken back. Nobody has seen it.'); setTimeout(() => ($$(`[data-apply="${id}"]`).find((el) => el.offsetParent) || $$(`[data-open="${id}"]`).find((el) => el.offsetParent))?.focus({ preventScroll: true }), 30); } }); }, 600);
+});
+
+/* an email when something new fits */
+let alertFor = null;
+function askAlert(words) { alertFor = words; $('#al-what').textContent = words; ui.open('alert'); }
+$('#alert-f').addEventListener('submit', (e) => { e.preventDefault(); const m = $('#al-mail'), bad = !/^\S+@\S+\.\S+$/.test(m.value); m.setAttribute('aria-invalid', bad); $('#al-mail-e').hidden = !bad; if (bad) { m.focus(); return; }
+  mine.alert = { words: alertFor, how: $('input[name="often"]:checked').value }; ui.close('alert'); window.redraw?.(); ui.toast(`Email alert is on: ${mine.alert.how}`, { action: 'Turn off', onAction() { mine.alert = null; window.redraw?.(); } }); });
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-open],[data-back],[data-save],[data-apply],[data-sent],[data-alert],[data-homepage]'); if (!b) return; const d = b.dataset;
+  if (d.open) { e.preventDefault(); window.openJob(d.open, b); }
+  else if ('back' in d) closePage();
+  else if (d.save) { const j = job(d.save), on = !mine.saved.has(j.id); on ? mine.saved.add(j.id) : mine.saved.delete(j.id); refresh(j.id); ui.say(on ? `${j.t} saved` : `${j.t} no longer saved`); }
+  else if (d.apply) applyTo(d.apply);
+  else if (d.sent) ui.toast('Your application is in. The answer comes by email.');
+  else if (d.alert) askAlert(d.alert);
+  else if ('homepage' in d) { e.preventDefault(); if (current) closePage(); scrollTo(0, 0); }
+});
+const townOptions = (now, any = 'Any town') => `<option value="">${any}</option>${Object.keys(TOWNS).sort().map((t) => `<option ${t === now ? 'selected' : ''}>${t}</option>`).join('')}`;
+drawMine();
+
+/* ---- this option ---- */
+window.BACK = 'Careers';
+let town = '', none = false; window.townNow = () => town;
+/* four colleagues, drawn: the place behind them says what they do */
+const bust = (s, d, body, hair, face = '') => `<path class="${d}" d="M126 104h28v26a14 12 0 0 1-28 0z"/>${body}<path class="${s}" d="M111 74c0-24 12-37 29-37s29 13 29 37c0 25-13 42-29 42s-29-17-29-42z"/><ellipse class="${s}" cx="110" cy="81" rx="5" ry="8"/><ellipse class="${s}" cx="170" cy="81" rx="5" ry="8"/>${hair}<g><circle class="ink" cx="129" cy="78" r="2.300"/><circle class="ink" cx="151" cy="78" r="2.300"/><path class="ln" d="M124 69q5-3 9-.5M147 68.500q5-2.500 9 .5"/><path class="ln" d="M131 97q9 7.500 18 0"/></g>${face}`;
+const torso = (c) => `<path class="${c}" d="M62 210c2-52 24-72 64-82 7 9 21 9 28 0 40 10 62 30 64 82z"/>`;
+const PIC = {
+  nadia: `<rect class="bg" width="280" height="210"/><path class="bg2" d="M0 158h280v52H0z"/><path class="ln mid" d="M52 0v34M232 0v52"/><path class="glow" d="M30 62l12-28h20l12 28z"/><path class="red" d="M210 82l10-30h24l10 30z"/><path class="wood" d="M0 128h54v10H0z"/><path class="paper" d="M10 104h16v24H10zM30 112h10v16H30z"/>` + bust('s3', 'd3', torso('paper') + '<path class="blue" d="M98 210v-58c0-6 3-9 9-9h66c6 0 9 3 9 9v58z"/><path class="ln pale" d="M108 144l8-14M172 144l-8-14"/>', '<path class="ink" d="M107 82c-6-34 8-54 33-54s39 20 33 54c-3-14-6-22-14-29-14 5-32 5-42-1-6 8-8 18-10 30z"/><path class="ink" d="M104 78c-8 22-6 42 2 54 5-10 6-32 6-46zM176 78c8 22 6 42-2 54-5-10-6-32-6-46z"/>'),
+  theo: `<rect class="bg2" width="280" height="210"/><path class="bg3" d="M0 58h280v6H0zM0 132h280v6H0zM34 0h6v210h-6zM240 0h6v210h-6z"/><path class="wood" d="M52 26h40v32H52zM188 22h38v36h-38zM52 100h34v32H52zM200 96h32v36h-32zM0 30h26v28H0zM252 104h28v28h-28z"/><path class="paper" d="M66 26h12v10H66zM201 22h12v12h-12zM62 100h12v10H62z"/>` + bust('s1', 'd1', torso('ink') + '<path class="vest" d="M84 210c0-40 10-62 34-74l22 40 22-40c24 12 34 34 34 74z"/><path class="paper" d="M84 186h112v10H84z"/>', '<path class="h2" d="M109 72c-4-28 10-42 31-42s36 13 31 42c-3-8-5-13-10-17-15 3-30 2-41-2-6 5-9 11-11 19z"/>', '<path class="h2" d="M112 86c1 20 13 33 28 33s27-13 28-33c-4 9-9 11-16 9-8-3-16-3-24 0-7 2-12 0-16-9z"/><path class="ln pale" d="M132 101q8 4 16 0"/>'),
+  grace: `<rect class="bg" width="280" height="210"/><path class="paper" d="M178 22h78v88h-78z"/><path class="bg2" d="M184 28h30v76h-30zM220 28h30v76h-30z"/><path class="bg2" d="M0 170h280v40H0z"/><path class="leaf" d="M44 132c-22-12-28-36-20-58 16 10 24 32 20 58zM46 132c-4-28 6-50 26-60 6 24-4 48-26 60z"/><path class="red" d="M28 130h34l-5 36H33z"/>` + bust('s2', 'd2', torso('red') + '<path class="d2" d="M126 128c7 9 21 9 28 0l-3 10c-6 5-16 5-22 0z"/>', '<path class="ink" d="M106 84c-12-4-15-20-7-28 0-14 12-22 20-21 8-10 34-11 42 0 9-1 20 8 19 21 9 8 6 25-6 28 0-14-6-24-15-29-12 4-26 4-38 0-9 6-14 15-15 29z"/>', '<path class="ln" style="stroke-width:4" d="M107 78c-2-36 14-50 33-50s35 14 33 50"/><rect class="ink" x="102" y="74" width="12" height="20" rx="5"/><rect class="ink" x="166" y="74" width="12" height="20" rx="5"/><path class="ln" d="M109 94c2 14 10 18 20 17"/><circle class="ink" cx="131" cy="110" r="3.500"/>'),
+  sam: `<rect class="bg2" width="280" height="210"/><path class="paper" d="M20 24h92v110H20zM168 24h92v110h-92z"/><path class="bg" d="M26 30h80v98H26zM174 30h80v98h-80z"/><path class="wood" d="M30 92h52v24H30zM36 116h5v12h-5zM72 116h5v12h-5z"/><path class="red" d="M34 78h44v18H34z"/><path class="glow" d="M206 74l9-24h18l9 24z"/><path class="ln" d="M224 74v54"/>` + bust('s1', 'd1', torso('blue') + '<path class="paper" d="M124 128l16 22 16-22 8 4-20 34h-8l-20-34z"/>', '<path class="h3" d="M109 76c-5-30 9-46 31-46s36 16 31 46c-3-10-4-17-8-23-16-1-34-3-42-11-4 8-9 20-12 34z"/>', '<path class="ln" d="M119 72h20v13a10 9 0 0 1-20 0zM141 72h20v13a10 9 0 0 1-20 0zM139 76h2"/>'),
+};
+const PEOPLE = {
+  nadia: { n: 'Nadia Karimi', job: 'Sales assistant, Millbrook', cap: 'Sales assistant since 2023', id: 'sales-assistant', q: 'A woman bought one lamp in March. In June she came back with the floor plan of her whole house.', day: [['9:45 am', 'We walk the shop together. New things, sold-out things, who is on lunch when.'], ['10 am', 'Doors open. Quiet for an hour, so I price the lamps that came last night.'], ['11:30 am', 'A couple with a room that is 2.10 m wide. We find the one sofa that goes through their door.'], ['1 pm', 'Lunch, 30 minutes, sitting on something we sell.'], ['3 pm', 'Three customers at once. This is the hard part.'], ['5:45 pm', 'Count the till, straighten the cushions, go home.']] },
+  theo: { n: 'Theo Lindgren', job: 'Warehouse, nights, Stonebridge', cap: 'Warehouse, nights, since 2020', id: 'warehouse-team-member-nights', q: 'I take my daughter to school when I get home. Then I sleep. It suits us, but it is not for everybody.', day: [['10 pm', 'Safety talk, five minutes. We hear which lorries are late.'], ['10:15 pm', 'Pick for the Carrow shop. The scanner tells me where, I decide how to stack.'], ['2 am', 'Hot food, paid break. The canteen is open all night.'], ['2:45 am', 'Load. Last off goes in first, or a driver has to empty the van in the rain.'], ['5:30 am', 'Sweep the dock, park the trucks on charge.'], ['6 am', 'Home before the traffic.']] },
+  grace: { n: 'Grace Adeyemi', job: 'Customer care, from home', cap: 'Customer care, from home, since 2021', id: 'customer-care-adviser', q: 'Nobody calls because their sofa arrived on time. You need to like fixing things.', day: [['8:50 am', 'Coffee, headset, video call with my team of twelve. Cameras are optional.'], ['9 am', 'Calls until 11. Mostly “where is my order”, and I can see the van on a map.'], ['11 am', 'Two hours of messages, no phone.'], ['1 pm', 'Lunch, and a walk. Nobody checks whether my light is green.'], ['2 pm', 'A table with one short leg. I send a new one and tell the buyer.'], ['5:30 pm', 'Headset off, door closed.']] },
+  sam: { n: 'Sam Whitlock', job: 'Store manager, Fairlea', cap: 'Store manager, weekend assistant in 2014' },
+};
+const pic = (k) => `<svg class="pic" viewBox="0 0 280 210" aria-hidden="true">${PIC[k]}</svg>`;
+$('#faces').innerHTML = Object.entries(PEOPLE).map(([k, p]) => `<li>${pic(k)}<b>${p.n}</b><small>${p.cap}</small></li>`).join('');
+const DAYS = ['nadia', 'theo', 'grace'], TAB = { nadia: 'In a shop', theo: 'In a warehouse', grace: 'At home, on the phone' };
+$('#tabs').innerHTML = DAYS.map((k) => `<button type="button" class="ui-tab" role="tab" id="tab-${k}" aria-controls="d-${k}" data-value="${k}">${TAB[k]}</button>`).join('');
+$('#panels').innerHTML = DAYS.map((k, i) => { const p = PEOPLE[k]; return `<div class="dayin" id="d-${k}" ${i ? 'hidden' : ''}><div>${pic(k)}<blockquote>“${p.q}”</blockquote><p>${p.n}, ${p.job}</p></div><div><ol class="hours">${p.day.map(([t, x]) => `<li><time>${t}</time><span>${x}</span></li>`).join('')}</ol><button type="button" class="ui-btn go" data-open="${p.id}">Read this job: ${esc(job(p.id).t)}<i data-ui-icon="arrow-right"></i></button></div></div>`; }).join('');
+const fits = (j) => !town || j.at.includes(town) || j.at.includes(HOME);
+const line = (j) => { const c = closes(j); return `<li><a href="#${j.id}" data-open="${j.id}"><span class="name"><b>${esc(j.t)}</b>${mark(j)}</span><span>${esc(town && !j.at.includes(town) ? HOME : placeText(j, town))}</span><span class="hrs">${j.h} hours a week</span><span class="pay">${payRange(j)} <span class="ui-muted">${j.pay ? payUnit(j) : ''}</span></span><span class="end ${c.k}">${c.t}</span></a></li>`; };
+let opened = new Set(['shops']);
+window.redraw = () => {
+  const a = none ? [] : OPEN.filter(fits), n = a.length; $('#townbox').hidden = none;
+  $('#h-jobs').textContent = none ? 'No open jobs right now' : town ? `${plural(n, 'open job')} in ${town} or from home` : plural(n, 'open job');
+  $('#see').textContent = none ? 'Tell me when a job opens' : `See ${plural(OPEN.length, 'open job')}`; $('#see2').textContent = none ? 'Tell me when a job opens' : 'See the jobs'; $('#tobar-t').innerHTML = none ? 'No open jobs right now' : `<b>${plural(OPEN.length, 'open job')}</b> in 12 towns and from home`;
+  if (none) { if (!$('#later')) $('#teams').innerHTML = `<div class="stay"><div><p>The last one closed on 22 December. We hire most people for the shops in September and for the warehouses in February.</p><p>Leave your email and we write once, on the day a job opens in a team you choose. Please do not send a CV before that: nobody would read it.</p></div><form id="later" novalidate><div class="ui-field"><label class="ui-label" for="lt">Team</label><span class="ui-select"><select id="lt"><option>Any team</option>${Object.values(TEAMS).map((t) => `<option>${t[0]}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="lm">Email</label><input class="ui-input" id="lm" type="email" autocomplete="email" aria-describedby="lm-e"><p class="ui-error" id="lm-e" hidden><i data-ui-icon="alert sm"></i><span>Write an email address, such as name@mail.example</span></p></div><button class="ui-btn ui-btn--lg">Tell me</button></form></div><div class="foot"></div>`; return; }
+  $('#teams').innerHTML = `<div class="teams">${Object.entries(TEAMS).map(([k, [name, what]]) => { const x = a.filter((j) => j.team === k).sort((p, q) => p.t.localeCompare(q.t)); return x.length ? `<details data-k="${k}" ${opened.has(k) ? 'open' : ''}><summary><b>${name}</b><span>${what}</span><span class="r">${plural(x.length, 'job')}<i data-ui-icon="chevron-down"></i></span></summary><ul>${x.map(line).join('')}</ul></details>` : ''; }).join('')}</div><p class="foot">Nothing for you today? <button type="button" class="ui-btn" data-alert="${town ? `all jobs in ${town} or from home` : 'all jobs'}">${mine.alert ? 'Email alert is on' : 'Email me new jobs'}</button></p>`;
+};
+document.addEventListener('toggle', (e) => { const k = e.target.dataset?.k; if (k && e.target.isConnected) e.target.open ? opened.add(k) : opened.delete(k); }, true);
+$('#town').innerHTML = townOptions(''); $('#town').addEventListener('change', (e) => { town = e.target.value; opened = town ? new Set(Object.keys(TEAMS)) : new Set(['shops']); redraw(); ui.say($('#h-jobs').textContent); });
+const toJobs = (soft) => { $('#jobs').scrollIntoView({ block: 'start', behavior: soft && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' }); $('#h-jobs').focus({ preventScroll: true }); };
+$('#see').addEventListener('click', () => toJobs(1)); $('#see2').addEventListener('click', () => toJobs(1));
+document.addEventListener('submit', (e) => { if (e.target.id !== 'later') return; e.preventDefault(); const m = $('#lm'), bad = !/^\S+@\S+\.\S+$/.test(m.value); m.setAttribute('aria-invalid', bad); $('#lm-e').hidden = !bad; if (bad) return m.focus(); e.target.innerHTML = `<h3 tabindex="-1">We will write to you</h3><p>To ${esc(m.value)}, on the day a job opens. One email for each job, and a link in it to stop.</p>`; $('#later h3').focus(); });
+/* the bar shows between the first button and the jobs, never next to either */
+const seen = { hero: true, jobs: false }, bar = () => $('#tobar').classList.toggle('on', !seen.hero && !seen.jobs && !current);
+new IntersectionObserver(([x]) => { seen.hero = x.isIntersecting; bar(); }).observe($('#see')); new IntersectionObserver(([x]) => { seen.jobs = x.isIntersecting || x.boundingClientRect.top < 0; bar(); }).observe($('#jobs'));
+function start(s) { town = ''; $('#town').value = ''; none = s === 'no-openings'; $('#teams').innerHTML = ''; opened = new Set(['shops']); redraw(); if (s === 'warehouse-day') { requestAnimationFrame(() => { $('#tab-theo').click(); $('#h-day').scrollIntoView({ block: 'start' }); scrollBy(0, -96); }); } else if (s === 'jobs' || none) requestAnimationFrame(() => toJobs()); }
+document.addEventListener('ui:state', () => { closePage(false); start(ui.state); }); start(ui.state);
+</script>
+</body>
+</html>

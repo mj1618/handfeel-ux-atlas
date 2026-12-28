@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Customers, cases, orders and jobs that several people come back to over days or weeks.
 - Avoid when: The record has eight fields and no history, or it owns hundreds of things that need their own table.
 - Gains: Activity and details in one view, no page change; Changing one fact costs two presses and never opens a form; A note, a call and a reply all start in the same box; Works for nearly every kind of record, so the whole product can share it
-- Costs: The side column fills up over the years, somebody has to keep it short; Details scroll away in a long activity list, and on a phone most of them wait behind "All details"; Related lists only get a link
+- Costs: The side column fills up over the years, somebody has to keep it short; Details scroll away in a long activity list, and on a phone most of them wait behind "All details"; Related things get a few short lines, a long list only a link
 - Seen in: HubSpot, Sentry
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/story-and-facts.html (add `?state=editing`, `?state=save-failed`, `?state=new-job`, `?state=long-names`, `?state=no-permission`, `?state=archived`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/story-and-facts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/story-and-facts-phone.jpg)
@@ -22,7 +22,7 @@ Rebuild it with the product's own components.
 4. Heading "Activity" with a filter at its right: All, Customer, Notes
 5. One box to write in, one line high until it is used
 6. The entries, newest first, under day headings: Today, Yesterday, then "Tue 10 March"
-7. Side column of 328 px with details in ruled groups: the job, money, the thing itself, the customer, earlier repairs. Label left, value right of it
+7. Side column of 328 px with details in ruled groups: the job, money, parts, the thing itself, the customer, earlier repairs. Label left, value right of it. The heading of the parts holds the button that orders what is missing
 
 ## Flow
 
@@ -34,7 +34,8 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- Only one fact is open at a time. Opening another one drops the first without saving
+- Only one fact is open at a time. Opening another one saves the first. If the first cannot be read as a date, it stays open and says why
+- Other work on the page, such as recording an answer, leaves a half-typed value in its open field
 - People and places are lists and save on choosing. Dates and text have Save and Cancel
 - Dates can be typed ("20 mar", "fri 20 mar") or picked. A date that cannot be read keeps the field open and says how to write it
 - Details that come from somewhere else, such as paid, still to pay and the day it came in, are plain text with no pencil and no hover
@@ -49,7 +50,7 @@ Rebuild it with the product's own components.
 - New: one entry, "Nobody yet" and "Not set yet" where details are missing, and the next step is to give it to somebody
 - Long names: title and values wrap, nothing is cut, and the email breaks anywhere
 - Not saved: the field stays open with what was typed, "Not saved: there is no connection. What you typed is still here." and Try again
-- No permission: the group keeps its heading and says "Only the office sees prices. Ask Ottilie if you need one."
+- No permission: the group keeps its heading and says "Only the office sees prices. Ask Ottilie if you need one." The amounts are gone from the next step and the activity too
 - Archived: a notice at the top with Bring back. No next step, no writing box, and details are plain text
 - Filter without a match: "Nothing of this kind yet."
 
@@ -63,7 +64,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-One column in this order: name and state, next step, four details, then the activity. "All details" opens the other groups in place. Pencils are always visible because there is no hover, rows are 44 px high, and the rare actions move into the top bar.
+One column in this order: name and state, next step, four details (when it is due, who has it, where it is, what is left to pay), then the activity. "All details" opens the other groups in place. Pencils are always visible because there is no hover, rows are 44 px high, and the rare actions move into the top bar.
 
 ## Accessibility
 
@@ -95,9 +96,8 @@ One column in this order: name and state, next step, four details, then the acti
 
 ## Tested by agents, not by people
 
-- Feel: Everything about one job in one look. Changing a detail or writing a line starts right where it stands.
-- Reached 10 of 10 goals, 2.1 presses on average, ease 6.2 of 7
-- Easy: Assignee, date and place change in place in two presses; Notes, calls and replies start in one box above the activity
-- Hard: Older facts sit at the foot of the side column; On a phone most details wait behind All details
-- Still open: On a phone the saving note covers the newest line of the activity for six seconds
+- Feel: The steadiest of the seven. Every goal took two presses or fewer at both widths, and little scrolling on a wide screen.
+- Reached 10 of 10 goals, 1.1 presses on average, ease 6.7 of 7
+- Easy: Day, person, place and balance can be read together, also on a phone; Opening a second detail saves the first, with Undo beside it
+- Hard: On a phone the parts wait behind All details; The pop-up note can cover the lower part of the side column for some seconds
 - Verdict: ship

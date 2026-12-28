@@ -4,12 +4,12 @@
 The project opens on its open tasks. A side panel holds purpose, status, plan and files.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams that open the project several times a day to do and update tasks.
 - Avoid when: Most visitors come to read, not to work, or the work does not consist of tasks.
 - Gains: No press between opening the project and working; State and purpose stay in view, or close to give the list more room; Only one thing to keep up to date: the tasks
-- Costs: A newcomer meets 28 tasks before learning what it is for; The panel takes 320 px from the list; With a hundred tasks the page needs filters or a board
+- Costs: A newcomer meets 28 tasks before learning what it is for; The panel takes 320 px from the list; With a hundred tasks the page needs filters or a board; On a phone the purpose is hidden behind the row with the launch date
 - Seen in: Linear
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/task-list-with-details-panel.html (add `?state=details-closed`, `?state=new-project`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/task-list-with-details-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/task-list-with-details-panel-phone.jpg)
@@ -22,7 +22,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. One box to add a task, with Add beside it
 5. Groups by step of the plan: name, its date, "6 of 17 done" at the right
 6. Task row: check box, title, person, due date at the right. A late one says "Mon 21 Dec, 7 days late" in red
-7. Details panel, 320 px behind a line: how it is going, what this is for, plan, three key files, two messages, three people
+7. Details panel, 320 px behind a line: how it is going, what this is for with the link "What counts as done", plan, three key files, two messages, three people
 
 ## Flow
 
@@ -36,9 +36,9 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Groups follow the plan. A step without open tasks is not shown
 - A ticked task stays where it is, struck through, until the list is drawn again, so nothing jumps under the pointer
-- Ticking a task strikes it through in place and changes every count on the page. A message offers Undo for 6 seconds
+- Ticking a task strikes it through in place and changes every count on the page. A message offers Undo for 6 seconds. The next tick replaces it, so messages never pile up
 - A new task is yours, has no date and goes into the current step. A message says so
-- The Late filter is left out while nothing is late, and has no add box
+- The filter always shows which view is open. Late is left out while nothing is late, and has no add box
 - Done shows the newest first and says "the last 5 of 62"
 - The panel stays open or closed while you move through the project
 - A status always has a word, a name, a date and an age: "At risk, Hannah Reid, Tue 22 Dec, 6 days ago". Only At risk and Off track have colour
@@ -61,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The panel is gone. One row under the tabs shows the state and the launch date, and opens all details in a sheet from below. Each task has two lines: title, then person and date.
+The panel is gone. One row under the tabs shows the state and the launch date, and opens all details in a sheet from below. The title and close button of the sheet stay in view while it scrolls. Each task has two lines: title, then person and date.
 
 ## Accessibility
 
@@ -89,3 +89,12 @@ The panel is gone. One row under the tabs shows the state and the launch date, a
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+
+## Tested by agents, not by people
+
+- Feel: You are at work the moment it opens. As a newcomer you stand in the middle of other people's tasks.
+- Reached 10 of 10 goals, 1.3 presses on average, ease 5.7 of 7
+- Easy: Ticking your own task at both widths; Finding the most overdue task with one press
+- Hard: On a phone nothing says what the project is for until the details are opened; Key files are below the fold in the panel
+- Still open: On a phone the row with state and launch date does not say that the purpose is behind it.
+- Verdict: ship

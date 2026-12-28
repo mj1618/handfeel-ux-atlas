@@ -31,8 +31,8 @@
   .lx-jog[hidden] { display: none; }
   .lx-jog i { width: 9px; height: 60px; border-radius: 5px; background: var(--text); opacity: .75; transition: height var(--dur-1), width var(--dur-1); }
   .lx-jog:hover i, .lx-jog.is-on i { width: 16px; height: 76px; border-radius: 8px; opacity: 1; }
-  .lx-orn { position: absolute; left: 0; bottom: -84px; right: 0; height: 76px; border-radius: 38px; padding: 6px 8px; display: flex; gap: 2px; justify-content: space-between; }
-  .lx-orn button { flex: 1; min-width: 0; height: 64px; padding: 0; border-radius: 32px; text-align: center; font-size: 15px; line-height: 20px; font-weight: 600; } .lx-orn small { display: block; font-size: 15px; font-weight: 400; color: var(--text-muted); }
+  .lx-orn { position: absolute; left: -16px; bottom: -84px; right: -16px; height: 76px; border-radius: 38px; padding: 6px 8px; display: flex; gap: 2px; justify-content: space-between; }
+  .lx-orn button { flex: 1; min-width: 0; height: 64px; padding: 0; border-radius: 32px; text-align: center; font-size: 15px; line-height: 20px; font-weight: 600; } .lx-orn button[data-d='1'] { flex: 0 0 86px; } .lx-orn .is-none { color: var(--text-muted); font-weight: 500; } .lx-orn small { display: block; font-size: 15px; font-weight: 400; color: var(--text-muted); }
   .lx-orn button:hover { background: color-mix(in oklab, var(--text) 11%, transparent); }
   .lx-orn button[aria-pressed=true] { background: var(--text); color: var(--bg); } .lx-orn button[aria-pressed=true] small { color: inherit; }
   .lx-msg { padding: 24px 16px; font-size: 19px; line-height: 27px; } .lx-msg b { display: block; font-size: 24px; line-height: 32px; }
@@ -144,7 +144,7 @@ const left = () => rows.filter((o) => !o.done).length;
 const cardOf = (o) => cards.find((c) => c.o === o);
 
 function paintDays() {
-  $('orn').innerHTML = DAYS.map(([w, d], i) => `<button data-d="${i}" aria-pressed="${i === day}" aria-label="${w}, ${open(i).length} to pack">${i ? d.slice(0, 3) : 'Today'}<small>${open(i).length || '–'}</small></button>`).join('')
+  $('orn').innerHTML = DAYS.map(([w, d], i) => `<button data-d="${i}" aria-pressed="${i === day}" aria-label="${w} ${d.slice(4)}, ${open(i).length || 'nothing'} to pack"${open(i).length ? '' : ' class="is-none"'}>${i < 2 ? w : d.slice(0, 3)}<small>${d.split(' ')[1]}</small></button>`).join('')
     + '<button id="mic" aria-label="Talk"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>';
 }
 function row(o, i) {
@@ -225,7 +225,9 @@ lx.addEventListener('wheel', (e) => { e.preventDefault(); list.scrollTop += e.de
 list.addEventListener('scroll', () => $('jog').setAttribute('aria-valuenow', Math.round(100 * list.scrollTop / Math.max(1, list.scrollHeight - list.clientHeight))));
 addEventListener('keydown', (e) => {
   const a = document.activeElement, g = cards.find((k) => a?.dataset?.a === 'grip' && k.el.contains(a)), d = { ArrowUp: [0, -24], ArrowDown: [0, 24], ArrowLeft: [-24, 0], ArrowRight: [24, 0] }[e.key];
-  if (d) { e.preventDefault(); if (g) return move(g, g.x + d[0], g.y + d[1]); if (!d[1]) return; const all = [...list.querySelectorAll('.lx-row')], i = all.indexOf(a), b = all[i < 0 ? 0 : Math.max(0, Math.min(all.length - 1, i + Math.sign(d[1])))]; if (!b) return; b.focus({ preventScroll: true }); const y = b.parentElement.offsetTop; if (y < list.scrollTop) list.scrollTop = y - 4; else if (y + 130 > list.scrollTop + list.clientHeight) list.scrollTop = y + 130 - list.clientHeight; }
+  if (d) { e.preventDefault(); if (g) return move(g, g.x + d[0], g.y + d[1]); 
+    if (!d[1]) { /* Right goes from a row into its open window, Left comes back. */ const c = cards.find((k) => k.el.contains(a)), o = a?.classList.contains('lx-row') && cardOf(rows[+a.dataset.i]); if (d[0] > 0 && o) o.el.querySelector('[data-a=pack]').focus({ preventScroll: true }); else if (d[0] < 0 && c) list.querySelector(`[data-i="${rows.indexOf(c.o)}"]`)?.focus({ preventScroll: true }); return; }
+    const all = [...list.querySelectorAll('.lx-row')], i = all.indexOf(a), b = all[i < 0 ? 0 : Math.max(0, Math.min(all.length - 1, i + Math.sign(d[1])))]; if (!b) return; b.focus({ preventScroll: true }); const y = b.parentElement.offsetTop; if (y < list.scrollTop) list.scrollTop = y - 4; else if (y + 130 > list.scrollTop + list.clientHeight) list.scrollTop = y + 130 - list.clientHeight; }
   if (e.key === 'Escape' && cards.length) { const c = cards.find((k) => k.el.contains(a)) || cards.at(-1), i = rows.indexOf(c.o); shut(c); list.querySelector(`[data-i="${i}"]`)?.focus({ preventScroll: true }); }
 });
 let hintT = 0;

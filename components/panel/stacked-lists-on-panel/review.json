@@ -1,0 +1,199 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "packing operator at the end of a shift, gloves on, knob and touch",
+      "tasks": [
+        {
+          "task": "Say what the line is packing now and what comes next",
+          "completed": true,
+          "steps": 0,
+          "note": "Readable on the first screen: Adams Accounting, 2 of 5, and nothing picked for next."
+        },
+        {
+          "task": "Send Oakwood Hotel to the line as the next order",
+          "completed": true,
+          "steps": 4,
+          "note": "By touch: two page turns, the row, Yes. The question names the box and the orders due before it."
+        },
+        {
+          "task": "Find out why the order on hold cannot be started",
+          "completed": false,
+          "steps": 2,
+          "note": "Tab and row lead to 'On hold. Ask the office first.' under the heading 'Pack this next?'. No reason is given."
+        },
+        {
+          "task": "Notice that the list is out of date",
+          "completed": false,
+          "steps": 1,
+          "note": "Only a failed Refresh turns the line amber. Before that a small 'List from 10:20 am' with no current time gives nothing to judge by."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "blocker",
+          "what": "From a fresh screen one press of Enter sent the framed order to the line. The question opened and the same key press answered Yes.",
+          "fixed": true,
+          "fix": "The press that opens the question is used up by it."
+        },
+        {
+          "severity": "major",
+          "what": "Two knob presses 60 ms apart, or a held Enter, answered the question unread. With the focus on No a held Enter still ended in Yes.",
+          "fixed": true,
+          "fix": "Key repeat is ignored, and a second press by key within 400 ms does not count. Touch is not affected."
+        },
+        {
+          "severity": "major",
+          "what": "The order on hold did not say why it is on hold, and its panel asked 'Pack this next?' although it cannot be packed.",
+          "fixed": true,
+          "fix": "The heading says 'On hold, cannot be packed' and the reason comes first: not paid yet."
+        },
+        {
+          "severity": "major",
+          "what": "Nobody could tell that the list was old without pressing Refresh.",
+          "fixed": true,
+          "fix": "The top line gives the age in minutes, and the failure message keeps it."
+        },
+        {
+          "severity": "major",
+          "what": "After touching a page arrow, the frame was on a row but a knob press turned the next page.",
+          "fixed": true,
+          "fix": "After a touch the knob goes back to the framed row. By keyboard the focus stays on the arrow."
+        },
+        {
+          "severity": "major",
+          "what": "When a refresh ended while a question was open, the focus jumped to Refresh. The next knob press asked the shop again instead of answering Yes.",
+          "fixed": true,
+          "fix": "Refresh no longer takes the focus."
+        },
+        {
+          "severity": "major",
+          "what": "Picking an order while another was next replaced the other one without saying so.",
+          "fixed": true,
+          "fix": "The question says 'Replaces' and the name of the order."
+        },
+        {
+          "severity": "minor",
+          "what": "If the line ran empty while a question was open, the button still said 'Yes, pack it next' but started the order at once.",
+          "fixed": true,
+          "fix": "Heading and button change to 'Start this now?' and 'Yes, start it'."
+        },
+        {
+          "severity": "minor",
+          "what": "Pressing the row marked Next did nothing, so a knob alone could not take an order off.",
+          "fixed": true,
+          "fix": "The press goes to Take it off. Turning goes back to the rows."
+        },
+        {
+          "severity": "minor",
+          "what": "With an empty line the two boxes disagreed: 'It starts at once' above 'The line stops after this order'. The status word Waiting was also the name of the tab beside it.",
+          "fixed": true,
+          "fix": "The status says Stopped, and the lower box says that the one after can be picked once the line runs."
+        },
+        {
+          "severity": "minor",
+          "what": "Turning a page by key, or a line start while a tab had focus, dropped the focus to the page.",
+          "fixed": true,
+          "fix": "Focus is put back after every redraw."
+        },
+        {
+          "severity": "minor",
+          "what": "The new order after a refresh was only announced to screen readers.",
+          "fixed": true,
+          "fix": "'1 new order, at the end' is shown beside the time of the list."
+        },
+        {
+          "severity": "minor",
+          "what": "Finished orders showed a time under the heading Deliver and looked like buttons that did nothing.",
+          "fixed": true,
+          "fix": "The heading changes to Finished and the rows are flat and marked as not available."
+        },
+        {
+          "severity": "minor",
+          "what": "After a touch on a row nothing showed which button at the right the knob would press.",
+          "fixed": true,
+          "fix": "That button keeps its focus ring after a touch too."
+        },
+        {
+          "severity": "minor",
+          "what": "The delivery note on the tinted Next row measured 4.34:1 in the nightwatch theme.",
+          "fixed": true,
+          "fix": "The note uses the full text colour on that row."
+        },
+        {
+          "severity": "minor",
+          "what": "When the line starts an order, the rows after it move up one place, and an order can move to the page before. A tap at that moment asks about the neighbour.",
+          "fixed": false,
+          "fix": ""
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "packing operator starting a shift, gloves on, touch first, then knob and keys only",
+    "feel": "I point, it asks beside the list, I say yes. I never lost sight of what the line was doing, but a far order costs many knob clicks.",
+    "easy": [
+      "The first screen says what is packed now, how far it is, and that nothing is picked for next.",
+      "The question names the box, the orders due earlier and the order it replaces, so a wrong pick shows before Yes.",
+      "Holding Enter for 1.5 seconds, or pressing twice 60 ms apart, only opened the question. Nothing was sent to the line.",
+      "The order on hold gives its reason first: not paid yet."
+    ],
+    "hard": [
+      "The knob moves only through rows. The tabs and Refresh need touch or Tab, so a panel with only a knob cannot reach the order on hold.",
+      "Oakwood Hotel is 16 knob clicks from the first row. The page arrows get there in two touches.",
+      "The age of the list stays small and grey at 9 minutes, the same as at 2. Only a failed Refresh makes it amber.",
+      "I pressed Take it off just as the line started that order. The press opened the question for the row that moved up instead."
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 3,
+      "comfort": 3,
+      "feedback": 4,
+      "forgiveness": 4,
+      "delight": 3
+    },
+    "tasks": [
+      {
+        "task": "Say what the line is packing now and what comes next",
+        "completed": true,
+        "steps": 0,
+        "note": "Read from the first screen: Adams Accounting, 2 of 5, nothing picked."
+      },
+      {
+        "task": "Send Oakwood Hotel to the line as the next order",
+        "completed": true,
+        "steps": 4,
+        "note": "By touch: two page turns, the row, Yes. By knob: 16 clicks and two presses."
+      },
+      {
+        "task": "Find out why the order on hold cannot be started",
+        "completed": true,
+        "steps": 2,
+        "note": "The tab, then the row. By keyboard, Shift+Tab three times to the tab, then Tab three times to the row."
+      },
+      {
+        "task": "Notice that the list is out of date",
+        "completed": true,
+        "steps": 0,
+        "note": "The age is at the top right, but nothing draws the eye to it. Refresh failed once and turned the line amber, the second one worked."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 52,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 5.02
+    },
+    "openIssues": [
+      "Needs touch or a Tab key beside the knob: the knob alone does not reach the tabs or Refresh.",
+      "An old list never looks old by itself. Set an age at which the line at the top changes, to suit the plant.",
+      "When the line starts an order, the rows after it move up one place. A press at that moment asks about the neighbour. Nothing is sent without Yes.",
+      "Real knob feel, gloves, glare and reading from two steps away were not tested. The knob was a simulated wheel.",
+      "This tester had seen the round 1 findings before trying the tasks, so the learnability score is not a fresh first impression."
+    ],
+    "verdict": "ship-with-caveats"
+  }
+}

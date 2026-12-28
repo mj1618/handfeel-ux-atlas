@@ -4,12 +4,12 @@
 Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Filters, settings and form fields where people read through many options
 - Avoid when: The chosen names must be readable at all times, or each pick needs a detail
 - Gains: Same height for 1 or 40 picks; Select all, also for just what a search found; Works for people who do not know the names
-- Costs: The names are hidden until it is opened; Two extra presses, to open and to close; Useless for something that is not in the list
+- Costs: The names are hidden until it is opened; Two extra presses, to open and to close, and two more to check the names; Useless for something that is not in the list
 - Seen in: IBM Carbon multiselect, GitHub Primer select panel
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/ticks-with-a-count.html (add `?state=search`, `?state=selected`, `?state=no-match`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count-phone.jpg)
@@ -38,8 +38,8 @@ Rebuild it with the product's own components. Not tested yet.
 - A tick counts at once; Done only closes. When every change starts a slow query, wait for Apply instead
 - The list is A to Z and ticked rows do not move
 - In Selected, an unticked row stays in place, without its tick, until the view is opened again, so a slip is easy to undo
-- Search looks at name and team, any word in any order. The text stays after a tick, because the next match is often wanted too
-- Select all acts on what is shown: "Select all", or "Select the 8 that match" during a search; choices outside the search are kept. From mixed it ticks all; from all it unticks those shown. It is not offered in the Selected view
+- Search looks at name and team, any word in any order. After a tick the text and the matches stay, and the text is selected: press the next match, or type the next name over it
+- Select all acts on what is shown: "Select all", or "Select all 8 matches" during a search; choices outside the search are kept. From mixed it ticks all; from all it unticks those shown. It is not offered in the Selected view
 - Clear all empties at once and turns into "Bring back 6" until the next change. The x on the closed control does the same, and puts "Cleared. Bring back 6" under it
 - Every opening starts at All with an empty search
 - The list has a fixed height, so filtering never resizes the panel; in a low window it is shorter, so the closed control stays visible
@@ -62,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Up and Down: move through the list while the cursor stays in the search box
 - Enter: tick or untick the current row
 - Space: the same, once an arrow key has been used; before that it types a space
-- Tab: search, view, select all, clear, done
+- Tab: search, view, select all, clear, done. A letter typed anywhere in the panel goes to the search box
 - Escape: empty the search first, then close and return to the control
 
 ## On a phone
@@ -95,3 +95,11 @@ The panel is a sheet from the bottom, 88% high, with a title, rows of 48 px and 
 - [Checkbox group with select all](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/ticks-with-select-all.md) in Checkboxes and switches: A box on top ticks the whole group, and shows a dash when only some are ticked.
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
+
+## Tested by agents, not by people
+
+- Feel: Calm and predictable. The best at taking many, the worst at a quick look: the names are always two presses away.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 6.1 of 7
+- Easy: A search by team and one press took all seven; Both views keep their place, and a slip in Selected can be ticked again in the same row; Clear all turns into Bring back 6
+- Hard: The closed field never shows who is in it; A double press on the closed field opens it and shuts it again
+- Verdict: ship

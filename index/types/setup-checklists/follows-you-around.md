@@ -4,14 +4,14 @@
 A small guide in the corner of every page that leads you to each step.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Steps that are done in different parts of the product, on a computer.
 - Avoid when: Most people start on a phone, or the corner is already taken by a chat button.
 - Gains: Always within reach, on every page; Takes people to the real button, so they learn where things are; Doing something without the guide still ticks it
 - Costs: Covers a corner of the page while it is open; Fights with chat buttons and messages for the same place; Has to know every page and button it points at
 - Seen in: Userflow, Jimo
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/follows-you-around.html (add `?state=small`, `?state=guiding`, `?state=ticked`, `?state=waiting`, `?state=done`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/follows-you-around.html (add `?state=small`, `?state=guiding`, `?state=ticked`, `?state=waiting`, `?state=problem`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/follows-you-around.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/follows-you-around-phone.jpg)
 
 ## Anatomy
@@ -41,8 +41,9 @@ Rebuild it with the product's own components. Not tested yet.
 - Small stays small on every page and on the next visit
 - “Close guide” before the end removes it from the corner, says where to find it, and offers undo
 - The page keeps 88 px free at the bottom, so the small button never covers the last row
-- Pressing a locked step moves to the step it needs, or shows the page where it waits
+- Pressing a locked step lights up the step it needs for a moment, or shows the page where it waits
 - Messages of the product must not appear on top of it
+- The form for a fix opens with the refused value selected and the reason under the field. The same value is not accepted again
 
 ## States
 
@@ -51,6 +52,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Leading: one line, and a ring around the button on the page
 - Just ticked: open, new tick, next step bold
 - Waiting: clock, “Waiting for your bank, about 1 business day”
+- Problem: red mark and the reason in the row, “Needs a fix” on the small button, and the page shows the button to correct it
 - Done: “Your account is set up”, Close guide
 
 ## Keyboard
@@ -62,7 +64,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Sits above the tab bar, as wide as the screen, and covers half of it. So it is small except on the first visit and right after a tick. A help button in the top bar opens it again. Prefer the card on the home page when most people come by phone.
+Sits above the tab bar, as wide as the screen, and covers half of it. So it is small except on the first visit and right after a tick. A list button in the top bar opens it again, and the message after closing says so. Messages sit above the tab bar. Prefer the card on the home page when most people come by phone.
 
 ## Accessibility
 
@@ -75,7 +77,7 @@ Sits above the tab bar, as wide as the screen, and covers half of it. So it is s
 
 - Use the exact words of the button it points at
 - “5 left” on the small button, “1 of 6 done” in the panel
-- “Close guide”, then “Open it again from “Setup guide” in the menu”
+- “Close guide”, then say where it went: “Open it again from “Setup guide” in the menu”, on a phone “with the list button at the top”
 
 ## The same job elsewhere
 
@@ -87,3 +89,12 @@ Sits above the tab bar, as wide as the screen, and covers half of it. So it is s
 ## Also consider
 
 - [Checklist card on the home page](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/card-with-one-open.md): All steps in one card on the home page, with the next one open.
+
+## Tested by agents, not by people
+
+- Feel: Like somebody pointing at the right button. Pleasant at a desk, in the way on a phone.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 6 of 7
+- Easy: Finding the real button on the right page; Shrinking it to a small button that still counts; Closing it and finding it again in the menu
+- Hard: On a phone the open guide covers half the page; A locked row only hints at what comes first
+- Still open: On a phone the open guide covers about half of the screen, on the first visit and after every tick.
+- Verdict: ship-with-caveats

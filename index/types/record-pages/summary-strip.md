@@ -19,7 +19,7 @@ Rebuild it with the product's own components.
 1. Header: breadcrumb, name, customer and phone number, and the actions at the right with the main one last before the menu
 2. The strip: one ruled box with six equal cells. Each has the question in small grey type, the answer at 18 px, and one line that gives it meaning: "In 8 days", "Not agreed yet", "$85.00 paid"
 3. Order of the cells: where it stands, when it is wanted, price, still to pay, where the thing is, who looks after it
-4. Below, two columns: a line to add a note with the last three things that happened, and the other details, earlier repairs among them
+4. Below, two columns: a line to add a note with the last three things that happened, and the other details: the fault, the parts with a button to order what is missing, the contact, earlier repairs
 
 ## Flow
 
@@ -88,8 +88,8 @@ Two columns and three rows, all visible under the name and the two buttons, with
 
 ## Tested by agents, not by people
 
-- Feel: Quickest to read out. The six answers are the first thing on the page at both widths.
-- Reached 10 of 10 goals, 2 presses on average, ease 6.4 of 7
-- Easy: Status, date, price, balance, place and person need no scroll at 390 px; Handing over is two presses on the fact itself
-- Hard: Facts outside the six are at the foot of the page on a phone; The button to record the answer is in the header, away from the price it is about
+- Feel: Fastest to answer a caller. Day and balance are the first thing seen at both widths.
+- Reached 10 of 10 goals, 1 presses on average, ease 6.7 of 7
+- Easy: Six answers need no scroll on a phone; Handing over is two presses on the fact itself
+- Hard: The missing part is a line in the other details, low on a phone; The main button stands alone in the header, and the reason for it is behind the status cell
 - Verdict: ship

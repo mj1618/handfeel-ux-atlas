@@ -11,7 +11,7 @@
 <style>
   .lp { width: 100%; height: 100%; min-height: 760px; background: var(--bg); color: var(--text); display: grid; grid-template: 72px 1fr / 1fr 388px; gap: 0 20px; padding: 0 20px 20px; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
   .lp button { border: 0; margin: 0; cursor: pointer; }
-  .lp button:focus-visible { outline: 4px solid var(--accent); outline-offset: 2px; }
+  .lp button:focus-visible, .lp-acts button:focus { outline: 4px solid var(--accent); outline-offset: 2px; } /* at the right also after a touch: it shows what the knob will press */
   .lp-top { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; font-size: 18px; } .lp-top h1 { margin: 0; font-size: 26px; font-weight: 700; } .lp-top span { color: var(--text-muted); }
   .lp-left { display: grid; grid-template-rows: 56px 34px 1fr 64px; min-height: 0; }
   .lp-tabs { display: flex; gap: 6px; }
@@ -28,26 +28,27 @@
   .lp-row .n { font-family: var(--font-mono); font-variant-numeric: tabular-nums; } .lp-row .box { font-weight: 700; }
   /* Two marks that cannot be mixed up: a frame is where the knob is, a filled tag is what the line will really do. */
   .lp-row.is-knob { box-shadow: inset 0 0 0 5px var(--accent); }
-  .lp-row.is-next { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); }
+  .lp-row.is-next { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); } .lp-row.is-next small { color: var(--text); }
   .lp-tag { display: inline-block; padding: 3px 8px; border-radius: 5px; font-size: 15px; line-height: 19px; font-weight: 700; background: var(--accent); color: var(--on-accent); }
   .lp-pages { display: flex; align-items: flex-end; justify-content: space-between; font-size: 18px; } .lp-pages > div { display: flex; gap: 8px; } .lp-pages button { width: 88px; height: 54px; border-radius: 8px; background: var(--surface-2); color: var(--text); display: grid; place-items: center; } .lp-pages button[aria-disabled=true] { opacity: 1; background: none; box-shadow: inset 0 0 0 2px var(--border); color: var(--text-muted); } .lp-pages svg { width: 28px; height: 28px; } .lp-pages span { align-self: center; padding-top: 10px; font-variant-numeric: tabular-nums; }
   .lp-msg { grid-row: 1 / -1; background: none !important; padding: 34px 20px; font-size: 19px; line-height: 27px; } .lp-msg b { display: block; font-size: 25px; line-height: 34px; }
-  .lp-side { display: grid; grid-template-rows: 262px 1fr; gap: 16px; min-height: 0; }
+  .lp-side { display: grid; grid-template-rows: 240px 1fr; gap: 14px; min-height: 0; }
   .lp-box { border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); padding: 18px 22px 20px; display: flex; flex-direction: column; min-height: 0; }
   .lp-box h2 { margin: 0 0 8px; font-size: 17px; line-height: 22px; font-weight: 600; color: var(--text-muted); display: flex; justify-content: space-between; } .lp-box h2 em { font-style: normal; font-weight: 700; color: var(--good); } .lp-box h2 em.wait { color: var(--warn); }
   .lp-box strong { font-size: 27px; line-height: 32px; font-weight: 700; overflow-wrap: anywhere; } .lp-box strong.long { font-size: 19px; line-height: 23px; }
   .lp-box p { margin: 4px 0 0; font-size: 18px; line-height: 25px; } .lp-box p.dim { color: var(--text-muted); } .lp-box p.warn { color: var(--warn); font-weight: 650; }
   .lp-count { margin-top: auto; display: flex; align-items: baseline; justify-content: space-between; font-size: 18px; } .lp-count b { font-size: 34px; font-variant-numeric: tabular-nums; }
   .lp-meter { height: 14px; margin-top: 8px; border-radius: 3px; background: var(--surface-2); overflow: hidden; } .lp-meter i { display: block; height: 100%; background: var(--good); }
-  .lp-acts { margin-top: auto; padding-top: 14px; display: grid; gap: 10px; }
-  .lp-big { height: 76px; border-radius: 10px; font-size: 22px; font-weight: 700; background: var(--accent); color: var(--on-accent); } .lp-big.quiet { height: 58px; font-size: 19px; background: var(--surface-2); color: var(--text); }
-  .lp-note { position: relative; }
+  .lp-acts { margin-top: auto; padding-top: 12px; display: grid; gap: 10px; }
+  .lp-big { height: 68px; border-radius: 10px; font-size: 22px; font-weight: 700; background: var(--accent); color: var(--on-accent); } .lp-big.quiet { height: 56px; font-size: 19px; background: var(--surface-2); color: var(--text); }
+  /* A finished order is a record, not a button to press. */
+  .lp-row.is-done { background: none; cursor: default; }
 </style>
 <main class="lp" id="lp">
-  <header class="lp-top"><h1>Packing line 1</h1><span id="as" role="status"></span></header>
+  <header class="lp-top"><h1>Packing line 1</h1><span id="as"></span></header>
   <section class="lp-left" aria-label="Orders for this line">
     <div class="lp-tabs" id="tabs"></div>
-    <div class="lp-cols" aria-hidden="true"><span>Deliver</span><span>Order</span><span>Customer</span><span>Items</span><span>Box</span></div>
+    <div class="lp-cols" aria-hidden="true"><span id="day">Deliver</span><span>Order</span><span>Customer</span><span>Items</span><span>Box</span></div>
     <ul class="lp-slots" id="slots"></ul>
     <div class="lp-pages"><span id="where"></span><div><button id="prev" aria-label="Rows before"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 15l7-7 7 7"/></svg></button><button id="next" aria-label="Rows after"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 9l7 7 7-7"/></svg></button></div></div>
   </section>
@@ -129,67 +130,85 @@ const $ = (id) => document.getElementById(id), N = 8;
 const size = (o) => (o.items > 9 ? 'L' : o.items > 3 ? 'M' : 'S'), WORD = { S: 'small', M: 'medium', L: 'large' };
 const due = (o) => (o.day < 2 ? DAYS[o.day][0] : DAYS[o.day][1].slice(0, 6).trim());
 let waiting = ORDERS.filter((o) => !o.done && o.day < 4), held = [ORDERS.find((o) => o.day === 6)], finished = [];
-let running = waiting.shift(), made = 2, next = null, ask = null, tab = 'waiting', knob = 0, stale = false, busy = false, tries = 0;
+let running = waiting.shift(), made = 2, next = null, ask = null, tab = 'waiting', knob = 0, stale = false, busy = false, tries = 0, news = '';
+let clock = 10 * 60 + 22, listAt = 10 * 60 + 20, ticks = 0; // minutes; the demo's clock moves one minute every three items
+const HOLD = 'Not paid yet. The office lets it go when the payment is in.';
+const time = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')}`;
+/* A worn knob gives two presses for one, and a held one repeats. After every step by key the next press has to come 400 ms later. */
+let quiet = 0;
+const bounce = (e) => { if (e.detail === 0 && performance.now() < quiet) return true; quiet = performance.now() + 400; return false; };
 const list = () => ({ waiting, held, finished })[tab];
 
 function paintList() {
+  const had = document.activeElement?.closest?.('#tabs button'), back = had && (had.dataset.t ? `[data-t=${had.dataset.t}]` : '#refresh'), inRows = $('slots').contains(document.activeElement);
   const l = list(); knob = Math.max(0, Math.min(knob, l.length - 1)); const p = Math.floor(knob / N), pages = Math.max(1, Math.ceil(l.length / N));
   $('tabs').innerHTML = [['waiting', 'Waiting'], ['held', 'On hold'], ['finished', 'Finished']].map(([k, t]) => `<button data-t="${k}" aria-pressed="${k === tab}">${t} ${({ waiting, held, finished })[k].length}</button>`).join('') + `<button id="refresh">${busy ? 'Asking…' : 'Refresh'}</button>`;
+  if (back) $('tabs').querySelector(back).focus({ preventScroll: true });
+  $('day').textContent = tab === 'finished' ? 'Finished' : 'Deliver';
   const part = l.slice(p * N, p * N + N);
   $('slots').innerHTML = l.length ? Array.from({ length: N }, (_, i) => {
     const o = part[i]; if (!o) return '<li></li>'; const at = p * N + i;
-    return `<li><button class="lp-row${at === knob ? ' is-knob' : ''}${o === next ? ' is-next' : ''}" data-i="${at}" tabindex="${at === knob ? 0 : -1}" aria-label="Order ${o.id}, ${o.name}, ${items(o.items)}, ${WORD[size(o)]} box, ${due(o)}${o === next ? ', next on the line' : ''}"><span>${o === next ? '<span class="lp-tag">Next</span>' : tab === 'finished' ? o.at : due(o)}</span><span class="n">${o.id}</span><span style="min-width:0"><b${o.name.length > 40 ? ' class="long"' : ''}>${o.name}</b>${o.note && o.name.length <= 40 ? `<small>${o.note}</small>` : ''}</span><span class="n">${o.items}</span><span class="box">${size(o)}</span></button></li>`;
+    return `<li><button class="lp-row${at === knob ? ' is-knob' : ''}${o === next ? ' is-next' : ''}${tab === 'finished' ? ' is-done" aria-disabled="true' : ''}" data-i="${at}" tabindex="${at === knob ? 0 : -1}" aria-label="Order ${o.id}, ${o.name}, ${items(o.items)}, ${WORD[size(o)]} box, ${tab === 'finished' ? `finished ${o.at}` : due(o)}${o === next ? ', next on the line' : ''}"><span>${o === next ? '<span class="lp-tag">Next</span>' : tab === 'finished' ? o.at : due(o)}</span><span class="n">${o.id}</span><span style="min-width:0"><b${o.name.length > 40 ? ' class="long"' : ''}>${o.name}</b>${o.note && o.name.length <= 40 ? `<small>${o.note}</small>` : ''}</span><span class="n">${o.items}</span><span class="box">${size(o)}</span></button></li>`;
   }).join('') : `<li class="lp-msg"><b>${tab === 'finished' ? 'Nothing finished yet today' : tab === 'held' ? 'Nothing on hold' : 'No orders waiting'}</b>${tab === 'finished' ? 'Orders show up here when their last item is packed.' : 'New orders from the shop show up here after Refresh.'}</li>`;
-  $('where').textContent = l.length ? `Rows ${p * N + 1} to ${Math.min(l.length, p * N + N)} of ${l.length}` : '';
+  $('where').textContent = l.length === 1 ? '1 order' : l.length ? `Rows ${p * N + 1} to ${Math.min(l.length, p * N + N)} of ${l.length}` : '';
   $('prev').parentElement.style.visibility = pages > 1 ? '' : 'hidden'; $('prev').setAttribute('aria-disabled', p === 0); $('next').setAttribute('aria-disabled', p === pages - 1);
-  $('as').innerHTML = stale ? '<b style="color:var(--warn)">No answer from the shop. List from 10:20 am. The line keeps running.</b>' : `List from ${tries > 1 ? '10:26' : '10:20'} am`;
+  paintAge();
+  if (inRows) focusKnob();
+}
+function paintAge() {
+  const from = `List from ${time(listAt)} am, ${clock === listAt ? 'just now' : `${clock - listAt} min old`}`;
+  $('as').innerHTML = stale ? `<b style="color:var(--warn)">No answer from the shop. ${from}.${running ? ' The line keeps running.' : ''}</b>` : news ? `${from}. <b style="color:var(--text)">${news}</b>` : from;
 }
 const name = (o) => `<strong${o.name.length > 40 ? ' class="long"' : ''}>${o.name}</strong>`;
 function paintNow() {
   $('now').innerHTML = running ? `<h2>On the line now <em>Running</em></h2>${name(running)}<p class="dim">${running.id}, ${WORD[size(running)]} box</p><div class="lp-count"><span>Items packed</span><span><b>${made}</b> of ${running.items}</span></div><div class="lp-meter"><i style="width:${100 * made / running.items}%"></i></div>`
-    : '<h2>On the line now <em class="wait">Waiting</em></h2><strong>The line is empty</strong><p class="dim">Pick an order from the list. It starts at once.</p>';
+    : '<h2>On the line now <em class="wait">Stopped</em></h2><strong>The line is empty</strong><p class="dim">Pick an order from the list. It starts at once.</p>';
 }
 function paintThen() {
-  const o = ask || next, d = $('then'); const f = d.contains(document.activeElement);
-  if (!o) { d.innerHTML = '<h2>Next on the line</h2><strong>Nothing picked</strong><p class="dim">Turn the knob to an order and press it, or touch a row. The line stops after this order if nothing is picked.</p>'; return; }
-  const ahead = waiting.filter((x) => x !== o && x.day < o.day).length;
-  d.innerHTML = `<h2>${ask ? (running ? 'Pack this next?' : 'Start this now?') : 'Next on the line'}</h2>${name(o)}<p>${o.id}, ${items(o.items)}, <b>${WORD[size(o)]} box</b></p><p>Deliver ${due(o).toLowerCase() === due(o) ? due(o) : due(o).replace(/^To/, 'to')}</p>${o.note ? `<p>${o.note}</p>` : ''}${ask && held.includes(o) ? '<p class="warn">On hold. Ask the office first.</p>' : ask && ahead && o.day > Math.min(...waiting.map((x) => x.day)) ? `<p class="warn">${ahead} ${ahead === 1 ? 'order is' : 'orders are'} due before this one.</p>` : ''}
-    <div class="lp-acts">${ask ? (held.includes(o) ? '<button class="lp-big quiet" id="no">Back to the list</button>' : `<button class="lp-big" id="yes">${running ? 'Yes, pack it next' : 'Yes, start it'}</button><button class="lp-big quiet" id="no">No, back to the list</button>`) : '<button class="lp-big quiet" id="drop">Take it off</button>'}</div>`;
-  if ($('yes')) $('yes').onclick = yes; if ($('no')) $('no').onclick = no; if ($('drop')) $('drop').onclick = () => { next = null; paintList(); paintThen(); focusKnob(); hf.announce('Nothing picked for next'); };
-  return f;
+  const o = ask || next, d = $('then'), had = d.contains(document.activeElement) && document.activeElement.id;
+  if (!o) { d.innerHTML = '<h2>Next on the line</h2><strong>Nothing picked</strong><p class="dim">' + (running ? 'Turn the knob to an order and press it, or touch a row. The line stops after this order if nothing is picked.' : 'You can pick the one after it as soon as the line runs.') + '</p>'; if (had) focusKnob(); return; }
+  const stop = ask && held.includes(o), ahead = waiting.filter((x) => x !== o && x.day < o.day).length;
+  d.innerHTML = `<h2>${stop ? 'On hold, cannot be packed' : ask ? (running ? 'Pack this next?' : 'Start this now?') : 'Next on the line'}</h2>${name(o)}${stop ? `<p class="warn">${HOLD}</p>` : ''}<p>${o.id}, ${items(o.items)}, <b>${WORD[size(o)]} box</b></p><p>Deliver ${due(o).toLowerCase() === due(o) ? due(o) : due(o).replace(/^To/, 'to')}</p>${o.note ? `<p>${o.note}</p>` : ''}${ask && !stop && ahead && o.day > Math.min(...waiting.map((x) => x.day)) ? `<p class="warn">${ahead} ${ahead === 1 ? 'order is' : 'orders are'} due before this one.</p>` : ''}${ask && !stop && next ? `<p class="warn">Replaces ${next.name}.</p>` : ''}
+    <div class="lp-acts">${ask ? (stop ? '<button class="lp-big quiet" id="no">Back to the list</button>' : `<button class="lp-big" id="yes">${running ? 'Yes, pack it next' : 'Yes, start it'}</button><button class="lp-big quiet" id="no">No, back to the list</button>`) : '<button class="lp-big quiet" id="drop">Take it off</button>'}</div>`;
+  if ($('yes')) $('yes').onclick = (e) => { if (!bounce(e)) yes(); }; if ($('no')) $('no').onclick = (e) => { if (!bounce(e)) no(); }; if ($('drop')) $('drop').onclick = (e) => { if (!bounce(e)) drop(); };
+  if (had) { const b = $(had); if (b) b.focus({ preventScroll: true }); else focusKnob(); }
 }
 function focusKnob() { if (!hf.preview) $('slots').querySelector('.is-knob')?.focus({ preventScroll: true }); }
-function pick() { const o = list()[knob]; if (!o || tab === 'finished') return; if (o === next) return; ask = o; paintThen(); if (!hf.preview) ($('yes') || $('no')).focus({ preventScroll: true }); hf.announce(`${running ? 'Pack' : 'Start'} ${o.name}, ${WORD[size(o)]} box?`); }
+function pick() { const o = list()[knob]; if (!o || tab === 'finished') return; if (o === next) { paintThen(); if (!hf.preview) $('drop').focus({ preventScroll: true }); return; } ask = o; paintThen(); if (!hf.preview) ($('yes') || $('no')).focus({ preventScroll: true }); hf.announce(held.includes(o) ? `${o.name} is on hold. ${HOLD}` : `${running ? 'Pack' : 'Start'} ${o.name}, ${WORD[size(o)]} box?${next ? ` Replaces ${next.name}.` : ''}`); }
 function yes() { const o = ask; ask = null; next = o; if (!running) start(); else { paintList(); paintThen(); hf.announce(`${o.name} is next`); } focusKnob(); }
+function drop() { next = null; paintList(); paintThen(); focusKnob(); hf.announce('Nothing picked for next'); }
 function no() { ask = null; paintThen(); focusKnob(); }
 function start() {
   const at = list()[knob]; running = next; next = null; made = 0; waiting = waiting.filter((o) => o !== running); if (tab === 'waiting' && at !== running) knob = Math.max(0, waiting.indexOf(at));
   if (ask === running) ask = null; paintAll(); hf.announce(`${running.name} started`);
 }
 function work() {
-  if (!running || hf.paused) return; made++;
-  if (made > running.items) { running.at = '10:2' + (3 + finished.length % 7); finished.unshift(running); running = null; if (next) return start(); paintAll(); hf.announce('The line is empty'); return; }
+  if (hf.paused) return; if (++ticks % 3 === 0) { clock++; paintAge(); } if (!running) return; made++;
+  if (made > running.items) { running.at = time(clock); finished.unshift(running); running = null; if (next) return start(); paintAll(); hf.announce('The line is empty'); return; }
   paintNow();
 }
-function paintAll() { const f = $('slots').contains(document.activeElement); paintList(); paintNow(); if (!ask) paintThen(); if (f) focusKnob(); }
+function paintAll() { paintList(); paintNow(); paintThen(); }
 function step(d) {
   if (ask) { const b = [...$('then').querySelectorAll('button')], i = b.indexOf(document.activeElement); b[Math.max(0, Math.min(b.length - 1, i + d))].focus({ preventScroll: true }); return; }
   const l = list(); if (!l.length) return; const to = Math.max(0, Math.min(l.length - 1, knob + d)); knob = to; paintList(); focusKnob(); hf.announce(`${l[to].id}, ${l[to].name}`);
 }
 function refresh() {
-  if (busy) return; busy = true; paintList();
-  setTimeout(() => { busy = false; tries++; stale = tries === 1; if (tries === 2) waiting.push({ id: 1102, name: 'Riverside Dental', items: 3, note: 'Leave at reception', day: 3, total: 151.2 }); paintList(); hf.announce(stale ? 'No answer from the shop' : tries === 2 ? '1 new order at the end of the list' : 'Nothing new'); if (!hf.preview) $('refresh').focus({ preventScroll: true }); }, 1000);
+  if (busy) return; busy = true; news = ''; paintList();
+  setTimeout(() => { busy = false; tries++; stale = tries === 1; if (!stale) { listAt = clock; news = tries === 2 ? '1 new order, at the end' : 'Nothing new'; } if (tries === 2) waiting.push({ id: 1102, name: 'Riverside Dental', items: 3, note: 'Leave at reception', day: 3, total: 151.2 }); paintList(); hf.announce(stale ? 'No answer from the shop' : tries === 2 ? '1 new order at the end of the list' : 'Nothing new'); }, 1000);
 }
-$('tabs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'refresh') return refresh(); tab = b.dataset.t; knob = 0; if (ask) { ask = null; paintThen(); } paintList(); $('tabs').querySelector(`[data-t=${tab}]`).focus({ preventScroll: true }); };
-$('slots').onclick = (e) => { const b = e.target.closest('.lp-row'); if (!b) return; if (ask) ask = null; knob = +b.dataset.i; paintList(); focusKnob(); pick(); if (!ask) paintThen(); };
-const turnPage = (d) => { const p = Math.floor(knob / N) + d; if (p < 0 || p * N >= list().length) return; knob = p * N; paintList(); };
-$('prev').onclick = () => turnPage(-1); $('next').onclick = () => turnPage(1);
+/* After a touch the knob goes back to the framed row, so pressing it does what the frame says. By keyboard the focus stays. */
+const byTouch = (e) => { if (e.detail > 0) { if (ask) ($('yes') || $('no')).focus({ preventScroll: true }); else focusKnob(); } };
+$('tabs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'refresh') refresh(); else { tab = b.dataset.t; knob = 0; if (ask) { ask = null; paintThen(); } paintList(); } byTouch(e); };
+$('slots').onclick = (e) => { const b = e.target.closest('.lp-row'); if (!b || bounce(e)) return; if (ask) ask = null; knob = +b.dataset.i; paintList(); focusKnob(); pick(); if (!ask) paintThen(); };
+const turnPage = (d) => { const p = Math.floor(knob / N) + d; if (p < 0 || p * N >= list().length) return; if (ask) { ask = null; paintThen(); } knob = p * N; paintList(); };
+$('prev').onclick = (e) => { turnPage(-1); byTouch(e); }; $('next').onclick = (e) => { turnPage(1); byTouch(e); };
 let turn = 0;
 addEventListener('wheel', (e) => { e.preventDefault(); turn += e.deltaY; while (Math.abs(turn) >= 40) { step(Math.sign(turn)); turn -= Math.sign(turn) * 40; } }, { passive: false });
 addEventListener('keydown', (e) => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); step(e.key === 'ArrowDown' ? 1 : -1); }
   else if (e.key === 'PageDown') turnPage(1); else if (e.key === 'PageUp') turnPage(-1);
-  else if (e.key === 'Escape' && ask) no(); else if (e.key === 'Enter' && document.activeElement === document.body) pick();
+  else if (e.key === 'Escape') { if (ask) no(); else if ($('then').contains(document.activeElement)) focusKnob(); }
+  else if (e.key === 'Enter') { if (e.repeat) e.preventDefault(); else if (document.activeElement === document.body) { e.preventDefault(); if (!bounce({ detail: 0 })) pick(); } }
 });
 if (hf.preview) { knob = 3; next = waiting[1]; }
 paintAll(); setInterval(work, 4000);

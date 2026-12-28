@@ -94,6 +94,6 @@ Goals:
 
 ## Often used with it
 
-[Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [Sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
+[Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md), [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [Sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=sign-up. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.json

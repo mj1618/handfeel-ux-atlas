@@ -101,7 +101,7 @@
   .mini { display: grid; } .mini li { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); } .mini li:last-child { border: 0; } .mini .pic { width: 56px; } .mini .ui-btn { position: relative; z-index: 1; } .pan .rev { padding: var(--sp-3) 0; } .parcel { display: flex; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--bg); }
   .swap { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; } .buybar { display: none; } #d-seller .ui-dialog__body { padding: 0; } #d-seller .pan__b { overflow: visible; } #d-seller .pan__f { z-index: 2; position: sticky; bottom: 0; background: var(--surface-raised, var(--surface)); }
   @media (max-width: 1160px) { .is-open .prod { grid-template-columns: minmax(0, 1fr); } .is-open .prod .pic { aspect-ratio: 16 / 10; } }
-  @media (max-width: 860px) { .prod { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .prod .pic { aspect-ratio: 4 / 3; } .prod__t { max-width: none; } .prod__buy { display: none; } .buybar { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-2) var(--sp-4) calc(var(--sp-2) + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .buybar .ui-btn { flex: 1; min-height: 44px; } .foot { display: none; } .ui-toasts { bottom: 76px; } }
+  @media (max-width: 860px) { .prod { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .prod .pic { aspect-ratio: 4 / 3; } .prod__t { max-width: none; } .prod__buy { display: none; } .buybar { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-2) var(--sp-4) calc(var(--sp-2) + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .buybar .ui-btn { flex: 1; min-height: 44px; } .foot { display: none; } .ui-crumbs a { padding: 10px 0; margin: -8px 0; } .ui-toasts { bottom: 76px; } }
 </style>
 </head>
 <body>
@@ -381,20 +381,22 @@ Warm light bulbs, pack of 2|part|bulb||mustard||18|1||60|E27, 6 watts, as bright
   /* ---- this layout: no page of its own; the shop opens beside the product you are looking at ---- */
   const wide = matchMedia('(min-width: 1000px)'); let shown = true, scope = 'this', cur = 0;
   const p = () => item(cur);
+  const parcel = () => { const c = cost(); return c.n ? `<span>${c.n} thing${c.n > 1 ? 's' : ''}, ${c.d ? `delivery ${ui.money(c.d)}` : 'delivery free'}</span><b class="ui-num">${ui.money(c.s + c.d)}</b>` : `<span>Nothing in your basket yet. The first thing costs $12 to send.</span>`; };
   function inside() {
-    const g = p(), mine = V.words.filter((r) => r.about === g.id), all = V.words, src = scope === 'this' && mine.length ? mine : all, low = [...src].sort((a, b) => a.s - b.s)[0], show = [...new Set([src[0], low])].filter(Boolean), c = cost();
+    const g = p(), mine = V.words.filter((r) => r.about === g.id), all = V.words, src = scope === 'this' && mine.length ? mine : all, low = [...src].sort((a, b) => a.s - b.s)[0], show = [...new Set([src[0], low])].filter(Boolean);
     const fit = V.goods.filter((x) => x.id !== g.id && x.stock && (['shade', 'part'].includes(x.cat) || x.id === 1)).sort((a, b) => (b.cat === 'part') - (a.cat === 'part')).slice(0, 4);
     return `<div class="pan__b">${notice()}${V.fresh ? newHint() : ''}<dl class="three"><div><dt>${total() ? `from ${num(total())} ratings` : 'reviews yet'}</dt><dd>${total() ? avg() : 'No'}</dd></div><div><dt>${V.onTime && !V.closed ? 'sent on time' : 'sales'}</dt><dd>${V.onTime && !V.closed ? V.onTime : num(V.sales)}</dd></div><div><dt>on Stallgate</dt><dd>${V.closed ? '9 years' : V.years}</dd></div></dl>
       ${show.length ? `<section><div class="swap"><h3 class="h3">Newest and lowest review</h3>${mine.length && !V.closed ? `<span class="ui-segment" role="group" aria-label="Reviews about" id="scope"><button data-value="this" aria-pressed="${scope === 'this'}">This lamp</button><button data-value="all" aria-pressed="${scope === 'all'}">Whole shop</button></span>` : ''}</div><ul class="revs r">${show.map((x) => review(x, false, scope === 'this' && mine.length)).join('')}</ul></section>` : ''}
-      ${fit.length ? `<section class="sec" style="gap:8px"><h3 class="h3">Fits in the same parcel, +$4 delivery each</h3><ul class="mini r">${fit.map((x) => `<li>${pic(x)}<div class="card__t"><button class="card__go" data-do="show" data-id="${x.id}">${h(x.name)}</button><span class="price">$${x.price}</span></div>${buy(x)}</li>`).join('')}</ul><div class="parcel" role="status">${c.n ? `<span>${c.n} thing${c.n > 1 ? 's' : ''}, ${c.d ? `delivery ${ui.money(c.d)}` : 'delivery free'}</span><b class="ui-num">${ui.money(c.s + c.d)}</b>` : `<span>Nothing in your basket yet. The first thing costs $12 to send.</span>`}</div></section>` : ''}
+      ${fit.length ? `<section class="sec" style="gap:8px"><h3 class="h3">Fits in the same parcel, +$4 delivery each</h3><ul class="mini r">${fit.map((x) => `<li>${pic(x)}<div class="card__t"><button class="card__go" data-do="show" data-id="${x.id}">${h(x.name)}</button><span class="price">$${x.price}</span></div>${buy(x)}</li>`).join('')}</ul><div class="parcel" role="status">${parcel()}</div></section>` : ''}
       <section class="sec" style="gap:0"><div class="ui-accordion"><details><summary>Delivery and returns</summary>${terms()}</details>${V.services.length ? `<details><summary>Repairs and made to order</summary><ul class="r">${services()}</ul></details>` : ''}<details><summary>Who makes them</summary><div class="story"><div>${crew()}</div>${V.story.map((x) => `<p>${x}</p>`).join('')}</div></details></div></section>${V.closed ? others() : ''}${safe()}</div>
       <div class="pan__f">${askBtn()}${V.closed ? '' : '<button class="ui-btn" data-do="whole">Open the whole shop</button>'}</div>`;
   }
   const top = (x) => `<div class="pan__h">${logo()}<div><h2 id="pan-t">${V.name}</h2><span class="muted sm">${V.line}, ${V.place}</span></div>${x}</div>`;
   function side(focus) {
-    const pan = $('#pan'), d = $('#d-seller'), y = $('.pan__b')?.scrollTop || 0; $('.shell').classList.toggle('is-open', shown && wide.matches); pan.hidden = !(shown && wide.matches); $('.sold').setAttribute('aria-expanded', shown);
+    const pan = $('#pan'), d = $('#d-seller'), y = $('.pan__b')?.scrollTop || 0, was = $$('.pan__b details').map((x) => x.open); $('.shell').classList.toggle('is-open', shown && wide.matches); pan.hidden = !(shown && wide.matches); $('.sold').setAttribute('aria-expanded', shown);
     if (wide.matches) { if (d.open) d.close(); d.querySelector('.ui-dialog__body').innerHTML = ''; pan.innerHTML = shown ? top(`<button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="shut" aria-label="Close">${icon('x')}</button>`) + inside() : ''; if (shown) { $('.pan__b').scrollTop = y; if (focus) { const t = $('#pan-t'); t.tabIndex = -1; t.focus(); } } }
     else { pan.innerHTML = ''; const b = d.querySelector('.ui-dialog__body'), s = b.scrollTop; $('#d-seller .ui-dialog__title').textContent = V.name; b.innerHTML = shown ? inside() : ''; b.scrollTop = s; if (shown && !d.open) ui.open('d-seller', focus); }
+    $$('.pan__b details').forEach((x, i) => { x.open = !!was[i]; });
   }
   function page() {
     if (!V.closed && !V.goods.some((x) => x.id === cur)) cur = V.goods[0].id;
@@ -406,9 +408,9 @@ Warm light bulbs, pack of 2|part|bulb||mustard||18|1||60|E27, 6 watts, as bright
   const after = () => { side(); };
   const repaint = () => { const b = [...basket]; const keep = shown; draw(); basket.clear(); b.forEach(([k, q]) => basket.set(k, q)); shown = keep; drawBasket(); };
   Object.assign(DO, { whole: () => toast('The full shop page opens here'), seller: (b) => { shown = wide.matches ? !shown : true; side(b); }, shut: () => { shown = false; side(); $('.sold').focus(); }, show: (b) => { cur = +b.dataset.id; scope = 'this'; if (!wide.matches) { shown = false; ui.close('d-seller'); } repaint(); scrollTo(0, 0); const t = $('h1'); t.tabIndex = -1; t.focus({ preventScroll: true }); } });
-  document.addEventListener('basket', () => { if (shown && $('.shell')) side(); });
+  document.addEventListener('basket', () => { const x = $('.parcel'); if (x) x.innerHTML = parcel(); });
   document.addEventListener('ui:change', (e) => { if (e.target.closest('#scope')) { scope = /whole/i.test(e.detail.value) ? 'all' : 'this'; side(); $(`#scope [data-value="${scope}"]`)?.focus(); } });
-  $('#d-seller').addEventListener('close', () => { if (!wide.matches) { shown = false; $('.sold')?.setAttribute('aria-expanded', false); } });
+  $('#d-seller').addEventListener('close', () => { if (!wide.matches) { shown = false; $('.sold')?.setAttribute('aria-expanded', false); if (document.activeElement === document.body) $('.sold')?.focus({ preventScroll: true }); } });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && shown && wide.matches && !$('dialog[open]') && e.target.closest('#pan')) DO.shut(); });
   wide.addEventListener('change', () => side());
 
