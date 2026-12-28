@@ -1,19 +1,16 @@
 // The wordmark is a swatch of pile fabric. Stroke it and the nap lies down the way you brushed it,
 // changing shade like velvet does, then slowly stands back up.
 
-// Monoline letters on a grid: x-height 0..1 (down), ascender -8.
-const LETTERS = [
-  ['h', 'M0 -8V10M0 4.5A4.5 4.5 0 0 1 9 4.5V10', 9],
-  ['a', 'M9.4 0V10M9.4 5A4.7 5 0 1 1 0 5A4.7 5 0 1 1 9.4 5', 9.4],
-  ['n', 'M0 0V10M0 4.5A4.5 4.5 0 0 1 9 4.5V10', 9],
-  ['d', 'M9.4 -8V10M9.4 5A4.7 5 0 1 1 0 5A4.7 5 0 1 1 9.4 5', 9.4],
-  ['f', 'M7 -7.6A4.2 4.2 0 0 0 2.5 -3.5V10M-.8 0H6.4', 6],
-  ['e', 'M.3 5H9.4A4.7 5 0 1 0 6.7 9.5', 9.4],
-  ['e', 'M.3 5H9.4A4.7 5 0 1 0 6.7 9.5', 9.4],
-  ['l', 'M0 -8V10', 0],
-];
-const GAP = 4.3;
-const TOTAL = LETTERS.reduce((s, l) => s + l[2] + GAP, -GAP);
+// Monoline letters on a grid: x-height 0..10 (down), ascender -8, descender 14.5. [path, width]
+const ROUND = 'M9.4 5A4.7 5 0 1 1 0 5A4.7 5 0 1 1 9.4 5';
+const GLYPHS = {
+  h: ['M0 -8V10M0 4.5A4.5 4.5 0 0 1 9 4.5V10', 9], a: [`M9.4 0V10${ROUND}`, 9.4], n: ['M0 0V10M0 4.5A4.5 4.5 0 0 1 9 4.5V10', 9], d: [`M9.4 -8V10${ROUND}`, 9.4],
+  f: ['M7 -7.6A4.2 4.2 0 0 0 2.5 -3.5V10M-.8 0H6.4', 6], e: ['M.3 5H9.4A4.7 5 0 1 0 6.7 9.5', 9.4], l: ['M0 -8V10', 0], b: [`M0 -8V10${ROUND}`, 9.4],
+  u: ['M9 0V10M0 0V5.5A4.5 4.5 0 0 0 9 5.5', 9], i: ['M0 0V10M0 -6.9V-3.9', 0], r: ['M0 0V10M0 5A4.6 4.6 0 0 1 5.4 .7', 5], y: ['M0 0V5.5A4.5 4.5 0 0 0 9 5.5M9 0V9.6A4.4 4.4 0 0 1 1.2 12.6', 9], '-': ['M0 4.6H5.4', 5.4],
+};
+const GAP = 4.3, LINE = 25; // from one baseline to the next
+const span = (word) => [...word].reduce((s, c) => s + GLYPHS[c][1] + GAP, -GAP);
+const ONE = ['handfeel-ui-library'], TWO = ['handfeel-', 'ui-library'];
 
 const parse = (hex) => { const v = hex.trim().replace('#', ''); const s = v.length === 3 ? [...v].map((c) => c + c).join('') : v; return [0, 2, 4].map((i) => parseInt(s.slice(i, i + 2), 16)); };
 const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(' ')})`;
@@ -22,7 +19,7 @@ export function createNap(canvas) {
   const cx = canvas.getContext('2d');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const REST = -Math.PI * 0.42, SHADES = 14;
-  let threads = [], W = 0, H = 0, raf = 0, last = null, prev = 0, ramps = [[], []];
+  let threads = [], W = 0, H = 0, thin = false, raf = 0, last = null, prev = 0, ramps = [[], []];
 
   function colours() {
     const cs = getComputedStyle(document.documentElement), v = (k) => parse(cs.getPropertyValue(k));
@@ -46,25 +43,26 @@ export function createNap(canvas) {
     // Rasterise the lettering once and ask each thread whether it is dyed.
     const m = document.createElement('canvas'); m.width = Math.ceil(W); m.height = Math.ceil(H);
     const mc = m.getContext('2d', { willReadFrequently: true });
-    const fine = W < 205, s = Math.min((W * 0.82) / TOTAL, (H * 0.6) / 18);
-    mc.translate((W - TOTAL * s) / 2, H / 2 - s * 1.1); mc.scale(s, s);
+    const lines = W / H > 4.4 ? ONE : TWO, wide = Math.max(...lines.map(span)), tall = 18 + LINE * (lines.length - 1) + 4.5;
+    const s = Math.min((W * 0.88) / wide, (H * (lines === ONE ? 0.7 : 0.8)) / tall), fine = s < 1.7;
+    mc.translate((W - wide * s) / 2, (H - tall * s) / 2 + 8 * s); mc.scale(s, s);
     mc.lineWidth = fine ? 2.5 : 2.7; mc.lineCap = 'butt'; mc.lineJoin = 'round';
-    for (const [, d, w] of LETTERS) { mc.stroke(new Path2D(d)); mc.translate(w + GAP, 0); }
+    lines.forEach((word, n) => { mc.save(); mc.translate(0, n * LINE); for (const c of word) { mc.stroke(new Path2D(GLYPHS[c][0])); mc.translate(GLYPHS[c][1] + GAP, 0); } mc.restore(); });
     const px = mc.getImageData(0, 0, m.width, m.height).data;
-    const gx = fine ? 1.7 : 2, gy = fine ? 1.8 : 2.1;
-    threads = [];
+    const gx = fine ? 1.4 : 1.9, gy = fine ? 1.5 : 2;
+    threads = []; thin = fine;
     for (let row = 0, y = 0; y < H + 2; row++, y += gy) for (let x = (row % 2) * gx / 2; x < W + 3; x += gx) {
       const i = (Math.min(m.height - 1, Math.max(0, Math.round(y))) * m.width + Math.min(m.width - 1, Math.round(x))) * 4 + 3;
       const a = REST + (((row * 7919 + Math.round(x * 31)) % 17) / 17 - 0.5) * 0.34;
       const dyed = px[i] > 110 ? 1 : 0;
-      threads.push({ x, y, dyed, rest: a, a, len: (dyed ? 1.5 : 2.3) * (fine ? 0.85 : 1) }); // half length: threads pivot at the middle so letters keep their shape
+      threads.push({ x, y, dyed, rest: a, a, len: (dyed ? 1.5 : 2.3) * (fine ? 0.72 : 0.95) }); // half length: threads pivot at the middle so letters keep their shape
     }
     colours(); draw();
   }
 
   function draw() {
     cx.clearRect(0, 0, W, H);
-    cx.lineWidth = W < 205 ? 1.25 : 1.5; cx.lineCap = 'round';
+    cx.lineWidth = thin ? 1.1 : 1.45; cx.lineCap = 'round';
     // One path per shade: a few dozen strokes instead of thousands.
     const batches = Array.from({ length: SHADES * 2 }, () => []);
     for (const t of threads) {

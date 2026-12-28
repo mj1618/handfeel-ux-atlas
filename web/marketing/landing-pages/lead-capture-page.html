@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free staff schedule checklist, from Rushlight</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+  p, h1, h2, h3, blockquote { text-wrap: pretty; } h1, h2 { text-wrap: balance; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); }
+  h1 { font-size: 40px; line-height: 48px; letter-spacing: -.026em; } h1:focus { outline: 0; }
+  h2 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; }
+  h3 { font-size: var(--fs-16); line-height: 24px; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; }
+  .lead { font-size: 18px; line-height: 28px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; color: var(--text); text-decoration: none; white-space: nowrap; }
+  .brand svg { width: 24px; height: 24px; flex: none; color: var(--accent); }
+  .skip { position: absolute; left: 16px; top: -80px; z-index: 9; } .skip:focus { top: 12px; }
+  .foot { border-top: 1px solid var(--line); padding: var(--sp-6) 0; }
+  .foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-6); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .foot .brand { margin-right: auto; font-size: var(--fs-14); }
+  .foot a:not(.brand), .foot button { display: inline-flex; align-items: center; min-height: 32px; padding: 0; border: 0; background: none; font: inherit; color: var(--text-muted); text-decoration: none; cursor: pointer; }
+  .foot a:not(.brand):hover, .foot button:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } h1 { font-size: var(--fs-32); line-height: 38px; } h2 { font-size: 22px; line-height: 28px; } .lead { font-size: var(--fs-16); line-height: 24px; } .foot .brand { flex: 1 1 100%; } .foot a:not(.brand), .foot button { min-height: 44px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); } .foot { margin-top: auto; background: none; }
+  .topline { padding: var(--sp-4) 0 0; }
+  .offer { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 72px; align-items: center; padding: 56px 0 72px; }
+  .offer .lead { margin-top: var(--sp-4); max-width: 34em; } .points { margin: var(--sp-6) 0 0; padding: 0; list-style: none; display: grid; gap: var(--sp-3); font-size: var(--fs-16); line-height: 24px; } .points li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; } .points .ui-icon { margin-top: 2px; color: var(--accent); }
+  .voice { margin-top: var(--sp-8); padding-top: var(--sp-6); border-top: 1px solid var(--line-press); max-width: 34em; } .voice blockquote { font-size: var(--fs-16); line-height: 24px; } .voice .ui-person { margin-top: var(--sp-3); }
+  .card { background: var(--surface); border: 1px solid var(--line-press); border-radius: calc(var(--r-lg) * 1.4); overflow: clip; } .card__pic { height: 212px; padding: var(--sp-6) var(--sp-8) 0; background: var(--surface-2); overflow: hidden; } .card__in { padding: var(--sp-6); border-top: 1px solid var(--line-press); }
+  .sheet { max-width: 300px; margin: 0 auto; padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); font-size: var(--fs-12); line-height: 18px; height: 260px; } .sheet p { display: flex; gap: 8px; align-items: center; margin-top: 5px; } .sheet i { flex: none; width: 11px; height: 11px; border: 1px solid var(--line-field); border-radius: 2px; } .sheet .sheet__t { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .sheet .sheet__s { margin-top: 10px; font-weight: var(--fw-strong); }
+  .card h2 { font-size: var(--fs-20); line-height: 28px; } .card h2:focus { outline: 0; } .card form { display: grid; gap: var(--sp-4); margin-top: var(--sp-4); } .card .fine { text-align: center; } .card .ui-error .ui-link { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; color: inherit; text-decoration: underline; }
+  .after { display: grid; gap: var(--sp-3); justify-items: start; } .after .ui-btn { margin-top: var(--sp-2); } .fine .ui-btn--link { height: auto; font-size: inherit; }
+  .when { display: grid; gap: 2px; } .when b { font-size: var(--fs-16); }
+  @media (max-width: 960px) { .offer { grid-template-columns: 1fr; gap: var(--sp-6); padding: var(--sp-5) 0 var(--sp-10); max-width: 560px; } .offer > .card { grid-row: 2; } .offer > .say { display: contents; } .say > .top-part { grid-row: 1; } .say > .points { grid-row: 3; margin: 0; } .say > .voice { grid-row: 4; margin: 0; } .card__pic { display: none; } .card__in { border: 0; padding: var(--sp-5) var(--sp-4); } .topline { padding-top: var(--sp-2); } }
+</style>
+</head>
+<body>
+<header class="wrap topline"><span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.500c3.200 3.600 4.800 6.200 4.800 8.700a4.800 4.800 0 0 1-9.600 0c0-2.500 1.600-5.100 4.800-8.700z"/><path fill="currentColor" d="M10.500 16.500h3v6h-3z"/></svg>Rushlight</span></header>
+<main class="wrap offer" id="main">
+  <div class="say">
+    <div class="top-part"><h1 id="h1">Free staff schedule checklist</h1><p class="lead" id="lead">10 things to check before you publish the week. Two pages, ready to print. For managers of shops, cafés and clinics.</p></div>
+    <ul class="points" id="points"><li><i data-ui-icon="check"></i><span>Hours, rest and breaks, with the usual limits</span></li><li><i data-ui-icon="check"></i><span>Skills that every shift needs</span></li><li><i data-ui-icon="check"></i><span>What to do when someone calls in sick</span></li></ul>
+    <figure class="voice"><blockquote>“In the first week it caught two shifts with nobody trained in first aid.”</blockquote><figcaption><span class="ui-person"><span class="ui-avatar ui-avatar--4">MD</span><span class="ui-two ui-two--wrap"><span>Marguerite Dunstan</span><small>Manager, Bellbird Café, 18 employees</small></span></span></figcaption></figure>
+  </div>
+  <section class="card" aria-label="Get it"><div class="card__pic" id="card-pic"><div class="sheet" aria-hidden="true"><p class="sheet__t">Staff schedule checklist</p><p class="sheet__s">Hours and rest</p><p><i></i>10 hours of rest between shifts</p><p><i></i>Nobody over their weekly hours</p><p><i></i>Breaks covered on every shift</p><p class="sheet__s">People</p><p><i></i>Leave requests are entered</p><p><i></i>First aid on every shift</p></div></div>
+    <div class="card__in"><div id="ask"><h2 id="card-h">Where should we send it?</h2>
+      <form id="form" novalidate><div class="ui-field"><label class="ui-label" for="mail">Work email</label><input class="ui-input ui-input--xl" id="mail" type="email" autocomplete="email" inputmode="email"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+        <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block"><span id="go">Send me the checklist</span></button><p class="fine" id="promise">One email with the checklist, then one tip a month. Unsubscribe any time.</p></form></div>
+      <div class="after" id="after" hidden><h2 tabindex="-1" id="after-h">We sent it</h2><p id="after-p"></p><button class="ui-btn ui-btn--lg" type="button" id="open-now" data-ui-dialog="list"><i data-ui-icon="file"></i><span>Open it now</span></button><p class="fine">Wrong address? <button class="ui-btn ui-btn--link" type="button" id="again">Change it</button></p></div></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--lg" id="list"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Staff schedule checklist</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><h3>Hours and rest</h3><ol class="ui-stack ui-stack--sm" style="padding-left:20px"><li>10 hours of rest between shifts</li><li>Nobody is over their weekly hours</li><li>Everyone has two days off</li><li>Breaks are covered on every shift</li></ol><h3>People</h3><ol start="5" class="ui-stack ui-stack--sm" style="padding-left:20px"><li>Leave requests are entered</li><li>Swaps you approved are entered</li><li>First aid on every shift</li><li>New employees do not work alone</li></ol><h3>If someone calls in sick</h3><ol start="9" class="ui-stack ui-stack--sm" style="padding-left:20px"><li>Two people to ask first for each day</li><li>Who decides when you are away</li></ol></div></dialog>
+<footer class="foot"><div class="wrap"><span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.500c3.200 3.600 4.800 6.200 4.800 8.700a4.800 4.800 0 0 1-9.600 0c0-2.500 1.600-5.100 4.800-8.700z"/><path fill="currentColor" d="M10.500 16.500h3v6h-3z"/></svg>Rushlight</span><a href="tel:1800975707">1800 975 707, weekdays 8 am to 6 pm</a><button type="button" data-ui-dialog="privacy">Privacy</button></div></footer>
+<dialog class="ui-dialog" id="privacy"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Privacy in short</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--sm"><p>We keep your email address to send what you asked for. We do not sell it or pass it on.</p><p>Every email has a link that stops them all. To have your address deleted, write to hello@rushlight.example. It is gone within 7 days.</p></div></dialog>
+<script>
+  /* Says how to fix the address; only when a person leaves the field or sends it. */
+  const mailWrong = (v) => !v ? 'Enter your email address.' : !v.includes('@') ? 'An email address has an @ in it, such as you@business.example.' : /@$/.test(v) || /@\./.test(v) ? 'Add what comes after the @.' : !/@[^@\s]+\.[^@\s.]{2,}$/.test(v) ? 'Add the ending, such as .com or .example.' : /\s/.test(v) ? 'Take out the space.' : '';
+  const setError = (input, text) => { const e = document.getElementById(input.id + '-e'); e.hidden = !text; if (text) e.querySelector('span').textContent = text; input.setAttribute('aria-invalid', text ? 'true' : 'false'); if (text) input.setAttribute('aria-describedby', e.id); };
+  const byId = (i) => document.getElementById(i), mail = byId('mail'), form = byId('form'), full = ui.state === 'full';
+  /* The same page for something with places: when they are gone it says so first, and still has one thing to do. */
+  if (full) {
+    byId('h1').textContent = 'This webinar is full. Next one: 28 January'; byId('lead').textContent = 'Better staff schedules in 40 minutes. All 40 places for Thursday 14 January are taken.';
+    byId('points').innerHTML = ['Build a week from start to finish', 'Ask questions at any time', 'Get the recording afterwards'].map((t) => '<li>' + ui.icon('check') + '<span>' + t + '</span></li>').join('');
+    byId('card-pic').hidden = true; byId('card-h').innerHTML = 'Thursday 28 January, 7:30 pm'; byId('card-h').insertAdjacentHTML('afterend', '<p class="ui-muted" style="margin-top:4px">40 minutes, online. 23 of 40 places left.</p>');
+    byId('go').textContent = 'Save my place'; byId('promise').textContent = 'You get the link by email and a reminder on the day.';
+    document.querySelector('.voice blockquote').textContent = '“I finished the next week’s schedule during the webinar.”';
+  }
+  /* A likely slip in the ending gets a one-press repair. */
+  const fixable = (v) => /\.(con|cmo|vom|comm)$/.test(v) ? v.replace(/\.\w+$/, '.com') : '';
+  function check() { const v = mail.value.trim(), f = fixable(v); setError(mail, f ? 'Did you mean ' + f + '?' : mailWrong(v)); if (f) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ui-link'; b.textContent = 'Use it'; b.onclick = () => { mail.value = f; setError(mail, ''); mail.focus(); }; const s = byId('mail-e').querySelector('span'); s.append(' ', b); } return byId('mail-e').hidden; }
+  let warned = '';
+  mail.addEventListener('change', () => { if (mail.value.trim()) check(); }); mail.addEventListener('input', () => { if (mail.getAttribute('aria-invalid') === 'true' && !mailWrong(mail.value.trim()) && !fixable(mail.value.trim())) setError(mail, ''); });
+  function sent() { byId('ask').hidden = true; byId('after').hidden = false; const to = '<b>' + ui.escape(mail.value.trim()) + '</b>'; byId('after-h').textContent = full ? 'Your place is saved' : 'We sent it'; byId('after-p').innerHTML = full ? 'Thursday 28 January, 7:30 pm. The link went to ' + to + '.' : 'To ' + to + '. Not there in five minutes? Check your junk folder.'; byId('open-now').hidden = full; }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault(); const go = form.querySelector('.ui-btn--primary'); if (go.getAttribute('aria-busy')) return; const v = mail.value.trim();
+    if (!check() && !(fixable(v) && warned === v)) { warned = v; return mail.focus(); }
+    setError(mail, ''); go.setAttribute('aria-busy', 'true'); setTimeout(() => { go.removeAttribute('aria-busy'); sent(); byId('after-h').focus(); }, 700);
+  });
+  byId('again').onclick = () => { byId('ask').hidden = false; byId('after').hidden = true; mail.focus(); mail.select(); };
+  if (ui.state === 'invalid') { mail.value = 'marguerite@bellbird'; check(); }
+  if (ui.state === 'sent') { mail.value = 'marguerite@bellbird.example'; sent(); }
+</script>
+</body>
+</html>

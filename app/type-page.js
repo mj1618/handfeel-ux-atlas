@@ -1,183 +1,133 @@
-// The page for one type: every option at a glance, how to choose, the comparison, then each option in full.
+// One type: the chosen option live, the pictures of all options, how agents choose, the comparison and the background.
 import { createStage, widthButtons } from './stage.js';
 import { loadDetails, loadSpecialist, tested, toUrl } from './webdata.js';
-import { agentPrompt } from './prompt.js';
-import { deviceIcon, icon } from './icons.js';
-import { esc, safeUrl, copyText, usedBy } from './util.js';
+import { buildFrame } from './frames.js';
+import { icon } from './icons.js';
+import { esc, safeUrl } from './util.js';
 
-const VERDICT = { 'ship-with-caveats': 'Works, with limits', 'needs-work': 'Needs work' };
-const list = (items, cls = '') => (items?.length ? `<ul class="dash ${cls}">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '');
+const list = (items) => (items?.length ? `<ul class="dash">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '');
 const words = (key) => key.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
-const fold = (title, body, open) => (body ? `<details class="fold"${open ? ' open' : ''}><summary>${title}</summary><div>${body}</div></details>` : '');
-// Enough columns to see every option without scrolling, never so many that a picture says nothing.
-const columns = (n) => (n <= 4 ? n : n <= 6 ? 3 : n <= 8 ? 4 : 5);
+const fold = (title, body, open) => (body ? `<details class="d-more"${open ? ' open' : ''}><summary>${title}</summary><div>${body}</div></details>` : '');
+const lower = (s) => (s ?? '').replace(/^[A-Z](?=[a-z ])/, (c) => c.toLowerCase());
 
-export function createTypePage({ main, kit, type: t, thumbs, theme, onSpy, onCompare }) {
-  const small = innerWidth < 640, phoneFirst = small && t.variants.some((v) => v.width === 'full');
-  let gone = false, picked = [];
-  const stages = new Map(), at = (id) => `${t.id}/${id}`, link = (v) => toUrl({ type: v.type.id, option: v.id });
-  const option = (ref) => { const x = kit.find(ref, t); return x?.v ? `<a href="${link(x.v)}">${esc(x.v.name)}</a>` : x ? `<a href="${toUrl({ type: x.t.id })}">${esc(x.t.name)}</a>` : esc(words(String(ref))); };
-  const n = t.variants.length;
+/** The stored picture, whole, in the same frame as in the gallery. */
+export function picture(place, v, devices) {
+  const [w, h] = v.previewSize ?? [1200, 750];
+  const frame = buildFrame({ cropped: v.width !== 'full', picture: { w, h }, viewport: { w, h }, formFactors: ['desktop'] }, devices.desktop);
+  if (v.preview) {
+    const img = new Image(w, h); img.alt = ''; img.decoding = 'async'; img.loading = 'lazy'; img.src = v.preview;
+    img.onerror = () => img.remove(); frame.screen.prepend(img);
+  } else frame.screen.insertAdjacentHTML('afterbegin', `<span class="soon">${esc(v.name)}<small>Picture on its way</small></span>`);
+  place.append(frame.el);
+  return () => frame.fit(place.clientWidth - 28, place.clientHeight - 20, 1);
+}
 
-  main.innerHTML = `<div class="page type">
-    <p class="crumbs"><a href="${toUrl({ section: t.section })}">${esc(t.sectionName)}</a>${usedBy(t) ? `<span>${usedBy(t)}</span>` : ''}${t.tested ? '' : '<span>Not tested yet</span>'}</p>
-    <div class="t-head"><div><h1 tabindex="-1">${esc(t.name)}</h1><p class="lead">${esc(t.job ?? t.summary)}</p></div>
-      <button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-copy="">${icon('copy')}Copy for my agent</button></div>
-    <section class="t-all" aria-labelledby="all-h">
-      <div class="t-bar"><h2 id="all-h">${n} way${n === 1 ? '' : 's'} to do it</h2>
-        <fieldset class="seg" id="pic-as"><legend class="vh">Pictures</legend>${[['', 'desktop', 'Desktop'], ['phone', 'phone', 'Phone']].map(([k, d, l]) => `<label><input class="vh" type="radio" name="pic-as" value="${k}"${!!k === phoneFirst ? ' checked' : ''}>${deviceIcon(d)}<span>${l}</span></label>`).join('')}</fieldset>
-        ${n > 1 ? '<button type="button" class="ui-btn ui-btn--lg" id="try-two">Try two side by side</button>' : ''}</div>
-      <ol class="choices${phoneFirst ? ' phones' : ''}" style="--cols:${columns(n)}">${t.variants.map((v) => `<li>
-        <div class="thumb" data-thumb="${at(v.id)}"${phoneFirst ? ' data-as="phone"' : ''}></div>
-        <h3><a href="${link(v)}">${esc(v.name)}</a></h3><p>${esc(v.idea)}</p>
-        ${n > 2 ? `<label class="pick"><input type="checkbox" value="${v.id}"><span>Compare</span></label>` : ''}</li>`).join('')}</ol>
+export function createTypePage({ main, kit, type: t, theme, start, onPick, onCompare }) {
+  const n = t.variants.length, small = innerWidth < 700;
+  const link = (v) => toUrl({ type: v.type.id, option: v.id });
+  const option = (ref) => { const x = kit.find(ref, t); return x?.v ? `<a href="${link(x.v)}"${x.t === t ? ` data-pick="${x.v.id}"` : ''}>${esc(x.v.name)}</a>` : x ? `<a href="${toUrl({ type: x.t.id })}">${esc(x.t.name)}</a>` : esc(words(String(ref))); };
+  let now = null, stage = null, full = false;
+
+  main.innerHTML = `<div class="t-page">
+    <div class="t-head"><h1>${esc(t.name)}</h1><p>${esc(t.job ?? t.summary)}</p>
+      <p class="t-count">${n} way${n === 1 ? '' : 's'} to build it.${t.tested ? '' : ' <span>Not tested yet.</span>'}</p></div>
+    <section class="t-live" id="live" aria-labelledby="live-h" tabindex="-1">
+      ${n > 1 ? `<fieldset class="tabs"><legend class="vh">Which one to try</legend>${t.variants.map((v) => `<label><input class="vh" type="radio" name="live" value="${v.id}"><span>${esc(v.name)}</span></label>`).join('')}</fieldset>` : ''}
+      <div class="t-bar"><h2 id="live-h"></h2>${widthButtons('w', small ? 'phone' : 'desktop')}<label class="state" hidden>Show <select></select></label><a class="link" target="_blank" rel="noopener">${icon('out')}Open alone</a></div>
+      <div class="cloth"><div id="stage"></div></div>
+      <div id="notes"></div>
     </section>
+    ${n > 1 ? `<section class="t-ways" id="ways"><h2>All ${n} ways</h2>
+    <ol class="grid t-all" style="--n:${n < 3 ? n : 3}">${t.variants.map((v) => `<li class="card plain" data-id="${v.id}">
+      <div class="stage"></div>
+      <div class="cap"><h3><a href="${link(v)}" data-pick="${v.id}">${esc(v.name)}</a></h3><p class="sum">${esc(v.idea)}</p>${v.bestFor ? `<p class="good">Good for ${esc(lower(v.bestFor))}</p>` : ''}</div></li>`).join('')}</ol></section>` : ''}
     <div id="deep"></div></div>`;
+  const $ = (s) => main.querySelector(s), live = $('#live'), notes = $('#notes'), deep = $('#deep'), state = $('.state');
 
-  /* ---- Choosing ---- */
-  function chooseHtml() {
-    const rows = (t.decide ?? []).map((d) => `<li><span class="if">${esc(d.if)}</span><span class="use">${option(d.use)}</span><span class="why">${esc(d.because)}</span></li>`).join('');
-    const best = (t.review?.best ?? []).map((b) => `<li><span class="if">${esc(b.for)}</span><span class="use">${option(b.option)}</span><span class="why">${esc(b.why)}</span></li>`).join('');
-    return `${rows ? `<section class="t-choose"><h2>How to choose</h2><p class="cols" aria-hidden="true"><span>If</span><span>Use</span><span>Because</span></p><ul>${rows}</ul></section>` : ''}
-      ${best ? `<section class="t-choose"><h2>What the tests showed</h2><ul>${best}</ul></section>` : ''}`;
-  }
-  function tableHtml() {
-    const crit = t.compare?.criteria ?? []; if (!crit.length) return '';
-    const results = t.variants.map((v) => tested(t, v.id)), any = results.some((r) => r?.n);
-    const cell = (label, body) => `<td data-label="${esc(label)}">${body}</td>`;
-    return `<section class="t-compare"><h2>Compared</h2><table><thead><tr><th scope="col">Option</th>${crit.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}${any ? '<th scope="col" class="num">First press right</th><th scope="col" class="num">Ease in tests</th>' : ''}</tr></thead>
-      <tbody>${t.variants.map((v, i) => { const r = results[i]; return `<tr><th scope="row"><a href="${link(v)}">${esc(v.name)}</a></th>${crit.map((c, j) => cell(c, esc(t.compare.rows?.[v.id]?.[j] ?? ''))).join('')}${any ? `${cell('First press right', r?.n ? `${r.first} of ${r.n}` : 'Not tested').replace('<td', '<td class="num"')}${cell('Ease in tests', r?.n ? `${r.ease.toFixed(1)} of 7` : 'Not tested').replace('<td', '<td class="num"')}` : ''}</tr>`; }).join('')}</tbody></table>
-      ${any ? `<p class="fine">AI agents tried the same ${t.review.goals.length} goals on every option, on a wide and a narrow screen, in a real browser engine. No people were involved.</p>` : ''}</section>`;
-  }
+  const fits = n < 2 ? [] : t.variants.map((v, i) => picture(main.querySelectorAll('.t-all .stage')[i], v, kit.devices));
+  if (n > 1) new ResizeObserver(() => requestAnimationFrame(() => fits.forEach((f) => f()))).observe($('.t-all'));
 
-  /* ---- One option ---- */
-  function linksHtml(v) {
-    const same = [...v.equivalents.map((e) => ({ ...e, x: kit.find(e.ref, t), form: kit.formName(e.formFactor) })),
-      ...v.from.filter((f) => !v.equivalents.some((e) => kit.find(e.ref, t)?.v === f.v)).map((f) => ({ x: { t: f.v.type, v: f.v }, form: 'Related', how: f.v.idea }))];
-    const tile = (e) => {
-      const name = e.x?.v ? option(`${e.x.t.id}/${e.x.v.id}`) : e.x ? option(e.x.t.id) : e.ref ? `<a href="specialist.html?c=${esc(e.ref)}" data-piece="${esc(e.ref)}">${esc(words(e.ref))}</a>` : '';
-      const pic = e.x?.v ? `<div class="thumb" data-thumb="${e.x.t.id}/${e.x.v.id}"${e.formFactor === 'phone' ? ' data-as="phone"' : ''}></div>` : `<div class="thumb blank" data-pic="${esc(e.x ? '' : e.ref)}">${deviceIcon(e.formFactor in kit.devices ? e.formFactor : 'desktop')}</div>`;
-      return `<li>${pic}<p class="form">${esc(e.form)}</p>${name ? `<h4>${name}</h4>` : ''}<p>${esc(e.how)}</p></li>`;
-    };
-    const alt = v.alternatives.map((r) => ({ r, x: kit.find(r, t) }));
-    return `${same.length ? `<div class="same"><h3>The same on other devices</h3><ul>${same.map(tile).join('')}</ul></div>` : ''}
-      ${alt.length ? `<p class="alts"><strong>Look at these too</strong> ${alt.map(({ r, x }) => `<span>${option(r)}${x && x.t !== t && x.v ? ` in ${esc(x.t.name)}` : ''}</span>`).join('')}</p>` : ''}`;
+  /* ---- The chosen option ---- */
+  function pick(id, jump) {
+    const v = t.variants.find((x) => x.id === id) ?? t.variants[0];
+    if (now !== v) {
+      now = v;
+      main.querySelectorAll('.t-all .card').forEach((c) => c.classList.toggle('on', c.dataset.id === v.id));
+      main.querySelectorAll('[name=live]').forEach((r) => { r.checked = r.value === v.id; });
+      $('#live-h').textContent = v.name;
+      $('#live .link').href = `${v.path}?theme=${theme()}`;
+      const width = $('[name=w]:checked')?.value ?? 'desktop';
+      stage?.destroy();
+      stage = createStage($('#stage'), { v, theme, width, maxHeight: small ? 0 : Math.max(420, innerHeight * 0.62) });
+      if (jump || near) stage.load();
+      paintNotes();
+    }
+    if (jump) { live.scrollIntoView({ block: 'start', behavior: 'instant' }); live.focus({ preventScroll: true }); }
   }
-  function specHtml(v) {
-    const s = v.spec; if (!s) return '';
+  function specHtml(s) {
+    if (!s) return '';
     const part = (title, body) => (body ? `<div><h4>${title}</h4>${body}</div>` : '');
     const keys = (s.keyboard ?? []).map((k) => { const i = k.indexOf(':'); return i > 0 ? `<div><dt>${esc(k.slice(0, i))}</dt><dd>${esc(k.slice(i + 1).trim())}</dd></div>` : `<div><dt></dt><dd>${esc(k)}</dd></div>`; }).join('');
-    const steps = s.flow?.length ? `<ol>${s.flow.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : '';
-    return fold('Full UX spec', `<div class="spec">${part('What is on it', list(s.anatomy))}${part('Step by step', steps)}${part('Rules', list(s.behaviour))}${part('States', list(s.states))}${part('Keyboard', keys && `<dl>${keys}</dl>`)}${part('On a phone', s.phone && `<p>${esc(s.phone)}</p>`)}${part('Accessibility', list([s.a11y ?? []].flat()))}${part('Wording', list(s.copy))}</div>`);
+    return `<div class="spec">${part('What is on it', list(s.anatomy))}${part('Step by step', s.flow?.length ? `<ol>${s.flow.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : '')}${part('Rules', list(s.behaviour))}${part('States', list(s.states))}${part('Keyboard', keys && `<dl>${keys}</dl>`)}${part('On a phone', s.phone && `<p>${esc(s.phone)}</p>`)}${part('Accessibility', list([s.a11y ?? []].flat()))}${part('Wording', list(s.copy))}</div>`;
   }
-  function feelHtml(v) {
-    const r = tested(t, v.id);
-    if (!r) return '<div class="feel"><h3>How it feels</h3><p class="fine">Not tested yet.</p></div>';
-    const facts = r.n ? [`Goals reached <b>${r.reached} of ${r.n}</b>`, `First press right <b>${r.first} of ${r.n}</b>`, `Ease <b>${r.ease.toFixed(1)} of 7</b>`] : [];
-    return `<div class="feel"><h3>How it feels</h3><blockquote>${esc(r.feel)}</blockquote>
-      <ul class="facts">${facts.map((f) => `<li>${f}</li>`).join('')}</ul>
-      <div class="two"><div><h4>Easy</h4>${list(r.easy)}</div><div><h4>Hard</h4>${list(r.hard)}</div></div>
-      ${r.openIssues?.length ? `<h4>Still open</h4>${list(r.openIssues)}` : ''}</div>`;
-  }
-  function optionHtml(v, i) {
-    const r = tested(t, v.id), note = VERDICT[r?.verdict];
-    return `<section class="option" id="opt-${v.id}" data-id="${v.id}" aria-labelledby="o-${v.id}" tabindex="-1">
-      <div class="o-head"><div><h2 id="o-${v.id}">${esc(v.name)}${note ? `<span class="tag ${r.verdict}">${note}</span>` : ''}</h2><p>${esc(v.idea)}</p></div>
-        <button type="button" class="ui-btn" data-copy="${v.id}">${icon('copy')}Copy for my agent</button></div>
-      <div class="o-tools">${widthButtons(`w-${v.id}`, innerWidth < 700 ? 'phone' : 'desktop')}<span class="px"></span>
-        ${v.states.length > 1 ? `<label class="state">Show <span class="ui-select ui-select--sm"><select data-state="${v.id}">${v.states.map((s, k) => `<option value="${k ? s : ''}">${esc(words(s))}</option>`).join('')}</select></span></label>` : ''}
-        <a class="link" href="${esc(v.path)}?theme=${theme()}" target="_blank" rel="noopener" data-alone>${icon('out')}Open alone</a></div>
-      <div class="o-stage" data-stage="${v.id}"></div>
-      <div class="o-notes">
-        <div><h3>Best for</h3><p>${esc(v.bestFor)}</p>${v.tradeoffs?.gains?.length ? `<h3>You gain</h3>${list(v.tradeoffs.gains, 'plus')}` : ''}</div>
-        <div><h3>Avoid when</h3><p>${esc(v.avoidWhen)}</p>${v.tradeoffs?.costs?.length ? `<h3>It costs</h3>${list(v.tradeoffs.costs, 'minus')}` : ''}</div>
-        ${feelHtml(v)}
-      </div>
-      ${specHtml(v)}
-      ${linksHtml(v)}
-      ${v.seenIn?.length ? `<p class="fine">Seen in ${v.seenIn.map(esc).join(', ')}</p>` : ''}
-    </section>`;
+  function paintNotes() {
+    const v = now, r = tested(t, v.id), { gains, costs } = v.tradeoffs ?? {};
+    const other = [...v.equivalents.map((e) => ({ ref: e.ref, form: kit.formName(e.formFactor), how: e.how })), ...v.from.map((f) => ({ ref: `${f.v.type.id}/${f.v.id}`, form: f.v.type.name, how: f.v.idea }))];
+    const name = (e) => { const x = kit.find(e.ref, t); return x ? option(x.v ? `${x.t.id}/${x.v.id}` : x.t.id) : `<a href="./?c=${esc(e.ref)}" data-piece="${esc(e.ref)}">${esc(words(e.ref))}</a>`; };
+    const col = (title, body) => (body ? `<div><h3>${title}</h3>${body}</div>` : '');
+    notes.innerHTML = `<div class="four">${col('Good for', v.bestFor && `<p>${esc(v.bestFor)}</p>`)}${col('Not so good when', v.avoidWhen && `<p>${esc(v.avoidWhen)}</p>`)}${col('You gain', list(gains))}${col('It costs', list(costs))}</div>
+      ${r?.feel ? `<blockquote class="t-feel">${esc(r.feel)}</blockquote><p class="fine">${r.n ? `Goals reached ${r.reached} of ${r.n}. First press right ${r.first} of ${r.n}. Ease ${r.ease.toFixed(1)} of 7. ` : ''}Written by an AI agent that used it in a real browser.</p>` : ''}
+      ${fold('How it behaves, in full', specHtml(v.spec))}
+      ${fold('The same on other devices', other.length ? `<ul class="same">${other.map((e) => `<li><b>${esc(e.form)}</b><span>${name(e)}${e.how ? `<br>${esc(e.how)}` : ''}</span></li>`).join('')}</ul>` : '')}
+      ${v.seenIn?.length ? `<p class="fine">Seen in ${v.seenIn.map(esc).join(', ')}</p>` : ''}`;
+    const st = v.states ?? []; state.hidden = st.length < 2;
+    state.querySelector('select').innerHTML = st.map((s, k) => `<option value="${k ? esc(s) : ''}">${esc(words(s))}</option>`).join('');
+    if (notes.querySelector('[data-piece]')) loadSpecialist().then((all) => { // the pieces have a catalogue of their own
+      for (const a of notes.querySelectorAll('[data-piece]')) { const c = all.find((x) => x.id === a.dataset.piece); if (c) a.textContent = c.name; else a.replaceWith(a.textContent); }
+    });
   }
 
-  /* ---- The rest of the type ---- */
-  function restHtml() {
-    const chips = (set) => [...set].map((x) => `<li><a href="${toUrl({ type: x.id })}">${esc(x.name)}</a></li>`).join('');
-    const parts = kit.screens.get(t);
-    const row = (title, set) => (set?.size ? `<div><h3>${title}</h3><ul class="links">${chips(set)}</ul></div>` : '');
-    const links = row('Made of', parts) + row('Goes with', t.near) + row('Used in', t.screens);
-    const sources = (t.sources ?? []).map((s) => { const u = safeUrl(s.url); return `<li><p>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>` : esc(s.title)}${s.publisher ? `, ${esc(s.publisher)}` : ''}</p><p class="fine">${esc(s.howUsed)}${s.verified === false ? ' This page could not be opened to confirm it.' : ''}</p></li>`; }).join('');
-    const fixed = (t.review?.fixed ?? []).map((f) => `<li>${esc(f.what)}<span class="fine"> ${esc(f.fix)}</span></li>`).join('');
-    return `${links ? `<section class="t-links">${links}</section>` : ''}
-      ${fold('What usually goes wrong', list(t.pitfalls), true)}
-      ${fold('Small variations, not worth an option', list(t.smallVariations))}
-      ${fixed ? fold('Found and fixed in testing', `<ul class="dash">${fixed}</ul>`) : ''}
-      ${sources ? fold('Sources', `<ul class="sources">${sources}</ul>`) : ''}
-      <p class="fine t-foot">The same page as text, for an agent: <a href="index/types/${t.id}.md">index/types/${t.id}.md</a>${t.aka.length ? `. Also called ${t.aka.map(esc).join(', ')}` : ''}.</p>`;
+  /* ---- How agents choose, the comparison and the background ---- */
+  function table(head, rows, cls = '') {
+    return `<table class="${cls}"><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td data-label="${esc(head[i])}">${c}</td>` : `<th scope="row">${c}</th>`)).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+  function deepHtml() {
+    const crit = t.compare?.criteria ?? [], results = t.variants.map((v) => tested(t, v.id)), any = results.some((r) => r?.n);
+    const chosen = [...(t.decide ?? []).map((d) => [esc(d.if), option(d.use), esc(d.because)]), ...(t.review?.best ?? []).map((b) => [esc(b.for), option(b.option), esc(b.why)])];
+    const rows = t.variants.map((v, i) => [option(v.id), ...crit.map((c, j) => esc(t.compare.rows?.[v.id]?.[j] ?? '')), ...(any ? [results[i]?.n ? `${results[i].first} of ${results[i].n}` : 'Not tested', results[i]?.n ? `${results[i].ease.toFixed(1)} of 7` : 'Not tested'] : [])]);
+    const near = [...new Set([...(kit.screens.get(t) ?? []), ...t.near, ...t.screens])].map((x) => `<a href="${toUrl({ type: x.id })}">${esc(x.name)}</a>`).join('');
+    const sources = (t.sources ?? []).map((s) => { const u = safeUrl(s.url); return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>` : esc(s.title)}${s.publisher ? `, ${esc(s.publisher)}` : ''}<p class="fine">${esc(s.howUsed)}${s.verified === false ? ' This page could not be opened to confirm it.' : ''}</p></li>`; }).join('');
+    return `${chosen.length ? `<section><h2>How your agent chooses</h2>${table(['When', 'It takes', 'Because'], chosen, 'choose')}</section>` : ''}
+      ${crit.length ? `<section><div class="t-bar"><h2>All ${n} compared</h2>${n > 1 ? '<button type="button" class="link" id="try-two">Put two next to each other</button>' : ''}</div>${table(['', ...crit, ...(any ? ['First press right', 'Ease in tests'] : [])], rows)}${any ? '<p class="fine">AI agents tried the same goals on every one, on a wide and a narrow screen. No people were involved.</p>' : ''}</section>` : ''}
+      ${near ? `<section><h2>Often used with it</h2><p class="near">${near}</p></section>` : ''}
+      <section>${fold('What usually goes wrong', list(t.pitfalls))}${fold('Small variations', list(t.smallVariations))}
+      ${fold('Fixed after testing', list((t.review?.fixed ?? []).map((f) => `${f.what} ${f.fix}`)))}${fold('Sources', sources && `<ul class="sources">${sources}</ul>`)}</section>
+      <p class="fine">What your agent reads: <a href="index/types/${t.id}.md">this page as text</a>.</p>`;
   }
 
-  /* ---- Putting it on the page ---- */
-  const deep = main.querySelector('#deep');
-  const loader = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { stages.get(e.target.dataset.stage)?.load(); loader.unobserve(e.target); } }), { rootMargin: '40% 0px' });
-  let seen = '';
-  function spy() {
-    const line = innerHeight * 0.4; let now = '';
-    for (const el of deep.querySelectorAll('.option')) if (el.getBoundingClientRect().top <= line) now = el.dataset.id;
-    if (now !== seen) { seen = now; onSpy(now); }
-  }
-  addEventListener('scroll', spy, { passive: true });
+  /* ---- Events ---- */
+  main.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-pick]');
+    if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && !e.button) { e.preventDefault(); pick(a.dataset.pick, true); onPick(now.id); }
+    if (e.target.closest('#try-two')) onCompare([now.id, t.variants.find((v) => v !== now).id]);
+  });
+  main.addEventListener('change', (e) => {
+    const { name, value } = e.target;
+    if (name === 'live') { pick(value); stage.load(); onPick(value); }
+    else if (name === 'w') stage.set(value);
+    else if (e.target.closest('.state')) { stage.setState(value); stage.load(); }
+  });
+  // The demo is loaded when it comes near, so the pictures are there first.
+  let near = false;
+  new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { near = true; stage.load(); o.disconnect(); } }, { rootMargin: '30% 0px' }).observe(live);
 
-  function fillDeep() {
-    deep.innerHTML = `${chooseHtml()}${tableHtml()}<div class="options">${t.variants.map(optionHtml).join('')}</div>${restHtml()}`;
-    for (const el of deep.querySelectorAll('[data-stage]')) {
-      const v = t.variants.find((x) => x.id === el.dataset.stage), px = el.parentNode.querySelector('.px');
-      stages.set(v.id, createStage(el, { v, theme, drag: innerWidth >= 640, width: innerWidth < 700 ? 'phone' : 'desktop', onWidth: (w, s, mode) => {
-        px.textContent = `${w} px${s < 0.995 ? `, shown at ${Math.round(s * 100)}%` : ''}`;
-        el.parentNode.querySelectorAll('.seg input').forEach((r) => { r.checked = r.value === mode; });
-      } }));
-      loader.observe(el);
-    }
-    thumbs.add(deep);
-    if (t.variants.some((v) => v.equivalents.some((e) => e.ref && !kit.find(e.ref, t)))) nameSpecialist();
-  }
-  /** Equivalents may live in the other library, which has its own catalogue. */
-  async function nameSpecialist() {
-    const all = new Map((await loadSpecialist()).map((c) => [c.id, c])); if (gone) return;
-    for (const a of deep.querySelectorAll('[data-piece]')) {
-      const c = all.get(a.dataset.piece);
-      if (!c) { a.replaceWith(a.textContent); continue; }
-      a.textContent = c.name;
-      const box = a.closest('li').querySelector('[data-pic]'), img = new Image();
-      img.alt = ''; img.onload = () => box.replaceChildren(img); img.src = `${c.path}/preview.jpg`;
-    }
-  }
-
-  const compare = () => { const [a = t.variants[0].id, b = t.variants.find((v) => v.id !== a).id] = picked; onCompare([a, b]); };
-  const onClick = (e) => {
-    const copy = e.target.closest('[data-copy]');
-    if (copy) { const v = t.variants.find((x) => x.id === copy.dataset.copy); copyText(agentPrompt(t, v), 'Copied. Paste it to your agent.'); }
-    if (e.target.closest('#try-two')) compare();
-  };
-  const onChange = (e) => {
-    const el = e.target;
-    if (el.name === 'pic-as') { const box = main.querySelector('.choices'); box.classList.toggle('phones', !!el.value); thumbs.remove(box); box.querySelectorAll('[data-thumb]').forEach((b) => { if (el.value) b.dataset.as = 'phone'; else delete b.dataset.as; }); thumbs.add(box); }
-    else if (el.name?.startsWith('w-')) stages.get(el.name.slice(2)).set(el.value);
-    else if (el.dataset.state !== undefined) { stages.get(el.dataset.state).setState(el.value); stages.get(el.dataset.state).load(); }
-    else if (el.closest('.pick')) { // the second tick opens the pair
-      picked = el.checked ? [...picked, el.value] : picked.filter((x) => x !== el.value);
-      if (picked.length === 2) compare();
-    }
-  };
-  main.addEventListener('click', onClick); main.addEventListener('change', onChange);
-
-  thumbs.add(main);
-  const ready = loadDetails(t).then(() => { if (!gone) fillDeep(); }, (err) => { console.error(err); if (!gone) deep.innerHTML = '<p class="lead">The details did not load. Check your connection and <a href="">reload</a>.</p>'; });
+  pick(start || t.variants[0].id);
+  const ready = loadDetails(t).then(() => { paintNotes(); deep.innerHTML = deepHtml(); full = true; }, (err) => { console.error(err); deep.innerHTML = '<p>The rest did not load. Check your connection and <a href="">reload</a>.</p>'; });
+  if (start) { pick(start, true); ready.then(() => { if (scrollY && Math.abs(live.getBoundingClientRect().top) < 200) live.scrollIntoView({ block: 'start', behavior: 'instant' }); }); }
 
   return {
-    /** Jumps to an option. The DOM id has a prefix, because an option may be called "menu". Frames above it already have their final desktop height, so the target does not drift. */
-    async go(id) { await ready; if (gone) return; const el = document.getElementById(`opt-${id}`); if (!el) return; el.scrollIntoView({ block: 'start', behavior: 'instant' }); el.focus({ preventScroll: true }); spy(); },
-    unpick() { picked = []; main.querySelectorAll('.pick input').forEach((i) => { i.checked = false; }); },
-    setTheme(key) { for (const s of stages.values()) s.setTheme(key); main.querySelectorAll('[data-alone]').forEach((a) => { a.href = a.href.replace(/theme=[\w-]+/, `theme=${key}`); }); },
-    destroy() { gone = true; loader.disconnect(); removeEventListener('scroll', spy); main.removeEventListener('click', onClick); main.removeEventListener('change', onChange); for (const s of stages.values()) s.destroy(); },
+    pick, get option() { return now.id; }, get full() { return full; },
+    setTheme(key) { stage?.setTheme(key); const a = $('#live .link'); a.href = a.href.replace(/theme=[\w-]+/, `theme=${key}`); },
   };
 }
 
@@ -188,24 +138,20 @@ export function createCompare({ dialog, kit, theme, onChange, onClose }) {
   function paint() {
     stages.forEach((s) => s.destroy()); keepToast();
     const narrow = innerWidth < 700; if (narrow) width = 'phone';
-    dialog.innerHTML = `<div class="c-bar"><h2 id="c-h">${esc(t.name)}</h2>${widthButtons('c-width', width, narrow ? ['phone'] : ['phone', 'desktop'])}<button type="button" class="ui-btn" data-close>${icon('close')}Close</button></div>
+    dialog.innerHTML = `<div class="c-bar"><h2 id="c-h">${esc(t.name)}</h2>${narrow ? '' : widthButtons('c-width', width, ['desktop', 'phone'])}<button type="button" class="btn" data-close>${icon('close')}Close</button></div>
       <div class="c-two">${pair.map((id, i) => {
         const v = t.variants.find((x) => x.id === id), r = tested(t, id);
-        return `<div class="c-side"><label><span class="vh">${i ? 'Right' : 'Left'} option</span><span class="ui-select"><select data-side="${i}">${t.variants.map((x) => `<option value="${x.id}"${x.id === id ? ' selected' : ''}${x.id === pair[1 - i] ? ' disabled' : ''}>${esc(x.name)}</option>`).join('')}</select></span></label>
+        return `<div class="c-side"><label><span class="vh">${i ? 'Right' : 'Left'}</span><select data-side="${i}">${t.variants.map((x) => `<option value="${x.id}"${x.id === id ? ' selected' : ''}${x.id === pair[1 - i] ? ' disabled' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
           <p>${esc(v.idea)}</p><div class="c-stage"></div>
-          <dl><div><dt>Best for</dt><dd>${esc(v.bestFor)}</dd></div><div><dt>Avoid when</dt><dd>${esc(v.avoidWhen)}</dd></div>${(t.compare?.criteria ?? []).map((c, j) => `<div><dt>${esc(c)}</dt><dd>${esc(t.compare.rows?.[id]?.[j] ?? '')}</dd></div>`).join('')}${r?.feel ? `<div><dt>How it feels</dt><dd>${esc(r.feel)}</dd></div>` : ''}</dl>
-          <button type="button" class="ui-btn" data-copy="${id}">${icon('copy')}Copy for my agent</button></div>`;
+          <dl><div><dt>Good for</dt><dd>${esc(v.bestFor)}</dd></div><div><dt>Not so good when</dt><dd>${esc(v.avoidWhen)}</dd></div>${(t.compare?.criteria ?? []).map((c, j) => `<div><dt>${esc(c)}</dt><dd>${esc(t.compare.rows?.[id]?.[j] ?? '')}</dd></div>`).join('')}${r?.feel ? `<div><dt>How it feels</dt><dd>${esc(r.feel)}</dd></div>` : ''}</dl></div>`;
       }).join('')}</div>`;
     stages = [...dialog.querySelectorAll('.c-stage')].map((el, i) => { const s = createStage(el, { v: t.variants.find((x) => x.id === pair[i]), theme, width, drag: false, maxHeight: Math.max(320, innerHeight - 250) }); s.load(); return s; });
   }
   dialog.addEventListener('change', (e) => {
     if (e.target.name === 'c-width') { width = e.target.value; stages.forEach((s) => s.set(width)); }
-    else if (e.target.dataset.side) { const next = [...pair]; next[+e.target.dataset.side] = e.target.value; const side = e.target.dataset.side; focusSide = side; onChange(next); }
+    else if (e.target.dataset.side) { const next = [...pair]; focusSide = e.target.dataset.side; next[+focusSide] = e.target.value; onChange(next); }
   });
-  dialog.addEventListener('click', (e) => {
-    if (e.target.closest('[data-close]')) onClose();
-    const c = e.target.closest('[data-copy]'); if (c) copyText(agentPrompt(t, t.variants.find((x) => x.id === c.dataset.copy)), 'Copied. Paste it to your agent.');
-  });
+  dialog.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) onClose(); });
   dialog.addEventListener('cancel', (e) => { if (e.target === dialog) { e.preventDefault(); onClose(); } });
   dialog.addEventListener('close', () => { if (t) onClose(); }); // a second Escape can skip "cancel"
   return {

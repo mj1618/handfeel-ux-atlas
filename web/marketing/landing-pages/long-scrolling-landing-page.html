@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rushlight: staff scheduling for shops, cafés and clinics</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+  p, h1, h2, h3, blockquote { text-wrap: pretty; } h1, h2 { text-wrap: balance; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); }
+  h1 { font-size: 40px; line-height: 48px; letter-spacing: -.026em; } h1:focus { outline: 0; }
+  h2 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; }
+  h3 { font-size: var(--fs-16); line-height: 24px; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; }
+  .lead { font-size: 18px; line-height: 28px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; color: var(--text); text-decoration: none; white-space: nowrap; }
+  .brand svg { width: 24px; height: 24px; flex: none; color: var(--accent); }
+  .skip { position: absolute; left: 16px; top: -80px; z-index: 9; } .skip:focus { top: 12px; }
+  .foot { border-top: 1px solid var(--line); padding: var(--sp-6) 0; }
+  .foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-6); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .foot .brand { margin-right: auto; font-size: var(--fs-14); }
+  .foot a:not(.brand), .foot button { display: inline-flex; align-items: center; min-height: 32px; padding: 0; border: 0; background: none; font: inherit; color: var(--text-muted); text-decoration: none; cursor: pointer; }
+  .foot a:not(.brand):hover, .foot button:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } h1 { font-size: var(--fs-32); line-height: 38px; } h2 { font-size: 22px; line-height: 28px; } .lead { font-size: var(--fs-16); line-height: 24px; } .foot .brand { flex: 1 1 100%; } .foot a:not(.brand), .foot button { min-height: 44px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .site { position: sticky; top: 0; z-index: 6; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .site .wrap { display: flex; align-items: center; gap: var(--sp-2); height: 60px; }
+  .site nav { display: flex; gap: var(--sp-6); margin-left: var(--sp-8); height: 100%; } .site nav .ui-tab { height: 100%; font-weight: var(--fw-regular); } .site nav .ui-tab::after { bottom: 0; }
+  .site__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .site__menu { display: none; }
+  [id] { scroll-margin-top: 76px; }
+  @media (max-width: 860px) { .site .wrap { height: 56px; gap: 0; padding: 0; } .site nav, .site__cta { display: none; } .site__menu { display: inline-flex; margin-right: -8px; } }
+  .tray { padding: var(--sp-6); border-radius: calc(var(--r-lg) * 1.5); background: var(--bg); } @media (max-width: 860px) { .tray { padding: var(--sp-3); } }
+  .pic { container: pic / inline-size; display: block; text-align: left; }
+  .app { display: block; overflow: clip; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); letter-spacing: 0; }
+  .app > * { display: flex; }
+  .app__bar { align-items: center; gap: var(--sp-3); padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  .app__bar > * { white-space: nowrap; } .app__bar b { font-size: var(--fs-14); font-weight: var(--fw-strong); } .app__bar .end { margin-left: auto; }
+  .app__body { align-items: stretch; }
+  .btnish { display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-weight: var(--fw-medium); white-space: nowrap; } .btnish--on { border-color: transparent; background: var(--primary); color: var(--on-primary); }
+  .week { display: grid; flex: 1; min-width: 0; grid-template-columns: 102px repeat(7, minmax(0, 1fr)); }
+  .week > * { padding: 8px 6px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); min-width: 0; }
+  .week > .h { border-top: 0; color: var(--text-muted); padding-block: 8px; } .week > .h b { color: var(--text); font-weight: var(--fw-strong); }
+  .week > .s { border-left: 0; padding-left: 14px; } .week > .s b, .week > .s small { display: block; } .week .s b { font-weight: var(--fw-medium); } .week .s small { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  .week .we { background: var(--bg); }
+  .who { display: block; padding: 4px 7px; border-radius: var(--r-sm); background: var(--surface-2); line-height: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid transparent; } .who + .who, .slot + .who, .who + .slot { margin-top: 4px; }
+  .slot, .slot > span { display: block; }
+  .who.is-gap { border: 1px dashed var(--warn); background: color-mix(in oklab, var(--warn) 7%, var(--surface)); color: var(--warn); font-weight: var(--fw-medium); }
+  .who.is-asked { border: 1px dashed var(--accent); background: var(--surface); color: var(--accent); font-weight: var(--fw-medium); }
+  .who.is-new { background: var(--wash-accent); border-color: var(--accent); font-weight: var(--fw-medium); }
+  .panel { flex: none; width: 288px; padding: 14px 16px 16px; border-left: 1px solid var(--line); } .panel > span, .panel b, .panel small { display: block; }
+  .panel b { font-size: var(--fs-14); font-weight: var(--fw-strong); } .panel small { font-size: var(--fs-13); color: var(--text-muted); }
+  .panel .p { padding: 9px 0; border-top: 1px solid var(--line); } .panel .p:first-of-type { margin-top: 10px; } .panel .p > span { font-weight: var(--fw-medium); } .panel .p.no > span { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .panel .p { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 8px; } .panel .p small { grid-column: 1; font-size: var(--fs-12); line-height: 18px; } .panel .p .btnish { grid-column: 2; grid-row: 1 / span 2; }
+  .sms { margin-top: 12px; padding: 10px 12px; border-radius: 12px 12px 12px 4px; background: var(--surface-2); } .sms--me { background: var(--wash-accent); border-radius: 12px 12px 4px 12px; margin-left: auto; width: max-content; }
+  .panel .note { margin-top: 12px; color: var(--text-muted); }
+  .day { display: none; padding: 4px 16px 10px; } .day .r { display: grid; grid-template-columns: 84px 1fr; padding: 8px 0; align-items: start; } .day .r + .r { border-top: 1px solid var(--line); } .day small { display: block; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); } .day .r > span:last-child { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .day .who, .day .slot { margin: 0; } .day b { font-weight: var(--fw-medium); }
+  .app .d-only { display: none; }
+  .app [data-m] { display: none; } .app[data-at="gap"] [data-m~="gap"], .app[data-at="ask"] [data-m~="ask"], .app[data-at="done"] [data-m~="done"] { display: block; } .app[data-at="gap"] i[data-m~="gap"] { display: contents; }
+  .app .p.note, .app[data-at] .btnish[data-m] { display: none; } .app[data-at="gap"] .btnish[data-m~="gap"], .app[data-at="ask"] .btnish[data-m~="ask"], .app[data-at="done"] .btnish[data-m~="done"] { display: inline-flex; }
+  @container pic (max-width: 900px) { .app__body { flex-direction: column; } .panel { width: auto; border-left: 0; border-top: 1px solid var(--line); } }
+  @container pic (max-width: 640px) { .app:not(.app--whole) .week { display: none; } .app:not(.app--whole) .day { display: block; } .app:not(.app--whole) .d-only { display: inline; } .app:not(.app--whole) .w-only { display: none; } }
+  .begin { width: min(440px, 100% - 32px); margin: 0 auto; padding: var(--sp-16) 0; } .begin h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .begin .ui-stack { margin-top: var(--sp-6); --gap: 20px; }
+  .begin__back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-bottom: var(--sp-3); color: var(--text-muted); text-decoration: none; } .begin__back:hover { color: var(--text); }
+  @media (max-width: 860px) { .begin { padding: var(--sp-6) 0 var(--sp-12); } }
+  .bar { display: none; }
+  @media (max-width: 860px) { .bar { display: block; position: fixed; inset: auto 0 0; z-index: 7; padding: var(--sp-3) 16px calc(var(--sp-3) + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); transform: translateY(100%); visibility: hidden; transition: transform var(--dur-2) var(--ease-out), visibility var(--dur-2); } .bar.is-on { transform: none; visibility: visible; } }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 460px; align-items: center; gap: var(--sp-16); padding: 64px 0; }
+  .hero__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-top: var(--sp-6); } .hero .lead { margin-top: var(--sp-4); max-width: 34em; } .hero .fine { margin-top: var(--sp-3); }
+  .homes { padding: 18px 0; border-block: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 4px var(--sp-8); font-size: var(--fs-14); line-height: 24px; color: var(--text-muted); } .homes b { font-weight: var(--fw-medium); color: var(--text); }
+  .sec { padding: 72px 0; } .sec--band { background: var(--bg); } .sec--line .wrap { padding-top: 72px; border-top: 1px solid var(--line); } .sec--line { padding-top: 0; }
+  .two { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: var(--sp-6) var(--sp-16); align-items: start; } .two > div > p { margin-top: var(--sp-3); }
+  .evening { display: grid; margin: 0; } .evening > div { display: grid; grid-template-columns: 88px 1fr; padding: 14px 0; border-top: 1px solid var(--line-press); font-size: var(--fs-16); line-height: 24px; } .evening > div:first-child { border-top: 0; padding-top: 0; } .evening dt { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .steps { list-style: none; padding: 0; margin: var(--sp-8) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-8); } .steps li > h3 { margin-top: var(--sp-4); } .steps li > p { margin-top: 4px; color: var(--text-muted); }
+  .mini { height: 184px; padding: var(--sp-4) var(--sp-5); border-radius: calc(var(--r-lg) * 1.5); background: var(--bg); display: grid; align-content: center; gap: 6px; font-size: var(--fs-13); line-height: 20px; }
+  .mini .row { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 7px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); } .mini .row span:last-child { color: var(--text-muted); } .mini .row.gap { border: 1px dashed var(--warn); color: var(--warn); font-weight: var(--fw-medium); } .mini .row.gap span:last-child { color: inherit; }
+  .mini .sms { margin: 0; background: var(--surface); border: 1px solid var(--line); max-width: 90%; } .mini .sms--me { background: var(--wash-accent); border-color: transparent; margin-left: auto; }
+  .gets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-8); } .gets p { margin-top: 4px; color: var(--text-muted); }
+  .story { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--sp-16); align-items: center; } .story blockquote { font-family: var(--font-display); font-size: 26px; line-height: 36px; letter-spacing: -.014em; } .story .ui-person { margin-top: var(--sp-5); }
+  .before { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .before th, .before td { padding: 10px 0; border-bottom: 1px solid var(--line-press); text-align: right; font-weight: var(--fw-regular); } .before th:first-child { text-align: left; } .before thead th { color: var(--text-muted); font-size: var(--fs-13); } .before td:last-child { font-weight: var(--fw-strong); } .story .fine { margin-top: var(--sp-3); }
+  .prices { margin: 0; } .prices > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-16); line-height: 24px; } .prices > div:first-child { padding-top: 0; } .prices b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; }
+  .under { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-5); margin-top: var(--sp-6); }
+  .last { text-align: center; padding: 80px 0; } .last .lead { margin: var(--sp-3) auto 0; max-width: 36em; } .last .ui-btn { margin-top: var(--sp-6); } .last .fine { margin-top: var(--sp-3); }
+  @media (max-width: 1080px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: var(--sp-8); } .story { grid-template-columns: 1fr; gap: var(--sp-8); } }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: var(--sp-8); padding: var(--sp-8) 0; } .hero__acts .ui-btn { flex: 1 1 100%; }
+    .sec { padding: var(--sp-12) 0; } .sec--line { padding-top: 0; } .sec--line .wrap { padding-top: var(--sp-12); } .two, .steps, .gets { grid-template-columns: 1fr; } .gets { gap: var(--sp-5); }
+    .mini { height: auto; padding: var(--sp-4); } .evening > div { grid-template-columns: 76px 1fr; } .story blockquote { font-size: 22px; line-height: 30px; } .under .ui-btn, .last .ui-btn { width: 100%; } .last { padding: var(--sp-12) 0; } }
+</style>
+</head>
+<body>
+<a class="ui-btn skip" href="#main">Skip to content</a>
+<header class="site" id="top"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.500c3.200 3.600 4.800 6.200 4.800 8.700a4.800 4.800 0 0 1-9.600 0c0-2.500 1.600-5.100 4.800-8.700z"/><path fill="currentColor" d="M10.500 16.500h3v6h-3z"/></svg>Rushlight</a><nav aria-label="On this page"><a class="ui-tab" href="#how">How it works</a><a class="ui-tab" href="#proof">Customers</a><a class="ui-tab" href="#price">Pricing</a><a class="ui-tab" href="#questions">Questions</a></nav>
+  <div class="site__end"><a class="ui-btn ui-btn--ghost" href="#sign-in">Sign in</a><a class="ui-btn site__cta" href="#start" data-cta>Start free for 30 days</a><button class="ui-btn ui-btn--ghost ui-btn--icon site__menu" data-ui-menu="site-menu" data-ui-align="end" aria-label="Menu"><i data-ui-icon="menu"></i></button></div></div></header>
+<div class="ui-menu" id="site-menu" popover><a class="ui-menu__item" href="#how"><span>How it works</span></a><a class="ui-menu__item" href="#proof"><span>Customers</span></a><a class="ui-menu__item" href="#price"><span>Pricing</span></a><a class="ui-menu__item" href="#questions"><span>Questions</span></a></div>
+<main id="main">
+  <section class="wrap hero" aria-labelledby="h1">
+    <div><h1 id="h1">Staff schedules without the phone calls</h1><p class="lead" id="lead">Rushlight is staff scheduling for shops, cafés and clinics. See open shifts early, ask the people who are free, and tell everyone at once.</p>
+      <div class="hero__acts"><a class="ui-btn ui-btn--primary ui-btn--xl" href="#start" data-cta>Start free for 30 days</a><a class="ui-btn ui-btn--ghost ui-btn--xl" href="#how">See how it works</a></div>
+      <p class="fine" id="nocard">No card needed. Then $49 a month for up to 25 employees.</p></div>
+    <div class="tray" id="hero-pic"><span class="pic" role="img" aria-label="Schedule of Bellbird Café for 4 to 10 January. Thursday evening has one open shift. Beside it, who can take it: Ines Ferreira and Wilhelmina van der Straaten are free, Tomasz Wieczorek would have too little rest, Callum Reid would go over his hours."><span class="app" data-at="gap"><span class="app__bar"><b>Bellbird Café</b><span class="w-only">4 to 10 January</span><span class="d-only">Thu 7 Jan</span><span class="end"></span><span class="btnish" data-m="gap ask">1 open shift</span><span class="btnish btnish--on" data-m="done">Publish</span></span><span class="app__body"><span class="week"><span class="h s"></span><span class="h">Mon <b>4</b></span><span class="h">Tue <b>5</b></span><span class="h">Wed <b>6</b></span><span class="h">Thu <b>7</b></span><span class="h">Fri <b>8</b></span><span class="h we">Sat <b>9</b></span><span class="h we">Sun <b>10</b></span><span class="s"><b>Morning</b><small>7 am to 3 pm</small></span><span><span class="who">Asha</span><span class="who">Beverley</span></span><span><span class="who">Asha</span><span class="who">Tomasz</span></span><span><span class="who">Beverley</span><span class="who">Tomasz</span></span><span><span class="who">Asha</span><span class="who">Beverley</span></span><span><span class="who">Asha</span><span class="who">Tomasz</span></span><span class="we"><span class="who">Beverley</span><span class="who">Tomasz</span></span><span class="we"><span class="who">Asha</span><span class="who">Beverley</span></span><span class="s"><b>Midday</b><small>11 am to 7 pm</small></span><span><span class="who">Jun</span></span><span><span class="who">Jun</span></span><span><span class="who">Jun</span></span><span><span class="who">Jun</span></span><span><span class="who">Wilhelmina</span></span><span class="we"><span class="who">Wilhelmina</span></span><span class="we"><span class="who">Wilhelmina</span></span><span class="s"><b>Evening</b><small>2 to 10 pm</small></span><span><span class="who">Callum</span><span class="who">Ines</span></span><span><span class="who">Callum</span><span class="who">Ines</span></span><span><span class="who">Callum</span><span class="who">Oluwaseun</span></span><span><span class="who">Oluwaseun</span><span class="slot"><span class="who is-gap" data-m="gap">Open shift</span><span class="who is-asked" data-m="ask">Asked Ines</span><span class="who is-new" data-m="done">Ines</span></span></span><span><span class="who">Callum</span><span class="who">Ines</span></span><span class="we"><span class="who">Ines</span><span class="who">Oluwaseun</span></span><span class="we"><span class="who">Callum</span><span class="who">Oluwaseun</span></span></span><span class="day"><span class="r"><span><b>Morning</b><small>7 am to 3 pm</small></span><span><span class="who">Asha</span><span class="who">Beverley</span></span></span><span class="r"><span><b>Midday</b><small>11 am to 7 pm</small></span><span><span class="who">Jun</span></span></span><span class="r"><span><b>Evening</b><small>2 to 10 pm</small></span><span><span class="who">Oluwaseun</span><span class="slot"><span class="who is-gap" data-m="gap">Open shift</span><span class="who is-asked" data-m="ask">Asked Ines</span><span class="who is-new" data-m="done">Ines</span></span></span></span></span><span class="panel">
+    <span data-m="gap"><b>Thursday evening, 2 to 10 pm</b><small>1 more person needed</small>
+      <span class="p"><span>Ines Ferreira</span><small>Free. 30 of 38 hours</small><span class="btnish btnish--on">Ask</span></span>
+      <span class="p"><span>Wilhelmina van der Straaten</span><small>Free. 22.5 of 38 hours</small><span class="btnish">Ask</span></span>
+      <span class="p no"><span>Tomasz Wieczorek</span><small>Only 9 hours’ rest before Friday</small></span>
+      <span class="p no"><span>Callum Reid</span><small>Over 38 hours this week</small></span></span>
+    <span data-m="ask"><b>Thursday evening, 2 to 10 pm</b><small>Asked Ines by text at 2:14 pm</small>
+      <span class="sms">Bellbird Café: can you work Thursday 7 January, 2 to 10 pm? Reply YES or NO.</span>
+      <span class="note">No reply by 4 pm? Then Wilhelmina is asked.</span></span>
+    <span data-m="done"><b>Thursday evening is covered</b><small>Ines said yes at 2:21 pm</small>
+      <span class="sms sms--me">YES</span>
+      <span class="note">Everyone on the shift has been told. No open shifts this week.</span></span></span></span></span></span></div>
+  </section>
+  <div class="wrap"><p class="homes"><span>Used by 1,240 businesses</span><b>Bellbird Café</b><b>Northside Hardware</b><b>Tansy Court Dental</b><b>Lower Plenty Physiotherapy and Sports Clinic</b></p></div>
+  <section class="sec" id="why" aria-labelledby="why-h"><div class="wrap two">
+    <div><h2 id="why-h">One sick call takes your whole evening</h2><p class="ui-muted">A spreadsheet shows who should be there. It does not show who could come instead.</p></div>
+    <dl class="evening"><div><dt>6:40 pm</dt><dd>Callum is sick and cannot work tomorrow.</dd></div><div><dt>6:45 pm</dt><dd>You start calling people.</dd></div><div><dt>8:10 pm</dt><dd>On the seventh call, Tomasz says yes.</dd></div><div><dt>8:15 pm</dt><dd>He works until 10 pm and starts at 7 am. That is too little rest. You start again.</dd></div></dl></div></section>
+  <section class="sec sec--line" id="how" aria-labelledby="how-h"><div class="wrap"><h2 id="how-h">How it works</h2>
+    <ol class="steps">
+      <li><div class="mini" aria-hidden="true"><div class="row"><span>Asha Pillai</span><span>38 hours</span></div><div class="row"><span>Ines Ferreira</span><span>38 hours</span></div><div class="row"><span>Jun Takeda</span><span>30 hours</span></div></div><h3>1. Add your team</h3><p>Paste your list of employees, with hours and days off. It takes about 10 minutes.</p></li>
+      <li><div class="mini" aria-hidden="true"><div class="row"><span>Wednesday evening</span><span>Callum, Oluwaseun</span></div><div class="row gap"><span>Thursday evening</span><span>Open shift</span></div><div class="row"><span>Friday evening</span><span>Callum, Ines</span></div></div><h3>2. See open shifts early</h3><p>The week is filled in for you. Shifts that nobody works stand out days ahead.</p></li>
+      <li><div class="mini" aria-hidden="true"><div class="sms">Can you work Thursday 7 January, 2 to 10 pm? Reply YES or NO.</div><div class="sms sms--me">YES</div></div><h3>3. Ask with one click</h3><p>Rushlight texts only people who are free and rested. The first yes gets the shift.</p></li></ol></div></section>
+  <section class="sec sec--line" id="what" aria-labelledby="what-h"><div class="wrap two"><div><h2 id="what-h">What you get</h2><p class="ui-muted">Every plan includes everything.</p></div>
+    <div class="gets"><div><h3>Rule checks</h3><p>Hours and rest are checked before you publish.</p></div><div><h3>Skills</h3><p>See at once when nobody on a shift has first aid.</p></div><div><h3>Leave and swaps</h3><p>Employees ask by text. You approve or decline.</p></div><div><h3>Payroll export</h3><p>One spreadsheet of hours for each pay period.</p></div><div><h3>Print view</h3><p>The whole week on one page for the wall.</p></div><div><h3>Change history</h3><p>Who changed which shift, and when.</p></div></div></div></section>
+  <section class="sec sec--band" id="proof" aria-label="Customers"><div class="wrap story">
+    <figure><blockquote>“Scheduling used to take me five hours a week. Now it takes 40 minutes.”</blockquote><figcaption><span class="ui-person"><span class="ui-avatar ui-avatar--4">MD</span><span class="ui-two ui-two--wrap"><span>Marguerite Dunstan</span><small>Manager, Bellbird Café, 18 employees</small></span></span></figcaption></figure>
+    <div><table class="before"><caption class="ui-sr">Bellbird Café before and after</caption><thead><tr><th scope="col">Bellbird Café, per week</th><th scope="col">Before</th><th scope="col">Now</th></tr></thead><tbody><tr><th scope="row">Making the schedule</th><td>5 h</td><td>40 min</td></tr><tr><th scope="row">Calls to fill a sick shift</th><td>7</td><td>1</td></tr><tr><th scope="row">Shifts left open</th><td>2</td><td>0</td></tr></tbody></table><p class="fine">Counted by Bellbird Café, six weeks before and after, March to June 2026.</p></div></div></section>
+  <section class="sec" id="price" aria-labelledby="price-h"><div class="wrap two"><div><h2 id="price-h">Pricing</h2><p class="ui-muted">Tax included. Pay monthly, cancel any time.</p></div>
+    <div><dl class="prices"><div><dt>Up to 25 employees</dt><dd><b>$49</b> a month</dd></div><div><dt>26 to 60 employees</dt><dd><b>$79</b> a month</dd></div><div><dt>More than 60 employees</dt><dd><a class="ui-link" href="mailto:hello@rushlight.example">Contact us</a></dd></div></dl><div class="under"><a class="ui-btn ui-btn--primary ui-btn--lg" href="#start" data-cta>Start free for 30 days</a><span class="fine">No card needed.</span></div></div></div></section>
+  <section class="sec sec--line" id="questions" aria-labelledby="q-h"><div class="wrap two"><div><h2 id="q-h">Questions</h2><p class="ui-muted">Not here? Call <a class="ui-link" href="tel:1800975707">1800 975 707</a>. Weekdays, 8 am to 6 pm.</p></div><div class="ui-accordion"><details open><summary>Do my employees need an app?</summary><p>No. They get their shifts and your questions as text messages and reply YES or NO. They can also open their shifts on any phone.</p></details><details><summary>Can I bring my spreadsheet?</summary><p>Yes. Upload it or paste it. We turn it into your first week by the next working day, at no cost.</p></details><details><summary>Which rules does it check?</summary><p>Hours per week, rest between shifts and days off. We start you with 38 hours and 10 hours of rest. You can change both.</p></details><details><summary>Does it work with payroll?</summary><p>Yes. You get one spreadsheet of hours per pay period. Most payroll products can import it.</p></details><details><summary>Where is our data stored?</summary><p>In Sydney and Melbourne. We store names, phone numbers and shifts of your employees.</p></details><details><summary>How do I cancel?</summary><p>In Settings, at any time. You can download all schedules first. We delete the rest after 90 days.</p></details></div></div></section>
+  <section class="sec--band last" id="go" aria-labelledby="go-h"><div class="wrap"><h2 id="go-h">Try it with your own team</h2><p class="lead">Your first schedule is ready in about 10 minutes. The trial ends by itself.</p><a class="ui-btn ui-btn--primary ui-btn--xl" href="#start" data-cta>Start free for 30 days</a></div></section>
+</main>
+<main class="begin" id="view" hidden tabindex="-1"><a class="begin__back" href="#top"><i data-ui-icon="arrow-left sm"></i>Back</a>
+  <div id="view-ask"><h1 tabindex="-1" id="view-title"></h1><p class="ui-muted" id="view-lead" style="margin-top:8px"></p>
+    <form class="ui-stack" id="view-form" novalidate>
+      <div class="ui-field" id="view-home"><label class="ui-label" for="home-name">Business name</label><input class="ui-input ui-input--xl" id="home-name" autocomplete="organization"><p class="ui-error" id="home-name-e" hidden><i data-ui-icon="alert sm"></i><span>Enter your business name. You can change it later.</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="mail">Work email</label><input class="ui-input ui-input--xl" id="mail" type="email" autocomplete="email"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block"><span id="view-go"></span></button></form></div>
+  <div id="view-done" hidden><h1 tabindex="-1">Check your email</h1><p class="ui-muted" style="margin-top:8px">We sent a link to <b id="view-to" style="color:var(--text)"></b>. It opens your schedule and works for one hour.</p><p style="margin-top:20px"><button class="ui-btn" type="button" id="view-change">Use another address</button></p></div></main>
+<div class="bar"><a class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" href="#start">Start free for 30 days</a></div>
+<footer class="foot"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.500c3.200 3.600 4.800 6.200 4.800 8.700a4.800 4.800 0 0 1-9.600 0c0-2.500 1.600-5.100 4.800-8.700z"/><path fill="currentColor" d="M10.500 16.500h3v6h-3z"/></svg>Rushlight</a><a href="#price">Pricing</a><a href="#questions">Questions</a><a href="tel:1800975707">1800 975 707, weekdays 8 am to 6 pm</a><a href="mailto:hello@rushlight.example">hello@rushlight.example</a><button type="button" data-ui-dialog="privacy">Privacy</button></div></footer>
+<dialog class="ui-dialog" id="privacy"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Privacy in short</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--sm"><p>We keep your email address to send what you asked for. We do not sell it or pass it on.</p><p>Every email has a link that stops them all. To have your address deleted, write to hello@rushlight.example. It is gone within 7 days.</p></div></dialog>
+<script>
+  /* Says how to fix the address; only when a person leaves the field or sends it. */
+  const mailWrong = (v) => !v ? 'Enter your email address.' : !v.includes('@') ? 'An email address has an @ in it, such as you@business.example.' : /@$/.test(v) || /@\./.test(v) ? 'Add what comes after the @.' : !/@[^@\s]+\.[^@\s.]{2,}$/.test(v) ? 'Add the ending, such as .com or .example.' : /\s/.test(v) ? 'Take out the space.' : '';
+  const setError = (input, text) => { const e = document.getElementById(input.id + '-e'); e.hidden = !text; if (text) e.querySelector('span').textContent = text; input.setAttribute('aria-invalid', text ? 'true' : 'false'); if (text) input.setAttribute('aria-describedby', e.id); };
+  /* The next page: the form behind every main button. Back brings you to the same place on the landing page. */
+  const byId = (i) => document.getElementById(i);
+  const VIEWS = { start: ['Start your free 30 days', 'No card needed. Setting up takes about 10 minutes.', 'Create account'], 'sign-in': ['Sign in', 'We send a link to your email. There is no password to remember.', 'Send me a link'] };
+  let lastY = 0, viewNow = '';
+  function route() {
+    const h = location.hash.slice(1), v = VIEWS[h];
+    if (byId('site-menu')?.matches(':popover-open')) byId('site-menu').hidePopover();
+    if (v) {
+      if (!viewNow) lastY = scrollY; viewNow = h;
+      byId('main').hidden = true; byId('view').hidden = false; document.body.classList.add('is-view');
+      byId('view-title').textContent = v[0]; byId('view-lead').textContent = v[1]; if (byId('view-go')) { byId('view-go').textContent = v[2]; byId('view-home').hidden = h !== 'start'; }
+      byId('view-ask').hidden = false; byId('view-done').hidden = true; scrollTo({ top: 0, behavior: 'instant' }); byId('view-title').focus();
+    } else if (viewNow) { viewNow = ''; byId('main').hidden = false; byId('view').hidden = true; document.body.classList.remove('is-view'); if (h && h !== 'top' && byId(h)) byId(h).scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: lastY, behavior: 'instant' }); }
+  }
+  addEventListener('hashchange', route);
+  byId('view').querySelector('.begin__back').addEventListener('click', (e) => { if (history.length > 1 && viewNow && location.hash) { e.preventDefault(); history.back(); setTimeout(() => { if (viewNow) location.hash = '#top'; }, 250); } });
+  byId('mail').addEventListener('change', () => setError(byId('mail'), mailWrong(byId('mail').value.trim())));
+  byId('home-name').addEventListener('change', () => { if (byId('home-name').value.trim()) setError(byId('home-name'), ''); });
+  byId('view-form').addEventListener('submit', (e) => {
+    e.preventDefault(); const m = byId('mail'), n = byId('home-name'), go = e.target.querySelector('.ui-btn--primary'); if (go.getAttribute('aria-busy')) return;
+    if (viewNow === 'start') setError(n, n.value.trim() ? '' : 'Enter your business name. You can change it later.');
+    setError(m, mailWrong(m.value.trim()));
+    const bad = e.target.querySelector('[id]:is(input)[aria-invalid="true"]:not([hidden] *)'); if (bad) return bad.focus();
+    go.setAttribute('aria-busy', 'true');
+    setTimeout(() => { go.removeAttribute('aria-busy'); byId('view-ask').hidden = true; byId('view-done').hidden = false; byId('view-to').textContent = m.value.trim(); byId('view-done').querySelector('h1').focus(); }, 700);
+  });
+  byId('view-change').addEventListener('click', () => { byId('view-ask').hidden = false; byId('view-done').hidden = true; byId('mail').focus(); byId('mail').select(); });
+  const inView = new Set(), own = [...document.querySelectorAll('#main [data-cta]')], head = document.querySelector('.site__cta'), bar = document.querySelector('.bar');
+  const see = new IntersectionObserver((list) => { list.forEach((x) => (x.isIntersecting ? inView.add(x.target) : inView.delete(x.target))); const need = !inView.size && !document.body.classList.contains('is-view'); head?.classList.toggle('ui-btn--primary', need); bar?.classList.toggle('is-on', need && scrollY > 200); }, { rootMargin: '-60px 0px 0px' });
+  own.forEach((b) => see.observe(b));
+  /* The part being read is marked in the header. */
+  const links = [...document.querySelectorAll('.site nav a')], parts = links.map((a) => byId(a.hash.slice(1)));
+  const mark = () => { let now = null; parts.forEach((p, i) => { if (p.getBoundingClientRect().top < innerHeight * .4) now = i; }); if (byId('go').getBoundingClientRect().top < innerHeight * .4) now = null; links.forEach((a, i) => (i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); };
+  addEventListener('scroll', mark, { passive: true }); mark();
+
+  /* From an advert: the page repeats the promise that was pressed, and the way in is that one step. The address says which: ?state=from-advert stands for ?from=sick-shift */
+  if (ui.state === 'from-advert') {
+    byId('h1').textContent = 'Fill a sick shift with one click';
+    byId('lead').textContent = 'Rushlight texts only the people who are free and rested. The first yes gets the shift, and everyone sees the change.';
+    document.querySelector('.hero__acts .ui-btn--ghost').href = '#why'; document.querySelector('.hero__acts .ui-btn--ghost').textContent = 'See why it helps';
+    byId('hero-pic').querySelector('.app').dataset.at = 'ask'; byId('hero-pic').querySelector('.pic').setAttribute('aria-label', 'Thursday evening has one open shift. Ines has been asked by text message. If she does not reply by 4 pm, Wilhelmina is asked.');
+  }
+  /* Somebody who is signed in already: the same page, but the main button goes to their schedule. */
+  if (ui.state === 'customer') {
+    document.querySelectorAll('a[href="#start"]').forEach((a) => { a.textContent = 'Open my schedule'; a.href = '#schedule'; });
+    document.querySelector('.site__end .ui-btn--ghost').hidden = true; byId('nocard').textContent = 'You are signed in to Bellbird Café.';
+    document.querySelector('#price .under .fine').hidden = true; byId('go-h').textContent = 'Back to your schedule'; document.querySelector('#go .lead').textContent = 'Thursday evening has one open shift. Ines Ferreira is free.';
+    VIEWS.schedule = ['4 to 10 January', 'One open shift, on Thursday evening. Ines Ferreira is free.', '']; byId('view-form').innerHTML = byId('hero-pic').innerHTML; byId('view-form').classList.remove('ui-stack'); byId('view-form').style.marginTop = '24px'; byId('view-form').id = 'rota-now';
+  }
+  route();
+</script>
+</body>
+</html>

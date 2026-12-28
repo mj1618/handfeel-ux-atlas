@@ -499,7 +499,7 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- landing-pages (not in the index yet)
+- Landing pages (`landing-pages`): Tell a visitor what this is, who it is for and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md)
 - local-business-pages (not in the index yet)
 
 ## Goes with

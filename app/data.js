@@ -85,30 +85,41 @@ function webItems(web, places, words) {
         form: 'desktop', formFactors, level, tier: 'everyday', origin: 'sourced', category: place.category, usefulness: v.usefulness, rank: useful(t), mix: 0, created: t.created,
         domains: [], styles: [], interactions: [], aka: t.aka ?? [], tags: t.tags ?? [], related: [], sources: [],
         viewport: { w: 1200, h: Math.max(320, Math.min(v.height ?? 750, 1000)) }, picture: { w, h }, cropped: v.width !== 'full',
-        hay: [[12, v.name], [11, t.name], [9, (t.aka ?? []).join(' | ')], [6, (t.tags ?? []).join(' ')], [5, `${s.name} ${words('categories', [place.category])} ${words('formFactors', formFactors)}`],
+        hay: [[14, t.name], [12, v.name], [9, (t.aka ?? []).join(' | ')], [6, (t.tags ?? []).join(' ')], [5, `${s.name} ${words('categories', [place.category])}`],
           [4, `${words('levels', [level])} ${t.job ?? ''} ${t.summary ?? ''}`], [3, v.idea ?? ''], [2, `${v.bestFor ?? ''} ${(v.seenIn ?? []).join(' ')}`]].map(([x, y]) => [x, y.toLowerCase()]),
       };
     }));
   });
 }
 
-const terms = (q) => q.toLowerCase().split(/[^\p{L}\p{N}+#.-]+/u).filter(Boolean);
+/* Search. Small words are left out, common other names are translated, and a word also finds its plural and its longer forms. */
+const SMALL = new Set(['a', 'an', 'and', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'up', 'with']);
+const SAME = [[/\blog ?-?in\b/g, 'sign in'], [/\bsign ?-?in\b/g, 'sign in'], [/\blog ?-?out\b/g, 'sign out'], [/\b(sign|register)(ing)? ?-?up\b|\bregist(er|ration)\b/g, 'sign up'], [/\bnav ?bar\b/g, 'navbar'], [/\bdrop[ -]down\b/g, 'dropdown'], [/\bpop[ -]up\b/g, 'popover']];
+function terms(q) {
+  const text = SAME.reduce((s, [from, to]) => s.replace(from, to), q.toLowerCase());
+  const all = text.split(/[^\p{L}\p{N}+#.-]+/u).filter(Boolean), big = all.filter((w) => !SMALL.has(w));
+  const patterns = (big.length ? big : all).map((w) => {
+    const stem = (w.length > 3 ? w.replace(/(?<=[^aeiou]{2}|x|ch|sh)es$|(?<=[^s])s$/, '') : w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return [new RegExp(`(?<![\\p{L}\\p{N}])${stem}(e?s)?(?![\\p{L}\\p{N}])`, 'u'), new RegExp(`(?<![\\p{L}\\p{N}])${stem}`, 'u')];
+  });
+  if (text.includes(' ')) patterns.phrase = text.trim();
+  return patterns;
+}
 
-/** 0 when any term is missing, otherwise higher is better. */
+/** 0 when any word is missing, otherwise higher is better. A whole word counts more than the start of a longer one. */
 function relevance(item, words) {
   let total = 0;
-  for (const w of words) {
+  for (const [whole, start] of words) {
     let best = 0;
     for (const [weight, text] of item.hay) {
-      const at = text.indexOf(w);
-      if (at < 0) continue;
-      const atWordStart = at === 0 || !/[\p{L}\p{N}]/u.test(text[at - 1]) || text.includes(` ${w}`);
-      best = Math.max(best, weight * (atWordStart ? 1 : 0.35));
-      if (atWordStart) break;
+      if (weight <= best) break; // the fields come heaviest first
+      if (!start.test(text)) continue;
+      best = Math.max(best, weight * (whole.test(text) ? 1 : 0.4));
     }
     if (!best) return 0;
     total += best;
   }
+  if (words.phrase && item.hay.some(([weight, text]) => weight >= 9 && text.includes(words.phrase))) total += 8;
   return total;
 }
 

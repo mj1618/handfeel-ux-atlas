@@ -509,7 +509,7 @@ Not separate options. Vary these yourself.
 ## Used in
 
 - storefront-screen (not in the index yet)
-- landing-pages (not in the index yet)
+- Landing pages (`landing-pages`): Tell a visitor what this is, who it is for and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md)
 - customer-account-pages (not in the index yet)
 - help-desk-screen (not in the index yet)
 - Pricing and plan pickers (`plan-pickers`): Let someone compare plans, see the full price and choose or change one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md)

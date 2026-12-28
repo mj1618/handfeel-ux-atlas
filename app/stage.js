@@ -1,6 +1,5 @@
 // One live demo in a frame of a real width: phone, tablet, desktop, or dragged to anything in between.
-import { deviceGlyph } from './icons.js';
-export const WIDTHS = { phone: 390, tablet: 768, desktop: 1200 };
+export const WIDTHS = { desktop: 1200, tablet: 768, phone: 390 };
 const LABEL = { phone: 'Phone', tablet: 'Tablet', desktop: 'Desktop' };
 
 /** How far down the content of a same-origin frame reaches, in its own pixels. */
@@ -16,13 +15,13 @@ export function contentHeight(frame) {
   return Math.ceil(Math.max(end + (parseFloat(doc.defaultView.getComputedStyle(doc.body).paddingBottom) || 0), doc.body.scrollHeight > doc.defaultView.innerHeight ? doc.body.scrollHeight : 0));
 }
 
-export const widthButtons = (name, on, keys = Object.keys(WIDTHS)) => `<fieldset class="seg"><legend class="vh">Preview width</legend>${keys.map((k) => `<label title="${LABEL[k]}, ${WIDTHS[k]} px"><input class="vh" type="radio" name="${name}" value="${k}"${k === on ? ' checked' : ''}>${deviceGlyph(k)}<span>${LABEL[k]}</span></label>`).join('')}</fieldset>`;
+export const widthButtons = (name, on, keys = Object.keys(WIDTHS)) => `<fieldset class="d-views"><legend class="vh">Preview width</legend>${keys.map((k) => `<label title="${LABEL[k]}, ${WIDTHS[k]} px"><input class="vh" type="radio" name="${name}" value="${k}"${k === on ? ' checked' : ''}><span>${LABEL[k]}</span></label>`).join('')}</fieldset>`;
 
 /** el is an empty element. The demo is not loaded until load() is called. */
 export function createStage(el, { v, theme, width = 'desktop', drag = true, onWidth, maxHeight = 0 }) {
-  el.classList.add('stage');
-  el.innerHTML = `<div class="stage-box">${v.preview ? `<img src="${v.preview}" alt="" loading="lazy" decoding="async">` : ''}<div class="stage-in"></div></div>${drag ? '<div class="grip" role="separator" aria-orientation="vertical" aria-label="Preview width" tabindex="0"></div>' : ''}`;
-  const box = el.firstChild, inner = box.querySelector('.stage-in'), grip = el.querySelector('.grip');
+  el.classList.add('live');
+  el.innerHTML = `<div class="live-box">${v.preview ? `<img src="${v.preview}" alt="" loading="lazy" decoding="async">` : ''}<div class="live-in"></div></div>${drag ? '<div class="grip" role="separator" aria-orientation="vertical" aria-label="Preview width" tabindex="0"></div>' : ''}`;
+  const box = el.firstChild, inner = box.querySelector('.live-in'), grip = el.querySelector('.grip');
   let frame = null, mode = width, custom = 0, state = '', tall = v.height ?? 600, last = '';
 
   const room = () => el.clientWidth - (drag ? 18 : 2);

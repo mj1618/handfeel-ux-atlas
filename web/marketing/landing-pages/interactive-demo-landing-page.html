@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a staff schedule now, Rushlight</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+  p, h1, h2, h3, blockquote { text-wrap: pretty; } h1, h2 { text-wrap: balance; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); }
+  h1 { font-size: 40px; line-height: 48px; letter-spacing: -.026em; } h1:focus { outline: 0; }
+  h2 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; }
+  h3 { font-size: var(--fs-16); line-height: 24px; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; }
+  .lead { font-size: 18px; line-height: 28px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; color: var(--text); text-decoration: none; white-space: nowrap; }
+  .brand svg { width: 24px; height: 24px; flex: none; color: var(--accent); }
+  .skip { position: absolute; left: 16px; top: -80px; z-index: 9; } .skip:focus { top: 12px; }
+  .foot { border-top: 1px solid var(--line); padding: var(--sp-6) 0; }
+  .foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-6); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .foot .brand { margin-right: auto; font-size: var(--fs-14); }
+  .foot a:not(.brand), .foot button { display: inline-flex; align-items: center; min-height: 32px; padding: 0; border: 0; background: none; font: inherit; color: var(--text-muted); text-decoration: none; cursor: pointer; }
+  .foot a:not(.brand):hover, .foot button:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } h1 { font-size: var(--fs-32); line-height: 38px; } h2 { font-size: 22px; line-height: 28px; } .lead { font-size: var(--fs-16); line-height: 24px; } .foot .brand { flex: 1 1 100%; } .foot a:not(.brand), .foot button { min-height: 44px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .site { position: sticky; top: 0; z-index: 6; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .site .wrap { display: flex; align-items: center; gap: var(--sp-2); height: 60px; }
+  .site nav { display: flex; gap: var(--sp-6); margin-left: var(--sp-8); height: 100%; } .site nav .ui-tab { height: 100%; font-weight: var(--fw-regular); } .site nav .ui-tab::after { bottom: 0; }
+  .site__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .site__menu { display: none; }
+  [id] { scroll-margin-top: 76px; }
+  @media (max-width: 860px) { .site .wrap { height: 56px; gap: 0; padding: 0; } .site nav, .site__cta { display: none; } .site__menu { display: inline-flex; margin-right: -8px; } }
+  .begin { width: min(440px, 100% - 32px); margin: 0 auto; padding: var(--sp-16) 0; } .begin h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .begin .ui-stack { margin-top: var(--sp-6); --gap: 20px; }
+  .begin__back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-bottom: var(--sp-3); color: var(--text-muted); text-decoration: none; } .begin__back:hover { color: var(--text); }
+  @media (max-width: 860px) { .begin { padding: var(--sp-6) 0 var(--sp-12); } }
+  .bar { display: none; }
+  @media (max-width: 860px) { .bar { display: block; position: fixed; inset: auto 0 0; z-index: 7; padding: var(--sp-3) 16px calc(var(--sp-3) + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); transform: translateY(100%); visibility: hidden; transition: transform var(--dur-2) var(--ease-out), visibility var(--dur-2); } .bar.is-on { transform: none; visibility: visible; } }
+  .hero { padding: 40px 0 var(--sp-6); } .hero .lead { margin-top: var(--sp-2); max-width: 46em; }
+  .try { display: grid; grid-template-columns: 292px minmax(0, 1fr); border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; }
+  .try__in { padding: var(--sp-5); border-right: 1px solid var(--line); background: var(--bg); display: grid; align-content: start; gap: var(--sp-4); } .try__out { padding: var(--sp-5); min-width: 0; display: grid; grid-template-rows: auto 1fr auto; gap: var(--sp-4); }
+  .people { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; } .people li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 4px; } .people .off { position: relative; } .people .off b { position: absolute; right: 1px; top: 1px; min-width: 16px; height: 16px; border-radius: 8px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-12); line-height: 16px; } .people small { grid-column: 1 / -1; padding: 2px 0 0 1px; font-size: var(--fs-12); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .people small:empty { display: none; }
+  .set { display: grid; gap: var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--line-press); } .set > div { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+  .result { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-2) var(--sp-4); min-height: 48px; } .result h2 { font-size: var(--fs-16); line-height: 24px; letter-spacing: 0; display: flex; align-items: center; gap: 8px; } .result p { color: var(--text-muted); } .result h2 .ui-icon { color: var(--warn); }
+  .wk { width: 100%; border-collapse: collapse; table-layout: fixed; align-self: start; } .wk th, .wk td { border-bottom: 1px solid var(--line); padding: 6px 4px; vertical-align: top; text-align: left; font-weight: var(--fw-regular); } .wk thead th { color: var(--text-muted); padding: 0 4px 8px 10px; font-size: var(--fs-13); } .wk thead b { color: var(--text); } .wk thead th:first-child { width: 88px; } .wk tbody th { padding: 8px 4px 8px 0; font-weight: var(--fw-medium); line-height: 18px; } .wk tbody th small { display: block; font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); } .wk .we { background: var(--bg); }
+  .nm { display: flex; align-items: center; gap: 4px; width: 100%; min-height: 40px; padding: 0 9px; border: 1px solid transparent; border-radius: var(--r-sm); background: var(--surface-2); color: var(--text); font: inherit; font-size: var(--fs-13); text-align: left; cursor: pointer; } .nm + .nm { margin-top: 4px; } .nm > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; } .nm:hover, .nm[aria-expanded="true"] { border-color: var(--line-field); } .nm.is-same { background: var(--wash-accent); border-color: var(--accent); } .nm.is-gap { border: 1px dashed var(--warn); background: color-mix(in oklab, var(--warn) 7%, var(--surface)); color: var(--warn); font-weight: var(--fw-medium); } .nm .ui-icon { width: 14px; height: 14px; flex: none; } .is-example .nm { background: none; border-color: var(--line); color: var(--text-muted); }
+  .keep { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--line); } .keep .fine { margin-left: auto; }
+  .days { display: grid; gap: 0; } .days .ui-choice { min-height: 36px; }
+  .peek { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); font-weight: var(--fw-medium); }
+  .rest { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-10); padding: 56px 0; } .rest h2 { grid-column: 1 / -1; } .rest p { margin-top: 4px; color: var(--text-muted); }
+  .last { border-top: 1px solid var(--line); padding: 48px 0 56px; } .last .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-16); align-items: center; } .last blockquote { font-family: var(--font-display); font-size: 22px; line-height: 32px; } .last .ui-person { margin-top: var(--sp-4); } .last .ui-btn { margin-bottom: var(--sp-3); }
+  @media (max-width: 860px) { .hero { padding: var(--sp-5) 0 var(--sp-4); } .try { grid-template-columns: 1fr; } .try__in { padding: var(--sp-4); border-right: 0; border-bottom: 1px solid var(--line); } .try__out { padding: var(--sp-4); } .try .fine { margin-left: 0; } .keep .ui-btn { flex: 1 1 100%; } .wk thead th:first-child { width: 62px; } .wk tbody th { padding-top: 14px; } .nm { min-height: 44px; } .nm + .nm { margin-top: 6px; } .rest { grid-template-columns: 1fr; padding: var(--sp-10) 0; } .last .wrap { grid-template-columns: 1fr; gap: var(--sp-8); } .last .ui-btn { width: 100%; } .days .ui-choice { min-height: 44px; } }
+</style>
+</head>
+<body>
+<a class="ui-btn skip" href="#main">Skip to content</a>
+<header class="site" id="top"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.500c3.200 3.600 4.800 6.200 4.800 8.700a4.800 4.800 0 0 1-9.600 0c0-2.500 1.600-5.100 4.800-8.700z"/><path fill="currentColor" d="M10.500 16.500h3v6h-3z"/></svg>Rushlight</a><nav aria-label="On this page"><a class="ui-tab" href="#more">What else it does</a><a class="ui-tab" href="#price">Pricing</a></nav>
+  <div class="site__end"><a class="ui-btn ui-btn--ghost" href="#sign-in">Sign in</a><a class="ui-btn site__cta" href="#start" data-cta>Start free for 30 days</a><button class="ui-btn ui-btn--ghost ui-btn--icon site__menu" data-ui-menu="site-menu" data-ui-align="end" aria-label="Menu"><i data-ui-icon="menu"></i></button></div></div></header>
+<div class="ui-menu" id="site-menu" popover><a class="ui-menu__item" href="#more"><span>What else it does</span></a><a class="ui-menu__item" href="#price"><span>Pricing</span></a></div>
+<main id="main">
+  <section class="wrap hero" aria-labelledby="h1"><h1 id="h1">Make a staff schedule now</h1><p class="lead">Type your team’s names and get a fair week. No account needed. Rushlight is staff scheduling for shops, cafés and clinics.</p></section>
+  <section class="wrap" aria-label="Try it"><div class="try">
+    <div class="try__in"><div><p class="ui-label" id="who-l">Who is on your team?</p><ul class="people" id="people" aria-labelledby="who-l" style="margin-top:8px"></ul><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="add" style="margin:8px 0 0 -8px"><i data-ui-icon="plus"></i>Add a person</button></div>
+      <div class="set"><div><span id="per-l">People on each shift</span><span class="ui-segment" role="group" aria-labelledby="per-l" id="per"><button type="button" data-value="1" aria-pressed="true">1</button><button type="button" data-value="2" aria-pressed="false">2</button></span></div><div><label for="midday">Midday shift too</label><input class="ui-switch" type="checkbox" role="switch" id="midday"></div></div></div>
+    <div class="try__out" id="out"><div class="result" aria-live="polite"><div><h2 id="say"></h2><p id="why"></p></div><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="reset" hidden><i data-ui-icon="undo"></i>Start over</button></div>
+      <table class="wk" id="wk"></table>
+      <div class="keep"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="keep">Save schedule</button><button class="ui-btn ui-btn--lg" type="button" id="copy"><i data-ui-icon="copy"></i><span>Copy as text</span></button><span class="fine" id="tip">Click a name to change who works.</span></div></div></div></section>
+  <section class="wrap rest" id="more" aria-labelledby="more-h"><h2 id="more-h">What you get with an account</h2><div><h3>Fill sick shifts</h3><p>Text only the people who are free and rested. The first yes gets the shift.</p></div><div><h3>Checks and skills</h3><p>Hours, rest and first aid are checked before you publish.</p></div><div><h3>Everyone up to date</h3><p>Employees see their shifts and get a text message when one changes.</p></div></section>
+  <section class="last" id="price" aria-label="Customer and pricing"><div class="wrap"><figure><blockquote>“Scheduling used to take me five hours a week. Now it takes 40 minutes.”</blockquote><figcaption><span class="ui-person"><span class="ui-avatar ui-avatar--4">MD</span><span class="ui-two ui-two--wrap"><span>Marguerite Dunstan</span><small>Manager, Bellbird Café, 18 employees</small></span></span></figcaption></figure><div><a class="ui-btn ui-btn--xl" href="#start">Start free for 30 days</a><p class="fine">No card needed. Then $49 a month for up to 25 employees.</p></div></div></section>
+</main>
+<main class="begin" id="view" hidden tabindex="-1"><a class="begin__back" href="#top"><i data-ui-icon="arrow-left sm"></i>Back</a>
+  <div id="view-ask"><h1 tabindex="-1" id="view-title"></h1><p class="ui-muted" id="view-lead" style="margin-top:8px"></p>
+    <form class="ui-stack" id="view-form" novalidate>
+      <div class="ui-field" id="view-home"><label class="ui-label" for="home-name">Business name</label><input class="ui-input ui-input--xl" id="home-name" autocomplete="organization"><p class="ui-error" id="home-name-e" hidden><i data-ui-icon="alert sm"></i><span>Enter your business name. You can change it later.</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="mail">Work email</label><input class="ui-input ui-input--xl" id="mail" type="email" autocomplete="email"><p class="ui-error" id="mail-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block"><span id="view-go"></span></button></form></div>
+  <div id="view-done" hidden><h1 tabindex="-1">Check your email</h1><p class="ui-muted" style="margin-top:8px">We sent a link to <b id="view-to" style="color:var(--text)"></b>. It opens your schedule and works for one hour.</p><p style="margin-top:20px"><button class="ui-btn" type="button" id="view-change">Use another address</button></p></div></main>
+<div class="ui-popover" id="off" popover aria-label="Days off"><p class="ui-label" id="off-t"></p><div class="days" id="off-days" style="margin-top:6px"></div></div>
+<div class="ui-menu" id="give" popover aria-label="Give this shift to"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="save"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="save-t">Save your schedule</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="save-form" novalidate><div class="ui-dialog__body ui-stack"><p id="save-p"></p><div class="ui-field"><label class="ui-label" for="save-mail">Your email</label><input class="ui-input ui-input--xl" id="save-mail" type="email" autocomplete="email" autofocus><p class="ui-error" id="save-mail-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><p class="fine">We send you a link that opens this schedule. No password needed.</p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary"><span>Save and send link</span></button></div></form>
+  <div id="save-done" hidden><div class="ui-dialog__body"><p>We sent a link to <b id="save-to"></b>. It opens this schedule on any device.</p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" type="button" data-ui-close>Back to the schedule</button></div></div></dialog>
+<div class="bar" id="peek"><div class="peek"><span id="peek-t"></span><a class="ui-btn ui-btn--lg" href="#out">See schedule</a></div></div>
+<footer class="foot"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.500c3.200 3.600 4.800 6.200 4.800 8.700a4.800 4.800 0 0 1-9.600 0c0-2.500 1.600-5.100 4.800-8.700z"/><path fill="currentColor" d="M10.500 16.500h3v6h-3z"/></svg>Rushlight</a><a href="tel:1800975707">1800 975 707, weekdays 8 am to 6 pm</a><a href="mailto:hello@rushlight.example">hello@rushlight.example</a><button type="button" data-ui-dialog="privacy">Privacy</button></div></footer>
+<dialog class="ui-dialog" id="privacy"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Privacy in short</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--sm"><p>We keep your email address to send what you asked for. We do not sell it or pass it on.</p><p>Every email has a link that stops them all. To have your address deleted, write to hello@rushlight.example. It is gone within 7 days.</p></div></dialog>
+<script>
+  /* Says how to fix the address; only when a person leaves the field or sends it. */
+  const mailWrong = (v) => !v ? 'Enter your email address.' : !v.includes('@') ? 'An email address has an @ in it, such as you@business.example.' : /@$/.test(v) || /@\./.test(v) ? 'Add what comes after the @.' : !/@[^@\s]+\.[^@\s.]{2,}$/.test(v) ? 'Add the ending, such as .com or .example.' : /\s/.test(v) ? 'Take out the space.' : '';
+  const setError = (input, text) => { const e = document.getElementById(input.id + '-e'); e.hidden = !text; if (text) e.querySelector('span').textContent = text; input.setAttribute('aria-invalid', text ? 'true' : 'false'); if (text) input.setAttribute('aria-describedby', e.id); };
+  /* The next page: the form behind every main button. Back brings you to the same place on the landing page. */
+  const byId = (i) => document.getElementById(i);
+  const VIEWS = { start: ['Start your free 30 days', 'No card needed. Setting up takes about 10 minutes.', 'Create account'], 'sign-in': ['Sign in', 'We send a link to your email. There is no password to remember.', 'Send me a link'] };
+  let lastY = 0, viewNow = '';
+  function route() {
+    const h = location.hash.slice(1), v = VIEWS[h];
+    if (byId('site-menu')?.matches(':popover-open')) byId('site-menu').hidePopover();
+    if (v) {
+      if (!viewNow) lastY = scrollY; viewNow = h;
+      byId('main').hidden = true; byId('view').hidden = false; document.body.classList.add('is-view');
+      byId('view-title').textContent = v[0]; byId('view-lead').textContent = v[1]; if (byId('view-go')) { byId('view-go').textContent = v[2]; byId('view-home').hidden = h !== 'start'; }
+      byId('view-ask').hidden = false; byId('view-done').hidden = true; scrollTo({ top: 0, behavior: 'instant' }); byId('view-title').focus();
+    } else if (viewNow) { viewNow = ''; byId('main').hidden = false; byId('view').hidden = true; document.body.classList.remove('is-view'); if (h && h !== 'top' && byId(h)) byId(h).scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: lastY, behavior: 'instant' }); }
+  }
+  addEventListener('hashchange', route);
+  byId('view').querySelector('.begin__back').addEventListener('click', (e) => { if (history.length > 1 && viewNow && location.hash) { e.preventDefault(); history.back(); setTimeout(() => { if (viewNow) location.hash = '#top'; }, 250); } });
+  byId('mail').addEventListener('change', () => setError(byId('mail'), mailWrong(byId('mail').value.trim())));
+  byId('home-name').addEventListener('change', () => { if (byId('home-name').value.trim()) setError(byId('home-name'), ''); });
+  byId('view-form').addEventListener('submit', (e) => {
+    e.preventDefault(); const m = byId('mail'), n = byId('home-name'), go = e.target.querySelector('.ui-btn--primary'); if (go.getAttribute('aria-busy')) return;
+    if (viewNow === 'start') setError(n, n.value.trim() ? '' : 'Enter your business name. You can change it later.');
+    setError(m, mailWrong(m.value.trim()));
+    const bad = e.target.querySelector('[id]:is(input)[aria-invalid="true"]:not([hidden] *)'); if (bad) return bad.focus();
+    go.setAttribute('aria-busy', 'true');
+    setTimeout(() => { go.removeAttribute('aria-busy'); byId('view-ask').hidden = true; byId('view-done').hidden = false; byId('view-to').textContent = m.value.trim(); byId('view-done').querySelector('h1').focus(); }, 700);
+  });
+  byId('view-change').addEventListener('click', () => { byId('view-ask').hidden = false; byId('view-done').hidden = true; byId('mail').focus(); byId('mail').select(); });
+  document.querySelector('.site__cta').removeAttribute('data-cta');
+  const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const KIND = { E: ['Morning', '7 to 3'], M: ['Midday', '11 to 7'], L: ['Evening', '2 to 10'] }, EXAMPLE = ['Asha', 'Ben', 'Chris', 'Dana'], MOST = 5, MAX = 12;
+  let people = [], per = 1, midday = false, pins = {}, shown = null;   /* pins: 'day-kind-place' -> person id */
+  let nextId = 1; const person = (name = '', off = []) => ({ id: nextId++, name, off: new Set(off) });
+
+  /* ---- The planner. The same input always gives the same week. ----
+     Nobody works twice a day, more than five shifts, or a morning after an evening. Then: as even as possible. */
+  const clash = (before, after) => before === 'L' && after === 'E';
+  function random(seed) { return () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function plan(P) {
+    const kinds = midday ? ['L', 'E', 'M'] : ['L', 'E'], pinned = {}, pinCount = {};
+    for (const [k, id] of Object.entries(pins)) { const [d, kind] = k.split('-'); (pinned[id] ??= {})[d] = kind; pinCount[id] = (pinCount[id] || 0) + 1; }
+    let best = null;
+    for (let t = 0; t < 120; t++) {
+      const rnd = random(t + 1), grid = {}, on = Object.fromEntries(P.map((p) => [p.id, {}])), n = {}, w = {}, left = { ...pinCount }; let gaps = 0;
+      for (let d = 0; d < 7; d++) for (const kind of kinds) for (let i = 0; i < per; i++) {
+        const key = d + '-' + kind + '-' + i; let who = pins[key];
+        if (!who) {
+          let low = 1e9;
+          for (const p of P) {
+            if (p.off.has(d) || on[p.id][d] || pinned[p.id]?.[d] || clash(on[p.id][d - 1] ?? pinned[p.id]?.[d - 1], kind) || clash(kind, pinned[p.id]?.[d + 1]) || (n[p.id] || 0) + (left[p.id] || 0) >= MOST) continue;
+            const s = (n[p.id] || 0) * 10 + (d > 4 ? (w[p.id] || 0) * 8 : 0) - (on[p.id][d - 1] === kind ? 4 : 0) + (t ? rnd() * 9 : 0); if (s < low) { low = s; who = p.id; }
+          }
+        } else left[who]--;
+        if (who) { on[who][d] = kind; n[who] = (n[who] || 0) + 1; if (d > 4) w[who] = (w[who] || 0) + 1; } else gaps++;
+        grid[key] = who || null;
+      }
+      const c = P.map((p) => n[p.id] || 0), e = P.map((p) => w[p.id] || 0), spread = P.length ? Math.max(...c) - Math.min(...c) : 0, wide = P.length ? Math.max(...e) - Math.min(...e) : 0, cost = gaps * 1000 + spread * 20 + wide * 6;
+      if (!best || cost < best.cost) best = { cost, grid, gaps, spread, n, w };
+    }
+    return { ...best, total: 7 * kinds.length * per };
+  }
+
+  /* ---- What you see ---- */
+  const narrow = matchMedia('(max-width: 640px)'), wk = byId('wk'), example = () => !people.some((p) => p.name.trim());
+  const using = () => (example() ? EXAMPLE.map((name, i) => ({ id: -1 - i, name, off: new Set() })) : people.filter((p) => p.name.trim()));
+  const nameOf = (id) => using().find((p) => p.id === id)?.name.trim();
+  const short = (id) => { const all = using().map((p) => p.name.trim()), n = nameOf(id), f = n.split(/\s+/)[0]; return all.filter((x) => x.split(/\s+/)[0] === f).length > 1 ? n : f; };
+  function chip(d, kind, i) { const key = d + '-' + kind + '-' + i, id = shown.grid[key], where = LONG[d] + ' ' + KIND[kind][0].toLowerCase(); return id ? '<button type="button" class="nm" data-key="' + key + '" data-who="' + id + '" aria-label="' + ui.escape(nameOf(id)) + ', ' + where + (pins[key] ? ', chosen by you' : '') + '"><span>' + ui.escape(short(id)) + '</span>' + (pins[key] ? ui.icon('pin', 'sm') : '') + '</button>' : '<button type="button" class="nm is-gap" data-key="' + key + '" aria-label="Open shift, ' + where + '"><span>Open</span></button>'; }
+  function draw() {
+    const P = using(), kinds = midday ? ['E', 'M', 'L'] : ['E', 'L'], ex = example(); shown = plan(P);
+    const cell = (d, k) => '<td class="' + (d > 4 ? 'we' : '') + '">' + Array.from({ length: per }, (_, i) => chip(d, k, i)).join('') + '</td>', day = (d) => DAYS[d] + ' <b>' + (4 + d) + '</b>';
+    wk.innerHTML = '<caption class="ui-sr">Week of 4 to 10 January</caption>' + (narrow.matches
+      ? '<thead><tr><th><span class="ui-sr">Day</span></th>' + kinds.map((k) => '<th scope="col"><b>' + KIND[k][0] + '</b></th>').join('') + '</tr></thead><tbody>' + DAYS.map((_, d) => '<tr><th scope="row">' + day(d) + '</th>' + kinds.map((k) => cell(d, k)).join('') + '</tr>').join('')
+      : '<thead><tr><th><span class="ui-sr">Shift</span></th>' + DAYS.map((_, d) => '<th scope="col">' + day(d) + '</th>').join('') + '</tr></thead><tbody>' + kinds.map((k) => '<tr><th scope="row">' + KIND[k][0] + '<small>' + KIND[k][1] + '</small></th>' + DAYS.map((_, d) => cell(d, k)).join('') + '</tr>').join('')) + '</tbody>';
+    byId('out').classList.toggle('is-example', ex); byId('reset').hidden = ex; byId('keep').disabled = ex; byId('copy').disabled = ex; byId('tip').textContent = ex ? 'Type a name to start.' : 'Click a name to change who works.';
+    const need = Math.ceil(shown.total / MOST) - P.length, few = Math.min(...P.map((p) => shown.n[p.id] || 0)), many = Math.max(...P.map((p) => shown.n[p.id] || 0));
+    const say = ex ? 'Example schedule' : shown.gaps ? shown.gaps + ' of ' + shown.total + ' shifts are open' : 'All shifts are filled';
+    const why = ex ? 'Type a name to replace it with your own.' : shown.gaps ? (need > 0 ? 'With ' + (need === 1 ? 'one more person' : need + ' more people') + ' every shift is filled. Nobody works more than five.' : 'Add a person or remove a day off.') : (few === many ? 'Everyone works ' + few + (few === 1 ? ' shift' : ' shifts') : 'Everyone works ' + few + ' to ' + many + ' shifts') + '. Nobody has a morning after an evening.';
+    if (byId('say').textContent !== say) byId('say').innerHTML = (shown.gaps && !ex ? ui.icon('alert', 'sm') : '') + '<span>' + say + '</span>'; if (byId('why').textContent !== why) byId('why').textContent = why;
+    byId('people').querySelectorAll('li').forEach((li) => { const p = people.find((x) => x.id === +li.dataset.id), n = shown.n[p.id] || 0, w = shown.w[p.id] || 0; li.querySelector('small').textContent = p.name.trim() ? n + (n === 1 ? ' shift' : ' shifts') + (w ? ', ' + w + ' at the weekend' : '') : ''; });
+    peek();
+  }
+  function rows() {
+    byId('people').innerHTML = people.map((p, i) => '<li data-id="' + p.id + '"><input class="ui-input" aria-label="Name ' + (i + 1) + '" value="' + ui.escape(p.name) + '" placeholder="' + (EXAMPLE[i] ? 'e.g. ' + EXAMPLE[i] : '') + '" maxlength="60" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon off" type="button" aria-label="Days off, ' + (p.off.size || 'none') + ', name ' + (i + 1) + '">' + ui.icon('calendar') + (p.off.size ? '<b aria-hidden="true">' + p.off.size + '</b>' : '') + '</button><small></small></li>').join('');
+    byId('add').hidden = people.length >= MAX;
+  }
+  const clean = () => { const ids = new Set(using().map((p) => p.id)); for (const [k, id] of Object.entries(pins)) { const [d, kind, i] = k.split('-'), p = people.find((x) => x.id === id); if (!ids.has(id) || p?.off.has(+d) || +i >= per || (kind === 'M' && !midday)) delete pins[k]; } };
+  const update = () => { clean(); draw(); };
+
+  byId('people').addEventListener('input', (e) => { const li = e.target.closest('li'); people.find((p) => p.id === +li.dataset.id).name = e.target.value; clearTimeout(rows.t); rows.t = setTimeout(update, 180); });
+  byId('people').addEventListener('keydown', (e) => { if (e.key !== 'Enter' || !e.target.matches('input')) return; const all = [...byId('people').querySelectorAll('input')], i = all.indexOf(e.target); if (all[i + 1]) all[i + 1].focus(); else if (e.target.value.trim()) byId('add').click(); });
+  byId('add').onclick = () => { if (people.length >= MAX) return; people.push(person()); rows(); draw(); byId('people').querySelector('li:last-child input').focus(); };
+  byId('per').addEventListener('ui:change', (e) => { per = +e.detail.value; update(); });
+  byId('midday').addEventListener('change', (e) => { midday = e.target.checked; update(); });
+  byId('reset').onclick = () => { const old = { people, pins, per, midday }; people = Array.from({ length: 4 }, () => person()); pins = {}; rows(); draw(); byId('people').querySelector('input').focus(); ui.toast('Your names are cleared', { action: 'Undo', onAction() { people = old.people; pins = old.pins; rows(); draw(); } }); };
+  /* Days off */
+  let offFor = null;
+  byId('people').addEventListener('click', (e) => { const b = e.target.closest('.off'); if (!b) return; offFor = people.find((p) => p.id === +b.closest('li').dataset.id); const nm = offFor.name.trim(); byId('off-t').textContent = (nm || 'New person') + ': days off'; byId('off-days').innerHTML = LONG.map((d, i) => '<label class="ui-choice"><input class="ui-check" type="checkbox" value="' + i + '"' + (offFor.off.has(i) ? ' checked' : '') + '><span>' + d + '</span></label>').join(''); ui.show(byId('off'), b, { align: 'start' }); });
+  byId('off-days').addEventListener('change', (e) => { e.target.checked ? offFor.off.add(+e.target.value) : offFor.off.delete(+e.target.value); update(); const b = byId('people').querySelector('li[data-id="' + offFor.id + '"] .off'), n = offFor.off.size; b.querySelector('b')?.remove(); if (n) b.insertAdjacentHTML('beforeend', '<b aria-hidden="true">' + n + '</b>'); b.setAttribute('aria-label', 'Days off, ' + (n || 'none') + ', ' + (offFor.name.trim() || 'no name yet')); });
+  /* Give a shift to somebody: that choice holds, the rest is planned around it */
+  const same = (id) => wk.querySelectorAll('.nm').forEach((b) => b.classList.toggle('is-same', !!id && b.dataset.who === id && !example()));
+  wk.addEventListener('pointerover', (e) => same(e.target.closest('.nm')?.dataset.who)); wk.addEventListener('pointerleave', () => same()); wk.addEventListener('focusin', (e) => same(e.target.closest('.nm')?.dataset.who)); wk.addEventListener('focusout', () => same());
+  wk.addEventListener('click', (e) => {
+    const b = e.target.closest('.nm'); if (!b) return; if (example()) { byId('people').querySelector('input').focus(); return; }
+    const key = b.dataset.key, [d, kind] = key.split('-'), now = shown.grid[key];
+    byId('give').innerHTML = '<div class="ui-menu__label">' + LONG[d] + ' ' + KIND[kind][0].toLowerCase() + '</div>' + using().map((p) => { const other = Object.entries(pins).filter(([k, id]) => id === p.id && k !== key), stop = p.off.has(+d) ? 'day off' : other.some(([k]) => k.startsWith(d + '-')) ? 'you chose another shift that day' : other.some(([k]) => (k.startsWith((+d - 1) + '-') && clash(k.split('-')[1], kind)) || (k.startsWith((+d + 1) + '-') && clash(kind, k.split('-')[1]))) ? 'too little rest' : other.length >= MOST ? 'has five already' : ''; return '<button class="ui-menu__item" role="menuitemradio" aria-checked="' + (p.id === now) + '" data-id="' + p.id + '"' + (stop ? ' disabled' : '') + '>' + ui.icon('check') + '<span>' + ui.escape(p.name.trim()) + (stop ? ' <small class="ui-muted">' + stop + '</small>' : '') + '</span></button>'; }).join('') + (pins[key] ? '<div class="ui-menu__sep"></div><button class="ui-menu__item" data-free>' + ui.icon('undo') + '<span>Choose automatically</span></button>' : '');
+    byId('give').dataset.key = key; ui.show(byId('give'), b, { align: 'start' });
+  });
+  byId('give').addEventListener('click', (e) => {
+    const it = e.target.closest('button'); if (!it || it.disabled) return; const key = byId('give').dataset.key, oldPins = { ...pins }, old = shown.grid, id = +it.dataset.id; if ('free' in it.dataset) delete pins[key]; else pins[key] = id;
+    ui.hide(byId('give')); update(); const moved = Object.keys(shown.grid).filter((k) => k !== key && shown.grid[k] !== old[k]).length; wk.querySelector('[data-key="' + key + '"]').focus();
+    const [d, kind] = key.split('-'); ui.toast(('free' in it.dataset ? 'Chosen automatically' : nameOf(id) + ' works ' + LONG[d] + ' ' + KIND[kind][0].toLowerCase()) + (moved ? '. ' + moved + (moved === 1 ? ' other shift' : ' other shifts') + ' moved' : ''), { action: 'Undo', onAction() { pins = oldPins; update(); } });
+  });
+  /* Take it with you: as text without an address, or kept behind an email */
+  byId('copy').onclick = async () => { const kinds = midday ? ['E', 'M', 'L'] : ['E', 'L'], text = DAYS.map((d, i) => d + ' ' + (4 + i) + ' January: ' + kinds.map((k) => KIND[k][0].toLowerCase() + ' ' + Array.from({ length: per }, (_, j) => (shown.grid[i + '-' + k + '-' + j] ? nameOf(shown.grid[i + '-' + k + '-' + j]) : 'open')).join(' and ')).join(', ')).join('\n'); try { await navigator.clipboard.writeText(text); ui.toast('Schedule copied', { kind: 'good' }); } catch { ui.toast('Your browser does not allow copying here', { kind: 'bad' }); } };
+  const ask = () => { const P = using(); byId('save-t').textContent = 'Save your schedule'; byId('save-form').hidden = false; byId('save-done').hidden = true; byId('save-p').textContent = 'The week of 4 to 10 January with ' + P.slice(0, 3).map((p) => p.name.trim()).join(', ') + (P.length > 3 ? ' and ' + (P.length - 3) + ' more' : '') + (shown.gaps ? '. ' + shown.gaps + ' shifts are still open.' : '.'); ui.open('save', byId('keep')); };
+  byId('keep').onclick = ask;
+  byId('save-form').addEventListener('submit', (e) => { e.preventDefault(); const m = byId('save-mail'), w = mailWrong(m.value.trim()), go = e.target.querySelector('.ui-btn--primary'); if (go.getAttribute('aria-busy')) return; setError(m, w); if (w) return m.focus(); go.setAttribute('aria-busy', 'true'); setTimeout(() => { go.removeAttribute('aria-busy'); byId('save-t').textContent = 'Schedule saved'; byId('save-form').hidden = true; byId('save-done').hidden = false; byId('save-to').textContent = m.value.trim(); byId('save-done').querySelector('button').focus(); }, 700); });
+
+  /* On a phone the week lies under the names: a line at the bottom says how it stands and leads there. */
+  let weekSeen = false; const peek = () => { byId('peek').classList.toggle('is-on', !weekSeen && !example() && byId('out').getBoundingClientRect().top > 0 && !document.body.classList.contains('is-view')); byId('peek-t').textContent = byId('say').textContent; };
+  new IntersectionObserver(([x]) => { weekSeen = x.isIntersecting; peek(); }, { rootMargin: '0px 0px -140px 0px' }).observe(byId('out'));
+
+  const S = ui.state;
+  people = S === 'tried' ? [person('Priya Raman'), person('Tom Becker'), person(), person()] : S === 'result' || S === 'save-asks' ? [person('Priya Raman'), person('Tom Becker', [3, 4]), person('Ines Ferreira'), person('Wilhelmina van der Straaten')] : [person(), person(), person(), person()];
+  rows(); draw(); narrow.addEventListener('change', draw); if (S === 'save-asks') addEventListener('load', ask);
+  route();
+</script>
+</body>
+</html>

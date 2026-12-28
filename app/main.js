@@ -97,6 +97,7 @@ function cardFor(item) {
   return li;
 }
 
+let refit = 0;
 /** An option of a web type: its picture whole, and a way to all the options of that type. */
 function webCard(li, item) {
   li.innerHTML = `
@@ -107,11 +108,17 @@ function webCard(li, item) {
       <p class="sum">${esc(item.summary)}</p>
       ${item.tested ? '' : '<p class="feel untested">Not tested yet.</p>'}
     </div>`;
-  const frame = buildFrame({ ...item, viewport: item.picture }, data.devices.desktop);
+  let frame = buildFrame({ ...item, viewport: item.picture }, data.devices.desktop);
   if (item.preview) {
     const img = new Image(item.picture.w, item.picture.h);
     img.loading = 'lazy'; img.decoding = 'async'; img.alt = ''; img.src = item.preview;
     img.onerror = () => { img.remove(); frame.el.classList.add('bare'); };
+    img.onload = () => { // the index may be older than the picture: the frame takes the shape the picture really has
+      const { naturalWidth: w, naturalHeight: h } = img, { picture } = item;
+      if (!w || Math.abs(w / h - picture.w / picture.h) < 0.01) return;
+      item.picture = { w, h }; const old = frame; frame = buildFrame({ ...item, viewport: item.picture }, data.devices.desktop);
+      frame.screen.prepend(img); old.el.replaceWith(frame.el); li._hf = { ...li._hf, item: { ...item, viewport: item.picture }, frame }; clearTimeout(refit); refit = setTimeout(() => layout(true), 60);
+    };
     frame.screen.prepend(img);
   } else { frame.el.classList.add('bare'); frame.screen.insertAdjacentHTML('afterbegin', `<span class="soon">${esc(item.name)}<small>Picture on its way</small></span>`); }
   li.firstElementChild.append(frame.el);

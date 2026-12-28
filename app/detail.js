@@ -2,8 +2,7 @@
 import { buildFrame } from './frames.js';
 import { deviceGlyph, icon } from './icons.js';
 import { RAW, REPO } from './data.js';
-import { agentPrompt } from './prompt.js';
-import { esc, byUse, usedBy, safeUrl, toast, copyText as copy } from './util.js';
+import { esc, byUse, usedBy, safeUrl, toast } from './util.js';
 
 /** Six threads, one per quality, longer is better. */
 export function fringe(review, data) {
@@ -94,21 +93,6 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
       ${full ? '' : `<p class="fine">${r.findings} problem${r.findings === 1 ? '' : 's'} found over ${r.rounds} round${r.rounds === 1 ? '' : 's'}, ${r.fixed} fixed.</p>`}`;
   };
 
-  function prompt(c) {
-    const r = c.review;
-    return [`Build a "${c.name}" for me, based on handfeel-ui-library.`, '',
-      c.summary, '',
-      `Metadata: ${RAW}/${c.path}/component.json`, `Working demo: ${RAW}/${c.path}/index.html`, c.reviewFile && `User test: ${RAW}/${c.reviewFile}`,
-      `(In a checkout of ${REPO} these are under ${c.path}/)`, '',
-      'Read all of them first. The part to lift is between the handfeel:component:start and handfeel:component:end comments in index.html.',
-      'Its colours, radii and timings are CSS custom properties defined in kit/tokens.css: map them to my design tokens, and replace the sample content with mine.',
-      'Keep the keyboard, touch and reduced-motion behaviour.',
-      c.portingNotes && `If this is not a web project: ${c.portingNotes}`,
-      r?.easy?.length && `\nTesters found these easy, so do not lose them:\n${r.easy.map((x) => `- ${x}`).join('\n')}`,
-      r?.hard?.length && `\nTesters found these hard, so improve them if you can:\n${r.hard.map((x) => `- ${x}`).join('\n')}`,
-      c.whenNotToUse?.length && `\nTell me if my case is one of these, because it is the wrong component then:\n${c.whenNotToUse.map((x) => `- ${x}`).join('\n')}`,
-    ].filter((l) => l !== false && l != null && l !== undefined).join('\n');
-  }
 
   /** An option of a web type. The longer notes are in a file per type, so they arrive a moment later. */
   const notes = new Map();
@@ -194,10 +178,7 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
           <section id="d-web" hidden></section>
           ${(c.related ?? []).some((id) => data.byId.has(id)) ? `<section><h3>Related</h3><p class="related">${c.related.filter((id) => data.byId.has(id)).map((id) => { const o = data.byId.get(id); return `<a href="?c=${id}" data-c="1">${deviceGlyph(o.form)}${esc(o.name)}</a>`; }).join('')}</p></section>` : ''}`}
         </div>
-          <div class="d-take">
-            <button type="button" class="btn primary" data-copy="prompt">${icon('copy')}Copy ${c.web ? '' : 'prompt '}for my agent</button>
-            ${c.web ? '' : `<button type="button" class="btn" data-copy="path" title="${esc(c.path)}">Copy path</button>`}
-          </div></div>
+        </div>
       </div><span class="vh" tabindex="0" data-edge="end"></span>`;
     themes.mirror(dialog.querySelector('.dye'));
 
@@ -270,8 +251,6 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
     else if ('close' in t.dataset) close();
     else if ('scale' in t.dataset) { fitMode = !fitMode; fit(); }
     else if ('reload' in t.dataset) mount();
-    else if (t.dataset.copy === 'path') copy(item.path, 'Path copied');
-    else if (t.dataset.copy === 'prompt') copy(item.web ? agentPrompt(item.web, item.option) : prompt(item), 'Copied. Paste it to your agent.');
     else if (t.dataset.say) send('voice', t.dataset.say);
     else if (t.dataset.control && e.detail === 0) send(t.dataset.control, t.dataset.value); // pressed with a keyboard
   });

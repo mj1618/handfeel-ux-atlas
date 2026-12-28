@@ -121,7 +121,7 @@ One column, the text and the button before the picture. The links stand in two c
 - Mission and impact page (`about-pages/mission-and-impact-page`): One aim on top, then yearly figures against goals, each with how it was counted. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/mission-and-impact-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/mission-and-impact-page.jpg)
 - Founder letter page (`about-pages/founder-letter-page`): A signed letter in one column says why the company exists; plain facts follow. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/founder-letter-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/founder-letter-page.jpg)
 - Contact channels grid (`contact-pages/contact-channels-grid`): One card for each way to get in touch, with waiting time, hours and one button. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/contact-channels-grid.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/contact-channels-grid.jpg)
-- landing-pages/long-scrolling-landing-page (not in the index yet)
+- Long scrolling landing page (`landing-pages/long-scrolling-landing-page`): Scroll through one page: promise, how it works, features, proof, price, questions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/long-scrolling-landing-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/landing-pages/previews/long-scrolling-landing-page.jpg)
 
 ### 2. Team page (`about-pages/team-page`)
 
@@ -489,7 +489,7 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- landing-pages (not in the index yet)
+- Landing pages (`landing-pages`): Tell a visitor what this is, who it is for and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md)
 - footers (not in the index yet)
 - Navbars (`navbars`): See where you are and get to the main pages, search and your account. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md)
 
