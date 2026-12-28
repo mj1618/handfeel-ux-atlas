@@ -4,7 +4,7 @@
 Search and tick boxes at the side narrow a long list of posts.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Resource centres, guides and research with 100 posts and more, where people come with a question
 - Avoid when: There are fewer than about 60 posts, or most readers only want to know what is new
@@ -22,7 +22,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. What is on, as tokens with a cross, and Clear all
 5. Number of posts as a heading, and Sort on the right: Newest, Oldest, Shortest, and Best match while there is a search
 6. Rows: title at 17 px strong, summary, then topic, date, minutes and language
-7. Show 20 more, and "20 of 240"
+7. Show 20 more, and "20 of 240". The last press shows all that is left, up to 30, never one post
 
 ## Flow
 
@@ -94,3 +94,12 @@ The column goes away. A Filters button stands beside the search box and says how
 - [Blog list by year](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/dated-text-list.md): All posts as plain dated rows under their year, with no pictures.
 - [Results with filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
 - [Blog with category sections](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/sections-by-topic.md): Each category has its own row with three chosen posts and a link to all.
+
+## Tested by agents, not by people
+
+- Feel: A precise tool. Best with a question in mind, a little cold without one.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 6.3 of 7
+- Easy: Getting paid and 2023 cut 240 posts to six; The only page where short posts can be asked for: Under 5 min; The number of posts is right beside each box, so there are no dead ends
+- Hard: On a phone every question starts with Filters and ends with Show posts: four to five presses; Year is below the first screen at 1280 by 800, and ticking it down there leaves the first results above the window
+- Still open: On a very fast double press on Filters the second press can tick a box in the sheet that opens; Search needs the words of the title: "late payment" finds nothing
+- Verdict: ship

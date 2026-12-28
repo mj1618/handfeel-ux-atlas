@@ -90,7 +90,7 @@
   @media (max-width: 720px) {
     .mast { grid-template-columns: minmax(0, 1fr); gap: 0; } .mast h1 { font-size: 28px; line-height: 34px; order: -1; } .mast .ui-control { width: 100%; margin-top: var(--sp-3); }
     .front, .front.is-live, .front.is-quiet, .tier, .low, .is-live .s1 { display: flex; flex-direction: column; gap: 0; } .front > *::before { display: none; } .front > div, .tier { display: contents; }
-    .front { margin-top: var(--sp-5); } .story { order: var(--o); } .front .story + .story, .front .story, .tier .story, .is-quiet .story + .story { margin: 0; padding: var(--sp-4) 0; border: 0; border-top: 1px solid var(--line); } .front .s1, .front .story.s1 { padding-top: 0; border-top: 0; }
+    .front { margin-top: var(--sp-5); } .story { order: var(--o); } .front .story + .story, .front .story, .tier .story, .tier .story + .story, .is-quiet .story + .story { margin: 0; padding: var(--sp-4) 0; border: 0; border-top: 1px solid var(--line); } .front .s1, .front .story.s1 { padding-top: 0; border-top: 0; }
     .kicker { display: none; } .s1 h2, .is-live .s1 h2 { font-size: 30px; line-height: 35px; } .s2 h3, .is-quiet h3 { font-size: 20px; line-height: 26px; }
     .s2 { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 0 var(--sp-4); align-items: start; } .s2 .frame { order: 1; aspect-ratio: 1; margin: 0; } .s3 .frame { display: none; }
     .low { margin-top: 0; gap: var(--sp-6); padding-top: var(--sp-5); } .low .row { grid-template-columns: 28px minmax(0, 1fr) auto; } .low .row > div { grid-column: auto; order: 0; }
@@ -111,7 +111,7 @@
 </div>
 <div class="wrap" id="post" hidden></div>
 </main>
-<footer class="foot"><div class="wrap"><form id="foot-form"><label for="mail">Our best posts, once a month</label><input class="ui-input" id="mail" type="email" autocomplete="email" placeholder="you@company.example" aria-label="Your email"><button class="ui-btn">Subscribe</button></form>
+<footer class="foot"><div class="wrap"><form id="foot-form"><label for="mail">Our best posts, once a month</label><input class="ui-input" id="mail" type="email" autocomplete="email" placeholder="you@company.example" aria-label="Your email"><button class="ui-btn ui-btn--lg">Subscribe</button></form>
   <nav aria-label="Blog links"><a class="ui-link ui-link--quiet" href="#/">RSS feed</a><a class="ui-link ui-link--quiet" href="#/">Write for us</a><a class="ui-link ui-link--quiet" href="#/">Privacy</a></nav></div></footer>
 <script>
 /* Data and pictures: the same in all layouts of this type */
@@ -437,8 +437,9 @@ const topicTabs = (now, set = P) => `<nav class="ui-tabs topics" aria-label="Top
 function find(q, topic, set = P) {
   const inTopic = topic ? set.filter(p => p.topic === topic) : set;
   if (!q.trim()) return inTopic;
-  const hit = inTopic.filter(p => ui.matches([p.title, p.line, TOPIC[p.topic].name, p.trade, p.year, LANG[p.lang] || ''].join(' '), q));
-  const inTitle = p => ui.matches(p.title, q);
+  const one = q.trim().split(/\s+/).map(w => w.length > 4 ? w.replace(/e?s$/i, '') : w).join(' ');   /* taxes finds tax */
+  const hit = inTopic.filter(p => ui.matches([p.title, p.line, TOPIC[p.topic].name, p.trade, p.year, LANG[p.lang] || ''].join(' '), one));
+  const inTitle = p => ui.matches(p.title, one);
   return hit.filter(inTitle).concat(hit.filter(p => !inTitle(p)));
 }
 const nothing = (q, topic) => `<div class="ui-empty"><i data-ui-icon="search"></i><h3>Nothing about “${esc(q)}”${topic ? ` in ${TOPIC[topic].name}` : ''}</h3><p>Try one word, such as invoice, GST or hiring.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-all>Show all posts${topic ? ` in ${TOPIC[topic].name}` : ''}</button></div></div>`;
@@ -448,7 +449,9 @@ function results(q, topic) {
   if (!hit.length) return nothing(q, topic);
   return `<div class="found"><h2>${plural(hit.length, 'post')}${q.trim() ? ` about “${esc(q.trim())}”` : ''}${where}</h2></div><ol class="rows">${hit.slice(0, shownRows).map(p => row(p, { q })).join('')}</ol>${moreRows(hit.length)}`;
 }
-const moreRows = n => n > shownRows ? `<div class="more"><button class="ui-btn" type="button" data-more>Show ${Math.min(20, n - shownRows)} more</button><span class="ui-muted">${shownRows} of ${n}</span></div>` : '';
+/* The last step takes what is left: never a button for one more post */
+const step = n => n - shownRows <= 30 ? n - shownRows : 20;
+const moreRows = n => n > shownRows ? `<div class="more"><button class="ui-btn" type="button" data-more="${step(n)}">Show ${step(n)} more</button><span class="ui-muted">${shownRows} of ${n}</span></div>` : '';
 
 /* ---------- the article, the same behind every layout ---------- */
 const BODY = {
@@ -496,7 +499,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.matches('[data-retry]')) ui.setState('default');
   if (b.matches('[data-all]')) { const i = $('#q'); if (i) { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); i.focus(); } }
-  if (b.matches('[data-more]')) { const n = shownRows; shownRows += 20; again(); const a = $$('#index .rows .row .t')[n]; if (a) a.focus({ preventScroll: true }); }
+  if (b.matches('[data-more]')) { const n = shownRows; shownRows += +b.dataset.more; again(); const a = $$('#index .rows .t')[n]; if (a) a.focus({ preventScroll: true }); }
 });
 /* A state of the demo may open on another address */
 const START = {};
@@ -536,9 +539,11 @@ const also = `<ul class="also">${PLAN.also.map(id => { const p = get(id); return
 const low = `<div class="low"><section><h2>Most read this week</h2><ol class="rows">${MOST.map((id, i) => { const p = get(id); return `<li class="row" data-id="${id}"><span class="n">${i + 1}</span><div>${link(p)}</div><span class="side">${p.min} min</span></li>`; }).join('')}</ol></section>
   <section><h2>For the start of the year</h2><ul class="rows">${AGAIN.map(id => { const p = get(id); return `<li class="row is-old" data-id="${id}"><div>${link(p)}</div><span class="side">${p.year}</span></li>`; }).join('')}</ul></section></div>
   <p class="end"><a class="ui-btn" href="#/all/posts">All 240 posts by date</a></p>`;
+/* On a phone the chosen topic stays in sight */
+const showTopic = () => { const a = $('.topics [aria-current]'), n = a?.parentElement; if (n && n.scrollWidth > n.clientWidth) n.scrollLeft += a.getBoundingClientRect().right > n.getBoundingClientRect().right - 48 || n.scrollLeft ? a.getBoundingClientRect().left - n.getBoundingClientRect().left - 72 : 0; };
 function render(r) {
   const s = ui.state, q = $('#q').value.trim(), page = $('#page');
-  $('#tabs').innerHTML = topicTabs(r.topic).replace(/>All <span[^]*?<\/span>/, '>Front page').replace(/ <span class="ui-tab__n">\d+<\/span>/g, ''); $('#tabs').hidden = $('#searchbox').hidden = s === 'error';
+  $('#tabs').innerHTML = topicTabs(r.topic).replace(/>All <span[^]*?<\/span>/, '>Front page').replace(/ <span class="ui-tab__n">\d+<\/span>/g, ''); showTopic(); $('#tabs').hidden = $('#searchbox').hidden = s === 'error';
   if (s === 'error') { page.innerHTML = broken(); return; }
   if (q || r.topic || r.all) { page.innerHTML = results(q, r.topic); return; }
   const lead = get(PLAN.lead[0]), live = '2026-12-28-live';

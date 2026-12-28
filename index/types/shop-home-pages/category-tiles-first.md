@@ -4,12 +4,12 @@
 A picture tile for each category, with links to its subcategories.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Wide ranges and first visits: people who know what kind of thing they want, but not which one
 - Avoid when: There are fewer than four categories, or people come for news
 - Gains: The whole range is understood in one look; One press to a narrow shelf, such as long lines, without opening a menu; Hardly any upkeep: categories change once a year
-- Costs: No reason to buy today: offers come second; No product with a price and a button in the first screen; Looks the same on every visit
+- Costs: No reason to buy today: offers come second; No product with a price and a button before the second or third screen; Looks the same on every visit
 - Seen in: Toolstation: categories by trade lead a range of more than 25,000 things, Preline: category discovery cards are a block type of their own
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/category-tiles-first.html (add `?state=many-categories`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/category-tiles-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/category-tiles-first-phone.jpg)
@@ -41,8 +41,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Counts and lowest prices come from what is in stock now
 - More than 12 categories: tiles shrink to one row of the 8 largest, and a list of all of them from A to Z with counts follows at once
 - The card is one link to the product. Its button is separate: Add for things without a size, Size for the rest. Size opens the sizes, and picking one adds it. That is one or two presses without leaving the page
-- Adding never leaves the page or opens the basket. A message says what was added and its price, with See basket in it, and the number on the basket goes up
-- Coming back from a product or a list restores the same scroll position and the same filters
+- Adding never leaves the page or opens the basket. A message says what was added and its price, with See basket in it, and the number on the basket goes up. One message at a time, and it goes when another page opens, so it never lies over a link there
+- Coming back from a product or a list restores the same scroll position and the same filters. The logo starts afresh: top of the page, nothing filtered
 
 ## States
 
@@ -89,3 +89,12 @@ Tiles become compact, two across and 92 px high, with the picture at the right e
 - [Search and product finder](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/search-and-filter-home.md): A large search box and a size finder take the place of the banner.
 - [All products grid](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/all-products-on-the-front-page.md): The whole shop as one grid with prices; pressing a category filters it.
 - [Mega menu](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
+
+## Tested by agents, not by people
+
+- Feel: A clear shop directory. You know at once what they have and where to press.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 5.9 of 7
+- Easy: All eight categories with number and lowest price in the first screen, at both widths; Rain coats, Fish and Long lines are one press from the front page on a desktop
+- Hard: The first product with a button is 2.0 screens down, 1.7 on a phone; On a phone the links to subcategories are gone, so the leash takes one press more
+- Still open: Rain under Shop by need shows 3 products, one card each, while Rain coats shows 18, one card for each colour
+- Verdict: ship

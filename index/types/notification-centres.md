@@ -23,33 +23,33 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Notification inbox page | Hundreds | Yes, with Done or Later | 1, and the next one opens | The newest, or “Needs me” | Large |
 | Grouped notifications | Hundreds, about 20 topics | No, but noise is muted | 1 to unfold, 2 to open | The topic with the latest update | Medium |
 | Actionable notifications | About 10 questions | Questions yes, news marked read | 1 for yes, 2 for no | Questions, then news | Medium |
-| While you were away summary | Any number, in 5 sentences | Yes, in one press | 0 to know, 1 to act | What needs you | Large |
+| While you were away summary | Any number, in 5 sentences | Yes, in one press | 0 to know, 2 to answer | What needs you | Large |
 
 ## Options
 
 ### 1. Notification bell dropdown (`list-from-the-bell`)
 
-A list opens under the bell, new ones first. Press one to go there. Best for: Most products: a few notifications a day, and work that happens on other pages. Avoid when: Handling notifications is the work itself, or people get more than about 20 a day. In the test: Familiar and quick for a handful. With 312 waiting, the panel stops helping and the page behind it takes over.
+A list opens under the bell, new ones first. Press one to go there. Best for: Most products: a few notifications a day, and work that happens on other pages. Avoid when: Handling notifications is the work itself, or people get more than about 20 a day. In the test: Nothing to learn, and quick for a handful. Weak at keeping something for later: only a small dot remains.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/list-from-the-bell.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/list-from-the-bell-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/list-from-the-bell.html)
 
 ### 2. Notification inbox page (`inbox-to-work-through`)
 
-A list with the open item beside it. Mark each one Done or Later. Best for: People who get dozens a day and answer for each one: project leads, support, editors, maintainers. Avoid when: People get a few a week: an empty page with three tabs is more work than a bell. In the test: Like good mail: it pulls you from one item to the next, and one press leaves only what needs you.
+A list with the open item beside it. Mark each one Done or Later. Best for: People who get dozens a day and answer for each one: project leads, support, editors, maintainers. Avoid when: People get a few a week: an empty page with three tabs is more work than a bell. In the test: Like good mail. Each press deals with one item and brings up the next, and tomorrow is a real answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/inbox-to-work-through.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/inbox-to-work-through.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/inbox-to-work-through-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/inbox-to-work-through.html)
 
 ### 3. Grouped notifications (`grouped-by-thing`)
 
-All updates about one task are one row with a count. Unfold it, or mute it. Best for: Products where a few busy tasks, tickets or threads make most of the noise. Avoid when: Events are rare and unrelated: every group would hold one line. In the test: Calm. A noisy task takes no more room than a quiet one, and turning it down is easy.
+All updates about one task are one row with a count. Unfold it, or mute it. Best for: Products where a few busy tasks, tickets or threads make most of the noise. Avoid when: Events are rare and unrelated: every group would hold one line. In the test: Calm and even. The loudest task takes one row, and silencing it is the easiest of all options.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/grouped-by-thing.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/grouped-by-thing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/grouped-by-thing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/grouped-by-thing.html)
 
 ### 4. Actionable notifications (`answer-on-the-spot`)
 
-Approve, decline or reply with buttons in the row. Best for: Invitations, bookings, access requests, leave, and other questions with a short answer. Avoid when: The answer needs proof or costs a lot: then lead to the page where the figures are. In the test: The fastest yes of all: read, press, done, with Undo in the same place. News is an afterthought.
+Approve, decline or reply with buttons in the row. Best for: Invitations, bookings, access requests, leave, and other questions with a short answer. Avoid when: The answer needs proof or costs a lot: then lead to the page where the figures are. In the test: The fastest yes, and a question stays until it has an answer. News is far away, most of all on a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/answer-on-the-spot.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/answer-on-the-spot.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/answer-on-the-spot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/answer-on-the-spot.html)
 
 ### 5. While you were away summary (`since-you-were-here`)
 
-After days away, a few sentences say what changed and what needs you. Best for: People who come back after days or weeks: managers, clients, part-time staff, people back from holiday. Avoid when: People have the product open all day, or need every single event for the record. In the test: Like a colleague telling you what you missed. Clear in seconds, and no use for anything finer.
+After days away, a few sentences say what changed and what needs you. Best for: People who come back after days or weeks: managers, clients, part-time staff, people back from holiday. Avoid when: People have the product open all day, or need every single event for the record. In the test: Like a colleague telling you what you missed. Clear at once, and no use for anything finer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/since-you-were-here.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/since-you-were-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/since-you-were-here-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/since-you-were-here.html)
 
 ## Pitfalls
@@ -57,6 +57,7 @@ After days away, a few sentences say what changed and what needs you. Best for: 
 - The bell counts something else than the list shows. Decide what the number means, and give the group “New” exactly that many rows
 - “Needs your answer” disappears because the row was opened or marked as read. It goes only when the answer is given
 - The notification says “asks for leave”, and the page it opens has no Approve button
+- A double press takes the answer back, because Undo or the focus lands where Approve was. Put both somewhere else
 - Opening the panel marks everything as read, so an unread item is lost by looking. Seen and read are two states
 - “Mark all as read” without Undo
 - New rows push the list down while somebody reads or aims. Let them wait behind a button
@@ -70,26 +71,26 @@ After days away, a few sentences say what changed and what needs you. Best for: 
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Most products, with a few notifications a day: **Notification bell dropdown**. One press to the task, Undo for “Mark all as read”, and nothing to learn. All five goals were reached
-- Best for Dozens a day that all have to be dealt with: **Notification inbox page**. One press cut 312 items to the 3 that need an answer. The bell dropdown took three presses for the same
-- Best for A few busy tasks or threads that make most of the noise: **Grouped notifications**. 312 updates were 9 rows, and one task was muted in two presses with an end date
-- Best for Notifications that are mostly yes-or-no questions: **Actionable notifications**. One press approved the leave at both widths. The bell took two and grouped rows three
-- Best for People who come back after days or weeks: **While you were away summary**. What needs them was on top without a press, also after a month. It was the only one where muting was not possible, so keep a bell
+- Best for Most products, with a few notifications a day: **Notification bell dropdown**. One press to the task, one to clear all, and no wrong turn in any goal. Its weak spot was keeping something for tomorrow: four presses for a small dot
+- Best for Dozens a day that all have to be dealt with: **Notification inbox page**. The only one that brings an item back at a time you choose, in three presses. The next item opens by itself after Done
+- Best for A few busy tasks or threads that make most of the noise: **Grouped notifications**. 17 updates about one design were one row, and it was muted in two presses with an end date. A single request took three presses, the most of all
+- Best for Notifications that are mostly yes-or-no questions: **Actionable notifications**. One press approved the leave at both widths. The bell took two and grouped rows three. News needs a long scroll on a phone
+- Best for People who come back after days or weeks: **While you were away summary**. What happened and what needs them was readable without a press. It was the only one that could not mute, so keep a bell
 
 Goals:
-1. Customers cannot pay from their phones. Find out when that will be over, and get to the full story.
-2. Somebody in my team wants a week off. Say it is fine.
-3. I have seen it all. Clear the marks, then bring them back because that was too quick.
-4. One item keeps buzzing me. Silence only that one.
-5. Hard: I was gone for weeks and there is a huge pile. Which ones cannot go on without me?
+1. Let my colleague have her holiday in the first week of the year.
+2. Does the shop work on phones again? Take me to where they talk about it.
+3. I know all this now. Get rid of the marks in one go.
+4. One subject chatters too much. I do not want to hear about it, but the rest must keep coming.
+5. Hard: I opened the price question by mistake and have no time today. It must still stand out tomorrow.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
 | Notification bell dropdown | 5/5 | 2 | 5/5 | 6 | 5/5 | 2 | 5/5 | 6 | 0 |
-| Notification inbox page | 5/5 | 1.6 | 5/5 | 6.2 | 5/5 | 1.8 | 5/5 | 6 | 0 |
-| Grouped notifications | 5/5 | 1.8 | 5/5 | 6 | 5/5 | 1.8 | 5/5 | 5.8 | 0 |
-| Actionable notifications | 5/5 | 1.2 | 5/5 | 5.8 | 5/5 | 1.2 | 5/5 | 4.8 | 0 |
-| While you were away summary | 4/5 | 1.2 | 4/5 | 5.2 | 4/5 | 1.2 | 4/5 | 5.2 | 0 |
+| Notification inbox page | 5/5 | 1.8 | 5/5 | 6.2 | 5/5 | 2 | 5/5 | 6 | 0 |
+| Grouped notifications | 5/5 | 2.2 | 5/5 | 6 | 5/5 | 2.2 | 5/5 | 6 | 0 |
+| Actionable notifications | 5/5 | 1.4 | 5/5 | 5.8 | 5/5 | 1.4 | 5/5 | 4.8 | 0 |
+| While you were away summary | 4/5 | 1.4 | 4/5 | 5.2 | 4/5 | 1.4 | 4/5 | 5 | 0 |
 
 ## Often used with it
 

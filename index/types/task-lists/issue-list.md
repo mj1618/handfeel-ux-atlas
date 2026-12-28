@@ -8,7 +8,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that sort and hand out many tasks every day.
 - Avoid when: People have a handful of tasks, or never change status and priority.
-- Gains: Many tasks on one screen; Status, priority and person change without opening; Several tasks change at once
+- Gains: Many tasks on one screen; Status, priority, person and date change without opening; Several tasks change at once
 - Costs: Small marks have to be learned; Rows are dense on a phone; Says little about time or order of work
 - Seen in: Linear, GitHub
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/issue-list.html (add `?state=selected`, `?state=by-person`, `?state=nothing-found`, `?state=many`)
@@ -19,22 +19,23 @@ Rebuild it with the product's own components. Not tested yet.
 1. Top line: title, search, group by Status, Person or Priority, New task
 2. Group heading with the number and a plus that adds inside the group
 3. Row: select box, priority, number, status mark, title, what it waits for, label, date, person
-4. Bar at the bottom while something is selected: number, Status, Person, Priority, close
-5. Side panel that shows one task beside the list
+4. Bar at the bottom while something is selected: number, Status, Give to, Priority, Due, Delete, close
+5. Side panel that shows one task beside the list. Status, priority, person and date change there too; "Waits for" names the other task, who has it and when it is due
 
 ## Flow
 
 1. Move with J and K or the pointer
 2. Press the status mark, or S, and choose. The row goes to its new group and keeps the focus
-3. Select several with X or Shift and the arrows, then change them together from the bar
-4. Enter or a press on the title opens the task beside the list; closing it returns to the row
+3. Press the date, or D, for today, tomorrow, Friday, next Monday or a calendar. A row without a date shows a calendar mark there
+4. Select several with X or Shift and the arrows, then change them together from the bar
+5. Enter or a press on the title opens the task beside the list; closing it returns to the row
 
 ## Behaviour
 
 - Inside a group: priority first, then due date
 - The Done group starts folded
 - Search narrows all groups and hides empty ones
-- A new task takes the value of the group it was added in
+- A new task takes the value of the group it was added in, appears right under the field and is lit for a moment. A day in the words stays plain text
 - Grouping and folds are remembered per person
 - Every change offers Undo; a change to many has one Undo
 - Large groups show 60 rows, then "Show more"
@@ -52,13 +53,13 @@ Rebuild it with the product's own components. Not tested yet.
 - Arrow right, left: the controls inside the row
 - Enter: open beside the list
 - X: select. Shift + arrows: select a range. Cmd or Ctrl + A: all
-- S, P, A: status, priority, person
+- S, P, A, D: status, priority, person, due date
 - C: new task. /: search
 - Escape: close, then clear the selection
 
 ## On a phone
 
-Two-line rows: title, then marks, person and date. A Select button shows the boxes and the bar at the bottom. Opening a task fills the screen.
+Two-line rows: title, then marks, person and date. A Select button shows the boxes and the bar at the bottom, in two lines so that all its buttons fit. Opening a task fills the screen.
 
 ## Accessibility
 

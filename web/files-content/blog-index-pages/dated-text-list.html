@@ -78,7 +78,7 @@
     #years a[aria-current] { background: none; box-shadow: inset 0 -2px var(--text); border-radius: 0; }
     .year h2 { position: static; padding-top: var(--sp-4); }
   }
-  @media (max-width: 640px) { .year .row, .is-flat .row { grid-template-columns: auto auto 1fr; padding: 11px 0; } .year .row.is-short { grid-template-columns: 52px minmax(0, 1fr) 48px; padding: 10px 0; gap: 0 var(--sp-2); } .year .row.is-short > div { grid-column: auto; order: 0; } .year .row.is-short .side:nth-of-type(2) { display: none; } .year .row.is-short .side:last-child { text-align: right; } }
+  @media (max-width: 640px) { .year .row, .is-flat .row { grid-template-columns: auto auto 1fr; padding: 11px 0; } .year .row.is-short { padding: 9px 0; } .year .row.is-brief { grid-template-columns: 52px minmax(0, 1fr) 48px; padding: 10px 0; gap: 0 var(--sp-2); } .year .row.is-brief > div { grid-column: auto; order: 0; } .year .row.is-brief .side:nth-of-type(2) { display: none; } .year .row.is-brief .side:last-child { text-align: right; } }
 </style>
 </head>
 <body>
@@ -94,7 +94,7 @@
 </div>
 <div class="wrap" id="post" hidden></div>
 </main>
-<footer class="foot"><div class="wrap"><form id="foot-form"><label for="mail">Our best posts, once a month</label><input class="ui-input" id="mail" type="email" autocomplete="email" placeholder="you@company.example" aria-label="Your email"><button class="ui-btn">Subscribe</button></form>
+<footer class="foot"><div class="wrap"><form id="foot-form"><label for="mail">Our best posts, once a month</label><input class="ui-input" id="mail" type="email" autocomplete="email" placeholder="you@company.example" aria-label="Your email"><button class="ui-btn ui-btn--lg">Subscribe</button></form>
   <nav aria-label="Blog links"><a class="ui-link ui-link--quiet" href="#/">RSS feed</a><a class="ui-link ui-link--quiet" href="#/">Write for us</a><a class="ui-link ui-link--quiet" href="#/">Privacy</a></nav></div></footer>
 <script>
 /* Data and pictures: the same in all layouts of this type */
@@ -420,8 +420,9 @@ const topicTabs = (now, set = P) => `<nav class="ui-tabs topics" aria-label="Top
 function find(q, topic, set = P) {
   const inTopic = topic ? set.filter(p => p.topic === topic) : set;
   if (!q.trim()) return inTopic;
-  const hit = inTopic.filter(p => ui.matches([p.title, p.line, TOPIC[p.topic].name, p.trade, p.year, LANG[p.lang] || ''].join(' '), q));
-  const inTitle = p => ui.matches(p.title, q);
+  const one = q.trim().split(/\s+/).map(w => w.length > 4 ? w.replace(/e?s$/i, '') : w).join(' ');   /* taxes finds tax */
+  const hit = inTopic.filter(p => ui.matches([p.title, p.line, TOPIC[p.topic].name, p.trade, p.year, LANG[p.lang] || ''].join(' '), one));
+  const inTitle = p => ui.matches(p.title, one);
   return hit.filter(inTitle).concat(hit.filter(p => !inTitle(p)));
 }
 const nothing = (q, topic) => `<div class="ui-empty"><i data-ui-icon="search"></i><h3>Nothing about “${esc(q)}”${topic ? ` in ${TOPIC[topic].name}` : ''}</h3><p>Try one word, such as invoice, GST or hiring.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-all>Show all posts${topic ? ` in ${TOPIC[topic].name}` : ''}</button></div></div>`;
@@ -431,7 +432,9 @@ function results(q, topic) {
   if (!hit.length) return nothing(q, topic);
   return `<div class="found"><h2>${plural(hit.length, 'post')}${q.trim() ? ` about “${esc(q.trim())}”` : ''}${where}</h2></div><ol class="rows">${hit.slice(0, shownRows).map(p => row(p, { q })).join('')}</ol>${moreRows(hit.length)}`;
 }
-const moreRows = n => n > shownRows ? `<div class="more"><button class="ui-btn" type="button" data-more>Show ${Math.min(20, n - shownRows)} more</button><span class="ui-muted">${shownRows} of ${n}</span></div>` : '';
+/* The last step takes what is left: never a button for one more post */
+const step = n => n - shownRows <= 30 ? n - shownRows : 20;
+const moreRows = n => n > shownRows ? `<div class="more"><button class="ui-btn" type="button" data-more="${step(n)}">Show ${step(n)} more</button><span class="ui-muted">${shownRows} of ${n}</span></div>` : '';
 
 /* ---------- the article, the same behind every layout ---------- */
 const BODY = {
@@ -479,7 +482,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.matches('[data-retry]')) ui.setState('default');
   if (b.matches('[data-all]')) { const i = $('#q'); if (i) { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); i.focus(); } }
-  if (b.matches('[data-more]')) { const n = shownRows; shownRows += 20; again(); const a = $$('#index .rows .row .t')[n]; if (a) a.focus({ preventScroll: true }); }
+  if (b.matches('[data-more]')) { const n = shownRows; shownRows += +b.dataset.more; again(); const a = $$('#index .rows .t')[n]; if (a) a.focus({ preventScroll: true }); }
 });
 /* A state of the demo may open on another address */
 const START = {};
@@ -506,13 +509,15 @@ const ONE = ['2026-12-27', '2025-01-02', '2024-01-05', '2023-09-22', '2022-04-15
 let brief = false;
 START.filtered = '#/topic/tax'; START['by-year'] = '#/year/2021';
 $('#searchbox').innerHTML = searchBox();
+/* On a phone the chosen topic stays in sight */
+const showTopic = () => { const a = $('.topics [aria-current]'), n = a?.parentElement; if (n && n.scrollWidth > n.clientWidth) n.scrollLeft += a.getBoundingClientRect().right > n.getBoundingClientRect().right - 48 || n.scrollLeft ? a.getBoundingClientRect().left - n.getBoundingClientRect().left - 72 : 0; };
 function render(r) {
   const s = ui.state, single = s === 'one-a-year';
   $('#searchbox').hidden = $('#tabs').hidden = single || s === 'error'; $('#howmany').textContent = single || s === 'error' ? '' : '240 posts since 2019.';
   $('.book').classList.toggle('is-single', single || s === 'error'); $('#years').hidden = single || s === 'error';
   if (s === 'error') { $('#page').innerHTML = broken(); return; }
   if (single) { $('#page').innerHTML = `<ol class="rows is-flat">${ONE.map(id => row(get(id))).join('')}</ol>`; return; }
-  $('#tabs').innerHTML = topicTabs(r.topic);
+  const q = $('#q').value.trim(); $('#tabs').innerHTML = topicTabs(r.topic, q ? find(q) : P); showTopic();
   draw(r.topic);
   if (r.year) setTimeout(() => jump(r.year), 0);
 }
@@ -523,7 +528,7 @@ function draw(topic) {
   if (!list.length) { $('#page').innerHTML = nothing(q, topic); return; }
   const what = q || topic ? `${plural(list.length, 'post')}${q ? ` about “${esc(q)}”` : ''}${topic ? ` in ${TOPIC[topic].name}` : ''}` : 'Newest first';
   $('#page').innerHTML = `<div class="bar"><p>${what}</p><span class="ui-segment" role="group" aria-label="How much to show"><button type="button" value="full" aria-pressed="${!brief}">With summaries</button><button type="button" value="brief" aria-pressed="${brief}">Titles only</button></span></div>` +
-    years.filter(([, l]) => l.length).map(([y, l]) => `<section class="year" id="y${y}"><h2 tabindex="-1">${y} <small>${plural(l.length, 'post')}</small></h2><ol class="rows">${l.map(p => row(brief ? { ...p, line: '' } : p, { q }).replace('class="row', `class="row${brief || !p.line ? ' is-short' : ''}`).replace(/ (20\d\d)<\/time>/, '</time>')).join('')}</ol></section>`).join('');
+    years.filter(([, l]) => l.length).map(([y, l]) => `<section class="year" id="y${y}"><h2 tabindex="-1">${y} <small>${plural(l.length, 'post')}</small></h2><ol class="rows">${l.map(p => row(brief ? { ...p, line: '' } : p, { q }).replace('class="row', `class="row${brief || !p.line ? ' is-short' : ''}${brief ? ' is-brief' : ''}`).replace(/ (20\d\d)<\/time>/, '</time>')).join('')}</ol></section>`).join('');
   follow();
 }
 function jump(y) { const s = $('#y' + y); if (!s) return; const phone = innerWidth <= 860; window.scrollTo(0, s.getBoundingClientRect().top + scrollY - (phone ? 100 : 0)); s.querySelector('h2').focus({ preventScroll: true }); follow(y); }

@@ -3,7 +3,7 @@
 
 See what is new and pick something worth reading.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 64 of 100, which is how likely a normal product needs this. Also called: blog home, blog index, blog listing page, post list, article list, news page, magazine home page, news front page, resource centre, content hub, newsletter archive, insights page.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -11,52 +11,52 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If A company blog where most posts have a picture: **Featured post with card grid** (`featured-post-and-grid`). One post is clearly the one to read, and the page looks full with only ten posts.
 - If posts have no pictures, or readers scan titles: engineering, essays, notices: **Blog list by year** (`dated-text-list`). It shows the most titles on a screen, any year is one click away, and it needs no upkeep. Also the safe start with three posts.
-- If there are 100 posts or more and people come with a question: **Resource library with filters** (`library-with-filters`). Two ticks cut 240 posts to five. No other layout here can combine topic, type of business and reading time.
+- If there are 100 posts or more and people come with a question: **Resource library with filters** (`library-with-filters`). Two ticks cut 240 posts to six. No other layout here can combine topic, type of business and reading time.
 - If different readers want different topics, and your best posts are old: **Blog with category sections** (`sections-by-topic`). Each topic keeps its best three in view, whatever was published last.
 - If the email is the product and the page has to win subscribers: **Newsletter archive with sign-up** (`newsletter-archive-with-sign-up`). People read a whole issue beside the form, which is better proof than a promise about it.
 - If several new stories a day, and an editor who ranks them: **News front page** (`newspaper-front-page`). Size shows what matters. Without daily editing the sizes soon mean nothing.
 
 ## Compare
 
-| Option | Seen first | Titles on one desktop screen | Finding a post from 2021 | Works without pictures | Upkeep | Best number of posts |
-|---|---|---|---|---|---|---|
-| Featured post with card grid | One large post | 1 | Search only | Yes, but plain | A picture per post | 3 to 200 |
-| Blog list by year | The newest post | 8, or 14 without summaries | One click on 2021 | Made for it | None | 1 to 1,000 |
-| Resource library with filters | Search and filters | 5 | Tick 2021, then a topic | Made for it | Labels on every post | 100 to 10,000 |
-| Blog with category sections | Three newest, then topics | 6 | Open its topic, or search | Yes, but plain | Three picks per topic | 30 to 500 |
-| Newsletter archive with sign-up | One whole issue, sign-up form | 1 issue | Search only | Made for it | One issue a month | 5 to 300 issues |
-| News front page | The top story | 11, in three sizes | Search only | Lead needs one | Every day | 500 or more |
+| Option | Seen first | Titles on one desktop screen | See all 41 posts on tax | Finding a post from 2021 | Works without pictures | Upkeep | Best number of posts |
+|---|---|---|---|---|---|---|---|
+| Featured post with card grid | One large post | 1 | 3 presses | Search only | Yes, but plain | A picture per post | 3 to 200 |
+| Blog list by year | The newest post | 8, or 15 titles only | 1 press | One click on 2021 | Made for it | None | 1 to 1,000 |
+| Resource library with filters | Search and filters | 5 | 2 presses, 4 on a phone | Tick 2021, then a topic | Made for it | Labels on every post | 100 to 10,000 |
+| Blog with category sections | Three newest, then topics | 6 | 3 presses | Open its topic, or search | Yes, but plain | Three picks per topic | 30 to 500 |
+| Newsletter archive with sign-up | One whole issue, sign-up form | 1 issue | By search only, no topics | Search only | Made for it | One issue a month | 5 to 300 issues |
+| News front page | The top story | 11, in three sizes | 2 presses | Search only | Lead needs one | Every day | 500 or more |
 
 ## Options
 
 ### 1. Featured post with card grid (`featured-post-and-grid`)
 
-One large post at the top, then all others as cards with pictures. Best for: Company blogs and magazines with a real picture for most posts and a new one every week or two. Avoid when: Most posts are short notes, or nobody makes pictures. Use the list by year.
+One large post at the top, then all others as cards with pictures. Best for: Company blogs and magazines with a real picture for most posts and a new one every week or two. Avoid when: Most posts are short notes, or nobody makes pictures. Use the list by year. In the test: Inviting. It says what to read, but the big post is not the newest one.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/featured-post-and-grid.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/featured-post-and-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/featured-post-and-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/featured-post-and-grid.html)
 
 ### 2. Blog list by year (`dated-text-list`)
 
-All posts as plain dated rows under their year, with no pictures. Best for: Engineering notes, essays, public notices and writers: anywhere the title does the work and there are no pictures. Avoid when: People have to be tempted by how something looks, as with travel, food or fashion.
+All posts as plain dated rows under their year, with no pictures. Best for: Engineering notes, essays, public notices and writers: anywhere the title does the work and there are no pictures. Avoid when: People have to be tempted by how something looks, as with travel, food or fashion. In the test: Fast and plain. Everything is where the date says it is.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/dated-text-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/dated-text-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/dated-text-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/dated-text-list.html)
 
 ### 3. Resource library with filters (`library-with-filters`)
 
-Search and tick boxes at the side narrow a long list of posts. Best for: Resource centres, guides and research with 100 posts and more, where people come with a question. Avoid when: There are fewer than about 60 posts, or most readers only want to know what is new.
+Search and tick boxes at the side narrow a long list of posts. Best for: Resource centres, guides and research with 100 posts and more, where people come with a question. Avoid when: There are fewer than about 60 posts, or most readers only want to know what is new. In the test: A precise tool. Best with a question in mind, a little cold without one.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/library-with-filters.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/library-with-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/library-with-filters-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/library-with-filters.html)
 
 ### 4. Blog with category sections (`sections-by-topic`)
 
-Each category has its own row with three chosen posts and a link to all. Best for: Blogs with four to eight clear subjects, readers who care about one or two of them, and posts that stay true for years. Avoid when: There is one subject, or the news of the day is what counts.
+Each category has its own row with three chosen posts and a link to all. Best for: Blogs with four to eight clear subjects, readers who care about one or two of them, and posts that stay true for years. Avoid when: There is one subject, or the news of the day is what counts. In the test: A good host. It shows what there is, and old posts get their place.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/sections-by-topic.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/sections-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/sections-by-topic-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/sections-by-topic.html)
 
 ### 5. Newsletter archive with sign-up (`newsletter-archive-with-sign-up`)
 
-Read the latest issue in full beside the sign-up form, with past issues below. Best for: Companies and writers whose main channel is an email sent on a fixed day. Avoid when: Several people publish at different times, or nobody can promise a rhythm.
+Read the latest issue in full beside the sign-up form, with past issues below. Best for: Companies and writers whose main channel is an email sent on a fixed day. Avoid when: Several people publish at different times, or nobody can promise a rhythm. In the test: Like opening the email itself. Poor for looking around.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/newsletter-archive-with-sign-up.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/newsletter-archive-with-sign-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/newsletter-archive-with-sign-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/newsletter-archive-with-sign-up.html)
 
 ### 6. News front page (`newspaper-front-page`)
 
-Stories in different sizes, placed by an editor: the biggest matters most. Best for: Newsrooms, universities and large companies with several new stories a day and somebody to place them. Avoid when: Nobody places stories every day, or there are fewer than about five new ones a week.
+Stories in different sizes, placed by an editor: the biggest matters most. Best for: Newsrooms, universities and large companies with several new stories a day and somebody to place them. Avoid when: Nobody places stories every day, or there are fewer than about five new ones a week. In the test: Lively and ranked. The eye knows where to start.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/newspaper-front-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/newspaper-front-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/newspaper-front-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/newspaper-front-page.html)
 
 ## Pitfalls
@@ -69,9 +69,38 @@ Stories in different sizes, placed by an editor: the biggest matters most. Best 
 - Loading more by scrolling, so the footer with the sign-up and the RSS link can never be reached.
 - Coming back from a post lands at the top of the page.
 - A sign-up window over the page before anything has been read.
+- A button that ends in "Show 1 more". Let the last press show everything that is left.
 - Fifteen topics with one post each. Under about eight posts it is a word in the text, not a topic.
 - Showing an empty topic in the navigation.
 - A news layout with one new story a week: the big slots repeat, and size stops meaning anything.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A company blog with pictures and one post to push: **Featured post with card grid**. The post on slow payers was one press at both widths with ease 7. It only suits a blog that decides what to read: the newest post was missed at first on a phone.
+- Best for Readers who follow along, or posts without pictures: **Blog list by year**. Newest post in one press, all 41 posts on tax in one press, a post from 2023 in two. No other layout listed a whole subject without a second button.
+- Best for 100 posts or more, and people with a question: **Resource library with filters**. The only one that can be asked for short posts, and two ticks left six of 240. On a phone the same questions took four to five presses.
+- Best for Several audiences, and old posts that are still the best: **Blog with category sections**. The three-year-old post was on the page: one press, against two to five elsewhere.
+- Best for Winning subscribers for a regular email: **Newsletter archive with sign-up**. The latest issue was open without a press, beside the form. It was the worst for a whole subject: ease 3.
+- Best for Several new stories a day: **News front page**. Newest in one press, and 11 titles in three sizes on one screen at 1280 by 900.
+- Best for Not sure yet: **Blog list by year**. No wrong turns, never more than two presses for any goal at either width, and no pictures or picks to keep up.
+
+Goals:
+1. What did they put out last? Get me into it.
+2. My clients are slow to settle up. Get me some advice.
+3. Hard case: three years ago I saw something on how long to give people before a bill has to be settled. Get it back. (Typed where search was used: days to pay)
+4. Show me everything they ever wrote on what I owe the government.
+5. I have three minutes. Find something quick and start it.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Featured post with card grid | 5/5 | 1.6 | 5/5 | 5.4 | 5/5 | 2 | 4/5 | 5.2 | 1 |
+| Blog list by year | 5/5 | 1.2 | 5/5 | 6.6 | 5/5 | 1.2 | 5/5 | 6 | 0 |
+| Resource library with filters | 5/5 | 1.8 | 5/5 | 6.6 | 5/5 | 3 | 5/5 | 6 | 0 |
+| Blog with category sections | 5/5 | 1.4 | 5/5 | 5.4 | 5/5 | 1.4 | 5/5 | 5.4 | 0 |
+| Newsletter archive with sign-up | 5/5 | 1 | 5/5 | 5.4 | 5/5 | 1.4 | 5/5 | 5 | 0 |
+| News front page | 5/5 | 1.4 | 5/5 | 6.4 | 5/5 | 1.4 | 5/5 | 6 | 0 |
 
 ## Often used with it
 

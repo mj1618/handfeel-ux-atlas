@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Dashboards and record pages that draw on several sources
 - Avoid when: The missing part is what the page is for; then show the full error page
 - Gains: One weak source does not take the page; On a wide screen nothing moves when the part comes back; Yesterday's figures are one press away
-- Costs: Each block needs its own loading, failed and old state; Figures that depend on the block have to say so too; No way to report it from the block: we found none in the test
+- Costs: Each block needs its own loading, failed and old state; Figures that depend on the block have to say so too; A block has little room: support is offered only after the second failure
 - Seen in: GitHub (Primer guidance on degraded pages), Products built with React error boundaries
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/one-part-failed.html (add `?state=still-failing`, `?state=stale`, `?state=many`, `?state=loaded`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/one-part-failed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/one-part-failed-phone.jpg)
@@ -25,7 +25,7 @@ Rebuild it with the product's own components.
 
 1. The page opens. Everything that came is usable at once
 2. Try again: spinner in that button only; other blocks keep still
-3. It fails again: "Bank balances still do not load", the time of the last try, and that it goes on trying
+3. It fails again: "Bank balances still do not load", the time of the last try, that it goes on trying, and Contact support as a third, quiet button
 4. Show yesterday's balances: the figures with a line on top that says from when they are, and Try again beside it. The dependent figure is worked out from them and its label says "Sunday"
 5. It comes back: the content takes the place of the message, dependent figures fill in
 
@@ -33,17 +33,17 @@ Rebuild it with the product's own components.
 
 - On a wide screen the block has the same height failed, old and loaded, so nothing below moves
 - Decide for each block beforehand: main, then its failure is a full error page; or extra, then it fails in place
-- Tries by itself every minute while the page is in front. That is silent; only success changes anything
+- Tries by itself every minute while the page is in front. That is silent; only the block that changed is drawn again, so the focus and a press in another block are not lost
 - Never show 0, a dash or the empty state for something that did not load
 - Old data always carries its date, in the block and in every figure made from it
 - 3 or more parts down, or 2 from the same source: one message on top, short texts in the blocks
-- Buttons elsewhere that need the missing data stay visible and say what they wait for when pressed
+- Not in the demo. Buttons elsewhere that need the missing data stay visible and say what they wait for when pressed
 - A small extra, such as a count in the menu, is left out without a message
 
 ## States
 
 - One part failed
-- Still failing, with the time of the last try
+- Still failing, with the time of the last try and Contact support
 - Old copy shown, with its date
 - Several parts failed, one message on top
 - Loaded: no trace of the trouble
@@ -56,7 +56,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Blocks stand one under the other in the usual order. A failed block shrinks to its message, so what is below moves a little when it loads. At 390 px both buttons fit in one row; at 360 px they stand one under the other.
+Blocks stand one under the other in the usual order. A failed block shrinks to its message, so what is below moves a little when it loads. Try again and the older data share a row at 390 px; Contact support comes under them. At 360 px all stand one under the other. Long names wrap.
 
 ## Accessibility
 
@@ -86,9 +86,8 @@ Blocks stand one under the other in the usual order. A failed block shrinks to i
 
 ## Tested by agents, not by people
 
-- Feel: Hardly an interruption. The rest of the dashboard works on while one box waits.
-- Reached 8 of 10 goals, 1.3 presses on average, ease 5.2 of 7
-- Easy: Everything else can be used at once; Old figures say which day they are from; On a wide screen nothing moves when the block loads
-- Hard: No way to tell anybody that it keeps failing; On a phone the blocks below move a little when it loads
-- Still open: There is no link to support in the failed block. Add one after the second failure if your menu has no help.
-- Verdict: ship-with-caveats
+- Feel: Hardly an interruption. One box waits while you go on working.
+- Reached 10 of 10 goals, 1.5 presses on average, ease 5.8 of 7
+- Easy: Everything else can be used at once; Old figures say which day they are from; A try in the background does not disturb the other blocks
+- Hard: Support shows only after the second failure; On a phone the blocks below move when the failed one changes
+- Verdict: ship

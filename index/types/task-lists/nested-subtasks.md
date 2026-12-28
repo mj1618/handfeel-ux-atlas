@@ -27,6 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Tab puts it inside the line above, Shift + Tab takes it out
 3. Fold what is not needed, or choose "Show only this" for one branch
 4. Tick the parts; the parent is done when all are
+5. Press the date in a row to change it. Due and Give to are also in the More menu
 
 ## Behaviour
 
@@ -60,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-A bar above the keyboard has buttons for level in, level out, up and down. Each level is indented less.
+A bar above the keyboard has buttons for level in, level out, up and down. Each level is indented less. Person and date stand under the text; Due and Give to are in the More menu.
 
 ## Accessibility
 

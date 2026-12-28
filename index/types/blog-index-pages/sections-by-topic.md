@@ -4,7 +4,7 @@
 Each category has its own row with three chosen posts and a link to all.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Blogs with four to eight clear subjects, readers who care about one or two of them, and posts that stay true for years
 - Avoid when: There is one subject, or the news of the day is what counts
@@ -41,7 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Where no choice was made, take the three most read of the last twelve months.
 - Dates: Today, Yesterday, then "22 Dec". After six months the year is added: "30 Jan 2026". On the post itself the date is always complete.
 - A title that has been read turns to the quiet text colour. Nothing else changes.
-- Search answers from the first letter and replaces the layout with one plain dated list and a heading such as "41 posts about “tax”". It looks in title, summary, topic, type of business, year and language; every word has to match. Hits in the title come first, then the newest. The layout returns when the box is empty.
+- Search answers from the first letter and replaces the layout with one plain dated list and a heading such as "42 posts about “tax”". It looks in title, summary, topic, type of business, year and language; every word has to match, and a plural finds the singular ("taxes" finds "tax"). Hits in the title come first, then the newest. The layout returns when the box is empty.
 - A post in another language says so in its facts ("In Spanish"), and title and summary carry the language code.
 - Posts: press a title and the post opens at its own address. Back, by the button or the browser, returns to the same scroll place with the focus on the title that was pressed.
 
@@ -92,3 +92,12 @@ One column. The topic buttons scroll sideways. Latest is three short entries. In
 - [Resource library with filters](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/library-with-filters.md): Search and tick boxes at the side narrow a long list of posts.
 - [Wiki home by topic](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/handbook-home-by-topic.md) in Team wiki pages: A front page with one search field and eight topics, each with its most-read pages.
 - [Sections by status](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/sections-by-status.md) in List pages (index pages): Rows grouped under their status, each with a button for the next step.
+
+## Tested by agents, not by people
+
+- Feel: A good host. It shows what there is, and old posts get their place.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.4 of 7
+- Easy: The post from 2023 was on the page itself: one press, no search; Latest answers what is new at the top in three lines; The topic page has the best three and then everything
+- Hard: A topic button at the top goes to the band and not to all posts, so everything on tax takes three presses; A short read took a long scroll to the last topic; the page is 4,300 px on a phone
+- Still open: An old post was found this fast because an editor had picked it. A post that is not picked needs search or its topic page
+- Verdict: ship

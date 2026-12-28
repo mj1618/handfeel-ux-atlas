@@ -4,12 +4,12 @@
 One big offer on top, then rows of products you can add straight away.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops with seasons, launches and sales, where many visitors arrive without a plan
 - Avoid when: Nobody has time to change the offer. A banner about last season is worse than none
-- Gains: Says what is new or on offer in two seconds; Real goods and prices start right under the banner; Easy to rearrange: shelves swap places as the season turns
-- Costs: The banner takes most of the first screen and serves one part of the visitors; Needs a new picture and a new line every few weeks; The longest way down to delivery facts and to the smaller categories
+- Gains: Says what is new or on offer in two seconds; Real goods and prices start right under the banner, and a row can put the thing one press away; Easy to rearrange: shelves swap places as the season turns
+- Costs: The banner takes most of the first screen and serves one part of the visitors; Needs a new picture and a new line every few weeks; On a phone the list of all categories comes after two screens
 - Seen in: IKEA (UK): a sale offer first, then deals, new lower prices and what is trending, Allbirds (UK): a seasonal sale first, with links for men and women
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/campaign-hero-with-product-shelves.html (add `?state=sale-ends`, `?state=sold-out`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/campaign-hero-with-product-shelves.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/campaign-hero-with-product-shelves-phone.jpg)
@@ -39,12 +39,12 @@ Rebuild it with the product's own components. Not tested yet.
 
 - One offer at a time. It never moves by itself, and there are no dots or slides. A second campaign becomes a shelf
 - The card is one link to the product. Its button is separate: Add for things without a size, Size for the rest. Size opens the sizes, and picking one adds it. That is one or two presses without leaving the page
-- Adding never leaves the page or opens the basket. A message says what was added and its price, with See basket in it, and the number on the basket goes up
+- Adding never leaves the page or opens the basket. A message says what was added and its price, with See basket in it, and the number on the basket goes up. One message at a time, and it goes when another page opens, so it never lies over a link there
 - A shelf holds 8 cards, best sellers first. The arrows are off at each end and gone when everything fits
 - Sold-out goods move to the end of their shelf and keep their place in the shop. Their button becomes Tell me, and one press turns it into We will write
 - When the sale ends today, it takes the hero and the first shelf until midnight. The date is written in words. No clock counts down
 - When the thing in the picture sells out, the picture stays, its caption says so with the date it is back, and the season offer keeps its button as long as other colours and coats are there
-- Coming back from a product or a list restores the same scroll position and the same filters
+- Coming back from a product or a list restores the same scroll position and the same filters. The logo starts afresh: top of the page, nothing filtered
 
 ## States
 
@@ -93,3 +93,12 @@ Picture on top at 230 px, words and a full-width button under it, all in the fir
 - [All products grid](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/all-products-on-the-front-page.md): The whole shop as one grid with prices; pressing a category filters it.
 - [Single-product home page](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/few-products-brand-story.md): One product you can buy at the top, then the reasons to buy it below.
 - [Personalised home with Buy again](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/personal-home-for-returning-customers.md): Signed-in customers see what is running low, their order and past buys.
+
+## Tested by agents, not by people
+
+- Feel: A shop window: quick if you came for the offer, a scroll if you did not.
+- Reached 10 of 10 goals, 1.7 presses on average, ease 5.3 of 7
+- Easy: The banner button leads to exactly the 18 rain coats it names; The ten metre leash was in the second row, so one press was enough
+- Hard: No price of a product in the first screen except the two names in the picture; On a phone all categories stand 2.2 screens down
+- Still open: The long leash was quick only because a row happened to show it. On a phone it is the third card and needs a swipe
+- Verdict: ship

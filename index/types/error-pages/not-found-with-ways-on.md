@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Old links, typing errors and deleted items
 - Avoid when: The page exists but is closed to this person and that is no secret; then say so and let them ask
 - Gains: The right page was 1 press away; from the simple page it was 3; A deleted item says who deleted it and what replaced it; Old bookmarks open the new page without an error
-- Costs: Needs a lookup over real addresses, filtered by what the person may open; A wrong guess is worse than none, so it needs a limit; Somebody has to keep a record of deleted and moved pages
+- Costs: Needs a lookup over real addresses, filtered by what the person may open; A wrong guess is worse than none, so it needs a limit; Somebody has to keep a record of deleted and moved pages; Reporting the link brings no answer; add support contacts if people need one
 - Seen in: GOV.UK (plain not-found pattern), GitHub (404 for private things), Advice by Nielsen Norman Group (near matches and search)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/not-found-with-ways-on.html (add `?state=deleted`, `?state=moved`, `?state=no-guess`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/not-found-with-ways-on.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/not-found-with-ways-on-phone.jpg)
@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 
 1. The person opens an address that leads nowhere. The page comes with the matches already in it
 2. They press the button of the best match and are there
-3. Or they type in the search. Results appear under the field from the first letter; Enter or a press opens one
+3. Or they type in the search. Results appear under the field from the first letter; Enter or a press opens one. The same wrong number typed again finds the right one
 4. Or they press Report the link. The line turns into "Reported." with what happens next, and the page stays
 5. The browser's Back returns to this page with the search as it was: never replace history on a not-found page
 
@@ -42,6 +42,7 @@ Rebuild it with the product's own components.
 - Deleted: the heading names the thing and says it was deleted; below it who and when, what replaced it, and until when it can be brought back. Only for people who could open it before; everybody else gets the plain not-found page
 - Moved: no error at all. Go to the new page at once, with one closable line on top: "This page has a new address" and a button that copies it
 - Search shows 5 results, then "5 of 7 shown. Type more to narrow it down."
+- When nothing has every word, the search offers what has most of them, or the same digits in another order, and says so: "Nothing matches “INV-2064” exactly. This is the closest."
 - The report carries the address and the page before it. It asks nothing
 
 ## States
@@ -50,7 +51,7 @@ Rebuild it with the product's own components.
 - Deleted: "Invoice INV-2039 was deleted", who and when, the invoice that replaced it, a row to the customer, "Ask Malik" to bring it back
 - Moved: the new page with one line on top, no error
 - No match: reason, address, search, report
-- Search without results: "Nothing found for (words)" and what else to try
+- Search without an exact match: the closest pages, with one line that says so. Nothing close: "Nothing found for (words)" and what else to try
 - Reported: the line is replaced by the confirmation
 
 ## Keyboard
@@ -96,8 +97,9 @@ One column with 16 px edges. The header becomes a bar with a menu button. The bu
 
 ## Tested by agents, not by people
 
-- Feel: Feels like the page understood the slip. You press once and carry on.
-- Reached 10 of 10 goals, 1.3 presses on average, ease 5.8 of 7
-- Easy: The right page is the most visible thing; Search keeps your words when you come back; Deleted and moved pages explain themselves
-- Hard: If the guess is wrong you must read it to notice; Search is below the suggestions
+- Feel: It understands the slip. One press and you are where you wanted to be.
+- Reached 10 of 10 goals, 1 presses on average, ease 6 of 7
+- Easy: The right page is the most visible thing; Search forgives the same mistake again; Deleted and moved pages explain themselves
+- Hard: No way to reach support from here; Search is below the suggestions
+- Still open: Reporting is one-way: no phone or email on the page.
 - Verdict: ship

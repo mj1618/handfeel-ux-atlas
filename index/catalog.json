@@ -19234,7 +19234,7 @@
    "name": "Board in a terminal",
    "origin": "sourced",
    "summary": "A board on the home row: h j k l to go, H and L to carry a card, slash to find, u to undo.",
-   "description": "Four columns drawn in text, with the cursor on one card. Capital H and L carry the card and the cursor goes with it, so L L sends it two columns on. Space marks several cards for one move, slash narrows every column while you type, and u takes back anything. The keys that matter are always in the bottom line.",
+   "description": "Four columns drawn in text, with the cursor on one card. Capital H and L carry the card and the cursor goes with it, so L L sends it two columns on. Space marks several cards, which then move together for as long as H and L are pressed, slash narrows every column while you type, and u takes back anything. The bottom line shows as many keys as fit, and always help.",
    "level": "pattern",
    "tier": "specialist",
    "usefulness": 24,
@@ -19313,7 +19313,7 @@
     },
     {
      "input": "Space",
-     "does": "Mark a card for a move together"
+     "does": "Mark a card to move several together. The cursor stays. Any key but H or L lets go of them after the move"
     },
     {
      "input": "/",
@@ -19365,8 +19365,48 @@
    "demo": "components/terminal/kanban-on-terminal/index.html",
    "preview": "components/terminal/kanban-on-terminal/preview.jpg",
    "meta": "components/terminal/kanban-on-terminal/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/terminal/kanban-on-terminal/review.json",
+   "review": {
+    "score": 4.2,
+    "verdict": "ship",
+    "feel": "The card travels under the cursor, so L, L, u reads as one thought and I never had to look for where it went.",
+    "scores": {
+     "learnability": 3,
+     "efficiency": 5,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 5,
+     "delight": 4
+    },
+    "easy": [
+     "The cursor goes with the card on H and L, and u brings back both the card and the cursor.",
+     "Marked cards stay marked while they are carried, so a group can go two columns with L, L.",
+     "Search narrows all four columns while typing, and each heading says 7 of 19.",
+     "The bottom line changes to what works right now, and help stayed visible down to 380 px."
+    ],
+    "hard": [
+     "Searching for the person tom also finds priya tomorrow and customers. The cursor stayed on the wrong card, so L moved a card of Priya.",
+     "Only matches in the title are highlighted. A card found by person or date does not show why it is there.",
+     "Most To do names are cut at 960 px, and the full name needs Enter."
+    ],
+    "openIssues": [
+     "Minor: search matches parts of words in every field, so a short name also finds dates and longer words. Matches in the person or date are not highlighted.",
+     "Minor: the limit of 4 in Doing is only shown once it is exceeded.",
+     "Minor: there is no state for loading or for a lost connection.",
+     "Not tested: a real terminal program, where some terminals do not tell Shift with an arrow from the plain arrow."
+    ],
+    "measured": {
+     "minTargetPx": 44,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.19
+    },
+    "tester": "backend developer who keeps the board in a split beside the editor",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 10,
+    "fixed": 8
+   }
   },
   {
    "id": "mail-inbox-on-terminal",
@@ -23257,15 +23297,19 @@
     "Planning or changing the order of the queue: that is the planner's screen",
     "As a safety stop: it only records, the machine has its own controls"
    ],
-   "a11y": "The queue is a listbox with arrow keys and the encoder, buttons are 54 px or more, and text is 17 px or more. Late, paused and short are words as well as colours. Turning the encoder takes focus to the queue, so a press never lands on Scrap or Finish. Questions are dialogs that keep focus. Results are announced, the running count is not until it is complete. Known gaps: no sign-in, and the reasons are fixed.",
+   "a11y": "The queue is a listbox with arrow keys and the encoder, buttons are 54 px or more, and text is 17 px or more. Late, paused and short are words as well as colours. Turning the encoder takes focus to the queue, so a press never lands on Scrap or Finish. Left and Right reach every button without a touch. Questions are dialogs that keep focus. Results are announced, the running count is not until it is complete. Known gaps: no sign-in, and the reasons are fixed.",
    "controls": [
     {
-     "input": "Encoder, arrow keys, tap",
+     "input": "Encoder, Up and Down, tap",
      "does": "Choose a job in Next"
     },
     {
+     "input": "Right, Left",
+     "does": "Walk from the queue to Scrap, Pause, Finish and Undo"
+    },
+    {
      "input": "Encoder press, Enter, Start",
-     "does": "Starts the chosen job if nothing is running. Otherwise says what to do first"
+     "does": "Starts the chosen job if nothing is running. Otherwise the line above Start lights up and says what to do first"
     },
     {
      "input": "Pause",
@@ -23277,7 +23321,7 @@
     },
     {
      "input": "Finish",
-     "does": "Asks once more when pieces are missing"
+     "does": "Asks once more when pieces are missing. The question keeps counting"
     },
     {
      "input": "Undo",
@@ -23308,8 +23352,48 @@
    "demo": "components/panel/kanban-on-panel/index.html",
    "preview": "components/panel/kanban-on-panel/preview.jpg",
    "meta": "components/panel/kanban-on-panel/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/panel/kanban-on-panel/review.json",
+   "review": {
+    "score": 3.3,
+    "verdict": "ship",
+    "feel": "Firm but honest: it will not let two jobs overlap, and every refusal lights up the line that says what to do first.",
+    "scores": {
+     "learnability": 3,
+     "efficiency": 3,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 3
+    },
+    "easy": [
+     "The good count can be read at a glance, and it kept the pieces made while a question was open or an undo was pressed.",
+     "Pause gives four large reasons at once, and the reason then stays on the screen in a coloured bar.",
+     "Finishing short names the number it will record, and that number counts along until the press.",
+     "At the last piece the bar turns green, Finish becomes the main button and no question is asked."
+    ],
+    "hard": [
+     "The line above Start says finish or pause the running job first, but after pausing Start is still blocked. The job must also go Back to Next, which only the next message says.",
+     "Three scrap presses too many cannot all be taken back: Undo reaches one step, and there is no way to correct the scrap count.",
+     "After Undo the focus jumps to the queue, so with the encoder it takes another walk to the right to go on with the running job."
+    ],
+    "openIssues": [
+     "Minor: the hint says finish or pause first, but a paused job still blocks Start until it is put back in Next.",
+     "Minor: only the last action can be undone, so several wrong scrap presses stay in the record.",
+     "Minor: there is no state for a lost machine signal or a queue that did not load.",
+     "Not tested: gloves, oil on the glass, glare and the feel of a real encoder."
+    ],
+    "measured": {
+     "minTargetPx": 70,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 4.73
+    },
+    "tester": "press operator who has to squeeze in a late job before the break",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 12,
+    "fixed": 10
+   }
   },
   {
    "id": "hinge-flex-trackpad",

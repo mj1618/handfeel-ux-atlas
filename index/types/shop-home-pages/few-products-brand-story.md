@@ -4,7 +4,7 @@
 One product you can buy at the top, then the reasons to buy it below.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Makers with one to five products, a price that needs a reason, and visitors who have never heard of them
 - Avoid when: People compare many things, or come back for refills
@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The bar comes when the buy box has left the screen at the top, and goes when it is back
 - Everything can be bought without reading a chapter
 - Three to four chapters. Nothing moves in when you scroll, and no film starts by itself
-- Adding never leaves the page or opens the basket. A message says what was added and its price, with See basket in it, and the number on the basket goes up
+- Adding never leaves the page or opens the basket. A message says what was added and its price, with See basket in it, and the number on the basket goes up. One message at a time, and it goes when another page opens, so it never lies over a link there
 - One size that is out: dashed box, Sold out in place of its measurement
 
 ## States
@@ -87,3 +87,12 @@ Picture on top at 290 px, then name, price, colours, three sizes side by side an
 - [Hero banner with product rows](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md): One big offer on top, then rows of products you can add straight away.
 - [All products grid](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/all-products-on-the-front-page.md): The whole shop as one grid with prices; pressing a category filters it.
 - [Product pages](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
+
+## Tested by agents, not by people
+
+- Feel: Convincing about one coat, and a detour for everything else.
+- Reached 10 of 10 goals, 2 presses on average, ease 4.6 of 7
+- Easy: Each size shows its centimetres, so 48 cm was M without opening anything; After scrolling, the bar at the bottom keeps the chosen size and buys with one press
+- Hard: Prices of other goods start 3.5 screens down; On a phone the categories stand 4.8 screens down, or in the menu
+- Still open: The coat goal suits this page: the one product happens to be waterproof
+- Verdict: ship

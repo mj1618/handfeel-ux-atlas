@@ -148,7 +148,8 @@
     "Sending everybody to the home page without a word. They think that they pressed the wrong thing.",
     "Treating a run-out session as an error. Ask for the sign-in over the page and go on, see account-recovery/about-to-sign-out.",
     "A status or toast that covers the button people need next, above all on a phone.",
-    "A failed block with no way to report it. People then cannot tell anybody."
+    "A failed block with no way to report it. After the second failure, offer support in the block.",
+    "A message about the last failure that still stands beside \"saved\". Clear it when it works."
   ],
   "usedIn": [
     "app-shells",
@@ -279,7 +280,7 @@
           "Works as a static page, even when the app is down"
         ],
         "costs": [
-          "Does not know what you wanted: 3 presses back to it, 4 on a phone",
+          "Does not know what you wanted: 3 presses back to it from the main button, 4 on a phone",
           "After a failed save the form comes back empty",
           "No access says \"ask the owner\" but not who that is"
         ]
@@ -300,7 +301,7 @@
           "The person lands on it instead of the page",
           "Not found, no access: Go to dashboard, and find the thing from there",
           "Server error, maintenance: Try again. It spins for a moment, then opens the page or says \"Still not working\" with the time",
-          "Contact support opens a small dialog with phone and email, each with Copy"
+          "Contact support opens a small dialog. The phone number dials and the email address starts a message; each also has Copy. After a server error the reference stands there too"
         ],
         "behaviour": [
           "One template, four sets of words. Pick the words by the status the server answers",
@@ -379,7 +380,8 @@
         "costs": [
           "Needs a lookup over real addresses, filtered by what the person may open",
           "A wrong guess is worse than none, so it needs a limit",
-          "Somebody has to keep a record of deleted and moved pages"
+          "Somebody has to keep a record of deleted and moved pages",
+          "Reporting the link brings no answer; add support contacts if people need one"
         ]
       },
       "seenIn": [
@@ -401,7 +403,7 @@
         "flow": [
           "The person opens an address that leads nowhere. The page comes with the matches already in it",
           "They press the button of the best match and are there",
-          "Or they type in the search. Results appear under the field from the first letter; Enter or a press opens one",
+          "Or they type in the search. Results appear under the field from the first letter; Enter or a press opens one. The same wrong number typed again finds the right one",
           "Or they press Report the link. The line turns into \"Reported.\" with what happens next, and the page stays",
           "The browser's Back returns to this page with the search as it was: never replace history on a not-found page"
         ],
@@ -413,6 +415,7 @@
           "Deleted: the heading names the thing and says it was deleted; below it who and when, what replaced it, and until when it can be brought back. Only for people who could open it before; everybody else gets the plain not-found page",
           "Moved: no error at all. Go to the new page at once, with one closable line on top: \"This page has a new address\" and a button that copies it",
           "Search shows 5 results, then \"5 of 7 shown. Type more to narrow it down.\"",
+          "When nothing has every word, the search offers what has most of them, or the same digits in another order, and says so: \"Nothing matches “INV-2064” exactly. This is the closest.\"",
           "The report carries the address and the page before it. It asks nothing"
         ],
         "states": [
@@ -420,7 +423,7 @@
           "Deleted: \"Invoice INV-2039 was deleted\", who and when, the invoice that replaced it, a row to the customer, \"Ask Malik\" to bring it back",
           "Moved: the new page with one line on top, no error",
           "No match: reason, address, search, report",
-          "Search without results: \"Nothing found for (words)\" and what else to try",
+          "Search without an exact match: the closest pages, with one line that says so. Nothing close: \"Nothing found for (words)\" and what else to try",
           "Reported: the line is replaced by the confirmation"
         ],
         "keyboard": [
@@ -519,8 +522,8 @@
           "The save fails. The page appears with the kept invoice and starts to count",
           "Try again: the button turns into a spinner, about a second later comes the answer",
           "It fails again: heading and line change to \"still\", with the number of tries and the time of the last; the wait gets longer. The buttons stay where they were",
-          "It works: the person lands where a normal save would have taken them, with \"Your invoice is saved\" and its number",
-          "Leave it for later: they go on to the list. The invoice stands on top with the badge \"Not saved yet\", a line above says that it saves by itself, and Save now stays within reach",
+          "It works: the person lands where a normal save would have taken them, with \"Your invoice is saved\" and its number, and can open it. A message about an earlier failure goes away",
+          "Leave it for later: they go on to the list. The invoice stands on top with the badge \"Not saved yet\" and can be opened and read; a line above says that it saves by itself, and Save now stays within reach",
           "On any other page a short message says when it has been saved",
           "Add what you were doing: a small dialog with one text box; the reference is already attached"
         ],
@@ -623,7 +626,7 @@
         "costs": [
           "Each block needs its own loading, failed and old state",
           "Figures that depend on the block have to say so too",
-          "No way to report it from the block: we found none in the test"
+          "A block has little room: support is offered only after the second failure"
         ]
       },
       "seenIn": [
@@ -640,23 +643,23 @@
         "flow": [
           "The page opens. Everything that came is usable at once",
           "Try again: spinner in that button only; other blocks keep still",
-          "It fails again: \"Bank balances still do not load\", the time of the last try, and that it goes on trying",
+          "It fails again: \"Bank balances still do not load\", the time of the last try, that it goes on trying, and Contact support as a third, quiet button",
           "Show yesterday's balances: the figures with a line on top that says from when they are, and Try again beside it. The dependent figure is worked out from them and its label says \"Sunday\"",
           "It comes back: the content takes the place of the message, dependent figures fill in"
         ],
         "behaviour": [
           "On a wide screen the block has the same height failed, old and loaded, so nothing below moves",
           "Decide for each block beforehand: main, then its failure is a full error page; or extra, then it fails in place",
-          "Tries by itself every minute while the page is in front. That is silent; only success changes anything",
+          "Tries by itself every minute while the page is in front. That is silent; only the block that changed is drawn again, so the focus and a press in another block are not lost",
           "Never show 0, a dash or the empty state for something that did not load",
           "Old data always carries its date, in the block and in every figure made from it",
           "3 or more parts down, or 2 from the same source: one message on top, short texts in the blocks",
-          "Buttons elsewhere that need the missing data stay visible and say what they wait for when pressed",
+          "Not in the demo. Buttons elsewhere that need the missing data stay visible and say what they wait for when pressed",
           "A small extra, such as a count in the menu, is left out without a message"
         ],
         "states": [
           "One part failed",
-          "Still failing, with the time of the last try",
+          "Still failing, with the time of the last try and Contact support",
           "Old copy shown, with its date",
           "Several parts failed, one message on top",
           "Loaded: no trace of the trouble",
@@ -666,7 +669,7 @@
           "Tab reaches Try again in the place of the block",
           "After success the focus goes to the heading of the block, after another failure it stays on Try again"
         ],
-        "phone": "Blocks stand one under the other in the usual order. A failed block shrinks to its message, so what is below moves a little when it loads. At 390 px both buttons fit in one row; at 360 px they stand one under the other.",
+        "phone": "Blocks stand one under the other in the usual order. A failed block shrinks to its message, so what is below moves a little when it loads. Try again and the older data share a row at 390 px; Contact support comes under them. At 360 px all stand one under the other. Long names wrap.",
         "a11y": [
           "The message is a group named after what failed, under the normal heading of the block",
           "Not role=\"alert\" at page load: it would interrupt. Announce only what follows a press",
@@ -749,7 +752,7 @@
           "Heading, 24 px, names the area: \"You do not have access to Payroll\"",
           "One line with the name and role of the person who decides",
           "Who is signed in: picture, name, email, and Use another account",
-          "\"What do you need it for?\", optional, 3 lines, at most 300 letters, with a line that says who sees it",
+          "\"What do you need it for?\", optional, 3 lines, at most 300 characters, with a line that says who sees it",
           "Ask Dana for access (filled)",
           "What you can open now: one or two rows that answer the same question with their own rights"
         ],
@@ -772,7 +775,7 @@
           "Rights given for a time say until when, on the answer and on the page itself",
           "Signed out: ask for the sign-in first, and only then decide between open, closed and not found",
           "Changing the note does not withdraw the request, and an answer that comes meanwhile waits until the note is closed",
-          "From 250 letters on, the line under the note counts what is left"
+          "From 250 characters on, the line under the note counts what is left"
         ],
         "states": [
           "Closed: account row, note, Ask",
@@ -791,7 +794,7 @@
         "phone": "One column. The account row keeps its button on a second line if the email is long. The list of accounts comes up from the bottom.",
         "a11y": [
           "The browser title says \"You need access\", then changes with the state",
-          "Every change of state moves the focus to the heading; an answer that comes while waiting is announced and moves nothing",
+          "Every change of state moves the focus to the heading. An answer that comes while waiting is announced and moves nothing, unless the focus was on a button that goes away: then it goes to Open Payroll",
           "The person who decides is named in text, not only as a picture",
           "The request is an ordered list with times"
         ],
@@ -883,10 +886,10 @@
         "flow": [
           "The person comes from a link or a bookmark. The page remembers where they were going",
           "They read the time and leave, or press Email me",
-          "Or they look up an invoice in the copy on the device, or write a draft that waits there",
+          "Or they look up an invoice in the copy on the device, or write a draft that waits there. The browser's Back closes the copy and returns to this page",
           "Check now answers at once, with the new time of the check",
           "It takes longer: the heading gets the new time, the old one stands crossed out in the line below, and an update says why",
-          "It is over: \"Harrow Accounts is back\", with Open Invoices and Stay here. After 10 seconds it goes to the page they wanted; drafts written meanwhile are saved"
+          "It is over: \"Harrow Accounts is back\", with Open Invoices and Stay here. After 10 seconds it goes to the page they wanted; drafts written meanwhile are saved, stand on top of the list and can be opened"
         ],
         "behaviour": [
           "Times in the time zone of the person, with the date if it is not today. Round to the half hour and say \"about\"",
@@ -912,7 +915,7 @@
           "When it opens, the focus goes to Open Invoices; Tab to Stay here stops the clock when pressed",
           "Escape closes the draft; what was typed is still there when it is opened again"
         ],
-        "phone": "One column, the status box directly under the text with its button at full width. The phone number dials. The draft opens as a sheet from the bottom.",
+        "phone": "One column, the status box directly under the text with its button at full width. The phone number dials. The draft opens as a sheet from the bottom. Email me is at the end, a scroll away.",
         "a11y": [
           "The browser title carries the time, so it can be read from another tab",
           "The countdown is not announced; a new time and the opening are",

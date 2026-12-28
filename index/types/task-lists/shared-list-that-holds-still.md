@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Title, who is here, Share
 2. Bar that stays on top: done of all, Hide done
-3. Groups in the order of work
+3. Groups in the order of work, each with "Add a task" at its end
 4. Row: large tick, text, and at the right who ticked it and when, or who is on it
 5. Button at the bottom when others added something
 
@@ -33,6 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - A row never changes place or height because of somebody else
 - Done rows stay where they are
+- A task you add goes to the end of its group, for everybody at once
 - Things others add wait behind a button until it is pressed
 - "Hide done" hides what is done now. What is ticked later stays, and the button says "Hide 3 more"
 - Taking off somebody else's tick asks first and tells that person
@@ -51,6 +52,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: next tick
 - Space: tick or untick
+- Enter in the field: add, and stay in it. Escape: stop adding
 - Escape: close the question and keep the tick
 
 ## On a phone

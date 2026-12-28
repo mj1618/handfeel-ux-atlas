@@ -41,6 +41,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Giving back needs a reason, which becomes a comment and the notice
 - A task that waits for another shows which one and who has it
 - Without the right to edit, fields are text and only comments are possible
+- A new subtask has only a title. Its person is shown, a day in the words stays plain text
+- Mark as done with open subtasks finishes the task and offers to tick them too; Reopen takes both away
 
 ## States
 

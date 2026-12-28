@@ -4,12 +4,12 @@
 One large post at the top, then all others as cards with pictures.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Company blogs and magazines with a real picture for most posts and a new one every week or two
 - Avoid when: Most posts are short notes, or nobody makes pictures. Use the list by year
 - Gains: The choice is made for people in a hurry: read this one; Looks full and alive with as few as three posts; Pictures tell a customer story from a tax guide before a word is read
-- Costs: Few titles on a screen: comparing ten posts takes two or three screens; Every post needs a picture that is worth the space; Whatever is older than the first page is hard to come across
+- Costs: The big post is not always the newest: today’s post can be a small card below the first screen; Few titles on a screen: comparing ten posts takes two or three screens; Every post needs a picture that is worth the space; Whatever is older than the first page is hard to come across
 - Seen in: The GitHub Blog, Stripe blog
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/featured-post-and-grid.html (add `?state=few-posts`, `?state=no-picture`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/featured-post-and-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/featured-post-and-grid-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Topic links in one line, each with its number of posts: All 240, Product updates 39, Getting paid 42 and so on
 3. Featured post: picture on the left over seven of twelve columns, 16 by 10. On the right topic, date and minutes; the title at 32 px; the summary
 4. Cards in three columns. Each has a picture 3 by 2, title at 16 px strong, summary, then topic, date and minutes
-5. Below the ninth card: Show 9 more posts, and "10 of 240"
+5. Below the ninth card: Show 18 more posts, and "10 of 240"
 6. Footer with the sign-up field, RSS, and a link for guest writers
 
 ## Flow
@@ -28,19 +28,20 @@ Rebuild it with the product's own components. Not tested yet.
 1. Arrive: the featured post fills the first screen, and the tops of the first three cards show that there is more.
 2. Press anywhere on the featured post or a card to open it.
 3. Press a topic: the address changes, and the same layout is drawn again with only that topic. Its newest post with a picture becomes the featured one.
-4. Press Show 9 more posts: nine cards are added below, nothing above moves, and the focus goes to the first new title.
+4. Press Show 18 more posts: six more lines of cards are added below, nothing above moves, and the focus goes to the first new title.
 5. Type in the search box: the grid gives way to a plain dated list of hits.
 
 ## Behaviour
 
 - Featured post: the one an editor has chosen, for 30 days at most. Without a choice, the newest post that has a picture. It is not repeated among the cards.
 - The cards are always newest first. A post from today that is not the featured one is the first card.
-- A card without a picture sets its title, at 20 px, in the place of the picture on a quiet ground, so the row keeps its line.
+- A card without a picture sets its title, at 20 px, in the place of the picture on a quiet ground, so the row keeps its line. When a whole line of three has no pictures, as with most old posts, the grey ground goes too: a rule, the title at 18 px and the facts.
 - When fewer than half of the posts have pictures, leave them all out: the text cards get a rule above them and the featured post is title and summary only.
 - Titles wrap, up to four lines. Summaries are never cut, so keep them under 110 characters. Older posts without a summary show none; the first words of the text are not used instead.
 - Dates: Today, Yesterday, then "22 Dec". After six months the year is added: "30 Jan 2026". On the post itself the date is always complete.
 - A title that has been read turns to the quiet text colour. Nothing else changes.
-- Search answers from the first letter and replaces the layout with one plain dated list and a heading such as "41 posts about “tax”". It looks in title, summary, topic, type of business, year and language; every word has to match. Hits in the title come first, then the newest. The layout returns when the box is empty.
+- Search answers from the first letter and replaces the layout with one plain dated list and a heading such as "42 posts about “tax”". It looks in title, summary, topic, type of business, year and language; every word has to match, and a plural finds the singular ("taxes" finds "tax"). Hits in the title come first, then the newest. The layout returns when the box is empty.
+- While there is a search, the number beside each topic counts the hits in it, so nobody presses "Tax 41" and finds nothing.
 - A post in another language says so in its facts ("In Spanish"), and title and summary carry the language code.
 - Posts: press a title and the post opens at its own address. Back, by the button or the browser, returns to the same scroll place with the focus on the title that was pressed.
 
@@ -63,7 +64,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column. The featured picture goes across the page with topic, title and summary under it. Each card becomes a row: a square picture of 112 px on the left and the words on the right, so three posts fit where one card would. Topics scroll sideways in one line; search goes under the page name.
+One column. The featured picture goes across the page with topic, title and summary under it. Each card becomes a row: a square picture of 112 px on the left and the words on the right, so three posts fit where one card would. A post without a picture is text under a hairline. Topics scroll sideways in one line, and the chosen one is moved into view; search goes under the page name.
 
 ## Accessibility
 
@@ -79,7 +80,7 @@ One column. The featured picture goes across the page with topic, title and summ
 - Titles say what the reader gets: "How to write a payment reminder that works", not "Payment tips part 3".
 - "9 min read", never "quick read".
 - Sign-up in the footer: one field and Subscribe. After that the form is replaced by "Check your inbox. We sent a link to anna@company.example. Press it and you are on the list."
-- Show 9 more posts, not only Load more.
+- Show 18 more posts, not only Load more.
 
 ## The same job elsewhere
 
@@ -95,3 +96,12 @@ One column. The featured picture goes across the page with topic, title and summ
 - [News front page](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/newspaper-front-page.md): Stories in different sizes, placed by an editor: the biggest matters most.
 - [Blog list by year](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/dated-text-list.md): All posts as plain dated rows under their year, with no pictures.
 - [Bento grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
+
+## Tested by agents, not by people
+
+- Feel: Inviting. It says what to read, but the big post is not the newest one.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 5.3 of 7
+- Easy: The advice on slow payers was the big post: one press, nothing to compare; Pictures and short summaries make each card quick to judge; The number beside each topic follows the search
+- Hard: At 390 px the big post was pressed as the latest one; it was from yesterday, and today's post was a small row below it; At 1280 by 800 only one title is on the first screen; Seeing all 41 posts on tax takes three presses and a long scroll
+- Still open: Search needs the words of the title: "late payment" finds nothing, although a post about late payers exists
+- Verdict: ship

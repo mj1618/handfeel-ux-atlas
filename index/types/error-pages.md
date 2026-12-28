@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Simple error page (`simple-error-page`)
 
-One heading, one line of help and a button back to the dashboard. Best for: Every product as the first version, and as the fallback for all errors. Avoid when: People lose typed work, or often arrive by links that are nearly right. In the test: Plain and quick to read. Kind when nothing was at stake, useless when you just lost an invoice.
+One heading, one line of help and a button back to the dashboard. Best for: Every product as the first version, and as the fallback for all errors. Avoid when: People lose typed work, or often arrive by links that are nearly right. In the test: Quick to read and honest, but it leaves all the finding and retyping to you.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/simple-error-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/simple-error-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/simple-error-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/simple-error-page.html)
 
 ### 2. 404 page with suggestions (`not-found-with-ways-on`)
 
-Offers the page closest to the address you typed, then a search box. Best for: Old links, typing errors and deleted items. Avoid when: The page exists but is closed to this person and that is no secret; then say so and let them ask. In the test: Feels like the page understood the slip. You press once and carry on.
+Offers the page closest to the address you typed, then a search box. Best for: Old links, typing errors and deleted items. Avoid when: The page exists but is closed to this person and that is no secret; then say so and let them ask. In the test: It understands the slip. One press and you are where you wanted to be.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-found-with-ways-on.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/not-found-with-ways-on.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/not-found-with-ways-on-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/not-found-with-ways-on.html)
 
 ### 3. 500 page with retry and saved work (`broken-try-again`)
 
-Shows your unsaved work, keeps it, and tries again by itself. Best for: Server failures, above all right after somebody pressed Save. Avoid when: The person can fix it: a wrong field belongs next to that field, not on an error page. In the test: Calm. You see your invoice, so you believe that it is safe and you can walk away.
+Shows your unsaved work, keeps it, and tries again by itself. Best for: Server failures, above all right after somebody pressed Save. Avoid when: The person can fix it: a wrong field belongs next to that field, not on an error page. In the test: Calm. You see your own invoice, so you believe that you can walk away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/broken-try-again.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/broken-try-again.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/broken-try-again-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/broken-try-again.html)
 
 ### 4. Section error with retry (`one-part-failed`)
 
-Only the failed block shows an error and Try again; the rest still works. Best for: Dashboards and record pages that draw on several sources. Avoid when: The missing part is what the page is for; then show the full error page. In the test: Hardly an interruption. The rest of the dashboard works on while one box waits.
+Only the failed block shows an error and Try again; the rest still works. Best for: Dashboards and record pages that draw on several sources. Avoid when: The missing part is what the page is for; then show the full error page. In the test: Hardly an interruption. One box waits while you go on working.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/one-part-failed.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/one-part-failed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/one-part-failed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/one-part-failed.html)
 
 ### 5. No-access page with request (`not-allowed-ask`)
 
-Shows who can let you in, and lets you ask or switch account right there. Best for: Team products where links get passed around. Avoid when: Nobody can say yes, or the page should stay secret: then answer as not found. In the test: Not a dead end: a real person has your request, and the page says when you will hear.
+Shows who can let you in, and lets you ask or switch account right there. Best for: Team products where links get passed around. Avoid when: Nobody can say yes, or the page should stay secret: then answer as not found. In the test: Not a dead end: somebody with a name has your request.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-allowed-ask.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/not-allowed-ask.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/not-allowed-ask-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/not-allowed-ask.html)
 
 ### 6. Maintenance page with return time (`down-for-work`)
 
-Says until when, what still works, and opens by itself when it is over. Best for: Planned work and long overload of the whole service. Avoid when: It lasts a few seconds: retry in silence. Or only one part is down: say it there. In the test: You get a time and can plan. When the time slips, it says so instead of pretending.
+Says until when, what still works, and opens by itself when it is over. Best for: Planned work and long overload of the whole service. Avoid when: It lasts a few seconds: retry in silence. Or only one part is down: say it there. In the test: You get a time and can plan. When the time slips, it says so.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/down-for-work.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/down-for-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/down-for-work-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/down-for-work.html)
 
 ## Pitfalls
@@ -73,34 +73,35 @@ Says until when, what still works, and opens by itself when it is over. Best for
 - Sending everybody to the home page without a word. They think that they pressed the wrong thing.
 - Treating a run-out session as an error. Ask for the sign-in over the page and go on, see account-recovery/about-to-sign-out.
 - A status or toast that covers the button people need next, above all on a phone.
-- A failed block with no way to report it. People then cannot tell anybody.
+- A failed block with no way to report it. After the second failure, offer support in the block.
+- A message about the last failure that still stands beside "saved". Clear it when it works.
 
 ## Test results
 
-agent-driven Chromium session with the mouse, touch and keyboard, at 1280 and 390 px, light and dark, 2026-12-28. Tests were done by agents, not by people.
+agent-driven Chromium session with mouse, touch and keyboard, same goals on every option, at 1280 and 390 px, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for The first version, one page for all errors: **Simple error page**. One template with four texts, understood at once. It was the only option that lost typed work, so do not stop here if people fill in forms.
+- Best for The first version, one page for all errors: **Simple error page**. One template with four texts, support in 1 press. It is the only one that lost typed work, so add the 500 page where people fill in forms.
 - Best for Wrong, old and deleted links: **404 page with suggestions**. The right invoice took 1 press. The simple page took 3, and 4 on a phone.
-- Best for A save that fails on the server: **500 page with retry and saved work**. Nothing was typed twice. You could leave, and it saved by itself.
+- Best for A save that fails on the server: **500 page with retry and saved work**. The invoice stayed readable all the time and nothing was typed twice. The simple page came back with an empty form.
 - Best for Dashboards with several sources: **Section error with retry**. The other blocks worked on, and yesterday's figures were 1 press away.
-- Best for Links passed around in a team: **No-access page with request**. The right account took 2 presses. Asking a named person took 1, or 2 with a note.
-- Best for Planned downtime: **Maintenance page with return time**. It says until when, admits a delay and opens by itself without interrupting.
+- Best for Links passed around in a team: **No-access page with request**. Asking a named person took 1 press. The simple page only says "ask the owner".
+- Best for Planned downtime: **Maintenance page with return time**. It gives a time, admits a delay, and a draft written meanwhile was saved.
 
 Goals:
-1. This is not what I wanted. What happened, and is it me or them?
-2. Get me to the thing I came for.
-3. I have no time for this. Let me do other work and find out afterwards how it went.
-4. A human over there has to know about this.
-5. The obvious way out fails the first time. Do not let me lose anything.
+1. Is this me or them, and what happened?
+2. Take me to what I came for, or the nearest thing.
+3. Is the stuff I already did still there? Show me.
+4. Tell a real person about this.
+5. The obvious way out just let me down. Keep me moving.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Simple error page | 4/5 | 1.6 | 4/5 | 4.2 | 4/5 | 2 | 4/5 | 4.2 | 2 |
-| 404 page with suggestions | 5/5 | 1.2 | 4/5 | 5.8 | 5/5 | 1.4 | 4/5 | 5.8 | 2 |
-| 500 page with retry and saved work | 5/5 | 1.6 | 5/5 | 6.4 | 5/5 | 1.8 | 5/5 | 6.4 | 0 |
-| Section error with retry | 4/5 | 1.2 | 4/5 | 5.2 | 4/5 | 1.4 | 4/5 | 5.2 | 0 |
-| No-access page with request | 5/5 | 2 | 5/5 | 6.4 | 5/5 | 2.2 | 5/5 | 6.2 | 0 |
-| Maintenance page with return time | 5/5 | 1.6 | 5/5 | 5.6 | 5/5 | 1.6 | 5/5 | 5.6 | 0 |
+| Simple error page | 4/5 | 1.6 | 4/5 | 3.8 | 4/5 | 2 | 4/5 | 3.8 | 2 |
+| 404 page with suggestions | 5/5 | 1 | 5/5 | 6 | 5/5 | 1 | 5/5 | 6 | 0 |
+| 500 page with retry and saved work | 5/5 | 1.6 | 5/5 | 6.6 | 5/5 | 1.8 | 5/5 | 6.6 | 0 |
+| Section error with retry | 5/5 | 1.4 | 5/5 | 5.8 | 5/5 | 1.6 | 5/5 | 5.8 | 0 |
+| No-access page with request | 5/5 | 1.2 | 5/5 | 6 | 5/5 | 1.2 | 5/5 | 6 | 0 |
+| Maintenance page with return time | 5/5 | 2.2 | 5/5 | 5.8 | 5/5 | 2 | 5/5 | 6 | 0 |
 
 ## Often used with it
 

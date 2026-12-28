@@ -26,7 +26,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Type "Send the price list to Grace friday". "friday" is marked in the field and shown below as Fri 1 Jan
 2. Enter adds the task on top. The field is empty again and keeps the focus
 3. Tick a row. It is struck through and stays for 4 seconds, then goes to Done. The toast offers Undo
-4. Click the title to change the words in place. Click the date for today, tomorrow, next Monday or a calendar
+4. Click the title to change the words in place. Click the date for today, tomorrow, Friday, next Monday or a calendar
 
 ## Behaviour
 
@@ -70,7 +70,7 @@ Rows are at least 48 px high with the date under the title. The Add button stays
 
 - Field: "Add a task"
 - Dates in words when near: Today, Tomorrow, Fri 1 Jan
-- Toast: "Done" with Undo
+- Toast: "Done: Order name badges" with Undo. The name shows which row it was
 
 ## The same job elsewhere
 

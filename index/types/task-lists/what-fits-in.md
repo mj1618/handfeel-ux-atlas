@@ -16,7 +16,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. Left: the backlog, most important on top
+1. Left: the backlog, most important on top, with "Add a task" at its end
 2. Right: the next sprint with its dates and Start sprint
 3. Above the sprint: days used of days there, one bar, and a small bar per person
 4. Row: grip, person, title, estimate, plus or x
@@ -36,6 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - If the total fits but one person has too much, it names somebody with room
 - A task without an estimate counts as nothing and is pointed out
 - Too much is allowed: Start anyway, after a warning
+- A new task has no estimate yet. Press "Estimate" in the row to give it one
 - Tasks put back go on top of the backlog
 - After the start the plan is locked until "Change the plan"
 

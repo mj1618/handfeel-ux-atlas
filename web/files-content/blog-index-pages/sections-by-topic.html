@@ -70,6 +70,7 @@
   .fresh { grid-column: 2; margin: var(--sp-5) 0 0; color: var(--text-muted); } .fresh .t { color: var(--text); font-weight: var(--fw-medium); }
   .head h1 { margin: var(--sp-3) 0 0; font-family: var(--font-display); font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; outline: 0; } .head > p { margin: var(--sp-1) 0 0; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
   .part { margin: var(--sp-10) 0 var(--sp-4); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  @media (min-width: 641px) { .is-own .row > div { grid-column: span 2; } }
   .others { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-10); padding-top: var(--sp-6); border-top: 1px solid var(--line); align-items: center; } .others b { margin-right: var(--sp-2); font-weight: var(--fw-strong); }
   .one { max-width: calc(960px + 2 * var(--sp-6)); }
   @media (max-width: 860px) {
@@ -96,7 +97,7 @@
 </div>
 <div class="wrap" id="post" hidden></div>
 </main>
-<footer class="foot"><div class="wrap"><form id="foot-form"><label for="mail">Our best posts, once a month</label><input class="ui-input" id="mail" type="email" autocomplete="email" placeholder="you@company.example" aria-label="Your email"><button class="ui-btn">Subscribe</button></form>
+<footer class="foot"><div class="wrap"><form id="foot-form"><label for="mail">Our best posts, once a month</label><input class="ui-input" id="mail" type="email" autocomplete="email" placeholder="you@company.example" aria-label="Your email"><button class="ui-btn ui-btn--lg">Subscribe</button></form>
   <nav aria-label="Blog links"><a class="ui-link ui-link--quiet" href="#/">RSS feed</a><a class="ui-link ui-link--quiet" href="#/">Write for us</a><a class="ui-link ui-link--quiet" href="#/">Privacy</a></nav></div></footer>
 <script>
 /* Data and pictures: the same in all layouts of this type */
@@ -422,8 +423,9 @@ const topicTabs = (now, set = P) => `<nav class="ui-tabs topics" aria-label="Top
 function find(q, topic, set = P) {
   const inTopic = topic ? set.filter(p => p.topic === topic) : set;
   if (!q.trim()) return inTopic;
-  const hit = inTopic.filter(p => ui.matches([p.title, p.line, TOPIC[p.topic].name, p.trade, p.year, LANG[p.lang] || ''].join(' '), q));
-  const inTitle = p => ui.matches(p.title, q);
+  const one = q.trim().split(/\s+/).map(w => w.length > 4 ? w.replace(/e?s$/i, '') : w).join(' ');   /* taxes finds tax */
+  const hit = inTopic.filter(p => ui.matches([p.title, p.line, TOPIC[p.topic].name, p.trade, p.year, LANG[p.lang] || ''].join(' '), one));
+  const inTitle = p => ui.matches(p.title, one);
   return hit.filter(inTitle).concat(hit.filter(p => !inTitle(p)));
 }
 const nothing = (q, topic) => `<div class="ui-empty"><i data-ui-icon="search"></i><h3>Nothing about “${esc(q)}”${topic ? ` in ${TOPIC[topic].name}` : ''}</h3><p>Try one word, such as invoice, GST or hiring.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-all>Show all posts${topic ? ` in ${TOPIC[topic].name}` : ''}</button></div></div>`;
@@ -433,7 +435,9 @@ function results(q, topic) {
   if (!hit.length) return nothing(q, topic);
   return `<div class="found"><h2>${plural(hit.length, 'post')}${q.trim() ? ` about “${esc(q.trim())}”` : ''}${where}</h2></div><ol class="rows">${hit.slice(0, shownRows).map(p => row(p, { q })).join('')}</ol>${moreRows(hit.length)}`;
 }
-const moreRows = n => n > shownRows ? `<div class="more"><button class="ui-btn" type="button" data-more>Show ${Math.min(20, n - shownRows)} more</button><span class="ui-muted">${shownRows} of ${n}</span></div>` : '';
+/* The last step takes what is left: never a button for one more post */
+const step = n => n - shownRows <= 30 ? n - shownRows : 20;
+const moreRows = n => n > shownRows ? `<div class="more"><button class="ui-btn" type="button" data-more="${step(n)}">Show ${step(n)} more</button><span class="ui-muted">${shownRows} of ${n}</span></div>` : '';
 
 /* ---------- the article, the same behind every layout ---------- */
 const BODY = {
@@ -481,7 +485,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.matches('[data-retry]')) ui.setState('default');
   if (b.matches('[data-all]')) { const i = $('#q'); if (i) { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); i.focus(); } }
-  if (b.matches('[data-more]')) { const n = shownRows; shownRows += 20; again(); const a = $$('#index .rows .row .t')[n]; if (a) a.focus({ preventScroll: true }); }
+  if (b.matches('[data-more]')) { const n = shownRows; shownRows += +b.dataset.more; again(); const a = $$('#index .rows .t')[n]; if (a) a.focus({ preventScroll: true }); }
 });
 /* A state of the demo may open on another address */
 const START = {};
@@ -520,7 +524,7 @@ function topicPage(t) {
   const end = `<nav class="others" aria-label="Other topics"><b>Other topics</b>${others.map(k => `<a class="ui-btn" href="#/topic/${k}">${TOPIC[k].name}</a>`).join('')}</nav>`;
   const top = (name, about) => `<div class="head"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#/">Blog</a></li><li aria-current="page">${name}</li></ol></nav><h1 tabindex="-1">${name}</h1><p>${about}</p></div>`;
   if (!own) return top('Webinars', 'Recordings of our live sessions.') + `<div class="ui-empty" style="margin-top:32px"><i data-ui-art="files"></i><h3>Nothing here yet</h3><p>The first webinar is on 11 February. We will put the recording here.</p><div class="ui-empty__actions"><a class="ui-btn" href="#/topic/updates">See product updates</a></div></div>${end}`;
-  return `${top(own.name, own.about)}<h2 class="part">Start with these</h2><ul class="picks">${PICKS[t].map(get).map(pick).join('')}</ul><h2 class="part">All ${list.length}, newest first</h2><ol class="rows">${list.slice(0, shownRows).map(p => row(p, { topic: false })).join('').replaceAll('<div>', '<div style="grid-column:span 2">')}</ol>${moreRows(list.length)}${end}`;
+  return `${top(own.name, own.about)}<h2 class="part">Start with these</h2><ul class="picks">${PICKS[t].map(get).map(pick).join('')}</ul><h2 class="part">All ${list.length}, newest first</h2><ol class="rows is-own">${list.slice(0, shownRows).map(p => row(p, { topic: false })).join('')}</ol>${moreRows(list.length)}${end}`;
 }
 START['topic-open'] = '#/topic/tax'; START['empty-topic'] = '#/topic/webinars';
 function render(r) {

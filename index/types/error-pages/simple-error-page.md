@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Every product as the first version, and as the fallback for all errors
 - Avoid when: People lose typed work, or often arrive by links that are nearly right
 - Gains: One template covers 404, 500, no access and maintenance; Understood at a glance: nothing to read twice; Works as a static page, even when the app is down
-- Costs: Does not know what you wanted: 3 presses back to it, 4 on a phone; After a failed save the form comes back empty; No access says "ask the owner" but not who that is
+- Costs: Does not know what you wanted: 3 presses back to it from the main button, 4 on a phone; After a failed save the form comes back empty; No access says "ask the owner" but not who that is
 - Seen in: GOV.UK (plain page patterns), Carbon for IBM Products (one full-page error in three kinds)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/simple-error-page.html (add `?state=server-error`, `?state=no-access`, `?state=maintenance`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/simple-error-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/simple-error-page-phone.jpg)
@@ -27,7 +27,7 @@ Rebuild it with the product's own components.
 1. The person lands on it instead of the page
 2. Not found, no access: Go to dashboard, and find the thing from there
 3. Server error, maintenance: Try again. It spins for a moment, then opens the page or says "Still not working" with the time
-4. Contact support opens a small dialog with phone and email, each with Copy
+4. Contact support opens a small dialog. The phone number dials and the email address starts a message; each also has Copy. After a server error the reference stands there too
 
 ## Behaviour
 
@@ -80,9 +80,9 @@ The same page. Both buttons take the full width, one under the other. Contact su
 
 ## Tested by agents, not by people
 
-- Feel: Plain and quick to read. Kind when nothing was at stake, useless when you just lost an invoice.
-- Reached 8 of 10 goals, 1.8 presses on average, ease 4.2 of 7
-- Easy: One message and one main button for all four errors; Support is 1 press away, with phone and email; A double press on Try again counts once
-- Hard: Getting back to what you came for takes 3 presses, 4 on a phone; After a failed save the work is gone
-- Still open: The form is empty after a failed save. That is the limit of this option; use the 500 page where people type.; The no-access text does not name who can help.
+- Feel: Quick to read and honest, but it leaves all the finding and retyping to you.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 3.8 of 7
+- Easy: One message, one main button, the same place for every error; Support is 1 press away and the number dials
+- Hard: The main button leads to a page that does not have what you came for; After a failed save the form is empty
+- Still open: The form is empty after a failed save. That is the limit of this option; use the 500 page where people type.; The no-access text says "ask the owner" but not who that is.
 - Verdict: ship-with-caveats

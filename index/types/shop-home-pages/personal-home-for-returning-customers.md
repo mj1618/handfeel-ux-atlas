@@ -4,12 +4,12 @@
 Signed-in customers see what is running low, their order and past buys.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Food, supplies, pet, office and trade shops, where most orders repeat an earlier one
 - Avoid when: People buy once, or buy gifts and share a computer
 - Gains: The usual order takes one press, in the right size; Where is my order is answered without a search; A new size or colour of a thing they own is easy to offer
-- Costs: Needs an account, orders and honest guesses; You need a second front page for everybody else; Feels like being watched if it uses more than people told you
+- Costs: Needs an account, orders and honest guesses; You need a second front page for everybody else; Feels like being watched if it uses more than people told you; No help for anything new: a lead takes the same way through the menu as on any page
 - Seen in: Instacart: past purchases on the home page with a plus to add them, Amazon Whole Foods: Buy it again near the top of the page, Chipotle: the regular order can be added from the home page
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/personal-home-for-returning-customers.html (add `?state=signed-out`, `?state=nothing-yet`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/personal-home-for-returning-customers.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/personal-home-for-returning-customers-phone.jpg)
@@ -40,8 +40,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Always probably, and always with the reason: You buy these about every 5 weeks. Last time was 23 November
 - Buy again: from the last 12 months, most often bought first, nothing that is already under running low or on its way
 - A changed price is said in the row: It was £10.50 then. A thing that is no longer made is replaced by the nearest one, and the row says so
-- The filled button adds everything in the box and nothing else
-- Adding never leaves the page or opens the basket. A message says what was added and its price, with See basket in it, and the number on the basket goes up
+- The filled button adds everything in the box that is not in the basket yet. After one single Add the row says Added and the button says Add paw balm, £12. When all is in, it says See basket
+- Adding never leaves the page or opens the basket. A message says what was added and its price, with See basket in it, and the number on the basket goes up. One message at a time, and it goes when another page opens, so it never lies over a link there
 - Uses only orders and what the person typed in. Not what they looked at, and nothing from other sites
 - Names, orders and sizes show only while signed in. Signing out changes the page at once
 - Without orders and size the page is the general one, not a page of empty boxes
@@ -95,3 +95,12 @@ The running-low box with its full-width button fills the first screen. The parce
 - [Order history pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
 - [Saved items and wish list pages](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
 - [Hero banner with product rows](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md): One big offer on top, then rows of products you can add straight away.
+
+## Tested by agents, not by people
+
+- Feel: Like a shopkeeper who remembers you. Little help with anything new.
+- Reached 10 of 10 goals, 1.5 presses on average, ease 5.4 of 7
+- Easy: The fish is the first thing on the page, with the reason and the date; Add M on the coats: the size is already right
+- Hard: The coats that fit are below Buy again and need a scroll; A new kind of thing goes through the menu, as on any page
+- Still open: Works only for a signed-in customer with orders. The other two states were opened, not run through all goals
+- Verdict: ship

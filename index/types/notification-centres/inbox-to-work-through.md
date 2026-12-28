@@ -38,11 +38,11 @@ Rebuild it with the product's own components.
 - An item is in exactly one place: Inbox, Later or Done. Read or unread is a separate mark, and reading does not move it
 - The count is the number of items in Inbox, read or not
 - An item becomes read after it was open for 1 second, so running through the list with J does not mark everything
-- Later offers this afternoon at 4 pm, tomorrow at 9 am, next Monday at 9 am, and “When something happens”. Leave out times that have passed
+- Later offers this afternoon at 4 pm, tomorrow at 9 am, next Monday at 9 am, and “When something happens”. Leave out times that have passed. The list under Later has the one that returns first on top
 - New activity on something that is Done or Later brings it back to Inbox, unless it is muted
 - Muting: you only hear if somebody mentions you
 - Undo puts it back in its old place in the list, opens it again and restores unread
-- “Needs me” shows only questions, mentions, reviews and things assigned to you
+- “Needs me” shows only questions, mentions, reviews and things assigned to you. Once you have answered, the item leaves this filter as soon as you open another one
 - Clear several at once: what you have read, what is older than a week, or everything. Each shows the number first, touches only what the filter shows, and can be undone
 - Newest first. 50 rows at a time, with “50 of 312”
 - Done is kept for 90 days and can be moved back
@@ -96,9 +96,9 @@ The list is one screen, with the line under each title on two lines, the item th
 
 ## Tested by agents, not by people
 
-- Feel: Like good mail: it pulls you from one item to the next, and one press leaves only what needs you.
-- Reached 10 of 10 goals, 1.7 presses on average, ease 6.1 of 7
-- Easy: “Needs me” turned 312 items into 3; E, Z, H and R worked without the mouse, and did nothing while typing a reply; The next item opened by itself after Done
-- Hard: Read, Done and Later are three ideas to learn first; Approving a request leaves it in the list until Done is pressed as well
+- Feel: Like good mail. Each press deals with one item and brings up the next, and tomorrow is a real answer.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 6.1 of 7
+- Easy: Later named the day and hour, and the item came off the list; E, J, Z, H worked from the keyboard, also when E was pressed three times in a row; After answering, the item leaves “Needs me”
+- Hard: Read, Done and Later are three ideas to learn first; Approving a request leaves it in the list until Done is pressed as well; Clearing all and muting are behind icons without words
 - Still open: Something put off with Later is not shown under “Needs me” until it comes back
 - Verdict: ship

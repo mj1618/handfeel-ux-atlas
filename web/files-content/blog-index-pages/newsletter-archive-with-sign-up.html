@@ -74,7 +74,7 @@
   #older .row { grid-template-columns: 56px minmax(0, 1fr) 76px; } #older .row .line { font-size: var(--fs-13); } #older .row[aria-current] { background: var(--wash-2); box-shadow: -10px 0 0 var(--wash-2), 10px 0 0 var(--wash-2); }
   #older .row .t { display: inline; } #older .row.is-post { grid-template-columns: 104px minmax(0, 1fr) 76px; }
   @media (max-width: 960px) { .desk { grid-template-columns: minmax(0, 640px); grid-template-areas: "join" "issue"; justify-content: start; gap: var(--sp-6); margin-top: var(--sp-5); padding-top: 0; border-top: 0; } #join { position: static; } .joinbox form { grid-template-columns: minmax(0, 1fr) auto; } .joinbox form > .ui-label, .joinbox form > .err { grid-column: 1 / -1; } }
-  @media (max-width: 640px) { #issue h2 { font-size: 26px; line-height: 34px; } .joinbox { padding: var(--sp-4); } .joinbox h2 { font-size: var(--fs-14); line-height: 20px; } #older { margin-top: var(--sp-10); } #older .ui-control { width: 100%; } #older .row { grid-template-columns: auto 1fr; } #older .row.is-post { grid-template-columns: auto 1fr; } .turn .ui-btn { flex: 1; } }
+  @media (max-width: 640px) { #issue h2 { font-size: 26px; line-height: 34px; } .joinbox { padding: var(--sp-4); } .joinbox h2 { font-size: var(--fs-14); line-height: 20px; } #older { margin-top: var(--sp-10); } #older .ui-control { width: 100%; } #older .row { grid-template-columns: auto 1fr; } #older .row.is-post { grid-template-columns: auto 1fr; } .turn > * { flex: 1; } }
   @media (max-width: 860px) { .intro #toolder { margin-top: var(--sp-3); } }
 </style>
 </head>
@@ -417,8 +417,9 @@ const topicTabs = (now, set = P) => `<nav class="ui-tabs topics" aria-label="Top
 function find(q, topic, set = P) {
   const inTopic = topic ? set.filter(p => p.topic === topic) : set;
   if (!q.trim()) return inTopic;
-  const hit = inTopic.filter(p => ui.matches([p.title, p.line, TOPIC[p.topic].name, p.trade, p.year, LANG[p.lang] || ''].join(' '), q));
-  const inTitle = p => ui.matches(p.title, q);
+  const one = q.trim().split(/\s+/).map(w => w.length > 4 ? w.replace(/e?s$/i, '') : w).join(' ');   /* taxes finds tax */
+  const hit = inTopic.filter(p => ui.matches([p.title, p.line, TOPIC[p.topic].name, p.trade, p.year, LANG[p.lang] || ''].join(' '), one));
+  const inTitle = p => ui.matches(p.title, one);
   return hit.filter(inTitle).concat(hit.filter(p => !inTitle(p)));
 }
 const nothing = (q, topic) => `<div class="ui-empty"><i data-ui-icon="search"></i><h3>Nothing about “${esc(q)}”${topic ? ` in ${TOPIC[topic].name}` : ''}</h3><p>Try one word, such as invoice, GST or hiring.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-all>Show all posts${topic ? ` in ${TOPIC[topic].name}` : ''}</button></div></div>`;
@@ -428,7 +429,9 @@ function results(q, topic) {
   if (!hit.length) return nothing(q, topic);
   return `<div class="found"><h2>${plural(hit.length, 'post')}${q.trim() ? ` about “${esc(q.trim())}”` : ''}${where}</h2></div><ol class="rows">${hit.slice(0, shownRows).map(p => row(p, { q })).join('')}</ol>${moreRows(hit.length)}`;
 }
-const moreRows = n => n > shownRows ? `<div class="more"><button class="ui-btn" type="button" data-more>Show ${Math.min(20, n - shownRows)} more</button><span class="ui-muted">${shownRows} of ${n}</span></div>` : '';
+/* The last step takes what is left: never a button for one more post */
+const step = n => n - shownRows <= 30 ? n - shownRows : 20;
+const moreRows = n => n > shownRows ? `<div class="more"><button class="ui-btn" type="button" data-more="${step(n)}">Show ${step(n)} more</button><span class="ui-muted">${shownRows} of ${n}</span></div>` : '';
 
 /* ---------- the article, the same behind every layout ---------- */
 const BODY = {
@@ -476,7 +479,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.matches('[data-retry]')) ui.setState('default');
   if (b.matches('[data-all]')) { const i = $('#q'); if (i) { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); i.focus(); } }
-  if (b.matches('[data-more]')) { const n = shownRows; shownRows += 20; again(); const a = $$('#index .rows .row .t')[n]; if (a) a.focus({ preventScroll: true }); }
+  if (b.matches('[data-more]')) { const n = shownRows; shownRows += +b.dataset.more; again(); const a = $$('#index .rows .t')[n]; if (a) a.focus({ preventScroll: true }); }
 });
 /* A state of the demo may open on another address */
 const START = {};
@@ -534,7 +537,7 @@ function bodyOf(i) {
 let open = 58, listed = 12, joined = '', stage = 'form';
 function join() {
   const f = {
-    form: `<h2>Get it by email</h2><p class="ui-muted">The next issue comes on Monday 25 January, then once a month.</p><form><label class="ui-label" for="mail">Email</label><input class="ui-input ui-input--lg" id="mail" type="email" autocomplete="email" placeholder="you@company.example"><button class="ui-btn ui-btn--primary">Subscribe</button><div class="err"></div></form><p class="small">Free. 4,310 readers. Unsubscribe with one click.</p>`,
+    form: `<h2>Get it by email</h2><p class="ui-muted">The next issue comes on Monday 25 January, then once a month.</p><form><label class="ui-label" for="mail">Email</label><input class="ui-input ui-input--lg" id="mail" type="email" autocomplete="email" placeholder="you@company.example"><button class="ui-btn ui-btn--primary ui-btn--lg">Subscribe</button><div class="err"></div></form><p class="small">Free. 4,310 readers. Unsubscribe with one click.</p>`,
     check: `<h2 tabindex="-1">Check your inbox</h2><p>We sent a link to <b>${esc(joined)}</b>. Press it and you are on the list.</p><p class="small">Nothing there after five minutes? Look in junk, or <button class="ui-btn ui-btn--link" type="button" data-resend>send it again</button> or <button class="ui-btn ui-btn--link" type="button" data-other>use another address</button>.</p>`,
     on: `<h2 tabindex="-1">You are subscribed</h2><p>The next issue goes to <b>${esc(joined)}</b> on Monday 25 January.</p><p class="small"><button class="ui-btn ui-btn--link" type="button" data-leave>Unsubscribe</button></p>`
   };
@@ -554,13 +557,13 @@ function issue() {
     <nav class="turn" aria-label="Issues">${older ? `<a class="ui-btn" href="#/issue/${older.n}"><i data-ui-icon="arrow-left"></i>No. ${older.n}</a>` : '<span></span>'}${newer ? `<a class="ui-btn" href="#/issue/${newer.n}">No. ${newer.n}<i data-ui-icon="arrow-right"></i></a>` : '<span></span>'}</nav>`;
 }
 $('#issue').addEventListener('click', e => { if (e.target.closest('[data-customer]')) { e.preventDefault(); ui.toast('This demo ends here: signing in has its own page'); } });
-$('#older').innerHTML = `<div class="found"><h2>Past issues</h2>${searchBox('Search issues and posts')}</div><div id="list"></div>`;
-$('#toolder').addEventListener('click', () => { window.scrollTo({ top: $('#older').getBoundingClientRect().top + scrollY - (innerWidth <= 860 ? 72 : 24), behavior: hf.reducedMotion ? 'auto' : 'smooth' }); $('#q').focus({ preventScroll: true }); });
+$('#older').innerHTML = `<div class="found"><h2 tabindex="-1" style="outline:0">Past issues</h2>${searchBox('Search issues and posts')}</div><div id="list"></div>`;
+$('#toolder').addEventListener('click', () => { window.scrollTo({ top: $('#older').getBoundingClientRect().top + scrollY - (innerWidth <= 860 ? 72 : 24), behavior: hf.reducedMotion ? 'auto' : 'smooth' }); (matchMedia('(pointer: coarse)').matches ? $('#older h2') : $('#q')).focus({ preventScroll: true }); });
 function list() {
   const q = $('#q').value.trim(), box = $('#list');
   if (!q) {
     const past = ISSUES.slice(1);
-    box.innerHTML = `<ol class="rows">${past.slice(0, listed).map(i => `<li class="row"${i.n === open ? ' aria-current="true"' : ''}><span class="side">No. ${i.n}</span><div><a class="t" href="#/issue/${i.n}">${esc(i.title)}</a>${i.early ? ' <span class="ui-badge ui-badge--outline">Customers</span>' : ''}</div><span class="side">${ui.date.MONTHS[i.day.getMonth()].slice(0, 3)} ${i.day.getFullYear()}</span></li>`).join('')}</ol><div class="more">${past.length > listed ? '<button class="ui-btn" type="button" id="further">Show 12 more</button>' : ''}<span class="ui-muted">${Math.min(listed, past.length)} of ${past.length}</span></div>`;
+    box.innerHTML = `<ol class="rows">${past.slice(0, listed).map(i => `<li class="row"${i.n === open ? ' aria-current="true"' : ''}><span class="side">No. ${i.n}</span><div><a class="t" href="#/issue/${i.n}">${esc(i.title)}</a>${i.early ? ' <span class="ui-badge ui-badge--outline">Customers</span>' : ''}</div><span class="side">${ui.date.MONTHS[i.day.getMonth()].slice(0, 3)} ${i.day.getFullYear()}</span></li>`).join('')}</ol><div class="more">${past.length > listed ? '<button class="ui-btn" type="button" id="further">Show ' + Math.min(12, past.length - listed) + ' more</button>' : ''}<span class="ui-muted">${Math.min(listed, past.length)} of ${past.length}</span></div>`;
     return;
   }
   const hit = find(q);

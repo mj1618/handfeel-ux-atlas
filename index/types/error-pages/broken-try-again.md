@@ -29,8 +29,8 @@ Rebuild it with the product's own components.
 1. The save fails. The page appears with the kept invoice and starts to count
 2. Try again: the button turns into a spinner, about a second later comes the answer
 3. It fails again: heading and line change to "still", with the number of tries and the time of the last; the wait gets longer. The buttons stay where they were
-4. It works: the person lands where a normal save would have taken them, with "Your invoice is saved" and its number
-5. Leave it for later: they go on to the list. The invoice stands on top with the badge "Not saved yet", a line above says that it saves by itself, and Save now stays within reach
+4. It works: the person lands where a normal save would have taken them, with "Your invoice is saved" and its number, and can open it. A message about an earlier failure goes away
+5. Leave it for later: they go on to the list. The invoice stands on top with the badge "Not saved yet" and can be opened and read; a line above says that it saves by itself, and Save now stays within reach
 6. On any other page a short message says when it has been saved
 7. Add what you were doing: a small dialog with one text box; the reference is already attached
 
@@ -97,9 +97,9 @@ One column. Try again and Leave it for later take the full width, one under the 
 
 ## Tested by agents, not by people
 
-- Feel: Calm. You see your invoice, so you believe that it is safe and you can walk away.
-- Reached 10 of 10 goals, 1.7 presses on average, ease 6.4 of 7
-- Easy: The unsaved work is on the page; You can leave and are told when it is saved; Back does not return to an error that is over
-- Hard: More to read than on the simple page; Small text carries the countdown and the reference
+- Feel: Calm. You see your own invoice, so you believe that you can walk away.
+- Reached 10 of 10 goals, 1.7 presses on average, ease 6.6 of 7
+- Easy: The unsaved work is on the page, line by line; You can leave and open it again from the list; The buttons stay where they are after a failure
+- Hard: More to read than on the simple page; The countdown and reference are small
 - Still open: Nothing is really saved in the demo. The local copy and the key that stops double saves have to be built.
 - Verdict: ship

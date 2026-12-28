@@ -67,7 +67,7 @@
   #filters fieldset { margin: 0; padding: 0 0 var(--sp-6); border: 0; min-width: 0; } #filters legend { padding: 0 0 var(--sp-2); font-weight: var(--fw-strong); }
   #filters label { display: flex; align-items: center; gap: var(--sp-2); min-height: 30px; cursor: pointer; } #filters label span:last-child { margin-left: auto; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } #filters label.is-none { color: var(--text-muted); cursor: default; }
   .top { display: flex; gap: var(--sp-2); } .top > div { flex: 1; } .top .ui-control { width: 100%; } #open { display: none; }
-  #chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } #chips:not(:empty) { margin-top: var(--sp-3); }
+  #sheet .ui-dialog__head { min-height: var(--h-md); } #chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } #chips:not(:empty) { margin-top: var(--sp-3); }
   .sum { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); margin: var(--sp-5) 0 var(--sp-3); } .sum h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .sum label { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); }
   .item { position: relative; padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .item h3 { margin: 0; font-size: 17px; line-height: 25px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .item .t::after { content: ""; position: absolute; inset: 0; } .item .line { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; } .item .meta { margin-top: var(--sp-1); }
   @media (max-width: 860px) { .lib { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-4); padding-top: 0; border-top: 0; } #side { display: none; } #open { display: inline-flex; } #filters label { min-height: 44px; } .sum { margin-top: var(--sp-4); } }
@@ -82,12 +82,12 @@
 <div class="wrap" id="index">
 <header class="intro"><div><h1>Plainbook blog</h1><p>Practical advice on invoices, tax and running a small business. 240 posts since 2019.</p></div></header>
 <div class="lib"><aside id="side" aria-label="Filters"><div id="filters"></div></aside>
-<div><div class="top"><div id="searchbox"></div><button class="ui-btn" id="open" type="button" data-ui-dialog="sheet"><i data-ui-icon="filter"></i><span>Filters</span></button></div><div id="chips"></div><div id="page"></div></div></div>
+<div><div class="top"><div id="searchbox"></div><button class="ui-btn ui-btn--lg" id="open" type="button" data-ui-dialog="sheet"><i data-ui-icon="filter"></i><span>Filters</span></button></div><div id="chips"></div><div id="page"></div></div></div>
 <dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Filters"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Filters</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-clear>Clear all</button></div><div class="ui-dialog__body" id="sheetbody"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary ui-btn--block" data-ui-close id="showthem">Show 240 posts</button></div></dialog>
 </div>
 <div class="wrap" id="post" hidden></div>
 </main>
-<footer class="foot"><div class="wrap"><form id="foot-form"><label for="mail">Our best posts, once a month</label><input class="ui-input" id="mail" type="email" autocomplete="email" placeholder="you@company.example" aria-label="Your email"><button class="ui-btn">Subscribe</button></form>
+<footer class="foot"><div class="wrap"><form id="foot-form"><label for="mail">Our best posts, once a month</label><input class="ui-input" id="mail" type="email" autocomplete="email" placeholder="you@company.example" aria-label="Your email"><button class="ui-btn ui-btn--lg">Subscribe</button></form>
   <nav aria-label="Blog links"><a class="ui-link ui-link--quiet" href="#/">RSS feed</a><a class="ui-link ui-link--quiet" href="#/">Write for us</a><a class="ui-link ui-link--quiet" href="#/">Privacy</a></nav></div></footer>
 <script>
 /* Data and pictures: the same in all layouts of this type */
@@ -413,8 +413,9 @@ const topicTabs = (now, set = P) => `<nav class="ui-tabs topics" aria-label="Top
 function find(q, topic, set = P) {
   const inTopic = topic ? set.filter(p => p.topic === topic) : set;
   if (!q.trim()) return inTopic;
-  const hit = inTopic.filter(p => ui.matches([p.title, p.line, TOPIC[p.topic].name, p.trade, p.year, LANG[p.lang] || ''].join(' '), q));
-  const inTitle = p => ui.matches(p.title, q);
+  const one = q.trim().split(/\s+/).map(w => w.length > 4 ? w.replace(/e?s$/i, '') : w).join(' ');   /* taxes finds tax */
+  const hit = inTopic.filter(p => ui.matches([p.title, p.line, TOPIC[p.topic].name, p.trade, p.year, LANG[p.lang] || ''].join(' '), one));
+  const inTitle = p => ui.matches(p.title, one);
   return hit.filter(inTitle).concat(hit.filter(p => !inTitle(p)));
 }
 const nothing = (q, topic) => `<div class="ui-empty"><i data-ui-icon="search"></i><h3>Nothing about “${esc(q)}”${topic ? ` in ${TOPIC[topic].name}` : ''}</h3><p>Try one word, such as invoice, GST or hiring.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-all>Show all posts${topic ? ` in ${TOPIC[topic].name}` : ''}</button></div></div>`;
@@ -424,7 +425,9 @@ function results(q, topic) {
   if (!hit.length) return nothing(q, topic);
   return `<div class="found"><h2>${plural(hit.length, 'post')}${q.trim() ? ` about “${esc(q.trim())}”` : ''}${where}</h2></div><ol class="rows">${hit.slice(0, shownRows).map(p => row(p, { q })).join('')}</ol>${moreRows(hit.length)}`;
 }
-const moreRows = n => n > shownRows ? `<div class="more"><button class="ui-btn" type="button" data-more>Show ${Math.min(20, n - shownRows)} more</button><span class="ui-muted">${shownRows} of ${n}</span></div>` : '';
+/* The last step takes what is left: never a button for one more post */
+const step = n => n - shownRows <= 30 ? n - shownRows : 20;
+const moreRows = n => n > shownRows ? `<div class="more"><button class="ui-btn" type="button" data-more="${step(n)}">Show ${step(n)} more</button><span class="ui-muted">${shownRows} of ${n}</span></div>` : '';
 
 /* ---------- the article, the same behind every layout ---------- */
 const BODY = {
@@ -472,7 +475,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.matches('[data-retry]')) ui.setState('default');
   if (b.matches('[data-all]')) { const i = $('#q'); if (i) { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); i.focus(); } }
-  if (b.matches('[data-more]')) { const n = shownRows; shownRows += 20; again(); const a = $$('#index .rows .row .t')[n]; if (a) a.focus({ preventScroll: true }); }
+  if (b.matches('[data-more]')) { const n = shownRows; shownRows += +b.dataset.more; again(); const a = $$('#index .rows .t')[n]; if (a) a.focus({ preventScroll: true }); }
 });
 /* A state of the demo may open on another address */
 const START = {};
@@ -545,7 +548,7 @@ document.addEventListener('change', e => {
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.wide) { const g = GROUPS.find(x => x.id === b.dataset.wide); wide[g.id] = true; draw(`[data-g="${g.id}"][value="${g.values[g.top]}"]`); }
-  if (b.dataset.off) { on[b.dataset.off].delete(b.dataset.v); change('#chips button, #q'); }
+  if (b.dataset.off) { on[b.dataset.off].delete(b.dataset.v); change(any() ? '#chips [data-off]' : '#q'); }
   if (b.dataset.drop) { on[b.dataset.drop].clear(); change('#page .t'); }
   if ('clear' in b.dataset) { reset(); change($('#sheet').open ? '#sheet .ui-check' : '#q'); }
   if ('everything' in b.dataset) { reset(); $('#q').value = ''; sort = 'new'; change('#q'); }

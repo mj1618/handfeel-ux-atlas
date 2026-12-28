@@ -17,9 +17,10 @@
   .kbn section { min-height: 0; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 14px 16px; }
   .kbn h2 { margin: 0 0 10px; font-size: 20px; line-height: 26px; font-weight: 600; display: flex; justify-content: space-between; } .kbn h2 span { color: var(--text-muted); font-weight: 500; }
   .kbn ul { flex: 1; min-height: 0; overflow: auto; margin: 0; padding: 0; list-style: none; scrollbar-width: none; }
-  .kbn .kbn-job { position: relative; display: grid; grid-template-columns: 1fr auto; width: 100%; min-height: 72px; align-content: center; padding: 6px 14px; margin-bottom: 6px; text-align: left; border-radius: 4px; background: var(--surface-2); border: 3px solid transparent; } .kbn-job b { font-size: 20px; line-height: 26px; } .kbn-job span { font-size: 17px; line-height: 23px; } .kbn-job .r { text-align: right; font-variant-numeric: tabular-nums; } .kbn-job .late { color: var(--bad); font-weight: 600; } .kbn-job .held { color: var(--warn); font-weight: 600; }
+  .kbn ul.more { -webkit-mask-image: linear-gradient(#000 calc(100% - 44px), transparent); mask-image: linear-gradient(#000 calc(100% - 44px), transparent); }
+  .kbn .kbn-job { position: relative; display: grid; grid-template-columns: 1fr auto; width: 100%; min-height: 70px; align-content: center; padding: 6px 14px; margin-bottom: 5px; text-align: left; border-radius: 4px; background: var(--surface-2); border: 3px solid transparent; } .kbn-job b { font-size: 20px; line-height: 26px; } .kbn-job span { font-size: 17px; line-height: 23px; } .kbn-job .r { text-align: right; font-variant-numeric: tabular-nums; } .kbn-job .late { color: var(--bad); font-weight: 600; } .kbn-job .held { color: var(--warn); font-weight: 600; }
   .kbn .kbn-job[aria-selected=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--bg)); }
-  .kbn .kbn-start { min-height: 78px; border-radius: 4px; background: var(--accent); color: var(--on-accent); font-size: 24px; font-weight: 700; } .kbn .kbn-start:disabled { background: transparent; border: 2px solid var(--border); color: var(--text-muted); cursor: default; } .kbn-why { margin: 8px 2px 10px; min-height: 44px; font-size: 17px; line-height: 22px; color: var(--text-muted); }
+  .kbn .kbn-start { min-height: 78px; border-radius: 4px; background: var(--accent); color: var(--on-accent); font-size: 24px; font-weight: 700; } .kbn .kbn-start[aria-disabled=true] { background: transparent; border: 2px solid var(--border); color: var(--text-muted); cursor: default; } .kbn-why { margin: 8px 2px 10px; min-height: 44px; font-size: 17px; line-height: 22px; color: var(--text-muted); } .kbn-why.hit { background: var(--text); color: var(--bg); box-shadow: 0 0 0 6px var(--text); }
   .kbn-run { flex: 1; min-height: 0; display: flex; flex-direction: column; } .kbn-run h3 { margin: 0; font-size: 34px; line-height: 42px; } .kbn-run p { margin: 0; font-size: 20px; line-height: 28px; color: var(--text-muted); }
   .kbn-num { flex: 1; display: grid; align-content: center; } .kbn-num strong { font-size: 128px; line-height: 1; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .kbn-num strong small { font-size: 40px; letter-spacing: 0; color: var(--text-muted); font-weight: 500; margin-left: 12px; }
   .kbn-bar { height: 22px; margin: 14px 0 12px; border: 2px solid var(--text-muted); border-radius: 3px; } .kbn-bar i { display: block; height: 100%; background: var(--text-muted); } .full .kbn-bar i { background: var(--good); }
@@ -47,63 +48,74 @@
 <script>
 (() => {
   const $ = (id) => document.getElementById('kbn-' + id);
-  const J = (n, part, qty, due, x) => Object.assign({ n, part, qty, due, good: 0, scrap: 0, pause: '', late: false }, x);
+  const J = (n, part, qty, due, x) => Object.assign({ n, part, qty, due, good: 0, made: 0, scrap: 0, pause: '', late: false }, x);
   let next = [J(4475, 'Bracket, right', 200, 'today 12:00'), J(4468, 'Hinge plate', 80, 'yesterday', { late: true }), J(4480, 'Cover, small, with cut-out for the cable', 500, 'tomorrow'), J(4481, 'Cover, large', 250, 'tomorrow'), J(4486, 'Spacer 3 mm', 1200, 'Friday')];
-  let run = J(4471, 'Bracket, left', 200, 'today 11:00', { good: 142, scrap: 3 }), done = [J(4466, 'End cap', 300, '', { good: 300, scrap: 4, at: '9:05' }), J(4459, 'Clip', 150, '', { good: 146, scrap: 6, at: '7:50' })];
+  let run = J(4471, 'Bracket, left', 200, 'today 11:00', { good: 142, made: 145, scrap: 3 }), done = [J(4466, 'End cap', 300, '', { good: 300, scrap: 4, at: '9:05' }), J(4459, 'Clip', 150, '', { good: 146, scrap: 6, at: '7:50' })];
   let pick = 0, undo = null, asking = null;
   const WHY = ['No material', 'Machine fault', 'Tool change', 'Break'];
   const say = (t) => { if (!hf.preview) hf.announce(t); };
+  /* a faded edge says that the queue goes on */
+  const more = () => { const l = $('next'); l.classList.toggle('more', l.scrollHeight - l.scrollTop - l.clientHeight > 12); };
   function draw() {
     pick = Math.max(0, Math.min(next.length - 1, pick)); const p = next[pick], open = run && !run.pause;
     $('n').textContent = next.length;
-    $('next').innerHTML = next.map((j, i) => `<li role="presentation"><div class="kbn-job" role="option" id="kbn-j${j.n}" data-i="${i}" aria-selected="${i === pick}"><b>${j.n}</b><span class="r">${j.pause ? `${j.good} of ${j.qty}` : j.qty}</span><span>${j.part}</span><span class="r ${j.late ? 'late' : j.pause ? 'held' : ''}">${j.pause ? 'Paused' : j.late ? 'Late' : ''}</span></div></li>`).join('') || '<li style="padding:40px 10px;text-align:center;font-size:19px">No jobs waiting</li>';
-    $('next').setAttribute('aria-activedescendant', p ? 'kbn-j' + p.n : ''); document.getElementById('kbn-j' + p?.n)?.scrollIntoView({ block: 'nearest' });
-    $('start').textContent = p ? `${p.pause ? 'Carry on with' : 'Start'} ${p.n}` : 'Nothing to start'; $('start').disabled = !p || !!run;
+    $('next').innerHTML = next.map((j, i) => `<li role="presentation"><div class="kbn-job" role="option" id="kbn-j${j.n}" data-i="${i}" aria-selected="${i === pick}"><b>${j.n}</b><span class="r">${j.pause || j.good ? `${j.good} of ${j.qty}` : j.qty}</span><span>${j.part}</span><span class="r ${j.late ? 'late' : j.pause ? 'held' : ''}">${j.pause ? 'Paused' : j.late ? 'Late' : ''}</span></div></li>`).join('') || '<li style="padding:40px 10px;text-align:center;font-size:19px">No jobs waiting</li>';
+    $('next').setAttribute('aria-activedescendant', p ? 'kbn-j' + p.n : ''); document.getElementById('kbn-j' + p?.n)?.scrollIntoView({ block: 'nearest' }); more();
+    $('start').textContent = p ? `${p.pause ? 'Carry on with' : 'Start'} ${p.n}` : 'Nothing to start'; $('start').setAttribute('aria-disabled', !p || !!run);
     $('why').textContent = !p ? '' : open ? `One job at a time. Finish or pause ${run.n} first.` : run ? `Put ${run.n} back in Next, or carry on with it.` : `${p.part}, ${p.qty} pieces, due ${p.due}.`;
     $('done').innerHTML = done.map((j) => `<li><b>${j.n}</b> ${j.part}<br><span class="${j.good < j.qty ? 'short' : ''}">${j.good} of ${j.qty}</span>, ${j.scrap} scrap, ${j.at}</li>`).join('');
     $('state').textContent = !run ? 'Running' : run.pause ? 'Paused' : 'Running';
+    if (!run) $('why').classList.remove('hit');
     if (!run) { $('run').innerHTML = `<div class="kbn-free"><b>Nothing is running</b>${p ? 'Choose a job on the left and start it' : 'All jobs are finished'}</div>`; return; }
     const full = run.good >= run.qty;
     $('run').className = 'kbn-run' + (full ? ' full' : '');
     const sig = [run.n, run.pause, full].join(), r = $('run');
     if (r.dataset.sig !== sig || !r.querySelector('strong')) { r.dataset.sig = sig; const key = r.contains(document.activeElement) ? document.activeElement.dataset.a : '';
       r.innerHTML = `${run.pause ? `<p class="kbn-stop">Paused: ${run.pause.toLowerCase()}</p>` : full ? '<p style="color:var(--good);font-weight:700;font-size:22px">All pieces made. Finish the job.</p>' : ''}<h3>${run.n} ${run.part}</h3><p>Due ${run.due}</p><div class="kbn-num"><strong><span id="kbn-good"></span><small>of ${run.qty} good</small></strong></div><div class="kbn-bar"><i id="kbn-fill"></i></div><div class="kbn-facts"><span>Scrap <b id="kbn-scrap"></b></span><span>To make <b id="kbn-left"></b></span></div>
-        <div class="kbn-acts">${run.pause ? `<button data-a="shelve">Back to Next</button><button data-a="scrap">Scrap 1</button><button class="main" data-a="resume">Carry on</button>` : `<button data-a="scrap">Scrap 1</button><button data-a="pause">Pause</button><button class="${full ? 'main' : ''}" data-a="finish">Finish</button>`}</div>`; if (key) (r.querySelector(`[data-a="${key}"]`) || r.querySelector('button')).focus(); }
+        <div class="kbn-acts">${run.pause ? `<button data-a="scrap">Scrap 1</button><button data-a="shelve">Back to Next</button><button class="main" data-a="resume">Carry on</button>` : `<button data-a="scrap">Scrap 1</button><button data-a="pause">Pause</button><button class="${full ? 'main' : ''}" data-a="finish">Finish</button>`}</div>`; if (key) (r.querySelector(`[data-a="${key}"]`) || r.querySelector('button')).focus(); }
     $('good').textContent = run.good; $('scrap').textContent = run.scrap; $('left').textContent = Math.max(0, run.qty - run.good); $('fill').style.width = Math.min(100, run.good / run.qty * 100) + '%';
   }
-  const copy = () => { const m = new Map(), c = (j) => { if (!j) return null; if (!m.has(j)) m.set(j, { ...j }); return m.get(j); }; return { next: next.map(c), run: c(run), done: done.map(c) }; };
-  function told(t, was, label) { $('msg').textContent = t; undo = was; $('undo').hidden = !was; if (was) $('undo').textContent = label || 'Undo'; say(t); draw(); }
-  $('undo').onclick = () => { if (!undo) return; const live = run && undo.run && run.n === undo.run.n ? run.good : null; ({ next, run, done } = undo); if (live !== null) run.good = Math.max(run.good, live); told('Undone', null); $('next').focus(); };
-  function start() { if (run || !next[pick]) return; const was = copy(), j = next.splice(pick, 1)[0], on = !!j.pause; j.pause = ''; run = j; pick = 0; told(`${j.n} ${on ? 'is running again' : 'started'}`, was); if (!hf.preview) $('next').focus(); }
+  const copy = () => { const m = new Map(), c = (j) => { if (!j) return null; if (!m.has(j)) m.set(j, { ...j }); return m.get(j); }; return { next: next.map(c), run: c(run), done: done.map(c), pick, what: '' }; };
+  function told(t, was) { $('msg').textContent = t; undo = was; if (was) was.what = t.split(/[,:] /)[0]; $('undo').hidden = !was; say(t); draw(); }
+  /* why Start is off, shown where it was pressed. The last action and its Undo stay in the bottom line */
+  let hush; function blocked() { if (!run) return; const w = $('why'); w.classList.add('hit'); clearTimeout(hush); hush = setTimeout(() => w.classList.remove('hit'), 2500); say(w.textContent); }
+  $('undo').onclick = () => { if (!undo) return; const now = [run, ...next, ...done].filter(Boolean), what = undo.what; ({ next, run, done, pick } = undo);
+    /* pieces the machine made since then are real: add them to what is restored */
+    [run, ...next, ...done].filter(Boolean).forEach((j) => { const n = now.find((x) => x.n === j.n); if (n && n.made > j.made) { j.good += n.made - j.made; j.made = n.made; } }); told(`Undone: ${what}`, null); $('next').focus(); };
+  function start() { if (run) return blocked(); if (!next[pick]) return; const was = copy(), j = next.splice(pick, 1)[0], on = !!j.pause; j.pause = ''; run = j; pick = 0; told(`${j.n} ${on ? 'is running again' : 'started'}`, was); if (!hf.preview) $('next').focus(); }
   function finish(ok) {
-    if (run.good < run.qty && !ok) return ask(`${run.good} of ${run.qty} made. Finish short?`, `${run.qty - run.good} pieces are missing. The planner will see it.`, [[`Finish with ${run.good}`, () => finish(true)], ['Keep running', shut]]);
+    if (run.good < run.qty && !ok) return ask(`${run.good} of ${run.qty} made. Finish short?`, `${run.qty - run.good} ${run.qty - run.good === 1 ? 'piece is' : 'pieces are'} missing. The planner will see it.`, [[`Finish with ${run.good}`, () => finish(true)], ['Keep running', shut]], true);
     const was = copy(), j = run; j.at = $('clock').textContent; j.pause = ''; done.unshift(j); run = null; shut(); told(`${j.n} finished: ${j.good} of ${j.qty}, ${j.scrap} scrap`, was); if (!hf.preview) $('next').focus();
   }
   function act(a) {
     if (!run) return;
-    if (a === 'scrap') { const was = copy(); run.scrap++; if (run.good) run.good--; told(`1 piece of ${run.n} scrapped`, was); }
+    if (a === 'scrap') { const was = copy(); run.scrap++; if (run.good) run.good--; told(`1 piece of ${run.n} scrapped, ${run.scrap} scrap now`, was); }
     if (a === 'pause') ask(`Why is ${run.n} stopping?`, 'The planner sees the reason.', [...WHY.map((w) => [w, () => { const was = copy(); run.pause = w; shut(); told(`${run.n} paused: ${w.toLowerCase()}`, was); if (!hf.preview) $('run').querySelector('.main').focus(); }]), ['Do not pause', shut]]);
     if (a === 'resume') { const was = copy(); run.pause = ''; told(`${run.n} is running again`, was); }
-    if (a === 'shelve') { const was = copy(), j = run; run = null; next.unshift(j); pick = Math.min(1, next.length - 1); told(`${j.n} is back in Next, ${j.good} made so far`, was); if (!hf.preview) $('next').focus(); }
+    if (a === 'shelve') { const was = copy(), j = run; run = null; next.unshift(j); pick = Math.min(pick + 1, next.length - 1); /* the job that was chosen stays chosen */ told(`${j.n} is back in Next, ${j.good} made so far`, was); if (!hf.preview) $('next').focus(); }
     if (a === 'finish') finish();
   }
   let from;
-  function ask(h, p, l) { from = document.activeElement?.dataset?.a; asking = l; $('ask').setAttribute('aria-label', h); $('ask').innerHTML = `<h3>${h}</h3><p>${p}</p><div>${l.map(([t], i) => `<button data-q="${i}" class="${l.length > 2 && i === l.length - 1 ? 'wide' : ''}">${t}</button>`).join('')}</div>`; $('veil').hidden = false; if (!hf.preview) $('ask').querySelectorAll('button')[l.length > 2 ? 0 : 1].focus(); }
+  function ask(h, p, l, live) { $('ask').dataset.live = live ? 1 : ''; from = document.activeElement?.dataset?.a; asking = l; $('ask').setAttribute('aria-label', h); $('ask').innerHTML = `<h3>${h}</h3><p>${p}</p><div>${l.map(([t], i) => `<button data-q="${i}" class="${l.length > 2 && i === l.length - 1 ? 'wide' : ''}">${t}</button>`).join('')}</div>`; $('veil').hidden = false; if (!hf.preview) $('ask').querySelectorAll('button')[l.length > 2 ? 0 : 1].focus(); }
   function shut() { if (!asking) return; asking = null; $('veil').hidden = true; if (!hf.preview) $('run').querySelector(`[data-a="${from}"]`)?.focus(); }
   $('ask').onclick = (e) => { const b = e.target.closest('button'); if (b) asking[+b.dataset.q][1](); };
   $('run').onclick = (e) => { const b = e.target.closest('[data-a]'); if (b) act(b.dataset.a); };
-  $('start').onclick = start; $('next').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) { pick = +b.dataset.i; draw(); } };
+  $('start').onclick = start; $('next').addEventListener('scroll', more, { passive: true }); $('next').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) { pick = +b.dataset.i; draw(); } };
+  /* the machine goes on while the question is open, so the question counts along */
+  function recount() { if (!asking || !$('ask').dataset.live) return; const l = run.qty - run.good, a = $('ask'); a.querySelector('h3').textContent = l > 0 ? `${run.good} of ${run.qty} made. Finish short?` : `All ${run.qty} made. Finish?`; a.setAttribute('aria-label', a.querySelector('h3').textContent); a.querySelector('p').textContent = l > 0 ? `${l} ${l === 1 ? 'piece is' : 'pieces are'} missing. The planner will see it.` : 'Nothing is missing.'; a.querySelector('button').textContent = `Finish with ${run.good}`; }
+  /* Right and Left walk from the queue through the buttons, so nothing needs a touch */
+  function side(d) { const l = [$('next'), ...$('run').querySelectorAll('button'), $('undo')].filter((b) => !b.hidden), i = l.indexOf(document.activeElement); l[i < 0 ? 0 : Math.max(0, Math.min(l.length - 1, i + d))].focus(); }
   function go(d) { if (asking) { const b = [...$('ask').querySelectorAll('button')]; b[(b.indexOf(document.activeElement) + d + b.length) % b.length].focus(); return; } pick += d; draw(); if (!hf.preview) $('next').focus({ preventScroll: true }); /* so that a press after a turn never lands on Scrap or Finish */ const p = next[pick]; if (p) say(`${p.n}, ${p.part}${p.late ? ', late' : ''}`); }
   /* encoder: turn chooses in Next, press starts */
   let turn = 0; addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); turn += e.deltaY; if (Math.abs(turn) >= 40) { go(Math.sign(turn)); turn = 0; } }, { passive: false });
   addEventListener('keydown', (e) => {
-    const d = { ArrowDown: 1, ArrowUp: -1, ArrowRight: asking ? 1 : 0, ArrowLeft: asking ? -1 : 0 }[e.key]; if (d) { e.preventDefault(); go(d); }
+    const d = { ArrowDown: 1, ArrowUp: -1, ArrowRight: asking ? 1 : 0, ArrowLeft: asking ? -1 : 0 }[e.key]; if (d) { e.preventDefault(); go(d); } else if (!asking && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); side(e.key === 'ArrowRight' ? 1 : -1); }
     if (e.key === 'Escape') shut();
     if (asking && e.key === 'Tab') { e.preventDefault(); go(e.shiftKey ? -1 : 1); }
-    if (e.key === 'Enter' && !e.repeat && !asking && !document.activeElement?.closest?.('button')) { e.preventDefault(); if (run) told(run.pause ? `${run.n} is paused. Put it back in Next first` : `Finish or pause ${run.n} first`, null); else start(); }
+    if (e.key === 'Enter' && !e.repeat && !asking && !document.activeElement?.closest?.('button')) { e.preventDefault(); start(); }
   });
   /* the machine counts by itself */
-  let beat; const count = () => { if (run && !run.pause && run.good < run.qty) { run.good++; draw(); if (run.good === run.qty) say(`${run.n}: all pieces made`); } }; const on = () => { clearInterval(beat); beat = setInterval(count, 2400); }; hf.on('pause', () => clearInterval(beat)); hf.on('resume', on); if (!hf.paused) on();
+  let beat; const count = () => { if (run && !run.pause && run.good < run.qty) { run.good++; run.made++; draw(); recount(); if (run.good === run.qty) say(`${run.n}: all pieces made`); } }; const on = () => { clearInterval(beat); beat = setInterval(count, 2400); }; hf.on('pause', () => clearInterval(beat)); hf.on('resume', on); if (!hf.paused) on();
   told('4471 has been running since 9:06', null);
 
   if (hf.preview && !hf.reducedMotion) {

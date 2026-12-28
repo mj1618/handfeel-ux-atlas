@@ -4,12 +4,12 @@
 The whole shop as one grid with prices; pressing a category filters it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Small and medium ranges, up to about 100 kinds of thing, and people who like to look through everything
 - Avoid when: There are thousands of products, or a product needs explaining before its price makes sense
 - Gains: Nothing between arriving and the goods: four products with prices in the first screen, more on a large one; Switching categories never loads a new page; Almost no upkeep: new goods simply appear
-- Costs: Says little about who you are and why you cost more; Everything has the same weight, so nothing is recommended; Gets tiring after two or three rounds of Show more
+- Costs: Says little about who you are and why you cost more; Everything has the same weight, so nothing is recommended; Gets tiring after two or three rounds of Show more; No subcategories: 26 leads have to be looked through one by one
 - Seen in: WooCommerce: the Shop page with all products can be set as the front page, Shopify: every shop has an all-products page, and owners of small shops ask to use it as the home page
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/all-products-on-the-front-page.html (add `?state=few-products`, `?state=nothing`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/all-products-on-the-front-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/all-products-on-the-front-page-phone.jpg)
@@ -38,18 +38,19 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Order: most bought first. Also lowest price, highest price, A to Z
 - One category at a time. In the sale works together with any category
-- One card per kind, not per colour: 78 cards and not 490. In the sale, the card shows the reduced colour
+- There is only one list. Categories in the header, the menu and the footer set the same filter instead of opening another page, and the one that is on is bold in the header
+- One card per kind, not per colour: 78 cards and not 490. Search and all counts work in the same unit. In the sale, the card shows the reduced colour
 - 22 cards and the offer at first, then 24 more for each press. Not endless, so the footer with delivery and returns can be reached
 - The offer card shows only when nothing is filtered or sorted
 - After Show more the focus moves to the first new card, and the page does not jump
 - The card is one link to the product. Its button is separate: Add for things without a size, Size for the rest. Size opens the sizes, and picking one adds it. That is one or two presses without leaving the page
-- Adding never leaves the page or opens the basket. A message says what was added and its price, with See basket in it, and the number on the basket goes up
-- Coming back from a product or a list restores the same scroll position and the same filters
+- Adding never leaves the page or opens the basket. A message says what was added and its price, with See basket in it, and the number on the basket goes up. One message at a time, and it goes when another page opens, so it never lies over a link there
+- Coming back from a product or a list restores the same scroll position and the same filters. The logo starts afresh: top of the page, nothing filtered
 
 ## States
 
 - Default: everything, most bought first
-- Few products (up to about 20): no filter row, no order, no counts, three larger cards across, and a line that says We make eleven products. This is all of them
+- Few products (up to about 20): no filter row, no order, no counts, no categories in the header, no search, three larger cards across, and a line that says We make eleven products. This is all of them
 - Nothing in this combination: No treats in the sale, with See all treats and See the whole sale
 - Sold out: the card stays with Tell me in place of the button
 
@@ -92,3 +93,12 @@ Two cards across. The filter row stays under the header and scrolls sideways, cu
 - [Hero banner with product rows](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md): One big offer on top, then rows of products you can add straight away.
 - [Single-product home page](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/few-products-brand-story.md): One product you can buy at the top, then the reasons to buy it below.
 - [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
+
+## Tested by agents, not by people
+
+- Feel: The most direct: look, press Add, done. Nobody tells you what is special.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 6.1 of 7
+- Easy: Fewest presses over all goals: 7 at both widths; Categories in the header and in the filter row do the same thing
+- Hard: Within Leads there is nothing narrower, only 26 cards and an order; On a phone four of the eight categories are hidden until the row is swiped
+- Still open: The fish and the coat were quick because they are best sellers in the first rows; With a keyboard it takes 29 stops to the first product, past the header and the filter row
+- Verdict: ship

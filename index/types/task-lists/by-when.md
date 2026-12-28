@@ -26,7 +26,8 @@ Rebuild it with the product's own components. Not tested yet.
 1. Look at Overdue and Today first
 2. Tick what is done; it stays in place, struck through, for about 4 seconds, longer while the pointer is over the list
 3. Move a task with T, M, W or D, or with the date button. It goes to its group and the next row gets the focus
-4. Add in a group: the task has that day already
+4. Add in a group: the task has that day already. A day typed at the end wins: "ring the bank thursday" goes to Thursday, and the toast says where it went
+5. Click a title to change the words in place
 
 ## Behaviour
 
@@ -50,6 +51,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Arrow up, arrow down: row
 - X: done
 - T: today. M: tomorrow. W: next Monday. D: another day
+- Enter or Escape in a title: save or give up
 - Escape: stop adding
 
 ## On a phone
@@ -62,6 +64,7 @@ The same groups with two-line rows. The date button opens the choices; the key h
 - A move is announced with the new day
 - Late is written in words, not only in red
 - Focus goes to the next row after a move
+- The title is a button that opens a labelled field
 
 ## Wording
 

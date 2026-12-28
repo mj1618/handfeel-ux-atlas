@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Most products: a few notifications a day, and work that happens on other pages
 - Avoid when: Handling notifications is the work itself, or people get more than about 20 a day
 - Gains: One press from every page, and everybody knows the bell; Never in the way of people who do not care; Small to build, and grouping or answers in place can be added later
-- Costs: The panel closes after every press: ten items are ten round trips; Nothing can be put off or finished, only marked as read; A question sits among news: with hundreds waiting it took three presses to see what needs you
+- Costs: The panel closes after every press: ten items are ten round trips; Nothing can be put off or finished. “Mark as unread” brings back the dot, but not the number on the bell; A question sits among news: with hundreds waiting it took three presses to see what needs you
 - Seen in: Jira and Confluence (drawer from the bell), SuperOffice (panel from the bell)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/list-from-the-bell.html (add `?state=many`, `?state=all-read`, `?state=empty`, `?state=loading`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/list-from-the-bell.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/list-from-the-bell-phone.jpg)
@@ -34,12 +34,12 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- Two separate facts per row. New: it arrived since the panel was last open. Read: the person opened it or marked it. The bell counts what is new and still unread; the dot shows unread
+- Two separate facts per row. New: it arrived since the panel was last open. Read: the person opened it or marked it. The bell counts what is new and still unread; the dot shows unread. A row marked as unread by hand gets its dot back, not the number on the bell
 - Closing the panel clears new. Only a press on the row, “Mark as read” or “Mark all” clears unread
 - Newest first, always. Unread rows do not jump to the top
 - The same person doing the same thing to the same item within an hour is one row: “added 10 files to Product photos”
 - With hundreds waiting, “New” shows the 20 latest, and “See all 312” leads to the rest
-- One that arrives while the panel is open waits behind a button “1 new notification” at the top of the list. The bell counts it at once; the rows do not move until the button is pressed
+- One that arrives while the panel is open waits behind a button “1 new notification” that floats over the top of the list. The bell counts it at once. No row moves, an open menu stays open, and the row comes in when the button is pressed. Muted items do not show it
 - Undo after “Mark all as read” stays for 10 seconds
 - The row menu: mark as read or unread, and mute this task, document or meeting. Muted items are listed under Settings with Unmute. A muted row stays and says “Muted”
 - If the thing is gone, the row still leads to a page. It says that the document is no longer there, who deleted it, when, and what replaced it
@@ -49,7 +49,7 @@ Rebuild it with the product's own components.
 
 - New: count on the bell, groups “New” and “Earlier”
 - Many: 99+ on the bell, 20 rows, then “See all 312”
-- All read: no count, one group with the heading “Nothing new. Earlier”, and “Mark all as read” is off
+- All read: no count, one group with the heading “Earlier”, and “Mark all as read” is off
 - Empty: “Nothing yet”, and one sentence on what will turn up here
 - Loading: head and foot are there, five grey rows in the shape of the real ones, no number on the bell
 - Failed: “Your notifications did not load. There may be new ones. Nothing is lost.” with Try again, and no number on the bell
@@ -97,9 +97,9 @@ The panel fills the screen, with a cross at the top right. The rows are the same
 
 ## Tested by agents, not by people
 
-- Feel: Familiar and quick for a handful. With 312 waiting, the panel stops helping and the page behind it takes over.
+- Feel: Nothing to learn, and quick for a handful. Weak at keeping something for later: only a small dot remains.
 - Reached 10 of 10 goals, 2 presses on average, ease 6 of 7
-- Easy: The row itself said when the fix is due, and one press opened the task; Mark all as read had its Undo right in the panel; Mute sits in the same menu on every row
-- Hard: A question looks like any other row; The panel closes after each press, so the next item means opening it again
-- Still open: The panel has no mark on rows that wait for an answer. That needs the page behind “See all”
+- Easy: One press from the row to the task, and the quoted words often made even that unnecessary; “Mark all as read” with Undo inside the panel; Mute is in the same menu on every row
+- Hard: The panel closes after each press, so every next item starts at the bell again; Nothing can be put off until tomorrow; A request looks like any other row
+- Still open: A row marked as unread is easy to miss the next day, because the bell counts only what is new; The panel has no mark on rows that wait for an answer. That needs the page behind “See all”
 - Verdict: ship

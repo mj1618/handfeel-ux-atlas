@@ -82,7 +82,7 @@ main:focus, h1:focus { outline: none; }
 /* ---- Basket, account, the pages behind ---- */
 .lines li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); } .lines .lines__pic { width: 56px; height: 56px; } .lines__n { grid-column: 2 / -1; display: inline-flex; align-items: center; gap: 8px; margin-left: -6px; }
 .sum { display: grid; gap: 12px; width: 100%; } .acc { display: grid; gap: 12px; width: 260px; } .prose { display: grid; gap: 12px; }
-.inner { display: grid; gap: 16px; padding-block: 20px 64px; } .inner h1 { font-size: 28px; line-height: 36px; letter-spacing: -.015em; } .inner h1 .ui-num { font-weight: var(--fw-regular); font-size: var(--fs-16); } .inner__head { display: grid; gap: 12px; margin-bottom: 8px; }
+.inner { display: grid; gap: 16px; padding-block: 20px 64px; } .inner h1 { overflow-wrap: anywhere; font-size: 28px; line-height: 36px; letter-spacing: -.015em; } .inner h1 .ui-num { font-weight: var(--fw-regular); font-size: var(--fs-16); } .inner__head { display: grid; gap: 12px; margin-bottom: 8px; }
 .more { display: grid; justify-items: center; gap: 12px; padding-top: 24px; }
 .thing { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: start; } .thing__pic { max-height: 620px; border-radius: var(--r-lg); background: var(--tile); overflow: hidden; } .thing__pic .art { max-height: 620px; } .thing__side { display: grid; gap: 12px; max-width: 420px; }
 .buy { display: grid; gap: 20px; justify-items: start; } .buy legend { display: flex; align-items: center; gap: 8px 12px; padding: 0 0 8px; font-weight: var(--fw-medium); } .buy__price { font-size: var(--fs-20); line-height: var(--lh-20); } .buy > .ui-btn { min-width: min(280px, 100%); }
@@ -93,7 +93,8 @@ main:focus, h1:focus { outline: none; }
 .is-inner .only-home { display: none !important; }
 
 .shelf__end > .ui-link, .often .ui-link, .wears .ui-link, .way .ui-link { display: inline-flex; align-items: center; min-height: 24px; }
-#sizes { min-width: 256px; } #sizes .ui-menu__item { white-space: nowrap; gap: 16px; } #sizes .ui-small { margin-left: auto; }
+.find__list, #poplist { overflow-wrap: anywhere; } #sizes { min-width: 256px; } #sizes .ui-menu__item { white-space: nowrap; gap: 16px; }
+.often .ui-link, .way .ui-link { color: color-mix(in oklab, var(--accent) 82%, var(--text)); }
 /* ---- Pictures: flat drawings, coloured from the theme. --ink and --paper stay dark and light in every theme. ---- */
 :root { --ink: var(--text); --paper: var(--surface); --tile: color-mix(in oklab, color-mix(in oklab, var(--c4) 60%, var(--c2)) 9%, var(--surface-2)); --shade: color-mix(in oklab, var(--ink) 14%, var(--tile)); }
 :root[data-dark] { --ink: var(--bg); --paper: color-mix(in oklab, var(--text) 88%, var(--bg)); }
@@ -414,12 +415,13 @@ function dialog(id, title, body) { return '<dialog class="ui-dialog" id="' + id 
 
 /* ---- Basket ---- */
 var basket = [];
-function told(text) { $$('.ui-toast').forEach(function (t) { if (/See basket/.test(t.textContent)) t.remove(); }); ui.toast(text, { action: 'See basket', onAction: function () { ui.open('basket'); } }); }
+function untell() { $$('.ui-toast').forEach(function (t) { if (/See basket/.test(t.textContent)) t.remove(); }); }
+function told(text) { untell(); ui.toast(text, { action: 'See basket', onAction: function () { ui.open('basket'); } }); }
 function add(id, size, n) {
   var g = BY[id], key = id + '|' + (size || ''), l = basket.find(function (x) { return x.key === key; });
   if (l) l.n += n || 1; else basket.push({ key: key, g: g, size: size, n: n || 1 });
   drawBasket();
-  told(g.name + ', ' + (g.colours.length ? g.colour + (size ? ', ' + size.split(',')[0] : '') + ' ' : '') + 'added, ' + gbp(g.price));
+  told(g.name + ', ' + (g.colours.length ? g.colour + (size ? ', ' + size.split(',')[0] : '') + ' ' : '') + 'added, ' + gbp(g.price) + (l && l.n > 1 ? '. Now ' + l.n + ' in the basket' : ''));
 }
 function drawBasket() {
   var n = basket.reduce(function (a, l) { return a + l.n; }, 0), sum = basket.reduce(function (a, l) { return a + l.n * l.g.price; }, 0), left = 60 - sum;
@@ -498,6 +500,7 @@ function route() {
   if (h === 'main-top') return;
   $$('dialog[open]').forEach(function (d) { d.close(); }); $$('[popover]:popover-open').forEach(function (d) { if (!d.closest('.ui-toasts')) d.hidePopover(); });
   if (!was && h) kept = scrollY;
+  untell(); /* a message from the page before would cover links on this one */
   var out = '';
   if (p[0] === 'c') out = pageList(p[1], p[2]); else if (p[0] === 'p' && BY[p[1]]) out = pageThing(BY[p[1]]); else if (p[0] === 's') out = pageFound(p.slice(1).join('/')); else if (p[0] === 'sale') out = grid('Winter sale', SALE, 'Ends ' + SALE_END + ' at midnight.'); else if (p[0] === 'orders') out = pageOrders(); else if (p[0] === 'for') out = pageNeed(p[1]);
   home.hidden = !!out; inner.hidden = !out; document.body.classList.toggle('is-inner', !!out);
@@ -546,7 +549,7 @@ function pageOrders() {
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-size]'); if (!b) return;
   var g = BY[b.dataset.size];
-  $('#sizes').innerHTML = '<div class="ui-menu__label">' + ui.escape(g.name) + ', ' + g.colour + '</div>' + g.sizes.map(function (s, i) { var p = s.split(', '), off = g.out.indexOf(i) >= 0; return '<button class="ui-menu__item" type="button" data-pick="' + g.id + '" data-n="' + i + '"' + (off ? ' disabled' : '') + '><span>' + p[0] + ' <span class="ui-muted">' + p[1] + '</span></span>' + (off ? '<span class="ui-small">Sold out</span>' : '') + '</button>'; }).join('');
+  $('#sizes').innerHTML = '<div class="ui-menu__label">' + ui.escape(g.name) + ', ' + g.colour + '</div>' + g.sizes.map(function (s, i) { var p = s.split(', '), off = g.out.indexOf(i) >= 0; return '<button class="ui-menu__item" type="button" data-pick="' + g.id + '" data-n="' + i + '"' + (off ? ' disabled' : '') + '><span>' + p[0] + ' <span class="ui-muted">' + p[1] + '</span></span>' + (off ? '<span class="ui-menu__end">Sold out</span>' : '') + '</button>'; }).join('');
 }, true);
 document.addEventListener('click', function (e) {
   var b = e.target.closest('button, a'); if (!b) return; var d = b.dataset, g;

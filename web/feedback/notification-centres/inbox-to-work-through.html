@@ -144,7 +144,7 @@
     const b = e.target.closest('[data-leave]'); if (!b) return; const box = b.closest('[data-decide]'), rec = box.closest('.rec');
     leaveSaid = b.dataset.leave; const st = THINGS.leave.status = leaveSaid ? [leaveSaid === 'approved' ? 'Approved' : 'Declined', leaveSaid === 'approved' ? 'good' : ''] : ['Waiting for an answer', ''];
     box.innerHTML = leaveBox(); const badge = $('.rec__kind .ui-badge', rec); badge.textContent = st[0]; badge.className = `ui-badge ${st[1] ? `ui-badge--${st[1]}` : ''}`;
-    $('button', box).focus(); ui.say(leaveSaid ? `You ${leaveSaid} it` : 'Waiting for your answer again'); document.dispatchEvent(new CustomEvent('answered'));
+    box.tabIndex = -1; box.focus({ preventScroll: true }); ui.say(leaveSaid ? `You ${leaveSaid} it` : 'Waiting for your answer again'); document.dispatchEvent(new CustomEvent('answered'));
   });
   document.addEventListener('submit', (e) => {
     const f = e.target.closest('[data-reply]'); if (!f) return; e.preventDefault();
@@ -178,7 +178,8 @@
   /* ---------- The inbox: every item is in one of three places ---------- */
   let ITEMS = [], where = 'inbox', open = null, mineOnly = false, max = 50, loading = false, undo = null, readTimer;
   const inbox = $('#inbox'), wide = matchMedia('(min-width: 861px)'), muted = new Set();
-  const shown = () => ITEMS.filter((e) => e.place === where && (!mineOnly || e.needs)), get = (id) => ITEMS.find((e) => e.id === id);
+  const soon = (e) => ['Today', 'Tomor', 'Mon 4', 'When '].indexOf(e.back.slice(0, 5));
+  const shown = () => { const l = ITEMS.filter((e) => e.place === where && (!mineOnly || e.needs || (e.answered && e.id === open))); return where === 'later' ? l.sort((a, b) => soon(a) - soon(b)) : l; }, get = (id) => ITEMS.find((e) => e.id === id);
 
   function drawList() {
     const had = document.activeElement.closest?.('.n')?.dataset.id;
@@ -189,7 +190,7 @@
     $('[data-n="inbox"]').textContent = loading ? '' : n('inbox'); $('[data-n="later"]').textContent = n('later') || ''; 
     $$('#which button').forEach((b) => b.setAttribute('aria-pressed', b.value === where));
     if (loading) { $('#list').innerHTML = `<span class="ui-sr">Loading</span>${'<div class="sk"><span class="ui-skel ui-skel--circle"></span><div><span class="ui-skel" style="width:80%"></span><span class="ui-skel" style="width:52%"></span></div></div>'.repeat(7)}`; return; }
-    const cut = list.slice(0, max), back = ITEMS.filter((e) => e.place === 'later');
+    const cut = list.slice(0, max), back = ITEMS.filter((e) => e.place === 'later').sort((a, b) => soon(a) - soon(b));
     const none = { inbox: mineOnly ? ['Nothing needs you', 'The rest is only for you to know. Turn off “Needs me” to see it.'] : ['Inbox is empty', back.length ? `${back.length} ${back.length === 1 ? 'comes' : 'come'} back later. The next one: ${back[0].back.toLowerCase().replace('mon', 'Mon').replace('jan', 'Jan')}.` : 'New things turn up here by themselves.'], later: ['Nothing put off', 'Press Later on something, and it comes back here at the time you choose.'], done: ['Nothing done yet', 'What you finish stays here for 90 days.'] }[where];
     $('#list').innerHTML = cut.length ? `<ul class="rows">${cut.map((e) => `<li><button class="n ${e.unread ? 'is-unread' : ''}" data-id="${e.id}" ${e.id === open ? 'aria-current="true"' : ''}>${avatar(e.who)}<span class="n__text"><span class="n__top"><b class="ui-truncate">${e.unread ? '<span class="ui-sr">Unread. </span>' : ''}${esc(THINGS[e.thing].title)}</b>${where === 'later' ? `<span>${esc(e.back)}</span>` : when(e.at)}</span><span class="n__sub ui-truncate">${plain(e)}</span></span></button></li>`).join('')}</ul>${list.length > max ? `<div class="side__more"><button class="ui-btn ui-btn--sm" id="older">Show 50 more</button><span class="ui-small ui-muted ui-num">${max} of ${list.length}</span></div>` : ''}`
       : `<div class="ui-empty">${ui.icon(where === 'inbox' ? 'check' : where === 'later' ? 'clock' : 'archive')}<h3>${none[0]}</h3><p>${none[1]}</p>${where === 'inbox' && !mineOnly && back.length ? '<div class="ui-empty__actions"><button class="ui-btn" data-go="later">Look at Later</button></div>' : ''}</div>`;
@@ -242,7 +243,9 @@
   const bulk = (k) => ITEMS.filter((e) => e.place === 'inbox' && (!mineOnly || e.needs) && (k === 'all' || (k === 'read' ? !e.unread : daysAgo(e.at) > 7)));
   document.addEventListener('click', (ev) => { if (!ev.target.closest('[data-ui-menu="many"]')) return; for (const b of $$('[data-many]')) { const n = bulk(b.dataset.many).length; b.disabled = !n; $('span', b).textContent = ({ read: 'Mark what you have read as done', old: 'Mark older than a week as done', all: 'Mark everything as done' })[b.dataset.many] + (n ? ` (${n})` : ''); } }, true);
   document.addEventListener('ui:change', (ev) => { if (!ev.target.closest('#which')) return; where = ev.detail.value; max = 50; open = wide.matches ? shown()[0]?.id ?? null : null; drawList(); drawItem(); });
-  document.addEventListener('replied', (ev) => { if (ev.detail.then === 'done') act('done'); });
+  const settle = (thing, yes) => { ITEMS.filter((e) => e.thing === thing && (e.needs || e.answered)).forEach((e) => { e.needs = !yes; e.answered = yes; }); if (mineOnly) drawList(); };
+  document.addEventListener('answered', () => settle('leave', !!leaveSaid));
+  document.addEventListener('replied', (ev) => { if (['proposal', 'move'].includes(ev.detail.id)) settle(ev.detail.id, true); if (ev.detail.then === 'done') act('done'); });
   document.addEventListener('keydown', (ev) => {
     if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.target.closest('input, textarea, select, [popover], dialog')) { if (ev.key === 'Escape' && ev.target.matches('textarea')) { ev.target.blur(); $('#itemTitle')?.focus(); } return; }
     const k = ev.key.toLowerCase(), list = shown(), i = list.findIndex((e) => e.id === open), inList = $('#list').contains(ev.target);

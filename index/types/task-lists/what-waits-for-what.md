@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Work with a fixed end date, where people hand things on to each other.
 - Avoid when: Tasks are independent, or nobody will keep the links up to date.
 - Gains: Shows whom to ask today; The next person is told as soon as they can start; Clashing dates are visible
-- Costs: Links have to be added and kept up; The map gets hard to read beyond about 30 tasks; Says little about how long things take
+- Costs: No place to write down new tasks; Links have to be added and kept up; The map gets hard to read beyond about 30 tasks; Says little about how long things take
 - Seen in: Asana, GitHub
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/what-waits-for-what.html (add `?state=passed-on`, `?state=dates-clash`, `?state=another-task`, `?state=nothing-linked`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/what-waits-for-what.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/task-lists/previews/what-waits-for-what-phone.jpg)
@@ -37,6 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A task due before what it waits for shows "Dates clash" and offers a day a week later
 - Lines from done tasks are dotted
 - Every change offers Undo
+- Tasks are made elsewhere: here only links, dates and done change
 
 ## States
 

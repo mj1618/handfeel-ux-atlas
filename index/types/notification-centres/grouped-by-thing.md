@@ -19,7 +19,7 @@ Rebuild it with the product's own components.
 1. Title, a line with both numbers (“47 updates about 7 things”), “Mark all as read”, and All or Unread
 2. Group row: arrow, icon for the kind, title of the thing, the one update that matters most, a tally (“8 comments, 6 reviews, 3 files”), time of the latest, count of new ones, and a “more” button
 3. Unfolded: reviews as one line with the result (“6 reviews: 5 approved, 1 asks for changes”) and “Who reviewed”; comments one by one with “New” on the new ones; files as one line; then “Open the design”
-4. At the end, “Muted”: each with until when, how much has happened since, and Unmute
+4. At the end, “Muted”: each with until when, how much has happened since, “Needs your review” if it still waits for you, and Unmute
 
 ## Flow
 
@@ -40,7 +40,7 @@ Rebuild it with the product's own components.
 - A group of one looks the same, so the list stays even
 - Mute offers the natural end first (until reviews close, until the task is done), then a day, then for good. Muting stops counting and lifting; updates are still kept
 - A mention comes through a mute: it appears as its own line and says “Muted, shown because it mentions you”
-- “Mark as unread” makes the latest update new again
+- “Mark as unread” brings back the same count as before it was opened, so a press by mistake costs nothing
 - “Needs your answer” stays on the row after it was read, until the answer is given. “Mentions you” goes when the row is read
 
 ## States
@@ -90,9 +90,9 @@ The same list without the icon for the kind. The important update gets two lines
 
 ## Tested by agents, not by people
 
-- Feel: Calm. A noisy task takes no more room than a quiet one, and turning it down is easy.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 5.9 of 7
-- Easy: 312 updates were readable at a glance; Muting until the reviews close, and the muted list with Unmute; Reviews as one line: 5 approved, 1 asks for changes
+- Feel: Calm and even. The loudest task takes one row, and silencing it is the easiest of all options.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 6 of 7
+- Easy: The folded row showed the comment that matters; Muting with an end date, and a Muted list with Unmute; Marking as unread brought back the same count
 - Hard: A single request needs an extra press, because it is folded like the rest; No filter for what needs you
 - Still open: No filter for the rows that need an answer. With more than about 20 groups it would be missed
 - Verdict: ship

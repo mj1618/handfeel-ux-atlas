@@ -36,7 +36,7 @@
   .g__line { color: var(--text); } .g__tally { color: var(--text-muted); font-size: var(--fs-13); }
   .g__end { display: grid; justify-items: end; gap: 4px; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
   .g__row > .ui-btn { margin: 8px 0 0; }
-  .g__in { padding: 0 44px var(--sp-5) 84px; display: grid; gap: var(--sp-4); }
+  .g__in { padding: 6px 44px var(--sp-5) 84px; display: grid; gap: var(--sp-4); }
   .ev { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-3); }
   .ev > li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 var(--sp-3); line-height: 20px; }
   .ev .ui-avatar { margin-top: -2px; }
@@ -50,7 +50,7 @@
   @media (max-width: 640px) {
     .ui-pagehead__actions { flex: none; } .g__line { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; }
     .g__open { column-gap: var(--sp-2); grid-template-columns: 20px minmax(0, 1fr) auto; } .g__open > .kind { display: none; }
-    .g__in { padding: 0 0 var(--sp-5) 28px; } .g__row > .ui-btn { margin-top: 6px; margin-right: -8px; }
+    .g__in { padding: 6px 0 var(--sp-5) 28px; } .g__row > .ui-btn { margin-top: 6px; margin-right: -8px; }
     .who { columns: 1; } .g__end time { max-width: 76px; white-space: normal; text-align: right; }
   }
 </style>
@@ -116,7 +116,7 @@
     const b = e.target.closest('[data-leave]'); if (!b) return; const box = b.closest('[data-decide]'), rec = box.closest('.rec');
     leaveSaid = b.dataset.leave; const st = THINGS.leave.status = leaveSaid ? [leaveSaid === 'approved' ? 'Approved' : 'Declined', leaveSaid === 'approved' ? 'good' : ''] : ['Waiting for an answer', ''];
     box.innerHTML = leaveBox(); const badge = $('.rec__kind .ui-badge', rec); badge.textContent = st[0]; badge.className = `ui-badge ${st[1] ? `ui-badge--${st[1]}` : ''}`;
-    $('button', box).focus(); ui.say(leaveSaid ? `You ${leaveSaid} it` : 'Waiting for your answer again'); document.dispatchEvent(new CustomEvent('answered'));
+    box.tabIndex = -1; box.focus({ preventScroll: true }); ui.say(leaveSaid ? `You ${leaveSaid} it` : 'Waiting for your answer again'); document.dispatchEvent(new CustomEvent('answered'));
   });
   document.addEventListener('submit', (e) => {
     const f = e.target.closest('[data-reply]'); if (!f) return; e.preventDefault();
@@ -155,6 +155,7 @@
     make('call', [step('bright', '2026-12-22T17:35', 'moved it to Tuesday 5 January, 10 am'), step('bright', '2026-12-15T09:00', 'accepted Tuesday 29 December')], { lastRead: '2026-12-23T09:00' })];
   let opened = new Set(), kept = new Set(), names = false, onlyUnread = false, muted = [], menuGroup = null;
 
+  const stillNeeds = (id) => { const g = GROUPS.find((x) => x.thing === id); return g.open?.() ? ` <span style="color:var(--text);font-weight:var(--fw-medium)">${g.needs}</span>` : ''; };
   const isNew = (g, e) => e.at > g.lastRead, news = (g) => g.events.filter((e) => isNew(g, e)).length, alive = () => [...GROUPS.filter((g) => !muted.some((m) => m.thing === g.thing)), ...muted.filter((m) => m.through).map((m) => m.through)];
   const plural = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
   const tally = (g) => [['comment', 'comment'], ['review', 'review'], ['file', 'file'], ['step', 'update']].map(([t, w]) => [g.events.filter((e) => e.type === t).length, w]).filter(([n]) => n).map(([n, w]) => plural(n, w)).join(', ');
@@ -179,18 +180,18 @@
     return `<div class="all"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Notifications</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="readAll" ${fresh ? '' : 'disabled'}>Mark all as read</button></div>${all.length ? `<p class="ui-pagehead__lead">${plural(total, 'update')} about ${plural(all.length, 'thing')}</p>` : ''}</header>
       ${all.length ? `<span class="ui-segment" style="justify-self:start" role="group" aria-label="Which" id="which"><button value="all" aria-pressed="${!onlyUnread}">All</button><button value="new" aria-pressed="${onlyUnread}">Unread <span class="ui-num">${fresh}</span></button></span>` : ''}
       ${shown.length ? `<ul class="gs">${shown.map(group).join('')}</ul>` : `<div class="ui-empty">${ui.icon('bell')}<h3>${all.length ? 'Nothing unread' : 'No notifications yet'}</h3><p>${all.length ? 'Everything is under All.' : 'Every task, document or meeting gets one line here, however busy it is.'}</p></div>`}
-      ${muted.length ? `<section class="mutes"><div class="ui-heading"><h2>Muted</h2></div>${muted.map((m) => `<div class="m"><span class="ui-two ui-two--wrap"><span>${esc(THINGS[m.thing].title)}</span><small>${esc(m.until)}. ${plural(GROUPS.find((g) => g.thing === m.thing).events.length, 'update')} so far. You still hear if somebody mentions you.</small></span><button class="ui-btn ui-btn--sm" data-unmute="${m.thing}">Unmute</button></div>`).join('')}</section>` : ''}</div>`;
+      ${muted.length ? `<section class="mutes"><div class="ui-heading"><h2>Muted</h2></div>${muted.map((m) => `<div class="m"><span class="ui-two ui-two--wrap"><span>${esc(THINGS[m.thing].title)}</span><small>${esc(m.until)}. ${plural(GROUPS.find((g) => g.thing === m.thing).events.length, 'update')} so far. You still hear if somebody mentions you.${stillNeeds(m.thing)}</small></span><button class="ui-btn ui-btn--sm" data-unmute="${m.thing}">Unmute</button></div>`).join('')}</section>` : ''}</div>`;
   }
   function draw() { const keep = scrollY; show(); scrollTo(0, keep); }
     const byId = (id) => alive().find((g) => g.thing === id) ?? GROUPS.find((g) => g.thing === id), focusGroup = (id) => $(`.g[data-thing="${id}"] .g__open`)?.focus();
 
   document.addEventListener('click', (e) => {
     const t = e.target, row = t.closest('.g__open');
-    if (row) { const id = row.closest('.g').dataset.thing, g = byId(id); if (opened.has(id)) { opened.delete(id); g.shownSince = null; } else { opened.add(id); kept.add(id); g.shownSince = g.lastRead; g.lastRead = g.events[0].at; } draw(); focusGroup(id); return; }
+    if (row) { const id = row.closest('.g').dataset.thing, g = byId(id); if (opened.has(id)) { opened.delete(id); g.shownSince = null; } else { opened.add(id); kept.add(id); if (news(g)) g.before = g.lastRead; g.shownSince = g.lastRead; g.lastRead = g.events[0].at; } draw(); focusGroup(id); return; }
     if (t.closest('[data-names]')) { names = !names; draw(); $('[data-names]').focus(); return; }
     if (t.closest('[data-more]')) { const id = t.closest('[data-more]').dataset.more; byId(id).max = 99; draw(); focusGroup(id); return; }
     if (t.closest('.g__in a')) return;
-    if (t.closest('#readAll')) { const old = GROUPS.map((g) => g.lastRead); GROUPS.forEach((g) => { g.lastRead = g.events[0].at; }); draw(); $('#view h1').focus(); ui.toast('All marked as read', { action: 'Undo', onAction: () => { GROUPS.forEach((g, i) => { g.lastRead = old[i]; }); draw(); $('#view h1').focus(); } }); return; }
+    if (t.closest('#readAll')) { const old = GROUPS.map((g) => g.lastRead); GROUPS.forEach((g) => { if (news(g)) g.before = g.lastRead; g.lastRead = g.events[0].at; }); draw(); $('#view h1').focus(); ui.toast('All marked as read', { action: 'Undo', onAction: () => { GROUPS.forEach((g, i) => { g.lastRead = old[i]; }); draw(); $('#view h1').focus(); } }); return; }
     if (t.closest('[data-unmute]')) { const id = t.closest('[data-unmute]').dataset.unmute; muted = muted.filter((m) => m.thing !== id); draw(); focusGroup(id); ui.toast(`You hear about it again: ${THINGS[id].title}`); }
   });
   document.addEventListener('ui:change', (e) => { if (e.target.closest('#which')) { onlyUnread = e.detail.value === 'new'; opened.clear(); kept.clear(); draw(); $('#which [aria-pressed="true"]').focus(); } });
@@ -204,7 +205,7 @@
     const id = menuGroup, g = byId(id), m = e.target.closest('[data-mute]');
     if (m) { const until = m.dataset.mute === 'For good' ? 'Muted for good' : `Muted ${m.dataset.mute.replace('For a day, u', 'u').replace(/^U/, 'u')}`, next = $(`.g[data-thing="${id}"]`).nextElementSibling?.dataset.thing; muted.unshift({ thing: id, until }); opened.delete(id); draw(); next ? focusGroup(next) : $('#view h1').focus(); ui.toast(`Muted: ${THINGS[id].title}`, { action: 'Undo', onAction: () => { muted = muted.filter((x) => x.thing !== id); draw(); focusGroup(id); } }); }
     else if (e.target.closest('[data-loud]')) { muted = muted.filter((x) => x.thing !== id); draw(); focusGroup(id); }
-    else if (e.target.closest('[data-flip]')) { g.lastRead = news(g) ? g.events[0].at : g.events[1]?.at ?? ''; draw(); $(`.g[data-thing="${id}"] [data-ui-menu]`).focus(); }
+    else if (e.target.closest('[data-flip]')) { g.lastRead = news(g) ? g.events[0].at : g.before ?? g.events[1]?.at ?? ''; draw(); $(`.g[data-thing="${id}"] [data-ui-menu]`).focus(); }
   });
   document.addEventListener('keydown', (e) => {
     const row = e.target.closest?.('.g__open'); if (!row) return; const all = $$('.g__open'), i = all.indexOf(row), go = { ArrowDown: 1, ArrowUp: -1 }[e.key];

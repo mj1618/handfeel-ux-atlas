@@ -78,7 +78,7 @@ main:focus, h1:focus { outline: none; }
 /* ---- Basket, account, the pages behind ---- */
 .lines li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); } .lines .lines__pic { width: 56px; height: 56px; } .lines__n { grid-column: 2 / -1; display: inline-flex; align-items: center; gap: 8px; margin-left: -6px; }
 .sum { display: grid; gap: 12px; width: 100%; } .acc { display: grid; gap: 12px; width: 260px; } .prose { display: grid; gap: 12px; }
-.inner { display: grid; gap: 16px; padding-block: 20px 64px; } .inner h1 { font-size: 28px; line-height: 36px; letter-spacing: -.015em; } .inner h1 .ui-num { font-weight: var(--fw-regular); font-size: var(--fs-16); } .inner__head { display: grid; gap: 12px; margin-bottom: 8px; }
+.inner { display: grid; gap: 16px; padding-block: 20px 64px; } .inner h1 { overflow-wrap: anywhere; font-size: 28px; line-height: 36px; letter-spacing: -.015em; } .inner h1 .ui-num { font-weight: var(--fw-regular); font-size: var(--fs-16); } .inner__head { display: grid; gap: 12px; margin-bottom: 8px; }
 .more { display: grid; justify-items: center; gap: 12px; padding-top: 24px; }
 .thing { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: start; } .thing__pic { max-height: 620px; border-radius: var(--r-lg); background: var(--tile); overflow: hidden; } .thing__pic .art { max-height: 620px; } .thing__side { display: grid; gap: 12px; max-width: 420px; }
 .buy { display: grid; gap: 20px; justify-items: start; } .buy legend { display: flex; align-items: center; gap: 8px 12px; padding: 0 0 8px; font-weight: var(--fw-medium); } .buy__price { font-size: var(--fs-20); line-height: var(--lh-20); } .buy > .ui-btn { min-width: min(280px, 100%); }
@@ -89,7 +89,8 @@ main:focus, h1:focus { outline: none; }
 .is-inner .only-home { display: none !important; }
 
 .shelf__end > .ui-link, .often .ui-link, .wears .ui-link, .way .ui-link { display: inline-flex; align-items: center; min-height: 24px; }
-#sizes { min-width: 256px; } #sizes .ui-menu__item { white-space: nowrap; gap: 16px; } #sizes .ui-small { margin-left: auto; }
+.find__list, #poplist { overflow-wrap: anywhere; } #sizes { min-width: 256px; } #sizes .ui-menu__item { white-space: nowrap; gap: 16px; }
+.often .ui-link, .way .ui-link { color: color-mix(in oklab, var(--accent) 82%, var(--text)); }
 /* ---- Pictures: flat drawings, coloured from the theme. --ink and --paper stay dark and light in every theme. ---- */
 :root { --ink: var(--text); --paper: var(--surface); --tile: color-mix(in oklab, color-mix(in oklab, var(--c4) 60%, var(--c2)) 9%, var(--surface-2)); --shade: color-mix(in oklab, var(--ink) 14%, var(--tile)); }
 :root[data-dark] { --ink: var(--bg); --paper: color-mix(in oklab, var(--text) 88%, var(--bg)); }
@@ -421,12 +422,13 @@ function dialog(id, title, body) { return '<dialog class="ui-dialog" id="' + id 
 
 /* ---- Basket ---- */
 var basket = [];
-function told(text) { $$('.ui-toast').forEach(function (t) { if (/See basket/.test(t.textContent)) t.remove(); }); ui.toast(text, { action: 'See basket', onAction: function () { ui.open('basket'); } }); }
+function untell() { $$('.ui-toast').forEach(function (t) { if (/See basket/.test(t.textContent)) t.remove(); }); }
+function told(text) { untell(); ui.toast(text, { action: 'See basket', onAction: function () { ui.open('basket'); } }); }
 function add(id, size, n) {
   var g = BY[id], key = id + '|' + (size || ''), l = basket.find(function (x) { return x.key === key; });
   if (l) l.n += n || 1; else basket.push({ key: key, g: g, size: size, n: n || 1 });
   drawBasket();
-  told(g.name + ', ' + (g.colours.length ? g.colour + (size ? ', ' + size.split(',')[0] : '') + ' ' : '') + 'added, ' + gbp(g.price));
+  told(g.name + ', ' + (g.colours.length ? g.colour + (size ? ', ' + size.split(',')[0] : '') + ' ' : '') + 'added, ' + gbp(g.price) + (l && l.n > 1 ? '. Now ' + l.n + ' in the basket' : ''));
 }
 function drawBasket() {
   var n = basket.reduce(function (a, l) { return a + l.n; }, 0), sum = basket.reduce(function (a, l) { return a + l.n * l.g.price; }, 0), left = 60 - sum;
@@ -505,6 +507,7 @@ function route() {
   if (h === 'main-top') return;
   $$('dialog[open]').forEach(function (d) { d.close(); }); $$('[popover]:popover-open').forEach(function (d) { if (!d.closest('.ui-toasts')) d.hidePopover(); });
   if (!was && h) kept = scrollY;
+  untell(); /* a message from the page before would cover links on this one */
   var out = '';
   if (p[0] === 'c') out = pageList(p[1], p[2]); else if (p[0] === 'p' && BY[p[1]]) out = pageThing(BY[p[1]]); else if (p[0] === 's') out = pageFound(p.slice(1).join('/')); else if (p[0] === 'sale') out = grid('Winter sale', SALE, 'Ends ' + SALE_END + ' at midnight.'); else if (p[0] === 'orders') out = pageOrders(); else if (p[0] === 'for') out = pageNeed(p[1]);
   home.hidden = !!out; inner.hidden = !out; document.body.classList.toggle('is-inner', !!out);
@@ -532,9 +535,10 @@ function pageFound(q) {
   var g = guess(q);
   return '<h1>Nothing called “' + ui.escape(q) + '”</h1><p>' + (g ? 'Did you mean <a class="ui-link" href="#/s/' + encodeURIComponent(g) + '">' + ui.escape(g) + '</a>?' : 'Try one word, such as coat or lead, or start from a category.') + '</p><ul class="pills">' + CATS.map(function (c) { return '<li><a class="pill" href="#/c/' + c.id + '">' + c.name + '</a></li>'; }).join('') + '</ul>';
 }
+var fitSize = -1; /* the size the finder worked out, kept when a coat is opened */
 function buyBox(g, o) {
   o = o || {};
-  var free = g.sizes ? g.sizes.map(function (s, i) { return g.out.indexOf(i) < 0 && !g.gone; }) : [], first = me && g.cat === 'coats' && free[me.dog.size] ? me.dog.size : -1;
+  var free = g.sizes ? g.sizes.map(function (s, i) { return g.out.indexOf(i) < 0 && !g.gone; }) : [], first = me && g.cat === 'coats' && free[me.dog.size] ? me.dog.size : g.cat === 'coats' && free[fitSize] ? fitSize : -1;
   return '<form class="buy" data-buy="' + g.id + '" novalidate><p class="buy__price">' + price(g) + '</p>'
     + (g.colours.length ? '<fieldset class="swatches"><legend>Colour <span class="ui-muted">' + cap(g.colour) + '</span></legend>' + g.colours.map(function (c) { var id = g.model + '-' + c; return '<label class="swatch" data-ui-tip="' + cap(c) + '"><input type="radio" name="colour" value="' + id + '"' + (c === g.colour ? ' checked' : '') + ' aria-label="' + cap(c) + '"><span style="--p:var(--' + c + ')"></span></label>'; }).join('') + '</fieldset>' : '')
     + (g.sizes ? '<fieldset class="sizes"><legend>Size' + ({ coats: ', by back length', collars: ', by neck', harnesses: ', by chest' }[g.cat] || '') + ' <button class="ui-link linkish" type="button" data-ui-dialog="sizes-help">How to measure</button></legend>' + g.sizes.map(function (s, i) { var b = s.split(', '); return '<label class="size"><input type="radio" name="size" value="' + ui.escape(s) + '"' + (free[i] ? '' : ' disabled') + (i === first ? ' checked' : '') + '><span><b>' + b[0] + '</b><small>' + (free[i] ? b[1].replace(/^(back|neck|chest) /, '') : 'Sold out') + '</small></span></label>'; }).join('') + '<p class="ui-error" hidden><i data-ui-icon="alert sm"></i><span>Choose a size first</span></p></fieldset>' : '')
@@ -553,7 +557,7 @@ function pageOrders() {
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-size]'); if (!b) return;
   var g = BY[b.dataset.size];
-  $('#sizes').innerHTML = '<div class="ui-menu__label">' + ui.escape(g.name) + ', ' + g.colour + '</div>' + g.sizes.map(function (s, i) { var p = s.split(', '), off = g.out.indexOf(i) >= 0; return '<button class="ui-menu__item" type="button" data-pick="' + g.id + '" data-n="' + i + '"' + (off ? ' disabled' : '') + '><span>' + p[0] + ' <span class="ui-muted">' + p[1] + '</span></span>' + (off ? '<span class="ui-small">Sold out</span>' : '') + '</button>'; }).join('');
+  $('#sizes').innerHTML = '<div class="ui-menu__label">' + ui.escape(g.name) + ', ' + g.colour + '</div>' + g.sizes.map(function (s, i) { var p = s.split(', '), off = g.out.indexOf(i) >= 0; return '<button class="ui-menu__item" type="button" data-pick="' + g.id + '" data-n="' + i + '"' + (off ? ' disabled' : '') + '><span>' + p[0] + ' <span class="ui-muted">' + p[1] + '</span></span>' + (off ? '<span class="ui-menu__end">Sold out</span>' : '') + '</button>'; }).join('');
 }, true);
 document.addEventListener('click', function (e) {
   var b = e.target.closest('button, a'); if (!b) return; var d = b.dataset, g;
@@ -604,7 +608,7 @@ tone(); hf.on('theme', tone);
     if (!$('#found').hidden) results2();
   }
   function results2() {
-    var l = fits(), s = size();
+    var l = fits(), s = size(); fitSize = s < 9 ? s : -1;
     $('#found').innerHTML = '<header><h2 class="ui-title" id="found-t" tabindex="-1">' + (l.length ? plural(l.length, 'coat fits', 'coats fit') + (s >= 0 && s < 9 ? ' in size ' + 'SML'[s] : '') : 'No coat fits this back length') + '</h2>' + (l.length ? '<p class="ui-muted">' + [$('#breed').value, num() ? num() + ' cm' : '', $('#use').value ? $('#use').selectedOptions[0].text : ''].filter(Boolean).join(', ') + '</p>' : '') + '<button class="ui-btn ui-btn--ghost" type="button" id="unfit">Clear</button></header>'
       + (l.length ? '<ul class="grid">' + l.slice(0, fitShown).map(function (g) { return card(g); }).join('') + '</ul>' + (l.length > fitShown ? '<div class="more"><button class="ui-btn" type="button" id="fitmore">Show ' + (l.length - fitShown) + ' more</button></div>' : '') : '<p>' + (s === 9 ? 'Our coats are for backs from 30 to 62 cm. For other sizes the workshop makes one to measure, from £140. <button class="ui-link linkish" type="button" data-ui-dialog="contact">Call or write to us</button>' : 'Try another weather.') + '</p>');
     if (s >= 0 && s < 9) $$('#found [data-size]').forEach(function (b) { b.outerHTML = '<button class="ui-btn ui-btn--sm" type="button" data-again="' + b.dataset.size + '" data-n="' + s + '" aria-label="Add ' + BY[b.dataset.size].name + ', ' + BY[b.dataset.size].colour + ', size ' + 'SML'[s] + '">' + ui.icon('plus', 'sm') + 'Add ' + 'SML'[s] + '</button>'; });
@@ -613,7 +617,7 @@ tone(); hf.on('theme', tone);
   $('#breedbox').addEventListener('ui:change', function (e) { var p = (e.detail.value || '||').split('|'); shape = p[1]; if (p[2] && !typed) $('#back').value = p[2]; draw(); });
   $('#back').addEventListener('input', function () { typed = !!this.value.trim(); draw(); }); $('#use').addEventListener('change', draw);
   $('#fitform').addEventListener('submit', function (e) { e.preventDefault(); fitShown = 8; $('#found').hidden = false; results2(); var t = $('#found-t'); t.scrollIntoView({ block: 'start', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); t.focus({ preventScroll: true }); });
-  $('#found').addEventListener('click', function (e) { if (e.target.closest('#fitmore')) { fitShown = 99; results2(); $$('#found .card__name')[8].focus({ preventScroll: true }); } if (e.target.closest('#unfit')) { $('#found').hidden = true; $('#fitform').reset(); $('#breedbox').uiSet(''); shape = ''; typed = false; draw(); $('#breed').focus(); } });
+  $('#found').addEventListener('click', function (e) { if (e.target.closest('#fitmore')) { fitShown = 99; results2(); $$('#found .card__name')[8].focus({ preventScroll: true }); } if (e.target.closest('#unfit')) { $('#found').hidden = true; $('#fitform').reset(); $('#breedbox').uiSet(''); shape = ''; typed = false; fitSize = -1; draw(); $('#breed').focus(); } });
   draw(); frame();
   var s = wireSearch($('#q'), $('#qlist'), { float: true });
   new IntersectionObserver(function (e) { document.body.classList.toggle('past', !e[0].isIntersecting); }, { rootMargin: '-64px 0px 0px' }).observe($('.big'));

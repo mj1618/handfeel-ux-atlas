@@ -73,12 +73,12 @@
   /* No picture: the title takes its place, so the row keeps its rhythm */
   .card .words { display: flex; align-items: end; aspect-ratio: 3 / 2; margin-bottom: var(--sp-3); padding: var(--sp-5); border-radius: var(--r-md); background: var(--surface-2); }
   .card .words h3 { margin: 0; font-size: var(--fs-20); line-height: 27px; letter-spacing: -.014em; }
-  .cards.is-plain .card { padding-top: var(--sp-4); border-top: 1px solid var(--line-press); } .cards.is-plain h3 { font-size: 18px; line-height: 26px; }
+  .card.is-text { padding-top: var(--sp-4); border-top: 1px solid var(--line-press); } .card.is-text h3 { font-size: 18px; line-height: 26px; }
   .cards.is-plain, .lead.is-bare + .cards { row-gap: var(--sp-8); }
   @media (max-width: 860px) { .lead { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); margin-top: var(--sp-5); } .lead h2 { font-size: 26px; line-height: 33px; } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-5); margin-top: var(--sp-6); } }
   @media (max-width: 560px) { .cards, .cards.is-two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
-    .card:not(.is-words) { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0 var(--sp-4); align-items: start; } .cards.is-plain .card { display: block; } .card .frame { aspect-ratio: 1; margin: 0; }
-    .card .words { display: block; aspect-ratio: auto; padding: 0; background: none; border-radius: 0; margin-bottom: var(--sp-1); } .card .words h3 { font-size: var(--fs-16); line-height: 24px; } .card.is-words { padding: var(--sp-4) 0; border-block: 1px solid var(--line); } .lead .frame { aspect-ratio: 3 / 2; } }
+    .card:not(.is-words, .is-text) { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0 var(--sp-4); align-items: start; } .card .frame { aspect-ratio: 1; margin: 0; }
+    .card .words { display: block; aspect-ratio: auto; padding: 0; background: none; border-radius: 0; margin-bottom: var(--sp-1); } .card .words h3 { font-size: var(--fs-16); line-height: 24px; } .card:is(.is-words, .is-text) { padding: var(--sp-4) 0 0; border-top: 1px solid var(--line); } .card.is-text h3 { font-size: var(--fs-16); line-height: 24px; } .lead .frame { aspect-ratio: 3 / 2; } }
 </style>
 </head>
 <body>
@@ -94,7 +94,7 @@
 </div>
 <div class="wrap" id="post" hidden></div>
 </main>
-<footer class="foot"><div class="wrap"><form id="foot-form"><label for="mail">Our best posts, once a month</label><input class="ui-input" id="mail" type="email" autocomplete="email" placeholder="you@company.example" aria-label="Your email"><button class="ui-btn">Subscribe</button></form>
+<footer class="foot"><div class="wrap"><form id="foot-form"><label for="mail">Our best posts, once a month</label><input class="ui-input" id="mail" type="email" autocomplete="email" placeholder="you@company.example" aria-label="Your email"><button class="ui-btn ui-btn--lg">Subscribe</button></form>
   <nav aria-label="Blog links"><a class="ui-link ui-link--quiet" href="#/">RSS feed</a><a class="ui-link ui-link--quiet" href="#/">Write for us</a><a class="ui-link ui-link--quiet" href="#/">Privacy</a></nav></div></footer>
 <script>
 /* Data and pictures: the same in all layouts of this type */
@@ -420,8 +420,9 @@ const topicTabs = (now, set = P) => `<nav class="ui-tabs topics" aria-label="Top
 function find(q, topic, set = P) {
   const inTopic = topic ? set.filter(p => p.topic === topic) : set;
   if (!q.trim()) return inTopic;
-  const hit = inTopic.filter(p => ui.matches([p.title, p.line, TOPIC[p.topic].name, p.trade, p.year, LANG[p.lang] || ''].join(' '), q));
-  const inTitle = p => ui.matches(p.title, q);
+  const one = q.trim().split(/\s+/).map(w => w.length > 4 ? w.replace(/e?s$/i, '') : w).join(' ');   /* taxes finds tax */
+  const hit = inTopic.filter(p => ui.matches([p.title, p.line, TOPIC[p.topic].name, p.trade, p.year, LANG[p.lang] || ''].join(' '), one));
+  const inTitle = p => ui.matches(p.title, one);
   return hit.filter(inTitle).concat(hit.filter(p => !inTitle(p)));
 }
 const nothing = (q, topic) => `<div class="ui-empty"><i data-ui-icon="search"></i><h3>Nothing about “${esc(q)}”${topic ? ` in ${TOPIC[topic].name}` : ''}</h3><p>Try one word, such as invoice, GST or hiring.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-all>Show all posts${topic ? ` in ${TOPIC[topic].name}` : ''}</button></div></div>`;
@@ -431,7 +432,9 @@ function results(q, topic) {
   if (!hit.length) return nothing(q, topic);
   return `<div class="found"><h2>${plural(hit.length, 'post')}${q.trim() ? ` about “${esc(q.trim())}”` : ''}${where}</h2></div><ol class="rows">${hit.slice(0, shownRows).map(p => row(p, { q })).join('')}</ol>${moreRows(hit.length)}`;
 }
-const moreRows = n => n > shownRows ? `<div class="more"><button class="ui-btn" type="button" data-more>Show ${Math.min(20, n - shownRows)} more</button><span class="ui-muted">${shownRows} of ${n}</span></div>` : '';
+/* The last step takes what is left: never a button for one more post */
+const step = n => n - shownRows <= 30 ? n - shownRows : 20;
+const moreRows = n => n > shownRows ? `<div class="more"><button class="ui-btn" type="button" data-more="${step(n)}">Show ${step(n)} more</button><span class="ui-muted">${shownRows} of ${n}</span></div>` : '';
 
 /* ---------- the article, the same behind every layout ---------- */
 const BODY = {
@@ -479,7 +482,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.matches('[data-retry]')) ui.setState('default');
   if (b.matches('[data-all]')) { const i = $('#q'); if (i) { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); i.focus(); } }
-  if (b.matches('[data-more]')) { const n = shownRows; shownRows += 20; again(); const a = $$('#index .rows .row .t')[n]; if (a) a.focus({ preventScroll: true }); }
+  if (b.matches('[data-more]')) { const n = shownRows; shownRows += +b.dataset.more; again(); const a = $$('#index .rows .t')[n]; if (a) a.focus({ preventScroll: true }); }
 });
 /* A state of the demo may open on another address */
 const START = {};
@@ -507,24 +510,27 @@ const FEW = ['2026-12-28', '2026-12-27', '2026-12-22'];
 let cards = 9, was = '';
 $('#searchbox').innerHTML = searchBox();
 const card = p => `<li class="card${p.pic ? '' : ' is-words'}${seen(p)}" data-id="${p.id}">${p.pic ? `${picture(p)}<div><h3>${link(p)}</h3>${line(p)}${meta(p)}</div>` : `<div class="words"><h3>${link(p)}</h3></div>${line(p)}${meta(p)}`}</li>`;
-const plainCard = p => `<li class="card${seen(p)}" data-id="${p.id}"><h3>${link(p)}</h3>${line(p)}${meta(p)}</li>`;
+/* Three in a row without a picture: a line and the title, not three grey boxes */
+const plainCard = p => `<li class="card is-text${seen(p)}" data-id="${p.id}"><h3>${link(p)}</h3>${line(p)}${meta(p)}</li>`;
+/* On a phone the chosen topic stays in sight */
+const showTopic = () => { const a = $('.topics [aria-current]'), n = a?.parentElement; if (n && n.scrollWidth > n.clientWidth) n.scrollLeft += a.getBoundingClientRect().right > n.getBoundingClientRect().right - 48 || n.scrollLeft ? a.getBoundingClientRect().left - n.getBoundingClientRect().left - 72 : 0; };
 function render(r) {
   const s = ui.state, few = s === 'few-posts', bare = s === 'no-picture', q = $('#q').value.trim();
   const set = few ? P.filter(p => FEW.includes(p.id)) : P;
   $('#searchbox').hidden = $('#tabs').hidden = few || s === 'error';
   $('#howmany').textContent = few ? '' : s === 'error' ? '' : '240 posts since 2019.';
-  $('#tabs').innerHTML = topicTabs(r.topic);
+  $('#tabs').innerHTML = topicTabs(r.topic, q ? find(q) : P); showTopic();
   if (s === 'error') { $('#page').innerHTML = broken(); return; }
   if (q) { $('#page').innerHTML = results(q, r.topic); return; }
   if (was !== (r.topic || '')) { cards = 9; was = r.topic || ''; }
   const list = find('', r.topic, set), lead = (!r.topic && list.find(p => p.id === PINNED)) || (bare ? list[0] : list.find(p => p.pic)) || list[0];
   const rest = list.filter(p => p !== lead), now = rest.slice(0, cards), left = rest.length - now.length;
   $('#page').innerHTML = `<article class="lead${bare || !lead.pic ? ' is-bare' : ''}${seen(lead)}" data-id="${lead.id}">${bare ? '' : picture(lead)}<div>${meta(lead)}<h2>${link(lead)}</h2>${line(lead)}</div></article>
-    <ul class="cards${few ? ' is-two' : ''}${bare ? ' is-plain' : ''}">${now.map(bare ? plainCard : card).join('')}</ul>
-    ${left > 0 ? `<div class="more" style="margin-top:40px"><button class="ui-btn" type="button" id="more">Show ${Math.min(9, left)} more posts</button><span class="ui-muted">${now.length + 1} of ${list.length}</span></div>` : few ? '' : `<p class="ui-muted" style="margin:40px 0 0">That is all of them, back to ${list[list.length - 1].year}.</p>`}`;
+    <ul class="cards${few ? ' is-two' : ''}${bare ? ' is-plain' : ''}">${now.map((p, i) => (bare || !now.slice(i - i % 3, i - i % 3 + 3).some(x => x.pic) ? plainCard : card)(p)).join('')}</ul>
+    ${left > 0 ? `<div class="more" style="margin-top:40px"><button class="ui-btn" type="button" id="more">Show ${Math.min(18, left)} more posts</button><span class="ui-muted">${now.length + 1} of ${list.length}</span></div>` : few ? '' : `<p class="ui-muted" style="margin:40px 0 0">That is all of them, back to ${list[list.length - 1].year}.</p>`}`;
 }
 $('#q').addEventListener('input', () => { shownRows = 20; again(); const q = $('#q').value.trim(); if (q) ui.say(plural(find(q, parse(lastIndex).topic).length, 'post')); });
-$('#page').addEventListener('click', e => { if (!e.target.closest('#more')) return; const n = cards; cards += 9; again(); $$('.card a.t')[n].focus({ preventScroll: true }); });
+$('#page').addEventListener('click', e => { if (!e.target.closest('#more')) return; const n = cards; cards += 18; again(); $$('.card a.t')[n].focus({ preventScroll: true }); });
 landed = r => { if (r.topic) $('.topics [aria-current]')?.focus({ preventScroll: true }); else window.scrollTo(0, 0); };
 if (!location.hash && START[ui.state]) start();
 route();

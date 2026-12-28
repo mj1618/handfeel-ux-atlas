@@ -3,60 +3,60 @@
 
 Get visitors quickly to a product they want, or show new ones what the shop sells.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: storefront home, store homepage, ecommerce home page, shop front, online store landing page, featured products page, shop by category, buy it again home, product finder home, single product store.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If you have seasons, launches or a sale, and somebody changes the page every few weeks: **Hero banner with product rows** (`campaign-hero-with-product-shelves`). It says what is on now and shows goods with prices right below. Without upkeep it turns stale, so then take the tiles.
-- If the range is wide, six categories or more, and many visitors are new: **Shop by category tiles** (`category-tiles-first`). One look explains the range, and one press reaches a narrow shelf. It keeps working if nobody touches it for a year.
-- If you sell up to about 100 kinds of thing and they speak for themselves: **All products grid** (`all-products-on-the-front-page`). A separate front page would only delay people. Let the list be the front page, with categories as filters.
+- If you have seasons, launches or a sale, and somebody changes the page every few weeks: **Hero banner with product rows** (`campaign-hero-with-product-shelves`). It says what is on now, and rows of goods with prices follow. Without upkeep it turns stale, so then take the tiles.
+- If the range is wide, six categories or more, and many visitors are new: **Shop by category tiles** (`category-tiles-first`). All eight categories with their lowest price fit in the first screen, on a phone too. It keeps working if nobody touches it for a year.
+- If you sell up to about 100 kinds of thing and they speak for themselves: **All products grid** (`all-products-on-the-front-page`). Goods, prices and buy buttons are in the first screen, and a category is one press. A separate front page would only delay people.
 - If you make one to five things and strangers ask why it costs that much: **Single-product home page** (`few-products-brand-story`). The reasons stand next to the buy button, and the bar at the bottom means nobody has to scroll back.
-- If most orders repeat an earlier one, and people are signed in: **Personalised home with Buy again** (`personal-home-for-returning-customers`). Nothing else gets the usual order into the basket in one press. Keep one of the other pages for everybody who is signed out.
-- If people arrive with a name, a part number or a measurement, or the thing has to fit: **Search and product finder** (`search-and-filter-home`). It skips the shelves and shows only what fits. Take it only if your search copes with synonyms and typing mistakes.
+- If most orders repeat an earlier one, and people are signed in: **Personalised home with Buy again** (`personal-home-for-returning-customers`). The usual order is one press, whatever it is. Keep one of the other pages for everybody who is signed out.
+- If people arrive with a name, a part number or a measurement, or the thing has to fit: **Search and product finder** (`search-and-filter-home`). It shows only what fits, with the size already set. Take it only if your search copes with synonyms and typing mistakes.
 
 ## Compare
 
-| Option | Question it answers first | First price and buy button | Presses to a subcategory (long lines) | Buying the usual again | Work to keep it fresh | Range it suits |
-|---|---|---|---|---|---|---|
-| Hero banner with product rows | What is on now? | Under the banner | 2, through the menu | Sign in, then past orders | New banner every few weeks | 30 to 10,000 products |
-| Shop by category tiles | What do you sell? | Further down, or in the category | 1, under the tile | Sign in, then past orders | Almost none | 200 to 100,000 products |
-| All products grid | What is there, for how much? | In the first screen | 2, through the menu | Sign in, then past orders | None, best sellers rise | 10 to 100 products |
-| Single-product home page | Is this product worth it? | In the first screen, one product | 2, through the menu | Sign in, then past orders | None until the product changes | 1 to 5 products |
-| Personalised home with Buy again | What do I need again? | In the first screen, your items | 2, through the menu | 1 press | Rules and data, no design work | Anything bought again and again |
-| Search and product finder | Do you have what fits? | After a search | 1, from common searches | Sign in, then past orders | Synonyms and failed searches, weekly | 500 to millions of products |
+| Option | Question it answers first | First price and buy button | All categories, on a phone | Presses to buy one named thing | Presses to buy the usual again | Work to keep it fresh | Range it suits |
+|---|---|---|---|---|---|---|---|
+| Hero banner with product rows | What is on now? | Just under the banner | 2 screens down | 1, if a row shows it | 2, phone 3 | New banner every few weeks | 30 to 10,000 products |
+| Shop by category tiles | What do you sell? | 2 screens down | First screen | 2, phone 3 | 2 | Almost none | 200 to 100,000 products |
+| All products grid | What is there, for how much? | First screen | Swipe the filter row | 2 | 1, if it sells well | None, best sellers rise | 10 to 100 products |
+| Single-product home page | Is this product worth it? | First screen, one product | 5 screens down | 3, phone 4 | 2, phone 3 | None until the product changes | 1 to 5 products |
+| Personalised home with Buy again | What do I need again? | First screen, your items | 2 to 3 screens down | 3, phone 4 | 1 | Rules and data, no design work | Anything bought again and again |
+| Search and product finder | Do you have what fits? | 1 to 2 screens down | 1 to 2 screens down | 3, and typing | 3, and typing | Synonyms and failed searches, weekly | 500 to millions of products |
 
 ## Options
 
 ### 1. Hero banner with product rows (`campaign-hero-with-product-shelves`)
 
-One big offer on top, then rows of products you can add straight away. Best for: Shops with seasons, launches and sales, where many visitors arrive without a plan. Avoid when: Nobody has time to change the offer. A banner about last season is worse than none.
+One big offer on top, then rows of products you can add straight away. Best for: Shops with seasons, launches and sales, where many visitors arrive without a plan. Avoid when: Nobody has time to change the offer. A banner about last season is worse than none. In the test: A shop window: quick if you came for the offer, a scroll if you did not.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/campaign-hero-with-product-shelves.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/campaign-hero-with-product-shelves.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/campaign-hero-with-product-shelves-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/campaign-hero-with-product-shelves.html)
 
 ### 2. Shop by category tiles (`category-tiles-first`)
 
-A picture tile for each category, with links to its subcategories. Best for: Wide ranges and first visits: people who know what kind of thing they want, but not which one. Avoid when: There are fewer than four categories, or people come for news.
+A picture tile for each category, with links to its subcategories. Best for: Wide ranges and first visits: people who know what kind of thing they want, but not which one. Avoid when: There are fewer than four categories, or people come for news. In the test: A clear shop directory. You know at once what they have and where to press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/category-tiles-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/category-tiles-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/category-tiles-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/category-tiles-first.html)
 
 ### 3. All products grid (`all-products-on-the-front-page`)
 
-The whole shop as one grid with prices; pressing a category filters it. Best for: Small and medium ranges, up to about 100 kinds of thing, and people who like to look through everything. Avoid when: There are thousands of products, or a product needs explaining before its price makes sense.
+The whole shop as one grid with prices; pressing a category filters it. Best for: Small and medium ranges, up to about 100 kinds of thing, and people who like to look through everything. Avoid when: There are thousands of products, or a product needs explaining before its price makes sense. In the test: The most direct: look, press Add, done. Nobody tells you what is special.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/all-products-on-the-front-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/all-products-on-the-front-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/all-products-on-the-front-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/all-products-on-the-front-page.html)
 
 ### 4. Single-product home page (`few-products-brand-story`)
 
-One product you can buy at the top, then the reasons to buy it below. Best for: Makers with one to five products, a price that needs a reason, and visitors who have never heard of them. Avoid when: People compare many things, or come back for refills.
+One product you can buy at the top, then the reasons to buy it below. Best for: Makers with one to five products, a price that needs a reason, and visitors who have never heard of them. Avoid when: People compare many things, or come back for refills. In the test: Convincing about one coat, and a detour for everything else.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/few-products-brand-story.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/few-products-brand-story.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/few-products-brand-story-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/few-products-brand-story.html)
 
 ### 5. Personalised home with Buy again (`personal-home-for-returning-customers`)
 
-Signed-in customers see what is running low, their order and past buys. Best for: Food, supplies, pet, office and trade shops, where most orders repeat an earlier one. Avoid when: People buy once, or buy gifts and share a computer.
+Signed-in customers see what is running low, their order and past buys. Best for: Food, supplies, pet, office and trade shops, where most orders repeat an earlier one. Avoid when: People buy once, or buy gifts and share a computer. In the test: Like a shopkeeper who remembers you. Little help with anything new.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/personal-home-for-returning-customers.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/personal-home-for-returning-customers.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/personal-home-for-returning-customers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/personal-home-for-returning-customers.html)
 
 ### 6. Search and product finder (`search-and-filter-home`)
 
-A large search box and a size finder take the place of the banner. Best for: Parts, books, spares and anything that has to fit: large ranges where people arrive with a name or a measurement. Avoid when: Goods are chosen by looking, or the search is weak. A poor search in this place empties the shop.
+A large search box and a size finder take the place of the banner. Best for: Parts, books, spares and anything that has to fit: large ranges where people arrive with a name or a measurement. Avoid when: Goods are chosen by looking, or the search is weak. A poor search in this place empties the shop. In the test: Fast in the head, more work for the hands: you type, then press through.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/search-and-filter-home.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/search-and-filter-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/search-and-filter-home-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/search-and-filter-home.html)
 
 ## Pitfalls
@@ -70,6 +70,36 @@ A large search box and a size finder take the place of the banner. Best for: Par
 - Clocks that count down, and Only 2 left without it being true. A date in words is enough.
 - Personal goods shown to somebody who is not signed in, on a computer others use as well.
 - Coming back from a product to the top of the page instead of the place you left.
+- A message about the basket that lies over the next button. In the test it swallowed two presses. Show one at a time, and take it away when the page changes.
+- Add both next to single Add buttons, when it adds what is already in the basket a second time.
+- Two ways to the same category that give different lists and different counts.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for First visits to a wide range: **Shop by category tiles**. The only page with all eight categories and a lowest price for each in the first screen at both widths. On a phone the others need 1.4 to 4.8 screens, a swipe or the menu.
+- Best for A small shop, up to about 100 products: **All products grid**. Fewest presses over all five goals: 7 at both widths. The personal page took 7 and 8, the others 8 to 13. Products with prices and buttons are in the first screen.
+- Best for Customers who buy the same things again: **Personalised home with Buy again**. One press for the usual fish, with the reason beside it, and one for a coat in the right size. The grid also needed one for the fish, but only because it is a best seller.
+- Best for A season or a sale to announce: **Hero banner with product rows**. The banner button opened exactly the 18 coats it names, and the leash from another category was one press away in a row below.
+- Best for One product that needs explaining: **Single-product home page**. Size and basket in 2 presses with the measurements in view. It was the worst page for everything else: 3 to 4 presses for the leash.
+- Best for Goods that must fit, or shoppers who know the name: **Search and product finder**. It found the leash from three loose words and set the coat size from 48 cm. It costs typing and the most presses, so not for people who only look around.
+
+Goals:
+1. My skinny dog gets soaked on walks. His spine is 48 cm. Get him something waterproof in his size.
+2. I have never been here. Which kinds of goods do they stock, and what do three of them cost?
+3. We ran out of those little dried fish. Get another bag.
+4. I want a ten metre leash in yellow, for under £30.
+5. Hard case: I need a muzzle. Do they sell one, and if not, where do I go next?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Hero banner with product rows | 5/5 | 1.6 | 5/5 | 5.6 | 5/5 | 1.8 | 5/5 | 5 | 0 |
+| Shop by category tiles | 5/5 | 1.8 | 5/5 | 6 | 5/5 | 2 | 5/5 | 5.8 | 0 |
+| All products grid | 5/5 | 1.4 | 5/5 | 6.2 | 5/5 | 1.4 | 5/5 | 6 | 0 |
+| Single-product home page | 5/5 | 1.8 | 5/5 | 4.8 | 5/5 | 2.2 | 5/5 | 4.4 | 0 |
+| Personalised home with Buy again | 5/5 | 1.4 | 5/5 | 5.6 | 5/5 | 1.6 | 5/5 | 5.2 | 0 |
+| Search and product finder | 5/5 | 2.6 | 5/5 | 5.4 | 5/5 | 2.6 | 5/5 | 5 | 0 |
 
 ## Often used with it
 

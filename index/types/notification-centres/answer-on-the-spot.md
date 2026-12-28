@@ -8,7 +8,7 @@ Rebuild it with the product's own components.
 
 - Best for: Invitations, bookings, access requests, leave, and other questions with a short answer
 - Avoid when: The answer needs proof or costs a lot: then lead to the page where the figures are
-- Gains: Several people stop waiting within a minute; What needs you is apart from what is only news; Each row says what you answered, so nobody wonders
+- Gains: One press per answer: the leave request was approved without opening anything; What needs you is apart from what is only news; Each row says what you answered, so nobody wonders
 - Costs: Quick answers without reading: the row has to hold the fact that decides it; Every kind of question needs its own words and rules; Somebody else may have answered first, and the row has to deal with it; News comes last: on a phone it starts below more than a screen of questions
 - Seen in: SuperOffice (Accept or Decline an invitation in the panel)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/answer-on-the-spot.html (add `?state=saying-no`, `?state=answered`, `?state=too-late`, `?state=not-sent`, `?state=nobody-asks`)
@@ -37,14 +37,14 @@ Rebuild it with the product's own components.
 - The bell counts only requests that wait for you. News does not count
 - An answer is held for 8 seconds, so Undo is a real undo. Change after that sends a second message
 - Yes takes one press and no confirmation, because of Undo. No takes two, because a reason helps the other person
-- The answered row keeps its height and its place until the page is opened again, so a second press cannot land on another button
+- The answered row keeps its place until the page is opened again. On a phone it gets shorter, so Undo sits at the far right, away from where the answer was, and does nothing for the first 0.7 seconds. Pressing twice never takes the answer back
 - Buttons only up to a limit that you set by risk (here $1,000). Above it, the row leads to the proof
 - Answered by somebody else: the row says who, what and when, and has no buttons. If it happens while you press, your answer is not sent, and the row says so
 - Too late: the row says when it closed and what was decided
-- After “Ask something” the request no longer counts as waiting for you. It comes back as new when the other person replies
+- After “Ask something” the request no longer counts as waiting for you. The row says what you asked, with “Answer now” in case you do not want to wait. It comes back as new when the other person replies
 - Not sent: the buttons come back with “Not sent, there is no connection. Press it again”. Never show an answer as given before it is
 - The page behind “Details” has the same answers under the facts, so nobody has to go back to answer
-- Words typed into the reason or question box are still there after Cancel or Escape
+- Words typed into the reason or question box are still there after Cancel or Escape. A usual reason is added after your own words and does not replace them
 
 ## States
 
@@ -58,7 +58,7 @@ Rebuild it with the product's own components.
 ## Keyboard
 
 - Tab: through the answers of a row, then the next row
-- Enter or Space: give the answer. Focus moves to Undo
+- Enter or Space: give the answer. Focus moves to the result, and Undo is one Tab further, so a second Enter does no harm
 - Escape in the reason box: close it, and focus goes back to Decline
 
 ## On a phone
@@ -92,9 +92,9 @@ The answers are under the question, wide and 44 px high: yes and no side by side
 
 ## Tested by agents, not by people
 
-- Feel: The fastest yes of all: read, press, done, with Undo in the same place. News is an afterthought.
-- Reached 10 of 10 goals, 1.2 presses on average, ease 5.3 of 7
-- Easy: One press approved the leave, and the row said so in place; A second quick press did no harm; Declining offers two usual reasons, and typed words survive Escape
-- Hard: Everything that is only news is far down, most of all on a phone; Five questions with buttons fill a screen
-- Still open: Not tried with a long list of questions: the demo has five; Pressing Enter twice on Approve gives the answer and then takes it back, because focus moves to Undo
+- Feel: The fastest yes, and a question stays until it has an answer. News is far away, most of all on a phone.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.3 of 7
+- Easy: One press approved the leave, and the row said so in place; Two quick presses count as one, by finger and with Enter; Looking at the details changes nothing: the question still waits
+- Hard: Everything that is only news is far down; Five questions with buttons fill a screen, and two and a half fill a phone
+- Still open: Not tried with a long list of questions: the demo has five
 - Verdict: ship

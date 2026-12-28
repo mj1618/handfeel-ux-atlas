@@ -28,10 +28,10 @@ Rebuild it with the product's own components.
 
 1. The person comes from a link or a bookmark. The page remembers where they were going
 2. They read the time and leave, or press Email me
-3. Or they look up an invoice in the copy on the device, or write a draft that waits there
+3. Or they look up an invoice in the copy on the device, or write a draft that waits there. The browser's Back closes the copy and returns to this page
 4. Check now answers at once, with the new time of the check
 5. It takes longer: the heading gets the new time, the old one stands crossed out in the line below, and an update says why
-6. It is over: "Harrow Accounts is back", with Open Invoices and Stay here. After 10 seconds it goes to the page they wanted; drafts written meanwhile are saved
+6. It is over: "Harrow Accounts is back", with Open Invoices and Stay here. After 10 seconds it goes to the page they wanted; drafts written meanwhile are saved, stand on top of the list and can be opened
 
 ## Behaviour
 
@@ -62,7 +62,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-One column, the status box directly under the text with its button at full width. The phone number dials. The draft opens as a sheet from the bottom.
+One column, the status box directly under the text with its button at full width. The phone number dials. The draft opens as a sheet from the bottom. Email me is at the end, a scroll away.
 
 ## Accessibility
 
@@ -93,9 +93,9 @@ One column, the status box directly under the text with its button at full width
 
 ## Tested by agents, not by people
 
-- Feel: You get a time and can plan. When the time slips, it says so instead of pretending.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 5.6 of 7
-- Easy: The return time is in the heading; It opens by itself, but never while you write; Drafts written meanwhile are saved
+- Feel: You get a time and can plan. When the time slips, it says so.
+- Reached 10 of 10 goals, 2.1 presses on average, ease 5.9 of 7
+- Easy: The return time is in the heading; A draft closed with Escape keeps what you typed; Drafts written meanwhile are saved
 - Hard: The longest page of the six; Email me is at the end, off screen on a phone
 - Still open: The copy and the drafts have to be built, and the page must run apart from the app.
 - Verdict: ship

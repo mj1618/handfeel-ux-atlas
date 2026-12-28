@@ -155,8 +155,8 @@
   const step = (name) => { id('b-details').hidden = name !== 'details'; id('b-pay').hidden = name !== 'pay'; id('b-done').hidden = name !== 'done'; id('b-cols').hidden = id('b-head').hidden = name === 'done'; if (name === 'pay') { id('b-title').textContent = 'Payment'; id('b-lead').textContent = 'Nothing is taken until you press Pay.'; } if (name === 'details') { id('b-title').textContent = 'Delivery details'; id('b-lead').textContent = 'Tell us where it goes. Then you pay.'; } };
   const say = (text) => { id('saved').textContent = text; };
   const notice = (kind, text, extra = '') => { const n = id('notice'); n.hidden = !text; n.className = 'ui-alert ui-alert--' + kind; n.innerHTML = text ? ui.icon(kind === 'good' ? 'check-circle' : 'alert') + '<div class="ui-alert__body">' + text + '</div>' + extra : ''; };
-  const pay = () => { const v = (k) => id(k).value.trim(); id('goes-to').textContent = [v('company'), v('street'), (v('suburb') + ' ' + v('postcode')).trim()].filter(Boolean).join(', '); id('goes-note').textContent = v('note'); step('pay'); notice('good', ''); head('#b-title'); };
-  id('change').onclick = () => { step('details'); head('#b-title'); };
+  const pay = () => { const v = (k) => id(k).value.trim(); id('goes-to').textContent = [v('company'), v('street'), (v('suburb') + ' ' + v('postcode')).trim()].filter(Boolean).join(', '); id('goes-note').textContent = v('note'); const t = $('.ui-toasts'); if (t) t.textContent = ''; step('pay'); notice('good', ''); head('#b-title'); };
+  id('change').onclick = () => { if (live) notice('good', ''); step('details'); head('#b-title'); };
   id('pay').onclick = async () => { await busy(id('pay')); if (!live) return ask('order'); step('done'); id('paid').textContent = $('[name=card]').checked ? 'Paid $554.75 with the card ending 4471. The receipt goes to ' + MAIL + '.' : 'We send an invoice for $554.75 to ' + MAIL + ', due 27 January.'; head('#b-done h1'); };
 
   floats.push(id('ping'));
@@ -201,9 +201,13 @@
     id('in-why').textContent = 'You were signed out at ' + endedAt + ', because sessions end after 12 hours. ' + (what === 'order' ? 'Nothing has been paid yet.' : 'What you typed is still here.');
     ui.open('in', what === 'pay' ? id('next') : what === 'order' ? id('pay') : spot ?? id('bar-in')); id('in-pw').focus();
   };
+  /* On the payment page it is a line at the top: a toast would lie on the Pay button of a phone. */
+  const again = (more) => { notice('good', '<p><b class="ui-strong">You are signed in.</b> ' + more + '</p>'); ui.say('You are signed in. ' + more); };
   const passed = () => {
-    live = true; mailOut(); code.live = null; ui.close('in'); notice('good', ''); save(); ui.toast(wants === 'order' ? 'Signed in. Press Pay to finish.' : 'Signed in. Your order is saved.');
-    if (wants === 'pay') pay(); else if (!id('b-pay').hidden) id('pay').focus(); // money never moves by itself else (spot ?? id('note')).focus({ preventScroll: true });
+    live = true; mailOut(); code.live = null; ui.close('in'); notice('good', ''); save();
+    if (wants === 'pay') { pay(); again('Your order is saved.'); }
+    else if (!id('b-pay').hidden) { again('Press Pay to finish.'); id('pay').focus(); } // money never moves by itself
+    else { ui.toast('Signed in. Your order is saved.'); (spot ?? id('note')).focus({ preventScroll: true }); }
   };
   const end = () => { live = false; endedAt = clock.text(); };
 
@@ -226,11 +230,12 @@
   id('d-end').onclick = () => { if (id('in').open || !live) return; end(); ui.say('The session has ended. The page has not noticed yet.'); if (!id('b-details').hidden) (spot ?? id('note')).focus(); };
   id('d-pw').onclick = () => { if (!id('in').open) return; mode('pw'); id('in-pw').value = OLD; id('in-go').focus(); };
 
+  const NOTE = typed.note;
   function enter(state) {
-    if (state === 'still-typing') typed.note = 'The lift is out until Friday. Please ring when you arrive and we will come down to the';
+    typed.note = NOTE; if (state === 'still-typing') typed.note = NOTE.slice(0, NOTE.indexOf(' loading'));
     id('inside').hidden = false; fill(); hold(); step('details'); say('Saved ' + clock.text(PRIOR)); spot = id('note');
     if (state === 'signed-in') return;
-    if (state === 'saved') { pay(); ui.toast('Signed in. Your order is saved.'); return; }
+    if (state === 'saved') { pay(); again('Your order is saved.'); return; }
     live = false; endedAt = clock.text(14 * 3600000 + 9 * 60000); found();
     if (state === 'still-typing') return;
     ask('pay');

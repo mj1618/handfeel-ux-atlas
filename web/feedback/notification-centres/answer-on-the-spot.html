@@ -43,14 +43,15 @@
     .n__go { flex-wrap: wrap; gap: 0 var(--sp-3); } .n__go > .n__text { flex-basis: calc(100% - 60px); } .n__go > time { flex-basis: 100%; padding-left: 44px; } .n__sub { white-space: normal; }
     .q__head { display: grid; gap: 0; }
     .q__do.is-asked { display: grid; grid-template-columns: 1fr 1fr; } .q__do.is-asked > .is-wide, .q__do.is-asked:has(.is-wide) > [data-no], .q__do.is-asked > [data-ask] { grid-column: 1 / -1; } .q__do.is-asked { grid-column: 1 / -1; }
-    .q__do .ui-btn, .q__said { --_h: var(--h-lg); min-height: var(--h-lg); }
+    .q__do .ui-btn, .q__said { --_h: var(--h-lg); min-height: var(--h-lg); } .q__said { padding-block: 2px; align-items: center; } .q__do .q__said { flex: 1; } .q__do:not(.is-asked) { flex-wrap: nowrap; }
+    .n.is-unread::before { left: -11px; width: 7px; height: 7px; }
     .q__form { grid-column: 1 / -1; }
   }
 </style>
 </head>
 <body>
 <main class="ui-page" id="view" style="max-width:784px;margin-inline:auto"></main>
-<div class="ui-menu" id="newsMenu" popover aria-label="This news"><button class="ui-menu__item" data-do="read"><i data-ui-icon="check"></i><span></span></button><button class="ui-menu__item" data-do="mute"><i data-ui-icon="bell"></i><span></span></button></div>
+<div class="ui-menu" id="newsMenu" popover aria-label="This news"><button class="ui-menu__item" data-do="read"><i data-ui-icon="mail"></i><span></span></button><button class="ui-menu__item" data-do="mute"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 6.6A4 4 0 0 1 14 8c0 1.6.2 2.7.5 3.6M5.9 8.7C5.800 11.500 5 12.500 4.3 13.4h9.200M8.300 16a2 2 0 0 0 3.4 0M3 3l14 14"/></svg><span></span></button></div>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
@@ -148,7 +149,7 @@
   THINGS.laptops = { kind: 'expense', title: 'Two laptops', status: ['Waiting for approval', ''], facts: [['Amount', '$4,860.00'], ['Shop', 'Northside Computers'], ['For', 'Laura Bennett and Daniel Kim'], ['Equipment budget', '$21,400.00 left before this']], body: 'The old ones are six years old and no longer get updates.', talk: [['priya', '2026-12-27T18:30', 'The quote is valid until Friday.']] };
   THINGS.access = { kind: 'task', title: 'Access to Bright Dental website', status: ['Waiting for an answer', ''], facts: [['Name', 'Alexandra Montgomery-Fitzgerald'], ['Role', 'Designer, starts Monday 4 January'], ['Can see', 'Tasks and files of this project']], body: 'She takes over the photos and the blog pages.', talk: [] };
   let ASKS = [
-    { id: 'leave', thing: 'leave', who: 'laura', at: '2026-12-28T10:21', q: 'Can Laura Bennett take leave from 4 to 8 January?', why: '5 days, and she has 12 left. Nobody else in the team is away.', yes: ['Approve', 'You approved it'], no: ['Decline', 'You declined it'], reasons: ['Too many people away', 'Please choose other days'], first: 'Laura' },
+    { id: 'leave', thing: 'leave', who: 'laura', at: '2026-12-28T10:21', q: 'Can Laura Bennett take leave from 4 to 8 January?', why: '5 days, and she has 12 left. Nobody else in the team is away.', yes: ['Approve', 'You approved it'], no: ['Decline', 'You declined it'], reasons: ['We have a deadline that week', 'Please choose other days'], first: 'Laura' },
     { id: 'access', thing: 'access', who: 'alex', at: '2026-12-28T08:47', q: 'Can Alexandra Montgomery-Fitzgerald join the project Bright Dental website?', why: 'She starts on this project on 4 January, as its designer. She would see its tasks and files.', yes: ['Give access', 'You gave access'], no: ['Decline', 'You declined it'], reasons: ['Ask the project lead', 'Not before she starts'], first: 'Alexandra' },
     { id: 'price', thing: 'proposal', who: 'sam', at: '2026-12-28T08:15', q: 'Is the price for Oakline Furniture $4,800 or $8,400?', why: 'The proposal says both, and it goes out on Wednesday.', pick: ['$4,800', '$8,400'], no: ['Neither', 'You said neither'], reasons: ['I will send you the price today', 'Leave the price out for now'], first: 'Sam' },
     { id: 'planning', thing: 'planning', who: 'james', at: '2026-12-27T19:20', q: 'Will you come to Quarterly planning on Thursday 21 January, 2 pm?', why: 'Two hours, large meeting room. 6 of 9 people are coming.', yes: ['Yes', 'You said yes'], no: ['No', 'You said no'], reasons: ['I am away', 'I have another meeting'], first: 'James' },
@@ -158,7 +159,7 @@
 
   function answer(a) {
     if (a.closed) return `<div class="q__do"><span class="q__said">${ui.icon(a.closed[0])}${esc(a.closed[1])}</span></div>`;
-    if (a.said) return `<div class="q__do"><span class="q__said ${a.said.yes ? 'is-yes' : ''}">${ui.icon(a.said.yes ? 'check' : a.said.asked ? 'chat' : 'x')}<span>${esc(a.said.words)}${a.said.told ? `. ${esc(a.first)} has been told` : ''}</span></span><button class="ui-btn ui-btn--ghost" data-undo>${a.said.told ? 'Change' : 'Undo'}</button></div>`;
+    if (a.said) return `<div class="q__do"><span class="q__said ${a.said.yes ? 'is-yes' : ''}" tabindex="-1">${ui.icon(a.said.yes ? 'check' : a.said.asked ? 'chat' : 'x')}<span>${esc(a.said.words)}${a.said.told ? (a.said.asked ? '. Sent' : `. ${esc(a.first)} has been told`) : ''}</span></span><button class="ui-btn ui-btn--ghost" data-undo>${!a.said.told ? 'Undo' : a.said.asked ? 'Answer now' : 'Change'}</button></div>`;
     if (a.form) return `<form class="q__form" data-form="${a.form}"><label class="ui-label" for="f-${a.id}">${a.form === 'no' ? `Tell ${esc(a.first)} why <span class="ui-label__hint">Optional</span>` : `Your question to ${esc(a.first)}`}</label>${a.form === 'no' ? `<div class="q__quick">${a.reasons.map((r) => `<button class="ui-btn ui-btn--sm" type="button" data-reason="${esc(r)}">${esc(r)}</button>`).join('')}</div>` : ''}<textarea class="ui-textarea" id="f-${a.id}">${esc(a.draft?.[a.form] ?? '')}</textarea><div class="ui-row"><button class="ui-btn ui-btn--primary">${a.form === 'no' ? `Send “${esc(a.no[0].toLowerCase())}”` : 'Send question'}</button><button class="ui-btn ui-btn--ghost" type="button" data-cancel>Cancel</button></div></form>`;
     if (a.look) return `<div class="q__do"><a class="ui-btn" href="#thing/${a.thing}">${esc(a.look)}</a></div>`;
     return `${a.bad ? `<p class="q__bad" role="alert">${ui.icon('alert', 'sm')}<span>${esc(a.bad)}</span></p>` : ''}<div class="q__do is-asked">${a.pick ? a.pick.map((p) => `<button class="ui-btn is-wide" data-yes="${esc(p)}"><span>${esc(p)}</span></button>`).join('') : `<button class="ui-btn" data-yes><span>${esc(a.yes[0])}</span></button>`}<button class="ui-btn" data-no>${esc(a.no[0])}</button><button class="ui-btn ui-btn--ghost" data-ask>Ask something</button></div>`;
@@ -198,8 +199,8 @@
       a.busy = false; a.form = null;
       if (taken === a.id) { a.closed = ['info', 'James Whitlock declined it two minutes ago. Your answer was not sent']; redraw(a, '[id^="q-"]'); ui.say(a.closed[1]); return; }
       if (sendFails > 0) { sendFails -= 1; a.bad = 'Not sent, there is no connection. Your answer is not lost: press it again.'; redraw(a, '[data-yes]'); return; }
-      a.bad = null; a.draft = null; a.said = said; redraw(a, '[data-undo]'); ui.say(`${said.words}. Undo is next to it`);
-      clearTimeout(a.timer); a.timer = setTimeout(() => { if (a.said !== said) return; said.told = true; const had = $(`[data-ask-id="${a.id}"]`)?.contains(document.activeElement); redraw(a, had ? '[data-undo]' : null); }, 8000);
+      a.bad = null; a.draft = null; a.said = said; a.since = performance.now(); redraw(a, '.q__said'); ui.say(`${said.words}. Undo is next to it`);
+      clearTimeout(a.timer); a.timer = setTimeout(() => { if (a.said !== said) return; said.told = true; const on = document.activeElement, had = $(`[data-ask-id="${a.id}"]`)?.contains(on); redraw(a, had ? (on.matches('[data-undo]') ? '[data-undo]' : '.q__said') : null); }, 8000);
     }, 350);
   }
   document.addEventListener('click', (e) => {
@@ -208,8 +209,8 @@
     else if (b.matches('[data-no]')) { a.form = 'no'; a.bad = null; redraw(a, 'textarea'); }
     else if (b.matches('[data-ask]')) { a.form = 'ask'; a.bad = null; redraw(a, 'textarea'); }
     else if (b.matches('[data-cancel]')) { const was = a.form; a.draft = { ...a.draft, [was]: $('textarea', li).value }; a.form = null; redraw(a, was === 'no' ? '[data-no]' : '[data-ask]'); }
-    else if (b.matches('[data-reason]')) { const t = $('textarea', li); t.value = b.dataset.reason; t.focus(); }
-    else if (b.matches('[data-undo]')) { clearTimeout(a.timer); a.said = null; if (a.old) { a.old = false; show(); bell(); $(`#q-${a.id}`).focus(); } else redraw(a, '[id^="q-"]'); ui.say('Waiting for your answer again'); }
+    else if (b.matches('[data-reason]')) { const t = $('textarea', li), own = t.value.trim() && !a.reasons.includes(t.value.trim()); t.focus(); if (own) t.setSelectionRange(t.value.length, t.value.length); else t.select(); document.execCommand('insertText', false, (own ? '. ' : '') + b.dataset.reason); }
+    else if (b.matches('[data-undo]')) { if (performance.now() - a.since < 700) return; clearTimeout(a.timer); a.said = null; if (a.old) { a.old = false; show(); bell(); $(`#q-${a.id}`).focus(); } else redraw(a, '[id^="q-"]'); ui.say('Waiting for your answer again'); }
   });
   document.addEventListener('submit', (e) => {
     const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); const a = ASKS.find((x) => x.id === f.closest('[data-ask-id]').dataset.askId), text = $('textarea', f).value.trim();
@@ -219,14 +220,14 @@
   /* The expense is decided on its own page, next to the figures */
   function decide() {
     const a = ASKS.find((x) => `thing/${x.thing}` === route); if (!a || a.closed) return;
-    const box = document.createElement('div'); box.className = 'ui-row ui-row--wrap'; const yes = a.look ? ['Approve $4,860.00'] : a.pick ?? [a.yes[0]], no = a.look ? 'Decline' : a.no[0];
-    box.innerHTML = a.said ? `<span class="q__said ${a.said.yes ? 'is-yes' : ''}">${ui.icon(a.said.yes ? 'check' : a.said.asked ? 'chat' : 'x')}${esc(a.said.words)}</span><button class="ui-btn ui-btn--ghost" data-q="undo">${a.said.told ? 'Change' : 'Undo'}</button>` : `${yes.map((w) => `<button class="ui-btn ${a.pick ? '' : 'ui-btn--primary'}" data-q="yes" data-w="${esc(w)}">${esc(w)}</button>`).join('')}<button class="ui-btn" data-q="no">${esc(no)}</button>`;
+    const box = document.createElement('div'); box.className = 'ui-row ui-row--wrap'; box.tabIndex = -1; const yes = a.look ? ['Approve $4,860.00'] : a.pick ?? [a.yes[0]], no = a.look ? 'Decline' : a.no[0];
+    box.innerHTML = a.said ? `<span class="q__said ${a.said.yes ? 'is-yes' : ''}">${ui.icon(a.said.yes ? 'check' : a.said.asked ? 'chat' : 'x')}${esc(a.said.words)}</span><button class="ui-btn ui-btn--ghost" data-q="undo">${!a.said.told ? 'Undo' : a.said.asked ? 'Answer now' : 'Change'}</button>` : `${yes.map((w) => `<button class="ui-btn ${a.pick ? '' : 'ui-btn--primary'}" data-q="yes" data-w="${esc(w)}">${esc(w)}</button>`).join('')}<button class="ui-btn" data-q="no">${esc(no)}</button>`;
     $('.rec .ui-dl').after(box);
     if (['leave', 'access', 'laptops'].includes(a.id)) $('.rec__kind .ui-badge').textContent = !a.said || a.said.asked ? THINGS[a.thing].status[0] : a.said.yes ? 'Approved' : 'Declined';
     box.onclick = (e) => {
       const b = e.target.closest('[data-q]'); if (!b) return; const v = b.dataset.q; clearTimeout(a.timer);
       a.said = v === 'undo' ? null : { yes: v === 'yes', told: true, words: a.look ? (v === 'yes' ? 'You approved $4,860.00' : 'You declined $4,860.00') : v === 'no' ? a.no[1] : a.pick ? `You chose ${b.dataset.w}` : a.yes[1] };
-      a.old = !!a.said; box.remove(); decide(); bell(); ui.say(a.said?.words ?? 'Waiting for your answer again'); $('.rec [data-q]')?.focus({ preventScroll: true });
+      a.old = !!a.said; box.remove(); decide(); bell(); ui.say(a.said?.words ?? 'Waiting for your answer again'); $('.rec [data-q]')?.parentElement.focus({ preventScroll: true });
     };
   }
 

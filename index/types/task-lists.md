@@ -10,7 +10,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ## Choose
 
 - If you need tasks in a product that is about something else: **Quick-add to-do list** (`type-and-tick`). One line and a tick is enough, and nobody has to learn it.
-- If A team changes status, priority and person all day: **Grouped issue list** (`issue-list`). Every field changes in the row, for one task or twenty.
+- If A team changes status, priority and person all day: **Grouped issue list** (`issue-list`). Status, priority, person and date change in the row, for one task or twenty.
 - If people ask what they have to do today, across projects: **Tasks grouped by due date** (`by-when`). Late and today come first, wherever the task belongs.
 - If tasks need a discussion, files or approval: **Task detail page** (`a-page-for-a-task`). Add it to any list. The list stays short, the page holds the rest.
 - If several people work through the same steps right now: **Live shared checklist** (`shared-list-that-holds-still`). Each tick shows who, and rows stay under the finger.
@@ -25,9 +25,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Tasks grouped by due date | What do I do today? | One person, many projects | A line under a day | Dates | Good | Medium |
 | Task detail page | What is this task about? | Two or more per task | Only subtasks | Description and fields | Good, one column | High |
 | Nested tasks (outline) | What does this consist of? | One person, or a meeting | Enter, then Tab | Little | Possible, with a toolbar | High: levels, focus, dragging |
-| Live shared checklist | Which step is next? | A group, at the same time | Rare: written beforehand | None, use it again | Very good | High: live and offline |
-| Task dependencies | Who holds the others up? | People who hand over work | Links between tasks | Links and dates | As a list, no map | High: layout of the map |
-| Sprint planning from backlog | How much can we take on? | A team, every two weeks | From the backlog | Estimates and days off | Good, one list at once | Medium to high |
+| Live shared checklist | Which step is next? | A group, at the same time | At the end of a part | None, use it again | Very good | High: live and offline |
+| Task dependencies | Who holds the others up? | People who hand over work | No, only links between tasks | Links and dates | As a list, no map | High: layout of the map |
+| Sprint planning from backlog | How much can we take on? | A team, every two weeks | At the end of the backlog | Estimates and days off | Good, one list at once | Medium to high |
 
 ## Options
 
@@ -81,6 +81,8 @@ Move tasks from the backlog into the next two weeks until the days are full. Bes
 - Dragging as the only way to change order or level
 - Subtasks counted as tasks in one place and not in another
 - Status lists with ten values that nobody tells apart
+- A day typed into a task that silently loses to the group it was typed in
+- A date or person that is shown in the row but can only be changed somewhere else
 
 ## Often used with it
 

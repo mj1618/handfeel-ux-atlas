@@ -8,7 +8,7 @@ Rebuild it with the product's own components.
 
 - Best for: People who come back after days or weeks: managers, clients, part-time staff, people back from holiday
 - Avoid when: People have the product open all day, or need every single event for the record
-- Gains: Known in 20 seconds, without a list to work through; Shows outcomes: something that broke and was fixed is one sentence; Closed in one press, with nothing left unread
+- Gains: What happened and what needs you can be read without a press; Shows outcomes: something that broke and was fixed is one sentence; Closed in one press, with nothing left unread
 - Costs: Somebody or something has to write the sentences, and they must be right; Leaves things out by design, so the way to the sources has to be short; Of no use to daily users. It does not replace the bell; No way to mute one noisy task from here
 - Seen in: Slack (Recap)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/since-you-were-here.html (add `?state=a-day`, `?state=a-month`, `?state=sources-open`, `?state=caught-up`, `?state=nothing`, `?state=loading`, `?state=failed`)
@@ -27,7 +27,7 @@ Rebuild it with the product's own components.
 
 1. Open the app after some days: the summary is there, nothing to press
 2. Do what needs you: the button leads to the page. Back on the home page the row says “You reviewed the homepage design”
-3. Not sure about a sentence? Press “3 updates”: the events it was made from open under it, each a link
+3. Not sure about a sentence? Press it, or “3 updates” at its end: the events it was made from open under it, each a link
 4. Press “I am caught up”: the summary shrinks to one line with “Show it again”
 
 ## Behaviour
@@ -92,9 +92,9 @@ One column in the same order: tasks with their button at the right, sentences, t
 
 ## Tested by agents, not by people
 
-- Feel: Like a colleague telling you what you missed. Clear in seconds, and no use for anything finer.
-- Reached 8 of 10 goals, 1.2 presses on average, ease 5.2 of 7
-- Easy: What needs you is a short list of tasks, each with one button; Each sentence opens the events it was made from; A month was hardly longer than a week
-- Hard: No way to mute, or to mark one event; The sentences have to be right: a question left out of “Needs you” is easily missed
+- Feel: Like a colleague telling you what you missed. Clear at once, and no use for anything finer.
+- Reached 8 of 10 goals, 1.4 presses on average, ease 5.1 of 7
+- Easy: What needs you is a short list of tasks, each with one button; The whole sentence opens the events it was made from; Opening something by mistake costs nothing
+- Hard: No way to mute, or to mark one event; After “I am caught up”, the things that still need you are only a number until you press “Show it again”
 - Still open: Needs a bell or an inbox next to it, for single events and for muting; The sentences are written by hand in the demo. How well a system writes them was not tested
 - Verdict: ship-with-caveats

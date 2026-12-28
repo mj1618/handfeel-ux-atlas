@@ -4,11 +4,11 @@
 All posts as plain dated rows under their year, with no pictures.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Engineering notes, essays, public notices and writers: anywhere the title does the work and there are no pictures
 - Avoid when: People have to be tempted by how something looks, as with travel, food or fashion
-- Gains: Eight posts on the first screen with summaries, 14 without, and more once you scroll; Any year is one press away; Works the same with one post and with a thousand, and needs no upkeep
+- Gains: Eight posts on the first screen with summaries, 15 with titles only, and more once you scroll; Any year is one press away; Works the same with one post and with a thousand, and needs no upkeep
 - Costs: Plain: nothing on the page says which post is the good one; Titles have to be good, because nothing helps them; A newcomer sees the newest posts and not the best
 - Seen in: Dan Luu, JavaScript Weekly archive, Smashing Magazine articles
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/dated-text-list.html (add `?state=by-year`, `?state=filtered`, `?state=one-a-year`, `?state=error`)
@@ -37,7 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - All posts are on the page, without paging. 240 titles and summaries are about 10 KB of text, less than one photo. From about 1,000 posts, load the older years when they are reached.
 - Newest first, always. Search keeps this order here, because the year headings would make no sense otherwise.
 - The date shows day and month only; the year is in the heading. Today and Yesterday are written as words.
-- Topic and search add up: Tax and "receipt" shows posts that are both. A year with nothing left disappears from the side and from the list.
+- Topic and search add up: Tax and "receipt" shows posts that are both. While there is a search, the number beside each topic counts the hits in it. A year with nothing left disappears from the side and from the list.
 - Posts without a summary take one short line of 35 px. Most posts from before 2025 are like that.
 - With an average of less than three posts a year, leave the year headings and the side column out and write the full date in each row.
 - Titles only stays as chosen until the page is left. Keep it for longer if you have somewhere to keep it.
@@ -63,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The years become a strip that stays under the site header and scrolls sideways to the year being read. Rows with a summary stack: title, summary, then date, topic and minutes. Rows without a summary stay in one line with the date first and the minutes last, and leave the topic out.
+The years become a strip that stays under the site header and scrolls sideways to the year being read. All rows stack: title, summary if there is one, then date, topic and minutes. With Titles only each row is one line, date first and minutes last, without the topic. The chosen topic is moved into view.
 
 ## Accessibility
 
@@ -93,3 +93,12 @@ The years become a strip that stays under the site header and scrolls sideways t
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
 - [Dated changelog stream](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/dated-changelog-stream.md) in Changelog and release pages: Releases run down one page by date: one story with a picture, then short lines.
 - [Featured post with card grid](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/featured-post-and-grid.md): One large post at the top, then all others as cards with pictures.
+
+## Tested by agents, not by people
+
+- Feel: Fast and plain. Everything is where the date says it is.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 6.3 of 7
+- Easy: Today's post is the first line; One press on Tax shows all 41 posts, with no further button; One press on 2023 goes to that year, and the year names stay in view
+- Hard: Nothing says which post is the good one; On a phone 240 rows make a page of about 19,000 px; the strip of years is what makes it bearable
+- Still open: Search needs the words of the title: "late payment" finds nothing, although a post about late payers exists
+- Verdict: ship

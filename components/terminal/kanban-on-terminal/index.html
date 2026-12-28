@@ -9,7 +9,7 @@
 <body>
 <!-- handfeel:component:start -->
 <style>
-  .kbc { height: 100%; overflow: hidden; display: flex; flex-direction: column; padding: 10px 1ch; background: var(--bg); color: var(--text); font: 15px/22px var(--font-mono); cursor: default; outline: 0; }
+  .kbc { height: 100%; overflow: hidden; display: flex; flex-direction: column; padding: 10px 1ch; background: var(--bg); color: var(--text); font: 15px/22px var(--font-mono); cursor: default; outline: 0; user-select: none; -webkit-user-select: none; }
   .kbc [hidden] { display: none !important; }
   .kbc-top, .kbc-status, .kbc-keys { flex: none; white-space: pre; overflow: hidden; }
   .kbc-top b { font-weight: 700; } .kbc-dim { color: var(--text-muted); } .kbc-bad { color: var(--bad); } .kbc-good { color: var(--good); }
@@ -19,12 +19,12 @@
   .kbc-col ul { flex: 1; min-height: 0; overflow: hidden; margin: 0; padding: 0; list-style: none; }
   .kbc-col li { height: 44px; white-space: pre; overflow: hidden; margin-bottom: 11px; } .kbc-col li div { overflow: hidden; text-overflow: ellipsis; }
   .kbc-col li.at { background: var(--accent); color: var(--on-accent); } .kbc-col li.at * { color: inherit; }
-  .kbc-col li .m { color: var(--accent-2); font-weight: 700; } .kbc-col mark { background: none; color: var(--accent-2); font-weight: 700; text-decoration: underline; }
+  .kbc-col li .m { color: var(--accent-2); font-weight: 700; } .kbc-col li.at .m { color: inherit; } .kbc-col mark { background: none; color: var(--accent-2); font-weight: 700; text-decoration: underline; }
   .kbc-col li.rest { height: 22px; color: var(--text-muted); }
   .kbc-status { min-height: 22px; } .kbc-keys { color: var(--text-muted); } .kbc-keys b { color: var(--text); font-weight: 700; }
   .kbc-status input { font: inherit; color: inherit; border: 0; background: none; padding: 0; width: 60ch; max-width: 80%; outline: 0; caret-color: var(--accent); } .kbc-status label { color: var(--accent); font-weight: 700; }
   .kbc-box { position: absolute; z-index: 2; left: 50%; top: 50%; width: min(66ch, 92%); max-height: 88%; overflow: hidden; transform: translate(-50%, -50%); padding: 11px 2ch; border: 1px solid var(--accent); background: var(--bg); white-space: pre-wrap; }
-  .kbc-box b { color: var(--accent); }
+  .kbc-box b { color: var(--accent); } .kbc-box dl { display: grid; grid-template-columns: 17ch 1fr; column-gap: 1ch; margin: 0; white-space: normal; } .kbc-box dd { margin: 0; }
 </style>
 
 <main class="kbc" id="kbc">
@@ -51,36 +51,44 @@
   let col = 1, row = [0, 0, 0, 0], q = '', mode = '', marks = new Set(), past = [], ahead = [], msg = '', msgBad = false, g = 0;
   const hit = (k) => !q || (k.t + ' ' + k.who + ' #' + k.id + ' ' + k.note).toLowerCase().includes(q.toLowerCase());
   const seen = (c) => board[c].filter(hit), cur = () => seen(col)[row[col]];
-  const lit = (t) => { const i = q ? t.toLowerCase().indexOf(q.toLowerCase()) : -1; return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length)); };
+  let wide = 99, inHand = false;
+  const lit = (t) => { const e = q ? t.toLowerCase().indexOf(q.toLowerCase()) + q.length : 0; if (t.length > wide && e > wide - 1 && t.toLowerCase().includes(q.toLowerCase())) t = '…' + t.slice(Math.max(1, e - wide + 2)); const i = q ? t.toLowerCase().indexOf(q.toLowerCase()) : -1; return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length)); };
+  const CH = (() => { const s = document.createElement('span'); s.textContent = '0'.repeat(50); s.style.position = 'absolute'; document.getElementById('kbc').append(s); const w = s.getBoundingClientRect().width / 50; s.remove(); return w; })();
   function fit() { const w = $('board').clientWidth, n = Math.max(1, Math.min(4, Math.floor(w / 200))); let a = Math.max(0, Math.min(4 - n, col - Math.floor(n / 2))); return [a, a + n]; }
   function draw() {
     const all = board.flat(), h = Math.max(2, Math.floor(($('board').clientHeight - 24) / 55)), [a, b] = fit();
-    $('top').innerHTML = `<b>website-relaunch</b> <span class="kbc-dim">${all.length} cards</span>${q && mode !== 'find' ? `   <span class="kbc-good">/${esc(q)}</span> <span class="kbc-dim">${all.filter(hit).length} found, esc clears</span>` : ''}${b - a < 4 ? `   <span class="kbc-dim">${COLS.map((c, i) => i === col ? `[${c}]` : c).join(' ')}</span>` : ''}`;
+    wide = Math.floor((($('board').clientWidth + CH) / (b - a) - 3 * CH - 2) / CH) - (marks.size ? 2 : 0);
+    const N = '<b>website-relaunch</b>', dim = (t) => `<span class="kbc-dim">${t}</span>`, F = q && mode !== 'find' ? `<span class="kbc-good">/${esc(q)}</span> ${dim(`${all.filter(hit).length} found, esc clears`)}` : '', T = dim(`${all.length} cards`), S = b - a < 4 ? dim(COLS.map((c, i) => i === col ? `[${c}]` : c).join(' ')) : '', P = S && dim(`col ${col + 1} of 4`);
+    /* the first line that fits: the least important part goes first */
+    [[`${N} ${T}`, F, S], [N, F, S], [`${N} ${T}`, F, P], [N, F, P], [F || N, P]].some((l) => { $('top').innerHTML = l.filter(Boolean).join('   '); return $('top').scrollWidth <= $('top').clientWidth; });
     $('board').innerHTML = COLS.map((c, i) => { if (i < a || i >= b) return ''; const l = seen(i); row[i] = Math.max(0, Math.min(l.length - 1, row[i])); const over = i === 1 && board[1].length > LIMIT;
       const need = l.length > h, vis = need ? h - 1 : h, from = Math.max(0, Math.min(l.length - vis, row[i] - Math.floor(vis / 2))), left = l.length - from - vis;
-      return `<section class="kbc-col ${i === col ? 'now' : ''}" role="group" aria-label="${c}, ${board[i].length}" data-c="${i}"><h2>${c} <span class="${over ? 'kbc-bad' : ''}">${q ? `${l.length} of ` : ''}${board[i].length}${over ? ` (limit ${LIMIT})` : ''}</span></h2><ul role="presentation">${from ? `<li class="rest" role="presentation">↑ ${from} more</li>` : ''}${l.slice(from, from + vis).map((k, j) => { const on = i === col && from + j === row[i]; return `<li role="option" id="kbc-${k.id}" data-id="${k.id}" class="${on ? 'at' : ''}" aria-selected="${on}"><div>${marks.has(k.id) ? '<span class="m">* </span>' : ''}${lit(k.t)}</div><div class="kbc-dim">#${k.id} ${k.who}${k.note ? ` <span class="${k.bad ? 'kbc-bad' : ''}">${k.note}</span>` : ''}</div></li>`; }).join('') || `<li class="rest" role="presentation">${q ? 'no match' : 'empty'}</li>`}${need && left > 0 ? `<li class="rest" role="presentation">↓ ${left} more</li>` : ''}</ul></section>`; }).join('');
+      return `<section class="kbc-col ${i === col ? 'now' : ''}" role="group" aria-label="${c}, ${board[i].length}" data-c="${i}"><h2>${c} <span class="${over ? 'kbc-bad' : ''}">${q ? `${l.length} of ` : ''}${board[i].length}${over ? ` (limit ${LIMIT})` : ''}</span></h2><ul role="presentation">${from ? `<li class="rest" role="presentation">↑ ${from} more</li>` : ''}${l.slice(from, from + vis).map((k, j) => { const on = i === col && from + j === row[i]; return `<li role="option" id="kbc-${k.id}" data-id="${k.id}" class="${on ? 'at' : ''}" aria-selected="${on}"><div>${marks.has(k.id) ? '<span class="m">* </span>' : ''}${lit(k.t)}</div><div class="kbc-dim">#${k.id} ${k.who}${k.note && !(k.bad && i === 3) ? ` <span class="${k.bad ? 'kbc-bad' : ''}">${k.note}</span>` : ''}</div></li>`; }).join('') || `<li class="rest" role="presentation">${q ? 'no match' : 'empty'}</li>`}${need && left > 0 ? `<li class="rest" role="presentation">↓ ${left} more</li>` : ''}</ul></section>`; }).join('');
     if (cur()) $('board').setAttribute('aria-activedescendant', 'kbc-' + cur().id); else $('board').removeAttribute('aria-activedescendant');
     if (!mode) $('status').innerHTML = msg ? `<span class="${msgBad ? 'kbc-bad' : 'kbc-good'}">${esc(msg)}</span>` : marks.size ? `<span class="kbc-good">${marks.size} marked. H or L moves them together</span>` : ' ';
-    const K = (k, t) => `<b>${k}</b> ${t}  `; $('keys').innerHTML = mode ? K('enter', mode === 'find' ? 'keep' : 'add') + K('esc', 'cancel') : K('hjkl', 'go') + K('H L', 'move card') + K('space', 'mark') + K('enter', 'open') + K('n', 'new') + K('/', 'find') + K('u', 'undo') + K('?', 'help');
+    let kn = 0; const K = (k, t) => `<span data-k="${++kn}"><b>${k}</b> ${t}  </span>`; $('keys').innerHTML = mode ? K('enter', mode === 'find' ? 'keep' : 'add') + K('esc', 'cancel') : K('hjkl', 'go') + K('H L', 'move card') + K('space', 'mark') + K('enter', 'open') + K('n', 'new') + K('/', 'find') + K('u', 'undo') + K('?', 'help');
+    /* too narrow: the keys that can be guessed go first, help stays */
+    if (!mode) for (const n of [4, 1, 3, 7, 5, 6, 2]) { if ($('keys').scrollWidth <= $('keys').clientWidth) break; $('keys').querySelector(`[data-k="${n}"]`).remove(); }
   }
   function tell(t, bad) { msg = t; msgBad = bad; if (!hf.preview) hf.announce(t); draw(); }
   const snap = () => ({ b: board.map((c) => c.slice()), col, row: row.slice() });
+  const letGo = () => { if (inHand) { marks.clear(); inHand = false; } };
   function move(d) {
-    const picked = marks.size ? board.flat().filter((k) => marks.has(k.id)) : cur() ? [cur()] : []; if (!picked.length) return tell('No card here to move', true);
+    const held = cur(), picked = marks.size ? board.flat().filter((k) => marks.has(k.id)) : cur() ? [cur()] : []; if (!picked.length) return tell('No card here to move', true);
     const go = picked.filter((k) => { const c = board.findIndex((l) => l.includes(k)); return board[c + d]; }); if (!go.length) return tell(d > 0 ? 'Already in Done' : 'Already in To do', true);
     past.push(snap()); ahead = []; const lead = go[0], to = new Set();
     const plan = go.map((k) => [k, board.findIndex((l) => l.includes(k)) + d]); plan.forEach(([k, c]) => { board = board.map((l) => l.filter((x) => x !== k)); to.add(COLS[c]); });
-    plan.reverse().forEach(([k, c]) => board[c].unshift(k)); marks.clear();
-    /* the cursor travels with the card, so L L sends it two columns on */
-    if (go.length === 1 && picked.length === 1) { col = plan[0][1]; row[col] = seen(col).indexOf(lead); }
+    const head = go.includes(held) ? held : lead; plan.reverse().forEach(([k, c]) => board[c].unshift(k)); inHand = marks.size > 0;
+    /* the cursor travels with what moved, and a marked group stays marked until another key, so L L sends it two columns on */
+    col = board.findIndex((l) => l.includes(head)); row[col] = Math.max(0, seen(col).indexOf(head));
     tell(`${go.length === 1 ? `#${lead.id}` : `${go.length} cards`} to ${[...to].join(' and ')}. u undoes${board[1].length > LIMIT && to.has('Doing') ? `. Doing is over its limit of ${LIMIT}` : ''}`, board[1].length > LIMIT && to.has('Doing'));
   }
-  function hist(a, b, t) { if (!a.length) return tell(`Nothing to ${t}`, true); b.push(snap()); const s = a.pop(); board = s.b; col = s.col; row = s.row; tell(t === 'undo' ? 'Undone. U brings it back' : 'Done again'); }
+  function hist(a, b, t) { if (!a.length) return tell(`Nothing to ${t}`, true); b.push(snap()); const s = a.pop(); board = s.b; col = s.col; row = s.row; tell(t === 'undo' ? 'Undone. U brings it back' : 'Moved again. u undoes'); }
   function ask(m, label, val) { mode = m; msg = ''; draw(); $('status').innerHTML = `<label for="kbc-in">${label}</label><input id="kbc-in" autocomplete="off" spellcheck="false" maxlength="120">`; const i = document.getElementById('kbc-in'); i.value = val; i.focus(); if (m === 'find') i.oninput = () => { q = i.value; jump(); draw(); }; }
   function jump() { if (!seen(col).length) { const c = [0, 1, 2, 3].find((x) => seen(x).length); if (c !== undefined) col = c; } }
   function back() { mode = ''; draw(); $('board').focus(); }
   function box(html, name) { $('box').innerHTML = html; $('box').setAttribute('aria-label', name); $('box').hidden = false; if (!hf.preview) $('box').focus(); }
-  const HELP = `<b>Keys</b>\n\nh j k l, arrows   go\nH L, shift arrows move the card one column\nspace             mark, to move several\ng g, G            first, last\n1 2 3 4           go to a column\nenter             open the card\nn                 new card in this column\n/                 find by word, person or #number\nu U               undo, redo\nesc               clear marks, then the search\n\n<span class="kbc-dim">any key closes this</span>`;
+  const HELP = `<b>Keys</b>\n\n<dl>${[['h j k l, arrows', 'go'], ['H L, shift arrows', 'move the card one column'], ['space', 'mark, to move several'], ['g g, G', 'first, last'], ['1 2 3 4', 'go to a column'], ['enter', 'open the card'], ['n', 'new card in this column'], ['/', 'find by word, person or #number'], ['u U', 'undo, redo'], ['esc', 'clear marks, then the search']].map(([k, t]) => `<dt>${k}</dt><dd>${t}</dd>`).join('')}</dl>\n<span class="kbc-dim">any key closes this</span>`;
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key;
     if (!$('box').hidden) { if (k === 'Tab' || k === 'Shift') return; e.preventDefault(); $('box').hidden = true; $('board').focus(); if (/^[HL]$/.test(k)) move(k === 'L' ? 1 : -1); return; }
@@ -91,12 +99,13 @@
       return;
     }
     if (k === 'Tab' || k === 'Shift') return;
+    if (!/^[HL]$/.test(k) && !(e.shiftKey && /^Arrow(Left|Right)$/.test(k))) letGo();
     const was = msg; msg = ''; let ok = true;
     if (k === 'j' || (k === 'ArrowDown' && !e.shiftKey)) row[col]++; else if (k === 'k' || (k === 'ArrowUp' && !e.shiftKey)) row[col]--;
     else if (k === 'h' || (k === 'ArrowLeft' && !e.shiftKey)) col = Math.max(0, col - 1); else if (k === 'l' || (k === 'ArrowRight' && !e.shiftKey)) col = Math.min(3, col + 1);
     else if (k === 'H' || k === 'ArrowLeft') { e.preventDefault(); return move(-1); } else if (k === 'L' || k === 'ArrowRight') { e.preventDefault(); return move(1); }
     else if (k === 'G') row[col] = 1e6; else if (k === 'g') { if (performance.now() - g < 600) row[col] = 0; g = performance.now(); } else if (/^[1-4]$/.test(k)) col = +k - 1;
-    else if (k === ' ') { if (cur()) { const n = cur().id; marks.has(n) ? marks.delete(n) : marks.add(n); row[col]++; } }
+    else if (k === ' ') { if (cur()) { const n = cur().id; marks.has(n) ? marks.delete(n) : marks.add(n); } }
     else if (k === 'u') return hist(past, ahead, 'undo'); else if (k === 'U') return hist(ahead, past, 'redo');
     else if (k === 'n') { e.preventDefault(); return ask('new', `new in ${COLS[col]}: `, ''); } else if (k === '/') { e.preventDefault(); return ask('find', '/', q); }
     else if (k === '?') return box(HELP, 'Keys');
@@ -104,9 +113,9 @@
     else if (k === 'Escape') { if (marks.size) marks.clear(); else if (q) q = ''; } else ok = false;
     if (ok) { e.preventDefault(); draw(); } else msg = was;
   });
-  $('board').addEventListener('click', (e) => { const l = e.target.closest('[data-id]'), s = e.target.closest('.kbc-col'); if (!s) return; col = +s.dataset.c; if (l) { const i = seen(col).findIndex((k) => k.id === +l.dataset.id); if (i === row[col] && l.classList.contains('at')) { dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); return; } row[col] = i; } msg = ''; draw(); });
+  $('board').addEventListener('click', (e) => { const l = e.target.closest('[data-id]'), s = e.target.closest('.kbc-col'); if (!s || !$('box').hidden) return; letGo(); col = +s.dataset.c; if (l) { const i = seen(col).findIndex((k) => k.id === +l.dataset.id); if (i === row[col] && l.classList.contains('at')) { dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); return; } row[col] = i; } msg = ''; draw(); });
   $('box').addEventListener('click', () => { $('box').hidden = true; $('board').focus(); });
-  addEventListener('wheel', (e) => { const s = e.target.closest?.('.kbc-col'); if (e.ctrlKey || mode || !$('box').hidden) return; if (s) col = +s.dataset.c; row[col] += Math.sign(e.deltaY); draw(); }, { passive: true });
+  addEventListener('wheel', (e) => { const s = e.target.closest?.('.kbc-col'); if (e.ctrlKey || mode || !$('box').hidden) return; letGo(); if (s) col = +s.dataset.c; row[col] += Math.sign(e.deltaY); draw(); }, { passive: true });
   addEventListener('resize', () => { if (!mode) draw(); });
   draw(); draw(); /* the first one fills the lines below, which gives the board its height */
   if (!hf.preview) $('board').focus();

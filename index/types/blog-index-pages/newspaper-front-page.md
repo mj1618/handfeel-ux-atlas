@@ -4,7 +4,7 @@
 Stories in different sizes, placed by an editor: the biggest matters most.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Newsrooms, universities and large companies with several new stories a day and somebody to place them
 - Avoid when: Nobody places stories every day, or there are fewer than about five new ones a week
@@ -44,7 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Titles are broken evenly over their lines and are never cut. For the lead, an editor writes a short one of up to 60 characters.
 - Dates: Today, Yesterday, then "22 Dec". After six months the year is added: "30 Jan 2026". On the post itself the date is always complete.
 - A title that has been read turns to the quiet text colour. Nothing else changes.
-- Search answers from the first letter and replaces the layout with one plain dated list and a heading such as "41 posts about “tax”". It looks in title, summary, topic, type of business, year and language; every word has to match. Hits in the title come first, then the newest. The layout returns when the box is empty.
+- Search answers from the first letter and replaces the layout with one plain dated list and a heading such as "42 posts about “tax”". It looks in title, summary, topic, type of business, year and language; every word has to match, and a plural finds the singular ("taxes" finds "tax"). Hits in the title come first, then the newest. The layout returns when the box is empty.
 - Posts: press a title and the post opens at its own address. Back, by the button or the browser, returns to the same scroll place with the focus on the title that was pressed.
 
 ## States
@@ -64,7 +64,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column in the order the editor has set, not column by column: lead, How to get your invoices paid on time, Support hours, Cash flow forecast, What is new in December and so on. The lead keeps its full picture. Stories of the second size get a square picture of 112 px on the right, all others are text. Related titles stay under the lead.
+One column in the order the editor has set, not column by column: lead, How to get your invoices paid on time, Support hours, Cash flow forecast, What is new in December and so on. The lead keeps its full picture. Stories of the second size get a square picture of 112 px on the right, all others are text. Related titles stay under the lead, and a hairline stands between all stories.
 
 ## Accessibility
 
@@ -96,3 +96,12 @@ One column in the order the editor has set, not column by column: lead, How to g
 - [Bento grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
 - [Blog with category sections](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/sections-by-topic.md): Each category has its own row with three chosen posts and a link to all.
 - [Live updates page (live blog)](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/live-updates-page.md) in Article and blog post pages: Short entries with times, newest first, below a strip with the latest facts.
+
+## Tested by agents, not by people
+
+- Feel: Lively and ranked. The eye knows where to start.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 6.2 of 7
+- Easy: The top story was also today's: one press; Eleven titles on a screen of 1280 by 900, with a clear first, second and third; On a phone the order still makes sense, because it is set and not column by column
+- Hard: The past is only reachable by search or topic; Three sizes compete for attention when somebody only wants the newest
+- Still open: Only the default day was used for the goals; the live and quiet templates were opened and looked at
+- Verdict: ship

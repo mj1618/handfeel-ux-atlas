@@ -411,7 +411,7 @@ document.addEventListener('DOMContentLoaded', start);
 <script>
 /* ---- ticking several rows: the bar lies over the column heads, so nothing moves ---- */
 const picked = new Set(); let lastTick = null;
-const toList = (id) => { $('[data-all]')?.focus({ preventScroll: true }); if (document.activeElement === document.body) ($(`[data-k="c${id}"]`) ?? $('#rows [data-check]'))?.focus({ preventScroll: true }); };
+const toList = (id) => { $('[data-all]')?.focus({ preventScroll: true }); const a = document.activeElement; if (a === document.body || !a.checkVisibility()) ($(`[data-k="c${id}"]`) ?? $('#rows [data-check]'))?.focus({ preventScroll: true }); };
 function bulkBar() { const b = $('#bulk'), n = picked.size, page = pageOrders(); b.hidden = !n; if (!n) return; const all = $('#bulkAll'); all.checked = page.every((j) => picked.has(j.id)); all.indeterminate = !all.checked; $('#bulkN').textContent = App.bulkText ? App.bulkText([...picked].map((id) => byId.get(id))) : `${n} selected`; const more = $('#bulkMore'); more.hidden = !(all.checked && order.length > n); more.textContent = `Select all ${order.length.toLocaleString('en-AU')}`; }
 const syncHead = () => { const h = $('[data-all]'), l = pageOrders(); if (h) { h.checked = l.length > 0 && l.every((j) => picked.has(j.id)); h.indeterminate = !h.checked && l.some((j) => picked.has(j.id)); } };
 document.addEventListener('click', (e) => { let b;

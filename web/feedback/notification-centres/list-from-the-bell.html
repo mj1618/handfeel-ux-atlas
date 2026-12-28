@@ -43,7 +43,8 @@
   .panel__said { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 var(--sp-2) 0 var(--sp-4); border-top: 1px solid var(--line); background: var(--bg); }
   .panel__said p { margin: 0; }
   .panel__foot .ui-link { display: inline-flex; align-items: center; min-height: 28px; }
-  .late { display: block; margin: var(--sp-2) auto; }
+  .panel__mid { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .late { position: absolute; z-index: 1; top: 4px; left: 50%; translate: -50% 0; box-shadow: var(--shadow); }
   .grp { margin: 0; padding: var(--sp-3) var(--sp-4) var(--sp-1); color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); }
   .grp + ul { margin-bottom: var(--sp-1); }
   .rows { margin: 0; padding: 0; list-style: none; }
@@ -66,7 +67,7 @@
     .board { padding: 0; gap: var(--sp-6); } .app { border-width: 0 0 1px; border-radius: 0; min-height: 420px; } .app__bar { height: 56px; padding: 0 var(--sp-4); } .n__sub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } .n__sub > * { margin-right: 6px; } .n__sub .ui-truncate { display: inline; white-space: normal; } .app__view { padding: var(--sp-4); } .forms { padding: 0 var(--sp-4) var(--sp-8); }
     .panel[popover]:popover-open, .panel.is-short[popover]:popover-open { inset: 0 !important; width: 100vw; max-width: none; height: 100dvh; border-radius: 0; }
     .panel__head { min-height: 56px; } .panel__foot { min-height: 56px; } .panel__foot .ui-link { padding: 12px 0; }
-    .n > .ui-btn { margin-top: 8px; }
+    .n > .ui-btn { margin-top: 8px; } .n > .ui-btn::after { content: ""; position: absolute; inset: -5px; }
   }
   @media (min-width: 641px) { .panel__close { display: none; } }
 </style>
@@ -81,11 +82,11 @@
 </main>
 <div class="ui-popover ui-popover--flush panel" id="panel" popover aria-label="Notifications">
   <div class="panel__head"><h2 id="panelTitle" tabindex="-1" autofocus>Notifications</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" data-all>Mark all as read</button><button class="ui-btn ui-btn--ghost ui-btn--icon panel__close" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
-  <div class="panel__list" id="list"></div>
+  <div class="panel__mid"><button class="ui-btn ui-btn--sm late" id="late" hidden>1 new notification</button><div class="panel__list" id="list"></div></div>
   <div class="panel__said" id="said" hidden><p></p><button class="ui-btn ui-btn--ghost ui-btn--sm" data-undo>Undo</button></div>
   <div class="panel__foot"><a class="ui-link ui-link--quiet" href="#notifications" id="seeAll">See all</a><a class="ui-link ui-link--quiet" href="#settings">Settings</a></div>
 </div>
-<div class="ui-menu" id="rowMenu" popover aria-label="This notification"><button class="ui-menu__item" data-do="read"><i data-ui-icon="check"></i><span></span></button><button class="ui-menu__item" data-do="mute"><i data-ui-icon="bell"></i><span></span></button></div>
+<div class="ui-menu" id="rowMenu" popover aria-label="This notification"><button class="ui-menu__item" data-do="read"><i data-ui-icon="mail"></i><span></span></button><button class="ui-menu__item" data-do="mute"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 6.6A4 4 0 0 1 14 8c0 1.6.2 2.7.5 3.6M5.9 8.7C5.800 11.500 5 12.500 4.3 13.4h9.200M8.300 16a2 2 0 0 0 3.4 0M3 3l14 14"/></svg><span></span></button></div>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
@@ -144,7 +145,7 @@
     const b = e.target.closest('[data-leave]'); if (!b) return; const box = b.closest('[data-decide]'), rec = box.closest('.rec');
     leaveSaid = b.dataset.leave; const st = THINGS.leave.status = leaveSaid ? [leaveSaid === 'approved' ? 'Approved' : 'Declined', leaveSaid === 'approved' ? 'good' : ''] : ['Waiting for an answer', ''];
     box.innerHTML = leaveBox(); const badge = $('.rec__kind .ui-badge', rec); badge.textContent = st[0]; badge.className = `ui-badge ${st[1] ? `ui-badge--${st[1]}` : ''}`;
-    $('button', box).focus(); ui.say(leaveSaid ? `You ${leaveSaid} it` : 'Waiting for your answer again'); document.dispatchEvent(new CustomEvent('answered'));
+    box.tabIndex = -1; box.focus({ preventScroll: true }); ui.say(leaveSaid ? `You ${leaveSaid} it` : 'Waiting for your answer again'); document.dispatchEvent(new CustomEvent('answered'));
   });
   document.addEventListener('submit', (e) => {
     const f = e.target.closest('[data-reply]'); if (!f) return; e.preventDefault();
@@ -206,9 +207,13 @@
 
   const row = (e, inPage) => `<li class="n ${e.unread ? 'is-unread' : ''}" data-id="${e.id}"><a class="n__go" href="#thing/${e.thing}">${avatar(e.who)}<span class="n__text">${e.unread ? '<span class="ui-sr">Unread. </span>' : ''}${sentence(e)}<span class="n__sub">${inPage ? `<time datetime="${e.at}">${clock(e.at)}</time>` : when(e.at)}${muted.has(e.thing) ? '<span class="is-off">Muted</span>' : ''}<span class="ui-truncate">${esc(e.more)}</span></span></span></a><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="rowMenu" data-ui-align="end" aria-label="More for: ${esc(PEOPLE[e.who][0])}, ${esc(THINGS[e.thing].title)}">${ui.icon('more', 'sm')}</button></li>`;
 
-  function drawPanel() {
+  function drawBell() {
     const n = fresh(), all = $('[data-all]', panel); all.disabled = !unread() || loading || failed; all.hidden = !EV.length;
     bells.forEach((b) => { $('.ui-count', b).textContent = failed || loading || !n ? '' : n > 99 ? '99+' : n; b.setAttribute('aria-label', n && !failed && !loading ? `Notifications, ${n} new` : 'Notifications'); });
+    $('#late').hidden = !waiting;
+  }
+  function drawPanel() {
+    drawBell();
     $('#seeAll').textContent = EV.length > 12 ? `See all ${EV.length}` : 'See all'; $('.panel__foot').hidden = failed;
     panel.classList.toggle('is-short', !EV.length);
     const list = $('#list'); list.setAttribute('aria-busy', loading);
@@ -216,7 +221,7 @@
     if (failed) { list.innerHTML = `<div class="ui-empty">${ui.icon('offline')}<h3>Your notifications did not load</h3><p>There may be new ones. Nothing is lost.</p><div class="ui-empty__actions"><button class="ui-btn" id="again">Try again</button></div></div>`; return; }
     if (!EV.length) { list.innerHTML = `<div class="ui-empty">${ui.icon('bell')}<h3>Nothing yet</h3><p>Comments, mentions and changes to your tasks turn up here.</p></div>`; return; }
     const top = EV.filter((e) => e.fresh).slice(0, 20), rest = EV.filter((e) => !e.fresh).slice(0, Math.max(0, 12 - top.length));
-    list.innerHTML = `${waiting ? '<button class="ui-btn ui-btn--sm late" id="late">1 new notification</button>' : ''}${top.length ? `<h3 class="grp">New</h3><ul class="rows">${top.map((e) => row(e)).join('')}</ul>` : ''}${rest.length ? `<h3 class="grp">${top.length ? 'Earlier' : 'Nothing new. Earlier'}</h3><ul class="rows">${rest.map((e) => row(e)).join('')}</ul>` : ''}`;
+    list.innerHTML = `${top.length ? `<h3 class="grp">New</h3><ul class="rows">${top.map((e) => row(e)).join('')}</ul>` : ''}${rest.length ? `<h3 class="grp">Earlier</h3><ul class="rows">${rest.map((e) => row(e)).join('')}</ul>` : ''}`;
   }
   const draw = () => { drawPanel(); if (['notifications', 'settings'].includes(route)) show(); };
 
@@ -232,7 +237,7 @@
     if (t.closest('.panel__foot a')) { ui.hide(panel); return; }
     if (t.closest('[data-all]')) { const inPanel = panel.contains(t); markAll(); if (inPanel) $('#panelTitle').focus(); return; }
     if (t.closest('[data-undo]')) { undoAll(); $('#panelTitle').focus(); return; }
-    if (t.closest('#late')) { EV.unshift(waiting); waiting = null; drawPanel(); $('.n__go', panel).focus(); return; }
+    if (t.closest('#late')) { EV.unshift(waiting); waiting = null; drawPanel(); $('#list').scrollTop = 0; $('.n__go', panel).focus(); return; }
     if (t.closest('#again')) { failed = false; loading = true; drawPanel(); setTimeout(() => { loading = false; load('new'); drawPanel(); if (panel.matches(':popover-open')) $('#panelTitle').focus(); }, 900); return; }
     if (t.closest('#older')) { const n = pageMax; pageMax += 50; show(); $$('.page .n__go')[n]?.focus(); return; }
     if (t.closest('[data-unmute]')) { muted.delete(t.closest('[data-unmute]').dataset.unmute); draw(); ($('[data-unmute]') ?? $('#view h1')).focus(); ui.say('Unmuted'); }
@@ -255,7 +260,7 @@
   let arrives;
   panel.addEventListener('toggle', (e) => {
     clearTimeout(arrives);
-    if (e.newState === 'open') { if (state === 'new' && !EV.some((x) => x.id === 13)) arrives = setTimeout(() => { waiting = { id: 13, thing: 'design', who: 'priya', at: '2026-12-28T10:41', text: '{who} commented on {thing}', more: '“Looks good to me”', unread: true, fresh: true }; ui.say('1 new notification'); drawPanel(); }, 9000); }
+    if (e.newState === 'open') { if (state === 'new' && !EV.some((x) => x.id === 13)) arrives = setTimeout(() => { if (muted.has('design')) return; waiting = { id: 13, thing: 'design', who: 'priya', at: '2026-12-28T10:41', text: '{who} commented on {thing}', more: '“Looks good to me”', unread: true, fresh: true }; ui.say('1 new notification'); drawBell(); }, 9000); }
     else { if (waiting) return; EV.forEach((x) => { x.fresh = false; }); $('#said').hidden = true; drawPanel(); }
   });
 
@@ -271,7 +276,8 @@
     box.innerHTML = part('On the bell', `<div class="bells">${bell('', 'None')}${bell(3, 'New')}${bell('99+', 'Many')}</div>`) + part('Unread and read', `<div class="box">${still(one)}${still({ ...EVENTS[5], more: '' })}</div>`)
       + part('Empty', `<div class="box"><div class="ui-empty"><h3>Nothing yet</h3><p>Comments, mentions and changes to your tasks turn up here.</p></div></div>`)
       + part('Loading', `<div class="box">${'<div class="sk"><span class="ui-skel ui-skel--circle"></span><div><span class="ui-skel" style="width:86%"></span><span class="ui-skel" style="width:48%"></span></div></div>'.repeat(2)}</div>`)
-      + part('Did not load', `<div class="box"><div class="ui-empty"><h3>Your notifications did not load</h3><p>There may be new ones. Nothing is lost.</p></div></div>`);
+      + part('Did not load', `<div class="box"><div class="ui-empty"><h3>Your notifications did not load</h3><p>There may be new ones. Nothing is lost.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--sm" data-try>Try again</button></div></div></div>`);
+    $('[data-try]', box).onclick = (e) => { const b = e.target.closest('.box'); b.innerHTML = '<div class="sk"><span class="ui-skel ui-skel--circle"></span><div><span class="ui-skel" style="width:86%"></span><span class="ui-skel" style="width:48%"></span></div></div>'; setTimeout(() => { b.innerHTML = still(one); ui.say('Loaded'); }, 900); };
   }
   document.addEventListener('DOMContentLoaded', () => { show(); drawPanel(); drawForms(); ui.show(panel, bells[0], { align: 'end' }); });
 })();

@@ -4,12 +4,12 @@
 A large search box and a size finder take the place of the banner.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Parts, books, spares and anything that has to fit: large ranges where people arrive with a name or a measurement
 - Avoid when: Goods are chosen by looking, or the search is weak. A poor search in this place empties the shop
-- Gains: The shortest way for people who can name it; Only things that fit are shown, so fewer come back; Works the same with 500 or 500,000 things
-- Costs: Nothing to look at for people without a plan; Depends on good synonyms, spelling help and product data; Has to be tuned from what people type, week after week
+- Gains: Works without knowing the category: leash, yellow and waterproof all find something; Only things that fit are shown, so fewer come back; Works the same with 500 or 500,000 things
+- Costs: Nothing to look at for people without a plan, and no price in the first screen; Typing plus three presses, where a grid needs one or two; Depends on good synonyms, spelling help and product data; Has to be tuned from what people type, week after week
 - Seen in: AbeBooks: search by author, title or ISBN leads the page, Toolstation: a search over more than 25,000 products in every header
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/search-and-filter-home.html (add `?state=suggesting`, `?state=nothing`, `?state=fits`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/search-and-filter-home.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/shop-home-pages/previews/search-and-filter-home-phone.jpg)
@@ -41,7 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A back length that was typed is kept when the breed changes. One that was filled in is replaced
 - Every question may stay empty. The count never needs the button
 - Sizes that are gone are not counted
-- Clear empties the finder and hides its results
+- Clear empties the finder and hides its results. A coat opened from the results has the size already chosen
 - When the large field scrolls out of sight, the search box appears in the header. On all other pages it is always there
 - The last search stays in the header box on the results page
 
@@ -51,7 +51,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Suggesting: the list as above, over the page
 - Nothing found: Nothing called raincaot, with Did you mean raincoat and its number. Without a near word, try one word or start from a category
 - Fits: 18 coats fit in size M, with the answers repeated beside it
-- Outside the sizes: says from 28 to 64 cm, and offers one made to measure with its price
+- Outside the sizes: the button says No size fits. See what we can do. It opens a note that coats run from 30 to 62 cm, and offers one made to measure with its price
 
 ## Keyboard
 
@@ -79,7 +79,7 @@ The field spans the page and the list below it is at most 300 px high, so it sta
 
 - Ask one question: What does your dog need?
 - The placeholder says what can be typed: Product, colour or material
-- The button carries the answer: Show 18 coats, or No coat in this size
+- The button carries the answer: Show 18 coats, or No size fits. See what we can do
 
 ## The same job elsewhere
 
@@ -93,3 +93,12 @@ The field spans the page and the list below it is at most 300 px high, so it sta
 - [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
 - [Shop by category tiles](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/category-tiles-first.md): A picture tile for each category, with links to its subcategories.
 - [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
+
+## Tested by agents, not by people
+
+- Feel: Fast in the head, more work for the hands: you type, then press through.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 5.2 of 7
+- Easy: It understood yellow long leash and put the right one first; The finder leaves 18 coats that fit, and each button already says Add M; Nothing called muzzle appears while typing, before any search is sent
+- Hard: Most presses for the coat: length, weather, show, add; A suggestion opens the product page. It cannot be added from the list
+- Still open: On a phone the sale row shows only two kinds of goods with a price before a swipe
+- Verdict: ship

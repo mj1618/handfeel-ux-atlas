@@ -20,7 +20,7 @@ Rebuild it with the product's own components.
 2. Heading, 24 px, names the area: "You do not have access to Payroll"
 3. One line with the name and role of the person who decides
 4. Who is signed in: picture, name, email, and Use another account
-5. "What do you need it for?", optional, 3 lines, at most 300 letters, with a line that says who sees it
+5. "What do you need it for?", optional, 3 lines, at most 300 characters, with a line that says who sees it
 6. Ask Dana for access (filled)
 7. What you can open now: one or two rows that answer the same question with their own rights
 
@@ -45,7 +45,7 @@ Rebuild it with the product's own components.
 - Rights given for a time say until when, on the answer and on the page itself
 - Signed out: ask for the sign-in first, and only then decide between open, closed and not found
 - Changing the note does not withdraw the request, and an answer that comes meanwhile waits until the note is closed
-- From 250 letters on, the line under the note counts what is left
+- From 250 characters on, the line under the note counts what is left
 
 ## States
 
@@ -70,7 +70,7 @@ One column. The account row keeps its button on a second line if the email is lo
 ## Accessibility
 
 - The browser title says "You need access", then changes with the state
-- Every change of state moves the focus to the heading; an answer that comes while waiting is announced and moves nothing
+- Every change of state moves the focus to the heading. An answer that comes while waiting is announced and moves nothing, unless the focus was on a button that goes away: then it goes to Open Payroll
 - The person who decides is named in text, not only as a picture
 - The request is an ordered list with times
 
@@ -98,9 +98,9 @@ One column. The account row keeps its button on a second line if the email is lo
 
 ## Tested by agents, not by people
 
-- Feel: Not a dead end: a real person has your request, and the page says when you will hear.
-- Reached 10 of 10 goals, 2.1 presses on average, ease 6.3 of 7
-- Easy: The wrong account shows at once; The owner has a name; You can change the note or cancel without losing the request
-- Hard: If nobody answers you are stuck until the reminder tomorrow
-- Still open: The owner's side, the email and the answer, is not in the demo.
+- Feel: Not a dead end: somebody with a name has your request.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 6 of 7
+- Easy: The wrong account shows at once; Asking takes 1 press and goes to a named person; The answer appears on the page while you wait
+- Hard: After a no, switching account is one step further away; If nobody answers, you wait until the reminder tomorrow
+- Still open: The owner's side, the email and the answer, is not in the demo. The yes is simulated.
 - Verdict: ship

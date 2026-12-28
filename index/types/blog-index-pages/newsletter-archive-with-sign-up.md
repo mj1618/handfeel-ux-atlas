@@ -4,7 +4,7 @@
 Read the latest issue in full beside the sign-up form, with past issues below.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Companies and writers whose main channel is an email sent on a fixed day
 - Avoid when: Several people publish at different times, or nobody can promise a rhythm
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. The issue, 640 px wide: "Latest issue, No. 58", date, minutes, title at 32 px, and the whole text with headings and links to longer posts
 3. Beside it, staying in view: the sign-up box. "Get it by email", the day of the next issue, email field, Subscribe, and "Free. 4,310 readers. Unsubscribe with one click."
 4. After the issue: No. 57 on the left, the next one on the right
-5. Past issues: number, title and month, with the label Customers on issues that customers read first; 12 rows, then Show 12 more
+5. Past issues: number, title and month, with the label Customers on issues that customers read first; 12 rows, then Show 12 more, or as many as are left
 6. Beside that heading, a search box for all issues and posts
 
 ## Flow
@@ -63,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The sign-up box moves above the issue, with field and button in one line, so the title of the issue is still on the first screen. It does not follow the text. In the list the month goes above the title, beside the number.
+The sign-up box moves above the issue, with field and button in one line, so the title of the issue is still on the first screen. It does not follow the text. In the list the number and the month go under the title. The button 57 past issues moves the focus to the heading there, not into the search box, so the keyboard does not cover the list.
 
 ## Accessibility
 
@@ -92,3 +92,12 @@ The sign-up box moves above the issue, with field and button in one line, so the
 - [Blog list by year](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/dated-text-list.md): All posts as plain dated rows under their year, with no pictures.
 - [Single-column article](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/single-column-article.md) in Article and blog post pages: Title, picture and text in one centred column, with nothing beside them.
 - [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
+
+## Tested by agents, not by people
+
+- Feel: Like opening the email itself. Poor for looking around.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 5.2 of 7
+- Easy: The latest issue is open on arrival, and it is a three-minute read; The sign-up box stays beside the text; mistakes, second sending and undo all work
+- Hard: There are no topics: everything on tax can only be guessed by searching, and one of the 42 results is not about tax; Links to posts are inside sentences, so scanning is slow; On a phone the past issues start about 1,800 px down; the button at the top is needed
+- Still open: No way to list issues or posts by topic
+- Verdict: ship
