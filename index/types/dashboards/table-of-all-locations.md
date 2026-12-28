@@ -4,12 +4,12 @@
 One row per site or client with the same figures. A press opens its dashboard.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Chains, agencies, landlords and bookkeepers who look after five or more
 - Avoid when: There is only one site, or the sites are so different that the same figures mean nothing.
 - Gains: Finds the odd one out in seconds; Grows from 5 to 200 rows without a new design; Every site is judged by the same figures
-- Costs: Dense: needs somebody who comes back to it; No picture over time until a row is opened; Unfair to small or new sites if totals are compared, so a share is needed too
+- Costs: Dense: needs somebody who comes back to it; Names the site, not the cause: the site page has no split by class; Unfair to small or new sites if totals are compared, so a share is needed too
 - Seen in: Oracle
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/table-of-all-locations.html (add `?state=sorted-worst`, `?state=site-open`, `?state=one-silent`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/table-of-all-locations.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/table-of-all-locations-phone.jpg)
@@ -52,7 +52,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The table becomes a list: name and one figure, then what is wrong in words. A select on top sets the order, and the figure shown is the one it is sorted by.
+The table becomes a list: name and one figure, then what is wrong in words. The first line is all sites together, with the change. A select on top sets the order, and the figure shown is the one it is sorted by.
 
 ## Accessibility
 
@@ -77,3 +77,11 @@ The table becomes a list: name and one figure, then what is wrong in words. A se
 
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
 - [Cross-filter dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/press-to-narrow.md): Press a bar in one chart and all the other charts show only that.
+
+## Tested by agents, not by people
+
+- Feel: Dense but quick: the rows at the top say in words what is wrong with them.
+- Reached 6 of 8 goals, 0.8 presses on average, ease 4.9 of 7
+- Easy: Kingfisher Lane, 30% fewer bookings, was found without a press; Coming back from a site returns to the same row
+- Hard: A site page shows that 24 people did not come, not in which classes; An open class is flagged here but filled in the timetable
+- Verdict: ship

@@ -92,11 +92,14 @@ function problem(f, v) {
   if (f.type === 'date' && !D.fromIso(v)) return 'Write a date like 17 Jan 2028.';
   if (f.type === 'num' && !/^\d+(\.\d+)?$/.test(v)) return `Write a number of ${f.unit}, such as ${read(f).split(' ')[0]}.`;
   if (f.id === 'seats' && +v < USED) return `At least ${USED}. That many people have a login.`;
+  const max = (plan) => ({ Starter: 10, Team: 50 })[plan] ?? Infinity; // each value saves alone, so a pair has to be changed in an order that is right at every step
+  if (f.id === 'seats' && +v > max(fact('plan').value)) return `${fact('plan').value} has up to ${max(fact('plan').value)} seats. Change the plan first.`;
+  if (f.id === 'plan' && +fact('seats').value > max(v)) return `${v} has up to ${max(v)} seats and there are ${fact('seats').value}. Change the seats first.`;
   if (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(v)) return 'Write an address like name@company.com.';
   if (f.type === 'pick' && !f.opts.some(([o]) => o === v)) return `Choose a ${f.label.toLowerCase()} from the list.`;
   return '';
 }
-const SHOWN = ['contact', 'email', 'phone', 'owner', 'renews', 'seats', 'po', 'notes', 'number'], canEdit = ui.state !== 'view-only';
+const SHOWN = ['contact', 'email', 'phone', 'owner', 'plan', 'seats', 'renews', 'po', 'notes', 'number'], canEdit = ui.state !== 'view-only';
 const FIXED = { number: 'Set by the system' };
 let online = ui.state !== 'not-saved';
 /* The pretend server: it answers after a moment, and knows a rule the page does not */
@@ -144,14 +147,16 @@ function finish(c, back) {
 function leave(c, back, v = c.f.value) { c.f.value = v; status(c, ''); $$('body > .ui-popover').forEach((p) => p.remove()); rest(c); if (back) $('button', c.dd).focus({ focusVisible: true }); }
 async function save(c, old) {
   c.busy = true; status(c, '<span><span class="ui-spinner"></span>Saving</span>'); const { f } = c, answer = await send(f, f.value); c.busy = false; const had = c.row.contains(document.activeElement);
-  if (answer.ok) { rest(c); status(c, `<span>${icon('check', 'sm')}Saved</span><button type="button" class="ui-btn ui-btn--sm" data-do="undo" aria-label="Undo the change to ${f.label.toLowerCase()}">Undo</button>`); ui.say(`${f.label} saved: ${read(f) || 'empty'}`); }
+  if (answer.ok) { recheck(); rest(c); status(c, `<span>${icon('check', 'sm')}Saved</span><button type="button" class="ui-btn ui-btn--sm" data-do="undo" aria-label="Undo the change to ${f.label.toLowerCase()}">Undo</button>`); ui.say(`${f.label} saved: ${read(f) || 'empty'}`); }
   else {
     const why = answer.refused ?? 'Not saved. Check your connection.'; rest(c, why); ui.say(`${why} It was ${read(f, old)}.`);
     status(c, answer.refused ? '<button type="button" class="ui-btn ui-btn--sm" data-do="undo">Undo</button>' : '<button type="button" class="ui-btn ui-btn--sm" data-do="again">Try again</button><button type="button" class="ui-btn ui-btn--sm" data-do="undo">Undo</button>');
   }
   c.old = old; if (had) $('button', c.dd)?.focus({ focusVisible: false });
 }
-async function undo(c) { const local = c.row.contains($('.ui-error', c.dd)); c.f.value = c.old; rest(c); $('button', c.dd).focus(); status(c, `<span>${icon('undo', 'sm')}Changed back</span>`); ui.say(`${c.f.label} is ${read(c.f) || 'empty'} again`); if (!local) await send(c.f, c.old); }
+/* A saved value can make another one right: its message goes */
+function recheck() { for (const x of Object.values(cells)) { const el = x.open && $(`#in-${x.f.id}`); if (el && el.getAttribute('aria-invalid') && !problem(x.f, typed(x.f, el))) complain(x, ''); if (x.clash && !problem(x.f, x.old)) { x.clash = false; rest(x); } } }
+async function undo(c) { const clash = problem(c.f, c.old); if (clash && c.old) { c.clash = true; rest(c, clash); ui.say(clash); return; } const local = c.row.contains($('.ui-error', c.dd)); c.f.value = c.old; rest(c); $('button', c.dd).focus(); status(c, `<span>${icon('undo', 'sm')}Changed back</span>`); ui.say(`${c.f.label} is ${read(c.f) || 'empty'} again`); if (!local) await send(c.f, c.old); }
 
 $('#facts').addEventListener('click', (e) => {
   const c = cells[SHOWN.find((id) => cells[id].row.contains(e.target))]; if (!c) return; const act = e.target.closest('[data-do]')?.dataset.do;

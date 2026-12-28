@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings on a tablet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { background: var(--bg); color: var(--text); font: 16px/1.3 var(--font-ui); overflow: hidden; -webkit-tap-highlight-color: transparent; }
+  .spt { position: fixed; inset: 0; display: grid; grid-template-columns: 316px 1fr; }
+  .spt button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; touch-action: manipulation; }
+  .spt :focus-visible { outline: 3px solid var(--accent); outline-offset: -2px; }
+  .spt-side { padding: 26px 14px; background: var(--surface-2); overflow-y: auto; }
+  .spt-side h1 { margin: 0 12px 16px; font-size: 28px; letter-spacing: -.02em; }
+  .spt-topic { display: block; width: 100%; min-height: 62px; padding: 10px 14px !important; margin-bottom: 4px; border-radius: 13px; }
+  .spt-topic b { display: block; font-weight: 600; }
+  .spt-topic small { display: block; font-size: 13.5px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .spt-topic[aria-current] { background: var(--accent); color: var(--on-accent); } .spt-topic[aria-current] small { color: var(--on-accent); }
+  .spt-page { padding: 26px 32px 24px; overflow-y: auto; }
+  .spt-head { display: flex; align-items: center; min-height: 44px; gap: 14px; margin-bottom: 14px; }
+  .spt-head h2 { flex: 1; margin: 0; font-size: 24px; letter-spacing: -.01em; }
+  .spt-side-btn { display: none; min-height: 44px; padding: 0 14px !important; border-radius: 12px; background: var(--surface-2) !important; font-weight: 600 !important; }
+  .spt-undo { min-height: 44px; padding: 0 16px !important; border-radius: 12px; color: var(--accent) !important; background: var(--surface) !important; box-shadow: inset 0 0 0 1px var(--border); font-weight: 600 !important; }
+  .spt-undo[hidden] { display: none; }
+  .spt-card { border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); margin-bottom: 20px; }
+  .spt-row { display: flex; align-items: center; width: 100%; min-height: 54px; padding: 6px 18px !important; gap: 14px; border-top: 1px solid var(--border) !important; }
+  .spt-row:first-child { border-top: 0 !important; }
+  .spt-row > span:first-child { flex: 1; } .spt-row small { display: block; font-size: 13.5px; color: var(--text-muted); }
+  .spt-now { display: flex; align-items: center; gap: 8px; color: var(--accent); font-weight: 600; } .is-lock .spt-now { color: var(--text-muted); font-weight: 400; }
+  .spt-sw { flex: none; width: 50px; height: 30px; border-radius: 15px; background: var(--text-muted); position: relative; transition: background var(--dur-2); }
+  .spt-sw i { position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 12px; background: var(--surface); transition: transform var(--dur-2) var(--ease-out); }
+  [aria-checked=true] > .spt-sw { background: var(--accent); } [aria-checked=true] > .spt-sw i { transform: translateX(20px); background: var(--on-accent); }
+  .spt-pop { position: absolute; z-index: 4; width: 232px; padding: 6px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+  .spt-pop button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 0 14px; border-radius: 11px; }
+  .spt-pop button[aria-checked=true] { background: var(--surface-2); font-weight: 650; }
+  .spt-pop::before { content: ''; position: absolute; right: -7px; top: var(--tip); width: 14px; height: 14px; background: var(--surface); transform: rotate(45deg); border-radius: 3px; box-shadow: inset -1px 1px 0 var(--border); }
+  /* the week you paint */
+  .spt-week { padding: 14px 18px 12px; } .spt-week h3 { margin: 0; font-size: 16px; font-weight: 600; } .spt-week p { margin: 2px 0 8px; font-size: 13.5px; color: var(--text-muted); }
+  .spt-d { display: grid; grid-template-columns: 48px 1fr 128px; align-items: center; height: 46px; gap: 10px; }
+  .spt-d > span:last-child { font-size: 14px; text-align: right; font-variant-numeric: tabular-nums; }
+  .spt-bar { position: relative; height: 44px; touch-action: none; cursor: pointer; }
+  .spt-bar::before { content: ''; position: absolute; inset: 9px 0; border-radius: 8px; background: repeating-linear-gradient(to right, var(--border) 0 1px, transparent 1px calc(100% / 15)), var(--surface-2); }
+  .spt-fill { position: absolute; top: 9px; bottom: 9px; border-radius: 8px; background: var(--accent); }
+  .spt-h { position: absolute; top: 0; width: 44px; height: 44px; margin-left: -22px; border-radius: 12px; }
+  .spt-h::after { content: ''; position: absolute; left: 18px; top: 13px; width: 8px; height: 18px; border-radius: 4px; background: var(--surface); box-shadow: 0 0 0 2px var(--accent); }
+  .spt-scale { position: relative; height: 18px; margin: 0 138px 0 58px; font-size: 12px; color: var(--text-muted); } .spt-scale span { position: absolute; transform: translateX(-50%); }
+  @media (max-width: 860px) {
+    .spt { grid-template-columns: 1fr; } .spt-side-btn { display: inline-block; }
+    .spt-side { position: absolute; z-index: 5; inset: 0 auto 0 0; width: 316px; box-shadow: var(--shadow); transform: translateX(-105%); visibility: hidden; transition: transform var(--dur-2) var(--ease-out), visibility var(--dur-2); }
+    .spt.is-side .spt-side { transform: none; visibility: visible; }
+  }
+  @media (prefers-reduced-motion: reduce) { .spt * { transition: none !important; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="spt" id="root">
+  <nav class="spt-side" aria-label="Settings topics"><h1>Settings</h1><div id="topics"></div></nav>
+  <section class="spt-page" id="page"><div class="spt-head"><button type="button" class="spt-side-btn" id="menu">All settings</button><h2 id="title"></h2><button type="button" class="spt-undo" id="undo" hidden></button></div><div id="body"></div></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), root = $('root');
+  const T = [
+    { id: 'lessons', name: 'Lessons', line: () => `${v('len')}, ${v('gap') === 'None' ? 'no gap' : `${v('gap')} between`}`, week: true, set: [
+      { id: 'len', name: 'Lesson length', opts: ['20 minutes', '30 minutes', '45 minutes', '60 minutes', '90 minutes'], v: '30 minutes' },
+      { id: 'gap', name: 'Gap between lessons', opts: ['None', '5 minutes', '10 minutes', '15 minutes'], v: '5 minutes' },
+      { id: 'trial', name: 'Offer a trial lesson', on: true, sub: 'Shows “Book a trial” on your public page' }] },
+    { id: 'cancel', name: 'Cancelling', line: () => `Free until ${v('free').toLowerCase()}`, set: [
+      { id: 'free', name: 'Free until', opts: ['2 hours before', 'The day before', '2 days before', 'A week before'], v: 'The day before' },
+      { id: 'cost', name: 'After that it costs', opts: ['Nothing', 'Half the price', 'The full price'], v: 'The full price' },
+      { id: 'move', name: 'Families can move a lesson', on: true, sub: 'To any free time in the same week' }] },
+    { id: 'pay', name: 'Payments', line: () => `${v('bill')}, ${v('due')} to pay`, set: [
+      { id: 'bill', name: 'Send invoices', opts: ['Every lesson', 'Every month', 'Every term'], v: 'Every term' },
+      { id: 'due', name: 'Time to pay', opts: ['7 days', '14 days', '30 days'], v: '14 days' },
+      { id: 'bank', name: 'Bank account', lock: 'Ends in 4471', sub: 'Only the owner can change this. Ask Tobias.' }] },
+    { id: 'remind', name: 'Reminders', line: () => v('when'), set: [
+      { id: 'when', name: 'Remind families', opts: ['Never', 'An hour before', 'The evening before', '2 days before'], v: 'The evening before' },
+      { id: 'text', name: 'Also by text message', on: false, sub: '$0.08 for each message' }] },
+    { id: 'school', name: 'School details', line: () => 'Hornbeam Music School', set: [
+      { id: 'nm', name: 'Name', lock: 'Hornbeam Music School', sub: 'Printed on every invoice. Changed on a computer.' },
+      { id: 'lang', name: 'Language for families', opts: ['English', 'Deutsch', 'Français', 'Español'], v: 'English' }] },
+  ];
+  const all = T.flatMap((t) => t.set), get = (id) => all.find((s) => s.id === id), v = (id) => get(id).v;
+  const H = [['Mon', 9, 19], ['Tue', 9, 19], ['Wed', 12, 20], ['Thu', 9, 19], ['Fri', 9, 17], ['Sat', 10, 14]];
+  const A = 7, Z = 22, hour = (h) => `${(Math.floor(h) + 11) % 12 + 1}${h % 1 ? ':30' : ''} ${h < 12 ? 'am' : 'pm'}`;
+  let at = T[0], undo = null, pop = null;
+
+  function topics() { $('topics').innerHTML = T.map((t) => `<button type="button" class="spt-topic" data-t="${t.id}" ${t === at ? 'aria-current="page"' : ''}><b>${t.name}</b><small>${t.line()}</small></button>`).join(''); }
+  function row(s) {
+    const n = `<span>${s.name}${s.sub ? `<small>${s.sub}</small>` : ''}</span>`;
+    if (s.lock) return `<div class="spt-row is-lock">${n}<span class="spt-now">${s.lock}</span></div>`;
+    if (!s.opts) return `<button type="button" class="spt-row" role="switch" aria-checked="${s.on}" data-sw="${s.id}">${n}<span class="spt-sw"><i></i></span></button>`;
+    return `<button type="button" class="spt-row" aria-haspopup="menu" data-pop="${s.id}">${n}<span class="spt-now">${s.v}<svg width="12" height="16" viewBox="0 0 12 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 6 4-4 4 4M2 10l4 4 4-4"/></svg></span></button>`;
+  }
+  const pct = (h) => (h - A) / (Z - A) * 100;
+  const day = (d, i) => `<span>${d[0]}</span><div class="spt-bar" data-d="${i}"><div class="spt-fill" style="left:${pct(d[1])}%;right:${100 - pct(d[2])}%"></div>${[1, 2].map((k) => `<div class="spt-h" role="slider" tabindex="0" data-k="${k}" style="left:${pct(d[k])}%" aria-label="${d[0]} ${k === 1 ? 'opens' : 'closes'}" aria-valuemin="${A}" aria-valuemax="${Z}" aria-valuenow="${d[k]}" aria-valuetext="${hour(d[k])}"></div>`).join('')}</div><span>${hour(d[1])} – ${hour(d[2])}</span>`;
+  function draw() {
+    topics(); $('title').textContent = at.name;
+    $('body').innerHTML = `<div class="spt-card">${at.set.map(row).join('')}</div>${at.week ? `<div class="spt-card spt-week"><h3>Teaching hours</h3><p>Drag the ends of a day. Families can only book inside the bars.</p><div class="spt-scale" aria-hidden="true">${[8, 12, 16, 20].map((h) => `<span style="left:${pct(h)}%">${hour(h)}</span>`).join('')}</div>${H.map((d, i) => `<div class="spt-d" id="d${i}">${day(d, i)}</div>`).join('')}</div>` : ''}`;
+    $('undo').hidden = !undo; if (undo) $('undo').textContent = undo.text;
+  }
+  const keep = (text, fn) => { undo = { text: `Undo ${text}`, fn }; $('undo').textContent = undo.text; $('undo').hidden = false; };
+  function close(focus) { if (!pop) return; const id = pop.dataset.id; pop.remove(); pop = null; if (focus) document.querySelector(`[data-pop="${id}"]`)?.focus({ preventScroll: true }); }
+  function openPop(btn) {
+    const s = get(btn.dataset.pop), same = pop?.dataset.id === s.id; close(); if (same) return;
+    const r = btn.getBoundingClientRect(), h = s.opts.length * 44 + 12, y = Math.max(12, Math.min(innerHeight - h - 12, r.top + r.height / 2 - h / 2));
+    pop = document.createElement('div'); pop.className = 'spt-pop'; pop.dataset.id = s.id; pop.setAttribute('role', 'menu'); pop.setAttribute('aria-label', s.name);
+    pop.style.cssText = `left:${r.right - 232 - 190}px;top:${y}px;--tip:${r.top + r.height / 2 - y - 7}px`;
+    pop.innerHTML = s.opts.map((o) => `<button type="button" role="menuitemradio" aria-checked="${o === s.v}">${o}${o === s.v ? '<span aria-hidden="true">✓</span>' : ''}</button>`).join('');
+    root.append(pop); if (!hf.preview) pop.querySelector('[aria-checked=true]').focus({ preventScroll: true });
+    pop.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const i = [...pop.children].indexOf(b), old = s.v; if (s.opts[i] !== old) { s.v = s.opts[i]; keep(s.name.toLowerCase(), () => { s.v = old; }); hf.announce(`${s.name}: ${s.v}`); } const id = s.id; close(); draw(); document.querySelector(`[data-pop="${id}"]`).focus({ preventScroll: true }); };
+  }
+  root.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-t]'), p = e.target.closest('[data-pop]'), w = e.target.closest('[data-sw]');
+    if (p) return openPop(p);
+    if (!e.target.closest('.spt-pop')) close();
+    if (t) { at = T.find((x) => x.id === t.dataset.t); root.classList.remove('is-side'); draw(); document.querySelector(`[data-t="${at.id}"]`).focus({ preventScroll: true }); }
+    if (w) { const s = get(w.dataset.sw); s.on = !s.on; w.setAttribute('aria-checked', s.on); keep(s.name.toLowerCase(), () => { s.on = !s.on; }); }
+    if (root.classList.contains('is-side') && !e.target.closest('.spt-side,#menu')) root.classList.remove('is-side');
+  });
+  $('menu').onclick = () => root.classList.toggle('is-side');
+  $('undo').onclick = () => { undo.fn(); undo = null; draw(); hf.announce('Undone'); document.querySelector('[data-t][aria-current]').focus({ preventScroll: true }); };
+
+  function setHour(i, k, h) {
+    const d = H[i]; h = Math.round(h * 2) / 2; h = k === 1 ? Math.max(A, Math.min(d[2] - 1, h)) : Math.min(Z, Math.max(d[1] + 1, h));
+    if (h === d[k]) return; d[k] = h;
+    const el = $(`d${i}`); el.querySelector('.spt-fill').style.cssText = `left:${pct(d[1])}%;right:${100 - pct(d[2])}%`;
+    const g = el.querySelector(`[data-k="${k}"]`); g.style.left = `${pct(h)}%`; g.setAttribute('aria-valuenow', h); g.setAttribute('aria-valuetext', hour(h));
+    el.lastElementChild.textContent = `${hour(d[1])} – ${hour(d[2])}`;
+  }
+  let drag = null;
+  root.addEventListener('pointerdown', (e) => {
+    const bar = e.target.closest('.spt-bar'); if (!bar) return;
+    const i = +bar.dataset.d, r = bar.getBoundingClientRect(), h = A + (e.clientX - r.left) / r.width * (Z - A);
+    const k = e.target.dataset.k ? +e.target.dataset.k : Math.abs(h - H[i][1]) < Math.abs(h - H[i][2]) ? 1 : 2;
+    drag = { i, k, r, old: [...H[i]] }; bar.setPointerCapture(e.pointerId); bar.querySelector(`[data-k="${k}"]`).focus({ preventScroll: true });
+    if (!e.target.dataset.k) setHour(i, k, h); e.preventDefault();
+  });
+  root.addEventListener('pointermove', (e) => { if (drag) setHour(drag.i, drag.k, A + (e.clientX - drag.r.left) / drag.r.width * (Z - A)); });
+  const end = (e) => { if (!drag) return; const { i, old } = drag; drag = null; if (e.type === 'pointercancel') { setHour(i, 1, old[1]); setHour(i, 2, old[2]); return; } if (old[1] !== H[i][1] || old[2] !== H[i][2]) keep(`${H[i][0]} hours`, () => { H[i] = old; }); };
+  root.addEventListener('pointerup', end); root.addEventListener('pointercancel', end);
+  // Swipe from the left edge shows the topics in portrait.
+  let sx = null; root.addEventListener('pointerdown', (e) => { sx = e.clientX < 30 ? e.clientX : null; }); root.addEventListener('pointerup', (e) => { if (sx !== null && e.clientX - sx > 50) root.classList.add('is-side'); sx = null; });
+  root.addEventListener('keydown', (e) => {
+    const h = e.target.closest('.spt-h'), d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (h && d) { e.preventDefault(); const i = +h.parentNode.dataset.d, k = +h.dataset.k, old = [...H[i]]; setHour(i, k, H[i][k] + d / 2); return keep(`${H[i][0]} hours`, () => { H[i] = old; }); }
+    if (e.key === 'Escape') { if (pop) return close(true); root.classList.remove('is-side'); }
+    const u = { ArrowDown: 1, ArrowUp: -1 }[e.key], box = e.target.closest('.spt-pop,#topics');
+    if (u && box) { e.preventDefault(); const k = [...box.children], n = k[k.indexOf(e.target) + u]; n?.focus({ preventScroll: true }); }
+    if (e.key === 'Tab' && pop) close(true);
+  });
+  draw();
+  if (hf.preview) { openPop(document.querySelector('[data-pop=len]')); let k = 0; setInterval(() => { if (!hf.paused) setHour(2, 1, [11, 10, 11, 12][k++ % 4]); }, 1200); }
+})();
+</script>
+</body>
+</html>

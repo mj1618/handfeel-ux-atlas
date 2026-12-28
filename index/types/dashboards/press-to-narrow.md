@@ -4,29 +4,29 @@
 Press a bar in one chart and all the other charts show only that.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Finding out why: where a number comes from, and what the bad cases share
 - Avoid when: A quick look in the morning, or fewer than two or three ways to split the data.
 - Gains: The question can change with every press, without a filter form; Shows causes that hide in averages; Always clear how the part differs from the whole
-- Costs: People have to find out that bars can be pressed; Needs all rows at hand, or a very fast server; Small groups give wild numbers, so there must be a limit
+- Costs: Has no earlier period, so it cannot say if things got better or worse; Shows no work to do; Needs all rows at hand, and a limit for small groups
 - Seen in: Power BI, Metabase
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/press-to-narrow.html (add `?state=narrowed`, `?state=too-few`, `?state=nothing-matches`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/press-to-narrow.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/press-to-narrow-phone.jpg)
 
 ## Anatomy
 
-1. Title, measure (Did not come, Bookings, Income) and period
+1. Title, measure (No-shows, Bookings, Income) and period
 2. One line that stays on top while scrolling: the figure for what is chosen, what it is made of, the figure for everything, and a chip for each choice
 3. Four small bar charts of the same figure: by studio, time of day, day, teacher
 4. Table under them: the single classes behind the figure, highest first
 
 ## Flow
 
-1. The page starts with everything and one hint: "Press any bar to see only that."
+1. The page starts with everything and one hint: "Press any bar to filter."
 2. Press Wharf Street: the figure, the other charts and the table count only that studio
 3. Press Before 8 am as well: now both apply. The figure goes from 5.5% to 14.1%
-4. Press a bar again, or its chip, to let go of it. "Show everything" lets go of all
+4. Press a bar again, or its chip, to let go of it. "Clear all" lets go of all
 
 ## Behaviour
 
@@ -41,9 +41,9 @@ Rebuild it with the product's own components. Not tested yet.
 ## States
 
 - Everything: no chips, one hint
-- Narrowed: chips, marks for "without", a key under the charts
+- Narrowed: chips, a mark for all classes, a key under the charts
 - Too few: the figure is given, with "Only 5 classes: too few to judge"
-- Nothing matches (from an old link): says which choices together give nothing and offers to take each away
+- Nothing matches (from an old link): says which choices together give nothing and offers to remove each
 
 ## Keyboard
 
@@ -63,9 +63,9 @@ Charts under each other, rows 44 px high. The line with the figure and chips sta
 
 ## Wording
 
-- "14.1% of bookings, 75 of 531, did not come. Everything together: 5.5%."
-- Hint: "Press any bar to see only that."
-- Clear: "Show everything", not "Reset filters"
+- "14.1% of bookings, 75 of 531, did not come. All classes: 5.5%."
+- Hint: "Press any bar to filter."
+- Clear: "Clear all". Name the chart value in the key: "Your selection" and "All classes"
 
 ## The same job elsewhere
 
@@ -79,3 +79,12 @@ Charts under each other, rows 44 px high. The line with the figure and chips sta
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
 - [Stat tiles as filters](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
+
+## Tested by agents, not by people
+
+- Feel: Pressing bars feels like asking follow-up questions, and the mark for all classes keeps the scale honest.
+- Reached 4 of 8 goals, 0.8 presses on average, ease 3.1 of 7
+- Easy: One press on Wharf Street showed that before 8 am is the problem: 14.1% against 5.5% overall; Chips and Escape make it easy to go back
+- Hard: No earlier period, so it cannot say whether anything got better or worse; On a phone the list of classes stands about 1,700 px down
+- Still open: No comparison with an earlier period
+- Verdict: ship-with-caveats

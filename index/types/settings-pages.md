@@ -63,6 +63,10 @@ Each store follows the shared settings, and every row says what was changed ther
 - A “Settings saved” message that does not say what was saved.
 - Personal preferences and company settings in one list. People cannot tell who else is affected.
 
+## On other devices
+
+[Watch](https://mj1618.github.io/handfeel-ui-library/components/watch/settings-pages-on-watch/component.json), [Phone](https://mj1618.github.io/handfeel-ui-library/components/phone/settings-pages-on-phone/component.json), [Tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/settings-pages-on-tablet/component.json), [Car](https://mj1618.github.io/handfeel-ui-library/components/car/settings-pages-on-car/component.json), [TV](https://mj1618.github.io/handfeel-ui-library/components/tv/settings-pages-on-tv/component.json), [Console](https://mj1618.github.io/handfeel-ui-library/components/console/settings-pages-on-console/component.json), [Spatial](https://mj1618.github.io/handfeel-ui-library/components/spatial/settings-pages-on-spatial/component.json), [Kiosk](https://mj1618.github.io/handfeel-ui-library/components/kiosk/settings-pages-on-kiosk/component.json), [Home](https://mj1618.github.io/handfeel-ui-library/components/home/settings-pages-on-home/component.json), [Terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/settings-pages-on-terminal/component.json)
+
 ## Often used with it
 
 [App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)

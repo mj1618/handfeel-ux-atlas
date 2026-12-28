@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings on a TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { background: var(--bg); color: var(--text); font: 26px/1.25 var(--font-ui); overflow: hidden; }
+  .sps { position: fixed; inset: 0; }
+  .sps button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; text-align: left; }
+  .sps button:focus { outline: none; }
+  .sps-board { position: absolute; inset: 0 500px 0 0; padding: 40px 36px 36px 56px; background: var(--b); color: var(--t); --b: var(--bg); --t: var(--text); overflow: hidden; }
+  .sps-board.is-flip { --b: var(--text); --t: var(--bg); }
+  .sps-board.is-off { --b: #000; --t: #fff; }
+  .sps-bh { display: flex; justify-content: space-between; align-items: baseline; font-size: 30px; font-weight: 700; margin-bottom: 20px; }
+  .sps-l { display: grid; grid-template-columns: 120px 1fr auto; gap: 14px; align-items: center; padding: 0 0; height: calc(66px * var(--z)); border-top: 2px solid color-mix(in oklab, var(--t) 25%, var(--b)); font-size: calc(26px * var(--z)); white-space: nowrap; }
+  .sps-l b { overflow: hidden; text-overflow: ellipsis; font-weight: 650; } .sps-l span { font-variant-numeric: tabular-nums; }
+  .sps-panel { position: absolute; right: 0; top: 0; bottom: 0; width: 500px; padding: 40px 32px 32px; background: var(--surface); box-shadow: var(--shadow); display: flex; flex-direction: column; }
+  .sps-panel h1 { margin: 0 20px 18px; font-size: 34px; line-height: 1.15; } .sps-panel h1 small { display: block; font-size: 24px; font-weight: 500; color: var(--text-muted); margin-bottom: 4px; }
+  .sps-list { display: grid; gap: 8px; }
+  .sps-row { width: 100%; min-height: 84px; padding: 10px 20px; border-radius: 16px; }
+  .sps-row small { display: block; font-size: 24px; color: var(--text-muted); }
+  .sps-row b { font-weight: 600; font-size: 27px; }
+  .sps-opt { display: flex; align-items: center; gap: 16px; min-height: 72px; font-weight: 600; }
+  .sps-opt i { flex: none; width: 28px; font-style: normal; }
+  .is-cur { background: var(--accent) !important; color: var(--on-accent) !important; box-shadow: 0 0 0 4px var(--surface), 0 0 0 8px var(--accent); } .is-cur small { color: var(--on-accent); }
+  .sps-foot { margin-top: auto; padding: 0 20px; font-size: 24px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="sps">
+  <section class="sps-board" id="board" aria-label="What visitors see"></section>
+  <section class="sps-panel"><h1 id="h"></h1><div class="sps-list" id="list"></div><div class="sps-foot" id="foot"></div></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const S = [
+    { id: 'show', name: 'Show', opts: ['Lessons by time', 'Lessons by room', 'Only the next hour'], v: 0 },
+    { id: 'names', name: 'Pupils’ names', opts: ['First name', 'First name and initial', 'No names'], v: 1 },
+    { id: 'size', name: 'Text size', opts: ['Normal', 'Large', 'Very large'], v: 0 },
+    { id: 'look', name: 'Background', opts: ['Like the app', 'Reversed'], v: 0 },
+    { id: 'off', name: 'Screen turns off', opts: ['At 8:00 pm', 'At 9:00 pm', 'At 10:00 pm', 'Never'], v: 1 },
+  ];
+  const L = [['2:00', 'Emma T', 'Piano', 1], ['2:00', 'Noah F', 'Violin', 2], ['2:30', 'Olivia M', 'Piano', 1], ['2:30', 'Liam C', 'Guitar', 3], ['3:00', 'Mia K', 'Violin', 2], ['3:30', 'Jack W', 'Drums', 3], ['4:00', 'Ava B', 'Guitar', 2], ['4:15', 'Leo S', 'Piano', 1]];
+  let open = null, cur = 0, note = '', timer;
+  function board(over = {}) {
+    const g = (id) => over[id] ?? S.find((s) => s.id === id).v, z = [1, 1.3, 1.65][g('size')];
+    let l = [...L]; if (g('show') === 1) l.sort((a, b) => a[3] - b[3]); if (g('show') === 2) l = l.slice(0, 4);
+    $('board').classList.toggle('is-flip', g('look') === 1); $('board').style.setProperty('--z', z);
+    $('board').innerHTML = `<div class="sps-bh"><span>${g('show') === 2 ? 'Next hour' : 'Today at Hornbeam'}</span><span>1:55 pm</span></div>` + l.slice(0, Math.floor(560 / (66 * z))).map((x) => `<div class="sps-l"><span>${g('show') === 1 ? `Room ${x[3]}` : x[0]}</span><b>${g('names') === 2 ? x[2] : (g('names') ? x[1] : x[1].split(' ')[0]) + (z > 1.5 ? '' : `, ${x[2].toLowerCase()}`)}</b><span>${g('show') === 1 ? x[0] : `Room ${x[3]}`}</span></div>`).join('');
+  }
+  function draw() {
+    if (open) {
+      $('h').innerHTML = `<small>This screen</small>${open.name}`;
+      $('list').innerHTML = open.opts.map((o, i) => `<button type="button" class="sps-row sps-opt" role="menuitemradio" aria-checked="${i === open.v}"><i aria-hidden="true">${i === open.v ? '✓' : ''}</i>${o}</button>`).join('');
+      $('list').setAttribute('role', 'menu'); $('list').setAttribute('aria-label', open.name);
+      $('foot').textContent = open.id === 'off' ? 'OK keeps it. Back leaves it as it was.' : 'The board shows each choice. OK keeps it, Back does not.';
+    } else {
+      $('h').innerHTML = '<small>Settings</small>This screen';
+      $('list').innerHTML = S.map((s) => `<button type="button" class="sps-row"><small>${s.name}</small><b>${s.opts[s.v]}</b></button>`).join('');
+      $('list').removeAttribute('role'); $('list').removeAttribute('aria-label');
+      $('foot').textContent = note || 'Prices, teachers and hours are changed on a computer.';
+    }
+    mark();
+  }
+  function mark() {
+    [...$('list').children].forEach((n, i) => { n.classList.toggle('is-cur', i === cur); n.tabIndex = i === cur ? 0 : -1; });
+    if (!hf.preview) $('list').children[cur].focus({ preventScroll: true });
+    board(open ? { [open.id]: cur } : {});
+  }
+  function ok() {
+    if (!open) { open = S[cur]; cur = open.v; note = ''; return draw(); }
+    const was = open.v, s = open; s.v = cur; cur = S.indexOf(s); open = null;
+    note = was === s.v ? '' : `Saved. ${s.name}: ${s.opts[s.v].toLowerCase()}.`; draw(); if (note) hf.announce(note);
+    clearTimeout(timer); timer = setTimeout(() => { note = ''; if (!open) draw(); }, 6000);
+  }
+  function back() { if (!open) return; cur = S.indexOf(open); open = null; note = ''; draw(); }
+  $('list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; cur = [...$('list').children].indexOf(b); ok(); });
+  $('list').addEventListener('pointermove', (e) => { const i = [...$('list').children].indexOf(e.target.closest('button')); if (i >= 0 && i !== cur && e.pointerType === 'mouse' && (e.movementX || e.movementY)) { cur = i; mark(); } });
+  addEventListener('keydown', (e) => {
+    const n = $('list').children.length, d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (d) { e.preventDefault(); cur = Math.max(0, Math.min(n - 1, cur + d)); mark(); }
+    else if (e.key === 'ArrowRight' && !open) { e.preventDefault(); ok(); }
+    else if (e.key === 'Escape' || e.key === 'Backspace' || e.key === 'ArrowLeft') { e.preventDefault(); back(); }
+    else if (e.key === 'Enter' && document.activeElement === document.body) ok();
+  });
+  hf.on('voice', (t) => {
+    const w = t.toLowerCase(), g = (id) => S.find((s) => s.id === id);
+    const hit = /larg|big/.test(w) ? ['size', /very/.test(w) ? 2 : 1] : /small|normal/.test(w) ? ['size', 0] : /hide|no name/.test(w) ? ['names', 2] : /room/.test(w) ? ['show', 1] : /dark|light|revers/.test(w) ? ['look', 1 - g('look').v] : /(8|9|10)/.test(w) ? ['off', { 8: 0, 9: 1, 10: 2 }[w.match(/10|8|9/)[0]]] : null;
+    open = null; if (hit) { const s = g(hit[0]); s.v = hit[1]; cur = S.indexOf(s); note = `Saved. ${s.name}: ${s.opts[s.v].toLowerCase()}.`; } else note = 'Try “larger text” or “hide names”.';
+    draw(); hf.announce(note);
+  });
+  if (hf.preview) { open = S[2]; cur = 1; let k = 0; setInterval(() => { if (hf.paused) return; cur = [2, 1, 0, 1][k++ % 4]; mark(); }, 1900); }
+  draw();
+})();
+</script>
+</body>
+</html>

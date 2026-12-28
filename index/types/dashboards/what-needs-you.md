@@ -4,19 +4,19 @@
 A short list of things to do, each with its button. Figures come after.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who run the work: managers, coordinators, front desks, shop owners
 - Avoid when: Nobody can act from here, or the product cannot tell what needs attention.
 - Gains: Most visits end with something done, without opening another page; The day’s risk is on top, with a time; Says plainly when nothing is wrong
-- Costs: Every task needs a rule, a reason and an action built for it; Trends are easy to miss; If it lists things that do not matter, people stop reading it
+- Costs: Every task needs a rule, a reason and an action built for it; Trends stand last: on a phone, more than two screens down; No way to compare locations or find what caused a number
 - Seen in: Shopify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/what-needs-you.html (add `?state=none`, `?state=urgent`, `?state=many`, `?state=check-failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/what-needs-you.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/what-needs-you-phone.jpg)
 
 ## Anatomy
 
-1. Title that counts: "4 things need you"
+1. Title that counts: "4 things to do"
 2. List, one row per thing: when it runs out, what to do, why in one line, a proof line (who is free, who owes), then one button and a menu
 3. Today: the plain list of the day’s work with what is wrong marked in the row
 4. A narrow column with three or four figures of the last 7 days
@@ -33,14 +33,14 @@ Rebuild it with the product's own components. Not tested yet.
 - Sorted by when it runs out, soonest first. Only the first open row has a filled button
 - A row is here only if somebody can act on it now and it gets worse by waiting
 - Each row can be handed to somebody else or put off until a date, from the menu
-- Actions that cannot be undone (cancel a class for 10 people) ask first and name the number. All others have Undo or Take it back in the row
+- Actions that cannot be undone (cancel a class for 10 people) ask first and name the number. All others have Undo or Cancel request in the row
 - Settled rows stay in place until the page is left, so nothing jumps under the pointer
 - Five rows are shown, then "Show 8 more"
 - Something that starts within 30 minutes stands above the list in red with its own button
 
 ## States
 
-- Nothing to do: "Nothing needs you", with what is on today, and no empty box
+- Nothing to do: "Nothing to do right now", with what is on today, and no empty box
 - Urgent: a red message above the list with one action and the time left
 - Many: five rows, then the rest on request
 - A check failed: says which one, when it last worked and what it found then, with Check again. It never looks like "nothing to do"
@@ -80,3 +80,11 @@ One column. Time above the title, button full width under the text, menu beside 
 
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
 - [Notification inbox page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.
+
+## Tested by agents, not by people
+
+- Feel: Like a short handover note: each line says why and has the button that settles it.
+- Reached 4 of 8 goals, 0.8 presses on average, ease 3.5 of 7
+- Easy: Both open classes were settled in two presses, with the answer in the same row; A double press did nothing twice
+- Hard: On a phone the income change stands about 1,900 px down; No way from "28 no-shows" to the class behind it, except leaving for reports
+- Verdict: ship

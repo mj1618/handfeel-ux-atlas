@@ -29,6 +29,7 @@
   .areas { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
   .areas a { position: relative; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: var(--r-md); color: var(--text-muted); text-decoration: none; } .areas a:hover { background: var(--wash-2); color: var(--text); }
   .areas a[aria-current] { background: var(--surface); color: var(--text); font-weight: var(--fw-medium); box-shadow: 0 0 0 1px var(--line-press); }
+  .is-out :is(.areas, .two-row, .one-row .end) { display: none; }
   .late { width: 7px; height: 7px; border-radius: 50%; background: var(--bad); }
   .end { display: flex; align-items: center; gap: 4px; margin-left: auto; }
   .account { width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; } .account:is(:hover, [aria-expanded="true"]) { background: var(--wash-3); } .account .ui-avatar { --_s: 28px; }
@@ -78,6 +79,8 @@
   <div class="ui-menu__sep" role="separator"></div>
   <button type="button" class="ui-menu__item" onclick="ui.toast('Opens your profile')"><i data-ui-icon="user"></i><span>Your profile</span></button>
   <button type="button" class="ui-menu__item" onclick="ui.toast('Opens the settings of the shop')"><i data-ui-icon="settings"></i><span>Settings</span></button>
+  <div class="ui-menu__sep" role="separator"></div>
+  <button type="button" class="ui-menu__item" id="sign-out"><i data-ui-icon="logout"></i><span>Sign out</span></button>
 </div>
 <!-- handfeel:component:end -->
 <main class="wrap page" id="main" tabindex="-1"></main>
@@ -95,7 +98,7 @@
       ['returns', 'Returns', 2, 'Two returns are waiting for you.', ['Return', 'Customer', 'Status', 'Refund'], [['Return 88', 'Harbour Dental', st('open', 'To check'), '$189.00'], ['Return 87', 'City Library', st('open', 'To check'), '$59.00'], ['Return 86', 'Bright Media', st('ok', 'Refunded'), '$329.00']]],
       ['invoices', 'Invoices', '', 'Newest first.', ['Invoice', 'Customer', 'Status', 'Total'], [['INV-2051', 'Novak Engineering', st('open', 'Due 20 Jan'), '$1,158.00'], ['INV-2046', 'Keller Architects', st('open', 'Due 11 Jan'), '$499.00'], ['INV-2039', 'Marchetti Foods', st('ok', 'Paid'), '$84.00']]]]],
     ['products', 'Products', [
-      ['all', 'All products', '', '32 products in the shop.', ['Product', 'Group', 'Status', 'Price'], [['Mesh office chair', 'Furniture', st('ok', 'In the shop'), '$189.00'], ['Standing desk, 140 cm', 'Furniture', st('ok', 'In the shop'), '$499.00'], ['27-inch monitor', 'Technology', st('ok', 'In the shop'), '$329.00'], ['Copy paper, 5 reams', 'Paper and writing', st('ok', 'In the shop'), '$39.00'], ['Phone stand', 'Technology', st('open', 'Draft'), '$25.00']]],
+      ['all', 'All products', '', '32 products. The last ones you changed come first.', ['Product', 'Group', 'Status', 'Price'], [['Mesh office chair', 'Furniture', st('ok', 'In the shop'), '$189.00'], ['Standing desk, 140 cm', 'Furniture', st('ok', 'In the shop'), '$499.00'], ['27-inch monitor', 'Technology', st('ok', 'In the shop'), '$329.00'], ['Filing cabinet', 'Furniture', st('ok', 'In the shop'), '$169.00'], ['Laser printer', 'Technology', st('ok', 'In the shop'), '$279.00'], ['Copy paper, 5 reams', 'Paper and writing', st('ok', 'In the shop'), '$39.00'], ['Phone stand', 'Technology', st('open', 'Draft'), '$25.00']]],
       ['stock', 'Stock', 3, 'Three products are out of stock.', ['Product', 'Next delivery', 'Status', 'In stock'], [['Black toner', 'Tue 29 Dec', st('late', 'Out of stock'), '0'], ['Desk lamp', 'Mon 4 Jan', st('late', 'Out of stock'), '0'], ['Meeting chair', 'Not ordered', st('late', 'Out of stock'), '0'], ['Mesh office chair', 'Fri 8 Jan', st('ok', 'Enough'), '46'], ['Copy paper, 5 reams', 'Every Monday', st('ok', 'Enough'), '310']]],
       ['prices', 'Price lists', '', 'Who pays what.', ['List', 'For', 'Status', 'Discount'], [['Standard', 'Everyone', st('ok', 'In use'), '0%'], ['Schools', '14 customers', st('ok', 'In use'), '10%'], ['Large orders', 'Orders over $2,000', st('ok', 'In use'), '5%']]],
       ['suppliers', 'Suppliers', '', 'Companies you buy from.', ['Supplier', 'What', 'Status', 'Days to deliver'], [['Alder Furniture', 'Chairs and desks', st('ok', 'Active'), '10'], ['Paperworks', 'Paper', st('ok', 'Active'), '3']]]], '3 out of stock'],
@@ -111,8 +114,9 @@
   const last = {}; // the page each area was left on
   const bar = $('#bar'), pages = $('#pages'), small = matchMedia('(max-width: 760px)');
   const link = (area, page) => `#${area}/${page}`;
-  let area = '';
+  let area = '', out = false;
   function route(first) {
+    if (out) return;
     const [a, p] = location.hash.slice(1).split('/'), found = AREAS.find(([id]) => id === a); if (!found && first !== true) return;
     const held = first !== true && scrollY >= 48;
     const A = found ?? AREAS[0], P = A[2].find(([id]) => id === p) ?? A[2][0]; last[A[0]] = P[0];
@@ -135,6 +139,15 @@
   const more = () => $('#pages-nav').classList.toggle('has-more', pages.scrollLeft + pages.clientWidth < pages.scrollWidth - 4);
   pages.addEventListener('scroll', more, { passive: true });
   addEventListener('hashchange', route);
+  /* Signed out, a tool for work has no places to show: both rows give way to one page with Sign in */
+  function sign(is) {
+    out = !is; document.documentElement.classList.toggle('is-out', out); ui.toast(is ? 'Signed in as Sara Lind' : 'You are signed out', { kind: is ? 'good' : 'info' });
+    if (is) { route(true); stuck(); $('.account').focus({ focusVisible: false }); return; }
+    scrollTo(0, 0); $('#main').style.minHeight = ''; document.title = 'Sign in, Northline';
+    $('#main').innerHTML = '<h1>You are signed out</h1><p>Sign in to see orders, products and customers.</p><button type="button" class="ui-btn ui-btn--primary" id="sign-in">Sign in</button>';
+    $('#sign-in').addEventListener('click', () => sign(true)); $('#sign-in').focus({ focusVisible: false });
+  }
+  $('#sign-out').addEventListener('click', () => sign(false));
   $('#areas').addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { const id = a.dataset.area; addEventListener('hashchange', () => $(`#areas [data-area="${id}"]`)?.focus({ focusVisible: false }), { once: true }); } });
   $('#areas-menu').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) location.hash = b.dataset.go; });
   function stuck() { const is = scrollY > 40; bar.classList.toggle('is-stuck', is); $('#area').inert = !is && !small.matches; $('.one-row').inert = scrollY >= 48; }

@@ -75,6 +75,6 @@ One column: first the wide column, then the narrow one. Dates of tasks move unde
 
 ## Also consider
 
-- [Customisable widget dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove blocks until the page suits you.
+- [Customisable widget dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
 - [My work today](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md): Lists your late tasks, today’s tasks and your meetings in the order of the day.
 - [Recent and starred](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/recent-and-starred.md): Shows the last thing you had open, then what you starred, then everything recent.

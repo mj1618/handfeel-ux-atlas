@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { background: var(--bg); color: var(--text); font: 15px/22px var(--font-mono); overflow: hidden; }
+  .spx { position: fixed; inset: 0; padding: 12px 18px; display: flex; flex-direction: column; }
+  .spx-h { display: flex; gap: 2ch; white-space: pre; } .spx-h b { color: var(--accent); } .spx-m { color: var(--text-muted); }
+  .spx-f { display: flex; margin: 8px 0; padding: 4px 1ch; border: 1px solid var(--border); } .spx-f:focus-within { border-color: var(--accent); } .spx-f input { flex: 1; min-width: 0; margin-left: 1ch; border: 0; outline: 0; background: none; color: inherit; font: inherit; caret-color: var(--accent); } .spx-f input::placeholder { color: var(--text-muted); opacity: 1; }
+  .spx-list { height: 286px; overflow-y: auto; scrollbar-width: none; outline: none; } .spx-list::-webkit-scrollbar { display: none; }
+  .spx-r { display: grid; grid-template-columns: 2ch 26ch 24ch 1fr; cursor: pointer; white-space: pre; } .spx-r > * { overflow: hidden; text-overflow: ellipsis; }
+  .spx-r .v { color: var(--text); } .spx-r .f { color: var(--text-muted); } .spx-r.is-here .v, .spx-r.is-here .f { color: var(--accent-2); }
+  .spx-r[aria-selected=true] { background: var(--accent); } .spx-r[aria-selected=true] > * { color: var(--on-accent) !important; }
+  .spx-g { color: var(--text-muted); font-weight: 700; margin-top: 0; }
+  .spx-d { margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--border); flex: 1; min-height: 0; white-space: pre-wrap; } .spx-d b { color: var(--text); }
+  .spx-d .ch { color: var(--text-muted); } .spx-d .ch.on { color: var(--accent-2); font-weight: 700; } .spx-d .cut { text-decoration: line-through; }
+  .spx-ed { display: inline-flex; } .spx-ed input { width: 24ch; border: 0; border-bottom: 2px solid var(--accent); outline: 0; background: var(--surface-2); color: var(--text); font: inherit; } .spx-bad { color: var(--bad); } .spx-ok { color: var(--good); }
+  .spx-o { padding: 0 1ch; cursor: pointer; } .spx-o[aria-checked=true] { background: var(--accent); color: var(--on-accent); }
+  .spx-k { display: flex; gap: 2ch; white-space: pre; } .spx-k span b { color: var(--accent); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="spx">
+  <div class="spx-h"><b>relay config</b><span class="spx-m">~/work/shop</span><span id="msg" class="spx-ok"></span></div>
+  <label class="spx-f"><span aria-hidden="true">/</span><input id="q" placeholder="filter by name, value or meaning" aria-label="Filter settings" spellcheck="false" autocomplete="off"></label>
+  <div class="spx-list" id="list" role="listbox" tabindex="0" aria-label="Settings"></div>
+  <div class="spx-d" id="d"></div>
+  <div class="spx-k spx-m" id="keys"></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = (t) => String(t).replace(/[<>&"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  // def: built in. you: ~/.config/relay.toml. here: ./relay.toml. The last one that is set wins.
+  const S = [
+    ['deploy', 'region', 'Where new versions run', { def: 'us-east', you: 'eu-west' }, ['us-east', 'eu-west', 'eu-north', 'ap-south'], 'place server location'],
+    ['deploy', 'confirm', 'Ask before sending to production', { def: 'yes', here: 'no' }, ['yes', 'no'], 'prompt safety question'],
+    ['deploy', 'timeout', 'Stop waiting for a deploy after this many seconds', { def: '300', here: '900' }, { min: 30, max: 3600 }, 'wait slow'],
+    ['deploy', 'keep', 'Old versions kept for a rollback', { def: '5' }, { min: 1, max: 50 }, 'history undo'],
+    ['deploy', 'branch', 'Only this branch may go to production', { def: 'main' }, null, 'git'],
+    ['build', 'jobs', 'Steps that run at the same time', { def: '4', you: '8' }, { min: 1, max: 32 }, 'parallel speed cores'],
+    ['build', 'cache', 'Use results of earlier builds', { def: 'yes' }, ['yes', 'no'], 'speed'],
+    ['build', 'node', 'Version of Node used to build', { def: '20', here: '22' }, ['18', '20', '22', '24'], 'javascript runtime'],
+    ['output', 'colour', 'Colours in the output', { def: 'auto' }, ['auto', 'always', 'never'], 'color'],
+    ['output', 'log', 'How much is printed', { def: 'normal', you: 'quiet' }, ['quiet', 'normal', 'everything'], 'verbose level'],
+    ['output', 'pager', 'Program that shows long output', { def: 'less -R' }, null, ''],
+    ['team', 'approval', 'Somebody else has to approve a production deploy', { lock: 'yes' }, null, 'review'],
+    ['team', 'usage', 'Send anonymous usage numbers', { def: 'yes', you: 'no' }, ['yes', 'no'], 'telemetry tracking privacy'],
+  ].map(([g, k, t, s, o, w]) => ({ g, k, key: `${g}.${k}`, t, s, o, w }));
+  const from = (s) => s.s.lock ? 'lock' : s.s.here !== undefined ? 'here' : s.s.you !== undefined ? 'you' : 'def', val = (s) => s.s[from(s)];
+  const LABEL = { def: 'built in', you: 'you, everywhere', here: 'this project', lock: 'locked by your team' }, FILE = { def: 'relay 4.2', you: '~/.config/relay.toml', here: './relay.toml', lock: 'team policy, ask the platform group' };
+  let shown = S, cur = 0, edit = null, scope = 'here', err = '', undo = [], mt;
+  function filter() { const q = $('q').value.trim().toLowerCase(), at = shown[cur]; shown = S.filter((s) => `${s.key} ${s.t} ${val(s)} ${s.w} ${LABEL[from(s)]}`.toLowerCase().includes(q)); cur = Math.max(0, shown.indexOf(at)); }
+  function draw() {
+    let g = ''; $('list').innerHTML = shown.length ? shown.map((s, i) => { const f = from(s); return `<div class="spx-r ${f === 'here' ? 'is-here' : ''}" role="option" id="o${i}" aria-selected="${i === cur}"><span>${i === cur ? '›' : ''}</span><span>${s.key}</span><span class="v">${esc(val(s))}</span><span class="f">${LABEL[f]}</span></div>`; }).join('') : `\n<span class="spx-m">No setting matches “${esc($('q').value)}”. Esc clears the filter.</span>`;
+    if (shown.length) $('list').setAttribute('aria-activedescendant', `o${cur}`); else $('list').removeAttribute('aria-activedescendant');
+    document.querySelector('.spx-r[aria-selected=true]')?.scrollIntoView({ block: 'nearest' });
+    detail(); keys(); void g;
+  }
+  function detail() {
+    const s = shown[cur]; if (!s) { $('d').innerHTML = ''; return; }
+    const f = from(s), rows = ['def', 'you', 'here', 'lock'].filter((k) => s.s[k] !== undefined);
+    let h = `<b>${s.t}</b>\n`;
+    if (edit) {
+      h += `Set for ${scope === 'here' ? '<b>this project</b>' : '<b>you, everywhere</b>'}  <span class="spx-m">Tab switches</span>\n`;
+      h += Array.isArray(s.o) ? `<span role="radiogroup" aria-label="${s.key}">${s.o.map((o) => `<span class="spx-o" role="radio" data-o="${o}" aria-checked="${o === edit.v}">${o}</span>`).join(' ')}</span>` : `<span class="spx-ed"><input id="e" value="${esc(edit.v)}" aria-label="New value for ${s.key}" spellcheck="false"></span>${s.o ? `  <span class="spx-m">${s.o.min} to ${s.o.max}</span>` : ''}`;
+      h += err ? `\n<span class="spx-bad">${err}</span>` : `\n<span class="spx-m">$ relay config set ${s.key} ${esc(edit.v)}${scope === 'you' ? ' --everywhere' : ''}</span>`;
+    } else h += rows.map((k) => `<span class="ch ${k === f ? 'on' : ''}">${k === f ? '●' : '○'} ${LABEL[k].padEnd(20)}<span class="${k === f ? '' : 'cut'}">${esc(s.s[k])}</span>${' '.repeat(Math.max(2, 14 - String(s.s[k]).length))}${FILE[k]}</span>`).join('\n');
+    $('d').innerHTML = h; const e = $('e'); if (e && !hf.preview) { e.focus({ preventScroll: true }); e.setSelectionRange(99, 99); }
+  }
+  function keys() { const s = shown[cur], k = edit ? [['Enter', 'save'], ['Esc', 'cancel'], ...(Array.isArray(s.o) ? [['← →', 'choose']] : [])] : [['↑↓', 'move'], ['/', 'filter'], ...(s && !s.s.lock ? [['Enter', 'change']] : []), ...(s && ['here', 'you'].includes(from(s)) ? [['d', `drop ${LABEL[from(s)]}`]] : []), ...(undo.length ? [['u', 'undo']] : [])]; $('keys').innerHTML = k.map(([a, b]) => `<span><b>${a}</b> ${b}</span>`).join(''); }
+  function say(t, bad) { $('msg').className = bad ? 'spx-bad' : 'spx-ok'; $('msg').textContent = t; hf.announce(t); clearTimeout(mt); mt = setTimeout(() => { $('msg').textContent = ''; }, 6000); }
+  const put = (s, k, v) => { undo.push([s, { ...s.s }]); if (v === undefined) delete s.s[k]; else s.s[k] = v; };
+  const back = () => { edit = null; err = ''; draw(); if (!hf.preview) $('list').focus({ preventScroll: true }); };
+  function start() { const s = shown[cur]; if (!s) return; if (s.s.lock) return say('Locked by your team. Ask the platform group.', true); edit = { v: val(s) }; scope = from(s) === 'you' ? 'you' : 'here'; err = ''; draw(); }
+  function save() {
+    const s = shown[cur], v = String(edit.v).trim();
+    if (!v) err = 'Type a value, or press Esc and then d to drop it.'; else if (s.o?.min !== undefined && !(/^\d+$/.test(v) && +v >= s.o.min && +v <= s.o.max)) err = `“${esc(v)}” does not fit. Use a whole number from ${s.o.min} to ${s.o.max}.`;
+    if (err) { detail(); hf.announce(err); err = ''; return; }
+    put(s, scope, v); const hid = scope === 'you' && s.s.here !== undefined; back(); say(hid ? `Saved, but this project still uses ${val(s)}` : `Saved ${s.key} = ${v} in ${FILE[scope]}`, hid);
+  }
+  $('q').oninput = () => { filter(); draw(); };
+  $('list').onclick = (e) => { const r = e.target.closest('.spx-r'); if (!r) return; const i = +r.id.slice(1), same = i === cur; if (edit) back(); cur = i; draw(); if (same) start(); };
+  $('d').onclick = (e) => { const o = e.target.dataset.o; if (o) { edit.v = o; save(); } };
+  $('d').oninput = (e) => { edit.v = e.target.value; const l = $('d').lastElementChild; l.className = 'spx-m'; l.textContent = `$ relay config set ${shown[cur].key} ${edit.v}${scope === 'you' ? ' --everywhere' : ''}`; };
+  addEventListener('keydown', (e) => {
+    const k = e.key, s = shown[cur], inQ = e.target === $('q'); if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (edit) {
+      if (k === 'Enter') { e.preventDefault(); save(); } else if (k === 'Escape') { e.preventDefault(); back(); } else if (k === 'Tab') { e.preventDefault(); scope = scope === 'here' ? 'you' : 'here'; detail(); }
+      else if (Array.isArray(s.o) && /^Arrow(Left|Right|Up|Down)$/.test(k)) { e.preventDefault(); const d = /Right|Down/.test(k) ? 1 : -1; edit.v = s.o[(s.o.indexOf(edit.v) + d + s.o.length) % s.o.length]; detail(); hf.announce(edit.v); }
+      return;
+    }
+    if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); if (!shown.length) return; cur = Math.max(0, Math.min(shown.length - 1, cur + (k === 'ArrowDown' ? 1 : -1))); draw(); }
+    else if (k === 'Enter') { e.preventDefault(); start(); } else if (k === 'Escape') { $('q').value = ''; filter(); draw(); $('list').focus({ preventScroll: true }); }
+    else if (inQ) return; else if (k === '/') { e.preventDefault(); $('q').focus(); }
+    else if (k === 'd' && s && ['here', 'you'].includes(from(s))) { const f = from(s); put(s, f); draw(); say(`Dropped. ${s.key} is ${val(s)} again, ${LABEL[from(s)]}`); }
+    else if (k === 'u' && undo.length) { const [x, old] = undo.pop(); x.s = old; filter(); draw(); say(`Undone. ${x.key} is ${val(x)}`); }
+  });
+  cur = 2; draw();
+  if (hf.preview) { let n = 0; setInterval(() => { if (!hf.paused) { cur = [0, 1, 2, 5][n++ % 4]; draw(); } }, 1800); } else $('list').focus({ preventScroll: true });
+})();
+</script>
+</body>
+</html>

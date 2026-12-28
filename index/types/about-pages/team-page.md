@@ -86,3 +86,4 @@ Cards turn into rows: photo 96 px at the left, name, title and line at the right
 ## Also consider
 
 - [Company summary with sections](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-summary-with-sections.md): Two sentences say what you do; short blocks cover team, history, figures and jobs.
+- [Trust profile](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/trust-profile.md) in Public profile pages: Rating, finished jobs, answer time and checks first, with a booking box beside them.

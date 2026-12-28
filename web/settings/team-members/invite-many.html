@@ -10,16 +10,17 @@
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
+html { scroll-padding-bottom: 150px; }
 body { background: var(--surface); }
 .page { max-width: 1136px; width: 100%; margin-inline: auto; padding-bottom: 0; }
 .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
-.paste { display: grid; gap: 20px; } .paste textarea { min-height: 286px; line-height: 22px; resize: vertical; white-space: pre; overflow-x: auto; }
+.paste { display: grid; gap: 20px; } @media (min-width: 861px) { .paste { position: sticky; top: 24px; } } .paste textarea { min-height: 286px; line-height: 22px; resize: vertical; white-space: pre; overflow-x: auto; }
 .res > .ui-heading { min-height: 28px; margin-bottom: 12px; }
 .grp { display: flex; gap: 6px; margin: 0; padding: 20px 0 8px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-strong); } .grp:first-child { padding-top: 0; } .grp span { font-weight: var(--fw-regular); color: var(--text-muted); }
 .rows { margin: 0; padding: 0; list-style: none; }
 .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; min-height: 54px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .rows .end { display: flex; align-items: center; gap: 4px; } .rows .ui-select { width: 116px; } .rows .ui-btn--icon { color: var(--text-muted); }
-.rows .bad { color: var(--bad); } .rows .ui-two > small { white-space: normal; }
+.rows .bad { color: var(--bad); } .rows .ui-two > * { white-space: normal; overflow-wrap: anywhere; }
 .rows .ui-two b { font-weight: var(--fw-medium); }
 .rows form { display: flex; gap: 8px; grid-column: 1 / -1; } .rows form .ui-input { flex: 1; min-width: 0; }
 .bar { position: sticky; bottom: 0; z-index: 3; margin-inline: -32px; padding: 0 32px; background: var(--surface); border-top: 1px solid var(--line-press); }
@@ -29,6 +30,7 @@ body { background: var(--surface); }
 #out .ui-empty { border: 1px solid var(--line); border-radius: var(--r-lg); padding-block: 72px; }
 @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .paste textarea { min-height: 176px; } .bar { margin-inline: -16px; padding: 0 16px; } #out .ui-empty { padding-block: 32px; } }
 @media (max-width: 480px) { .bar > div { flex-wrap: wrap; gap: 8px; padding: 10px 0 12px; } .bar p { flex-basis: 100%; } .bar .ui-btn { flex: 1; } .rows .ui-select { width: 112px; } .rows form { flex-wrap: wrap; } .rows form .ui-input { flex-basis: 100%; } }
+@media (max-width: 640px) { .ui-select > select { height: 44px; } .ui-btn.ui-btn--icon:not(.ui-control *) { min-width: 44px; } }
 </style>
 </head>
 <body>
@@ -88,6 +90,7 @@ Kiera Walsh <kiera.walsh@${DOMAIN}>`;
 const OPEN = { [`kiera.walsh@${DOMAIN}`]: day(5), [`jonas.weber@${DOMAIN}`]: null };
 const FREE = SEATS - PEOPLE.filter((p) => p.role !== 'viewer').length - 2; // two open invitations hold a seat
 const PICK = ['admin', 'member', 'viewer'];
+const soft = (t) => esc(t).replace('@', '<wbr>@'); // a long address breaks before the @
 let own = {}, fixing = null, sent = null, timer, last = '';
 
 /* The pasted text is the only source: a row's role is kept beside it, a fix or a removal changes the text itself */
@@ -123,7 +126,7 @@ function draw() {
   const { list, twice } = read(), by = (k) => list.filter((x) => x.kind === k), fix = by('fix'), ok = by('ok'), here = by('here');
   $('does').textContent = `${ROLES[$('role-all').value].does.replace('. Free', '')}. You can change it for one person in the list.`;
   $('found').textContent = !list.length ? 'Nobody yet' : `${many(ok.length, 'person', 'people')} to invite`;
-  const row = (x, end) => `<li data-line="${x.line}" data-mail="${esc(x.mail)}"><span class="ui-two"><b>${esc(x.name || x.mail)}</b><small>${x.kind === 'fix' ? `<span class="bad">${esc(x.why)}</span>${x.mail && x.name ? '' : ''}` : x.kind === 'here' ? esc(x.why) : `${x.name ? esc(x.mail) : ''}${x.guest ? `${x.name ? ', ' : ''}outside your company` : ''}`}</small></span><span class="end">${end}</span></li>`;
+  const row = (x, end) => `<li data-line="${x.line}" data-mail="${esc(x.mail)}"><span class="ui-two"><b>${soft(x.name || x.mail)}</b><small>${x.kind === 'fix' ? `<span class="bad">${esc(x.why)}</span>${x.mail && x.name ? '' : ''}` : x.kind === 'here' ? esc(x.why) : `${x.name ? soft(x.mail) : ''}${x.guest ? `${x.name ? ', ' : ''}outside your company` : ''}`}</small></span><span class="end">${end}</span></li>`;
   const x = (r) => `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-out aria-label="Leave out ${esc(r.name || r.mail)}"><i data-ui-icon="x sm"></i></button>`;
   $('out').innerHTML = !list.length ? '<div class="ui-empty"><i data-ui-icon="users"></i><h3>People appear here as you paste</h3><p>Anybody who is already a member is left out automatically.</p></div>' :
     (fix.length ? `<h3 class="grp">Fix or leave out <span>${fix.length}</span></h3><ul class="rows">${fix.map((r) => fixing === r.line ? `<li data-line="${r.line}" data-mail="${esc(r.mail)}"><form novalidate><input class="ui-input ui-input--sm" aria-label="Email of ${esc(r.name || r.mail)}" value="${esc(r.better || r.mail)}" placeholder="name@${DOMAIN}"><button class="ui-btn ui-btn--sm">Done</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-stop>Cancel</button></form></li>` : row(r, `${r.better ? `<button class="ui-btn ui-btn--sm" data-use="${esc(r.better)}">Use ${esc(r.better.split('@')[1])}</button>` : `<button class="ui-btn ui-btn--sm" data-fix>${r.mail ? 'Edit' : 'Add email'}</button>`}${x(r)}`)).join('')}</ul>` : '') +
@@ -157,9 +160,9 @@ $('send').onclick = () => {
 };
 function result() {
   const no = sent.list.filter((x) => x.refused), yes = sent.list.filter((x) => !x.refused);
-  const row = (x, end) => `<li><span class="ui-two"><b>${esc(x.name || x.mail)}</b><small>${x.refused ? '<span class="bad">Refused by their mail server: no such mailbox</span>' : x.name ? esc(x.mail) : ''}</small></span><span class="end">${end}</span></li>`;
+  const row = (x, end) => `<li><span class="ui-two"><b>${soft(x.name || x.mail)}</b><small>${x.refused ? '<span class="bad">Refused by their mail server: no such mailbox</span>' : x.name ? soft(x.mail) : ''}</small></span><span class="end">${end}</span></li>`;
   $('done').innerHTML = `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">${many(yes.length, 'invitation')} sent</h1></div><p class="ui-pagehead__lead">The links work until ${day(7)}.${sent.more ? ` You pay for ${sent.more === 1 ? 'the extra seat' : 'extra seats'} once somebody joins.` : ''}</p></header><div>
-    ${no.length || sent.rest.length ? `<h2 class="grp">Not sent <span>${no.length + sent.rest.length}</span></h2><ul class="rows">${no.map((x) => sent.edit === x.key ? `<li><form novalidate data-key="${esc(x.key)}"><input class="ui-input ui-input--sm" aria-label="Email of ${esc(x.name)}" value="${esc(x.mail)}"><button class="ui-btn ui-btn--sm">Send</button></form></li>` : row(x, `<button class="ui-btn ui-btn--sm" data-edit="${esc(x.key)}">Fix and send</button>`)).join('')}${sent.rest.map((x) => `<li><span class="ui-two"><b>${esc(x.name || x.mail)}</b><small>${esc(x.why)}</small></span></li>`).join('')}</ul>` : ''}
+    ${no.length || sent.rest.length ? `<h2 class="grp">Not sent <span>${no.length + sent.rest.length}</span></h2><ul class="rows">${no.map((x) => sent.edit === x.key ? `<li><form novalidate data-key="${esc(x.key)}"><input class="ui-input ui-input--sm" aria-label="Email of ${esc(x.name)}" value="${esc(x.mail)}"><button class="ui-btn ui-btn--sm">Send</button></form></li>` : row(x, `<button class="ui-btn ui-btn--sm" data-edit="${esc(x.key)}">Fix and send</button>`)).join('')}${sent.rest.map((x) => `<li><span class="ui-two"><b>${soft(x.name || x.mail)}</b><small>${esc(x.why)}</small></span></li>`).join('')}</ul>` : ''}
     ${yes.length ? `<h2 class="grp">Sent <span>${yes.length}</span></h2><ul class="rows">${yes.map((x) => row(x, `<span class="ui-muted">${ROLES[x.role].name}</span>`)).join('')}</ul>` : ''}
     <div class="acts"><button class="ui-btn ui-btn--primary" id="fin">Back to members</button><button class="ui-btn" id="again">${sent.rest.length ? `Fix the other ${sent.rest.length}` : 'Invite more'}</button></div></div>`;
   $('edit').hidden = true; $('done').hidden = false; scrollTo(0, 0); $('done').querySelector(sent.edit ? 'form input' : 'h1').focus({ preventScroll: true });

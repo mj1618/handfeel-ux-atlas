@@ -4,12 +4,12 @@
 A few very large numbers that update by themselves, for a screen on the wall.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Front desks, kitchens, warehouses and support rooms where a team shares a screen
 - Avoid when: One person at a desk who wants to look into things.
 - Gains: Readable from across the room; Everybody sees the same without asking; Shows by itself when it is out of date
-- Costs: Nothing can be looked up on it; Space for one main message and three figures; Needs a live source, and care about what visitors may see
+- Costs: Nothing can be looked up on it; No past, no money, no comparison; Needs a live source, and care about what visitors may see
 - Seen in: Geckoboard
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/live-on-the-wall.html (add `?state=calm`, `?state=no-teacher`, `?state=stale`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/live-on-the-wall.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/live-on-the-wall-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Main part: what is next and when it starts, then one huge number (12 of 16 are here) with a dot per place
 3. Three figures at the right
 4. Bottom line: tonight’s four classes with time, place and state
-5. Controls that appear only when somebody moves the pointer: studio, full screen
+5. Controls beside the clock that appear only when somebody moves the pointer: studio, full screen. They never cover a figure
 
 ## Flow
 
@@ -79,3 +79,12 @@ On a screen that hangs upright the type is larger and the classes stand in two c
 
 - [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md): A short list of things to do, each with its button. Figures come after.
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
+
+## Tested by agents, not by people
+
+- Feel: Clear from a distance and calm. It shows now, and nothing about how things are going over time.
+- Reached 0 of 8 goals, 0 presses on average, ease 1.5 of 7
+- Easy: The big number and the next class are understood at once; A class without a teacher is the only red thing on the screen; Old figures turn grey and say since when
+- Hard: None of the desk questions can be answered here, which is by design; Shows an open class, but gives nothing to do about it
+- Still open: Only for a shared screen: it reached none of the four goals
+- Verdict: ship-with-caveats

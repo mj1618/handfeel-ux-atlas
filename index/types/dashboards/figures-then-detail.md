@@ -4,12 +4,12 @@
 Four key figures on top, one chart under them, one table at the end.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Owners and managers who look once a day and want to know if things are normal
 - Avoid when: People open it to get work done: they need the tasks, not the totals.
-- Gains: Answers "is it normal?" in one look; The same three layers for every measure, so nothing new to learn; One period and one filter for the whole page
-- Costs: Shows that something changed, not what to do; Four figures have to be chosen well: the fifth never gets seen; Compares only two periods
+- Gains: Answers "is it normal?" in one look; The same three layers for every measure, so nothing new to learn; One period and one filter for the whole page; One press on a figure shows which rows caused it
+- Costs: Says nothing about what is wrong today: tonight’s gap was not on it; Locations are compared one at a time, through a select; Four figures have to be chosen well: the fifth never gets seen
 - Seen in: Shopify, Power BI
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/figures-then-detail.html (add `?state=new-account`, `?state=part-failed`, `?state=loading`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail-phone.jpg)
@@ -55,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Figures in two by two. The chart labels every second day. The table keeps the name and only the chosen figure. Drawer becomes a full sheet.
+Figures in two by two. The chart labels every second day. The table keeps the name and only the chosen figure, and says which one beside its heading. Drawer becomes a full sheet.
 
 ## Accessibility
 
@@ -84,3 +84,11 @@ Figures in two by two. The chart labels every second day. The table keeps the na
 - [Dashboard with tabs by area](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/dashboard-with-tabs-by-area.md): One tab per area, such as Money or Teachers, under one shared period.
 - [Cross-filter dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/press-to-narrow.md): Press a bar in one chart and all the other charts show only that.
 - [Stat tiles as filters](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
+
+## Tested by agents, not by people
+
+- Feel: Calm and complete. The figure, its chart and its table move together, so one press explains a number.
+- Reached 6 of 8 goals, 1.8 presses on average, ease 4.4 of 7
+- Easy: Income and its change are readable without a press; Pressing No-shows also sorts the table: Morning yoga, 10 of 28, is the first row
+- Hard: Nothing on the page says that two classes tonight have no teacher; Comparing three locations took three trips through the select, and the numbers had to be remembered
+- Verdict: ship

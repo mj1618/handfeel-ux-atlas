@@ -4,12 +4,12 @@
 A few sentences say how the day went. Press a phrase to see the numbers.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Busy owners who read it once, often on a phone, and do not like charts
 - Avoid when: People compare many figures, or need numbers during the day.
-- Gains: Can be read in 15 seconds, by anybody; Says what was unusual and leaves the rest out; Works the same in an email or read aloud
-- Costs: One wrong sentence costs all trust; Hard to compare over many days; Rules, or a careful writer, are needed for every sentence
+- Gains: Short enough to read in one go, by anybody; Says what was unusual and leaves the rest out; Works the same in an email or read aloud
+- Costs: Covers one day: a problem that built up over a week is not mentioned; One wrong sentence costs all trust; Rules, or a careful writer, are needed for every sentence
 - Seen in: Power BI, Tableau
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/the-day-in-sentences.html (add `?state=quiet-day`, `?state=proof-open`, `?state=part-missing`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/the-day-in-sentences.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/the-day-in-sentences-phone.jpg)
@@ -26,9 +26,9 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Read the headline. Stop there if it is enough
-2. Press "Evening wind-down": the proof opens under the paragraph
+2. Press "Evening stretch": the proof opens under the paragraph
 3. Press another phrase: its proof takes the place of the first. Press it again, the cross, or Escape: it closes
-4. Press another day at the bottom: the page shows that day
+4. Press another day at the bottom: the page shows that day. The browser’s back button returns to the day before it
 
 ## Behaviour
 
@@ -42,7 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## States
 
 - Usual day: headline, three paragraphs
-- Quiet day: shorter, and it says "Nothing needs you today."
+- Quiet day: shorter, and it says "Nothing to do today."
 - Proof open: the phrase is shaded
 - A source is missing: the text says so and leaves the subject out, with Try again. It never guesses
 
@@ -80,3 +80,12 @@ The same text at 18 px. The proof opens under the paragraph in full width, so th
 
 - [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md): A short list of things to do, each with its button. Figures come after.
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a message from a colleague. Good for one day, silent about anything slower than that.
+- Reached 4 of 8 goals, 0.8 presses on average, ease 3.4 of 7
+- Easy: The headline and the income sentence need no press; The numbers open right under the sentence they belong to
+- Hard: It covers yesterday only: the week’s rise in no-shows is not mentioned; The urgent line, two classes without a teacher, stands last
+- Still open: The most urgent sentence comes last, after yesterday’s results
+- Verdict: ship-with-caveats

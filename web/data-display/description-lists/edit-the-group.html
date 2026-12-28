@@ -85,11 +85,12 @@ function problem(f, v) {
   if (f.type === 'pick' && !f.opts.some(([o]) => o === v)) return `Choose a ${f.label.toLowerCase()} from the list.`;
   return '';
 }
+const seatLimit = (plan) => ({ Starter: 10, Team: 50 })[plan] ?? Infinity;
 const SECTIONS = [
   { id: 'contact', name: 'Contact', ids: ['contact', 'email', 'phone'], check: () => ({}) },
   /* Rules between two answers: the postcode has to fit the state, the seats have to fit the plan */
-  { id: 'address', name: 'Billing address', ids: ['street', 'suburb', 'state', 'postcode'], check(v) { const start = (n) => STATES.find(([x]) => x === n)?.[1].slice(-1), there = STATES.find(([n]) => start(n) === v.postcode[0]); if (!/^\d{4}$/.test(v.postcode)) return { postcode: 'A postcode has 4 digits.' }; return start(v.state) === v.postcode[0] ? {} : { postcode: `${v.state} postcodes start with ${start(v.state)}.${there ? ` ${v.postcode} is in ${there[0]}.` : ''}` }; } },
-  { id: 'plan', name: 'Plan', ids: ['plan', 'seats', 'renews'], check: (v) => (v.plan === 'Starter' && +v.seats > 10 ? { seats: 'Starter has up to 10 seats. Choose Team, or fewer seats.' } : {}) },
+  { id: 'address', name: 'Billing address', ids: ['street', 'suburb', 'state', 'postcode'], check(v) { const start = (n) => STATES.find(([x]) => x === n)?.[1].slice(-1), there = STATES.find(([n]) => start(n) === v.postcode[0]); if (!/^\d{4}$/.test(v.postcode)) return { postcode: 'A postcode has 4 digits.' }; return !start(v.state) || start(v.state) === v.postcode[0] ? {} : { postcode: `${v.state} postcodes start with ${start(v.state)}.${there ? ` ${v.postcode} is in ${there[0]}.` : ''}` }; } },
+  { id: 'plan', name: 'Plan', ids: ['plan', 'seats', 'renews', 'po'], check: (v) => (+v.seats > seatLimit(v.plan) ? { seats: `${v.plan} has up to ${seatLimit(v.plan)} seats. Choose a bigger plan, or fewer seats.` } : {}) },
 ];
 const canEdit = ui.state !== 'view-only'; let online = ui.state !== 'not-saved';
 const send = () => new Promise((yes) => setTimeout(() => yes(online), 700));
@@ -123,7 +124,7 @@ function mark(s, errors) {
 const errorsOf = (s) => { const v = values(s), own = Object.fromEntries(s.ids.map((id) => [id, v[id] === fact(id).value ? '' : problem(fact(id), v[id])]).filter(([, e]) => e)); return { ...s.check(v), ...own }; };
 async function save(s) {
   if (s.busy) return; const v = values(s), bad = errorsOf(s), first = s.ids.find((id) => bad[id]); mark(s, bad); s.tried = true;
-  if (first) { $(`#in-${first}`).focus(); const n = Object.keys(bad).length; ui.say(n > 1 ? `${n} answers need another look` : bad[first]); return; }
+  if (first) { $(`#in-${first}`).focus(); const n = Object.keys(bad).length; ui.say(n > 1 ? `${n} fields need fixing` : bad[first]); return; }
   const before = Object.fromEntries(s.ids.map((id) => [id, fact(id).value])); if (s.ids.every((id) => v[id] === before[id])) { close(s); return; }
   s.busy = true; const b = $('[data-save]', box(s)); b.setAttribute('aria-busy', true); $('[data-lost]', box(s)).hidden = true; const ok = await send(); s.busy = false; b.removeAttribute('aria-busy');
   if (!ok) { $('[data-lost]', box(s)).hidden = false; $('span', b).textContent = 'Try again'; ui.say('Not saved. Check your connection. Your changes are still here.'); online = true; return; }

@@ -51,6 +51,7 @@
   .bar > .in-bar { display: flex; align-items: stretch; gap: 24px; height: calc(var(--bar) - 1px); padding-inline: 24px 16px; }
   .bar nav { position: relative; flex: 1; min-width: 0; display: flex; } .links .ui-tab { white-space: nowrap; }
   .account { align-self: center; flex: none; width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; } .account:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); }
+  .sign-in { align-self: center; flex: none; }
   .ruler { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; height: 0; overflow: hidden; width: max-content; }
   #more-btn { gap: 4px; } #more-btn[aria-expanded="true"] { color: var(--text); }
   .more { position: relative; } .rest { position: absolute; left: 0; top: calc(100% + 5px); z-index: 11; min-width: 200px; margin: 0; padding: 4px; list-style: none; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); animation: ui-pop var(--dur-1) var(--ease-out); } .rest.is-end { left: auto; right: 0; }
@@ -104,7 +105,8 @@
     <ul class="links" id="links"></ul>
     <ul class="links ruler" id="ruler" aria-hidden="true" inert></ul>
   </nav>
-  <button type="button" class="account" data-ui-menu="me" data-ui-align="end" aria-label="Anna Keller, your account"><span class="ui-avatar ui-avatar--1" aria-hidden="true">AK</span></button>
+  <button type="button" class="account" data-ui-menu="me" data-ui-align="end" aria-label="Anna Keller, your account" data-when="in"><span class="ui-avatar ui-avatar--1" aria-hidden="true">AK</span></button>
+  <button type="button" class="ui-btn sign-in" data-sign="in" data-when="out" hidden>Sign in</button>
 </div></header>
 <!-- handfeel:component:end -->
 <main class="page" id="main" tabindex="-1"></main>
@@ -212,12 +214,13 @@
 
   /* The order on screen, and next to it who leaves first (1) and last (9) */
   const LINKS = [['products', 'Products', 8], ['orders', 'Orders', 9, 2], ['invoices', 'Invoices', 7], ['deals', 'Deals', 5], ['services', 'Services', 4], ['stores', 'Stores', 3], ['help', 'Help', 6], ['about', 'About us', 2], ['gifts', 'Gift cards', 1]];
-  const inner = ([, name, , n]) => `<span class="t" data-t="${name}">${name}</span>${n ? `<span class="ui-count">${n}<span class="ui-sr"> on their way</span></span>` : ''}`;
+  const inner = ([, name, , n]) => `<span class="t" data-t="${name}">${name}</span>${n ? `<span class="ui-count" data-when="in">${n}<span class="ui-sr"> on their way</span></span>` : ''}`;
+  const waiting = (l) => (signedIn && l[3]) || 0;
   const nav = $('#nav'), links = $('#links'), ruler = $('#ruler');
   links.innerHTML = LINKS.map((l) => `<li><a class="ui-tab" href="#${l[0]}" data-place="${l[0]}">${inner(l)}</a></li>`).join('') + `<li class="more" hidden><button type="button" class="ui-tab" id="more-btn" aria-expanded="false" aria-controls="rest"><span class="t" data-t="More">More</span><span class="ui-count" id="more-n" hidden></span><i data-ui-icon="chevron-down sm"></i></button><ul class="rest" id="rest" hidden></ul></li>`;
   ruler.innerHTML = LINKS.map((l) => `<li><span class="ui-tab">${inner(l)}</span></li>`).join('') + `<li><span class="ui-tab" style="gap:4px"><span class="t" data-t="More">More</span>${ui.icon('chevron-down', 'sm')}</span></li>`;
   const cells = [...links.children], more = cells.pop(), moreBtn = $('#more-btn'), rest = $('#rest');
-  let gone = [];
+  let gone = '';
 
   /** Works out in one go what fits, so nothing flickers. The current place never leaves. */
   function fit() {
@@ -229,10 +232,10 @@
     const list = LINKS.map((_, i) => i).filter((i) => out.has(i));
     const leaving = cells.findIndex((c, i) => out.has(i) && c.contains(document.activeElement));
     cells.forEach((c, i) => { c.hidden = out.has(i); }); more.hidden = !out.size;
-    if (String(list) !== String(gone)) {
-      gone = list; const back = rest.contains(document.activeElement);
-      rest.innerHTML = list.map((i) => `<li><a href="#${LINKS[i][0]}">${LINKS[i][1]}${LINKS[i][3] ? `<span class="ui-count">${LINKS[i][3]}</span>` : ''}</a></li>`).join('');
-      const n = list.reduce((a, i) => a + (LINKS[i][3] ?? 0), 0); $('#more-n').hidden = !n; $('#more-n').textContent = n || '';
+    if (`${list} ${signedIn}` !== gone) {
+      gone = `${list} ${signedIn}`; const back = rest.contains(document.activeElement);
+      rest.innerHTML = list.map((i) => `<li><a href="#${LINKS[i][0]}">${LINKS[i][1]}${waiting(LINKS[i]) ? `<span class="ui-count">${LINKS[i][3]}</span>` : ''}</a></li>`).join('');
+      const n = list.reduce((a, i) => a + waiting(LINKS[i]), 0); $('#more-n').hidden = !n; $('#more-n').textContent = n || '';
       if (!list.length) toggle(false); if (back && list.length) $('a', rest).focus();
     }
     if (leaving >= 0) moreBtn.focus({ focusVisible: false });

@@ -4,12 +4,12 @@
 One tab per area, such as Money or Teachers, under one shared period.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products with three to six areas that different people or moments ask about
 - Avoid when: People want one look over everything each morning: a closed tab hides trouble.
 - Gains: Each tab is short enough for one screen; An area can load, fail or be hidden by role on its own; A tab can be linked to and bookmarked
-- Costs: What is in a closed tab is not seen, so tabs have to carry marks; Two areas cannot be compared side by side; Easy to grow into ten tabs
+- Costs: What is in a closed tab is not seen, so tabs have to carry marks; Even the income question takes a press, because it is behind a tab; Easy to grow into ten tabs
 - Seen in: Metabase, Grafana
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/dashboard-with-tabs-by-area.html (add `?state=other-tab`, `?state=part-failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/dashboard-with-tabs-by-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/dashboard-with-tabs-by-area-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Title at the left, period at the right on the same line: it belongs to all tabs
-2. Row of tabs. A tab with something waiting says how much and what: "Money 4 to collect", "Teachers 2 without"
+2. Row of tabs. A tab with something waiting says how much and what: "Money 4 to collect", "Teachers 2 missing"
 3. In each tab the same order: three figures, then a chart, then one short list or table that belongs to it
 
 ## Flow
@@ -71,6 +71,15 @@ The period fills its own row, then the tabs. Marks shrink to the number. If the 
 ## Also consider
 
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md): Four key figures on top, one chart under them, one table at the end.
-- [Customisable widget dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/arrange-it-yourself.md): Add, move, resize and remove blocks until the page suits you.
+- [Customisable widget dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/arrange-it-yourself.md): Add, move, resize and remove widgets until the dashboard suits you.
 - [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
 - [Header and sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sections-on-top-pages-at-side.md) in App shells: The top bar picks an area, the sidebar shows the pages of that area.
+
+## Tested by agents, not by people
+
+- Feel: Tidy and short. The marks on the tabs do the work, because the first tab shows no trouble.
+- Reached 6 of 8 goals, 1.3 presses on average, ease 4.6 of 7
+- Easy: "Teachers 2 missing" led to the problem with the first press; The Studios tab puts all three locations beside each other
+- Hard: The income change takes a press; On a phone the marks are bare numbers: "Teachers 2"; No-shows can be traced to a location, not to a class
+- Still open: On a phone the tab marks lose their word, so 2 could be read as a total
+- Verdict: ship-with-caveats

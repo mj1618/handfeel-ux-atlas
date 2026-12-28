@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dashboards: arrange it yourself</title>
+<title>Dashboards: customisable widgets</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -23,6 +23,8 @@
   .block > header { display: flex; align-items: center; gap: 4px; height: 44px; padding: 4px 6px 0 16px; flex: none; }
   .block h2 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .block__in { flex: 1; min-height: 0; padding: 0 16px 14px; overflow: hidden; }
+  .block h2 a { display: inline-flex; align-items: center; gap: 2px; min-height: 32px; color: inherit; text-decoration: none; } .block h2 .ui-icon { color: var(--text-muted); } .block h2 a:hover { text-decoration: underline; text-underline-offset: 3px; } .is-editing h2 .ui-icon { display: none; }
+  .block h2 a:focus-visible { outline-offset: -2px; }
   .tools { display: none; }
   .is-editing .tools { display: flex; }
   .is-editing .block { border-color: var(--line-field); user-select: none; -webkit-user-select: none; }
@@ -42,7 +44,7 @@
   .spark { flex: 1; max-width: 220px; min-width: 0; align-self: end; } .spark svg { display: block; width: 100%; height: 44px; overflow: visible; } .spark .sub { text-align: right; }
   .rows { margin: 0; padding: 0; list-style: none; } .rows li { display: flex; align-items: center; gap: 12px; height: 34px; border-top: 1px solid var(--line); } .rows li:first-child { border-top: 0; }
   .rows .ui-truncate { flex: 1; } .rows time { width: 66px; white-space: nowrap; color: var(--text-muted); font-variant-numeric: tabular-nums; flex: none; } .rows .ui-num { color: var(--text-muted); }
-  .rows--two li { height: 46px; } .rows .is-none { color: var(--bad); }
+  .rows--two li { height: 46px; } .rows .is-none { color: var(--bad); display: inline-flex; align-items: center; min-height: 32px; text-underline-offset: 3px; }
   .bars li { display: grid; grid-template-columns: 88px minmax(0, 1fr) 96px; gap: 12px; height: 26px; align-items: center; } .bars { margin: 0; padding: 0; list-style: none; }
   .bars .bar { height: 10px; border-radius: 3px; background: var(--surface-2); } .bars .bar i { display: block; height: 100%; border-radius: 3px; background: var(--c1); } .bars .ui-num { text-align: right; font-size: var(--fs-13); color: var(--text-muted); }
   .bars--tall li { height: 60px; grid-template-columns: 1fr auto; row-gap: 6px; align-content: center; } .bars--tall .bar { grid-column: 1 / -1; grid-row: 2; }
@@ -56,6 +58,7 @@
   @media (max-width: 640px) {
     .ui-pagehead { padding: var(--sp-4) 0; } .ui-pagehead__actions { flex: none; } .is-editing .ui-pagehead__title { flex-basis: 100%; } .is-editing .ui-pagehead__actions { flex: 1; } .is-editing .ui-pagehead__actions > .ui-btn { flex: 1; } #std { display: none; }
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: 12px; } .block { grid-column: 1 / -1; grid-row: auto; } .block.is-half { grid-column: auto; } .block__in { overflow: visible; }
+    .block h2 a { min-height: 44px; } .block > header { height: 48px; } .rows li { height: 44px; } .rows .is-none { min-height: 44px; }
     .is-editing .grid { display: none; } .is-editing .phone { display: block; }
     .phone ol { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
     .phone li { display: flex; align-items: center; gap: 4px; min-height: 56px; padding: 0 12px 0 4px; border-top: 1px solid var(--line); } .phone li:first-child { border-top: 0; } .phone li > span { flex: 1; min-width: 0; padding-left: 8px; } .phone li.is-off > span { color: var(--text-muted); }
@@ -82,20 +85,20 @@
     <div class="ui-topbar"><span class="ui-truncate" style="padding-left:8px">Tamarisk Yoga</span><span class="ui-avatar ui-avatar--sm ui-avatar--5" style="margin-right:8px">OF</span></div>
     <div class="ui-page">
       <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Overview</h1><p class="ui-pagehead__lead" id="lead"></p></div>
-        <div class="ui-pagehead__actions" id="view"><button class="ui-btn" id="edit"><i data-ui-icon="grid"></i>Arrange</button></div>
-        <div class="ui-pagehead__actions" id="editing" hidden><button class="ui-btn" id="std">Standard page</button><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add a block</button><button class="ui-btn" id="cancel">Cancel</button><button class="ui-btn ui-btn--primary" id="done">Done</button></div></header>
-      <div class="ui-alert ui-alert--info told" id="told" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p>This is the standard page again. Nothing changes for good until you press Done.</p></div><button class="ui-btn ui-btn--sm" id="untold">Undo</button></div>
+        <div class="ui-pagehead__actions" id="view"><button class="ui-btn" id="edit"><i data-ui-icon="grid"></i>Customise</button></div>
+        <div class="ui-pagehead__actions" id="editing" hidden><button class="ui-btn" id="std">Reset to default</button><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add widget</button><button class="ui-btn" id="cancel">Cancel</button><button class="ui-btn ui-btn--primary" id="done">Done</button></div></header>
+      <div class="ui-alert ui-alert--info told" id="told" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p>This is the default dashboard again. Nothing is saved until you press Done.</p></div><button class="ui-btn ui-btn--sm" id="untold">Undo</button></div>
       <div class="grid" id="grid"></div>
       <div class="phone" id="phone"></div>
-      <div class="nothing ui-empty" id="nothing" hidden><i data-ui-icon="grid"></i><h3>This page has no blocks</h3><p>Choose what you want to see, or start from the page everybody gets.</p><div class="ui-empty__actions"><button class="ui-btn" id="std2">Use the standard page</button><button class="ui-btn ui-btn--primary" id="add2"><i data-ui-icon="plus"></i>Add a block</button></div></div>
+      <div class="nothing ui-empty" id="nothing" hidden><i data-ui-icon="grid"></i><h3>No widgets yet</h3><p>Choose what you want to see, or start from the default dashboard.</p><div class="ui-empty__actions"><button class="ui-btn" id="std2">Use the default</button><button class="ui-btn ui-btn--primary" id="add2"><i data-ui-icon="plus"></i>Add widget</button></div></div>
     </div>
   </main>
 </div>
 <nav class="ui-tabbar" aria-label="Main">
   <a href="#home" aria-current="page"><i data-ui-icon="home"></i>Home</a><a href="#timetable" data-away="Timetable"><i data-ui-icon="calendar"></i>Timetable</a><a href="#people" data-away="People"><i data-ui-icon="users"></i>People</a><a href="#more" data-away="More"><i data-ui-icon="menu"></i>More</a>
 </nav>
-<div class="ui-menu ui-menu--sheet" id="menu" popover aria-label="Block"></div>
-<dialog class="ui-dialog ui-dialog--drawer" id="shelf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a block</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="shelf" id="shelf-l"></ul></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close id="shelf-ok">Back to the page</button></div></dialog>
+<div class="ui-menu ui-menu--sheet" id="menu" popover aria-label="Widget"></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="shelf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add widget</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="shelf" id="shelf-l"></ul></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close id="shelf-ok">Back to dashboard</button></div></dialog>
 
 <script>
   /* ---- Tamarisk Yoga: three studios, 40 classes a week. The same made-up figures in every option of this type. ---- */
@@ -105,13 +108,13 @@
     const TEACHERS = ['Rosamund Achterberg', 'Dimity Falk', 'Theo Marchetti', 'Ngaire Pohatu', 'Ines Caldeira', 'Wilhelmina Oyelaran-Castellanos', 'Callum Adeyemi', 'Saskia Lindqvist'];
     // day (0 is Monday), start in minutes, name, studio, teacher, usual bookings, income per booking, running since
     const WEEK = [
-      [0, 375, 'Early flow', 1, 2, 13, 20], [0, 420, 'Vinyasa', 0, 4, 15, 20], [0, 570, 'Chair yoga for stiff backs and sore knees', 2, 1, 9, 16], [0, 735, 'Lunch break flow', 1, 3, 11, 18], [0, 1050, 'After-work vinyasa', 0, 4, 16, 20], [0, 1080, 'Evening wind-down', 1, 5, 15, 18, '2027-03-01'], [0, 1110, 'Beginners', 2, 6, 10, 17], [0, 1170, 'Yin by candlelight', 0, 2, 13, 22],
-      [1, 375, 'Early flow', 1, 2, 13, 20], [1, 420, 'Vinyasa', 0, 4, 16, 20], [1, 570, 'Slow stretch', 2, 1, 8, 18], [1, 735, 'Lunch break flow', 1, 3, 11, 18], [1, 1065, 'After-work vinyasa', 0, 4, 16, 20], [1, 1080, 'Evening wind-down', 1, 5, 15, 18, '2027-03-01'], [1, 1155, 'Beginners', 2, 6, 10, 17], [1, 1170, 'Yin by candlelight', 0, 2, 12, 22],
-      [2, 375, 'Early flow', 1, 2, 12, 20], [2, 420, 'Vinyasa', 0, 7, 14, 20], [2, 570, 'Slow stretch', 2, 1, 8, 18], [2, 735, 'Lunch break flow', 1, 3, 12, 18], [2, 1065, 'After-work vinyasa', 0, 7, 17, 20], [2, 1110, 'Strong flow', 1, 3, 13, 20], [2, 1155, 'Beginners', 2, 6, 9, 17],
-      [3, 375, 'Early flow', 1, 2, 12, 20], [3, 420, 'Vinyasa', 0, 4, 15, 20], [3, 570, 'Chair yoga for stiff backs and sore knees', 2, 1, 10, 16], [3, 735, 'Lunch break flow', 1, 3, 10, 18], [3, 1065, 'After-work vinyasa', 0, 4, 15, 20], [3, 1110, 'Yoga for pregnancy', 2, 0, 7, 19], [3, 1170, 'Yin by candlelight', 0, 2, 11, 22],
-      [4, 420, 'Vinyasa', 0, 7, 13, 20], [4, 570, 'Slow stretch', 2, 1, 8, 18], [4, 735, 'Lunch break flow', 1, 3, 13, 18], [4, 1050, 'Friday reset', 0, 0, 10, 20],
-      [5, 480, 'Vinyasa', 0, 4, 17, 20], [5, 540, 'Beginners', 2, 6, 11, 17], [5, 570, 'Strong flow', 1, 0, 14, 20], [5, 660, 'Parents and babies', 2, 0, 9, 19],
-      [6, 540, 'Slow Sunday', 0, 0, 16, 20], [6, 1020, 'Yin by candlelight', 0, 2, 14, 22]];
+      [0, 375, 'Morning yoga', 1, 2, 13, 20], [0, 420, 'Vinyasa', 0, 4, 15, 20], [0, 570, 'Chair yoga for stiff backs and sore knees', 2, 1, 9, 16], [0, 735, 'Lunchtime yoga', 1, 3, 11, 18], [0, 1050, 'Evening vinyasa', 0, 4, 16, 20], [0, 1080, 'Evening stretch', 1, 5, 15, 18, '2027-03-01'], [0, 1110, 'Beginners', 2, 6, 10, 17], [0, 1170, 'Yin yoga', 0, 2, 13, 22],
+      [1, 375, 'Morning yoga', 1, 2, 13, 20], [1, 420, 'Vinyasa', 0, 4, 16, 20], [1, 570, 'Gentle yoga', 2, 1, 8, 18], [1, 735, 'Lunchtime yoga', 1, 3, 11, 18], [1, 1065, 'Evening vinyasa', 0, 4, 16, 20], [1, 1080, 'Evening stretch', 1, 5, 15, 18, '2027-03-01'], [1, 1155, 'Beginners', 2, 6, 10, 17], [1, 1170, 'Yin yoga', 0, 2, 12, 22],
+      [2, 375, 'Morning yoga', 1, 2, 12, 20], [2, 420, 'Vinyasa', 0, 7, 14, 20], [2, 570, 'Gentle yoga', 2, 1, 8, 18], [2, 735, 'Lunchtime yoga', 1, 3, 12, 18], [2, 1065, 'Evening vinyasa', 0, 7, 17, 20], [2, 1110, 'Power yoga', 1, 3, 13, 20], [2, 1155, 'Beginners', 2, 6, 9, 17],
+      [3, 375, 'Morning yoga', 1, 2, 12, 20], [3, 420, 'Vinyasa', 0, 4, 15, 20], [3, 570, 'Chair yoga for stiff backs and sore knees', 2, 1, 10, 16], [3, 735, 'Lunchtime yoga', 1, 3, 10, 18], [3, 1065, 'Evening vinyasa', 0, 4, 15, 20], [3, 1110, 'Yoga for pregnancy', 2, 0, 7, 19], [3, 1170, 'Yin yoga', 0, 2, 11, 22],
+      [4, 420, 'Vinyasa', 0, 7, 13, 20], [4, 570, 'Gentle yoga', 2, 1, 8, 18], [4, 735, 'Lunchtime yoga', 1, 3, 13, 18], [4, 1050, 'Friday stretch', 0, 0, 10, 20],
+      [5, 480, 'Vinyasa', 0, 4, 17, 20], [5, 540, 'Beginners', 2, 6, 11, 17], [5, 570, 'Power yoga', 1, 0, 14, 20], [5, 660, 'Parents and babies', 2, 0, 9, 19],
+      [6, 540, 'Sunday yoga', 0, 0, 16, 20], [6, 1020, 'Yin yoga', 0, 2, 14, 22]];
     const dice = (seed) => { let t = Math.imul(seed ^ 0x9e3779b9, 0x85ebca6b); t = Math.imul(t ^ (t >>> 13), 0xc2b2ae35); return ((t ^ (t >>> 16)) >>> 0) / 4294967296; };
     const all = [], from = fromIso('2026-09-01');
     for (let d = from, n = 0; d < TODAY; d = addDays(d, 1), n++) {
@@ -119,14 +122,14 @@
       const season = 0.88 + 0.12 * (n / 196) + (day >= '2027-01-04' && day <= '2027-01-31' ? 0.05 : 0);
       WEEK.forEach(([w, at, name, studio, teacher, usual, price, since], i) => {
         if (w !== (d.getDay() + 6) % 7 || (since && day < since)) return;
-        const cap = CAP[studio], slump = name === 'Yin by candlelight' && day >= '2027-02-15' ? -2 : 0;
+        const cap = CAP[studio], slump = name === 'Yin yoga' && day >= '2027-02-15' ? -2 : 0;
         const booked = Math.max(2, Math.min(cap, Math.round(usual * season + slump + (dice(n * 97 + i * 13) - 0.5) * 5)));
         let missed = 0; for (let k = 0; k < booked; k++) missed += dice(n * 7919 + i * 101 + k * 31) < (at === 375 ? 0.15 : 0.045);
         all.push({ date: d, day, w, at, name, studio, teacher, cap, booked, missed, came: booked - missed, income: booked * price, isNew: !!since });
       });
     }
     // Today, 9:10 on a Tuesday morning. teacher null: nobody to teach it.
-    const today = [[375, 'Early flow', 1, 2, 14, 0, 12], [420, 'Vinyasa', 0, 7, 18, 0, 17], [570, 'Slow stretch', 2, 1, 9, 0, 2], [735, 'Lunch break flow', 1, 3, 11, 0], [1065, 'After-work vinyasa', 0, null, 16, 0], [1080, 'Evening wind-down', 1, 5, 16, 3], [1155, 'Beginners', 2, null, 10, 0], [1170, 'Yin by candlelight', 0, 2, 12, 0]]
+    const today = [[375, 'Morning yoga', 1, 2, 14, 0, 12], [420, 'Vinyasa', 0, 7, 18, 0, 17], [570, 'Gentle yoga', 2, 1, 9, 0, 2], [735, 'Lunchtime yoga', 1, 3, 11, 0], [1065, 'Evening vinyasa', 0, null, 16, 0], [1080, 'Evening stretch', 1, 5, 16, 3], [1155, 'Beginners', 2, null, 10, 0], [1170, 'Yin yoga', 0, 2, 12, 0]]
       .map(([at, name, studio, teacher, booked, waiting, came]) => ({ date: TODAY, day: '2027-03-16', w: 1, at, name, studio, teacher, cap: CAP[studio], booked, waiting, came }));
     const failed = [['Marisol Trengove', 89], ['Bartholomew Achebe-Whitlock', 89], ['Juno Castellane', 89], ['Pim Rasmussen', 49]];
     const time = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
@@ -146,20 +149,22 @@
   const weeks = (of) => Array.from({ length: 10 }, (_, i) => of(D.between(D.addDays(Y, -6 - 7 * (9 - i)), D.addDays(Y, -7 * (9 - i)))));
   const spark = (v) => { const lo = Math.min(...v) * 0.9, hi = Math.max(...v), p = v.map((n, i) => [i * 24, 40 - ((n - lo) / (hi - lo || 1)) * 36]); return `<div class="spark" role="img" aria-label="Last 10 weeks: ${v.map(D.whole).join(', ')}"><svg viewBox="0 0 216 44" preserveAspectRatio="none"><path d="M${p.map((q) => q.join(' ')).join('L')}" fill="none" stroke="var(--c1)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><span class="sub">10 weeks</span></div>`; };
   const figure = (of, show, less, extra = '') => (size) => { const a = of(week), b = of(was), d = a - b; return `<div class="pair"><div><b class="big">${show(a)}${extra}</b><span class="sub">${d ? `${show(Math.abs(d))} ${d > 0 ? 'more' : less} than the week before` : 'Same as the week before'}</span></div>${size === 'wide' ? spark(weeks(of)) : ''}</div>`; };
-  const waiting = [['Evening wind-down', 'Tonight, 6:00 pm', 3], ['After-work vinyasa', 'Wed 17 Mar, 5:45 pm', 1], ['Vinyasa', 'Sat 20 Mar, 8:00 am', 5], ['Slow Sunday', 'Sun 21 Mar, 9:00 am', 2]];
+  const waiting = [['Evening stretch', 'Tonight, 6:00 pm', 3], ['Evening vinyasa', 'Wed 17 Mar, 5:45 pm', 1], ['Vinyasa', 'Sat 20 Mar, 8:00 am', 5], ['Sunday yoga', 'Sun 21 Mar, 9:00 am', 2]];
   const BLOCKS = {
     bookings: { name: 'Bookings', what: 'How many places were booked in the last 7 days.', sizes: ['small', 'wide'], show: figure((r) => D.sum(r, 'booked'), D.whole, 'fewer') },
     income: { name: 'Income', what: 'What the last 7 days brought in.', sizes: ['small', 'wide'], show: figure((r) => D.sum(r, 'income'), D.dollars, 'less') },
     full: { name: 'Full classes', what: 'Classes without a free place.', sizes: ['small', 'wide'], show: figure(D.full, D.whole, 'fewer', ` <small>of ${week.length}</small>`) },
-    missed: { name: 'Did not come', what: 'People who booked and stayed away.', sizes: ['small', 'wide'], show: figure((r) => D.sum(r, 'missed'), D.whole, 'fewer') },
+    missed: { name: 'No-shows', what: 'People who booked and did not come.', sizes: ['small', 'wide'], show: figure((r) => D.sum(r, 'missed'), D.whole, 'fewer') },
     chart: { name: 'Bookings by day', what: 'The last 7 days beside the week before.', sizes: ['large', 'full'], show: () => '<figure class="ui-chart"></figure>', after: (el) => { const d = Array.from({ length: 7 }, (_, i) => D.addDays(Y, i - 6)), of = (x) => D.sum(D.between(x, x), 'booked'); ui.chart(el.querySelector('figure'), { type: 'bar', title: 'Bookings by day', height: 184, labels: d.map((x) => `${ui.date.DAYS[x.getDay()].slice(0, 3)} ${x.getDate()}`), series: [{ name: 'Last 7 days', values: d.map(of) }, { name: 'The week before', values: d.map((x) => of(D.addDays(x, -7))), colour: 0 }] }); } },
-    today: { name: 'Today’s classes', what: 'Time, class and how full each is.', sizes: ['tall', 'large'], show: (s) => `<ul class="rows">${D.today.slice(2).map((c) => `<li><time>${D.time(c.at)}</time><span class="ui-truncate">${esc(c.name)}</span>${s === 'tall' ? '' : `<span class="ui-num">${c.teacher === null ? '<span class="is-none">No teacher</span>' : c.booked === c.cap ? 'Full' : `${c.booked} of ${c.cap}`}</span>`}</li>`).join('')}</ul>` },
+    today: { name: 'Today’s classes', what: 'Time, class and how full each is.', sizes: ['tall', 'large'], show: (s) => `<ul class="rows">${D.today.slice(2).map((c) => `<li><time>${D.time(c.at)}</time><span class="ui-truncate">${esc(c.name)}</span>${s === 'tall' ? '' : `<span class="ui-num">${c.teacher === null ? `<a class="is-none" href="#timetable" data-away="Timetable" aria-label="No teacher for ${esc(c.name)}: find one">No teacher</a>` : c.booked === c.cap ? 'Full' : `${c.booked} of ${c.cap}`}</span>`}</li>`).join('')}</ul>` },
     studios: { name: 'Studios side by side', what: 'How much of each studio is used.', sizes: ['wide', 'tall'], show: (s) => `<ul class="bars${s === 'tall' ? ' bars--tall' : ''}">${D.STUDIOS.map((n, i) => { const r = week.filter((c) => c.studio === i), p = Math.round(D.sum(r, 'booked') / D.sum(r, 'cap') * 100); return `<li><span>${n}</span><span class="bar"><i style="width:${p}%"></i></span><span class="ui-num">${p}% booked</span></li>`; }).join('')}</ul>` },
     owed: { name: 'Payments to collect', what: 'Memberships whose card did not work.', sizes: ['small', 'wide'], show: () => '<b class="big">$316</b><span class="sub">from 4 memberships</span>' },
-    next: { name: 'Next class', what: 'What starts next, and where.', sizes: ['small', 'wide'], show: () => '<b class="big" style="font-size:20px;line-height:28px;padding-top:4px">Slow stretch</b><span class="sub" style="padding-top:4px">9:30 am, Old Bakery, 9 of 12</span>' },
+    next: { name: 'Next class', what: 'What starts next, and where.', sizes: ['small', 'wide'], show: () => '<b class="big" style="font-size:20px;line-height:28px;padding-top:4px">Gentle yoga</b><span class="sub" style="padding-top:4px">9:30 am, Old Bakery, 9 of 12</span>' },
     waiting: { name: 'Waiting list', what: 'Full classes that more people want to join.', sizes: ['tall', 'large'], show: (s) => `<ul class="rows rows--two">${waiting.map(([n, w, k]) => `<li><span class="ui-two" style="flex:1"><span>${n}</span><small>${w}</small></span><span class="ui-num" style="color:var(--text)">${k}${s === 'tall' ? '' : ' waiting'}</span></li>`).join('')}</ul>` },
     teachers: { name: 'Classes per teacher', what: 'Who taught how much in the last 7 days.', sizes: ['tall', 'large'], show: () => `<ul class="rows">${D.TEACHERS.map((n, i) => [n, week.filter((c) => c.teacher === i).length]).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([n, k]) => `<li><span class="ui-truncate">${n}</span><span class="ui-num">${k}</span></li>`).join('')}</ul>` },
   };
+  // The page a widget's title opens.
+  const OPENS = { bookings: 'Bookings', income: 'Payments', full: 'Timetable', missed: 'Reports', chart: 'Bookings', today: 'Timetable', studios: 'Reports', owed: 'Payments', next: 'Timetable', waiting: 'Bookings', teachers: 'Teachers' };
   const STANDARD = [['bookings', 'small'], ['income', 'small'], ['full', 'small'], ['missed', 'small'], ['chart', 'large'], ['today', 'large'], ['studios', 'wide'], ['owed', 'small'], ['next', 'small']];
   const KEY = 'handfeel-ui-library-arrange', copy = (x) => JSON.parse(JSON.stringify(x));
   // big: the wide page. phone: its own order, which follows the wide page until somebody changes it.
@@ -172,19 +177,19 @@
   function element(id) {
     if (els.has(id)) return els.get(id);
     const el = document.createElement('section'), b = BLOCKS[id]; el.className = 'block'; el.dataset.id = id; el.setAttribute('aria-labelledby', `h-${id}`);
-    el.innerHTML = `<header><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm grip tools" aria-pressed="false" aria-label="Move ${b.name}">${ui.icon('grip')}</button><h2 id="h-${id}">${b.name}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm more tools" aria-haspopup="menu" aria-label="Size and more: ${b.name}">${ui.icon('more')}</button></header><div class="block__in"></div><span class="corner"></span>`;
+    el.innerHTML = `<header><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm grip tools" aria-pressed="false" aria-label="Move ${b.name}">${ui.icon('grip')}</button><h2 id="h-${id}">${locked.includes(id) ? b.name : `<a href="#${OPENS[id].toLowerCase()}" data-away="${OPENS[id]}">${b.name}${ui.icon('chevron-right', 'sm')}</a>`}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm more tools" aria-haspopup="menu" aria-label="Size and more: ${b.name}">${ui.icon('more')}</button></header><div class="block__in"></div><span class="corner"></span>`;
     els.set(id, el); return el;
   }
   function fill(el, id, size) {
     if (el.dataset.size === size) return; el.dataset.size = size; const box = el.querySelector('.block__in');
     el.style.setProperty('--w', SIZE[size][1]); el.style.setProperty('--h', SIZE[size][2]);
-    box.innerHTML = locked.includes(id) ? `<p class="lock">${ui.icon('lock', 'sm')}<span>Only owners see this. Ask Odile, or take the block away.</span></p>` : BLOCKS[id].show(size);
+    box.innerHTML = locked.includes(id) ? `<p class="lock">${ui.icon('lock', 'sm')}<span>Only owners can see this. Ask an owner, or remove the widget.</span></p>` : BLOCKS[id].show(size);
   }
   const spots = () => new Map([...grid.children].map((el) => [el, [el.offsetLeft, el.offsetTop]]));
   function draw(animate) {
     const before = animate && !hf.reducedMotion ? spots() : null, focus = document.activeElement;
     const list = narrow.matches ? phoneList().filter(([, on]) => on).map(([id]) => page.big.find((b) => b[0] === id)) : page.big;
-    list.forEach(([id, size], i) => { const el = element(id); fill(el, id, size); if (grid.children[i] !== el) grid.insertBefore(el, grid.children[i] ?? null); el.classList.toggle('is-new', editing && fresh.includes(id)); el.querySelector('.block__in').inert = editing; });
+    list.forEach(([id, size], i) => { const el = element(id); fill(el, id, size); if (grid.children[i] !== el) grid.insertBefore(el, grid.children[i] ?? null); el.classList.toggle('is-new', editing && fresh.includes(id)); el.querySelector('.block__in').inert = editing; const a = el.querySelector('h2 a'); if (a) a.inert = editing; });
     while (grid.children.length > list.length) grid.lastChild.remove();
     [...grid.children].forEach((el) => { const id = el.dataset.id; if (BLOCKS[id].after && !el.querySelector('svg.ui-icon ~ svg, figure svg') && !locked.includes(id)) BLOCKS[id].after(el); });
     // On a phone two small blocks share a line; one without a partner takes the whole line.
@@ -193,7 +198,7 @@
     before?.forEach(([x, y], el) => { if (!el.isConnected) return; const dx = x - el.offsetLeft, dy = y - el.offsetTop; if (dx || dy) el.animate([{ translate: `${dx}px ${dy}px` }, { translate: '0 0' }], { duration: 200, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
     main.classList.toggle('is-editing', editing); $('view').hidden = editing || !page.big.length; $('editing').hidden = !editing;
     $('nothing').hidden = page.big.length > 0; $('phone').hidden = !page.big.length;
-    $('lead').textContent = !editing ? 'Figures are for the last 7 days, 9 to 15 March.' : narrow.matches ? 'The order on your phone. Your large screen stays as it is.' : 'Drag a block by its handle, or use its menu. Only you see this page.';
+    $('lead').textContent = !editing ? 'Figures are for the last 7 days, 9 to 15 March.' : narrow.matches ? 'The order on your phone. Your large screen stays as it is.' : 'Drag a widget by its handle, or use its menu. Only you see this dashboard.';
     if (editing) drawPhone();
   }
   function drawPhone() {
@@ -205,23 +210,23 @@
   const at = (id) => page.big.findIndex((b) => b[0] === id), place = (id) => `place ${at(id) + 1} of ${page.big.length}`;
   function move(id, to) { const from = at(id), n = Math.max(0, Math.min(page.big.length - 1, to)); if (n === from) return false; const [b] = page.big.splice(from, 1); page.big.splice(n, 0, b); draw(true); return true; }
   function resize(id, size) { page.big[at(id)][1] = size; draw(true); }
-  function start() { document.querySelectorAll('.ui-toast').forEach((x) => x.remove()); saved = copy(page); editing = true; fresh = []; draw(); $('done').focus({ focusVisible: false }); ui.say('Arranging. Nothing is saved until you press Done.'); }
+  function start() { document.querySelectorAll('.ui-toast').forEach((x) => x.remove()); saved = copy(page); editing = true; fresh = []; draw(); $('done').focus({ focusVisible: false }); ui.say('Customising. Nothing is saved until you press Done.'); }
   function stop(keep) {
     const mine = copy(page), before = saved; if (!keep) page = copy(saved); editing = false; lifted = null; $('told').hidden = true; draw(true);
     ($('view').hidden ? $('add2') : $('edit')).focus({ focusVisible: false }); if (JSON.stringify(mine) === JSON.stringify(before)) return;
     if (keep) store(); const back = (p) => { page = copy(p); store(); draw(true); };
-    if (keep) ui.toast('Saved. Only you see this page.', { action: 'Undo', onAction: () => back(before) }); else ui.toast('Your changes are gone', { kind: 'info', action: 'Bring them back', onAction: () => { start(); page = mine; draw(true); } });
+    if (keep) ui.toast('Saved. Only you see this dashboard.', { action: 'Undo', onAction: () => back(before) }); else ui.toast('Your changes are gone', { kind: 'info', action: 'Bring them back', onAction: () => { start(); page = mine; draw(true); } });
   }
   function store() { try { sessionStorage.setItem(KEY, JSON.stringify(page)); } catch { /* no storage here */ } }
   let old = null;
-  function standard() { if (!editing) start(); old = copy(page); page = { big: copy(STANDARD), phone: null }; fresh = []; draw(true); $('told').hidden = false; ui.say('This is the standard page again. Nothing is saved until you press Done.'); }
+  function standard() { if (!editing) start(); old = copy(page); page = { big: copy(STANDARD), phone: null }; fresh = []; draw(true); $('told').hidden = false; ui.say('This is the default dashboard again. Nothing is saved until you press Done.'); }
   $('edit').onclick = start; $('done').onclick = () => stop(true); $('cancel').onclick = () => stop(false); $('std').onclick = $('std2').onclick = standard;
   $('untold').onclick = () => { page = old; $('told').hidden = true; draw(true); $('std').focus({ focusVisible: false }); };
 
   /* the shelf */
   function drawShelf() {
     const free = Object.keys(BLOCKS).sort((a, b) => (at(a) >= 0) - (at(b) >= 0));
-    $('shelf-l').innerHTML = free.map((id) => `<li><div><b>${BLOCKS[id].name}</b><span class="sub">${BLOCKS[id].what}</span></div>${at(id) >= 0 ? `<span class="ui-status ui-status--done">${fresh.includes(id) ? 'Added' : 'On your page'}</span>` : `<button class="ui-btn ui-btn--sm" data-add="${id}" aria-label="Add ${BLOCKS[id].name}">Add</button>`}</li>`).join('');
+    $('shelf-l').innerHTML = free.map((id) => `<li><div><b>${BLOCKS[id].name}</b><span class="sub">${BLOCKS[id].what}</span></div>${at(id) >= 0 ? `<span class="ui-status ui-status--done">${fresh.includes(id) ? 'Added' : 'On dashboard'}</span>` : `<button class="ui-btn ui-btn--sm" data-add="${id}" aria-label="Add ${BLOCKS[id].name}">Add</button>`}</li>`).join('');
   }
   const shelf = (by) => { if (!editing) start(); fresh = []; drawShelf(); ui.open('shelf', by); };
   $('add').onclick = () => shelf($('add')); $('add2').onclick = () => shelf($('add'));
@@ -232,14 +237,14 @@
   grid.addEventListener('click', (e) => {
     const b = e.target.closest('.more'); if (!b) return; const id = b.closest('.block').dataset.id, i = at(id), size = page.big[i][1], m = $('menu');
     m.dataset.for = id; m.setAttribute('aria-label', BLOCKS[id].name);
-    m.innerHTML = `<div role="group" aria-label="Size"><div class="ui-menu__label">Size</div>${BLOCKS[id].sizes.map((s) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${s === size}" data-size="${s}">${ui.icon('check')}<span>${SIZE[s][0]}</span></button>`).join('')}</div><div class="ui-menu__sep"></div>${[['arrow-left', 'Move back one', i - 1, i], ['arrow-right', 'Move on one', i + 1, i < page.big.length - 1], ['arrow-up', 'Move to the top', 0, i], ['arrow-down', 'Move to the end', 99, i < page.big.length - 1]].map(([ic, t, to, ok]) => `<button class="ui-menu__item" data-to="${to}" ${ok ? '' : 'disabled'}>${ui.icon(ic)}<span>${t}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-off>${ui.icon('x')}<span>Take away</span></button>`;
+    m.innerHTML = `<div role="group" aria-label="Size"><div class="ui-menu__label">Size</div>${BLOCKS[id].sizes.map((s) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${s === size}" data-size="${s}">${ui.icon('check')}<span>${SIZE[s][0]}</span></button>`).join('')}</div><div class="ui-menu__sep"></div>${[['arrow-left', 'Move back one', i - 1, i], ['arrow-right', 'Move on one', i + 1, i < page.big.length - 1], ['arrow-up', 'Move to the top', 0, i], ['arrow-down', 'Move to the end', 99, i < page.big.length - 1]].map(([ic, t, to, ok]) => `<button class="ui-menu__item" data-to="${to}" ${ok ? '' : 'disabled'}>${ui.icon(ic)}<span>${t}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-off>${ui.icon('x')}<span>Remove</span></button>`;
     ui.show(m, b, { align: 'end' }); m.querySelector('.ui-menu__item').focus({ focusVisible: false });
   });
   $('menu').addEventListener('click', (e) => {
     const x = e.target.closest('.ui-menu__item'), id = $('menu').dataset.for; if (!x || x.disabled) return; const name = BLOCKS[id].name;
     if (x.dataset.size) { resize(id, x.dataset.size); ui.say(`${name} is ${SIZE[x.dataset.size][0].toLowerCase()} now`); }
     if (x.dataset.to) { move(id, +x.dataset.to); ui.say(`${name}, ${place(id)}`); els.get(id).scrollIntoView({ block: 'nearest' }); }
-    if ('off' in x.dataset) { const i = at(id), [b] = page.big.splice(i, 1); draw(true); ui.toast(`${name} taken away`, { kind: 'info', action: 'Undo', onAction: () => { if (!editing) return; page.big.splice(i, 0, b); draw(true); els.get(id).querySelector('.more').focus({ focusVisible: false }); } }); (page.big.length ? $('add') : $('add2')).focus({ focusVisible: false }); return; }
+    if ('off' in x.dataset) { const i = at(id), [b] = page.big.splice(i, 1); draw(true); ui.toast(`${name} removed`, { kind: 'info', action: 'Undo', onAction: () => { if (!editing) return; page.big.splice(i, 0, b); draw(true); els.get(id).querySelector('.more').focus({ focusVisible: false }); } }); (page.big.length ? $('add') : $('add2')).focus({ focusVisible: false }); return; }
     els.get(id).querySelector('.more').focus({ focusVisible: false });
   });
 

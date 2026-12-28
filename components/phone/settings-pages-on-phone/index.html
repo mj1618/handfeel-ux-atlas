@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings in a phone app</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { background: var(--bg); color: var(--text); font: 16px/1.3 var(--font-ui); overflow: hidden; -webkit-tap-highlight-color: transparent; }
+  .spp { position: fixed; inset: 0; overflow: hidden; }
+  .spp button, .spp input { font: inherit; color: inherit; }
+  .spp button { border: 0; background: none; padding: 0; cursor: pointer; text-align: left; touch-action: manipulation; }
+  .spp :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 8px; }
+  .spp-page { position: absolute; inset: 0; overflow-y: auto; padding: 56px 16px 110px; background: var(--bg); scrollbar-width: none; }
+  .spp-page::-webkit-scrollbar { display: none; }
+  .spp-page[hidden] { display: none; }
+  .spp h1 { margin: 0 4px 12px; font-size: 32px; line-height: 1.1; letter-spacing: -.02em; }
+  .spp-find { position: relative; margin-bottom: 22px; }
+  .spp-find svg { position: absolute; left: 13px; top: 13px; color: var(--text-muted); pointer-events: none; }
+  .spp-find input { width: 100%; height: 44px; padding: 0 12px 0 38px; border: 0; border-radius: 12px; background: var(--surface-2); appearance: none; }
+  .spp-find input::placeholder { color: var(--text-muted); opacity: 1; }
+  .spp h2 { margin: 0 16px 7px; font-size: 14px; font-weight: 600; color: var(--text-muted); }
+  .spp-group { margin-bottom: 24px; border-radius: 14px; background: var(--surface); overflow: hidden; }
+  .spp-item + .spp-item { border-top: 1px solid var(--border); }
+  .spp-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 8px 16px !important; }
+  .spp-row > span:first-child { flex: 1; min-width: 0; }
+  .spp-row small { display: block; font-size: 13.5px; color: var(--text-muted); margin-top: 1px; }
+  .spp-row small.bad { color: var(--bad); }
+  .spp-now { color: var(--text-muted); white-space: nowrap; }
+  .is-open .spp-now { color: var(--accent); font-weight: 600; }
+  .spp-sw { flex: none; width: 50px; height: 30px; border-radius: 15px; background: var(--text-muted); position: relative; transition: background var(--dur-2); }
+  .spp-sw i { position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 12px; background: var(--surface); transition: transform var(--dur-2) var(--ease-out); }
+  [aria-checked=true] > .spp-sw { background: var(--accent); }
+  [aria-checked=true] > .spp-sw i { transform: translateX(20px); background: var(--on-accent); }
+  .spp-wheel { position: relative; height: 132px; border-top: 1px solid var(--border); overflow-y: auto; scroll-snap-type: y mandatory; padding: 44px 0; scrollbar-width: none; overscroll-behavior: contain; }
+  .spp-wheel::-webkit-scrollbar { display: none; }
+  .spp-wheel button { display: block; width: 100%; height: 44px; text-align: center; font-size: 18px; color: var(--text-muted); scroll-snap-align: center; }
+  .spp-wheel [aria-selected=true] { color: var(--text); font-weight: 650; font-size: 21px; }
+  .spp-hold { position: relative; }
+  .spp-hold::after { content: ''; position: absolute; left: 12px; right: 12px; top: 45px; height: 44px; border-radius: 10px; border: 2px solid var(--accent); pointer-events: none; }
+  .spp-ask { margin-bottom: 24px; padding: 14px 16px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--warn); }
+  .spp-ask b { display: block; } .spp-ask p { margin: 3px 0 10px; font-size: 14.5px; color: var(--text-muted); }
+  .spp-ask button { min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .spp-none { padding: 30px 20px; text-align: center; color: var(--text-muted); } .spp-none b { display: block; color: var(--text); font-size: 18px; margin-bottom: 6px; }
+  .spp-toast { position: absolute; left: 16px; right: 16px; bottom: 26px; display: flex; align-items: center; gap: 8px; min-height: 54px; padding: 4px 6px 4px 18px; border-radius: 16px; background: var(--text); color: var(--bg); font-size: 15px; box-shadow: var(--shadow); transition: transform var(--dur-2) var(--ease-out), opacity var(--dur-2); }
+  .spp-toast span { flex: 1; } .spp-toast button { min-height: 44px; padding: 0 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .spp-toast[hidden] { display: none; }
+  .spp-crumb { display: inline-flex; align-items: center; min-height: 44px; margin: -14px 0 6px; padding-right: 12px !important; color: var(--accent) !important; font-weight: 600 !important; }
+  .spp-foot { margin: -14px 16px 24px; font-size: 13.5px; color: var(--text-muted); }
+  @media (prefers-reduced-motion: reduce) { .spp * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="spp">
+  <section class="spp-page" id="app" aria-label="Settings">
+    <h1>Settings</h1>
+    <div class="spp-find"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="m12.5 12.5 4 4"/></svg><input id="q" type="search" placeholder="Search settings" aria-label="Search settings" autocomplete="off"></div>
+    <div id="body"></div>
+  </section>
+  <section class="spp-page" id="sys" hidden aria-label="Phone settings">
+    <button type="button" class="spp-crumb" id="home">‹ Back to Hornbeam</button>
+    <h1 style="font-size:26px">Notifications</h1>
+    <h2>Phone settings for Hornbeam</h2>
+    <div class="spp-group"><button type="button" class="spp-row" role="switch" aria-checked="false" id="allow"><span>Allow notifications</span><span class="spp-sw"><i></i></span></button></div>
+    <p class="spp-foot">This page belongs to the phone. An app cannot switch this on by itself.</p>
+  </section>
+  <div class="spp-toast" id="toast" hidden><span id="said"></span><button type="button" id="undo">Undo</button></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const times = (a, b, s) => { const r = []; for (let m = a; m <= b; m += s) r.push(`${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`); return r; };
+  const G = [
+    ['Lessons', [
+      { id: 'len', name: 'Lesson length', opts: ['20 min', '30 min', '40 min', '45 min', '60 min', '90 min'], v: '30 min', words: 'duration time long' },
+      { id: 'first', name: 'First lesson starts', opts: times(420, 660, 15), v: '8:00 am', words: 'open hours' },
+      { id: 'last', name: 'Last lesson ends', opts: times(960, 1320, 15), v: '8:00 pm', words: 'close hours' },
+      { id: 'trial', name: 'Offer a trial lesson', on: true, words: 'free first' },
+      { id: 'online', name: 'Online lessons', on: false, words: 'video call', fails: 1 }]],
+    ['My reminders', [
+      { id: 'rem', name: 'Before each lesson', opts: ['Off', '5 min', '10 min', '15 min', '30 min', '1 hour'], v: '10 min', needs: true, words: 'notifications alerts bell' },
+      { id: 'canc', name: 'When a family cancels', on: true, needs: true, words: 'notifications alerts' }]],
+    ['Families', [
+      { id: 'free', name: 'Cancel free until', opts: ['2 hours before', 'The day before', '2 days before', 'A week before'], v: 'The day before', words: 'cancellation late notice' },
+      { id: 'pay', name: 'Days to pay', lock: '14 days', why: 'Set by the owner. Ask Tobias to change it.', words: 'invoice payment due' }]],
+  ];
+  const all = G.flatMap(([g, l]) => l.map((s) => Object.assign(s, { g })));
+  let open = null, allowed = false, timer, back = null, query = '';
+  const esc = (t) => t.replace(/[<>&"]/g, (c) => `&#${c.charCodeAt(0)};`);
+
+  function item(s, group) {
+    const sub = s.err ? `<small class="bad">${s.err}</small>` : s.needs && !allowed ? '<small>Waits for notifications</small>' : s.lock ? `<small>${s.why}</small>` : group ? `<small>${s.g}</small>` : '';
+    if (s.lock) return `<div class="spp-item"><div class="spp-row"><span>${s.name}${sub}</span><span class="spp-now">${s.lock}</span><svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.8" role="img" aria-label="Locked"><rect x="1.5" y="7" width="11" height="8" rx="2"/><path d="M4 7V4.5a3 3 0 0 1 6 0V7"/></svg></div></div>`;
+    if (!s.opts) return `<div class="spp-item"><button type="button" class="spp-row" role="switch" aria-checked="${s.on}" data-sw="${s.id}"><span>${s.name}${sub}</span><span class="spp-sw"><i></i></span></button></div>`;
+    const is = open === s.id;
+    return `<div class="spp-item ${is ? 'is-open' : ''}"><button type="button" class="spp-row" data-row="${s.id}" aria-expanded="${is}"><span>${s.name}${sub}</span><span class="spp-now">${s.v}</span></button>${is ? `<div class="spp-hold"><div class="spp-wheel" role="listbox" tabindex="0" aria-label="${s.name}" id="wheel">${s.opts.map((o) => `<button type="button" role="option" tabindex="-1" aria-selected="${o === s.v}">${o}</button>`).join('')}</div></div>` : ''}</div>`;
+  }
+  function draw() {
+    const q = query.trim().toLowerCase();
+    if (q) {
+      const hit = all.filter((s) => `${s.name} ${s.words} ${s.g}`.toLowerCase().includes(q));
+      $('body').innerHTML = hit.length ? `<div class="spp-group">${hit.map((s) => item(s, true)).join('')}</div>` : `<div class="spp-none"><b>No setting called “${esc(query.trim())}”</b>Try “cancel”, “hours” or “reminder”. School details and prices are on the website.</div>`;
+    } else {
+      $('body').innerHTML = (allowed ? '' : '<div class="spp-ask"><b>Notifications are off</b><p>Your reminders cannot reach you until this phone allows them.</p><button type="button" id="ask">Open phone settings</button></div>')
+        + G.map(([g, l]) => `<h2>${g}</h2><div class="spp-group">${l.map((s) => item(s)).join('')}</div>`).join('');
+    }
+    const w = $('wheel'); if (w) wire(w);
+  }
+  function wire(w) {
+    const s = all.find((x) => x.id === open), kids = [...w.children]; let busy = true, t;
+    w.scrollTop = s.opts.indexOf(s.v) * 44;
+    requestAnimationFrame(() => requestAnimationFrame(() => { busy = false; }));
+    const mark = (i) => kids.forEach((k, j) => k.setAttribute('aria-selected', i === j));
+    const take = () => { const i = Math.max(0, Math.min(kids.length - 1, Math.round(w.scrollTop / 44))); mark(i); if (s.opts[i] !== s.v) set(s, s.opts[i]); };
+    w.addEventListener('scroll', () => { if (busy) return; mark(Math.round(w.scrollTop / 44)); clearTimeout(t); t = setTimeout(take, 140); });
+    const go = (i) => w.scrollTo({ top: i * 44, behavior: hf.reducedMotion ? 'auto' : 'smooth' });
+    w.addEventListener('click', (e) => { const i = kids.indexOf(e.target); if (i >= 0) go(i); });
+    w.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); const i = Math.max(0, Math.min(kids.length - 1, s.opts.indexOf(s.v) + d)); w.scrollTop = i * 44; mark(i); if (s.opts[i] !== s.v) set(s, s.opts[i]); } if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); toggle(s.id); } });
+  }
+  function set(s, v) {
+    const old = s.v; s.v = v;
+    const row = document.querySelector(`[data-row="${s.id}"] .spp-now`); if (row) row.textContent = v;
+    say(`${s.name}: ${v}`, () => { s.v = old; draw(); });
+  }
+  function toggle(id) { open = open === id ? null : id; draw(); (open ? $('wheel') : document.querySelector(`[data-row="${id}"]`))?.focus({ preventScroll: true }); if (open) document.querySelector('.is-open').scrollIntoView({ block: 'nearest', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); }
+  function say(text, undo) {
+    $('said').textContent = text; back = undo; $('toast').hidden = false; hf.announce(text);
+    clearTimeout(timer); timer = setTimeout(() => { $('toast').hidden = true; }, 6000);
+  }
+  $('undo').onclick = () => { const u = back; $('toast').hidden = true; u?.(); hf.announce('Undone'); };
+  $('body').addEventListener('click', (e) => {
+    const r = e.target.closest('[data-row]'), w = e.target.closest('[data-sw]');
+    if (r) return toggle(r.dataset.row);
+    if (e.target.id === 'ask') { $('app').hidden = true; $('sys').hidden = false; $('allow').focus(); $('toast').hidden = true; return; }
+    if (!w) return;
+    const s = all.find((x) => x.id === w.dataset.sw), old = s.on;
+    s.on = !s.on; w.setAttribute('aria-checked', s.on); s.err = '';
+    if (s.fails) { // The first try has no connection: the switch goes back and says so in its own row.
+      s.fails = 0;
+      return setTimeout(() => { s.on = old; s.err = 'Not changed: no connection. Try again.'; draw(); document.querySelector(`[data-sw="${s.id}"]`)?.focus({ preventScroll: true }); hf.announce(`${s.name} not changed: no connection`); }, 700);
+    }
+    w.querySelector('small.bad')?.remove();
+    say(`${s.name}: ${s.on ? 'on' : 'off'}`, () => { s.on = old; draw(); });
+  });
+  $('q').addEventListener('input', () => { query = $('q').value; open = null; draw(); });
+  $('allow').onclick = () => { allowed = !allowed; $('allow').setAttribute('aria-checked', allowed); };
+  $('home').onclick = () => { $('sys').hidden = true; $('app').hidden = false; draw(); ($('ask') || document.querySelector('[data-row="rem"]')).focus({ preventScroll: true }); if (allowed) hf.announce('Notifications are on'); };
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sys').hidden) $('home').click(); });
+  if (hf.preview) { allowed = true; open = 'first'; }
+  draw();
+})();
+</script>
+</body>
+</html>

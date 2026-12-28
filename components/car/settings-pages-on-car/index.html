@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings in a car</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { background: var(--bg); color: var(--text); font: 22px/1.2 var(--font-ui); overflow: hidden; -webkit-tap-highlight-color: transparent; }
+  .spc { position: fixed; inset: 0; padding: 18px 24px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .spc button, .spc-gear button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; touch-action: manipulation; }
+  .spc-top { display: flex; align-items: center; gap: 16px; height: 64px; }
+  .spc-top h1 { margin: 0; font-size: 28px; }
+  .spc-mic { display: flex; align-items: center; justify-content: center; gap: 10px; height: 64px; padding: 0 22px !important; border-radius: 32px; background: var(--surface-2) !important; font-weight: 600 !important; }
+  .spc-rows { flex: 1; display: grid; grid-template-rows: repeat(5, 1fr); gap: 8px; }
+  .spc-row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 24px !important; border-radius: 14px; background: var(--surface) !important; box-shadow: inset 0 0 0 1px var(--border); }
+  .spc-row > span:first-child { font-weight: 550; }
+  .spc-val { min-width: 250px; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 26px; font-weight: 700; background: var(--accent); color: var(--on-accent); }
+  .spc-val.is-off { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 2px var(--text-muted); }
+  .spc-row[aria-disabled=true] { background: none !important; box-shadow: none; color: var(--text-muted); }
+  .spc-row[aria-disabled=true] .spc-val, .spc-val.is-go { background: none; color: var(--text-muted); justify-content: flex-end; font-weight: 500; box-shadow: none; }
+  .spc-val.is-go { color: var(--text); font-weight: 600; }
+  .spc-row.is-cur, .spc-mic.is-cur { outline: 5px solid var(--accent-2); outline-offset: 0; }
+  .spc :focus { outline: none; } .spc .is-cur:focus { outline: 5px solid var(--accent-2); }
+  .spc-say { position: absolute; left: 24px; right: 24px; bottom: 20px; min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 12px 0 28px; border-radius: 18px; background: var(--text); color: var(--bg); font-size: 24px; font-weight: 600; }
+  .spc-say[hidden] { display: none; } .spc-say button { height: 64px; padding: 0 28px; border-radius: 32px; background: var(--bg); color: var(--text); font-weight: 700; }
+  .spc-say button[hidden] { display: none; }
+  .spc-gear { position: fixed; right: 24px; top: 18px; display: flex; height: 64px; border-radius: 32px; background: var(--surface-2); font-size: 20px; z-index: 2; }
+  .spc-gear button { min-width: 108px; height: 64px; border-radius: 32px; text-align: center; font: 600 20px var(--font-ui); color: var(--text); }
+  .spc-gear button[aria-pressed=true] { background: var(--text); color: var(--bg); } .spc-gear button:focus-visible { outline: 5px solid var(--accent-2); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="spc">
+  <div class="spc-top"><h1>Settings</h1><button type="button" class="spc-mic" id="mic" data-nav><svg width="22" height="28" viewBox="0 0 22 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2" width="8" height="14" rx="4"/><path d="M2.5 12.5a8.500 8.500 0 0 0 17 0M11 21v5"/></svg><span id="micT">Say a change</span></button></div>
+  <div class="spc-rows" id="rows"></div>
+  <div class="spc-say" id="say" hidden><span id="said"></span><button type="button" id="undo">Undo</button></div>
+</main>
+<!-- handfeel:component:end -->
+<div class="spc-gear" id="gear" role="group" aria-label="The car is"><button type="button" data-g="P" aria-pressed="true">Parked</button><button type="button" data-g="D" aria-pressed="false">Driving</button></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const S = [
+    { id: 'read', name: 'Read out the next lesson', opts: ['On', 'Off'], v: 0, off: 1, say: (o) => `Next lesson is ${o === 'On' ? 'read out' : 'not read out'}` },
+    { id: 'lead', name: 'Tell me to leave', opts: ['5 min early', '10 min early', '15 min early', '20 min early'], v: 1, say: (o) => `You will hear it ${o}` },
+    { id: 'late', name: 'Running late', opts: ['Ask me first', 'Tell the family'], v: 0, say: (o) => o === 'Tell the family' ? 'Families are told when you run late' : 'You are asked before families are told' },
+    { id: 'names', name: 'Say pupils’ names aloud', opts: ['On', 'Off'], v: 1, off: 1, parked: true, say: (o) => o === 'On' ? 'Names are read aloud' : 'Names are not read aloud' },
+    { id: 'home', name: 'Where you start from', go: 'Home', parked: true },
+  ];
+  let gear = 'P', cur = 1, undo = null, timer, acc = 0;
+  const nav = () => [$('mic'), ...$('rows').children];
+  const locked = (s) => gear === 'D' && s.parked;
+  function draw(focus) {
+    $('rows').innerHTML = S.map((s) => {
+      const val = locked(s) ? 'When you park' : s.go ? s.go : s.opts[s.v];
+      return `<button type="button" class="spc-row" data-id="${s.id}" ${locked(s) ? 'aria-disabled="true"' : ''}><span>${s.name}</span><span class="spc-val ${s.go ? 'is-go' : s.off === s.v ? 'is-off' : ''}">${val}</span></button>`;
+    }).join('');
+    mark(focus);
+  }
+  function mark(focus) { nav().forEach((n, i) => n.classList.toggle('is-cur', i === cur)); if (focus && !hf.preview) nav()[cur].focus({ preventScroll: true }); }
+  function tell(text, back, ms = 5000) { undo = back || null; $('said').textContent = text; $('undo').hidden = !back; $('say').hidden = false; hf.announce(text); clearTimeout(timer); timer = setTimeout(() => { $('say').hidden = true; }, ms); }
+  function change(s, i) { const old = s.v; s.v = i; draw(true); const text = s.say(s.opts[i]); tell(text, () => { s.v = old; }, 3500); }
+  function press(s) {
+    if (locked(s)) return tell('You can change this when you park');
+    if (s.go) return tell('Sent to your phone. Type the address there.');
+    change(s, (s.v + 1) % s.opts.length);
+  }
+  $('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; cur = nav().indexOf(b); press(S.find((s) => s.id === b.dataset.id)); });
+  $('undo').onclick = () => { undo?.(); undo = null; $('say').hidden = true; draw(true); hf.announce('Changed back'); };
+  function heard(t) {
+    const w = t.toLowerCase(), n = w.match(/\b(5|10|15|20|five|ten|fifteen|twenty)\b/)?.[1], num = { five: 5, ten: 10, fifteen: 15, twenty: 20 }[n] || +n;
+    const off = /\b(off|stop|don.t|do not|never)\b/.test(w), g = (id) => S.find((s) => s.id === id);
+    $('micT').textContent = 'Say a change';
+    if (/undo|back/.test(w) && undo) return $('undo').click();
+    if (num) return change(g('lead'), [5, 10, 15, 20].indexOf(num));
+    if (/late/.test(w)) return change(g('late'), /ask/.test(w) ? 0 : 1);
+    if (/name/.test(w)) return change(g('names'), off ? 1 : 0); // by voice this is safe while driving too
+    if (/read|lesson/.test(w)) return change(g('read'), off ? 1 : 0);
+    tell('Try “leave 15 minutes early” or “stop reading lessons”');
+  }
+  hf.on('voice', heard);
+  let turn = 0;
+  $('mic').onclick = () => { cur = 0; mark(true); if ($('micT').textContent === 'Listening') return; $('micT').textContent = 'Listening'; setTimeout(() => { if ($('micT').textContent === 'Listening') heard(['Leave 15 minutes early', 'Stop reading out lessons', 'Tell families when I am late'][turn++ % 3]); }, 1400); };
+  function move(d) { cur = Math.max(0, Math.min(nav().length - 1, cur + d)); mark(true); }
+  addEventListener('wheel', (e) => { e.preventDefault(); acc += e.deltaY; while (Math.abs(acc) >= 40) { const d = Math.sign(acc); acc -= d * 40; move(d); } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); return move(e.key === 'ArrowDown' ? 1 : -1); }
+    if (e.key === 'Escape') { if (!$('say').hidden && undo) $('undo').click(); else $('say').hidden = true; }
+    if (e.key === 'Enter' && (document.activeElement === document.body)) nav()[cur].click();
+  });
+  $('gear').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; gear = b.dataset.g; for (const x of $('gear').children) x.setAttribute('aria-pressed', x === b); $('say').hidden = true; draw(); hf.announce(gear === 'D' ? 'Driving. Two settings are locked' : 'Parked. All settings are open'); };
+  draw();
+  if (hf.preview) { $('gear').children[1].click(); cur = 2; draw(); setInterval(() => { if (hf.paused) return; const s = S[1]; s.v = (s.v + 1) % 4; draw(); }, 2200); }
+})();
+</script>
+</body>
+</html>

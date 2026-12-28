@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings on a watch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { background: var(--bg); color: var(--text); font: 15px/1.2 var(--font-ui); overflow: hidden; -webkit-tap-highlight-color: transparent; }
+  .spw { position: fixed; inset: 0; }
+  .spw button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+  .spw button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .spw-view { position: absolute; inset: 0; transition: transform var(--dur-2) var(--ease-out), opacity var(--dur-2); }
+  .spw-view[hidden] { display: none; }
+  .spw-list { overflow-y: auto; padding: 10px 8px 26px; scrollbar-width: none; overscroll-behavior: contain; }
+  .spw-list::-webkit-scrollbar { display: none; }
+  .spw-top { display: flex; justify-content: space-between; align-items: center; padding: 2px 10px 8px; font-weight: 650; }
+  .spw-top time { font-weight: 500; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .spw-row { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 54px; margin-bottom: 5px; padding: 7px 12px !important; border-radius: 15px; background: var(--surface) !important; text-align: left; box-shadow: inset 0 0 0 1px var(--border); }
+  .spw-row > span:first-child { flex: 1; min-width: 0; }
+  .spw-row b { display: block; font-weight: 600; font-size: 15px; }
+  .spw-row small { display: block; margin-top: 2px; font-size: 13.5px; color: var(--accent); font-weight: 600; }
+  .spw-sw { flex: none; width: 40px; height: 24px; border-radius: 12px; background: var(--text-muted); position: relative; transition: background var(--dur-1); }
+  .spw-sw i { position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 9px; background: var(--surface); transition: transform var(--dur-1); }
+  [aria-checked=true] .spw-sw { background: var(--accent); }
+  [aria-checked=true] .spw-sw i { transform: translateX(16px); background: var(--on-accent); }
+  .spw-more { text-align: center; padding: 8px 8px 2px; font-size: 13px; line-height: 1.3; color: var(--text-muted); }
+  .spw-more button { display: block; width: 100%; min-height: 42px; margin-top: 6px; border-radius: 21px; background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 14px; }
+  .spw-one { display: flex; flex-direction: column; background: var(--bg); }
+  .spw-back { display: flex; align-items: center; gap: 4px; min-height: 42px; padding: 4px 40px 0 10px !important; font-weight: 650 !important; text-align: left; }
+  .spw-mid { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 34px 0 16px; }
+  .spw-val { font-size: 46px; line-height: 1; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .spw-val.is-word { font-size: 35px; }
+  .spw-val em { font-style: normal; font-size: 19px; letter-spacing: 0; font-weight: 600; }
+  .spw-note { margin-top: 7px; font-size: 13.5px; line-height: 1.25; color: var(--text-muted); min-height: 34px; }
+  .spw-track { position: absolute; right: 8px; top: 58px; bottom: 74px; width: 9px; border-radius: 5px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
+  .spw-track i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 5px; background: var(--accent); transition: height var(--dur-1) var(--ease-out); min-height: 9px; }
+  .spw-pad { display: grid; grid-template-columns: 52px 1fr 52px; gap: 6px; padding: 0 10px 12px; }
+  .spw-pad button { height: 50px; border-radius: 25px; background: var(--surface-2); font-size: 26px; font-weight: 500; }
+  .spw-pad button[aria-disabled=true] { color: var(--text-muted); }
+  .spw-pad .spw-was { font-size: 13.5px; font-weight: 600; line-height: 1.15; background: none; color: var(--accent); }
+  .spw-pad .spw-was[disabled] { color: var(--text-muted); cursor: default; font-weight: 500; }
+  @media (prefers-reduced-motion: reduce) { .spw * { transition: none !important; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="spw">
+  <section class="spw-view spw-list" id="list" aria-label="Settings">
+    <div class="spw-top"><span>Settings</span><time>10:09</time></div>
+    <div id="rows"></div>
+    <p class="spw-more" style="margin:0"><span id="moreText">Prices, holidays and the rest are on your phone.</span><button type="button" id="phone">Open on phone</button></p>
+  </section>
+  <section class="spw-view spw-one" id="one" hidden aria-label="One setting">
+    <button type="button" class="spw-back" id="back"><svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M10 3 4 9l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="name"></span></button>
+    <div class="spw-mid" id="dial" role="slider" tabindex="0"><div class="spw-val" id="val"></div><div class="spw-note" id="note"></div></div>
+    <div class="spw-track" aria-hidden="true"><i id="fill"></i></div>
+    <div class="spw-pad"><button type="button" id="less" aria-label="Less">−</button><button type="button" class="spw-was" id="was"></button><button type="button" id="plus" aria-label="More">+</button></div>
+  </section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const clock = (m) => `${Math.floor((m + 660) / 60) % 12 + 1}:${String(m % 60).padStart(2, '0')}`;
+  const S = [
+    { id: 'tap', name: 'Next lesson', opts: [0, 5, 10, 15, 20, 30], v: 2, big: (o) => o ? `${o}<em> min</em>` : 'Off', word: (o) => !o, row: (o) => o ? `${o} min before` : 'Off', note: (o) => o ? 'A tap on your wrist before each lesson.' : 'No tap before lessons.' },
+    { id: 'force', name: 'Tap strength', opts: ['Light', 'Normal', 'Strong'], v: 1, big: (o) => o, word: () => true, row: (o) => o, note: () => 'You feel it as you choose.' },
+    { id: 'quiet', name: 'Quiet from', opts: Array.from({ length: 21 }, (_, i) => 1020 + i * 15), v: 12, big: (o) => `${clock(o)}<em> pm</em>`, word: () => false, row: (o) => `${clock(o)} pm`, note: () => 'No taps until 7:00 am.' },
+    { id: 'names', name: 'Show pupils’ names', on: true, yes: 'On', no: 'Off, initials only' },
+  ];
+  let open = null, was = 0, accum = 0;
+
+  function rows() {
+    $('rows').innerHTML = S.map((s, i) => s.opts
+      ? `<button type="button" class="spw-row" data-i="${i}"><span><b>${s.name}</b><small>${s.row(s.opts[s.v])}</small></span></button>`
+      : `<button type="button" class="spw-row" role="switch" aria-checked="${s.on}" data-i="${i}"><span><b>${s.name}</b><small>${s.on ? s.yes : s.no}</small></span><span class="spw-sw"><i></i></span></button>`).join('');
+  }
+  function paint() {
+    const s = open, o = s.opts[s.v], max = s.opts.length - 1;
+    $('name').textContent = s.name;
+    $('val').innerHTML = s.big(o); $('val').classList.toggle('is-word', s.word(o));
+    $('note').textContent = s.note(o);
+    $('fill').style.height = `${s.v / max * 100}%`;
+    $('less').setAttribute('aria-disabled', s.v === 0); $('plus').setAttribute('aria-disabled', s.v === max);
+    const changed = s.v !== was;
+    $('was').disabled = !changed;
+    $('was').innerHTML = changed ? `Back to<br>${s.row(s.opts[was]).replace(' before', '')}` : 'Saves as<br>you turn';
+    const d = $('dial');
+    d.setAttribute('aria-label', s.name); d.setAttribute('aria-valuemin', 0); d.setAttribute('aria-valuemax', max); d.setAttribute('aria-valuenow', s.v); d.setAttribute('aria-valuetext', s.row(o));
+  }
+  function step(n) {
+    if (!open) return;
+    const next = Math.max(0, Math.min(open.opts.length - 1, open.v + n));
+    if (next === open.v) { if (!hf.reducedMotion) $('val').animate([{ transform: 'none' }, { transform: `translateY(${n > 0 ? -5 : 5}px)` }, { transform: 'none' }], 160); return; }
+    open.v = next; paint();
+    if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(open.id === 'force' ? [12, 30, 60][next] : 6);
+    if (open.id === 'force' && !hf.reducedMotion) $('val').animate([0, 1, -1, 0].map((x) => ({ transform: `translateX(${x * (next + 1) * 2}px)` })), 140);
+    if (document.activeElement !== $('dial')) hf.announce(`${open.name}: ${open.row(open.opts[next])}`);
+  }
+  function enter(i, focus = true) {
+    open = S[i]; was = open.v; paint();
+    $('list').hidden = true; $('one').hidden = false;
+    if (!hf.reducedMotion && focus) $('one').animate([{ transform: 'translateX(40px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 200, easing: 'ease-out' });
+    if (focus && !hf.preview) $('dial').focus({ preventScroll: true });
+  }
+  let top = 0;
+  function leave() {
+    if (!open) return;
+    const i = S.indexOf(open); open = null; rows();
+    $('one').hidden = true; $('list').hidden = false; $('list').scrollTop = top;
+    if (!hf.preview) $('rows').children[i].focus({ preventScroll: true });
+  }
+  $('rows').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-i]'); if (!b) return;
+    const s = S[b.dataset.i];
+    if (s.opts) { top = $('list').scrollTop; return enter(+b.dataset.i); }
+    s.on = !s.on; b.setAttribute('aria-checked', s.on); b.querySelector('small').textContent = s.on ? s.yes : s.no;
+  });
+  $('less').onclick = () => step(-1); $('plus').onclick = () => step(1); $('back').onclick = leave;
+  $('was').onclick = () => { open.v = was; paint(); hf.announce(`Back to ${open.row(open.opts[was])}`); $('dial').focus({ preventScroll: true }); };
+  let tries = 0;
+  $('phone').onclick = () => {
+    const t = tries++ ? 'Opened on your phone.' : 'Your phone is out of reach. Bring it closer.';
+    $('moreText').textContent = t; $('phone').textContent = tries > 1 ? 'Open again' : 'Try again'; hf.announce(t);
+    $('list').scrollTop = 999;
+  };
+  addEventListener('wheel', (e) => {
+    e.preventDefault();
+    if (!open) { $('list').scrollTop += e.deltaY; return; }
+    accum += e.deltaY;
+    while (Math.abs(accum) >= 40) { const d = Math.sign(accum); accum -= d * 40; step(-d); }
+  }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') return leave();
+    const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    if (open) return step(d);
+    const all = [...$('list').querySelectorAll('button')], at = all.indexOf(document.activeElement);
+    const next = all[Math.max(0, Math.min(all.length - 1, at < 0 ? 0 : at - d))];
+    next.focus(); next.scrollIntoView({ block: 'nearest' });
+  });
+  // Drag up and down on the value works like the crown.
+  let y0 = null;
+  $('dial').style.touchAction = 'none';
+  $('dial').addEventListener('pointerdown', (e) => { y0 = e.clientY; $('dial').setPointerCapture(e.pointerId); });
+  $('dial').addEventListener('pointermove', (e) => { if (y0 === null) return; while (Math.abs(y0 - e.clientY) >= 16) { const d = Math.sign(y0 - e.clientY); y0 -= d * 16; step(d); } });
+  for (const t of ['pointerup', 'pointercancel']) $('dial').addEventListener(t, () => { y0 = null; });
+
+  rows();
+  if (hf.preview) {
+    enter(0, false); was = 1; paint();
+    let k = 0; setInterval(() => { if (hf.paused || hf.reducedMotion) return; step([1, 1, -1, -1][k++ % 4]); }, 1600);
+  }
+})();
+</script>
+</body>
+</html>

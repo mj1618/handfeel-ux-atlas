@@ -27,7 +27,7 @@ body { background: var(--surface); }
   .val { user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; } .val.is-code { font-family: var(--font-mono); font-size: 15px; letter-spacing: .06em; }
   .row:last-child { border-bottom: 0; }
   .dots { font-size: 20px; line-height: 16px; letter-spacing: .08em; color: var(--text-muted); }
-  .note { display: block; margin-top: 2px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .note.is-bad { color: var(--bad); } .note .ui-num { display: inline-block; min-width: 2ch; text-align: right; }
+  .note { display: block; margin-top: 2px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .note.is-bad { color: var(--bad); } .note.is-side { display: inline; margin: 0 0 0 10px; white-space: nowrap; } .note .ui-num { display: inline-block; min-width: 2ch; text-align: right; }
   .acts { display: flex; justify-content: flex-end; gap: 6px; min-height: 32px; align-items: center; } .acts .ui-btn { min-width: 68px; } .acts .copy { min-width: 88px; } .copyall { min-width: 132px; }
   @media (max-width: 640px) {
     .row { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 0; align-items: center; } .row dt { padding: 0; font-size: var(--fs-13); } .row dd.v { padding: 2px 0 0; grid-row: 2; font-size: var(--fs-16); line-height: 22px; }
@@ -71,7 +71,7 @@ const soon = (f) => { if (!f.value || !['renews', 'ends'].includes(f.id)) return
 /* Values people paste somewhere else: a bank, an invoice, a settings file */
 const SECS = [
   { id: 'bank', name: 'Bank details', all: 'Copy all 4', rows: [['Account name', 'Northgate Dental Pty Ltd'], ['BSB', '000-417', { plain: '000417', said: 'without the dash' }], ['Account number', '0041 7700 22', { plain: '0041770022', said: 'without spaces' }], ['Reference', 'INV-2046']] },
-  { id: 'keys', name: 'API keys', rows: [['Public key', 'demo_public_7f3kq0c2m9'], ['Secret key', 'demo_secret_x81vp4tz6w5n', { secret: true, last: 'Last viewed by Daniel Ortiz, 2 December' }], ['Webhook secret', '', { secret: true, locked: true }]] },
+  { id: 'keys', name: 'API keys', rows: [['Public key', 'demo_public_7f3kq0c2m9', { code: true }], ['Secret key', 'demo_secret_x81vp4tz6w5n', { secret: true, last: 'Last viewed by Daniel Ortiz, 2 December' }], ['Webhook secret', '', { secret: true, locked: true }]] },
 ].map((s) => ({ ...s, rows: s.rows.map(([label, value, o], i) => ({ key: `${s.id}${i}`, label, value, plain: o?.plain ?? value, ...o })) }));
 const ROWS = SECS.flatMap((s) => s.rows), HOLD = 30; let blocked = ui.state === 'blocked', reach = ui.state !== 'not-shown';
 const DOTS = '••••••••••••'; // always twelve, whatever the length, so the dots give nothing away
@@ -79,9 +79,9 @@ const DOTS = '••••••••••••'; // always twelve, whatever 
 $('#secs').innerHTML = SECS.map((s) => `<section class="ui-card" aria-labelledby="h-${s.id}"><div class="ui-card__head"><h2 class="title" id="h-${s.id}">${s.name}</h2>${s.all ? `<button type="button" class="ui-btn ui-btn--sm copyall" data-all="${s.id}">${icon('copy', 'sm')}<span>${s.all}</span></button>` : ''}</div>
   <dl class="rows">${s.rows.map((r) => `<div class="row" data-row="${r.key}"><dt>${r.label}</dt><dd class="v"></dd><dd class="acts"></dd></div>`).join('')}</dl></section>`).join('');
 const at = (r) => $(`[data-row="${r.key}"]`);
-function draw(r, note = '', bad) {
+function draw(r, note = '', bad, side) { // side: beside the value, so no row moves under the pointer
   const hidden = r.secret && !r.left, said = note || (r.locked ? (r.asked ? 'Request sent to the admins.' : 'Only admins can view this.') : r.secret ? (r.left ? `Hides in <span class="ui-num">${r.left}</span> seconds` : r.last) : '');
-  $('.v', at(r)).innerHTML = `${hidden ? `<span class="dots" aria-hidden="true">${DOTS}</span><span class="ui-sr">Hidden</span>` : `<span class="val${r.secret ? ' is-code' : ''}">${esc(r.value)}</span>`}${said ? `<span class="note${bad ? ' is-bad' : ''}">${said}</span>` : ''}`;
+  $('.v', at(r)).innerHTML = `${hidden ? `<span class="dots" aria-hidden="true">${DOTS}</span><span class="ui-sr">Hidden</span>` : `<span class="val${r.secret || r.code ? ' is-code' : ''}">${esc(r.value)}</span>`}${said ? `<span class="note${bad ? ' is-bad' : ''}${side ? ' is-side' : ''}">${said}</span>` : ''}`;
 }
 function buttons(r) {
   $('.acts', at(r)).innerHTML = r.locked ? (r.asked ? '' : `<button type="button" class="ui-btn ui-btn--sm" data-act="ask" aria-label="Request access to the ${r.label.toLowerCase()}">Request access</button>`)
@@ -97,7 +97,7 @@ async function toClipboard(text) {
 /* "Copied" stands in the button that was pressed, for two seconds, at the same width */
 function copied(b, words) { clearTimeout(b.timer); b.usual ??= b.innerHTML; b.innerHTML = `${icon('check', 'sm')}<span>Copied</span>`; ui.say(words); b.timer = setTimeout(() => { b.innerHTML = b.usual; }, 2000); }
 async function copy(r, b) {
-  if (await toClipboard(r.plain)) { if (r.said) draw(r, `Copied ${r.said}`); copied(b, `${r.label} copied${r.said ? ` ${r.said}` : r.secret && !r.left ? ', still hidden' : ''}`); return; }
+  if (await toClipboard(r.plain)) { if (r.said) draw(r, `Copied ${r.said}`, false, true); copied(b, `${r.label} copied${r.said ? ` ${r.said}` : r.secret && !r.left ? ', still hidden' : ''}`); return; }
   if (r.secret && !r.left) { draw(r, 'Your browser blocked copying. Press Show, then select it.', true); }
   else { draw(r, `Your browser blocked copying. The value is selected, press ${ui.keyText('mod+c')}.`, true); getSelection().selectAllChildren($('.val', at(r))); }
   ui.say($('.note', at(r)).textContent);

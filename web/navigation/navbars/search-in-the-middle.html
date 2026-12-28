@@ -67,6 +67,7 @@
   .find .ui-kbd { margin-right: 4px; } .find:focus-within .ui-kbd, .find.has-words .ui-kbd { display: none; } .find:not(.has-words) #clear { display: none; }
   .hits { position: absolute; inset: calc(100% + 6px) 0 auto; z-index: 12; max-height: min(520px, calc(100dvh - 88px)); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); overflow-y: auto; }
   .hits .ui-option { min-height: 40px; scroll-margin: 40px; } .hits .ui-option .ui-art { width: 40px; height: 30px; flex: none; margin: 0 -2px; } .hits .ui-option .ui-icon { margin: 0 8px; } .hits .to-all { font-weight: var(--fw-medium); }
+  .to-pages { margin: 0; padding: 0; list-style: none; } .to-pages a { display: inline-flex; align-items: center; min-height: 32px; }
   .gear .walk-on { display: contents; } .page .lead { color: var(--text-muted); } .no-hits { padding-block: 24px; max-width: 56ch; } .no-hits ul { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
   @media (max-width: 1040px) and (min-width: 761px) { .brand .long { display: none; } .brand .short { display: inline; } }
 
@@ -74,7 +75,7 @@
   @media (max-width: 760px) {
     :root { --bar: 112px; }
     .bar > .wrap { grid-template: 55px 56px / minmax(0, 1fr) auto; gap: 0 8px; } .find { grid-area: 2 / 1 / 3 / 3; align-self: start; } .find .ui-control { height: 44px; } .find .ui-kbd { display: none; } .find .ui-control > .ui-btn { --_h: 36px; }
-    #menu-btn { display: inline-flex; margin-right: -8px; } .account, .end nav { display: none; } .brand .long { display: none; } .brand .short { display: inline; } .sheet { inset-block-start: 56px; z-index: 11; }
+    .to-pages a { min-height: 44px; } #menu-btn { display: inline-flex; margin-right: -8px; } .account, .end nav { display: none; } .brand .long { display: none; } .brand .short { display: inline; } .sheet { inset-block-start: 55px; z-index: 11; border-top: 1px solid var(--line); }
     .is-finding .bar { border: 0; } .is-finding .bar > .wrap { grid-template: 64px / minmax(0, 1fr) auto; height: 64px; } .is-finding :is(.brand, .end) { display: none; } .is-finding .find { grid-area: 1 / 1; align-self: center; position: static; } .is-finding #cancel { display: inline-flex; grid-area: 1 / 2; margin-right: -4px; }
     .is-finding .hits { position: fixed; inset: 64px 0 0; max-height: none; padding: 0 8px 24px; border-radius: 0; box-shadow: none; border-top: 1px solid var(--line); } .is-finding .hits .ui-option { min-height: 52px; } .is-finding { overflow: hidden; }
   }
@@ -234,17 +235,20 @@
   const START = 'start', q = $('#q'), hits = $('#hits'), form = $('#find');
 
   /* ---- What can be found. Extra words are what people type for the same thing. ---- */
-  const MORE = { chairs: 'chairs seat seating furniture', desks: 'desks tables table furniture', storage: 'cabinets cupboards drawers furniture', lamps: 'lamps light lights', monitors: 'monitors screen screens display', keyboards: 'keyboards mice', audio: 'headsets headphones', printers: 'printers scanner', paper: 'printer', ink: 'cartridge cartridges printer toners', pens: 'pens stationery', notebooks: 'notebooks stationery', coffee: 'kitchen cups', cleaning: 'kitchen cleaner' };
+  const MORE = { chairs: 'chairs seat seating furniture', desks: 'desks tables table furniture', storage: 'storage cabinets cupboards drawers files folders furniture', lamps: 'lamps light lights', monitors: 'monitors screen screens display', keyboards: 'keyboards mice', audio: 'headsets headphones', printers: 'printers scanner', paper: 'printer', ink: 'cartridge cartridges printer toners', pens: 'pens stationery', notebooks: 'notebooks stationery', coffee: 'kitchen cups', cleaning: 'kitchen cleaner' };
   const ORDERS = [['Order 4182', 'Standing desk, 140 cm', 'On its way'], ['Order 4190', 'Copy paper, 5 reams', 'Being packed'], ['Order 4129', 'Two mesh office chairs', 'Delivered'], ['Order 4098', 'Black toner', 'Delivered']];
+  // The pages of the site are found too, also by the words people have for them
+  const PLACES = [['orders', 'Orders', 'delivery deliveries parcels tracking'], ['invoices', 'Invoices', 'bills billed charged payments paid'], ['details', 'Your details', 'account address phone profile'], ['team', 'Team', 'people users']];
   const text = (i) => `${i.name} ${i.note} ${MORE[i.kind]}`;
-  const find = (w) => ({ products: ITEMS.filter((i) => ui.matches(text(i), w)).sort((a, b) => ui.matches(b.name, w) - ui.matches(a.name, w)), orders: signedIn ? ORDERS.filter((x) => ui.matches(`${x[0]} ${x[1]} orders`, w)) : [], help: HELP.filter((x) => ui.matches(x[0], w)) });
+  const find = (w) => ({ products: ITEMS.filter((i) => ui.matches(text(i), w)).sort((a, b) => ui.matches(b.name, w) - ui.matches(a.name, w)), orders: signedIn ? ORDERS.filter((x) => ui.matches(`${x[0]} ${x[1]} orders`, w)) : [], help: HELP.filter((x) => ui.matches(x[0], w)), places: signedIn ? PLACES.filter((x) => ui.matches(`${x[1]} ${x[2]}`, w)) : [] });
+  const count = (f) => f.products.length + f.orders.length + f.help.length + f.places.length;
   let recent = ['desk lamp', 'order 4129'];
   const link = (w) => `#search/${encodeURIComponent(w)}`;
   const tryThese = `<ul>${['chair', 'desk', 'printer', 'paper'].map((w) => `<li><a class="ui-btn" href="${link(w)}">${w}</a></li>`).join('')}</ul>`;
   PAGES.start = () => ['Home', `<h1>Often ordered</h1><p>Delivered in two days.</p>${grid(['mesh-office-chair', 'standing-desk-140-cm', '27-inch-monitor', 'laser-printer', 'copy-paper-5-reams', 'desk-lamp', 'headset-with-microphone', 'coffee-beans-1-kg'].map((id) => ITEMS.find((i) => i.id === id)))}`];
   PAGES.search = (w) => {
-    const { products, orders, help } = find(w), n = products.length + orders.length + help.length, name = ui.escape(w);
-    return [n ? `${plural(n, 'result')} for ${w}` : `Nothing found for ${w}`, n ? `<h1>${plural(n, 'result')} for “${name}”</h1>${products.length ? grid(products) : ''}${orders.length ? `<h2>Orders</h2><ul class="ui-list trips">${orders.map((o) => bill(o[0], o[1], '', o[2])).join('')}</ul>` : ''}${help.length ? `<h2>Help</h2><div class="ui-accordion" style="max-width:720px">${help.map(([h, a]) => `<details open><summary>${h}</summary><p>${a}</p></details>`).join('')}</div>` : ''}`
+    const f = find(w), { products, orders, help, places } = f, n = count(f), name = ui.escape(w);
+    return [n ? `${plural(n, 'result')} for ${w}` : `Nothing found for ${w}`, n ? `<h1>${plural(n, 'result')} for “${name}”</h1>${places.length ? `<h2>Pages</h2><ul class="to-pages">${places.map(([id, t]) => `<li><a class="ui-link" href="#${id}">${t}</a></li>`).join('')}</ul>` : ''}${products.length ? grid(products) : ''}${orders.length ? `<h2>Orders</h2><ul class="ui-list trips">${orders.map((o) => bill(o[0], o[1], '', o[2])).join('')}</ul>` : ''}${help.length ? `<h2>Help</h2><div class="ui-accordion" style="max-width:720px">${help.map(([h, a]) => `<details open><summary>${h}</summary><p>${a}</p></details>`).join('')}</div>` : ''}`
       : `<h1>Nothing found for “${name}”</h1><div class="no-hits"><p style="margin:0" class="lead">Check the spelling, or try a more general word.</p>${tryThese}</div>`];
   };
 
@@ -260,8 +264,8 @@
       hits.innerHTML = (recent.length ? label('Recent searches') + recent.map((r) => row(link(r), `${ui.icon('history')}<span class="ui-option__text">${ui.escape(r)}</span>`)).join('') : '')
         + label('Popular') + [['chairs', 'Office chairs', 'chair'], ['desks', 'Desks and tables', 'desk c4'], ['monitors', 'Monitors', 'screen'], ['paper', 'Copy paper', 'paper']].map(([id, t, art]) => row(`#products/${id}`, `${pic(...art.split(' '))}<span class="ui-option__text">${t}</span>`)).join('');
     } else {
-      const { products, orders, help } = find(w), n = products.length + orders.length + help.length, m = (t) => ui.mark(t, w);
-      hits.innerHTML = n ? (products.length ? label('Products') + products.slice(0, 5).map((i) => row(`#item/${i.id}`, `${pic(...i.art.split(' '))}<span class="ui-two"><span>${m(i.name)}</span><small>${i.note}</small></span>`, `$${i.price}`)).join('') : '')
+      const f = find(w), { products, orders, help, places } = f, n = count(f), m = (t) => ui.mark(t, w);
+      hits.innerHTML = n ? (places.length ? label('Pages') + places.slice(0, 2).map(([id, t]) => row(`#${id}`, `${ui.icon('file')}<span class="ui-option__text">${m(t)}</span>`)).join('') : '') + (products.length ? label('Products') + products.slice(0, 5).map((i) => row(`#item/${i.id}`, `${pic(...i.art.split(' '))}<span class="ui-two"><span>${m(i.name)}</span><small>${i.note}</small></span>`, `$${i.price}`)).join('') : '')
         + (orders.length ? label('Orders') + orders.slice(0, 2).map((x) => row('#orders', `${ui.icon('box')}<span class="ui-two"><span>${m(x[0])}</span><small>${m(x[1])}</small></span>`, x[2])).join('') : '') + (help.length ? label('Help') + help.slice(0, 2).map((x) => row('#help', `${ui.icon('help')}<span class="ui-option__text">${m(x[0])}</span>`)).join('') : '')
         + row(link(w), `${ui.icon('search')}<span class="ui-option__text">See ${n === 1 ? 'the one result' : `all ${n} results`}</span>`, '', 'to-all')
         : `<p class="ui-listbox__none">Nothing found for “${ui.escape(w)}”. Try “chair”, “desk” or “paper”.</p>`;
@@ -272,7 +276,8 @@
   function show() { if (!isOpen()) before = q.value; hits.hidden = false; q.setAttribute('aria-expanded', true); document.documentElement.classList.toggle('is-finding', small.matches); draw(); }
   function hide() { hits.hidden = true; on = -1; q.setAttribute('aria-expanded', false); q.removeAttribute('aria-activedescendant'); document.documentElement.classList.remove('is-finding'); }
   function pick(i) { const l = opts(); if (!l.length) return; on = (i + l.length) % l.length; l.forEach((o, n) => { o.classList.toggle('is-active', n === on); o.setAttribute('aria-selected', n === on); }); q.setAttribute('aria-activedescendant', l[on].id); l[on].scrollIntoView({ block: 'nearest' }); }
-  function go(href) { hide(); q.blur(); if (location.hash === href) route(); else location.hash = href; }
+  function go(href) { hide(); $('#main').focus({ preventScroll: true }); // on to the results, so Tab goes into them
+    if (location.hash === href) route(); else location.hash = href; }
   const put = (w) => { q.value = w; form.classList.toggle('has-words', !!w); };
   let fresh = false; // a press that brings the field or the list up selects the old words, so typing replaces them
   q.addEventListener('focus', () => { show(); q.select(); fresh = true; }); q.addEventListener('click', () => { if (!isOpen()) { show(); fresh = true; } if (fresh) q.select(); fresh = false; }); q.addEventListener('input', () => { if (!isOpen()) show(); else draw(); });
@@ -290,7 +295,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.closest('input, textarea, select')) { e.preventDefault(); q.focus(); } });
 
   /* The words stay in the field on the results page, and on a thing opened from there. Any other place empties it. */
-  onRoute = ({ page, arg }) => { if (page === 'search') { put(arg); recent = [arg, ...recent.filter((r) => r !== arg)].slice(0, 3); } else if (page !== 'item') put(''); };
+  onRoute = ({ page, arg }) => { if (isOpen()) hide(); if (page === 'search') { put(arg); recent = [arg, ...recent.filter((r) => r !== arg)].slice(0, 3); } else if (page !== 'item') put(''); };
   addEventListener('DOMContentLoaded', () => {
     if (framed) return; sign(true); 
     if (ui.state === 'results') location.hash = link('desk'); if (ui.state === 'nothing-found') location.hash = link('surfboard');

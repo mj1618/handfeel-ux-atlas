@@ -84,5 +84,6 @@ One column. A switch at the top right, Edit / Preview, shows the form or the car
 ## Also consider
 
 - [Account details with inline edit](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/account-details.md): Each detail is a row with an Edit button; the email changes only after a code.
+- [Public profile pages](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages.md): See who somebody is, decide whether to trust them, and follow or contact them.
 - [Profile hover card](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/card-on-hover-or-press.md) in People and avatars: Hover or press a name to see a small card with role, local time and contact buttons.
 - [Swatch picker with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.

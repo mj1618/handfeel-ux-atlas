@@ -32,7 +32,7 @@ body { background: var(--surface); }
   /* The other usual forms and states, each with its caption */
   .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; } .forms[hidden] { display: none; } .forms h3 { margin: 0 0 6px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
   .forms .ui-card { padding: 6px 16px; } .forms .ui-dl--rows > div { padding: 8px 0; } @media (min-width: 481px) { .forms .ui-dl--rows > div { grid-template-columns: 112px minmax(0, 1fr); } } .forms .ui-skel { margin: 4px 0; }
-  #form { display: grid; gap: 28px; } #form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } #form legend { padding: 0 0 12px; font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  #form { display: grid; gap: 28px; padding-top: 8px; } #form .ui-textarea { field-sizing: content; } #form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } #form legend { padding: 0 0 12px; font-size: var(--fs-16); font-weight: var(--fw-strong); }
   .none + .ui-btn::before, .missing .ui-btn::before { inset: -8px -6px; }
   @media (max-width: 640px) { .group { padding: 16px; } .foot { padding-inline: 16px; } .pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; } .pairs dd { font-size: 15px; } .pairs > .is-wide { grid-column: 1 / -1; } .forms { grid-template-columns: minmax(0, 1fr); } }
 </style>
@@ -101,6 +101,14 @@ function problem(f, v) {
   if (f.type === 'pick' && !f.opts.some(([o]) => o === v)) return `Choose a ${f.label.toLowerCase()} from the list.`;
   return '';
 }
+const seatLimit = (plan) => ({ Starter: 10, Team: 50 })[plan] ?? Infinity;
+/* Rules between two answers: the postcode has to fit the state, the seats have to fit the plan */
+function clash(f, v) {
+  if (f.id === 'seats' && +v.seats > seatLimit(v.plan)) return `${v.plan} has up to ${seatLimit(v.plan)} seats. Choose a bigger plan, or fewer seats.`;
+  if (f.id !== 'postcode' || !v.postcode) return ''; const start = STATES.find(([n]) => n === v.state)?.[1].slice(-1);
+  if (!/^\d{4}$/.test(v.postcode)) return 'A postcode has 4 digits.';
+  return start && start !== v.postcode[0] ? `${v.state} postcodes start with ${start}.` : '';
+}
 /* What people look up most stands first in every group */
 const SHOWN = { Contact: ['contact', 'email', 'phone', 'owner', 'website', 'since', 'notes'], Billing: ['plan', 'seats', 'renews', 'terms', 'billto', 'po'], Address: ['street', 'suburb', 'state', 'postcode', 'country', 'shipto'] };
 const FIELDS = Object.values(SHOWN).flat().map(fact), canEdit = ui.state !== 'view-only'; let changed = [], failed = ui.state === 'part-failed' ? 'Billing' : '';
@@ -130,9 +138,9 @@ function edit(id) {
 $('#edit').onclick = () => edit();
 $('#groups').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (b) edit(b.dataset.add); if (e.target.closest('[data-retry]')) { failed = ''; draw(); $('#g-Billing').tabIndex = -1; $('#g-Billing').focus({ focusVisible: false }); ui.say('Billing loaded'); } });
 $('#form').addEventListener('submit', (e) => {
-  e.preventDefault(); const now = FIELDS.map((f) => [f, typed(f, $(`#in-${f.id}`))]); let first;
+  e.preventDefault(); const now = FIELDS.map((f) => [f, typed(f, $(`#in-${f.id}`))]), all = Object.fromEntries(now.map(([f, v]) => [f.id, v])); let first;
   $$('.ui-error', e.target).forEach((x) => x.remove());
-  for (const [f, v] of now) { const el = $(`#in-${f.id}`), wrong = v === f.value ? '' : problem(f, v); if (!wrong) { el.removeAttribute('aria-invalid'); continue; } first ??= el; el.setAttribute('aria-invalid', true); el.setAttribute('aria-describedby', `e-${f.id}`); el.closest('.ui-field').insertAdjacentHTML('beforeend', `<p class="ui-error" id="e-${f.id}">${icon('alert', 'sm')}<span>${wrong}</span></p>`); }
+  for (const [f, v] of now) { const el = $(`#in-${f.id}`), wrong = (v === f.value ? '' : problem(f, v)) || clash(f, all); if (!wrong) { el.removeAttribute('aria-invalid'); continue; } first ??= el; el.setAttribute('aria-invalid', true); el.setAttribute('aria-describedby', `e-${f.id}`); el.closest('.ui-field').insertAdjacentHTML('beforeend', `<p class="ui-error" id="e-${f.id}">${icon('alert', 'sm')}<span>${wrong}</span></p>`); }
   if (first) { first.focus(); return; }
   const diff = now.filter(([f, v]) => v !== f.value), before = diff.map(([f]) => [f, f.value]); sent = true; ui.close('drawer'); if (!diff.length) return;
   diff.forEach(([f, v]) => { f.value = v; }); changed = diff.map(([f]) => f.id); draw(); $('#edit').focus({ focusVisible: false }); $('.is-new')?.scrollIntoView({ block: 'nearest' });

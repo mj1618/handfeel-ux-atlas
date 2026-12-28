@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile header with tabs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  p { margin: 0; text-wrap: pretty; } h1, h2, h3 { margin: 0; }
+  .name { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+  .meta { display: flex; flex-wrap: wrap; gap: 0 var(--sp-4); color: var(--text-muted); }
+  .meta > span { display: inline-flex; align-items: center; gap: 6px; } .meta .ui-icon { width: 16px; height: 16px; }
+  .meta .lk { font-weight: var(--fw-regular); } .meta .lk b { color: var(--text); font-weight: var(--fw-strong); }
+  .bio { max-width: 60ch; font-size: var(--fs-16); line-height: 24px; }
+  .lk { display: inline; padding: 2px 0; margin: -2px 0; border: 0; background: none; font: inherit; font-weight: var(--fw-strong); color: inherit; text-align: left; cursor: pointer; text-decoration: underline transparent 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .lk:hover { text-decoration-color: currentColor; }
+  .pic { --_s: 96px; display: block; width: var(--_s); height: var(--_s); flex: none; border-radius: 50%; overflow: hidden; } .pic svg { display: block; width: 100%; height: 100%; }
+  .ui-avatar.pic { display: inline-grid; } .pic.ui-avatar--square { border-radius: calc(var(--_s) * .16); }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+  .only { display: inline-flex; align-items: center; gap: 4px; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-medium); white-space: nowrap; } .only .ui-icon { width: 14px; height: 14px; }
+  .own { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-2) var(--sp-4); padding: 10px var(--sp-4); background: var(--bg); border-bottom: 1px solid var(--line); }
+  .sec { display: grid; gap: var(--sp-3); min-width: 0; align-content: start; } .sec > .ui-heading { margin: 0; }
+  .side h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+
+  .art { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: var(--surface-2); }
+  .thumb { width: 64px; flex: none; border-radius: var(--r-sm); overflow: hidden; } .thumb--none { display: grid; place-items: center; height: 48px; background: var(--bg); color: var(--text-muted); }
+  .shot { display: grid; gap: var(--sp-2); width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; border-radius: var(--r-md); min-width: 0; align-content: start; }
+  .shot__p { display: block; overflow: hidden; border-radius: var(--r-md); border: 1px solid var(--line); } .shot:hover .shot__p { border-color: var(--text-muted); }
+  .shot .ui-two { padding: 0 2px; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 44%), 1fr)); gap: var(--sp-5) var(--sp-4); margin: 0; padding: 0; list-style: none; }
+
+  .feed { display: grid; margin: 0; padding: 0; list-style: none; }
+  .ev { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .feed > .ev:last-child { border: 0; }
+  .ev > .ui-icon { color: var(--text-muted); } .ev > time { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  .ev__m { display: grid; gap: 6px; min-width: 0; justify-items: start; } .ev__m p { max-width: 64ch; }
+  .ev__m .shot { max-width: 300px; margin-top: 4px; }
+  .ev__m .ui-btn { margin: 2px 0 0; }
+  .month { margin: var(--sp-5) 0 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .month:first-child { margin-top: 0; }
+
+  .stars { display: inline-flex; gap: 1px; } .stars .ui-icon { width: 14px; height: 14px; stroke-width: 1.5; color: var(--text-muted); } .stars .is-on { fill: currentColor; color: var(--text); }
+  .rev { display: grid; gap: 6px; padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .revs { margin: 0; padding: 0; list-style: none; } .revs > :last-child { border: 0; }
+  .rev__h { display: flex; align-items: center; gap: var(--sp-3); } .rev__h > .ui-two { flex: 1; }
+  .rev__r { margin-left: 44px; padding: var(--sp-3); border-radius: var(--r-md); background: var(--bg); } .rev > p { margin-left: 44px; max-width: 64ch; }
+  .facts { display: grid; gap: var(--sp-2); margin: 0; } .facts > div { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; display: flex; flex-wrap: wrap; gap: 0 8px; }
+  .checks { display: grid; gap: var(--sp-3); margin: 0; padding: 0; list-style: none; } .checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; } .checks .ui-icon { color: var(--good); } .checks .is-no .ui-icon { color: var(--text-muted); }
+  .bow { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; min-height: 32px; } .bow:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .gate { display: grid; justify-items: start; gap: var(--sp-3); padding: var(--sp-6); border-radius: var(--r-lg); background: var(--bg); } .gate h2 { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-16); line-height: 24px; } .gate p { max-width: 60ch; }
+  .more { display: flex; align-items: center; gap: var(--sp-3); padding-top: var(--sp-4); }
+  .tools { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; } .tools .ui-control { flex: 0 1 300px; }
+  .sub__h { display: grid; gap: var(--sp-2); justify-items: start; } .sub__h .ui-btn { margin-left: -10px; }
+
+  .view { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: var(--sp-6); align-items: start; } .view__p { border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--line); }
+  .view__p--none { display: grid; place-items: center; align-content: center; gap: var(--sp-2); aspect-ratio: 4 / 3; background: var(--bg); color: var(--text-muted); text-align: center; }
+  .view__t { display: grid; gap: var(--sp-4); } .view__t h3 { font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; }
+  .step { display: flex; align-items: center; gap: var(--sp-1); margin-left: auto; }
+  #d-project .ui-dialog__title { white-space: nowrap; }
+  @media (max-width: 860px) {
+    .name { font-size: 22px; line-height: 28px; }
+    .meta .lk { padding: 12px 0; margin: 0; } .bow { min-height: 44px; } .hd .meta:has(.lk) { margin-block: calc(var(--sp-2) * -1); } .meta { gap: 2px var(--sp-4); }
+    .view { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+    .ui-topbar ~ .ui-page .sub__h .ui-btn { display: none; } body:has(.askbar, .dock.is-on) .ui-toasts { bottom: 72px; }
+  }
+  @media (max-width: 640px) {
+    .own .ui-segment { width: 100%; } .own .ui-segment button { flex: 1; }
+    .tools .ui-control { flex: 1 1 100%; }
+    .ev { grid-template-columns: 20px minmax(0, 1fr); } .ev > time { grid-column: 2; grid-row: 2; margin-top: 6px; }
+    .ev .lk { padding: 6px 0; margin: -6px 0; }
+  }
+  .bow .ui-avatars > * + * { margin-left: -2px; }
+  @media (max-width: 860px) { html:has(.dock, .askbar) { scroll-padding-bottom: 84px; } }
+  @media (max-width: 640px) { .ui-list__end .open { display: none; } }
+
+  /* ---- this layout ---- */
+  .pt { max-width: 1064px; margin-inline: auto; width: 100%; padding-bottom: var(--sp-16); }
+  .hd { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-4) var(--sp-6); align-items: start; padding-top: var(--sp-4); }
+  .hd__id { display: grid; gap: var(--sp-2); justify-items: start; } .hd__id > div { min-width: 0; }
+  .bar { position: sticky; top: 0; z-index: 4; display: flex; align-items: flex-end; gap: var(--sp-4); background: var(--surface); margin-top: var(--sp-2); }
+  .bar .ui-tabs { flex: 1; min-width: 0; } .bar .ui-tab { height: 48px; }
+  .stuck { display: none; align-items: center; gap: var(--sp-2); height: 48px; box-shadow: inset 0 -1px var(--line); font-weight: var(--fw-strong); } .stuck .ui-truncate { max-width: 200px; }
+  .bar.is-stuck .stuck { display: flex; } .bar.is-stuck { gap: 0; } .bar.is-stuck .stuck:first-child { padding-right: var(--sp-6); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: var(--sp-12); align-items: start; } .two .feed > .ev:first-child, .revs > :first-child { padding-top: 0; }
+  .side { display: grid; gap: var(--sp-8); }
+  .panel { min-height: 100vh; }
+  .own-empty { padding: var(--sp-3) 0; }
+  @media (max-width: 860px) {
+    .hd { grid-template-columns: auto minmax(0, 1fr); padding-top: var(--sp-2); gap: var(--sp-3) var(--sp-4); } .hd > .acts { grid-column: 1 / -1; } .hd > .acts > :not(.ui-btn--icon) { flex: 1; } .hd > .acts > .ui-btn--icon { display: none; }
+    .hd .pic { --_s: 72px !important; } .hd__id { display: contents; } .hd__id > * { grid-column: 1 / -1; } .hd__id > .hd__n { grid-column: 2; align-self: center; }
+    .bar { top: 56px; margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); } .bar.is-stuck .stuck { display: none; }
+    .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .two > .side { order: 2; }
+  }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div id="app"></div>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- one freelancer on a marketplace: the same content in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, n = (x) => x.toLocaleString('en-AU');
+  const M = ui.date.MONTHS, WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const at = (iso) => ui.date.fromIso(iso), days = (iso) => Math.round((ui.date.today() - at(iso)) / 864e5);
+  const day = (iso) => { const d = at(iso), k = days(iso); return k === 0 ? 'Today' : k === 1 ? 'Yesterday' : `${k < 7 ? WD[d.getDay()] + ' ' : ''}${d.getDate()} ${M[d.getMonth()]}${d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()}`; };
+
+  const PROJECTS = `New logo and menus|Branding|Curlew Cafe|5|2026-12-27|A logo that works on a cup, a sign and a stamp. Staff can change the menu prices themselves.
+Class booking website|Websites|Paper Boat Yoga|6|2026-12-06|Pick a class, pay, done. Most bookings come from phones, so the timetable was planned for a phone first.
+Online shop with gift boxes, vouchers and next-day delivery|Online shops|Magpie Gifts|9|2026-11-22|Build a box in three steps. Delivery dates show before the basket, not after it.
+Annual report|Print|Salt Line|4|2026-11-08|Forty pages with one chart on each spread, so that people read it in the meeting.
+Clinic website|Websites|Thermae Physio|5|2026-10-18|Four questions lead people to the right treatment and the next free time.
+Wholesale order pages|Online shops|Long Shelf|7|2026-10-03|
+Restaurant website|Websites|Second Sitting|3|2026-09-13|Menu, map and a table in two presses. Loads quickly on a weak signal.
+Delivery driver app|Apps|Kettle & Co|8|2026-05-24|Large buttons for gloves, and one stop on the screen at a time.
+Name and logo|Branding|Quiet Room|4|2026-04-11|
+Rain alerts app|Apps|Raincheck|6|2026-03-07|One answer on the first screen: leave now, or wait twenty minutes.
+Furniture shop|Online shops|Long Division|10|2025-11-30|Every table shows its size next to a person and a door, because returns were the real problem.
+Festival posters|Print|Harbour Fest|3|2025-10-19|One shape and six colours, one for each day.
+Law firm website|Websites|Small & Hours|5|2025-10-04|
+Garden care app|Apps|Gumboot|7|2025-08-30|A short list for this week in place of a calendar for the year.
+Ferry timetable|Print|Bay Ferries|2|2025-05-11|
+Bakery rebrand|Branding|Nine Loaves|6|2025-04-06|The old sign was loved, so the new letters keep its shape.
+Holiday home website|Websites|Postcard Stays|4|2025-03-02|Photos first, then dates and one price with everything in it.
+Parking app|Apps|Loose Change|6|2024-11-17|
+Tea shop|Online shops|Two Thirds Tea|5|2024-10-27|Tins, refills and a subscription that people can pause themselves.
+Brewery logo and labels|Branding|Old Friends|6|2024-09-14|One label with room for a new drawing each season.
+Trade fair stand|Print|Windfall|2|2024-05-19|
+Portfolio website|Websites|Sunday Studio|3|2024-04-07|Nine projects, large pictures and an email address. Nothing else.
+Repair shop app|Apps|Tin Roof|7|2024-03-10|Customers see where their bike is without having to ring.
+Hotel signs|Branding|Spare Key|5|2023-11-26|
+School website|Websites|Boatyard School|8|2023-10-15|Term dates, lunch and who to ring come before the news.
+Homewares shop|Online shops|Half Past|6|2023-09-03|Search understands "small lamp for a shelf".
+Event flyers|Print|Plan B|1|2023-04-23|
+Accountant website|Websites|Tally & Teal|4|2023-03-05|Says in plain words what it costs and what happens at the first meeting.
+Fitness app|Apps|Blue Tarp|9|2022-10-30|
+Museum leaflets|Print|Rook House|3|2022-10-02|Three walks through the house: 20 minutes, an hour, or with children.
+Bookshop online|Online shops|Ladder Books|6|2022-05-15|
+Florist branding|Branding|Lost Glove|3|2022-03-27|
+Concert programme|Print|Harbour Light|2|2021-11-14|Large type, because people read it in the dark.
+Taxi app|Apps|Short Cut|8|2021-10-10|
+Coffee brand|Branding|Wide Awake|4|2021-04-18|
+Winter clothing shop|Online shops|First Frost|7|2021-03-21|Sizes in centimetres, with a coat laid flat next to a ruler.
+Architect website|Websites|Open Window|4|2020-10-25|
+Budget app|Apps|Stonefly|6|2020-09-06|
+Bike shop online|Online shops|Crooked Mile|8|2020-02-16|
+Dentist branding|Branding|Hello Again|3|2019-10-13|
+Family bakery website|Websites|First Crust|3|2019-04-28|My first website here. It is still online, with new photos every spring.`.split('\n').map((l, i) => { const [name, type, client, weeks, d, text] = l.split('|'); return { id: i, name, type, client, weeks: +weeks, d, text, pictured: !!text }; });
+
+  const DID = [
+    { d: '2026-12-26', k: 'note', on: 'Logos for small shops', text: 'Test a new logo at the size of a stamp first. If it fails there, it fails on a receipt.', useful: 14 },
+    { d: '2026-12-20', k: 'event', text: 'Recommended Tobias Renn for product photos' },
+    { d: '2026-12-14', k: 'answer', on: 'Do I need my logo before the website?', text: 'Yes, or at least the name in its final letters. The colours can wait.', useful: 9 },
+    { d: '2026-12-12', k: 'talk', text: 'Gave the online talk “Your first website”. 41 people came' },
+    { d: '2026-11-28', k: 'event', text: 'Joined the course “Design for everyone”' },
+    { d: '2026-11-15', k: 'note', on: 'Prices on websites', text: 'Put a price on your services page, even if it says “from”. You get fewer calls and better ones.', useful: 31 },
+    { d: '2026-10-24', k: 'talk', text: 'Gave the online talk “Menus that sell”. 58 people came' },
+    { d: '2026-09-27', k: 'answer', on: 'How many pages does a small business need?', text: 'Four is enough: what you do, what it costs, who you are and how to reach you.', useful: 6 },
+    { d: '2026-09-05', k: 'event', text: 'Took part in the freelancer fair in Hobart with Marit Solheim' },
+    { d: '2026-08-29', k: 'note', on: 'Photos', text: 'Ask for photos before you ask for text. They are always late, and the whole page depends on them.', useful: 22 },
+    { d: '2026-06-07', k: 'answer', on: 'Is one week enough for a website?', text: 'For one page, yes. For more, plan a month, because the text takes longer than the design.', useful: 17 },
+    { d: '2026-05-03', k: 'event', text: 'Recommended Owen Tarrant for shop software' },
+    { d: '2026-04-25', k: 'note', on: 'Printing', text: 'Ask the printer for one test sheet on the real paper. It costs little and saves the whole run.', useful: 11 },
+    { d: '2026-03-21', k: 'talk', text: 'Gave the online talk “Your first website”. 37 people came' },
+    { d: '2026-02-14', k: 'event', text: 'Joined the course “Type on small screens”' },
+    { d: '2026-01-18', k: 'event', text: 'Recommended Marit Solheim for website texts' },
+    { d: '2026-01-04', k: 'note', on: 'Planning', text: 'Printers are closed until 12 January. Send files this week if you need them in time.', useful: 19 }];
+
+  const SERVICES = [
+    { id: 'logo', name: 'Logo and brand', what: 'From $1,900, about 4 weeks', done: 11, free: 'Available' },
+    { id: 'web', name: 'Website, up to 8 pages', what: 'From $4,200, about 5 weeks', done: 9, free: 'Available' },
+    { id: 'shop', name: 'Online shop', what: 'From $7,500, about 8 weeks', done: 8, free: 'Full until 1 March', out: true },
+    { id: 'print', name: 'Flyer or brochure', what: 'From $600, about 2 weeks', done: 5, free: 'Available' },
+    { id: 'check', name: 'Website review', what: '$350, a written list in a week', done: 4, free: 'Available' },
+    { id: 'month', name: 'Monthly design help', what: '$1,200 a month', done: 1, free: 'Full until 1 May', out: true }];
+
+  const REV = `Joss Adeyemi|JA|5|2026-12-18|Logo and brand|Clear questions at the start, three ideas, and no surprises on the bill.
+Priyanka Vale|PV|2|2026-12-02|Website, up to 8 pages|Ready two days early, with a short video on how to change the timetable.
+Owen Tarrant|OT|3|2026-11-20|Online shop|Every file named and in its place. I could start building the same day.
+Marit Solheim|MS|4|2026-10-30|Logo and brand|
+Hana Lidell|HL|6|2026-10-11|Website review|Twelve things to fix, in order. We did the first four and got more calls.
+Callum Reyes|CR|1|2026-09-19|Flyer or brochure|4|One date was wrong in the first version. Nerys sent a new file the same evening.
+Imke Farrow|IF|5|2026-08-08|Website, up to 8 pages|
+Tobias Renn|TR|2|2026-06-21|Logo and brand|Third job together. Always the same: easy.
+Saskia Holm|SH|3|2026-05-02|Monthly design help|Answers fast, and says no when something is a bad idea.
+Ruben Achterberg-Lindenmayer|RA|4|2026-03-29|Online shop|
+Ada Whitlock|AW|6|2026-02-15|Website, up to 8 pages|She came to the shop first to see how we work. You notice that on the page.
+Femi Oduya|FO|1|2025-11-22|Logo and brand|
+Greta Voss|GV|5|2025-10-05|Flyer or brochure|All fine.
+Leon Marsh|LM|2|2025-07-13|Website, up to 8 pages|
+Yusra Benali|YB|3|2025-04-19|Logo and brand|4|Good logo. We needed one more round than planned. Quick answers.
+Piet Corrigan|PC|4|2024-12-07|Website review|
+Nora Ashdown|NA|6|2024-09-28|Online shop|Patient with beginners. I now change the products myself.
+Dilan Kerr|DK|1|2024-03-16|Logo and brand|
+Bea Lomax|BL|5|2023-10-21|Website, up to 8 pages|`.split('\n').map((l) => { const a = l.split('|'), four = a[5] === '4'; return { who: a[0], ini: a[1], c: a[2], d: a[3], services: a[4], stars: four ? 4 : 5, text: four ? a[6] : a[5] }; });
+  const COURSE = `Ines Marlow|IM|3|2026-12-05|Company brochure|Delivered in batches, with a list to tick off for every branch.
+Tobias Renn|TR|2|2026-11-14|Brand for a whole company|
+Lower Kell Council|LK|4|2026-10-17|Brand for a whole company|Sixteen departments, one look, and a guide that people really use.
+Joss Adeyemi|JA|5|2026-08-22|Company brochure|4|Good work. They plan weeks ahead, so book early.
+Arden Creek Clinic|AC|1|2026-05-30|Signs for buildings|They walked through the building with us before they drew anything.
+Hana Lidell|HL|6|2026-03-14|Brand for a whole company|`.split('\n').map((l) => { const a = l.split('|'), four = a[5] === '4'; return { who: a[0], ini: a[1], c: a[2], d: a[3], services: a[4], stars: four ? 4 : 5, text: four ? a[6] : a[5] }; });
+  const POOR = { who: 'Elke Sorensen', ini: 'ES', c: '4', d: '2026-12-21', services: 'Website, up to 8 pages', stars: 2, text: 'It came a week later than agreed, and two pages had the wrong phone number. That cost us the opening.', reply: 'That is right, and I am sorry. I had two launches in one week. I now keep three days free before each launch, and we check every number together on a call.' };
+
+  const COMMON = [['Tobias Renn', 'TR', 2, 'Photographer, 212 projects'], ['Marit Solheim', 'MS', 4, 'Copywriter, 8 projects'], ['Joss Adeyemi', 'JA', 5, 'Cafe owner, client'], ['Owen Tarrant', 'OT', 3, 'Web developer, 57 projects']];
+  const KIT = {
+    call: 'Nerys', name: 'Nerys Calloway', handle: 'nerys', ini: 'NC', c: 1, face: true, place: 'Hobart', since: 'March 2019', line: 'Brand and web designer. I help small shops, cafes and clinics look like themselves.',
+    about: ['I worked in a print shop for six years before I started on my own. That is why I ask about signs, receipts and uniforms before I draw a website.', 'You work with me from the first call to the last file. I take on two large projects at a time, and I say so when I am full.'],
+    followers: 312, follows: 58, answers: 'Usually answers within an hour', answersShort: 'About 1 hour', jobs: 38, went: 'all on time', years: '7 years', projects: PROJECTS, did: DID, services: SERVICES, revs: REV, common: COMMON, pinned: [0, 10, 2],
+    facts: [['map-pin', 'Lives in', 'Hobart', 'all'], ['calendar', 'Member since', 'March 2019', 'all'], ['briefcase', 'Does', 'Branding, websites, print', 'all'], ['chat', 'Speaks', 'English and Welsh', 'all'], ['cash', 'Rate', '$95 an hour', 'members'], ['phone', 'Phone', '0491 570 156', 'me'], ['gift', 'Birthday', '9 May', 'me']],
+    checks: [['Identity checked', '14 March 2019, with a passport', 1], ['Phone number confirmed', '3 February 2026', 1], ['Business insurance', 'Valid until August 2027', 1], ['Registered business', 'Checked in June 2021', 1]],
+    talk: { t: 'Free online talk: Your first website', h: 'Next event', d: 'Tue 12 January, 12 pm. 18 of 60 places left', full: 'Tue 12 January, 12 pm. 42 of 60 places taken' }
+  };
+  const EMPTY = { did: [], services: [], revs: [], common: [], pinned: [], projects: [], jobs: 0, talk: null };
+  const PEOPLE = {
+    default: () => KIT,
+    own: () => KIT,
+    new: () => ({ ...KIT, ...EMPTY, call: 'Oskar', name: 'Oskar Lindqvist', handle: 'oskar', ini: 'OL', c: 6, face: false, since: 'December 2026', line: '', about: [], followers: 0, follows: 2, answers: '', answersShort: 'Not known yet', years: '2 days', fresh: true,
+      facts: [['map-pin', 'Lives in', 'Hobart', 'all'], ['calendar', 'Member since', 'Sat 26 December 2026', 'all']], checks: [['Phone number confirmed', '26 December 2026', 1], ['Identity not checked yet', 'Usually done within a week', 0]] }),
+    private: () => ({ ...KIT, ...EMPTY, gate: 'private', call: 'Marit', name: 'Marit Solheim', handle: 'marit', ini: 'MS', c: 4, face: false, since: 'June 2022', years: '4 years', line: 'Copywriter for websites and brochures.', answers: '', about: [], common: [COMMON[0], COMMON[2]], facts: [['calendar', 'Member since', 'June 2022', 'all']], checks: [['Identity checked', '11 June 2022', 1]] }),
+    left: () => { const projects = PROJECTS.filter((r) => r.d < '2026-06-14'); return { ...KIT, gone: true, answers: '', member: 'Member from March 2019 to June 2026', face: false, c: 0, line: '', about: [], services: [], revs: [], common: [], did: [], talk: null, pinned: [], projects, facts: [['calendar', 'Member', 'March 2019 to June 2026', 'all']], checks: [] }; },
+    company: () => ({ ...KIT, call: 'the studio', name: 'Wattlebird Valley Design, Print and Digital Marketing Partnership', handle: 'wattlebird-valley', ini: 'WV', c: 6, face: false, company: true, place: 'Hobart', since: 'May 2011', years: '15 years', followers: 2140, follows: 0, line: 'Design studio with its own print shop. Brands, brochures and signs for companies with many branches.', answers: 'Answers on weekdays, 9 to 5', answersShort: 'Same weekday',
+      about: ['Fourteen designers, printers and sign makers under one roof. We take care of the look of a company, from the letterhead to the front door.', 'The first meeting is free, at your place or in the studio.'], jobs: 204, went: '3 were late',
+      projects: PROJECTS.filter((r) => /Brand|Print/.test(r.type)), did: DID.filter((e) => /print|logo/i.test(e.text + e.on)), pinned: [0, 11, 15], common: COMMON.slice(0, 1), revs: COURSE, talk: { h: 'Next event', t: 'Open day in the print shop', d: 'Sat 16 January, 9 am. 12 of 30 places left', full: '18 of 30 places taken' },
+      services: [{ id: 'brand', name: 'Brand for a whole company', what: 'From $18,000, about 12 weeks', done: 96, free: 'Available' }, { id: 'bro', name: 'Company brochure', what: 'From $2,400, about 4 weeks', done: 71, free: 'Full until 1 Feb', out: true }, { id: 'sign', name: 'Signs for buildings', what: 'From $3,100, about 6 weeks', done: 37, free: 'Available' }],
+      facts: [['map-pin', 'Office', '4 Tannery Lane, Hobart', 'all'], ['clock', 'Open', 'Monday to Friday, 9 am to 5 pm', 'all'], ['phone', 'Phone', '03 5550 0142', 'all'], ['globe', 'Website', 'wattlebirdvalley.example', 'all'], ['calendar', 'On the site since', 'May 2011', 'all']],
+      checks: [['Registered business', 'Checked against the public register, 2 May 2026', 1], ['Business insurance', 'Valid until June 2027', 1], ['Address confirmed', 'By a letter with a code, May 2026', 1]] })
+  };
+
+  /* ---- pictures: every project picture is pictured from its number, type and client ---- */
+  const seeded = (s) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+  function art(r) {
+    const R = seeded(r.id * 7919 + 4241); for (let i = 0; i < 5; i++) R();
+    const pick = Math.floor(R() * 3), W = 320, H = 240, C = [2, 4, 1, 5, 6, 3], c = C[r.id % 6], c2 = C[(r.id + 2) % 6];
+    const tint = (p, k = c) => `color-mix(in oklab,var(--c${k}) ${p}%,var(--surface))`, ink = `color-mix(in oklab,var(--c${c}) 34%,var(--text))`, paper = 'var(--surface)', pale = 'color-mix(in oklab,var(--text) 14%,var(--surface))';
+    const box = (x, y, w, z, f, q = 3, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${z}" rx="${q}" fill="${f}" ${more}/>`;
+    const say = (x, y, s, t, f = ink, a = 'start', w = 700) => `<text x="${x}" y="${y}" font-size="${s}" text-anchor="${a}" fill="${f}" font-weight="${w}" style="font-family:var(--font-display);letter-spacing:-.02em">${h(t)}</text>`;
+    const words = (x, y, w, k, f = pale, gap = 8) => Array.from({ length: k }, (_, i) => box(x, y + i * gap, i === k - 1 ? w * .62 : w, 3.4, f, 1.7)).join('');
+    const mark = (x, y, s, f = tint(100), g = tint(46, c2)) => [
+      `<path d="M${x - s} ${y}a${s} ${s} 0 0 1 ${2 * s} 0z" fill="${f}"/><circle cx="${x}" cy="${y + s * .5}" r="${s * .5}" fill="${g}"/>`,
+      [0, 90, 180, 270].map((a, i) => `<path transform="rotate(${a} ${x} ${y})" d="M${x} ${y}V${y - s}A${s} ${s} 0 0 1 ${x + s} ${y}z" fill="${i % 2 ? g : f}"/>`).join(''),
+      `<circle cx="${x - s * .36}" cy="${y}" r="${s * .64}" fill="${f}"/><circle cx="${x + s * .36}" cy="${y}" r="${s * .64}" fill="${g}" style="mix-blend-mode:multiply"/>`,
+      [0, 1, 2].map((i) => box(x - s + i * s * .72, y + s - (i + 1) * s * .66, s * .56, (i + 1) * s * .66, i === 1 ? g : f, s * .28)).join(''),
+      `<circle cx="${x}" cy="${y}" r="${s}" fill="${f}"/>${say(x, y + s * .38, s * 1.1, r.client[0], paper, 'middle')}`][(r.id * 3 + 1) % 5];
+    const fit = (w, big) => Math.min(big, w / (r.client.length * .56));
+    /* a small still life in place of a photo */
+    const photo = (x, y, w, z, k = 0, q = 4) => `<svg x="${x}" y="${y}" width="${w}" height="${z}" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice"><rect width="100" height="70" fill="${tint(30, k ? c2 : c)}"/>${[
+      `<path d="M0 52h100v18H0z" fill="${tint(52, k ? c2 : c)}"/><path d="M34 26h30v20a10 10 0 0 1-10 10H44a10 10 0 0 1-10-10z" fill="${paper}"/><path d="M64 31h5a6 6 0 0 1 0 13h-5" fill="none" stroke="${paper}" stroke-width="3.6"/>`,
+      `<path d="M0 50 30 24l22 20 14-11 34 24v13H0z" fill="${tint(62, k ? c2 : c)}"/><circle cx="74" cy="17" r="7" fill="${paper}"/>`,
+      `<path d="M0 54h100v16H0z" fill="${tint(52, k ? c2 : c)}"/><path d="M42 34h16l-3 26H45z" fill="${paper}"/><path d="M50 35C48 22 40 16 34 16c0 9 6 17 16 19zm0 0c0-14 8-23 16-24 1 12-6 21-16 24z" fill="${tint(100, k ? c2 : c)}"/>`][(r.id + k) % 3]}</svg>`;
+    const item = (x, y, s, k) => [`<path d="M${x - s * .3} ${y - s * .5}h${s * .6}v${s * .7}a${s * .3} ${s * .3} 0 0 1-${s * .6} 0z" fill="${tint(100)}"/>`, `<path d="M${x - s * .1} ${y - s * .7}h${s * .2}v${s * .3}q${s * .22} ${s * .08} ${s * .22} ${s * .3}v${s * .56}h-${s * .64}v-${s * .56}q0-${s * .22} ${s * .22}-${s * .3}z" fill="${tint(70, c2)}"/>`, `<path d="M${x - s * .4} ${y - s * .2}h${s * .8}l${s * .08} ${s * .7}h-${s * .96}z" fill="${tint(80)}"/><path d="M${x - s * .18} ${y - s * .2}a${s * .18} ${s * .22} 0 0 1 ${s * .36} 0" fill="none" stroke="${ink}" stroke-width="1.6"/>`, `<circle cx="${x}" cy="${y}" r="${s * .46}" fill="${tint(76, c2)}"/><circle cx="${x}" cy="${y}" r="${s * .22}" fill="${paper}"/>`][k % 4];
+    const back = `<rect width="${W}" height="${H}" fill="${tint(18)}"/>`, edge = `stroke="${pale}" stroke-width="1"`;
+    const frame = (inside) => `${back}${box(26, 24, 268, 230, paper, 8, edge)}<path d="M26 38h268" stroke="${pale}"/>${[0, 1, 2].map((i) => `<circle cx="${36 + i * 8}" cy="31" r="2.4" fill="${pale}"/>`).join('')}${say(40, 56, 10, r.client)}${[0, 1, 2].map((i) => box(184 + i * 24, 51, 17, 3.4, pale, 1.7)).join('')}${box(258, 47, 24, 11, ink, 5.5)}${inside}`;
+    let pic = '';
+    if (r.type === 'Websites') pic = frame([
+      () => `${say(40, 92, fit(118, 21), r.client)}${words(40, 104, 104, 3)}${box(40, 134, 46, 14, tint(100), 7)}${photo(162, 70, 120, 88)}${[0, 1, 2].map((i) => `${box(40 + i * 83, 174, 76, 60, tint(12, i % 2 ? c2 : c), 5)}${words(48 + i * 83, 186, 54, 3, tint(44, i % 2 ? c2 : c))}`).join('')}`,
+      () => `${photo(27, 66, 266, 104)}${box(92, 92, 136, 52, paper, 5)}${say(160, 114, fit(118, 18), r.client, ink, 'middle')}${box(126, 124, 68, 11, tint(100), 5.5)}${[0, 1].map((i) => `${words(40 + i * 128, 186, 104, 4)}`).join('')}`,
+      () => `${say(160, 98, fit(210, 27), r.client, ink, 'middle')}${box(98, 109, 124, 3.4, pale, 2)}${box(114, 117, 92, 3.4, pale, 2)}${box(134, 128, 52, 13, tint(100), 6.5)}${[0, 1, 2].map((i) => photo(40 + i * 83, 156, 76, 58, i % 2)).join('')}`][pick]());
+    else if (r.type === 'Online shops') pic = frame(pick === 1 ? `${box(40, 68, 128, 142, tint(16), 6)}${item(104, 142, 76, r.id)}${say(182, 86, fit(98, 15), r.client)}${words(182, 96, 96, 3)}${[0, 1, 2, 3].map((i) => `<circle cx="${189 + i * 18}" cy="136" r="6.4" fill="${tint(i ? 24 + i * 22 : 100, i % 2 ? c2 : c)}"/>`).join('')}${box(182, 156, 98, 18, ink, 9)}${words(182, 186, 96, 3)}` : [0, 1, 2, 3, 4, 5].map((i) => { const x = 40 + (i % 3) * 83, y = 68 + (i > 2 ? 86 : 0); return `${box(x, y, 76, 62, tint(i % 2 ? 14 : 22, i % 2 ? c2 : c), 5)}${item(x + 38, y + 33, 36, r.id + i)}${box(x, y + 68, 46, 3.4, pale, 1.7)}${box(x, y + 76, 24, 3.4, ink, 1.7)}`; }).join(''));
+    else if (r.type === 'Apps') { const phone = (x, y, inside) => `${box(x, y, 104, 212, ink, 16)}${box(x + 4, y + 4, 96, 204, paper, 12)}<g transform="translate(${x + 12} ${y + 16})">${inside}</g>`;
+      const list = `${say(0, 11, fit(78, 12), r.client)}${box(0, 20, 80, 44, ink, 8)}${say(9, 47, 18.5, ['3 of 12', '20 min', '$48', 'Bay 14'][r.id % 4], paper)}${[0, 1, 2, 3].map((i) => `${box(0, 74 + i * 27, 19, 19, tint(i % 2 ? 40 : 26, i % 2 ? c2 : c), 6)}${box(26, 78 + i * 27, 44 - i * 5, 3.6, ink, 1.8)}${box(26, 87 + i * 27, 30, 3, pale, 1.5)}`).join('')}`;
+      const chart = `${words(0, 4, 46, 2, pale, 7)}${[34, 52, 28, 64, 46].map((v, i) => box(i * 16.4, 92 - v, 11, v, i === 3 ? tint(100) : tint(34), 4)).join('')}${[0, 1].map((i) => `${box(0, 106 + i * 32, 80, 26, tint(14, c2), 7)}${box(8, 114 + i * 32, 40, 3.6, ink, 1.8)}${box(8, 122 + i * 32, 26, 3, pale, 1.5)}`).join('')}`;
+      pic = `${back}${pick === 2 ? `${phone(24, 54, chart)}${phone(192, 54, chart)}${phone(108, 22, list)}` : `${phone(48, 26, list)}${phone(168, 58, chart)}`}`; }
+    else if (r.type === 'Print') pic = pick === 0 ? `${back}<g transform="rotate(-5 110 130)">${box(54, 30, 112, 158, tint(100), 2)}${mark(110, 92, 30, paper, tint(50, c2))}${say(110, 164, fit(96, 17), r.client, paper, 'middle')}</g><g transform="rotate(4 214 136)">${box(158, 46, 112, 158, paper, 2, edge)}${say(170, 74, fit(90, 17), r.client)}${words(170, 84, 88, 3)}${photo(170, 114, 88, 60, 1)}${words(170, 184, 60, 1)}</g>`
+      : pick === 1 ? `${back}${box(36, 50, 124, 150, paper, 2, edge)}${box(160, 50, 124, 150, paper, 2, edge)}${say(48, 78, fit(100, 18), r.client)}${words(48, 90, 98, 4)}${words(48, 132, 98, 6)}${photo(160, 50, 124, 78)}${[40, 62, 30, 72, 54].map((v, i) => box(174 + i * 20, 188 - v * .66, 13, v * .66, i === 3 ? tint(100) : tint(40), 2)).join('')}<path d="M160 50v150" stroke="${pale}" stroke-width="1.4"/>`
+      : `${back}${box(98, 18, 124, 176, tint(100, c), 2)}<svg x="98" y="18" width="124" height="176">${[0, 1, 2, 3, 4].map((i) => `<circle cx="${18 + R() * 90}" cy="${50 + R() * 100}" r="${14 + R() * 24}" fill="${i % 2 ? tint(62, c2) : tint(34)}"/>`).join('')}</svg>${box(98, 150, 124, 44, paper, 0)}${say(108, 170, fit(104, 17), r.client)}${box(108, 179, 62, 3.6, pale, 2)}<path d="M160 18V8" stroke="${ink}"/><circle cx="160" cy="8" r="3" fill="${ink}"/>`;
+    else pic = pick === 0 ? `<rect width="${W}" height="${H}" fill="${tint(24)}"/>${mark(160, 92, 40)}${say(160, 178, fit(230, 31), r.client, ink, 'middle')}`
+      : pick === 1 ? `${back}<g transform="rotate(-7 130 104)">${box(46, 52, 168, 102, ink, 5)}${mark(130, 96, 24, paper, tint(60, c2))}</g><g transform="rotate(4 196 150)">${box(112, 98, 168, 102, paper, 5, edge)}${mark(142, 134, 14)}${say(166, 140, fit(100, 17), r.client)}${words(128, 166, 74, 3)}</g>`
+      : `<rect width="160" height="120" fill="${tint(100)}"/><rect x="160" width="160" height="120" fill="${tint(14)}"/><rect y="120" width="160" height="120" fill="${tint(30, c2)}"/><rect x="160" y="120" width="160" height="120" fill="${ink}"/>${mark(80, 60, 30, paper, tint(50, c2))}${say(240, 67, fit(128, 22), r.client, ink, 'middle')}${item(80, 182, 70, 0)}${mark(240, 180, 26, paper, tint(70, c2))}`;
+    return `<svg class="art" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${pic}</svg>`;
+  }
+  const FACE = `<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="color-mix(in oklab,var(--c1) 26%,var(--surface))"/><circle cx="60" cy="17" r="12" fill="var(--accent-2)"/><path d="M33 58c0-23 11-37 27-37s27 14 27 37c0 14-3 26-8 34H41c-5-8-8-20-8-34z" fill="var(--accent-2)"/><path d="M14 124c2-23 20-31 46-31s44 8 46 31z" fill="var(--c1)"/><path d="M50 76h20v20c-3 8-17 8-20 0z" fill="color-mix(in oklab,var(--c2) 48%,var(--surface))"/><path d="M41 53c0 23 8 35 19 35s19-12 19-35c0-12-8-19-19-19s-19 7-19 19z" fill="color-mix(in oklab,var(--c2) 32%,var(--surface))"/><path d="M39 56c1-16 9-26 22-26 12 0 20 9 20 26-12-1-21-6-26-14-3 7-8 12-16 14z" fill="var(--accent-2)"/><g fill="none" stroke="color-mix(in oklab,var(--c2) 40%,var(--text))" stroke-width="1.8" stroke-linecap="round"><path d="M51 61v2.4M69 61v2.4M54 74c4 3.4 8 3.4 12 0"/><path d="M50 57c-2-1.400-3-1-4.500 0M70 57c2-1.400 3-1 4.500 0" stroke-width="1.4"/></g></svg>`;
+
+  /* ---- the state of the page, and who is looking ---- */
+  let P, S; const saved = new Set(), useful = new Set();
+  const RANK = { all: 0, members: 1, me: 2 };
+  const mine = () => ui.state === 'own', me = () => mine() && S.as === 'me';
+  const can = (who) => RANK[who] <= (mine() ? RANK[S.as] : typeof GUEST === 'undefined' ? 1 : 0);
+  const only = (who) => me() && who !== 'all' ? `<span class="only">${icon('lock')}${who === 'me' ? 'Only you' : 'Members'}</span>` : '';
+  const pic = (s, cls = '') => P.face ? `<span class="pic ${cls}" style="--_s:${s}px" role="img" aria-label="${h(P.name)}">${FACE}</span>` : `<span class="ui-avatar ${P.c ? 'ui-avatar--' + P.c : ''} pic ${P.company ? 'ui-avatar--square' : ''} ${cls}" style="--_s:${s}px" aria-hidden="true">${P.ini}</span>`;
+  const face = (a, s = '') => `<span class="ui-avatar ui-avatar--${a[2]} ${s}" aria-hidden="true">${a[1]}</span>`;
+  const pictured = () => P.projects.filter((r) => r.pictured);
+  const did = () => [...P.projects.filter((r) => !P.gone).map((r) => ({ d: r.d, k: 'project', r })), ...P.did].sort((a, b) => a.d < b.d ? 1 : -1);
+  const avg = () => (P.revs.reduce((s, r) => s + r.stars, 0) / (P.revs.length || 1)).toFixed(1);
+  const Cap = () => P.call[0].toUpperCase() + P.call.slice(1);
+
+  /* ---- parts ---- */
+  const moreBtn = (cls = '') => P.gate === 'blocked' ? '' : `<button class="ui-btn ui-btn--icon ${cls}" data-ui-menu="m-more" data-ui-align="end" aria-label="More about this page">${icon('more')}</button>`;
+  const followBtn = (first = true, cls = '') => P.gate === 'private' ? `<button class="ui-btn ${S.asked ? '' : 'ui-btn--primary'} ${cls}" data-do="ask">${S.asked ? 'Take back request' : 'Ask to follow'}</button>` : `<button class="ui-btn ${S.follow || !first ? '' : 'ui-btn--primary'} ${cls}" data-do="follow" aria-pressed="${S.follow}">${S.follow ? icon('check') + 'Following' : 'Follow'}</button>`;
+  const messageBtn = (first = false, cls = '') => `<button class="ui-btn ${first ? 'ui-btn--primary' : ''} ${cls}" data-do="message">Message</button>`;
+  const inner = (o = {}) => P.gone || P.gate === 'blocked' ? '' : me() ? `<button class="ui-btn ui-btn--primary" data-do="edit">Edit profile</button>` : P.gate === 'private' ? followBtn() : o.trust && P.services.length ? messageBtn() + followBtn(false) : P.fresh ? messageBtn(true) + followBtn(false) : followBtn() + messageBtn();
+  const acts = (o = {}) => `<div class="acts" data-acts='${JSON.stringify(o)}'>${inner(o)}${o.nomore ? '' : moreBtn()}</div>`;
+  const counts = () => P.gate || P.gone ? '' : `<button class="lk" data-do="people" data-v="followers"><b class="ui-num" data-n="followers">${n(P.followers + (S.follow ? 1 : 0))}</b> followers</button>${P.follows ? `<button class="lk" data-do="people" data-v="follows">follows <b class="ui-num">${n(P.follows)}</b></button>` : ''}`;
+  const known = () => !P.common.length || mine() || P.gate === 'blocked' ? '' : `<button class="bow" data-do="people" data-v="common"><span class="ui-avatars">${P.common.slice(0, 3).map((a) => face(a, 'ui-avatar--sm')).join('')}</span><span>${P.company ? `${h(P.common[0][0])} follows the studio` : `You both know ${h(P.common[0][0])}${P.common.length > 1 ? ` and ${P.common.length - 1} more` : ''}`}</span></button>`;
+  const facts = (skip = []) => `<dl class="facts">${P.facts.filter((f) => can(f[3]) && !skip.includes(f[1])).map((f) => `<div>${icon(f[0])}<dd><span><span class="ui-sr">${f[1]}: </span>${f[1] === 'Member since' ? 'Member since ' : f[1] === 'On the site since' ? 'On the site since ' : f[1] === 'Speaks' ? 'Speaks ' : f[1] === 'Member' ? 'Member from ' : ''}${h(f[2])}</span>${only(f[3])}</dd></div>`).join('')}</dl>`;
+  const checks = () => `<ul class="checks">${P.checks.map((c) => `<li class="${c[2] ? '' : 'is-no'}">${icon(c[2] ? 'check-circle' : 'clock')}<span class="ui-two ui-two--wrap"><span>${c[0]}</span><small>${c[1]}</small></span></li>`).join('')}</ul>`;
+  const took = (r) => `${r.weeks} ${r.weeks === 1 ? 'week' : 'weeks'}`;
+  const where = (r) => `${r.type}, ${h(r.client)}`;
+  const thumb = (r) => r.pictured ? `<span class="thumb">${art(r)}</span>` : `<span class="thumb thumb--none">${icon('image')}</span>`;
+  const projectRow = (r) => `<li><button class="ui-list__row" data-do="project" data-i="${r.id}">${thumb(r)}<span class="ui-two ui-two--wrap"><span>${h(r.name)}</span><small>${where(r)}</small></span><span class="ui-list__end"><span class="ui-two"><span>${day(r.d)}</span><small>${took(r)}</small></span></span></button></li>`;
+  const shot = (r) => `<button class="shot" data-do="project" data-i="${r.id}" data-set="pictured"><span class="shot__p">${art(r)}</span><span class="ui-two"><span>${h(r.name)}</span><small>${h(r.client)}</small></span></button>`;
+  const shots = (list) => `<ul class="shots">${list.map((r) => `<li>${shot(r)}</li>`).join('')}</ul>`;
+  const stars = (k) => `<span class="stars" role="img" aria-label="${k} of 5">${[1, 2, 3, 4, 5].map((i) => icon('star').replace('ui-icon', 'ui-icon' + (i <= k ? ' is-on' : ''))).join('')}</span>`;
+  const review = (r) => `<li class="rev"><div class="rev__h">${face([0, r.ini, r.c])}<span class="ui-two"><span>${h(r.who)}</span><small>${r.services}, ${day(r.d)}</small></span>${stars(r.stars)}</div>${r.text ? `<p>${h(r.text)}</p>` : ''}${r.reply ? `<div class="rev__r"><b>Nerys answered</b><p>${h(r.reply)}</p></div>` : ''}</li>`;
+  const serviceRow = (g) => `<li><div class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${h(g.name)}</span><small>${h(g.what)}. Done ${g.done} ${g.done === 1 ? 'time' : 'times'}</small></span><span class="ui-list__end">${S.want[g.id] ? `<span class="ui-muted" tabindex="-1" data-g="${g.id}">Asked for ${S.want[g.id]}</span>` : `<span class="ui-muted ${me() || g.out ? '' : 'open'}">${g.free}</span>${me() || g.out ? '' : `<button class="ui-btn ui-btn--sm" data-do="book" data-i="${g.id}" aria-label="Ask to book: ${h(g.name)}">Ask</button>`}`}</span></div></li>`;
+  const services = (k = 99) => can('members') ? `<ul class="ui-list ui-list--flush">${P.services.slice(0, k).map(serviceRow).join('')}</ul>` : `<ul class="ui-list ui-list--flush">${P.services.slice(0, k).map((g) => `<li><div class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${h(g.name)}</span><small>Done ${g.done} ${g.done === 1 ? 'time' : 'times'}</small></span><span class="ui-list__end ui-muted">${g.free}</span></div></li>`).join('')}</ul><p class="ui-muted"><a class="ui-link" href="#" data-do="signin">Sign in</a> to see prices and to book.</p>`;
+  const KINDS = { project: 'briefcase', note: 'edit', event: 'users', answer: 'chat', talk: 'video' };
+  const usefulBtn = (e) => { if (me()) return `<p class="ui-small ui-muted">${e.useful} people found this useful</p>`; const on = useful.has(e.d); return `<button class="ui-btn ui-btn--sm" data-do="useful" data-d="${e.d}" data-c="${e.useful}" aria-pressed="${on}">${icon('thumb-up sm'.split(' ')[0], 'sm')}<span>Useful <span class="ui-num">${e.useful + on}</span></span></button>`; };
+  const entry = (e) => `<li class="ev">${icon(KINDS[e.k])}<div class="ev__m">${e.k === 'project' ? `<p>Finished a project: <button class="lk" data-do="project" data-i="${e.r.id}">${h(e.r.name)}</button></p><p class="ui-muted ui-small">${where(e.r)}. ${took(e.r)}</p>${e.r.pictured ? `<p>${h(e.r.text)}</p><button class="shot" data-do="project" data-i="${e.r.id}" aria-label="Open the picture of ${h(e.r.name)}"><span class="shot__p">${art(e.r)}</span></button>` : ''}` : e.k === 'note' ? `<p>Posted about <b>${e.on}</b></p><p>${h(e.text)}</p>${usefulBtn(e)}` : e.k === 'answer' ? `<p>Answered <b>${h(e.on)}</b></p><p>${h(e.text)}</p>${usefulBtn(e)}` : `<p>${h(e.text)}</p>`}</div><time datetime="${e.d}">${day(e.d)}</time></li>`;
+  const eventBox = () => P.talk && !P.gone ? `<section class="sec"><h2>${P.talk.h}</h2><p>${P.talk.t}<br><span class="ui-muted">${me() ? P.talk.full : P.talk.d}</span></p>${me() ? '' : `<button class="ui-btn ui-btn--sm" style="justify-self:start" data-do="talk" aria-pressed="${S.talk}">${S.talk ? icon('check') + 'You have a place' : 'Book a place'}</button>`}</section>` : '';
+
+  /* a list that grows by a page, with a search and an order */
+  function projectList(tools = true) {
+    const q = S.q, rows = P.projects.filter((r) => ui.matches(`${r.name} ${r.type} ${r.client}`, q)); if (S.sort === 'name') rows.sort((a, b) => a.name.localeCompare(b.name));
+    S.list = rows; const part = rows.slice(0, S.n);
+    return `${tools ? `<div class="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" data-q aria-label="Find a project by ${h(P.name)}" placeholder="Project, client or type" value="${h(q)}"></div><span class="ui-segment" role="group" aria-label="Order" data-sort><button aria-pressed="${S.sort === 'new'}" data-value="new">Newest</button><button aria-pressed="${S.sort === 'name'}" data-value="name">A to Z</button></span></div>` : ''}<div data-rows>${rowsOf(rows, part)}</div>`;
+  }
+  const rowsOf = (rows, part) => part.length ? `<ul class="ui-list ui-list--flush">${part.map(projectRow).join('')}</ul><div class="more">${rows.length > part.length ? `<button class="ui-btn" data-do="grow">Show ${Math.min(12, rows.length - part.length)} more</button>` : ''}<span class="ui-muted ui-num">${part.length} of ${rows.length}</span></div>` : `<div class="ui-empty">${icon('search')}<h3>No project matches \u201c${h(S.q)}\u201d</h3><p>Try a client, such as Curlew Cafe, or a type, such as Branding.</p><div class="ui-empty__actions"><button class="ui-btn" data-do="clear">Clear search</button></div></div>`;
+  function redoRows() { const q = S.q; projectList(false); const box = $('[data-rows]'); if (box) box.innerHTML = rowsOf(S.list, S.list.slice(0, S.n)); ui.say(`${S.list.length} projects`); }
+
+  /* what stands instead of the content */
+  function gate() {
+    if (P.gate === 'blocked') return `<section class="gate"><h2>You blocked ${P.call}</h2><p>${Cap()} cannot see your page, write to you or book you, and is not told about it. You do not see anything ${P.call} shares.</p><button class="ui-btn" data-do="unblock">Unblock ${P.call}</button></section>`;
+    if (P.gate === 'private') return `<section class="gate"><h2>${icon('lock')} ${P.call} shares with people she accepts</h2><p>${S.asked ? 'Asked just now. Marit sees your name and decides. You get a message if she says yes.' : 'Ask to follow, and her projects, posts and services appear here once she says yes.'}</p></section>`;
+    if (P.fresh) return `<section class="gate"><h2>${P.call} joined 2 days ago</h2><p>There is nothing to see yet. A hello helps: tell ${P.call} what you are working on and what kind of help you look for.</p></section>`;
+    return '';
+  }
+  const goneNote = () => P.gone ? `<div class="ui-alert">${icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">Nerys left Fairfield in June 2026</p><p>You cannot follow or write to her here. Her ${P.projects.length} projects stay, because clients link to them.</p></div></div>` : '';
+
+  /* "show all": a list of its own, with the way back to the same place */
+  const SUBS = { projects: ['Projects', () => projectList()], gallery: ['Gallery', () => shots(pictured())], services: ['Services', () => services()], reviews: ['Reviews', () => `<ul class="revs">${P.revs.map(review).join('')}</ul>`], about: ['About', () => `<div class="sec">${P.about.map((t) => `<p class="bio">${h(t)}</p>`).join('')}</div>${facts()}${checks()}`] };
+  const sub = () => `<main class="ui-page ui-page--narrow"><header class="sub__h"><a class="ui-btn ui-btn--ghost" href="#" data-do="back">${icon('arrow-left')}${h(P.name)}</a><h1 class="name" tabindex="-1">${SUBS[S.sub][0]}</h1></header>${SUBS[S.sub][1]()}</main>`;
+
+  const nav = () => `<header class="ui-navbar"><a class="ui-navbar__brand" href="#" data-do="none"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span>Fairfield Freelance</a><nav class="ui-navbar__links" aria-label="Main">${['Find people', 'Projects', 'Jobs', 'Events', 'Messages'].map((t) => `<a class="ui-tab" href="#" data-do="none" ${t === 'Find people' ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav><div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Search Fairfield">${icon('search')}</button>${mine() ? pic(24) : '<span class="ui-avatar ui-avatar--sm ui-avatar--3" role="img" aria-label="Signed in as Kit Ferrand">KF</span>'}</div></header>
+    <div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="${S.sub ? 'back' : 'none'}" aria-label="Back to ${S.sub ? h(P.name) : 'members'}">${icon('arrow-left')}</button><span class="ui-truncate" data-top></span>${moreBtn('ui-btn--ghost')}</div>`;
+  const ownBar = () => mine() ? `<div class="own"><span>${me() ? 'This is your page. What others cannot see is marked.' : S.as === 'members' ? 'This is what members see.' : 'This is what people see who are not signed in.'}</span><span class="ui-segment" role="group" aria-label="See the page as" data-as><button aria-pressed="${me()}" data-value="me">You</button>${typeof GUEST === 'undefined' ? `<button aria-pressed="${S.as === 'members'}" data-value="members">Members</button>` : ''}<button aria-pressed="${S.as === 'all'}" data-value="all">Everyone</button></span></div>` : '';
+
+  document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet" id="m-more" popover aria-label="More about this page"></div>
+  <dialog class="ui-dialog ui-dialog--sheet" id="d-msg" aria-labelledby="d-msg-t"><button class="ui-sheet__grip" type="button" data-ui-close aria-label="Close"></button><form method="dialog" data-form="msg"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-msg-t">Message</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body"><div class="ui-field" id="mail-f" hidden><label class="ui-label" for="mail">Your email</label><input class="ui-input" id="mail" type="email" autocomplete="email" aria-describedby="mail-h mail-e"><p class="ui-help" id="mail-h">Only for the answer. You need no account.</p><p class="ui-error" id="mail-e" hidden>${icon('alert', 'sm')}<span>Add an email, so that an answer can reach you</span></p></div><div class="ui-field"><label class="ui-label" for="msg">Your message</label><textarea class="ui-textarea" id="msg" rows="5" aria-describedby="msg-h" autofocus></textarea><p class="ui-help" id="msg-h"></p><p class="ui-error" id="msg-e" hidden>${icon('alert', 'sm')}<span>Write a line or two first</span></p></div></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send message</button></div></form></dialog>
+  <dialog class="ui-dialog ui-dialog--sheet" id="d-report" aria-labelledby="d-report-t"><button class="ui-sheet__grip" type="button" data-ui-close aria-label="Close"></button><form method="dialog" data-form="report"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-report-t">What is wrong with this page?</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body"><fieldset class="ui-choices"><legend class="ui-sr">Reason</legend>${['It pretends to be somebody else', 'Rude or threatening', 'Asks to be paid outside Fairfield', 'Something else'].map((t, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="why" ${i ? '' : 'checked'}><span>${t}</span></label>`).join('')}</fieldset><div class="ui-field"><label class="ui-label" for="rep">What happened <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="rep" rows="3"></textarea><p class="ui-help">Our safety team reads this within a day. The person is not told who wrote.</p></div></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send report</button></div></form></dialog>
+  <dialog class="ui-dialog ui-dialog--sheet" id="d-book" aria-labelledby="d-book-t"><button class="ui-sheet__grip" type="button" data-ui-close aria-label="Close"></button><form method="dialog" data-form="book"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-book-t">Ask to book</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body" id="d-book-b"></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Ask to book</button></div></form></dialog>
+  <dialog class="ui-dialog ui-dialog--sheet" id="d-edit" aria-labelledby="d-edit-t"><button class="ui-sheet__grip" type="button" data-ui-close aria-label="Close"></button><form method="dialog" data-form="edit"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-edit-t">Edit profile</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="e-name">Name</label><input class="ui-input" id="e-name" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="e-line">One line about you</label><textarea class="ui-textarea" id="e-line" rows="2" maxlength="120" aria-describedby="e-line-h"></textarea><p class="ui-help" id="e-line-h">Everyone sees this, also without signing in. Up to 120 characters.</p></div></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form></dialog>
+  <dialog class="ui-dialog ui-dialog--sheet" id="d-people" aria-labelledby="d-people-t"><button class="ui-sheet__grip" type="button" data-ui-close aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-people-t"></h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body" id="d-people-b"></div></dialog>
+  <dialog class="ui-dialog ui-dialog--xl ui-dialog--sheet" id="d-project" aria-labelledby="d-project-t"><button class="ui-sheet__grip" type="button" data-ui-close aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-project-t"></h2><span class="step"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="prev" aria-label="Previous">${icon('chevron-left')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="next" aria-label="Next" autofocus>${icon('chevron-right')}</button></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body" id="d-project-b"></div></dialog>`);
+
+  function drawMenu() {
+    const link = `<button class="ui-menu__item" data-ui-copy="https://fairfield.example/${P.handle}">${icon('link')}<span>Copy link to this page</span></button>`;
+    $('#m-more').innerHTML = mine() || P.gone ? link : `${link}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-do="block">${icon('x-circle')}<span>Block ${h(P.call)}</span></button><button class="ui-menu__item" data-ui-dialog="d-report">${icon('flag')}<span>Report this page</span></button>`;
+  }
+  function drawProject() {
+    const r = S.list[S.i], on = saved.has(r.id); $('#d-project-t').textContent = `${S.i + 1} of ${S.list.length}`;
+    $('#d-project-b').innerHTML = `<div class="view">${r.pictured ? `<div class="view__p">${art(r)}</div>` : `<div class="view__p--none">${icon('image')}<p>No picture. The client asked not to show it.</p></div>`}<div class="view__t"><div><h3>${h(r.name)}</h3><p class="ui-muted">${r.type}</p></div>${r.text ? `<p>${h(r.text)}</p>` : ''}<dl class="ui-dl"><dt>Client</dt><dd>${h(r.client)}</dd><dt>Took</dt><dd>${took(r)}</dd><dt>Finished</dt><dd>${day(r.d)}</dd></dl><button class="ui-btn" style="justify-self:start" data-do="save" aria-pressed="${on}">${icon(on ? 'check' : 'bookmark')}${on ? 'Saved' : 'Save project'}</button></div></div>`;
+    $$('#d-project [data-do=prev], #d-project [data-do=next]').forEach((b) => { b.hidden = S.list.length < 2; }); }
+  const step = (k) => { S.i = (S.i + k + S.list.length) % S.list.length; drawProject(); ui.say(`${S.list[S.i].name}, ${S.i + 1} of ${S.list.length}`); };
+  const soon = () => { const d = ui.date.today(), a = ui.date.addDays(d, 14), b = ui.date.addDays(d, 25); return `${ui.date.iso(a)}/${ui.date.iso(b)}`; };
+  const span = (v) => { const [a, b = a] = v.split('/').map(at); return a.getMonth() === b.getMonth() ? (+a === +b ? `${a.getDate()} ${M[a.getMonth()]}` : `${a.getDate()} to ${b.getDate()} ${M[b.getMonth()]}`) : `${a.getDate()} ${M[a.getMonth()]} to ${b.getDate()} ${M[b.getMonth()]}`; };
+  const bookFields = (id, p) => `<div class="ui-field"><label class="ui-label" for="${p}-what">What</label><span class="ui-select"><select id="${p}-what">${P.services.map((g) => `<option value="${g.id}" ${g.id === id ? 'selected' : ''} ${g.out ? 'disabled' : ''}>${h(g.name)}${g.out ? ` (${g.free.toLowerCase()})` : ''}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="${p}-when">Between which dates</label><div class="ui-control" data-ui-date="range"><input class="ui-input" id="${p}-when" data-value="${soon()}" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${icon('calendar')}</button></div></div>`;
+  function asked(p) { const id = $(`#${p}-what`).value, v = $(`#${p}-when`).closest('.ui-control').uiValue || soon(); S.want[id] = span(v); const g = P.services.find((x) => x.id === id); render(true); if ($('#d-about')?.open) ui.emit($('#d-about'), 'ui:open'); setTimeout(() => [$('.asked'), $(`[data-g="${id}"]`), $('.askbar button')].find((x) => x?.offsetParent || x?.closest('.askbar'))?.focus({ preventScroll: true }), 50); toast(`Asked ${P.call} for ${g.name[0].toLowerCase() + g.name.slice(1)}, ${S.want[id]}`, { action: 'Undo', onAction() { delete S.want[id]; render(true); if ($('#d-about')?.open) ui.emit($('#d-about'), 'ui:open'); } }); }
+
+  function paintActs(back) { $$('[data-acts]').forEach((b) => { const o = JSON.parse(b.dataset.acts); b.innerHTML = inner(o) + (o.nomore ? '' : moreBtn()); }); $$('[data-n=followers]').forEach((b) => { b.textContent = n(P.followers + (S.follow ? 1 : 0)); }); if (back?.isConnected) back.focus({ preventScroll: true }); }
+  const DO = {
+    none() {}, signin() { toast('This would open the sign-in page'); },
+    follow(b) { if (mine()) return toast('Other members press this to follow you'); const area = b.closest('[data-acts], .stuck'); S.follow = !S.follow; paintActs(); (area && $('[data-do=follow]', area) || b).focus({ preventScroll: true }); ui.say(S.follow ? `You follow ${P.call}` : `You no longer follow ${P.call}`); if (!S.follow) toast(`You no longer follow ${P.call}`, { action: 'Undo', onAction() { S.follow = true; paintActs(); } }); },
+    ask() { S.asked = !S.asked; render(true); $('[data-do=ask]').focus({ preventScroll: true }); ui.say(S.asked ? 'Asked to follow' : 'Request taken back'); },
+    message(b) { if (mine()) return toast('Other members press this to write to you'); $('#d-msg-t').textContent = `Message to ${P.company ? P.call : P.name}`; $('#msg-h').textContent = P.answers || `${P.call} is new here and has not answered anybody yet`; $('#msg-e').hidden = $('#mail-e').hidden = true; $('#mail-f').hidden = typeof GUEST === 'undefined'; ui.open('d-msg', b); },
+    edit(b) { $('#e-name').value = P.name; $('#e-line').value = P.line; ui.open('d-edit', b); },
+    project(b) { const i = +b.dataset.i; if (b.dataset.set === 'pictured') S.list = S.shown || pictured(); else if (!b.closest('[data-rows]')) S.list = P.projects; S.i = Math.max(0, S.list.findIndex((r) => r.id === i)); drawProject(); ui.open('d-project', b); },
+    prev() { step(-1); }, next() { step(1); },
+    save() { const r = S.list[S.i]; saved.has(r.id) ? saved.delete(r.id) : saved.add(r.id); drawProject(); $('#d-project [data-do=save]').focus(); ui.say(saved.has(r.id) ? 'Project saved' : 'Project no longer saved'); },
+    grow() { const k = S.n; S.n += 12; redoRows(); $$('[data-rows] .ui-list__row')[k]?.focus(); },
+    clear() { S.q = ''; const q = $('[data-q]'); q.value = ''; redoRows(); q.focus(); },
+    useful(b) { const d = b.dataset.d; useful.has(d) ? useful.delete(d) : useful.add(d); b.setAttribute('aria-pressed', useful.has(d)); $('.ui-num', b).textContent = +b.dataset.c + useful.has(d); },
+    talk(b) { S.talk = !S.talk; b.setAttribute('aria-pressed', S.talk); b.innerHTML = S.talk ? icon('check') + 'You have a place' : 'Book a place'; ui.say(S.talk ? 'You have a place' : 'Your place is free again'); },
+    book(b) { if (mine()) return toast('Other members press this to book you'); $('#d-book-b').innerHTML = bookFields(b.dataset.i, 'b') + `<div class="ui-field"><label class="ui-label" for="b-note">What is it for? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="b-note" rows="2"></textarea><p class="ui-help">${P.answers}. Asking costs nothing.</p></div>`; ui.open('d-book', b); },
+    people(b) { const v = b.dataset.v, common = v === 'common', all = common ? P.common : COMMON; $('#d-people-t').textContent = common ? 'People you both know' : v === 'followers' ? `${n(P.followers + (S.follow ? 1 : 0))} followers` : `Follows ${n(P.follows)}`; $('#d-people-b').innerHTML = `<ul class="ui-list ui-list--flush">${all.slice(0, 4).map((a) => `<li><a class="ui-list__row" href="#" data-do="none">${face(a)}<span class="ui-two"><span>${a[0]}</span><small>${a[3]}</small></span></a></li>`).join('')}</ul>${common ? '' : `<p class="ui-small ui-muted">People you know come first. ${v === 'followers' ? `Then ${n(Math.max(0, P.followers + S.follow - 4))} others.` : ''}</p>`}`; ui.open('d-people', b); },
+    block() { ui.hide?.($('#m-more')); P = { ...P, gate: 'blocked' }; S.follow = false; S.sub = ''; render(); $('[data-do=unblock]')?.focus(); ui.say(`You blocked ${P.call}`); },
+    unblock() { P = (PEOPLE[ui.state] || PEOPLE.default)(); render(); const t = $('h1'); t.tabIndex = -1; t.focus({ preventScroll: true }); toast(`You unblocked ${P.call}. You do not follow ${P.call} any more.`); },
+    sub(b) { S.from = [scrollY, b.dataset.v]; location.hash = b.dataset.v; },
+    back() { if (S.from) history.back(); else location.hash = ''; }
+  };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; if (b.tagName === 'A') e.preventDefault(); DO[b.dataset.do]?.(b, e); });
+  document.addEventListener('input', (e) => { if (e.target.matches('[data-q]')) { S.q = e.target.value; S.n = 12; redoRows(); } if (e.target.id === 'msg') $('#msg-e').hidden = true; if (e.target.id === 'mail') $('#mail-e').hidden = true; });
+  document.addEventListener('ui:change', (e) => { if (e.target.closest('[data-sort]')) { S.sort = e.target.dataset.value; S.n = 12; redoRows(); } if (e.target.closest('[data-as]')) { S.as = e.target.dataset.value; render(true); $(`[data-as] [data-value=${S.as}]`)?.focus({ preventScroll: true }); } });
+  document.addEventListener('submit', (e) => { const f = e.target.dataset.form; if (!f) return; e.preventDefault(); if (f === 'msg') { if (typeof GUEST !== 'undefined' && !/^\S+@\S+\.\S+$/.test($('#mail').value)) { $('#mail-e').hidden = false; return $('#mail').focus(); } if (!$('#msg').value.trim()) { $('#msg-e').hidden = false; return $('#msg').focus(); } $('#msg').value = ''; ui.close('d-msg'); toast(`Sent to ${P.call}`); } if (f === 'report') { ui.close('d-report'); $('#rep').value = ''; toast('Reported. We read it within a day.'); } if (f === 'book') { ui.close('d-book'); asked('b'); } if (f === 'edit') { P = { ...P, name: $('#e-name').value.trim() || P.name, line: $('#e-line').value.trim() }; ui.close('d-edit'); render(true); toast('Profile saved'); } });
+  document.addEventListener('keydown', (e) => { if ($('#d-project').open && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && S.list.length > 1) { e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1); } });
+  addEventListener('hashchange', () => { const v = location.hash.slice(1); if (typeof onHash === 'function' && onHash(v)) return; const was = S.sub; S.sub = SUBS[v] ? v : ''; S.n = 12; S.q = ''; render(); if (S.sub) { scrollTo(0, 0); $('h1')?.focus({ preventScroll: true }); } else if (was) { scrollTo(0, S.from?.[0] || 0); $(`:is([data-do=sub], [data-do=go])[data-v="${was}"]`)?.focus({ preventScroll: true }); S.from = null; } });
+
+  function render(keep) {
+    const y = scrollY, app = $('#app'), bare = typeof GUEST !== 'undefined';
+    app.innerHTML = (bare ? '' : nav()) + ownBar() + (S.sub && !P.gate ? sub() : layout()); drawMenu(); if (typeof after === 'function' && !S.sub) after();
+    const top = $('[data-top]'); if (top && !top.textContent) top.textContent = S.sub ? P.name : mine() ? 'Your page' : 'Member'; if (keep) scrollTo(0, y);
+  }
+  function start() { S = { follow: false, asked: false, talk: false, as: 'me', sub: SUBS[location.hash.slice(1)] ? location.hash.slice(1) : '', q: '', sort: 'new', n: 12, list: [], i: 0, want: {}, tab: '', kind: 'all', month: -1, type: '', star: 0, few: 8 }; P = (PEOPLE[ui.state] || PEOPLE.default)(); render(); }
+
+  /* ---- this layout ---- */
+  const tabs = () => [
+    ['latest', 'Latest', '', did().length], ['projects', 'Projects', P.projects.length, P.projects.length], ['gallery', 'Gallery', pictured().length, pictured().length],
+    ['services', 'Services', P.services.length, P.services.length], ['reviews', 'Reviews', P.revs.length, P.revs.length], ['about', 'About', '', 1]].filter((t) => t[3]);
+  const panel = {
+    latest: () => `<div class="two"><div><ul class="feed">${did().slice(0, S.few).map(entry).join('')}</ul>${did().length > S.few ? '<div class="more"><button class="ui-btn" data-do="older">Show older</button></div>' : ''}</div><aside class="side" aria-label="More about ${h(P.call)}">${eventBox()}${P.answers && !me() ? `<section class="sec"><h2>Writing to ${h(P.call)}</h2><p>${P.answers}. ${P.company ? 'Urgent? Ring 03 5550 0142.' : 'Say what you need and by when.'}</p></section>` : ''}</aside></div>`,
+    projects: () => projectList(), gallery: () => shots(pictured()),
+    services: () => `<p class="ui-muted">${me() ? 'People who are not signed in see the services without prices.' : `You pay when you approve the work. ${P.answers}.`}</p>${services()}`,
+    reviews: () => `<div class="two"><ul class="revs">${P.revs.map(review).join('')}</ul><aside class="side"><section class="sec"><h2>${avg()} of 5</h2><p class="ui-muted">From ${P.revs.length} clients.</p></section></aside></div>`,
+    about: () => `<div class="two"><div class="sec">${P.about.map((t) => `<p class="bio">${h(t)}</p>`).join('') || `<p class="ui-muted">${P.call} has not written anything here yet.</p>`}</div><aside class="side"><section class="sec"><h2>Facts</h2>${facts()}</section>${P.checks.length ? `<section class="sec"><h2>Checked by Fairfield</h2>${checks()}</section>` : ''}</aside></div>`
+  };
+  function layout() {
+    const g = gate(), T = g ? [] : tabs(); if (!T.some((t) => t[0] === S.tab)) S.tab = T[0]?.[0] || '';
+    return `<main class="pt ui-page"><header class="hd">${pic(112)}<div class="hd__id"><div class="hd__n"><h1 class="name">${h(P.name)}</h1><p class="meta"><span>${P.place}</span><span>${P.member || `Member since ${P.since}`}</span></p></div>${P.line ? `<p class="bio">${h(P.line)}</p>` : ''}<div class="meta">${counts()}</div>${known()}</div>${acts()}</header>
+      ${goneNote()}${g || `<div class="bar"><div class="stuck" aria-hidden="true">${pic(24)}<span class="ui-truncate">${h(P.name)}</span></div><div class="ui-tabs" role="tablist" aria-label="${h(P.name)}">${T.map((t) => `<button class="ui-tab" role="tab" id="t-${t[0]}" aria-controls="p-${t[0]}" data-value="${t[0]}" aria-selected="${t[0] === S.tab}">${t[1]}${t[0] === 'services' && me() ? ` <span title="Only members see this">${icon('lock', 'sm')}<span class="ui-sr">Members only</span></span>` : ''}${t[2] ? ` <span class="ui-tab__n">${t[2]}</span>` : ''}</button>`).join('')}</div>${P.gone || mine() ? '' : `<div class="stuck"><div data-acts='{"nomore":1}' class="acts">${inner()}</div></div>`}</div>${T.map((t) => `<div class="panel" role="tabpanel" id="p-${t[0]}" aria-labelledby="t-${t[0]}" ${t[0] === S.tab ? '' : 'hidden'}>${t[0] === S.tab ? panel[t[0]]() : ''}</div>`).join('')}`}</main>`;
+  }
+  DO.older = () => { const k = S.few; S.few += 8; const p = $('#p-latest'); p.innerHTML = panel.latest(); $$('.feed > .ev', p)[k]?.querySelector('button')?.focus({ preventScroll: true }); };
+  document.addEventListener('ui:change', (e) => {
+    if (!e.target.matches?.('.pt [role=tab]')) return; const v = e.target.dataset.value; if (v === S.tab) return; S.tab = v; S.n = 12; S.q = ''; const p = $('#p-' + v); p.innerHTML = panel[v](); history.replaceState(null, '', '#' + v);
+    const bar = $('.bar'); if (bar.classList.contains('is-stuck')) scrollTo(0, p.getBoundingClientRect().top + scrollY - bar.offsetHeight - parseFloat(getComputedStyle($('.pt')).rowGap) - (innerWidth <= 860 ? 56 : 0) + 2); $(`#t-${v}`).scrollIntoView({ inline: 'center', block: 'nearest' }); });
+  const onHash = (v) => { if (panel[v]) { S.tab = v; render(); } return true; };
+  const stick = () => { const b = $('.bar'); if (!b) return; const top = innerWidth <= 860 ? 56 : 0, on = b.getBoundingClientRect().top <= top + 1 && scrollY > 0; b.classList.toggle('is-stuck', on); const t = $('[data-top]'); t.textContent = on || scrollY > 90 ? P.name : mine() ? 'Your page' : 'Member'; };
+  addEventListener('scroll', stick, { passive: true });
+  const after = () => { S.sub = ''; const v = location.hash.slice(1); if (panel[v] && v !== S.tab && $('#t-' + v)) { S.tab = v; render(); } };
+
+  document.addEventListener('ui:state', start);
+  start();
+}
+</script>
+</body>
+</html>

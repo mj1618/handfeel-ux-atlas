@@ -81,7 +81,7 @@
   /* The phone menu shows one level at a time */
   .level.from-right { animation: from-right var(--dur-2) var(--ease-out); } .level.from-left { animation: from-left var(--dur-2) var(--ease-out); }
   @keyframes from-right { from { translate: 32px 0; opacity: 0; } } @keyframes from-left { from { translate: -32px 0; opacity: 0; } }
-  .sheet { overflow-x: hidden; } .back { margin-left: -10px; } .level h2 { margin: 4px 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .sheet { overflow-x: hidden; } .sheet button.row[aria-current] { width: calc(100% + 32px); } .back { margin-left: -10px; } .level h2 { margin: 4px 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
 </style>
 </head>
 <body>
@@ -260,6 +260,12 @@
   small.addEventListener('change', () => shut(false));
   const go = (text, i) => `<li><button type="button" class="row" data-down="${i}"><span>${text}</span>${ui.icon('chevron-right')}</button></li>`;
   const a = (text, href, attr = 'data-address') => `<li><a class="row" href="${href}" ${attr}><span>${text}</span></a></li>`;
+  // Inside a group its way down stays marked: Products on the first level, the heading on the second
+  function trail() {
+    if (path.length > 1 || !['products', 'item'].includes(here.page)) return;
+    const kindOf = ITEMS.find((i) => i.id === here.arg), holds = ([id, , test]) => (here.page === 'item' ? kindOf && test(kindOf) : id === here.arg);
+    const i = path.length ? RANGE.findIndex(([, l]) => l.some(holds)) : 0; $(`[data-down="${i}"]`, sheet)?.setAttribute('aria-current', 'true');
+  }
   function level(dir) {
     const [first, second] = path; let html;
     if (first === undefined) html = `<ul>${go('Products', 0)}${a('Orders', '#orders', 'data-place="orders"')}${a('Invoices', '#invoices', 'data-place="invoices"')}${a('Help', '#help', 'data-place="help"')}</ul>${$('#sheet-account').innerHTML}`;
@@ -268,7 +274,7 @@
       if (second === undefined) html = `${back('Menu')}<h2>Products</h2><ul>${a(`All ${ITEMS.length} products`, '#products')}${RANGE.map(([name], i) => go(name, i)).join('')}</ul>`;
       else html = `${back('Products')}<h2>${RANGE[second][0]}</h2><ul>${RANGE[second][1].map(([id, text]) => a(text, `#products/${id}`)).join('')}</ul>`;
     }
-    sheet.innerHTML = `<div class="level ${dir ?? ''}">${html}</div>`; sheet.scrollTop = 0; if (here) mark();
+    sheet.innerHTML = `<div class="level ${dir ?? ''}">${html}</div>`; sheet.scrollTop = 0; if (here) { mark(); trail(); }
     $$('[data-when]', sheet).forEach((el) => { el.hidden = (el.dataset.when === 'in') !== signedIn; });
   }
   menuBtn.addEventListener('click', () => { if (!sheet.hidden) { path = []; level(); } });

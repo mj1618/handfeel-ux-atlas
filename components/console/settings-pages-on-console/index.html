@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings in a console game</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { background: var(--bg); color: var(--text); font: 18px/1.3 var(--font-ui); overflow: hidden; }
+  .spg { position: fixed; inset: 0; display: grid; grid-template: 76px 1fr 52px / 1fr 370px; }
+  .spg button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+  .spg button:focus { outline: none; }
+  .spg-tabs { grid-column: 1 / 3; display: flex; align-items: center; gap: 6px; padding: 0 32px; border-bottom: 2px solid var(--border); }
+  .spg-key { display: inline-grid; place-items: center; min-width: 30px; height: 28px; padding: 0 7px; border-radius: 8px; border: 2px solid var(--text-muted); font-size: 14px; font-weight: 700; color: var(--text-muted); }
+  .spg-key.o { border-radius: 14px; width: 28px; min-width: 28px; padding: 0; }
+  .spg-tabs [role=tablist] { display: flex; flex: 1; justify-content: center; gap: 4px; }
+  .spg-tabs [role=tab] { height: 46px; padding: 0 24px; border-radius: 10px; font-weight: 700; color: var(--text-muted); font-size: 19px; }
+  .spg-tabs [aria-selected=true] { background: var(--text); color: var(--bg); }
+  .spg-rows { padding: 18px 16px 0 32px; }
+  .spg-row { display: grid; grid-template-columns: 1fr 250px; align-items: center; height: 58px; padding: 0 8px 0 18px; border-radius: 10px; cursor: pointer; }
+  .spg-row:focus { outline: none; }
+  .spg-row > span { font-weight: 600; }
+  .spg-row.is-changed > span::after { content: ' •'; color: var(--accent-2); } .spg-row.is-cur.is-changed > span::after { color: var(--on-accent); }
+  .spg-val { display: grid; grid-template-columns: 36px 1fr 36px; align-items: center; text-align: center; font-weight: 700; }
+  .spg-val button { height: 44px; font-size: 15px; } .spg-val button[disabled] { visibility: hidden; }
+  .spg-val em { font-style: normal; display: block; }
+  .spg-val .bar { display: block; height: 5px; margin: 4px 6px 0; border-radius: 3px; background: var(--border); } .spg-val .bar i { display: block; height: 5px; border-radius: 3px; background: var(--text); }
+  .spg-row.is-cur { background: var(--accent); color: var(--on-accent); } .is-cur .spg-val .bar { background: color-mix(in oklab, var(--on-accent) 35%, var(--accent)); } .is-cur .spg-val .bar i { background: var(--on-accent); }
+  .spg-side { margin: 18px 32px 0 8px; padding: 18px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); align-self: start; min-height: 420px; }
+  .spg-side h2 { margin: 14px 0 6px; font-size: 21px; } .spg-side p { margin: 0 0 10px; color: var(--text-muted); font-size: 17px; }
+  .spg-scene { position: relative; height: 188px; border-radius: 10px; overflow: hidden; background: #16202c; }
+  .spg-scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .spg-sub { position: absolute; left: 8px; right: 8px; bottom: 10px; text-align: center; color: #fff; line-height: 1.25; } .spg-sub span { padding: 3px 9px; border-radius: 5px; background: #000; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .spg-foot { grid-column: 1 / 3; display: flex; align-items: center; gap: 24px; padding: 0 32px; font-size: 16px; font-weight: 600; background: var(--surface-2); }
+  .spg-foot button { display: flex; align-items: center; gap: 8px; height: 44px; } .spg-foot .spg-key { color: var(--text); border-color: var(--text); } .spg-foot span:last-child { font-weight: 600; } .spg-foot output { margin-left: auto; color: var(--good); }
+  .spg-ask { position: absolute; inset: 0; display: grid; place-items: center; background: color-mix(in srgb, #000 65%, transparent); } .spg-ask[hidden] { display: none; }
+  .spg-ask > div { width: 480px; padding: 28px; border-radius: 18px; background: var(--surface); text-align: center; } .spg-ask h2 { margin: 0 0 6px; font-size: 25px; } .spg-ask p { margin: 0 0 18px; color: var(--text-muted); }
+  .spg-ask button { width: 200px; height: 54px; margin: 0 4px; border-radius: 12px; background: var(--surface-2); font-weight: 700; } .spg-ask button:focus { outline: 4px solid var(--accent); outline-offset: 3px; } .spg-ask button:first-of-type { background: var(--accent); color: var(--on-accent); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="spg" id="root">
+  <div class="spg-tabs"><span class="spg-key" aria-hidden="true">LB</span><div role="tablist" aria-label="Settings" id="tabs"></div><span class="spg-key" aria-hidden="true">RB</span></div>
+  <div class="spg-rows" id="rows" role="tabpanel" aria-label="Options"></div>
+  <aside class="spg-side"><div class="spg-scene" id="scene" aria-hidden="true"></div><h2 id="dn"></h2><p id="dt"></p><p id="dd"></p></aside>
+  <div class="spg-foot"><button type="button" id="bx"><span class="spg-key o" aria-hidden="true">X</span><span>Reset this</span></button><button type="button" id="by"><span class="spg-key o" aria-hidden="true">Y</span><span id="ty">Reset page</span></button><button type="button" id="bb"><span class="spg-key o" aria-hidden="true">B</span><span>Back to game</span></button><output id="msg">Saved as you change</output></div>
+  <div class="spg-ask" id="ask" hidden><div role="alertdialog" aria-labelledby="ah" aria-describedby="ap"><h2 id="ah"></h2><p id="ap"></p><button type="button" id="keep">Keep</button><button type="button" id="rev">Go back</button></div></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const pc = Array.from({ length: 11 }, (_, i) => i * 10);
+  const T = [
+    ['Game', [
+      { id: 'diff', name: 'Difficulty', opts: ['Easy', 'Normal', 'Hard'], d: 1, t: 'How fast the other riders are. You can change it between races without losing progress.' },
+      { id: 'subs', name: 'Subtitles', opts: ['Off', 'Small', 'Medium', 'Large'], d: 2, t: 'Shows what the crew says on the radio.' },
+      { id: 'shake', name: 'Camera shake', opts: ['Off', 'Half', 'Full'], d: 2, t: 'Turn it off if moving pictures make you feel unwell.' },
+      { id: 'units', name: 'Speed in', opts: ['km/h', 'mph'], d: 0, t: 'Used on the dial and in the results.' }]],
+    ['Picture', [
+      { id: 'mode', name: 'Picture mode', opts: ['Sharp, 30 fps', 'Smooth, 60 fps'], d: 0, risky: true, t: 'Sharp shows more detail. Smooth reacts faster to the stick.' },
+      { id: 'bright', name: 'Brightness', opts: pc, d: 5, t: 'Set it so that you can just see the far hills.' },
+      { id: 'far', name: 'Colours for', opts: ['Everyone', 'Red-green', 'Blue-yellow'], d: 0, t: 'Changes the team colours so that they are easier to tell apart.' }]],
+    ['Sound', [
+      { id: 'all', name: 'Everything', opts: pc, d: 8, t: 'The volume of the whole game.' }, { id: 'music', name: 'Music', opts: pc, d: 6, t: 'Only the music. Engines and voices stay as they are.' }, { id: 'voice', name: 'Voices', opts: pc, d: 9, t: 'The crew on the radio.' }]],
+    ['Controls', [
+      { id: 'hold', name: 'Accelerate', opts: ['Hold the button', 'Press once'], d: 0, t: 'Press once keeps the speed until you brake, so your finger can rest.' }, { id: 'inv', name: 'Look up with', opts: ['Stick up', 'Stick down'], d: 0, t: 'Which way the camera turns.' }, { id: 'rum', name: 'Rumble', opts: ['Off', 'Light', 'Strong'], d: 2, t: 'The controller shakes when you leave the road.' }]],
+  ];
+  for (const [, l] of T) for (const s of l) s.v = s.d;
+  T[0][1][1].v = 3; T[0][1][0].v = 1;
+  const get = (id) => T.flatMap((t) => t[1]).find((s) => s.id === id);
+  let tab = 0, cur = 1, asking = null, tick, undoPage = null, mt;
+  const word = (s) => typeof s.opts[s.v] === 'number' ? `${s.opts[s.v]}` : s.opts[s.v];
+  function draw(focus = true) {
+    $('tabs').innerHTML = T.map(([n], i) => `<button type="button" role="tab" tabindex="-1" aria-selected="${i === tab}">${n}</button>`).join('');
+    $('rows').innerHTML = T[tab][1].map((s, i) => `<div class="spg-row ${i === cur ? 'is-cur' : ''} ${s.v !== s.d ? 'is-changed' : ''}" role="slider" tabindex="${i === cur ? 0 : -1}" aria-label="${s.name}" aria-valuemin="0" aria-valuemax="${s.opts.length - 1}" aria-valuenow="${s.v}" aria-valuetext="${word(s)}"><span>${s.name}</span><div class="spg-val"><button type="button" tabindex="-1" data-d="-1" aria-label="${s.name}, previous" ${s.v ? '' : 'disabled'}>◀</button><em>${word(s)}${typeof s.opts[0] === 'number' ? `<span class="bar"><i style="width:${s.opts[s.v]}%"></i></span>` : ''}</em><button type="button" tabindex="-1" data-d="1" aria-label="${s.name}, next" ${s.v < s.opts.length - 1 ? '' : 'disabled'}>▶</button></div></div>`).join('');
+    side(); if (focus && !hf.preview) $('rows').children[cur].focus({ preventScroll: true });
+  }
+  function side() {
+    const s = T[tab][1][cur]; $('dn').textContent = s.name; $('dt').textContent = s.t;
+    $('dd').textContent = s.v === s.d ? 'This is the normal setting.' : `Normally: ${typeof s.opts[s.d] === 'number' ? s.opts[s.d] : s.opts[s.d].toLowerCase()}.`;
+    const b = get('bright').v, sub = get('subs').v, c = [['#e4572e', '#3ba55d'], ['#e8a33d', '#4c78dd'], ['#e4572e', '#58c1c9']][get('far').v];
+    $('ty').textContent = undoPage ? 'Undo reset' : `Reset ${T[tab][0].toLowerCase()}`;
+    $('scene').innerHTML = `<svg viewBox="0 0 334 188" preserveAspectRatio="none" style="filter:brightness(${0.45 + b * 0.11})"><rect width="334" height="188" fill="#2f4a68"/><circle cx="255" cy="46" r="20" fill="#f3cf8e"/><path d="M0 100 60 62l46 30 60-46 70 50 40-24 58 34v90H0z" fill="#26384f"/><path d="M0 124q90-32 176-8t158-10v90H0z" fill="#33563f"/><path d="M150 112h20l90 78H40z" fill="#4c4f57"/><path d="M158 118h4l6 20h-14zM152 146h18l8 34h-36z" fill="#dfe3e6"/><g><rect x="112" y="128" width="16" height="20" rx="5" fill="${c[0]}"/><circle cx="120" cy="122" r="7" fill="${c[0]}"/><rect x="196" y="134" width="18" height="23" rx="5" fill="${c[1]}"/><circle cx="205" cy="127" r="8" fill="${c[1]}"/></g></svg>${sub ? `<div class="spg-sub" style="font-size:${[0, 14, 18, 23][sub]}px"><span>Tight bend ahead. Brake now.</span></div>` : ''}`;
+  }
+  function say(t) { $('msg').textContent = t; clearTimeout(mt); mt = setTimeout(() => { $('msg').textContent = 'Saved as you change'; }, 4000); }
+  function step(d) {
+    const s = T[tab][1][cur], n = s.v + d; if (n < 0 || n >= s.opts.length) return;
+    const old = s.v; s.v = n; undoPage = null; draw(); if (s.risky) confirm(s, old);
+  }
+  function confirm(s, old) {
+    asking = { s, old }; let left = 10; $('ask').hidden = false; $('ah').textContent = `Keep “${word(s).split(',')[0]}”?`;
+    const p = () => { $('ap').textContent = `If you do nothing, it goes back in ${left} seconds.`; }; p(); $('keep').focus({ preventScroll: true });
+    clearInterval(tick); tick = setInterval(() => { if (hf.paused) return; left--; p(); if (!left) answer(false); }, 1000);
+  }
+  function answer(yes) { if (!asking) return; clearInterval(tick); const { s, old } = asking; asking = null; if (!yes) s.v = old; $('ask').hidden = true; draw(); say(yes ? `${s.name} kept` : `${s.name} is back to ${word(s).toLowerCase()}`); hf.announce($('msg').textContent); }
+  $('keep').onclick = () => answer(true); $('rev').onclick = () => answer(false);
+  const go = (t) => { tab = (t + T.length) % T.length; cur = 0; undoPage = null; draw(); hf.announce(T[tab][0]); };
+  $('tabs').onclick = (e) => { const i = [...$('tabs').children].indexOf(e.target); if (i >= 0) go(i); };
+  $('rows').onclick = (e) => { const r = e.target.closest('.spg-row'); if (!r) return; cur = [...$('rows').children].indexOf(r); const d = +e.target.dataset.d; if (d) step(d); else draw(); };
+  const resetOne = () => { const s = T[tab][1][cur]; if (s.v === s.d) return say('Already the normal setting'); s.v = s.d; draw(); say(`${s.name} reset`); };
+  const resetPage = () => { if (undoPage) { T[tab][1].forEach((s, i) => { s.v = undoPage[i]; }); undoPage = null; draw(); return say('Your settings are back'); } const old = T[tab][1].map((s) => s.v); if (T[tab][1].every((s) => s.v === s.d)) return say('Nothing to reset here'); T[tab][1].forEach((s) => { s.v = s.d; }); undoPage = old; draw(); say(`${T[tab][0]} settings reset`); };
+  $('bx').onclick = resetOne; $('by').onclick = resetPage; $('bb').onclick = () => say('Every change is saved');
+  addEventListener('keydown', (e) => {
+    const k = e.key;
+    if (asking) { if (k === 'Escape') answer(false); else if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); $(k === 'ArrowLeft' ? 'keep' : 'rev').focus(); } else if (k === 'Tab') { e.preventDefault(); $(document.activeElement === $('keep') ? 'rev' : 'keep').focus(); } return; }
+    if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); const n = T[tab][1].length; cur = (cur + (k === 'ArrowDown' ? 1 : -1) + n) % n; draw(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); step(k === 'ArrowRight' ? 1 : -1); }
+    else if (k === 'Enter' && !e.target.closest?.('button')) { e.preventDefault(); const s = T[tab][1][cur]; if (s.v < s.opts.length - 1) step(1); else { step(-s.v); } }
+    else if (k === 'q') go(tab - 1); else if (k === 'e') go(tab + 1); else if (k === 'x') resetOne(); else if (k === 'y') resetPage(); else if (k === 'Escape') $('bb').click();
+  });
+  draw();
+  if (hf.preview) { let n = 0; setInterval(() => { if (!hf.paused) { get('subs').v = [2, 1, 2, 3][n++ % 4]; draw(false); } }, 1500); }
+})();
+</script>
+</body>
+</html>

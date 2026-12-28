@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dashboards: press a bar to narrow everything</title>
+<title>Dashboards: cross-filter</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -21,7 +21,7 @@
   .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; padding: var(--sp-6) 0 var(--sp-8); align-items: start; }
   .chart h2 { margin: 0 0 6px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
   .chart div { display: grid; }
-  .row { display: grid; grid-template-columns: minmax(0, 132px) minmax(0, 1fr) 76px; gap: 12px; align-items: center; width: calc(100% + 16px); height: 32px; margin: 0 -8px; padding: 0 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .row { display: grid; grid-template-columns: minmax(0, 148px) minmax(0, 1fr) 68px; gap: 12px; align-items: center; width: calc(100% + 16px); height: 32px; margin: 0 -8px; padding: 0 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
   .row:hover { background: var(--wash); } .row:active { background: var(--wash-press, var(--wash)); }
   .row .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .row .n.is-few { color: var(--text-muted); font-size: var(--fs-13); }
   .track { position: relative; height: 16px; } .track i { position: absolute; inset: 0 auto 0 0; border-radius: 0 3px 3px 0; min-width: 2px; }
@@ -62,8 +62,8 @@
   <main class="ui-main">
     <div class="ui-topbar"><span class="ui-truncate" style="padding-left:8px">Tamarisk Yoga</span><span class="ui-avatar ui-avatar--sm ui-avatar--5" style="margin-right:8px">OF</span></div>
     <div class="ui-page">
-      <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Where it happens</h1></div>
-        <div class="ui-pagehead__actions"><div class="ui-segment" role="group" aria-label="What to look at" id="measure"><button data-m="missed">Did not come</button><button data-m="booked">Bookings</button><button data-m="income">Income</button></div>
+      <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Booking analysis</h1></div>
+        <div class="ui-pagehead__actions"><div class="ui-segment" role="group" aria-label="What to look at" id="measure"><button data-m="missed">No-shows</button><button data-m="booked">Bookings</button><button data-m="income">Income</button></div>
           <span class="ui-select ui-select--sm"><select id="weeks" aria-label="Period"><option value="4">Last 4 weeks</option><option value="12" selected>Last 12 weeks</option></select></span></div></header>
       <div class="sum"><div class="sum__n"><b id="big"></b><p id="about"></p></div><div class="picks" id="picks"></div></div>
       <div id="body">
@@ -85,13 +85,13 @@
     const TEACHERS = ['Rosamund Achterberg', 'Dimity Falk', 'Theo Marchetti', 'Ngaire Pohatu', 'Ines Caldeira', 'Wilhelmina Oyelaran-Castellanos', 'Callum Adeyemi', 'Saskia Lindqvist'];
     // day (0 is Monday), start in minutes, name, studio, teacher, usual bookings, income per booking, running since
     const WEEK = [
-      [0, 375, 'Early flow', 1, 2, 13, 20], [0, 420, 'Vinyasa', 0, 4, 15, 20], [0, 570, 'Chair yoga for stiff backs and sore knees', 2, 1, 9, 16], [0, 735, 'Lunch break flow', 1, 3, 11, 18], [0, 1050, 'After-work vinyasa', 0, 4, 16, 20], [0, 1080, 'Evening wind-down', 1, 5, 15, 18, '2027-03-01'], [0, 1110, 'Beginners', 2, 6, 10, 17], [0, 1170, 'Yin by candlelight', 0, 2, 13, 22],
-      [1, 375, 'Early flow', 1, 2, 13, 20], [1, 420, 'Vinyasa', 0, 4, 16, 20], [1, 570, 'Slow stretch', 2, 1, 8, 18], [1, 735, 'Lunch break flow', 1, 3, 11, 18], [1, 1065, 'After-work vinyasa', 0, 4, 16, 20], [1, 1080, 'Evening wind-down', 1, 5, 15, 18, '2027-03-01'], [1, 1155, 'Beginners', 2, 6, 10, 17], [1, 1170, 'Yin by candlelight', 0, 2, 12, 22],
-      [2, 375, 'Early flow', 1, 2, 12, 20], [2, 420, 'Vinyasa', 0, 7, 14, 20], [2, 570, 'Slow stretch', 2, 1, 8, 18], [2, 735, 'Lunch break flow', 1, 3, 12, 18], [2, 1065, 'After-work vinyasa', 0, 7, 17, 20], [2, 1110, 'Strong flow', 1, 3, 13, 20], [2, 1155, 'Beginners', 2, 6, 9, 17],
-      [3, 375, 'Early flow', 1, 2, 12, 20], [3, 420, 'Vinyasa', 0, 4, 15, 20], [3, 570, 'Chair yoga for stiff backs and sore knees', 2, 1, 10, 16], [3, 735, 'Lunch break flow', 1, 3, 10, 18], [3, 1065, 'After-work vinyasa', 0, 4, 15, 20], [3, 1110, 'Yoga for pregnancy', 2, 0, 7, 19], [3, 1170, 'Yin by candlelight', 0, 2, 11, 22],
-      [4, 420, 'Vinyasa', 0, 7, 13, 20], [4, 570, 'Slow stretch', 2, 1, 8, 18], [4, 735, 'Lunch break flow', 1, 3, 13, 18], [4, 1050, 'Friday reset', 0, 0, 10, 20],
-      [5, 480, 'Vinyasa', 0, 4, 17, 20], [5, 540, 'Beginners', 2, 6, 11, 17], [5, 570, 'Strong flow', 1, 0, 14, 20], [5, 660, 'Parents and babies', 2, 0, 9, 19],
-      [6, 540, 'Slow Sunday', 0, 0, 16, 20], [6, 1020, 'Yin by candlelight', 0, 2, 14, 22]];
+      [0, 375, 'Morning yoga', 1, 2, 13, 20], [0, 420, 'Vinyasa', 0, 4, 15, 20], [0, 570, 'Chair yoga for stiff backs and sore knees', 2, 1, 9, 16], [0, 735, 'Lunchtime yoga', 1, 3, 11, 18], [0, 1050, 'Evening vinyasa', 0, 4, 16, 20], [0, 1080, 'Evening stretch', 1, 5, 15, 18, '2027-03-01'], [0, 1110, 'Beginners', 2, 6, 10, 17], [0, 1170, 'Yin yoga', 0, 2, 13, 22],
+      [1, 375, 'Morning yoga', 1, 2, 13, 20], [1, 420, 'Vinyasa', 0, 4, 16, 20], [1, 570, 'Gentle yoga', 2, 1, 8, 18], [1, 735, 'Lunchtime yoga', 1, 3, 11, 18], [1, 1065, 'Evening vinyasa', 0, 4, 16, 20], [1, 1080, 'Evening stretch', 1, 5, 15, 18, '2027-03-01'], [1, 1155, 'Beginners', 2, 6, 10, 17], [1, 1170, 'Yin yoga', 0, 2, 12, 22],
+      [2, 375, 'Morning yoga', 1, 2, 12, 20], [2, 420, 'Vinyasa', 0, 7, 14, 20], [2, 570, 'Gentle yoga', 2, 1, 8, 18], [2, 735, 'Lunchtime yoga', 1, 3, 12, 18], [2, 1065, 'Evening vinyasa', 0, 7, 17, 20], [2, 1110, 'Power yoga', 1, 3, 13, 20], [2, 1155, 'Beginners', 2, 6, 9, 17],
+      [3, 375, 'Morning yoga', 1, 2, 12, 20], [3, 420, 'Vinyasa', 0, 4, 15, 20], [3, 570, 'Chair yoga for stiff backs and sore knees', 2, 1, 10, 16], [3, 735, 'Lunchtime yoga', 1, 3, 10, 18], [3, 1065, 'Evening vinyasa', 0, 4, 15, 20], [3, 1110, 'Yoga for pregnancy', 2, 0, 7, 19], [3, 1170, 'Yin yoga', 0, 2, 11, 22],
+      [4, 420, 'Vinyasa', 0, 7, 13, 20], [4, 570, 'Gentle yoga', 2, 1, 8, 18], [4, 735, 'Lunchtime yoga', 1, 3, 13, 18], [4, 1050, 'Friday stretch', 0, 0, 10, 20],
+      [5, 480, 'Vinyasa', 0, 4, 17, 20], [5, 540, 'Beginners', 2, 6, 11, 17], [5, 570, 'Power yoga', 1, 0, 14, 20], [5, 660, 'Parents and babies', 2, 0, 9, 19],
+      [6, 540, 'Sunday yoga', 0, 0, 16, 20], [6, 1020, 'Yin yoga', 0, 2, 14, 22]];
     const dice = (seed) => { let t = Math.imul(seed ^ 0x9e3779b9, 0x85ebca6b); t = Math.imul(t ^ (t >>> 13), 0xc2b2ae35); return ((t ^ (t >>> 16)) >>> 0) / 4294967296; };
     const all = [], from = fromIso('2026-09-01');
     for (let d = from, n = 0; d < TODAY; d = addDays(d, 1), n++) {
@@ -99,14 +99,14 @@
       const season = 0.88 + 0.12 * (n / 196) + (day >= '2027-01-04' && day <= '2027-01-31' ? 0.05 : 0);
       WEEK.forEach(([w, at, name, studio, teacher, usual, price, since], i) => {
         if (w !== (d.getDay() + 6) % 7 || (since && day < since)) return;
-        const cap = CAP[studio], slump = name === 'Yin by candlelight' && day >= '2027-02-15' ? -2 : 0;
+        const cap = CAP[studio], slump = name === 'Yin yoga' && day >= '2027-02-15' ? -2 : 0;
         const booked = Math.max(2, Math.min(cap, Math.round(usual * season + slump + (dice(n * 97 + i * 13) - 0.5) * 5)));
         let missed = 0; for (let k = 0; k < booked; k++) missed += dice(n * 7919 + i * 101 + k * 31) < (at === 375 ? 0.15 : 0.045);
         all.push({ date: d, day, w, at, name, studio, teacher, cap, booked, missed, came: booked - missed, income: booked * price, isNew: !!since });
       });
     }
     // Today, 9:10 on a Tuesday morning. teacher null: nobody to teach it.
-    const today = [[375, 'Early flow', 1, 2, 14, 0, 12], [420, 'Vinyasa', 0, 7, 18, 0, 17], [570, 'Slow stretch', 2, 1, 9, 0, 2], [735, 'Lunch break flow', 1, 3, 11, 0], [1065, 'After-work vinyasa', 0, null, 16, 0], [1080, 'Evening wind-down', 1, 5, 16, 3], [1155, 'Beginners', 2, null, 10, 0], [1170, 'Yin by candlelight', 0, 2, 12, 0]]
+    const today = [[375, 'Morning yoga', 1, 2, 14, 0, 12], [420, 'Vinyasa', 0, 7, 18, 0, 17], [570, 'Gentle yoga', 2, 1, 9, 0, 2], [735, 'Lunchtime yoga', 1, 3, 11, 0], [1065, 'Evening vinyasa', 0, null, 16, 0], [1080, 'Evening stretch', 1, 5, 16, 3], [1155, 'Beginners', 2, null, 10, 0], [1170, 'Yin yoga', 0, 2, 12, 0]]
       .map(([at, name, studio, teacher, booked, waiting, came]) => ({ date: TODAY, day: '2027-03-16', w: 1, at, name, studio, teacher, cap: CAP[studio], booked, waiting, came }));
     const failed = [['Marisol Trengove', 89], ['Bartholomew Achebe-Whitlock', 89], ['Juno Castellane', 89], ['Pim Rasmussen', 49]];
     const time = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
@@ -126,7 +126,7 @@
   };
   const pc = (n) => `${(n * 100).toFixed(1)}%`;
   const M = {
-    missed: { rate: true, col: 'Did not come', val: (r) => D.sum(r, 'missed') / (D.sum(r, 'booked') || 1), show: pc, about: (r) => `of bookings, ${D.whole(D.sum(r, 'missed'))} of ${D.whole(D.sum(r, 'booked'))}, did not come` },
+    missed: { rate: true, col: 'No-shows', val: (r) => D.sum(r, 'missed') / (D.sum(r, 'booked') || 1), show: pc, about: (r) => `of bookings, ${D.whole(D.sum(r, 'missed'))} of ${D.whole(D.sum(r, 'booked'))}, did not come` },
     booked: { col: 'Bookings', val: (r) => D.sum(r, 'booked'), show: D.whole, about: (r) => `bookings in ${D.whole(r.length)} ${r.length === 1 ? 'class' : 'classes'}` },
     income: { col: 'Income', val: (r) => D.sum(r, 'income'), show: D.dollars, about: (r) => `from ${D.whole(r.length)} ${r.length === 1 ? 'class' : 'classes'}` },
   };
@@ -145,8 +145,8 @@
     document.querySelectorAll('[data-m]').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.m === S.m); }); $('weeks').value = S.weeks;
     const few = hit.length > 0 && hit.length < FEW;
     $('big').textContent = hit.length ? m.show(m.val(hit)) : '0';
-    $('about').innerHTML = !hit.length ? 'classes' : `${m.about(hit)}.${any ? ` ${m.rate ? `<strong>Everything together: ${m.show(m.val(rows))}.</strong>` : `<strong>${Math.round(m.val(hit) / m.val(rows) * 100)}% of the total.</strong>`}` : ''}${few ? ` Only ${hit.length} ${hit.length === 1 ? 'class' : 'classes'}: too few to judge.` : ''}`;
-    $('picks').innerHTML = any ? picked.map(([k, i]) => `<button class="ui-chip" data-k="${k}" data-i="${i}" aria-label="Take away ${esc(BY[k].names[i])}">${esc(BY[k].names[i])}${ui.icon('x', 'sm')}</button>`).join('') + '<button class="ui-btn ui-btn--ghost ui-btn--sm" id="clear">Show everything</button>' : '<span class="hint">Press any bar to see only that.</span>';
+    $('about').innerHTML = !hit.length ? 'classes' : `${m.about(hit)}.${any ? ` ${m.rate ? `<strong>All classes: ${m.show(m.val(rows))}.</strong>` : `<strong>${Math.round(m.val(hit) / m.val(rows) * 100)}% of the total.</strong>`}` : ''}${few ? ` Only ${hit.length} ${hit.length === 1 ? 'class' : 'classes'}: too few to judge.` : ''}`;
+    $('picks').innerHTML = any ? picked.map(([k, i]) => `<button class="ui-chip" data-k="${k}" data-i="${i}" aria-label="Remove ${esc(BY[k].names[i])}">${esc(BY[k].names[i])}${ui.icon('x', 'sm')}</button>`).join('') + '<button class="ui-btn ui-btn--ghost ui-btn--sm" id="clear">Clear all</button>' : '<span class="hint">Press any bar to filter.</span>';
     $('body').hidden = !hit.length; $('nothing').hidden = hit.length > 0; if (!hit.length) return none(picked, rows);
 
     for (const [k, b] of Object.entries(BY)) {
@@ -161,18 +161,18 @@
         n.textContent = empty ? 'None' : vague ? 'Too few' : m.show(v); n.classList.toggle('is-few', empty || vague);
       });
     }
-    $('key').innerHTML = !any ? '' : m.rate ? '<span><i></i>With what you pressed</span><span><i class="t"></i>Without</span>' : '<span><i></i>With what you pressed</span><span><i class="a"></i>Without</span>'; $('key').hidden = !any;
+    $('key').innerHTML = !any ? '' : m.rate ? '<span><i></i>Your selection</span><span><i class="t"></i>All classes</span>' : '<span><i></i>Your selection</span><span><i class="a"></i>All classes</span>'; $('key').hidden = !any;
 
     // One line for each class in the timetable: the same name, day and time.
     const slots = new Map(); hit.forEach((r) => { const k = `${r.w}-${r.at}-${r.name}`; if (!slots.has(k)) slots.set(k, []); slots.get(k).push(r); });
     const sorted = [...slots.values()].sort((a, b) => m.val(b) - m.val(a)), n = S.open ? sorted.length : 6;
-    $('under-h').textContent = m.rate ? 'Most often missed' : S.m === 'booked' ? 'Most booked' : 'Most income'; $('col').textContent = m.col;
+    $('under-h').textContent = m.rate ? 'Most no-shows' : S.m === 'booked' ? 'Most booked' : 'Most income'; $('col').textContent = m.col;
     $('rows').innerHTML = sorted.slice(0, n).map((l) => { const r = l[0], when = `${DAY[r.w].slice(0, 3)} ${D.time(r.at)}`, who = [...new Set(l.map((x) => x.teacher))].map((t) => D.TEACHERS[t]).join(', '); return `<tr><th scope="row">${esc(r.name)}, ${when}<small>${D.STUDIOS[r.studio]}, ${esc(who)}</small></th><td>${D.STUDIOS[r.studio]}</td><td>${esc(who)}</td><td class="n">${l.length}</td><td class="n">${m.show(m.val(l))}</td></tr>`; }).join('');
     $('more').hidden = sorted.length <= 6; $('more').textContent = S.open ? 'Show 6' : `Show all ${sorted.length}`;
   }
   function none(picked, rows) {
     $('why').textContent = `Nothing in the last ${S.weeks} weeks was ${picked.map(([k, i]) => (k === 'studio' ? `at ${BY[k].names[i]}` : k === 'day' ? `on a ${BY[k].names[i]}` : k === 'part' ? BY[k].names[i].toLowerCase().replace(/^(\d)/, 'from $1') : `with ${BY[k].names[i]}`)).join(' and ')}.`;
-    $('ways').innerHTML = [...new Set(picked.map(([k]) => k))].map((k) => `<button class="ui-btn" data-drop="${k}">Take away ${esc(S.on[k].map((i) => BY[k].names[i]).join(', '))}</button>`).join('');
+    $('ways').innerHTML = [...new Set(picked.map(([k]) => k))].map((k) => `<button class="ui-btn" data-drop="${k}">Remove ${esc(S.on[k].map((i) => BY[k].names[i]).join(', '))}</button>`).join('');
   }
   let told; const changed = () => { keep(); draw(); clearTimeout(told); told = setTimeout(() => ui.say(`${$('big').textContent} ${$('about').textContent}`), 300); };
   const home = () => document.querySelector('.row')?.focus({ focusVisible: false, preventScroll: true });
