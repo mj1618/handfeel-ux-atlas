@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Address form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 1240px; margin-inline: auto; padding: 32px 28px 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 36px; align-items: start; }
+  .cell { min-width: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .cell > h2 { margin: 0 0 16px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .cell .ui-fields { gap: 16px 12px; }
+  .cell .ui-form__actions { margin-top: 20px; }
+  .add { justify-self: start; margin: -8px 0 -4px -3px; }
+  .is-code .ui-input { max-width: 160px; }
+  .hint { display: flex; gap: 6px; margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .hint .ui-icon { flex: none; margin-top: 1px; }
+  .saved { display: grid; gap: 12px; justify-items: start; } .saved address { font-style: normal; line-height: 22px; }
+  .saved p { margin: 0; }
+  @media (max-width: 1080px) { main { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; } }
+  @media (max-width: 640px) { main { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 40px; gap: 32px; } .add { min-height: 44px; margin-block: -10px -12px; } .cell .ui-form__actions .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <section class="cell"><h2>Empty</h2><form data-form='{"country":"GB"}' data-live novalidate></form></section>
+  <section class="cell"><h2>Filled in</h2><form data-form='{"country":"GB","line1":"14 Mill Lane","line2":"Flat 5","town":"Ashbridge","code":"AX4 2LN"}' novalidate></form></section>
+  <section class="cell"><h2>Another country, other fields</h2><form data-form='{"country":"US","line1":"1180 Harbor View Road","line2":"","town":"Fairmont Springs","region":"Oregon","code":"97999"}' novalidate></form></section>
+  <section class="cell"><h2>With errors</h2><form data-form='{"country":"GB","line1":"Mill Lane","line2":"","town":"","code":"AX4 2L"}' data-check novalidate></form></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  /* What each country calls its fields, and the order it writes them in */
+  const STATES_US = 'Alabama,Alaska,Arizona,Arkansas,California,Colorado,Connecticut,Delaware,District of Columbia,Florida,Georgia,Hawaii,Idaho,Illinois,Indiana,Iowa,Kansas,Kentucky,Louisiana,Maine,Maryland,Massachusetts,Michigan,Minnesota,Mississippi,Missouri,Montana,Nebraska,Nevada,New Hampshire,New Jersey,New Mexico,New York,North Carolina,North Dakota,Ohio,Oklahoma,Oregon,Pennsylvania,Rhode Island,South Carolina,South Dakota,Tennessee,Texas,Utah,Vermont,Virginia,Washington,West Virginia,Wisconsin,Wyoming'.split(',');
+  const digits = (s) => s.replace(/\D/g, ''), solid = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const COUNTRIES = {
+    AU: { name: 'Australia', town: 'Suburb', region: ['State', 'ACT,New South Wales,Northern Territory,Queensland,South Australia,Tasmania,Victoria,Western Australia'.split(',')], code: ['Postcode', /^\d{4}$/, '3121', digits], order: 'line town region code', num: true },
+    CA: { name: 'Canada', town: 'City', region: ['Province', 'Alberta,British Columbia,Manitoba,New Brunswick,Newfoundland and Labrador,Northwest Territories,Nova Scotia,Nunavut,Ontario,Prince Edward Island,Quebec,Saskatchewan,Yukon'.split(',')], code: ['Postal code', /^[A-Z]\d[A-Z] \d[A-Z]\d$/, 'K1A 0B1', (s) => solid(s).replace(/^(.{3})(.+)$/, '$1 $2')], order: 'line town region code' },
+    DE: { name: 'Germany', line: 'Street and number', town: 'City', code: ['Postal code', /^\d{5}$/, '10115', digits], order: 'line code town', num: true },
+    HK: { name: 'Hong Kong', town: 'District', order: 'line town' },
+    IE: { name: 'Ireland', town: 'Town or city', code: ['Eircode', /^[A-Z]\d[\dW] [A-Z\d]{4}$/, 'A65 F4E2', (s) => solid(s).replace(/^(.{3})(.+)$/, '$1 $2'), true], order: 'line town code' },
+    JP: { name: 'Japan', line: 'Block and building number', town: 'City or ward', region: ['Prefecture', 'Aichi,Chiba,Fukuoka,Hokkaido,Hyogo,Kanagawa,Kyoto,Osaka,Saitama,Tokyo'.split(',')], code: ['Postal code', /^\d{3}-\d{4}$/, '100-0001', (s) => digits(s).replace(/^(\d{3})(\d+)$/, '$1-$2')], order: 'code region town line', num: true },
+    GB: { name: 'United Kingdom', town: 'Town or city', code: ['Postcode', /^[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}$/, 'AX4 2LN', (s) => solid(s).replace(/^(.+)(.{3})$/, '$1 $2')], order: 'line town code' },
+    US: { name: 'United States', town: 'City', region: ['State', STATES_US], code: ['ZIP code', /^\d{5}(-\d{4})?$/, '94103', (s) => digits(s).replace(/^(\d{5})(\d+)$/, '$1-$2')], order: 'line town region code', num: true },
+  };
+  const esc = ui.escape;
+
+  document.querySelectorAll('[data-form]').forEach((form, n) => {
+    const data = { line1: '', line2: '', town: '', region: '', code: '', ...JSON.parse(form.dataset.form) };
+    const live = 'live' in form.dataset; let open = !!data.line2;
+    const id = (k) => `a${n}-${k}`, $ = (k) => document.getElementById(id(k));
+    const field = (k, label, { half, attrs = '', hint = '', cls = '' } = {}) => `<div class="ui-field ${half ? 'is-half is-keep' : ''} ${cls}" data-field="${k}"><label class="ui-label" for="${id(k)}">${label}${hint && ` <span class="ui-label__hint">${hint}</span>`}</label><input class="ui-input" id="${id(k)}" value="${esc(data[k])}" ${attrs} aria-describedby="${id(k)}-e"><p class="ui-error" id="${id(k)}-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>`;
+    const auto = (t) => `autocomplete="section-${n} shipping ${t}"`;
+
+    function draw(focus) {
+      const c = COUNTRIES[data.country];
+      const parts = {
+        line: () => field('line1', c.line ?? 'Address', { attrs: `${auto('address-line1')} maxlength="100"` }) + `<p class="hint" id="${id('soft')}" data-soft hidden>${ui.icon('info', 'sm')}<span>No house number? Leave it if the building only has a name.</span></p>`
+          + (open ? field('line2', 'Flat, company or floor', { hint: 'Optional', attrs: `${auto('address-line2')} maxlength="100"` }) : `<button class="ui-btn ui-btn--link add" type="button" data-more>Add flat, company or floor</button>`),
+        town: () => field('town', c.town, { attrs: auto('address-level2') }),
+        region: () => `<div class="ui-field" data-field="region"><label class="ui-label" for="${id('region')}">${c.region[0]}</label><span class="ui-select"><select id="${id('region')}" ${auto('address-level1')} aria-describedby="${id('region')}-e"><option value="">Select</option>${c.region[1].map((r) => `<option${r === data.region ? ' selected' : ''}>${r}</option>`).join('')}</select></span><p class="ui-error" id="${id('region')}-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>`,
+        code: () => field('code', c.code[0], { hint: c.code[4] ? 'Optional' : '', attrs: `${auto('postal-code')} ${c.num ? 'inputmode="numeric"' : 'autocapitalize="characters"'} spellcheck="false"`, cls: 'is-code' }),
+      };
+      form.innerHTML = `<div class="ui-fields"><div class="ui-field"><label class="ui-label" for="${id('country')}">Country</label><span class="ui-select"><select id="${id('country')}" ${auto('country')}>${Object.entries(COUNTRIES).map(([k, v]) => `<option value="${k}"${k === data.country ? ' selected' : ''}>${v.name}</option>`).join('')}</select></span></div>${c.order.split(' ').map((p) => parts[p]()).join('')}</div>${live ? '<div class="ui-form__actions"><button class="ui-btn ui-btn--primary">Save address</button></div>' : ''}`;
+      if (focus) $(focus)?.focus();
+    }
+
+    const problem = (k) => {
+      const c = COUNTRIES[data.country], v = data[k].trim();
+      if (k === 'line1') return v ? '' : 'Enter the street and number';
+      if (k === 'town') return v ? '' : `Enter the ${c.town.toLowerCase()}`;
+      if (k === 'region') return c.region && !(v && c.region[1].includes(v)) ? `Select the ${c.region[0].toLowerCase()}` : '';
+      if (k === 'code' && c.code) { const [name, re, sample, , optional] = c.code; if (!v) return optional ? '' : `Enter the ${name === 'ZIP code' ? name : name.toLowerCase()}`; return re.test(v) ? '' : `Enter the full ${name === 'ZIP code' || name === 'Eircode' ? name : name.toLowerCase()}, such as ${sample}`; }
+      return '';
+    };
+    const show = (k, text) => { const el = $(k), e = $(`${k}-e`); if (!el || !e) return; e.hidden = !text; e.lastElementChild.textContent = text; text ? el.setAttribute('aria-invalid', true) : el.removeAttribute('aria-invalid'); };
+    const soft = () => { const s = $('soft'); if (s) s.hidden = !(data.line1.trim() && !/\d/.test(data.line1 + data.line2)); };
+    const keyOf = (el) => el.id.split('-')[1];
+
+    form.addEventListener('input', (e) => { const k = keyOf(e.target); if (k === 'country') return; data[k] = e.target.value; if (e.target.getAttribute('aria-invalid') && !problem(k)) show(k, ''); if (k === 'line1' && /\d/.test(data.line1)) soft(); });
+    form.addEventListener('change', (e) => {
+      const k = keyOf(e.target);
+      if (k === 'country') { data.country = e.target.value; const c = COUNTRIES[data.country]; draw('country'); if (data.code.trim() && c.code) tidy(); ui.say(`Fields now follow ${c.name}`); }
+      if (k === 'region') show('region', problem('region'));
+    });
+    const tidy = () => { const c = COUNTRIES[data.country]; if (!c.code || !data.code.trim()) return; const t = c.code[3](data.code); if (t && c.code[1].test(t)) data.code = $('code').value = t; show('code', problem('code')); };
+    form.addEventListener('focusout', (e) => { const k = keyOf(e.target); if (!['line1', 'town', 'code'].includes(k) || !data[k].trim()) return; if (k === 'code') tidy(); else { data[k] = e.target.value = data[k].trim(); show(k, problem(k)); } if (k === 'line1') soft(); });
+    form.addEventListener('click', (e) => {
+      if (e.target.closest('[data-more]')) { open = true; draw('line2'); soft(); }
+      if (e.target.closest('[data-change]')) draw('line1');
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); if (!live) return;
+      tidy(); const bad = check(); if (bad) { $(bad).focus(); return; }
+      const c = COUNTRIES[data.country], town = data.town.trim();
+      const lines = [data.line2, data.line1, ...({ GB: [town, data.code], IE: [town, data.code], DE: [`${data.code} ${town}`], HK: [town], JP: [`${town}, ${data.region} ${data.code}`] }[data.country] ?? [`${town}, ${data.region} ${data.code}`]), c.name].map((s) => s.trim()).filter(Boolean);
+      form.innerHTML = `<div class="saved"><p class="ui-strong">Address saved</p><address>${lines.map(esc).join('<br>')}</address><button class="ui-btn" type="button" data-change>Change</button></div>`;
+      form.querySelector('button').focus(); ui.say('Address saved');
+    });
+    const check = () => { const keys = COUNTRIES[data.country].order.split(' ').map((p) => (p === 'line' ? 'line1' : p)); let first = ''; for (const k of keys) { const p = problem(k); show(k, p); if (p && !first) first = k; } return first; };
+
+    draw();
+    if ('check' in form.dataset) { check(); soft(); }
+    if (live) {
+      { const t = { 'no-postcode': 'A country without postcodes', 'other-order': 'Postal code first', saved: 'Saved' }[ui.state]; if (t) form.previousElementSibling.textContent = t; }
+      if (ui.state === 'no-postcode') { Object.assign(data, { country: 'HK', line1: '88 Harbour Road', line2: 'Flat 12B, Tower 2', town: 'Kowloon Tong' }); open = true; draw(); }
+      if (ui.state === 'other-order') { Object.assign(data, { country: 'JP', line1: '2-8-1 Nishi', town: 'Shinjuku', region: 'Tokyo', code: '163-8001' }); draw(); }
+      if (ui.state === 'saved') { Object.assign(data, { line1: '14 Mill Lane', line2: 'Flat 5', town: 'Ashbridge', code: 'AX4 2LN' }); open = true; draw(); form.requestSubmit(); }
+    }
+  });
+</script>
+</body>
+</html>

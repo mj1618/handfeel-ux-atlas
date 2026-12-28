@@ -128,6 +128,7 @@
     const box = $('#map'), W = box.clientWidth; if (!W) return; const level = {}, depth = (id) => (level[id] ??= get(id).after.length ? 1 + Math.max(...get(id).after.map(depth)) : 0); tasks.forEach((t) => depth(t.id));
     /* what nobody waits for yet but starts late stands next to what follows it */
     tasks.forEach((t) => { if (!t.after.length && next(t.id).length) level[t.id] = Math.min(...next(t.id).map((x) => level[x.id])) - 1; });
+    if (!tasks.some((t) => t.after.length)) tasks.forEach((t, i) => { level[t.id] = i % 3; }); // no links yet: just side by side
     const n = Math.max(...Object.values(level)) + 1, w = (W - (n - 1) * COL) / Math.max(n, 3), cols = Array.from({ length: n }, () => []), ways = [];
     tasks.forEach((t) => cols[level[t.id]].push({ id: t.id, h: H }));
     tasks.forEach((t) => t.after.forEach((a) => { const way = [a]; for (let c = level[a] + 1; c < level[t.id]; c++) { const v = { id: `${a}>${t.id}>${c}`, h: 12, from: a, to: t.id }; cols[c].push(v); way.push(v.id); } way.push(t.id); ways.push(way); }));

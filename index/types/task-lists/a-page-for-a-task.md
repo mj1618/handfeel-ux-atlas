@@ -48,7 +48,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Given back: the reason and who wrote it
 - In review: Approve and Give back
 - Read only: no buttons, says who can edit
-- Done: who finished it and when, with Open again
+- Done: who finished it and when, with Reopen
 
 ## Keyboard
 

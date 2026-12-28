@@ -94,3 +94,4 @@ One column. The summary is a folded line under the bar, "Your order, 3 items, $1
 - [Multi-step checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/multi-step-checkout.md): Details, delivery and payment are separate pages, with the steps shown on top.
 - [Accordion checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/accordion-checkout.md): All steps on one page, one open at a time. Finished ones fold to a line.
 - [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
+- [Address form](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/address-form.md) in Address and place fields: One field per part. The country decides which fields there are and what they are called.

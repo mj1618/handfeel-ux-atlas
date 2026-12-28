@@ -4,7 +4,7 @@
 Press the button for the usual action, or the arrow for other versions of it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: One action with two to five versions, where one is chosen most of the time
 - Avoid when: The actions are not related. Use a menu button
@@ -82,3 +82,11 @@ The main part takes the full width and the arrow is 56 px wide. The list comes u
 - [Primary, secondary and quiet buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/ranked-actions.md): One filled button for the main action, outlined and plain ones for the rest.
 - [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
 - [Radio button list](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
+
+## Tested by agents, not by people
+
+- Feel: As quick as a plain button for the usual case. The other versions explain themselves in one line each.
+- Reached 7 of 9 goals, 1.8 presses on average, ease 5.8 of 7
+- Easy: The usual version is one press; Each version says what is different; Undo also puts the button back as it was
+- Hard: Nothing on the closed button tells what the arrow holds; No Undo for a version that runs at once
+- Verdict: ship

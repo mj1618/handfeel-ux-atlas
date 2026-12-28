@@ -4,7 +4,7 @@
 Greyed out, with the reason and what to do about it right below.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Actions that are blocked for now: something missing, a wait, a limit, a permission
 - Avoid when: This person will never be able to use it. Leave it out
@@ -85,3 +85,11 @@ In the form the count comes first, then the button at full width, then the list 
 - [Error summary with links](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/list-that-jumps.md) in Validation and errors: After Save, a list at the top names every problem and links to its field.
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
 - [Loading button](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/reports-its-own-progress.md): Shows a spinner while it works, then says it is done or failed.
+
+## Tested by agents, not by people
+
+- Feel: Being stopped feels fair, because the button says what is missing and takes you there.
+- Reached 7 of 9 goals, 3.3 presses on average, ease 5.1 of 7
+- Easy: The reason is there before you ask; Links jump straight to the missing field; Works for a wait, a limit and a permission too
+- Hard: It looks off, so not everybody will think of pressing it
+- Verdict: ship

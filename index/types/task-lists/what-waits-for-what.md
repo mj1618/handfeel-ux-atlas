@@ -42,7 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Passed on: the next person has been told
 - Dates clash: red words on the card and an offer in the panel
-- Nothing linked: says how to begin
+- Nothing linked: the cards stand side by side, and the box says how to begin
 - Finished: everything is done
 
 ## Keyboard

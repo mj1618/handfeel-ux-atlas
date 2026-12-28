@@ -64,6 +64,7 @@
   .pick { display: inline-flex; align-items: center; gap: 4px; margin: -4px -8px; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; } .pick:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); } .pick .ui-icon { color: var(--text-muted); }
   @media (max-width: 860px) { .pick { min-height: 44px; margin-block: -12px; } }
   @media (max-width: 480px) { .two .ui-dl--rows dd { grid-column: 1 / -1; justify-self: start; text-align: left; } }
+  @media (max-width: 860px) { .ui-toasts { bottom: 76px; } }
 </style>
 </head>
 <body>
@@ -233,7 +234,7 @@
   document.body.insertAdjacentHTML('beforeend', '<div class="ui-menu ui-menu--sheet" id="m-who" popover aria-label="Assign to"></div>');
   const menuWho = () => { $('#m-who').innerHTML = ['mirela', 'dev', 'ottilie'].map((p) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${p === list[at].carer}" data-who="${p}">${icon('check')}<span>${who(p)}</span></button>`).join(''); };
   document.addEventListener('click', (e) => { const p = e.target.closest('[data-who]')?.dataset.who, r = list[at]; if (!p || p === r.carer) return; const was = r.carer, put = (v) => { r.carer = v; render(); $('.pick')?.focus({ preventScroll: true }); }; put(p); noted?.remove(); noted = toast(`Assigned to ${who(p)}`, { action: 'Undo', onAction: () => put(was) }); });
-  function step_(dir, by) { const to = at + dir; if (view !== 'one' || link) return; if (to < 0 || to >= list.length) return ui.say(dir < 0 ? 'This is the first one' : 'This is the last one'); const id = document.activeElement?.id; at = to; render(); scrollTo(0, 0); if (id && /-(prev|next)$/.test(id)) $(`#${id}`)?.focus({ preventScroll: true }); ui.say(`${at + 1} of ${list.length}, ${list[at].item}${isGone(list[at]) ? ', answered' : ''}`); }
+  function step_(dir, by) { const to = at + dir; if (view !== 'one' || link) return; if (to < 0 || to >= list.length) return ui.say(dir < 0 ? 'This is the first one' : 'This is the last one'); const id = document.activeElement?.id; at = to; render(); scrollTo(0, 0); if (id && /-(prev|next)$/.test(id)) $(`#${id}`)?.focus({ preventScroll: true }); else $('h1').focus({ preventScroll: true }); ui.say(`${at + 1} of ${list.length}, ${list[at].item}${isGone(list[at]) ? ', answered' : ''}`); }
   const toList = () => { view = 'list'; render(); $('.was-here').scrollIntoView({ block: 'center' }); $('.was-here').focus({ preventScroll: true }); };
   document.addEventListener('click', (e) => { const t = e.target, s = t.closest('[data-step]'), a = t.closest('[data-ans]'), o = t.closest('[data-open]');
     if (s) step_(+s.dataset.step);

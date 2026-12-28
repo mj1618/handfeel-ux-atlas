@@ -4,7 +4,7 @@
 Choose for how long when you turn it on; it turns itself off again.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Out of office, paused notifications, maintenance mode, temporary access
 - Avoid when: It is normally left on for good
@@ -83,3 +83,11 @@ The choices come up as a sheet from the bottom edge, with rows of at least 44 px
 - [Toggle switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-saves-itself.md): Slide it on or off; it saves by itself, so there is no Save button.
 - [Switch that reveals settings](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-opens-its-settings.md): Turn it on and its settings open underneath; turn it off and they fold away.
 - [Planned maintenance banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
+
+## Tested by agents, not by people
+
+- Feel: One press more than a switch, repaid by a line that says exactly when it ends.
+- Reached 8 of 8 goals, 1.8 presses on average, ease 6.3 of 7
+- Easy: Every ready choice shows its exact time; Turning it off early is one press, with Undo; Escape and a second press leave it off
+- Hard: The switch does not move at the first press, only after a choice; A date cannot have its own time: always 8:00 am
+- Verdict: ship

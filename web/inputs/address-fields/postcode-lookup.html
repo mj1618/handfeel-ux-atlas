@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postcode lookup</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { display: grid; grid-template-columns: repeat(2, minmax(0, 440px)); justify-content: center; gap: 24px 64px; padding: 40px 24px 48px; align-items: start; }
+  main:has(.after[hidden]) { grid-template-columns: minmax(0, 440px); }
+  .cell { min-width: 0; } .cell > h2 { margin: 0 0 16px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  form { display: grid; gap: 16px; }
+  .ask { display: flex; gap: 8px; } .ask .ui-input { width: 160px; } .ask .ui-btn { flex: none; height: auto; }
+  .found { display: grid; gap: 8px; } .found h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+  .pick { border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; }
+  .pick .ui-control { border-width: 0 0 1px; border-radius: 0; border-color: var(--line); }
+  .pick ul { list-style: none; margin: 0; padding: 0; max-height: 270px; overflow-y: auto; overscroll-behavior: contain; }
+  .pick li + li { border-top: 1px solid var(--line); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 40px; padding: 8px 12px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .row:hover { background: var(--wash-1); } .row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .row .ui-icon { color: var(--text-muted); flex: none; }
+  .row b { font-weight: var(--fw-strong); }
+  .none { margin: 0; padding: 12px; color: var(--text-muted); }
+  .link { justify-self: start; margin-left: -3px; }
+  .chosen { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-md); } .chosen address { font-style: normal; line-height: 22px; } .chosen div { display: flex; gap: 4px; margin: -4px -8px 0 0; }
+  .ui-fields { gap: 16px 12px; } .is-code .ui-input { max-width: 180px; }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0, 480px); padding: 24px 16px 40px; gap: 40px; } }
+  @media (max-width: 640px) { .row { min-height: 48px; } .link { min-height: 44px; } .ask .ui-input { width: auto; flex: 1; min-width: 0; } .ask .ui-control { flex: 1; } .save { width: 100%; } .pick ul { max-height: 300px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <section class="cell"><h2>Choose from the list</h2><form id="live" novalidate></form></section>
+  <section class="cell after" hidden><h2>After choosing</h2><form id="after" novalidate></form></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const esc = ui.escape, T = 'Ashbridge';
+  const BOOK = {
+    'AX4 2LN': ['10 Mill Lane', '11 Mill Lane', '12 Mill Lane', 'Pell & Rowe, 13 Mill Lane', ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `Flat ${n}, 14 Mill Lane`), '14A Mill Lane', '15 Mill Lane', 'Mill Lane Dental Practice, 16 Mill Lane', '17 Mill Lane'],
+    'AX4 2LW': ['The Old Mill, Mill Lane'],
+    'AX4 1NG': ['49 High Street', '51 High Street', '53 High Street'],
+  };
+  const tidy = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^(.+)(\d[A-Z]{2})$/, '$1 $2');
+  const full = (s) => /^[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}$/.test(s);
+  /* O and 0, I and 1 are easy to mix up: the last three are always a digit and two letters */
+  const fix = (s) => { const c = s.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length < 5) return tidy(s); const end = c.slice(-3); return tidy(c.slice(0, -3) + end[0].replace('O', '0').replace('I', '1') + end.slice(1).replace(/0/g, 'O').replace(/1/g, 'I')); };
+
+  function Lookup(form) {
+    const n = form.id, $ = (k) => document.getElementById(`${n}-${k}`); let code = '', rows = [], fails = false, run = 0;
+    const askRow = () => `<div class="ui-field"><label class="ui-label" for="${n}-code">Postcode</label><div class="ask"><input class="ui-input" id="${n}-code" value="${esc(code)}" autocomplete="section-${n} shipping postal-code" autocapitalize="characters" spellcheck="false" aria-describedby="${n}-e"><button class="ui-btn${rows.length ? '' : ' ui-btn--primary'}" id="${n}-find"><span>Find address</span></button></div><p class="ui-error" id="${n}-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>`;
+    const manualLink = (text) => `<button class="ui-btn ui-btn--link link" type="button" data-manual>${text}</button>`;
+    const listHtml = (q = '') => { const l = rows.filter((r) => !q || ` ${r}`.toLowerCase().includes(` ${q.trim().toLowerCase()}`)); return l.length ? l.map((r) => `<li><button class="row" type="button" data-pick="${esc(r)}"><span>${esc(r)}</span></button></li>`).join('') : `<li><p class="none">No “${esc(q)}” at ${code}</p></li>`; };
+
+    function ask(error) { rows = []; form.innerHTML = askRow() + manualLink('Enter the address manually'); if (error) bad(error); }
+    const bad = (t) => { const e = $('e'); e.hidden = !t; e.lastElementChild.textContent = t; t ? $('code').setAttribute('aria-invalid', true) : $('code').removeAttribute('aria-invalid'); };
+    function results() {
+      form.innerHTML = askRow() + `<div class="found"><h3 id="${n}-h">${rows.length} addresses at ${code}</h3><div class="pick">${rows.length > 8 ? `<div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="${n}-filter" type="search" placeholder="Number or name" aria-label="Narrow the list by number or name" autocomplete="off"></div>` : ''}<ul aria-labelledby="${n}-h" tabindex="-1">${listHtml()}</ul></div></div>` + manualLink('My address is not in the list');
+    }
+    function chosen(r) {
+      const at = r.split(', '); form.innerHTML = `<div class="ui-field"><span class="ui-label">Address</span><div class="chosen"><address>${[...at, T, code].map(esc).join('<br>')}</address><div><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-edit>Edit</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-again>Change</button></div></div></div>`;
+      form.dataset.line = r;
+    }
+    function manual(v = {}) {
+      const f = (k, label, a, hint = '', cls = '') => `<div class="ui-field ${cls}"><label class="ui-label" for="${n}-${k}">${label}${hint && ` <span class="ui-label__hint">${hint}</span>`}</label><input class="ui-input" id="${n}-${k}" value="${esc(v[k] ?? '')}" autocomplete="section-${n} shipping ${a}" aria-describedby="${n}-${k}-e"><p class="ui-error" id="${n}-${k}-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>`;
+      form.innerHTML = `<div class="ui-fields">${f('line1', 'Address', 'address-line1')}${f('line2', 'Flat, company or floor', 'address-line2', 'Optional')}${f('town', 'Town or city', 'address-level2')}${f('mcode', 'Postcode', 'postal-code', '', 'is-code')}</div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary save" data-save>Save address</button><button class="ui-btn ui-btn--link" type="button" data-again>Find by postcode instead</button></div>`;
+    }
+    async function find() {
+      code = fix($('code').value); $('code').value = code;
+      if (!code) { bad('Enter a postcode'); $('code').focus(); return; }
+      if (!full(code)) { bad('Enter the full postcode, such as AX4 2LN'); $('code').focus(); return; }
+      bad(''); const mine = ++run, b = $('find'); b.setAttribute('aria-busy', true); await new Promise((r) => setTimeout(r, 350)); if (mine !== run || !b.isConnected) return; b.removeAttribute('aria-busy');
+      if (fails) { ask('Postcode search is not working right now. Enter the address manually.'); $('code').focus(); return; }
+      rows = BOOK[code] ?? [];
+      if (!rows.length) { ask(`No addresses found at ${code}. Check it, or enter the address manually.`); $('code').focus(); ui.say(`No addresses found at ${code}`); }
+      else if (rows.length === 1) { chosen(rows[0]); form.querySelector('[data-again]').focus(); ui.say(`One address: ${rows[0]}`); }
+      else { results(); (matchMedia('(pointer: coarse)').matches ? form.querySelector('ul') : $('filter') ?? form.querySelector('.row')).focus(); ui.say(`${rows.length} addresses at ${code}`); }
+    }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if ($('line1')) { let first; for (const [k, t] of [['line1', 'Enter the street and number'], ['town', 'Enter the town or city'], ['mcode', 'Enter the postcode']]) { const miss = !$(k).value.trim(), er = $(`${k}-e`); er.hidden = !miss; er.lastElementChild.textContent = t; miss ? $(k).setAttribute('aria-invalid', true) : $(k).removeAttribute('aria-invalid'); if (miss) first ??= k; } if (first) $(first).focus(); else { code = tidy($('mcode').value); chosen([$('line2').value, $('line1').value].filter(Boolean).join(', ')); form.querySelector('address').innerHTML = [$2('line2'), $2('line1'), $2('town'), code].filter(Boolean).map(esc).join('<br>'); form.querySelector('[data-again]').focus(); ui.say('Address saved'); } return; }
+      if (document.activeElement === $('filter')) { const only = form.querySelectorAll('.row'); if (only.length === 1) only[0].click(); return; }
+      find();
+    });
+    const kept = {}; const $2 = (k) => kept[k] ?? '';
+    form.addEventListener('input', (e) => { const k = e.target.id.slice(n.length + 1); if (k === 'filter') { form.querySelector('ul').innerHTML = listHtml(e.target.value); ui.say(`${form.querySelectorAll('.row').length} addresses`); } else if (k === 'code') bad(''); else { kept[k] = e.target.value; const er = $(`${k}-e`); if (er && e.target.value.trim()) { er.hidden = true; e.target.removeAttribute('aria-invalid'); } } });
+    form.addEventListener('keydown', (e) => { if (!/^Arrow(Down|Up)$/.test(e.key) || !form.querySelector('.pick')) return; const l = [...form.querySelectorAll('.row')], i = l.indexOf(document.activeElement); if (i < 0 && document.activeElement !== $('filter')) return; e.preventDefault(); const to = i + (e.key === 'ArrowDown' ? 1 : -1); to < 0 ? $('filter')?.focus() : l[Math.min(to, l.length - 1)]?.focus(); });
+    form.addEventListener('click', (e) => {
+      const p = e.target.closest('[data-pick]');
+      if (p) { chosen(p.dataset.pick); form.querySelector('[data-again]').focus(); ui.say(`Chosen: ${p.dataset.pick}`); }
+      if (e.target.closest('[data-manual]')) { const typed = $('filter')?.value ?? ''; const v = { mcode: tidy($('code').value), town: rows.length ? T : '', line1: rows.length ? `${/^\d+\w?$/.test(typed) ? `${typed} ` : ''}` : '' }; Object.assign(kept, { line1: '', line2: '', town: '' }, v); manual(v); $('line1').focus(); }
+      if (e.target.closest('[data-edit]')) { const lines = form.querySelector('address').innerHTML.split('<br>').map((x) => new DOMParser().parseFromString(x, 'text/html').body.textContent), v = { mcode: lines.at(-1), town: lines.at(-2), line1: lines.at(-3), line2: lines.slice(0, -3).join(', ') }; Object.assign(kept, v); manual(v); $('line1').focus(); }
+      if (e.target.closest('[data-again]')) { rows = BOOK[code] ?? []; rows.length > 1 ? results() : ask(); $('code').focus(); $('code').select(); }
+    });
+    return { ask, set(c) { code = c; rows = BOOK[c] ?? []; }, results, chosen, bad, manual, kept, fail() { fails = true; } };
+  }
+  const s = ui.state, l = Lookup(document.getElementById('live')), h = document.querySelector('.cell > h2');
+  h.textContent = { default: 'Choose from the list', empty: 'Try it', chosen: 'After choosing', 'not-found': 'Nothing at this postcode', manual: 'Entered manually', unavailable: 'Search not working' }[s] ?? 'Choose from the list';
+  if (s === 'empty') l.ask();
+  else if (s === 'chosen') { l.set('AX4 2LN'); l.chosen('Flat 5, 14 Mill Lane'); }
+  else if (s === 'not-found') { l.set('AX4 9ZZ'); l.ask('No addresses found at AX4 9ZZ. Check it, or enter the address manually.'); }
+  else if (s === 'unavailable') { l.set('AX4 2LN'); l.fail(); l.ask('Postcode search is not working right now. Enter the address manually.'); }
+  else if (s === 'manual') { l.set('AX4 2LN'); const v = { mcode: 'AX4 2LN', town: T, line1: '14B Mill Lane' }; Object.assign(l.kept, v); l.manual(v); }
+  else { l.set('AX4 2LN'); l.results(); document.querySelector('.after').hidden = false; const a = Lookup(document.getElementById('after')); a.set('AX4 2LN'); a.chosen('Flat 5, 14 Mill Lane'); }
+</script>
+</body>
+</html>

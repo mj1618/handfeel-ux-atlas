@@ -4,7 +4,7 @@
 Turn it on and its settings open underneath; turn it off and they fold away.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Features with two to four settings of their own, such as alerts, reports and reminders
 - Avoid when: There is nothing to set, or so much that it needs its own page
@@ -81,3 +81,11 @@ The panel is as wide as the frame, with two short fields still side by side. Sav
 - [Radio with conditional fields](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
 - [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
 - [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+
+## Tested by agents, not by people
+
+- Feel: Turning it on is one press, and the last line says with real numbers what that means.
+- Reached 8 of 8 goals, 1.5 presses on average, ease 6.6 of 7
+- Easy: Off and on again keeps the values; A wrong number says what still applies meanwhile
+- Hard: The rows below jump down when a panel opens; On a phone nothing shows that leaving the field saves it
+- Verdict: ship

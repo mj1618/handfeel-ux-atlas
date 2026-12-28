@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Address autocomplete</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { display: grid; grid-template-columns: repeat(2, minmax(0, 440px)); justify-content: center; gap: 24px 64px; padding: 40px 24px 48px; }
+  main:has(.after[hidden]) { grid-template-columns: minmax(0, 440px); }
+  .cell { min-width: 0; } .cell > h2 { margin: 0 0 16px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .ui-fields { gap: 16px 12px; }
+  .where { position: relative; }
+  /* The list hangs on the field and covers what is below it */
+  .list { position: absolute; inset: calc(100% + 4px) 0 auto; z-index: 5; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); overflow: hidden; }
+  .list .ui-listbox { max-height: 320px; background: inherit; }
+  .list .ui-option { min-height: 48px; }
+  .list .ui-two mark { background: none; color: inherit; font-weight: var(--fw-strong); }
+  .list .ui-option__end { color: var(--text-muted); font-size: var(--fs-13); display: flex; align-items: center; gap: 4px; }
+  .list__back { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 40px; padding: 6px 12px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .list__back:hover { background: var(--wash-1); }
+  .list__none { margin: 0; padding: 12px 12px 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .manual { position: sticky; bottom: -4px; border-top: 1px solid var(--line); border-radius: 0 !important; margin: 4px -4px -4px; padding: 8px 12px; background: var(--surface-float); } .manual.is-active { background: linear-gradient(var(--wash-2), var(--wash-2)) var(--surface-float); }
+  .note { display: flex; flex-wrap: wrap; gap: 0 8px; margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .is-code .ui-input { max-width: 180px; }
+  .go { margin-top: 20px; }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0, 480px); padding: 24px 16px 40px; gap: 40px; } .list .ui-option { min-height: 56px; } .list__back { min-height: 48px; } }
+  @media (max-width: 640px) { .go .ui-btn { width: 100%; } .note .ui-btn { min-height: 44px; } .list .ui-listbox { max-height: 368px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <section class="cell"><h2>Typing</h2><form id="live" novalidate></form></section>
+  <section class="cell after" hidden><h2>After choosing an address</h2><form id="after" novalidate></form></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  const esc = ui.escape, A = 'Ashbridge';
+  /* Nearest first. flats: this address holds more addresses. */
+  const PLACES = [
+    { s: '14 Mill Lane', p: 'AX4 2LN', flats: ['Flat 1', 'Flat 2', 'Flat 3', 'Flat 4', 'Flat 5', 'Flat 6', 'Flat 7', 'Flat 8'] },
+    { s: '14A Mill Lane', p: 'AX4 2LN' }, { s: '14 Millbrook Road', p: 'AX4 6RD' }, { s: '140 Mill Street', p: 'AX4 1BT' },
+    { s: '14 Mill Lane', t: 'Lower Cray', p: 'AX7 3HP' }, { s: '12 Mill Lane', p: 'AX4 2LN' }, { s: '16 Mill Lane', p: 'AX4 2LN' }, { s: 'The Old Mill, Mill Lane', p: 'AX4 2LW' },
+    { s: '3 Station Road', p: 'AX4 1AA' }, { s: '27 Station Road', p: 'AX4 1AD' }, { s: '9 Kingfisher Court', p: 'AX4 8QE' }, { s: '51 High Street', p: 'AX4 1NG' }, { s: '51 High Street', t: 'Lower Cray', p: 'AX7 1DD' }, { s: '8 Church Row', p: 'AX4 3JU' },
+  ].map((a) => ({ t: A, ...a }));
+  const near = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0, j = 0, miss = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; } else { if (++miss > 1) return false; if (a[i + 1] === b[j]) i++; else if (a[i] === b[j + 1]) j++; else { i++; j++; } } } return true; };
+  const words = (s) => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
+  /* Every word has to start a word of the address. One wrong letter is forgiven in words of 4 or more. */
+  const find = (text) => { const q = words(text); if (!q.length) return []; const hit = (soft) => PLACES.filter((a) => { const w = words(`${a.s} ${a.t} ${a.p} ${a.p.replace(' ', '')}`); return q.every((x) => w.some((y) => y.startsWith(x) || (soft && x.length > 3 && /\D/.test(x) && near(x, y.slice(0, Math.max(x.length, y.length === x.length + 1 ? y.length : x.length)))))); }); const h = hit(false); return (h.length ? h : hit(true)).slice(0, 5); };
+  const splitFlat = (text) => { const m = /^\s*((?:flat|unit|apartment|apt|suite)\.?\s*\w+)\s*[, ]\s*(.*)$/i.exec(text); return m ? [m[1].replace(/^./, (c) => c.toUpperCase()), m[2]] : ['', text]; };
+
+  function Field(form, { start = {}, fails = false } = {}) {
+    const n = form.id, val = { line1: '', line2: '', town: '', code: '', ...start };
+    const f = (k, label, attrs, hint = '', cls = '') => `<div class="ui-field ${cls}"><label class="ui-label" for="${n}-${k}">${label}${hint && ` <span class="ui-label__hint">${hint}</span>`}</label><input class="ui-input" id="${n}-${k}" value="${esc(val[k])}" autocomplete="section-${n} shipping ${attrs}" aria-describedby="${n}-${k}-e"><p class="ui-error" id="${n}-${k}-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>`;
+    form.innerHTML = `<div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="${n}-country">Country</label><span class="ui-select"><select id="${n}-country" autocomplete="section-${n} shipping country"><option>United Kingdom</option><option>Ireland</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="${n}-line1">Address</label>
+        <div class="where"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="${n}-line1" value="${esc(val.line1)}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${n}-list" aria-describedby="${n}-line1-e ${n}-note" autocomplete="section-${n} shipping address-line1" placeholder="Start typing a street or postcode" spellcheck="false"></div>
+        <div class="list" hidden><button class="list__back" type="button" hidden>${ui.icon('chevron-left', 'sm')}<span></span></button><p class="list__none" hidden></p><div class="ui-listbox" role="listbox" id="${n}-list" aria-label="Suggested addresses"></div></div></div>
+        <p class="ui-error" id="${n}-line1-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><p class="note" id="${n}-note" hidden></p></div>
+      ${f('line2', 'Flat, company or floor', 'address-line2', 'Optional')}${f('town', 'Town or city', 'address-level2')}${f('code', 'Postcode', 'postal-code', '', 'is-code')}</div>
+      <div class="go"><button class="ui-btn${n === 'live' ? ' ui-btn--primary' : ''}">Save address</button></div>`;
+    const $ = (k) => document.getElementById(`${n}-${k}`), input = $('line1'), list = $('list'), box = form.querySelector('.list'), back = form.querySelector('.list__back'), none = form.querySelector('.list__none'), note = $('note');
+    let found = [], inside = null, timer, before = null, ours = null;
+    const nav = ui.listbox(input, list, { pick, first: false });
+    const open = (on) => { box.hidden = !on; input.setAttribute('aria-expanded', on); if (!on) { inside = null; nav.set(null); } };
+    const manualRow = '<div class="ui-option manual" role="option" data-manual><i data-ui-icon="edit"></i><span class="ui-option__text">Enter the address manually</span></div>';
+    const say = (html) => { note.hidden = !html; note.innerHTML = html; };
+
+    function draw() {
+      const q = splitFlat(input.value)[1];
+      back.hidden = !inside; none.hidden = true;
+      if (inside) {
+        back.querySelector('span').textContent = `${inside.s}, ${inside.flats.length} flats`;
+        list.innerHTML = inside.flats.map((x, i) => `<div class="ui-option" role="option" data-flat="${i}"><span class="ui-option__text">${x}</span></div>`).join('') + '<div class="ui-option" role="option" data-flat="-1"><span class="ui-option__text">My flat is not listed</span></div>';
+        ui.say(`${inside.flats.length} flats at ${inside.s}`);
+      } else {
+        found = fails ? [] : find(q);
+        if (fails) { none.hidden = false; none.textContent = 'Suggestions are not available right now. Your typing is kept.'; }
+        else if (!found.length) { none.hidden = false; none.textContent = 'No match. New buildings can take a few months to show up here.'; }
+        const re = words(q).sort((a, b) => b.length - a.length).map((w) => w.replace(/[^a-z0-9]/g, '')).join('|');
+        const hi = (s) => (re ? s.split(new RegExp(`\\b(${re})`, 'i')).map((p, i) => (i % 2 ? `<mark>${esc(p)}</mark>` : esc(p))).join('') : esc(s));
+        list.innerHTML = found.map((a, i) => `<div class="ui-option" role="option" data-i="${i}"><span class="ui-two"><span>${hi(a.s)}</span><small>${hi(a.t)}, ${esc(a.p)}</small></span>${a.flats ? `<span class="ui-option__end">${a.flats.length} flats${ui.icon('chevron-right', 'sm')}</span>` : ''}</div>`).join('') + manualRow;
+        ui.say(found.length ? `${found.length} addresses` : none.textContent);
+      }
+      open2(); nav.refresh();
+    }
+    const open2 = () => { box.hidden = false; input.setAttribute('aria-expanded', true); };
+    function fill(a, flat) {
+      const typed = splitFlat(input.value)[0];
+      before = { line1: input.value, line2: $('line2').value, town: $('town').value, code: $('code').value };
+      input.value = a.s; $('town').value = a.t; $('code').value = a.p;
+      if (flat || typed) $('line2').value = flat || typed;
+      ours = { town: a.t, code: a.p, ...(flat && { line2: flat }) };
+      ['line1', 'line2', 'town', 'code'].forEach((k) => error(k, ''));
+      open(false); say('Filled in for you. Change anything that is wrong. <button class="ui-btn ui-btn--link" type="button" data-undo>Undo</button>');
+      ui.say(`Filled in: ${flat ? `${flat}, ` : ''}${a.s}, ${a.t}, ${a.p}`);
+    }
+    function pick(o) {
+      if ('manual' in o.dataset) { open(false); /* what an earlier pick filled in belongs to another address */ if (ours) for (const [k, v] of Object.entries(ours)) if ($(k).value === v) $(k).value = ''; ours = null; const [flat, rest] = splitFlat(input.value); if (flat && !$('line2').value) { $('line2').value = flat; input.value = rest; } say(''); (input.value.trim() ? $($('town').value ? 'code' : 'town') : input).focus(); return; }
+      if (inside) { const a = inside, i = +o.dataset.flat; fill(a, a.flats[i] ?? ''); if (i < 0) { $('line2').focus(); say('Add your flat below.'); } return; }
+      const a = found[+o.dataset.i], typed = splitFlat(input.value)[0];
+      const known = a.flats?.find((x) => x.toLowerCase() === typed.toLowerCase());
+      if (a.flats && !known) { inside = a; draw(); nav.set(nav.all()[0]); } else fill(a, known);
+    }
+    input.addEventListener('input', () => { inside = null; say(''); error('line1', ''); clearTimeout(timer); if (words(input.value).join('').length < 3) { open(false); return; } timer = setTimeout(draw, 150); });
+    input.addEventListener('focus', () => { if (input.dataset.quiet) return; });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !box.hidden) { e.preventDefault(); if (inside) { inside = null; draw(); } else open(false); }
+      if (e.key === 'ArrowDown' && box.hidden && words(input.value).join('').length > 2) { e.preventDefault(); draw(); nav.set(nav.all()[0]); }
+      if (e.key === 'ArrowLeft' && inside) { e.preventDefault(); inside = null; draw(); }
+    }, true);
+    back.addEventListener('pointerdown', (e) => e.preventDefault());
+    back.addEventListener('click', () => { inside = null; draw(); input.focus(); });
+    form.addEventListener('focusout', (e) => { if (!box.contains(e.relatedTarget) && e.relatedTarget !== input && e.relatedTarget) open(false); });
+    document.addEventListener('pointerdown', (e) => { if (!form.querySelector('.where').contains(e.target)) open(false); });
+    form.addEventListener('click', (e) => { if (e.target.closest('[data-undo]')) { Object.entries(before).forEach(([k, v]) => { $(k).value = v; }); say(''); input.focus(); ui.say('Undone'); } });
+    const error = (k, text) => { const e = $(`${k}-e`); e.hidden = !text; e.lastElementChild.textContent = text; text ? $(k).setAttribute('aria-invalid', true) : $(k).removeAttribute('aria-invalid'); };
+    form.addEventListener('input', (e) => { const k = e.target.id.split('-')[1]; if (['town', 'code'].includes(k) && e.target.value.trim()) error(k, ''); });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); open(false);
+      const missing = { line1: 'Enter the street and number', town: 'Enter the town or city', code: 'Enter the postcode' }; let first;
+      for (const [k, t] of Object.entries(missing)) { const bad = !$(k).value.trim(); error(k, bad ? t : ''); if (bad) first ??= k; }
+      if (first) $(first).focus(); else ui.toast('Address saved', { kind: 'good' });
+    });
+    return { type(t, sub) { input.value = t; draw(); if (sub) { inside = found[0]; draw(); } }, input };
+  }
+
+  const FULL = { line1: '14 Mill Lane', line2: 'Flat 5', town: A, code: 'AX4 2LN' };
+  const s = ui.state, live = Field(document.getElementById('live'), { start: s === 'filled' ? FULL : {}, fails: s === 'unavailable' });
+  if (s === 'default') { document.querySelector('.after').hidden = false; Field(document.getElementById('after'), { start: FULL }); }
+  const title = document.querySelector('.cell > h2'); title.textContent = { default: 'Typing', empty: 'Try it', flats: 'A building with flats', filled: 'After choosing an address', 'not-found': 'No match', unavailable: 'Suggestions not available' }[s] ?? 'Typing';
+  if (s === 'default') live.type('14 mill'); if (s === 'flats') live.type('14 mill', true); if (s === 'not-found') live.type('Plot 6 Orchard Rise'); if (s === 'unavailable') live.type('14 mill');
+</script>
+</body>
+</html>

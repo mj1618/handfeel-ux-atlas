@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paste an address</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 1000px; margin-inline: auto; padding: 36px 24px 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px 56px; align-items: start; }
+  .left { display: grid; gap: 8px; }
+  .left > .ui-field { position: relative; } #clear { position: absolute; top: -4px; right: -8px; }
+  .sheet { position: relative; }
+  .sheet .ui-textarea, .shade { display: block; width: 100%; min-height: 330px; margin: 0; padding: 12px 14px; border: 1px solid var(--line-field); font: 400 14px/24px var(--font-ui); letter-spacing: 0; white-space: pre-wrap; overflow-wrap: break-word; box-sizing: border-box; resize: none; }
+  .shade { position: absolute; inset: 0; border-color: transparent; border-radius: var(--r-md); color: transparent; background: var(--surface); overflow: hidden; pointer-events: none; }
+  .shade mark { padding: 0; border: 0; box-shadow: none; text-decoration: none; font: inherit; color: transparent; border-radius: 3px; background: var(--wash-2); } .shade mark.is-on { background: color-mix(in oklab, var(--accent) 26%, var(--surface)); }
+  .sheet .ui-textarea { position: relative; background: transparent; overflow: hidden; }
+  .right .ui-fields { gap: 14px 12px; }
+  .right .ui-help { color: var(--text); display: flex; gap: 6px; } .right .ui-help .ui-icon { color: var(--warn); flex: none; margin-top: 1px; }
+  .right .go { margin-top: 20px; }
+  .rest { margin-top: 20px; } .rest h2 { margin: 0 0 4px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .rest ul { list-style: none; margin: 0; padding: 0; }
+  .rest li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 6px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+  .rest li:last-child { border-bottom: 1px solid var(--line); } .rest .ui-btn { flex: none; }
+  .which { margin: 0 0 16px; padding: 0; border: 0; } .which legend { padding: 0; margin-bottom: 6px; font-weight: var(--fw-medium); }
+  h1 { margin: 0 0 16px; }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0, 560px); justify-content: center; padding: 20px 16px 40px; } .sheet .ui-textarea, .shade { min-height: 0; } }
+  @media (max-width: 640px) { .sheet .ui-textarea, .shade { font-size: 16px; } .go .ui-btn { width: 100%; } .which .ui-choice { padding-block: 8px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <section class="left"><div class="ui-field"><label class="ui-label" for="text">Paste the address </label><button class="ui-btn ui-btn--ghost ui-btn--sm" id="clear" type="button">Clear</button>
+    <div class="sheet"><div class="shade" id="shade" aria-hidden="true"></div><textarea class="ui-textarea" id="text" spellcheck="false" aria-describedby="text-h" placeholder="From an email, a message or a document. Names and phone numbers can stay in."></textarea></div>
+    <p class="ui-help" id="text-h">Shaded words went into the form.</p></div></section>
+  <form class="right" id="form" novalidate></form>
+</main>
+<div class="ui-menu ui-menu--sheet" id="put" popover></div>
+<!-- handfeel:component:end -->
+<script>
+  const esc = ui.escape, $ = (i) => document.getElementById(i), s = ui.state, text = $('text');
+  const SAMPLES = {
+    default: 'Hi Imogen,\n\nCould you send the replacement here please:\n\nPriya Raghunathan\nPell & Rowe Accountants\nFlat 5, 14 Mill Lane\nAshbridge\nax42ln\n\n020 7946 0182\n\nRing the top bell. Deliveries after 10 am only.',
+    'two-addresses': 'Deliver to:\nPriya Raghunathan\nFlat 5, 14 Mill Lane\nAshbridge AX4 2LN\n\nInvoice to:\nPell & Rowe Accountants\n2nd floor, 51 High Street\nAshbridge AX4 1NG',
+    incomplete: 'Priya Raghunathan\n14 Mill Lane\nAshbridge\n020 7946 0182',
+    'nothing-found': 'Hi Imogen, can you send it to the same place as last time? Thanks, Priya',
+    empty: '',
+  };
+  const FIELDS = { name: ['Full name', 'half'], company: ['Company', 'half', 1], line1: ['Address'], line2: ['Flat or floor', 'half', 1], town: ['Town or city', 'half'], code: ['Postcode', 'half'], phone: ['Phone', 'half', 1], note: ['Delivery note', '', 1] };
+  let part = {}, own = {}, rest = [], blocks = [], pickBlock = 0, moved = new Set();
+
+  const STREET = /\b(\d+[a-z]?(?:\s?-\s?\d+)?\s+(?:[A-Z][\w']+\s+){1,3}(?:Lane|Street|Road|Avenue|Close|Court|Row|Drive|Way|Square|Rise|Place|Hill|St|Rd|Ave|Ln))\b/i;
+  const CODE = /\b([A-Z]{1,2}\d[A-Z\d]?)\s*(\d[A-Z]{2})\b/i, PHONE = /(\+?\d[\d ()]{8,}\d)/, FLAT = /\b((?:flat|unit|suite|apartment|apt)\.?\s*\w+|(?:ground|\d+(?:st|nd|rd|th)) floor)\b/i;
+  const FIRM = /&|\b(ltd|limited|plc|inc|group|studio|school|surgery|practice|accountants|services|shop|company|co)\b/i, TALK = /^(hi|hello|dear|thanks|thank you|regards|best|cheers|sent from|deliver to|invoice to|bill to|address|here)\b|[?:]$/i;
+  /* Every piece remembers where it stood, so the words can be shaded and the rest listed */
+  function parse(all, from, to) {
+    const src = all.slice(from, to), out = {}, used = [];
+    const take = (k, re, make = (m) => m[1]) => { const m = re.exec(src); if (!m) return null; if (used.some(([a, b]) => m.index < b && m.index + m[0].length > a)) return null; out[k] = { v: make(m).trim(), a: from + m.index, b: from + m.index + m[0].length }; used.push([m.index, m.index + m[0].length]); return m; };
+    const street = take('line1', STREET); take('code', CODE, (m) => `${m[1]} ${m[2]}`.toUpperCase()); take('phone', PHONE); take('line2', FLAT);
+    const pieces = []; const re = /[^\n]+/g; let m;
+    while ((m = re.exec(src))) { let at = m.index; const cuts = used.filter(([a, b]) => a >= at && b <= at + m[0].length).sort((x, y) => x[0] - y[0]); const end = at + m[0].length; for (const [a, b] of [...cuts, [end, end]]) { const raw = src.slice(at, a), t = raw.replace(/^[\s,;.]+|[\s,;]+$/g, ''); if (/\w/.test(t)) pieces.push({ t, a: from + at + raw.indexOf(t), b: from + at + raw.indexOf(t) + t.length }); at = b; } }
+    const anchor = out.line1?.a ?? out.code?.a;
+    const left = pieces.filter((p) => {
+      const give = (k) => { out[k] = { v: p.t, a: p.a, b: p.b }; return false; };
+      if (TALK.test(p.t)) return false;
+      if (anchor !== undefined) {
+        if (!out.town && p.a > anchor && /^[A-Z][a-zA-Z' -]{2,30}$/.test(p.t) && (!out.code || p.a < out.code.a || out.code.a < anchor)) return give('town');
+        if (p.b < (out.line2 ? Math.min(out.line2.a, anchor) : anchor) || !out.town) { if (!out.company && FIRM.test(p.t) && p.t.length < 60) return give('company'); if (!out.name && /^[A-Z][\w'.-]+(?: [A-Z][\w'.-]+){1,3}$/.test(p.t)) return give('name'); }
+      }
+      return anchor !== undefined && !/please/i.test(p.t);
+    });
+    return { out, left, ok: !!(street || out.code) };
+  }
+  function read() {
+    const t = text.value, codes = [...t.matchAll(new RegExp(STREET.source, 'gi'))];
+    /* Two streets: two addresses. Cut at the empty line between them. */
+    blocks = [[0, t.length]]; if (codes.length > 1) { const cut = t.lastIndexOf('\n\n', codes[1].index); if (cut > codes[0].index) blocks = [[0, cut], [cut, t.length]]; }
+    if (pickBlock >= blocks.length) pickBlock = 0;
+    const r = parse(t, ...blocks[pickBlock]); part = r.ok ? r.out : {}; rest = r.ok ? r.left.filter((p) => !moved.has(p.t)) : []; draw(r.ok);
+  }
+  const val = (k) => own[k] ?? part[k]?.v ?? '';
+  function draw(ok = true) {
+    const some = text.value.trim(), f = $('form'), had = document.activeElement?.id;
+    const box = (k) => { const [label, half, opt] = FIELDS[k], miss = some && ok && !opt && !val(k); return `<div class="ui-field ${half ? 'is-half' : ''}"><label class="ui-label" for="${k}">${label}${opt ? ' <span class="ui-label__hint">Optional</span>' : ''}</label><input class="ui-input" id="${k}" value="${esc(val(k))}" autocomplete="off" aria-describedby="${k}-h"><p class="ui-help" id="${k}-h"${miss ? '' : ' hidden'}>${ui.icon('alert', 'sm')}<span>Not in the text. Add it here.</span></p></div>`; };
+    const title = (i) => { const p = parse(text.value, ...blocks[i]).out; return [p.line2?.v, p.line1?.v, p.code?.v].filter(Boolean).join(', '); };
+    f.innerHTML = `${blocks.length > 1 ? `<fieldset class="which ui-choices"><legend>There are 2 addresses in the text</legend>${blocks.map((b, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="which" value="${i}"${i === pickBlock ? ' checked' : ''}><span>${esc(title(i))}</span></label>`).join('')}</fieldset>` : ''}
+      ${some && !ok ? `<div class="ui-alert" style="margin-bottom:16px">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">No address in this text</p><p>Paste a different part, or fill in the form.</p></div></div>` : ''}
+      <div class="ui-fields">${Object.keys(FIELDS).map(box).join('')}</div>
+      ${rest.length ? `<section class="rest"><h2>Not used yet</h2><ul>${rest.map((p, i) => `<li><span>${esc(p.t)}</span><button class="ui-btn ui-btn--sm" type="button" data-put="${i}" aria-haspopup="menu" aria-label="Add to a field: ${esc(p.t)}">Add to${ui.icon('chevron-down', 'sm')}</button></li>`).join('')}</ul></section>` : ''}
+      <div class="go"><button class="ui-btn ui-btn--primary">Save address</button></div>`;
+    shade(); if (had && had !== 'text' && $(had)) $(had).focus();
+    $('clear').hidden = !some; $('text-h').hidden = !Object.keys(part).length;
+    text.style.height = 'auto'; text.style.height = `${Math.max(text.scrollHeight + 2, 330 * (innerWidth > 860))}px`;
+  }
+  function shade(on) {
+    const l = Object.entries(part).filter(([k]) => own[k] === undefined || own[k] === part[k].v).sort((a, b) => a[1].a - b[1].a); let at = 0, h = '';
+    for (const [k, p] of l) { h += `${esc(text.value.slice(at, p.a))}<mark${k === on ? ' class="is-on"' : ''}>${esc(text.value.slice(p.a, p.b))}</mark>`; at = p.b; }
+    $('shade').innerHTML = `${h}${esc(text.value.slice(at))}\n`;
+  }
+  const count = () => { const n = Object.keys(part).length; ui.say(n ? `${n} fields filled in${rest.length ? `, ${rest.length} lines not used` : ''}` : 'No address in this text'); };
+  text.addEventListener('input', () => { read(); count(); });
+  $('clear').onclick = () => { const was = text.value, o = { ...own }, m = moved; text.value = ''; own = {}; moved = new Set(); pickBlock = 0; read(); text.focus(); ui.toast('Cleared', { action: 'Undo', onAction() { text.value = was; own = o; moved = m; read(); } }); };
+  /* A paste works anywhere on the page, and a whole address pasted into one field is split too */
+  document.addEventListener('paste', (e) => {
+    const t = e.clipboardData?.getData('text/plain') ?? '', el = e.target; if (el === text) return;
+    const inField = el.matches?.('input'), whole = /\n/.test(t.trim()) || (t.match(/,/g) ?? []).length > 1;
+    if (inField && !whole) return; e.preventDefault(); text.value = t; own = {}; moved = new Set(); pickBlock = 0; read(); count();
+  });
+  const f = $('form');
+  f.addEventListener('input', (e) => { if (e.target.id in FIELDS) { own[e.target.id] = e.target.value; const h = $(`${e.target.id}-h`); if (e.target.value.trim()) h.hidden = true; e.target.removeAttribute('aria-invalid'); shade(e.target.id); } });
+  f.addEventListener('focusin', (e) => e.target.id in FIELDS && shade(e.target.id)); f.addEventListener('focusout', () => shade());
+  f.addEventListener('change', (e) => { if (e.target.name === 'which') { pickBlock = +e.target.value; own = {}; read(); f.querySelector(`[name=which][value="${pickBlock}"]`).focus(); count(); } });
+  let putting = null;
+  f.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-put]'); if (!b) return; putting = rest[+b.dataset.put];
+    $('put').innerHTML = `<div class="ui-menu__label">Add to</div>${['note', 'company', 'line2', 'name', 'town'].map((k) => `<button class="ui-menu__item" role="menuitem" data-to="${k}"><span>${FIELDS[k][0]}</span></button>`).join('')}`;
+    ui.show($('put'), b, { align: 'end' }); $('put').querySelector('button').focus();
+  });
+  $('put').addEventListener('click', (e) => { const k = e.target.closest('[data-to]')?.dataset.to; if (!k) return; const was = val(k), p = putting; own[k] = [was, p.t].filter(Boolean).join(k === 'note' ? '. ' : ', '); moved.add(p.t); ui.hide($('put')); read(); $(k).focus(); ui.say(`Added to ${FIELDS[k][0]}`); });
+  f.addEventListener('submit', (e) => { e.preventDefault(); let first; for (const k of ['name', 'line1', 'town', 'code']) if (!val(k).trim()) { const h = $(`${k}-h`); h.hidden = false; h.lastElementChild.textContent = `Enter the ${FIELDS[k][0].toLowerCase()}`; $(k).setAttribute('aria-invalid', true); first ??= k; } if (first) $(first).focus(); else ui.toast('Address saved', { kind: 'good' }); });
+  addEventListener('resize', () => { shade(); text.style.height = 'auto'; text.style.height = `${Math.max(text.scrollHeight + 2, 330 * (innerWidth > 860))}px`; });
+  text.value = SAMPLES[s] ?? SAMPLES.default; read();
+</script>
+</body>
+</html>

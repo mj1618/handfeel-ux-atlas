@@ -4,7 +4,7 @@
 A box on top ticks the whole group, and shows a dash when only some are ticked.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Lists of about 6 to 40 choices where people take most or all, sent with one button
 - Avoid when: There are only a few choices, or hundreds that need a search
@@ -84,3 +84,11 @@ Groups stack, with full-width rows of at least 44 px. The foot with Save sticks 
 - [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
 - [Transfer list](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/two-lists.md) in Multi-selects and tag inputs: Available on the left, selected on the right; move items across and put them in order.
 - [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
+
+## Tested by agents, not by people
+
+- Feel: Eight choices under control with one box, and the counts follow every press. Clearing passes through all first.
+- Reached 8 of 8 goals, 2 presses on average, ease 5.5 of 7
+- Easy: The counts answer how many without reading the list; Your own picks come back with a third press; Save stays in reach on a phone
+- Hard: From a dash, nothing hints that none is two presses away; Fills a whole phone screen
+- Verdict: ship

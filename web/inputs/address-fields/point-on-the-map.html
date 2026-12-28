@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map pin picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 1040px; margin-inline: auto; padding: 32px 24px 40px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: auto 1fr; gap: 20px 32px; }
+  .map { grid-row: 1 / span 2; position: relative; height: 520px; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; background: var(--surface-2); isolation: isolate; }
+  .map__view { position: absolute; inset: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; } .map__view.is-moving { cursor: grabbing; } .map__view:focus-visible { outline: 0; } .map__view:focus-visible::after { content: ""; position: absolute; inset: 0; border: 3px solid var(--accent); border-radius: calc(var(--r-lg) - 1px); pointer-events: none; }
+  .map.is-fixed .map__view { cursor: default; } .map.is-fixed :is(.map__tools, .map__tip) { display: none; }
+  .map svg.land { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .road { fill: none; stroke: var(--surface); stroke-linecap: round; } .road--edge { stroke: color-mix(in oklab, var(--text) 22%, var(--surface)); }
+  .water { fill: none; stroke: color-mix(in oklab, var(--info) 24%, var(--surface)); stroke-width: 90; stroke-linecap: round; } .park { fill: color-mix(in oklab, var(--good) 15%, var(--surface)); }
+  .house { fill: color-mix(in oklab, var(--text) 13%, var(--surface)); } .house.is-near { fill: color-mix(in oklab, var(--accent) 24%, var(--surface)); stroke: var(--accent); stroke-width: 1.5; }
+  .land text { font-family: var(--font-ui); fill: var(--text); } .land .no { font-size: 11px; text-anchor: middle; } .land .st { font-size: 13px; font-weight: 500; text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+  .out { fill: color-mix(in oklab, var(--text) 16%, transparent); fill-rule: evenodd; } .edge { fill: none; stroke: var(--text); stroke-width: 2; stroke-dasharray: 8 6; }
+  .link { stroke: var(--text); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; } .door { fill: var(--surface); stroke: var(--text); stroke-width: 2; }
+  .around { fill: color-mix(in oklab, var(--info) 18%, transparent); stroke: var(--info); }
+  .pin { position: absolute; left: 50%; top: 50%; width: 40px; height: 50px; margin: -48px 0 0 -20px; pointer-events: none; transition: translate var(--dur-2) var(--ease-out); } .is-moving ~ .pin { translate: 0 -10px; }
+  .pin path { fill: var(--accent); stroke: var(--surface); stroke-width: 2; } .pin circle { fill: var(--on-accent); }
+  .foot { position: absolute; left: 50%; top: 50%; width: 10px; height: 6px; margin: -3px 0 0 -5px; border-radius: 50%; background: var(--text); pointer-events: none; opacity: 0; } .is-moving ~ .foot { opacity: 1; }
+  .map__tip { position: absolute; top: 12px; left: 50%; translate: -50% 0; margin: 0; padding: 6px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 18px; white-space: nowrap; pointer-events: none; }
+  .map__tools { position: absolute; right: 12px; bottom: 12px; display: grid; gap: 8px; } .map__tools .ui-btn { background: var(--surface); }
+  .zoom { display: grid; } .zoom .ui-btn:first-child { border-radius: var(--r-md) var(--r-md) 0 0; } .zoom .ui-btn:last-child { border-radius: 0 0 var(--r-md) var(--r-md); margin-top: -1px; }
+  .find { position: relative; } .find .list { position: absolute; inset: calc(100% + 4px) 0 auto; z-index: 5; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .list p { margin: 0; padding: 12px; color: var(--text-muted); }
+  .side { display: grid; gap: 20px; align-content: start; }
+  .spot { display: grid; gap: 2px; padding-bottom: 20px; border-bottom: 1px solid var(--line); } .spot h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .spot p { margin: 0; } .spot .ui-btn { justify-self: start; margin: 6px 0 0 -3px; }
+  .spot .far { margin-top: 6px; }
+  @media (max-width: 860px) {
+    main { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 16px 16px 32px; gap: 14px; max-width: 640px; } .map { grid-row: auto; order: 1; height: 340px; } .find { order: 0; } .side { order: 2; gap: 16px; }
+    .spot { padding-bottom: 16px; } .side .go { width: 100%; } .map__tools .ui-btn { min-width: 44px; min-height: 44px; } .find .ui-option { min-height: 52px; }
+  }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main>
+  <div class="ui-field find"><label class="ui-label" for="q">Find a street, place or postcode</label><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="hits" autocomplete="off" value="14 Mill Lane"></div><div class="list" id="list" hidden><p id="none" hidden></p><div class="ui-listbox" role="listbox" id="hits" aria-label="Places"></div></div></div>
+  <div class="map" id="map">
+    <div class="map__view" id="view" tabindex="0" role="group" aria-roledescription="map" aria-label="Map with a pin in the middle. Arrow keys move the pin, plus and minus zoom." aria-describedby="spot"><svg class="land" id="land" aria-hidden="true"></svg></div>
+    <span class="foot"></span><svg class="pin" viewBox="0 0 40 50" aria-hidden="true"><path d="M20 48C16 40 4 31 4 18a16 16 0 0 1 32 0c0 13-12 22-16 30Z"/><circle cx="20" cy="18" r="6"/></svg>
+    <p class="map__tip" id="tip">Drag the map to place the pin</p>
+    <div class="map__tools"><button class="ui-btn ui-btn--icon" type="button" id="me" aria-label="Use my location" data-ui-tip="Use my location"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="5"/><path d="M10 2v3M10 15v3M2 10h3M15 10h3"/></svg></button>
+      <div class="zoom"><button class="ui-btn ui-btn--icon" type="button" id="in" aria-label="Zoom in"><i data-ui-icon="plus"></i></button><button class="ui-btn ui-btn--icon" type="button" id="out" aria-label="Zoom out"><i data-ui-icon="minus"></i></button></div></div>
+  </div>
+  <form class="side" id="side" novalidate>
+    <div id="where" hidden></div>
+    <div class="spot" id="spot"></div>
+    <div class="ui-field" id="noteField"><label class="ui-label" for="note">Note for the driver <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" rows="3" maxlength="140" placeholder="What to look for, such as a gate or a door colour"></textarea></div>
+    <div id="act"></div>
+  </form>
+</main>
+<!-- handfeel:component:end -->
+<script>
+  /* The town is drawn here, in units of half a metre. A real product puts its map service in the same place. */
+  const $ = (i) => document.getElementById(i), esc = ui.escape, s = ui.state, view = $('view'), land = $('land');
+  const HOUSES = [], T = 'Ashbridge';
+  const row = (street, code, x, y, n, step, w, h, first, by, door, vertical) => { for (let i = 0; i < n; i++) { const hx = vertical ? x : x + i * step, hy = vertical ? y + i * step : y; HOUSES.push({ no: String(first + i * by), street, code, x: hx, y: hy, w, h, door: door === 'n' ? [hx + w / 2, hy] : door === 's' ? [hx + w / 2, hy + h] : door === 'w' ? [hx, hy + h / 2] : [hx + w, hy + h / 2] }); } };
+  row('Mill Lane', 'AX4 2LN', 760, 930, 5, 82, 58, 50, 4, 2, 'n'); HOUSES.push({ no: '14', street: 'Mill Lane', code: 'AX4 2LN', x: 1172, y: 930, w: 126, h: 72, door: [1235, 930] }); row('Mill Lane', 'AX4 2LN', 1332, 930, 8, 82, 58, 50, 16, 2, 'n');
+  row('Mill Lane', 'AX4 2LN', 760, 816, 13, 82, 58, 52, 5, 2, 's');
+  row('High Street', 'AX4 1NG', 612, 450, 5, 78, 52, 56, 41, 2, 'e', true); row('High Street', 'AX4 1NG', 736, 450, 4, 78, 52, 56, 40, 2, 'w', true);
+  row('Station Road', 'AX4 1AD', 860, 306, 10, 86, 60, 54, 11, 2, 's'); row('Station Road', 'AX4 1AD', 860, 424, 10, 86, 60, 54, 12, 2, 'n');
+  row('Quay Street', 'AX4 3AH', 760, 1150, 11, 88, 62, 54, 1, 2, 's');
+  const ROADS = [['M80 900H2320', 34, 'Mill Lane', [[840, 905], [1130, 905], [1350, 905], [1640, 905], [2040, 905]]], ['M700 60V1740', 40, 'High Street', []], ['M80 392H2320', 34, 'Station Road', [[800, 397], [1010, 397], [1290, 397], [1560, 397], [1790, 397]]], ['M700 1240H2320', 30, 'Quay Street', [[1180, 1245], [1700, 1245]]], ['M760 1066H1402V900', 14, '', []], ['M1880 60V1740', 34, 'Ring Road', []]];
+  const AREA = [[120, 120], [1690, 120], [1690, 620], [1590, 960], [1500, 1330], [1240, 1640], [160, 1650]];
+  const PLACES = [{ n: 'Ashbridge Station', d: 'Station Road', at: [1110, 392] }, { n: 'Mill Lane car park', d: 'Behind 8 Mill Lane', at: [900, 1050] }, { n: 'Quay Street boat ramp', d: 'Quay Street', at: [1330, 1262] }, ...HOUSES.map((h) => ({ n: `${h.no} ${h.street}`, d: `${T} ${h.code}`, at: h.door }))];
+  const FRONT = [1235, 922], GATE = [1262, 1052], HERE = [1080, 902];
+  let c = [...FRONT], z = 1.3, home = { n: '14 Mill Lane', at: FRONT }, me = 0, saved = false, moving = false, touched = false;
+  const flatArea = AREA.map((p) => p.join(' ')).join('L');
+  land.innerHTML = `<g id="world"><path class="park" d="M130 470h400v360H130z"/><path class="water" d="M-200 1420C400 1330 700 1480 1200 1420S2100 1500 2700 1380"/>
+    ${ROADS.map(([d, w]) => `<path class="road road--edge" d="${d}" stroke-width="${w + 4}"/>`).join('')}${ROADS.map(([d, w]) => `<path class="road" d="${d}" stroke-width="${w}"/>`).join('')}
+    ${HOUSES.map((h, i) => `<rect class="house" data-h="${i}" x="${h.x}" y="${h.y}" width="${h.w}" height="${h.h}" rx="2"/><text class="no" x="${h.x + h.w / 2}" y="${h.y + h.h / 2 + 4}">${h.no}</text>`).join('')}
+    ${ROADS.flatMap(([, , n, at]) => at.map(([x, y]) => `<text class="st" x="${x}" y="${y}">${n}</text>`)).join('')}<text class="st" transform="translate(705 660) rotate(-90)">High Street</text><text class="st" transform="translate(1885 640) rotate(-90)">Ring Road</text><text class="st" x="330" y="655">Mill Park</text>
+    <path class="out" d="M-3000 -3000H6000V6000H-3000ZM${flatArea}Z"/><path class="edge" d="M${flatArea}Z"/><circle class="around" id="around" r="50" hidden/><line class="link" id="link"/><circle class="door" id="door" r="4"/></g>`;
+  const world = $('world');
+
+  const inside = ([x, y]) => { let on = false; for (let i = 0, j = AREA.length - 1; i < AREA.length; j = i++) { const [a, b] = AREA[i], [p, q] = AREA[j]; if ((b > y) !== (q > y) && x < ((p - a) * (y - b)) / (q - b) + a) on = !on; } return on; };
+  const edge = ([x, y]) => { let best, far = 1e9; AREA.forEach((a, i) => { const b = AREA[(i + 1) % AREA.length], dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy))), p = [a[0] + t * dx, a[1] + t * dy], d = Math.hypot(p[0] - x, p[1] - y); if (d < far) { far = d; best = p; } }); const m = [900, 900], k = Math.hypot(m[0] - best[0], m[1] - best[1]); return { p: [best[0] + ((m[0] - best[0]) / k) * 12, best[1] + ((m[1] - best[1]) / k) * 12], d: far }; };
+  const metres = (d) => { const m = d / 2; return m < 100 ? Math.max(1, Math.round(m)) : Math.round(m / 10) * 10; };
+  /* A pin on a building belongs to it. Otherwise the nearest wall wins. */
+  const nearest = () => HOUSES.map((h) => ({ h, d: Math.hypot(Math.max(h.x - c[0], 0, c[0] - h.x - h.w), Math.max(h.y - c[1], 0, c[1] - h.y - h.h)) })).sort((a, b) => a.d - b.d)[0].h;
+
+  function place() { const r = view.getBoundingClientRect(); world.setAttribute('transform', `translate(${r.width / 2 - c[0] * z} ${r.height / 2 - c[1] * z}) scale(${z})`); $('link').setAttribute('x2', c[0]); $('link').setAttribute('y2', c[1]); }
+  function tell(aloud) {
+    const h = nearest(), d = Math.hypot(h.door[0] - c[0], h.door[1] - c[1]), at = d < 24, ok = inside(c), off = ok ? 0 : edge(c).d, away = Math.hypot(home.at[0] - c[0], home.at[1] - c[1]) > 8;
+    land.querySelector('.is-near')?.classList.remove('is-near'); land.querySelector(`[data-h="${HOUSES.indexOf(h)}"]`).classList.add('is-near');
+    $('link').setAttribute('x1', h.door[0]); $('link').setAttribute('y1', h.door[1]); $('link').style.display = $('door').style.display = at ? 'none' : ''; $('door').setAttribute('cx', h.door[0]); $('door').setAttribute('cy', h.door[1]);
+    const back = away && !saved ? `<button class="ui-btn ui-btn--link" type="button" data-home>Back to ${esc(home.n)}</button>` : '';
+    $('spot').innerHTML = `<p class="ui-small ui-muted">${saved ? 'Deliver here' : 'The pin is'}</p><h2>${at ? 'At' : 'Near'} ${h.no} ${h.street}</h2><p class="ui-muted">${T} ${h.code}</p><p class="far">${at ? 'At the front door' : `${metres(d)} m from the front door`}</p>${back}`;
+    $('act').innerHTML = saved ? `${$('note').value.trim() ? `<p style="margin:0 0 16px">${esc($('note').value.trim())}</p>` : ''}<button class="ui-btn" type="button" data-change>Change</button>`
+      : ok ? '<button class="ui-btn ui-btn--primary go">Use this spot</button>'
+      : `<div class="ui-stack"><div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">We do not deliver here</p><p>The pin is ${metres(off)} m outside our delivery area.</p></div></div><button class="ui-btn ui-btn--primary go" type="button" data-edge>Move to the nearest spot we reach</button></div>`;
+    $('noteField').hidden = saved; $('map').classList.toggle('is-fixed', saved); view.tabIndex = saved ? -1 : 0; document.querySelector('.find').hidden = saved;
+    if (aloud) ui.say(`${at ? 'At' : `${metres(d)} metres from`} ${h.no} ${h.street}${ok ? '' : ', outside our delivery area'}`);
+  }
+  const clampC = () => { c = [Math.max(100, Math.min(2300, c[0])), Math.max(100, Math.min(1700, c[1]))]; };
+  let glide;
+  function go(to, aloud = true) { cancelAnimationFrame(glide); const from = [...c], t0 = performance.now(), ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220; const step = (t) => { const k = ms ? Math.min(1, Math.max(0, (t - t0) / ms)) : 1, e = 1 - (1 - k) ** 3; c = [from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e]; clampC(); place(); if (k < 1) glide = requestAnimationFrame(step); else tell(aloud); }; glide = requestAnimationFrame(step); }
+  const zoom = (f) => { z = Math.max(0.5, Math.min(4, z * f)); place(); };
+  const used = () => { if (!touched) { touched = true; $('tip').hidden = true; } };
+
+  /* Drag moves the map, one press moves the pin to that point, two fingers zoom */
+  const down = new Map(); let start = null, spread = 0;
+  view.addEventListener('pointerdown', (e) => { if (saved || e.button) return; cancelAnimationFrame(glide); view.setPointerCapture(e.pointerId); down.set(e.pointerId, [e.clientX, e.clientY]); start = down.size === 1 ? { x: e.clientX, y: e.clientY, c: [...c] } : null; if (down.size === 2) { const [a, b] = [...down.values()]; spread = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+  view.addEventListener('pointermove', (e) => {
+    if (!down.has(e.pointerId)) return; const was = down.get(e.pointerId); down.set(e.pointerId, [e.clientX, e.clientY]);
+    if (down.size === 2) { const [a, b] = [...down.values()], n = Math.hypot(a[0] - b[0], a[1] - b[1]); if (spread) zoom(n / spread); spread = n; used(); return; }
+    if (!moving && start && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 4) return;
+    if (!moving) { moving = true; view.classList.add('is-moving'); used(); if (start) { c = [...start.c]; was[0] = start.x; was[1] = start.y; } }
+    c = [c[0] - (e.clientX - was[0]) / z, c[1] - (e.clientY - was[1]) / z]; clampC(); place();
+  });
+  const up = (e) => { if (!down.delete(e.pointerId)) return; if (moving && !down.size) { moving = false; view.classList.remove('is-moving'); tell(true); } else if (start && e.type === 'pointerup') { const r = view.getBoundingClientRect(); used(); go([c[0] + (e.clientX - r.left - r.width / 2) / z, c[1] + (e.clientY - r.top - r.height / 2) / z]); } if (!down.size) start = null; };
+  view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
+  view.addEventListener('wheel', (e) => { if (!(e.ctrlKey || e.metaKey) || saved) return; e.preventDefault(); zoom(Math.exp(-e.deltaY / 200)); }, { passive: false });
+  let quiet;
+  view.addEventListener('keydown', (e) => {
+    if (saved || e.altKey || e.metaKey || e.ctrlKey) return; const n = e.shiftKey ? 50 : 10, d = { ArrowLeft: [-n, 0], ArrowRight: [n, 0], ArrowUp: [0, -n], ArrowDown: [0, n] }[e.key];
+    if (d) { e.preventDefault(); cancelAnimationFrame(glide); used(); c = [c[0] + d[0], c[1] + d[1]]; clampC(); place(); tell(); clearTimeout(quiet); quiet = setTimeout(() => tell(true), 500); }
+    else if (e.key === '+' || e.key === '=') zoom(1.4); else if (e.key === '-') zoom(1 / 1.4); else if (e.key === 'Home') { e.preventDefault(); go(home.at); }
+  });
+  $('in').onclick = () => zoom(1.4); $('out').onclick = () => zoom(1 / 1.4);
+  const alertBox = (html) => { $('where').hidden = !html; $('where').innerHTML = html; };
+  const noPlace = () => { alertBox(`<div class="ui-alert">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">Your location is turned off</p><p>Allow it in the browser, or search for a street and drag the map.</p></div></div>`); ui.say('Your location is turned off'); };
+  $('me').onclick = () => { if (s === 'location-off') { noPlace(); return; } used(); const a = $('around'); a.removeAttribute('hidden'); a.setAttribute('cx', HERE[0]); a.setAttribute('cy', HERE[1]); go(HERE); alertBox(`<div class="ui-alert">${ui.icon('info')}<div class="ui-alert__body"><p>Your location is accurate to about 25 m. Move the pin to the exact spot.</p></div></div>`); };
+  $('side').addEventListener('click', (e) => { if (e.target.closest('[data-home]')) { go(home.at); view.focus({ preventScroll: true }); } if (e.target.closest('[data-edge]')) { go(edge(c).p); setTimeout(() => document.querySelector('.go')?.focus(), 300); } if (e.target.closest('[data-change]')) { saved = false; tell(); place(); view.focus({ preventScroll: true }); } });
+  $('side').addEventListener('submit', (e) => { e.preventDefault(); if (!inside(c)) return; saved = true; alertBox(''); tell(); place(); document.querySelector('[data-change]').focus(); ui.say('Delivery spot saved'); });
+
+  const q = $('q'), list = $('list'), hits = $('hits'); let found = [];
+  const shut = () => { list.hidden = true; q.setAttribute('aria-expanded', false); nav.set(null); };
+  const nav = ui.listbox(q, hits, { pick(o) { const p = found[+o.dataset.i]; home = p; q.value = p.n; shut(); alertBox(''); go(p.at); } });
+  q.addEventListener('focus', () => q.select());
+  q.addEventListener('input', () => { found = q.value.trim().length < 2 ? [] : PLACES.filter((p) => ui.matches(`${p.n} ${p.d}`, q.value)).slice(0, 5); list.hidden = q.value.trim().length < 2; q.setAttribute('aria-expanded', !list.hidden); $('none').hidden = !!found.length; $('none').textContent = 'Nothing found. Try the street, or drag the map.'; hits.innerHTML = found.map((p, i) => `<div class="ui-option" role="option" data-i="${i}"><span class="ui-two"><span>${ui.mark(p.n, q.value)}</span><small>${esc(p.d)}</small></span></div>`).join(''); nav.refresh(); });
+  q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !list.hidden) { e.preventDefault(); shut(); } }); q.addEventListener('blur', shut);
+
+  const NOTE = 'Green gate behind the building. Leave parcels in the box on the left.';
+  if (s === 'moved' || s === 'saved') { c = [...GATE]; $('note').value = NOTE; used(); }
+  if (s === 'outside-area') { c = [1700, 905]; used(); }
+  if (s === 'location-off') noPlace();
+  if (s === 'saved') saved = true;
+  tell(); place(); new ResizeObserver(place).observe(view);
+</script>
+</body>
+</html>

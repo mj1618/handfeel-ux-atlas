@@ -225,4 +225,4 @@ Themes may change `--radius`, `--shadow` and `--font-display`, never the body fo
 
 ## Many agents at once
 
-Scripts that open a browser take turns: at most one per CPU core hold one at the same time, the others wait up to a minute. `HF_BROWSERS=<number>` changes the limit.
+Scripts that open a browser take turns: at most 1.5 per CPU core hold one at the same time, the others wait up to a minute. `HF_BROWSERS=<number>` changes the limit.

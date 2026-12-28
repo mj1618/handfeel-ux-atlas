@@ -4,7 +4,7 @@
 A separate last box says no to all of them, and unticks the rest.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Safety, health, legal and insurance questions where a no has to be on record
 - Avoid when: Leaving it blank does no harm
@@ -88,3 +88,11 @@ One column, with whole rows of at least 44 px. Continue is full width, and the l
 - [Radio with conditional fields](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
+
+## Tested by agents, not by people
+
+- Feel: A clear no in two presses, and it reads as an answer afterwards instead of a gap.
+- Reached 8 of 8 goals, 2.5 presses on average, ease 6.3 of 7
+- Easy: It says which ticks were taken away, with Undo; The message takes the place of the hint, so nothing moves
+- Hard: Taking back the only tick means saying None instead
+- Verdict: ship

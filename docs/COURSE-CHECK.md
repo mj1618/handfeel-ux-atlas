@@ -15,3 +15,5 @@ The orchestrator answers these questions every 20 minutes while work is running,
 7. **Does pasting only the repo URL or the site URL work?** After changes to the README, home page, llms.txt or the skill, give a fresh agent nothing but the URL and one UI task. It should find options, offer the skill once and know how to use it in its own project.
 
 Write down the answers and what changed because of them. A check that changes nothing three times in a row is not being done honestly.
+8. **Is the machine keeping up?** If the load is more than about twice the number of cores, start nothing new and find the cause first.
+9. **Is there research waiting?** Ideas from products and our own new concepts that were picked are built as soon as their type is free.

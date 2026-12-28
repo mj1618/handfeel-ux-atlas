@@ -83,5 +83,6 @@ Fits one screen without scrolling, Pay included. Change stands beside the name o
 ## Also consider
 
 - [Express wallet checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/express-wallet-checkout.md): A wallet button on top fills in address and card, so there is no form.
+- [Saved address picker](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/saved-first.md) in Address and place fields: Your saved addresses are a list. Pick one, edit it in place, or add another.
 - [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
 - [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md): Let customers track orders, change their details and manage a subscription.

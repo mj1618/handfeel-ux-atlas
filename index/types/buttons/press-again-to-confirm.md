@@ -4,7 +4,7 @@
 The first press turns it red and asks. The second press does it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Small deletes, repeated down a list, that cannot be undone
 - Avoid when: It can be undone (do it, offer Undo), or the loss is large or shared (use a dialog)
@@ -79,3 +79,11 @@ The same. The button gets a 44 px touch area, and both presses land under the sa
 - [Popover confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/ask-beside-the-button.md) in Confirmations and undo: A small question opens right at the delete button.
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
 - [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
+
+## Tested by agents, not by people
+
+- Feel: Quick and safe for one row after another. The red button and the line in the row make the question clear.
+- Reached 9 of 9 goals, 2.3 presses on average, ease 6.1 of 7
+- Easy: Two presses in one spot, no dialog; A slip or a double press deletes nothing
+- Hard: After the second press there is no way back; A failed delete costs four presses
+- Verdict: ship

@@ -4,7 +4,7 @@
 Slide it on or off; it saves by itself, so there is no Save button.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Settings that stand alone and can be reversed: notifications, features, visibility
 - Avoid when: Changes belong together or need checking first; use checkboxes and Save
@@ -86,3 +86,11 @@ The same rows at full width, at least 64 px high and pressed anywhere. The messa
 - [Multi-select toggle group](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/many-on-at-once.md) in Segmented controls and toggles: Each button turns on or off by itself, so several can be on together.
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
 - [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
+
+## Tested by agents, not by people
+
+- Feel: The quickest of the six: one press, and the row says Saving, Saved, then On. A failed row tells the truth.
+- Reached 8 of 8 goals, 1.3 presses on average, ease 6.5 of 7
+- Easy: The same press is the undo; Two switches pressed in quick succession both saved; A double press ends where it began
+- Hard: Enter does nothing on a switch, only Space; No way to turn everything off together
+- Verdict: ship

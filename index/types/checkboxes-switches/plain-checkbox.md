@@ -4,7 +4,7 @@
 Tick as many as you like; nothing changes until you press Save.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Forms: agreeing to terms, choosing options, picking a few things from a short list
 - Avoid when: It should work at once (use a switch) or only one answer is allowed (use radio buttons)
@@ -89,3 +89,11 @@ One column. The box is 20 px, and each row is at least 44 px high and pressed an
 - [Checkbox group with None of these](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/none-of-these.md): A separate last box says no to all of them, and unticks the rest.
 - [Radio button list](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
 - [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn. Every tick waits for Save, and the word Saved goes as soon as you change something.
+- Reached 8 of 8 goals, 2.4 presses on average, ease 6.3 of 7
+- Easy: The label is a target as well as the box; Each greyed-out choice says why under its label; The error names the fix and leaves without moving the button
+- Hard: Going back takes a second Save; Clearing a list is one press per box
+- Verdict: ship

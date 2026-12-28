@@ -4,7 +4,7 @@
 Shows a spinner while it works, then says it is done or failed.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Saves, sends and payments that take half a second to ten seconds
 - Avoid when: The job runs for minutes. Give it its own progress place outside the button
@@ -78,3 +78,11 @@ The button takes the full width of its form and the line sits under it.
 
 - [Progress toast](https://mj1618.github.io/handfeel-ui-library/index/types/toasts/progress-toast.md) in Toasts and undo messages: One toast counts up while the job runs, then shows the result.
 - [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
+
+## Tested by agents, not by people
+
+- Feel: You never wonder whether it worked, because the button itself tells you. Once pressed, there is no stopping it.
+- Reached 7 of 9 goals, 1.8 presses on average, ease 5.4 of 7
+- Easy: Result and error stand where you pressed; A double press or a held key counts once; The same button tries again
+- Hard: No cancel and no undo
+- Verdict: ship

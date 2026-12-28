@@ -4,7 +4,7 @@
 Press once and it stays on. Press again and it is off.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Follow, save, star, favourite, notify me: small things for one person
 - Avoid when: It changes things for other people, or is part of a settings page. Use a switch
@@ -78,3 +78,11 @@ The same button with a 44 px touch area. There is no hover, so no Unfollow word:
 
 - [Toggle switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-saves-itself.md) in Checkboxes and switches: Slide it on or off; it saves by itself, so there is no Save button.
 - [Multi-select toggle group](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls/many-on-at-once.md) in Segmented controls and toggles: Each button turns on or off by itself, so several can be on together.
+
+## Tested by agents, not by people
+
+- Feel: Instant, and just as easy to take back. The only one where changing your mind costs nothing.
+- Reached 9 of 9 goals, 1.3 presses on average, ease 6.8 of 7
+- Easy: On and off are the same press in the same place; A failed save is told in words
+- Hard: It shows On for about a second before a failed save is noticed
+- Verdict: ship

@@ -3,7 +3,7 @@
 
 Let someone press to do something, and see that it worked.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 100 of 100, which is how likely a normal product needs this. Also called: action button, call to action, CTA, submit button, primary button, secondary button, ghost button, tertiary button, danger button, icon button, button sizes, button states, button hierarchy, loading button, submit button with spinner, split button, button with dropdown, disabled button, inactive button, toggle button, follow button, inline confirm, tap again to confirm.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Primary, secondary and quiet buttons (`ranked-actions`)
 
-One filled button for the main action, outlined and plain ones for the rest. Best for: Every page, form, dialog and row. Avoid when: All actions are equal and used again and again, as in an editor toolbar.
+One filled button for the main action, outlined and plain ones for the rest. Best for: Every page, form, dialog and row. Avoid when: All actions are equal and used again and again, as in an editor toolbar. In the test: The filled button is the first thing you see, and it answers at once. When it cannot work it is silent.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/ranked-actions.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/ranked-actions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/ranked-actions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/ranked-actions.html)
 
 ### 2. Loading button (`reports-its-own-progress`)
 
-Shows a spinner while it works, then says it is done or failed. Best for: Saves, sends and payments that take half a second to ten seconds. Avoid when: The job runs for minutes. Give it its own progress place outside the button.
+Shows a spinner while it works, then says it is done or failed. Best for: Saves, sends and payments that take half a second to ten seconds. Avoid when: The job runs for minutes. Give it its own progress place outside the button. In the test: You never wonder whether it worked, because the button itself tells you. Once pressed, there is no stopping it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/reports-its-own-progress.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/reports-its-own-progress.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/reports-its-own-progress-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/reports-its-own-progress.html)
 
 ### 3. Split button (`split-with-default`)
 
-Press the button for the usual action, or the arrow for other versions of it. Best for: One action with two to five versions, where one is chosen most of the time. Avoid when: The actions are not related. Use a menu button.
+Press the button for the usual action, or the arrow for other versions of it. Best for: One action with two to five versions, where one is chosen most of the time. Avoid when: The actions are not related. Use a menu button. In the test: As quick as a plain button for the usual case. The other versions explain themselves in one line each.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/split-with-default.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/split-with-default.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/split-with-default-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/split-with-default.html)
 
 ### 4. Disabled button with reason (`says-why-not-ready`)
 
-Greyed out, with the reason and what to do about it right below. Best for: Actions that are blocked for now: something missing, a wait, a limit, a permission. Avoid when: This person will never be able to use it. Leave it out.
+Greyed out, with the reason and what to do about it right below. Best for: Actions that are blocked for now: something missing, a wait, a limit, a permission. Avoid when: This person will never be able to use it. Leave it out. In the test: Being stopped feels fair, because the button says what is missing and takes you there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/says-why-not-ready.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/says-why-not-ready.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/says-why-not-ready-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/says-why-not-ready.html)
 
 ### 5. Toggle button (Follow, Following) (`stays-on`)
 
-Press once and it stays on. Press again and it is off. Best for: Follow, save, star, favourite, notify me: small things for one person. Avoid when: It changes things for other people, or is part of a settings page. Use a switch.
+Press once and it stays on. Press again and it is off. Best for: Follow, save, star, favourite, notify me: small things for one person. Avoid when: It changes things for other people, or is part of a settings page. Use a switch. In the test: Instant, and just as easy to take back. The only one where changing your mind costs nothing.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/stays-on.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/stays-on.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/stays-on-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/stays-on.html)
 
 ### 6. Two-press confirm button (`press-again-to-confirm`)
 
-The first press turns it red and asks. The second press does it. Best for: Small deletes, repeated down a list, that cannot be undone. Avoid when: It can be undone (do it, offer Undo), or the loss is large or shared (use a dialog).
+The first press turns it red and asks. The second press does it. Best for: Small deletes, repeated down a list, that cannot be undone. Avoid when: It can be undone (do it, offer Undo), or the loss is large or shared (use a dialog). In the test: Quick and safe for one row after another. The red button and the line in the row make the question clear.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/press-again-to-confirm.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/press-again-to-confirm.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/previews/press-again-to-confirm-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/buttons/press-again-to-confirm.html)
 
 ## Pitfalls
@@ -71,6 +71,33 @@ The first press turns it red and asks. The second press does it. Best for: Small
 - Relying on the button to stop a double order. The server has to refuse the second one too.
 - A finished button in the same grey as a disabled one. It looks as if nothing happened.
 - An icon alone that nobody knows, or without a name for screen readers.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Any page, form or dialog: **Primary, secondary and quiet buttons**. Main action done with one press at both widths. It is the only one that shows which of several actions matters most.
+- Best for Sending, saving or paying over a network: **Loading button**. The failed send was explained and done again on the same button, and a double press or held key sent once.
+- Best for One action with a few versions: **Split button**. The usual version took one press, a rarer one two, and Undo brought back the button as it was.
+- Best for The button cannot work yet: **Disabled button with reason**. The only one that led from blocked to done, in four presses. The plain disabled button gave no answer at all.
+- Best for Follow, save, star, notify me: **Toggle button (Follow, Following)**. Changing your mind took one press in the same place, the best result for that goal.
+- Best for Deleting small things down a list: **Two-press confirm button**. A double press deleted nothing, and a real delete took two presses without a dialog.
+
+Goals:
+1. Get the main thing done once, and be sure that it went through.
+2. You are in a hurry and hit it two times in a row. No harm may come of it.
+3. You changed your mind right after. Get back to how it was.
+4. It does not go through. Find out what is wrong and get it done all the same.
+5. Do it with the mouse out of reach.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Primary, secondary and quiet buttons | 4/5 | 1.6 | 4/5 | 5.4 | 3/4 | 1.5 | 3/4 | 5 | 0 |
+| Loading button | 4/5 | 1.8 | 4/5 | 5.6 | 3/4 | 1.8 | 3/4 | 5.3 | 0 |
+| Split button | 4/5 | 2.2 | 4/5 | 5.8 | 3/4 | 1.3 | 3/4 | 5.8 | 0 |
+| Disabled button with reason | 4/5 | 3.8 | 3/5 | 5.2 | 3/4 | 2.8 | 2/4 | 5 | 2 |
+| Toggle button (Follow, Following) | 5/5 | 1.4 | 5/5 | 6.8 | 4/4 | 1.3 | 4/4 | 6.8 | 0 |
+| Two-press confirm button | 5/5 | 2.4 | 5/5 | 6.2 | 4/4 | 2.3 | 4/4 | 6 | 0 |
 
 ## Often used with it
 

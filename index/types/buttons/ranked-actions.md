@@ -4,7 +4,7 @@
 One filled button for the main action, outlined and plain ones for the rest.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Every page, form, dialog and row
 - Avoid when: All actions are equal and used again and again, as in an editor toolbar
@@ -89,3 +89,11 @@ In a group the primary comes first at full width, 44 px high. Quiet and secondar
 - [Split button](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/split-with-default.md): Press the button for the usual action, or the arrow for other versions of it.
 - [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
 - [Title with primary action](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-and-action.md) in Page headers: The page title on the left, one main button on the right, the rest in a menu.
+
+## Tested by agents, not by people
+
+- Feel: The filled button is the first thing you see, and it answers at once. When it cannot work it is silent.
+- Reached 7 of 9 goals, 1.6 presses on average, ease 5.2 of 7
+- Easy: The main action is found without reading; A delete asks first, and the safe answer has the focus
+- Hard: A disabled button does not say why; Without a guard of your own, a double press runs twice
+- Verdict: ship

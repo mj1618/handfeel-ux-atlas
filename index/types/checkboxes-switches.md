@@ -3,7 +3,7 @@
 
 Let someone turn things on or off, or tick any number of choices.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 92 of 100, which is how likely a normal product needs this. Also called: checkbox, toggle, toggle switch, tick box, check list, checkbox group, checkbox list, checkbox card, on off switch, select all, tri-state checkbox, indeterminate checkbox, parent checkbox, autosave toggle, conditional fields, progressive disclosure, temporary toggle, snooze, do not disturb, none of the above, exclusive checkbox.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Checkbox (`plain-checkbox`)
 
-Tick as many as you like; nothing changes until you press Save. Best for: Forms: agreeing to terms, choosing options, picking a few things from a short list. Avoid when: It should work at once (use a switch) or only one answer is allowed (use radio buttons).
+Tick as many as you like; nothing changes until you press Save. Best for: Forms: agreeing to terms, choosing options, picking a few things from a short list. Avoid when: It should work at once (use a switch) or only one answer is allowed (use radio buttons). In the test: Nothing to learn. Every tick waits for Save, and the word Saved goes as soon as you change something.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/plain-checkbox.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/plain-checkbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/plain-checkbox-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/plain-checkbox.html)
 
 ### 2. Toggle switch (`switch-saves-itself`)
 
-Slide it on or off; it saves by itself, so there is no Save button. Best for: Settings that stand alone and can be reversed: notifications, features, visibility. Avoid when: Changes belong together or need checking first; use checkboxes and Save.
+Slide it on or off; it saves by itself, so there is no Save button. Best for: Settings that stand alone and can be reversed: notifications, features, visibility. Avoid when: Changes belong together or need checking first; use checkboxes and Save. In the test: The quickest of the six: one press, and the row says Saving, Saved, then On. A failed row tells the truth.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-saves-itself.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-saves-itself-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/switch-saves-itself.html)
 
 ### 3. Checkbox group with select all (`ticks-with-select-all`)
 
-A box on top ticks the whole group, and shows a dash when only some are ticked. Best for: Lists of about 6 to 40 choices where people take most or all, sent with one button. Avoid when: There are only a few choices, or hundreds that need a search.
+A box on top ticks the whole group, and shows a dash when only some are ticked. Best for: Lists of about 6 to 40 choices where people take most or all, sent with one button. Avoid when: There are only a few choices, or hundreds that need a search. In the test: Eight choices under control with one box, and the counts follow every press. Clearing passes through all first.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/ticks-with-select-all.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/ticks-with-select-all-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/ticks-with-select-all.html)
 
 ### 4. Switch that reveals settings (`switch-opens-its-settings`)
 
-Turn it on and its settings open underneath; turn it off and they fold away. Best for: Features with two to four settings of their own, such as alerts, reports and reminders. Avoid when: There is nothing to set, or so much that it needs its own page.
+Turn it on and its settings open underneath; turn it off and they fold away. Best for: Features with two to four settings of their own, such as alerts, reports and reminders. Avoid when: There is nothing to set, or so much that it needs its own page. In the test: Turning it on is one press, and the last line says with real numbers what that means.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-opens-its-settings.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-opens-its-settings.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-opens-its-settings-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/switch-opens-its-settings.html)
 
 ### 5. Timed switch (`on-for-a-while`)
 
-Choose for how long when you turn it on; it turns itself off again. Best for: Out of office, paused notifications, maintenance mode, temporary access. Avoid when: It is normally left on for good.
+Choose for how long when you turn it on; it turns itself off again. Best for: Out of office, paused notifications, maintenance mode, temporary access. Avoid when: It is normally left on for good. In the test: One press more than a switch, repaid by a line that says exactly when it ends.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/on-for-a-while.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/on-for-a-while.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/on-for-a-while-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/on-for-a-while.html)
 
 ### 6. Checkbox group with None of these (`none-of-these`)
 
-A separate last box says no to all of them, and unticks the rest. Best for: Safety, health, legal and insurance questions where a no has to be on record. Avoid when: Leaving it blank does no harm.
+A separate last box says no to all of them, and unticks the rest. Best for: Safety, health, legal and insurance questions where a no has to be on record. Avoid when: Leaving it blank does no harm. In the test: A clear no in two presses, and it reads as an answer afterwards instead of a gap.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/none-of-these.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/none-of-these.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/none-of-these-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/none-of-these.html)
 
 ## Pitfalls
@@ -70,6 +70,32 @@ A separate last box says no to all of them, and unticks the rest. Best for: Safe
 - Negative labels: Do not send emails takes two readings
 - A disabled control without the reason next to it
 - A consent box that is ticked beforehand
+
+## Test results
+
+agent-driven browser session, same goals on every option. Presses count clicks and taps, not typing or keys. Numbers are for the version after the fixes., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Choices inside a form: **Checkbox**. Every goal reached in 2 or 3 presses with no wrong turn, and nothing was sent before Save.
+- Best for A setting that should work now: **Toggle switch**. Turning one on, and putting it back, took 1 press each. The checkbox list took 2 each, because of Save.
+- Best for Six or more choices, often all of them: **Checkbox group with select all**. One press for all 8 choices and 2 for none. Turning off just 2 separate switches also took 2.
+- Best for A setting that needs a few details: **Switch that reveals settings**. On in 1 press with usable values, and they were still there after turning it off and on.
+- Best for Something that must not stay on: **Timed switch**. 2 presses to turn on, against 1 for a normal switch, and the end is then in plain sight.
+- Best for A no that must be on record: **Checkbox group with None of these**. None in 2 presses, and going on without an answer was refused. An empty checkbox list was saved without a question.
+
+Goals:
+1. Say yes to one more thing, and make sure it sticks.
+2. That was a mistake. Put it back the way it was.
+3. You want nothing here at all. Say no to everything.
+4. Hard: something here is refused or goes wrong. Find out why, and get past it if that is possible.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Checkbox | 4/4 | 2.5 | 4/4 | 6.3 | 4/4 | 2.3 | 4/4 | 6.3 | 0 |
+| Toggle switch | 4/4 | 1.3 | 4/4 | 6.5 | 4/4 | 1.3 | 4/4 | 6.5 | 0 |
+| Checkbox group with select all | 4/4 | 2 | 3/4 | 5.5 | 4/4 | 2 | 3/4 | 5.5 | 0 |
+| Switch that reveals settings | 4/4 | 1.3 | 4/4 | 6.8 | 4/4 | 1.8 | 4/4 | 6.5 | 0 |
+| Timed switch | 4/4 | 1.8 | 4/4 | 6.3 | 4/4 | 1.8 | 4/4 | 6.3 | 0 |
+| Checkbox group with None of these | 4/4 | 2.5 | 4/4 | 6.3 | 4/4 | 2.5 | 4/4 | 6.3 | 0 |
 
 ## Often used with it
 
