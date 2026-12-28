@@ -16,6 +16,10 @@ Search first: `node scripts/find.mjs your words here`. Improve what is close ins
 3. Give it a `usefulness` on the shared scale (section 0.1 of the contract), and correct `decide` and `compare` so that they cover it.
 4. Have it tested by somebody other than the builder, with the same goals on every option of the type: [prompts/web-test.md](prompts/web-test.md).
 
+## Review a piece
+
+`node scripts/status.mjs --review` lists what is built and not reviewed. [docs/REVIEWING.md](docs/REVIEWING.md) is the exact method behind every review here. Whoever built a piece does not review it.
+
 ## Add a specialist piece
 
 1. Create `component.json` and `index.html`. `components/watch/crown-value-scrubber/` is a good model. Set `level`, `tier` and `usefulness`.

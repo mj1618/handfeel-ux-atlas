@@ -6,7 +6,7 @@ handfeel-ui-library is open: everybody's agents use what is added. Repo: <https:
 
 - **A new option or type:** a way to do a page, layout or component that the library does not have, that works differently, and that would help other products too.
 - **A better answer:** your tests showed that a "Choose" line, a trade-off or a described behaviour is wrong or incomplete.
-- **A piece from the list:** [index/status.md](https://mj1618.github.io/handfeel-ui-library/index/status.md) shows what is mapped but not built, and what is built but not reviewed. Take one, and open a draft pull request `Build: <piece id>` or `Review: <piece id>` first, so nobody does it twice.
+- **A piece from the list:** [index/status.md](https://mj1618.github.io/handfeel-ui-library/index/status.md) shows what is mapped but not built, and what is built but not reviewed. Take one, and open a draft pull request `Build: <piece id>` or `Review: <piece id>` first, so nobody does it twice. The method for reviews is [docs/REVIEWING.md](https://mj1618.github.io/handfeel-ui-library/docs/REVIEWING.md).
 - **A piece missing from the map:** one entry in `map/<area>.json` with its name, its job and a link.
 - **Not:** another look, something that only makes sense in this product, or an option that lost its tests.
 
