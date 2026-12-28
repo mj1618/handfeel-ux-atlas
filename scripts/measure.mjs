@@ -1,25 +1,44 @@
 #!/usr/bin/env node
-// Prints measurements for review.json as JSON.  Usage: node scripts/measure.mjs <id>
-import { pick, viewportOf, demoUrl, devices, themes, parseArgs, rejectUnknown } from './lib/components.mjs';
-import { withBrowser, watchPage } from './lib/browser.mjs';
+// Prints measurements for review.json as JSON.  Usage: node scripts/measure.mjs <address> [--size 390x844] [--state error] [--after steps.json|'[...]'] [--touch]
+// A type id measures all its options at once and returns { id, options: [...] }.
+// --after runs drive.mjs steps first, so that a later screen is measured instead of the first one.
+import { readFileSync } from 'node:fs';
+import { viewportOf, demoUrl, devices, themes, parseArgs, rejectUnknown } from './lib/components.mjs';
+import { withBrowser, watchPage, pool } from './lib/browser.mjs';
+import { pick } from './lib/web.mjs';
 import { installAudit } from './lib/audit.mjs';
+import { createHands } from './lib/steps.mjs';
+import { parseSteps } from './lib/live.mjs';
 
-const opts = parseArgs(process.argv.slice(2));
-rejectUnknown(opts, []);
-if (!opts._.length) { console.error('Usage: node scripts/measure.mjs <id>'); process.exit(2); }
-const c = pick([opts._[0]])[0];
-const viewport = viewportOf(c);
-const platformMin = devices[c.form]?.minTarget ?? 24;
+const opts = parseArgs(process.argv.slice(2), ['touch']);
+rejectUnknown(opts, ['after', 'touch', 'size', 'state']);
+if (!opts._.length) { console.error("Usage: node scripts/measure.mjs <address> [--size 390x844] [--state error] [--after steps.json|'[...]'] [--touch]"); process.exit(2); }
+let after = [];
+try { if (opts.after) after = parseSteps(/^\s*[[{]/.test(opts.after) ? opts.after : readFileSync(opts.after === '-' ? 0 : opts.after, 'utf8')); } catch (err) { console.error(err.message); process.exit(2); }
+const chosen = pick([opts._[0]]);
 
-const result = await withBrowser(async ({ browser, base }) => {
+async function measure(c, { browser, base }) {
+  const viewport = viewportOf(c);
+  if (opts.size) [viewport.width, viewport.height] = opts.size.split('x').map(Number);
+  const platformMin = devices[c.form]?.minTarget ?? (viewport.width < 768 || opts.touch ? 44 : 24);
   const errors = new Set();
   async function open({ reduced = false, preview = false } = {}) {
-    const context = await browser.newContext({ viewport, reducedMotion: reduced ? 'reduce' : 'no-preference' });
+    const context = await browser.newContext({ viewport, hasTouch: !!opts.touch, reducedMotion: reduced ? 'reduce' : 'no-preference' });
     await installAudit(context);
     const page = await context.newPage();
     const log = await watchPage(page, base, c.dir);
-    await page.goto(demoUrl(base, c, { preview }), { waitUntil: 'load', timeout: 30_000 });
+    await page.goto(demoUrl(base, c, { preview, state: opts.state }), { waitUntil: 'load', timeout: 30_000 });
     await page.waitForTimeout(700);
+    if (!preview) await page.evaluate(() => __hfAudit.settle(4000));
+    if (!preview && after.length) {
+      const hands = createHands({ page, cdp: await context.newCDPSession(page), viewport, touch: !!opts.touch });
+      for (const [i, s] of after.entries()) {
+        try { await (await hands.prepare(s, {}))(); } catch (err) { throw new Error(`--after step ${i + 1} (${s.do}): ${err.message.split('\n')[0]}. Nothing was measured.`); }
+        await page.waitForTimeout(s.settle ?? 400);
+      }
+      if (hands.held.length) await (await hands.prepare({ do: 'keyup' }, {}))();
+      await page.evaluate(() => __hfAudit.settle(4000));
+    }
     return { page, done: async () => { log.errors.forEach((e) => errors.add(e.split('\n')[0])); await context.close(); } };
   }
 
@@ -38,7 +57,7 @@ const result = await withBrowser(async ({ browser, base }) => {
   for (const t of themes) {
     await main.page.evaluate((k) => hf.setTheme(k), t.key);
     await main.page.waitForTimeout(60);
-    contrast.push({ theme: t.key, ...(await main.page.evaluate(() => __hfAudit.contrast())) });
+    contrast.push({ theme: t.key, ...(await main.page.evaluate(() => __hfAudit.contrastSettled())) });
   }
   await main.done();
   const measured = contrast.filter((x) => x.min !== null).sort((a, b) => a.min - b.min);
@@ -49,12 +68,14 @@ const result = await withBrowser(async ({ browser, base }) => {
     window.__reach = new Set();
     document.addEventListener('focusin', (e) => __reach.add(e.target), true);
     if (document.activeElement !== document.body) __reach.add(document.activeElement);
-    window.__all = __hfAudit.interactive().filter((el) => !el.matches(':disabled'));
+    window.__all = __hfAudit.interactive().filter((el) => !el.matches(':disabled') && !__hfAudit.behindModal(el));
   });
   const tabOrder = [];
+  let wrapped = !after.length; // after steps, focus starts somewhere in the middle: go round once
   for (let i = 0; i < 80; i++) {
     await keys.page.keyboard.press('Tab');
     const at = await keys.page.evaluate(() => { const el = document.activeElement; const again = el.__tabbed; el.__tabbed = true; return { el: __hfAudit.describe(el), again: !!again }; });
+    if (at.el === 'body' && !wrapped) { wrapped = true; continue; }
     if (at.el === 'body' || at.again) break;
     tabOrder.push(at.el);
   }
@@ -81,6 +102,7 @@ const result = await withBrowser(async ({ browser, base }) => {
 
   return {
     id: c.id,
+    ...(after.length ? { after } : {}),
     // Paste into review.json final.measured (keyboardOnly still needs you to finish the tasks without a pointer).
     measured: { minTargetPx: aimed.length ? Math.min(...aimed.map((t) => t.min)) : null, keyboardOnly: unreachable.length === 0, consoleErrors: errors.size, minContrast: measured[0]?.min ?? null },
     targets: { count: aimed.length, platformMinPx: platformMin, under: aimed.filter((t) => t.min < platformMin).map((t) => `${t.el} ${t.w}x${t.h}`), covered: aimed.filter((t) => t.covered).map((t) => t.el), unlabelled },
@@ -93,5 +115,10 @@ const result = await withBrowser(async ({ browser, base }) => {
     reducedMotion: { honoured: !reduced.longAnimations && !(normal.moves && reduced.moves), normal, reduced, note: 'Measured on the idle preview. A ticking clock or live data also counts as movement: look before you judge.' },
     load, consoleErrors: [...errors],
   };
-});
-console.log(JSON.stringify(result, null, 2));
+}
+
+const result = await withBrowser(async (env) => {
+  const all = await pool(chosen, (c) => measure(c, env));
+  return chosen.length === 1 ? all[0] : { id: chosen[0].type?.id ?? opts._[0], options: all };
+}).catch((err) => { console.error(err.message.split('\n')[0]); process.exitCode = 1; });
+if (result) console.log(JSON.stringify(result, null, 2));

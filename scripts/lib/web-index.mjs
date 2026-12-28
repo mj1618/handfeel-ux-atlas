@@ -1,0 +1,202 @@
+// The web/ part of build-index.mjs: index/webkit.json, one page per type, and the parts of llms.txt and INDEX.md about types.
+import { webkit, listTypes, createRefs } from './web.mjs';
+import { usefulness, byUsefulness, USEFUL_BANDS } from './components.mjs';
+
+export const SITE = 'https://mj1618.github.io/handfeel/';
+// Files may be half written, so nothing is taken for granted.
+const arr = (v) => (Array.isArray(v) ? v : []);
+const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+const line = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
+const cell = (s) => line(s).replace(/\|/g, '\\|');
+const strings = (v) => arr(v).filter((s) => typeof s === 'string' && s.trim());
+const mean = (list) => (list.length ? Math.round((list.reduce((a, b) => a + b, 0) / list.length) * 10) / 10 : null);
+const bullets = (items) => strings(items).map((s) => `- ${line(s)}`).join('\n');
+const steps = (items) => strings(items).map((s, i) => `${i + 1}. ${line(s).replace(/^\d+[.)]\s*/, '')}`).join('\n');
+
+/** What the test says about one option, in numbers. */
+export function tested(option) {
+  const all = arr(option?.results).filter((r) => r && typeof r === 'object');
+  const of = (rows) => ({
+    goals: rows.length, reached: rows.filter((r) => r.reached).length, presses: mean(rows.map((r) => r.presses).filter(Number.isFinite)),
+    wrongTurns: rows.reduce((n, r) => n + (Number(r.wrongTurns) || 0), 0), firstPressRight: rows.filter((r) => r.firstPressRight).length, ease: mean(rows.map((r) => r.ease).filter(Number.isFinite)),
+  });
+  const widths = [...new Set(all.map((r) => r.width))].sort((a, b) => b - a);
+  return all.length ? { ...of(all), byWidth: Object.fromEntries(widths.map((w) => [w, of(all.filter((r) => r.width === w))])) } : null;
+}
+
+/** Reads web/, most useful first. Lists by section keep the order of the site for the sections themselves. `warn` hears about everything that is left out. */
+export function readKit(components, warn) {
+  const types = listTypes().filter((t) => {
+    const bad = t.errors.find((e) => e.startsWith('type.json')) ?? (!t.meta ? 'type.json is missing' : t.meta.id !== t.id || !t.meta.name ? 'type.json is incomplete' : !webkit.sections.some((s) => s.id === t.section) ? 'unknown section' : null);
+    if (bad) { warn(`left out ${t.dir}: ${bad}`); return false; }
+    if (t.errors.length) warn(`listed as untested ${t.dir}: ${t.errors[0]}`);
+    t.variants = t.variants.filter((v) => {
+      if (v.listed && v.hasDemo) return true;
+      warn(`left out ${v.file}: ${v.listed ? 'the file is missing' : 'not listed in type.json'}`);
+      return false;
+    });
+    if (!t.variants.length) warn(`left out ${t.dir}: no complete option yet`);
+    t.variants.sort((a, b) => byUsefulness(a.meta, b.meta));
+    return t.variants.length > 0;
+  }).sort((a, b) => byUsefulness(a.meta, b.meta));
+  return { types, refs: createRefs(types, components), components };
+}
+
+const docUrl = (id) => `${SITE}index/types/${id}.md`;
+const url = (p) => `${SITE}${p}`;
+const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+export function kitJson({ types }) {
+  const entry = (t) => {
+    const { $schema, ...m } = t.meta;
+    const r = t.review;
+    return {
+      ...m, usefulness: usefulness(m), path: t.dir, doc: `index/types/${t.id}.md`,
+      variants: t.variants.map((v) => ({ ...v.meta, usefulness: usefulness(v.meta), path: v.file, preview: v.hasPreview ? v.preview : null, previewPhone: v.hasPhone ? v.phone : null })),
+      // Single results stay in review.json; here they are summed up.
+      review: r ? { ...r, options: Object.fromEntries(Object.entries(obj(r.options)).map(([id, o]) => { const { results, ...rest } = obj(o); return [id, { ...rest, tested: tested(o) }]; })) } : null,
+    };
+  };
+  const sections = webkit.sections.map((s) => ({ id: s.id, name: s.name, description: s.description, types: types.filter((t) => t.section === s.id).map(entry) }));
+  const options = types.flatMap((t) => t.variants);
+  const totals = { sections: sections.filter((s) => s.types.length).length, types: types.length, options: options.length, tested: types.filter((t) => t.review).length };
+  // One type per line: small enough to load, and a change shows up as one changed line.
+  const body = sections.map((s) => { const { types: list, ...head } = s; return `${JSON.stringify(head).slice(0, -1)},"types":[${list.map((t) => `\n${JSON.stringify(t)}`).join(',')}]}`; }).join(',\n');
+  return `{"sections":[\n${body}\n],\n"totals":${JSON.stringify(totals)}}\n`;
+}
+
+export const kitLines = ({ types }) => types.flatMap((t) => t.variants.map((v) => ({
+  kind: 'web', id: v.id, name: v.meta.name, usefulness: usefulness(v.meta), idea: v.meta.idea ?? null, bestFor: v.meta.bestFor ?? null, avoidWhen: v.meta.avoidWhen ?? null,
+  type: t.id, typeName: t.meta.name, typeUsefulness: usefulness(t.meta), section: t.section, job: t.meta.job ?? null, aka: strings(t.meta.aka), tags: strings(t.meta.tags), apps: strings(v.meta.apps), width: v.meta.width ?? null,
+  verdict: v.review?.verdict ?? null, ease: tested(v.review)?.ease ?? null, feel: v.review?.feel ?? null, path: v.file, preview: v.hasPreview ? v.preview : null, doc: `index/types/${t.id}.md`,
+})));
+
+export function kitFacets({ types }) {
+  const options = types.flatMap((t) => t.variants);
+  const tally = (list, get) => Object.fromEntries(list.map((x) => [x.id, options.filter((v) => [get(v) ?? []].flat().includes(x.id)).length]));
+  return { types: types.length, options: options.length, tested: types.filter((t) => t.review).length, usefulness: Object.fromEntries(USEFUL_BANDS.map((b) => [b.range ?? 'missing', options.filter((v) => b.has(v.meta)).length])), sections: tally(webkit.sections, (v) => v.type.section), apps: tally(webkit.apps, (v) => v.meta.apps), widths: tally(webkit.widths, (v) => v.meta.width) };
+}
+
+/** Everything about one type on one page: enough to choose an option and rebuild it without opening our HTML. */
+export function typePage(t, { refs }) {
+  const m = t.meta, r = t.review;
+  const nameOf = (id) => t.variants.find((v) => v.variant === id)?.meta.name ?? id;
+  const link = (ref) => {
+    const hit = refs(ref, t);
+    if (!hit) return `${line(ref)} (not in the index yet)`;
+    if (hit.kind === 'web') { const v = hit.item; return `${v.meta?.name ?? v.variant} (\`${v.id}\`): ${line(v.meta?.idea)} [Page](${docUrl(v.type.id)}), [demo](${url(v.file)})${v.hasPreview ? `, [picture](${url(v.preview)})` : ''}`; }
+    if (hit.kind === 'type') return `${hit.item.meta?.name ?? hit.id} (\`${hit.id}\`): ${line(hit.item.meta?.job ?? hit.item.meta?.summary)} [Page](${docUrl(hit.id)})`;
+    const c = hit.item;
+    return `${c.meta?.name ?? c.id} (\`${c.id}\`): ${line(c.meta?.summary)} [Demo](${url(`${c.dir}/`)}), [notes](${url(`${c.dir}/component.json`)})${c.hasPreview ? `, [picture](${url(`${c.dir}/preview.jpg`)})` : ''}`;
+  };
+  const block = (title, text) => (text ? `\n${title}\n\n${text}\n` : '');
+  const small = (title, text) => (text ? `\n**${title}**\n\n${text}\n` : '');
+
+  const decide = arr(m.decide).filter((d) => d?.use).map((d) => {
+    const hit = refs(d.use, t), name = hit?.kind === 'web' ? hit.item.meta?.name ?? hit.item.variant : hit?.item.meta?.name ?? d.use;
+    return `- If ${line(d.if).replace(/^if\s+/i, '').replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}: **${line(name)}** (\`${d.use}\`).${d.because ? ` ${line(d.because)}` : ''}`;
+  }).join('\n');
+  const criteria = strings(m.compare?.criteria), rows = obj(m.compare?.rows);
+  const compare = criteria.length ? [`| Option | ${criteria.map(cell).join(' | ')} |`, `|---|${criteria.map(() => '---|').join('')}`,
+    ...t.variants.filter((v) => rows[v.variant]).map((v) => `| ${cell(v.meta.name)} | ${criteria.map((_, i) => cell(arr(rows[v.variant])[i])).join(' | ')} |`)].join('\n') : '';
+
+  const option = (v, i) => {
+    const o = v.meta, spec = obj(o.spec), rev = v.review, gains = strings(o.tradeoffs?.gains), costs = strings(o.tradeoffs?.costs), states = strings(o.states);
+    const facts = [
+      usefulness(o) !== null && `- Usefulness: ${usefulness(o)} of 100`,
+      o.bestFor && `- Best for: ${line(o.bestFor)}`, o.avoidWhen && `- Avoid when: ${line(o.avoidWhen)}`,
+      gains.length && `- Gains: ${gains.map(line).join('; ')}`, costs.length && `- Costs: ${costs.map(line).join('; ')}`,
+      strings(o.seenIn).length && `- Seen in: ${strings(o.seenIn).map(line).join(', ')}`,
+      `- Live demo: ${url(v.file)}${states.length > 1 ? ` (add ${states.slice(1).map((s) => `\`?state=${s}\``).join(', ')})` : ''}`,
+      (v.hasPreview || v.hasPhone) && `- Pictures: ${[v.hasPreview && `[desktop](${url(v.preview)})`, v.hasPhone && `[phone](${url(v.phone)})`].filter(Boolean).join(', ')}`,
+    ].filter(Boolean).join('\n');
+    const equivalents = arr(o.equivalents).filter((e) => e && (e.how || e.ref)).map((e) => `- ${line(e.formFactor) || 'Elsewhere'}: ${line(e.how).replace(/[.\s]*$/, '.')}${e.ref ? ` See ${link(e.ref)}` : ''}`).join('\n');
+    const alternatives = strings(o.alternatives).map((a) => `- ${link(a)}`).join('\n');
+    const n = tested(rev);
+    const evidence = rev ? [
+      rev.feel && `- Feel: ${line(rev.feel)}`, n && `- Reached ${n.reached} of ${count(n.goals, 'goal')}, ${n.presses} presses on average, ease ${n.ease} of 7`,
+      strings(rev.easy).length && `- Easy: ${strings(rev.easy).map(line).join('; ')}`, strings(rev.hard).length && `- Hard: ${strings(rev.hard).map(line).join('; ')}`,
+      strings(rev.openIssues).length && `- Still open: ${strings(rev.openIssues).map(line).join('; ')}`, rev.verdict && `- Verdict: ${rev.verdict}`,
+    ].filter(Boolean).join('\n') : '';
+    return `\n### ${i + 1}. ${line(o.name)} (\`${v.id}\`)\n\n${line(o.idea ?? o.summary)}\n\n${facts}\n${small('Anatomy', steps(spec.anatomy))}${small('Flow', steps(spec.flow))}${small('Behaviour', bullets(spec.behaviour))}${small('States', bullets(spec.states))}${small('Keyboard', bullets(spec.keyboard))}${small('On a phone', line(spec.phone))}${small('Accessibility', bullets(spec.a11y))}${small('Wording', bullets(spec.copy))}${small('The same job elsewhere', equivalents)}${small('Also consider', alternatives)}${small('Tested', evidence)}`;
+  };
+
+  let results = '';
+  if (r) {
+    const table = t.variants.map((v) => [v, tested(v.review)]).filter(([, n]) => n);
+    const widths = [...new Set(table.flatMap(([, n]) => Object.keys(n.byWidth)))].sort((a, b) => b - a);
+    results = [
+      `${line(r.method)}${r.date ? `, ${line(r.date)}` : ''}. Tests were done by agents, not by people.`,
+      strings(r.goals).length && `Goals:\n${steps(r.goals)}`,
+      table.length && [`| Option | ${widths.map((w) => `${w} px: reached | presses | first press right | ease /7`).join(' | ')} | Wrong turns |`, `|---|${widths.map(() => '---|---|---|---|').join('')}---|`,
+        ...table.map(([v, n]) => `| ${cell(v.meta.name)} | ${widths.map((w) => { const x = n.byWidth[w]; return x ? `${x.reached}/${x.goals} | ${x.presses ?? ''} | ${x.firstPressRight}/${x.goals} | ${x.ease ?? ''}` : ' | | | '; }).join(' | ')} | ${n.wrongTurns} |`)].join('\n'),
+      arr(r.best).filter((b) => b?.option).map((b) => `- Best for ${line(b.for)}: **${line(nameOf(b.option))}**. ${line(b.why)}`).join('\n'),
+    ].filter(Boolean).join('\n\n');
+  }
+  const refList = (list) => strings(list).map((x) => `- ${link(x)}`).join('\n');
+  return `<!-- Generated by scripts/build-index.mjs from ${t.dir}/. Do not edit. -->
+# ${line(m.name)}
+
+${line(m.job ?? m.summary)}
+
+${count(t.variants.length, 'option')}: ${t.variants.map((v) => line(v.meta.name)).join(', ')}. Most useful first. Address: \`${t.id}\`.${usefulness(m) === null ? '' : ` Usefulness: ${usefulness(m)} of 100.`} Section: ${webkit.sections.find((s) => s.id === t.section).name}.${strings(m.aka).length ? ` Also called: ${strings(m.aka).map(line).join(', ')}.` : ''}
+Try them side by side: ${SITE}?type=${t.id}
+${block('## Choose', decide)}${block('## Compare', compare)}
+## Options
+${t.variants.map(option).join('')}${block('## Test results', results)}${block('## Pitfalls', bullets(m.pitfalls))}${block('## Small variations', strings(m.smallVariations).length ? `Not separate options. Vary these yourself.\n\n${bullets(m.smallVariations)}` : '')}${block('## Used in', refList(m.usedIn))}${block('## Goes with', refList(m.goesWith))}${block('## Sources', arr(m.sources).filter((s) => s?.url).map((s) => `- [${line(s.title)}](${s.url})${s.publisher ? `, ${line(s.publisher)}` : ''}. ${line(s.howUsed)}`).join('\n'))}`;
+}
+
+/** Which types a screen is made of, from both directions of the links, and which types were made for one kind of app. */
+function buildingMap({ types, refs }) {
+  const screens = new Map();
+  const add = (screen, part) => { if (screen.id !== part) screens.set(screen.id, (screens.get(screen.id) ?? new Set()).add(part)); };
+  for (const t of types) {
+    for (const r of strings(t.meta.usedIn)) { const hit = refs(r, t), s = hit?.kind === 'web' ? hit.item.type : hit?.kind === 'type' ? hit.item : null; if (s) add(s, t.id); }
+    if (['page-examples', 'dashboards', 'app-shells'].includes(t.section)) for (const r of strings(t.meta.goesWith)) { const hit = refs(r, t); if (hit?.kind === 'type') add(t, hit.id); }
+  }
+  const byId = new Map(types.map((t) => [t.id, t])), order = new Map(types.map((t, i) => [t.id, i]));
+  for (const [id, parts] of screens) for (const r of strings(byId.get(id).meta.goesWith)) { const hit = refs(r, byId.get(id)); if (hit?.kind === 'type' && hit.id !== id) parts.add(hit.id); }
+  const sorted = (ids) => [...ids].sort((a, b) => order.get(a) - order.get(b)).join(', ');
+  const lines = [...screens].sort(([a], [b]) => order.get(a) - order.get(b)).map(([id, parts]) => `- ${line(byId.get(id).meta.name)} (${id}): ${sorted(parts)}`);
+  const apps = webkit.apps.filter((a) => a.id !== 'any').map((a) => [a, types.filter((t) => t.variants.some((v) => strings(v.meta.apps).includes(a.id))).map((t) => t.id)]).filter(([, ids]) => ids.length).map(([a, ids]) => `- ${a.name}: ${ids.join(', ')}`);
+  return { lines, apps };
+}
+
+export function kitLlms(kit) {
+  const { types } = kit;
+  if (!types.length) return '';
+  const map = buildingMap(kit);
+  return `
+${webkit.sections.map((s) => [s, types.filter((t) => t.section === s.id)]).filter(([, l]) => l.length).map(([s, l]) => `## ${s.name}\n\n${l.map((t) => `- [${line(t.meta.name)}](${docUrl(t.id)}): ${line(t.meta.job ?? t.meta.summary)} (${usefulness(t.meta) === null ? '' : `${usefulness(t.meta)}, `}${count(t.variants.length, 'option')})`).join('\n')}\n`).join('\n')}
+${map.lines.length ? `## I'm building a screen\n\nType ids that belong together. Each has a page: ${docUrl('<id>')}\n\n${map.lines.join('\n')}\n\n` : ''}${map.apps.length ? `## I'm building an app\n\nTypes with options made for that kind of app, besides the general ones above.\n\n${map.apps.join('\n')}\n` : ''}`;
+}
+
+const rated = (m) => (usefulness(m) === null ? '' : `, usefulness ${usefulness(m)}`);
+/** The short form for llms-full.txt: how to choose, and the idea of every option. */
+export const kitFull = (kit) => kit.types.map((t) => {
+  const decide = arr(t.meta.decide).filter((d) => d?.use).map((d) => `- If ${line(d.if).replace(/^if\s+/i, '')}: ${d.use}`).join('\n');
+  return `
+---
+
+## ${line(t.meta.name)} (${t.id})${rated(t.meta)}
+
+${line(t.meta.job ?? t.meta.summary)}
+
+Full page: ${docUrl(t.id)}
+${decide ? `\nChoose:\n${decide}\n` : ''}
+Options:
+${t.variants.map((v) => `- ${line(v.meta.name)} (${v.id})${rated(v.meta)}: ${line(v.meta.idea ?? v.meta.summary)}${v.meta.bestFor ? ` Best for: ${line(v.meta.bestFor)}` : ''}${v.meta.avoidWhen ? ` Avoid when: ${line(v.meta.avoidWhen)}` : ''}${v.review?.feel ? ` Feel: ${line(v.review.feel)}` : ''}`).join('\n')}
+`;
+}).join('');
+
+export function kitTables({ types }) {
+  return webkit.sections.map((s) => [s, types.filter((t) => t.section === s.id)]).filter(([, l]) => l.length).map(([s, l]) => `
+## ${s.name}
+
+${s.description}
+
+| Type | Useful | Job | Options | Tested |
+|---|---|---|---|---|
+${l.map((t) => `| [${cell(t.meta.name)}](types/${t.id}.md) \`${t.id}\` | ${usefulness(t.meta) ?? ''} | ${cell(t.meta.job ?? t.meta.summary)} | ${t.variants.map((v) => cell(v.meta.name)).join('; ')} | ${t.review ? 'yes' : ''} |`).join('\n')}
+`).join('');
+}

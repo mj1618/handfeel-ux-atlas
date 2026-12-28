@@ -23,7 +23,7 @@ export function validate(schema, value, at = '') {
       case 'items': if (arr) value.forEach((v, i) => errors.push(...validate(rule, v, `${at}[${i}]`))); break;
       case 'required': if (obj) rule.filter((k) => !(k in value)).forEach((k) => fail(`missing "${k}"`)); break;
       case 'properties': if (obj) for (const k of Object.keys(rule)) if (k in value) errors.push(...validate(rule[k], value[k], at ? `${at}.${k}` : k)); break;
-      case 'additionalProperties': if (obj && rule === false) Object.keys(value).filter((k) => !(k in (schema.properties ?? {}))).forEach((k) => fail(`unknown field "${k}"`)); break;
+      case 'additionalProperties': if (obj && rule !== true) for (const k of Object.keys(value).filter((x) => !(x in (schema.properties ?? {})))) { if (rule === false) fail(`unknown field "${k}"`); else errors.push(...validate(rule, value[k], at ? `${at}.${k}` : k)); } break;
       case 'allOf': rule.forEach((s) => errors.push(...validate(s, value, at))); break;
       case 'if': if (!validate(rule, value, at).length && schema.then) errors.push(...validate(schema.then, value, at)); break;
       case 'then': break;

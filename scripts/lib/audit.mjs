@@ -218,6 +218,40 @@ function source() {
     }
   }
   const overflow = () => ({ x: document.documentElement.scrollWidth - document.documentElement.clientWidth, y: document.documentElement.scrollHeight - document.documentElement.clientHeight });
+  /** What sticks out on the right, innermost first choice: the element people have to fix. */
+  function widest() {
+    let worst = null, by = 0;
+    for (const el of document.body.querySelectorAll('*')) {
+      const r = el.getBoundingClientRect();
+      if (!r.width || r.right <= innerWidth + 1 || r.right < by) continue;
+      let clipped = false;
+      for (let n = el.parentElement; n && n !== document.body; n = n.parentElement) if (getComputedStyle(n).overflowX !== 'visible' && n.getBoundingClientRect().right <= innerWidth + 1) { clipped = true; break; }
+      if (!clipped) { worst = el; by = r.right; }
+    }
+    return worst && describe(worst);
+  }
+  const duplicateIds = () => { const n = new Map(); for (const el of document.querySelectorAll('[id]')) n.set(el.id, (n.get(el.id) ?? 0) + 1); return [...n].filter(([, k]) => k > 1).map(([id]) => id); };
+  /** Everything a state can change, as text: markup, form values, scroll positions, focus. */
+  function signature() {
+    const fields = [...document.querySelectorAll('input, select, textarea')].map((f) => `${f.value}|${f.checked}|${f.disabled}|${f.validationMessage}`);
+    const scrolled = [...document.querySelectorAll('*')].filter((e) => e.scrollTop || e.scrollLeft).map((e) => `${e.scrollTop},${e.scrollLeft}`);
+    return JSON.stringify([document.body.innerHTML, document.documentElement.className, document.body.className, fields, scrolled, describe(document.activeElement)]);
+  }
+  /** The box around everything that is painted, for cropping a preview. Empty wrappers do not count. */
+  function contentBox() {
+    const page = [document.documentElement, document.body].map((e) => rgba(getComputedStyle(e).backgroundColor)).filter((c) => c[3] > 0).map(String);
+    const box = { l: Infinity, t: Infinity, r: -Infinity, b: -Infinity };
+    const add = (q) => { if (q.width < 1 || q.height < 1) return; box.l = Math.min(box.l, q.left); box.t = Math.min(box.t, q.top); box.r = Math.max(box.r, q.right); box.b = Math.max(box.b, q.bottom); };
+    for (const el of document.body.querySelectorAll('*')) {
+      if (el.closest('[data-hf-live], script, style') || !visible(el) || srOnly(el)) continue;
+      const st = getComputedStyle(el), bg = rgba(st.backgroundColor);
+      const drawn = el.matches('svg, img, canvas, video, input, select, textarea, progress, meter') || st.backgroundImage !== 'none' || st.boxShadow !== 'none' || (bg[3] > 0 && !page.includes(String(bg))) ||
+        ['Top', 'Right', 'Bottom', 'Left'].some((s) => parseFloat(st[`border${s}Width`]) > 0 && st[`border${s}Style`] !== 'none' && rgba(st[`border${s}Color`])[3] > 0);
+      if (drawn) add(el.getBoundingClientRect());
+      for (const n of el.childNodes) if (n.nodeType === 3 && n.data.trim()) { const range = document.createRange(); range.selectNodeContents(n); [...range.getClientRects()].forEach(add); }
+    }
+    return box.r > box.l ? { x: Math.max(0, box.l), y: Math.max(0, box.t), w: Math.min(innerWidth, box.r) - Math.max(0, box.l), h: Math.min(innerHeight, box.b) - Math.max(0, box.t) } : null;
+  }
   /** Overflow and missing names, seen twice before they count: a demo that is slow to start may still be filling itself in. */
   async function structure(gap = 600) {
     let over = overflow(), bare = interactive().filter((el) => !name(el));
@@ -228,7 +262,7 @@ function source() {
       // What has left the page in the meantime never had a name while it was there.
       bare = bare.filter((el) => !el.isConnected || !name(el));
     }
-    return { over, bare: bare.map(describe) };
+    return { over, bare: bare.map(describe), widest: over.x > 1 ? widest() : null };
   }
   /** True for what a native modal dialog has made inert. */
   const behindModal = (el) => { const open = [...document.querySelectorAll('dialog:modal')].at(-1); return !!open && !open.contains(el); };
@@ -249,6 +283,6 @@ function source() {
     describe, name, interactive, targets, unlabelled, contrast, contrastSettled, smallText, settle, frames, behindModal,
     focus: () => { const el = document.activeElement; return { el: describe(el), value: el?.getAttribute?.('aria-valuetext') ?? el?.getAttribute?.('aria-valuenow') ?? (el && 'value' in el && el.type !== 'password' && typeof el.value === 'string' && el.value ? el.value.slice(0, 80) : undefined) }; },
     announced: () => [...document.querySelectorAll('[aria-live]:not([aria-live=off]), [role=status], [role=alert], [role=log]')].map((n) => n.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean),
-    overflow, structure,
+    overflow, structure, duplicateIds, signature, contentBox,
   };
 }

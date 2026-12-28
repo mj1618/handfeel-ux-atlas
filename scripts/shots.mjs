@@ -1,16 +1,55 @@
 #!/usr/bin/env node
-// Renders preview.jpg for the gallery.  Usage: node scripts/shots.mjs [id...] [--missing] [--wait ms] [--theme key] [--jobs n] [--shard i/n]
-import { pick, viewportOf, demoUrl, writeAtomic, parseArgs, rejectUnknown, themes } from './lib/components.mjs';
+// Renders the pictures: preview.jpg for a component, previews/<option>.jpg and <option>-phone.jpg for the web kit.
+// Usage: node scripts/shots.mjs [address...] [--missing] [--wait ms] [--theme key] [--jobs n] [--shard i/n]
+import { viewportOf, demoUrl, writeAtomic, parseArgs, rejectUnknown, themes } from './lib/components.mjs';
 import { watchPage, runJobs, jobCount, shard, assertLoaded } from './lib/browser.mjs';
 import { installAudit } from './lib/audit.mjs';
+import { pick } from './lib/web.mjs';
 
 const opts = parseArgs(process.argv.slice(2), ['missing']);
 rejectUnknown(opts, ['missing', 'wait', 'theme', 'jobs', 'shard']);
 const jobs = jobCount(opts.jobs);
 const MAX = 1000, QUALITY = 78;
-const todo = shard(pick(opts._), opts.shard).filter((c) => c.hasDemo && !(opts.missing && c.hasPreview));
+const todo = shard(pick(opts._), opts.shard).filter((c) => c.hasDemo && !(opts.missing && c.hasPreview && c.hasPhone !== false))
+  .flatMap((c) => (c.kind === 'web' ? [{ ...c, phoneSize: false }, { ...c, phoneSize: true }].filter((s) => !(opts.missing && (s.phoneSize ? c.hasPhone : c.hasPreview))) : [c]));
+
+const LIMIT = 60_000; // bytes, for one picture of the web kit
+/** Desktop at 1200 px, phone at 390. A page-wide option shows its screen, smaller ones are cropped to what they paint. */
+async function shootWeb(v, { base, open, timeout }) {
+  const width = v.phoneSize ? 390 : 1200, height = v.phoneSize ? 844 : Math.min(4000, Math.max(200, v.meta?.height ?? 750));
+  const context = await open({ viewport: { width, height }, isMobile: v.phoneSize, hasTouch: v.phoneSize });
+  await installAudit(context);
+  const page = await context.newPage();
+  const log = await watchPage(page, base, v.dir);
+  await page.goto(demoUrl(base, v, { theme: opts.theme ?? themes[0].key, preview: true }), { waitUntil: 'load', timeout });
+  const wait = Number(opts.wait ?? 500);
+  await Promise.all([page.waitForTimeout(wait), page.evaluate((n) => __hfAudit.frames(n), Math.round(wait / 35))]);
+  await page.evaluate(() => __hfAudit.settle(2000));
+  assertLoaded(log);
+  const crop = v.meta?.width === 'container' || v.meta?.width === 'small';
+  const box = crop ? await page.evaluate(() => __hfAudit.contentBox()) : null;
+  const colour = await page.evaluate(() => [document.body, document.documentElement].map((e) => getComputedStyle(e).backgroundColor).find((c) => !/, 0\)$|transparent/.test(c)) ?? '#fff');
+  const png = await page.screenshot({ type: 'png' });
+  const lab = await context.newPage();
+  const data = await lab.evaluate(async ({ src, box, colour, pad, width, limit }) => {
+    const img = new Image(); img.src = src; await img.decode();
+    const b = box ?? { x: 0, y: 0, w: img.width, h: img.height }, p = box ? pad : 0;
+    const fit = Math.min(1, width / (b.w + 2 * p));
+    // The padding is painted, not cropped, so it is even when the content touches the edge of the window.
+    for (let scale = fit; ; scale *= 0.85) {
+      const cv = Object.assign(document.createElement('canvas'), { width: Math.round((b.w + 2 * p) * scale), height: Math.round((b.h + 2 * p) * scale) });
+      const cx = cv.getContext('2d'); cx.imageSmoothingQuality = 'high'; cx.fillStyle = colour; cx.fillRect(0, 0, cv.width, cv.height);
+      cx.drawImage(img, b.x, b.y, b.w, b.h, p * scale, p * scale, b.w * scale, b.h * scale);
+      for (const q of [0.82, 0.74, 0.66, 0.58]) { const out = cv.toDataURL('image/jpeg', q).split(',')[1]; if (out.length * 0.75 <= limit || scale < 0.4) return out; }
+    }
+  }, { src: `data:image/png;base64,${png.toString('base64')}`, box, colour, pad: v.phoneSize ? 16 : 24, width, limit: LIMIT });
+  const jpg = Buffer.from(data, 'base64'), file = v.phoneSize ? v.phone : v.preview;
+  writeAtomic(file, jpg);
+  return `${file}  ${Math.round(jpg.length / 1024)} KB${log.errors.length ? `  (${log.errors.length} console error(s): ${log.errors[0].split('\n')[0]})` : ''}`;
+}
 
 async function shoot(c, { base, open, timeout }) {
+  if (c.kind === 'web') return shootWeb(c, { base, open, timeout });
   const viewport = viewportOf(c);
   const context = await open({ viewport, deviceScaleFactor: 2 });
   await installAudit(context);

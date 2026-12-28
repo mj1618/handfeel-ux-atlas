@@ -1,11 +1,14 @@
 #!/usr/bin/env node
-// Validates components against docs/component-spec.md.
-// Usage: node scripts/check.mjs [id...] [--static] [--quiet] [--strict] [--jobs n] [--shard i/n]
+// Validates the web kit (docs/webkit-spec.md) and the components (docs/component-spec.md).
+// Usage: node scripts/check.mjs [address...] [--static] [--quiet] [--strict] [--jobs n] [--shard i/n]
+// Address: a type id, <type>/<variant> or a component id. None means everything.
 // Output: one line per problem, "FAIL|warn  id  message". Exit 1 if anything failed.
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { ROOT, readJson, taxonomy, devices, listComponents, pick, viewportOf, demoUrl, parseArgs, rejectUnknown } from './lib/components.mjs';
+import { ROOT, readJson, taxonomy, devices, listComponents, viewportOf, demoUrl, parseArgs, rejectUnknown, usefulness, exceptUsefulness } from './lib/components.mjs';
 import { validate } from './lib/schema.mjs';
+import { listTypes, pick, createRefs } from './lib/web.mjs';
+import { checkWebSchema, checkType, checkVariantFile, inspectVariant } from './lib/check-web.mjs';
 import { watchPage, runJobs, jobCount, shard, assertLoaded } from './lib/browser.mjs';
 import { installAudit } from './lib/audit.mjs';
 
@@ -26,7 +29,7 @@ function checkRepo() {
   same('formFactors', p.formFactors.items.enum, Object.keys(taxonomy.formFactors));
   same('category', p.category.enum, Object.keys(taxonomy.categories));
   for (const k of ['domains', 'styles', 'interactions']) same(k, p[k].items.enum, Object.keys(taxonomy[k]));
-  if (taxonomy.levels || p.level) same('level', p.level?.enum, Object.keys(taxonomy.levels ?? {}));
+  for (const [field, group] of [['level', 'levels'], ['tier', 'tiers']]) if (taxonomy[group] || p[field]) same(field, p[field]?.enum, Object.keys(taxonomy[group] ?? {}));
   same('devices.json keys', Object.keys(devices), Object.keys(taxonomy.formFactors));
   const seen = new Map();
   for (const c of listComponents()) {
@@ -42,7 +45,9 @@ function checkStatic(c, ids) {
   if (!devices[c.form]) fail(`folder components/${c.form} is not a form factor`);
   if (!c.meta) { if (!c.errors.length) fail('component.json is missing'); } else {
     const m = c.meta;
-    validate(schemas.meta, m).forEach((e) => fail(`component.json ${e}`));
+    exceptUsefulness(validate(schemas.meta, m)).forEach((e) => fail(`component.json ${e}`));
+    if (m.usefulness === undefined) warn('no usefulness, so listed last');
+    else if (usefulness(m) === null) fail(`component.json usefulness must be a whole number from 0 to 100, not ${JSON.stringify(m.usefulness)}`);
     if (m.id !== c.id) fail(`component.json id "${m.id}" does not match folder "${c.id}"`);
     if (m.formFactors?.[0] !== c.form) fail(`first formFactor "${m.formFactors?.[0]}" does not match folder "${c.form}"`);
     (Array.isArray(m.sources) ? m.sources : []).forEach((s, i) => { if (s?.verified === false) warn(`sources[${i}] is not verified`); });
@@ -83,7 +88,7 @@ const list = (items, show, max = 3) => items.slice(0, max).map(show).join('; ') 
 /** Opens one component in one mode. Returns [{ level, msg, key }]; findings that share a key are reported for the first mode only. */
 async function checkBrowser(job, tools) {
   const found = [];
-  try { await inspect(job, tools, found); } catch (err) { err.found = found; throw err; }
+  try { await (job.c.kind === 'web' ? inspectVariant : inspect)(job, tools, found); } catch (err) { err.found = found; throw err; }
   return found;
 }
 
@@ -137,19 +142,33 @@ async function inspect({ c, mode }, { base, open, timeout }, found) {
 
 const ids = checkRepo();
 const chosen = shard(pick(opts._), opts.shard);
-chosen.forEach((c) => checkStatic(c, ids));
+const variants = chosen.filter((c) => c.kind === 'web'), components = chosen.filter((c) => c.kind !== 'web');
+components.forEach((c) => checkStatic(c, ids));
+
+const types = listTypes(), firsts = types.filter((t) => !opts._.length && !t.variants.length);
+if (variants.length || firsts.length) checkWebSchema((m) => report('FAIL', 'schema', m));
+// A type is checked together with its first variant, so that shards do not repeat it. Empty folders go to the first shard.
+const refs = createRefs(types, listComponents());
+const alone = (v) => opts._.length > 0 || v === v.type.variants[0];
+const typesToCheck = [...new Map([...variants.filter(alone).map((v) => v.type), ...(!opts.shard || opts.shard.startsWith('1/') ? firsts : [])].map((t) => [t.dir, t])).values()];
+for (const t of typesToCheck) {
+  const fail = (m) => report('FAIL', t.id, m), warn = (m) => report('warn', t.id, m);
+  checkType(types.find((o) => o.dir === t.dir) ?? t, { types, componentIds: ids, refs, fail, warn, broken: opts.strict ? fail : warn });
+}
+for (const v of variants) if (v.hasDemo) checkVariantFile(v, { fail: (m) => report('FAIL', v.id, m), warn: (m) => report('warn', v.id, m) });
+
 const live = opts.static ? [] : chosen.filter((c) => c.hasDemo);
-const work = live.flatMap((c) => [...THEMES, 'preview'].map((mode) => ({ c, mode })));
+const work = live.flatMap((c) => (c.kind === 'web' ? [{ c }] : [...THEMES, 'preview'].map((mode) => ({ c, mode }))));
 const results = await runJobs(work, checkBrowser, { jobs });
 const said = new Set();
 results.forEach(({ value, error }, i) => {
-  const { c, mode } = work[i];
+  const { c, mode } = work[i], group = c.file ?? c.dir;
   for (const { level, msg, key } of value ?? error.found ?? []) {
-    if (key !== undefined && said.has(`${c.dir} ${key}`)) continue;
-    said.add(`${c.dir} ${key}`);
+    if (key !== undefined && said.has(`${group} ${key}`)) continue;
+    said.add(`${group} ${key}`);
     report(level, c.id, msg);
   }
-  if (error) report('FAIL', c.id, `${mode}: could not be tested: ${error.message.split('\n')[0]}`);
+  if (error) report('FAIL', c.id, `${mode ? `${mode}: ` : ''}could not be tested: ${error.message.split('\n')[0]}`);
 });
 const retried = results.filter((r) => r.retried).length;
 if (retried) console.error(`${retried} page(s) crashed or timed out and were opened a second time`);
@@ -157,5 +176,5 @@ if (retried) console.error(`${retried} page(s) crashed or timed out and were ope
 problems.sort((a, b) => a.id.localeCompare(b.id) || a.level.localeCompare(b.level));
 const fails = problems.filter((p) => p.level === 'FAIL').length;
 for (const p of problems) if (!opts.quiet || p.level === 'FAIL') console.log(`${p.level}  ${p.id}  ${p.msg}`);
-console.log(`${fails ? 'FAILED' : 'ok'}: ${chosen.length} component(s), ${fails} failure(s), ${problems.length - fails} warning(s)${opts.static ? ' [static only]' : ''}${opts.shard ? ` [shard ${opts.shard}]` : ''}`);
+console.log(`${fails ? 'FAILED' : 'ok'}: ${components.length} component(s), ${variants.length ? `${variants.length} option(s) in ${new Set(variants.map((v) => v.type)).size} type(s), ` : ''}${fails} failure(s), ${problems.length - fails} warning(s)${opts.static ? ' [static only]' : ''}${opts.shard ? ` [shard ${opts.shard}]` : ''}`);
 process.exitCode = fails ? 1 : 0;
