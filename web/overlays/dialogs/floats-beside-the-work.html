@@ -32,9 +32,10 @@
   .win.is-small .win__bar { border-bottom-color: transparent; } .win.is-small .win__body { display: none; }
   .ui-toasts { bottom: var(--lift, var(--sp-6)); transition: bottom var(--dur-2, .2s) var(--ease-out); }
   .msg { display: grid; }
-  .to { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 44px; padding: 7px var(--sp-4); border-bottom: 1px solid var(--line); max-height: 112px; overflow-y: auto; } .to > span:first-child { color: var(--text-muted); }
-  .to > .ui-muted { padding-left: 2px; }
+  .to { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 44px; padding: 7px var(--sp-4); border-bottom: 1px solid var(--line); max-height: 112px; overflow-y: auto; } .to > label { color: var(--text-muted); }
+  #chips { display: contents; }
   .msg :is(input, textarea) { width: 100%; padding: 12px var(--sp-4); border: 0; background: none; font: inherit; color: inherit; } .msg :is(input, textarea)::placeholder { color: var(--text-muted); } .msg :is(input, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .msg #who { flex: 1 1 88px; width: auto; min-width: 88px; padding: 2px; outline: 0; } .to:has(#who:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
   .msg > input { border-bottom: 1px solid var(--line); } .msg > textarea { display: block; height: 180px; resize: none; line-height: 22px; }
   .msg > footer { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); } .msg > footer > p { margin: 0; color: var(--bad); font-size: var(--fs-13); } .msg > footer > p:empty { display: none; } #bin { margin-left: auto; }
   /* On a phone nothing floats: it docks to the bottom edge, and the page can scroll clear of it */
@@ -57,18 +58,19 @@
 <dialog class="ui-dialog win" id="calc" data-ui-strict aria-label="New message">
   <div class="win__bar" id="bar">
     <h2 id="title">New message</h2>
-    <button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" id="corners-b" data-ui-menu="corners" data-ui-align="end" data-ui-tip="Move to a corner"><i data-ui-icon="grid sm"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" id="corners-b" data-ui-menu="corners" data-ui-align="end" data-ui-tip="Move the window"><i data-ui-icon="more sm"></i></button>
     <button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" id="small" aria-label="Make it small"><i data-ui-icon="minus sm"></i></button>
     <button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" id="x" aria-label="Close"><i data-ui-icon="x sm"></i></button>
   </div>
   <form class="win__body msg" id="body" novalidate autocomplete="off">
-    <div class="to" id="to" role="group" aria-label="To"></div>
-    <input id="subject" aria-label="Subject" placeholder="Subject" maxlength="120">
+    <div class="to" id="to"><label for="who">To</label><span id="chips"></span><input id="who" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="done"></div>
+    <input id="subject" aria-label="Subject" placeholder="Subject">
     <textarea id="t" aria-label="Message" placeholder="Write your message"></textarea>
     <footer><button class="ui-btn ui-btn--primary" id="send"><span>Send</span></button><p id="err" role="alert"></p><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="bin" aria-label="Discard this message"><i data-ui-icon="trash"></i></button></footer>
   </form>
+  <div class="ui-listbox" id="found" role="listbox" aria-label="People" popover="manual"></div>
   <div class="ui-menu" id="corners" popover>
-    <button class="ui-menu__item" data-corner="left top"><span>Top left</span></button><button class="ui-menu__item" data-corner="right top"><span>Top right</span></button><button class="ui-menu__item" data-corner="left bottom"><span>Bottom left</span></button><button class="ui-menu__item" data-corner="right bottom"><span>Bottom right</span></button>
+    <div class="ui-menu__label">Move the window</div><button class="ui-menu__item" data-corner="left top"><span>Top left</span></button><button class="ui-menu__item" data-corner="right top"><span>Top right</span></button><button class="ui-menu__item" data-corner="left bottom"><span>Bottom left</span></button><button class="ui-menu__item" data-corner="right bottom"><span>Bottom right</span></button>
   </div>
 </dialog>
 
@@ -93,16 +95,36 @@
   const $ = (id) => document.getElementById(id), win = $('calc'), phone = matchMedia('(max-width: 640px)');
   const to = new Set();
   function draw() {
-    $('to').innerHTML = `<span>To</span>${[...to].map((id) => `<span class="ui-token">${ui.escape(PEOPLE[id].name)}<button type="button" data-off="${id}" aria-label="Remove ${ui.escape(PEOPLE[id].name)}">${ui.icon('x', 'sm')}</button></span>`).join('') || '<span class="ui-muted">Click a name on the page</span>'}`;
+    $('chips').innerHTML = `${[...to].map((id) => `<span class="ui-token">${ui.escape(PEOPLE[id].name)}<button type="button" data-off="${id}" aria-label="Remove ${ui.escape(PEOPLE[id].name)}">${ui.icon('x', 'sm')}</button></span>`).join('')}`; $('who').placeholder = to.size ? '' : `Type a name, or ${phone.matches ? 'tap' : 'click'} one on the page`;
     const small = win.classList.contains('is-small'), n = to.size;
     $('title').innerHTML = small && n ? `${ui.escape($('subject').value.trim() || 'New message')} <span>to ${n === 1 ? ui.escape(PEOPLE[[...to][0]].name) : `${n} people`}</span>` : 'New message';
     document.querySelectorAll('#team tr').forEach((tr) => tr.classList.toggle('is-selected', win.open && to.has(+tr.dataset.id)));
     fit();
   }
-  $('to').onclick = (e) => { const b = e.target.closest('[data-off]'); if (!b) return; to.delete(+b.dataset.off); draw(); ($('to').querySelector('button') ?? $('subject')).focus(); };
+  $('to').onclick = (e) => { const b = e.target.closest('[data-off]'); if (!b) return; to.delete(+b.dataset.off); draw(); $('who').focus(); };
+
+  /* ---- typing a name: up to six people, the ones whose name starts that way first ---- */
+  const who = $('who'), found = $('found');
+  const nav = ui.listbox(who, found, { pick: (o) => { const m = PEOPLE[+o.dataset.id]; to.add(m.id); who.value = ''; suggest(); $('err').textContent = ''; draw(); who.focus(); ui.say(`${m.name} added to the message`); } });
+  function suggest() {
+    const t = who.value.trim(), starts = (m) => (m.name.toLowerCase().split(' ').some((w) => w.startsWith(t.toLowerCase())) ? 0 : 1);
+    who.setAttribute('aria-expanded', !!t); if (!t) { if (found.matches(':popover-open')) found.hidePopover(); return nav.set(null); }
+    const hit = PEOPLE.filter((m) => !to.has(m.id) && ui.matches(`${m.name} ${m.role}`, t)).sort((a, b) => starts(a) - starts(b)).slice(0, 6);
+    found.innerHTML = hit.map((m) => `<div class="ui-option" role="option" id="p${m.id}" data-id="${m.id}">${face(m, 'ui-avatar--sm')}<span class="ui-option__text">${ui.mark(m.name, t)}</span><span class="ui-option__end">${m.role}</span></div>`).join('') || '<p class="ui-listbox__none">Nobody found</p>';
+    if (!found.matches(':popover-open')) found.showPopover();
+    const r = $('to').getBoundingClientRect(), h = found.offsetHeight, under = r.bottom + 4 + h < innerHeight; Object.assign(found.style, { width: `${r.width - 24}px`, left: `${r.left + 12}px`, top: `${under ? r.bottom + 4 : r.top - h - 4}px` });
+    nav.refresh();
+  }
+  who.addEventListener('input', suggest); who.addEventListener('blur', () => { if (found.matches(':popover-open')) found.hidePopover(); who.setAttribute('aria-expanded', false); });
+  who.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') e.preventDefault(); // it picks a person, it never sends
+    if (e.key === 'Escape' && found.matches(':popover-open')) { e.preventDefault(); e.stopPropagation(); who.value = ''; suggest(); }
+    if (e.key === 'Backspace' && !who.value && to.size) { const id = [...to].pop(); to.delete(id); draw(); ui.say(`${PEOPLE[id].name} removed from the message`); }
+  });
+  $('to').onmousedown = (e) => { if (e.target === $('to')) { e.preventDefault(); who.focus(); } };
   $('body').onsubmit = (e) => {
-    e.preventDefault(); const why = !to.size ? 'Add at least one person' : !$('t').value.trim() ? 'The message is empty' : '';
-    $('err').textContent = why; if (why) return to.size && $('t').focus();
+    e.preventDefault(); const why = who.value.trim() ? 'Pick a person from the list' : !to.size ? 'Add at least one person' : !$('t').value.trim() ? 'The message is empty' : '';
+    $('err').textContent = why; if (why) return (who.value.trim() || !to.size ? who : $('t')).focus();
     $('send').setAttribute('aria-busy', true);
     setTimeout(() => { const n = to.size; $('send').removeAttribute('aria-busy'); to.clear(); $('body').reset(); shut(); ui.toast(`Message sent to ${n} ${n === 1 ? 'person' : 'people'}.`); }, 700);
   };
@@ -153,18 +175,20 @@
 
   /* ---- open, close, and going between the window and the page ---- */
   let back = null; // where on the page you were
+  const home = () => (back?.isConnected && back.checkVisibility() ? back : $('open')); // it may be gone by now
+  const inside = () => (win.classList.contains('is-small') ? $('small') : to.size ? $('t') : who); // the first thing still to do
   function show(focus = true) {
     if (!win.open) { const was = document.activeElement; win.show(); if (!focus) { document.activeElement.blur(); if (was !== document.body) was.focus({ preventScroll: true }); } $('open').setAttribute('aria-expanded', true); $('open-text').textContent = 'New message'; document.body.classList.add('has-win'); }
-    draw(); if (focus) $('t').focus({ focusVisible: false, preventScroll: true });
+    draw(); if (focus) inside().focus({ focusVisible: false, preventScroll: true });
   }
-  function shut() { win.close(); $('open-text').textContent = draft() ? 'Open draft' : 'New message'; $('open').setAttribute('aria-expanded', false); document.body.classList.remove('has-win'); draw(); (back?.isConnected ? back : $('open')).focus({ preventScroll: true }); }
+  function shut() { win.close(); $('open-text').textContent = draft() ? 'Open draft' : 'New message'; $('open').setAttribute('aria-expanded', false); document.body.classList.remove('has-win'); draw(); home().focus({ preventScroll: true }); }
   // Pressed while the window is open it goes there. It never closes it: a second press must not make the message vanish.
   $('open').onclick = () => { back = $('open'); small(false); show(); };
   $('x').onclick = shut;
   win.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !win.querySelector('[popover]:popover-open:not(.ui-tooltip)')) { e.preventDefault(); shut(); } });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'F6' || !win.open) return; e.preventDefault();
-    if (win.contains(document.activeElement)) (back?.isConnected ? back : $('open')).focus(); else (win.classList.contains('is-small') ? $('small') : $('t')).focus();
+    if (win.contains(document.activeElement)) home().focus(); else inside().focus();
   });
   document.addEventListener('focusin', (e) => {
     if (win.contains(e.target)) return; back = e.target;

@@ -4,7 +4,7 @@
 One button, then your fingerprint, face or screen lock.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who return on their own phone or laptop: shops, banking, health.
 - Avoid when: Shared computers, or an audience on old devices.
@@ -43,6 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The password keeps working until the person removes it.
 - Every device with a passkey is listed under security with its name and date, and can be removed.
 - Do not offer it on a computer marked as shared.
+- Back in the browser returns to the known person, or to the other ways when this device holds no passkey.
 
 ## States
 
@@ -89,3 +90,12 @@ The best place for it: the finger is already on the sensor. The code to scan is 
 - [Account chooser](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/pick-your-account.md): Pick your name from the accounts on this device, then enter your password or PIN.
 - [QR code sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/scan-with-your-phone.md): Scan a code with a phone that is already signed in, and confirm there.
 - [Alternative verification methods](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/choose-another-way.md) in Second factor and extra checks: A list of every way to sign in, with what you need and how long each takes.
+
+## Tested by agents, not by people
+
+- Feel: The shortest for the person it knows: a press and a touch. Slow for anybody else.
+- Reached 8 of 8 goals, 3.8 presses on average, ease 5.8 of 7
+- Easy: The main button has the focus, so Enter starts it; After Cancel the other ways are open under Try again
+- Hard: Six presses for a person this device does not know; Nobody sees the sensor window in advance, and it cannot be worded by the product
+- Still open: The device window is drawn for the demo; the real one differs per device.
+- Verdict: ship

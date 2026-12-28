@@ -84,6 +84,7 @@ The four choices fill the width. Headings keep name, count, sales and stock, eac
 
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md): Click a column header to sort. Header, first column and totals stay in view.
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- [Bar and share charts](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
 
 ## Tested by agents, not by people
 

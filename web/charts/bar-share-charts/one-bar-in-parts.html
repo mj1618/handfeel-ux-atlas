@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stacked share bar: where sales come from</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head > div:first-child { flex: 1 1 380px; min-width: 0; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .tools .ui-choice { align-items: center; gap: var(--sp-2); min-height: var(--h-md); } .tools .ui-choice > .ui-switch { order: 0; margin: 0; }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; max-width: 76ch; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head { flex-direction: column; } .head > div:first-child { flex: none; } }
+  .forms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-6); margin-top: var(--sp-8); padding-top: var(--sp-6); border-top: 1px solid var(--line); }
+  .form { margin: 0; min-width: 0; display: grid; gap: var(--sp-3); align-content: start; } .form figcaption { font-weight: var(--fw-medium); line-height: 20px; } .form figcaption small { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); line-height: 18px; }
+  .mini { height: 116px; } .mini--msg { display: grid; place-content: center; justify-items: center; gap: var(--sp-2); text-align: center; border: 1px dashed var(--line-press); border-radius: var(--r-md); font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); padding: var(--sp-2); } .mini--msg p { margin: 0; }
+  .mini--rows { --m: 62%; display: grid; align-content: space-between; font-size: 12px; line-height: 16px; } .mini--rows > div { display: grid; grid-template-columns: var(--mc, 76px 1fr); gap: var(--sp-2); align-items: center; } .mini--rows .track { height: 12px; } .mini--rows .track > .v { font-variant-numeric: tabular-nums; white-space: nowrap; top: -2px; height: auto; } .mini .ui-skel { height: 12px; }
+  @media (max-width: 860px) { .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-4); } }
+  @media (max-width: 640px) { .mini--rows { --mc: 60px 1fr; --m: 52%; } .mini--rows > div { gap: 6px; } }
+
+  /* this option */
+  .big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); margin: 0; min-height: 40px; } .big b { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .big span { color: var(--text-muted); }
+  .whole { display: grid; gap: 6px; } .whole .labels { position: relative; height: 40px; font-size: var(--fs-13); line-height: 20px; } .labels > span { position: absolute; bottom: 0; white-space: nowrap; } .labels b { display: block; font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .strip { display: flex; gap: 2px; height: 44px; } .strip > span { flex: var(--v) 1 0; min-width: 3px; background: var(--_s); cursor: pointer; transition: background-color var(--dur-2); } .strip > :first-child { border-radius: 6px 0 0 6px; } .strip > :last-child { border-radius: 0 6px 6px 0; } .strip > :only-child { border-radius: 6px; }
+  .has-focus .strip > span:not(.is-on), .has-focus .rows .dot:not(.is-on) { background: color-mix(in oklab, var(--_s) 28%, var(--surface)); }
+  .rows { list-style: none; margin: 0; padding: 0; } .rows li + li { border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 12px minmax(0, 1fr) 56px 112px 72px 16px; align-items: center; column-gap: var(--sp-3); width: 100%; min-height: 44px; padding: 0 var(--sp-2); margin: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text); font: inherit; text-align: left; } button.row { cursor: pointer; } button.row:hover { background: var(--wash-1); } .row[aria-pressed="true"] { background: var(--wash-2); }
+  .row .dot { width: 12px; height: 12px; border-radius: 3px; background: var(--_s); transition: background-color var(--dur-2); } .row .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .row b { font-weight: var(--fw-strong); } .row .ui-icon { transition: rotate var(--dur-2); color: var(--text-muted); } .row[aria-expanded="true"] .ui-icon { rotate: 180deg; }
+  .inner { list-style: none; margin: 0; padding: 0 0 var(--sp-2); } .inner .row { min-height: 32px; color: var(--text-muted); font-size: var(--fs-13); } .inner li + li { border: 0; }
+  .rowhead { min-height: 28px; color: var(--text-muted); font-size: var(--fs-13); }
+  .slim { display: flex; gap: 2px; height: 14px; } .slim > * { flex: var(--v) 1 0; min-width: 2px; background: var(--_s); } .slim > :first-child { border-radius: 3px 0 0 3px; } .slim > :last-child { border-radius: 0 3px 3px 0; }
+  .two { display: grid; gap: 10px; font-size: 12px; line-height: 16px; } .two p { margin: 0; display: flex; justify-content: space-between; color: var(--text-muted); }
+  .mini--ring { display: grid; grid-template-columns: 104px 1fr; gap: var(--sp-3); align-items: center; font-size: 12px; line-height: 18px; } .mini--ring svg { width: 104px; height: 104px; } .mini--ring circle { fill: none; stroke: var(--_s); stroke-width: 18; } .mini--ring text { font: 600 16px var(--font-ui); fill: var(--text); }
+  @media (max-width: 640px) { .row { grid-template-columns: 12px minmax(0, 1fr) 48px 80px; column-gap: var(--sp-2); min-height: 48px; } .row > :nth-child(5), .row > :nth-child(6) { display: none; } .row[aria-expanded] { grid-template-columns: 12px minmax(0, 1fr) 16px 48px 80px; } .row[aria-expanded] > :nth-child(6) { display: block; grid-column: 3; grid-row: 1; } .strip { height: 36px; } .mini--ring { grid-template-columns: 84px 1fr; gap: var(--sp-2); } .mini--ring svg { width: 84px; height: 84px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section class="card" aria-labelledby="t">
+    <header class="head"><div><h1 id="t"></h1><p>Net sales, 1 January to 28 December 2026</p></div>
+      <div class="tools"><span class="ui-segment" id="what" role="group" aria-label="Split sales by"><button type="button" data-value="channel" aria-pressed="true">Channel</button><button type="button" data-value="cat" aria-pressed="false">Category</button></span></div></header>
+    <p class="big" id="big" aria-live="polite"><b></b><span></span></p>
+    <div id="chart">
+      <div class="whole" aria-hidden="true"><div class="labels"></div><div class="strip"></div></div>
+      <div class="row rowhead" aria-hidden="true" style="margin-top:var(--sp-3)"><span></span><span>Part</span><span class="n">Share</span><span class="n">Net sales</span><span class="n">Change</span><span></span></div>
+      <ul class="rows" aria-label="Parts, largest first"></ul>
+    </div>
+    <p class="foot" id="foot"></p>
+  </section>
+  <section class="forms" id="forms" aria-label="The same chart in other forms and states"></section>
+</main>
+
+<script>
+  /* An online homewares shop: net sales from 1 January to 28 December, this year and the same days last year.
+     Every option of this type uses these numbers. Category, [by channel], [kinds with [product, 2026, 2025]]. */
+  const SHOP = [
+    ['Cookware', [178308, 52675, 71686, 8984, 6335], [['Pots and pans', [['Cast iron casserole, 26 cm', 74209, 55981], ['Stainless steel saucepan set', 49804, 43148], ['Carbon steel frying pan', 45516, 32203], ['Stockpot, 8 litres', 21436, 23840]]], ['Baking', [['Enamel roasting tray', 32158, 27548], ['Loaf tin, set of 2', 18671, 16569], ['Ceramic pie dish', 16448, 17056]]], ['Knives and boards', [['Chef\'s knife, 20 cm', 34088, 26753], ['Oak chopping board', 25658, 18917]]]]],
+    ['Bed linen', [143826, 31103, 21805, 62623, 2650], [['Duvet covers', [['Washed linen duvet cover, queen', 86846, 54031], ['Cotton percale duvet cover', 48223, 49758]]], ['Sheets', [['Linen fitted sheet, queen', 60411, 39200], ['Cotton flat sheet', 28070, 29739]]], ['Pillowcases', [['Linen pillowcase, set of 2', 38457, 32230]]]]],
+    ['Lighting', [103099, 56435, 46159, 4040, 4274], [['Table lamps', [['Ceramic table lamp', 56065, 60156], ['Rechargeable lamp', 41821, 29624]]], ['Pendants', [['Paper pendant, 45 cm', 46235, 58332], ['Glass pendant', 31732, 36424]]], ['Floor lamps', [['Tripod floor lamp', 38154, 36485]]]]],
+    ['Tableware', [84025, 43608, 45859, 8780, 3715], [['Plates and bowls', [['Stoneware dinner plate, set of 4', 56165, 47016], ['Pasta bowl, set of 4', 39788, 30081]]], ['Glasses', [['Tumbler, set of 6', 29128, 28381], ['Wine glass, set of 6', 24336, 25105]]], ['Mugs and cups', [['Stoneware mug', 36570, 27396]]]]],
+    ['Storage and laundry', [88826, 18728, 33330, 4177, 2946], [['Baskets', [['Seagrass basket, large', 47207, 34092], ['Wire basket', 18780, 19633]]], ['Laundry', [['Linen laundry hamper', 37609, 28685], ['Drying rack, folding', 26421, 20108]]], ['Jars', [['Glass storage jar, 1 litre', 17990, 14507]]]]],
+    ['Cushions and throws', [54263, 24002, 10097, 30156, 2454], [['Cushions', [['Linen cushion cover, 50 cm', 42774, 37160], ['Velvet cushion cover', 21108, 24802]]], ['Throws', [['Wool throw', 39195, 30080], ['Cotton throw', 17895, 15858]]]]],
+    ['Kitchen tools and textiles', [50046, 24350, 25607, 1961, 2074], [['Tools', [['Kitchen scales', 24326, 23170], ['Measuring set', 15162, 13934], ['Pepper mill', 23110, 21811]]], ['Textiles', [['Linen tea towel, set of 3', 26142, 24675], ['Canvas apron', 15298, 13389]]]]],
+    ['Bathroom', [51653, 14593, 11936, 3134, 1658], [['Towels', [['Waffle bath towel', 37212, 30118], ['Hand towel, set of 2', 19573, 17669]]], ['Accessories', [['Soap dish and dispenser', 14211, 12751], ['Bath mat', 11978, 10427]]]]],
+    ['Rugs', [24171, 14856, 1953, 19741, 1266], [['Wool', [['Flatwoven wool rug, 160 × 230 cm', 33426, 45094]]], ['Jute', [['Round jute rug', 18086, 20400], ['Jute hall runner', 10475, 13479]]]]],
+    ['Candles and home fragrance', [29263, 20503, 5989, 1101, 1164], [['Candles', [['Soy candle, 220 g', 31233, 0], ['Dinner candles, box of 6', 10278, 0]]], ['Fragrance', [['Reed diffuser', 16509, 0]]]]],
+    ['Outdoor dining and picnic', [14483, 4271, 2696, 206, 218], [['Outdoor', [['Picnic blanket, waterproof', 12356, 4036], ['Enamel plate, set of 4', 9518, 0]]]]],
+    ['Discontinued lines', [-2310, -870, 0, 0, 0], [['Refunds on old stock', [['Glass teapot (recalled)', -3180, 14620]]]]],
+  ];
+  const CHANNELS = [['Online store', 647994], ['Fitzroy shop', 311502], ['Marketplaces', 199758], ['Trade customers', 140254], ['Phone orders', 36963]]; // with 2025
+  const sum = (list, k = 'v') => list.reduce((t, x) => t + (k === null ? x : x[k]), 0), group = (name, parts, more) => ({ name, v: sum(parts), was: sum(parts, 'was'), parts, ...more });
+  const CATS = SHOP.map(([name, by, kinds]) => group(name, kinds.map(([kind, items]) => group(kind, items.map(([n, v, was]) => ({ name: n, v, was, kind, cat: name })))), { by }));
+  const PRODUCTS = CATS.flatMap((c) => c.parts.flatMap((k) => k.parts)), TOTAL = sum(CATS), WAS = sum(CATS, 'was');
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const dollars = (n) => `${n < 0 ? '−' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`, signed = (n) => (n > 0 ? '+' : '') + dollars(n), tick = (n) => (Math.abs(n) >= 1e6 ? `$${+(n / 1e6).toFixed(2)}m` : n ? `$${n / 1000}k` : '$0');
+  const share = (n, of = TOTAL) => { const p = n / of * 100; return n <= 0 ? '–' : p < 1 ? 'under 1%' : `${Math.round(p)}%`; };
+  const change = (v, was) => (was <= 0 ? 'New' : v < 0 ? 'Below zero' : Math.round((v / was - 1) * 100) === 0 ? '0%' : `${v > was ? '+' : '−'}${Math.abs(Math.round((v / was - 1) * 100))}%`);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Rows keep their identity: they slide to a new place, and bars grow from their old length. */
+  function flip(els, act) {
+    const old = new Map(els().map((e) => [e.dataset.k, [e.getBoundingClientRect().top, $$('[data-grow]', e).map((b) => b.offsetWidth)]])); act(); if (calm) return;
+    els().forEach((e) => { const was = old.get(e.dataset.k); if (!was) return; const d = was[0] - e.getBoundingClientRect().top; if (d) e.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+      $$('[data-grow]', e).forEach((b, i) => { const w = b.offsetWidth; if (was[1][i] !== undefined && was[1][i] !== w) b.animate([{ width: `${was[1][i]}px` }, { width: `${w}px` }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' }); }); });
+  }
+  const press = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value))), onPick = (id, fn) => document.getElementById(id)?.addEventListener('ui:change', (e) => fn(e.target.dataset.value));
+
+  const chart = $('#chart'), strip = $('.strip', chart), labels = $('.labels', chart), rows = $('.rows', chart); let parts, held = null, open = false, what = 'channel';
+  /* Whole percents that add up to exactly 100: the largest remainders get the missing points. */
+  function whole(list) { const all = sum(list), raw = list.map((x) => x.v / all * 100), out = raw.map(Math.floor); let left = 100 - sum(out, null); raw.map((r, i) => [r - out[i], i]).sort((a, b) => b[0] - a[0]).slice(0, left).forEach(([, i]) => { out[i]++; }); return out; }
+  const byChannel = () => CHANNELS.map(([name, was], k) => ({ name, was, v: sum(CATS.map((c) => c.by[k]), null) })).sort((a, b) => b.v - a.v);
+  const byCategory = () => { const s = CATS.slice().sort((a, b) => b.v - a.v), rest = s.slice(4); return [...s.slice(0, 4), group('Everything else', rest, { rest: true })]; };
+  const tone = (i) => (parts[i].rest ? 'ui-s0' : `ui-s${i + 1}`);
+  function build() {
+    parts = what === 'channel' ? byChannel() : byCategory(); const pc = whole(parts); parts.forEach((p, i) => { p.pc = pc[i]; });
+    strip.innerHTML = parts.map((p, i) => `<span class="${tone(i)}" data-i="${i}" style="--v:${p.v}"></span>`).join('');
+    rows.innerHTML = parts.map((p, i) => `<li><button class="row ${tone(i)}" type="button" data-i="${i}" ${p.rest ? `aria-expanded="${open}" aria-controls="inner"` : 'aria-pressed="false"'}><span class="dot"></span><span>${esc(p.name)}${p.rest ? ` <span class="ui-muted">${p.parts.length} categories</span>` : ''}</span><b class="n">${p.pc}%</b><span class="n">${dollars(p.v)}</span><span class="n ui-muted">${change(p.v, p.was)}</span>${p.rest ? ui.icon('chevron-down', 'sm') : '<span></span>'}</button>${p.rest ? `<ul class="inner" id="inner" ${open ? '' : 'hidden'}>${p.parts.map((c) => `<li class="row"><span></span><span>${esc(c.name)}</span><span class="n">${c.v < 0 ? '' : share(c.v)}</span><span class="n">${dollars(c.v)}</span><span class="n">${change(c.v, c.was)}</span><span></span></li>`).join('')}</ul>` : ''}</li>`).join('');
+    $('#t').textContent = what === 'channel' ? 'Half of all sales come from the online store' : 'Cookware and bed linen make over a third of sales';
+    $('#foot').textContent = what === 'channel' ? 'Shares are rounded so that they add up to 100%.' : 'Everything else includes discontinued lines, where refunds were $3,180 more than sales. Its loss is taken off, so the parts still add up to the total.';
+    light(null); place();
+  }
+  function place() { const W = strip.clientWidth, all = sum(parts); let x = 0; labels.innerHTML = parts.map((p, i) => { const w = p.v / all * W, at = x; x += w; return w < 44 ? '' : `<span class="ui-truncate" style="left:${at}px;max-width:${w - 8}px"><b>${p.pc}%</b>${w > 96 || p.name.length * 7 < w ? esc(p.name) : ''}</span>`; }).join(''); }
+  function light(i) { const on = i ?? held, p = parts[on]; chart.classList.toggle('has-focus', on !== null); $$('[data-i]', chart).forEach((e) => { const is = +e.dataset.i === on; e.classList.toggle('is-on', is); $('.dot', e)?.classList.toggle('is-on', is); if (e.hasAttribute('aria-pressed')) e.setAttribute('aria-pressed', String(+e.dataset.i === held)); });
+    $('#big b').textContent = dollars(p ? p.v : TOTAL); $('#big span').textContent = p ? `${p.name}, ${p.pc}% of the total` : `${change(TOTAL, WAS)} on the same days of 2025`; }
+  const which = (e) => { const el = e.target.closest?.('[data-i]'); return el ? +el.dataset.i : null; };
+  chart.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') light(which(e)); }); chart.addEventListener('pointerleave', () => light(null));
+  chart.addEventListener('click', (e) => { const i = which(e); if (i === null) return; const b = e.target.closest('button'); if (b?.hasAttribute('aria-expanded')) { open = !open; b.setAttribute('aria-expanded', String(open)); $('#inner').hidden = !open; held = open ? i : null; } else held = held === i ? null : i; light(null); });
+  chart.addEventListener('keydown', (e) => { const all = $$('button.row', chart), i = all.indexOf(document.activeElement); const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key]; if (to !== undefined && all[to]) { e.preventDefault(); all[to].focus(); } if (e.key === 'Escape' && held !== null) { e.preventDefault(); held = null; light(null); } });
+  onPick('what', (v) => { what = v; held = null; open = false; build(); });
+  if (ui.state === 'everything-else-open') { what = 'cat'; open = true; press('what', 'cat'); }
+  build(); if (ui.state === 'one-part-pressed') { held = 1; light(null); }
+  if (ui.state === 'everything-else-open') { held = 4; light(null); }
+  new ResizeObserver(place).observe(strip);
+
+  const slim = (list) => `<div class="slim">${list.map((v, i) => `<span class="${v[1] ?? `ui-s${i + 1}`}" style="--v:${v[0] ?? v}"></span>`).join('')}</div>`;
+  const ring = [[52, 1], [19, 2], [18, 3], [9, 4], [2, 5]]; let turn = 0; const R = 43, C = 2 * Math.PI * R;
+  const arcs = ring.map(([v, k]) => { const s = `<circle class="ui-s${k}" cx="60" cy="60" r="${R}" stroke-dasharray="${Math.max(1, v / 100 * C - 2)} ${C}" transform="rotate(${turn * 3.6 - 90} 60 60)"/>`; turn += v; return s; }).join('');
+  const FORMS = [
+    ['Donut', 'Same data, for two or three clear parts', `<div class="mini mini--ring"><svg viewBox="0 0 120 120" role="img" aria-label="Online store 52%, Fitzroy shop 19%, marketplaces 18%, trade 9%, phone 2%">${arcs}<text x="60" y="66" text-anchor="middle">52%</text></svg><span>Online store<br><span class="ui-muted">$820k of $1.57m</span></span></div>`],
+    ['Two wholes', 'Both bars full width, so shares line up', `<div class="mini two"><div><p><span>2025</span><span>Online 48%</span></p>${slim([48, 23, 15, 11, 3])}</div><div><p><span>2026</span><span>Online 52%</span></p>${slim([52, 19, 18, 9, 2])}</div></div>`],
+    ['Slim, in a card', 'With a one-line key under it', `<div class="mini"><b class="ui-num" style="font-size:var(--fs-16)">$1,574,681</b><div style="margin:8px 0">${slim([52, 19, [29, 'ui-s0']])}</div><ul class="ui-legend" style="font-size:12px"><li class="ui-s1">Online <b>52%</b></li><li class="ui-s2">Shop <b>19%</b></li><li class="ui-s0">Other <b>29%</b></li></ul></div>`],
+    ['Nothing sold yet', 'An empty track and a sentence', '<div class="mini"><b class="ui-num" style="font-size:var(--fs-16)">$0</b><div class="slim" style="margin:8px 0;--_s:var(--surface-2)"><span style="--v:1"></span></div><span class="ui-small ui-muted">Shares appear after the first sale.</span></div>'],
+  ];
+  $('#forms').innerHTML = FORMS.map(([n, note, html]) => `<figure class="form"><figcaption>${n}<small>${note}</small></figcaption>${html}</figure>`).join('');
+</script>
+</body>
+</html>

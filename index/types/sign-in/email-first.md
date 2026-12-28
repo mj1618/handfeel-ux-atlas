@@ -4,7 +4,7 @@
 Type your email first, then get the right next step: password, SSO or sign-up.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products with several kinds of account, and any product that will grow more ways to sign in.
 - Avoid when: Everyone signs in the same way, so the second step is only a delay.
@@ -88,3 +88,12 @@ The same steps, one per screen. The address line may wrap to two lines instead o
 - [Single sign-on (SSO)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/company-sign-in.md): Type your work email and sign in on your company’s own page.
 - [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
 - [Sign-up with team discovery](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/finds-your-team.md) in Sign-up and joining: After you confirm your work email, it lists the teams you can join.
+
+## Tested by agents, not by people
+
+- Feel: One step more, but step two is always the right one, and it says why.
+- Reached 8 of 8 goals, 3 presses on average, ease 6 of 7
+- Easy: Company, other account, password and new person each get a page with one clear act; A typing slip in the address is asked about before it does harm; Change sits next to the address
+- Hard: A second step even for people who only ever use a password; It shows whether an address has an account
+- Still open: Shows whether an address has an account. The spec says how to avoid it where that is private.
+- Verdict: ship

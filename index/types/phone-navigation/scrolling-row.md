@@ -4,12 +4,12 @@
 All places in one row at the top. Scroll the row or swipe the page to the next.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Equal places that people look through one after the other: news sections, categories, days, accounts.
 - Avoid when: Pages use sideways gestures themselves (maps, wide tables, swipe on rows), or the places are very different jobs.
 - Gains: One swipe to the neighbour, anywhere on the page; Holds more places than a bottom bar, all as words; The row is also the page title, which saves height
-- Costs: Places past the edge are easily missed; Far from the thumb; Swipes can clash with maps, sliders and the browser's own Back
+- Costs: Places past the edge are easily missed; An open order is closed before you can change place, and you have to find it again; Far from the thumb; Swipes can clash with maps, sliders and the browser's own Back
 - Seen in: Android apps with scrollable tabs and swipe views
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/scrolling-row.html (add `?state=further-along`, `?state=all-places`, `?state=deep-page`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/scrolling-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/scrolling-row-phone.jpg)
@@ -17,9 +17,9 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Row of 52 px at the top with all eight places as words of 16 px; the current one is dark, heavier and has a line of 3 px below it
-2. Counts beside Messages and Returns
+2. Counts beside Messages and Returns, in the row and in the list of all places
 3. The last word is cut by a soft fade, which shows that there is more
-4. A fixed arrow button at the right end that opens all places at once, two in a row, with icons
+4. A fixed arrow button at the right end that opens all places at once, two in a row, with icons. It carries a dot while there are new messages and their count is past the edge
 5. Below it the pages side by side, each as wide as the screen and with its own scroll
 
 ## Flow
@@ -31,7 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- The row scrolls so that the current word stays in the middle.
+- The row scrolls so that the current word stays in the middle. During a swipe the line under the words jumps to the next one when the page is halfway over.
 - One swipe moves by one place, however fast it is.
 - Swiping past six places must not cost six presses on Back. From Home, any other place is one step; moving on replaces it. So Back goes to Home, and from there out.
 - Inside an order or a conversation there is no row and no sideways swipe.
@@ -40,6 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The row hides while a text field has the focus, so the keyboard and the field get the space. It comes back when the field loses the focus.
 - Each page keeps its scroll position.
 - The arrow at the top names where it leads. After a link in a page it leads back to that page ("Home"). Otherwise, for example after a notification, it leads up one level ("Orders"), even with no history.
+- An open order is not kept: it has to be closed before the row is back, and its place then opens on the list.
 
 ## States
 
@@ -48,7 +49,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Last place: no word hidden behind the fade
 - All places open: grid over the darkened page
 - Order open: no row
-- New things in a place past the edge: only seen in the row once it scrolls into view
+- New messages past the edge of the row: a dot on the arrow; the count itself is in the list of all places
 
 ## Keyboard
 
@@ -64,7 +65,7 @@ This is the phone form. Sideways the row is 44 px high. When all words fit, the 
 
 - A nav element with links and aria-current="page": these are pages, so no tab roles
 - Pages off the screen are inert
-- The arrow button is named "All places" and has aria-expanded
+- The arrow button is named "All places", or "All places, 3 new messages" while it has the dot, and has aria-expanded
 - The name of the new page is read out after a swipe or a press
 - Every swipe has a press that does the same
 
@@ -86,3 +87,12 @@ This is the phone form. Sideways the row is 44 px high. When all words fit, the 
 - [Bottom tab bar](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bottom-bar.md): Three to five main places in a fixed bar at the bottom, always in view.
 - [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
 - [Bottom tab bar with More](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bar-with-more.md): Four places in the bar, the rest in a sheet under More. You choose which four.
+
+## Tested by agents, not by people
+
+- Feel: Pleasant for going next door by swipe. Far places need the arrow.
+- Reached 10 of 10 goals, 3 presses on average, ease 5 of 7
+- Easy: A swipe goes to the neighbour and the row follows; The arrow lists all places with their counts
+- Hard: Half of the places cannot be seen at first; three of five goals went through the arrow; An open order hides the row and is not kept: 5 presses to look something up and come back; The row is at the top, away from the thumb
+- Still open: When the count on Messages is half faded at the edge, the dot on the arrow shows as well.
+- Verdict: ship-with-caveats

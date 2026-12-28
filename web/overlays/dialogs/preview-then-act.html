@@ -55,10 +55,15 @@
   .l-total .big { display: flex; justify-content: space-between; align-items: end; gap: 3cqw; margin: 6cqw 0; padding: 4cqw 0; border-block: .3cqw solid var(--ink); } .l-total .big b { font-size: 8cqw; line-height: 1; letter-spacing: -.035em; font-weight: 720; color: var(--ink); } .l-total .to { margin: 0 0 5cqw; }
   .l-compact > div { font-size: 2.1cqw; line-height: 1.35; } .l-compact .top { padding-bottom: 2cqw; border-bottom: .3cqw solid var(--ink); } .l-compact h4 { font-size: 4.2cqw; } .l-compact .to { margin: 2.6cqw 0; } .l-compact .lines td { padding: .7cqw 0; border: 0; } .l-compact .lines th { border-bottom-width: 1px; }
 
+  #zoom { display: none; }
+
   @media (max-width: 760px) {
     #make { width: 100vw; } #make[open] { height: 100dvh; max-height: none; }
     .work { grid-template-columns: minmax(0, 1fr); grid-template-rows: 38dvh minmax(0, 1fr); }
     .stage { order: -1; border: 0; border-bottom: 1px solid var(--line); padding: var(--sp-3); grid-template-rows: minmax(0, 1fr); } .stage > p { display: none; }
+    /* Too small to read here, so it opens to full size over the fields and scrolls */
+    .stage { position: relative; } #zoom { display: inline-grid; position: absolute; right: var(--sp-3); bottom: var(--sp-3); } #sheet { cursor: zoom-in; }
+    .is-big { grid-template-rows: minmax(0, 1fr) 0; } .is-big > .panel { visibility: hidden; padding-block: 0; } .is-big > .stage { display: block; overflow: auto; overscroll-behavior: contain; border: 0; } .is-big #sheet { width: 640px; max-width: none; height: auto; cursor: zoom-out; } .is-big #zoom { position: fixed; bottom: calc(var(--h-xl) + 36px); }
     .panel { padding: var(--sp-4); } #make .ui-dialog__head { padding: var(--sp-4); } #make .ui-dialog__foot { padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom)); }
     @media (max-height: 520px) { .work { grid-template-rows: 26dvh minmax(0, 1fr); } }
     #next { flex: 1; --_h: var(--h-xl); } #back { --_h: var(--h-xl); margin: 0; }
@@ -67,14 +72,14 @@
 </head>
 <body>
 <main class="back" id="page">
-  <header><h1>Website redesign</h1><button class="ui-btn ui-btn--primary" type="button" id="open"><span id="open-text">Create invoice</span></button>
+  <header><h1>Website redesign</h1><div class="ui-row"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="toss" aria-label="Discard draft" data-ui-tip="Discard draft" hidden><i data-ui-icon="trash"></i></button><button class="ui-btn ui-btn--primary" type="button" id="open"><span id="open-text">Create invoice</span></button></div>
 </header>
   <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="list-of-tasks" tabindex="-1"><thead><tr><th scope="col">Task</th><th scope="col">Due</th><th scope="col" class="is-num">Estimate</th></tr></thead><tbody id="tasks"></tbody></table></div>
 </main>
 
 <dialog class="ui-dialog ui-dialog--xl ui-dialog--full" id="make">
   <div class="ui-dialog__head"><h2 class="ui-dialog__title">Create invoice</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
-  <div class="work">
+  <div class="work" id="work">
     <form class="panel" id="panel" autocomplete="off">
       <ol class="ui-steps" id="steps" aria-label="Steps"><li><button type="button" data-go="1">Layout</button></li><li><button type="button" data-go="2">Details</button></li><li><button type="button" data-go="3">Send</button></li></ol>
       <div class="step" data-step="1">
@@ -83,8 +88,8 @@
       </div>
       <div class="step" data-step="2" hidden>
         <h3 tabindex="-1">Fill in the details</h3>
-        <div class="ui-field"><label class="ui-label" for="head">Heading</label><input class="ui-input" id="head" maxlength="40" value="Invoice"></div>
-        <div class="ui-field"><label class="ui-label" for="line">Message</label><textarea class="ui-textarea" id="line" rows="2" maxlength="160">Thank you for working with us.</textarea></div>
+        <div class="ui-field"><label class="ui-label" for="head">Heading</label><input class="ui-input" id="head" maxlength="60" value="Invoice" aria-describedby="head-n"><p class="ui-help" id="head-n" role="status" hidden></p></div>
+        <div class="ui-field"><label class="ui-label" for="line">Message</label><textarea class="ui-textarea" id="line" rows="2" maxlength="160" aria-describedby="line-n">Thank you for working with us.</textarea><p class="ui-help" id="line-n" role="status" hidden></p></div>
         <fieldset class="inks"><legend>Colour</legend>
           <label class="ink c-blue"><input type="radio" name="ink" value="blue" checked aria-label="Blue"></label><label class="ink c-brick"><input type="radio" name="ink" value="brick" aria-label="Red"></label><label class="ink c-moss"><input type="radio" name="ink" value="moss" aria-label="Green"></label><label class="ink c-dusk"><input type="radio" name="ink" value="dusk" aria-label="Purple"></label>
         </fieldset>
@@ -99,7 +104,7 @@
       </div>
       <div class="step sent" data-step="4" hidden><i data-ui-icon="check-circle"></i><h3 tabindex="-1" id="sent-h"></h3><p id="sent-p"></p><div class="ui-row"><button class="ui-btn" type="button" data-go="1">Edit invoice</button></div></div>
     </form>
-    <div class="stage"><div class="sheet ui-paper" id="sheet" role="img"></div><p>INV-2046, page 1 of 1</p></div>
+    <div class="stage"><div class="sheet ui-paper" id="sheet" role="img"></div><p>INV-2046, page 1 of 1</p><button class="ui-btn ui-btn--icon" type="button" id="zoom"></button></div>
   </div>
   <div class="ui-dialog__foot"><button class="ui-btn is-start" type="button" id="back">Back</button><button class="ui-btn ui-btn--primary" type="button" id="next"><span></span></button></div>
 </dialog>
@@ -135,6 +140,11 @@
     $('sheet').className = `sheet ui-paper c-${val('ink')} l-${d}`;
     $('sheet').setAttribute('aria-label', `Preview of the invoice: ${DESIGNS.find((x) => x[0] === d)[1]} layout, total ${money(net + gst)}, due ${due}`);
   }
+  /** On a phone the preview is a thumbnail. One tap on it, or on its button, shows it at a size people can read. */
+  function big(yes) { $('work').classList.toggle('is-big', yes); $('zoom').innerHTML = ui.icon(yes ? 'x' : 'maximize'); $('zoom').setAttribute('aria-label', yes ? 'Make the preview small again' : 'Enlarge the preview'); if (!yes) $('sheet').parentElement.scrollTo(0, 0); }
+  $('zoom').onclick = () => big(!$('work').classList.contains('is-big')); $('sheet').onclick = () => { if (matchMedia('(max-width: 760px)').matches) $('zoom').click(); };
+  // The end of the space is said before it is reached
+  for (const k of ['head', 'line']) $(k).addEventListener('input', (e) => { const left = e.target.maxLength - e.target.value.length; $(`${k}-n`).hidden = left > 15; $(`${k}-n`).textContent = left > 15 ? '' : `${left || 'No'} ${left === 1 ? 'character' : 'characters'} left`; });
   function buttons() {
     const pdf = $('where').value === 'pdf';
     $('next').firstElementChild.textContent = { 1: 'Next: details', 2: 'Next: send', 3: !$('failed').hidden ? 'Try again' : pdf ? 'Download PDF' : 'Send invoice', 4: 'Done' }[step];
@@ -142,7 +152,7 @@
   }
   function go(n, focus = true) {
     step = n; since = performance.now(); form.querySelectorAll('[data-step]').forEach((s) => { s.hidden = +s.dataset.step !== n; });
-    $('steps').hidden = n === 4; $('failed').hidden = true; $('to-err').hidden = true; $('to').removeAttribute('aria-invalid');
+    big(false); $('steps').hidden = n === 4; $('failed').hidden = true; $('to-err').hidden = true; $('to').removeAttribute('aria-invalid');
     [...$('steps').children].forEach((li, i) => { li.classList.toggle('is-done', i + 1 < n); if (i + 1 === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
     buttons(); form.scrollTop = 0; if (focus) form.querySelector(`[data-step="${n}"] h3`).focus({ focusVisible: false });
   }
@@ -155,26 +165,32 @@
       if (broken && !pdf) { broken = false; $('failed').hidden = false; buttons(); $('failed').scrollIntoView({ block: 'nearest' }); $('next').focus(); return; }
       $('sent-h').textContent = pdf ? 'The PDF is downloaded' : 'Invoice sent';
       $('sent-p').textContent = pdf ? 'It is in your downloads as INV-2046.pdf.' : `INV-2046 went to ${to}. We tell you when it is opened or paid.`;
-      go(4); $('open-text').textContent = 'Open invoice'; ui.say(`${$('sent-h').textContent}. ${$('sent-p').textContent}`);
+      go(4); touched = false; base = snap(); label(); ui.say(`${$('sent-h').textContent}. ${$('sent-p').textContent}`);
     }, 1300);
   }
   form.addEventListener('input', preview); $('where').addEventListener('change', () => { $('failed').hidden = true; buttons(); });
   // The browser sends no form by itself here, because the button stands outside it
   form.addEventListener('submit', (e) => e.preventDefault());
   form.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.repeat && !e.isComposing && e.target.matches('input') && step < 4) { e.preventDefault(); $('next').click(); } });
-  form.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) go(+g.dataset.go); const d = e.target.closest('#due button'); if (d) { [...d.parentElement.children].forEach((b) => b.setAttribute('aria-pressed', b === d)); touched = true; preview(); } });
+  form.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) { if (step === 4) touched = true; go(+g.dataset.go); } const d = e.target.closest('#due button'); if (d) { [...d.parentElement.children].forEach((b) => b.setAttribute('aria-pressed', b === d)); touched = true; preview(); } });
   $('topdf').onclick = () => { $('where').value = 'pdf'; $('failed').hidden = true; act(); };
   $('back').onclick = () => performance.now() - since > 350 && go(step - 1);
   // The next button comes up where this one was, so the second half of a double-click must not press it
   $('next').onclick = () => performance.now() - since > 350 && (step === 4 ? ui.close(dlg) : step === 3 ? act() : go(step + 1));
   // Closing keeps the draft. The button on the page says so.
   let touched = false; form.addEventListener('input', () => { touched = true; });
-  dlg.addEventListener('close', () => { if (step === 4) return; if (touched || step > 1) $('open-text').textContent = 'Finish invoice'; });
+  const fields = [...form.querySelectorAll('input, textarea, select')], ticks = (i) => /radio|checkbox/.test(i.type);
+  const snap = () => ({ step, touched, due: $('due').querySelector('[aria-pressed="true"]').value, all: fields.map((i) => (ticks(i) ? i.checked : i.value)) });
+  const put = (s) => { step = s.step; touched = s.touched; $('due').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.value === s.due)); fields.forEach((i, n) => { if (ticks(i)) i.checked = s.all[n]; else i.value = s.all[n]; }); $('head-n').hidden = $('line-n').hidden = true; preview(); label(); };
+  const label = () => { const draft = step < 4 && (touched || step > 1); $('open-text').textContent = step === 4 ? 'Open invoice' : draft ? 'Finish invoice' : 'Create invoice'; $('toss').hidden = !draft; };
+  let base; // what discarding goes back to: a new invoice, or the one that was sent
+  dlg.addEventListener('close', label);
+  $('toss').onclick = () => { const was = snap(); put(base); $('open').focus(); ui.toast('Draft discarded.', { action: 'Undo', onAction: () => { put(was); $('open').focus(); } }); };
   $('open').onclick = (e) => { ui.open(dlg, e.currentTarget); go(step); };
 
   drawTasks();
   addEventListener('DOMContentLoaded', () => {
-    const s = ui.state; ui.open(dlg, $('open')); preview(); go(1);
+    const s = ui.state; ui.open(dlg, $('open')); preview(); go(1); base = snap();
     if (s === 'details') go(2);
     if (s === 'send' || s === 'done' || s === 'failed') go(3);
     if (s === 'done' || s === 'failed') act();

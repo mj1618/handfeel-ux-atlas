@@ -92,5 +92,6 @@ Each task is two lines: name and date, then the person, with the action below. T
 ## Also consider
 
 - [Setup page grouped by area](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/setup-page-by-area.md): Areas on the left with their progress, the tasks of one area on the right.
+- [Next step first](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
 - [Task dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/what-waits-for-what.md) in Task lists and task pages: A map of which task waits for which, and the one that holds up the most.
 - [Latest status update first](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/status-update-first.md) in Project home pages: The newest signed update is the page: On track or At risk, one sentence, the reasons.

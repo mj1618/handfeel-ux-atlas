@@ -16,13 +16,14 @@ Rebuild it with the product's own components.
 
 ## Anatomy
 
-1. Title, then a search field (280 px at a desk) and, at the right, how many there are and in which order: "58 orders to pack, soonest first"
+1. Title, then a search field (280 px at a desk) with a cross while it holds text and, at the right, how many there are and in which order: "58 orders to pack, soonest first"
 2. One card holding a real list
 3. Row, at least 64 px: a 32 px round tile with initials; the name in medium weight; under it a smaller, muted line: order number, items, delivery note
 4. At the end, right-aligned with even-width figures: the amount, and the delivery day under it
-5. A menu button, always visible, with what can be done without opening: Print packing slip, and under the label Deliver on, the days themselves
+5. A menu button, always visible, with what can be done without opening: Mark as packed, Print packing slip, and under the label Deliver on, the days themselves
 6. Under the last row: Show 20 more, and "9 of 58"
 7. Other usual forms, shown beside the list in the demo only: people with a status, files with an icon and a date, settings with an arrow
+8. The record that opens: a link back, name, one main button (Mark as packed), then all facts as a list
 
 ## Flow
 
@@ -30,15 +31,17 @@ Rebuild it with the product's own components.
 2. Press Back, or the link at the top of the record: the list is where it was, with the focus on the row that was opened.
 3. Type in the search: from the first letter the list narrows, the matching letters are marked, and the count says "1 of 58 orders".
 4. Press the menu button, then a day: the row shows the new day at once. A message says "Adams Accounting is now delivered tomorrow", with Undo.
-5. Press Show 20 more: the rows are added below, the page does not move, and the focus goes to the first new row.
+5. Press Mark as packed, in the row menu or on the record: the row turns muted where it is and says Packed with a tick in place of the day, the count goes down by one, and a message offers Undo.
+6. Press Show 20 more: the rows are added below, the page does not move, and the focus goes to the first new row.
 
 ## Behaviour
 
-- One order for the whole list, named beside the count. Here: soonest delivery first. Packed orders are left out.
+- One order for the whole list, named beside the count. Here: soonest delivery first. Orders packed earlier are left out.
 - The same fact is in the same place in every row.
 - The name wraps to two lines and is cut after that. The second line wraps and is never cut. Amount and day never wrap.
 - Search looks in the name and the second line. Every word must match, in any order.
-- A changed row keeps its place until the list is opened again, even when it now belongs elsewhere.
+- The search stays filled in after Back, with its cross in view, so nobody takes one result for the whole list.
+- A changed or finished row keeps its place until the list is opened again, even when it now belongs elsewhere.
 - 9 rows at first, then 20 at a time, by a button and not by scrolling.
 - Days are in the row menu itself, not in a submenu: one press fewer.
 - If most rows have no picture, leave pictures out for all of them.
@@ -59,8 +62,9 @@ Rebuild it with the product's own components.
 ## Keyboard
 
 - Tab: row link, then its menu button, then the next row
+- Escape in the search field: clears it
 - Enter on a row: opens it
-- Enter, Space or Down on the menu button: opens the menu on the day that is ticked; arrow keys move, Escape closes and returns to the button
+- Enter, Space or Down on the menu button: opens the menu on the day that is ticked; arrow keys move (Mark as packed and Print are above the days), Escape closes and returns to the button
 - After Undo the focus is on the menu button of that row
 - Browser Back: the list, on the same row
 
@@ -102,9 +106,9 @@ The card runs from edge to edge and loses its corners. The count goes under the 
 
 ## Tested by agents, not by people
 
-- Feel: Plain and quick. You read down the names and press. Finding a day means loading more and counting by eye.
-- Reached 10 of 10 goals, 2 presses on average, ease 5.6 of 7
-- Easy: One press opened the right record at both widths; Back landed on the same row at the same scroll place, after two loads of more rows; An 85-character name and a six-figure amount kept the columns straight
-- Hard: Saturday took two presses on Show 20 more, scrolling, and counting twelve rows by hand; On the phone, second lines with a delivery note wrap, so rows differ in height
-- Still open: Search does not look at the delivery day, so typing a weekday finds nothing.
+- Feel: Plain and quick. Read down the names, or type three letters, and press. Anything about a whole day means counting by eye.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 4.8 of 7
+- Easy: One press opened the right record at both widths; Typing 'vet' left one row with the letters marked, and Back returned to it; Marking a row as packed left it in place, with Undo in the message
+- Hard: The last day of the year took two presses on Show 20 more and counting sixteen rows by hand; On the phone, delivery notes wrap, so rows differ in height; Nothing says what is new since the last visit
+- Still open: Search does not look at the delivery day, so typing a date finds nothing.
 - Verdict: ship

@@ -4,12 +4,12 @@
 Folders, then the list, then the item, all side by side.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shared inboxes, mail and any work where items move from folder to folder
 - Avoid when: There are only two or three folders, or most people have a small laptop
 - Gains: All folders and their counts are in sight; Moving an item is a drag, a menu or one key; Panes can be put away one at a time
-- Costs: Needs 1060 px before all three fit; The item gets little more than half of the window; Three places can have the focus; On a phone it is three screens deep
+- Costs: Needs 1060 px before all three fit; The item gets little more than half of the window; Three places can have the focus; On a phone it is three screens deep; Search looks in one folder first
 - Seen in: Outlook (folders, list and reading pane), SAP UI5 (flexible column layout)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/three-panes.html (add `?state=two-panes`, `?state=one-pane`, `?state=none-chosen`, `?state=empty-folder`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/three-panes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/three-panes-phone.jpg)
@@ -45,7 +45,7 @@ Rebuild it with the product's own components. Not tested yet.
 - One pane: the item alone, with the folder's name as the way back
 - None chosen: "25 enquiries in Waiting for guest" and a hint
 - Empty folder: "Nothing new. Every enquiry has had its first answer."
-- Nothing found: says which folder was searched
+- Nothing found: "Nothing in New matches…", how many match in other folders, and Search everything, which keeps the words and moves to Everything
 
 ## Keyboard
 
@@ -58,7 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Three screens: folders, list, item. It opens on the list of New. Each has one way back that names the place, and the item has previous and next. Moving is done with the stage menu, not by dragging.
+Three screens: folders, list, item. It opens on the list of New. Each has one way back that names the place, and the item has previous and next. The phone's own Back goes from the item to the list. Moving is done with the stage menu, not by dragging.
 
 ## Accessibility
 
@@ -83,6 +83,15 @@ Three screens: folders, list, item. It opens on the list of New. Each has one wa
 ## Also consider
 
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md): List on the left, the chosen item on the right.
-- [Resizable split panes](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/dividers-you-can-move.md): Drag the line between two panes to make one wider; fold away what you do not need.
+- [Resizable split panes](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/dividers-you-can-move.md): Drag the line between two panes to make one wider; hide what you do not need.
 - [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
 - [Sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md) in App shells: All places in a list at the left, the page at the right.
+
+## Tested by agents, not by people
+
+- Feel: Fast once you know the folders, but you have to know which folder you are in.
+- Reached 10 of 10 goals, 3.9 presses on average, ease 5.9 of 7
+- Easy: One press on a folder does what menu and choice do elsewhere: the narrowing goal took 2 presses, the fewest; Counts show where the work is before you open anything; Read alone gives the message the whole window
+- Hard: The first search looked only in New and found nothing. It takes one press more to search everything; Read alone is an icon without a word; the name appears on hover
+- Still open: The first five in New are not the first five of all: answered ones are in another folder.
+- Verdict: ship

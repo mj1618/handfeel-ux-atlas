@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bar chart with targets: sales and spending against the plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head > div:first-child { flex: 1 1 380px; min-width: 0; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .tools .ui-choice { align-items: center; gap: var(--sp-2); min-height: var(--h-md); } .tools .ui-choice > .ui-switch { order: 0; margin: 0; }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; max-width: 76ch; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head { flex-direction: column; } .head > div:first-child { flex: none; } }
+  /* A chart made of rows: a real table, so the numbers are the chart. */
+  .bars { display: block; width: 100%; } .bars :is(thead, tbody, tfoot) { display: block; }
+  .bars tr { display: grid; grid-template-columns: var(--cols); align-items: center; column-gap: var(--sp-4); min-height: 36px; padding: 0 var(--sp-2); margin: 0 calc(-1 * var(--sp-2)); border-radius: var(--r-sm); }
+  .bars tbody tr:hover { background: var(--wash-1); } .bars :is(th, td) { padding: 0; font-weight: var(--fw-regular); text-align: left; min-width: 0; line-height: 20px; }
+  .bars thead tr { min-height: 28px; color: var(--text-muted); font-size: var(--fs-13); } .bars .is-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bars tfoot tr { border-top: 1px solid var(--line-press); border-radius: 0; margin-top: var(--sp-1); min-height: 44px; } .bars tfoot :is(th, td) { font-weight: var(--fw-strong); } .bars .soft { color: var(--text-muted); }
+  .track { position: relative; height: 20px; } .track > * { position: absolute; top: 0; height: 100%; } .bar { background: var(--c1); border-radius: 0 3px 3px 0; } .bar.is-below { border-radius: 3px 0 0 3px; } .bar.is-rest { background: color-mix(in oklab, var(--text-muted) 55%, var(--surface)); }
+  .zero { width: 1px; background: var(--line-field); top: -8px !important; height: calc(100% + 16px) !important; }
+  @media (max-width: 640px) { .bars tr { padding: var(--sp-2); row-gap: 6px; } .bars thead { display: none; } .track { height: 12px; } .zero { top: -4px !important; height: calc(100% + 8px) !important; } }
+
+  /* this option */
+  .bars { --cols: 208px minmax(0, 1fr) 88px 88px 128px; } .bars tr { min-height: 44px; } .bars thead tr { min-height: 28px; }
+  .bar { border-radius: 0 3px 3px 0; } .miss { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--bad) 45%, var(--surface)) 0 2px, color-mix(in oklab, var(--bad) 10%, var(--surface)) 2px 7px); } .excess { background: var(--bad); border-radius: 0 3px 3px 0; margin-left: 2px; }
+  .plan { width: 3px; margin-left: -2px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); top: -5px !important; height: calc(100% + 10px) !important; border-radius: 1px; }
+  .off { display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; white-space: nowrap; font-variant-numeric: tabular-nums; } .off.is-bad { color: var(--bad); font-weight: var(--fw-medium); }
+  .key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: 6px; } .key i { width: 14px; height: 10px; background: var(--c1); } .key i.plan { width: 3px; height: 14px !important; margin: 0; background: var(--text); box-shadow: none; } .key i.miss { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--bad) 45%, var(--surface)) 0 2px, color-mix(in oklab, var(--bad) 10%, var(--surface)) 2px 5px); } .key i.excess { margin: 0; background: var(--bad); }
+  .set { display: flex; justify-content: flex-end; } .set .ui-control { width: 128px; } .bars tr.is-setting > :nth-child(4) { grid-column: 4 / 6; } .bars tr.is-setting > :nth-child(5) { display: none; } .set form { display: flex; gap: var(--sp-2); }
+  .axis { position: relative; height: 20px; font-size: 12px; color: var(--text-muted); } .axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .m { display: none; } .ui-alert { margin: 0; }
+  @media (max-width: 640px) {
+    .bars { --cols: minmax(0, 1fr) auto; } .bars tr { padding: 10px var(--sp-2); } .bars tr > :nth-child(1) { grid-column: 1; font-weight: var(--fw-medium); } .bars tr > :nth-child(2) { grid-row: 2; grid-column: 1 / -1; } .bars tr > :nth-child(3) { grid-row: 3; grid-column: 1 / -1; text-align: left; color: var(--text-muted); font-size: var(--fs-13); } .bars tr > :nth-child(4) { display: none; } .bars tr > :nth-child(5) { grid-row: 1; grid-column: 2; }
+    .m { display: inline; } .bars tr.is-setting > :nth-child(4) { display: block; grid-row: 4; grid-column: 1 / -1; } .bars tr.is-setting > :nth-child(5) { display: none; } .set { justify-content: flex-start; } .plan { top: -4px !important; height: calc(100% + 8px) !important; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section class="card" aria-labelledby="t">
+    <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div>
+      <div class="tools"><span class="ui-segment" id="unit" role="group" aria-label="Length of the bars"><button type="button" data-value="money" aria-pressed="true">Dollars</button><button type="button" data-value="pc" aria-pressed="false">% of plan</button></span><span class="ui-segment" id="what" role="group" aria-label="Compare"><button type="button" data-value="sales" aria-pressed="true">Sales</button><button type="button" data-value="spend" aria-pressed="false">Spending</button></span></div></header>
+    <div class="ui-alert" id="ask" hidden><i data-ui-icon="flag"></i><div class="ui-alert__body"><p class="ui-alert__title">No plan for 2026 yet</p><p>Start from last year and change what will be different, or set a plan for one category at a time.</p></div><button class="ui-btn ui-btn--sm" type="button">Use 2025 as the plan</button></div>
+    <p class="key" id="key"></p>
+    <table class="bars" id="chart" role="table" aria-labelledby="t"><thead role="rowgroup"><tr role="row"><th role="columnheader" id="h-name">Category</th><th role="columnheader"></th><th role="columnheader" class="is-num" id="h-now">Sales</th><th role="columnheader" class="is-num">Plan</th><th role="columnheader" class="is-num">Difference</th></tr></thead><tbody role="rowgroup"></tbody><tfoot role="rowgroup"></tfoot></table>
+    <p class="foot" id="foot"></p>
+  </section>
+</main>
+
+<script>
+  /* An online homewares shop: net sales from 1 January to 28 December, this year and the same days last year.
+     Every option of this type uses these numbers. Category, [by channel], [kinds with [product, 2026, 2025]]. */
+  const SHOP = [
+    ['Cookware', [178308, 52675, 71686, 8984, 6335], [['Pots and pans', [['Cast iron casserole, 26 cm', 74209, 55981], ['Stainless steel saucepan set', 49804, 43148], ['Carbon steel frying pan', 45516, 32203], ['Stockpot, 8 litres', 21436, 23840]]], ['Baking', [['Enamel roasting tray', 32158, 27548], ['Loaf tin, set of 2', 18671, 16569], ['Ceramic pie dish', 16448, 17056]]], ['Knives and boards', [['Chef\'s knife, 20 cm', 34088, 26753], ['Oak chopping board', 25658, 18917]]]]],
+    ['Bed linen', [143826, 31103, 21805, 62623, 2650], [['Duvet covers', [['Washed linen duvet cover, queen', 86846, 54031], ['Cotton percale duvet cover', 48223, 49758]]], ['Sheets', [['Linen fitted sheet, queen', 60411, 39200], ['Cotton flat sheet', 28070, 29739]]], ['Pillowcases', [['Linen pillowcase, set of 2', 38457, 32230]]]]],
+    ['Lighting', [103099, 56435, 46159, 4040, 4274], [['Table lamps', [['Ceramic table lamp', 56065, 60156], ['Rechargeable lamp', 41821, 29624]]], ['Pendants', [['Paper pendant, 45 cm', 46235, 58332], ['Glass pendant', 31732, 36424]]], ['Floor lamps', [['Tripod floor lamp', 38154, 36485]]]]],
+    ['Tableware', [84025, 43608, 45859, 8780, 3715], [['Plates and bowls', [['Stoneware dinner plate, set of 4', 56165, 47016], ['Pasta bowl, set of 4', 39788, 30081]]], ['Glasses', [['Tumbler, set of 6', 29128, 28381], ['Wine glass, set of 6', 24336, 25105]]], ['Mugs and cups', [['Stoneware mug', 36570, 27396]]]]],
+    ['Storage and laundry', [88826, 18728, 33330, 4177, 2946], [['Baskets', [['Seagrass basket, large', 47207, 34092], ['Wire basket', 18780, 19633]]], ['Laundry', [['Linen laundry hamper', 37609, 28685], ['Drying rack, folding', 26421, 20108]]], ['Jars', [['Glass storage jar, 1 litre', 17990, 14507]]]]],
+    ['Cushions and throws', [54263, 24002, 10097, 30156, 2454], [['Cushions', [['Linen cushion cover, 50 cm', 42774, 37160], ['Velvet cushion cover', 21108, 24802]]], ['Throws', [['Wool throw', 39195, 30080], ['Cotton throw', 17895, 15858]]]]],
+    ['Kitchen tools and textiles', [50046, 24350, 25607, 1961, 2074], [['Tools', [['Kitchen scales', 24326, 23170], ['Measuring set', 15162, 13934], ['Pepper mill', 23110, 21811]]], ['Textiles', [['Linen tea towel, set of 3', 26142, 24675], ['Canvas apron', 15298, 13389]]]]],
+    ['Bathroom', [51653, 14593, 11936, 3134, 1658], [['Towels', [['Waffle bath towel', 37212, 30118], ['Hand towel, set of 2', 19573, 17669]]], ['Accessories', [['Soap dish and dispenser', 14211, 12751], ['Bath mat', 11978, 10427]]]]],
+    ['Rugs', [24171, 14856, 1953, 19741, 1266], [['Wool', [['Flatwoven wool rug, 160 × 230 cm', 33426, 45094]]], ['Jute', [['Round jute rug', 18086, 20400], ['Jute hall runner', 10475, 13479]]]]],
+    ['Candles and home fragrance', [29263, 20503, 5989, 1101, 1164], [['Candles', [['Soy candle, 220 g', 31233, 0], ['Dinner candles, box of 6', 10278, 0]]], ['Fragrance', [['Reed diffuser', 16509, 0]]]]],
+    ['Outdoor dining and picnic', [14483, 4271, 2696, 206, 218], [['Outdoor', [['Picnic blanket, waterproof', 12356, 4036], ['Enamel plate, set of 4', 9518, 0]]]]],
+    ['Discontinued lines', [-2310, -870, 0, 0, 0], [['Refunds on old stock', [['Glass teapot (recalled)', -3180, 14620]]]]],
+  ];
+  const CHANNELS = [['Online store', 647994], ['Fitzroy shop', 311502], ['Marketplaces', 199758], ['Trade customers', 140254], ['Phone orders', 36963]]; // with 2025
+  const sum = (list, k = 'v') => list.reduce((t, x) => t + (k === null ? x : x[k]), 0), group = (name, parts, more) => ({ name, v: sum(parts), was: sum(parts, 'was'), parts, ...more });
+  const CATS = SHOP.map(([name, by, kinds]) => group(name, kinds.map(([kind, items]) => group(kind, items.map(([n, v, was]) => ({ name: n, v, was, kind, cat: name })))), { by }));
+  const PRODUCTS = CATS.flatMap((c) => c.parts.flatMap((k) => k.parts)), TOTAL = sum(CATS), WAS = sum(CATS, 'was');
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const dollars = (n) => `${n < 0 ? '−' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`, signed = (n) => (n > 0 ? '+' : '') + dollars(n), tick = (n) => (Math.abs(n) >= 1e6 ? `$${+(n / 1e6).toFixed(2)}m` : n ? `$${n / 1000}k` : '$0');
+  const share = (n, of = TOTAL) => { const p = n / of * 100; return n <= 0 ? '–' : p < 1 ? 'under 1%' : `${Math.round(p)}%`; };
+  const change = (v, was) => (was <= 0 ? 'New' : v < 0 ? 'Below zero' : Math.round((v / was - 1) * 100) === 0 ? '0%' : `${v > was ? '+' : '−'}${Math.abs(Math.round((v / was - 1) * 100))}%`);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Rows keep their identity: they slide to a new place, and bars grow from their old length. */
+  function flip(els, act) {
+    const old = new Map(els().map((e) => [e.dataset.k, [e.getBoundingClientRect().top, $$('[data-grow]', e).map((b) => b.offsetWidth)]])); act(); if (calm) return;
+    els().forEach((e) => { const was = old.get(e.dataset.k); if (!was) return; const d = was[0] - e.getBoundingClientRect().top; if (d) e.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+      $$('[data-grow]', e).forEach((b, i) => { const w = b.offsetWidth; if (was[1][i] !== undefined && was[1][i] !== w) b.animate([{ width: `${was[1][i]}px` }, { width: `${w}px` }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' }); }); });
+  }
+  const press = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value))), onPick = (id, fn) => document.getElementById(id)?.addEventListener('ui:change', (e) => fn(e.target.dataset.value));
+
+  /* The plan counts the same days as the sales: 1 January to 28 December. */
+  const PLAN = { Cookware: 300000, 'Bed linen': 240000, Lighting: 240000, Tableware: 180000, 'Storage and laundry': 130000, 'Cushions and throws': 125000, 'Kitchen tools and textiles': 104000, Bathroom: 80000, Rugs: 85000, 'Outdoor dining and picnic': 15000 };
+  const DATA = {
+    sales: { word: ['behind', 'ahead'], worse: -1, list: CATS.filter((c) => c.v > 0).map((c) => ({ name: c.name, v: c.v, was: c.was, plan: PLAN[c.name] ?? null })) },
+    spend: { word: ['left', 'over'], worse: 1, list: [['Stock', 742300, 720000], ['Wages', 286400, 290000], ['Rent', 84000, 84000], ['Freight and packaging', 96850, 78000], ['Advertising', 61200, 70000], ['Card and marketplace fees', 52940, 48000], ['Software', 14380, 12000], ['Repairs and maintenance', 6120, null]].map(([name, v, plan]) => ({ name, v, plan, was: Math.round(v * .9 / 100) * 100 })) },
+  };
+  if (ui.state === 'no-plan') DATA.sales.list.forEach((x) => { x.plan = null; });
+  let what = ui.state === 'spending' ? 'spend' : 'sales', unit = ui.state === 'spending' ? 'pc' : 'money', setting = null;
+  /* Within 2% is on plan. More than 5% off in the bad direction gets the colour; the rest is plain text. */
+  const off = (x) => x.v / x.plan - 1, wrong = (x) => off(x) * DATA[what].worse;
+  function draw() {
+    const { list, word, worse } = DATA[what], has = list.filter((x) => x.plan), gap = (x) => (unit === 'pc' ? off(x) : x.v - x.plan) * worse, sorted = [...has.sort((a, b) => gap(b) - gap(a)), ...list.filter((x) => !x.plan).sort((a, b) => b.v - a.v)], bad = sorted.filter((x) => x.plan && wrong(x) > .05), pc = unit === 'pc' && has.length > 0;
+    const hi = pc ? Math.max(1.25, ...has.map((x) => x.v / x.plan)) : Math.max(...list.map((x) => Math.max(x.v, x.plan ?? 0))), left = (v) => `${Math.min(100, v / hi * 100).toFixed(2)}%`;
+    const sumV = sum(has), sumP = sum(has, 'plan'), names = bad.map((x) => x.name.toLowerCase()), n = names.length;
+    $('#t').textContent = !has.length ? 'Sales by category' : !n ? 'Everything is within 5% of the plan' : what === 'sales' ? `${n === 1 ? bad[0].name : `${bad[0].name} and ${n === 2 ? names[1] : `${n - 1} others`}`} ${n === 1 && !/s$/.test(names[0]) ? 'is' : 'are'} well behind the plan` : `${bad[0].name} went ${Math.round(off(bad[0]) * 100)}% over budget`;
+    $('#sub').textContent = `${what === 'sales' ? 'Net sales against the plan' : 'Spending against the budget'}, 1 January to 28 December 2026`; $('#h-name').textContent = what === 'sales' ? 'Category' : 'Cost'; $('#h-now').textContent = what === 'sales' ? 'Sales' : 'Spent';
+    $('#key').hidden = !has.length; $('#key').innerHTML = `<span><i></i>${what === 'sales' ? 'Sales' : 'Spent'}</span><span><i class="plan"></i>Plan</span>${what === 'sales' ? '<span><i class="miss"></i>Missing</span>' : '<span><i class="excess"></i>Over the plan</span>'}`;
+    const row = (x) => {
+      const p = x.plan, set = setting === x.name, scale = (v) => (pc && p ? v / p : v), o = p ? off(x) : 0, on = Math.abs(o) < .02, isBad = p && wrong(x) > .05, d = x.v - p;
+      let track = pc && !p ? '' : `<span class="bar" data-grow style="left:0;width:max(2px, ${left(scale(worse > 0 && p ? Math.min(x.v, p) : x.v))})"></span>`;
+      if (p && worse < 0 && x.v < p) track += `<span class="miss" style="left:${left(scale(x.v))};width:calc(${left(scale(p))} - ${left(scale(x.v))})"></span>`; if (p && worse > 0 && x.v > p) track += `<span class="excess" style="left:${left(scale(p))};width:calc(${left(scale(x.v))} - ${left(scale(p))} - 2px)"></span>`; if (p) track += `<span class="plan" style="left:${left(scale(p))}"></span>`;
+      const diff = !p ? `<button class="ui-btn ui-btn--sm" type="button" data-set="${esc(x.name)}">Set a plan</button>` : on ? '<span class="off">On plan</span>' : `<span class="off${isBad ? ' is-bad' : ''}">${isBad ? ui.icon('alert', 'sm') : ''}${pc ? `${Math.round(Math.abs(o) * 100)}%` : dollars(Math.abs(d))} ${d < 0 ? word[0] : word[1]}</span>`;
+      const plan = set ? `<div class="set"><form><div class="ui-control ui-control--sm"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="numeric" aria-label="Plan for ${esc(x.name)}" value="${dollars(x.was || x.v).slice(1)}"></div><button class="ui-btn ui-btn--sm" type="submit">Save</button></form></div>` : p ? dollars(p) : '<span class="ui-muted">None</span>';
+      return `<tr role="row" data-k="${esc(x.name)}"${set ? ' class="is-setting"' : ''}><th role="rowheader" scope="row">${esc(x.name)}</th><td role="cell"><div class="track">${track}</div></td><td role="cell" class="is-num">${dollars(x.v)}<span class="m">${p ? ` of ${dollars(p)}` : ', no plan'}</span></td><td role="cell" class="is-num soft">${plan}</td><td role="cell" class="is-num">${diff}</td></tr>`;
+    };
+    const body = $('#chart tbody'); flip(() => $$('tr', body), () => { body.innerHTML = sorted.map(row).join(''); });
+    $('#chart tfoot').innerHTML = has.length ? `<tr role="row"><th role="rowheader" scope="row">${has.length === list.length ? 'All together' : `The ${has.length} with a plan`}</th><td role="cell"></td><td role="cell" class="is-num">${dollars(sumV)}<span class="m"> of ${dollars(sumP)}</span></td><td role="cell" class="is-num">${dollars(sumP)}</td><td role="cell" class="is-num"><span class="off">${pc ? `${Math.abs((sumV / sumP - 1) * 100).toFixed(1)}%` : dollars(Math.abs(sumV - sumP))} ${sumV < sumP ? word[0] : word[1]}</span></td></tr>` : '';
+    $('#foot').textContent = has.length ? `Furthest ${what === 'sales' ? 'behind' : 'over'} first. Within 2% counts as on plan; ${what === 'sales' ? 'red means more than 5% behind' : 'the amount is red from 5% over'}.` : ''; $('#ask').hidden = has.length > 0; $('#unit').hidden = !has.length; press('what', what); press('unit', unit);
+    if (setting) { const i = $('.set input'); i?.focus(); i?.select(); }
+  }
+  $('#chart').addEventListener('click', (e) => { const b = e.target.closest('[data-set]'); if (b) { setting = b.dataset.set; draw(); } });
+  const quit = () => { const n = setting; setting = null; draw(); $(`[data-set="${CSS.escape(n)}"]`)?.focus(); };
+  $('#chart').addEventListener('keydown', (e) => { if (e.key === 'Escape' && setting) { e.preventDefault(); quit(); } });
+  $('#chart').addEventListener('submit', (e) => { e.preventDefault(); const n = Number($('.set input').value.replace(/[^\d.]/g, '')), x = DATA[what].list.find((y) => y.name === setting); if (!(n > 0)) { $('.set input').setAttribute('aria-invalid', 'true'); ui.say('Enter an amount above zero'); return; } x.plan = Math.round(n); setting = null; draw(); const th = $(`[data-k="${CSS.escape(x.name)}"] th`); th.tabIndex = -1; th.style.outline = 'none'; th.focus({ preventScroll: true }); ui.toast(`Plan for ${x.name}: ${dollars(x.plan)}`, { action: 'Undo', onAction() { x.plan = null; draw(); } }); });
+  $('#ask button').addEventListener('click', () => { DATA.sales.list.forEach((x) => { x.plan = x.was || null; }); draw(); ui.toast('Last year is now the plan', { action: 'Undo', onAction() { DATA.sales.list.forEach((x) => { x.plan = null; }); draw(); } }); });
+  onPick('what', (v) => { what = v; setting = null; draw(); }); onPick('unit', (v) => { unit = v; draw(); });
+  draw();
+</script>
+</body>
+</html>

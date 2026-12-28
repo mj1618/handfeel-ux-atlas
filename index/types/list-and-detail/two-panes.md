@@ -4,12 +4,12 @@
 List on the left, the chosen item on the right.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Reading and answering items one after another: enquiries, messages, tickets, applications
 - Avoid when: The list needs more than three facts per row, or the item is a page of its own with tabs
 - Gains: The next item is one press away and the list never moves; Everybody knows it from mail; Works from 720 px; Becomes two plain screens on a phone
-- Costs: The list has room for only a few facts per row; The item gets about two thirds of the window; An empty right side when nothing is chosen
+- Costs: The list has room for only a few facts per row; The item gets two thirds of the window, with no way to give it all; An empty right side when nothing is chosen
 - Seen in: Windows (list/details), Outlook (reading pane), Salesforce (split view), Android (list-detail)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/two-panes.html (add `?state=none-chosen`, `?state=slow`, `?state=item-gone`, `?state=did-not-load`, `?state=draft`, `?state=nothing-found`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/two-panes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/two-panes-phone.jpg)
@@ -39,18 +39,18 @@ Rebuild it with the product's own components. Not tested yet.
 - Undo after sending works for 10 seconds and brings the text back
 - A new item becomes Waiting for guest when a reply is sent. It stays in the list until the filter changes
 - If the open item is not in the filtered list it stays open, with a line that offers Show all enquiries
-- The address names the open item, for example #SW-4188
+- The address names the open item, for example #SW-4188. On a computer choosing another row replaces it, so Back leaves the page and does not walk through every item
 - Two panes from 720 px. Below that there is one at a time
 
 ## States
 
 - Chosen: row tinted with a line at its edge
-- None chosen: how many enquiries there are and a hint to choose one
+- None chosen: how many enquiries wait for a first answer, and a button that opens the oldest
 - Slow: name and facts at once from the list, grey lines for the messages
-- Item gone: "This enquiry was merged into SW-4189", who did it and when, Open SW-4189, Take it off my list
+- Item gone: "This enquiry was merged into SW-4176", who did it and when, Open SW-4176, Take it off my list
 - Did not load: what happened and Try again, in the detail only
 - Draft: the text in the box, Draft in the row
-- Nothing found: the words searched for, and a button that clears the search
+- Nothing found: the words searched for, and a button that clears the search. With a stage chosen: "Nothing in Booked matches…", how many match at other stages, and Search every stage
 
 ## Keyboard
 
@@ -96,3 +96,12 @@ Under 720 px the list and the item are two screens. Pressing a row opens the ite
 - [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
 - [Record page with previous and next](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
+
+## Tested by agents, not by people
+
+- Feel: Calm and obvious. The list never moves, and going to the next item costs one press.
+- Reached 9 of 10 goals, 3.8 presses on average, ease 6 of 7
+- Easy: Four presses to read the four after the first, or the same with the down arrow; A half-written reply waits in its item, and its row says Draft; Filter, scroll and place are untouched, because the list never leaves the screen
+- Hard: No way to give the item the whole window on a computer; On a phone, checking another item in the middle of a reply means going back twice
+- Still open: On a computer the browser Back leaves the page and does not step through opened items. This is on purpose and in the spec.
+- Verdict: ship

@@ -82,6 +82,7 @@ One field below the other, figure 24 px, the text beside it wraps. Order them by
 ## Also consider
 
 - [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md): A number with one line that says better or worse than before, and by how much.
+- [Bar chart with targets](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/against-the-plan.md) in Bar and share charts: Every bar has a mark for its own plan; what is missing or over is written out.
 
 ## Tested by agents, not by people
 

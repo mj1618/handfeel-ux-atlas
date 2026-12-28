@@ -9,10 +9,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If people look for one record and open it: **Two-line list** (`two-line-rows`). One press opened it at both widths, and the row menu handles the odd quick change.
-- If the list is long and people know the day or the first letter: **Grouped list with sticky headings** (`under-headings`). One press on Sat 2 Jan showed that day and its count. The plain list took two presses and counting by eye.
-- If people read what others wrote, and new posts keep arriving: **Feed with new-posts button** (`stream-with-an-end`). The page stayed still when a post arrived, and the end says whether you are up to date.
-- If the same one or two decisions are made on every row, often on a phone: **Swipe actions list** (`swipe-for-the-usual`). One swipe or press per row, Undo in the row, and a count of what is left.
+- If people look for one record and open it: **Two-line list** (`two-line-rows`). One press opened the right record at both widths. Search found a half-remembered name.
+- If the list is long and people know the day or the first letter: **Grouped list with sticky headings** (`under-headings`). One press on Thu 31 Dec showed that day and its 16 orders. The plain list took two presses and counting by eye.
+- If people read what others wrote, and new posts keep arriving: **Feed with new-posts button** (`stream-with-an-end`). It was the only one that showed what was new and said when everything had been seen.
+- If the same one or two decisions are made on every row, often on a phone: **Swipe actions list** (`swipe-for-the-usual`). Done and taken back in two presses, with a count of what is left. The lists took three.
 - If you are unsure: **Two-line list** (`two-line-rows`). Headings or swiping can be added later without teaching people a new list.
 
 ## Compare
@@ -20,7 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | Best list length | Finding one item | Acting without opening | On screen at 1280 x 800 | On a phone | Work to build |
 |---|---|---|---|---|---|---|
 | Two-line list | 1 to 50, more with search | Read down, or search | Through a menu on the row | 9 rows | Same row, wraps | Small |
-| Grouped list with sticky headings | 30 to 1,000 | Jump to a day or letter | No | About 11 rows, 2 headings | Day row, or letter strip | Medium |
+| Grouped list with sticky headings | 30 to 1,000 | Jump to a day or letter | No, only on the record | About 11 rows, 2 headings | Pinned days, or letter strip | Medium |
 | Feed with new-posts button | 10 to 30 posts a visit | Read in order | Like or reply | 2 to 3 posts | Posts edge to edge | Large |
 | Swipe actions list | 5 to 40, cleared daily | Read down | Yes, in one move | About 9 rows | Best here | Large |
 
@@ -28,22 +28,22 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Two-line list (`two-line-rows`)
 
-A name, a quiet second line and a fact at the end. Press the row to open it. Best for: Orders, people, files and other records that are recognised by name, on any screen. Avoid when: People compare several figures between rows: use a table. In the test: Plain and quick. You read down the names and press. Finding a day means loading more and counting by eye.
+A name, a quiet second line and a fact at the end. Press the row to open it. Best for: Orders, people, files and other records that are recognised by name, on any screen. Avoid when: People compare several figures between rows: use a table. In the test: Plain and quick. Read down the names, or type three letters, and press. Anything about a whole day means counting by eye.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/two-line-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/two-line-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/two-line-rows.html)
 
 ### 2. Grouped list with sticky headings (`under-headings`)
 
-Rows sit under day or letter headings that stay in view, with a list to jump by. Best for: Agendas, contacts and histories that people enter by date or by name. Avoid when: There are fewer than about 15 rows, or most groups would hold a single row. In the test: You never feel lost: one press on a day and the count is right there in the heading.
+Rows sit under day or letter headings that stay in view, with a list to jump by. Best for: Agendas, contacts and histories that people enter by date or by name. Avoid when: There are fewer than about 15 rows, or most groups would hold a single row. In the test: You always know which day you are in, and any day is one press away. Half a name is no help here.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/under-headings.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/under-headings-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/under-headings.html)
 
 ### 3. Feed with new-posts button (`stream-with-an-end`)
 
-New posts wait behind a button, and the end tells you that you are up to date. Best for: Team news, announcements and class or customer updates that are read, not worked off. Avoid when: Every item must be handled by somebody: use a list with owners and a status. In the test: Calm to read, and it says plainly when you are done. It is not a place to look things up.
+New posts wait behind a button, and the end tells you that you are up to date. Best for: Team news, announcements and class or customer updates that are read, not worked off. Avoid when: Every item must be handled by somebody: use a list with owners and a status. In the test: Calm. Nothing jumps while you read, and there is a real end. Useless for looking something up.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/stream-with-an-end.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/stream-with-an-end.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/stream-with-an-end-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/stream-with-an-end.html)
 
 ### 4. Swipe actions list (`swipe-for-the-usual`)
 
-Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row. Best for: Clearing a day's list with one thumb: orders to pack, tasks, approvals, messages. Avoid when: Rows already scroll sideways, or the action cannot be undone. At a desk the swipe adds nothing to the buttons. In the test: Quick and forgiving. The two open rows explain the swipe, and Undo sits where you just pressed.
+Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row. Best for: Clearing a day's list with one thumb: orders to pack, tasks, approvals, messages. Avoid when: Rows already scroll sideways, or the action cannot be undone. At a desk the swipe adds nothing to the buttons. In the test: Made for getting to zero. One move per row, Undo right there, and the number at the top goes down.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/swipe-for-the-usual.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/swipe-for-the-usual.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/swipe-for-the-usual-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/swipe-for-the-usual.html)
 
 ## Pitfalls
@@ -57,31 +57,32 @@ Swipe a row right or left to deal with it. Buttons do the same, and Undo stays i
 - A row that jumps to its new place the moment its date is changed. It looks deleted.
 - New items pushed in at the top while somebody reads.
 - Swiping as the only way to do something, or as a secret nobody is told about.
-- Dropping the jump list on the phone, where the scrolling is longest.
+- Dropping the jump list on the phone, or letting it scroll away there, where the way back is longest.
 - Showing 'nothing here' when loading failed.
+- Muting a row without saying why. A finished row needs its word, in every grouping.
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Finding a record and opening it: **Two-line list**. Right on the first press at both widths, with search and a row menu for quick changes (3 presses including Undo).
-- Best for Long lists by date or name: **Grouped list with sticky headings**. Saturday and its count took 1 press and scored 7 of 7 at a desk; the two-line list took 2 presses, scrolling and counting, and scored 3.
-- Best for Team news and announcements: **Feed with new-posts button**. The only one that says you are up to date, and nothing moved when a post arrived. It failed both look-up goals.
-- Best for Clearing a list, above all on a phone: **Swipe actions list**. Done and taken back in 2 moves, against 3 presses in the two-line list, with what is left always in view.
+- Best for Finding a record and opening it: **Two-line list**. Right on the first press at both widths. A half-remembered name took 3 presses and three letters; the grouped list needed 4 presses and a wrong turn.
+- Best for Long lists by date or by first letter: **Grouped list with sticky headings**. A day and its count took 1 press (ease 7 at a desk, 6 on a phone). The two-line list took 2 presses, scrolling and counting sixteen rows (ease 3).
+- Best for Team news and announcements: **Feed with new-posts button**. The only one that showed what was new and said when everything had been seen, in 1 press. It failed both look-up goals about orders.
+- Best for Clearing a list, above all on a phone: **Swipe actions list**. Done and taken back in 2 presses without leaving the row, against 3 in both lists, with what is left always in view.
 
 Goals:
-1. Somebody rang about the interior designers. Get everything we hold on them.
-2. Deal with one entry from here, without going into it, then change your mind.
-3. What goes out this Saturday, and how many are there?
-4. Am I finished, or is there more?
-5. Look at one far down, then come back to exactly where you were.
+1. Find the one entry you have in mind (the building designers; in the feed, the shifts for next month) and read all of it.
+2. One of them is dealt with. Say so, then take it back because it was the wrong one. In the feed: show that you agree, then take it back.
+3. What goes out on the last day of the year, and how many is that?
+4. Hard case: find the animal doctor, whose name you only half remember, look at it, and get back.
+5. You were away. What is new, and have you now seen everything?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Two-line list | 5/5 | 2 | 5/5 | 5.6 | 5/5 | 2 | 5/5 | 5.6 | 0 |
-| Grouped list with sticky headings | 4/5 | 1 | 4/5 | 5.4 | 4/5 | 1 | 4/5 | 5 | 0 |
-| Feed with new-posts button | 3/5 | 1 | 4/5 | 4.8 | 3/5 | 1 | 4/5 | 4.8 | 0 |
-| Swipe actions list | 4/5 | 1 | 4/5 | 5.4 | 4/5 | 1 | 4/5 | 5.4 | 0 |
+| Two-line list | 4/5 | 1.8 | 4/5 | 4.8 | 4/5 | 1.8 | 4/5 | 4.8 | 0 |
+| Grouped list with sticky headings | 4/5 | 1.8 | 3/5 | 4.8 | 4/5 | 1.8 | 3/5 | 4.6 | 2 |
+| Feed with new-posts button | 3/5 | 0.8 | 3/5 | 4.2 | 3/5 | 0.8 | 3/5 | 4.2 | 0 |
+| Swipe actions list | 2/5 | 0.6 | 2/5 | 3.2 | 2/5 | 0.6 | 2/5 | 3.2 | 0 |
 
 ## On other devices
 

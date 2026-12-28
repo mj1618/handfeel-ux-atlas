@@ -4,12 +4,12 @@
 Type your work email and sign in on your company’s own page.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Business products sold to companies that manage access themselves.
 - Avoid when: Consumer products, and small teams without an IT department.
-- Gains: One password for all of work, looked after by the company; Leavers lose access without anybody thinking of it; After the first time it is one press
-- Costs: Every company has to be set up; Two parties can say no, and people blame you; Your page cannot fix what goes wrong on theirs
+- Gains: One password for all of work, looked after by the company; Leavers lose access without anybody thinking of it; After the first time the address is filled in and nothing is typed
+- Costs: Every company has to be set up; Two parties can say no, and people blame you; When their page is down people are stuck, unless the company allows a password as well
 - Seen in: Slack, IBM
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/company-sign-in.html (add `?state=redirect`, `?state=refused`, `?state=wrong-account`, `?state=no-account`, `?state=down`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/company-sign-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/company-sign-in-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Brand
 2. Title "Single sign-on (SSO)" and what it opens
 3. Work email, Continue with SSO
-4. A line for people without a company account: Sign in with a password
+4. A line for people without a company account: Sign in with a password, which opens email and password with Back to SSO
 5. On the way: "Taking you to Northfield Group", the site, Go there now, Cancel
 6. Back with a problem: a title saying what is wrong, the address, one main act, and who can help
 
@@ -37,9 +37,11 @@ Rebuild it with the product's own components. Not tested yet.
 - The company sent another account than the one typed: nobody is signed in. Both addresses are shown, with Switch account at Northfield Group as the main button.
 - Known there but not added here: name the person who decides and offer Ask Laura to add you. After pressing: when she was asked, and that a mail comes.
 - No company has this address: say so, let them type another, and point to the page for people with a password.
-- Their page does not answer within ten seconds: say it is theirs, with Try again.
+- Their page does not answer within ten seconds: say it is theirs, with Try again, Use another email, and Sign in with a password if the company allows that.
 - Changing the address turns the button back to Continue with SSO.
 - Signing out here does not sign out at the company, so on a shared computer the next person could go straight in. Ask the company page to check again there.
+- A password for an address whose company allows only SSO is refused at the email: "Northfield Group uses SSO, not a password."
+- Back in the browser, also from the company page, returns to the work email.
 
 ## States
 
@@ -48,8 +50,9 @@ Rebuild it with the product's own components. Not tested yet.
 - wrong-account: both addresses, switch
 - refused: not added yet, ask; then asked at a time
 - no-account: the company is not set up here
-- down: the company page does not answer
+- down: the company page does not answer; Try again, a password where allowed, another email
 - returning: address filled in, button names the company
+- password: email filled in, password, Back to SSO
 
 ## Keyboard
 
@@ -85,3 +88,12 @@ The same steps. If the company has an app for signing in, its page opens that ap
 - [Account chooser](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/pick-your-account.md): Pick your name from the accounts on this device, then enter your password or PIN.
 - [Sign-up with team discovery](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/finds-your-team.md) in Sign-up and joining: After you confirm your work email, it lists the teams you can join.
 - [Invitation sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/by-invitation.md) in Sign-up and joining: Shows who invited you and to what. You only choose a password.
+
+## Tested by agents, not by people
+
+- Feel: Clear about where you are going and whose turn it is when something is wrong.
+- Reached 8 of 8 goals, 2.8 presses on average, ease 5.3 of 7
+- Easy: The page names the company and its site before it goes there; Each problem has its own page with one main act and who can help; Next time the address is filled in
+- Hard: Most of the ways it fails are out of your hands; With a company that allows only SSO there is no second way in
+- Still open: If the company page is down and passwords are not allowed, people can only wait.
+- Verdict: ship

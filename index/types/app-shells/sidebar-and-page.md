@@ -29,7 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. The row is marked and the page title changes at once, before any data
 3. The first visit shows grey rows in the shape of the table, then the rows
 4. Open an order. The place in the sidebar stays marked
-5. Go back and land on the same row, at the same scroll position
+5. Go back (the browser's Back, or the link above the title) and land on the same row, at the same scroll position
 
 ## Behaviour
 
@@ -41,6 +41,8 @@ Rebuild it with the product's own components. Not tested yet.
 - The table gives up width first (long names end in dots, the full name is in a tooltip). The sidebar never shrinks by degrees
 - When the data fails, only the page shows it, with Try again. The frame keeps working
 - Printing leaves out sidebar, bar and notices
+- The browser's Back closes an open menu, search or dialog first and leaves the page where it is. Only the next Back changes the page
+- Pressing a place in the sidebar always opens it at its top. Only going back returns to the row and scroll position you left
 
 ## States
 

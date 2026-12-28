@@ -128,7 +128,7 @@
   "A main button greyed out for people without permission, with no word about who has it.",
   "The header changes height when the data arrives, and the row somebody was about to press moves.",
   "Figures nobody acts on. They push the list down every day for nothing.",
-  "A sticky header that hides the field the keyboard has just moved to.",
+  "A sticky header that hides the field the keyboard has just moved to. Fixing it with scroll padding on the page brings a new fault: the list scrolls when the keyboard moves between two buttons of the stuck header.",
   "A button disappears after a press and its neighbour slides under the pointer, so a double press hits the wrong one.",
   "More than one first-level heading on the page."
  ],
@@ -261,7 +261,8 @@
      "In the menu, folded actions come first and keep their order. An action that can lose something stands last, after a line, in red, and asks before it acts.",
      "The menu button is there only if the menu has something in it.",
      "If the button that has the focus folds away, the focus goes to the menu button.",
-     "A long title wraps, balanced over two or three lines, and the buttons stay level with its first line. The count then stands below it in full words: 96 products."
+     "A long title wraps, balanced over two or three lines, and the buttons stay level with its first line. The count then stands below it in full words: 96 products.",
+     "Searching leaves the count beside the title alone. How many were found stands beside the search box: 6 found."
     ],
     "states": [
      "Default: title, count, Export, menu, Add product.",
@@ -498,7 +499,7 @@
      "Default: four figures.",
      "Loading: names and lines are there, each figure is a grey bar of its final size. The fields cannot be pressed yet. Nothing moves when the figures arrive.",
      "One missing: that field shows a question mark and On order: try again. The others work. A press tries only that one again. Never show 0 for a figure that could not be read.",
-     "Zero: pressing it says Nothing is out of stock, and if you have just cleared it, how many were reordered."
+     "Zero: pressing it says Nothing is out of stock. If you have just reordered them: Nothing left to reorder. 6 products now on order."
     ],
     "keyboard": [
      "Tab: main button, then each figure, then search and the next step",
@@ -614,7 +615,8 @@
      "The heading never claims more than is known: still checking, could not check and not set up have their own sentences and never look like the good case.",
      "The filled button follows the heading: reorder, try again, turn on stock tracking. In the good case there is none.",
      "The second press of a double press is ignored on these buttons, because the next button slides into the place of the one that went away.",
-     "Colour only as a tick in the good case."
+     "Colour only as a tick in the good case.",
+     "Rows done one after the other share one message, which counts up: 3 products reordered. Its Undo brings all of them back. A message per row would pile up and cover the next rows on a phone."
     ],
     "states": [
      "Something to do: 6 products need reordering.",
@@ -625,10 +627,10 @@
     ],
     "keyboard": [
      "Tab: plain action, main button, then the Reorder button of each row",
-     "After a row is done, the focus goes to the next row. After all are done, to the heading",
+     "After a row is done, the focus goes to the row that took its place, so Enter, Enter, Enter works down the list. After all are done, to the heading",
      "After Undo the focus goes to the main button"
     ],
-    "phone": "The heading takes the whole width and up to two lines. Reason below, then the buttons in their own row. The first rows still show without scrolling.",
+    "phone": "The heading takes the whole width and up to two lines. Reason below, then the buttons in their own row, starting at the left with the one that settles it. The first rows still show without scrolling.",
     "a11y": [
      "The sentence is the h1 and also the start of the browser title, so a background tab tells it too.",
      "Every change of the sentence is announced once.",
@@ -747,7 +749,7 @@
      "Everything counted: Finish count does not ask and saves."
     ],
     "keyboard": [
-     "Tab: goes through the header once, at its place before the content, whether it is stuck or not",
+     "Tab: goes through the header once, at its place before the content, whether it is stuck or not. Moving between its buttons does not scroll the list",
      "Enter in a field: next field. Shift+Enter: the one before",
      "Back to the top: scrolls up and puts the focus on the main button",
      "Moving backwards with Shift+Tab never ends beneath the line"
@@ -755,7 +757,7 @@
     "phone": "The app bar scrolls away and the slim line takes its place, still 56 px: title, 31 of 96, menu, main button. No arrow: the room is needed for the title.",
     "a11y": [
      "It is one header in one place in the page, not a copy, so it is read once.",
-     "Set scroll padding at the top to the height of the line plus 16 px, so that focus is never hidden (WCAG 2.4.11).",
+     "Give the fields and buttons in the list a scroll margin at the top: the height of the line plus 16 px. Then focus is never hidden (WCAG 2.4.11). Do not use scroll padding on the page for this: the list then scrolls when the focus moves between two buttons of the stuck line.",
      "Without motion the type changes at once.",
      "The progress line is decoration. The words 31 of 96 counted say the same."
     ],
@@ -844,7 +846,7 @@
     "flow": [
      "A press on All products opens the views. A press on Kitchen best sellers closes the menu and changes the heading, the order, the sum and the rows.",
      "A press on December opens the periods. November changes only the figures. The view stays.",
-     "Choose dates opens a calendar. Two presses mark the first and the last day, Show these dates puts them into the heading: from 2 to 15 Nov 2026.",
+     "Choose dates opens a calendar with the current period marked. Two presses mark the first and the last day, Show these dates puts them into the heading: from 2 to 15 Nov 2026.",
      "Changing the category or the order leaves the heading alone and shows Changed with the ways on.",
      "Save as new asks for a name. The new name is the heading at once and stands under Your views."
     ],
@@ -944,128 +946,129 @@
  "review": {
   "method": "agent-driven browser session, same goals on every option",
   "date": "2026-12-28",
-  "tester": "web tester agent, not the builder",
+  "tester": "second web tester agent, not the builder and not the first tester",
   "goals": [
-   "Put a new item in the range.",
-   "Find out what has run out completely, and buy more of all of it.",
-   "See what is coming from suppliers this week, and on which day.",
-   "Hard: about forty rows down, start a new item without giving up your place.",
-   "See how things for cooking sold in the month before this one."
+   "Something new joins the range: put it in, with its price.",
+   "Find out what you have completely run out of, and get more of all of it on the way.",
+   "Take the whole list away as a spreadsheet file.",
+   "See what sold best last month.",
+   "Hard: at the very end of what is listed, start putting something new in without losing your place."
   ],
   "options": {
    "title-and-action": {
-    "feel": "Quiet and predictable. You see the button at once and nothing else asks for attention.",
+    "feel": "Quiet and predictable. The button is seen at once, and nothing else asks for attention.",
     "easy": [
-     "Adding an item: the first press was right at both widths",
-     "The list starts 32 px below the top edge of the header, the least of all six"
+     "Adding a product: first press right at both widths",
+     "The file in one press on a desktop, two on a phone",
+     "Lowest header: 32 px on a desktop, 40 px on a phone"
     ],
     "hard": [
-     "Nothing shows that six items ran out until you read the rows",
-     "From row 40 the button is out of reach"
+     "Nothing tells you that 6 products ran out until you search or read",
+     "At the end of the list the button is out of reach"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
      "goals": 10,
-     "reached": 6,
-     "presses": 1.8,
+     "reached": 4,
+     "presses": 1.4,
      "wrongTurns": 2,
-     "firstPressRight": 4,
-     "ease": 3.2,
+     "firstPressRight": 6,
+     "ease": 3.9,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 3,
-       "presses": 1.8,
+       "reached": 2,
+       "presses": 1.6,
        "wrongTurns": 1,
-       "firstPressRight": 2,
-       "ease": 3.2
+       "firstPressRight": 3,
+       "ease": 3.8
       },
       "1280": {
        "goals": 5,
-       "reached": 3,
-       "presses": 1.8,
+       "reached": 2,
+       "presses": 1.2,
        "wrongTurns": 1,
-       "firstPressRight": 2,
-       "ease": 3.2
+       "firstPressRight": 3,
+       "ease": 4
       }
      }
     }
    },
    "title-with-tabs": {
-    "feel": "Everything about the subject is one press away, and the button always fits what you see.",
+    "feel": "Four lists on one subject, one press apart, and the button always names what it adds.",
     "easy": [
-     "Seeing what suppliers bring: one press, with dates",
-     "Back in the browser returned to the tab before"
+     "Every section and its button took one press, and Back returned to the tab before",
+     "Four tabs fit at 390 px without scrolling"
     ],
     "hard": [
-     "Which section holds the job has to be guessed from one word",
-     "The button had different words in each section, so it has to be read each time"
+     "The button in the same spot does something else after a change of tab, so it has to be read",
+     "What needs attention across the sections is not shown"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
      "goals": 10,
-     "reached": 6,
-     "presses": 1.2,
-     "wrongTurns": 0,
-     "firstPressRight": 6,
-     "ease": 4.2,
+     "reached": 2,
+     "presses": 1.5,
+     "wrongTurns": 4,
+     "firstPressRight": 4,
+     "ease": 3,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 3,
-       "presses": 1.2,
-       "wrongTurns": 0,
-       "firstPressRight": 3,
-       "ease": 4.2
+       "reached": 1,
+       "presses": 1.6,
+       "wrongTurns": 2,
+       "firstPressRight": 2,
+       "ease": 3
       },
       "1280": {
        "goals": 5,
-       "reached": 3,
-       "presses": 1.2,
-       "wrongTurns": 0,
-       "firstPressRight": 3,
-       "ease": 4.2
+       "reached": 1,
+       "presses": 1.4,
+       "wrongTurns": 2,
+       "firstPressRight": 2,
+       "ease": 3
       }
      }
     }
    },
    "title-with-figures": {
-    "feel": "The numbers tell you where to go, and pressing one takes you there.",
+    "feel": "The red number draws the eye, and pressing it leads straight to the job.",
     "easy": [
-     "Two presses from the red 6 to all six reordered, with Undo",
-     "One press to the 9 items on their way"
+     "Two presses from the red 6 to all 6 ordered, with Undo",
+     "Switching between the groups took one press each and the header did not move"
     ],
     "hard": [
-     "On a phone the header is 203 px high, and the first row starts about 400 px down an 844 px screen",
-     "From row 40 the header is out of reach"
+     "On a phone the header is 203 px high and the first row starts 379 px down",
+     "At the end of the list the header is out of reach"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
      "goals": 10,
-     "reached": 8,
-     "presses": 1.4,
-     "wrongTurns": 0,
-     "firstPressRight": 8,
-     "ease": 4.8,
+     "reached": 4,
+     "presses": 1.3,
+     "wrongTurns": 2,
+     "firstPressRight": 4,
+     "ease": 3.8,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 4,
+       "reached": 2,
        "presses": 1.4,
-       "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 4.8
+       "wrongTurns": 1,
+       "firstPressRight": 2,
+       "ease": 3.8
       },
       "1280": {
        "goals": 5,
-       "reached": 4,
-       "presses": 1.4,
-       "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 4.8
+       "reached": 2,
+       "presses": 1.2,
+       "wrongTurns": 1,
+       "firstPressRight": 2,
+       "ease": 3.8
       }
      }
     }
@@ -1073,118 +1076,116 @@
    "title-answers": {
     "feel": "You know in one line whether there is anything to do, and one press does it.",
     "easy": [
-     "All six reordered with one press, the fewest of all options",
-     "The rows concerned were already at the top, each with its own button"
+     "All 6 ordered with one press, the fewest of all options",
+     "Row by row with Enter alone: the focus moved to the next row each time"
     ],
     "hard": [
-     "Everything the heading does not speak of is as hard to find as on a plain page",
-     "Reordering row by row at speed stacks up to three messages, which cover rows on a phone"
+     "Anything the heading does not speak of is no easier to find than on a plain page",
+     "No search box in this demo: a long list below needs one"
     ],
     "verdict": "ship",
-    "openIssues": [
-     "Several messages in a row are not joined into one."
-    ],
+    "openIssues": [],
     "tested": {
      "goals": 10,
-     "reached": 8,
-     "presses": 1.6,
-     "wrongTurns": 0,
-     "firstPressRight": 6,
-     "ease": 3.8,
+     "reached": 4,
+     "presses": 1.1,
+     "wrongTurns": 2,
+     "firstPressRight": 4,
+     "ease": 3.6,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 4,
-       "presses": 1.6,
-       "wrongTurns": 0,
-       "firstPressRight": 3,
-       "ease": 3.8
+       "reached": 2,
+       "presses": 1.2,
+       "wrongTurns": 1,
+       "firstPressRight": 2,
+       "ease": 3.6
       },
       "1280": {
        "goals": 5,
-       "reached": 4,
-       "presses": 1.6,
-       "wrongTurns": 0,
-       "firstPressRight": 3,
-       "ease": 3.8
+       "reached": 2,
+       "presses": 1,
+       "wrongTurns": 1,
+       "firstPressRight": 2,
+       "ease": 3.6
       }
      }
     }
    },
    "shrinks-and-stays": {
-    "feel": "Scrolling costs nothing: title, progress and button stay with you.",
+    "feel": "Scrolling costs nothing: the title and the button stay with you.",
     "easy": [
-     "Adding an item from row 40 with one press, without losing the place",
-     "Counting stock: number, Enter, next field, with 31 of 96 always in view"
+     "Adding a product from the last of 96 rows, with the list where it was",
+     "During a stock count, fields reached with Shift+Enter stopped below the line, never under it"
     ],
     "hard": [
-     "The search box scrolls away, only the button stays",
-     "An item added from down there lands at the top, out of sight. Only the message says so"
+     "The search box scrolls away. Only the button stays",
+     "A product added from down there lands at the top, out of sight. Only the message says so"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
      "goals": 10,
      "reached": 6,
-     "presses": 1.2,
+     "presses": 2.2,
      "wrongTurns": 2,
-     "firstPressRight": 4,
-     "ease": 4.2,
+     "firstPressRight": 8,
+     "ease": 4.6,
      "byWidth": {
       "390": {
        "goals": 5,
        "reached": 3,
-       "presses": 1.2,
+       "presses": 2.2,
        "wrongTurns": 1,
-       "firstPressRight": 2,
-       "ease": 4.2
+       "firstPressRight": 4,
+       "ease": 4.6
       },
       "1280": {
        "goals": 5,
        "reached": 3,
-       "presses": 1.2,
+       "presses": 2.2,
        "wrongTurns": 1,
-       "firstPressRight": 2,
-       "ease": 4.2
+       "firstPressRight": 4,
+       "ease": 4.6
       }
      }
     }
    },
    "title-is-a-menu": {
-    "feel": "The heading reads as a plain statement of what you see, and both halves answer a press.",
+    "feel": "The heading states exactly what you see, and both halves answer a press.",
     "easy": [
-     "Last month for one range: four presses, and the total is the first line under the heading",
-     "Changing the view kept the period, and Back undid one step"
+     "Last month in two presses, with the total right under the heading",
+     "Typing a letter in the open menu jumped to the view, and Back undid one step"
     ],
     "hard": [
-     "The period moved sideways when the view name got longer, so a second press in the same spot misses",
-     "Views are unknown until the heading is opened"
+     "Views and periods are unknown until the heading is pressed",
+     "The period moves sideways when the view name gets longer, so a second press in the same spot can miss"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
      "goals": 10,
-     "reached": 6,
-     "presses": 2.6,
-     "wrongTurns": 2,
+     "reached": 4,
+     "presses": 1.4,
+     "wrongTurns": 0,
      "firstPressRight": 6,
-     "ease": 3.6,
+     "ease": 4.4,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 3,
-       "presses": 2.6,
-       "wrongTurns": 1,
+       "reached": 2,
+       "presses": 1.4,
+       "wrongTurns": 0,
        "firstPressRight": 3,
-       "ease": 3.6
+       "ease": 4.4
       },
       "1280": {
        "goals": 5,
-       "reached": 3,
-       "presses": 2.6,
-       "wrongTurns": 1,
+       "reached": 2,
+       "presses": 1.4,
+       "wrongTurns": 0,
        "firstPressRight": 3,
-       "ease": 3.6
+       "ease": 4.4
       }
      }
     }
@@ -1192,34 +1193,34 @@
   },
   "best": [
    {
-    "for": "An ordinary page with one obvious action",
+    "for": "An ordinary page with one obvious action and a few others",
     "option": "title-and-action",
-    "why": "First press right at both widths, and the lowest header: 32 px on a desktop, 40 px on a phone."
+    "why": "The only one with the file one press away on a desktop, and the lowest header: 32 px, or 40 px on a phone."
    },
    {
-    "for": "A subject with several sections",
+    "for": "One subject with several sections",
     "option": "title-with-tabs",
-    "why": "The only one that listed deliveries with supplier and date after one press."
+    "why": "Each section, with its own main button, was one press away. No other option leads to another section."
    },
    {
     "for": "A list where counts decide the work",
     "option": "title-with-figures",
-    "why": "Two presses to reorder all six, one press to see the nine on order. It was good at both, the headline only at the first."
+    "why": "Two presses ordered all 6 that had run out, and one press each showed the 8 low on stock and the 9 on order."
    },
    {
     "for": "The same question every morning",
     "option": "title-answers",
-    "why": "One press reordered all six, the fewest presses of any option."
+    "why": "The answer was there without a press, and one press ordered all 6: the fewest of any option."
    },
    {
     "for": "Long lists and long forms",
     "option": "shrinks-and-stays",
-    "why": "The only option where a new item could be started from row 40 without scrolling back."
+    "why": "The only option where something new could be added from the last row. In the others the button was 749 px or more above the screen."
    },
    {
-    "for": "Looking at one table by view and by month",
+    "for": "One table looked at by view and by month",
     "option": "title-is-a-menu",
-    "why": "The only option that could show last month for one range, in four presses."
+    "why": "The only option that showed what sold best last month, in two presses at both widths."
    }
   ],
   "fixed": [
@@ -1294,6 +1295,60 @@
     "severity": "minor",
     "what": "After Undo the keyboard focus was lost, and searching for a status found nothing.",
     "fix": "The focus goes back to the header, and the search also reads the status."
+   },
+   {
+    "option": "shrinks-and-stays",
+    "severity": "major",
+    "what": "With the header stuck, moving the keyboard focus from one of its buttons to the next scrolled the list by about 400 px each time, so the place was lost.",
+    "fix": "The room for the header is a scroll margin on the fields and buttons in the list, no longer scroll padding on the page. The list now stays still, and fields still stop below the header."
+   },
+   {
+    "option": "title-answers",
+    "severity": "minor",
+    "what": "Reordering several rows piled up messages that covered rows on a phone.",
+    "fix": "They join into one message that counts up, with one Undo for all."
+   },
+   {
+    "option": "title-answers",
+    "severity": "minor",
+    "what": "After a row was reordered, the focus jumped back to the first row.",
+    "fix": "It goes to the row that took its place."
+   },
+   {
+    "option": "title-answers",
+    "severity": "minor",
+    "what": "On a phone the plain button came before the main one.",
+    "fix": "Reorder all comes first there."
+   },
+   {
+    "option": "title-is-a-menu",
+    "severity": "minor",
+    "what": "There was no view for what has run out, and Low stock leaves it out.",
+    "fix": "Added the shared view Out of stock."
+   },
+   {
+    "option": "title-is-a-menu",
+    "severity": "minor",
+    "what": "Choose dates opened on two weeks in November while the heading said December.",
+    "fix": "The calendar opens with the current period marked."
+   },
+   {
+    "option": "title-is-a-menu",
+    "severity": "minor",
+    "what": "The tint and the focus ring of the heading touched the words beside and below it.",
+    "fix": "More space after the joining word, and the ring is drawn inside."
+   },
+   {
+    "option": "title-with-figures",
+    "severity": "minor",
+    "what": "After reordering, the page said that nothing is out of stock, although it is only on order.",
+    "fix": "It says: Nothing left to reorder. 6 products now on order."
+   },
+   {
+    "option": "all options",
+    "severity": "minor",
+    "what": "A search never said how many it found, and a price such as 49.95abc was accepted.",
+    "fix": "The number stands beside the search box or in the heading of the list, and the price must be a number."
    }
   ]
  }

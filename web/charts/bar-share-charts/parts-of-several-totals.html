@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grouped and stacked columns: sales by category and channel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head > div:first-child { flex: 1 1 380px; min-width: 0; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .tools .ui-choice { align-items: center; gap: var(--sp-2); min-height: var(--h-md); } .tools .ui-choice > .ui-switch { order: 0; margin: 0; }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; max-width: 76ch; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head { flex-direction: column; } .head > div:first-child { flex: none; } }
+
+  /* this option */
+  .legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin: 0; } .legend > span:first-child { color: var(--text-muted); font-size: var(--fs-13); margin-right: var(--sp-1); }
+  .legend button { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: var(--h-sm); padding: 0 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); cursor: pointer; }
+  .legend button:hover { background: var(--wash-1); } .legend button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: var(--fw-medium); } .legend button::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--_s); }
+  .plot { position: relative; border-radius: var(--r-sm); user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+  .area { position: absolute; } .grid { position: absolute; font-size: 12px; line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .col { position: absolute; } .col > * { position: absolute; } .hit { inset: 0; border-radius: var(--r-sm); } .col.is-on .hit { background: var(--wash-2); }
+  .seg { background: var(--_s); } .name { font-size: 12px; line-height: 16px; } .sum { font-size: 12px; line-height: 16px; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .in { font-size: 12px; line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; } .col:not(.is-on) :is(.in, .sum) { text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 3px var(--surface); } .sum .of { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .ui-chart__tip { min-width: 200px; z-index: 3; } .ui-chart__tip p { display: flex; justify-content: space-between; gap: var(--sp-4); margin: 4px 0 0; padding-top: 4px; border-top: 1px solid var(--line); }
+  .is-moving :is(.seg, .col, .sum, .in) { transition: left 320ms var(--ease-out), top 320ms var(--ease-out), bottom 320ms var(--ease-out), width 320ms var(--ease-out), height 320ms var(--ease-out); }
+  .numbers :is(td, th) { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section class="card" aria-labelledby="t">
+    <header class="head"><div><h1 id="t"></h1><p id="sub">Net sales by category and channel, 1 January to 28 December 2026</p></div>
+      <div class="tools"><span class="ui-segment" id="mode" role="group" aria-label="Arrange the parts"><button type="button" data-value="stacked" aria-pressed="true">Stacked</button><button type="button" data-value="side" aria-pressed="false">Side by side</button><button type="button" data-value="share" aria-pressed="false">Shares</button><button type="button" data-value="table" aria-pressed="false">Table</button></span></div></header>
+    <div class="legend" id="legend" role="group" aria-label="Channel to line up"><span id="hint"></span></div>
+    <div class="plot" id="plot"><div class="grid" aria-hidden="true"></div><div class="area" aria-hidden="true"></div><div class="ui-chart__tip" hidden></div></div>
+    <div id="numbers" hidden></div>
+    <p class="foot" id="foot">6 smaller categories includes discontinued lines, where refunds were $3,180 more than sales.</p>
+  </section>
+</main>
+
+<script>
+  /* An online homewares shop: net sales from 1 January to 28 December, this year and the same days last year.
+     Every option of this type uses these numbers. Category, [by channel], [kinds with [product, 2026, 2025]]. */
+  const SHOP = [
+    ['Cookware', [178308, 52675, 71686, 8984, 6335], [['Pots and pans', [['Cast iron casserole, 26 cm', 74209, 55981], ['Stainless steel saucepan set', 49804, 43148], ['Carbon steel frying pan', 45516, 32203], ['Stockpot, 8 litres', 21436, 23840]]], ['Baking', [['Enamel roasting tray', 32158, 27548], ['Loaf tin, set of 2', 18671, 16569], ['Ceramic pie dish', 16448, 17056]]], ['Knives and boards', [['Chef\'s knife, 20 cm', 34088, 26753], ['Oak chopping board', 25658, 18917]]]]],
+    ['Bed linen', [143826, 31103, 21805, 62623, 2650], [['Duvet covers', [['Washed linen duvet cover, queen', 86846, 54031], ['Cotton percale duvet cover', 48223, 49758]]], ['Sheets', [['Linen fitted sheet, queen', 60411, 39200], ['Cotton flat sheet', 28070, 29739]]], ['Pillowcases', [['Linen pillowcase, set of 2', 38457, 32230]]]]],
+    ['Lighting', [103099, 56435, 46159, 4040, 4274], [['Table lamps', [['Ceramic table lamp', 56065, 60156], ['Rechargeable lamp', 41821, 29624]]], ['Pendants', [['Paper pendant, 45 cm', 46235, 58332], ['Glass pendant', 31732, 36424]]], ['Floor lamps', [['Tripod floor lamp', 38154, 36485]]]]],
+    ['Tableware', [84025, 43608, 45859, 8780, 3715], [['Plates and bowls', [['Stoneware dinner plate, set of 4', 56165, 47016], ['Pasta bowl, set of 4', 39788, 30081]]], ['Glasses', [['Tumbler, set of 6', 29128, 28381], ['Wine glass, set of 6', 24336, 25105]]], ['Mugs and cups', [['Stoneware mug', 36570, 27396]]]]],
+    ['Storage and laundry', [88826, 18728, 33330, 4177, 2946], [['Baskets', [['Seagrass basket, large', 47207, 34092], ['Wire basket', 18780, 19633]]], ['Laundry', [['Linen laundry hamper', 37609, 28685], ['Drying rack, folding', 26421, 20108]]], ['Jars', [['Glass storage jar, 1 litre', 17990, 14507]]]]],
+    ['Cushions and throws', [54263, 24002, 10097, 30156, 2454], [['Cushions', [['Linen cushion cover, 50 cm', 42774, 37160], ['Velvet cushion cover', 21108, 24802]]], ['Throws', [['Wool throw', 39195, 30080], ['Cotton throw', 17895, 15858]]]]],
+    ['Kitchen tools and textiles', [50046, 24350, 25607, 1961, 2074], [['Tools', [['Kitchen scales', 24326, 23170], ['Measuring set', 15162, 13934], ['Pepper mill', 23110, 21811]]], ['Textiles', [['Linen tea towel, set of 3', 26142, 24675], ['Canvas apron', 15298, 13389]]]]],
+    ['Bathroom', [51653, 14593, 11936, 3134, 1658], [['Towels', [['Waffle bath towel', 37212, 30118], ['Hand towel, set of 2', 19573, 17669]]], ['Accessories', [['Soap dish and dispenser', 14211, 12751], ['Bath mat', 11978, 10427]]]]],
+    ['Rugs', [24171, 14856, 1953, 19741, 1266], [['Wool', [['Flatwoven wool rug, 160 × 230 cm', 33426, 45094]]], ['Jute', [['Round jute rug', 18086, 20400], ['Jute hall runner', 10475, 13479]]]]],
+    ['Candles and home fragrance', [29263, 20503, 5989, 1101, 1164], [['Candles', [['Soy candle, 220 g', 31233, 0], ['Dinner candles, box of 6', 10278, 0]]], ['Fragrance', [['Reed diffuser', 16509, 0]]]]],
+    ['Outdoor dining and picnic', [14483, 4271, 2696, 206, 218], [['Outdoor', [['Picnic blanket, waterproof', 12356, 4036], ['Enamel plate, set of 4', 9518, 0]]]]],
+    ['Discontinued lines', [-2310, -870, 0, 0, 0], [['Refunds on old stock', [['Glass teapot (recalled)', -3180, 14620]]]]],
+  ];
+  const CHANNELS = [['Online store', 647994], ['Fitzroy shop', 311502], ['Marketplaces', 199758], ['Trade customers', 140254], ['Phone orders', 36963]]; // with 2025
+  const sum = (list, k = 'v') => list.reduce((t, x) => t + (k === null ? x : x[k]), 0), group = (name, parts, more) => ({ name, v: sum(parts), was: sum(parts, 'was'), parts, ...more });
+  const CATS = SHOP.map(([name, by, kinds]) => group(name, kinds.map(([kind, items]) => group(kind, items.map(([n, v, was]) => ({ name: n, v, was, kind, cat: name })))), { by }));
+  const PRODUCTS = CATS.flatMap((c) => c.parts.flatMap((k) => k.parts)), TOTAL = sum(CATS), WAS = sum(CATS, 'was');
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const dollars = (n) => `${n < 0 ? '−' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`, signed = (n) => (n > 0 ? '+' : '') + dollars(n), tick = (n) => (Math.abs(n) >= 1e6 ? `$${+(n / 1e6).toFixed(2)}m` : n ? `$${n / 1000}k` : '$0');
+  const share = (n, of = TOTAL) => { const p = n / of * 100; return n <= 0 ? '–' : p < 1 ? 'under 1%' : `${Math.round(p)}%`; };
+  const change = (v, was) => (was <= 0 ? 'New' : v < 0 ? 'Below zero' : Math.round((v / was - 1) * 100) === 0 ? '0%' : `${v > was ? '+' : '−'}${Math.abs(Math.round((v / was - 1) * 100))}%`);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Rows keep their identity: they slide to a new place, and bars grow from their old length. */
+  function flip(els, act) {
+    const old = new Map(els().map((e) => [e.dataset.k, [e.getBoundingClientRect().top, $$('[data-grow]', e).map((b) => b.offsetWidth)]])); act(); if (calm) return;
+    els().forEach((e) => { const was = old.get(e.dataset.k); if (!was) return; const d = was[0] - e.getBoundingClientRect().top; if (d) e.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+      $$('[data-grow]', e).forEach((b, i) => { const w = b.offsetWidth; if (was[1][i] !== undefined && was[1][i] !== w) b.animate([{ width: `${was[1][i]}px` }, { width: `${w}px` }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' }); }); });
+  }
+  const press = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value))), onPick = (id, fn) => document.getElementById(id)?.addEventListener('ui:change', (e) => fn(e.target.dataset.value));
+
+  /* Four parts at most: phone orders are 2% of sales, so they join trade customers. */
+  const SERIES = ['Online store', 'Fitzroy shop', 'Marketplaces', 'Trade and phone'], SAID = ['the online store', 'the Fitzroy shop', 'marketplaces', 'trade and phone'], fold = (by) => [by[0], by[1], by[2], by[3] + by[4]];
+  const ranked = CATS.slice().sort((a, b) => b.v - a.v), small = ranked.slice(6), GROUPS = [...ranked.slice(0, 6).map((c) => ({ name: c.name, v: c.v, by: fold(c.by) })), { name: '6 smaller categories', v: sum(small), by: fold(small.reduce((t, c) => t.map((x, i) => x + c.by[i]), [0, 0, 0, 0, 0])), rest: true }];
+  const plot = $('#plot'), area = $('.area', plot), grid = $('.grid', plot), tip = $('.ui-chart__tip', plot), view = { mode: 'stacked', first: 0, on: null };
+  function scale(hi, parts = 4) { const raw = hi / parts, m = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find((k) => k * m >= raw * .999) * m; return { step, top: Math.ceil(hi / step - .001) * step }; }
+  area.innerHTML = GROUPS.map((g, i) => `<div class="col" data-i="${i}"><div class="hit"></div><div class="name">${esc(g.name)}</div>${SERIES.map((_, k) => `<div class="seg ui-s${k + 1}" data-s="${k}"></div>`).join('')}<div class="sum"></div><div class="in"></div></div>`).join('');
+  $('#legend').insertAdjacentHTML('beforeend', SERIES.map((s, k) => `<button type="button" class="ui-s${k + 1}" data-s="${k}" aria-pressed="${k === 0}">${s}</button>`).join(''));
+  const cols = $$('.col', area); let place;
+  const rank = () => { const val = (g) => (view.mode === 'share' ? g.by[view.first] / g.v : view.first || view.mode === 'side' ? g.by[view.first] : g.v); return GROUPS.map((_, i) => i).sort((a, b) => (GROUPS[a].rest ? 1 : 0) - (GROUPS[b].rest ? 1 : 0) || val(GROUPS[b]) - val(GROUPS[a])); };
+  function draw(move = false) {
+    const W = plot.clientWidth; if (!W) return; const flat = W < 640, { mode, first } = view, order = [first, ...[0, 1, 2, 3].filter((k) => k !== first)], seq = rank(), n = GROUPS.length;
+    const hi = mode === 'share' ? 1 : mode === 'side' ? Math.max(...GROUPS.flatMap((g) => g.by)) : Math.max(...GROUPS.map((g) => g.v)), { step, top } = mode === 'share' ? { step: .25, top: 1 } : scale(hi, flat ? 3 : 4);
+    const slot = flat ? (mode === 'side' ? 84 : 62) : 0, H = flat ? slot * n + 22 : 372; plot.style.height = `${H}px`; plot.classList.toggle('is-moving', move && !calm);
+    const L = flat ? 0 : 48, T = flat ? 0 : 22, B = flat ? 22 : 44, long = flat ? W - (mode === 'side' ? 4 : 0) : H - T - B;
+    Object.assign(area.style, { left: `${L}px`, right: 0, top: `${T}px`, height: `${H - T - B}px` });
+    let g = ''; for (let v = 0; v <= top + 1e-9; v += step) { const p = v / top, text = mode === 'share' ? `${v * 100}%` : tick(v); g += flat ? `<span style="position:absolute;left:${p * W}px;top:0;height:${H - 22}px;border-left:1px solid ${v ? 'var(--line)' : 'var(--line-field)'}"></span><span style="position:absolute;top:${H - 17}px;${p > .95 ? 'right:0' : p ? `left:${p * W}px;transform:translateX(-50%)` : 'left:0'}">${text}</span>` : `<span style="position:absolute;left:${L}px;right:0;bottom:${B + p * long}px;border-top:1px solid ${v ? 'var(--line)' : 'var(--line-field)'}"></span><span style="position:absolute;left:0;width:${L - 10}px;text-align:right;bottom:${B + p * long - 8}px">${text}</span>`; }
+    grid.innerHTML = g; Object.assign(grid.style, { inset: 0 });
+    const cw = (W - L) / n, thick = flat ? 20 : Math.min(56, cw * .4), one = flat ? 9 : Math.min(22, (cw - 24) / 4 - 2);
+    place = { flat, cw, slot, L, seq };
+    cols.forEach((el, i) => {
+      const d = GROUPS[i], at = seq.indexOf(i); el.classList.toggle('is-on', view.on === at);
+      Object.assign(el.style, flat ? { left: 0, width: '100%', top: `${at * slot}px`, height: `${slot}px`, bottom: 'auto' } : { left: `${at * cw}px`, width: `${cw}px`, top: 0, height: '100%', bottom: 0 });
+      Object.assign($('.hit', el).style, flat ? { inset: '2px -6px' } : { inset: '-8px 2px 0' });
+      Object.assign($('.name', el).style, flat ? { left: 0, top: '8px', background: 'var(--surface)', paddingRight: '6px' } : { left: '4px', right: '4px', top: 'calc(100% + 8px)', textAlign: 'center' });
+      let run = 0; const px = (v) => v / (mode === 'share' ? d.v : 1) / top * long;
+      order.forEach((k, j) => {
+        const s = $(`[data-s="${k}"]`, el), len = Math.max(1, px(d.by[k])), a = mode === 'side' ? 0 : run, gap = mode !== 'side' && j < 3 ? 2 : 0, last = mode === 'side' || j === 3; run += len;
+        const cross = mode === 'side' ? (flat ? 30 + k * (one + 2) : (cw - (one * 4 + 6)) / 2 + k * (one + 2)) : flat ? 30 : (cw - thick) / 2, th = mode === 'side' ? one : thick;
+        Object.assign(s.style, flat ? { left: `${a}px`, width: `${Math.max(1, len - gap)}px`, top: `${cross}px`, height: `${th}px`, bottom: 'auto', borderRadius: last ? '0 3px 3px 0' : '0' } : { bottom: `${a}px`, height: `${Math.max(1, len - gap)}px`, left: `${cross}px`, width: `${th}px`, top: 'auto', borderRadius: last ? '3px 3px 0 0' : '0' });
+      });
+      const total = $('.sum', el), share1 = $('.in', el); const part = mode === 'share' ? `${Math.round(d.by[first] / d.v * 100)}%` : `$${Math.round(d.by[first] / 1000)}k`; total.innerHTML = mode === 'side' ? '' : mode === 'share' ? (flat ? part : '') : flat ? `${part} <span class="of">of $${Math.round(d.v / 1000)}k</span>` : `$${Math.round(d.v / 1000)}k`;
+      share1.textContent = flat || mode === 'side' ? '' : part; if (!flat) Object.assign(share1.style, { left: `${(cw + thick) / 2 + 5}px`, bottom: `${Math.max(2, px(d.by[first]) / 2 - 8)}px` });
+      Object.assign(total.style, flat ? { right: 0, left: 'auto', top: '8px', bottom: 'auto', background: 'var(--surface)', paddingLeft: '6px', transform: 'none' } : { left: '50%', right: 'auto', transform: 'translateX(-50%)', top: 'auto', bottom: `${run + 5}px` });
+    });
+    const names = { stacked: first ? `${SAID[first][0].toUpperCase()}${SAID[first].slice(1)} ${first > 1 ? 'sell' : 'sells'} more ${GROUPS[seq[0]].name.toLowerCase()} than any other category` : 'The online store leads in every large category', side: 'The online store leads in every large category', share: `${GROUPS[seq[0]].name} leans most on ${SAID[first]}`, table: 'The online store leads in every large category' }; $('#t').textContent = names[mode];
+    $('#hint').textContent = mode === 'side' ? 'Sort by' : flat ? 'Put first' : 'Put at the bottom'; $('#foot').textContent = `${mode === 'side' ? '' : flat ? `Each row gives the figure for ${SAID[first]}${mode === 'share' ? '' : ' and the total'}. ` : `The figure beside each column is for ${SAID[first]}${mode === 'share' ? '' : ', the one on top is the total'}. `}6 smaller categories includes discontinued lines, where refunds were $3,180 more than sales.`;
+    $$('#legend button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.s === first)));
+    const i = view.on ?? 0, d = GROUPS[seq[i]]; plot.setAttribute('aria-valuenow', i + 1); plot.setAttribute('aria-valuetext', `${d.name}: ${SERIES.map((s, k) => `${s} ${dollars(d.by[k])}`).join(', ')}, total ${dollars(d.v)}`);
+    if (view.on === null) { tip.hidden = true; return; }
+    tip.hidden = false; const top2down = mode === 'side' ? [0, 1, 2, 3] : flat ? order : order.slice().reverse(); tip.innerHTML = `<b>${esc(d.name)}</b>${top2down.map((k) => `<div class="ui-s${k + 1}">${SERIES[k]}<b>${mode === 'share' ? `${Math.round(d.by[k] / d.v * 100)}%, ` : ''}${dollars(d.by[k])}</b></div>`).join('')}<p><span>Total</span><b>${dollars(d.v)}</b></p>`;
+    const w = tip.offsetWidth; if (flat) { const y = view.on * slot + slot; Object.assign(tip.style, { left: `${(W - w) / 2}px`, top: `${y + tip.offsetHeight > H ? view.on * slot - tip.offsetHeight : y}px` }); } else { const x = L + cw * (view.on + .5), right = x + thick / 2 + 20 + (mode === 'side' ? 30 : 0); Object.assign(tip.style, { left: `${right + w > W ? x - thick / 2 - 20 - (mode === 'side' ? 30 : 0) - w : right}px`, top: '16px' }); }
+  }
+  const go = (i) => { if (i !== view.on) { view.on = i; draw(); } }, from = (e) => { const r = plot.getBoundingClientRect(), i = Math.floor(place.flat ? (e.clientY - r.top) / place.slot : (e.clientX - r.left - place.L) / place.cw); return i >= 0 && i < GROUPS.length ? i : null; };
+  Object.entries({ role: 'slider', tabindex: 0, 'aria-label': 'Sales by category and channel', 'aria-valuemin': 1, 'aria-valuemax': GROUPS.length }).forEach(([k, v]) => plot.setAttribute(k, v));
+  plot.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') go(from(e)); }); plot.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); });
+  plot.addEventListener('click', (e) => { if (e.pointerType !== 'mouse') go(from(e) === view.on ? null : from(e)); }); document.addEventListener('pointerdown', (e) => { if (view.on !== null && !plot.contains(e.target)) go(null); });
+  plot.addEventListener('focus', () => { if (plot.matches(':focus-visible')) go(view.on ?? 0); }); plot.addEventListener('blur', () => go(null));
+  plot.addEventListener('keydown', (e) => { const k = view.on ?? -1, to = { ArrowLeft: k - 1, ArrowUp: k - 1, ArrowRight: k + 1, ArrowDown: k + 1, Home: 0, End: GROUPS.length - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); go(Math.max(0, Math.min(GROUPS.length - 1, to))); } else if (e.key === 'Escape' && view.on !== null) { e.preventDefault(); go(null); } });
+  $('#legend').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; view.first = +b.dataset.s; draw(true); ui.say(`${SERIES[view.first]} first. ${GROUPS[place.seq[0]].name} is the largest.`); });
+  $('#numbers').innerHTML = `<div class="ui-tablewrap ui-tablewrap--scroll numbers" tabindex="0" role="region" aria-label="Sales by category and channel"><table class="ui-table ui-table--compact ui-table--sticky"><thead><tr><th class="is-pin">Category</th>${CHANNELS.map(([c]) => `<th class="is-num">${c}</th>`).join('')}<th class="is-num">Total</th></tr></thead><tbody>${ranked.map((c) => `<tr><th scope="row" class="is-pin" style="font-weight:400">${esc(c.name)}</th>${c.by.map((v) => `<td class="is-num">${dollars(v)}</td>`).join('')}<td class="is-num"><b>${dollars(c.v)}</b></td></tr>`).join('')}<tr><th scope="row" class="is-pin">All categories</th>${CHANNELS.map((_, k) => `<td class="is-num"><b>${dollars(sum(CATS.map((c) => c.by[k]), null))}</b></td>`).join('')}<td class="is-num"><b>${dollars(TOTAL)}</b></td></tr></tbody></table></div>`;
+  function setMode(m, move) { const t = m === 'table'; view.mode = m; press('mode', m); $('#numbers').hidden = !t; plot.hidden = t; $('#legend').hidden = t; $('#foot').hidden = t; if (t) $('#t').textContent = 'The online store leads in every large category'; else draw(move); }
+  onPick('mode', (m) => { const was = view.mode; setMode(m, was !== 'table'); });
+  if (ui.state === 'one-part-first') view.first = 1;
+  setMode({ 'side-by-side': 'side', shares: 'share', table: 'table' }[ui.state] ?? 'stacked', false);
+  new ResizeObserver(() => { if (!plot.hidden) draw(); }).observe($('.demo'));
+</script>
+</body>
+</html>

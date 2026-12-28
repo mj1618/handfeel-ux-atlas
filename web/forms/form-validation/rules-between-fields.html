@@ -66,30 +66,29 @@
 </main>
 <script>
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], el = (id) => document.getElementById(id);
-const { parse, text, addDays, addMonths } = ui.date;
+const { parse, text } = ui.date;
 const num = (v) => { const t = v.trim().replace(/[$,%\s]/g, ''); return /^\d+(\.\d+)?$/.test(t) ? +t : NaN; };
 const r2 = (n) => Math.round(n * 100) / 100, plain = (n) => n.toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0 }), cash = (n) => `$${plain(n)}`;
 const length = (a, b) => { const n = Math.round((b - a) / 864e5) + 1; return n % 7 === 0 && n < 90 ? `${n / 7} ${n === 7 ? 'week' : 'weeks'}` : `${n} ${n === 1 ? 'day' : 'days'}`; };
 
 /* One rule for each pair. ways: what each button puts in, its text, and what is said after it.
-   Every way makes the pair agree. The one that keeps what was typed last comes first. */
+   A value is only put in when it follows from what was typed. Where it would be a guess, the button (pick) opens the field instead. */
 const RULES = {
   time: { ids: ['from', 'to'], check: () => {
     const a = parse(el('from').value), b = parse(el('to').value);
     if (!a || !b) return { one: a ? 'to' : 'from', text: 'Write the date like 1 Mar 2027.' };
     if (b >= a) return { fits: `${length(a, b)} in all.` };
-    const end = addDays(addMonths(a, 1), -1);
     return { text: `<b>The end date is before the start date.</b>`, ways: [
-      { id: 'from', set: { from: text(b), to: text(a) }, label: 'Swap the dates', said: 'Dates swapped.' },
-      { id: 'to', set: { to: text(end) }, label: `End on ${text(end)}`, said: `End date changed to ${text(end)}.` }] };
+      { set: { from: text(b), to: text(a) }, label: 'Swap the dates', said: 'Dates swapped.' },
+      { pick: touched.time, label: `Pick another ${touched.time === 'to' ? 'end' : 'start'} date` }] };
   } },
   money: { ids: ['total', 'deposit'], check: () => {
     const t = num(el('total').value), d = num(el('deposit').value);
     for (const [k, v] of [['total', t], ['deposit', d]]) if (isNaN(v)) return { one: k, text: 'Write an amount, such as 500.' };
     if (d <= t) return { fits: d === t ? 'All of it is paid up front.' : `${cash(r2(t - d))} is left to pay after the deposit.` };
     return { text: `<b>The deposit is more than the total.</b>`, ways: [
-      { id: 'deposit', set: { deposit: plain(t) }, label: `Make the deposit ${cash(t)}`, said: `Deposit changed from ${cash(d)} to ${cash(t)}.` },
-      { id: 'total', set: { total: plain(d) }, label: `Make the total ${cash(d)}`, said: `Total changed from ${cash(t)} to ${cash(d)}.` }] };
+      { set: { total: plain(d), deposit: plain(t) }, label: 'Swap the amounts', said: 'Amounts swapped.' },
+      { pick: touched.money, label: `Change the ${touched.money}` }] };
   } },
   share: { ids: ['a', 'b'], check: () => {
     const a = num(el('a').value), b = num(el('b').value); for (const [k, v] of [['a', a], ['b', b]]) if (isNaN(v) || v > 100) return { one: k, text: 'Write a share from 0 to 100.' };
@@ -122,23 +121,28 @@ function paint(k) {
 }
 const atEnd = (i) => { i.focus(); if (i.type === 'text') i.setSelectionRange(i.value.length, i.value.length); }; // the cursor waits behind what is there, ready to add the missing part
 let tried = false;
-function count() { const n = KEYS.filter((k) => now[k]?.ways || now[k]?.one).length, l = el('left'); l.hidden = !tried || !n; l.textContent = n === 1 ? '1 pair still needs fixing' : `${n} pairs still need fixing`; return n; }
+function count() { const n = KEYS.filter((k) => now[k]?.ways || now[k]?.one).length, l = el('left'); l.hidden = !tried || !n; l.textContent = `Still to fix: ${KEYS.filter((k) => now[k]?.ways || now[k]?.one).map((k) => ({ time: 'dates', money: 'price', share: 'split' })[k]).join(', ')}`; return n; }
 
 /* Judged when both have an answer and you leave the one you changed. A press on a button is allowed to finish first. */
 let pressing = false;
 document.addEventListener('pointerdown', (e) => { pressing = !!e.target.closest('button'); }, true);
 for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, () => setTimeout(() => { pressing = false; }, 400), true); // on a touch screen the focus moves after the finger is up
 const form = el('form'), before = {};
-const judge = (id, force) => { const k = pairOf(id); if (el(id).value === before[id] && !force) return; before[id] = el(id).value; if (RULES[k].ids.some((x) => !el(x).value.trim()) && !tried) return; if (parse(el(id).value) && k === 'time') setValue(id, text(parse(el(id).value))); if (k === 'money' && !isNaN(num(el(id).value))) setValue(id, plain(num(el(id).value))); before[id] = el(id).value; touched[k] = id; delete undo[k]; const r = paint(k); if (k === 'money' && !now.share?.ways) paint('share'); count(); if (r.text) ui.say(r.text.replace(/<[^>]+>/g, '')); };
+const judge = (id, force) => { const k = pairOf(id); if (el(id).value === before[id] && !force) { if (now[k]?.fits) paint(k); return; } before[id] = el(id).value; if (RULES[k].ids.some((x) => !el(x).value.trim()) && !tried) return; if (parse(el(id).value) && k === 'time') setValue(id, text(parse(el(id).value))); if (k === 'money' && !isNaN(num(el(id).value))) setValue(id, plain(num(el(id).value))); before[id] = el(id).value; touched[k] = id; delete undo[k]; const r = paint(k); if (k === 'money' && !now.share?.ways) paint('share'); count(); if (r.text) ui.say(r.text.replace(/<[^>]+>/g, '')); };
 form.addEventListener('focusin', (e) => { if (pairOf(e.target.id)) before[e.target.id] ??= e.target.value; });
 form.addEventListener('focusout', (e) => { const id = e.target.id; if (!pairOf(id)) return; pressing ? document.addEventListener('click', () => setTimeout(() => judge(id)), { once: true }) : judge(id); });
 form.addEventListener('change', (e) => { if (e.target.closest('[data-ui-date]') && !parse(e.target.value)) e.stopPropagation(); }, true);
 form.addEventListener('ui:change', (e) => { const i = $('input', e.target); if (i && pairOf(i.id)) judge(i.id, true); });
 /* While two fields disagree, every key looks again, so the message goes as soon as they agree. */
-form.addEventListener('input', (e) => { const k = pairOf(e.target.id), n = now[k]; if (!n) return; touched[k] = e.target.id; if (n.ways || n.one) { if (RULES[k].check().fits) { paint(k); before[e.target.id] = e.target.value; ui.say('They agree now'); count(); } else if (n.ways) { const r = RULES[k].check(); touched[k] = e.target.id; if (r.ways) paint(k); else $('.join', box(k)).hidden = true; } } else if (undo[k]) { delete undo[k]; paint(k); } });
+form.addEventListener('input', (e) => { const k = pairOf(e.target.id), n = now[k]; if (!n) return; touched[k] = e.target.id; if (n.ways || n.one) { if (RULES[k].check().fits) { paint(k); before[e.target.id] = e.target.value; ui.say('They agree now'); count(); } else if (n.ways) { const r = RULES[k].check(); touched[k] = e.target.id; if (r.ways) paint(k); else $('.join', box(k)).hidden = true; } } else { delete undo[k]; if (RULES[k].check().fits) paint(k); else $('.fits', box(k)).style.visibility = 'hidden'; } }); // the green line follows every key, and goes at once when it is no longer true
+/* What is below moves up after an answer: the second tap of a double tap must not land on it. */
+let answered = -1e4;
+for (const t of ['mousedown', 'click']) document.addEventListener(t, (e) => { if (e.timeStamp - answered < 450 && e.detail) { e.preventDefault(); e.stopPropagation(); } }, true);
 form.addEventListener('click', (e) => {
   const w = e.target.closest('[data-way]'), u = e.target.closest('[data-undo]');
-  if (w) { const k = w.closest('.pair').dataset.pair, { set, said } = now[k].ways[w.dataset.way]; undo[k] = { was: Object.fromEntries(Object.keys(set).map((id) => [id, el(id).value])), said }; putAll(set); paint(k); if (k === 'money' && !now.share?.ways) paint('share'); count(); $('[data-undo]', box(k)).focus({ preventScroll: true }); ui.say(`${said} They agree now.`); }
+  if (w) { const k = w.closest('.pair').dataset.pair, { set, said, pick } = now[k].ways[w.dataset.way];
+    if (pick) { const f = el(pick).closest('[data-ui-date]'); if (f) $('button', f).click(); else { el(pick).focus(); el(pick).select(); } return; }
+    answered = e.timeStamp; undo[k] = { was: Object.fromEntries(Object.keys(set).map((id) => [id, el(id).value])), said }; putAll(set); paint(k); if (k === 'money' && !now.share?.ways) paint('share'); count(); $('[data-undo]', box(k)).focus({ preventScroll: true }); ui.say(`${said} They agree now.`); }
   if (u) { const k = u.dataset.undo, { was } = undo[k]; delete undo[k]; putAll(was); paint(k); if (k === 'money' && !now.share?.ways) paint('share'); count(); $('.clash', box(k))?.focus({ preventScroll: true }); }
 });
 form.addEventListener('submit', (e) => {

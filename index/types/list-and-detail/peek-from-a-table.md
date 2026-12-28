@@ -4,12 +4,12 @@
 A wide table; press a row and a panel slides over its right side.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Scanning and sorting a wide table and checking a few rows: orders, invoices, customers, bookings
 - Avoid when: People read nearly every item, or the most important columns are the last ones
 - Gains: The table keeps all its columns and its order; The panel is gone when you do not need it; Peek, or open the whole page: both from the same row; Previous and next without closing
-- Costs: The panel covers the right-hand columns; Three ways to open need explaining: press, double press, Enter; On a small laptop little of the table is left
+- Costs: The panel covers the right-hand columns, here from Nights to Asked; Three ways to open need explaining: press, double press, Enter; On a small laptop little of the table is left
 - Seen in: Notion (side peek)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/peek-from-a-table.html (add `?state=closed`, `?state=nothing-found`, `?state=item-gone`, `?state=full-page`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/peek-from-a-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/peek-from-a-table-phone.jpg)
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Press a row. The panel slides in and the row stays marked
 2. Press another row, or an arrow. The same panel changes to it
 3. Press the cross or Escape. The panel goes and the focus is on the last row
-4. Press Open full page, press the row twice, or press Enter. The item fills the page, and Back returns to the table with the panel as it was
+4. Press Open full page, press the row twice, or press Enter. The item fills the page. The browser's Back returns to the table with the panel open; the Enquiries button and Escape return to the table without it
 
 ## Behaviour
 
@@ -43,7 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Closed: the table has the whole width
 - Open: row marked, "5 of 80"
-- Nothing found: the heads stay, the reason and a button to clear under them
+- Nothing found: the reason in place of the table, and a button to clear. With a stage chosen it says how many match at other stages and offers Search every stage
 - Item gone: the panel says what it was merged into and offers to open that
 - Full page: one item, with a way back to the table
 
@@ -58,7 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The table becomes a list with two lines a row: name and time, cottage and dates with the stage. Pressing a row opens a sheet from the bottom with a handle, previous and next. It closes with the cross, by dragging it down or with Back.
+The table becomes a list with three lines a row: name and time, cottage and dates with the stage, then the subject. Pressing a row opens a sheet from the bottom with a handle, previous and next, and the name on its own line above the stage. It closes with the cross, by dragging it down or with the phone's Back.
 
 ## Accessibility
 
@@ -87,3 +87,12 @@ The table becomes a list with two lines a row: name and time, cottage and dates 
 - [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md) in Data tables: Click a row to unfold its details underneath, without leaving the table.
 - [Record page with previous and next](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
+
+## Tested by agents, not by people
+
+- Feel: A real table that lets you look closer. With the panel closed, many questions need no opening at all.
+- Reached 10 of 10 goals, 4 presses on average, ease 6 of 7
+- Easy: With the panel closed the price stands in the table: the search alone answers the phone call; Open full page is written out and gives the message more room in one press; Closing leaves row, scroll and filter as they were
+- Hard: The open panel covers the price column, so with it open the row has to be pressed to see the price; At 768 px the panel also covers part of the search and the stage filter
+- Still open: Under about 1000 px little of the table is left while the panel is open.
+- Verdict: ship

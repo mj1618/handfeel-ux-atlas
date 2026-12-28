@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context-aware prompt box</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the prompt box: the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .stage { max-width: 768px; margin: 0 auto; padding: 48px 24px; }
+  .pb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); cursor: text; }
+  .pb:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .pb.is-over { outline: 2px dashed var(--accent); outline-offset: -1px; border-color: transparent; background: var(--wash-accent); }
+  .pb__text { position: relative; }
+  .pb__in, .pb__back { display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 2px 6px; border: 0; font: inherit; font-size: var(--fs-16); line-height: 26px; letter-spacing: normal; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .pb__in { position: relative; min-height: var(--min, 56px); max-height: 212px; resize: none; outline: 0; background: none; color: var(--text); overflow-y: hidden; scrollbar-width: thin; }
+  .pb__in::placeholder { color: var(--text-muted); opacity: 1; }
+  .pb__back { position: absolute; inset: 0; overflow: hidden; color: transparent; pointer-events: none; } .pb__back mark { padding: 3px 0; font-weight: inherit; text-decoration: none; box-shadow: none; border-radius: 4px; color: transparent; background: color-mix(in oklab, var(--accent) 16%, var(--surface)); }
+  .pb__foot { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; min-height: 32px; } .pb__foot > * { flex: none; }
+  .pb__start, .pb__end { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; } .pb__start { flex: 1 1 auto; } .pb__start .ui-btn--ghost, .pb__end .ui-btn--ghost { color: var(--text-muted); }
+  .pb__count { margin-right: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .pb__count.is-bad { color: var(--bad); font-weight: var(--fw-medium); }
+  .pb__send.is-stop { width: auto; padding-inline: 12px; }
+  .pb__note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 20px; margin: 8px 0 0; padding-inline: 4px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .pb__note:empty { display: none; } .pb__note .ui-icon { flex: none; } .pb__note.is-bad { color: var(--bad); } .pb__note.is-warn .ui-icon { color: var(--warn); }
+  .pb__note span { min-width: 0; } .pb__note > .ui-icon + span { max-width: calc(100% - 28px); }
+  .words { border: 0; padding: 2px 0; background: none; font: inherit; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; min-height: 24px; text-align: left; } .words:hover { text-decoration-color: currentColor; }
+  .tray { display: flex; flex-wrap: wrap; gap: 6px; } .tray[hidden] { display: none; }
+  .tray .ui-token { height: 30px; max-width: 100%; gap: 6px; font-weight: var(--fw-regular); } .tray .ui-token > .ui-icon { width: 16px; height: 16px; flex: none; color: var(--text-muted); } .tray .ui-token > button { height: 30px; } .tray .ui-token > span { overflow: hidden; text-overflow: ellipsis; } .tray .ui-token small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .tray .ui-token--bad :is(small, .ui-icon) { color: var(--bad); }
+  /* ---- questions and answers ---- */
+  .talk { display: flex; flex-direction: column; gap: var(--sp-5); min-width: 0; } .talk:empty { display: none; }
+  .talk .ui-bubble--me { max-width: 88%; white-space: pre-wrap; } .talk .ui-bubble--me small { display: block; font-size: var(--fs-13); opacity: 1; }
+  .reply { display: grid; gap: var(--sp-3); line-height: 1.55; min-width: 0; } .reply p { margin: 0; max-width: 66ch; overflow-wrap: anywhere; } .reply ul { margin: 0; } .reply .ui-list { border-block: 1px solid var(--line); }
+  .reply blockquote { margin: 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); }
+  .doing { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .from { font-size: var(--fs-13); color: var(--text-muted); }
+  .room { display: grid; grid-template-rows: 1fr auto; min-height: 100dvh; max-width: 768px; margin: 0 auto; padding: 32px 24px 0; gap: 24px; } .room[hidden] { display: none; }
+  .room > .talk { align-self: end; } .room > .dock { position: sticky; bottom: 0; padding-bottom: 20px; background: var(--surface); min-width: 0; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px; } .room { padding: 24px 16px 0; } .room > .dock { padding-bottom: 12px; } .words { min-height: 44px; } .tray .ui-token, .tray .ui-token > button { height: 40px; } .tray .ui-token > button { width: 36px; } }
+  /* ---- this option ---- */
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 420px; min-height: 100dvh; }
+  .rec { padding: 32px; min-width: 0; } .rec__top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 16px; margin-bottom: 20px; } .rec__name { flex: 1 1 260px; min-width: 0; } .rec__top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .rec__top h1:focus { outline: 0; } .rec__top p { margin: 4px 0 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .rec tr.is-on td { background: var(--wash-accent); }
+  .side { display: grid; grid-template-rows: auto 1fr auto; height: 100dvh; position: sticky; top: 0; border-left: 1px solid var(--line); min-width: 0; } .side h2 { margin: 0; padding: 32px 20px 12px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .side__talk { overflow-y: auto; padding: 0 20px; display: grid; align-content: end; min-height: 0; } .side__talk > .talk { padding-block: 12px; } .side__box { padding: 8px 20px 20px; }
+  .about { display: inline-flex; align-items: center; max-width: 100%; border-radius: var(--r-md); background: var(--wash-accent); color: var(--text); font-size: var(--fs-13); } .about button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; border-radius: var(--r-md); } .about__what { min-width: 0; padding: 0 4px 0 10px; } .about__what span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .about__what b { font-weight: var(--fw-medium); } .about__off { flex: none; width: 32px; justify-content: center; padding: 0; color: var(--text-muted) !important; } .about button:hover { background: var(--wash-2); }
+  .about .ui-icon { width: 16px; height: 16px; flex: none; }
+  .reads { width: min(340px, calc(100vw - 16px)); } .reads h3 { margin: 0 0 8px; font-size: var(--fs-14); } .reads ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; } .reads li { display: grid; grid-template-columns: 20px 1fr; gap: 8px; } .reads .ui-icon { width: 16px; height: 16px; margin-top: 2px; } .reads li.is-no { color: var(--text-muted); }
+  @media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); min-height: 0; } .rec { padding: 20px 16px 24px; } .side { height: auto; position: static; display: block; border: 0; } .side h2 { display: none; } .side__talk { overflow: visible; padding: 0 16px; } .side__box { position: sticky; bottom: 0; padding: 8px 16px 12px; background: var(--surface); border-top: 1px solid var(--line); } .about button { min-height: 44px; } .about__off { width: 44px; } .split { min-height: 100dvh; grid-template-rows: 1fr auto; } .side { display: contents; } .side__talk { order: 2; } .side__box { order: 3; } }
+</style>
+</head>
+<body>
+<main class="split">
+<!-- handfeel:component:start -->
+  <section class="rec" id="rec" aria-label="Customer"></section>
+  <section class="side" aria-label="Ask"><h2>Ask</h2><div class="side__talk" id="scroll" tabindex="-1"><div class="talk" id="talk"></div></div><div class="side__box" id="dock"></div></section>
+<!-- handfeel:component:end -->
+</main>
+<div class="ui-popover reads" id="reads" popover aria-labelledby="reads-h"></div>
+<script>
+/* ---- the business: Northside Supplies, a wholesaler. The same customers, invoices and sales in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money } = ui;
+const HOTEL = 'The Royal Hotel and Conference Centre at Port Melbourne';
+const OVERDUE = [['INV-2031', 'Marchetti Catering', 4290, '30 November', 28], ['INV-2033', 'Delacroix Interiors', 1145, '4 December', 24], ['INV-2037', 'Okafor and Daughters', 1860.5, '9 December', 19], ['INV-2038', 'Banksia Dental Group', 640, '11 December', 17], ['INV-2040', 'Bellbird Primary School', 932, '18 December', 10], ['INV-2042', HOTEL, 6415, '21 December', 7], ['INV-2043', 'Kestrel Cycles', 318.4, '23 December', 5], ['INV-2044', 'Tran Family Bakery', 275, '24 December', 4]].map(([no, who, sum, due, late]) => ({ no, who, sum, due, late }));
+const OWED = OVERDUE.reduce((n, i) => n + i.sum, 0);
+const MONTHS = ui.date.MONTHS, BUYERS = [[HOTEL, 5200], ['Marchetti Catering', 3600], ['Okafor and Daughters', 1700], ['Delacroix Interiors', 1100], ['Bellbird Primary School', 900], ['Banksia Dental Group', 620], ['Tran Electrical', 450], ['Kestrel Cycles', 340], ['Tran Family Bakery', 260]];
+const SEASON = [.9, .92, 1, .98, 1.02, .95, .97, 1.04, 1.06, 1.1, 1.18, 1.05];
+/* What a customer bought in a month of 2026, without GST. No customer means all of them. */
+const sales = (month, who) => BUYERS.reduce((n, [name, base], c) => n + (who && who !== name ? 0 : Math.round(base * SEASON[month] * (1 + ((c * 7 + month * 11) % 9 - 4) / 50))), 0);
+const whoIn = (q) => { const t = q.toLowerCase(); return BUYERS.find(([n]) => t.includes(n.toLowerCase()))?.[0] ?? BUYERS.find(([n]) => t.includes(n.split(' ')[n.startsWith('The ') ? 1 : 0].toLowerCase()))?.[0]; };
+const days = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;
+const reminder = (i) => `Hello, invoice ${i.no} for ${money(i.sum)} was due on ${i.due} and is still open. Could you tell us when to expect the payment? If it is already on its way, please ignore this.`;
+
+/* A prepared answer. Blocks: text with **strong** words, { quote }, { rows: [[name, detail, amount]] }, { from }. */
+function answer(q) {
+  const t = q.toLowerCase(), who = whoIn(q), of = OVERDUE.find((i) => i.who === who);
+  if (/remind|draft|write|letter|email/.test(t)) { const i = of ?? OVERDUE[0]; return ['Here is a draft. I have not sent it.', { quote: reminder(i) }, { from: `From ${i.no}` }]; }
+  if (/compare|sales|sold|sell|revenue|best/.test(t)) {
+    const said = MONTHS.map((m, i) => [t.indexOf(m.toLowerCase()), i]).filter(([at]) => at >= 0).sort((a, b) => a[0] - b[0]).map(([, i]) => i), [a, b] = [said[0] ?? 11, said[1] ?? Math.max(0, (said[0] ?? 11) - 1)], x = sales(a, who), y = sales(b, who), up = Math.round((x / y - 1) * 100);
+    return [`**${MONTHS[a]} came to ${money(x)}${a === 11 ? ' so far' : ''}, ${up === 0 ? 'about the same as' : `${Math.abs(up)}% ${up > 0 ? 'more' : 'less'} than`} ${MONTHS[b]}.**`, { rows: [[MONTHS[a], a === 11 ? '1 to 28 December' : '2026', money(x)], [MONTHS[b], '2026', money(y)]] }, { from: `${who ?? 'All customers'}, without GST` }];
+  }
+  if (/this week|coming|go(es)? out/.test(t)) return ['**2 invoices fall due this week, $2,090.00 together.**', { rows: [['Bellbird Primary School', 'INV-2046, due Thursday', '$880.00'], ['Banksia Dental Group', 'INV-2047, due Thursday', '$1,210.00']] }, { from: 'From your invoices, today' }];
+  if (who && /owe|late|overdue|pay|paid/.test(t)) return of ? [`**${who} owes ${money(of.sum)}, ${days(of.late)} late.**`, { from: `From ${of.no}, due ${of.due}` }] : [`**${who} has nothing overdue.**`, { from: 'From your invoices, today' }];
+  if (/overdue|owe|late|chase|call|unpaid|paid/.test(t)) { const top = [...OVERDUE].sort((a, b) => b.sum - a.sum).slice(0, 3); return [`**${OVERDUE.length} invoices are overdue, ${money(OWED)} in all.** Call the Royal Hotel first: it owes the most. Marchetti Catering has been late the longest.`, { rows: top.map((i) => [i.who, `${i.no}, ${days(i.late)} late`, money(i.sum)]) }, { from: 'The 3 largest of 8. From your invoices, today' }]; }
+  return ['I could not find that in your invoices, customers or sales, so I would only be guessing.', 'Name a customer, an invoice or a month and I will look again.'];
+}
+const strong = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const block = (b) => typeof b === 'string' ? `<p>${strong(b)}</p>` : b.quote ? `<blockquote>${esc(b.quote)}</blockquote>` : b.from ? `<p class="from">${esc(b.from)}</p>` : `<ul class="ui-list ui-list--flush">${b.rows.map(([n, d, a]) => `<li class="ui-list__row"><span class="ui-two"><span>${esc(n)}</span><small>${esc(d)}</small></span><span class="ui-list__end ui-num">${esc(a)}</span></li>`).join('')}</ul>`;
+/* The question, then the answer, piece by piece. stop() keeps what is there; carryOn() writes the rest. */
+function ask(talk, q, { about = '', blocks = answer(q), doing = 'Looking through your invoices', done, now } = {}) {
+  if (q) talk.insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${esc(q)}${about ? `<small>${esc(about)}</small>` : ''}</div>`);
+  const el = document.createElement('div'); el.className = 'reply'; talk.append(el);
+  if (now) { el.innerHTML = blocks.map(block).join(''); return { el, stop() {} }; }
+  el.innerHTML = `<p class="doing"><span class="ui-spinner" aria-hidden="true"></span>${esc(doing)}</p>`; ui.say(doing);
+  let at = 0, timer; const show = () => scrollTo({ top: document.documentElement.scrollHeight });
+  const step = () => {
+    $('.doing', el)?.remove();
+    if (at < blocks.length) { el.insertAdjacentHTML('beforeend', block(blocks[at++])); show(); timer = setTimeout(step, 700); } else { ui.say('The answer is ready.'); done?.(true); }
+  };
+  timer = setTimeout(step, 1400); show();
+  return { el, stop() { clearTimeout(timer); $('.doing', el)?.remove(); el.insertAdjacentHTML('beforeend', `<p class="from">You stopped it here. <button class="words" type="button">Carry on</button></p>`); const more = el.lastElementChild; $('button', more).onclick = () => { more.remove(); done?.(false); step(); }; ui.say('Stopped. What was written is kept.'); done?.(true); } };
+}
+
+/* The box. Grows with the text, sends with Enter, and its Send button becomes Stop while an answer is on its way. */
+function promptBox(host, o) {
+  host.innerHTML = `<form class="pb" novalidate><div class="tray" hidden></div><div class="pb__text"><div class="pb__back" aria-hidden="true"></div><textarea class="pb__in" rows="1" aria-label="${esc(o.label)}" placeholder="${esc(o.placeholder)}" spellcheck="true"></textarea></div>${o.inside ?? ''}<div class="pb__foot"><div class="pb__start">${o.start ?? ''}</div><span class="pb__count" hidden></span><div class="pb__end">${o.end ?? ''}<button class="ui-btn ui-btn--primary ui-btn--icon pb__send" aria-label="Send">${icon('arrow-up')}</button></div></div></form><div class="pb__note" role="status"></div>`;
+  const form = $('.pb', host), input = $('.pb__in', host), back = $('.pb__back', host), send = $('.pb__send', host), count = $('.pb__count', host), note = $('.pb__note', host), tray = $('.tray', host);
+  const touch = matchMedia('(pointer: coarse)'); let since = 0;
+  const box = {
+    form, input, send, tray, busy: false, blocked: false, limit: o.limit ?? 4000, marks: () => [],
+    get text() { return input.value.trim(); }, get over() { return Math.max(0, input.value.length - box.limit); },
+    set(text, caret = true) { input.value = text; if (caret) { input.focus({ preventScroll: true }); input.setSelectionRange(text.length, text.length); } box.draw(); },
+    note(html, kind = '') { note.className = `pb__note${kind ? ` is-${kind}` : ''}`; html = html.replaceAll('</span><button', '</span> <button'); if (note.innerHTML !== html) note.innerHTML = html; },
+    paint(marks = box.marks()) { let html = '', at = 0; for (const m of marks) { html += `${esc(input.value.slice(at, m.start))}<mark${m.style ? ` style="${m.style}"` : ''}>${esc(input.value.slice(m.start, m.end))}</mark>`; at = m.end; } back.innerHTML = `${html}${esc(input.value.slice(at))}\n`; back.scrollTop = input.scrollTop; },
+    draw() {
+      input.style.height = 'auto'; const h = input.scrollHeight; if (h) { input.style.height = `${Math.min(212, h)}px`; input.style.overflowY = h > 212 ? 'auto' : 'hidden'; }
+      const n = input.value.length; count.hidden = n < box.limit * .9; count.textContent = `${n.toLocaleString('en-AU')} of ${box.limit.toLocaleString('en-AU')}`; count.classList.toggle('is-bad', !!box.over);
+      if (box.busy) send.removeAttribute('aria-disabled'); else send.setAttribute('aria-disabled', !(input.value.trim() || box.canSendEmpty) || !!box.over || !!box.blocked);
+      box.paint(box.over ? [{ start: box.limit, end: n, style: 'background:color-mix(in oklab, var(--bad) 22%, var(--surface))' }] : box.marks());
+    },
+    work(on) { box.busy = on; since = Date.now(); send.classList.toggle('is-stop', on); send.classList.toggle('ui-btn--primary', !on); send.classList.toggle('ui-btn--icon', !on); send.innerHTML = on ? `${icon('stop')}<span>Stop</span>` : icon('arrow-up'); send.setAttribute('aria-label', on ? 'Stop' : 'Send'); box.draw(); },
+    submit() { if (box.busy) return o.whileBusy?.(box); if (!input.value.trim() && !box.canSendEmpty) return input.focus(); if (box.over || box.blocked) return o.refused?.(box); o.send?.(input.value.trim(), box); },
+    stop() { if (Date.now() - since > 600) o.stop?.(box); }, // a double press on Send must not land on Stop
+  };
+  form.onsubmit = (e) => { e.preventDefault(); if (box.busy) box.stop(); else box.submit(); };
+  input.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.isComposing || o.listOpen?.()) return; // an open list takes Enter and Escape
+    if (e.key === 'Enter' && !e.shiftKey && !touch.matches) { e.preventDefault(); if (!e.repeat) box.submit(); }
+    else if (e.key === 'Escape' && box.busy) { e.preventDefault(); box.stop(); }
+  });
+  input.addEventListener('input', () => { o.typed?.(box); box.draw(); });
+  input.addEventListener('scroll', () => { back.scrollTop = input.scrollTop; });
+  form.addEventListener('click', (e) => { if (!e.target.closest('button, a, input, textarea, .tray, [role]')) input.focus(); });
+  let w = 0; new ResizeObserver(() => { if (input.clientWidth !== w) { w = input.clientWidth; box.draw(); } }).observe(input);
+  box.draw(); return box;
+}
+const token = (o) => `<span class="ui-token${o.bad ? ' ui-token--bad' : ''}" data-id="${esc(o.id)}">${icon(o.icon, 'sm')}<span>${esc(o.name)}${o.small ? ` <small>${esc(o.small)}</small>` : ''}</span><button type="button" data-off aria-label="Remove ${esc(o.name)}">${icon('x', 'sm')}</button></span>`;
+
+/* ---- this option ---- */
+const RECORDS = [
+  { name: 'Marchetti Catering', terms: 30, notes: 2, inv: [['INV-2045', 1120, 'Due 11 January', ''], ['INV-2031', 4290, '28 days late', 'bad'], ['INV-2018', 3875, 'Paid 12 days late', ''], ['INV-2004', 2940, 'Paid 9 days late', ''], ['INV-1989', 3310, 'Paid 6 days late', '']], how: '**Late, and later each time.** The last three came 6, 9 and then 12 days after the due date. INV-2031 is 28 days late now.' },
+  { name: 'Okafor and Daughters', terms: 14, notes: 0, inv: [['INV-2037', 1860.5, '19 days late', 'bad'], ['INV-2022', 1420, 'Paid 4 days late', ''], ['INV-2007', 980, 'Paid on time', '']], how: '**Usually on time, or a few days late.** INV-2037 is the exception: it is 19 days late now.' },
+  { name: HOTEL, terms: 30, notes: 1, inv: [['INV-2048', 2980, 'Due 18 January', ''], ['INV-2042', 6415, '7 days late', 'bad'], ['INV-2021', 5730, 'Paid on time', ''], ['INV-2009', 6102.5, 'Paid on time', '']], how: '**On time, as a rule.** INV-2042 is the first late one this year, by 7 days so far.' },
+];
+let at = 0, picked = new Set(), off = false, held = null, run; // held: what the box is about once somebody has started to type
+const open = (r) => r.inv.filter((i) => !i[2].startsWith('Paid')), sum = (l) => l.reduce((n, i) => n + i[1], 0), limited = () => ui.state === 'limited-access';
+const here = () => ({ r: RECORDS[at], rows: [...picked].sort().reverse() }), title = (c) => (c.rows.length ? `${c.rows.length === 1 ? c.rows[0] : `${c.rows.length} invoices`} of ${c.r.name}` : c.r.name);
+const now = () => (off ? null : held ?? here());
+const box = promptBox($('#dock'), {
+  label: 'Your question', placeholder: '', end: '',
+  typed: () => { if (box.text && !held && !off) held = here(); if (!box.text) held = null; draw(); },
+  whileBusy: () => box.note('An answer is being written. Stop it first, or wait a moment.'), stop: () => run?.stop(),
+  send(text) {
+    const c = now(); held = null; box.set(''); draw(); box.work(true);
+    run = ask($('#talk'), text, { about: c ? `About ${title(c)}` : 'About the whole business', doing: c ? `Reading ${title(c)}` : undefined, blocks: reply(text, c), done: (end) => { box.work(!end); down(); } }); down();
+  },
+});
+const down = () => { const s = $('#scroll'); s.scrollTop = s.scrollHeight; }; new MutationObserver(down).observe($('#talk'), { childList: true, subtree: true });
+function reply(q, c) {
+  const t = q.toLowerCase(), named = whoIn(q);
+  if (!c) return /\b(they|their|them|this|these|it|he|she)\b/.test(t) && !named ? ['I do not know who you mean, because this question is not about the page you are on.', 'Name a customer, or put the page back above your question.'] : answer(q);
+  if (named && named !== c.r.name) return answer(q);
+  const money_ = limited(), rows = c.rows.length ? c.r.inv.filter((i) => c.rows.includes(i[0])) : open(c.r), late = c.r.inv.find((i) => i[3]);
+  if (money_ && /pay|late|owe|add|total|sum|invoice|remind/.test(t)) return ['Your role cannot see invoices, so I did not read them and cannot answer that.', 'Somebody with access to Invoices can ask it here.'];
+  if (/remind|draft|write|letter|email/.test(t)) { const i = OVERDUE.find((x) => x.who === c.r.name); return ['Here is a draft. I have not sent it.', { quote: reminder(i) }, { from: `From ${i.no}` }]; }
+  if (/add up|total|sum|together|owe|how much/.test(t)) return [`**${money(sum(rows))}${c.rows.length ? ' together' : ' is still open'}.**`, { rows: rows.map((i) => [i[0], i[2], money(i[1])]) }, { from: c.rows.length ? 'The invoices you ticked' : `Open invoices of ${c.r.name}` }];
+  if (/pay|late|time|usual|reliable/.test(t)) return [c.r.how, { from: `From ${c.r.inv.length} invoices of ${c.r.name}` }];
+  return [`I can only read what is on this page: ${money_ ? 'contact details and notes' : `${c.r.inv.length} invoices, contact details and notes`} of ${c.r.name}. I found nothing there about that.`, 'Take the customer off to ask about everything.'];
+}
+function draw() {
+  const c = now(), h = here();
+  box.input.placeholder = c ? (c.rows.length ? 'What do these add up to?' : limited() ? 'Ask about this customer' : 'How late do they usually pay?') : 'Which invoices are overdue?';
+  box.tray.hidden = false;
+  box.tray.innerHTML = c ? `<span class="about"><button class="about__what" type="button" data-ui-popover="reads" aria-label="About ${esc(title(c))}. Show what is read">${icon(c.rows.length ? 'receipt' : 'user', 'sm')}<span>About <b>${esc(title(c))}</b></span></button><button class="about__off" type="button" aria-label="Do not use ${esc(title(c))}">${icon('x', 'sm')}</button></span>`
+    : `<button class="ui-btn ui-btn--sm" type="button" data-on>${icon('plus')}Ask about ${esc(h.r.name.length > 24 ? 'this customer' : h.r.name)}</button>`;
+  const moved = c && held && title(held) !== title(h);
+  box.note(moved ? `${icon('info', 'sm')}<span>You have moved to ${esc(title(h))}. This question is still about ${esc(title(held))}.</span><button class="words" type="button" data-swap>Ask about ${esc(h.rows.length ? 'the ticked invoices' : h.r.name.length > 24 ? 'this customer' : h.r.name)}</button>` : !c ? '<span>Asking about the whole business, not this page.</span>' : '', moved ? 'warn' : '');
+  box.draw();
+}
+$('#dock').addEventListener('click', (e) => {
+  if (e.target.closest('.about__off')) { off = true; held = null; } else if (e.target.closest('[data-on]')) { off = false; held = null; } else if (e.target.closest('[data-swap]')) held = here(); else return;
+  if (off) picked.clear(); draw(); if (off) record(); box.input.focus();
+});
+$('#dock').addEventListener('click', (e) => { if (!e.target.closest('.about__what')) return; const c = now(), n = c.rows.length || c.r.inv.length;
+  const yes = limited() ? ['Contact details', 'Payment terms'] : [c.rows.length ? `${c.rows.join(', ')}` : `${n} invoices, with dates and payments`, ...(c.rows.length ? [] : ['Contact details and terms', c.r.notes ? `${c.r.notes} ${c.r.notes === 1 ? 'note' : 'notes'}` : 'Notes (there are none)'])], no = limited() ? ['Invoices: your role cannot see them', 'Bank details'] : ['Bank details', 'Emails'];
+  $('#reads').innerHTML = `<h3 id="reads-h">What it reads for this question</h3><ul>${yes.map((x) => `<li>${icon('check')}<span>${esc(x)}</span></li>`).join('')}${no.map((x) => `<li class="is-no">${icon('eye-off')}<span>Not ${esc(x[0].toLowerCase() + x.slice(1))}</span></li>`).join('')}</ul>`; }, true);
+function record(focus) {
+  const r = RECORDS[at];
+  $('#rec').innerHTML = `<div class="rec__top"><div class="rec__name"><h1 tabindex="-1">${esc(r.name)}</h1><p>${limited() ? `Pays within ${r.terms} days` : `Owes ${money(sum(open(r)))}, pays within ${r.terms} days`}</p></div><span class="ui-btn-group"><button class="ui-btn ui-btn--icon" data-go="-1" aria-label="Customer before">${icon('chevron-left')}</button><button class="ui-btn ui-btn--icon" data-go="1" aria-label="Next customer">${icon('chevron-right')}</button></span></div>${limited() ? `<div class="ui-empty">${icon('lock')}<h3>Your role cannot see invoices</h3><p>Ask an administrator for access to Invoices.</p></div>`
+    : `<table class="ui-table"><thead><tr><th class="is-check"><span class="ui-sr">Tick</span></th><th>Invoice</th><th class="is-num">Amount</th></tr></thead><tbody>${r.inv.map((i) => `<tr class="${picked.has(i[0]) ? 'is-on' : ''}"><td class="is-check"><input class="ui-check" type="checkbox" value="${i[0]}" aria-label="Tick ${i[0]}" ${picked.has(i[0]) ? 'checked' : ''}></td><td><span class="ui-two"><span>${i[0]}</span><small>${i[3] ? `<span class="ui-badge ui-badge--bad">${i[2]}</span>` : i[2]}</small></span></td><td class="is-num">${money(i[1])}</td></tr>`).join('')}</tbody></table>`}`;
+  if (focus) $(`[data-go="${focus}"]`)?.focus();
+}
+$('#rec').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (!b) return; at = (at + +b.dataset.go + RECORDS.length) % RECORDS.length; picked.clear(); if (!box.text) off = false; record(b.dataset.go); draw(); ui.say(RECORDS[at].name); });
+$('#rec').addEventListener('change', (e) => { const i = e.target; i.checked ? picked.add(i.value) : picked.delete(i.value); i.closest('tr').classList.toggle('is-on', i.checked); if (!box.text) { off = false; held = null; } draw(); });
+const start = () => {
+  at = 0; picked.clear(); off = false; held = null; $('#talk').innerHTML = ''; box.input.value = '';
+  if (ui.state === 'rows-ticked') picked = new Set(['INV-2045', 'INV-2031']);
+  if (ui.state === 'moved-on') { held = here(); at = 1; box.input.value = 'How late do they usually pay?'; }
+  if (ui.state === 'without-the-page') off = true;
+  if (ui.state === 'default') ask($('#talk'), 'How late do they usually pay?', { about: 'About Marchetti Catering', now: true, blocks: reply('How late do they usually pay?', here()) });
+  record(); draw();
+};
+document.addEventListener('ui:state', start); addEventListener('DOMContentLoaded', start);
+</script>
+</body>
+</html>

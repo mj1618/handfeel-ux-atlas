@@ -198,6 +198,7 @@
   addEventListener('popstate', () => {
     // Back closes what lies over the page first, and leaves the page where it is
     const over = $$('dialog[open], [popover="auto"]:popover-open, [popover=""]:popover-open'); if (over.length) { over.forEach((d) => (d.popover === null ? ui.close(d) : d.hidePopover())); history.pushState(null, '', `#${key()}`); return; }
+    if (!document.dispatchEvent(new CustomEvent('leaving', { cancelable: true }))) { history.pushState(null, '', `#${key()}`); return; }
     go(location.hash || '#orders', { back: true, silent: true });
   });
   document.addEventListener('click', (e) => {
@@ -285,6 +286,7 @@
   $$('[data-side]').forEach((b) => { b.onclick = () => at.id && show(side.hidden); });
   $('#shut').onclick = () => show(false); $('#widen').onclick = () => { wide = !wide; lay(); };
   side.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); show(false); } });
+  document.addEventListener('leaving', (e) => { if (phone.matches && !side.hidden) { e.preventDefault(); show(false); } });
   side.addEventListener('ui:change', () => { $('#write').hidden = $('#t-notes').getAttribute('aria-selected') !== 'true'; });
 
   field.onfocus = () => side.classList.add('is-writing');

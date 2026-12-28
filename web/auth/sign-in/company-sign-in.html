@@ -31,6 +31,7 @@
   .foot { color: var(--text-muted); }
   .textbtn { position: relative; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
   .textbtn::before { content: ""; position: absolute; inset: -4px -2px; }
+  @media (max-width: 640px) { .textbtn::before { inset: -12px -4px; } }
   .long { overflow-wrap: anywhere; }
   .ui-btn[aria-busy="true"] { color: transparent; }
   .you { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border-radius: var(--r-md); background: var(--bg); }
@@ -186,7 +187,7 @@
     <form novalidate data-do="signin">${emailField({ focus: !now.email })}${passwordField({ focus: !!now.email })}<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="submit">Sign in</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--lg ui-btn--block" data-do="cancel">${I('arrow-left')}Back to SSO</button></form>`;
   acts.signin = (form, b) => {
     const i = $('#email'), p = $('#password'), email = readEmail(i); if (!email) return;
-    if (co() && !co().passwords) { complain(i, `${co().name} signs in with SSO only. Go back to SSO.`); return; }
+    if (co() && !co().passwords) { complain(i, `${co().name} uses SSO, not a password.`); return; }
     if (!p.value) { complain(p, 'Enter your password.'); return; }
     work(b, () => { if (known[email]?.password === p.value) { arrive(); return; } b.removeAttribute('aria-busy'); form.querySelectorAll('input').forEach((x) => { x.readOnly = false; }); p.value = ''; complain(p, 'That email and password do not match.'); });
   };

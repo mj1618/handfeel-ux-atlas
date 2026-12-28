@@ -43,8 +43,9 @@
   @keyframes no { 25% { translate: -6px 0; } 50% { translate: 5px 0; } 75% { translate: -3px 0; } }
   .word { min-height: 40px; margin: -10px 0 -8px; display: grid; place-items: center; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: balance; } .word.is-bad { color: var(--bad); font-weight: var(--fw-medium); }
   .keys { display: grid; grid-template-columns: repeat(3, 76px); gap: 10px; } .keys button { height: 56px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); font-size: var(--fs-20); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; cursor: pointer; display: grid; place-items: center; touch-action: manipulation; } .keys button:hover { background: var(--wash-1); } .keys button:active { background: var(--wash-3); }
-  .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 248px; } .ways:has(> :only-child) { grid-template-columns: 1fr; }
+  .ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 248px; } .ways .ui-btn { padding-inline: 8px; } .ways .ui-btn--ghost { grid-column: 1 / -1; }
   .staff { width: 100%; text-align: left; border-block: 1px solid var(--line); } .staff .ui-list__row { width: 100%; border-inline: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+  .also { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
   #v-pass form { width: 100%; display: grid; gap: var(--sp-4); text-align: left; }
 
   .top { display: flex; align-items: center; gap: var(--sp-3); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); } .top .brand { flex: 1; min-width: 0; }
@@ -69,10 +70,10 @@
       <div class="pin" id="pin"><i></i><i></i><i></i><i></i><input id="digits" type="password" inputmode="none" autocomplete="off" maxlength="4" aria-describedby="word"></div>
       <p class="word" id="word" role="status"></p>
       <div class="keys" id="keys" role="group" aria-label="Number pad"></div>
-      <div class="ways"><button class="ui-btn ui-btn--lg" type="button" id="finger"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.500 14.500c.8-1.600 1-3 1-4.500a4.500 4.500 0 0 1 9 0c0 2.200-.2 4.200-1 6M10 10c0 3-.6 5-1.800 7M7.700 10a2.300 2.300 0 0 1 4.600 0c0 2.800-.4 5-1.300 7.300M3 11.200c.1-.5.100-.9.100-1.400a6.900 6.900 0 0 1 11.300-5.300M16.300 6.900c.4.900.6 1.900.6 3 0 1.300-.1 2.500-.3 3.700" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg><span>Fingerprint</span></button><button class="ui-btn ui-btn--lg" type="button" id="someone">Someone else</button></div></section>
+      <div class="ways"><button class="ui-btn ui-btn--lg" type="button" id="finger"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.500 14.500c.8-1.600 1-3 1-4.500a4.500 4.500 0 0 1 9 0c0 2.200-.2 4.200-1 6M10 10c0 3-.6 5-1.800 7M7.700 10a2.300 2.300 0 0 1 4.600 0c0 2.800-.4 5-1.300 7.300M3 11.200c.1-.5.100-.9.100-1.400a6.900 6.900 0 0 1 11.300-5.300M16.300 6.900c.4.900.6 1.900.6 3 0 1.300-.1 2.500-.3 3.700" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg><span>Fingerprint</span></button><button class="ui-btn ui-btn--lg" type="button" id="someone">Someone else</button><button class="ui-btn ui-btn--ghost" type="button" id="use-pw">Forgot your PIN? Use your password</button></div></section>
     <section id="v-staff" hidden><div><h1 tabindex="-1">Who is at the counter?</h1><p class="ui-muted" style="margin-top:4px">Everybody keeps their own open work.</p></div><div class="staff" id="staff"></div><button class="ui-btn ui-btn--ghost" type="button" id="staff-back"><i data-ui-icon="arrow-left"></i>Back</button></section>
-    <section id="v-pass" hidden><div class="name"><span class="ui-avatar ui-avatar--xl" id="w-face" aria-hidden="true"></span><div><h1 tabindex="-1" id="w-name"></h1><p>Five wrong PINs. Use your password this time.</p></div></div>
-      <form id="pass" novalidate><div class="ui-field"><label class="ui-label" for="w-pw">Password</label><div class="ui-control ui-control--xl"><input class="ui-input" id="w-pw" type="password" autocomplete="current-password" aria-describedby="w-pw-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="w-pw" aria-label="Show password"><i data-ui-icon="eye"></i></button></div><p class="ui-error" id="w-pw-e" hidden></p></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block"><span>Unlock</span></button><button class="ui-btn ui-btn--ghost ui-btn--block" type="button" id="someone2">Someone else</button></form></section>
+    <section id="v-pass" hidden><div class="name"><span class="ui-avatar ui-avatar--xl" id="w-face" aria-hidden="true"></span><div><h1 tabindex="-1" id="w-name"></h1><p id="w-why"></p></div></div>
+      <form id="pass" novalidate><div class="ui-field"><label class="ui-label" for="w-pw">Password</label><div class="ui-control ui-control--xl"><input class="ui-input" id="w-pw" type="password" autocomplete="current-password" aria-describedby="w-pw-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="w-pw" aria-label="Show password"><i data-ui-icon="eye"></i></button></div><p class="ui-error" id="w-pw-e" hidden></p></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block"><span>Unlock</span></button><div class="also"><button class="ui-btn ui-btn--ghost" type="button" id="use-pin">Use your PIN</button><button class="ui-btn ui-btn--ghost" type="button" id="someone2">Someone else</button><button class="ui-btn ui-btn--ghost" type="button" id="forgot-pw">Forgot your password?</button></div></form></section>
   </main>
 </div>
 
@@ -109,7 +110,7 @@
   const floats = [id('demo')];
   const lift = () => { const host = $$('dialog:modal').at(-1) ?? document.body; for (const f of floats) { const was = f.dataset.on !== 'no'; if (f.parentNode !== host) host.append(f); if (was && !f.matches(':popover-open')) f.showPopover(); } };
   document.addEventListener('ui:open', lift); document.addEventListener('close', () => setTimeout(lift), true);
-  const go = (page) => { const q = new URLSearchParams(location.search); q.delete('state'); location.href = page + '.html' + (q.size ? '?' + q : ''); };
+  const go = (page, blank) => { const q = new URLSearchParams(location.search); q.delete('state'); location.href = page + '.html' + (q.size ? '?' + q : '') + (blank ? '#blank' : ''); };
   const head = (at) => { scrollTo(0, 0); (typeof at === 'string' ? $(at) : at)?.focus({ preventScroll: true }); };
 
   /* Errors sit under their field and are read out with it */
@@ -139,9 +140,10 @@
   const face = (el, p, size) => { el.className = 'ui-avatar ui-avatar--' + p.c + ' ui-avatar--' + size; el.textContent = p.face; };
   const word = (text, bad) => { const w = id('word'); w.className = 'word' + (bad ? ' is-bad' : ''); w.textContent = text; };
   const dots = () => $$('#pin i').forEach((d, i) => d.classList.toggle('is-on', i < id('digits').value.length));
+  const askPass = () => { const p = PEOPLE[at], out = p.tries < 1; face(id('w-face'), p, 'xl'); id('w-name').textContent = p.name; id('w-why').textContent = out ? 'Five wrong PINs. Use your password this time.' : 'Use your password instead of your PIN'; id('use-pin').hidden = out; id('w-pw').value = ''; id('w-pw').removeAttribute('aria-invalid'); id('w-pw-e').hidden = true; view('pass'); id('w-pw').focus(); };
   const askPin = (who) => {
     at = who; const p = PEOPLE[who];
-    if (p.tries < 1) { face(id('w-face'), p, 'xl'); id('w-name').textContent = p.name; id('w-pw').value = ''; view('pass'); id('w-pw').focus(); return; }
+    if (p.tries < 1) return askPass();
     face(id('p-face'), p, 'xl'); id('p-name').textContent = p.name; id('p-since').textContent = who === owner ? 'Locked since ' + clock.text(since) : p.open ?? 'Nothing open';
     id('digits').value = ''; id('digits').setAttribute('aria-label', 'PIN for ' + p.name); $('#pin').classList.remove('is-bad'); dots(); word(p.tries < TRIES ? p.tries + (p.tries === 1 ? ' try left' : ' tries left') : 'Type your PIN'); view('pin'); id('digits').focus({ preventScroll: true });
   };
@@ -170,6 +172,8 @@
     id('staff').innerHTML = Object.entries(PEOPLE).filter(([k]) => k !== at).map(([k, p]) => `<button class="ui-list__row ui-list__row--link" type="button" data-who="${k}"><span class="ui-avatar ui-avatar--${p.c}" aria-hidden="true">${p.face}</span><span class="ui-two"><span>${p.name}</span><small>${p.open ?? 'Nothing open'}</small></span><span class="ui-list__end">${ui.icon('chevron-right', 'sm')}</span></button>`).join('');
     view('staff'); $('#staff button').focus();
   };
+  id('use-pw').onclick = askPass; id('use-pin').onclick = () => askPin(at); id('forgot-pw').onclick = () => go('link-in-the-mail', true);
+  id('v-pass').onkeydown = (e) => { if (e.key === 'Escape' && PEOPLE[at].tries > 0) askPin(at); };
   id('someone').onclick = id('someone2').onclick = staff; id('staff-back').onclick = () => askPin(at);
   id('v-staff').onkeydown = (e) => { if (e.key === 'Escape') askPin(at); };
   id('staff').onclick = (e) => { const b = e.target.closest('[data-who]'); if (b) askPin(b.dataset.who); };

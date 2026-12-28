@@ -57,7 +57,7 @@
     <div class="ui-dialog__body" id="fields">
       <div class="ui-field">
         <label class="ui-label" for="name">Task name</label>
-        <input class="ui-input" id="name" maxlength="60" enterkeyhint="next" autofocus aria-describedby="name-err">
+        <input class="ui-input" id="name" enterkeyhint="next" autofocus aria-describedby="name-err">
         <p class="ui-error" id="name-err" hidden></p>
       </div>
       <div class="ui-fields">
@@ -135,7 +135,7 @@
   dlg.addEventListener('change', (e) => { if (e.target !== f.date) return; const d = date.parse(f.date.value); if (d && d < date.today() && /^\d{1,2}(\s*[a-z]+|[/.-]\d{1,2})$/i.test(f.date.value.trim())) f.date.value = date.iso(date.addMonths(d, 12)); }, true);
   const number = () => +f.dist.value.trim().replace(',', '.').replace(/\s*h(ours?)?$/i, '');
   const checks = {
-    name: () => (f.name.value.trim() ? '' : 'Give the task a name'),
+    name: () => { const n = f.name.value.trim().length; return !n ? 'Give the task a name' : n > 80 ? `Use at most 80 characters. This is ${n}.` : ''; }, // never cut off silently
     date: () => { const d = date.parse(f.date.value); return !f.date.value.trim() ? 'Pick a date' : !d ? (/^\d{1,2}[\s./-]*([a-z]{3,}|\d{1,2})$/i.test(f.date.value.trim()) ? 'That date does not exist' : 'Write it like 14 Mar') : d < date.today() ? 'That day has passed' : ''; },
     dist: () => { const n = number(); return !f.dist.value.trim() ? 'How many hours?' : !(n > 0) ? 'Use a number, like 10' : n > 400 ? 'That is over 400 hours' : ''; },
   };

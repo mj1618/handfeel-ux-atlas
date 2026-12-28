@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt with attached context</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the prompt box: the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .stage { max-width: 768px; margin: 0 auto; padding: 48px 24px; }
+  .pb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); cursor: text; }
+  .pb:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .pb.is-over { outline: 2px dashed var(--accent); outline-offset: -1px; border-color: transparent; background: var(--wash-accent); }
+  .pb__text { position: relative; }
+  .pb__in, .pb__back { display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 2px 6px; border: 0; font: inherit; font-size: var(--fs-16); line-height: 26px; letter-spacing: normal; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .pb__in { position: relative; min-height: var(--min, 56px); max-height: 212px; resize: none; outline: 0; background: none; color: var(--text); overflow-y: hidden; scrollbar-width: thin; }
+  .pb__in::placeholder { color: var(--text-muted); opacity: 1; }
+  .pb__back { position: absolute; inset: 0; overflow: hidden; color: transparent; pointer-events: none; } .pb__back mark { padding: 3px 0; font-weight: inherit; text-decoration: none; box-shadow: none; border-radius: 4px; color: transparent; background: color-mix(in oklab, var(--accent) 16%, var(--surface)); }
+  .pb__foot { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; min-height: 32px; } .pb__foot > * { flex: none; }
+  .pb__start, .pb__end { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; } .pb__start { flex: 1 1 auto; } .pb__start .ui-btn--ghost, .pb__end .ui-btn--ghost { color: var(--text-muted); }
+  .pb__count { margin-right: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .pb__count.is-bad { color: var(--bad); font-weight: var(--fw-medium); }
+  .pb__send.is-stop { width: auto; padding-inline: 12px; }
+  .pb__note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 20px; margin: 8px 0 0; padding-inline: 4px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .pb__note:empty { display: none; } .pb__note .ui-icon { flex: none; } .pb__note.is-bad { color: var(--bad); } .pb__note.is-warn .ui-icon { color: var(--warn); }
+  .pb__note span { min-width: 0; } .pb__note > .ui-icon + span { max-width: calc(100% - 28px); }
+  .words { border: 0; padding: 2px 0; background: none; font: inherit; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; min-height: 24px; text-align: left; } .words:hover { text-decoration-color: currentColor; }
+  .tray { display: flex; flex-wrap: wrap; gap: 6px; } .tray[hidden] { display: none; }
+  .tray .ui-token { height: 30px; max-width: 100%; gap: 6px; font-weight: var(--fw-regular); } .tray .ui-token > .ui-icon { width: 16px; height: 16px; flex: none; color: var(--text-muted); } .tray .ui-token > button { height: 30px; } .tray .ui-token > span { overflow: hidden; text-overflow: ellipsis; } .tray .ui-token small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .tray .ui-token--bad :is(small, .ui-icon) { color: var(--bad); }
+  /* ---- questions and answers ---- */
+  .talk { display: flex; flex-direction: column; gap: var(--sp-5); min-width: 0; } .talk:empty { display: none; }
+  .talk .ui-bubble--me { max-width: 88%; white-space: pre-wrap; } .talk .ui-bubble--me small { display: block; font-size: var(--fs-13); opacity: 1; }
+  .reply { display: grid; gap: var(--sp-3); line-height: 1.55; min-width: 0; } .reply p { margin: 0; max-width: 66ch; overflow-wrap: anywhere; } .reply ul { margin: 0; } .reply .ui-list { border-block: 1px solid var(--line); }
+  .reply blockquote { margin: 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); }
+  .doing { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .from { font-size: var(--fs-13); color: var(--text-muted); }
+  .room { display: grid; grid-template-rows: 1fr auto; min-height: 100dvh; max-width: 768px; margin: 0 auto; padding: 32px 24px 0; gap: 24px; } .room[hidden] { display: none; }
+  .room > .talk { align-self: end; } .room > .dock { position: sticky; bottom: 0; padding-bottom: 20px; background: var(--surface); min-width: 0; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px; } .room { padding: 24px 16px 0; } .room > .dock { padding-bottom: 12px; } .words { min-height: 44px; } .tray .ui-token, .tray .ui-token > button { height: 40px; } .tray .ui-token > button { width: 36px; } }
+  /* ---- this option ---- */
+  .read { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .read li { display: flex; align-items: center; border-radius: var(--r-md); background: var(--surface-2); min-width: 0; } .read li.is-most { background: color-mix(in oklab, var(--bad) 9%, var(--surface)); } .read li.is-bad { background: color-mix(in oklab, var(--bad) 9%, var(--surface)); }
+  .read__open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 4px 4px 12px; border: 0; background: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; border-radius: var(--r-md); } .read__open:hover { background: var(--wash-1); } .read__open > .ui-icon { flex: none; color: var(--text-muted); } .read__open > span:first-of-type { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .read__open small { flex: none; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .is-bad small, .is-most small { color: var(--bad); }
+  .room-left { display: flex; align-items: center; gap: 8px; margin-right: 6px; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .room-left i { display: block; width: 72px; height: 6px; border-radius: 3px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; } .room-left i::before { content: ""; display: block; height: 100%; width: min(100%, var(--v)); background: var(--text-muted); } .room-left.is-bad { color: var(--bad); font-weight: var(--fw-medium); } .room-left.is-bad i::before { background: var(--bad); } .room-left[hidden] { display: none; }
+  .find { width: min(400px, calc(100vw - 16px)); max-height: 336px; flex-direction: column; } .find:popover-open { display: flex; } .find__row { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-bottom: 1px solid var(--line); color: var(--text-muted); } .find__row[hidden] { display: none; } .find__row input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: var(--fs-16); color: var(--text); } .find__row input::placeholder { color: var(--text-muted); opacity: 1; } .find .ui-listbox { overflow-y: auto; min-height: 0; max-height: none; } .find .ui-option { min-height: 40px; }
+  .open { min-height: 620px; } #talk:not(:empty) { margin-bottom: 28px; }
+  .drop { position: fixed; inset: 8px; z-index: 30; display: grid; place-items: center; border: 2px dashed var(--accent); border-radius: 16px; background: color-mix(in oklab, var(--accent) 10%, var(--surface)); font-weight: var(--fw-strong); } .drop[hidden] { display: none; }
+  @media (max-width: 640px) { .read__open { min-height: 48px; display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 0 10px; padding-block: 6px; line-height: 20px; } .read__open > small { grid-column: 2; } .read__open > .ui-icon { grid-row: span 2; } .room-left i { width: 48px; } .find .ui-option { min-height: 48px; } }
+</style>
+</head>
+<body>
+<main class="stage open">
+<!-- handfeel:component:start -->
+  <div class="talk" id="talk" role="region" aria-label="Questions and answers"></div>
+  <div id="dock"></div>
+<!-- handfeel:component:end -->
+  <div class="drop" id="drop" hidden>Drop to add to your question</div>
+</main>
+<div class="ui-popover ui-popover--flush find" id="find" popover="manual"><label class="find__row" id="find-row"><i data-ui-icon="search sm"></i><input type="search" id="find-in" role="combobox" aria-expanded="true" aria-controls="hits" aria-label="Find a customer, invoice, report or file" placeholder="Customer, invoice, report or file" autocomplete="off"></label><div class="ui-listbox" id="hits" role="listbox" aria-label="What to add"></div></div>
+<div class="ui-menu ui-menu--sheet" id="how" popover aria-label="How much to read"></div>
+<input type="file" id="pick" multiple hidden aria-label="Choose files">
+<script>
+/* ---- the business: Northside Supplies, a wholesaler. The same customers, invoices and sales in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money } = ui;
+const HOTEL = 'The Royal Hotel and Conference Centre at Port Melbourne';
+const OVERDUE = [['INV-2031', 'Marchetti Catering', 4290, '30 November', 28], ['INV-2033', 'Delacroix Interiors', 1145, '4 December', 24], ['INV-2037', 'Okafor and Daughters', 1860.5, '9 December', 19], ['INV-2038', 'Banksia Dental Group', 640, '11 December', 17], ['INV-2040', 'Bellbird Primary School', 932, '18 December', 10], ['INV-2042', HOTEL, 6415, '21 December', 7], ['INV-2043', 'Kestrel Cycles', 318.4, '23 December', 5], ['INV-2044', 'Tran Family Bakery', 275, '24 December', 4]].map(([no, who, sum, due, late]) => ({ no, who, sum, due, late }));
+const OWED = OVERDUE.reduce((n, i) => n + i.sum, 0);
+const MONTHS = ui.date.MONTHS, BUYERS = [[HOTEL, 5200], ['Marchetti Catering', 3600], ['Okafor and Daughters', 1700], ['Delacroix Interiors', 1100], ['Bellbird Primary School', 900], ['Banksia Dental Group', 620], ['Tran Electrical', 450], ['Kestrel Cycles', 340], ['Tran Family Bakery', 260]];
+const SEASON = [.9, .92, 1, .98, 1.02, .95, .97, 1.04, 1.06, 1.1, 1.18, 1.05];
+/* What a customer bought in a month of 2026, without GST. No customer means all of them. */
+const sales = (month, who) => BUYERS.reduce((n, [name, base], c) => n + (who && who !== name ? 0 : Math.round(base * SEASON[month] * (1 + ((c * 7 + month * 11) % 9 - 4) / 50))), 0);
+const whoIn = (q) => { const t = q.toLowerCase(); return BUYERS.find(([n]) => t.includes(n.toLowerCase()))?.[0] ?? BUYERS.find(([n]) => t.includes(n.split(' ')[n.startsWith('The ') ? 1 : 0].toLowerCase()))?.[0]; };
+const days = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;
+const reminder = (i) => `Hello, invoice ${i.no} for ${money(i.sum)} was due on ${i.due} and is still open. Could you tell us when to expect the payment? If it is already on its way, please ignore this.`;
+
+/* A prepared answer. Blocks: text with **strong** words, { quote }, { rows: [[name, detail, amount]] }, { from }. */
+function answer(q) {
+  const t = q.toLowerCase(), who = whoIn(q), of = OVERDUE.find((i) => i.who === who);
+  if (/remind|draft|write|letter|email/.test(t)) { const i = of ?? OVERDUE[0]; return ['Here is a draft. I have not sent it.', { quote: reminder(i) }, { from: `From ${i.no}` }]; }
+  if (/compare|sales|sold|sell|revenue|best/.test(t)) {
+    const said = MONTHS.map((m, i) => [t.indexOf(m.toLowerCase()), i]).filter(([at]) => at >= 0).sort((a, b) => a[0] - b[0]).map(([, i]) => i), [a, b] = [said[0] ?? 11, said[1] ?? Math.max(0, (said[0] ?? 11) - 1)], x = sales(a, who), y = sales(b, who), up = Math.round((x / y - 1) * 100);
+    return [`**${MONTHS[a]} came to ${money(x)}${a === 11 ? ' so far' : ''}, ${up === 0 ? 'about the same as' : `${Math.abs(up)}% ${up > 0 ? 'more' : 'less'} than`} ${MONTHS[b]}.**`, { rows: [[MONTHS[a], a === 11 ? '1 to 28 December' : '2026', money(x)], [MONTHS[b], '2026', money(y)]] }, { from: `${who ?? 'All customers'}, without GST` }];
+  }
+  if (/this week|coming|go(es)? out/.test(t)) return ['**2 invoices fall due this week, $2,090.00 together.**', { rows: [['Bellbird Primary School', 'INV-2046, due Thursday', '$880.00'], ['Banksia Dental Group', 'INV-2047, due Thursday', '$1,210.00']] }, { from: 'From your invoices, today' }];
+  if (who && /owe|late|overdue|pay|paid/.test(t)) return of ? [`**${who} owes ${money(of.sum)}, ${days(of.late)} late.**`, { from: `From ${of.no}, due ${of.due}` }] : [`**${who} has nothing overdue.**`, { from: 'From your invoices, today' }];
+  if (/overdue|owe|late|chase|call|unpaid|paid/.test(t)) { const top = [...OVERDUE].sort((a, b) => b.sum - a.sum).slice(0, 3); return [`**${OVERDUE.length} invoices are overdue, ${money(OWED)} in all.** Call the Royal Hotel first: it owes the most. Marchetti Catering has been late the longest.`, { rows: top.map((i) => [i.who, `${i.no}, ${days(i.late)} late`, money(i.sum)]) }, { from: 'The 3 largest of 8. From your invoices, today' }]; }
+  return ['I could not find that in your invoices, customers or sales, so I would only be guessing.', 'Name a customer, an invoice or a month and I will look again.'];
+}
+const strong = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const block = (b) => typeof b === 'string' ? `<p>${strong(b)}</p>` : b.quote ? `<blockquote>${esc(b.quote)}</blockquote>` : b.from ? `<p class="from">${esc(b.from)}</p>` : `<ul class="ui-list ui-list--flush">${b.rows.map(([n, d, a]) => `<li class="ui-list__row"><span class="ui-two"><span>${esc(n)}</span><small>${esc(d)}</small></span><span class="ui-list__end ui-num">${esc(a)}</span></li>`).join('')}</ul>`;
+/* The question, then the answer, piece by piece. stop() keeps what is there; carryOn() writes the rest. */
+function ask(talk, q, { about = '', blocks = answer(q), doing = 'Looking through your invoices', done, now } = {}) {
+  if (q) talk.insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${esc(q)}${about ? `<small>${esc(about)}</small>` : ''}</div>`);
+  const el = document.createElement('div'); el.className = 'reply'; talk.append(el);
+  if (now) { el.innerHTML = blocks.map(block).join(''); return { el, stop() {} }; }
+  el.innerHTML = `<p class="doing"><span class="ui-spinner" aria-hidden="true"></span>${esc(doing)}</p>`; ui.say(doing);
+  let at = 0, timer; const show = () => scrollTo({ top: document.documentElement.scrollHeight });
+  const step = () => {
+    $('.doing', el)?.remove();
+    if (at < blocks.length) { el.insertAdjacentHTML('beforeend', block(blocks[at++])); show(); timer = setTimeout(step, 700); } else { ui.say('The answer is ready.'); done?.(true); }
+  };
+  timer = setTimeout(step, 1400); show();
+  return { el, stop() { clearTimeout(timer); $('.doing', el)?.remove(); el.insertAdjacentHTML('beforeend', `<p class="from">You stopped it here. <button class="words" type="button">Carry on</button></p>`); const more = el.lastElementChild; $('button', more).onclick = () => { more.remove(); done?.(false); step(); }; ui.say('Stopped. What was written is kept.'); done?.(true); } };
+}
+
+/* The box. Grows with the text, sends with Enter, and its Send button becomes Stop while an answer is on its way. */
+function promptBox(host, o) {
+  host.innerHTML = `<form class="pb" novalidate><div class="tray" hidden></div><div class="pb__text"><div class="pb__back" aria-hidden="true"></div><textarea class="pb__in" rows="1" aria-label="${esc(o.label)}" placeholder="${esc(o.placeholder)}" spellcheck="true"></textarea></div>${o.inside ?? ''}<div class="pb__foot"><div class="pb__start">${o.start ?? ''}</div><span class="pb__count" hidden></span><div class="pb__end">${o.end ?? ''}<button class="ui-btn ui-btn--primary ui-btn--icon pb__send" aria-label="Send">${icon('arrow-up')}</button></div></div></form><div class="pb__note" role="status"></div>`;
+  const form = $('.pb', host), input = $('.pb__in', host), back = $('.pb__back', host), send = $('.pb__send', host), count = $('.pb__count', host), note = $('.pb__note', host), tray = $('.tray', host);
+  const touch = matchMedia('(pointer: coarse)'); let since = 0;
+  const box = {
+    form, input, send, tray, busy: false, blocked: false, limit: o.limit ?? 4000, marks: () => [],
+    get text() { return input.value.trim(); }, get over() { return Math.max(0, input.value.length - box.limit); },
+    set(text, caret = true) { input.value = text; if (caret) { input.focus({ preventScroll: true }); input.setSelectionRange(text.length, text.length); } box.draw(); },
+    note(html, kind = '') { note.className = `pb__note${kind ? ` is-${kind}` : ''}`; html = html.replaceAll('</span><button', '</span> <button'); if (note.innerHTML !== html) note.innerHTML = html; },
+    paint(marks = box.marks()) { let html = '', at = 0; for (const m of marks) { html += `${esc(input.value.slice(at, m.start))}<mark${m.style ? ` style="${m.style}"` : ''}>${esc(input.value.slice(m.start, m.end))}</mark>`; at = m.end; } back.innerHTML = `${html}${esc(input.value.slice(at))}\n`; back.scrollTop = input.scrollTop; },
+    draw() {
+      input.style.height = 'auto'; const h = input.scrollHeight; if (h) { input.style.height = `${Math.min(212, h)}px`; input.style.overflowY = h > 212 ? 'auto' : 'hidden'; }
+      const n = input.value.length; count.hidden = n < box.limit * .9; count.textContent = `${n.toLocaleString('en-AU')} of ${box.limit.toLocaleString('en-AU')}`; count.classList.toggle('is-bad', !!box.over);
+      if (box.busy) send.removeAttribute('aria-disabled'); else send.setAttribute('aria-disabled', !(input.value.trim() || box.canSendEmpty) || !!box.over || !!box.blocked);
+      box.paint(box.over ? [{ start: box.limit, end: n, style: 'background:color-mix(in oklab, var(--bad) 22%, var(--surface))' }] : box.marks());
+    },
+    work(on) { box.busy = on; since = Date.now(); send.classList.toggle('is-stop', on); send.classList.toggle('ui-btn--primary', !on); send.classList.toggle('ui-btn--icon', !on); send.innerHTML = on ? `${icon('stop')}<span>Stop</span>` : icon('arrow-up'); send.setAttribute('aria-label', on ? 'Stop' : 'Send'); box.draw(); },
+    submit() { if (box.busy) return o.whileBusy?.(box); if (!input.value.trim() && !box.canSendEmpty) return input.focus(); if (box.over || box.blocked) return o.refused?.(box); o.send?.(input.value.trim(), box); },
+    stop() { if (Date.now() - since > 600) o.stop?.(box); }, // a double press on Send must not land on Stop
+  };
+  form.onsubmit = (e) => { e.preventDefault(); if (box.busy) box.stop(); else box.submit(); };
+  input.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.isComposing || o.listOpen?.()) return; // an open list takes Enter and Escape
+    if (e.key === 'Enter' && !e.shiftKey && !touch.matches) { e.preventDefault(); if (!e.repeat) box.submit(); }
+    else if (e.key === 'Escape' && box.busy) { e.preventDefault(); box.stop(); }
+  });
+  input.addEventListener('input', () => { o.typed?.(box); box.draw(); });
+  input.addEventListener('scroll', () => { back.scrollTop = input.scrollTop; });
+  form.addEventListener('click', (e) => { if (!e.target.closest('button, a, input, textarea, .tray, [role]')) input.focus(); });
+  let w = 0; new ResizeObserver(() => { if (input.clientWidth !== w) { w = input.clientWidth; box.draw(); } }).observe(input);
+  box.draw(); return box;
+}
+const token = (o) => `<span class="ui-token${o.bad ? ' ui-token--bad' : ''}" data-id="${esc(o.id)}">${icon(o.icon, 'sm')}<span>${esc(o.name)}${o.small ? ` <small>${esc(o.small)}</small>` : ''}</span><button type="button" data-off aria-label="Remove ${esc(o.name)}">${icon('x', 'sm')}</button></span>`;
+
+/* ---- this option ---- */
+const FULL = 100, pages = (n) => `${n} ${n === 1 ? 'page' : 'pages'}`;
+/* Everything that can be read. `less` are the smaller helpings: [what, pages]. */
+const THINGS = [
+  { id: 'march', group: 'Customers', icon: 'user', name: 'Marchetti Catering', sub: 'Invoices, payments and notes', n: 4 }, { id: 'okafor', group: 'Customers', icon: 'user', name: 'Okafor and Daughters', sub: 'Invoices, payments and notes', n: 3 }, { id: 'hotel', group: 'Customers', icon: 'user', name: HOTEL, sub: 'Invoices, payments and notes', n: 5 },
+  { id: 'inv', group: 'Invoices', icon: 'receipt', name: 'INV-2031', sub: 'Marchetti Catering, $4,290.00', n: 1 }, { id: 'inv2', group: 'Invoices', icon: 'receipt', name: 'INV-2042', sub: 'The Royal Hotel, $6,415.00', n: 1 },
+  { id: 'mail', group: 'Files and mail', icon: 'mail', name: 'Emails with Marchetti Catering, 2026', sub: '212 emails', n: 64, less: [['Since October', 18, 'Read only the emails since October'], ['Only a summary', 2]] }, { id: 'freight', group: 'Files and mail', icon: 'file', name: 'Freight contract, signed.pdf', sub: 'Changed 14 May', n: 38, less: [['Prices and terms', 6, 'Read only the prices and terms in the contract'], ['Only a summary', 2]] }, { id: 'price', group: 'Files and mail', icon: 'file', name: 'Price list 2027.pdf', sub: 'Changed 21 December', n: 12, less: [['Only a summary', 1, 'Read only a summary of the price list']] },
+  { id: 'sales', group: 'Reports', icon: 'trend-up', name: 'Sales by customer, 2026', sub: 'As of today', n: 22, less: [['The last 3 months', 6, 'Read only the last 3 months of sales'], ['Totals only', 1]] }, { id: 'pl', group: 'Reports', icon: 'trend-up', name: 'Profit and loss, 2026', sub: 'As of today', n: 6 }, { id: 'pay', group: 'Reports', icon: 'lock', name: 'Payroll, December', sub: 'Your role cannot open this', no: true },
+];
+let read = [], mention = -1, run; // read: [{ thing, how }], how is the index in `less`, -1 for all of it
+const cost = (r) => (r.bad ? 0 : r.how < 0 ? r.t.n : r.t.less[r.how][1]), used = () => read.reduce((n, r) => n + cost(r), 0);
+const box = promptBox($('#dock'), {
+  label: 'Your question', placeholder: 'Ask, and type @ to add what it should read',
+  start: `<button class="ui-btn ui-btn--ghost" type="button" id="plus" aria-haspopup="listbox">${icon('plus')}<span>Add</span></button>`, end: '<span class="room-left" id="left" hidden></span>',
+  listOpen: () => mention >= 0 && find.matches(':popover-open'), typed: () => look(), whileBusy: () => box.note('An answer is being written. Stop it first, or wait a moment.'), refused: () => { draw(); $('.is-most .read__open')?.focus(); }, stop: () => run?.stop(),
+  send(text) { const with_ = read.filter((r) => !r.bad); hideFind(); box.set(''); box.work(true); run = ask($('#talk'), text, { about: with_.length ? `Read ${with_.map((r) => short(r.t.name)).join(', ')}` : 'Read all invoices, customers and sales', doing: with_.length ? `Reading ${pages(used())}` : undefined, blocks: reply(text, with_), done: (end) => { box.work(!end); draw(); } }); draw(); },
+});
+const short = (n) => (n.length > 32 ? `${n.slice(0, 30)}…` : n);
+function reply(q, list) {
+  const has = (id) => list.some((r) => r.t.id === id), t = q.toLowerCase(), rest = list.filter((r) => !['mail', 'inv', 'march'].includes(r.t.id)).map((r) => r.t.name);
+  if (!list.length) return answer(q);
+  if (/price|cost|more|5%/.test(t) && has('price')) return ['**14 prices go up by more than 5% on 1 January.** The largest is the 750 ml bottle, from $1.10 to $1.24.', { from: 'From Price list 2027.pdf, pages 3 and 7' }];
+  if (/2031|marchetti|not been paid|why|paid|late/.test(t) && has('mail')) return ['**They are waiting for a corrected invoice.** On 2 December they wrote that INV-2031 has the wrong order number on it. Nobody has answered.', { quote: '“We cannot pass it for payment with this order number. Please send it again.”' }, { from: `From Emails with Marchetti Catering, 2 December${has('inv') ? ', and INV-2031' : ''}${rest.length ? `. Not needed: ${rest.join(', ')}` : ''}` }];
+  if (/2031|marchetti|why|paid|late/.test(t) && (has('inv') || has('march'))) return ['**INV-2031 is 28 days late, but nothing here says why.** The reason may be in their emails: add them and ask again.', { from: `From ${list.map((r) => r.t.name).join(', ')}` }];
+  if (/freight|contract|terms|deliver/.test(t) && has('freight')) return ['**The price is fixed until 30 June 2027.** After that they can raise it with 60 days’ notice.', { from: 'From Freight contract, signed.pdf, page 9' }];
+  if (/sales|sold|compare|best/.test(t) && (has('sales') || has('pl'))) return answer(q);
+  return [`I found nothing about that in ${list.length === 1 ? 'the one thing' : `the ${list.length} things`} I was given to read.`, 'Add something else, or take everything off to ask about the whole business.', { from: `I read ${list.map((r) => r.t.name).join(', ')}` }];
+}
+function draw() {
+  const n = used(), over = n - FULL, most = over > 0 ? read.reduce((a, b) => (cost(b) > cost(a) ? b : a)) : null;
+  box.tray.hidden = !read.length; box.tray.className = 'read-wrap';
+  box.tray.innerHTML = `<ul class="read" aria-label="What it reads">${read.map((r, i) => `<li class="${r === most ? 'is-most' : r.bad ? 'is-bad' : ''}"><button class="read__open" type="button" data-how="${i}" aria-haspopup="menu" aria-label="${esc(r.t.name)}, ${r.bad ?? pages(cost(r))}. Change">${icon(r.t.icon, 'sm')}<span>${esc(r.t.name)}</span><small>${r.bad ?? `${r.how < 0 ? '' : `${esc(r.t.less[r.how][0])}, `}${pages(cost(r))}`}</small></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-off="${i}" aria-label="Remove ${esc(r.t.name)}">${icon('x', 'sm')}</button></li>`).join('')}</ul>`;
+  const left = $('#left'); left.hidden = !n; left.className = `room-left${over > 0 ? ' is-bad' : ''}`; left.innerHTML = `<i style="--v:${n}%"></i>${n} of ${FULL} pages`;
+  box.blocked = over > 0; const bad = read.find((r) => r.bad);
+  box.note(over > 0 ? `${icon('alert', 'sm')}<span>${pages(over)} too many.</span>${most.t.less && most.how < 0 ? `<button class="words" type="button" id="fix">${esc(most.t.less[0][2])} (${pages(most.t.less[0][1])})</button>` : '<span>Remove something, or read less of it.</span>'}` : bad ? `${icon('alert', 'sm')}<span>${esc(bad.t.name)} cannot be read. Try a PDF, a spreadsheet or a text file of up to 20 MB.</span>` : read.length ? '' : '<span>Nothing added: it looks through all invoices, customers and sales.</span>', over > 0 || bad ? 'bad' : '');
+  const fix = $('#fix'); if (fix) fix.onclick = () => { most.how = 0; draw(); box.input.focus(); ui.say(`${most.t.name}, ${pages(cost(most))}`); };
+  box.draw();
+}
+/* ---- the finder: opened by @ at the text cursor, or by Add with its own search field ---- */
+const find = $('#find'), hits = $('#hits'), field = $('#find-in'), row = $('#find-row');
+const rows = (q) => { const l = THINGS.filter((t) => !read.some((r) => r.t === t) && ui.matches(`${t.name} ${t.sub} ${t.group}`, q)); let g = ''; hits.innerHTML = l.map((t) => `${t.group !== g ? `<div class="ui-listbox__label">${(g = t.group)}</div>` : ''}<div class="ui-option" role="option" data-id="${t.id}" ${t.no ? 'aria-disabled="true"' : ''}>${icon(t.icon)}<span class="ui-two"><span>${ui.mark(t.name, q)}</span><small>${esc(t.sub)}</small></span><span class="ui-option__end">${t.no ? '' : pages(t.n)}</span></div>`).join('') + (q && l.length ? '' : `${l.length ? '' : '<p class="ui-menu__none">Nothing by that name</p>'}<div class="ui-option" role="option" data-id="file">${icon('upload')}<span class="ui-option__text">Choose a file from this computer</span></div>`); };
+const pickOne = (o) => {
+  const t = THINGS.find((x) => x.id === o.dataset.id), at = mention; hideFind();
+  if (o.dataset.id === 'file') { if (at >= 0) cut(at, ''); $('#pick').click(); return; }
+  if (at >= 0) cut(at, `${t.name} `); read = read.filter((r) => !r.bad); read.push({ t, how: -1 }); draw(); box.input.focus({ preventScroll: true }); ui.say(`${t.name} added, ${pages(t.n)}. ${used()} of ${FULL} pages.`);
+};
+const cut = (at, put) => { const v = box.input.value, end = box.input.selectionStart; box.input.value = v.slice(0, at) + put + v.slice(end); box.input.setSelectionRange(at + put.length, at + put.length); box.draw(); };
+const byAt = ui.listbox(box.input, hits, { pick: (o) => { if (mention >= 0) pickOne(o); } }), byField = ui.listbox(field, hits, { pick: (o) => { if (!find.dataset.at && find.matches(':popover-open')) pickOne(o); } });
+const hideFind = () => { if (find.matches(':popover-open')) find.hidePopover(); mention = -1; box.input.removeAttribute('aria-activedescendant'); };
+function look() { // an @ at the start of a word, up to the text cursor
+  const upTo = box.input.value.slice(0, box.input.selectionStart), m = upTo.match(/(^|\s)@([^@\n]{0,30})$/);
+  if (!m) return hideFind(); const at = upTo.length - m[2].length - 1; rows(m[2]);
+  if (m[2] && !$('[data-id]:not([data-id="file"])', hits)) return hideFind();
+  mention = at; find.dataset.at = '1'; row.hidden = true; byAt.refresh();
+  const v = box.input.value, b = $('.pb__back', $('#dock')); b.innerHTML = `${esc(v.slice(0, at))}<span>@</span>${esc(v.slice(at + 1))}`; b.scrollTop = box.input.scrollTop; const r = b.querySelector('span').getBoundingClientRect(); box.paint();
+  if (!find.matches(':popover-open')) ui.show(find, box.input, { manual: true, at: { x: r.left, y: r.bottom } });
+}
+$('#plus').onclick = () => { if (find.matches(':popover-open')) return hideFind(); mention = -1; delete find.dataset.at; row.hidden = false; field.value = ''; rows(''); ui.show(find, $('#plus'), { manual: true }); field.focus(); byField.refresh(); };
+field.oninput = () => { rows(field.value); byField.refresh(); };
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && find.matches(':popover-open')) { e.preventDefault(); e.stopPropagation(); hideFind(); box.input.focus(); } if (e.key === 'Tab' && find.matches(':popover-open')) hideFind(); }, true);
+document.addEventListener('pointerdown', (e) => { if (!find.contains(e.target) && !e.target.closest('#plus')) hideFind(); });
+box.input.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !box.input.value && read.length) { const r = read.pop(); draw(); ui.say(`${r.t.name} removed`); } });
+$('#dock').addEventListener('click', (e) => {
+  const x = e.target.closest('[data-off]'), h = e.target.closest('[data-how]');
+  if (x) { read.splice(+x.dataset.off, 1); draw(); box.input.focus(); }
+  if (h) { const r = read[+h.dataset.how], less = r.t.less ?? []; $('#how').innerHTML = `<div class="ui-menu__label">${r.bad ? 'This file' : 'How much to read'}</div>${r.bad ? '' : [['All of it', r.t.n], ...less].map(([w, n], i) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${r.how === i - 1}" data-to="${i - 1}">${icon('check')}<span>${esc(w)}</span><kbd>${pages(n)}</kbd></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-to="off">${icon('x')}<span>Remove</span></button>`;
+    ui.show($('#how'), h); $('#how .ui-menu__item').focus({ focusVisible: false }); $('#how').onclick = (ev) => { const b = ev.target.closest('[data-to]'); if (!b) return; if (b.dataset.to === 'off') read.splice(read.indexOf(r), 1); else r.how = +b.dataset.to; draw(); box.input.focus(); }; }
+});
+const real = (f) => { read = read.filter((r) => !r.bad); const ok = /\.(pdf|docx?|xlsx?|csv|txt|md)$/i.test(f.name) && f.size <= 20 * 1048576; read.push({ t: { id: f.name, icon: 'file', name: f.name, n: Math.max(1, Math.round(f.size / 40000)) }, how: -1, bad: ok ? undefined : 'not added' }); draw(); };
+$('#pick').onchange = (e) => { [...e.target.files].forEach(real); e.target.value = ''; box.input.focus(); };
+let depth = 0; for (const t of ['dragenter', 'dragleave', 'dragover', 'drop']) addEventListener(t, (e) => { if (![...(e.dataTransfer?.types ?? [])].includes('Files')) return; e.preventDefault(); depth = t === 'dragenter' ? depth + 1 : t === 'dragleave' ? depth - 1 : t === 'drop' ? 0 : depth; $('#drop').hidden = depth <= 0; if (t === 'drop') [...e.dataTransfer.files].forEach(real); });
+const put = (id, how = -1) => ({ t: THINGS.find((t) => t.id === id), how });
+const start = () => {
+  hideFind(); $('#talk').innerHTML = ''; box.input.value = 'Why has INV-2031 not been paid?'; read = [put('mail', 0), put('inv')];
+  if (ui.state === 'nothing-added') { read = []; box.input.value = ''; }
+  if (ui.state === 'too-much') read = [put('mail'), put('freight'), put('sales')];
+  if (ui.state === 'file-refused') read = [put('inv'), { t: { id: 'x', icon: 'video', name: 'Warehouse walk-through.mov' }, how: -1, bad: 'not added' }];
+  draw(); if (ui.state === 'finding') { read = [put('inv')]; box.set('Why is this one late? Look in @mar'); draw(); setTimeout(look, 50); }
+};
+document.addEventListener('ui:state', start); addEventListener('DOMContentLoaded', start);
+</script>
+</body>
+</html>

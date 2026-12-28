@@ -11,15 +11,16 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   body { background: var(--surface); }
-  .wrap { max-width: 440px; margin: 0 auto; padding: var(--sp-8) var(--sp-4); }
+  .wrap { max-width: 460px; margin: 0 auto; padding: var(--sp-8) var(--sp-4); }
   .form h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
   .lead { margin: 4px 0 0; color: var(--text-muted); overflow-wrap: anywhere; }
   .fields { display: grid; gap: var(--sp-4); margin-top: var(--sp-5); }
   .rules { padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); }
   .rules h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
   .rules ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-3); }
-  .rules li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 var(--sp-2); }
-  .rules .ui-icon { color: var(--line-field); } .rules .now { grid-column: 2; min-height: 18px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  /* What is still missing has its own column, so the list never changes height and Save stays where it is */
+  .rules li { display: grid; grid-template-columns: 20px minmax(0, 1fr) 114px; gap: 0 var(--sp-2); line-height: 20px; }
+  .rules .ui-icon { color: var(--line-field); } .rules .now { font-size: var(--fs-13); text-align: right; color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .rules li.is-met .ui-icon { color: var(--good); } .rules li.is-off .ui-icon, .rules li.is-off .now { color: var(--bad); }
   .send { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-5); }
   .send p { margin: 0; color: var(--bad); }
@@ -45,10 +46,10 @@ const $ = (s, r = document) => r.querySelector(s), el = (id) => document.getElem
 const OWN = ['imogen', 'harbour'], COMMON = ['password', 'welcome', 'qwerty', '123456', 'letmein'];
 /* Each rule: the words that are there from the start, met(value), and the distance to it while it is not met. */
 const RULES = [
-  { id: 'long', text: 'At least 12 characters', met: (v) => [...v].length >= 12, now: (v) => { const n = [...v].length; return `${n} so far, ${12 - n} to go`; } },
-  { id: 'big', text: 'A capital letter', met: (v) => /\p{Lu}/u.test(v), now: () => 'None yet' },
-  { id: 'num', text: 'A number', met: (v) => /\d/.test(v), now: () => 'None yet' },
-  { id: 'own', text: 'Not your name, your email or a common password', met: (v) => !hit(v), now: (v) => `Take out ${hit(v)}` },
+  { id: 'long', text: 'At least 12 characters', met: (v) => [...v].length >= 12, now: (v) => `${12 - [...v].length} to go` },
+  { id: 'big', text: 'A capital letter', met: (v) => /\p{Lu}/u.test(v), now: () => '' },
+  { id: 'num', text: 'A number', met: (v) => /\d/.test(v), now: () => '' },
+  { id: 'own', text: 'No name, email or common password', met: (v) => !hit(v), now: (v) => `Take out ${hit(v)}` },
 ];
 const hit = (v) => [...OWN, ...COMMON].find((w) => v.toLowerCase().includes(w));
 let left = false, tried = false, sayTimer, lastSaid = '';
@@ -62,7 +63,7 @@ function paint() {
   judged && open ? el('pw').setAttribute('aria-invalid', 'true') : el('pw').removeAttribute('aria-invalid');
   l.hidden = !tried || !open; l.textContent = !v ? 'Enter a password' : open === 1 ? '1 rule is not met yet' : `${open} rules are not met yet`;
   /* Said once, a second after the last key: speaking at every key would drown out the typing. */
-  clearTimeout(sayTimer); const said = `${RULES.length - open} of ${RULES.length} rules met${res.filter((x) => x.state !== 'met').map((x) => `. ${x.r.text}: ${x.r.now(v)}`).join('')}`;
+  clearTimeout(sayTimer); const said = `${RULES.length - open} of ${RULES.length} rules met${res.filter((x) => x.state !== 'met').map((x) => `. Still needed: ${x.r.text}${x.r.now(v) && `, ${x.r.now(v)}`}`).join('')}`;
   sayTimer = setTimeout(() => { if (said !== lastSaid && v) ui.say(said); lastSaid = said; }, 1000);
   return open;
 }

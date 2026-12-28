@@ -4,12 +4,12 @@
 The first screen is a list of all places. Each one opens full screen, with Back.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: One job per visit: settings, account areas, staff tools, check-in, booking a service.
 - Avoid when: People jump between places. Every change goes back through the list first.
 - Gains: Each place says what is going on before you open it; Room for ten or more places with whole sentences; Inside a place the page has the whole screen, and there is only one way back
-- Costs: Going from one place to another takes a step back first; Nothing shows what is new while you are inside a place; The first screen is a menu, not work
+- Costs: Going from one place to another takes a step back first: looking something up and returning to an open order took 8 presses, against 3 with a bar; Nothing shows what is new while you are inside a place; The first screen is a menu, not work
 - Seen in: Phone settings apps, as described by Nielsen Norman Group, Airline apps for check-in, as described by Nielsen Norman Group
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/one-list-then-in.html (add `?state=inside`, `?state=scrolled`, `?state=deep-page`, `?state=all-quiet`, `?state=could-not-check`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/one-list-then-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/one-list-then-in-phone.jpg)
@@ -85,3 +85,11 @@ This is the phone form. On a wide screen the list stays at the side and the chos
 - [Hamburger menu](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/menu-drawer.md): A Menu button opens a panel from the side with every place in it.
 - [Bottom tab bar](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bottom-bar.md): Three to five main places in a fixed bar at the bottom, always in view.
 - [Drill-down sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/drill-in.md) in Sidebars: Opening a section replaces the whole menu with its pages, with a Back link on top.
+
+## Tested by agents, not by people
+
+- Feel: The first screen answers half the questions. Moving between two places is slow.
+- Reached 10 of 10 goals, 3 presses on average, ease 6 of 7
+- Easy: Next pay day could be read without a single press; Agreeing to a return took 2 presses, the fewest of all options
+- Hard: Checking something elsewhere and coming back took 8 presses; Inside a place nothing shows that a new message came in
+- Verdict: ship

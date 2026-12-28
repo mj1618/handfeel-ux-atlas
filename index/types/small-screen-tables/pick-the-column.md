@@ -78,10 +78,11 @@ This is the phone form; the picker is 44 px high. In a wider space the picker op
 ## The same job elsewhere
 
 - desktop: Pressing a column head does the same with all columns in view. See [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
-- desktop: With room for a real chart, the ranked bars stand beside the table.
+- desktop: With room for a real chart, the ranked bars stand beside the table. See [Bar and share charts](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
 - watch: One figure per screen with the top three names; the crown steps to the next figure.
 - voice: “Which invoice is the largest?” gets the first row and the average as the answer.
 
 ## Also consider
 
 - [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/fixed-name-column.md): The name column stays in place while the other columns scroll sideways.
+- [Bar and share charts](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.

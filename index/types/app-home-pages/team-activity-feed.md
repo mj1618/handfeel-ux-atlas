@@ -85,3 +85,4 @@ One column, the faces stay. The switch stands beside the title. Tasks and recent
 - [While you were away summary](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
 - [Feed with new-posts button](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
 - [Written daily summary](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
+- [Feed pages](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.

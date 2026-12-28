@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waterfall chart: from last year's sales to this year's</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head > div:first-child { flex: 1 1 380px; min-width: 0; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .tools .ui-choice { align-items: center; gap: var(--sp-2); min-height: var(--h-md); } .tools .ui-choice > .ui-switch { order: 0; margin: 0; }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; max-width: 76ch; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head { flex-direction: column; } .head > div:first-child { flex: none; } }
+
+  /* this option */
+  .plot { position: relative; } .grid { position: absolute; inset: 0; font-size: 12px; line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .step { position: absolute; margin: 0; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 12px; line-height: 16px; border-radius: var(--r-md); } button.step { cursor: pointer; } button.step:hover { background: var(--wash-1); } .step[aria-expanded="true"] { background: var(--wash-2); }
+  .step > * { position: absolute; } .block { background: var(--c1); border-radius: 3px; } .is-down .block { background: var(--c2); } .is-total .block { background: color-mix(in oklab, var(--text) 62%, var(--surface)); }
+  .link { background: var(--line-field); } .num { font-weight: var(--fw-medium); white-space: nowrap; font-variant-numeric: tabular-nums; } button.step .num { text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 3px var(--surface); } .is-total .num { font-weight: var(--fw-strong); font-size: var(--fs-13); }
+  .step[aria-expanded="true"] :is(.name, .num), button.step:hover :is(.name, .num) { background: none !important; text-shadow: none; }
+  .cut { background: var(--surface); }
+  .is-moving :is(.block, .num, .link) { transition: left 320ms var(--ease-out), bottom 320ms var(--ease-out), width 320ms var(--ease-out), height 320ms var(--ease-out); }
+  .inside { border-top: 1px solid var(--line-press); padding-top: var(--sp-4); } .inside h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .inside .top { display: flex; align-items: start; justify-content: space-between; gap: var(--sp-4); margin-bottom: var(--sp-2); } .inside .top p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .why { list-style: none; margin: 0; padding: 0; } .why li { display: grid; grid-template-columns: 240px minmax(0, 1fr) 80px 176px; align-items: center; gap: var(--sp-4); min-height: 36px; } .why .track { position: relative; height: 14px; } .why .track > * { position: absolute; top: 0; height: 100%; } .why .bar { background: var(--c1); border-radius: 0 3px 3px 0; } .why .bar.is-less { background: var(--c2); border-radius: 3px 0 0 3px; } .why .zero { width: 1px; background: var(--line-field); top: -11px; height: 36px; } .why .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: 6px; } .key i { width: 10px; height: 10px; border-radius: 3px; background: var(--c1); }
+  @media (max-width: 640px) { .why li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-3); padding: 8px 0; } .why .track { grid-row: 2; grid-column: 1 / -1; height: 10px; } .why .zero { top: -3px; height: 16px; } .why .n:last-child { grid-row: 3; grid-column: 1 / -1; text-align: left; font-size: var(--fs-13); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section class="card" aria-labelledby="t">
+    <header class="head"><div><h1 id="t"></h1><p>What changed between 2025 and 2026, 1 January to 28 December of each year</p></div>
+      <div class="tools"><span class="ui-segment" id="from" role="group" aria-label="Scale"><button type="button" data-value="near" aria-pressed="true">Zoomed in</button><button type="button" data-value="zero" aria-pressed="false">From zero</button></span></div></header>
+    <p class="key"><span><i></i>Sold more</span><span><i style="background:var(--c2)"></i>Sold less</span><span>Press a step to see the products behind it</span></p>
+    <div class="plot" id="plot" role="group" aria-label="Steps from 2025 to 2026"><div class="grid" aria-hidden="true"></div></div>
+    <section class="inside" id="inside" aria-live="polite" hidden></section>
+    <p class="foot" id="foot"></p>
+  </section>
+</main>
+
+<script>
+  /* An online homewares shop: net sales from 1 January to 28 December, this year and the same days last year.
+     Every option of this type uses these numbers. Category, [by channel], [kinds with [product, 2026, 2025]]. */
+  const SHOP = [
+    ['Cookware', [178308, 52675, 71686, 8984, 6335], [['Pots and pans', [['Cast iron casserole, 26 cm', 74209, 55981], ['Stainless steel saucepan set', 49804, 43148], ['Carbon steel frying pan', 45516, 32203], ['Stockpot, 8 litres', 21436, 23840]]], ['Baking', [['Enamel roasting tray', 32158, 27548], ['Loaf tin, set of 2', 18671, 16569], ['Ceramic pie dish', 16448, 17056]]], ['Knives and boards', [['Chef\'s knife, 20 cm', 34088, 26753], ['Oak chopping board', 25658, 18917]]]]],
+    ['Bed linen', [143826, 31103, 21805, 62623, 2650], [['Duvet covers', [['Washed linen duvet cover, queen', 86846, 54031], ['Cotton percale duvet cover', 48223, 49758]]], ['Sheets', [['Linen fitted sheet, queen', 60411, 39200], ['Cotton flat sheet', 28070, 29739]]], ['Pillowcases', [['Linen pillowcase, set of 2', 38457, 32230]]]]],
+    ['Lighting', [103099, 56435, 46159, 4040, 4274], [['Table lamps', [['Ceramic table lamp', 56065, 60156], ['Rechargeable lamp', 41821, 29624]]], ['Pendants', [['Paper pendant, 45 cm', 46235, 58332], ['Glass pendant', 31732, 36424]]], ['Floor lamps', [['Tripod floor lamp', 38154, 36485]]]]],
+    ['Tableware', [84025, 43608, 45859, 8780, 3715], [['Plates and bowls', [['Stoneware dinner plate, set of 4', 56165, 47016], ['Pasta bowl, set of 4', 39788, 30081]]], ['Glasses', [['Tumbler, set of 6', 29128, 28381], ['Wine glass, set of 6', 24336, 25105]]], ['Mugs and cups', [['Stoneware mug', 36570, 27396]]]]],
+    ['Storage and laundry', [88826, 18728, 33330, 4177, 2946], [['Baskets', [['Seagrass basket, large', 47207, 34092], ['Wire basket', 18780, 19633]]], ['Laundry', [['Linen laundry hamper', 37609, 28685], ['Drying rack, folding', 26421, 20108]]], ['Jars', [['Glass storage jar, 1 litre', 17990, 14507]]]]],
+    ['Cushions and throws', [54263, 24002, 10097, 30156, 2454], [['Cushions', [['Linen cushion cover, 50 cm', 42774, 37160], ['Velvet cushion cover', 21108, 24802]]], ['Throws', [['Wool throw', 39195, 30080], ['Cotton throw', 17895, 15858]]]]],
+    ['Kitchen tools and textiles', [50046, 24350, 25607, 1961, 2074], [['Tools', [['Kitchen scales', 24326, 23170], ['Measuring set', 15162, 13934], ['Pepper mill', 23110, 21811]]], ['Textiles', [['Linen tea towel, set of 3', 26142, 24675], ['Canvas apron', 15298, 13389]]]]],
+    ['Bathroom', [51653, 14593, 11936, 3134, 1658], [['Towels', [['Waffle bath towel', 37212, 30118], ['Hand towel, set of 2', 19573, 17669]]], ['Accessories', [['Soap dish and dispenser', 14211, 12751], ['Bath mat', 11978, 10427]]]]],
+    ['Rugs', [24171, 14856, 1953, 19741, 1266], [['Wool', [['Flatwoven wool rug, 160 × 230 cm', 33426, 45094]]], ['Jute', [['Round jute rug', 18086, 20400], ['Jute hall runner', 10475, 13479]]]]],
+    ['Candles and home fragrance', [29263, 20503, 5989, 1101, 1164], [['Candles', [['Soy candle, 220 g', 31233, 0], ['Dinner candles, box of 6', 10278, 0]]], ['Fragrance', [['Reed diffuser', 16509, 0]]]]],
+    ['Outdoor dining and picnic', [14483, 4271, 2696, 206, 218], [['Outdoor', [['Picnic blanket, waterproof', 12356, 4036], ['Enamel plate, set of 4', 9518, 0]]]]],
+    ['Discontinued lines', [-2310, -870, 0, 0, 0], [['Refunds on old stock', [['Glass teapot (recalled)', -3180, 14620]]]]],
+  ];
+  const CHANNELS = [['Online store', 647994], ['Fitzroy shop', 311502], ['Marketplaces', 199758], ['Trade customers', 140254], ['Phone orders', 36963]]; // with 2025
+  const sum = (list, k = 'v') => list.reduce((t, x) => t + (k === null ? x : x[k]), 0), group = (name, parts, more) => ({ name, v: sum(parts), was: sum(parts, 'was'), parts, ...more });
+  const CATS = SHOP.map(([name, by, kinds]) => group(name, kinds.map(([kind, items]) => group(kind, items.map(([n, v, was]) => ({ name: n, v, was, kind, cat: name })))), { by }));
+  const PRODUCTS = CATS.flatMap((c) => c.parts.flatMap((k) => k.parts)), TOTAL = sum(CATS), WAS = sum(CATS, 'was');
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const dollars = (n) => `${n < 0 ? '−' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`, signed = (n) => (n > 0 ? '+' : '') + dollars(n), tick = (n) => (Math.abs(n) >= 1e6 ? `$${+(n / 1e6).toFixed(2)}m` : n ? `$${n / 1000}k` : '$0');
+  const share = (n, of = TOTAL) => { const p = n / of * 100; return n <= 0 ? '–' : p < 1 ? 'under 1%' : `${Math.round(p)}%`; };
+  const change = (v, was) => (was <= 0 ? 'New' : v < 0 ? 'Below zero' : Math.round((v / was - 1) * 100) === 0 ? '0%' : `${v > was ? '+' : '−'}${Math.abs(Math.round((v / was - 1) * 100))}%`);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Rows keep their identity: they slide to a new place, and bars grow from their old length. */
+  function flip(els, act) {
+    const old = new Map(els().map((e) => [e.dataset.k, [e.getBoundingClientRect().top, $$('[data-grow]', e).map((b) => b.offsetWidth)]])); act(); if (calm) return;
+    els().forEach((e) => { const was = old.get(e.dataset.k); if (!was) return; const d = was[0] - e.getBoundingClientRect().top; if (d) e.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+      $$('[data-grow]', e).forEach((b, i) => { const w = b.offsetWidth; if (was[1][i] !== undefined && was[1][i] !== w) b.animate([{ width: `${was[1][i]}px` }, { width: `${w}px` }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' }); }); });
+  }
+  const press = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value))), onPick = (id, fn) => document.getElementById(id)?.addEventListener('ui:change', (e) => fn(e.target.dataset.value));
+
+  /* Changes under 1% of last year's total share one step. Rises first, then falls, largest first in each. */
+  const moves = CATS.map((c) => ({ name: c.name, d: c.v - c.was, parts: c.parts.flatMap((k) => k.parts) })), LIMIT = WAS * .01, minor = moves.filter((m) => Math.abs(m.d) < LIMIT).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)), major = moves.filter((m) => Math.abs(m.d) >= LIMIT);
+  const STEPS = [{ name: '2025', total: WAS }, ...major.filter((m) => m.d > 0).sort((a, b) => b.d - a.d), ...major.filter((m) => m.d < 0).sort((a, b) => a.d - b.d), { name: `${minor.length} smaller changes`, d: sum(minor, 'd'), minor: true, parts: minor.map((m) => CATS.find((c) => c.name === m.name)) }, { name: '2026', total: TOTAL }];
+  let run = 0; STEPS.forEach((s) => { if (s.total !== undefined) { s.a = 0; s.b = s.total; run = s.total; } else { s.a = run; run += s.d; s.b = run; } });
+  const plot = $('#plot'), grid = $('.grid', plot), view = { from: ui.state === 'from-zero' ? 'zero' : 'near', open: null }; let at = 1;
+  $('#t').textContent = `Sales grew by ${dollars(TOTAL - WAS)}, mostly from three categories`;
+  plot.insertAdjacentHTML('beforeend', STEPS.map((s, i) => { const inner = `<span class="link"></span><span class="block"></span>${s.total !== undefined ? '<span class="cut"></span>' : ''}<span class="num">${s.total !== undefined ? dollars(s.total) : signed(s.d)}</span><span class="name">${esc(s.name)}</span>`; return s.total !== undefined ? `<div class="step is-total" data-i="${i}">${inner}</div>` : `<button type="button" class="step${s.d < 0 ? ' is-down' : ''}" data-i="${i}" aria-expanded="false" aria-controls="inside" tabindex="${i === 1 ? 0 : -1}">${inner}</button>`; }).join(''));
+  const els = $$('.step', plot), runs = STEPS.slice(0, -1).map((s) => s.b), low = Math.min(...runs), high = Math.max(...runs, TOTAL);
+  function draw(move = false) {
+    const W = plot.clientWidth, flat = W < 640, near = view.from === 'near', step = near ? 1e5 : 5e5, lo = near ? Math.floor((low - (high - low) * .1) / step) * step : 0, top = Math.ceil(high / step) * step, n = STEPS.length, B = 56, T = 22, H = flat ? n * 52 + 24 : 400, L = flat ? 0 : 48, long = flat ? W : H - T - B, pos = (v) => (Math.max(v, lo) - lo) / (top - lo) * long;
+    plot.style.height = `${H}px`; plot.classList.toggle('is-moving', move && !calm); let g = '';
+    for (let v = lo; v <= top + 1; v += step) { const p = pos(v), strong = v === lo ? 'var(--line-field)' : 'var(--line)'; g += flat ? `<span style="position:absolute;left:${Math.min(p, W - 1)}px;top:0;height:${n * 52}px;border-left:1px solid ${strong}"></span><span style="position:absolute;bottom:0;${p > W - 30 ? 'right:0' : p ? `left:${p}px;transform:translateX(-50%)` : 'left:0'}">${tick(v)}</span>` : `<span style="position:absolute;left:${L}px;right:0;bottom:${B + p}px;border-top:1px solid ${strong}"></span><span style="position:absolute;left:0;width:${L - 10}px;text-align:right;bottom:${B + p - 8}px">${tick(v)}</span>`; }
+    grid.innerHTML = g; const cw = (W - L) / n, thick = Math.min(52, cw * .62);
+    els.forEach((el, i) => {
+      const s = STEPS[i], p0 = pos(Math.min(s.a, s.b)), len = Math.max(2, pos(Math.max(s.a, s.b)) - p0), end = pos(s.b), [link, block, cut, ...rest] = s.total !== undefined ? el.children : [el.children[0], el.children[1], null, ...[...el.children].slice(2)], [num, name] = rest, last = i === n - 1;
+      if (flat) {
+        Object.assign(el.style, { left: '-6px', width: `${W + 12}px`, top: `${i * 52 + 1}px`, height: '50px', bottom: 'auto' });
+        Object.assign(name.style, { left: '6px', right: 'auto', top: '6px', bottom: 'auto', textAlign: 'left', background: 'var(--surface)', paddingRight: '6px' }); Object.assign(num.style, { right: '6px', left: 'auto', top: '6px', bottom: 'auto', transform: 'none', background: 'var(--surface)', paddingLeft: '6px' });
+        Object.assign(block.style, { left: `${6 + p0}px`, width: `${len}px`, top: '27px', height: '14px', bottom: 'auto' }); Object.assign(link.style, { left: `${6 + end - .5}px`, top: '41px', width: '1px', height: '38px', bottom: 'auto' });
+        if (cut) Object.assign(cut.style, { left: '20px', width: '5px', top: '23px', height: '22px', bottom: 'auto', transform: 'skewX(-14deg)' });
+      } else {
+        Object.assign(el.style, { left: `${L + i * cw + 1}px`, width: `${cw - 2}px`, top: 0, height: `${H}px`, bottom: 'auto' }); const mid = (cw - 2 - thick) / 2;
+        Object.assign(name.style, { left: '2px', right: '2px', top: `${H - B + 8}px`, bottom: 'auto', textAlign: 'center', background: 'none', padding: 0 }); Object.assign(num.style, { left: '50%', right: 'auto', top: 'auto', transform: 'translateX(-50%)', bottom: `${s.d < 0 ? B + p0 - 21 : B + p0 + len + 5}px`, background: 'none', padding: 0 });
+        Object.assign(block.style, { left: `${mid}px`, width: `${thick}px`, bottom: `${B + p0}px`, height: `${len}px`, top: 'auto' }); Object.assign(link.style, { left: `${mid + thick}px`, width: `${cw - thick}px`, bottom: `${B + end - .5}px`, height: '1px', top: 'auto' });
+        if (cut) Object.assign(cut.style, { left: `${mid - 4}px`, width: `${thick + 8}px`, bottom: `${B + 14}px`, height: '5px', top: 'auto', transform: 'skewY(-8deg)' });
+      }
+      if (s.total !== undefined) block.style.borderRadius = flat ? '0 3px 3px 0' : '3px 3px 0 0'; link.hidden = last; if (cut) cut.hidden = !near;
+      if (el.tagName === 'BUTTON') { el.setAttribute('aria-label', `${s.name}: ${signed(s.d)}, sales then stand at ${dollars(s.b)}`); el.setAttribute('aria-expanded', String(view.open === i)); }
+    });
+    $('#foot').textContent = near ? `The scale starts at ${tick(lo)}, so the two years are cut short. The steps are true to size.` : 'The scale starts at zero. The steps are small next to a whole year; zoom in to compare them.'; press('from', view.from);
+  }
+  function show(i, focus) {
+    view.open = view.open === i ? null : i; const box = $('#inside'), s = STEPS[view.open]; box.hidden = !s;
+    if (s) { const list = s.parts.map((p) => ({ ...p, d: p.v - p.was })).filter((p) => p.d).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)), hi = Math.max(0, ...list.map((p) => p.d)), lo = Math.min(0, ...list.map((p) => p.d)), span = hi - lo, z = -lo / span * 100;
+      box.innerHTML = `<div class="top"><div><h2>${esc(s.name)}: ${signed(s.d)}</h2><p>${s.minor ? 'Each of these changed by less than 1% of last year’s sales.' : `${list.length} ${list.length === 1 ? 'product' : 'products'}, largest change first`}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-shut aria-label="Close"><i data-ui-icon="x"></i></button></div><ul class="why">${list.map((p) => `<li><span>${esc(p.name)}</span><div class="track">${lo < 0 ? `<span class="zero" style="left:${z}%"></span>` : ''}<span class="bar${p.d < 0 ? ' is-less' : ''}" style="left:${p.d < 0 ? z + p.d / span * 100 : z}%;width:max(2px, ${Math.abs(p.d) / span * 100}%)"></span></div><b class="n" style="font-weight:var(--fw-medium)">${signed(p.d)}</b><span class="n ui-muted">${p.was > 0 ? `${dollars(p.was)} to ${dollars(p.v)}` : `New, ${dollars(p.v)}`}</span></li>`).join('')}</ul>`; }
+    draw(); if (focus) els[i].focus();
+  }
+  const roam = (i) => { at = Math.max(1, Math.min(STEPS.length - 2, i)); els.forEach((e, k) => { if (e.tagName === 'BUTTON') e.tabIndex = k === at ? 0 : -1; }); };
+  plot.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { roam(+b.dataset.i); show(at); } });
+  plot.addEventListener('keydown', (e) => { const to = { ArrowRight: at + 1, ArrowDown: at + 1, ArrowLeft: at - 1, ArrowUp: at - 1, Home: 1, End: STEPS.length - 2 }[e.key]; if (to !== undefined) { e.preventDefault(); roam(to); els[at].focus(); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && view.open !== null) { e.preventDefault(); show(view.open, true); } });
+  $('#inside').addEventListener('click', (e) => { if (e.target.closest('[data-shut]')) show(view.open, true); });
+  onPick('from', (v) => { view.from = v; draw(true); });
+  draw(); if (ui.state === 'step-open') { roam(2); show(2); } if (ui.state === 'smaller-changes') { roam(STEPS.length - 2); show(at); }
+  new ResizeObserver(() => draw()).observe($('.demo'));
+</script>
+</body>
+</html>

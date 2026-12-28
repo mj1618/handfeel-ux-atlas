@@ -83,3 +83,4 @@ Tiles stack in one column with two lines each and no fixed height. The arrow in 
 - [Project brief with key links](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/project-brief-with-key-links.md): A written page: why, key links, what counts as done, the plan. Work sits in tabs.
 - [Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md): See how things are going and where to look next.
 - [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md): Sign in and get to today’s work, or back to what you had open.
+- [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.

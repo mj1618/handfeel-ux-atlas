@@ -94,3 +94,4 @@ The side menu goes away. The first page is the overview, and under the two block
 - [Account cards](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/account-card-hub.md): One card per section shows its current value and one quick action.
 - [Latest order first](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/latest-order-first.md): Opens on the current order: delivery date, tracking and items. The rest is below.
 - [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
+- [Portal with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/portal-with-tabs.md) in Client portal pages: An overview lists what is waiting. Each kind of thing has its own tab with a count.

@@ -4,12 +4,12 @@
 Small windows at the bottom edge stay open while you go from page to page.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Call notes and replies written while looking things up on other pages
-- Avoid when: The side job is the main job, or most people work on phones
+- Avoid when: The side job is the main job, people read many items in a row, or most work on phones
 - Gains: A draft stays open while you check a price or a date; Two jobs can be open side by side; Works on top of any page, no new layout
-- Costs: Windows cover the bottom right of the page; Small: not for long texts or many fields; Forgotten windows pile up; On a phone only one can be seen
+- Costs: Windows cover the bottom right of the page; Small: not for long texts or many fields; Forgotten windows pile up; On a phone only one can be seen; The page under it still goes from list to item and back
 - Seen in: Salesforce (docked composer), Salesforce (docked utility bar)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/docked-side-work.html (add `?state=minimised`, `?state=two-open`, `?state=answered-meanwhile`, `?state=nothing-open`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/docked-side-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/docked-side-work-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. The page: a list, an item, bookings or cottages, with empty space at the end so its last rows can be scrolled clear of the dock
-2. Windows, 348 by 400 px, standing on the bottom edge from the right. The newest is on the left
+2. Windows, 348 by 400 px, standing on the bottom edge from the right. The newest is at the right edge
 3. Window head: icon, "Reply to Ines" or "Call with Callum 4:12", minimise, and close for replies
 4. Reply window: who it goes to, link to the enquiry, text, Send, Insert, throw away
 5. Call window: who it is about, notes, Save note, End call, throw away. A clock runs in the head
@@ -27,13 +27,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Press Reply on an item. A window opens and you can type at once
 2. Go to another page. The window stays as it is, with the text and the cursor's place
-3. Press Note a call. A second window opens to the left of the first
+3. Press Note a call. A second window opens at the right edge and the first moves over
 4. Press Send or Save note. The window shrinks to "Sent at 3:10 pm" with Undo and leaves after 8 seconds
 5. Open a third. The one used longest ago is minimised, never closed
 
 ## Behaviour
 
 - Two windows open from 1160 px, one below that
+- A reply or note started from an open message minimises the others below 1560 px, so the new window never covers the text it answers
 - Pressing the head minimises, and pressing it again opens
 - Closing a reply keeps the draft with the item, and the row says Draft. Only the bin throws it away, and that has Undo
 - One reply window per item: Reply becomes "Go to the draft"
@@ -61,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-A window fills the screen. Minimised, all of them are one bar at the bottom with the title and first words of the last one, and "1 more" opens a list of the others. After sending, a small bar with Undo takes its place.
+A window fills the screen, and the phone's own Back minimises it. Minimised, all of them are one bar at the bottom with the title and first words of the last one, and "1 more" opens a list of all of them. After sending, a small bar with Undo takes its place.
 
 ## Accessibility
 
@@ -90,3 +91,12 @@ A window fills the screen. Minimised, all of them are one bar at the bottom with
 - [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md): List on the left, the chosen item on the right.
 - [Saving changes](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md): Save what someone changed, and show that it is saved.
+
+## Tested by agents, not by people
+
+- Feel: The reply simply stays there while you look at anything else. Going through a pile is a chore.
+- Reached 10 of 10 goals, 4.7 presses on average, ease 5.5 of 7
+- Easy: The only option where the text being written stays in sight next to another message; Works on Bookings and Cottages too, not only on the enquiries; Escape puts a window away and the focus goes back to the page
+- Hard: Reading five in a row means back and open each time: nine presses; Windows cover the right end of the rows until they are minimised
+- Still open: Not a way to go through a pile by itself. Combine it with one of the other layouts.; Tested from the state with no window open, so that every option started the reply from nothing.
+- Verdict: ship-with-caveats

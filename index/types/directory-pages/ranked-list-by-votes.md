@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Closed entries drop out, and those below move up
 - The paid place needs 4 stars, moves nobody, takes no votes here, and is never one that is on the page already
 - Protect it: only people with a finished job may vote, hide the numbers for the first hours of a new period, and look at sudden jumps
-- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …". Enter without choosing opens the full results
+- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …" when there are more. Enter without choosing opens the full results
 - The town at the top right changes every distance on the page without a reload and without moving the page
 - Back returns to the same scroll position, with the focus on the entry that was opened. The address holds page, filters, order and how many are shown
 - A business opens on its own page, the same in every layout: name, trade and town, the one line, what they do, two reviews, three others nearby. At the side: Call with the number as the one filled button, Copy the number, next free day, call-out price, stars, distance, licence check
@@ -84,4 +84,5 @@ Trade above the tabs. Initials go, place and vote button stay at the left and ri
 ## Also consider
 
 - [Curated collections directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/curated-collections-directory.md): An editor's themed picks come first, each with a reason. Categories follow.
+- [Feed pages](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
 - [Filterable directory list](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/filterable-directory-list.md): Every entry in one table, with filters at the side to make it short.

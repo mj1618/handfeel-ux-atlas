@@ -44,7 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Change opens that one question and returns to the result. Another trade also asks for the job again
 - Nothing is stored and nobody is told. The answers are in the address, so a result can be shared
 - "Something else" opens the remaining trades as a second page of the same question
-- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …". Enter without choosing opens the full results
+- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …" when there are more. Enter without choosing opens the full results
 - The town at the top right changes every distance on the page without a reload and without moving the page
 - Back returns to the same scroll position, with the focus on the entry that was opened. The address holds page, filters, order and how many are shown
 - A business opens on its own page, the same in every layout: name, trade and town, the one line, what they do, two reviews, three others nearby. At the side: Call with the number as the one filled button, Copy the number, next free day, call-out price, stars, distance, licence check

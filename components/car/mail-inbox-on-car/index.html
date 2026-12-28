@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox in a car</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<style>
+  html, body { overflow: hidden; } body { display: grid; grid-template-rows: minmax(0, 1fr) 64px; }
+  .heard { display: flex; align-items: center; gap: 14px; padding: 0 12px 0 20px; background: var(--text); color: var(--bg); font-size: 18px; line-height: 22px; } .heard b { flex: none; font-weight: 600; opacity: .8; } .heard p { flex: 1; margin: 0; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .heard button { flex: none; min-height: 60px; min-width: 116px; border: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; } .heard :focus-visible { outline-color: var(--bg); outline-offset: -4px; } html[data-preview] .heard button { display: none; }
+</style>
+<!-- handfeel:component:start -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ci-i-mic" viewBox="0 0 20 20"><rect x="7.5" y="2.75" width="5" height="9" rx="2.5"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.25"/></symbol><symbol id="ci-i-play" viewBox="0 0 20 20"><path d="M6.5 4.25v11.5L16 10z"/></symbol><symbol id="ci-i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.75 3.75 7.25-8.5"/></symbol><symbol id="ci-i-chevron-left" viewBox="0 0 20 20"><path d="m12 6-4 4 4 4"/></symbol><symbol id="ci-i-chevron-right" viewBox="0 0 20 20"><path d="m8 6 4 4-4 4"/></symbol><symbol id="ci-i-refresh" viewBox="0 0 20 20"><path d="M16.25 8.5A6.5 6.5 0 0 0 4.5 6.75M4 3.5v3.75h3.75M3.75 11.5a6.5 6.5 0 0 0 11.75 1.75M16 16.5v-3.75h-3.75"/></symbol><symbol id="ci-i-offline" viewBox="0 0 20 20"><path d="M3 3l14 14M2.5 8.25A11 11 0 0 1 5.25 6.3M9 5a11 11 0 0 1 8.5 3.25M5.25 11.25A7 7 0 0 1 8 9.5M12.75 10a7 7 0 0 1 2 1.25M8 14a3 3 0 0 1 3.5-.25"/><circle cx="10" cy="16.25" r="0.9" fill="currentColor" stroke="none"/></symbol><symbol id="ci-i-undo" viewBox="0 0 20 20"><path d="M4 7.5h8a4 4 0 0 1 0 8H7.5M7.25 4 3.75 7.5l3.5 3.5"/></symbol><symbol id="ci-i-send" viewBox="0 0 20 20"><path d="M3.5 4 17 10 3.5 16l1.75-6zM5.25 10H11"/></symbol><symbol id="ci-i-x" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol><symbol id="ci-i-inbox" viewBox="0 0 20 20"><path d="M3 11.5 5 4h10l2 7.5V16H3z"/><path d="M3 11.5h4a3 3 0 0 0 6 0h4"/></symbol><symbol id="ci-i-reply" viewBox="0 0 20 20"><path d="M8 4.5 3.5 9 8 13.5M4 9h7.5a5 5 0 0 1 5 5v1.5"/></symbol><symbol id="ci-i-phone" viewBox="0 0 20 20"><path d="M4 3.25h3.25l1.5 4-2 1.5a10.5 10.5 0 0 0 4.5 4.5l1.5-2 4 1.5V16a1 1 0 0 1-1 1C9 16.5 3.5 11 3 4.25a1 1 0 0 1 1-1z"/></symbol></svg>
+<style>
+  .ci { position: relative; min-height: 0; background: var(--bg); color: var(--text); font-size: 20px; line-height: 26px; user-select: none; -webkit-user-select: none; overflow: hidden; }
+  .ci button { border: 0; color: inherit; cursor: pointer; text-align: left; touch-action: manipulation; border-radius: 20px; } .ci button:focus-visible { outline: 5px solid var(--accent); outline-offset: 3px; }
+  .ci .ic { width: 32px; height: 32px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .ci-face { display: grid; place-items: center; flex: none; width: 60px; height: 60px; border-radius: 50%; font-weight: 700; font-size: 22px; background: color-mix(in srgb, var(--h) 24%, var(--surface)); color: var(--text); }
+
+  .ci-home { display: grid; grid-template-columns: 286px minmax(0, 1fr); gap: 18px; height: 100%; padding: 18px 0 0 18px; }
+  .ci-left { display: grid; grid-template-rows: 1fr 96px; gap: 14px; padding-bottom: 18px; min-height: 0; }
+  .ci .ci-all { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 22px; background: var(--accent); color: var(--on-accent); font-size: 32px; line-height: 37px; font-weight: 650; letter-spacing: -.01em; } .ci-all .ic { width: 60px; height: 60px; margin-bottom: auto; } .ci-all small { font-size: 20px; line-height: 26px; font-weight: 400; letter-spacing: 0; }
+  .ci .ci-mic { display: flex; align-items: center; gap: 14px; padding: 0 22px; background: var(--surface-2); font-weight: 600; font-size: 22px; }
+  .ci-list { margin: 0; padding: 5px 18px 18px 5px; list-style: none; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 10px; align-content: start; scrollbar-width: none; }
+  .ci .ci-row { display: flex; align-items: center; gap: 18px; width: 100%; min-height: 94px; padding: 0 22px 0 18px; background: var(--surface); } .ci-row span:nth-child(2) { flex: 1; min-width: 0; } .ci-row b { display: block; font-size: 26px; line-height: 32px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ci-row small { font-size: 20px; color: var(--text-muted); } .ci-row .ic { color: var(--accent); }
+
+  .ci-play { display: grid; grid-template-rows: 78px minmax(0, 1fr) 132px; height: 100%; }
+  .ci-top { display: flex; align-items: center; justify-content: space-between; padding: 9px 26px 9px 14px; color: var(--text-muted); } .ci .ci-back { display: flex; align-items: center; gap: 6px; min-height: 60px; padding: 0 20px 0 10px; background: none; color: var(--accent); font-weight: 600; font-size: 22px; }
+  .ci-mid { display: flex; align-items: center; gap: 30px; padding: 0 44px; min-height: 0; } .ci-mid > div { flex: 1; min-width: 0; } .ci-mid .ci-face { width: 128px; height: 128px; font-size: 44px; } .ci-mid h1 { margin: 0; font-size: 42px; line-height: 48px; letter-spacing: -.02em; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .ci-mid p { margin: 6px 0 0; font-size: 24px; line-height: 31px; color: var(--text-muted); } .ci-mid p.q { color: var(--text); font-size: 34px; line-height: 42px; margin: 0; }
+  .ci-wave { display: flex; align-items: center; gap: 5px; height: 40px; margin-top: 14px; } .ci-wave i { flex: 1; max-width: 9px; height: 12%; border-radius: 5px; background: var(--border); } .ci-wave i.on { background: var(--accent); } .ci-wave.live i.on { animation: ci-w 900ms ease-in-out infinite alternate; }
+  @keyframes ci-w { to { scale: 1 .45; } }
+  .ci-acts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 14px; padding: 0 18px 18px; } .ci .ci-act { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 14px; background: var(--surface); font-size: 24px; line-height: 28px; font-weight: 600; } .ci .ci-act.go { background: var(--accent); color: var(--on-accent); } .ci .ci-act.say { font-size: 22px; text-align: center; }
+  .ci-ear { display: grid; place-items: center; flex: none; width: 128px; height: 128px; border-radius: 50%; background: var(--accent); color: var(--on-accent); animation: ci-p 1.4s ease-in-out infinite; } .ci-ear .ic { width: 56px; height: 56px; } @keyframes ci-p { 50% { box-shadow: 0 0 0 16px color-mix(in srgb, var(--accent) 25%, transparent); } }
+  .ci-ear.quiet { animation: none; background: var(--surface-2); color: var(--text); } .ci-ear.bad { animation: none; background: color-mix(in srgb, var(--bad) 18%, var(--bg)); color: var(--bad); }
+  @media (prefers-reduced-motion: reduce) { .ci * { animation: none !important; } }
+</style>
+<main class="ci" id="ci" aria-label="Messages"></main>
+<script>
+(() => {
+  const root = document.getElementById('ci'), $ = (s) => root.querySelector(s);
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ic = (n) => `<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><use href="#ci-i-${n}"/></svg>`;
+  // The text is only ever spoken. The screen shows who and when.
+  let list = [
+    { who: 'Marcus Oyelaran', when: '8:05 am', n: 1, text: 'The panel saw is down again. The technician can come at 1 pm today for 380 dollars. He needs a yes or no by 10:30.', say: ['Yes, go ahead', 'No, wait until Tuesday'] },
+    { who: 'Priya Raman', when: '9:12 am', n: 1, text: 'We want the oak. Is the price still 6,840 dollars, and does Tuesday 24 March still work?', say: ['Yes to both', 'I will check the date'] },
+    { who: 'Ines Duarte', when: '6:50 am', n: 2, text: 'I wrote yesterday about the scratches and have not heard anything. We have guests from Saturday. Is somebody coming to look or not?', say: ['Yes, tomorrow at 9 am', 'Sorry, I will find out today'] },
+    { who: 'Noah Lindqvist', when: 'Yesterday', n: 1, text: 'The tilers want the room from 10. Can your crew start at 7 on Friday instead of 8?', say: ['Yes, 7 am works', 'Sorry, 8 is the earliest'] },
+    { who: 'Alexandra Papadopoulos-Whitmore', when: 'Yesterday', n: 1, text: 'Please find variation 4 attached. We need a signed copy back by Wednesday 18 March so the board can approve it.', say: ['You will have it by Wednesday'] },
+    { who: 'Lena Brandt', when: '7:31 am', n: 1, text: 'Invoice 1182 shows GST of 312 dollars, but 10 percent of 2,840 is 284. Could you send a new one?', say: ['Yes, a new one follows today'] },
+  ];
+  const HUE = ['--c1', '--c2', '--c3', '--c4', '--c5', '--c6'], face = (m) => `<span class="ci-face" style="--h:var(${HUE[m.who.length % 6]})" aria-hidden="true">${m.who.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>`;
+  const first = (m) => m.who.split(' ')[0], people = (n) => `${n} ${n === 1 ? 'person' : 'people'}`;
+  let view = 'home', at = 0, all = false, heard = '', last = null, t = 0, checks = 0;
+
+  /* the voice of the car: a host strip shows it for the eyes of whoever tries the demo */
+  const spoken = { text: '', sound: false };
+  function speak(text, then) {
+    clearInterval(speak.t); document.dispatchEvent(new CustomEvent('ci-speak', { detail: text })); if (!hf.preview) hf.announce(text);
+    const ms = Math.max(1600, text.length * 58), t0 = performance.now(), bars = root.querySelectorAll('.ci-wave i');
+    if (spoken.sound && window.speechSynthesis) { speechSynthesis.cancel(); const v = speechSynthesis.getVoices().find((x) => x.localService && x.lang.startsWith('en')); if (v) { const u = new SpeechSynthesisUtterance(text); u.voice = v; speechSynthesis.speak(u); } }
+    speak.t = setInterval(() => { const k = (performance.now() - t0) / ms; bars.forEach((b, i) => b.classList.toggle('on', i / bars.length < k)); if (k >= 1) { clearInterval(speak.t); then?.(); } }, 90);
+  }
+  const hush = () => { clearInterval(speak.t); clearTimeout(t); window.speechSynthesis?.cancel(); };
+  const wave = () => `<div class="ci-wave live" aria-hidden="true">${Array.from({ length: 44 }, (_, i) => `<i style="height:${20 + Math.abs(Math.sin(i * 1.7) * 58 + Math.sin(i * .6) * 22)}%;animation-delay:${-i * 130}ms"></i>`).join('')}</div>`;
+  const page = (top, mid, acts) => `<section class="ci-play"><header class="ci-top"><button class="ci-back" data-do="home">${ic('chevron-left')}Messages</button><span>${top}</span></header><div class="ci-mid">${mid}</div><div class="ci-acts">${acts}</div></section>`;
+  const A = (d, i, l, c = '') => `<button class="ci-act ${c}" data-do="${d}">${i ? ic(i) : ''}${l}</button>`;
+
+  function show(v, focus) {
+    hush(); view = v; const m = list[at];
+    root.innerHTML = {
+      home: () => !list.length ? page('', `<span class="ci-ear quiet">${ic('check')}</span><div><h1>No new messages</h1><p>The rest can wait until you stop.</p></div>`, A('check', 'refresh', 'Check again')) :
+        `<section class="ci-home"><div class="ci-left"><button class="ci-all" data-do="all">${ic('play')}Read new messages<small>From ${people(list.length)}</small></button><button class="ci-mic" data-do="ask">${ic('mic')}Speak</button></div><ul class="ci-list" aria-label="People who wrote">${list.map((x, i) => `<li><button class="ci-row" data-at="${i}" aria-label="${esc(`Read ${x.who} aloud, ${x.n} new`)}">${face(x)}<span><b>${esc(x.who)}</b><small>${x.n === 1 ? '1 new' : `${x.n} new`}, ${x.when}</small></span>${ic('play')}</button></li>`).join('')}</ul></section>`,
+      read: () => page(all ? `${at + 1} of ${list.length}` : m.when, `${face(m)}<div><h1>${esc(m.who)}</h1>${wave()}</div>`, A('reply', 'mic', 'Reply', 'go') + A('repeat', 'refresh', 'Repeat') + A('done', 'check', 'Done') + A('next', 'chevron-right', 'Next')),
+      ask: () => page('', `<span class="ci-ear">${ic('mic')}</span><div><h1>Listening</h1><p>Say “read my messages” or “read Priya”.</p></div>`, A('all', 'play', 'Read all', 'go') + A('home', 'x', 'Cancel')),
+      reply: () => page(`To ${esc(first(m))}`, `<span class="ci-ear">${ic('mic')}</span><div><h1>Say your answer</h1><p>Or tap one of these.</p></div>`, [...m.say, 'I will call when I stop'].slice(0, 3).map((s) => `<button class="ci-act say" data-say="${esc(s)}">${esc(s)}</button>`).join('')),
+      check: () => page(`To ${esc(first(m))}`, `<div><p class="q">“${esc(heard.length > 90 ? heard.slice(0, 88) + '…' : heard)}”</p></div>`, A('send', 'send', 'Send', 'go') + A('reply', 'mic', 'Say it again') + A('home', 'x', 'Cancel')),
+      sent: () => page('', `<span class="ci-ear quiet">${ic(last.kind === 'sent' ? 'send' : 'check')}</span><div><h1>${last.kind === 'sent' ? `Sent to ${esc(first(last.m))}` : `${esc(first(last.m))} is done`}</h1><p>${all && list.length ? 'The next message follows.' : ''}</p></div>`, A('undo', 'undo', 'Undo') + A(all && list.length ? 'go' : 'home', 'chevron-right', all && list.length ? 'Next' : 'Messages')),
+      loading: () => page('', `<span class="ci-ear quiet">${ic('refresh')}</span><div role="status"><h1>Checking</h1></div>`, ''),
+      error: () => page('', `<span class="ci-ear bad">${ic('offline')}</span><div role="alert"><h1>No signal</h1><p>New messages come when there is signal again.</p></div>`, A('check', 'refresh', 'Try again', 'go') + A('home', '', 'Not now')),
+    }[v]();
+    if (!hf.preview && focus !== false) $({ home: '.ci-all, .ci-act', read: '[data-do=reply]' }[v] || '.ci-acts button')?.focus({ preventScroll: true });
+    if (v === 'read') speak(`${first(m)} says: ${m.text}`, () => { $('.ci-wave')?.classList.remove('live'); t = setTimeout(() => speak('Reply, done, or next?'), 500); });
+    if (v === 'reply') speak(`What do you want to say to ${first(m)}?`); if (v === 'ask') speak('What would you like?');
+    if (v === 'check') speak(`Your answer: ${heard}. Send it?`);
+    if (v === 'sent') { speak(last.kind === 'sent' ? 'Sent.' : 'Done.'); t = setTimeout(() => (all && list.length ? act.go() : act.home()), 5000); }
+    if (v === 'error') speak('There is no signal.'); if (v === 'home') speak(list.length ? '' : 'No new messages.');
+  }
+  function finish(kind) { last = { kind, m: list[at], at }; list.splice(at, 1); if (at >= list.length) at = 0; show('sent'); }
+  const act = {
+    home: () => { all = false; show('home'); }, all: () => { if (!list.length) return show('home'); all = true; at = 0; show('read'); }, go: () => show('read'), ask: () => show('ask'),
+    reply: () => show('reply'), repeat: () => show('read'), done: () => finish('done'), send: () => finish('sent'),
+    next: () => { if (at + 1 < list.length) { at++; show('read'); } else { act.home(); speak('That was the last one.'); } },
+    undo: () => { if (!last) return; list.splice(last.at, 0, last.m); at = last.at; const k = last.kind; last = null; if (k === 'sent') show('check'); else show('read'); },
+    check: () => { show('loading', false); const n = ++checks; t = setTimeout(() => { if (n === 1) return show('error'); if (n === 2) list.push({ who: 'Hana Mori', when: 'Now', n: 1, text: 'The client likes both handles. Which one holds up better, brass or black?', say: ['Black', 'I will call you'] }); act.home(); }, 1300); },
+    back: () => ({ reply: act.go, check: act.reply }[view] || act.home)(),
+  };
+  root.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.at) { at = +b.dataset.at; all = false; show('read'); } else if (b.dataset.say) { heard = b.dataset.say; show('check'); } else act[b.dataset.do]?.(); });
+  // The knob walks from button to button; pressing it is Enter.
+  function turn(d) { const all = [...root.querySelectorAll('button')], i = all.indexOf(document.activeElement), n = all[Math.max(0, Math.min(all.length - 1, i + d))]; n?.focus(); n?.scrollIntoView({ block: 'nearest' }); }
+  let acc = 0; addEventListener('wheel', (e) => { e.preventDefault(); if (e.target.closest?.('.ci-list') && e.isTrusted && Math.abs(e.deltaY) < 30) { $('.ci-list').scrollTop += e.deltaY; return; } acc += e.deltaY; if (Math.abs(acc) >= 40) { turn(Math.sign(acc)); acc = 0; } }, { passive: false });
+  addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); turn(d); } else if (e.key === 'Escape') act.back(); });
+  hf.on('voice', (s) => {
+    const w = s.toLowerCase().replace(/[.!?]/g, '').trim();
+    if (view === 'reply') { heard = s; return show('check'); }
+    const who = list.findIndex((m) => w.includes(first(m).toLowerCase())), cmd = Object.entries({ undo: /undo/, home: /^(stop|cancel|close|messages)/, repeat: /repeat|again/, next: /^(next|skip)/, done: /^(done|archive)/, reply: /reply|answer/, send: /^(send|yes)/, all: /read|messages/, check: /check/ }).find(([, r]) => r.test(w))?.[0];
+    if (who >= 0 && (view === 'home' || view === 'ask')) { at = who; all = false; return show(/reply|answer/.test(w) ? 'reply' : 'read'); }
+    if (cmd === 'send' ? view === 'check' : cmd === 'repeat' ? view === 'read' : ['next', 'done'].includes(cmd) ? view === 'read' : cmd === 'reply' ? view === 'read' || view === 'check' : cmd) act[cmd](); else speak('Sorry, I did not get that.');
+  });
+  document.addEventListener('ci-sound', (e) => { spoken.sound = e.detail; if (!e.detail) window.speechSynthesis?.cancel(); });
+  show('home', false);
+  if (hf.preview) { let i = 0, loop; const steps = [() => { at = 0; all = true; show('read'); }, () => show('reply'), () => { heard = list[0].say[0]; show('check'); }], run = () => { clearInterval(loop); steps[i](); loop = setInterval(() => steps[i = (i + 1) % 3](), i ? 4200 : 8600); }; hf.on('pause', () => { clearInterval(loop); hush(); }); hf.on('resume', run); if (!hf.paused) run(); else steps[0](); }
+})();
+</script>
+<!-- handfeel:component:end -->
+<aside class="heard" aria-label="What the car says"><b>You hear</b><p id="heard-text">Nothing yet</p><button id="heard-sound" aria-pressed="false">Sound is off</button></aside>
+<script>
+  // For whoever tries the demo: what comes out of the speakers. A car shows none of this.
+  document.addEventListener('ci-speak', (e) => { document.getElementById('heard-text').textContent = e.detail ? `“${e.detail}”` : 'Nothing'; });
+  document.getElementById('heard-sound').addEventListener('click', (e) => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? 'Sound is on' : 'Sound is off'; document.dispatchEvent(new CustomEvent('ci-sound', { detail: on })); });
+</script>
+</body>
+</html>

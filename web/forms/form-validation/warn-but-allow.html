@@ -119,8 +119,11 @@ const ahead = (v) => { const d = ui.date.parse(v); return d && /^\s*\d{1,2}(st|n
 /* The kit's date box has its own message for a day it cannot read; here ours is used. */
 form.addEventListener('change', (e) => { if (e.target.id !== 'day') return; e.target.value = ahead(e.target.value); if (!ui.date.parse(e.target.value)) e.stopPropagation(); }, true);
 form.addEventListener('ui:change', (e) => { if (e.target.matches('[data-ui-date]')) { paint('day'); count(); } });
+/* What is below moves up after an answer: the second tap of a double tap must not land on it. */
+let answered = -1e4;
+for (const t of ['mousedown', 'click']) document.addEventListener(t, (e) => { if (e.timeStamp - answered < 450 && e.detail) { e.preventDefault(); e.stopPropagation(); } }, true);
 form.addEventListener('click', (e) => {
-  const c = e.target.closest('[data-change]'), k = e.target.closest('[data-keep]'), id = c?.dataset.change ?? k?.dataset.keep; if (!id) return;
+  const c = e.target.closest('[data-change]'), k = e.target.closest('[data-keep]'), id = c?.dataset.change ?? k?.dataset.keep; if (!id) return; answered = e.timeStamp;
   const i = el(id), r = shown[id];
   if (c) { i.value = id === 'day' ? r.change[1] : plain(+r.change[1]); ui.say(r.change[0].replace('Change', 'Changed')); } else { kept[id] = i.value.trim(); ui.say(r.note); }
   paint(id); count(); i.focus({ preventScroll: true });

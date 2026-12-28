@@ -77,6 +77,12 @@
           <div class="acts"><button class="ui-btn ui-btn--primary" id="in-go"><span>Sign in</span></button><button class="ui-btn ui-btn--ghost" type="button" id="forgot">Forgot your password?</button></div>
         </form></section>
 
+      <section class="part" id="v-ask" hidden><h2 tabindex="-1">Use another address</h2>
+        <form class="narrow" id="ask" novalidate>
+          <div class="ui-field"><label class="ui-label" for="ask-mail">Email</label><input class="ui-input" id="ask-mail" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="ask-mail-h ask-mail-e"><p class="ui-error" id="ask-mail-e" hidden></p><p class="ui-help" id="ask-mail-h">The address your order confirmations go to</p></div>
+          <div class="acts"><button class="ui-btn ui-btn--primary" id="ask-go"><span>Email me a code</span></button><button class="ui-btn ui-btn--ghost" type="button" id="back2">Back to sign in</button></div>
+        </form></section>
+
       <section class="part" id="v-code" hidden><h2 tabindex="-1">Choose a new password</h2>
         <form class="narrow" id="reset" novalidate>
           <p class="lead" id="lead-for" hidden>For <b>priya@ramancole.example</b></p><p class="lead" id="lead-if">If <b id="to"></b> has an account, a six-digit code is on its way. Stay on this page.</p>
@@ -86,7 +92,7 @@
             <p class="ui-error" id="code-e" hidden></p></div>
           <div class="ui-field"><label class="ui-label" for="pw">New password</label><div class="ui-control"><input class="ui-input" id="pw" type="password" autocomplete="new-password" aria-describedby="pw-h pw-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="pw" aria-label="Show password"><i data-ui-icon="eye"></i></button></div><p class="ui-error" id="pw-e" hidden></p><p class="ui-help" id="pw-h">10 characters or more. Three or four plain words are easy to remember.</p></div>
           <div class="acts"><button class="ui-btn ui-btn--primary" id="save"><span>Save and carry on</span></button><button class="ui-btn ui-btn--ghost" type="button" id="back">Back to sign in</button></div>
-          <p class="fine" id="none" hidden>No email? Look in your spam folder, or check the address: <button class="ui-link linkish" type="button" id="fix">use another one</button>. You can also call us on 03 5550 0142. Your order stays held.</p>
+          <p class="fine" id="none" hidden>No email? Look in your spam folder, or check the address: <button class="ui-link linkish" type="button" id="fix">use another one</button>. You can also call us on <a class="ui-link" href="tel:0355500142">03 5550 0142</a>. Your order stays held.</p>
         </form></section>
 
       <section class="part" id="v-me" hidden><div class="part__head"><div><h2>Priya Raman</h2><p>priya@ramancole.example</p></div></div><p class="right" id="me-new" style="margin-top:8px"><i data-ui-icon="check-circle"></i><span>New password saved. You were signed out on 2 other devices.</span></p></section>
@@ -160,32 +166,37 @@
   const againText = (b, what) => { const l = code.again - clock.now(), t = l > 0 ? what + ' in ' + clock.left(l) : what; b.disabled = l > 0; if (b.textContent !== t) b.textContent = t; };
 
   let known = OLD, proved = false;
-  const show = (name) => { id('v-signin').hidden = name !== 'signin'; id('v-code').hidden = name !== 'code'; id('v-me').hidden = id('v-pay').hidden = name !== 'pay'; id('v-later').hidden = name === 'pay'; id('top-in').hidden = name !== 'pay'; id('top-out').hidden = name === 'pay'; id('b-done').hidden = true; id('b-cols').hidden = id('b-head').hidden = false; };
+  const show = (name) => { id('v-signin').hidden = name !== 'signin'; id('v-ask').hidden = name !== 'ask'; id('v-code').hidden = name !== 'code'; id('v-me').hidden = id('v-pay').hidden = name !== 'pay'; id('v-later').hidden = name === 'pay'; id('top-in').hidden = name !== 'pay'; id('top-out').hidden = name === 'pay'; id('b-done').hidden = true; id('b-cols').hidden = id('b-head').hidden = false; };
   const clear = (f) => { id(f).removeAttribute('aria-invalid'); id(f + '-e').hidden = true; };
   const prove = (yes) => { proved = yes; id('code-row').hidden = yes; id('code-ok').hidden = id('lead-for').hidden = !yes; id('lead-if').hidden = yes; if (!yes) id('code').value = ''; };
-  const start = (mail) => { show('code'); prove(false); clear('code'); clear('pw'); id('pw').value = ''; id('code').disabled = false; id('none').hidden = true; id('to').textContent = mail; newCode(mail); };
+  const start = (mail) => { hold(); show('code'); prove(false); clear('code'); clear('pw'); id('pw').value = ''; id('code').disabled = false; id('none').hidden = true; id('to').textContent = mail; newCode(mail); };
 
   id('signin').onsubmit = async (e) => { e.preventDefault(); const m = id('in-mail'), p = id('in-pw'); clear('in-mail'); clear('in-pw'); if (wrong(m, mailLike(m.value.trim()) ? '' : 'Type your whole email address')) return; if (wrong(p, p.value ? '' : 'Type your password')) return; await busy(id('in-go')); if (wrong(p, m.value.trim().toLowerCase() === MAIL && p.value === known ? '' : 'The email and password do not match')) return; enterPay(false); };
-  id('forgot').onclick = () => { const m = id('in-mail'); clear('in-pw'); if (wrong(m, mailLike(m.value.trim()) ? '' : 'Type your email first, so we know where to send the code')) return; start(m.value.trim()); id('v-code').scrollIntoView({ block: 'nearest' }); id('code').focus(); ui.say('A code is on its way to ' + m.value.trim()); };
+  id('forgot').onclick = () => { const m = id('in-mail'); clear('in-pw'); if (wrong(m, mailLike(m.value.trim()) ? '' : 'Type your email first, so we know where to send the code')) return; sendTo(m.value.trim()); };
   const check = () => {
     const c = id('code'), v = c.value.replace(/\D/g, ''), err = v.length < 6 ? 'The code has six digits' : testCode(v);
     if (wrong(c, err)) { c.select(); if (code.tries < 1 || clock.now() > code.until) { c.disabled = true; code.again = 0; id('again').disabled = false; id('again').focus(); } return false; }
     prove(true); mailOut(); ui.say('The code is right. Now choose a new password.'); id('pw').focus(); return true;
   };
-  id('code').oninput = (e) => { const c = id('code'), v = c.value.replace(/\D/g, '').slice(0, 6); if (c.value !== v) c.value = v; if (v.length === 6) check(); else if (v) clear('code'); };
+  id('code').oninput = (e) => { const c = id('code'), v = c.value.replace(/\D/g, '').slice(0, 6); if (c.value !== v) c.value = v; if (v.length === 6) check(); else clear('code'); };
   id('again').onclick = () => { clear('code'); id('code').disabled = false; id('code').value = ''; id('none').hidden = true; newCode(code.to); id('code').focus(); ui.say('A new code is on its way. Only the newest one works.'); };
-  id('back').onclick = () => { code.live = null; mailOut(); show('signin'); id('in-pw').focus(); };
-  id('fix').onclick = () => { code.live = null; mailOut(); show('signin'); id('in-mail').focus(); id('in-mail').select(); };
+  id('back').onclick = id('back2').onclick = () => { code.live = null; mailOut(); show('signin'); id('in-pw').focus(); };
+  id('fix').onclick = () => { code.live = null; mailOut(); show('ask'); clear('ask-mail'); id('ask-mail').value = code.to; id('ask-mail').focus(); id('ask-mail').select(); };
+  const sendTo = (mail) => { start(mail); id('v-code').scrollIntoView({ block: 'nearest' }); id('code').focus(); ui.say('A code is on its way to ' + mail); };
+  id('ask').onsubmit = async (e) => { e.preventDefault(); const m = id('ask-mail'), v = m.value.trim(); if (wrong(m, mailLike(v) ? '' : 'Type your whole email address')) return; await busy(id('ask-go')); id('in-mail').value = v; sendTo(v); };
+  id('ask-mail').oninput = () => { if (mailLike(id('ask-mail').value.trim())) clear('ask-mail'); };
   id('reset').onsubmit = async (e) => { e.preventDefault(); if (!proved && !check()) return; if (!proved) return; const v = id('pw').value; if (e.submitter === null && !v) return; if (wrong(id('pw'), v === known ? 'That is the password you have now. Keep it by going back to sign in, or choose another.' : judge(v))) return; await busy(id('save'), 700); known = v; code.live = null; enterPay(true); };
   id('pw').oninput = () => { if (!id('pw-e').hidden && !judge(id('pw').value)) clear('pw'); };
-  const enterPay = (fresh) => { show('pay'); id('me-new').hidden = !fresh; id('in-pw').value = ''; $('#v-pay h2').focus({ preventScroll: true }); };
+  const hold = () => $$('[data-held]').forEach((e) => { e.textContent = clock.text(clock.now() + 30 * 60000); });
+  const enterPay = (fresh) => { hold(); show('pay'); id('me-new').hidden = !fresh; id('in-pw').value = ''; $('#v-pay h2').focus({ preventScroll: true }); };
   id('pay').onclick = async () => { await busy(id('pay')); id('b-cols').hidden = id('b-head').hidden = true; id('b-done').hidden = false; id('paid').textContent = $('[name=card]').checked ? 'Paid $554.75 with the card ending 4471. The receipt goes to ' + MAIL + '.' : 'We send an invoice for $554.75 to ' + MAIL + ', due 27 January.'; head('#b-done h1'); };
-  id('out').onclick = () => { show('signin'); head('h1'); };
+  /* After a sign-out the address goes too: the next person may be a stranger. */
+  id('out').onclick = () => { for (const f of ['in-mail', 'in-pw']) { id(f).value = ''; clear(f); } show('signin'); head('h1'); };
   clock.ticks.push(() => { if (id('v-code').hidden || proved) return; againText(id('again'), 'Send again'); if (code.again && clock.now() > code.again && code.live) id('none').hidden = false; });
   id('d-30').onclick = () => clock.skip(30000); id('d-10').onclick = () => clock.skip(10 * 60000 + 1000);
 
   function enter(state) {
-    $$('[data-held]').forEach((e) => { e.textContent = clock.text(clock.now() + 30 * 60000); });
+    hold();
     if (state === 'sign-in') return show('signin');
     if (state === 'signed-in') return enterPay(true);
     start(MAIL);

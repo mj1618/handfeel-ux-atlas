@@ -4,7 +4,7 @@
 Type email and password in one form, then sign in.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products where most people have a password and one kind of account.
 - Avoid when: Company or provider accounts are common: people type a password they do not have. Ask for the email first.
@@ -40,13 +40,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Nothing is checked before the first press. After that a message goes away as soon as its field is edited.
 - The Sign in button is never disabled for missing input; pressing it puts the cursor in the first field that needs something.
-- The message for a wrong password is the same whether or not the address has an account. So is the page after asking for a link.
+- The message for a wrong password is the same whether or not the address has an account. So is the page after asking for a link, but only an address with an account gets a mail.
 - The line under the password keeps its height, so a one-line error does not move the button.
 - From the third wrong try it says how many are left. After the fifth, passwords pause for one minute: the field is off, the button counts down, and the email link becomes the main button and gets the focus.
 - After the pause everything comes back by itself, and the count starts again.
 - No answer for 4 seconds: "Still trying. The connection looks slow." with Stop.
 - Spaces around the address are cut and capitals do not matter. Spaces in the password count.
 - Keep me signed in is ticked at first; the choice is kept after an error.
+- Back in the browser returns from Forgot password? or Check your mail to the form, with the address kept.
 
 ## States
 
@@ -65,7 +66,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column with the picture as a strip on top. Fields and buttons are 44 px high with 16 px text so the page does not zoom, and the email keyboard opens. The Sign in button stays above the keyboard.
+One column over the whole width, without the card. Fields and buttons are 44 px high with 16 px text so the page does not zoom, and the email keyboard opens.
 
 ## Accessibility
 
@@ -94,3 +95,11 @@ One column with the picture as a strip on top. Fields and buttons are 44 px high
 - [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md): No password: we email a link and a code that sign you in.
 - [Password reset by email link](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
 - [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
+
+## Tested by agents, not by people
+
+- Feel: No surprises. One Enter when both fields are filled in, and an error costs only the password.
+- Reached 8 of 8 goals, 2 presses on average, ease 6 of 7
+- Easy: Both fields on one page, one Enter; The address stays after an error and the cursor is already in the empty password; After five wrong tries the emailed link becomes the main button
+- Hard: Nothing tells a person who joined through another account that they have no password here
+- Verdict: ship

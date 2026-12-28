@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Agendas, contacts and histories that people enter by date or by name
 - Avoid when: There are fewer than about 15 rows, or most groups would hold a single row
 - Gains: One press to any day or letter; The heading carries the shared fact and the count, so rows are shorter; You always know where you are in a long list
-- Costs: No quick action on a row in this form: you open it; Headings take room, so few rows per group looks broken; The letter strip takes 44 px of a phone screen
+- Costs: No quick action on a row in this form: you open it; No search here: half a name means scanning; Headings take room, so few rows per group looks broken; On a phone the days and the heading take 88 px, or the letters a 44 px column
 - Seen in: Android contacts example, Adobe React Aria sections
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/under-headings.html (add `?state=by-letter`, `?state=sticky`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/under-headings.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/under-headings-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components.
 1. Title, and a two-part switch: By day, By customer
 2. One card with groups. Group heading, 36 px, on the page colour: the word in strong type (Today), the date, and at the right the count: "9 orders, 3 packed"
 3. Rows, 56 px: name, second line, and at the end only what the heading does not say: the amount under a day, the day under a letter
-4. Finished rows are muted and say Packed with a tick in place of the amount
+4. Finished rows are muted and say Packed with a tick at the end, by day and by customer
 5. At the right of the list, by day: every day with its count, the current one highlighted
 6. At the right of the list, by customer: a strip with A to Z. Letters nobody has are muted, the current one is in the accent colour
 
@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 2. Press a day in the jump list: the list is there at once, with that heading at the top, tinted for a moment.
 3. Press a letter, or put a finger down and slide: the list follows letter by letter and a large letter shows beside the finger.
 4. Press By customer: the same rows are grouped by the first letter of the name, from the top.
-5. Press a row: the record opens. Back returns to the same scroll place and row.
+5. Press a row: the record opens, with Mark as packed as its main button. Back returns to the same scroll place and row, and the heading counts it: "9 orders, 4 packed".
 
 ## Behaviour
 
@@ -39,7 +39,8 @@ Rebuild it with the product's own components.
 - Jumps are instant, not animated.
 - When the last groups are too short to reach the top of the screen, the tinted heading shows where the jump landed.
 - The count in the heading is the whole group, not what is on the screen. It also says how many are finished, when any are.
-- Only one heading is pinned at a time. If the page has its own fixed bar, headings stop under it.
+- Only one heading is pinned at a time. If the page has its own fixed bar, or the row of days on a phone, headings stop under it.
+- On a phone the row of days slides the current day to its middle when the day changes, never while a finger slides the row.
 
 ## States
 
@@ -57,7 +58,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The card runs edge to edge and headings stay pinned. By day, the jump list becomes one row of days above the list that scrolls sideways; once Today has scrolled off, a Today button floats at the bottom and goes back up to it. By customer, the letter strip keeps a 44 px column at the right edge.
+The card runs edge to edge. By day, the jump list becomes one row of days, 52 px high, that scrolls sideways and stays pinned at the top with the heading under it, so any day is one press away from anywhere (the later days may need a slide first). By customer, the letter strip keeps a 44 px column at the right edge.
 
 ## Accessibility
 
@@ -65,7 +66,7 @@ The card runs edge to edge and headings stay pinned. By day, the jump list becom
 - Each row is one link
 - The letter strip is one vertical slider whose value reads "K, 2 orders"; the letters themselves are hidden
 - The current day in the jump list carries aria-current
-- Scroll padding keeps a focused row clear of the pinned heading
+- Scroll padding keeps a focused row clear of the pinned heading, and of the row of days on a phone
 
 ## Wording
 
@@ -75,7 +76,7 @@ The card runs edge to edge and headings stay pinned. By day, the jump list becom
 
 ## The same job elsewhere
 
-- phone: The same list: pinned headings, a row of days or a letter strip at the thumb's edge, a Today button.
+- phone: The same list: a pinned row of days over pinned headings, or a letter strip at the thumb's edge.
 - tablet: Grouped list at the left, the record at the right. See [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - watch: One day at a time, forward and back with buttons. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/)
 - tv: Letters or days in a column at the left; Right moves into the rows of the one in focus.
@@ -90,9 +91,9 @@ The card runs edge to edge and headings stay pinned. By day, the jump list becom
 
 ## Tested by agents, not by people
 
-- Feel: You never feel lost: one press on a day and the count is right there in the heading.
-- Reached 8 of 10 goals, 1 presses on average, ease 5.2 of 7
-- Easy: Saturday and its count of 12 took one press; Sliding along the letters followed the finger, and typing n on the strip went to N; Back returned to the same row and scroll place
-- Hard: No way to act on a row without opening it; On the phone the row of days has to be slid sideways before Saturday shows; What is left today is a small subtraction: 9 orders, 3 packed
-- Still open: Deliberately without row actions; add the menu button of the two-line list if you need them.
+- Feel: You always know which day you are in, and any day is one press away. Half a name is no help here.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 4.7 of 7
+- Easy: Thu 31 Dec showed that day and '16 orders' in one press; On the phone the days stay in view, so going from one day to another is one press; A finished row says Packed in both groupings, and the heading counts it
+- Hard: The animal doctor was not under V; she was under L, found by scrolling back; Marking one as packed means opening it first; On the phone the last day of the year is half cut off until the row of days is slid or pressed
+- Still open: No search and no row menu, on purpose. Add those of the two-line list if people look for half names or change many rows.
 - Verdict: ship

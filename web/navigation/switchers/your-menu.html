@@ -31,8 +31,10 @@
   .said { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; color: var(--text-muted); } .said .ui-icon { color: var(--good); flex: none; }
   .spec--up .said { order: 2; }
   .spec--up .ui-menu[hidden] { display: block; visibility: hidden; } /* the button stays where it was pressed */
+  #out { width: min(560px, 100vw - 32px); max-width: none; }
   @media (max-width: 1060px) { main { grid-template-columns: repeat(auto-fit, minmax(280px, 304px)); } }
-  @media (max-width: 640px) { main { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 20px 16px 40px; } .spec .ui-menu__item { min-height: 44px; } .face { width: 44px; height: 44px; } }
+  @media (max-width: 640px) { main { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 20px 16px 40px; } .spec .ui-menu__item { min-height: 44px; } .face { width: 44px; height: 44px; }
+    #out { width: 100vw; } #out .ui-dialog__foot { flex-direction: column-reverse; align-items: stretch; } #out .ui-dialog__foot .ui-btn { flex: none; width: 100%; margin: 0; } }
 </style>
 </head>
 <body>
@@ -45,7 +47,8 @@
 /* ---- this option ---- */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  let paused = '', theme = 'Light', draft = false, live = null, leaving = null;
+  const isDark = () => getComputedStyle(document.documentElement).colorScheme.includes('dark');
+  let paused = '', theme = isDark() ? 'Dark' : 'Light', draft = false, live = null, leaving = null;
   const PEOPLE = { work: ['Priya Nair', 'priya@ravelin.example', 'PN', 5], own: ['Priya Nair', 'priya.nair@mail.example', 'PN', 2], shared: ['Bright & Lane office', 'office@brightlane.example', 'BL', 3] };
   let current = 'work', expired = ['shared'], accounts = ['work', 'own', 'shared'];
   const face = (k, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[k][3]}" aria-hidden="true">${PEOPLE[k][2]}${paused && size !== 'lg' && size !== 'sm' ? `<span class="moon">${ui.icon('moon')}</span>` : ''}</span>`;
@@ -69,6 +72,7 @@
   $('#all').innerHTML = FORMS.map((f) => `<section class="spec${f.up ? ' spec--up' : ''}" id="${f.id}"><h2 class="cap">${f.cap}</h2><div class="${f.up ? 'up' : ''}" data-b></div><div class="ui-menu" id="m-${f.id}" role="menu" aria-label="Your account"></div><p class="said" role="status" hidden></p></section>`).join('');
   const draw = (f) => { const hidden = menu(spec(f)).hidden; $('[data-b]', spec(f)).innerHTML = f.button(); menu(spec(f)).innerHTML = f.menu(); $('.start', spec(f)).setAttribute('aria-expanded', !hidden); };
   FORMS.forEach(draw);
+  hf.on('theme', () => setTimeout(() => { const now = isDark() ? 'Dark' : 'Light'; if (now !== theme) { theme = now; FORMS.forEach((f) => $('.start', spec(f)) && draw(f)); } }));
   const say = (s, text) => { const p = $('.said', s); p.hidden = !text; p.innerHTML = text ? `${ui.icon('check-circle', 'sm')}<span>${text}</span>` : ''; };
 
   /* All three stand open to be compared. From the first press on, each behaves as a real menu does. */

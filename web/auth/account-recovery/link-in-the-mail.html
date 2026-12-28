@@ -37,6 +37,7 @@
 
   /* The person's mail program, beside the page so that the link can be pressed */
   .box { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; padding: var(--sp-8); overflow: auto; }
+  .has-mail .ui-signin__pic { background: var(--surface-2); } .has-mail .ui-signin__pic > .ui-art { display: none; }
   .mail { width: min(440px, 100%); border-radius: var(--r-lg); background: var(--surface-raised); box-shadow: var(--shadow); overflow: hidden; }
   .mail__top { display: flex; align-items: center; gap: var(--sp-2); padding: 10px 16px; border-bottom: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
   .mail details { border-bottom: 1px solid var(--line); } .mail details:last-child { border-bottom: 0; }
@@ -65,7 +66,7 @@
     .book .ui-with-aside { gap: var(--sp-5); } .book .ui-aside { order: -1; }
     .basket { padding: var(--sp-3) var(--sp-4); gap: 2px; } .basket ul, .basket h2 { display: none; } .basket__sum { padding: 0; border: 0; }
   }
-  @media (max-width: 640px) { .ui-toasts { bottom: 84px; } .end { position: sticky; bottom: 0; z-index: 2; margin-inline: calc(var(--sp-4) * -1); padding: 10px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); flex-direction: row-reverse; justify-content: space-between; } .first li { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .ui-toasts { bottom: 84px; } .book { padding-bottom: 0; } .end { position: sticky; bottom: 0; z-index: 2; margin-inline: calc(var(--sp-4) * -1); padding: 10px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); flex-direction: row-reverse; justify-content: space-between; } .first li { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -106,7 +107,7 @@
     </section>
 
     <section id="v-signin" class="ui-stack ui-stack--lg" hidden>
-      <div><h1 tabindex="-1">Sign in</h1><p class="lead">Your order is held for you.</p></div>
+      <div><h1 tabindex="-1">Sign in</h1><p class="lead" id="in-lead">Your order is held for you.</p></div>
       <form id="signin" novalidate>
         <div class="ui-field"><label class="ui-label" for="in-mail">Email</label><input class="ui-input ui-input--xl" id="in-mail" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="in-mail-e"><p class="ui-error" id="in-mail-e" hidden></p></div>
         <div class="ui-field"><label class="ui-label" for="in-pw">Password</label><div class="ui-control ui-control--xl"><input class="ui-input" id="in-pw" type="password" autocomplete="current-password" aria-describedby="in-pw-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="in-pw" aria-label="Show password"><i data-ui-icon="eye"></i></button></div><p class="ui-error" id="in-pw-e" hidden></p></div>
@@ -247,9 +248,11 @@
   };
   id('pw').oninput = () => { if (!id('pw-e').hidden && !judge(id('pw').value)) wrong(id('pw'), ''); };
   id('signin').onsubmit = async (e) => { e.preventDefault(); const m = id('in-mail'), p = id('in-pw'); wrong(p, ''); if (wrong(m, mailLike(m.value.trim()) ? '' : 'Type your whole email address')) return; await busy(id('in-go')); if (wrong(p, m.value.trim().toLowerCase() === MAIL && p.value === known ? '' : 'The email and password do not match')) return; p.value = ''; land(false); };
-  const signin = () => { show('signin'); id('in-mail').value = id('email').value; box.length = 0; draw(); head('#v-signin h1'); };
-  id('to-signin').onclick = id('to-signin2').onclick = id('out').onclick = signin;
-  id('to-ask').onclick = () => { show('ask'); if (id('in-mail').value) id('email').value = id('in-mail').value; draw(); head('#v-ask h1'); };
+  /* After a sign-out nothing of the last person stays on the page: the next one may be a stranger. */
+  const signin = (bye) => { show('signin'); if (bye === true) id('email').value = ''; id('in-pw').value = ''; wrong(id('in-mail'), ''); wrong(id('in-pw'), ''); id('in-lead').textContent = bye === true ? 'You are signed out. What you typed is saved, and it opens when you sign in again.' : 'Your order is held for you.'; id('in-mail').value = id('email').value; box.length = 0; draw(); head('#v-signin h1'); };
+  id('to-signin').onclick = id('to-signin2').onclick = signin; id('out').onclick = () => signin(true);
+  id('email').oninput = () => { if (!id('email-e').hidden && mailLike(id('email').value.trim())) wrong(id('email'), ''); };
+  id('to-ask').onclick = () => { show('ask'); if (id('in-mail').value) id('email').value = id('in-mail').value; else id('email').value = ''; draw(); if (id('email').value) head('#v-ask h1'); else head(id('email')); };
   id('b-details').onsubmit = async (e) => { e.preventDefault(); await busy(id('next')); pay(); };
   FIELDS.forEach((f) => f.addEventListener('change', () => say('Saved ' + clock.text())));
 
@@ -263,8 +266,9 @@
     else if (state === 'used') { dead('This link has been used', 'It changed your password at 2:06 pm. If that was not you, email yourself a new link now.'); }
     else if (state === 'expired') { dead('This link is too old', 'It worked until 1:52 pm. Nothing has changed on your account.'); }
     else if (state === 'new-password') { live = { state: 'live', at: clock.now(), until: clock.now() + LIFE }; show('new'); }
+    else if (state === 'sign-in') signin(true);
     else if (state === 'back-in') { id('d-old').hidden = false; land(true); }
-    else { show('ask'); }
+    else { show('ask'); if (location.hash === '#blank') { id('email').value = ''; id('email').focus({ preventScroll: true }); } }
   }
 
   document.addEventListener('ui:state', (e) => { lift(); enter(e.detail.state); clock.run(); });

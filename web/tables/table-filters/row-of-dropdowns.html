@@ -73,7 +73,7 @@
     /* what is on stands in front, so it is seen without a swipe */
     .row > .is-set { order: -1; } .row > #clear { order: -2; border-color: var(--line-press); } #clear .far { display: none; } #clear .near { display: inline; } .find-top { display: flex !important; }
   }
-  #clear .near { display: none; } .find-top { display: none; } #filters { display: grid; gap: 10px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .near { display: none; } .find-top { display: none; } #filters { display: grid; gap: 10px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
 </style>
 </head>
 <body>
@@ -283,7 +283,7 @@
   for (const f of USUAL) {
     const el = html(`<span class="ui-chip drop"><button data-ui-popover="p-${f}"><span class="f"></span><b></b>${icon('chevron-down', 'sm')}</button><button data-x hidden>${icon('x', 'sm')}</button></span>`);
     $('#clear').before(el); drops[f] = el; box(f);
-    $('[data-x]', el).onclick = () => { drop(f); $('button', el).focus({ focusVisible: false }); };
+    $('[data-x]', el).onclick = () => { drop(f); $('button', el).focus({ focusVisible: false, preventScroll: true }); };
   }
   onApply = () => {
     for (const f of USUAL) { const c = get(f), on = !blank(c), el = drops[f]; el.classList.toggle('is-set', on); $('.f', el).textContent = FIELDS[f].name + (on ? ':' : ''); $('b', el).textContent = on ? opText(c) + valueText(c) : ''; $('[data-x]', el).hidden = !on; $('[data-x]', el).setAttribute('aria-label', `Clear ${FIELDS[f].name.toLowerCase()}`); }

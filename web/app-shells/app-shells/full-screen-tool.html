@@ -193,6 +193,7 @@
   addEventListener('popstate', () => {
     // Back closes what lies over the page first, and leaves the page where it is
     const over = $$('dialog[open], [popover="auto"]:popover-open, [popover=""]:popover-open'); if (over.length) { over.forEach((d) => (d.popover === null ? ui.close(d) : d.hidePopover())); history.pushState(null, '', `#${key()}`); return; }
+    if (!document.dispatchEvent(new CustomEvent('leaving', { cancelable: true }))) { history.pushState(null, '', `#${key()}`); return; }
     go(location.hash || '#orders', { back: true, silent: true });
   });
   document.addEventListener('click', (e) => {
@@ -299,6 +300,7 @@
   const pane = (id) => { $$('.pane').forEach((p) => p.classList.toggle('is-up', p.id === id)); $$('[data-pane]').forEach((b) => b.setAttribute('aria-expanded', b.dataset.pane === id)); B.classList.toggle('has-pane', !!id); if (id) { $(`#${id} .pane__shut`).focus({ focusVisible: false }); see(); } };
   $$('[data-pane]').forEach((b) => { b.onclick = () => pane(b.dataset.pane); });
   $$('.pane__shut').forEach((b) => { b.onclick = () => { const id = b.closest('.pane').id; pane(null); $(`[data-pane="${id}"]`).focus(); }; });
+  document.addEventListener('leaving', (e) => { if (at.page === 'designer' && small.matches && B.classList.contains('has-pane')) { e.preventDefault(); $('.pane.is-up .pane__shut').click(); } });
   document.addEventListener('keydown', (e) => {
     if (at.page !== 'designer' || document.querySelector('dialog[open], .ui-menu:popover-open')) return;
     const mod = e.metaKey || e.ctrlKey, typing = e.target.matches('input:not([type=checkbox]), textarea');

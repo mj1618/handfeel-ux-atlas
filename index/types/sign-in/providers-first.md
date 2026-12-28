@@ -4,12 +4,12 @@
 Buttons to continue with an account you already have, with the last used one marked.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Consumer products, trials and communities, where joining has to cost nothing.
 - Avoid when: Workplaces that forbid it, or people without one of these accounts.
 - Gains: Joining and signing in are the same press; The address arrives already proven; No password with you
-- Costs: People forget which one they used and end up with two accounts; Another company can close the door, or be down; Some do not want the connection, so an email way must stay
+- Costs: On a new device nothing shows which one they used, so a wrong press or a second account is likely; Another company can close the door, or be down; Some do not want the connection, so an email way must stay
 - Seen in: Slack, Ready-made login blocks, usually above or below an email form
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/providers-first.html (add `?state=last-used`, `?state=refused`, `?state=join`, `?state=other-way`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/providers-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/providers-first-phone.jpg)
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Do not connect goes back without joining anything.
 - If a provider does not answer, only its own message says so, and the other ways stay in place.
 - It opens in the same tab. A pop-up window is blocked too often.
+- Back in the browser, also from the provider page, returns to the buttons.
 
 ## States
 
@@ -86,3 +87,12 @@ The same buttons over the full width. The provider often has its app on the phon
 - [Email-first sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-first.md): Type your email first, then get the right next step: password, SSO or sign-up.
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
 - [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
+
+## Tested by agents, not by people
+
+- Feel: Two presses when you know your button. On a new device you have to remember which it was.
+- Reached 8 of 8 goals, 3.3 presses on average, ease 5 of 7
+- Easy: Nothing is typed; A cancelled trip is explained calmly; It stops before making an empty second account
+- Hard: On a new device no button is marked, so the first press is a guess; A cancelled trip costs four presses in all
+- Still open: The mark for the last used account cannot help on a new device.
+- Verdict: ship-with-caveats

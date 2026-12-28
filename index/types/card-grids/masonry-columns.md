@@ -72,7 +72,7 @@ Two columns, 12 px apart. The photo in full fills the screen, with previous and 
 
 ## The same job elsewhere
 
-- phone: Two columns that go on while you scroll.
+- phone: Two columns that go on while you scroll. See [Masonry picture feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/masonry-picture-feed.md) in Feed pages: A wall of pictures in columns; press one to read it, or save it for later.
 - tablet: Three or four columns; pinch to change their number.
 - tv: Rows of equal height instead, because arrow keys need rows.
 - desktop: Rows of equal height grouped by day, when people look for a date.

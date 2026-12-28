@@ -90,5 +90,5 @@ One pane at a time. The list is first, folders are a menu on the title, and a me
 - Reached 10 of 10 goals, 2.5 presses on average, ease 5.8 of 7
 - Easy: Looking up an old message and returning: 2 presses; Later from the row, without opening the message; Unread, open and read rows are easy to tell apart
 - Hard: The deadline of the urgent message is only in its text; Seven messages in view, the early start question was below the fold
-- Still open: A row at the bottom of the list can be under the toast for 8 seconds
+- Still open: The toast covers the last rows of the list until it goes away; R on an automatic message does nothing and does not say so, and letters typed after it work as shortcuts
 - Verdict: ship

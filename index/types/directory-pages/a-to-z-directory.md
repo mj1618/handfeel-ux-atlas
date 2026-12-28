@@ -40,7 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A former or second name is a line of its own that leads to the same business, and is not counted
 - Closed businesses stay for a year, with "Closed Jun 2026" in place of the trade
 - No paid places. The line at the right says so
-- The town at the top right changes every distance on the page without a reload and without moving the page
+- The town at the top right changes nothing in this list. It counts on the page of a business, for distance and for others nearby
 - Back returns to the same scroll position, with the focus on the entry that was opened. The address holds page, filters, order and how many are shown
 - A business opens on its own page, the same in every layout: name, trade and town, the one line, what they do, two reviews, three others nearby. At the side: Call with the number as the one filled button, Copy the number, next free day, call-out price, stars, distance, licence check
 

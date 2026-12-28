@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranked bar chart: sales by category</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head > div:first-child { flex: 1 1 380px; min-width: 0; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .tools .ui-choice { align-items: center; gap: var(--sp-2); min-height: var(--h-md); } .tools .ui-choice > .ui-switch { order: 0; margin: 0; }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; max-width: 76ch; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head { flex-direction: column; } .head > div:first-child { flex: none; } }
+  /* A chart made of rows: a real table, so the numbers are the chart. */
+  .bars { display: block; width: 100%; } .bars :is(thead, tbody, tfoot) { display: block; }
+  .bars tr { display: grid; grid-template-columns: var(--cols); align-items: center; column-gap: var(--sp-4); min-height: 36px; padding: 0 var(--sp-2); margin: 0 calc(-1 * var(--sp-2)); border-radius: var(--r-sm); }
+  .bars tbody tr:hover { background: var(--wash-1); } .bars :is(th, td) { padding: 0; font-weight: var(--fw-regular); text-align: left; min-width: 0; line-height: 20px; }
+  .bars thead tr { min-height: 28px; color: var(--text-muted); font-size: var(--fs-13); } .bars .is-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bars tfoot tr { border-top: 1px solid var(--line-press); border-radius: 0; margin-top: var(--sp-1); min-height: 44px; } .bars tfoot :is(th, td) { font-weight: var(--fw-strong); } .bars .soft { color: var(--text-muted); }
+  .track { position: relative; height: 20px; } .track > * { position: absolute; top: 0; height: 100%; } .bar { background: var(--c1); border-radius: 0 3px 3px 0; } .bar.is-below { border-radius: 3px 0 0 3px; } .bar.is-rest { background: color-mix(in oklab, var(--text-muted) 55%, var(--surface)); }
+  .zero { width: 1px; background: var(--line-field); top: -8px !important; height: calc(100% + 16px) !important; }
+  @media (max-width: 640px) { .bars tr { padding: var(--sp-2); row-gap: 6px; } .bars thead { display: none; } .track { height: 12px; } .zero { top: -4px !important; height: calc(100% + 8px) !important; } }
+  .forms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-6); margin-top: var(--sp-8); padding-top: var(--sp-6); border-top: 1px solid var(--line); }
+  .form { margin: 0; min-width: 0; display: grid; gap: var(--sp-3); align-content: start; } .form figcaption { font-weight: var(--fw-medium); line-height: 20px; } .form figcaption small { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); line-height: 18px; }
+  .mini { height: 116px; } .mini--msg { display: grid; place-content: center; justify-items: center; gap: var(--sp-2); text-align: center; border: 1px dashed var(--line-press); border-radius: var(--r-md); font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); padding: var(--sp-2); } .mini--msg p { margin: 0; }
+  .mini--rows { --m: 62%; display: grid; align-content: space-between; font-size: 12px; line-height: 16px; } .mini--rows > div { display: grid; grid-template-columns: var(--mc, 76px 1fr); gap: var(--sp-2); align-items: center; } .mini--rows .track { height: 12px; } .mini--rows .track > .v { font-variant-numeric: tabular-nums; white-space: nowrap; top: -2px; height: auto; } .mini .ui-skel { height: 12px; }
+  @media (max-width: 860px) { .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-4); } }
+  @media (max-width: 640px) { .mini--rows { --mc: 60px 1fr; --m: 52%; } .mini--rows > div { gap: 6px; } }
+
+  /* this option */
+  .bars { --cols: 208px minmax(0, 1fr) 72px; } .bars.is-compared { --cols: 208px minmax(0, 1fr) 72px 104px; }
+  .bars tr > :nth-child(4) { display: none; } .is-compared tr > :nth-child(4) { display: block; }
+  .value { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 20px; padding-left: var(--sp-2); }
+  .was { width: 3px; margin-left: -2px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); top: -3px !important; height: 26px !important; border-radius: 1px; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: 6px; } .key i { width: 14px; height: 10px; background: var(--c1); border-radius: 0 3px 3px 0; } .key i.k-was { width: 3px; height: 14px; border-radius: 1px; background: var(--text); }
+  .more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); color: var(--text-muted); }
+  .cols { display: flex; align-items: end; gap: 6px; height: 116px; } .cols > div { flex: 1; display: grid; gap: 4px; text-align: center; font-size: 12px; line-height: 14px; color: var(--text-muted); } .cols i { display: block; background: var(--c1); border-radius: 3px 3px 0 0; }
+  .cols > div { min-width: 0; } @media (max-width: 640px) { .cols { gap: 4px; } .cols span span { display: none; } }
+  .long { display: grid; gap: 10px; font-size: 12px; line-height: 16px; } .long .track { height: 10px; margin-top: 2px; }
+  .mini .bar.is-none { background: none; }
+  .none { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-10) var(--sp-4); }
+  @media (max-width: 640px) {
+    .bars, .bars.is-compared { --cols: minmax(0, 1fr) auto auto; } .bars tr > :nth-child(2) { grid-row: 2; grid-column: 1 / -1; } .bars tr > :nth-child(3) { grid-column: 3; min-width: 64px; } .is-compared tr > :nth-child(3) { display: none; } .is-compared tr > :nth-child(4) { grid-column: 3; min-width: 64px; }
+    .bars .value { display: none; } .bars .m-value { display: block; } .was { top: -2px !important; height: 16px !important; } .bars tfoot tr > :nth-child(2) { grid-row: 1; grid-column: 2; } .bars tfoot .value { display: block; } .bars tbody .m { display: inline; }
+  }
+  .m { display: none; float: right; font-weight: var(--fw-medium); }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section class="card" aria-labelledby="t">
+    <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div>
+      <div class="tools" id="tools">
+        <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="cmp"><span>Compare with 2025</span></label>
+        <span class="ui-select ui-select--sm"><select id="by" aria-label="Order"><option value="size">Largest first</option><option value="up">Grew most</option><option value="down">Fell most</option><option value="az">A to Z</option></select></span>
+        <span class="ui-segment" id="what" role="group" aria-label="Show sales by"><button type="button" data-value="cat" aria-pressed="true">Categories</button><button type="button" data-value="product" aria-pressed="false">Products</button></span>
+      </div></header>
+    <p class="key" id="key" hidden><span><i></i>2026</span><span><i class="k-was"></i>Same days of 2025</span></p>
+    <table class="bars" id="chart" role="table" aria-labelledby="t"><thead role="rowgroup"><tr role="row"><th role="columnheader" id="h-name">Category</th><th role="columnheader">Net sales</th><th role="columnheader" class="is-num">Share</th><th role="columnheader" class="is-num">Change</th></tr></thead><tbody role="rowgroup"></tbody><tfoot role="rowgroup"></tfoot></table>
+    <div class="more" id="more" hidden><button class="ui-btn" type="button"></button><span></span></div>
+    <p class="foot" id="foot">Discontinued lines is below zero because more was refunded than sold.</p>
+    <div class="none" id="none" hidden><div class="ui-empty"><h3>No sales in this period</h3><p>The shop opened on 4 March 2024. Choose a later period to see sales by category.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" id="back">Show 2026</button></div></div></div>
+  </section>
+  <section class="forms" id="forms" aria-label="The same chart in other forms and states"></section>
+</main>
+
+<script>
+  /* An online homewares shop: net sales from 1 January to 28 December, this year and the same days last year.
+     Every option of this type uses these numbers. Category, [by channel], [kinds with [product, 2026, 2025]]. */
+  const SHOP = [
+    ['Cookware', [178308, 52675, 71686, 8984, 6335], [['Pots and pans', [['Cast iron casserole, 26 cm', 74209, 55981], ['Stainless steel saucepan set', 49804, 43148], ['Carbon steel frying pan', 45516, 32203], ['Stockpot, 8 litres', 21436, 23840]]], ['Baking', [['Enamel roasting tray', 32158, 27548], ['Loaf tin, set of 2', 18671, 16569], ['Ceramic pie dish', 16448, 17056]]], ['Knives and boards', [['Chef\'s knife, 20 cm', 34088, 26753], ['Oak chopping board', 25658, 18917]]]]],
+    ['Bed linen', [143826, 31103, 21805, 62623, 2650], [['Duvet covers', [['Washed linen duvet cover, queen', 86846, 54031], ['Cotton percale duvet cover', 48223, 49758]]], ['Sheets', [['Linen fitted sheet, queen', 60411, 39200], ['Cotton flat sheet', 28070, 29739]]], ['Pillowcases', [['Linen pillowcase, set of 2', 38457, 32230]]]]],
+    ['Lighting', [103099, 56435, 46159, 4040, 4274], [['Table lamps', [['Ceramic table lamp', 56065, 60156], ['Rechargeable lamp', 41821, 29624]]], ['Pendants', [['Paper pendant, 45 cm', 46235, 58332], ['Glass pendant', 31732, 36424]]], ['Floor lamps', [['Tripod floor lamp', 38154, 36485]]]]],
+    ['Tableware', [84025, 43608, 45859, 8780, 3715], [['Plates and bowls', [['Stoneware dinner plate, set of 4', 56165, 47016], ['Pasta bowl, set of 4', 39788, 30081]]], ['Glasses', [['Tumbler, set of 6', 29128, 28381], ['Wine glass, set of 6', 24336, 25105]]], ['Mugs and cups', [['Stoneware mug', 36570, 27396]]]]],
+    ['Storage and laundry', [88826, 18728, 33330, 4177, 2946], [['Baskets', [['Seagrass basket, large', 47207, 34092], ['Wire basket', 18780, 19633]]], ['Laundry', [['Linen laundry hamper', 37609, 28685], ['Drying rack, folding', 26421, 20108]]], ['Jars', [['Glass storage jar, 1 litre', 17990, 14507]]]]],
+    ['Cushions and throws', [54263, 24002, 10097, 30156, 2454], [['Cushions', [['Linen cushion cover, 50 cm', 42774, 37160], ['Velvet cushion cover', 21108, 24802]]], ['Throws', [['Wool throw', 39195, 30080], ['Cotton throw', 17895, 15858]]]]],
+    ['Kitchen tools and textiles', [50046, 24350, 25607, 1961, 2074], [['Tools', [['Kitchen scales', 24326, 23170], ['Measuring set', 15162, 13934], ['Pepper mill', 23110, 21811]]], ['Textiles', [['Linen tea towel, set of 3', 26142, 24675], ['Canvas apron', 15298, 13389]]]]],
+    ['Bathroom', [51653, 14593, 11936, 3134, 1658], [['Towels', [['Waffle bath towel', 37212, 30118], ['Hand towel, set of 2', 19573, 17669]]], ['Accessories', [['Soap dish and dispenser', 14211, 12751], ['Bath mat', 11978, 10427]]]]],
+    ['Rugs', [24171, 14856, 1953, 19741, 1266], [['Wool', [['Flatwoven wool rug, 160 × 230 cm', 33426, 45094]]], ['Jute', [['Round jute rug', 18086, 20400], ['Jute hall runner', 10475, 13479]]]]],
+    ['Candles and home fragrance', [29263, 20503, 5989, 1101, 1164], [['Candles', [['Soy candle, 220 g', 31233, 0], ['Dinner candles, box of 6', 10278, 0]]], ['Fragrance', [['Reed diffuser', 16509, 0]]]]],
+    ['Outdoor dining and picnic', [14483, 4271, 2696, 206, 218], [['Outdoor', [['Picnic blanket, waterproof', 12356, 4036], ['Enamel plate, set of 4', 9518, 0]]]]],
+    ['Discontinued lines', [-2310, -870, 0, 0, 0], [['Refunds on old stock', [['Glass teapot (recalled)', -3180, 14620]]]]],
+  ];
+  const CHANNELS = [['Online store', 647994], ['Fitzroy shop', 311502], ['Marketplaces', 199758], ['Trade customers', 140254], ['Phone orders', 36963]]; // with 2025
+  const sum = (list, k = 'v') => list.reduce((t, x) => t + (k === null ? x : x[k]), 0), group = (name, parts, more) => ({ name, v: sum(parts), was: sum(parts, 'was'), parts, ...more });
+  const CATS = SHOP.map(([name, by, kinds]) => group(name, kinds.map(([kind, items]) => group(kind, items.map(([n, v, was]) => ({ name: n, v, was, kind, cat: name })))), { by }));
+  const PRODUCTS = CATS.flatMap((c) => c.parts.flatMap((k) => k.parts)), TOTAL = sum(CATS), WAS = sum(CATS, 'was');
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const dollars = (n) => `${n < 0 ? '−' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`, signed = (n) => (n > 0 ? '+' : '') + dollars(n), tick = (n) => (Math.abs(n) >= 1e6 ? `$${+(n / 1e6).toFixed(2)}m` : n ? `$${n / 1000}k` : '$0');
+  const share = (n, of = TOTAL) => { const p = n / of * 100; return n <= 0 ? '–' : p < 1 ? 'under 1%' : `${Math.round(p)}%`; };
+  const change = (v, was) => (was <= 0 ? 'New' : v < 0 ? 'Below zero' : Math.round((v / was - 1) * 100) === 0 ? '0%' : `${v > was ? '+' : '−'}${Math.abs(Math.round((v / was - 1) * 100))}%`);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Rows keep their identity: they slide to a new place, and bars grow from their old length. */
+  function flip(els, act) {
+    const old = new Map(els().map((e) => [e.dataset.k, [e.getBoundingClientRect().top, $$('[data-grow]', e).map((b) => b.offsetWidth)]])); act(); if (calm) return;
+    els().forEach((e) => { const was = old.get(e.dataset.k); if (!was) return; const d = was[0] - e.getBoundingClientRect().top; if (d) e.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+      $$('[data-grow]', e).forEach((b, i) => { const w = b.offsetWidth; if (was[1][i] !== undefined && was[1][i] !== w) b.animate([{ width: `${was[1][i]}px` }, { width: `${w}px` }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' }); }); });
+  }
+  const press = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value))), onPick = (id, fn) => document.getElementById(id)?.addEventListener('ui:change', (e) => fn(e.target.dataset.value));
+
+  const view = { what: 'cat', cmp: false, by: 'size', shown: 10 };
+  const grew = (x) => (x.was <= 0 ? Infinity : x.v / x.was), ORDER = { size: (a, b) => b.v - a.v, up: (a, b) => grew(b) - grew(a) || b.v - a.v, down: (a, b) => grew(a) - grew(b) || b.v - a.v, az: (a, b) => a.name.localeCompare(b.name) };
+  function draw() {
+    const all = view.what === 'cat' ? CATS : PRODUCTS, sorted = all.slice().sort(ORDER[view.by]), list = view.what === 'cat' ? sorted : sorted.slice(0, view.shown), rest = sorted.slice(list.length), top = all.slice().sort(ORDER.size)[0];
+    const hi = Math.max(...all.map((x) => Math.max(x.v, view.cmp ? x.was : 0))), lo = Math.min(0, ...list.map((x) => x.v)), span = hi - lo, at = (v) => (v - lo) / span;
+    /* The last fifth of the track stays free for the figure at the tip of the bar. */
+    const R = innerWidth > 640 ? .84 : .985, pos = (v) => `${(at(v) * R * 100).toFixed(2)}%`, len = (v) => `max(2px, ${(Math.abs(v) / span * R * 100).toFixed(2)}%)`;
+    $('#t').textContent = view.cmp ? (view.what === 'cat' ? 'Sales grew 18%, while rugs and lighting fell' : `${top.name} is the best seller`) : view.what === 'cat' ? `${top.name} sells the most: a fifth of all sales` : `${top.name} is the best seller`;
+    $('#sub').textContent = `Net sales by ${view.what === 'cat' ? 'category' : 'product'}, 1 January to 28 December 2026`; $('#h-name').textContent = view.what === 'cat' ? 'Category' : 'Product';
+    const row = (x) => `<tr role="row" data-k="${esc(x.name)}"><th role="rowheader" scope="row"><span class="m ui-num">${dollars(x.v)}</span>${esc(x.name)}</th><td role="cell"><div class="track">${lo < 0 ? `<span class="zero" style="left:${pos(0)}"></span>` : ''}<span class="bar${x.v < 0 ? ' is-below' : ''}" data-grow style="left:${x.v < 0 ? pos(x.v) : pos(0)};width:${len(x.v)}"></span>${view.cmp && x.was > 0 ? `<span class="was" style="left:${pos(x.was)}"></span>` : ''}<span class="value" style="left:${pos(Math.max(0, x.v, view.cmp ? x.was : 0))}">${dollars(x.v)}</span></div></td><td role="cell" class="is-num soft">${share(x.v)}</td><td role="cell" class="is-num">${change(x.v, x.was)}<span class="ui-sr">, ${dollars(x.was)} in 2025</span></td></tr>`;
+    const body = $('#chart tbody'); $('#chart').classList.toggle('is-compared', view.cmp);
+    flip(() => $$('tr', body), () => { body.innerHTML = list.map(row).join(''); });
+    $('#chart tfoot').innerHTML = `<tr role="row"><th role="rowheader" scope="row">All ${all.length} ${view.what === 'cat' ? 'categories' : 'products'}</th><td role="cell"><span class="value" style="padding-left:${innerWidth > 640 ? pos(0) : 0}">${dollars(TOTAL)}</span></td><td role="cell" class="is-num soft">100%</td><td role="cell" class="is-num">${change(TOTAL, WAS)}</td></tr>`;
+    $('#more').hidden = view.what === 'cat'; if (view.what !== 'cat') { $('#more button').textContent = rest.length ? `Show ${Math.min(10, rest.length)} more` : 'Show the first 10'; $('#more span').textContent = rest.length ? `${rest.length} more products, ${dollars(sum(rest))} together` : 'That is all of them.'; }
+    $('#key').hidden = !view.cmp; $('#foot').hidden = !list.some((x) => x.v < 0); $('#foot').textContent = view.what === 'cat' ? 'Discontinued lines is below zero because more was refunded than sold.' : 'A product is below zero when more was refunded than sold.';
+    $('#by').value = view.by; $('#cmp').checked = view.cmp; press('what', view.what);
+  }
+  $('#cmp').addEventListener('change', (e) => { view.cmp = e.target.checked; if (!view.cmp && (view.by === 'up' || view.by === 'down')) view.by = 'size'; draw(); });
+  $('#by').addEventListener('change', (e) => { view.by = e.target.value; if (view.by === 'up' || view.by === 'down') view.cmp = true; draw(); ui.say(`Sorted: ${e.target.selectedOptions[0].text}`); });
+  onPick('what', (v) => { view.what = v; view.shown = 10; draw(); });
+  $('#more button').addEventListener('click', () => { view.shown = view.shown >= PRODUCTS.length ? 10 : view.shown + 10; draw(); ui.say(`${Math.min(view.shown, PRODUCTS.length)} of ${PRODUCTS.length} products shown`); });
+  function empty(on) { ['tools', 'chart'].forEach((id) => { document.getElementById(id).hidden = on; }); $('#none').hidden = !on; if (on) { ['key', 'foot', 'more'].forEach((id) => { document.getElementById(id).hidden = true; }); $('#t').textContent = 'Sales by category'; $('#sub').textContent = 'Net sales, 1 January to 28 December 2023'; } else draw(); }
+  $('#back').addEventListener('click', () => { empty(false); $('#cmp').focus(); });
+
+  if (ui.state === 'compared') view.cmp = true; if (ui.state === 'many') view.what = 'product';
+  if (ui.state === 'empty') empty(true); else draw();
+  let wide = innerWidth > 640; addEventListener('resize', () => { if (wide !== innerWidth > 640) { wide = !wide; if ($('#none').hidden) draw(); } });
+
+  /* The other forms, small. */
+  const mini = (list, { max, cls = '' } = {}) => { const hi = max ?? Math.max(...list.map((x) => x[1] ?? 0)); return `<div class="mini mini--rows">${list.map(([n, v, t]) => `<div><span class="ui-truncate">${n}</span><div class="track">${v === null ? '' : `<span class="bar ${cls}" style="left:0;width:max(2px, calc(${(v / hi).toFixed(3)} * var(--m)))"></span>`}<span class="v" style="left:calc(${v === null ? 0 : (v / hi).toFixed(3)} * var(--m) + ${v === null ? 0 : 6}px)">${t}</span></div></div>`).join('')}</div>`; };
+  const WEEK = [['Mon', 251], ['Tue', 229], ['Wed', 221], ['Thu', 224], ['Fri', 233], ['Sat', 208], ['Sun', 209]], DIFF = CATS.filter((c) => ['Rugs', 'Lighting', 'Bathroom', 'Tableware'].includes(c.name)).map((c) => [c.name, c.v - c.was]).sort((a, b) => b[1] - a[1]);
+  const FORMS = [
+    ['Columns', 'For days, ages and other fixed orders', `<div class="cols">${WEEK.map(([d, v]) => `<div><i style="height:${v / 251 * 78}px"></i><span>${d[0]}<span>${d.slice(1)}</span></span></div>`).join('')}</div>`],
+    ['Above and below zero', 'Change on last year, one line for zero', `<div class="mini mini--rows">${DIFF.map(([n, v]) => { const w = Math.abs(v) / 28008 * 38; return `<div><span>${n}</span><div class="track"><span class="zero" style="left:32%"></span><span class="bar${v < 0 ? ' is-below' : ''}" style="left:${v < 0 ? 32 - w : 32}%;width:${w}%"></span><span class="v" style="${v < 0 ? 'left:calc(32% + 6px)' : `left:calc(${32 + w}% + 6px)`}">${v > 0 ? '+' : '−'}$${Math.round(Math.abs(v) / 1000)}k</span></div></div>`; }).join('')}</div>`],
+    ['Long names', 'The name gets its own line, never cut', `<div class="long">${[['Washed linen duvet cover, queen size', 86.8], ['Stoneware dinner plate, set of 4', 56.2], ['Flatwoven wool rug, 160 × 230 cm', 33.4]].map(([n, v]) => `<div>${n}<div class="track"><span class="bar" style="left:0;width:${v / 86.8 * 100}%"></span></div></div>`).join('')}</div>`],
+    ['One giant', 'Never cut the long bar; the figures help', mini([['Wholesale', 912, '$912k'], ['Online', 41, '$41k'], ['Shop', 23, '$23k'], ['Phone', 4, '$4k']])],
+    ['Missing data', 'Says so; zero would be a lie', mini([['Fitzroy', 304, '$304k'], ['Carlton', 268, '$268k'], ['Geelong', null, '<span class="ui-muted">No data since May</span>'], ['Ballarat', 0, '$0']])],
+    ['Loading', 'After a second, in the shape of the rows', `<div class="mini mini--rows" role="status" aria-label="Loading">${[92, 74, 58, 31].map((w) => `<div style="--mc:64px 1fr"><span class="ui-skel"></span><span class="ui-skel" style="width:${w}%"></span></div>`).join('')}</div>`],
+    ['Only one', 'A bar with nothing to compare is just a figure', '<div class="mini" style="display:grid;align-content:start;gap:4px"><span class="ui-small ui-muted">Online store, December</span><b style="font-size:var(--fs-24);line-height:32px">$71,204</b></div>'],
+    ['Could not load', 'Never an empty chart', '<div class="mini mini--msg"><p>The chart did not load</p><button class="ui-btn ui-btn--sm" type="button" data-again>Try again</button></div>'],
+  ];
+  $('#forms').innerHTML = FORMS.map(([n, note, html]) => `<figure class="form"><figcaption>${n}<small>${note}</small></figcaption>${html}</figure>`).join(''); $('#forms').hidden = ui.state === 'empty';
+  $('[data-again]').addEventListener('click', (e) => { const box = e.currentTarget.parentElement; box.className = 'mini mini--rows'; box.style.outline = 'none'; box.tabIndex = -1; box.focus({ preventScroll: true }); box.innerHTML = [92, 74, 58, 31].map((w) => `<div style="--mc:64px 1fr"><span class="ui-skel"></span><span class="ui-skel" style="width:${w}%"></span></div>`).join(''); ui.say('Loading the chart'); setTimeout(() => { box.innerHTML = mini([['Online', 820, '$820k'], ['Fitzroy', 304, '$304k'], ['Markets', 277, '$277k'], ['Trade', 145, '$145k']]).replace(/^<div[^>]*>|<\/div>$/g, ''); ui.say('The chart is here'); }, 900); });
+</script>
+</body>
+</html>

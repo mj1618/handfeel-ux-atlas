@@ -18,15 +18,15 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Compare
 
-| Option | Places it holds | Page width at 1280 px | On a phone | Moving between places | Best with |
+| Option | Places it holds | Content width at 1280 px | On a phone | Going to another page | Coming back to your place |
 |---|---|---|---|---|---|
-| Sidebar layout | 6 to 20, all in view | 1048 px | Behind Menu | One press | Tables and records |
-| Top navigation layout | 3 to 5 | 1040 px, centred | Behind Menu, few rows | One press | Short lists and portals |
-| Header and sidebar layout | 15 to 40, in areas | 1064 px | Areas and pages behind Menu | One press, two across areas | Suites with separate teams |
-| Responsive sidebar and bottom bar | About 10, four on the phone | 1072 px | Four places always in view | One tap, keeps your place | Desk and field work |
-| Layout with right side panel | 6 to 9 | 856 px, or 1196 closed | Panel becomes a sheet | One press, the panel follows | Records with notes or history |
-| Focus mode layout | None, only a way out | 560 px column | Same column, works very well | Leave first | Checkouts, applications, stocktakes |
-| Full-screen editor layout | None, only a way back | 760 px, or all of it | Fair, for small corrections | Leave first | Documents and builders |
+| Sidebar layout | 6 to 20, all in view | 984 px, 1152 folded | Behind Menu | One press, two on a phone | With Back only |
+| Top navigation layout | 3 to 5 | 1040 px, centred | Behind Menu, few rows | One press, two on a phone | With Back only |
+| Header and sidebar layout | 15 to 40, in areas | 1000 px | Areas and pages behind Menu | One or two, phone three | Each area reopens its last page |
+| Responsive sidebar and bottom bar | About 10, four on the phone | 1008 px | Four places always in view | One press, or two through More | Press the place again |
+| Layout with right side panel | 6 to 9 | 792 px, 1132 closed | Panel becomes a sheet | One press, two on a phone | With Back, draft note kept |
+| Focus mode layout | None, only a way out | 560 px column | Same column, works very well | Leave first, then one press | Carry on, at the same step |
+| Full-screen editor layout | None, only a way back | 712 px, 1232 tools hidden | Fair, for small corrections | Leave first, then one press | Reopen it, same spot |
 
 ## Options
 
@@ -79,10 +79,12 @@ The document fills the screen, with tools around it that you can hide. Best for:
 - A bottom bar that stays while the keyboard is open. It covers the field or takes the last lines of the page.
 - Using height: 100vh on phones. The browser bar covers the bottom. Use dvh.
 - Printing the sidebar. Hide the frame in print styles.
+- Back that throws people out of the page while a menu or search is open. On a phone Back is how people close things.
+- A fold button that jumps to another spot when the sidebar folds. A second press in the same place then hits something else.
 - Hiding navigation in a task without saying how to leave and what happens to the work.
 
 ## Often used with it
 
-[Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Phone navigation](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md), [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md)
+[App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Phone navigation](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md), [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=app-shells. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.json

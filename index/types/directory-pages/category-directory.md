@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Orders: nearest, soonest free, best reviewed, lowest call-out. Best reviewed weighs the stars by the number of reviews
 - At most one paid place, on top, with the words "Paid place", within 25 km, and counted among the 20. The line above the list says so
 - A problem link opens the category with the matching job already chosen
-- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …". Enter without choosing opens the full results
+- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …" when there are more. Enter without choosing opens the full results
 - The town at the top right changes every distance on the page without a reload and without moving the page
 - An entry not checked for more than a year says "Not checked since Mar 2022" in the list, and as a notice on its page
 - Back returns to the same scroll position, with the focus on the entry that was opened. The address holds page, filters, order and how many are shown

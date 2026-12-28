@@ -82,8 +82,8 @@ Title and main button in one row, the tabs in a 44 px row below. Four short name
 
 ## Tested by agents, not by people
 
-- Feel: Everything about the subject is one press away, and the button always fits what you see.
-- Reached 6 of 10 goals, 1.2 presses on average, ease 4.2 of 7
-- Easy: Seeing what suppliers bring: one press, with dates; Back in the browser returned to the tab before
-- Hard: Which section holds the job has to be guessed from one word; The button had different words in each section, so it has to be read each time
+- Feel: Four lists on one subject, one press apart, and the button always names what it adds.
+- Reached 2 of 10 goals, 1.5 presses on average, ease 3 of 7
+- Easy: Every section and its button took one press, and Back returned to the tab before; Four tabs fit at 390 px without scrolling
+- Hard: The button in the same spot does something else after a change of tab, so it has to be read; What needs attention across the sections is not shown
 - Verdict: ship

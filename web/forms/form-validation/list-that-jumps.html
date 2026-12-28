@@ -12,14 +12,14 @@
 <style>
   html { scroll-padding: 24px 0 96px; }
   body { background: var(--surface); }
-  .wrap { max-width: 640px; margin: 0 auto; padding: var(--sp-6) var(--sp-4); }
+  .wrap { max-width: 640px; margin: 0 auto; padding: var(--sp-6) var(--sp-4) 0; } /* nothing under the bar: it would lift its buttons at the end of the page */
   .form h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
   .lead { margin: 4px 0 0; color: var(--text-muted); }
   .list { margin-top: var(--sp-5); }
   .list:focus { outline: 2px solid var(--bad); outline-offset: 2px; }
   .list ol { margin: 6px 0 0; padding: 0; list-style: none; }
   .list li { display: flex; gap: var(--sp-2); padding: 5px 0; }
-  .list li a { display: block; padding: 2px 0; margin: -2px 0; color: var(--text); text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+  .list li a { display: block; padding: 5px 0; margin: -5px 0; color: var(--text); text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
   .list li .ui-icon { margin: 2px 0 0; color: var(--good); }
   .list li.is-fixed { color: var(--text-muted); }
   .list li.is-fixed s { text-decoration-thickness: 1px; }
@@ -33,6 +33,8 @@
   .part > summary > .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2) var(--ease-out); }
   .part[open] > summary > .ui-icon { rotate: 180deg; }
   .part > .ui-fields { padding: var(--sp-1) 0 var(--sp-6); }
+  /* A box to tick shows no ring after a tap, so the place a jump landed on is tinted */
+  .is-here { border-radius: var(--r-sm); background: color-mix(in oklab, var(--bad) 9%, var(--surface)); box-shadow: 0 0 0 8px color-mix(in oklab, var(--bad) 9%, var(--surface)); }
   .inline { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); }
   .bar { padding: var(--sp-3) 0; }
   .done { display: grid; gap: var(--sp-5); padding-bottom: var(--sp-6); }
@@ -120,7 +122,7 @@ const atEnd = (i) => { i.focus({ preventScroll: true }); if (i.type === 'text') 
 /* The jump: open the part, bring the label into view, put the cursor in the field. */
 function go(id) {
   const d = partOf(id); if (!d.open) d.open = true;
-  requestAnimationFrame(() => { atEnd(el(id)); holder(id).scrollIntoView({ block: 'center', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); });
+  requestAnimationFrame(() => { atEnd(el(id)); const f = holder(id); if ($('.ui-choice', f)) { f.classList.add('is-here'); f.addEventListener('focusout', () => f.classList.remove('is-here'), { once: true }); f.addEventListener('change', () => f.classList.remove('is-here'), { once: true }); } holder(id).scrollIntoView({ block: 'center', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); });
 }
 el('list').addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { e.preventDefault(); go(a.hash.slice(1)); } });
 el('next').onclick = () => { const open = list.filter((x) => !x.fixed), at = ORDER.indexOf(last); go((open.find((x) => ORDER.indexOf(x.id) > at) ?? open[0]).id); };

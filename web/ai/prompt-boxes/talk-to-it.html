@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice input</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the prompt box: the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .stage { max-width: 768px; margin: 0 auto; padding: 48px 24px; }
+  .pb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); cursor: text; }
+  .pb:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .pb.is-over { outline: 2px dashed var(--accent); outline-offset: -1px; border-color: transparent; background: var(--wash-accent); }
+  .pb__text { position: relative; }
+  .pb__in, .pb__back { display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 2px 6px; border: 0; font: inherit; font-size: var(--fs-16); line-height: 26px; letter-spacing: normal; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .pb__in { position: relative; min-height: var(--min, 56px); max-height: 212px; resize: none; outline: 0; background: none; color: var(--text); overflow-y: hidden; scrollbar-width: thin; }
+  .pb__in::placeholder { color: var(--text-muted); opacity: 1; }
+  .pb__back { position: absolute; inset: 0; overflow: hidden; color: transparent; pointer-events: none; } .pb__back mark { padding: 3px 0; font-weight: inherit; text-decoration: none; box-shadow: none; border-radius: 4px; color: transparent; background: color-mix(in oklab, var(--accent) 16%, var(--surface)); }
+  .pb__foot { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; min-height: 32px; } .pb__foot > * { flex: none; }
+  .pb__start, .pb__end { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; } .pb__start { flex: 1 1 auto; } .pb__start .ui-btn--ghost, .pb__end .ui-btn--ghost { color: var(--text-muted); }
+  .pb__count { margin-right: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .pb__count.is-bad { color: var(--bad); font-weight: var(--fw-medium); }
+  .pb__send.is-stop { width: auto; padding-inline: 12px; }
+  .pb__note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 20px; margin: 8px 0 0; padding-inline: 4px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .pb__note:empty { display: none; } .pb__note .ui-icon { flex: none; } .pb__note.is-bad { color: var(--bad); } .pb__note.is-warn .ui-icon { color: var(--warn); }
+  .pb__note span { min-width: 0; } .pb__note > .ui-icon + span { max-width: calc(100% - 28px); }
+  .words { border: 0; padding: 2px 0; background: none; font: inherit; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; min-height: 24px; text-align: left; } .words:hover { text-decoration-color: currentColor; }
+  .tray { display: flex; flex-wrap: wrap; gap: 6px; } .tray[hidden] { display: none; }
+  .tray .ui-token { height: 30px; max-width: 100%; gap: 6px; font-weight: var(--fw-regular); } .tray .ui-token > .ui-icon { width: 16px; height: 16px; flex: none; color: var(--text-muted); } .tray .ui-token > button { height: 30px; } .tray .ui-token > span { overflow: hidden; text-overflow: ellipsis; } .tray .ui-token small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .tray .ui-token--bad :is(small, .ui-icon) { color: var(--bad); }
+  /* ---- questions and answers ---- */
+  .talk { display: flex; flex-direction: column; gap: var(--sp-5); min-width: 0; } .talk:empty { display: none; }
+  .talk .ui-bubble--me { max-width: 88%; white-space: pre-wrap; } .talk .ui-bubble--me small { display: block; font-size: var(--fs-13); opacity: 1; }
+  .reply { display: grid; gap: var(--sp-3); line-height: 1.55; min-width: 0; } .reply p { margin: 0; max-width: 66ch; overflow-wrap: anywhere; } .reply ul { margin: 0; } .reply .ui-list { border-block: 1px solid var(--line); }
+  .reply blockquote { margin: 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); }
+  .doing { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .from { font-size: var(--fs-13); color: var(--text-muted); }
+  .room { display: grid; grid-template-rows: 1fr auto; min-height: 100dvh; max-width: 768px; margin: 0 auto; padding: 32px 24px 0; gap: 24px; } .room[hidden] { display: none; }
+  .room > .talk { align-self: end; } .room > .dock { position: sticky; bottom: 0; padding-bottom: 20px; background: var(--surface); min-width: 0; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px; } .room { padding: 24px 16px 0; } .room > .dock { padding-bottom: 12px; } .words { min-height: 44px; } .tray .ui-token, .tray .ui-token > button { height: 40px; } .tray .ui-token > button { width: 36px; } }
+  /* ---- this option ---- */
+  .hear { display: flex; align-items: center; gap: 12px; width: 100%; } .hear[hidden] { display: none; }
+  .hear canvas { flex: 1; min-width: 0; height: 36px; } .hear time { font-size: var(--fs-14); font-variant-numeric: tabular-nums; color: var(--text-muted); }
+  .pb.is-hearing .pb__foot > :not(.hear) { display: none; } .pb.is-hearing { outline: 0; border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .pb.is-hearing .pb__in { color: transparent; } .pb.is-hearing .pb__back { color: var(--text); overflow-y: auto; } .pb__back i { font-style: normal; color: var(--text-muted); }
+  .open { min-height: 520px; } #talk:not(:empty) { margin-bottom: 28px; }
+  .demo-note { margin: 28px 4px 0; font-size: var(--fs-13); color: var(--text-muted); }
+  .check { display: inline-flex; align-items: center; gap: 4px; }
+</style>
+</head>
+<body>
+<main class="stage open">
+<!-- handfeel:component:start -->
+  <div class="talk" id="talk" role="region" aria-label="Questions and answers"></div>
+  <div id="dock"></div>
+<!-- handfeel:component:end -->
+  <p class="demo-note">This demo plays a prepared sentence. Your microphone stays off.</p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="word" popover aria-label="Which word?"></div>
+<script>
+/* ---- the business: Northside Supplies, a wholesaler. The same customers, invoices and sales in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money } = ui;
+const HOTEL = 'The Royal Hotel and Conference Centre at Port Melbourne';
+const OVERDUE = [['INV-2031', 'Marchetti Catering', 4290, '30 November', 28], ['INV-2033', 'Delacroix Interiors', 1145, '4 December', 24], ['INV-2037', 'Okafor and Daughters', 1860.5, '9 December', 19], ['INV-2038', 'Banksia Dental Group', 640, '11 December', 17], ['INV-2040', 'Bellbird Primary School', 932, '18 December', 10], ['INV-2042', HOTEL, 6415, '21 December', 7], ['INV-2043', 'Kestrel Cycles', 318.4, '23 December', 5], ['INV-2044', 'Tran Family Bakery', 275, '24 December', 4]].map(([no, who, sum, due, late]) => ({ no, who, sum, due, late }));
+const OWED = OVERDUE.reduce((n, i) => n + i.sum, 0);
+const MONTHS = ui.date.MONTHS, BUYERS = [[HOTEL, 5200], ['Marchetti Catering', 3600], ['Okafor and Daughters', 1700], ['Delacroix Interiors', 1100], ['Bellbird Primary School', 900], ['Banksia Dental Group', 620], ['Tran Electrical', 450], ['Kestrel Cycles', 340], ['Tran Family Bakery', 260]];
+const SEASON = [.9, .92, 1, .98, 1.02, .95, .97, 1.04, 1.06, 1.1, 1.18, 1.05];
+/* What a customer bought in a month of 2026, without GST. No customer means all of them. */
+const sales = (month, who) => BUYERS.reduce((n, [name, base], c) => n + (who && who !== name ? 0 : Math.round(base * SEASON[month] * (1 + ((c * 7 + month * 11) % 9 - 4) / 50))), 0);
+const whoIn = (q) => { const t = q.toLowerCase(); return BUYERS.find(([n]) => t.includes(n.toLowerCase()))?.[0] ?? BUYERS.find(([n]) => t.includes(n.split(' ')[n.startsWith('The ') ? 1 : 0].toLowerCase()))?.[0]; };
+const days = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;
+const reminder = (i) => `Hello, invoice ${i.no} for ${money(i.sum)} was due on ${i.due} and is still open. Could you tell us when to expect the payment? If it is already on its way, please ignore this.`;
+
+/* A prepared answer. Blocks: text with **strong** words, { quote }, { rows: [[name, detail, amount]] }, { from }. */
+function answer(q) {
+  const t = q.toLowerCase(), who = whoIn(q), of = OVERDUE.find((i) => i.who === who);
+  if (/remind|draft|write|letter|email/.test(t)) { const i = of ?? OVERDUE[0]; return ['Here is a draft. I have not sent it.', { quote: reminder(i) }, { from: `From ${i.no}` }]; }
+  if (/compare|sales|sold|sell|revenue|best/.test(t)) {
+    const said = MONTHS.map((m, i) => [t.indexOf(m.toLowerCase()), i]).filter(([at]) => at >= 0).sort((a, b) => a[0] - b[0]).map(([, i]) => i), [a, b] = [said[0] ?? 11, said[1] ?? Math.max(0, (said[0] ?? 11) - 1)], x = sales(a, who), y = sales(b, who), up = Math.round((x / y - 1) * 100);
+    return [`**${MONTHS[a]} came to ${money(x)}${a === 11 ? ' so far' : ''}, ${up === 0 ? 'about the same as' : `${Math.abs(up)}% ${up > 0 ? 'more' : 'less'} than`} ${MONTHS[b]}.**`, { rows: [[MONTHS[a], a === 11 ? '1 to 28 December' : '2026', money(x)], [MONTHS[b], '2026', money(y)]] }, { from: `${who ?? 'All customers'}, without GST` }];
+  }
+  if (/this week|coming|go(es)? out/.test(t)) return ['**2 invoices fall due this week, $2,090.00 together.**', { rows: [['Bellbird Primary School', 'INV-2046, due Thursday', '$880.00'], ['Banksia Dental Group', 'INV-2047, due Thursday', '$1,210.00']] }, { from: 'From your invoices, today' }];
+  if (who && /owe|late|overdue|pay|paid/.test(t)) return of ? [`**${who} owes ${money(of.sum)}, ${days(of.late)} late.**`, { from: `From ${of.no}, due ${of.due}` }] : [`**${who} has nothing overdue.**`, { from: 'From your invoices, today' }];
+  if (/overdue|owe|late|chase|call|unpaid|paid/.test(t)) { const top = [...OVERDUE].sort((a, b) => b.sum - a.sum).slice(0, 3); return [`**${OVERDUE.length} invoices are overdue, ${money(OWED)} in all.** Call the Royal Hotel first: it owes the most. Marchetti Catering has been late the longest.`, { rows: top.map((i) => [i.who, `${i.no}, ${days(i.late)} late`, money(i.sum)]) }, { from: 'The 3 largest of 8. From your invoices, today' }]; }
+  return ['I could not find that in your invoices, customers or sales, so I would only be guessing.', 'Name a customer, an invoice or a month and I will look again.'];
+}
+const strong = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const block = (b) => typeof b === 'string' ? `<p>${strong(b)}</p>` : b.quote ? `<blockquote>${esc(b.quote)}</blockquote>` : b.from ? `<p class="from">${esc(b.from)}</p>` : `<ul class="ui-list ui-list--flush">${b.rows.map(([n, d, a]) => `<li class="ui-list__row"><span class="ui-two"><span>${esc(n)}</span><small>${esc(d)}</small></span><span class="ui-list__end ui-num">${esc(a)}</span></li>`).join('')}</ul>`;
+/* The question, then the answer, piece by piece. stop() keeps what is there; carryOn() writes the rest. */
+function ask(talk, q, { about = '', blocks = answer(q), doing = 'Looking through your invoices', done, now } = {}) {
+  if (q) talk.insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${esc(q)}${about ? `<small>${esc(about)}</small>` : ''}</div>`);
+  const el = document.createElement('div'); el.className = 'reply'; talk.append(el);
+  if (now) { el.innerHTML = blocks.map(block).join(''); return { el, stop() {} }; }
+  el.innerHTML = `<p class="doing"><span class="ui-spinner" aria-hidden="true"></span>${esc(doing)}</p>`; ui.say(doing);
+  let at = 0, timer; const show = () => scrollTo({ top: document.documentElement.scrollHeight });
+  const step = () => {
+    $('.doing', el)?.remove();
+    if (at < blocks.length) { el.insertAdjacentHTML('beforeend', block(blocks[at++])); show(); timer = setTimeout(step, 700); } else { ui.say('The answer is ready.'); done?.(true); }
+  };
+  timer = setTimeout(step, 1400); show();
+  return { el, stop() { clearTimeout(timer); $('.doing', el)?.remove(); el.insertAdjacentHTML('beforeend', `<p class="from">You stopped it here. <button class="words" type="button">Carry on</button></p>`); const more = el.lastElementChild; $('button', more).onclick = () => { more.remove(); done?.(false); step(); }; ui.say('Stopped. What was written is kept.'); done?.(true); } };
+}
+
+/* The box. Grows with the text, sends with Enter, and its Send button becomes Stop while an answer is on its way. */
+function promptBox(host, o) {
+  host.innerHTML = `<form class="pb" novalidate><div class="tray" hidden></div><div class="pb__text"><div class="pb__back" aria-hidden="true"></div><textarea class="pb__in" rows="1" aria-label="${esc(o.label)}" placeholder="${esc(o.placeholder)}" spellcheck="true"></textarea></div>${o.inside ?? ''}<div class="pb__foot"><div class="pb__start">${o.start ?? ''}</div><span class="pb__count" hidden></span><div class="pb__end">${o.end ?? ''}<button class="ui-btn ui-btn--primary ui-btn--icon pb__send" aria-label="Send">${icon('arrow-up')}</button></div></div></form><div class="pb__note" role="status"></div>`;
+  const form = $('.pb', host), input = $('.pb__in', host), back = $('.pb__back', host), send = $('.pb__send', host), count = $('.pb__count', host), note = $('.pb__note', host), tray = $('.tray', host);
+  const touch = matchMedia('(pointer: coarse)'); let since = 0;
+  const box = {
+    form, input, send, tray, busy: false, blocked: false, limit: o.limit ?? 4000, marks: () => [],
+    get text() { return input.value.trim(); }, get over() { return Math.max(0, input.value.length - box.limit); },
+    set(text, caret = true) { input.value = text; if (caret) { input.focus({ preventScroll: true }); input.setSelectionRange(text.length, text.length); } box.draw(); },
+    note(html, kind = '') { note.className = `pb__note${kind ? ` is-${kind}` : ''}`; html = html.replaceAll('</span><button', '</span> <button'); if (note.innerHTML !== html) note.innerHTML = html; },
+    paint(marks = box.marks()) { let html = '', at = 0; for (const m of marks) { html += `${esc(input.value.slice(at, m.start))}<mark${m.style ? ` style="${m.style}"` : ''}>${esc(input.value.slice(m.start, m.end))}</mark>`; at = m.end; } back.innerHTML = `${html}${esc(input.value.slice(at))}\n`; back.scrollTop = input.scrollTop; },
+    draw() {
+      input.style.height = 'auto'; const h = input.scrollHeight; if (h) { input.style.height = `${Math.min(212, h)}px`; input.style.overflowY = h > 212 ? 'auto' : 'hidden'; }
+      const n = input.value.length; count.hidden = n < box.limit * .9; count.textContent = `${n.toLocaleString('en-AU')} of ${box.limit.toLocaleString('en-AU')}`; count.classList.toggle('is-bad', !!box.over);
+      if (box.busy) send.removeAttribute('aria-disabled'); else send.setAttribute('aria-disabled', !(input.value.trim() || box.canSendEmpty) || !!box.over || !!box.blocked);
+      box.paint(box.over ? [{ start: box.limit, end: n, style: 'background:color-mix(in oklab, var(--bad) 22%, var(--surface))' }] : box.marks());
+    },
+    work(on) { box.busy = on; since = Date.now(); send.classList.toggle('is-stop', on); send.classList.toggle('ui-btn--primary', !on); send.classList.toggle('ui-btn--icon', !on); send.innerHTML = on ? `${icon('stop')}<span>Stop</span>` : icon('arrow-up'); send.setAttribute('aria-label', on ? 'Stop' : 'Send'); box.draw(); },
+    submit() { if (box.busy) return o.whileBusy?.(box); if (!input.value.trim() && !box.canSendEmpty) return input.focus(); if (box.over || box.blocked) return o.refused?.(box); o.send?.(input.value.trim(), box); },
+    stop() { if (Date.now() - since > 600) o.stop?.(box); }, // a double press on Send must not land on Stop
+  };
+  form.onsubmit = (e) => { e.preventDefault(); if (box.busy) box.stop(); else box.submit(); };
+  input.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.isComposing || o.listOpen?.()) return; // an open list takes Enter and Escape
+    if (e.key === 'Enter' && !e.shiftKey && !touch.matches) { e.preventDefault(); if (!e.repeat) box.submit(); }
+    else if (e.key === 'Escape' && box.busy) { e.preventDefault(); box.stop(); }
+  });
+  input.addEventListener('input', () => { o.typed?.(box); box.draw(); });
+  input.addEventListener('scroll', () => { back.scrollTop = input.scrollTop; });
+  form.addEventListener('click', (e) => { if (!e.target.closest('button, a, input, textarea, .tray, [role]')) input.focus(); });
+  let w = 0; new ResizeObserver(() => { if (input.clientWidth !== w) { w = input.clientWidth; box.draw(); } }).observe(input);
+  box.draw(); return box;
+}
+const token = (o) => `<span class="ui-token${o.bad ? ' ui-token--bad' : ''}" data-id="${esc(o.id)}">${icon(o.icon, 'sm')}<span>${esc(o.name)}${o.small ? ` <small>${esc(o.small)}</small>` : ''}</span><button type="button" data-off aria-label="Remove ${esc(o.name)}">${icon('x', 'sm')}</button></span>`;
+
+/* ---- this option ---- */
+/* What is heard, word by word. A word with choices is one it is not sure about. */
+const SPEECH = [
+  { text: 'Write a reminder to Marquette Catering about the invoice due on 30 November', unsure: { word: 'Marquette', of: [['Marchetti', 'Marchetti Catering is a customer'], ['Marquette', 'Leave it as heard']] } },
+  { text: 'and keep it friendly' }, { text: 'Which invoices are overdue?' },
+];
+let turn = 0, state = 'ready', heard = [], script = [], unsure = null, from = 0, before = '', caret = 0, sure = [], run, timer, quiet = 0, level = 0;
+const box = promptBox($('#dock'), {
+  label: 'Your question', placeholder: 'Speak, or type',
+  start: '', end: `<button class="ui-btn" type="button" id="speak" data-ui-key="mod+shift+m">${icon('mic')}<span>Speak</span></button>`,
+  typed: () => { sure = sure.filter((s) => { const at = box.input.value.indexOf(s.word); s.start = at; return at >= 0; }); tell(); }, whileBusy: () => box.note('An answer is being written. Stop it first, or wait a moment.'), stop: () => run?.stop(),
+  send(text) { sure = []; box.set(''); tell(); box.work(true); $('#speak').hidden = true; run = ask($('#talk'), text, { doing: /marq/i.test(text) ? 'Looking for Marquette Catering' : undefined, blocks: /marq/i.test(text) ? ['**You have no customer called Marquette Catering.** Did you mean Marchetti Catering?'] : answer(text), done: (end) => { box.work(!end); $('#speak').hidden = !end; } }); },
+});
+$('.pb__foot').insertAdjacentHTML('beforeend', `<div class="hear" id="hear" hidden><button class="ui-btn ui-btn--ghost" type="button" id="bin">Cancel</button><canvas id="wave" aria-hidden="true"></canvas><time id="clock">0:00</time><button class="ui-btn ui-btn--primary" type="button" id="done">${icon('check')}<span>Done</span></button></div>`);
+box.marks = () => sure.map((s) => ({ start: s.start, end: s.start + s.word.length, style: 'background:color-mix(in oklab, var(--warn) 26%, var(--surface))' }));
+const join = (a, b) => (a && b && !/\s$/.test(a) ? `${a} ${b}` : a + b);
+/* The last two words are still being worked out: grey until they settle. */
+function show(settled) {
+  const text = heard.join(' '), firm = settled ? heard.length : Math.max(0, heard.length - 2), left = before.slice(0, caret), right = before.slice(caret);
+  box.input.value = join(join(left, text), right.trimStart()); box.draw();
+  if (!settled) $('.pb__back').innerHTML = `${esc(left)}${left && !/\s$/.test(left) ? ' ' : ''}${esc(heard.slice(0, firm).join(' '))} <i>${esc(heard.slice(firm).join(' '))}</i>\n`;
+}
+function listen(skip = 0) {
+  if (ui.state === 'blocked' && !listen.allowed) { listen.allowed = true; return tell('blocked'); }
+  const s = SPEECH[turn++ % SPEECH.length]; before = box.input.value; caret = box.input.selectionStart || before.length; script = s.text.split(' '); unsure = s.unsure; heard = script.splice(0, skip); from = Date.now() - skip * 330; quiet = 0; state = 'hearing';
+  if (ui.state === 'nothing-heard' && !listen.tried) { listen.tried = true; script = []; unsure = null; heard = []; }
+  box.form.classList.add('is-hearing'); $('#hear').hidden = false; box.input.readOnly = true; tell(); show(); ui.say('Listening');
+  if (!skip) $('#done').focus({ preventScroll: true });
+  clearInterval(timer); timer = setInterval(() => {
+    if (script.length) { heard.push(script.shift()); level = 1; show(); quiet = 0; } else { quiet++; level = 0; if (quiet === 3) show(true); if (quiet === 6) tell('quiet'); if (quiet >= 26) { heard.length ? finish() : nothing(); } }
+    const t = Math.floor((Date.now() - from) / 1000); $('#clock').textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+  }, 330);
+}
+function end() { clearInterval(timer); state = 'ready'; box.form.classList.remove('is-hearing'); $('#hear').hidden = true; box.input.readOnly = false; }
+function finish() {
+  if (state !== 'hearing') return; if (!heard.length) return nothing(); end(); show(true); const text = heard.join(' '), at = unsure ? box.input.value.indexOf(unsure.word) : -1;
+  if (unsure && at >= 0) sure = [{ ...unsure, start: at }]; const to = join(before.slice(0, caret), text).length; box.input.focus({ preventScroll: true }); box.input.setSelectionRange(to, to); box.draw(); tell(); ui.say(`Heard: ${text}. ${sure.length ? '1 word to check.' : 'Check it, then send.'}`);
+}
+function cancel() { end(); box.input.value = before; box.draw(); tell(); $('#speak').focus(); ui.say('Cancelled. Nothing was added.'); }
+function nothing() { end(); box.input.value = before; box.draw(); tell('nothing'); $('#speak').focus(); ui.say('Nothing was heard.'); }
+function tell(what) {
+  if (what === 'blocked') return box.note(`${icon('alert', 'sm')}<span>The microphone is blocked for this site. Allow it beside the web address, then press Speak again. You can also type.</span>`, 'bad');
+  if (what === 'nothing') return box.note(`${icon('alert', 'sm')}<span>Nothing was heard. Check that the right microphone is on, then press Speak again.</span>`, 'bad');
+  if (state === 'hearing') return box.note(what === 'quiet' ? '<span>Still listening. Take your time, or press Done.</span>' : '<span>Listening. You check the words before anything is sent.</span>');
+  if (sure.length) { box.note(`<span>1 word to check:</span><button class="ui-btn ui-btn--sm" type="button" id="which">${esc(sure[0].word)}${icon('chevron-down', 'sm')}</button>`); return; }
+  box.note(box.input.value ? '<span>Speak again to add more where the cursor is.</span>' : '');
+}
+function choose(by, at) {
+  const s = sure[0]; $('#word').innerHTML = `<div class="ui-menu__label">It heard “${esc(s.word)}”</div>${s.of.map(([w, why]) => `<button class="ui-menu__item" data-w="${esc(w)}"><span class="ui-two"><span>${esc(w)}</span><small>${esc(why)}</small></span></button>`).join('')}`;
+  ui.show($('#word'), by, { at }); $('#word .ui-menu__item').focus({ focusVisible: false });
+}
+$('#word').addEventListener('click', (e) => { const b = e.target.closest('[data-w]'); if (!b) return; const s = sure[0], v = box.input.value, to = b.dataset.w; box.input.value = v.slice(0, s.start) + to + v.slice(s.start + s.word.length); sure = []; box.draw(); tell(); box.input.focus(); const at = box.input.value.length; box.input.setSelectionRange(at, at); ui.say(`${to}. Ready to send.`); });
+$('#dock').addEventListener('click', (e) => { const b = e.target.closest('#which'); if (b) choose(b); });
+box.input.addEventListener('click', (e) => { const s = sure[0], at = box.input.selectionStart; if (s && at === box.input.selectionEnd && at >= s.start && at <= s.start + s.word.length) choose(box.input, { x: e.clientX - 40, y: e.clientY + 10 }); });
+$('#speak').onclick = () => listen(); $('#done').onclick = finish; $('#bin').onclick = cancel;
+addEventListener('keydown', (e) => { if (state === 'hearing' && e.key === 'Escape') { e.preventDefault(); cancel(); } }, true);
+hf.on('voice', (text) => { if (state !== 'hearing') listen(); unsure = null; script = []; heard = String(text).split(/\s+/); show(true); });
+/* The level of the voice: bars that follow the words, flat when nobody speaks */
+const cv = $('#wave'), g = cv.getContext('2d'), bars = Array.from({ length: 90 }, (_, i) => (Math.sin(i * 1.7) * Math.sin(i * .37) + 1) / 2);
+(function draw(t = 0) {
+  if (state === 'hearing') { const w = cv.clientWidth, h = cv.clientHeight, d = devicePixelRatio || 1; if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); g.fillStyle = getComputedStyle(cv).color;
+    if (!hf.reducedMotion && t - (draw.t ?? 0) > 70) { draw.t = t; bars.push(level ? .25 + Math.abs(Math.sin(t / 170) * Math.sin(t / 61)) * .75 : .04); bars.shift(); }
+    const n = Math.min(90, Math.floor(w / 5)); for (let i = 0; i < n; i++) { const b = Math.max(3, bars[90 - n + i] * h * .86); g.fillRect(i * 5 + (w - n * 5) / 2, (h - b) / 2, 3, b); } }
+  requestAnimationFrame(draw);
+})();
+const start = () => {
+  end(); clearInterval(timer); $('#talk').innerHTML = ''; box.input.value = ''; sure = []; turn = 0; listen.allowed = listen.tried = false; box.draw(); tell();
+  if (ui.state === 'default') listen(8);
+  if (ui.state === 'check-the-words') { heard = SPEECH[0].text.split(' '); unsure = SPEECH[0].unsure; before = ''; caret = 0; turn = 1; state = 'hearing'; finish(); }
+  if (ui.state === 'blocked') { listen.allowed = false; listen(); } if (ui.state === 'nothing-heard') { listen.tried = true; tell('nothing'); }
+};
+document.addEventListener('ui:state', start); addEventListener('DOMContentLoaded', start);
+</script>
+</body>
+</html>

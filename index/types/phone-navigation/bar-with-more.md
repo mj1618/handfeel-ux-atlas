@@ -4,7 +4,7 @@
 Four places in the bar, the rest in a sheet under More. You choose which four.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Business apps with six to twelve places, where each person uses a different few.
 - Avoid when: There are five places or fewer: put them all in the bar. With twenty or more, use a menu.
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. The bar of the bottom tab bar with four places and More as the fifth, always last
-2. A dot on More when a place under it needs something
+2. A dot at the upper right of the three dots on More, not covering them, when a place under it needs something
 3. Sheet above the bar, so the bar stays in view: grip, title "More", button "Change the bar"
 4. One row of 56 px per place: icon, name, and on the right what is going on there ("2 to approve", "$1,846.20 on Thursday")
 5. The page behind is darkened
@@ -90,3 +90,11 @@ This is the phone form. Sideways the bar is 44 px high and the sheet scrolls. On
 - [Bottom tab bar](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bottom-bar.md): Three to five main places in a fixed bar at the bottom, always in view.
 - [Hamburger menu](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/menu-drawer.md): A Menu button opens a panel from the side with every place in it.
 - [Tabs with a More menu](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/rest-under-more.md) in Tabs: Tabs that do not fit go into a More menu at the end of the row.
+
+## Tested by agents, not by people
+
+- Feel: As quick as the plain bar for the main four, and the rest is one clear sheet away.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 6.4 of 7
+- Easy: The sheet says what waits in each place before you open it; Swapping a place into the bar worked with presses, and by hold and drag; Leaving an open order and returning to it: 3 presses
+- Hard: Nothing in the bar says what the dot on More is about; "Change the bar" looks like plain text until you press it
+- Verdict: ship

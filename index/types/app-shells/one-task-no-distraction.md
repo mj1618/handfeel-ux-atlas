@@ -16,7 +16,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. Top bar, 56 px, white: Save and leave at the left, the name of the task in the middle, Saved 2:41 pm and help at the right
+1. Top bar, 56 px, white: an arrow with Save and leave at the left, the name of the task in the middle, Saved 2:41 pm and help at the right
 2. A 3 px progress line under it, as wide as the window, moving with every item and not only with every step
 3. One column, 560 px: step title (Shelf D), where this is (4 of 5 in aisle 4), then the fields
 4. Per item: name and code at the left, a number field 96 px wide at the right, the comparison below it
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Changing something from the check page uses the same step page
 - Offline: a notice, the numbers are kept on the device, and the text beside help says so
 - Once finished, the task cannot be reopened by Back. Its address shows the finished page
+- The browser's Back closes an open menu, search or dialog first and leaves the page where it is. Only the next Back changes the page
 
 ## States
 

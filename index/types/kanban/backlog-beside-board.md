@@ -82,7 +82,7 @@ Backlog and Board become two halves of a switch under the head, each with its co
 
 - phone: Give the backlog its own tab before To do. See [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/one-column-at-a-time.md): Tabs pick one column. Each card has a button that sends it to the next.
 - tablet: The list slides in over the board from the left. See [Board on a tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/component.json): Hold one card, tap others with your other hand to pile them on, and drop the whole pile in a column. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tablet/kanban-on-tablet/)
-- desktop: The same two panes with a divider people can move. See [Resizable split panes](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/dividers-you-can-move.md) in List with detail and split views: Drag the line between two panes to make one wider; fold away what you do not need.
+- desktop: The same two panes with a divider people can move. See [Resizable split panes](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/dividers-you-can-move.md) in List with detail and split views: Drag the line between two panes to make one wider; hide what you do not need.
 - voice: "Add to the backlog" and the sentence: capture works by voice, ranking does not.
 
 ## Also consider

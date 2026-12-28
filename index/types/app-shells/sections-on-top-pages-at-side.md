@@ -38,6 +38,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Search results name the area at the right of each place
 - The bar and the sidebar stand still. The page scrolls with the window
 - Remember the last page per person for the length of the visit, not for ever
+- The browser's Back closes an open menu, search or dialog first and leaves the page where it is. Only the next Back changes the page
+- The sidebar cannot be folded in this form. Add that only if tables need the 216 px
 
 ## States
 

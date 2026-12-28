@@ -87,4 +87,5 @@ The update comes first and reads like a message. Replies and earlier updates fol
 
 - [Key figures overview](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/project-figures-overview.md): Four big figures: done, late, launch date, budget. Press one to see what is behind it.
 - [Project brief with key links](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/project-brief-with-key-links.md): A written page: why, key links, what counts as done, the plan. Work sits in tabs.
+- [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.

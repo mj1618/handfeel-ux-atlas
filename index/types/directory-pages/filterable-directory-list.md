@@ -40,7 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Order: nearest first. Column heads choose distance, next free, call-out (lowest first) or reviews (best first, weighed by their number). Name is not sortable: that is the A to Z
 - At most one paid place on page 1. It has to fit the filters like any other, and says "Paid place"
 - Filters live in the address, separate from the header search
-- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …". Enter without choosing opens the full results
+- Search in the header suggests up to 4 trades, then up to 6 business names, then "All 57 for …" when there are more. Enter without choosing opens the full results
 - The town at the top right changes every distance on the page without a reload and without moving the page
 - An entry not checked for more than a year says "Not checked since Mar 2022" in the list, and as a notice on its page
 - Back returns to the same scroll position, with the focus on the entry that was opened. The address holds page, filters, order and how many are shown

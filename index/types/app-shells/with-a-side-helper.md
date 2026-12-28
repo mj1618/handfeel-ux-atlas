@@ -35,12 +35,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 - The panel pushes the page, without animation, so the table is laid out once
 - The panel follows the page. On a page with nothing to say (the list of orders) it is gone with its button, and it returns with the next order, if it was open
-- Half-written notes are kept for each order. With the panel closed the button says Draft instead of the number
+- Half-written notes are kept for each order, also while you are on another page. With the panel closed the button says Draft instead of the number
 - Changing order with the arrows keeps the focus on the arrow, so it can be pressed again
 - From 1160 px it stands beside the page and may open by itself. From 861 to 1159 px it lies over the right of the page with a shadow, and only opens when asked
 - It is not a dialog: the page stays usable, a press on the page does not close it
 - Nothing may exist only in the panel that is needed to finish the page. A hold or a warning is on the page itself
 - The panel scrolls by itself and does not pass its scrolling on to the page
+- The browser's Back closes an open menu, search or dialog first and leaves the page where it is. Only the next Back changes the page
 
 ## States
 

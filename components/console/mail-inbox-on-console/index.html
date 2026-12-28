@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox on a console</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ni-i-mic" viewBox="0 0 20 20"><rect x="7.5" y="2.75" width="5" height="9" rx="2.5"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.25"/></symbol><symbol id="ni-i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.75 3.75 7.25-8.5"/></symbol><symbol id="ni-i-offline" viewBox="0 0 20 20"><path d="M3 3l14 14M2.5 8.25A11 11 0 0 1 5.25 6.3M9 5a11 11 0 0 1 8.5 3.25M5.25 11.25A7 7 0 0 1 8 9.5M12.75 10a7 7 0 0 1 2 1.25M8 14a3 3 0 0 1 3.5-.25"/><circle cx="10" cy="16.25" r="0.9" fill="currentColor" stroke="none"/></symbol><symbol id="ni-i-refresh" viewBox="0 0 20 20"><path d="M16.25 8.5A6.5 6.5 0 0 0 4.5 6.75M4 3.5v3.75h3.75M3.75 11.5a6.5 6.5 0 0 0 11.75 1.75M16 16.5v-3.75h-3.75"/></symbol><symbol id="ni-i-chat" viewBox="0 0 20 20"><path d="M3 4h14v10H9l-3.75 3v-3H3z"/></symbol><symbol id="ni-i-users" viewBox="0 0 20 20"><circle cx="7.5" cy="7" r="3"/><path d="M2 16.25c.4-3 2.5-4.75 5.5-4.75s5.1 1.75 5.5 4.75M12.75 4.25a3 3 0 0 1 0 5.5M14.75 11.75c1.8.6 3 2.15 3.25 4.5"/></symbol><symbol id="ni-i-bell" viewBox="0 0 20 20"><path d="M5 13.75V9a5 5 0 0 1 10 0v4.75l1.25 1H3.75z"/><path d="M8.25 17.25h3.5"/></symbol><symbol id="ni-i-play" viewBox="0 0 20 20"><path d="M6.5 4.25v11.5L16 10z"/></symbol><symbol id="ni-i-user-plus" viewBox="0 0 20 20"><circle cx="8" cy="7" r="3"/><path d="M2.5 16.25c.4-3 2.5-4.75 5.5-4.75s5.1 1.75 5.5 4.75M15.25 6v5M12.75 8.5h5"/></symbol><symbol id="ni-i-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v4.25l2.75 1.75"/></symbol></svg>
+<style>
+  html, body { overflow: hidden; }
+  .ni { position: relative; width: 100%; height: 100%; color: var(--text); font-size: 16px; line-height: 22px; user-select: none; -webkit-user-select: none; overflow: hidden; background: var(--bg); }
+  .ni-game { position: absolute; inset: 0; width: 100%; height: 100%; } .ni-shade { position: absolute; inset: 0; background: color-mix(in srgb, var(--bg) 42%, transparent); }
+  .ni button { border: 0; background: none; color: inherit; cursor: pointer; text-align: left; }
+  .ni .ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .ni-box { position: absolute; inset: 20px 20px 74px; display: grid; grid-template-columns: 372px minmax(0, 1fr); grid-template-rows: 60px minmax(0, 1fr); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+  .ni-tabs { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; padding: 0 16px; background: var(--surface-2); }
+  .ni .ni-tab { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 20px; font-weight: 600; font-size: 17px; color: var(--text-muted); } .ni-tab[aria-selected="true"] { background: var(--text) !important; color: var(--bg) !important; } .ni-tab small { font-size: 14px; font-weight: 700; }
+  .ni-key { display: inline-grid; place-items: center; flex: none; min-width: 28px; height: 28px; padding: 0 7px; border-radius: 14px; background: var(--text); color: var(--bg); font-weight: 700; font-size: 14px; line-height: 1; } .ni-key.sh { border-radius: 8px 8px 4px 4px; height: 24px; }
+  .ni-list:focus-visible { outline: 0; } .ni-list { margin: 0; padding: 10px; list-style: none; overflow-y: auto; scrollbar-width: none; background: color-mix(in srgb, var(--surface-2) 45%, var(--surface)); }
+  .ni .ni-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; width: 100%; min-height: 72px; padding: 9px 14px 9px 10px; border-radius: 14px; outline: 0; }
+  .ni-row[aria-selected="true"] { background: var(--accent); color: var(--on-accent); } .ni-row[aria-selected="true"] div * { color: inherit; } .ni.reading .ni-row[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); color: var(--text); }
+  .ni-face { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; background: color-mix(in srgb, var(--h) 16%, var(--surface)); color: var(--text); font-weight: 700; font-size: 18px; } .ni-face.on::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 14px; height: 14px; border-radius: 50%; background: var(--good); border: 3px solid var(--surface); }
+  .ni-row div { min-width: 0; } .ni-row b, .ni-row div span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ni-row b { font-size: 17px; font-weight: 600; } .ni-row div span { color: var(--text-muted); font-size: 15px; } .ni-row em { font-style: normal; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 14px; text-align: center; line-height: 24px; } .ni-row[aria-selected="true"] em { outline: 2px solid currentColor; }
+  .ni-main { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; } .ni.reading .ni-main { box-shadow: inset 0 0 0 4px var(--accent); }
+  .ni-main header { flex: none; padding: 16px 24px 6px; } .ni-main h1 { margin: 0; font-size: 21px; line-height: 27px; overflow-wrap: anywhere; } .ni-main header span { color: var(--text-muted); font-size: 15px; }
+  .ni-talk { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 24px 16px; display: flex; flex-direction: column; gap: 8px; scrollbar-width: none; outline: 0; } .ni-talk > :first-child { margin-top: auto; }
+  .ni-talk p { margin: 0; align-self: flex-start; max-width: 82%; padding: 10px 15px; border-radius: 18px 18px 18px 5px; background: var(--surface-2); font-size: 18px; line-height: 25px; overflow-wrap: anywhere; } .ni-talk p.me { align-self: flex-end; border-radius: 18px 18px 5px 18px; background: color-mix(in srgb, var(--accent) 18%, var(--surface)); } .ni-talk small { align-self: flex-end; color: var(--text-muted); font-size: 14px; }
+  .ni-card { margin: auto 40px; } .ni-card .ic { width: 44px; height: 44px; color: var(--accent); } .ni-card h1 { margin: 10px 0 6px; font-size: 27px; line-height: 34px; letter-spacing: -.01em; } .ni-card p { margin: 0; font-size: 18px; line-height: 26px; color: var(--text-muted); }
+
+  /* the four answers lie where the four directions are */
+  .ni-cross { position: absolute; inset: auto 0 0; padding: 14px 18px 18px; background: var(--surface); box-shadow: 0 -10px 30px -12px color-mix(in srgb, var(--text) 40%, transparent); display: grid; grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr); grid-template-rows: 62px 84px 62px; gap: 8px; animation: ni-up var(--dur-2) var(--ease-out); } @keyframes ni-up { from { translate: 0 40px; opacity: 0; } }
+  .ni .ni-cross button { display: grid; place-items: center; padding: 6px 14px; border-radius: 14px; background: var(--surface-2); font-size: 17px; line-height: 21px; font-weight: 600; text-align: center; } .ni-cross button:hover, .ni-cross button.hit { background: var(--accent) !important; color: var(--on-accent); }
+  .ni-cross [data-d="up"] { grid-area: 1 / 1 / 2 / 4; margin: 0 70px; } .ni-cross [data-d="left"] { grid-area: 2 / 1; } .ni-cross [data-d="right"] { grid-area: 2 / 3; } .ni-cross [data-d="down"] { grid-area: 3 / 1 / 4 / 4; margin: 0 70px; } .ni-cross svg { grid-area: 2 / 2; width: 84px; height: 84px; }
+  .ni-rec { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 16px; padding: 22px 24px; background: var(--accent); color: var(--on-accent); font-size: 19px; font-weight: 600; } .ni-rec i { width: 14px; height: 14px; border-radius: 50%; background: currentColor; animation: ni-bl 1s steps(2) infinite; } @keyframes ni-bl { 50% { opacity: .2; } } .ni-rec span { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+  .ni-foot { position: absolute; inset: auto 20px 14px; height: 48px; display: flex; align-items: center; gap: 4px; } .ni .ni-foot button { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px 0 9px; border-radius: 22px; background: var(--surface); font-weight: 600; font-size: 16px; } .ni-foot button:last-child { margin-left: auto; }
+  .ni-note { padding: 40px 24px; text-align: center; color: var(--text-muted); } .ni-note .ic { width: 38px; height: 38px; } .ni-note b { display: block; margin-top: 6px; color: var(--text); font-size: 18px; }
+  @media (prefers-reduced-motion: reduce) { .ni * { animation: none !important; } }
+</style>
+<main class="ni" id="ni" aria-label="Messages over the paused game">
+  <svg class="ni-game" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="960" height="600" style="fill:color-mix(in srgb,var(--c1) 38%,var(--bg))"/><circle cx="742" cy="120" r="54" style="fill:color-mix(in srgb,var(--c4) 60%,var(--bg))"/>
+    <path d="M0 300 150 190l120 90 150-150 190 170 130-90 220 130v300H0z" style="fill:color-mix(in srgb,var(--c3) 42%,var(--bg))"/><path d="M0 390c190-70 330-10 480 0s320-60 480-10v220H0z" style="fill:color-mix(in srgb,var(--c6) 55%,var(--bg))"/>
+    <path d="M430 388h66l330 212H120z" style="fill:color-mix(in srgb,var(--text) 45%,var(--bg))"/><path d="m460 400 6 0 10 40h-22zm-10 66h32l12 60h-54zm-18 90h64l10 44h-84z" style="fill:var(--bg)"/>
+    <g transform="translate(470 520)"><path d="M-62 34v-26l22-10 14-28h52l14 28 22 10v26z" style="fill:var(--c2)"/><path d="M-22-6l8-18h28l8 18z" style="fill:var(--bg)"/><rect x="-66" y="22" width="26" height="30" rx="6" style="fill:var(--text)"/><rect x="40" y="22" width="26" height="30" rx="6" style="fill:var(--text)"/></g>
+  </svg><div class="ni-shade"></div>
+  <section class="ni-box"><div class="ni-tabs" id="ni-tabs"></div><ul class="ni-list" id="ni-list" role="listbox" tabindex="0" aria-label="Messages"></ul><div class="ni-main" id="ni-main"></div></section>
+  <footer class="ni-foot" id="ni-foot"></footer>
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ic = (n) => `<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><use href="#ni-i-${n}"/></svg>`, K = (k) => `<span class="ni-key${k.length > 1 ? ' sh' : ''}" aria-hidden="true">${k}</span>`;
+  const T = (who, on, fresh, talk, say) => ({ who, on, fresh, talk, say });
+  // talk: a leading > marks your own lines. say: up, left, right, down
+  const data = { messages: [
+      T('Noah Lindqvist', 1, 2, ['>That last lap was close', 'Are you on tonight at 8?', 'We need a fourth for the relay.'], ['Yes, I am in', 'Not tonight', 'Maybe, I will let you know', 'Can we start at 9?']),
+      T('Priya Raman', 1, 1, ['Good game! Same time tomorrow?'], ['Yes, same time', 'Tomorrow does not work', 'Good game!', 'A bit later?']),
+      T('Weekend group, 5 people', 0, 3, ['Marcus: Saturday or Sunday?', 'Yusuf: I can only do Saturday', 'Ines: Saturday is good'], ['Saturday works', 'I cannot this weekend', 'Either day', 'What time?']),
+      T('Marcus Oyelaran', 0, 0, ['How did you get past the bridge?', '>Stay left and brake before the sign', 'That worked, thank you!'], ['You are welcome', 'Want to play?', 'Nice!', 'Talk later']),
+      T('Alexandra Papadopoulos-Whitmore', 0, 0, ['I added you after the tournament. Your team was really good, and if you ever need somebody for the longer races, I play most evenings from about 7.'], ['Thanks, I will', 'Which races?', 'See you then', 'Talk later']),
+      T('Ines Duarte', 1, 0, ['>Happy birthday!', 'Thank you!'], ['How was it?', 'Want to play?', 'Nice!', 'Talk later'])],
+    invites: [{ who: 'Grace Achebe', icon: 'users', sub: 'Party, 3 people talking', title: 'Grace invites you to a party', text: 'Dimitri, Hana and Grace are talking right now. Your microphone starts muted.', yes: 'Join', no: 'Not now', did: 'You joined the party', fresh: 1 }, { who: 'Tomasz Wilk', icon: 'user-plus', sub: 'Wants to be friends', title: 'Tomasz wants to be friends', text: 'You played together twice this week. Friends can see when you are online.', yes: 'Accept', no: 'Decline', did: 'You are friends now', fresh: 1 }],
+    notices: [{ who: 'Storage almost full', icon: 'bell', sub: '4 GB left', title: 'Only 4 GB left', text: 'The next update needs 11 GB. Two games have not been opened for a year.', yes: 'See the games', no: 'Dismiss', did: 'Opens after you leave the game', fresh: 1 }, { who: 'Online play is off tonight', icon: 'clock', sub: 'Friday, 2 am to 4 am', title: 'No online play on Friday, 2 am to 4 am', text: 'The servers are being updated. You can still play alone.', yes: 'Got it', no: 'Dismiss', did: 'Marked as read', fresh: 0 }] };
+  const older = ['Yusuf Demir', 'Hana Mori', 'Oscar Bell', 'Freya Holm', 'Ravi Menon', 'Lena Brandt'].map((w) => T(w, 0, 0, ['See you next time!'], ['See you!', 'Want to play?', 'Nice!', 'Talk later']));
+  const TABS = [['messages', 'Messages'], ['invites', 'Invites'], ['notices', 'Notices']], HUE = ['--c1', '--c2', '--c3', '--c4', '--c5', '--c6'], DIR = { ArrowUp: 'up', ArrowLeft: 'left', ArrowRight: 'right', ArrowDown: 'down' };
+  const root = $('#ni'), listEl = $('#ni-list'), mainEl = $('#ni-main');
+  let tab = 'messages', at = { messages: 0, invites: 0, notices: 0 }, mode = 'list', more = 'idle', tries = 0, undo = null, recT = 0;
+  const items = () => data[tab], cur = () => items()[at[tab]], isMore = () => tab === 'messages' && more !== 'done' && at.messages === items().length, first = (m) => m.who.split(/[ ,]/)[0];
+
+  const line = (m) => m.sub || m.talk.at(-1).replace(/^>voice.*/, 'You: Voice message').replace('>', 'You: ');
+  function draw() {
+    root.classList.toggle('reading', mode === 'read');
+    $('#ni-tabs').innerHTML = K('LB') + `<div role="tablist" style="display:flex;gap:4px">${TABS.map(([k, l]) => { const n = data[k].filter((x) => x.fresh).length; return `<button class="ni-tab" role="tab" tabindex="-1" aria-selected="${k === tab}" data-tab="${k}">${l}${n ? `<small>${n}</small>` : ''}</button>`; }).join('')}</div>` + K('RB') + '<span style="margin-left:auto;color:var(--text-muted)">Game paused</span>';
+    listEl.setAttribute('aria-label', TABS.find((t) => t[0] === tab)[1]);
+    listEl.innerHTML = items().map((m, i) => { return `<li class="ni-row" role="option" id="ni-o${i}" aria-selected="${i === at[tab]}" data-i="${i}" aria-label="${esc(`${m.who}. ${m.fresh ? `${m.fresh} new. ` : ''}${line(m)}`)}"><span class="ni-face${m.on ? ' on' : ''}" style="--h:var(${HUE[m.who.length % 6]})">${m.icon ? ic(m.icon) : m.who.includes(',') ? ic('users') : m.who.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span><div><b>${esc(m.who)}</b><span>${esc(line(m))}</span></div>${m.fresh ? `<em>${m.fresh}</em>` : ''}</li>`; }).join('')
+      + (tab === 'messages' && more !== 'done' ? `<li class="ni-row" role="option" id="ni-o${items().length}" data-i="${items().length}" aria-selected="${isMore()}"><span class="ni-face" style="--h:var(--text-muted)">${ic(more === 'error' ? 'offline' : 'refresh')}</span><div><b>${{ idle: 'Show older messages', loading: 'Loading', error: 'Could not load. Try again' }[more]}</b></div></li>` : '');
+    listEl.setAttribute('aria-activedescendant', `ni-o${at[tab]}`); listEl.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+    const m = cur();
+    mainEl.innerHTML = !items().length ? `<div class="ni-card" style="text-align:center">${ic('check')}<h1>${tab === 'invites' ? 'No invites' : 'No notices'}</h1><p>You have seen them all.</p></div>` : !m ? `<div class="ni-card">${ic(more === 'error' ? 'offline' : 'chat')}<h1>${more === 'error' ? 'Older messages did not load' : 'Older messages'}</h1><p>${more === 'error' ? 'The console is offline. Everything you see here is kept.' : 'Conversations from before this month.'}</p></div>`
+      : m.talk ? `<header><h1>${esc(m.who)}</h1><span>${m.on ? 'Online now' : 'Offline'}</span></header><div class="ni-talk" id="ni-talk" tabindex="-1" aria-label="Conversation">${m.talk.map((t) => `<p class="${t[0] === '>' ? 'me' : ''}">${t.startsWith('>voice') ? `<span style="display:flex;gap:10px;align-items:center">${ic('play')}Voice message, ${t.slice(7)}</span>` : esc(t.replace(/^>/, ''))}</p>`).join('')}${undo?.m === m ? '<small role="status">Sent</small>' : ''}</div>` : `<div class="ni-card">${ic(m.icon)}<h1>${esc(m.title)}</h1><p>${esc(m.text)}</p></div>`;
+    if (mode === 'quick') mainEl.insertAdjacentHTML('beforeend', `<div class="ni-cross" role="group" aria-label="Press a direction to answer ${esc(first(m))}">${['up', 'left', 'right', 'down'].map((d, i) => `<button tabindex="-1" data-d="${d}">${esc(m.say[i])}</button>`).join('')}<svg viewBox="0 0 84 84" aria-hidden="true"><path d="M30 6h24a4 4 0 0 1 4 4v16h16a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H58v16a4 4 0 0 1-4 4H30a4 4 0 0 1-4-4V58H10a4 4 0 0 1-4-4V30a4 4 0 0 1 4-4h16V10a4 4 0 0 1 4-4z" style="fill:var(--text)"/><path d="m42 14 6 8H36zM42 70l6-8H36zM14 42l8-6v12zM70 42l-8-6v12z" style="fill:var(--bg)"/></svg></div>`);
+    if (mode === 'rec') mainEl.insertAdjacentHTML('beforeend', '<div class="ni-rec" role="status"><i></i>Recording. Let go to send<span id="ni-sec">0:00</span></div>');
+    const talk = $('#ni-talk'); if (talk) talk.scrollTop = 1e5;
+    const B = (k, l, d) => `<button data-do="${d}" tabindex="${k === 'B' ? 0 : -1}">${K(k)}${l}</button>`;
+    $('#ni-foot').innerHTML = mode === 'quick' ? B('B', 'Cancel', 'b') : mode === 'rec' ? B('B', 'Cancel', 'b') : !m ? (isMore() && more !== 'loading' ? B('A', more === 'error' ? 'Try again' : 'Load', 'a') : '') + B('B', 'Back to the game', 'b')
+      : m.talk ? (mode === 'read' ? '' : B('A', 'Open', 'a')) + B('X', 'Quick answer', 'x') + B('Y', 'Hold to talk', 'y') + (undo?.m === m ? B('B', 'Undo sent', 'b') : B('B', mode === 'read' ? 'Back' : 'Back to the game', 'b')) : B('A', m.yes, 'a') + B('X', m.no, 'x') + (undo ? B('B', 'Undo', 'b') : B('B', 'Back to the game', 'b'));
+  }
+  function offerUndo(o) { clearTimeout(offerUndo.t); undo = o; offerUndo.t = setTimeout(() => { undo = null; draw(); }, 6000); }
+  function send(text) { const m = cur(), f = m.fresh; m.talk.push(`>${text}`); m.fresh = 0; mode = 'list'; offerUndo({ m, back: () => { m.talk.pop(); m.fresh = f; } }); hf.announce(`Sent to ${m.who}: ${text}. Press B to undo.`); draw(); }
+  function settle(m, text) { const k = tab, i = data[k].indexOf(m); data[k].splice(i, 1); at[k] = Math.max(0, Math.min(i, data[k].length - 1)); offerUndo({ m, back: () => { data[k].splice(i, 0, m); at[k] = i; tab = k; } }); hf.announce(text); draw(); }
+  const act = {
+    a: () => { const m = cur(); if (isMore()) { if (more === 'loading') return; more = 'loading'; draw(); hf.announce('Loading'); setTimeout(() => { if (++tries === 1) more = 'error'; else { more = 'done'; data.messages.push(...older); } hf.announce(more === 'error' ? 'Could not load' : '6 older conversations'); draw(); }, 1100); return; } if (!m) return; if (m.talk) { if (mode === 'list') { mode = 'read'; m.fresh = 0; draw(); } } else settle(m, m.did); },
+    x: () => { const m = cur(); if (!m) return; if (m.talk) { undo = null; mode = 'quick'; draw(); hf.announce(`Up: ${m.say[0]}. Left: ${m.say[1]}. Right: ${m.say[2]}. Down: ${m.say[3]}.`); } else settle(m, m.no); },
+    b: () => { if (mode === 'rec') { clearInterval(recT); mode = 'list'; return draw(); } if (mode === 'quick' || mode === 'read' && !undo) { mode = 'list'; return draw(); } if (undo) { undo.back(); undo = null; hf.announce('Undone'); return draw(); } hf.announce('Back to the game'); root.animate?.([{ opacity: 1 }, { opacity: .35 }, { opacity: 1 }], hf.reducedMotion ? 0 : 420); },
+    ydown: () => { const m = cur(); if (!m?.talk || mode === 'rec') return; mode = 'rec'; draw(); act.t0 = performance.now(); recT = setInterval(() => { const s = $('#ni-sec'); if (s) s.textContent = `0:${String(Math.floor((performance.now() - act.t0) / 1000)).padStart(2, '0')}`; }, 200); },
+    yup: () => { if (mode !== 'rec') return; clearInterval(recT); const s = (performance.now() - act.t0) / 1000; if (s < .5) { mode = 'list'; draw(); hf.announce('Too short. Hold Y while you talk.'); return; } send(`voice 0:${String(Math.max(1, Math.round(s))).padStart(2, '0')}`); },
+  };
+  const go = (d) => { const n = items().length + (tab === 'messages' && more !== 'done' ? 1 : 0); at[tab] = Math.max(0, Math.min(n - 1, at[tab] + d)); undo = null; draw(); };
+  const swap = (d) => { const i = TABS.findIndex((t) => t[0] === tab); tab = TABS[(i + d + 3) % 3][0]; mode = 'list'; undo = null; draw(); hf.announce(`${TABS.find((t) => t[0] === tab)[1]}, ${items().length}`); };
+  const pick = (d) => { const b = mainEl.querySelector(`[data-d="${d}"]`); b.classList.add('hit'); setTimeout(() => mode === 'quick' && send(cur().say[['up', 'left', 'right', 'down'].indexOf(d)]), 140); };
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (DIR[k]) { e.preventDefault(); if (mode === 'quick') { if (!e.repeat) pick(DIR[k]); } else if (mode === 'read') { if (k === 'ArrowUp' || k === 'ArrowDown') $('#ni-talk').scrollTop += k === 'ArrowUp' ? -60 : 60; } else if (mode === 'list') { if (k === 'ArrowUp') go(-1); else if (k === 'ArrowDown') go(1); else swap(k === 'ArrowLeft' ? -1 : 1); } }
+    else if (k === 'Enter') { if (e.target.closest?.('button')) return; e.preventDefault(); if (mode === 'list') act.a(); } else if (k === 'Escape') act.b(); else if (k === 'x' && mode !== 'rec') mode === 'quick' ? act.b() : act.x();
+    else if (k === 'y') { if (!e.repeat) act.ydown(); } else if ((k === 'q' || k === 'e') && mode !== 'rec') swap(k === 'q' ? -1 : 1);
+  });
+  addEventListener('keyup', (e) => { if (e.key.toLowerCase() === 'y') act.yup(); });
+  root.addEventListener('click', (e) => {
+    const r = e.target.closest('[data-i]'), b = e.target.closest('button');
+    if (r) { const i = +r.dataset.i, same = i === at[tab]; at[tab] = i; mode = 'list'; if (!same) undo = null; draw(); if (isMore()) act.a(); listEl.focus({ preventScroll: true }); } else if (b?.dataset.tab) { tab = b.dataset.tab; mode = 'list'; undo = null; draw(); } else if (b?.dataset.d) pick(b.dataset.d); else if (b?.dataset.do && b.dataset.do !== 'y') act[b.dataset.do]();
+  });
+  root.addEventListener('pointerdown', (e) => { if (e.target.closest('[data-do="y"]')) { e.preventDefault(); act.ydown(); } }); addEventListener('pointerup', () => mode === 'rec' && act.yup()); addEventListener('pointercancel', () => mode === 'rec' && act.b());
+  addEventListener('wheel', (e) => { if (!e.isTrusted) go(Math.sign(e.deltaY)); });
+  hf.on('voice', (t) => { if (cur()?.talk) send(t.charAt(0).toUpperCase() + t.slice(1)); });
+  draw(); if (!hf.preview && document.hasFocus()) listEl.focus({ preventScroll: true });
+  if (hf.preview) { let i = 0, t; const steps = [() => { undo = null; data.messages[0].talk.length = 3; data.messages[0].fresh = 2; at.messages = 0; mode = 'quick'; draw(); }, () => pick('up'), () => { undo = null; go(1); }, () => { go(-1); }]; steps[0](); const run = () => { clearInterval(t); t = setInterval(() => steps[i = (i + 1) % 4](), 2400); }; hf.on('pause', () => clearInterval(t)); hf.on('resume', run); if (!hf.paused && !hf.reducedMotion) run(); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

@@ -27,7 +27,7 @@ Rebuild it with the product's own components.
 
 1. A press on All products opens the views. A press on Kitchen best sellers closes the menu and changes the heading, the order, the sum and the rows.
 2. A press on December opens the periods. November changes only the figures. The view stays.
-3. Choose dates opens a calendar. Two presses mark the first and the last day, Show these dates puts them into the heading: from 2 to 15 Nov 2026.
+3. Choose dates opens a calendar with the current period marked. Two presses mark the first and the last day, Show these dates puts them into the heading: from 2 to 15 Nov 2026.
 4. Changing the category or the order leaves the heading alone and shows Changed with the ways on.
 5. Save as new asks for a name. The new name is the heading at once and stands under Your views.
 
@@ -90,8 +90,8 @@ The heading takes the whole row and breaks before the second part, never inside 
 
 ## Tested by agents, not by people
 
-- Feel: The heading reads as a plain statement of what you see, and both halves answer a press.
-- Reached 6 of 10 goals, 2.6 presses on average, ease 3.6 of 7
-- Easy: Last month for one range: four presses, and the total is the first line under the heading; Changing the view kept the period, and Back undid one step
-- Hard: The period moved sideways when the view name got longer, so a second press in the same spot misses; Views are unknown until the heading is opened
+- Feel: The heading states exactly what you see, and both halves answer a press.
+- Reached 4 of 10 goals, 1.4 presses on average, ease 4.4 of 7
+- Easy: Last month in two presses, with the total right under the heading; Typing a letter in the open menu jumped to the view, and Back undid one step
+- Hard: Views and periods are unknown until the heading is pressed; The period moves sideways when the view name gets longer, so a second press in the same spot can miss
 - Verdict: ship

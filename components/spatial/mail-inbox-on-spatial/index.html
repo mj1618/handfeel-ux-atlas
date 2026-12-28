@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox in a headset</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="si-i-reply" viewBox="0 0 20 20"><path d="M8 4.5 3.5 9 8 13.5M4 9h7.5a5 5 0 0 1 5 5v1.5"/></symbol><symbol id="si-i-archive" viewBox="0 0 20 20"><path d="M2.75 4h14.5v3.5H2.75zM4 7.5V16h12V7.5M8 10.5h4"/></symbol><symbol id="si-i-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v4.25l2.75 1.75"/></symbol><symbol id="si-i-mic" viewBox="0 0 20 20"><rect x="7.5" y="2.75" width="5" height="9" rx="2.5"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.25"/></symbol><symbol id="si-i-x" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol><symbol id="si-i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.75 3.75 7.25-8.5"/></symbol><symbol id="si-i-refresh" viewBox="0 0 20 20"><path d="M16.25 8.5A6.5 6.5 0 0 0 4.5 6.75M4 3.5v3.75h3.75M3.75 11.5a6.5 6.5 0 0 0 11.75 1.75M16 16.5v-3.75h-3.75"/></symbol><symbol id="si-i-offline" viewBox="0 0 20 20"><path d="M3 3l14 14M2.5 8.25A11 11 0 0 1 5.25 6.3M9 5a11 11 0 0 1 8.5 3.25M5.25 11.25A7 7 0 0 1 8 9.5M12.75 10a7 7 0 0 1 2 1.25M8 14a3 3 0 0 1 3.5-.25"/><circle cx="10" cy="16.25" r="0.9" fill="currentColor" stroke="none"/></symbol><symbol id="si-i-send" viewBox="0 0 20 20"><path d="M3.5 4 17 10 3.5 16l1.75-6zM5.25 10H11"/></symbol><symbol id="si-i-external" viewBox="0 0 20 20"><path d="M6 14 14.5 5.5M8 5h7v7"/></symbol><symbol id="si-i-inbox" viewBox="0 0 20 20"><path d="M3 11.5 5 4h10l2 7.5V16H3z"/><path d="M3 11.5h4a3 3 0 0 0 6 0h4"/></symbol><symbol id="si-i-undo" viewBox="0 0 20 20"><path d="M4 7.5h8a4 4 0 0 1 0 8H7.5M7.25 4 3.75 7.5l3.5 3.5"/></symbol></svg>
+<style>
+  html, body { overflow: hidden; }
+  .si { position: relative; width: 100%; height: 100%; overflow: hidden; font-size: 17px; line-height: 24px; color: var(--text); user-select: none; -webkit-user-select: none; background: var(--bg); }
+  .si-room { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .si button { border: 0; background: none; color: inherit; cursor: pointer; touch-action: none; }
+  .si .ic { width: 26px; height: 26px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .si-win { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; border-radius: 34px; background: color-mix(in srgb, var(--surface) 91%, transparent); backdrop-filter: blur(26px) saturate(1.3); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--text) 12%, transparent), 0 34px 60px -22px color-mix(in srgb, #000 48%, transparent); transition: opacity var(--dur-3), scale var(--dur-3) var(--ease-out); animation: si-in var(--dur-3) var(--ease-out); } @keyframes si-in { from { opacity: 0; scale: .88; } }
+  .si-win.back { opacity: .93; scale: .975; }
+  .si-win > * { min-width: 0; }
+  /* the bar under a window moves it, the round button puts it away */
+  .si .si-grab { position: absolute; left: 50%; bottom: -122px; translate: -50% 0; display: flex; align-items: center; justify-content: center; width: 200px; height: 60px; cursor: grab; } .si-grab i { width: 130px; height: 8px; border-radius: 4px; background: var(--text); opacity: .5; transition: width var(--dur-2), opacity var(--dur-2); } .si-grab:hover i, .si-grab:focus-visible i { opacity: 1; width: 160px; } .si-win.list .si-grab, .si-win.reply .si-grab { bottom: -60px; }
+  .si-orn { position: absolute; left: 50%; bottom: -34px; translate: -50% 0; display: flex; gap: 4px; padding: 6px; border-radius: 40px; background: var(--surface); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--text) 12%, transparent), 0 14px 30px -10px color-mix(in srgb, #000 50%, transparent); }
+  .si .si-b { display: flex; align-items: center; justify-content: center; gap: 9px; min-width: 60px; min-height: 60px; padding: 0 17px; border-radius: 30px; font-weight: 600; white-space: nowrap; transition: background var(--dur-1); } .si .si-b:hover { background: color-mix(in srgb, var(--accent) 20%, var(--surface)); } .si .si-b.go { background: var(--accent); color: var(--on-accent); } .si .si-b.go:hover { box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 32%, transparent); } .si .si-orn .big { flex-direction: column; gap: 1px; min-width: 100px; min-height: 62px; padding: 0 10px; font-size: 15px; line-height: 19px; } .si .si-b:disabled { opacity: .5; cursor: default; }
+  .si-head { flex: none; display: flex; align-items: center; min-height: 76px; padding: 8px 10px 0 26px; } .si-head h1 { flex: 1; margin: 0; font-size: 27px; letter-spacing: -.02em; }
+  .si-list { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 4px 12px 18px; list-style: none; scrollbar-width: none; }
+  .si .si-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; width: 100%; min-height: 70px; align-content: center; padding: 8px 14px 9px 28px; border-radius: 20px; text-align: left; touch-action: pan-y; } .si-row > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .si-row b { font-weight: 500; } .si-row time, .si-row span { color: var(--text); } .si-row time { font-size: 15px; } .si-row span { grid-column: 1 / -1; font-size: 16px; }
+  .si-row.new b { font-weight: 700; } .si-row.new::before { content: ""; position: absolute; left: 11px; top: 30px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); } .si-row:hover { background: color-mix(in srgb, var(--text) 10%, transparent); } .si-row.open { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .si-msg { flex: 1; min-height: 0; overflow-y: auto; padding: 28px 34px 56px; scrollbar-width: none; } .si-msg { mask: linear-gradient(#000 calc(100% - 72px), transparent calc(100% - 34px)); } .si-msg h2 { margin: 0 0 8px; font-size: 27px; line-height: 33px; letter-spacing: -.015em; overflow-wrap: anywhere; padding-right: 44px; } .si-msg p { margin: 0 0 14px; font-size: 20px; line-height: 30px; } .si-msg div { color: var(--text-muted); margin-bottom: 18px; } .si-msg div b { color: var(--text); font-weight: 600; }
+  .si-win.side .si-msg { padding: 22px 24px 48px; } .si-win.side h2 { font-size: 20px; line-height: 26px; } .si-win.side p { font-size: 17px; line-height: 25px; margin-bottom: 10px; } .si-win.side .si-msg div { margin-bottom: 10px; }
+  .si .si-x { position: absolute; right: 8px; top: 8px; z-index: 1; width: 60px; height: 60px; display: grid; place-items: center; border-radius: 50%; } .si-x:hover { background: color-mix(in srgb, var(--text) 12%, transparent); }
+  .si-win.reply { background: var(--surface); padding: 22px 24px 20px; gap: 12px; } .si-to { font-weight: 600; font-size: 19px; padding-right: 50px; } .si-win.reply textarea { flex: 1; min-height: 0; border: 0; border-radius: 18px; padding: 14px 16px; background: var(--surface-2); resize: none; font-size: 20px; line-height: 29px; color: var(--text); } .si-win.reply footer { display: flex; gap: 8px; } .si-win.reply .go { margin-left: auto; padding: 0 24px; }
+  .si-b.live { background: color-mix(in srgb, var(--bad) 16%, var(--surface)) !important; color: var(--bad) !important; } .si-b.live .ic { animation: si-p 1.2s ease-in-out infinite; } @keyframes si-p { 50% { scale: 1.25; } }
+  .si-ghost { position: absolute; z-index: 99; width: 280px; padding: 16px 20px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); pointer-events: none; } .si-ghost b, .si-ghost span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .si-spot { position: absolute; border-radius: 34px; border: 4px dashed var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); pointer-events: none; }
+  .si-toast { position: absolute; z-index: 98; left: 50%; top: 14px; translate: -50% 0; display: flex; align-items: center; gap: 4px; padding: 0 4px 0 26px; min-height: 60px; border-radius: 30px; background: var(--text); color: var(--bg); font-weight: 500; white-space: nowrap; } .si-toast[hidden] { display: none; } .si .si-toast .si-b { text-decoration: underline; text-underline-offset: 4px; } .si .si-toast .si-b:hover { background: color-mix(in srgb, var(--bg) 20%, transparent); }
+  .si-note { margin: auto; padding: 24px; text-align: center; } .si-note .ic { width: 40px; height: 40px; color: var(--text-muted); } .si-note h2 { margin: 8px 0 4px; font-size: 21px; } .si-note p { margin: 0 0 16px; color: var(--text-muted); } .si-sk { height: 60px; margin: 0 16px 12px; border-radius: 18px; background: color-mix(in srgb, var(--text) 9%, transparent); }
+  @media (prefers-reduced-motion: reduce) { .si * { animation: none !important; transition: none !important; } }
+</style>
+<main class="si" id="si" aria-label="Inbox around you">
+  <svg class="si-room" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1200" height="760" style="fill:color-mix(in srgb,var(--c4) 16%,var(--bg))"/><rect y="610" width="1200" height="150" style="fill:color-mix(in srgb,var(--c2) 26%,var(--bg))"/><rect y="604" width="1200" height="8" style="fill:color-mix(in srgb,var(--text) 14%,var(--bg))"/>
+    <g style="stroke:color-mix(in srgb,var(--text) 20%,var(--bg));stroke-width:10"><rect x="80" y="70" width="300" height="360" style="fill:color-mix(in srgb,var(--c1) 34%,var(--bg))"/><path d="M230 70v360M80 250h300"/></g><path d="M85 380c60-50 100-20 140-60v105H85zM235 330c40 20 90-40 140 10v85H235z" style="fill:color-mix(in srgb,var(--c6) 45%,var(--bg))"/>
+    <g style="fill:color-mix(in srgb,var(--text) 22%,var(--bg))"><rect x="860" y="250" width="280" height="14"/><rect x="884" y="176" width="26" height="74"/><rect x="914" y="190" width="20" height="60"/><rect x="938" y="168" width="30" height="82"/><path d="M1050 250v-40h50v40z"/></g><path d="M1075 212c-40-20-34-66-10-80 4 30 16 34 12 80zm0 0c36-10 44-48 30-70-16 20-30 30-30 70z" style="fill:color-mix(in srgb,var(--c6) 60%,var(--bg))"/>
+    <g style="fill:color-mix(in srgb,var(--c2) 48%,var(--bg))"><path d="M120 660h960l70 60H50z"/><path d="M50 720h1100v20H50z" style="fill:color-mix(in srgb,var(--c2) 60%,var(--bg))"/></g><path d="M930 650h46v36a10 10 0 0 1-10 10h-26a10 10 0 0 1-10-10zm46 8h8a10 10 0 0 1 0 22h-8" style="fill:color-mix(in srgb,var(--c1) 60%,var(--bg))"/>
+  </svg>
+  <div class="si-toast" id="si-toast" hidden><span></span><button class="si-b">Undo</button></div>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('si'), $ = (s, r = root) => r.querySelector(s), esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ic = (n) => `<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><use href="#si-i-${n}"/></svg>`;
+  const RAW = [
+    ['Today', 'Priya Raman', 'Benchtop: we are going with the oak', 'The samples arrived and it is not even close, we want the oak.|Can you confirm two things: is the price still $6,840, and does installing on Tuesday 24 March still work? The plumber needs to know by tomorrow lunchtime.', '9:12 am', 1, '', 'Lovely choice. Yes, the price is still $6,840 and Tuesday 24 March works. We will be there at 7:30 am.'],
+    ['Today', 'Site Bookings', 'New booking: measure-up on Tue 17 March, 2:00 pm', 'Anneke Visser booked a measure-up for Tuesday 17 March at 2:00 pm, at 9 Orchard Rise.', '9:05 am', 1],
+    ['Today', 'Dimitri Kostas', 'Oak goes up 8% on Monday', 'Heads up before the new price list goes out. Oak goes up 8% from Monday 16 March.|If your order is in by 4 pm tomorrow I can hold the old price.', '8:47 am', 1, '', 'Thanks for the warning. Please put 14 boards of the 40 mm oak aside for us at the old price.'],
+    ['Today', 'Paylane', 'Payment received: $2,150.00 from Oscar Bell', 'Oscar Bell paid $2,150.00 for invoice 1177. It reaches your bank account on Friday 13 March.', '8:30 am', 1],
+    ['Today', 'Marcus Oyelaran', 'The panel saw is down again', 'The panel saw stopped halfway through the café doors. Same fault as January, the motor overheats.|The technician can be here at 1 pm today. The call-out is $380 plus parts. I need a yes or no by 10:30.', '8:05 am', 1, '', 'Yes, go ahead with the $380 call-out for 1 pm today.'],
+    ['Today', 'Lena Brandt', 'Invoice 1182: the GST looks wrong', 'Invoice 1182 shows GST of $312, but 10% of $2,840 is $284. Could you check it and send a new one? I cannot pay it as it is.', '7:31 am', 1, 'invoice-1182.pdf', 'You are right, the GST should be $284. I will send a corrected invoice 1182 today.'],
+    ['Today', 'Ines Duarte', 'Still waiting about the drawer fronts', 'I wrote yesterday about the scratches and have not heard anything. We have guests from Saturday. Is somebody coming to look or not?', '6:50 am', 1, '', 'I am sorry you had to ask twice. Marcus can come tomorrow at 9 am with replacement fronts. Does that suit you?'],
+    ['Today', 'Tool Depot', '20% off saw blades until Sunday', 'Until Sunday every saw blade is 20% off. Orders over $80 travel free.', '6:00 am', 1],
+    ['Yesterday', 'Noah Lindqvist', 'Can you come at 7 instead of 8 on Friday?', 'The tilers want the room from 10. Can your crew start at 7 on Friday instead of 8? I will open up.', '6:30 pm', 1, '', 'Yes, 7 am on Friday works. Marcus and Yusuf will be at the door.'],
+    ['Yesterday', 'Priya Raman', 'Side gate code for the installers', 'The code for the side gate is 4471. Please ask them to close it behind them, the dog is quick.', '5:40 pm', 1],
+    ['Yesterday', 'Tomasz Wilk', 'Quote for a built-in wardrobe, 3.2 m', 'We are renovating a bedroom and would like a built-in wardrobe along one wall, 3.2 m wide and 2.7 m high, painted, with a desk in the middle.|Is that something you do, and roughly what would it cost?', '4:20 pm', 1, 'floor-plan-level-1.pdf'],
+    ['Yesterday', 'Freightline', 'Your delivery moved to Monday, 7 am to 11 am', 'Your delivery of 3 pallets has moved from Friday 13 March to Monday 16 March, between 7 am and 11 am.', '3:35 pm', 0],
+    ['Yesterday', 'Alexandra Papadopoulos-Whitmore', 'Re: Fwd: Variation 4 to the kitchen contract for units 2, 5, 11 and 14, with the revised door schedule', 'Please find variation 4 attached, with the revised door schedule for units 2, 5, 11 and 14.|The only change to the price is the four fire-rated doors, an extra $3,960. We need a signed copy back by Wednesday 18 March so the board can approve it.', '2:02 pm', 0, 'variation-4.pdf', 'Thank you, Alexandra. I will send variation 4 back signed before Wednesday.'],
+    ['Yesterday', 'Handley Hardware', 'Receipt: sandpaper and glue, $86.40', 'Sandpaper 120 grit, 10 sheets, and wood glue, 2 litres. Paid by card ending 4410.', '1:25 pm', 0],
+    ['Yesterday', 'Paylane', 'Payment failed: Harbour Street Café, $1,320.00', 'The card payment of $1,320.00 for invoice 1169 did not go through. The bank answered “card expired”.', '9:00 am', 0],
+    ['Yesterday', 'Grain Magazine', 'Five finishes that survive a café', 'We put five clear finishes on the same oak bench and served coffee on it for ninety days.', '7:00 am', 0],
+    ['Tuesday', 'Hana Mori', 'Handles: brass or black?', 'The client likes both. Which one holds up better in a kitchen with three children?', '4:45 pm', 0, '', 'Black, powder-coated. Brass marks within a month.'],
+    ['Tuesday', 'Oscar Bell', 'Thank you, the bookshelf is perfect', 'It fits to the millimetre and the children have already filled it. Thank you to the whole team.', '12:08 pm', 0],
+    ['Tuesday', 'Kitchen Expo', 'The floor plan for May is out', 'Hall 2 is for machines, hall 3 for boards and surfaces.', '10:10 am', 0],
+    ['Tuesday', 'Grace Achebe', 'Three things I need for the March quarter', 'For the quarter I still need the February bank statement, the fuel receipts and the invoice for the spray booth. Friday 27 March is early enough.', '9:30 am', 0],
+    ['Tuesday', 'Shiftwell', 'Receipt for March, $29.00', 'Your monthly plan for 5 people. Paid by card ending 4410.', '6:00 am', 0],
+    ['Monday', 'Yusuf Demir', 'First aid course on the 19th', 'There is a place on the first aid course next Thursday, 9 to 3. It is $165. Shall I book it?', '11:05 am', 0],
+    ['Monday', 'Eastmere Council', 'Noise complaint about the workshop, reference 5530', 'We received a complaint about noise from your workshop before 7 am on 2 and 4 March. Please reply by Monday 23 March.', '9:00 am', 0],
+    ['Monday', 'Quayside Fuel', 'Fuel receipt, pump 3, $112.75', 'Diesel, 58.4 litres. Paid by card ending 4410.', '7:12 am', 0],
+  ];
+  let all = RAW.map(([day, who, sub, text, time, fresh, file, draft], id) => ({ id, day, who, sub, text: text.split('|'), time: day === 'Today' ? time : day, full: `${day}, ${time}`, fresh, draft }));
+  const get = (id) => all.find((m) => m.id === id), first = (m) => m.who.split(' ')[0];
+  // windows by key: list, main, side messages (m + id) and the reply
+  const W = {}; let z = 1, phase = 'ready', checks = 0, listening = false, undo = null, talk = 0; const drafts = {};
+  const SLOT = { list: [44, 84, 316, 520], main: [384, 62, 460, 480], s0: [872, 34, 296, 276], s1: [872, 440, 296, 200], reply: [596, 300, 430, 316] };
+
+  function win(key, cls, slot, label) {
+    let w = W[key]; if (w) { front(key); return w; }
+    const [x, y, wd, h] = slot, el = document.createElement('section'); el.className = `si-win ${cls}`; el.setAttribute('aria-label', label); el.dataset.key = key; root.append(el);
+    w = W[key] = { key, el, x, y, w: wd, h }; place(w); front(key); return w;
+  }
+  function place(w) { const sx = innerWidth / 1200, W0 = root.clientWidth; w.x = Math.max(-w.w * .5, Math.min(W0 - w.w * .5, w.x)); w.y = Math.max(4, Math.min(root.clientHeight - 120, w.y)); Object.assign(w.el.style, { width: `${w.w}px`, height: `${w.h}px`, transform: `translate(${w.x}px, ${w.y}px)` }); }
+  function front(key) { Object.values(W).forEach((w) => w.el.classList.toggle('back', w.key !== key && key !== 'list')); W[key].el.style.zIndex = ++z; if (W.reply && key !== 'reply') W.reply.el.style.zIndex = ++z; }
+  function close(key, how = true) { const w = W[key]; if (!w) return; delete W[key]; if (key === 'reply') stop(); w.el.remove(); if (how) { front(W.main ? 'main' : 'list'); if (!hf.preview) (W.main?.el || W.list.el).querySelector('button')?.focus({ preventScroll: true }); } drawList(); }
+  const grab = '<button class="si-grab" aria-label="Move this window. Arrow keys move it"><i></i></button>';
+
+  function drawList() {
+    const w = win2('list'), y = $('.si-list', w.el)?.scrollTop || 0, f = document.activeElement?.dataset?.row;
+    const open = new Set(Object.values(W).map((x) => x.id));
+    w.el.innerHTML = `<header class="si-head"><h1>Inbox</h1><button class="si-b" data-do="check" aria-label="Check for new messages">${ic('refresh')}</button></header>${phase === 'loading' ? `<div role="status" aria-label="Loading messages">${'<div class="si-sk"></div>'.repeat(6)}</div>` : phase === 'error' ? `<div class="si-note" role="alert">${ic('offline')}<h2>New messages did not load</h2><p>No connection. The ${all.length} you had are kept.</p><button class="si-b go" style="margin:auto" data-do="check">Try again</button></div>` : !all.length ? `<div class="si-note">${ic('check')}<h2>All done</h2><p>New messages will appear here.</p></div>` : `<ul class="si-list">${all.map((m) => `<li><button class="si-row${m.fresh ? ' new' : ''}${open.has(m.id) ? ' open' : ''}" data-row="${m.id}"><b>${esc(m.who)}</b><time>${m.time}</time><span>${esc(m.sub)}</span></button></li>`).join('')}</ul>`}${grab}`;
+    const l = $('.si-list', w.el); if (l) l.scrollTop = y; if (f && !hf.preview) $(`[data-row="${f}"]`, w.el)?.focus({ preventScroll: true });
+  }
+  const win2 = (k) => W[k] || win(k, 'list', SLOT.list, 'Messages');
+  function drawMsg(w) {
+    const m = get(w.id), side = w.key !== 'main'; w.el.setAttribute('aria-label', `Message from ${m.who}`);
+    w.el.innerHTML = `<button class="si-x" data-do="close" aria-label="Close ${esc(m.who)}">${ic('x')}</button><article class="si-msg" tabindex="0" aria-label="${esc(m.sub)}"><h2>${esc(m.sub)}</h2><div><b>${esc(m.who)}</b><br>${m.full}</div>${m.text.map((p) => `<p>${esc(p)}</p>`).join('')}</article>
+      <div class="si-orn" role="toolbar" aria-label="Message">${[['reply', 'reply', 'Reply', 'Reply'], ['archive', 'archive', 'Archive', 'Archive'], ['later', 'clock', 'Tomorrow', 'Bring back tomorrow'], ['beside', 'external', 'Keep open', 'Keep open beside the others']].slice(0, side ? 3 : 4).map(([d, i, l, a]) => `<button class="si-b${side ? '' : ' big'}" data-do="${d}" aria-label="${a}">${ic(i)}${side ? '' : l}</button>`).join('')}</div>${grab}`;
+  }
+  function openMain(id) { const w = win('main', 'msg', SLOT.main, 'Message'); w.id = id; get(id).fresh = 0; const s = W[`m${id}`]; if (s) close(s.key, false); drawMsg(w); drawList(); front('main'); }
+  function openSide(id, x, y) {
+    if (W[`m${id}`]) return front(`m${id}`); const sides = Object.values(W).filter((w) => w.key[0] === 'm' && w.key !== 'main'); if (sides.length > 2) close(sides[0].key, false);
+    const used = sides.map((s) => s.slot), k = ['s0', 's1'].find((q) => !used.includes(q)) || 's1', s = [...SLOT[k]]; if (x != null) { s[0] = x; s[1] = y; s[3] = 250; }
+    if (W.main?.id === id && W.main) { const nx = all.find((m) => m.id !== id && !W[`m${m.id}`]); if (nx) openMain(nx.id); else close('main', false); }
+    const w = win(`m${id}`, 'msg side', s, 'Message'); w.id = id; if (x == null) w.slot = k; get(id).fresh = 0; drawMsg(w); drawList(); hf.announce(`${get(id).who} is open beside the others`);
+  }
+  function reply(id) {
+    if (W.reply && W.reply.id !== id) close('reply', false); const m = get(id), w = win('reply', 'reply', SLOT.reply, `Reply to ${m.who}`); w.id = id;
+    w.el.innerHTML = `<button class="si-x" data-do="close" aria-label="Close the reply">${ic('x')}</button><div class="si-to">To ${esc(first(m))}</div><textarea aria-label="Your reply" placeholder="Speak, or type">${esc(drafts[id] || '')}</textarea><footer><button class="si-b" data-do="mic"></button><button class="si-b go" data-do="send">${ic('send')}Send</button></footer>${grab}`;
+    listen(!drafts[id]); if (!hf.preview) $('textarea', w.el).focus({ preventScroll: true });
+  }
+  function listen(on) { listening = on; const b = W.reply && $('[data-do="mic"]', W.reply.el); if (b) { b.classList.toggle('live', on); b.innerHTML = ic('mic') + (on ? 'Listening' : 'Speak'); b.setAttribute('aria-pressed', on); } sync(); if (on) hf.announce('Listening'); else clearInterval(talk); }
+  const stop = () => { listening = false; clearInterval(talk); };
+  function sync() { if (W.reply) $('[data-do="send"]', W.reply.el).disabled = !(drafts[W.reply.id] || '').trim(); }
+  function hear(text) { if (!W.reply) return; const id = W.reply.id, ta = $('textarea', W.reply.el), base = drafts[id] ? `${drafts[id].trim()} ` : '', words = text.split(' '); let i = 0; clearInterval(talk); talk = setInterval(() => { i++; drafts[id] = base + words.slice(0, i).join(' '); ta.value = drafts[id]; ta.scrollTop = 1e4; sync(); if (i >= words.length) { clearInterval(talk); listen(false); } }, hf.reducedMotion ? 0 : 90); }
+  function toast(text, back) { undo = back; const t = $('#si-toast'); t.hidden = false; t.firstElementChild.textContent = text; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 8000); hf.announce(text); }
+  function away(w, text) {
+    const id = w.id, m = get(id), before = all, i = all.indexOf(m), isMain = w.key === 'main', pos = [w.x, w.y]; if (W.reply?.id === id) close('reply', false); all = all.filter((x) => x !== m);
+    if (isMain) { const n = all.slice(i).concat(all).find((x) => !W[`m${x.id}`]); if (n) openMain(n.id); else close('main'); } else close(w.key);
+    drawList(); toast(`${m.who} ${text}`, () => { all = before; drawList(); isMain ? openMain(id) : openSide(id, ...pos); });
+  }
+  function check() { const n = ++checks; phase = 'loading'; drawList(); setTimeout(() => { phase = n === 1 ? 'error' : 'ready'; if (n === 2) { all = [{ id: 99, day: 'Today', who: 'Yusuf Demir', sub: 'The hinges have arrived', text: ['All 40 pairs are here, soft close. I put them on shelf 3.'], time: '9:41 am', full: 'Today, 9:41 am', fresh: 1 }, ...all]; hf.announce('1 new message'); } drawList(); }, 1200); }
+
+  /* pinch and drag: a window by its bar, a message out of the list into the room */
+  let drag = null, ate = false;
+  root.addEventListener('pointerdown', (e) => {
+    const g = e.target.closest('.si-grab'), r = e.target.closest('.si-row'), s = e.target.closest('.si-win'); if (s) front(s.dataset.key);
+    if (g) { const w = W[s.dataset.key]; drag = { w, dx: e.clientX - w.x, dy: e.clientY - w.y, p: e.pointerId }; g.setPointerCapture(e.pointerId); } else if (r) drag = { id: +r.dataset.row, x: e.clientX, y: e.clientY, p: e.pointerId };
+  });
+  addEventListener('pointermove', (e) => {
+    if (!drag || drag.p !== e.pointerId) return;
+    if (drag.w) { drag.w.x = e.clientX - drag.dx; drag.w.y = e.clientY - drag.dy; drag.w.slot = null; return place(drag.w); }
+    if (!drag.g) { if (Math.abs(e.clientX - drag.x) < 14) return; const m = get(drag.id); drag.g = document.createElement('div'); drag.g.className = 'si-ghost'; drag.g.innerHTML = `<b>${esc(m.who)}</b><span>${esc(m.sub)}</span>`; drag.s = document.createElement('div'); drag.s.className = 'si-spot'; root.append(drag.s, drag.g); }
+    const l = W.list; drag.g.style.transform = `translate(${e.clientX - 60}px, ${e.clientY - 40}px)`; drag.out = e.clientX > l.x + l.w + 10; drag.at = [Math.max(20, Math.min(root.clientWidth - 316, e.clientX - 100)), Math.max(20, Math.min(root.clientHeight - 340, e.clientY - 60))];
+    Object.assign(drag.s.style, { display: drag.out ? '' : 'none', left: 0, top: 0, width: '296px', height: '250px', transform: `translate(${drag.at[0]}px, ${drag.at[1]}px)` }); drag.s.style.zIndex = 97;
+  });
+  const drop = (ok) => (e) => { if (!drag || drag.p !== e.pointerId) return; const d = drag; drag = null; if (d.g) { d.g.remove(); d.s.remove(); ate = true; setTimeout(() => { ate = false; }, 30); if (ok && d.out) openSide(d.id, ...d.at); } };
+  addEventListener('pointerup', drop(true)); addEventListener('pointercancel', drop(false));
+  root.addEventListener('dragstart', (e) => e.preventDefault());
+
+  root.addEventListener('click', (e) => {
+    if (ate) return; const b = e.target.closest('button'); if (!b) return; const w = W[b.closest('.si-win')?.dataset.key];
+    if (b.dataset.row) { const id = +b.dataset.row; W[`m${id}`] ? front(`m${id}`) : openMain(id); return; }
+    if (b.closest('.si-toast')) { $('#si-toast').hidden = true; const u = undo; undo = null; u?.(); return; }
+    ({ check, close: () => close(w.key), reply: () => reply(w.id), archive: () => away(w, 'archived'), later: () => away(w, 'comes back tomorrow'), beside: () => openSide(w.id), mic: () => { if (listening) { const m = get(w.id); if (!drafts[w.id] && m.draft) hear(m.draft); else listen(false); } else listen(true); },
+      send: () => { const id = w.id, t = drafts[id], m = get(id); delete drafts[id]; close('reply'); toast(`Sent to ${m.who}`, () => { drafts[id] = t; reply(id); }); } })[b.dataset.do]?.();
+  });
+  root.addEventListener('input', (e) => { if (W.reply) { drafts[W.reply.id] = e.target.value; clearInterval(talk); if (listening) listen(false); sync(); } });
+  addEventListener('keydown', (e) => {
+    const g = e.target.closest?.('.si-grab'), d = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[e.key], r = e.target.closest?.('.si-row');
+    if (g && d) { e.preventDefault(); const w = W[g.closest('.si-win').dataset.key]; w.x += d[0]; w.y += d[1]; place(w); } else if (r && d && d[1]) { e.preventDefault(); const l = [...root.querySelectorAll('.si-row')], n = l[l.indexOf(r) + Math.sign(d[1])]; n?.focus(); n?.scrollIntoView({ block: 'nearest' }); }
+    else if (r && e.key === 'Enter' && e.shiftKey) { e.preventDefault(); openSide(+r.dataset.row); } else if (e.key === 'Escape') { const k = e.target.closest?.('.si-win')?.dataset.key; close(W.reply ? 'reply' : k && k !== 'list' ? k : 'none'); }
+  });
+  hf.on('voice', (t) => { const s = t.toLowerCase().trim(); if (W.reply) return /^send( it)?[.!]?$/.test(s) ? $('[data-do="send"]', W.reply.el).click() : hear(t.charAt(0).toUpperCase() + t.slice(1)); if (/^(reply|answer)/.test(s) && W.main) reply(W.main.id); else if (/^archive/.test(s) && W.main) away(W.main, 'archived'); else { const m = all.find((x) => s.includes(first(x).toLowerCase())); if (m) openMain(m.id); } });
+
+  drawList(); openMain(0); openSide(2);
+  if (hf.preview) { reply(0); const text = get(0).draft; let t; const run = () => { clearInterval(t); const f = () => { drafts[0] = ''; $('textarea', W.reply.el).value = ''; listen(true); hear(text); }; f(); t = setInterval(f, 6500); }; hf.on('pause', () => { clearInterval(t); clearInterval(talk); }); hf.on('resume', run); if (!hf.paused) run(); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

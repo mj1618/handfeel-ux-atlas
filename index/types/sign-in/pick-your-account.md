@@ -4,7 +4,7 @@
 Pick your name from the accounts on this device, then enter your password or PIN.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Front desks, tills, families, and people with a work and a private account.
 - Avoid when: Public computers, or where the list of names is itself private.
@@ -43,6 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - If a password was changed elsewhere, that is written under the name, and the open row says when.
 - A PIN belongs to one device and one person. Forgot it? sends a link to their address.
 - More than six names: let the list scroll and keep Use another account visible.
+- Back in the browser returns to the list.
 
 ## States
 
@@ -89,3 +90,11 @@ The same list over the full width. Rows are 68 px, the proof uses the whole row,
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
 - [Screen lock with PIN](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/quick-lock.md) in Password reset and session timeout: Lock a shared screen, and unlock it or switch person with four digits.
 - [Workspace dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/short-list.md) in Account and workspace switchers: Press the company name, pick another, and stay on the same page.
+
+## Tested by agents, not by people
+
+- Feel: Fastest way to change person: one press on a name and four digits.
+- Reached 8 of 8 goals, 2.5 presses on average, ease 6.5 of 7
+- Easy: No address to type; The password opens under the name, the others stay in sight; Removing a name can be undone, and says the account itself stays
+- Hard: Everybody at the screen can read the names; Somebody new to the device needs the ordinary form behind the last row
+- Verdict: ship

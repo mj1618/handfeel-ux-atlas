@@ -82,6 +82,7 @@ Figures two by two, the sum below all of them. The count moves under the name, a
 
 ## Also consider
 
+- [Waterfall chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/how-it-got-here.md) in Bar and share charts: Steps up and down lead from the old total to the new one.
 - [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md): A number with one line that says better or worse than before, and by how much.
 
 ## Tested by agents, not by people

@@ -48,13 +48,13 @@
     .book .ui-with-aside { gap: var(--sp-5); } .book .ui-aside { order: -1; }
     .basket { padding: var(--sp-3) var(--sp-4); gap: 2px; } .basket ul, .basket h2 { display: none; } .basket__sum { padding: 0; border: 0; }
   }
-  @media (max-width: 640px) { .ui-toasts { bottom: 84px; } .end { position: sticky; bottom: 0; z-index: 2; margin-inline: calc(var(--sp-4) * -1); padding: 10px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); flex-direction: row-reverse; justify-content: space-between; } .first li { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .ui-toasts { bottom: 84px; } .book { padding-bottom: 0; } .end { position: sticky; bottom: 0; z-index: 2; margin-inline: calc(var(--sp-4) * -1); padding: 10px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); flex-direction: row-reverse; justify-content: space-between; } .first li { grid-template-columns: minmax(0, 1fr); } }
 
   /* The message from the person's own mail program */
   .ping { position: fixed; inset: calc(var(--demo-h) + 12px) 16px auto auto; width: min(340px, calc(100vw - 32px)); margin: 0; padding: 12px 14px; border: 0; border-radius: var(--r-lg); background: var(--surface-float); color: var(--text); box-shadow: var(--shadow); }
   .ping:popover-open { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 10px; align-items: start; } .ping > .ui-icon { color: var(--text-muted); } .ping p { overflow-wrap: anywhere; } .ping b { font-weight: var(--fw-strong); } .ping .code { font: 600 20px/28px var(--font-mono); letter-spacing: .06em; }
 
-  #notice.ui-alert--warn { position: sticky; top: calc(var(--demo-h) + 8px); z-index: 3; align-items: center; } #notice .ui-btn { flex: none; }
+  #notice.ui-alert--warn { position: sticky; top: calc(var(--demo-h) + 8px); z-index: 3; align-items: center; box-shadow: 0 -12px 0 1px var(--surface); } #notice .ui-btn { flex: none; }
   #in .ui-dialog__body { display: grid; gap: var(--sp-4); } #in .codes { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; } #in .codes .ui-btn { font-variant-numeric: tabular-nums; } #in .ui-input--code { width: 178px; } #in .codes { gap: 4px; }
   #saved.is-off { color: var(--warn); }
   @media (max-width: 640px) { #notice.ui-alert--warn { flex-wrap: wrap; } #notice .ui-btn:not(.ui-btn--icon) { margin-left: 30px; } }</style>
@@ -132,7 +132,7 @@
   const floats = [id('demo')];
   const lift = () => { const host = $$('dialog:modal').at(-1) ?? document.body; for (const f of floats) { const was = f.dataset.on !== 'no'; if (f.parentNode !== host) host.append(f); if (was && !f.matches(':popover-open')) f.showPopover(); } };
   document.addEventListener('ui:open', lift); document.addEventListener('close', () => setTimeout(lift), true);
-  const go = (page) => { const q = new URLSearchParams(location.search); q.delete('state'); location.href = page + '.html' + (q.size ? '?' + q : ''); };
+  const go = (page, state) => { const q = new URLSearchParams(location.search); q.delete('state'); if (state) q.set('state', state); location.href = page + '.html' + (q.size ? '?' + q : ''); };
   const head = (at) => { scrollTo(0, 0); (typeof at === 'string' ? $(at) : at)?.focus({ preventScroll: true }); };
 
   /* Errors sit under their field and are read out with it */
@@ -190,7 +190,7 @@
     wants = what; id('in-pw').value = ''; for (const f of ['in-pw', 'code']) { id(f).removeAttribute('aria-invalid'); id(f + '-e').hidden = true; } mode('pw');
     id('in-t').textContent = what === 'pay' ? 'Sign in again to go on' : 'Sign in again to save this';
     id('in-go').firstElementChild.textContent = what === 'pay' ? 'Sign in and continue' : 'Sign in and save';
-    id('in-why').textContent = 'You were signed out at ' + endedAt + ', because your password was changed on another device. What you typed is still here.';
+    id('in-why').textContent = 'You were signed out at ' + endedAt + ', because sessions end after 12 hours. What you typed is still here.';
     ui.open('in', what === 'pay' ? id('next') : spot ?? id('bar-in')); id('in-pw').focus();
   };
   const passed = () => {
@@ -203,17 +203,17 @@
     e.preventDefault();
     if (!id('by-code').hidden) return tryCode();
     const p = id('in-pw'); if (wrong(p, p.value ? '' : 'Type your password')) return;
-    await busy(id('in-go')); if (wrong(p, p.value === OLD ? '' : 'That is not the password. It was changed today, so try the new one.')) { p.select(); return; } passed();
+    await busy(id('in-go')); if (wrong(p, p.value === OLD ? '' : 'That is not the password for this account')) { p.select(); return; } passed();
   };
   const tryCode = () => { const c = id('code'), v = c.value; if (wrong(c, v.length < 6 ? 'The code has six digits' : testCode(v))) { c.select(); if (code.tries < 1 || clock.now() > code.until) { code.again = 0; } return; } passed(); };
-  id('code').oninput = () => { const c = id('code'), v = c.value.replace(/\D/g, '').slice(0, 6); if (c.value !== v) c.value = v; if (v.length === 6) tryCode(); else if (v) { c.removeAttribute('aria-invalid'); id('code-e').hidden = true; } };
+  id('code').oninput = () => { const c = id('code'), v = c.value.replace(/\D/g, '').slice(0, 6); if (c.value !== v) c.value = v; if (v.length === 6) tryCode(); else { c.removeAttribute('aria-invalid'); id('code-e').hidden = true; } };
   id('to-code').onclick = () => { mode('code'); id('code').value = ''; newCode(MAIL); id('code').focus(); ui.say('A code is on its way to ' + MAIL); };
   id('again').onclick = () => { newCode(MAIL); id('code').value = ''; id('code-e').hidden = true; id('code').removeAttribute('aria-invalid'); id('code').focus(); };
   id('to-pw').onclick = () => { mode('pw'); mailOut(); id('in-pw').focus(); };
   id('later').onclick = () => ui.close('in');
   id('in').addEventListener('close', () => { mailOut(); if (!live) found(); });
   id('b-details').onsubmit = async (e) => { e.preventDefault(); clearTimeout(saving); await busy(id('next'), 400); if (!live) return ask('pay'); save(); pay(); };
-  id('out').onclick = () => go('link-in-the-mail');
+  id('out').onclick = () => go('link-in-the-mail', 'sign-in');
   clock.ticks.push(() => { if (!id('by-code').hidden) againText(id('again'), 'Send again'); });
   id('d-end').onclick = () => { if (id('in').open || !live) return; end(); ui.say('The session has ended. The page has not noticed yet.'); if (spot) spot.focus(); };
   id('d-pw').onclick = () => { if (!id('in').open) return; mode('pw'); id('in-pw').value = OLD; id('in-go').focus(); };
@@ -225,7 +225,7 @@
     live = false; endedAt = clock.text(14 * 3600000 + 9 * 60000); found();
     if (state === 'still-typing') return;
     ask('pay');
-    if (state === 'wrong-password') { id('in-pw').value = 'wednesday'; wrong(id('in-pw'), 'That is not the password. It was changed today, so try the new one.'); }
+    if (state === 'wrong-password') { id('in-pw').value = 'wednesday'; wrong(id('in-pw'), 'That is not the password for this account'); }
     if (state === 'by-code') id('to-code').click();
   }
 

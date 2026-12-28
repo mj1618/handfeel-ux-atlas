@@ -33,7 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Choose the four from what people do away from the desk, not from the order of the sidebar
-- Each entry opens at the page and scroll position it was left at. Pressing the entry you are in goes to its first page, and from there to its top
+- Each entry opens at the page and scroll position it was left at. What was typed in the filter of a page waits there too. Pressing the entry you are in clears the filter and goes to its first page, and from there to its top
 - While a field has focus and the keyboard is up, the bar is gone, so it neither rides on the keyboard nor takes room. It is back when the field is left
 - The page has free room at its end as high as the bar, and toasts appear above the bar
 - Fixed main buttons of a page (Save, Pay) take the place of the bar on that page. Never stack the two
@@ -64,7 +64,7 @@ This option is the phone form: five entries, each at least 64 by 56 px, names al
 - Only one of the two navs is shown at a time, so only one is in the tree
 - Use links with aria-current=page. It is navigation, not a tab list
 - More has aria-current=true while the page is one of those behind it
-- The count is read with its meaning: 21 to pack
+- The count is read with its meaning: 23 open orders
 - In page order the bar comes after the page. The skip link is still first
 
 ## Wording

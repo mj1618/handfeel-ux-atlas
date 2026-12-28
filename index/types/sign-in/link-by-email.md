@@ -4,7 +4,7 @@
 No password: we email a link and a code that sign you in.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who come now and then: bookings, invoices, newsletters, public services.
 - Avoid when: People sign in several times a day, or their mail is slow, filtered or on another device.
@@ -41,7 +41,8 @@ Rebuild it with the product's own components. Not tested yet.
 - The waiting page writes the address in full, so a slip is seen. Pages opened from a link show only a•••@keller.example, because anybody may hold that link.
 - Opening the link on another device never signs in by itself. It asks first, so a forwarded mail or a scanner lets nobody in.
 - The code for the first device is shown only after pressing for it.
-- Unknown address: the same waiting page, and the mail offers to join.
+- Unknown address: the same waiting page. The mail says "Create your account" instead of "Sign in to Plainbook", and the first page after it says the account is new.
+- Back in the browser returns to the address field with the address still in it.
 
 ## States
 
@@ -88,3 +89,12 @@ The same. The mail app is on the phone, so the link is the main way and the code
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
 - [Password reset by email link](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
 - [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md) in Second factor and extra checks: Type or paste the 6 digits we texted you, and you are signed in.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to remember, but every visit goes through the mailbox.
+- Reached 8 of 8 goals, 3.5 presses on average, ease 5.5 of 7
+- Easy: One field; An expired link is one press from a new one; The code works when the mail is on another device
+- Hard: Slowest for a regular: three presses and a wait; With no access to the mailbox there is no other way in
+- Still open: No way in without the mailbox. Products that need one should add a password or passkey.
+- Verdict: ship

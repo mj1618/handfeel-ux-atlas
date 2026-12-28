@@ -26,15 +26,16 @@ Rebuild it with the product's own components.
 
 1. Open: the posts known at the last visit are there at once; the pill says how many are newer.
 2. A post arrives while reading: only the number on the pill goes up. The page does not move.
-3. Press the pill: the new posts go in at the top, the page goes to the top, the focus is on the first new post and the line 'You read to here' marks where the known ones start.
+3. Press the pill: the new posts go in at the top, the page goes to the top, the focus is on the first new post and the line 'You read to here' stands above the first post you have read.
 4. Scroll: a post counts as read when its last line has been on the screen for a second and a half; its dot fades.
 5. Press Like: it fills and counts one more; press again to take it back.
-6. Press Reply: the replies and a one-line field open under the post. Enter sends, and the reply appears under the others with 'Just now'.
+6. Press Reply: the replies and a one-line field open under the post. Enter sends, and the reply appears under the others as 'You, Just now'.
 7. Reach the end: 'You are up to date'. Older posts come only when asked for.
 
 ## Behaviour
 
 - The pill stays 12 px under the top edge while the page scrolls and takes no room of its own, so nothing shifts when it comes or goes. It does lie over the top right corner of what is there.
+- A post that was only scrolled past is not read: it keeps its dot and stays above the line 'You read to here'.
 - The end is a time, not a number of posts: everything since the last working day before the last visit.
 - If posts are waiting at the top, the end says "No more below. 1 more post is waiting at the top." It never claims you are up to date.
 - Posts of three paragraphs or more are cut after about five lines with Read the rest. Opening does not move what is above.
@@ -92,9 +93,9 @@ Posts run from edge to edge with a gap of page colour between them. The pill sta
 
 ## Tested by agents, not by people
 
-- Feel: Calm to read, and it says plainly when you are done. It is not a place to look things up.
-- Reached 6 of 10 goals, 1 presses on average, ease 4.8 of 7
-- Easy: The end said You are up to date after one press and a scroll; A post that arrived while reading at the bottom moved nothing; the end message changed to say one more was waiting; Read the rest opened in place without moving the page
-- Hard: The interior designers gave one sentence, not a record; No answer to what goes out on Saturday; The floating button covers a little of the post under it
-- Still open: The new-posts button lies over the top right corner of the post beneath it while you scroll.
+- Feel: Calm. Nothing jumps while you read, and there is a real end. Useless for looking something up.
+- Reached 6 of 10 goals, 0.8 presses on average, ease 4.2 of 7
+- Easy: One press showed the three new posts, a line marked where they stopped, and the end said 'You are up to date'; A post that arrived while reading only changed the number on the button; The long post opened in place
+- Hard: No answer to what goes out on the last day of the year; No way to look for a customer; The floating button covers the corner of the post beneath it
+- Still open: The new-posts button lies over the top right corner of a post while you scroll.
 - Verdict: ship

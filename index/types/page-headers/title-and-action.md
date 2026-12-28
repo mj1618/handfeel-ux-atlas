@@ -39,6 +39,7 @@ Rebuild it with the product's own components.
 - The menu button is there only if the menu has something in it.
 - If the button that has the focus folds away, the focus goes to the menu button.
 - A long title wraps, balanced over two or three lines, and the buttons stay level with its first line. The count then stands below it in full words: 96 products.
+- Searching leaves the count beside the title alone. How many were found stands beside the search box: 6 found.
 
 ## States
 
@@ -90,8 +91,8 @@ Title and count on the left, menu and main button on the right, all in one 40 px
 
 ## Tested by agents, not by people
 
-- Feel: Quiet and predictable. You see the button at once and nothing else asks for attention.
-- Reached 6 of 10 goals, 1.8 presses on average, ease 3.2 of 7
-- Easy: Adding an item: the first press was right at both widths; The list starts 32 px below the top edge of the header, the least of all six
-- Hard: Nothing shows that six items ran out until you read the rows; From row 40 the button is out of reach
+- Feel: Quiet and predictable. The button is seen at once, and nothing else asks for attention.
+- Reached 4 of 10 goals, 1.4 presses on average, ease 3.9 of 7
+- Easy: Adding a product: first press right at both widths; The file in one press on a desktop, two on a phone; Lowest header: 32 px on a desktop, 40 px on a phone
+- Hard: Nothing tells you that 6 products ran out until you search or read; At the end of the list the button is out of reach
 - Verdict: ship

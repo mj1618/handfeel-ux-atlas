@@ -4,12 +4,12 @@
 A Menu button opens a panel from the side with every place in it.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Websites and apps with many places, or people who mostly read one page at a time.
 - Avoid when: People switch between two or three places all day. Every switch costs two presses.
 - Gains: Room for any number of places, groups and sub-pages; The page has the whole screen; Known from nearly every website
-- Costs: Places are out of sight, so people use them less; Two presses for every switch; New things need a count on the Menu button to be seen
+- Costs: Places are out of sight, so people use them less; Two presses for every switch, and an order you had open is not kept; New things need a count on the Menu button to be seen
 - Seen in: GOV.UK service navigation, with a button that says Menu, News and content websites, as described by Nielsen Norman Group
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/menu-drawer.html (add `?state=closed`, `?state=nested`, `?state=deep-page`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/menu-drawer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/menu-drawer-phone.jpg)
@@ -34,6 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - The open panel is one step in the history, so the phone's Back closes it and does not leave the page.
+- Close ignores a press in the first 350 ms, so a double press on Menu does not open and shut it.
 - Choosing a place replaces that step: Back then goes to the page before, not to the open menu.
 - The panel follows the finger. It closes when moved by more than a third of its width, or with a quick flick; otherwise it springs back.
 - Do not open it with a swipe from the edge: phone browsers use that swipe for Back.
@@ -90,3 +91,11 @@ This is the phone form. From about 860 px show the same groups as a sidebar that
 - [Bottom tab bar](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bottom-bar.md): Three to five main places in a fixed bar at the bottom, always in view.
 - [Menu as the home screen](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/one-list-then-in.md): The first screen is a list of all places. Each one opens full screen, with Back.
 - [Simple navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/links-and-account.md) in Navbars: Logo, a few links with the current one marked, and your account on the right.
+
+## Tested by agents, not by people
+
+- Feel: Clear once open, with room to spare. Changing place often becomes tiresome.
+- Reached 10 of 10 goals, 3.4 presses on average, ease 5.2 of 7
+- Easy: Finding any place: all eight have a name and stand in two groups; Closing: button, dark part, swipe, Back and Escape all worked
+- Hard: Every change of place is two presses; An open order is not kept: 6 presses to look something up and come back, or 4 with the phone's own Back
+- Verdict: ship

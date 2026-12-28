@@ -21,7 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | Seen at 1280 x 800 | Spotting the urgent one | Look something up, come back | Clearing many at once | On a phone | Biggest risk |
 |---|---|---|---|---|---|---|
 | Three-pane inbox | 7 | Read the subjects yourself | 2 presses, the list stays | Not built in: add ticks | List, then message | Marked read by passing over |
-| Full-width list | 16 | Read the subjects, most in view | 5 presses, same scroll place | Best: tick any, or all | List, then message | Losing your place in the list |
+| Full-width list | 16 | Read the subjects, most in view | 5 presses, same scroll place | Best: tick any, or all | List, then message | No list while you read |
 | Conversation inbox | 9 people | Hard: rows show no subject | 2 presses, the list stays | No, person by person | Best known: like a messenger | Answering under the wrong subject |
 | Split inbox | 9 of one kind | Easier: only people in view | 5 presses, same tab | One press for each kind | Same tabs, one column | Urgent mail in another tab |
 | One message at a time | 1 | Worst: oldest first, no dates | 3 presses, the queue waits | Only automatic mail, as a pile | Best: four buttons for the thumb | Urgent one far down the queue |
@@ -76,11 +76,11 @@ Messages are cards in columns: New, To answer, Waiting, Done. Best for: Few mess
 - Sorting something urgent into a tab nobody opens, without a sign on the tab.
 - Throwing away a half-written reply when another message is opened.
 - A summary without sources, or one that guesses a date.
-- Building this for a support team: owners, deadlines and "somebody is answering" need a support inbox.
+- Building this for a support team: owners, deadlines and "somebody is answering" need a support inbox, the type support-inboxes.
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Presses count clicks and taps, not typing or scrolling. Numbers are for the version after the fixes., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Presses count clicks and taps, not typing or scrolling. Numbers are for the version after the fixes. One tester used all seven, so the messages were already known by the later ones., 2026-12-28. Tests were done by agents, not by people.
 
 - Best for A normal inbox on a computer, when you are not sure: **Three-pane inbox**. No goal took more than 3 presses at 1280 px, and looking up an old message and returning took 2.
 - Best for A lot of mail, most of it cleared unread: **Full-width list**. 16 messages in view against 7 in three panes, and several can be ticked and archived together. Reading costs more: 5 presses to look something up and return.
@@ -106,6 +106,10 @@ Goals:
 | One message at a time | 5/5 | 3.4 | 5/5 | 4 | 5/5 | 3.4 | 5/5 | 4.2 | 0 |
 | AI summary inbox | 5/5 | 2.4 | 5/5 | 6 | 5/5 | 2.4 | 5/5 | 5.6 | 0 |
 | Kanban inbox | 5/5 | 2.4 | 5/5 | 6 | 5/5 | 2.8 | 5/5 | 5.4 | 0 |
+
+## On other devices
+
+[Watch](https://mj1618.github.io/handfeel-ui-library/components/watch/mail-inbox-on-watch/component.json), [Foldable](https://mj1618.github.io/handfeel-ui-library/components/foldable/mail-inbox-on-foldable/component.json), [Tablet](https://mj1618.github.io/handfeel-ui-library/components/tablet/mail-inbox-on-tablet/component.json), [Car](https://mj1618.github.io/handfeel-ui-library/components/car/mail-inbox-on-car/component.json), [Console](https://mj1618.github.io/handfeel-ui-library/components/console/mail-inbox-on-console/component.json), [Spatial](https://mj1618.github.io/handfeel-ui-library/components/spatial/mail-inbox-on-spatial/component.json), [Home](https://mj1618.github.io/handfeel-ui-library/components/home/mail-inbox-on-home/component.json), [E-ink](https://mj1618.github.io/handfeel-ui-library/components/eink/mail-inbox-on-eink/component.json), [Terminal](https://mj1618.github.io/handfeel-ui-library/components/terminal/mail-inbox-on-terminal/component.json), [Panel](https://mj1618.github.io/handfeel-ui-library/components/panel/mail-inbox-on-panel/component.json)
 
 ## Often used with it
 

@@ -48,11 +48,12 @@
     .book .ui-with-aside { gap: var(--sp-5); } .book .ui-aside { order: -1; }
     .basket { padding: var(--sp-3) var(--sp-4); gap: 2px; } .basket ul, .basket h2 { display: none; } .basket__sum { padding: 0; border: 0; }
   }
-  @media (max-width: 640px) { .ui-toasts { bottom: 84px; } .end { position: sticky; bottom: 0; z-index: 2; margin-inline: calc(var(--sp-4) * -1); padding: 10px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); flex-direction: row-reverse; justify-content: space-between; } .first li { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .ui-toasts { bottom: 84px; } .book { padding-bottom: 0; } .end { position: sticky; bottom: 0; z-index: 2; margin-inline: calc(var(--sp-4) * -1); padding: 10px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); flex-direction: row-reverse; justify-content: space-between; } .first li { grid-template-columns: minmax(0, 1fr); } }
 
   .solo { min-height: calc(100dvh - var(--demo-h)); }
   .left { display: flex; align-items: baseline; gap: 10px; padding: var(--sp-3) 0; } .left b { font-size: 40px; line-height: 44px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; min-width: 86px; color: var(--text); } .left span { color: var(--text-muted); }
   #still .ui-dialog__body { display: grid; gap: var(--sp-2); }
+  @media (max-width: 640px) { #still .ui-dialog__head { padding-top: var(--sp-5); } }
   .none { padding: var(--sp-6) 0; border-top: 1px solid var(--line); }</style>
 </head>
 <body>
@@ -137,7 +138,7 @@
   const floats = [id('demo')];
   const lift = () => { const host = $$('dialog:modal').at(-1) ?? document.body; for (const f of floats) { const was = f.dataset.on !== 'no'; if (f.parentNode !== host) host.append(f); if (was && !f.matches(':popover-open')) f.showPopover(); } };
   document.addEventListener('ui:open', lift); document.addEventListener('close', () => setTimeout(lift), true);
-  const go = (page) => { const q = new URLSearchParams(location.search); q.delete('state'); location.href = page + '.html' + (q.size ? '?' + q : ''); };
+  const go = (page, blank) => { const q = new URLSearchParams(location.search); q.delete('state'); location.href = page + '.html' + (q.size ? '?' + q : '') + (blank ? '#blank' : ''); };
   const head = (at) => { scrollTo(0, 0); (typeof at === 'string' ? $(at) : at)?.focus({ preventScroll: true }); };
 
   /* Errors sit under their field and are read out with it */
@@ -165,6 +166,7 @@
   const ends = () => last + QUIET;
   const active = () => { if (inside && !id('still').open) last = clock.now(); };
   for (const t of ['keydown', 'pointerdown', 'input']) document.addEventListener(t, (e) => { if (!e.target.closest?.('.demo')) active(); });
+  document.addEventListener('scroll', active, { passive: true });
   document.addEventListener('focusin', (e) => { if (inside && e.target.closest('#inside') && e.target.matches('input, textarea')) spot = e.target; });
   FIELDS.forEach((f) => f.addEventListener('input', () => { typed[f.id] = f.value; say('Saving'); clearTimeout(saving); saving = setTimeout(() => { savedAt = clock.now(); say('Saved ' + clock.text()); }, 700); }));
 
@@ -194,8 +196,8 @@
   id('stay').onclick = stay;
   id('still').addEventListener('cancel', (e) => { e.preventDefault(); stay(); });
   id('leave').onclick = id('out').onclick = () => signedOut('asked');
-  id('else').onclick = () => { pick('other'); id('out-title').textContent = 'Sign in'; id('out-text').textContent = ''; id('in-mail').focus(); };
-  id('forgot').onclick = () => go('link-in-the-mail');
+  id('else').onclick = () => { pick('other'); id('in-pw').value = ''; wrong0(); id('out-title').textContent = 'Sign in'; id('out-text').textContent = ''; id('in-mail').focus(); };
+  id('forgot').onclick = () => go('link-in-the-mail', who === 'other');
   id('other-out').onclick = () => { signedOut('other'); id('else').click(); };
   id('signin').onsubmit = async (e) => {
     e.preventDefault(); const p = id('in-pw'), m = id('in-mail'), v = m.value.trim().toLowerCase(); wrong0();

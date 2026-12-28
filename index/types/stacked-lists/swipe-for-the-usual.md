@@ -42,7 +42,7 @@ Rebuild it with the product's own components.
 - A flick that takes less than a quarter of a second never does anything, however far it goes. It only shows the button.
 - After the first visit only one row shows its panel. Scrolling, Escape, Tab or pressing elsewhere closes it.
 - While a panel shows, the buttons of that row are out of sight, so the same action is not offered twice.
-- Nothing below a finished row moves: it keeps its height, so a second press cannot land on the next row.
+- Nothing below a row moves while it is slid or finished: its height is fixed at the first touch, so a second press cannot land on the next row.
 - Rows are not tidied away while a finger, the pointer or keyboard focus is on them.
 - If saving fails, the row says "Not saved" with Try again, and it counts as open again.
 - If the system interrupts the gesture, the row goes back to how it was.
@@ -98,9 +98,9 @@ This is the phone form. From 641 px up the round tick becomes two buttons with w
 
 ## Tested by agents, not by people
 
-- Feel: Quick and forgiving. The two open rows explain the swipe, and Undo sits where you just pressed.
-- Reached 8 of 10 goals, 1 presses on average, ease 5.4 of 7
-- Easy: One swipe or one press, then Undo in the same row; A fast flick only showed the button and an up-and-down drag did nothing; A double press on Packed dealt with one row, not two; The count at the top said what was left
-- Hard: Only today is here, so Saturday cannot be answered; On the phone, moving to tomorrow without a swipe means opening the row first
-- Still open: The far-down goal is a light test here: the list has six rows.
+- Feel: Made for getting to zero. One move per row, Undo right there, and the number at the top goes down.
+- Reached 4 of 10 goals, 0.6 presses on average, ease 3.2 of 7
+- Easy: Done and taken back in two presses at both widths, without leaving the row; A long swipe did it in one move, both ways, and nothing below moved; A double press did not touch the next row
+- Hard: Only today is in the list, so the other look-up goals could not be done; The first press on a row that rests open only closes it; On the phone, moving to tomorrow without a swipe means opening the row first
+- Still open: A quick swipe under a quarter of a second only shows the button, even when it is long. On purpose, but somebody fast has to press once more.
 - Verdict: ship

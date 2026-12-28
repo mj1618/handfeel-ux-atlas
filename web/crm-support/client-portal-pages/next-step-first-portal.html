@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client portal: Next step first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by the options of this type ---- */
+  body { background: var(--surface); }
+  p { margin: 0; text-wrap: pretty; }
+  h1:focus, h2:focus, [tabindex="-1"]:focus { outline: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-3); min-height: 60px; padding: 0 32px; border-bottom: 1px solid var(--line); }
+  .top__brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: var(--fw-strong); color: inherit; text-decoration: none; }
+  .top__proj { padding-left: var(--sp-3); border-left: 1px solid var(--line); min-width: 0; }
+  .top__proj .ui-btn { max-width: 100%; min-width: 0; font-weight: var(--fw-regular); } .top__proj .ui-btn > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+  .pg { gap: var(--sp-6); padding-top: var(--sp-6); padding-bottom: var(--sp-16); }
+  .hd { display: grid; gap: var(--sp-1); }
+  .hd h1, .area h1 { margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; text-wrap: balance; }
+  .hd p { color: var(--text-muted); max-width: 70ch; }
+  .back { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 28px; color: var(--text-muted); font-size: var(--fs-13); text-decoration: none; } .back:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+  .home, .area, .blk, .main, .side { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-width: 0; }
+  .home { gap: var(--sp-8); } .area { gap: var(--sp-6); } .main { gap: var(--sp-8); } .blk { gap: var(--sp-2); }
+  .blk > h2, .blk > .blk__h h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .blk__h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--sp-3); }
+  .side { gap: var(--sp-5); } .side .blk + .blk { padding-top: var(--sp-5); border-top: 1px solid var(--line); }
+  .side .blk > h2, .side .blk > .blk__h h2 { font-size: var(--fs-14); line-height: 20px; }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .more { justify-self: start; font-size: var(--fs-13); padding: 3px 0; }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows > li + li { border-top: 1px solid var(--line); }
+  .row { position: relative; display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 52px; padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; }
+  :is(a, button).row { cursor: pointer; } :is(a, button).row:hover::before { content: ""; position: absolute; inset: 0 -8px; border-radius: var(--r-md); background: var(--wash-1); }
+  .row > * { position: relative; } .row > .ui-icon { flex: none; color: var(--text-muted); } .row > .ui-two { flex: 1; min-width: 0; } .row__end { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  /* a request: title, reason, button */
+  .rq { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; padding: 12px 0; }
+  .rq > .ui-icon { color: var(--text-muted); align-self: start; margin-top: 2px; } .rq__t { display: grid; gap: 1px; min-width: 0; } .rq__t b { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .rq__by { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .rq__by b { font-weight: var(--fw-medium); color: var(--text); } .is-late .rq__by b { color: var(--bad); }
+  .rq > .ui-btn { min-width: 84px; } .rq.is-done > .ui-icon { color: var(--good); } .rq.is-sent > .ui-icon { color: var(--text-muted); } .rq.is-done .rq__t b { font-weight: var(--fw-medium); }
+  .rq--s { grid-template-columns: minmax(0, 1fr) auto; } .rq--s > .ui-icon { display: none; } .rq--s .why { display: none; }
+  /* the forms: the same in a window and in the page */
+  .fm { display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); } .fm__do { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); border: 0; margin: 0; padding: 0; min-width: 0; } .picks legend { padding: 0 0 var(--sp-2); font-weight: var(--fw-medium); }
+  .pick { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; padding: 10px 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; }
+  .pick:hover { background: var(--wash-1); } .pick:has(:checked) { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); } .pick:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pick svg { grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 5 / 2; border-radius: var(--r-md); margin-bottom: 6px; display: block; } .pick small { grid-column: 2; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .pick b { font-weight: var(--fw-medium); }
+  .lines { width: 100%; border-collapse: collapse; } .lines :is(th, td) { padding: 8px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); vertical-align: baseline; } .lines td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 16px; }
+  .lines tfoot :is(th, td) { font-weight: var(--fw-strong); border-bottom: 0; } .lines small { color: var(--text-muted); font-size: var(--fs-13); }
+  .bank { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px var(--sp-4); align-items: center; padding: var(--sp-3); border-radius: var(--r-lg); background: var(--surface-2); font-size: var(--fs-13); } .bank dt { color: var(--text-muted); } .bank dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .got { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 4px 4px 12px; border: 1px solid var(--line); border-radius: var(--r-lg); } .got > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .dlg { display: grid; gap: var(--sp-4); align-content: start; }
+  /* visits, progress, photos */
+  .dt { flex: none; display: grid; justify-items: center; width: 44px; padding: 4px 0; border: 1px solid var(--line); border-radius: var(--r-md); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); } .dt b { font-size: var(--fs-16); line-height: 20px; color: var(--text); font-variant-numeric: tabular-nums; }
+  .plan { margin: 0; padding: 0; list-style: none; } .plan li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 0 10px; align-items: baseline; padding: 6px 0; } .plan i { width: 10px; height: 10px; border: 1.5px solid var(--line-field); border-radius: 50%; align-self: start; margin-top: 5px; } .plan .is-done i { background: var(--line-field); } .plan .is-now i { border-color: var(--primary); background: var(--primary); }
+  .plan .is-now span { font-weight: var(--fw-strong); } .plan .is-done { color: var(--text-muted); } .plan time { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .shots { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .shot { padding: 0; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--surface-2); cursor: pointer; width: 128px; } .shot svg { display: block; width: 100%; height: auto; } .shot:hover { border-color: var(--line-press); } .big svg { display: block; width: 100%; height: auto; border-radius: var(--r-md); background: var(--surface-2); }
+  .me { display: flex; align-items: center; gap: 10px; }
+  .say { display: flex; gap: var(--sp-2); align-items: stretch; } .say .ui-btn { height: auto; } .say .ui-input { flex: 1; }
+  .card { width: min(100%, 460px); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); padding: 0 14px; color: inherit; font: inherit; text-align: left; } .card--file { display: flex; align-items: center; gap: 10px; min-height: 52px; cursor: pointer; } .card--file:hover { background: var(--wash-1); }
+  .fld { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+    .gone { max-width: 440px; margin: 12vh auto 0; padding: 0 16px; display: grid; gap: var(--sp-4); } .gone h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; }
+  @media (max-width: 860px) {
+    .top { padding: 0 16px; min-height: 56px; } .top__proj { order: 3; flex: 1 0 100%; padding: 2px 0; margin: 0 0 0 -8px; border: 0; } .top__call span { display: none; }
+    .pg { padding-top: var(--sp-4); gap: var(--sp-5); } .hd h1, .area h1 { font-size: 22px; line-height: 28px; } .home { gap: var(--sp-6); } .main { gap: var(--sp-6); }
+    .side { padding-top: var(--sp-5); border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 640px) {
+    .rq { align-items: start; } .rq:not(.is-done) > .ui-btn { align-self: center; min-width: 78px; } .more, .back { display: inline-flex; align-items: center; min-height: 40px; margin-block: -6px; }
+    .row { min-height: 56px; } .fm__do > .ui-btn { flex: 1 1 auto; } .shot { width: calc(33.33% - 6px); } .ui-tablewrap { margin-inline: -16px; }
+  }
+  /* ---- this layout ---- */
+  .step { display: grid; gap: var(--sp-4); padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .step__h { display: grid; gap: var(--sp-1); } .step__h h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .step__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-4); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .step__top b { color: var(--text); font-weight: var(--fw-strong); } .step.is-late .step__top b { color: var(--bad); }
+  .step .pick svg { aspect-ratio: 3 / 1; } .step .rq { padding: 0; } .ours > li { padding: 10px 0; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 12px; } .ours .ui-icon { color: var(--text-muted); margin-top: 1px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-12); }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .step { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div id="app"></div>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- this layout ---- */
+  const LAYOUT = {
+    home: 'Next step', step: '',
+    reset() { this.step = ''; },
+    draw() {
+      const list = listed(), left = open(), cur = this.step && req(this.step) ? req(this.step) : left[0];
+      this.step = cur?.id ?? '';
+      const next = left.find((r) => r !== cur), n = left.length;
+      const title = FINISHED ? 'Your kitchen is finished' : n ? `${n === 1 ? 'One thing needs' : `${n} things need`} you` : 'Nothing for you to do';
+      const lead = FINISHED ? 'We handed it over on Fri 12 February. This page stays open until February 2028.' : n ? `${n === 1 ? 'It' : 'The first one'} ${gap(left[0].by) < 0 ? `was due on ${day(left[0].by)}` : `is due on ${day(left[0].by)}`}.` : 'We write to you by email when that changes.';
+      const ours = P.ours.length ? blk('What we are doing', `<ul class="rows ours">${P.ours.map(([a, b]) => `<li>${icon('clock')}<span class="ui-two ui-two--wrap"><span>${a}</span><small>${b}</small></span></li>`).join('')}</ul>`, status()) : '';
+      const rest = list.filter((r) => r !== cur);
+      return `<header class="hd"><h1>${title}</h1><p>${lead}</p></header>
+      <div class="cols"><div class="main">
+        ${cur ? `<section class="step${!cur.state && gap(cur.by) < 0 ? ' is-late' : ''}" aria-label="Your next step">${cur.state ? `${reqRow(cur)}${next ? `<div class="fm__do"><button class="ui-btn" data-step="${next.id}">Next: ${next.title.toLowerCase()}</button></div>` : '<p class="quiet">That was the last one. Thank you.</p>'}`
+          : `<div class="step__h"><div class="step__top"><span>Your next step</span><b>${dueText(cur)}</b></div><h2>${cur.title}${amount(cur)}</h2><p>${cur.why}</p></div>${form(cur)}`}</section>` : ''}
+        ${rest.length ? blk('After that', reqList(rest)) : ''}
+        ${cur || FINISHED ? '' : `${ours}${P.visits.length ? blk('Next visit', `<ul class="rows">${visitRow(P.visits[0])}</ul>`, link('visits', 'All visits')) : ''}${blk('What you did', reqList(sorted()))}`}
+        ${FINISHED ? blk('Keep these', `<ul class="rows">${P.files.slice(0, 2).map(fileRow).join('')}</ul>`) + blk('If something needs repair', '<p>Write to Laura with a photo. The warranty on the building work runs until February 2033, on doors, drawers and taps until February 2029.</p>') : ''}
+      </div>
+      <aside class="side" aria-label="About your project">
+        ${cur ? ours : ''}
+        <nav class="blk" aria-label="Everything else"><h2>Everything else</h2>${elsewhere()}</nav>
+        ${contact()}
+      </aside></div>`;
+    },
+    click(t, d) { if ('step' in d) { if (performance.now() - lastDone < 500) return; this.step = d.step; draw(); const h2 = $('.step h2'); h2.tabIndex = -1; h2.focus({ preventScroll: true }); scrollTo(0, 0); } }
+  };
+
+  /* ---- the job: the same one in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money, state } = ui, h = ui.escape, D = ui.date;
+  const is = (...s) => s.includes(state);
+  const FINISHED = is('finished'), STAFF = is('staff-view'), QUIET = is('nothing-to-do', 'all-sent', 'all-paid'), OVERDUE = is('overdue'), LATE = is('late');
+  if (FINISHED) document.documentElement.dataset.today = '2027-02-15';
+  const NOW = D.iso(D.today());
+  const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const day = (s) => { const d = D.fromIso(s); return `${WEEK[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`; };
+  const gap = (s) => Math.round((D.fromIso(s) - D.today()) / 864e5);
+  const when = (s) => { const n = gap(s); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n === -1 ? 'yesterday' : day(s); };
+  const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  const cap = (s) => s[0].toUpperCase() + s.slice(1);
+
+  const TOUCH = matchMedia('(pointer: coarse), (max-width: 640px)').matches;
+  const PEOPLE = { emma: ['Emma Clarke', 'EC', 5], daniel: ['Daniel Clarke', 'DC', 3], laura: ['Laura Bennett', 'LB', 2], sam: ['Sam Ortiz', 'SO', 4] };
+  const who = (p) => p === 'emma' ? 'You' : PEOPLE[p][0].split(' ')[0], by = (p) => p === 'emma' ? 'you' : who(p);
+  const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+  const PHONE = '(02) 5550 0142';
+
+  const shift = LATE ? 7 : 0, on = (s) => shift ? D.iso(D.addDays(D.fromIso(s), shift)) : s;
+  const F = (id, name, kind, folder, from, date, x = {}) => ({ id, name, kind, folder, from, on: date, ...x });
+  const PROJECTS = {
+    kitchen: {
+      name: 'Kitchen renovation', place: '14 Alder Street', handover: on('2027-02-12'), was: '2027-02-12', price: 28000,
+      reqs: [
+        { id: 'bench', kind: 'choose', icon: 'layers', title: 'Choose your benchtop', by: OVERDUE ? '2026-12-23' : '2026-12-30', stage: 'fit', at: 'progress', sent: '2026-12-23', btn: 'Choose',
+          why: OVERDUE ? 'We cannot order the stone without it. Each week of waiting moves the fitting by a week.' : 'We order the stone on Thursday. After that, the fitting moves by a week.', opts: [['light', 'Light stone', 'In your price', 0], ['dark', 'Dark stone', '$640.00 more', 640]] },
+        { id: 'insurance', kind: 'upload', icon: 'shield', title: 'Send your home insurance certificate', by: '2027-01-04', stage: 'pipes', at: 'files', sent: '2026-12-18', btn: 'Upload', why: 'We need it before work starts again on Monday.', hint: 'The page with your name, the address and the end date.' },
+        { id: 'quote', kind: 'approve', icon: 'bulb', title: 'Approve the extra lighting', amount: 1480, by: '2027-01-05', stage: 'pipes', at: 'money', sent: '2026-12-22', btn: 'Approve', why: `Sam fits the lights when he comes on ${day(on('2027-01-07'))}.`, doc: 'Q-1042' },
+        { id: 'appliances', kind: 'upload', icon: 'list', title: 'Send the list of your appliances', by: '2027-01-06', stage: 'fit', at: 'files', sent: '2026-12-18', btn: 'Upload', why: 'We cut the cabinets to fit your oven and dishwasher.', hint: 'Brand and model number. A photo of the labels is fine.' },
+        { id: 'invoice', kind: 'pay', icon: 'receipt', title: 'Pay the second invoice', amount: 8400, by: '2027-01-08', stage: 'pipes', at: 'money', sent: '2026-12-21', btn: 'Pay', why: 'The second of three payments. It covers the cabinets.', doc: 'INV-2087' }],
+      ours: [['Your cabinets are being built in our workshop', `Ready ${day(on('2027-01-15'))}`], ['Sam brings the wiring to the island', `${day(on('2027-01-07'))}, 8 to 10 am`], ['Your tiles are ordered', 'They arrive by Fri 22 Jan']],
+      stages: [
+        { id: 'design', name: 'Design agreed', a: '2026-11-13', done: true, text: 'You and Daniel agreed the plan, the colours and the price.', files: ['plan', 'contract'], pics: ['plan'] },
+        { id: 'out', name: 'Old kitchen removed', a: '2026-12-04', done: true, text: 'Finished in three days. The floor underneath is in good order.', pics: ['old', 'empty'] },
+        { id: 'pipes', name: 'Pipes and wiring', a: '2026-12-14', b: on('2027-01-08'), now: true, text: `The pipes are finished. The electrician comes on ${day(on('2027-01-07'))}.`, pics: ['pipes'] },
+        { id: 'fit', name: 'Cabinets and benchtop fitted', a: on('2027-01-18'), b: on('2027-01-29'), text: 'Five to ten days of work. You cannot use the room in this time.' },
+        { id: 'tiles', name: 'Tiling and painting', a: on('2027-02-01'), b: on('2027-02-05'), text: 'The paint needs two days to dry. Please keep the windows open.' },
+        { id: 'hand', name: 'Final check and handover', a: on('2027-02-12'), text: 'We walk through it together, and you get the keys back.' }],
+      visits: [{ id: 'v1', on: on('2027-01-07'), from: '8 am', to: '10 am', what: 'Electrician: wiring and lights', by: 'sam', home: true }, { id: 'v2', on: on('2027-01-18'), from: '7:30 am', to: '4 pm', what: 'Cabinets delivered and fitted', by: 'laura', home: true }],
+      past: [['2026-12-18', 'Plumber: new pipes'], ['2026-12-04', 'Old kitchen removed']],
+      folders: ['Plans', 'Contract and quotes', 'Invoices and receipts', 'Photos', 'From you'],
+      files: [
+        F('plan', 'Kitchen plan, version 3', 'PDF, 4 pages', 'Plans', 'laura', '2026-12-23', { fresh: true, pic: 'plan', body: ['The fridge is on the left side now', 'Version 2 no longer counts'] }), F('colours', 'Colours and materials', 'PDF, 2 pages', 'Plans', 'laura', '2026-11-13', { body: ['Cabinet doors: warm white, matt', 'Tiles: 10 by 20 cm, white', 'Handles: brushed steel'] }),
+        F('q2', 'Quote Q-1042, extra lighting', 'PDF, 1 page', 'Contract and quotes', 'laura', '2026-12-22', { body: ['Six ceiling lights, two double power points, one dimmer', 'Total $1,480.00'] }), F('contract', 'Contract, signed', 'PDF, 6 pages', 'Contract and quotes', 'laura', '2026-11-13', { body: ['Signed by Daniel Clarke and Laura Bennett', 'Total price $28,000.00, paid in three parts'] }),
+        F('i2', 'Invoice INV-2087', 'PDF, 1 page', 'Invoices and receipts', 'laura', '2026-12-21', { body: ['Second of three payments', '$8,400.00, due Fri 8 Jan'] }), F('r1', 'Receipt for INV-2031', 'PDF, 1 page', 'Invoices and receipts', 'laura', '2026-11-16', { body: ['First of three payments', '$8,400.00, paid Mon 16 Nov by bank transfer'] }),
+        F('p3', 'New pipes behind the wall', 'Photo', 'Photos', 'laura', '2026-12-18', { pic: 'pipes', body: [] }), F('p2', 'The room after the clearing', 'Photo', 'Photos', 'laura', '2026-12-04', { pic: 'empty', body: [] }), F('p1', 'Your old kitchen', 'Photo', 'Photos', 'daniel', '2026-10-28', { pic: 'old', body: [] }),
+        F('floor', 'Floor plan of the house', 'PDF, 1 page', 'From you', 'daniel', '2026-10-28', { pic: 'plan', body: ['Sent with your first request'] })],
+      quotes: [{ no: 'Q-1042', name: 'Extra lighting', on: '2026-12-22', total: 1480, req: 'quote', lines: [['Six ceiling lights, fitted', 840], ['Two double power points on the island', 390], ['One dimmer switch', 250]] }, { no: 'Q-1021', name: 'Kitchen renovation', on: '2026-11-10', total: 28000, ok: ['daniel', '2026-11-13'] }],
+      invoices: [{ no: 'INV-2087', name: 'Second payment', on: '2026-12-21', total: 8400, req: 'invoice' }, { no: 'INV-2031', name: 'First payment', on: '2026-11-13', total: 8400, paid: '2026-11-16' }],
+      messages: [
+        { by: 'laura', on: '2026-12-18', at: '3:20 pm', text: 'The new pipes are in, and the old ones were in good order. So there is no extra cost here.', pic: 'pipes', cards: ['insurance', 'appliances'] },
+        { by: 'laura', on: '2026-12-21', at: '9:05 am', text: 'Your cabinets are being built now. Here is the invoice that goes with them.', cards: ['invoice'] },
+        { by: 'daniel', on: '2026-12-21', at: '7:48 pm', text: 'Could we have more light over the island?' },
+        { by: 'laura', on: '2026-12-22', at: '10:12 am', text: 'Yes. I asked Sam for a price: six lights, a dimmer and two power points.', cards: ['quote'] },
+        { by: 'emma', on: '2026-12-22', at: '6:30 pm', text: 'Can the fridge go on the left side after all?' },
+        { by: 'laura', on: '2026-12-23', at: '8:40 am', text: 'Yes, that works. I put a new version of the plan in your files.', file: 'plan' },
+        { by: 'laura', on: '2026-12-23', at: '2:15 pm', fresh: true, text: 'One thing we need soon: the benchtop. Both stones are in stock.', cards: ['bench'] }]
+    },
+    bathroom: {
+      name: 'Bathroom renovation', place: '14 Alder Street', price: 0, planned: 19600,
+      reqs: [{ id: 'bq', kind: 'approve', icon: 'edit', title: 'Approve the bathroom quote', amount: 19600, by: '2027-01-29', stage: 'b2', at: 'money', sent: '2026-12-22', btn: 'Approve', why: 'The price holds until then. We can start four weeks after your yes.', doc: 'Q-1047' }],
+      ours: [['Nothing starts until you approve the quote', 'Laura answers questions about it']],
+      stages: [{ id: 'b1', name: 'First visit', a: '2026-12-11', done: true, text: 'Laura measured the room.' }, { id: 'b2', name: 'You approve the quote', a: '2027-01-29', now: true, text: 'We set the dates with you after that.' }, { id: 'b3', name: 'Work in the bathroom', text: 'About five weeks.' }, { id: 'b4', name: 'Final check and handover', text: 'We walk through it together.' }],
+      visits: [], past: [['2026-12-11', 'First visit: measuring']], folders: ['Contract and quotes'],
+      files: [F('bq1', 'Quote Q-1047, bathroom', 'PDF, 3 pages', 'Contract and quotes', 'laura', '2026-12-22', { fresh: true, body: ['Everything from tiles to taps', 'Total $19,600.00'] })],
+      quotes: [{ no: 'Q-1047', name: 'Bathroom renovation', on: '2026-12-22', total: 19600, req: 'bq', lines: [['Take out the old bathroom', 2300], ['Pipes, wiring and waterproofing', 5400], ['Tiles, fitted', 6200], ['Shower, basin, toilet and taps', 5700]] }],
+      invoices: [], messages: [{ by: 'laura', on: '2026-12-22', at: '4:02 pm', text: 'Here is the quote for the bathroom. Take your time, the price holds until 29 January.', cards: ['bq'] }]
+    }
+  };
+  let P = PROJECTS[is('new-project', 'no-visits') ? 'bathroom' : 'kitchen'];
+  const K = PROJECTS.kitchen, req = (id) => P.reqs.find((r) => r.id === id);
+  const settle = (r, st, title, note, p = 'emma') => Object.assign(r, { state: st, done: title, note, who: p });
+  K.reqs.forEach((r) => { if (QUIET || FINISHED) {
+    r.old = true;
+    if (r.id === 'bench') { r.pick = r.saved = 'light'; settle(r, 'done', 'You chose light stone', 'Tue 22 Dec'); } if (r.kind === 'upload') settle(r, 'done', `${r.id === 'insurance' ? 'Insurance certificate' : 'List of appliances'} sent`, 'Checked by Laura, Thu 24 Dec');
+    if (r.id === 'quote') settle(r, 'done', 'Daniel approved the extra lighting', 'Thu 24 Dec', 'daniel'); if (r.id === 'invoice') settle(r, 'done', 'You paid the second invoice', 'Thu 24 Dec, card ending 4471');
+  } });
+  if (QUIET || FINISHED) { K.files.unshift(F('up1', 'Home insurance certificate', 'PDF, 2 pages', 'From you', 'emma', '2026-12-22', { body: ['Checked by Laura, Thu 24 Dec'] }), F('up2', 'List of appliances', 'Photo', 'From you', 'daniel', '2026-12-22', { body: ['Checked by Laura, Thu 24 Dec'] })); K.messages.at(-1).fresh = false; K.messages.push({ by: 'laura', on: '2026-12-24', at: '11:30 am', text: 'Everything is here, thank you both. We see each other in January.' }); }
+  if (FINISHED) {
+    K.stages.forEach((s) => { s.done = true; s.now = false; }); K.stages.slice(3).forEach((s, i) => { s.pics = [['bench'], ['tiles'], ['ready']][i]; }); K.stages[2].text = 'Pipes, wiring and six new lights.'; K.stages[3].text = 'The cabinets took eight days.'; K.stages[4].text = 'Finished one day early.'; K.stages[5].text = 'You and Daniel checked it with Laura.';
+    K.past = [['2027-02-12', 'Final check and handover'], ['2027-01-18', 'Cabinets delivered and fitted'], ['2027-01-07', 'Electrician: wiring and lights'], ...K.past]; K.visits = []; K.ours = [];
+    K.invoices.unshift({ no: 'INV-2130', name: 'Last payment', on: '2027-02-12', total: 12680, paid: '2027-02-12' });
+    K.files.forEach((f) => { f.fresh = false; }); K.files.unshift(F('care', 'Care and warranty', 'PDF, 8 pages', 'Plans', 'laura', '2027-02-12', { body: ['Six years on the building work', 'Two years on doors, drawers and taps', 'How to clean the stone'] }), F('p9', 'Your new kitchen', 'Photo', 'Photos', 'laura', '2027-02-12', { pic: 'ready', body: [] }));
+    K.messages.push({ by: 'laura', on: '2027-02-12', at: '4:45 pm', text: 'Enjoy your new kitchen. If anything sticks or drips, write to me here. The warranty covers it.' });
+  }
+  if (LATE) K.messages.push({ by: 'laura', on: '2026-12-28', at: '8:30 am', fresh: true, text: 'The factory sends your cabinet doors a week late. The handover moves to Fri 19 February. I am sorry about that. The price stays the same.' });
+  if (is('sent-back')) { const r = K.reqs[1]; r.back = 'The certificate you sent ended on 31 October. Please send the new one.'; }
+
+  const waiting = (r) => !r.state, sorted = () => [...P.reqs].sort((a, b) => a.by.localeCompare(b.by));
+  const open = (at) => sorted().filter((r) => waiting(r) && (!at || r.at === at));
+  /* what was answered in this visit stays in its place, so nothing jumps under the pointer */
+  const listed = (at) => sorted().filter((r) => !r.old && (!at || r.at === at));
+  const fresh = () => P.messages.filter((m) => m.fresh).length;
+  const extras = () => (P === K ? (K.reqs[2].state === 'done' ? 1480 : 0) + (K.reqs[0].state === 'done' && K.reqs[0].saved === 'dark' ? 640 : 0) : 0);
+  const price = () => P.price + (P !== K && P.reqs[0].state === 'done' ? P.planned : 0), total = () => price() + extras();
+  const paidInv = (i) => i.paid || (i.req && req(i.req).state === 'done'), paid = () => P.invoices.filter(paidInv).reduce((s, i) => s + i.total, 0), due = () => P.invoices.filter((i) => !paidInv(i)).reduce((s, i) => s + i.total, 0);
+
+  /* ---- line drawings that stand in for photos ---- */
+  const PIC = {
+    plan: '<path d="M24 16h112v68H24zM24 50h40M88 16v26M136 58h-30v26"/><path d="M30 22h52v10H30zM94 22h36v12H94zM52 60h34v14H52z" class="f"/>',
+    old: '<path d="M0 78h160M20 78V52h50v26M70 52h40v26M20 20h50v18H20zM45 20v18M45 52v26M110 78V24h28v54M110 44h28"/><path d="M78 40h24v12H78z" class="f"/>',
+    empty: '<path d="M0 78h160M28 78V14h104v64M28 14 0 2M132 14l28-12"/><path d="M50 60h10v18H50zM96 26h22v26H96z" class="f"/><path d="M107 26v26M96 39h22"/>',
+    pipes: '<path d="M0 86h160M20 86V8M60 86V8M100 86V8M140 86V8"/><path d="M0 60h72a8 8 0 0 0 8-8V8M0 70h76a14 14 0 0 0 14-14V8" class="a"/><path d="M112 40h16v14h-16z" class="f"/><path d="M120 40V8"/>',
+    bench: '<path d="M0 84h160M18 84V50h124v34M59 50v34M101 50v34M18 14h50v22H18zM92 14h50v22H92z"/><path d="M14 44h132v6H14z" class="f"/><path d="M48 64v8M70 64v8M112 64v8"/>',
+    tiles: '<path d="M0 84h160M0 20h160M0 36h160M0 52h160M20 4v16M60 4v16M100 4v16M140 4v16M40 20v16M80 20v16M120 20v16M20 36v16M60 36v16M100 36v16M140 36v16"/><path d="M0 60h160v8H0z" class="f"/>',
+    ready: '<path d="M0 84h160M14 84V52h84v32M56 52v32M112 84V20h30v64M112 46h30M14 10h36v22H14zM62 10h36v22H62z"/><path d="M10 46h92v6H10z" class="f"/><path d="M76 46V36a6 6 0 0 1 12 0M30 46V38h14v8" class="a"/>'
+  };
+  const pic = (name, alt = '') => `<svg viewBox="0 0 160 96" ${alt ? `role="img" aria-label="${h(alt)}"` : 'aria-hidden="true"'} fill="none" stroke="var(--text-muted)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect width="160" height="96" fill="var(--surface-2)" stroke="none"/><g>${PIC[name].replaceAll('class="f"', 'fill="color-mix(in oklab, var(--text-muted) 26%, var(--surface-2))"').replaceAll('class="a"', 'stroke="var(--text)" stroke-width="2.5"')}</g></svg>`;
+  /* a material looks the same in every theme, so these two do not follow the tokens */
+  const stone = (id) => { const dark = id === 'dark', c = (n) => `color-mix(in oklab, CanvasText ${n}%, Canvas)`; const [bg, v1, v2] = dark ? [c(74), c(52), c(63)] : [c(7), c(24), c(14)]; return `<svg viewBox="0 0 200 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" style="color-scheme:light"><rect width="200" height="80" fill="${bg}"/><path d="M-5 62C30 50 44 66 78 44s46-6 70-26 40-8 60-20" stroke="${v1}" stroke-width="1.6"/><path d="M20 85c12-26 40-18 54-44M118 85c10-30 44-20 88-52M-5 24c40 6 52-14 90-30" stroke="${v2}" stroke-width="2.4"/><path d="M78 44c14 12 34 8 52 20M148 18c10 10 26 8 58 26" stroke="${v2}"/></svg>`; };
+
+  /* ---- pieces every option shares ---- */
+  const dueText = (r) => { const n = gap(r.by); return n < 0 ? `${day(r.by)}, ${many(-n, 'day')} late` : n < 3 ? `By ${day(r.by)}, ${n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`}` : `By ${day(r.by)}`; };
+  const amount = (r) => r.amount ? ` <span class="ui-num">${money(r.amount)}</span>` : '';
+  const reqRow = (r, { small, main } = {}) => r.state
+    ? `<div class="rq is-done${r.state === 'sent' ? ' is-sent' : ''}${small ? ' rq--s' : ''}" data-done="${r.id}" tabindex="-1">${icon(r.state === 'done' ? 'check-circle' : 'clock')}<span class="rq__t"><b>${h(r.done)}</b><span class="rq__by">${h(r.note)}</span></span>${r.kind === 'choose' && !r.old ? `<button class="ui-btn ui-btn--ghost" data-req="${r.id}" aria-label="Change your benchtop">Change</button>` : ''}</div>`
+    : `<div class="rq${small ? ' rq--s' : ''}${gap(r.by) < 0 ? ' is-late' : ''}">${icon(r.icon)}<span class="rq__t"><b>${r.title}${amount(r)}</b><span class="rq__by"><b>${dueText(r)}</b>${r.back ? `. ${h(r.back)}` : `<span class="why">. ${r.why}</span>`}</span></span><button class="ui-btn${main ? ' ui-btn--primary' : ''}" data-req="${r.id}" aria-label="${r.btn}: ${r.title}">${r.btn}</button></div>`;
+  const reqList = (list, o = {}) => `<ul class="rows">${list.map((r, i) => `<li>${reqRow(r, { ...o, main: o.first && r === list.find(waiting) })}</li>`).join('')}</ul>`;
+  const blk = (title, body, link = '') => `<section class="blk"><div class="blk__h"><h2>${title}</h2>${link}</div>${body}</section>`;
+  const link = (to, text) => `<a class="ui-link more" href="#${to}">${text}</a>`;
+  const fileRow = (f) => `<li><button class="row" data-file="${f.id}">${icon(f.kind === 'Photo' ? 'image' : 'file')}<span class="ui-two"><span>${h(f.name)}</span><small>${f.kind}, from ${by(f.from)}, ${when(f.on)}</small></span>${f.fresh ? '<span class="ui-badge ui-badge--accent">New</span>' : ''}</button></li>`;
+  const newest = () => [...P.files].sort((a, b) => b.on.localeCompare(a.on));
+  const span = (s) => !s.a ? 'Date to be agreed' : s.b ? `${day(s.a)} to ${day(s.b)}` : day(s.a);
+  const plan = () => `<ol class="plan">${P.stages.map((s) => `<li class="${s.done ? 'is-done' : s.now ? 'is-now' : ''}"><i aria-hidden="true"></i><span>${s.name}${s.done ? '<span class="ui-sr">, done</span>' : s.now ? '<span class="ui-sr">, now</span>' : ''}</span><time>${!s.a ? '' : s.now && s.b ? `until ${day(s.b)}` : s.done || !s.b ? day(s.a) : `from ${day(s.a)}`}</time></li>`).join('')}</ol>`;
+  const visitRow = (v, full) => { const d = D.fromIso(v.on); return `<li><div class="row"><span class="dt" aria-hidden="true">${WEEK[d.getDay()]}<b>${d.getDate()}</b>${MON[d.getMonth()]}</span><span class="ui-two ui-two--wrap"><span>${v.what}</span><small><span class="ui-sr">${day(v.on)}, </span>${v.from} to ${v.to}, ${PEOPLE[v.by][0]}${v.home ? '. Someone must be home.' : ''}</small></span></div>${full ? `<div class="fld" style="padding:0 0 12px 56px"><button class="ui-btn ui-btn--sm" data-ics="${v.id}">Add to calendar</button><button class="ui-btn ui-btn--sm" data-ask="Another time for ${day(v.on)}">Ask for another time</button></div>` : ''}</li>`; };
+  const contact = () => `<section class="blk"><h2>Your contact</h2><div class="me">${face('laura', 'lg')}<span class="ui-two"><span>Laura Bennett</span><small>Project manager</small></span></div><p class="quiet"><a class="ui-link" href="tel:0255500142">${PHONE}</a>, Mon to Fri, 8 am to 5 pm</p>${LAYOUT.thread ? '' : '<button class="ui-btn" style="justify-self:start" data-ask="">Write to Laura</button>'}</section>`;
+  const status = () => FINISHED ? '<span class="ui-badge">Finished</span>' : P !== K ? '<span class="ui-badge">Not started</span>' : LATE ? '<span class="ui-badge ui-badge--warn">One week later</span>' : OVERDUE ? '<span class="ui-badge ui-badge--warn">Waiting for you</span>' : '<span class="ui-badge">On time</span>';
+  const lastMsg = () => { const m = P.messages.at(-1); return `<a class="row" href="#messages">${face(m.by)}<span class="ui-two"><span>${h(m.text)}</span><small>${who(m.by)}, ${when(m.on)}</small></span>${m.fresh ? '<span class="ui-badge ui-badge--accent">New</span>' : ''}</a>`; };
+  const elsewhere = (skip = []) => `<ul class="rows">${[['progress', 'flag', 'Progress', FINISHED ? 'All six steps are done' : `Step ${P.stages.findIndex((s) => s.now) + 1} of ${P.stages.length}${P.handover ? `, ready ${day(P.handover)}` : `: ${P.stages.find((s) => s.now).name.toLowerCase()}`}`], ['visits', 'calendar', 'Visits', P.visits.length ? `Next one ${day(P.visits[0].on)}, ${P.visits[0].from} to ${P.visits[0].to}` : 'None planned'], ['files', 'folder', 'Files', `${many(P.files.length, 'file')}, newest ${when(newest()[0].on)}`], ['money', 'receipt', 'Quotes and invoices', FINISHED ? 'All paid' : total() ? `${money(paid())} paid of ${money(total())}` : `One quote to approve, ${money(P.planned)}`], ['messages', 'chat', 'Messages', fresh() ? `${fresh()} new from Laura` : `Last one ${when(P.messages.at(-1).on)}`]].filter(([k]) => !skip.includes(k)).map(([k, ic, a, b]) => `<li><a class="row" href="#${k}">${icon(ic)}<span class="ui-two"><span>${a}</span><small>${b}</small></span>${icon('chevron-right', 'sm')}</a></li>`).join('')}</ul>`;
+  const sums = () => `<dl class="ui-totals"><dt>Agreed price</dt><dd>${money(price())}</dd>${extras() ? `<dt>Extras you approved</dt><dd>${money(extras())}</dd>` : ''}<dt>Paid</dt><dd>${money(-paid())}</dd><div class="ui-totals__sum"><dt>Still to pay</dt><dd>${money(total() - paid())}</dd></div></dl>`;
+  const empty = (ic, title, text) => `<div class="ui-empty">${icon(ic)}<h3>${title}</h3><p>${text}</p></div>`;
+  const allClear = () => FINISHED ? '' : `<p>Nothing for you to do right now. We write to you by email when that changes.</p>`;
+
+  /* ---- answering a request: the same form in the page and in a window ---- */
+  const upbox = (r, small) => `${r.files?.length ? r.files.map((f, i) => `<div class="got">${icon('file')}<span>${h(f)}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-unfile="${i}" aria-label="Remove ${h(f)}">${icon('x', 'sm')}</button></div>`).join('') : `<label class="ui-drop${small ? ' ui-drop--sm' : ''}" data-for="${r.id}">${icon('upload')}<b>${TOUCH ? 'Choose a file or photo' : small ? 'Drop or choose a file' : 'Drop the file here'}</b><span>${TOUCH || small ? 'PDF or photo' : 'or choose it, PDF or photo up to 20 MB'}</span><input type="file" multiple accept=".pdf,image/*" aria-label="Choose a file: ${r.title}"></label>`}<p class="ui-error" data-err hidden>${icon('alert', 'sm')}<span></span></p>`;
+  function form(r, inWindow) {
+    const lead = r.back ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p>${h(r.back)}</p></div></div>` : '';
+    let body = '', go = '', other = `<button type="button" class="ui-btn" data-ask="${r.title}">Ask Laura first</button>`;
+    if (r.kind === 'choose') { const o = r.opts.find((x) => x[0] === r.pick); body = `<fieldset class="picks" aria-label="Benchtop">${r.opts.map(([id, n, note]) => `<label class="pick">${stone(id)}<input class="ui-radio" type="radio" name="pick-${r.id}" value="${id}"${r.pick === id ? ' checked' : ''}><b>${n}</b><small>${note}</small></label>`).join('')}</fieldset><p class="ui-error" data-err hidden>${icon('alert', 'sm')}<span></span></p>`; go = o ? `Order ${o[1].toLowerCase()}` : 'Order this benchtop'; }
+    if (r.kind === 'approve') { const q = P.quotes.find((x) => x.no === r.doc); body = `<table class="lines"><tbody>${q.lines.map(([a, b]) => `<tr><td>${a}</td><td>${money(b)}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">Total, tax included</th><td>${money(q.total)}</td></tr></tfoot></table><div class="ui-field" style="max-width:320px"><label class="ui-label" for="sign-${r.id}">Your full name, as your signature</label><input class="ui-input" id="sign-${r.id}" autocomplete="name" data-sign value="${h(r.sign || '')}"><p class="ui-error" data-err hidden>${icon('alert', 'sm')}<span></span></p></div>`; go = `Approve ${money(q.total)}`; other = `<button type="button" class="ui-btn" data-ask="Change to quote ${r.doc}">Ask for a change</button>`; }
+    if (r.kind === 'pay') { const bank = r.way === 'bank'; body = `${r.failed ? `<div class="ui-alert ui-alert--bad" role="alert">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The payment did not go through</p><p>Your bank refused it, and no money was taken. Try again, or pay by bank transfer.</p></div></div>` : ''}<div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How to pay"><label class="ui-choice"><input class="ui-radio" type="radio" name="way-${r.id}" value="card"${bank ? '' : ' checked'}><span class="ui-choice__text"><span>Card ending 4471</span><span class="ui-small ui-muted">Paid at once, no fee</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="way-${r.id}" value="bank"${bank ? ' checked' : ''}><span class="ui-choice__text"><span>Bank transfer</span><span class="ui-small ui-muted">Arrives in 1 to 2 working days</span></span></label></div>${bank ? `<dl class="bank"><dt>Account name</dt><dd>Northside Renovations</dd><span></span><dt>Account</dt><dd>000-000 1234 5678</dd><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="000-000 1234 5678">Copy</button><dt>Reference</dt><dd>${r.doc}</dd><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="${r.doc}">Copy</button></dl>` : ''}`; go = bank ? 'I have sent the transfer' : `Pay ${money(r.amount)}`; other = `<button type="button" class="ui-btn" data-file="i2">See the invoice</button>`; }
+    if (r.kind === 'upload') { body = `<p class="quiet">${r.hint}</p>${upbox(r)}`; go = 'Send to Laura'; other = `<button type="button" class="ui-btn" data-nofile="${r.id}">I do not have it</button>`; }
+    const off = STAFF ? ' disabled' : '';
+    const foot = `<button class="ui-btn ui-btn--primary"${off}><span data-go>${go}</span></button>${other}`;
+    return inWindow ? `<form data-form="${r.id}" novalidate style="display:contents"><div class="ui-dialog__body dlg"><p>${dueText(r)}. ${r.why}</p>${lead}${body}${STAFF ? '<p class="quiet">Only Emma or Daniel can do this. You are looking at their page.</p>' : ''}</div><div class="ui-dialog__foot" style="flex-direction:row-reverse;justify-content:flex-start;flex-wrap:wrap">${foot}</div></form>`
+      : `<form class="fm" data-form="${r.id}" novalidate>${lead}${body}<div class="fm__do">${foot}</div>${STAFF ? '<p class="quiet">Only Emma or Daniel can do this. You are looking at their page.</p>' : ''}</form>`;
+  }
+  let lastDone = 0;
+  const fail = (f, text) => { const e = $('[data-err]', f); e.hidden = false; $('span', e).textContent = text; const i = $('[data-sign], .picks input, input[type=file]', f); i.setAttribute('aria-invalid', 'true'); if (!e.id) e.id = `err-${f.dataset.form}`; i.setAttribute('aria-describedby', e.id); i.focus(); };
+  function submit(f) {
+    const r = req(f.dataset.form); if (STAFF || f.querySelector('[aria-busy]')) return;
+    const before = { state: r.state, done: r.done, note: r.note, pick: r.pick, saved: r.saved };
+    if (r.kind === 'choose') { if (!r.pick) return fail(f, 'Pick one of the two stones.'); const o = r.opts.find((x) => x[0] === r.pick); r.saved = r.pick; settle(r, 'done', `You chose ${o[1].toLowerCase()}`, `We order it on ${day('2026-12-31')}. You can change it until then.`); }
+    else if (r.kind === 'approve') { const n = $('[data-sign]', f).value.trim(); if (n.split(/\s+/).filter(Boolean).length < 2) return fail(f, 'Write your first and last name.'); r.sign = n; settle(r, 'done', `${r.title.replace('Approve', 'You approved')}, ${money(r.amount)}`, `Signed ${n}, today. Laura has it.`); }
+    else if (r.kind === 'upload') { if (!r.files?.length) return fail(f, 'Choose a file first.'); sendFiles(r); }
+    else { const b = $('.ui-btn--primary', f); if (r.way !== 'bank') { b.setAttribute('aria-busy', 'true'); return void setTimeout(() => { if (is('payment-failed')) { r.failed = true; if (dlg.open) windowFor(r); else draw(); ui.say('The payment did not go through. No money was taken.'); return; } settle(r, 'done', `You paid ${money(r.amount)}`, 'Card ending 4471, today. The receipt is in your files.'); P.files.unshift(F('r2', `Receipt for ${r.doc}`, 'PDF, 1 page', 'Invoices and receipts', 'laura', NOW, { fresh: true, body: [`${money(r.amount)}, paid today by card`] })); finish(r); }, 900); }
+      settle(r, 'sent', `You sent ${money(r.amount)} by bank transfer`, 'We mark it as paid when it arrives, in 1 to 2 working days.'); }
+    finish(r, r.kind === 'upload' ? null : () => { Object.assign(r, before); });
+  }
+  function sendFiles(r) { r.fids = r.files.map((n, i) => { const id = `${r.id}${i}${Date.now()}`; P.files.unshift(F(id, n, /\.pdf$/i.test(n) ? 'PDF' : 'Photo', 'From you', 'emma', NOW, { body: ['Sent today. Laura has not checked it yet.'] })); return id; }); r.back = ''; settle(r, 'sent', `You sent ${r.files.length === 1 ? r.files[0] : many(r.files.length, 'file')}`, 'Laura checks it by Wed 30 Dec.'); }
+  function finish(r, undo) {
+    lastDone = performance.now(); from = ''; if (dlg.open) ui.close('win'); draw();
+    const row = $$(`[data-done="${r.id}"]`).find((x) => x.offsetParent) || $('h1'); row.tabIndex = -1; row.focus({ preventScroll: true });
+    const back = undo || (r.fids ? () => { P.files = P.files.filter((f) => !r.fids.includes(f.id)); r.state = r.fids = null; } : null);
+    toast(r.done, back ? { action: 'Undo', onAction() { back(); draw(); ($(`[data-req="${r.id}"]`) || $(`[data-form="${r.id}"] .ui-btn--primary`) || $(`[data-need="${r.id}"] :is([data-sendup], input[type=file])`))?.focus({ preventScroll: true }); } } : {});
+  }
+
+  /* ---- windows ---- */
+  const dlg = document.createElement('dialog'); dlg.className = 'ui-dialog ui-dialog--sheet'; dlg.id = 'win'; document.body.append(dlg);
+  let from = '';
+  dlg.addEventListener('close', () => setTimeout(() => { if (!from || (document.activeElement && document.activeElement !== document.body)) return; $$(from).find((x) => !dlg.contains(x) && x.offsetParent)?.focus({ preventScroll: true }); }, 30));
+  const show = (title, inner) => { dlg.setAttribute('aria-label', title); dlg.innerHTML = `<button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">${h(title)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div>${inner}`; if (!dlg.open) ui.open('win'); };
+  const windowFor = (r) => show(`${r.title}${r.amount ? ` ${money(r.amount)}` : ''}`, form(r, true));
+  const fileWindow = (f) => { f.fresh = false; show(f.name, `<div class="ui-dialog__body dlg">${f.pic ? `<div class="big">${pic(f.pic, f.name)}</div>` : ''}${f.body.length ? `<ul style="margin:0;padding-left:18px;display:grid;gap:6px">${f.body.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}<p class="quiet">${f.kind}, from ${by(f.from)}, ${when(f.on)}</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-load="${h(f.name)}">${icon('download')}Download</button></div>`); };
+  const askWindow = (about) => show(about ? 'Ask Laura' : 'Write to Laura', `<form data-send style="display:contents"><div class="ui-dialog__body dlg">${about ? `<p>About: <b>${h(about)}</b></p>` : ''}<div class="ui-field"><label class="ui-label" for="m-text">Message</label><textarea class="ui-textarea" id="m-text" rows="4" data-about="${h(about)}" autofocus></textarea><p class="ui-help">Daniel can read it too. Laura answers within one working day.</p></div></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary"${STAFF ? ' disabled' : ''}>Send message</button></div></form>`);
+  const say = (text, about) => { P.messages.push({ by: 'emma', on: NOW, at: new Intl.DateTimeFormat('en-AU', { hour: 'numeric', minute: '2-digit' }).format(Date.now()), text: about ? `${about}: ${text}` : text, mine: true }); };
+
+  /* ---- the full pages behind the first one ---- */
+  const chat = (cards) => { let d = ''; return P.messages.map((m, i) => { const head = m.on !== d ? `<span class="ui-chat__day">${cap(when(m.on))}</span>` : ''; d = m.on; const me = m.by === 'emma', f = m.file && P.files.find((x) => x.id === m.file); return `${head}<div class="ui-bubble${me ? ' ui-bubble--me' : ''}">${h(m.text)}${m.pic ? `<button class="shot" style="display:block;margin-top:8px;width:200px;max-width:100%" data-file="p3" aria-label="Open the photo of the new pipes">${pic(m.pic)}</button>` : ''}</div>${cards ? (m.cards || []).map((id) => cards(req(id))).join('') : ''}${f && cards ? `<button class="card card--file" data-file="${f.id}">${icon('file')}<span class="ui-two"><span>${f.name}</span><small>${f.kind}</small></span></button>` : ''}<span class="ui-chat__meta${me ? ' ui-chat__meta--me' : ''}">${who(m.by)}, ${m.at}</span>`; }).join(''); };
+  const composer = () => `<form class="say" data-say><input class="ui-input" aria-label="Message to Laura" placeholder="Write to Laura" autocomplete="off" enterkeyhint="send"${STAFF ? ' disabled' : ''}><button class="ui-btn"${STAFF ? ' disabled' : ''}>Send</button></form>`;
+  const docRow = (x, kind) => { const r = x.req && req(x.req), ok = kind === 'q' ? x.ok || (r?.state === 'done' && [r.who, r.old ? '2026-12-24' : NOW]) : paidInv(x); const st = kind === 'q' ? (ok ? `Approved by ${by(ok[0])}, ${when(ok[1])}` : 'Waiting for your approval') : ok ? `Paid ${when(x.paid || (r.old ? '2026-12-24' : NOW))}` : r.state === 'sent' ? 'Transfer on its way' : `Due ${day(r.by)}`; return `<tr><td data-m="title"><span class="ui-two"><span>${x.name}</span><small>${kind === 'q' ? 'Quote' : 'Invoice'} ${x.no}, ${day(x.on)}</small></span></td><td data-m="meta"><span class="ui-status${ok ? ' ui-status--done' : r?.state === 'sent' ? ' ui-status--part' : ''}">${st}</span></td><td class="is-num" data-m="end">${money(x.total)}</td></tr>`; };
+  const docTable = () => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Name</th><th>State</th><th class="is-num">Amount</th></tr></thead><tbody>${[...P.quotes.map((x) => [x, 'q']), ...P.invoices.map((x) => [x, 'i'])].sort((a, b) => b[0].on.localeCompare(a[0].on)).map(([x, k]) => docRow(x, k)).join('')}</tbody></table></div>`;
+  const later = () => !FINISHED && P === K ? `<p class="quiet">The last invoice, ${money(total() - 16800)}, comes at the handover on ${day(P.handover)}.</p>` : '';
+  const AREAS = {
+    progress: ['Progress', () => `${listed('progress').length ? reqList(listed('progress')) : ''}${plan()}<p class="quiet">${P === K && !FINISHED ? `Handover on ${day(P.handover)}. We write to you if a date moves.` : FINISHED ? 'Finished on Fri 12 Feb.' : 'We set the dates with you once the quote is approved.'}</p>${P.stages.some((s) => s.pics) ? `<section class="blk"><h2>Photos</h2><div class="shots">${P.files.filter((f) => f.kind === 'Photo').map((f) => shot(f)).join('')}</div></section>` : ''}`],
+    visits: ['Visits', () => `${P.visits.length ? `<ul class="rows">${P.visits.map((v) => visitRow(v, true)).join('')}</ul>` : empty('calendar', 'No visits planned', FINISHED ? 'Need us again? Write to Laura and we find a day.' : 'We agree the first day with you after you approve the quote.')}<section class="blk"><h2>Earlier</h2><ul class="rows">${P.past.map(([d, t]) => `<li><div class="row" style="min-height:44px"><span style="flex:1">${t}</span><span class="row__end">${day(d)}</span></div></li>`).join('')}</ul></section>`],
+    files: ['Files', () => `${listed('files').length ? reqList(listed('files')) : ''}${P.folders.map((n) => { const l = newest().filter((f) => f.folder === n); return l.length ? blk(n, `<ul class="rows">${l.map(fileRow).join('')}</ul>`) : ''; }).join('')}`],
+    money: ['Quotes and invoices', () => `${listed('money').length ? reqList(listed('money')) : ''}<div class="ui-cols" style="--min:300px;--gap:40px"><div>${docTable()}</div>${P.price ? `<div class="blk"><h2>In total</h2>${sums()}${later()}</div>` : ''}</div>`],
+    messages: ['Messages', () => { setTimeout(() => P.messages.forEach((m) => { m.fresh = false; })); return `<div class="ui-chat">${chat()}</div>${composer()}`; }]
+  };
+  const shot = (f) => `<button class="shot" data-file="${f.id}" aria-label="Open the photo: ${f.name}">${pic(f.pic)}</button>`;
+
+  /* ---- the frame ---- */
+  const NOTE = STAFF ? `<div class="ui-banner"><p>You see this page as Emma Clarke sees it. The buttons are off.</p><button class="ui-btn ui-btn--sm" data-leave>Close this view</button></div>` : '';
+  const app = document.getElementById('app');
+  app.innerHTML = is('link-expired') ? `<header class="top"><span class="top__brand"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span>Northside Renovations</span></header><main class="gone" id="gone"><h1 tabindex="-1">This link no longer works</h1><p>Links from our emails work for 14 days. We can send a new one to e•••@clarke.example.</p><div class="fm__do"><button class="ui-btn ui-btn--primary" data-newlink>Send a new link</button></div><p class="quiet">Not your address? Call ${PHONE}, Mon to Fri, 8 am to 5 pm.</p></main>`
+    : `${NOTE}<header class="top"><a class="top__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span>Northside Renovations</a><div class="top__proj"><button class="ui-btn ui-btn--ghost" data-ui-menu="projects"><span id="pname"></span>${icon('chevron-down', 'sm')}</button></div><div class="top__end"><a class="ui-btn ui-btn--ghost top__call" href="tel:0255500142" aria-label="Call Laura, ${PHONE}">${icon('phone')}<span>${PHONE}</span></a><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="account" data-ui-align="end" aria-label="Emma Clarke, your account">${face('emma')}</button></div></header>
+  <div class="ui-menu" id="projects" popover>${Object.entries(PROJECTS).map(([k, p]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${p === P}" data-project="${k}">${icon('check')}<span>${p.name}</span></button>`).join('')}</div>
+  <div class="ui-menu" id="account" popover><div class="ui-menu__label">Emma Clarke</div><button class="ui-menu__item" data-share>${icon('users')}<span>Who can see this page</span></button><button class="ui-menu__item" data-out>${icon('logout')}<span>Sign out on this device</span></button></div>
+  <main class="${LAYOUT.main || 'ui-page ui-page--wide pg'}" id="main"></main>`;
+  let route = 'home';
+  function draw() {
+    if (is('link-expired')) return;
+    $('#pname').textContent = `${P.name}, ${P.place}`;
+    const main = $('#main');
+    main.innerHTML = LAYOUT.frame ? LAYOUT.frame(route) : route === 'home' ? `<div class="home">${LAYOUT.draw()}</div>` : `<div class="area" style="max-width:${route === 'money' ? 1000 : 760}px"><a class="back" href="#home">${icon('arrow-left', 'sm')}${LAYOUT.home}</a><h1 tabindex="-1">${AREAS[route][0]}</h1>${AREAS[route][1]()}</div>`;
+    LAYOUT.after?.(route);
+  }
+  function go(focus = true) { const r = location.hash.slice(1), was = route; if (dlg.open) { from = ''; ui.close('win'); } route = AREAS[r] && !LAYOUT.skip?.includes(r) ? r : 'home'; draw(); if (focus && was !== route) { scrollTo(0, 0); const t = $('#main h2.t') || $('#main h1') || $('#main h2'); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } } }
+  addEventListener('hashchange', () => go());
+
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('button, a'); if (!t) return; const d = t.dataset;
+    if ('req' in d) { if (performance.now() - lastDone < 500) return; const r = req(d.req); if (r.state) r.pick = r.saved; from = `[data-req="${r.id}"]`; windowFor(r); }
+    else if ('file' in d) { from = `[data-file="${d.file}"]`; fileWindow(P.files.find((f) => f.id === d.file)); }
+    else if ('ask' in d) { if (!dlg.open) from = `[data-ask="${CSS.escape(d.ask)}"]`; askWindow(d.ask); $('#m-text').focus(); }
+    else if ('load' in d) toast(`${d.load} is downloading`);
+    else if ('unfile' in d) { const f = t.closest('[data-form], [data-need]'), r = req(f.dataset.form || f.dataset.need); r.files.splice(+d.unfile, 1); refresh(r); }
+    else if ('nofile' in d) { if (!dlg.open) from = `[data-nofile="${d.nofile}"]`; const r = req(d.nofile); show(r.title, `<form data-no="${r.id}" style="display:contents"><div class="ui-dialog__body dlg"><fieldset class="ui-choices"><legend>What fits?</legend>${['I need more time', 'I sent it another way', 'It does not apply to us', 'I do not know what you mean'].map((x, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="no"${i ? '' : ' checked'} value="${x}"><span>${x}</span></label>`).join('')}</fieldset></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary"${STAFF ? ' disabled' : ''}>Tell Laura</button></div></form>`); }
+    else if ('ics' in d) { const v = P.visits.find((x) => x.id === d.ics), n = v.on.replaceAll('-', ''), next = D.iso(D.addDays(D.fromIso(v.on), 1)).replaceAll('-', ''); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//portal//EN\r\nBEGIN:VEVENT\r\nUID:${v.id}@portal\r\nDTSTAMP:${n}T000000Z\r\nDTSTART;VALUE=DATE:${n}\r\nDTEND;VALUE=DATE:${next}\r\nSUMMARY:${v.what} (${v.from} to ${v.to})\r\nEND:VEVENT\r\nEND:VCALENDAR`], { type: 'text/calendar' })); a.download = 'visit.ics'; a.click(); toast('Calendar file saved. Open it to add the visit.'); }
+    else if ('project' in d) { P = PROJECTS[d.project]; $$('[data-project]').forEach((x) => x.setAttribute('aria-checked', String(x === t))); LAYOUT.reset?.(); if (location.hash && location.hash !== '#home') location.hash = 'home'; else draw(); ui.say(`${P.name}, ${P.place}`); }
+    else if ('share' in d) { from = '[data-ui-menu="account"]'; show('Who can see this page', `<div class="ui-dialog__body dlg"><ul class="rows">${['emma', 'daniel'].map((p) => `<li><div class="row">${face(p)}<span class="ui-two"><span>${PEOPLE[p][0]}${p === 'emma' ? ' (you)' : ''}</span><small>Can approve, pay and send files</small></span></div></li>`).join('')}<li><div class="row">${face('laura')}<span class="ui-two"><span>Northside Renovations</span><small>Laura Bennett and her team</small></span></div></li></ul><p class="quiet">One yes is enough: what you or Daniel answer counts for both. Do not forward the emails, their links open this page.</p></div>`); }
+    else if ('leave' in d) toast('Demo: this goes back to your own side'); else if ('out' in d) toast('Demo: you would be signed out here');
+    else if ('newlink' in d) { $('#gone').innerHTML = `<h1 tabindex="-1">Look in your email</h1><p>We sent a new link to e•••@clarke.example. It works for 14 days and opens this page without a password.</p><p class="quiet">Nothing there after five minutes? Look in the spam folder, or call ${PHONE}.</p>`; $('#gone h1').focus(); }
+    else LAYOUT.click?.(t, d);
+  });
+  const refresh = (r) => { if (dlg.open) windowFor(r); else draw(); ($(`[data-form="${r.id}"] ${r.files?.length ? '.ui-btn--primary' : 'input[type=file]'}`) || $(`[data-need="${r.id}"] ${r.files?.length ? '[data-sendup]' : 'input[type=file]'}`))?.focus({ preventScroll: true }); };
+  document.addEventListener('change', (e) => { const f = e.target.closest('[data-form]'); if (!f) return; const r = req(f.dataset.form);
+    if (r.kind === 'choose') { r.pick = e.target.value; $('[data-go]', f).textContent = `Order ${r.opts.find((x) => x[0] === r.pick)[1].toLowerCase()}`; $('[data-err]', f).hidden = true; $$('input', f).forEach((i) => i.removeAttribute('aria-invalid')); }
+    if (r.kind === 'pay') { r.way = e.target.value; if (dlg.open) windowFor(r); else draw(); $(`[data-form="${r.id}"] input[value="${r.way}"]`)?.focus({ preventScroll: true }); } });
+  document.addEventListener('ui:files', (e) => { const box = e.target.closest('[data-for]'); if (!box || STAFF) return; const r = req(box.dataset.for), list = [...e.detail.files], big = list.find((x) => x.size > 20e6); if (big) { const er = $('[data-err]', box.parentElement); er.hidden = false; $('span', er).textContent = `${big.name} is larger than 20 MB. Send a photo of it, or a smaller PDF.`; return; } r.files = [...(r.files || []), ...list.map((x) => x.name)]; refresh(r); });
+  document.addEventListener('submit', (e) => { const f = e.target; e.preventDefault(); const d = f.dataset;
+    if ('form' in d) submit(f);
+    else if ('send' in d) { const a = $('#m-text'), text = a.value.trim(); if (!text) return a.focus(); say(text, a.dataset.about); ui.close('win'); draw(); toast('Message sent to Laura'); }
+    else if ('say' in d) { const i = $('input', f), text = i.value.trim(); if (!text) return i.focus(); say(text); draw(); $('[data-say] input').focus({ preventScroll: true }); LAYOUT.sent ? LAYOUT.sent() : scrollTo(0, document.body.scrollHeight); ui.say('Sent'); }
+    else if ('no' in d) { const r = req(d.no), x = $('input:checked', f).value; settle(r, 'sent', `You said: ${x[0].toLowerCase()}${x.slice(1)}`.replace(': i ', ': I '), `${r.title}. Laura answers within one working day.`); finish(r, () => { r.state = undefined; }); }
+    else LAYOUT.submit?.(f, d); });
+  if (is('payment-failed')) { const r = K.reqs[4]; r.failed = true; }
+  go(false); if (is('no-visits')) location.hash = 'visits';
+}
+</script>
+</body>
+</html>

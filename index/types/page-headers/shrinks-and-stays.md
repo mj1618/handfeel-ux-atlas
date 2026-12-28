@@ -49,7 +49,7 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
-- Tab: goes through the header once, at its place before the content, whether it is stuck or not
+- Tab: goes through the header once, at its place before the content, whether it is stuck or not. Moving between its buttons does not scroll the list
 - Enter in a field: next field. Shift+Enter: the one before
 - Back to the top: scrolls up and puts the focus on the main button
 - Moving backwards with Shift+Tab never ends beneath the line
@@ -61,7 +61,7 @@ The app bar scrolls away and the slim line takes its place, still 56 px: title, 
 ## Accessibility
 
 - It is one header in one place in the page, not a copy, so it is read once.
-- Set scroll padding at the top to the height of the line plus 16 px, so that focus is never hidden (WCAG 2.4.11).
+- Give the fields and buttons in the list a scroll margin at the top: the height of the line plus 16 px. Then focus is never hidden (WCAG 2.4.11). Do not use scroll padding on the page for this: the list then scrolls when the focus moves between two buttons of the stuck line.
 - Without motion the type changes at once.
 - The progress line is decoration. The words 31 of 96 counted say the same.
 
@@ -85,8 +85,8 @@ The app bar scrolls away and the slim line takes its place, still 56 px: title, 
 
 ## Tested by agents, not by people
 
-- Feel: Scrolling costs nothing: title, progress and button stay with you.
-- Reached 6 of 10 goals, 1.2 presses on average, ease 4.2 of 7
-- Easy: Adding an item from row 40 with one press, without losing the place; Counting stock: number, Enter, next field, with 31 of 96 always in view
-- Hard: The search box scrolls away, only the button stays; An item added from down there lands at the top, out of sight. Only the message says so
+- Feel: Scrolling costs nothing: the title and the button stay with you.
+- Reached 6 of 10 goals, 2.2 presses on average, ease 4.6 of 7
+- Easy: Adding a product from the last of 96 rows, with the list where it was; During a stock count, fields reached with Shift+Enter stopped below the line, never under it
+- Hard: The search box scrolls away. Only the button stays; A product added from down there lands at the top, out of sight. Only the message says so
 - Verdict: ship

@@ -4,7 +4,7 @@
 Three to five main places in a fixed bar at the bottom, always in view.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Apps people open many times a day and that have three to five main places.
 - Avoid when: There are more than five main places, or people visit once to read. Then the bar takes space without paying for it.
@@ -89,3 +89,12 @@ This is the phone form. Sideways, the words move beside the icons and the bar is
 - [Bottom tab bar with More](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bar-with-more.md): Four places in the bar, the rest in a sheet under More. You choose which four.
 - [Hamburger menu](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/menu-drawer.md): A Menu button opens a panel from the side with every place in it.
 - [Responsive sidebar and bottom bar](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/tabs-below-on-phone.md) in App shells: A sidebar on a computer, a bar with four places at the bottom of a phone.
+
+## Tested by agents, not by people
+
+- Feel: Calm and quick. The places never move, and going away and coming back costs nothing.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 6 of 7
+- Easy: Reading new messages: one press on the count, one on the name; Leaving an open order and returning to it: 3 presses, same order, same height; Escape, Back and a double press never led anywhere unexpected
+- Hard: Payouts and settings sit behind initials without a word; Returns and discounts can only be seen inside another place
+- Still open: An order opened from Home marks Orders in the bar while its arrow says Home. It is on purpose, but it takes a second look.
+- Verdict: ship

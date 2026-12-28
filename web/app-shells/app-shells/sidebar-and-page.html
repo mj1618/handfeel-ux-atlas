@@ -164,6 +164,7 @@
   addEventListener('popstate', () => {
     // Back closes what lies over the page first, and leaves the page where it is
     const over = $$('dialog[open], [popover="auto"]:popover-open, [popover=""]:popover-open'); if (over.length) { over.forEach((d) => (d.popover === null ? ui.close(d) : d.hidePopover())); history.pushState(null, '', `#${key()}`); return; }
+    if (!document.dispatchEvent(new CustomEvent('leaving', { cancelable: true }))) { history.pushState(null, '', `#${key()}`); return; }
     go(location.hash || '#orders', { back: true, silent: true });
   });
   document.addEventListener('click', (e) => {

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt with visible assumptions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the prompt box: the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .stage { max-width: 768px; margin: 0 auto; padding: 48px 24px; }
+  .pb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); cursor: text; }
+  .pb:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .pb.is-over { outline: 2px dashed var(--accent); outline-offset: -1px; border-color: transparent; background: var(--wash-accent); }
+  .pb__text { position: relative; }
+  .pb__in, .pb__back { display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 2px 6px; border: 0; font: inherit; font-size: var(--fs-16); line-height: 26px; letter-spacing: normal; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .pb__in { position: relative; min-height: var(--min, 56px); max-height: 212px; resize: none; outline: 0; background: none; color: var(--text); overflow-y: hidden; scrollbar-width: thin; }
+  .pb__in::placeholder { color: var(--text-muted); opacity: 1; }
+  .pb__back { position: absolute; inset: 0; overflow: hidden; color: transparent; pointer-events: none; } .pb__back mark { padding: 3px 0; font-weight: inherit; text-decoration: none; box-shadow: none; border-radius: 4px; color: transparent; background: color-mix(in oklab, var(--accent) 16%, var(--surface)); }
+  .pb__foot { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; min-height: 32px; } .pb__foot > * { flex: none; }
+  .pb__start, .pb__end { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; } .pb__start { flex: 1 1 auto; } .pb__start .ui-btn--ghost, .pb__end .ui-btn--ghost { color: var(--text-muted); }
+  .pb__count { margin-right: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .pb__count.is-bad { color: var(--bad); font-weight: var(--fw-medium); }
+  .pb__send.is-stop { width: auto; padding-inline: 12px; }
+  .pb__note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 20px; margin: 8px 0 0; padding-inline: 4px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .pb__note:empty { display: none; } .pb__note .ui-icon { flex: none; } .pb__note.is-bad { color: var(--bad); } .pb__note.is-warn .ui-icon { color: var(--warn); }
+  .pb__note span { min-width: 0; } .pb__note > .ui-icon + span { max-width: calc(100% - 28px); }
+  .words { border: 0; padding: 2px 0; background: none; font: inherit; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; min-height: 24px; text-align: left; } .words:hover { text-decoration-color: currentColor; }
+  .tray { display: flex; flex-wrap: wrap; gap: 6px; } .tray[hidden] { display: none; }
+  .tray .ui-token { height: 30px; max-width: 100%; gap: 6px; font-weight: var(--fw-regular); } .tray .ui-token > .ui-icon { width: 16px; height: 16px; flex: none; color: var(--text-muted); } .tray .ui-token > button { height: 30px; } .tray .ui-token > span { overflow: hidden; text-overflow: ellipsis; } .tray .ui-token small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .tray .ui-token--bad :is(small, .ui-icon) { color: var(--bad); }
+  /* ---- questions and answers ---- */
+  .talk { display: flex; flex-direction: column; gap: var(--sp-5); min-width: 0; } .talk:empty { display: none; }
+  .talk .ui-bubble--me { max-width: 88%; white-space: pre-wrap; } .talk .ui-bubble--me small { display: block; font-size: var(--fs-13); opacity: 1; }
+  .reply { display: grid; gap: var(--sp-3); line-height: 1.55; min-width: 0; } .reply p { margin: 0; max-width: 66ch; overflow-wrap: anywhere; } .reply ul { margin: 0; } .reply .ui-list { border-block: 1px solid var(--line); }
+  .reply blockquote { margin: 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); }
+  .doing { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .from { font-size: var(--fs-13); color: var(--text-muted); }
+  .room { display: grid; grid-template-rows: 1fr auto; min-height: 100dvh; max-width: 768px; margin: 0 auto; padding: 32px 24px 0; gap: 24px; } .room[hidden] { display: none; }
+  .room > .talk { align-self: end; } .room > .dock { position: sticky; bottom: 0; padding-bottom: 20px; background: var(--surface); min-width: 0; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px; } .room { padding: 24px 16px 0; } .room > .dock { padding-bottom: 12px; } .words { min-height: 44px; } .tray .ui-token, .tray .ui-token > button { height: 40px; } .tray .ui-token > button { width: 36px; } }
+  /* ---- this option ---- */
+  .uses { margin: 2px -12px -12px; padding: 12px 18px 14px; border-top: 1px solid var(--line); cursor: default; } .uses[hidden] { display: none; } .uses h2 { margin: 0 0 6px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); }
+  .use { display: grid; grid-template-columns: 88px minmax(0, auto) minmax(0, 1fr); align-items: center; gap: 0 12px; min-height: 40px; } .use > span:first-child { color: var(--text-muted); font-size: var(--fs-13); } .use .ui-btn { justify-self: start; max-width: 100%; min-width: 0; } .use .ui-btn > span { overflow: hidden; text-overflow: ellipsis; } .use__why { font-size: var(--fs-13); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .from .words { margin-left: 6px; }
+  .open { min-height: 560px; } #talk:not(:empty) { margin-bottom: 28px; }
+  @media (max-width: 640px) { .uses { padding-inline: 16px; } .use { grid-template-columns: 76px minmax(0, 1fr); padding-block: 5px; } .use__why { grid-column: 2; } .use__why .ui-badge { margin-top: 2px; } }
+</style>
+</head>
+<body>
+<main class="stage open">
+<!-- handfeel:component:start -->
+  <div class="talk" id="talk" role="region" aria-label="Questions and answers"></div>
+  <div id="dock"></div>
+<!-- handfeel:component:end -->
+</main>
+<div class="ui-menu ui-menu--sheet" id="opts" popover></div>
+<script>
+/* ---- the business: Northside Supplies, a wholesaler. The same customers, invoices and sales in every option of this type. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc, money } = ui;
+const HOTEL = 'The Royal Hotel and Conference Centre at Port Melbourne';
+const OVERDUE = [['INV-2031', 'Marchetti Catering', 4290, '30 November', 28], ['INV-2033', 'Delacroix Interiors', 1145, '4 December', 24], ['INV-2037', 'Okafor and Daughters', 1860.5, '9 December', 19], ['INV-2038', 'Banksia Dental Group', 640, '11 December', 17], ['INV-2040', 'Bellbird Primary School', 932, '18 December', 10], ['INV-2042', HOTEL, 6415, '21 December', 7], ['INV-2043', 'Kestrel Cycles', 318.4, '23 December', 5], ['INV-2044', 'Tran Family Bakery', 275, '24 December', 4]].map(([no, who, sum, due, late]) => ({ no, who, sum, due, late }));
+const OWED = OVERDUE.reduce((n, i) => n + i.sum, 0);
+const MONTHS = ui.date.MONTHS, BUYERS = [[HOTEL, 5200], ['Marchetti Catering', 3600], ['Okafor and Daughters', 1700], ['Delacroix Interiors', 1100], ['Bellbird Primary School', 900], ['Banksia Dental Group', 620], ['Tran Electrical', 450], ['Kestrel Cycles', 340], ['Tran Family Bakery', 260]];
+const SEASON = [.9, .92, 1, .98, 1.02, .95, .97, 1.04, 1.06, 1.1, 1.18, 1.05];
+/* What a customer bought in a month of 2026, without GST. No customer means all of them. */
+const sales = (month, who) => BUYERS.reduce((n, [name, base], c) => n + (who && who !== name ? 0 : Math.round(base * SEASON[month] * (1 + ((c * 7 + month * 11) % 9 - 4) / 50))), 0);
+const whoIn = (q) => { const t = q.toLowerCase(); return BUYERS.find(([n]) => t.includes(n.toLowerCase()))?.[0] ?? BUYERS.find(([n]) => t.includes(n.split(' ')[n.startsWith('The ') ? 1 : 0].toLowerCase()))?.[0]; };
+const days = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;
+const reminder = (i) => `Hello, invoice ${i.no} for ${money(i.sum)} was due on ${i.due} and is still open. Could you tell us when to expect the payment? If it is already on its way, please ignore this.`;
+
+/* A prepared answer. Blocks: text with **strong** words, { quote }, { rows: [[name, detail, amount]] }, { from }. */
+function answer(q) {
+  const t = q.toLowerCase(), who = whoIn(q), of = OVERDUE.find((i) => i.who === who);
+  if (/remind|draft|write|letter|email/.test(t)) { const i = of ?? OVERDUE[0]; return ['Here is a draft. I have not sent it.', { quote: reminder(i) }, { from: `From ${i.no}` }]; }
+  if (/compare|sales|sold|sell|revenue|best/.test(t)) {
+    const said = MONTHS.map((m, i) => [t.indexOf(m.toLowerCase()), i]).filter(([at]) => at >= 0).sort((a, b) => a[0] - b[0]).map(([, i]) => i), [a, b] = [said[0] ?? 11, said[1] ?? Math.max(0, (said[0] ?? 11) - 1)], x = sales(a, who), y = sales(b, who), up = Math.round((x / y - 1) * 100);
+    return [`**${MONTHS[a]} came to ${money(x)}${a === 11 ? ' so far' : ''}, ${up === 0 ? 'about the same as' : `${Math.abs(up)}% ${up > 0 ? 'more' : 'less'} than`} ${MONTHS[b]}.**`, { rows: [[MONTHS[a], a === 11 ? '1 to 28 December' : '2026', money(x)], [MONTHS[b], '2026', money(y)]] }, { from: `${who ?? 'All customers'}, without GST` }];
+  }
+  if (/this week|coming|go(es)? out/.test(t)) return ['**2 invoices fall due this week, $2,090.00 together.**', { rows: [['Bellbird Primary School', 'INV-2046, due Thursday', '$880.00'], ['Banksia Dental Group', 'INV-2047, due Thursday', '$1,210.00']] }, { from: 'From your invoices, today' }];
+  if (who && /owe|late|overdue|pay|paid/.test(t)) return of ? [`**${who} owes ${money(of.sum)}, ${days(of.late)} late.**`, { from: `From ${of.no}, due ${of.due}` }] : [`**${who} has nothing overdue.**`, { from: 'From your invoices, today' }];
+  if (/overdue|owe|late|chase|call|unpaid|paid/.test(t)) { const top = [...OVERDUE].sort((a, b) => b.sum - a.sum).slice(0, 3); return [`**${OVERDUE.length} invoices are overdue, ${money(OWED)} in all.** Call the Royal Hotel first: it owes the most. Marchetti Catering has been late the longest.`, { rows: top.map((i) => [i.who, `${i.no}, ${days(i.late)} late`, money(i.sum)]) }, { from: 'The 3 largest of 8. From your invoices, today' }]; }
+  return ['I could not find that in your invoices, customers or sales, so I would only be guessing.', 'Name a customer, an invoice or a month and I will look again.'];
+}
+const strong = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const block = (b) => typeof b === 'string' ? `<p>${strong(b)}</p>` : b.quote ? `<blockquote>${esc(b.quote)}</blockquote>` : b.from ? `<p class="from">${esc(b.from)}</p>` : `<ul class="ui-list ui-list--flush">${b.rows.map(([n, d, a]) => `<li class="ui-list__row"><span class="ui-two"><span>${esc(n)}</span><small>${esc(d)}</small></span><span class="ui-list__end ui-num">${esc(a)}</span></li>`).join('')}</ul>`;
+/* The question, then the answer, piece by piece. stop() keeps what is there; carryOn() writes the rest. */
+function ask(talk, q, { about = '', blocks = answer(q), doing = 'Looking through your invoices', done, now } = {}) {
+  if (q) talk.insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${esc(q)}${about ? `<small>${esc(about)}</small>` : ''}</div>`);
+  const el = document.createElement('div'); el.className = 'reply'; talk.append(el);
+  if (now) { el.innerHTML = blocks.map(block).join(''); return { el, stop() {} }; }
+  el.innerHTML = `<p class="doing"><span class="ui-spinner" aria-hidden="true"></span>${esc(doing)}</p>`; ui.say(doing);
+  let at = 0, timer; const show = () => scrollTo({ top: document.documentElement.scrollHeight });
+  const step = () => {
+    $('.doing', el)?.remove();
+    if (at < blocks.length) { el.insertAdjacentHTML('beforeend', block(blocks[at++])); show(); timer = setTimeout(step, 700); } else { ui.say('The answer is ready.'); done?.(true); }
+  };
+  timer = setTimeout(step, 1400); show();
+  return { el, stop() { clearTimeout(timer); $('.doing', el)?.remove(); el.insertAdjacentHTML('beforeend', `<p class="from">You stopped it here. <button class="words" type="button">Carry on</button></p>`); const more = el.lastElementChild; $('button', more).onclick = () => { more.remove(); done?.(false); step(); }; ui.say('Stopped. What was written is kept.'); done?.(true); } };
+}
+
+/* The box. Grows with the text, sends with Enter, and its Send button becomes Stop while an answer is on its way. */
+function promptBox(host, o) {
+  host.innerHTML = `<form class="pb" novalidate><div class="tray" hidden></div><div class="pb__text"><div class="pb__back" aria-hidden="true"></div><textarea class="pb__in" rows="1" aria-label="${esc(o.label)}" placeholder="${esc(o.placeholder)}" spellcheck="true"></textarea></div>${o.inside ?? ''}<div class="pb__foot"><div class="pb__start">${o.start ?? ''}</div><span class="pb__count" hidden></span><div class="pb__end">${o.end ?? ''}<button class="ui-btn ui-btn--primary ui-btn--icon pb__send" aria-label="Send">${icon('arrow-up')}</button></div></div></form><div class="pb__note" role="status"></div>`;
+  const form = $('.pb', host), input = $('.pb__in', host), back = $('.pb__back', host), send = $('.pb__send', host), count = $('.pb__count', host), note = $('.pb__note', host), tray = $('.tray', host);
+  const touch = matchMedia('(pointer: coarse)'); let since = 0;
+  const box = {
+    form, input, send, tray, busy: false, blocked: false, limit: o.limit ?? 4000, marks: () => [],
+    get text() { return input.value.trim(); }, get over() { return Math.max(0, input.value.length - box.limit); },
+    set(text, caret = true) { input.value = text; if (caret) { input.focus({ preventScroll: true }); input.setSelectionRange(text.length, text.length); } box.draw(); },
+    note(html, kind = '') { note.className = `pb__note${kind ? ` is-${kind}` : ''}`; html = html.replaceAll('</span><button', '</span> <button'); if (note.innerHTML !== html) note.innerHTML = html; },
+    paint(marks = box.marks()) { let html = '', at = 0; for (const m of marks) { html += `${esc(input.value.slice(at, m.start))}<mark${m.style ? ` style="${m.style}"` : ''}>${esc(input.value.slice(m.start, m.end))}</mark>`; at = m.end; } back.innerHTML = `${html}${esc(input.value.slice(at))}\n`; back.scrollTop = input.scrollTop; },
+    draw() {
+      input.style.height = 'auto'; const h = input.scrollHeight; if (h) { input.style.height = `${Math.min(212, h)}px`; input.style.overflowY = h > 212 ? 'auto' : 'hidden'; }
+      const n = input.value.length; count.hidden = n < box.limit * .9; count.textContent = `${n.toLocaleString('en-AU')} of ${box.limit.toLocaleString('en-AU')}`; count.classList.toggle('is-bad', !!box.over);
+      if (box.busy) send.removeAttribute('aria-disabled'); else send.setAttribute('aria-disabled', !(input.value.trim() || box.canSendEmpty) || !!box.over || !!box.blocked);
+      box.paint(box.over ? [{ start: box.limit, end: n, style: 'background:color-mix(in oklab, var(--bad) 22%, var(--surface))' }] : box.marks());
+    },
+    work(on) { box.busy = on; since = Date.now(); send.classList.toggle('is-stop', on); send.classList.toggle('ui-btn--primary', !on); send.classList.toggle('ui-btn--icon', !on); send.innerHTML = on ? `${icon('stop')}<span>Stop</span>` : icon('arrow-up'); send.setAttribute('aria-label', on ? 'Stop' : 'Send'); box.draw(); },
+    submit() { if (box.busy) return o.whileBusy?.(box); if (!input.value.trim() && !box.canSendEmpty) return input.focus(); if (box.over || box.blocked) return o.refused?.(box); o.send?.(input.value.trim(), box); },
+    stop() { if (Date.now() - since > 600) o.stop?.(box); }, // a double press on Send must not land on Stop
+  };
+  form.onsubmit = (e) => { e.preventDefault(); if (box.busy) box.stop(); else box.submit(); };
+  input.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.isComposing || o.listOpen?.()) return; // an open list takes Enter and Escape
+    if (e.key === 'Enter' && !e.shiftKey && !touch.matches) { e.preventDefault(); if (!e.repeat) box.submit(); }
+    else if (e.key === 'Escape' && box.busy) { e.preventDefault(); box.stop(); }
+  });
+  input.addEventListener('input', () => { o.typed?.(box); box.draw(); });
+  input.addEventListener('scroll', () => { back.scrollTop = input.scrollTop; });
+  form.addEventListener('click', (e) => { if (!e.target.closest('button, a, input, textarea, .tray, [role]')) input.focus(); });
+  let w = 0; new ResizeObserver(() => { if (input.clientWidth !== w) { w = input.clientWidth; box.draw(); } }).observe(input);
+  box.draw(); return box;
+}
+const token = (o) => `<span class="ui-token${o.bad ? ' ui-token--bad' : ''}" data-id="${esc(o.id)}">${icon(o.icon, 'sm')}<span>${esc(o.name)}${o.small ? ` <small>${esc(o.small)}</small>` : ''}</span><button type="button" data-off aria-label="Remove ${esc(o.name)}">${icon('x', 'sm')}</button></span>`;
+
+/* ---- this option ---- */
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const PERIOD = { lastq: ['July to September 2026', range(6, 8)], thisq: ['October to December 2026, so far', range(9, 11)], last3: ['September to November 2026', range(8, 10)], thism: ['December 2026, so far', [11]], lastm: ['November 2026', [10]], thisy: ['January to December 2026, so far', range(0, 11)], fy: ['From 1 July 2026, so far', range(6, 11)] };
+MONTHS.forEach((m, i) => { PERIOD[`m${i}`] = [`${m} 2026${i === 11 ? ', so far' : ''}`, [i]]; });
+const NAMES = { period: 'Period', who: 'Customer', gst: 'Amounts', late: 'How late' }, GST = { ex: 'Without GST', inc: 'With GST' }, LATE = { 1: '1 day or more', 7: '7 days or more', 14: '14 days or more', 21: '21 days or more' };
+const ALWAYS = { lastq: 'the last quarter', thisq: 'this quarter', last3: 'the last 3 full months', thism: 'this month', lastm: 'last month', thisy: 'this calendar year', fy: 'this financial year' };
+const always = (f, v) => (f === 'period' ? ALWAYS[v] : f === 'who' && v !== 'all' ? v : label(f, v).toLowerCase().replace('gst', 'GST')); // a period is remembered as “this month”, not as December
+const label = (f, v) => ({ period: () => PERIOD[v][0], who: () => (v === 'all' ? 'All customers' : v), gst: () => GST[v], late: () => LATE[v] })[f]();
+/* What to offer in the menu: the other ways people mean the same words come first */
+const offer = (f, v, said) => ({ period: () => [...new Set([v, ...(/quarter/i.test(said) ? ['lastq', 'thisq', 'last3'] : /year/i.test(said) ? ['thisy', 'fy'] : []), 'thism', 'lastm', 'lastq', 'fy', 'thisy'])], who: () => (said && unsureWho(said) ? unsureWho(said) : ['all', ...BUYERS.map(([n]) => n)]), gst: () => ['ex', 'inc'], late: () => ['1', '7', '14', '21'] })[f]();
+const unsureWho = (word) => { const l = BUYERS.filter(([n]) => n.toLowerCase().startsWith(word.toLowerCase())); return l.length > 1 ? l.map(([n]) => n) : null; };
+/* Read the question. Each field gets a value, the words it came from, or nothing: then the default is used and shown as assumed. */
+function readIt(q) {
+  const t = q.toLowerCase(), topic = /sale|sell|sold|buy|bought|revenue|spen[dt]/.test(t) ? 'sales' : /owe|overdue|late|unpaid|outstanding/.test(t) ? 'owed' : null; if (!topic) return null;
+  const said = {}, hit = (f, re, v) => { const m = !said[f] && q.match(re); if (m) said[f] = { v, word: m[0].trim(), at: m.index + m[0].indexOf(m[0].trim()) }; };
+  if (topic === 'sales') {
+    hit('period', /(last|previous) quarter/i, 'lastq'); hit('period', /this quarter/i, 'thisq'); hit('period', /(last|past) (3|three) months/i, 'last3'); hit('period', /last month/i, 'lastm'); hit('period', /this month/i, 'thism'); hit('period', /financial year/i, 'fy'); hit('period', /this year|2026/i, 'thisy');
+    MONTHS.forEach((m, i) => hit('period', new RegExp(`\\b(${m}|${m.slice(0, 3)})\\b`, m === 'May' ? '' : 'i'), `m${i}`));
+    hit('gst', /\b(without|ex|excl\w*|before)\.? gst/i, 'ex'); hit('gst', /\b(with|inc\w*)\.? gst/i, 'inc');
+  } else { const m = q.match(/(more than|over|at least)? ?(\d+) days/i); if (m) said.late = { v: ['21', '14', '7', '1'].find((n) => +m[2] >= +n) ?? '1', word: m[0].trim(), at: m.index + (m[0].length - m[0].trimStart().length) }; }
+  const name = BUYERS.map(([n]) => n).sort((a, b) => b.length - a.length).find((n) => t.includes(n.toLowerCase())); if (name) said.who = { v: name, word: q.substr(t.indexOf(name.toLowerCase()), name.length), at: t.indexOf(name.toLowerCase()) };
+  else for (const [n] of BUYERS) { const w = n.split(' ')[n.startsWith('The ') ? 1 : 0], i = t.search(new RegExp(`\\b${w.toLowerCase()}\\b`)); if (i >= 0) { said.who = { v: unsureWho(w) ? null : n, word: q.substr(i, w.length), at: i }; break; } }
+  return { topic, said, fields: topic === 'sales' ? ['period', 'who', 'gst'] : ['late', 'who'] };
+}
+const USUAL = { period: 'thism', who: 'all', gst: 'ex', late: '1' }; let usual = {}, picked = {}, got = null, words = {}, timer, run;
+const value = (f) => picked[f] ?? got.said[f]?.v ?? (got.said[f] ? null : usual[f] ?? USUAL[f]);
+const box = promptBox($('#dock'), {
+  label: 'Your question', placeholder: 'How much did we sell last month?',
+  inside: '', typed: () => { box.paint([]); clearTimeout(timer); timer = setTimeout(draw, 350); }, whileBusy: () => box.note('An answer is being written. Stop it first, or wait a moment.'), stop: () => run?.stop(),
+  send(text) {
+    clearTimeout(timer); draw(); const open = got?.fields.find((f) => value(f) === null); if (open) { box.note(`${icon('info', 'sm')}<span>Choose which ${got.said[open].word} you mean, then send.</span>`, 'warn'); return $(`[data-f="${open}"]`).click(); }
+    const keep = got && { picked: { ...picked } }, blocks = got ? reply() : answer(text);
+    box.set(''); picked = {}; words = {}; draw(); box.work(true);
+    run = ask($('#talk'), text, { blocks, doing: keep ? 'Adding up your invoices' : undefined, done: (end) => { box.work(!end); if (end && keep) again(text, keep.picked); } });
+  },
+});
+$('.pb', $('#dock')).insertAdjacentHTML('beforeend', '<div class="uses" id="uses" role="group" aria-labelledby="uses-h" hidden></div>');
+box.marks = () => (got ? got.fields.filter((f) => got.said[f] && !picked[f]).map((f) => ({ start: got.said[f].at, end: got.said[f].at + got.said[f].word.length })).sort((a, b) => a.start - b.start) : []);
+function reply() {
+  const v = Object.fromEntries(got.fields.map((f) => [f, value(f)])), who = v.who === 'all' ? null : v.who;
+  if (got.topic === 'owed') { const l = OVERDUE.filter((i) => i.late >= +v.late && (!who || i.who === who)), s = l.reduce((n, i) => n + i.sum, 0); return l.length ? [`**${l.length} ${l.length === 1 ? 'invoice is' : 'invoices are'} late, ${money(s)} in all.**`, { rows: l.slice(0, 3).map((i) => [i.who, `${i.no}, ${days(i.late)} late`, money(i.sum)]) }, { from: `Used: ${label('late', v.late)} late, ${label('who', v.who).toLowerCase() === 'all customers' ? 'all customers' : v.who}${l.length > 3 ? `. The 3 latest of ${l.length}` : ''}` }] : [`**Nothing is that late${who ? ` for ${who}` : ''}.**`, { from: `Used: ${label('late', v.late)}` }]; }
+  const k = v.gst === 'inc' ? 1.1 : 1, m = PERIOD[v.period][1], of = (l) => l.reduce((n, i) => n + sales(i, who), 0) * k, total = of(m), top = who || m.length > 1 ? m.map((i) => [`${MONTHS[i]}${i === 11 ? ', so far' : ''}`, who ?? 'All customers', of([i])]) : BUYERS.map(([n]) => [n, MONTHS[m[0]], sales(m[0], n) * k]).sort((a, b) => b[2] - a[2]);
+  return [`**${who ? `${who} bought ${money(total)} worth` : `Sales came to ${money(total)}`}.**`, { rows: top.slice(0, 6).map(([a, b, c]) => [a, b, money(c)]) }, { from: `Used: ${label('period', v.period)}, ${who ?? 'all customers'}, ${v.gst === 'inc' ? 'with' : 'without'} GST` }];
+}
+function again(text, values) { const el = $('#talk').lastElementChild; $('.from', el)?.insertAdjacentHTML('beforeend', ' <button class="words" type="button">Change and ask again</button>'); const b = $('.from button', el); if (b) b.onclick = () => { box.set(text); got = readIt(text); words = Object.fromEntries(Object.entries(got.said).map(([f, s]) => [f, s.word])); picked = values; draw(); $('.use .ui-btn')?.focus(); }; }
+function draw() {
+  const q = box.input.value; got = readIt(q); const el = $('#uses');
+  if (got) for (const f of got.fields) { const w = got.said[f]?.word; if (w !== words[f]) { if (w) delete picked[f]; words[f] = w; } } // new words win over an earlier choice
+  el.hidden = !got; box.note(got ? '' : q.trim() ? '<span>Nothing to set for this question.</span>' : '<span>What it will use for your question shows here before you send.</span>');
+  if (got) {
+    const free = got.fields.filter((f) => !got.said[f] && !picked[f] && !usual[f]).length, html = `<h2 id="uses-h">It will use</h2>${got.fields.map((f) => { const v = value(f), s = got.said[f]; return `<div class="use"><span id="k-${f}">${NAMES[f]}</span><button class="ui-btn ui-btn--sm" type="button" data-f="${f}" aria-haspopup="menu"><span>${v === null ? `Which ${esc(s.word)}?` : esc(label(f, v))}</span>${icon('chevron-down', 'sm')}</button><span class="use__why">${v === null ? '<span class="ui-badge ui-badge--warn">Choose one</span>' : picked[f] ? 'You chose this' : s ? `From “${esc(s.word)}”` : usual[f] ? 'Your usual' : '<span class="ui-badge ui-badge--accent">Assumed</span>'}</span></div>`; }).join('')}`;
+    if (el.dataset.is !== html) { const at = document.activeElement?.dataset?.f; el.innerHTML = html; el.dataset.is = html; $$('.use .ui-btn', el).forEach((b) => b.setAttribute('aria-label', `${NAMES[b.dataset.f]}: ${b.textContent.trim()}, ${b.nextElementSibling.textContent}. Change`)); if (at) $(`[data-f="${at}"]`, el)?.focus(); ui.say(free ? `It will assume ${got.fields.filter((f) => !got.said[f] && !picked[f] && !usual[f]).map((f) => label(f, value(f))).join(', ')}` : 'Nothing is assumed'); }
+  } else el.dataset.is = '';
+  box.draw();
+}
+$('#uses').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-f]'); if (!b) return; const f = b.dataset.f, v = value(f), said = got.said[f]?.word ?? '', m = $('#opts');
+  m.setAttribute('aria-label', NAMES[f]);
+  m.innerHTML = `<div class="ui-menu__label">${NAMES[f]}</div>${offer(f, v, said).filter((x) => x !== null).map((x) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${x === v}" data-v="${esc(x)}">${icon('check')}<span>${esc(label(f, x))}</span></button>`).join('')}${v === null || !always(f, v) ? '' : `<div class="ui-menu__sep"></div><button class="ui-menu__item" role="menuitemcheckbox" aria-checked="${usual[f] === v}" data-usual>${icon('check')}<span>Always use ${esc(always(f, v))} when I do not say</span></button>`}`;
+  ui.show(m, b); $('[aria-checked="true"], .ui-menu__item', m).focus({ focusVisible: false });
+  m.onclick = (ev) => { const o = ev.target.closest('[data-v]'), u = ev.target.closest('[data-usual]'); if (o) { picked[f] = o.dataset.v; draw(); $(`[data-f="${f}"]`)?.focus(); } if (u) { if (usual[f] === v) delete usual[f]; else usual[f] = v; draw(); m.hidePopover(); $(`[data-f="${f}"]`)?.focus(); ui.toast(usual[f] ? `Used from now on: ${always(f, v)}` : 'No longer your usual'); } };
+});
+const start = () => {
+  $('#talk').innerHTML = ''; usual = {}; picked = {}; words = {}; box.input.value = 'How much did we sell last quarter?';
+  if (ui.state === 'nothing-typed') box.input.value = '';
+  if (ui.state === 'which-one') box.input.value = 'What did Tran buy in November, including GST?';
+  if (ui.state === 'your-usual') usual = { gst: 'inc', who: 'Marchetti Catering' };
+  if (ui.state === 'answered') { got = readIt(box.input.value); const q = box.input.value; ask($('#talk'), q, { now: true, blocks: reply() }); again(q, {}); box.input.value = ''; }
+  draw();
+};
+document.addEventListener('ui:state', start); addEventListener('DOMContentLoaded', start);
+</script>
+</body>
+</html>

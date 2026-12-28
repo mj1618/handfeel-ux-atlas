@@ -32,7 +32,7 @@
   .sw .ui-two small { font-size: var(--fs-13); }
   @media (max-width: 767px) {
     .stagebox { padding: 0; }
-    .frame { display: block; height: auto; min-height: 100dvh; border: 0; border-radius: 0; }
+    .frame { display: block; height: auto; min-height: 100dvh; border: 0; border-radius: 0; overflow: visible; }
     .side { display: none; } .body { overflow: visible; }
     .bar { display: flex; align-items: center; gap: 4px; min-height: 56px; padding: 0 8px; border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 5; }
     .pg { padding: 20px 16px 40px; }
@@ -60,7 +60,7 @@
     .find[popover]:popover-open { display: flex; flex-direction: column; } .find[popover]::backdrop { background: color-mix(in srgb, var(--strong) 44%, transparent); }
     .find .ui-listbox { flex: 1; min-height: 0; max-height: none; } .find .ui-option { min-height: 52px; } .find__head { height: 56px; flex: none; } .find__head input { font-size: 16px; }
     .find__foot { flex: none; padding: 8px; } .find__foot .ui-btn { min-height: 44px; }
-    .all .is-star { display: none; } .all .ui-toolbar .ui-control { flex: 1 0 100%; max-width: none; } .all .co { min-height: 44px; }
+    .all .is-star { display: none; } .all .ui-toolbar .ui-control { flex: 1 0 100%; max-width: none; } .all .co { min-height: 44px; } .all .ui-table td[data-m="meta"] { text-align: left; padding-left: 34px; }
   }
 </style>
 </head>
@@ -121,7 +121,7 @@ function pageHtml(id, page) {
   if (page === 'bills') return top_(id, 'Bills', pay.length ? `${count(pay.length, 'bill')} to pay this week, ${total(pay)}.` : 'Nothing to pay this week.') + table(['Supplier', 'Due', '#Amount', 'Status'], b.bills);
   return top_(id, 'Payroll', 'The next pay day is 31 December.') + table(['Pay run', 'Pay day', '#Amount', 'Status'], b.payroll);
 }
-const navHtml = (page) => `<nav aria-label="Main"><ul class="ui-nav">${Object.entries(PAGES).map(([p, [name, icon]]) => `<li><a class="ui-nav__item" href="#${p}" data-page="${p}"${p === page ? ' aria-current="page"' : ''}>${ui.icon(icon)}<span>${name}</span></a></li>`).join('')}</ul></nav>`;
+const navHtml = (page) => `<nav aria-label="Main"><ul class="ui-nav">${Object.entries(PAGES).filter(([p]) => !CO[app.co].no?.includes(p)).map(([p, [name, icon]]) => `<li><a class="ui-nav__item" href="#${p}" data-page="${p}"${p === page ? ' aria-current="page"' : ''}>${ui.icon(icon)}<span>${name}</span></a></li>`).join('')}</ul></nav>`;
 
 /* Go somewhere. The same page in the other company if it has one, its Home if not. */
 const app = { co: 'fitzroy', page: 'invoices', draw() {} };
@@ -130,7 +130,7 @@ function go(id, page = app.page, { focus = true, quiet } = {}) {
   if (lost) page = 'home'; $$('.ui-toast').forEach((x) => x.remove());
   Object.assign(app, { co: id, page }); app.draw();
   $('.pg').innerHTML = pageHtml(id, page); $('.body').scrollTop = 0; document.title = `${PAGES[page][0]}, ${full(id)}`;
-  if (lost) { $('.pg__top').insertAdjacentHTML('afterend', `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p>${esc(CO[id].name)} does not use Payroll here, so this is its Home.</p></div></div>`); }
+  if (lost) { $('.pg__top').insertAdjacentHTML('afterend', `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p>${esc(CO[id].name)} does not use Payroll, so this is its Home.</p></div></div>`); }
   if (quiet) return;
   if (had) ui.toast(`Your invoice draft is kept in ${full(had)}`, { action: 'Go back', onAction: () => go(had, 'invoices') });
   if (moved) ui.say(`Now in ${full(id)}, ${PAGES[page][0]}`);

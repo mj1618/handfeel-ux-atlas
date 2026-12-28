@@ -44,7 +44,7 @@ Rebuild it with the product's own components.
 - Default: four figures.
 - Loading: names and lines are there, each figure is a grey bar of its final size. The fields cannot be pressed yet. Nothing moves when the figures arrive.
 - One missing: that field shows a question mark and On order: try again. The others work. A press tries only that one again. Never show 0 for a figure that could not be read.
-- Zero: pressing it says Nothing is out of stock, and if you have just cleared it, how many were reordered.
+- Zero: pressing it says Nothing is out of stock. If you have just reordered them: Nothing left to reorder. 6 products now on order.
 
 ## Keyboard
 
@@ -85,8 +85,8 @@ Two by two instead of a row that scrolls, because a hidden figure tells nothing.
 
 ## Tested by agents, not by people
 
-- Feel: The numbers tell you where to go, and pressing one takes you there.
-- Reached 8 of 10 goals, 1.4 presses on average, ease 4.8 of 7
-- Easy: Two presses from the red 6 to all six reordered, with Undo; One press to the 9 items on their way
-- Hard: On a phone the header is 203 px high, and the first row starts about 400 px down an 844 px screen; From row 40 the header is out of reach
+- Feel: The red number draws the eye, and pressing it leads straight to the job.
+- Reached 4 of 10 goals, 1.3 presses on average, ease 3.8 of 7
+- Easy: Two presses from the red 6 to all 6 ordered, with Undo; Switching between the groups took one press each and the header did not move
+- Hard: On a phone the header is 203 px high and the first row starts 379 px down; At the end of the list the header is out of reach
 - Verdict: ship

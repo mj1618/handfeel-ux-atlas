@@ -73,7 +73,7 @@ function head() {
   el('lead').textContent = phase === 'ready' ? 'Any that look wrong are held for you. The rest still go.'
     : phase === 'running' ? `${s} of 200 sent${way}${h ? `, ${h} held for you` : ''}`
     : phase === 'stopped' ? `Stopped. ${s} sent${way}, ${wait} not sent yet${h ? `, ${h} held for you` : ''}.`
-    : h ? `${s} sent today${way}, ${h} held because ${h === 1 ? 'it looks' : 'they look'} wrong.` : going ? `${s} sent, ${going} on the way.` : `All 200 dealt with. ${s} sent${out ? `, ${out} left out` : ''}.`;
+    : h ? `${s} sent${way}, ${h} held${going ? '' : ` because ${h === 1 ? 'it looks' : 'they look'} wrong`}.` : going ? `${s} sent, ${going} on the way.` : `All 200 dealt with. ${s} sent${out ? `, ${out} left out` : ''}.`;
   const acts = phase === 'ready' ? '<button type="button" class="ui-btn ui-btn--primary" id="go">Send 200 invoices</button>' : phase === 'running' ? '<button type="button" class="ui-btn" id="stop">Stop sending</button>' : phase === 'stopped' ? `<button type="button" class="ui-btn ui-btn--primary" id="go">Send the other ${wait}</button>` : '';
   if (el('actions').src !== acts) el('actions').innerHTML = el('actions').src = acts; // drawing Stop again at every step would swallow the press on it and drop the focus
   el('held-title').textContent = h ? `${h} held for you` : 'Nothing is held any more'; el('held-part').hidden = !asked().length;
@@ -82,7 +82,7 @@ function item(r) {
   const li = document.createElement('li'), d = r.doubt; li.dataset.id = r.id;
   const who = `<div class="who"><b>${ui.escape(r.name)}</b><span class="ui-num">${r.no}, ${money(r.now ?? r.rent)}</span></div>`;
   if (r.state === 'held') {
-    li.innerHTML = `${who}<div class="ask"><h3>${ui.icon('pause', 'sm')}<span>${d.ask}</span></h3><p>${d.facts}</p><div class="acts">${d.mail ? `<input class="ui-input" id="mail" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="Email address" aria-label="Email address for ${ui.escape(r.name)}"><button type="button" class="ui-btn" data-mail>Save and send</button>` : d.ways.map((w, i) => `<button type="button" class="ui-btn" data-way="${i}">${w[0]}</button>`).join('')}<button type="button" class="ui-btn ui-btn--ghost" data-out>Leave out</button></div></div>`;
+    li.innerHTML = `${who}<div class="ask"><h3>${ui.icon('pause', 'sm')}<span>${d.ask}</span></h3><p>${d.facts}</p><div class="acts">${d.mail ? `<input class="ui-input" id="mail" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="Email address" aria-label="Email address for ${ui.escape(r.name)}" value="${ui.escape(r.typed ?? '')}"><button type="button" class="ui-btn" data-mail>Save and send</button>` : d.ways.map((w, i) => `<button type="button" class="ui-btn" data-way="${i}">${w[0]}</button>`).join('')}<button type="button" class="ui-btn ui-btn--ghost" data-out>Leave out</button></div></div>`;
     li.setAttribute('aria-label', `${r.name}, held`);
   } else {
     const good = r.state !== 'out';
@@ -108,7 +108,7 @@ el('held').addEventListener('click', (e) => {
 function mail(r) {
   const i = el('mail'), bad = mailOk(i.value); $('.ui-error', i.parentNode)?.remove();
   if (bad) { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', 'mail-err'); i.parentNode.insertAdjacentHTML('beforeend', `<p class="ui-error" id="mail-err">${ui.icon('alert', 'sm')}<span>${bad}</span></p>`); return i.focus(); }
-  decide(r, `To ${i.value.trim()}`);
+  r.typed = i.value.trim(); decide(r, `To ${r.typed}`); // Undo brings it back
 }
 el('held').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'mail') mail(all[e.target.closest('[data-id]').dataset.id]); });
 el('held').addEventListener('input', (e) => { if (e.target.id === 'mail' && e.target.hasAttribute('aria-invalid') && !mailOk(e.target.value)) { e.target.removeAttribute('aria-invalid'); el('mail-err')?.remove(); } });

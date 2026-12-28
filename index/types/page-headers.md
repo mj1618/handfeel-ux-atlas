@@ -31,17 +31,17 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Title with primary action (`title-and-action`)
 
-The page title on the left, one main button on the right, the rest in a menu. Best for: Nearly every page: lists, settings, anything with one obvious thing to start. Avoid when: Nothing can be done on the page: then show the title alone. For one order, customer or invoice, see record pages. In the test: Quiet and predictable. You see the button at once and nothing else asks for attention.
+The page title on the left, one main button on the right, the rest in a menu. Best for: Nearly every page: lists, settings, anything with one obvious thing to start. Avoid when: Nothing can be done on the page: then show the title alone. For one order, customer or invoice, see record pages. In the test: Quiet and predictable. The button is seen at once, and nothing else asks for attention.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-and-action.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-and-action.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-and-action-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-and-action.html)
 
 ### 2. Page header with tabs (`title-with-tabs`)
 
-Title and tabs in one block. The main button changes with the tab you are on. Best for: Two to six sections of one subject: products, deliveries, returns, suppliers. Avoid when: There is one section, or the sections are steps to be done in order. In the test: Everything about the subject is one press away, and the button always fits what you see.
+Title and tabs in one block. The main button changes with the tab you are on. Best for: Two to six sections of one subject: products, deliveries, returns, suppliers. Avoid when: There is one section, or the sections are steps to be done in order. In the test: Four lists on one subject, one press apart, and the button always names what it adds.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-with-tabs.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-with-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-with-tabs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-with-tabs.html)
 
 ### 3. Page header with key figures (`title-with-figures`)
 
-Up to four counts under the title. Press one to filter the list to those rows. Best for: Lists where a few counts steer the day: out of stock, late, unpaid. Avoid when: The figures are only interesting. If nobody acts after reading one, it belongs in a report. In the test: The numbers tell you where to go, and pressing one takes you there.
+Up to four counts under the title. Press one to filter the list to those rows. Best for: Lists where a few counts steer the day: out of stock, late, unpaid. Avoid when: The figures are only interesting. If nobody acts after reading one, it belongs in a report. In the test: The red number draws the eye, and pressing it leads straight to the job.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-with-figures.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-with-figures.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-with-figures-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-with-figures.html)
 
 ### 4. Status headline header (`title-answers`)
@@ -51,12 +51,12 @@ The heading says what needs doing now, with one button that does it. Best for: P
 
 ### 5. Sticky header that shrinks (`shrinks-and-stays`)
 
-Scroll down and the header stays on top as one slim line with the main button. Best for: Long lists and forms whose action is needed anywhere: add, save, finish a stock count. Avoid when: The page is shorter than about three screens, or something else is already stuck to the top. In the test: Scrolling costs nothing: title, progress and button stay with you.
+Scroll down and the header stays on top as one slim line with the main button. Best for: Long lists and forms whose action is needed anywhere: add, save, finish a stock count. Avoid when: The page is shorter than about three screens, or something else is already stuck to the top. In the test: Scrolling costs nothing: the title and the button stay with you.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/shrinks-and-stays.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/shrinks-and-stays.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/shrinks-and-stays-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/shrinks-and-stays.html)
 
 ### 6. Title as view switcher (`title-is-a-menu`)
 
-Press the title to change the view, press the month to change the period. Best for: One table looked at in different ways all day: saved views, boards, sales by period. Avoid when: The page never varies, or people need to see all views at once to know that they exist. In the test: The heading reads as a plain statement of what you see, and both halves answer a press.
+Press the title to change the view, press the month to change the period. Best for: One table looked at in different ways all day: saved views, boards, sales by period. Avoid when: The page never varies, or people need to see all views at once to know that they exist. In the test: The heading states exactly what you see, and both halves answer a press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-is-a-menu.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-is-a-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-is-a-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-is-a-menu.html)
 
 ## Pitfalls
@@ -68,7 +68,7 @@ Press the title to change the view, press the month to change the period. Best f
 - A main button greyed out for people without permission, with no word about who has it.
 - The header changes height when the data arrives, and the row somebody was about to press moves.
 - Figures nobody acts on. They push the list down every day for nothing.
-- A sticky header that hides the field the keyboard has just moved to.
+- A sticky header that hides the field the keyboard has just moved to. Fixing it with scroll padding on the page brings a new fault: the list scrolls when the keyboard moves between two buttons of the stuck header.
 - A button disappears after a press and its neighbour slides under the pointer, so a double press hits the wrong one.
 - More than one first-level heading on the page.
 
@@ -76,28 +76,28 @@ Press the title to change the view, press the month to change the period. Best f
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for An ordinary page with one obvious action: **Title with primary action**. First press right at both widths, and the lowest header: 32 px on a desktop, 40 px on a phone.
-- Best for A subject with several sections: **Page header with tabs**. The only one that listed deliveries with supplier and date after one press.
-- Best for A list where counts decide the work: **Page header with key figures**. Two presses to reorder all six, one press to see the nine on order. It was good at both, the headline only at the first.
-- Best for The same question every morning: **Status headline header**. One press reordered all six, the fewest presses of any option.
-- Best for Long lists and long forms: **Sticky header that shrinks**. The only option where a new item could be started from row 40 without scrolling back.
-- Best for Looking at one table by view and by month: **Title as view switcher**. The only option that could show last month for one range, in four presses.
+- Best for An ordinary page with one obvious action and a few others: **Title with primary action**. The only one with the file one press away on a desktop, and the lowest header: 32 px, or 40 px on a phone.
+- Best for One subject with several sections: **Page header with tabs**. Each section, with its own main button, was one press away. No other option leads to another section.
+- Best for A list where counts decide the work: **Page header with key figures**. Two presses ordered all 6 that had run out, and one press each showed the 8 low on stock and the 9 on order.
+- Best for The same question every morning: **Status headline header**. The answer was there without a press, and one press ordered all 6: the fewest of any option.
+- Best for Long lists and long forms: **Sticky header that shrinks**. The only option where something new could be added from the last row. In the others the button was 749 px or more above the screen.
+- Best for One table looked at by view and by month: **Title as view switcher**. The only option that showed what sold best last month, in two presses at both widths.
 
 Goals:
-1. Put a new item in the range.
-2. Find out what has run out completely, and buy more of all of it.
-3. See what is coming from suppliers this week, and on which day.
-4. Hard: about forty rows down, start a new item without giving up your place.
-5. See how things for cooking sold in the month before this one.
+1. Something new joins the range: put it in, with its price.
+2. Find out what you have completely run out of, and get more of all of it on the way.
+3. Take the whole list away as a spreadsheet file.
+4. See what sold best last month.
+5. Hard: at the very end of what is listed, start putting something new in without losing your place.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Title with primary action | 3/5 | 1.8 | 2/5 | 3.2 | 3/5 | 1.8 | 2/5 | 3.2 | 2 |
-| Page header with tabs | 3/5 | 1.2 | 3/5 | 4.2 | 3/5 | 1.2 | 3/5 | 4.2 | 0 |
-| Page header with key figures | 4/5 | 1.4 | 4/5 | 4.8 | 4/5 | 1.4 | 4/5 | 4.8 | 0 |
-| Status headline header | 4/5 | 1.6 | 3/5 | 3.8 | 4/5 | 1.6 | 3/5 | 3.8 | 0 |
-| Sticky header that shrinks | 3/5 | 1.2 | 2/5 | 4.2 | 3/5 | 1.2 | 2/5 | 4.2 | 2 |
-| Title as view switcher | 3/5 | 2.6 | 3/5 | 3.6 | 3/5 | 2.6 | 3/5 | 3.6 | 2 |
+| Title with primary action | 2/5 | 1.2 | 3/5 | 4 | 2/5 | 1.6 | 3/5 | 3.8 | 2 |
+| Page header with tabs | 1/5 | 1.4 | 2/5 | 3 | 1/5 | 1.6 | 2/5 | 3 | 4 |
+| Page header with key figures | 2/5 | 1.2 | 2/5 | 3.8 | 2/5 | 1.4 | 2/5 | 3.8 | 2 |
+| Status headline header | 2/5 | 1 | 2/5 | 3.6 | 2/5 | 1.2 | 2/5 | 3.6 | 2 |
+| Sticky header that shrinks | 3/5 | 2.2 | 4/5 | 4.6 | 3/5 | 2.2 | 4/5 | 4.6 | 2 |
+| Title as view switcher | 2/5 | 1.4 | 3/5 | 4.4 | 2/5 | 1.4 | 3/5 | 4.4 | 0 |
 
 ## Often used with it
 

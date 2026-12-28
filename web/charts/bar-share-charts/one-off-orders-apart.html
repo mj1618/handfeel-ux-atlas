@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bars with one-off orders marked: sales by category</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head > div:first-child { flex: 1 1 380px; min-width: 0; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .tools .ui-choice { align-items: center; gap: var(--sp-2); min-height: var(--h-md); } .tools .ui-choice > .ui-switch { order: 0; margin: 0; }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; max-width: 76ch; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .head { flex-direction: column; } .head > div:first-child { flex: none; } }
+  /* A chart made of rows: a real table, so the numbers are the chart. */
+  .bars { display: block; width: 100%; } .bars :is(thead, tbody, tfoot) { display: block; }
+  .bars tr { display: grid; grid-template-columns: var(--cols); align-items: center; column-gap: var(--sp-4); min-height: 36px; padding: 0 var(--sp-2); margin: 0 calc(-1 * var(--sp-2)); border-radius: var(--r-sm); }
+  .bars tbody tr:hover { background: var(--wash-1); } .bars :is(th, td) { padding: 0; font-weight: var(--fw-regular); text-align: left; min-width: 0; line-height: 20px; }
+  .bars thead tr { min-height: 28px; color: var(--text-muted); font-size: var(--fs-13); } .bars .is-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bars tfoot tr { border-top: 1px solid var(--line-press); border-radius: 0; margin-top: var(--sp-1); min-height: 44px; } .bars tfoot :is(th, td) { font-weight: var(--fw-strong); } .bars .soft { color: var(--text-muted); }
+  .track { position: relative; height: 20px; } .track > * { position: absolute; top: 0; height: 100%; } .bar { background: var(--c1); border-radius: 0 3px 3px 0; } .bar.is-below { border-radius: 3px 0 0 3px; } .bar.is-rest { background: color-mix(in oklab, var(--text-muted) 55%, var(--surface)); }
+  .zero { width: 1px; background: var(--line-field); top: -8px !important; height: calc(100% + 16px) !important; }
+  @media (max-width: 640px) { .bars tr { padding: var(--sp-2); row-gap: 6px; } .bars thead { display: none; } .track { height: 12px; } .zero { top: -4px !important; height: calc(100% + 8px) !important; } }
+
+  /* this option */
+  .bars { --cols: 24px 192px minmax(0, 1fr) 176px; } .bars .place { color: var(--text-muted); font-variant-numeric: tabular-nums; } .bars .is-num { display: flex; justify-content: flex-end; gap: var(--sp-2); }
+  .once { background: repeating-linear-gradient(135deg, var(--c2) 0 3px, color-mix(in oklab, var(--c2) 22%, var(--surface)) 3px 7px); border-radius: 0 3px 3px 0; margin-left: 2px; } .once.is-out { background: none; border: 1px dashed var(--line-field); border-left: 0; }
+  .value { font-weight: var(--fw-medium); white-space: nowrap; line-height: 20px; padding-left: var(--sp-2); font-variant-numeric: tabular-nums; }
+  .moved { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  .key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-4); margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: 6px; } .key i { width: 16px; height: 10px; background: var(--c1); } .key i.once { margin: 0; background: repeating-linear-gradient(135deg, var(--c2) 0 2px, color-mix(in oklab, var(--c2) 22%, var(--surface)) 2px 5px); } .key i.once.is-out { background: none; border: 1px dashed var(--line-field); }
+  .orders { border-top: 1px solid var(--line-press); padding-top: var(--sp-4); } .orders .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); margin-bottom: var(--sp-1); } .orders h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .orders .rule { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); }
+  .list { list-style: none; margin: 0; padding: 0; } .list li + li { border-top: 1px solid var(--line); } .list label { display: grid; grid-template-columns: 20px minmax(0, 1.4fr) minmax(0, 1fr) 88px; align-items: center; gap: var(--sp-3); min-height: 44px; cursor: pointer; } .list .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: var(--fw-medium); } .none { margin: var(--sp-3) 0; color: var(--text-muted); }
+  .m { display: none; }
+  @media (max-width: 640px) { .bars { --cols: 20px minmax(0, 1fr) auto; } .bars tr { column-gap: 6px; } .bars tr > :nth-child(3) { grid-row: 2; grid-column: 1 / -1; } .bars tr > :nth-child(4) { grid-column: 3; } .bars .value { display: none; } .m { display: inline; font-weight: var(--fw-medium); } .bars tfoot tr > :nth-child(3) { display: none; } .bars .moved { display: none; } .bars tr[data-moved] .place { color: var(--text); font-weight: var(--fw-strong); } .list label { grid-template-columns: 20px minmax(0, 1fr) 80px; min-height: 60px; } .list .cat { display: none; } .bars .is-num > span:last-child { min-width: 44px; } }
+  .cm { display: none; } @media (max-width: 640px) { .cm { display: inline; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section class="card" aria-labelledby="t">
+    <header class="head"><div><h1 id="t"></h1><p>Net sales by category, 1 January to 28 December 2026</p></div>
+      <div class="tools"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="out"><span>Leave out one-off orders</span></label></div></header>
+    <p class="key" id="key"></p>
+    <table class="bars" id="chart" role="table" aria-labelledby="t"><thead role="rowgroup"><tr role="row"><th role="columnheader"><span class="ui-sr">Place</span></th><th role="columnheader">Category</th><th role="columnheader">Net sales</th><th role="columnheader" class="is-num">Change on 2025</th></tr></thead><tbody role="rowgroup"></tbody><tfoot role="rowgroup"></tfoot></table>
+    <section class="orders" aria-labelledby="o"><div class="top"><h2 id="o"></h2><div class="rule"><label for="min">Mark single orders over</label><span class="ui-select ui-select--sm"><select id="min"><option value="8000">$8,000</option><option value="15000" selected>$15,000</option><option value="50000">$50,000</option><option value="100000">$100,000</option></select></span></div></div><ul class="list" id="list"></ul><p class="none" id="none" hidden></p></section>
+  </section>
+</main>
+
+<script>
+  /* An online homewares shop: net sales from 1 January to 28 December, this year and the same days last year.
+     Every option of this type uses these numbers. Category, [by channel], [kinds with [product, 2026, 2025]]. */
+  const SHOP = [
+    ['Cookware', [178308, 52675, 71686, 8984, 6335], [['Pots and pans', [['Cast iron casserole, 26 cm', 74209, 55981], ['Stainless steel saucepan set', 49804, 43148], ['Carbon steel frying pan', 45516, 32203], ['Stockpot, 8 litres', 21436, 23840]]], ['Baking', [['Enamel roasting tray', 32158, 27548], ['Loaf tin, set of 2', 18671, 16569], ['Ceramic pie dish', 16448, 17056]]], ['Knives and boards', [['Chef\'s knife, 20 cm', 34088, 26753], ['Oak chopping board', 25658, 18917]]]]],
+    ['Bed linen', [143826, 31103, 21805, 62623, 2650], [['Duvet covers', [['Washed linen duvet cover, queen', 86846, 54031], ['Cotton percale duvet cover', 48223, 49758]]], ['Sheets', [['Linen fitted sheet, queen', 60411, 39200], ['Cotton flat sheet', 28070, 29739]]], ['Pillowcases', [['Linen pillowcase, set of 2', 38457, 32230]]]]],
+    ['Lighting', [103099, 56435, 46159, 4040, 4274], [['Table lamps', [['Ceramic table lamp', 56065, 60156], ['Rechargeable lamp', 41821, 29624]]], ['Pendants', [['Paper pendant, 45 cm', 46235, 58332], ['Glass pendant', 31732, 36424]]], ['Floor lamps', [['Tripod floor lamp', 38154, 36485]]]]],
+    ['Tableware', [84025, 43608, 45859, 8780, 3715], [['Plates and bowls', [['Stoneware dinner plate, set of 4', 56165, 47016], ['Pasta bowl, set of 4', 39788, 30081]]], ['Glasses', [['Tumbler, set of 6', 29128, 28381], ['Wine glass, set of 6', 24336, 25105]]], ['Mugs and cups', [['Stoneware mug', 36570, 27396]]]]],
+    ['Storage and laundry', [88826, 18728, 33330, 4177, 2946], [['Baskets', [['Seagrass basket, large', 47207, 34092], ['Wire basket', 18780, 19633]]], ['Laundry', [['Linen laundry hamper', 37609, 28685], ['Drying rack, folding', 26421, 20108]]], ['Jars', [['Glass storage jar, 1 litre', 17990, 14507]]]]],
+    ['Cushions and throws', [54263, 24002, 10097, 30156, 2454], [['Cushions', [['Linen cushion cover, 50 cm', 42774, 37160], ['Velvet cushion cover', 21108, 24802]]], ['Throws', [['Wool throw', 39195, 30080], ['Cotton throw', 17895, 15858]]]]],
+    ['Kitchen tools and textiles', [50046, 24350, 25607, 1961, 2074], [['Tools', [['Kitchen scales', 24326, 23170], ['Measuring set', 15162, 13934], ['Pepper mill', 23110, 21811]]], ['Textiles', [['Linen tea towel, set of 3', 26142, 24675], ['Canvas apron', 15298, 13389]]]]],
+    ['Bathroom', [51653, 14593, 11936, 3134, 1658], [['Towels', [['Waffle bath towel', 37212, 30118], ['Hand towel, set of 2', 19573, 17669]]], ['Accessories', [['Soap dish and dispenser', 14211, 12751], ['Bath mat', 11978, 10427]]]]],
+    ['Rugs', [24171, 14856, 1953, 19741, 1266], [['Wool', [['Flatwoven wool rug, 160 × 230 cm', 33426, 45094]]], ['Jute', [['Round jute rug', 18086, 20400], ['Jute hall runner', 10475, 13479]]]]],
+    ['Candles and home fragrance', [29263, 20503, 5989, 1101, 1164], [['Candles', [['Soy candle, 220 g', 31233, 0], ['Dinner candles, box of 6', 10278, 0]]], ['Fragrance', [['Reed diffuser', 16509, 0]]]]],
+    ['Outdoor dining and picnic', [14483, 4271, 2696, 206, 218], [['Outdoor', [['Picnic blanket, waterproof', 12356, 4036], ['Enamel plate, set of 4', 9518, 0]]]]],
+    ['Discontinued lines', [-2310, -870, 0, 0, 0], [['Refunds on old stock', [['Glass teapot (recalled)', -3180, 14620]]]]],
+  ];
+  const CHANNELS = [['Online store', 647994], ['Fitzroy shop', 311502], ['Marketplaces', 199758], ['Trade customers', 140254], ['Phone orders', 36963]]; // with 2025
+  const sum = (list, k = 'v') => list.reduce((t, x) => t + (k === null ? x : x[k]), 0), group = (name, parts, more) => ({ name, v: sum(parts), was: sum(parts, 'was'), parts, ...more });
+  const CATS = SHOP.map(([name, by, kinds]) => group(name, kinds.map(([kind, items]) => group(kind, items.map(([n, v, was]) => ({ name: n, v, was, kind, cat: name })))), { by }));
+  const PRODUCTS = CATS.flatMap((c) => c.parts.flatMap((k) => k.parts)), TOTAL = sum(CATS), WAS = sum(CATS, 'was');
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const dollars = (n) => `${n < 0 ? '−' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`, signed = (n) => (n > 0 ? '+' : '') + dollars(n), tick = (n) => (Math.abs(n) >= 1e6 ? `$${+(n / 1e6).toFixed(2)}m` : n ? `$${n / 1000}k` : '$0');
+  const share = (n, of = TOTAL) => { const p = n / of * 100; return n <= 0 ? '–' : p < 1 ? 'under 1%' : `${Math.round(p)}%`; };
+  const change = (v, was) => (was <= 0 ? 'New' : v < 0 ? 'Below zero' : Math.round((v / was - 1) * 100) === 0 ? '0%' : `${v > was ? '+' : '−'}${Math.abs(Math.round((v / was - 1) * 100))}%`);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Rows keep their identity: they slide to a new place, and bars grow from their old length. */
+  function flip(els, act) {
+    const old = new Map(els().map((e) => [e.dataset.k, [e.getBoundingClientRect().top, $$('[data-grow]', e).map((b) => b.offsetWidth)]])); act(); if (calm) return;
+    els().forEach((e) => { const was = old.get(e.dataset.k); if (!was) return; const d = was[0] - e.getBoundingClientRect().top; if (d) e.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+      $$('[data-grow]', e).forEach((b, i) => { const w = b.offsetWidth; if (was[1][i] !== undefined && was[1][i] !== w) b.animate([{ width: `${was[1][i]}px` }, { width: `${w}px` }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' }); }); });
+  }
+  const press = (id, value) => $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value))), onPick = (id, fn) => document.getElementById(id)?.addEventListener('ui:change', (e) => fn(e.target.dataset.value));
+
+  /* Single large orders. 2025 had none of this size, so last year's figures stay as they are. */
+  const ORDERS = [['Marlowe Hotel', '#4871', '14 August', 'Bed linen', 61400], ['Brightwater Offices', '#5630', '3 November', 'Cushions and throws', 26900], ['Okafor Interiors', '#4402', '22 May', 'Rugs', 18600], ['Northfield Group, staff gifts', '#6018', '8 December', 'Cookware', 16200], ['Corner Table Café', '#4127', '11 February', 'Tableware', 9400], ['Harbour View Apartments', '#4519', '30 June', 'Lighting', 8700]].map(([who, no, on, cat, v]) => ({ who, no, on, cat, v, out: false }));
+  const main = CATS.slice().sort((a, b) => b.v - a.v).slice(0, 10), others = CATS.filter((c) => !main.includes(c)); let min = 15000;
+  const say = (n) => ['', 'first', 'second', 'third'][n] ?? nth(n), nth = (n) => `${n}${['th', 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10 < 4 ? n % 10 : 0]}`;
+  function draw(from) {
+    const marked = ORDERS.filter((o) => o.v >= min), once = (c) => marked.filter((o) => o.cat === c.name), gone = (c) => sum(once(c).filter((o) => o.out)), rows = main.map((c, i) => ({ c, was: i + 1, once: sum(once(c)), gone: gone(c), now: c.v - gone(c) })).sort((a, b) => b.now - a.now), R = innerWidth > 640 ? .78 : .99, hi = main[0].v, len = (v) => `${(v / hi * R * 100).toFixed(2)}%`, out = sum(marked.filter((o) => o.out)), n = marked.filter((o) => o.out).length;
+    const body = $('#chart tbody');
+    flip(() => $$('tr', body), () => { body.innerHTML = rows.map((r, i) => { const up = r.was - i - 1, kept = r.once - r.gone, base = r.c.v - r.once; return `<tr role="row" data-k="${esc(r.c.name)}"${up ? ' data-moved' : ''}><td role="cell" class="place">${i + 1}</td><th role="rowheader" scope="row">${esc(r.c.name)}</th><td role="cell"><div class="track"><span class="bar" data-grow style="left:0;width:${len(base)}${r.once ? ';border-radius:0' : ''}"></span>${kept ? `<span class="once" style="left:${len(base)};width:calc(${len(kept)} - 2px)"></span>` : ''}${r.gone ? `<span class="once is-out" style="left:${len(base + kept)};width:calc(${len(r.gone)} - 2px)"></span>` : ''}<span class="value" style="left:${len(r.c.v)}">${dollars(r.now)}</span></div></td><td role="cell" class="is-num">${up ? `<span class="moved">was ${nth(r.was)}</span>` : ''}<span class="m">${dollars(r.now)}</span><span>${change(r.now, r.c.was)}</span></td></tr>`; }).join(''); });
+    $('#chart tfoot').innerHTML = `<tr role="row"><td role="cell"></td><th role="rowheader" scope="row">All ${CATS.length} categories</th><td role="cell"><span class="value" style="padding:0">${dollars(TOTAL - out)}</span></td><td role="cell" class="is-num"><span class="m">${dollars(TOTAL - out)}</span><span>${change(TOTAL - out, WAS)}</span></td></tr>`;
+    const second = rows[1], big = marked.slice().sort((a, b) => b.v - a.v)[0], bigCat = big && main.find((c) => c.name === big.cat);
+    $('#t').textContent = n ? `Without ${n === 1 ? 'one large order' : `${n} large orders`}, ${second.c.name.toLowerCase()} ${second.was === 2 ? 'stays' : 'is'} second` : big ? `${big.cat} is ${say(main.indexOf(bigCat) + 1)}, but one order is ${Math.round(big.v / bigCat.v * 100)}% of it` : `${main[0].name} sells the most`;
+    $('#key').innerHTML = `<span><i></i>Many orders</span>${marked.some((o) => !o.out) ? `<span><i class="once"></i>One order over ${dollars(min)}</span>` : ''}${n ? `<span><i class="once is-out"></i>Left out, ${dollars(out)}</span>` : ''}`;
+    $('#o').textContent = marked.length ? `${marked.length} one-off ${marked.length === 1 ? 'order' : 'orders'}, ${dollars(sum(marked))}` : 'No one-off orders'; $('#none').hidden = marked.length > 0; $('#none').textContent = `No single order was over ${dollars(min)}. The largest was ${dollars(ORDERS[0].v)}, from ${ORDERS[0].who}.`;
+    const s = $('#out'); s.disabled = !marked.length; s.checked = marked.length > 0 && n === marked.length;
+    if (from !== 'list') $('#list').innerHTML = marked.map((o) => `<li><label><input class="ui-check" type="checkbox" data-no="${o.no}" ${o.out ? '' : 'checked'}><span class="ui-two ui-two--wrap"><span>${esc(o.who)}</span><small>Order ${o.no}, ${o.on}<span class="cm">, ${o.cat.toLowerCase()}</span></small></span><span class="cat ui-muted">${share(o.v, CATS.find((c) => c.name === o.cat).v)} of ${o.cat.toLowerCase()}</span><span class="n">${dollars(o.v)}</span></label></li>`).join('');
+    $$('#list input').forEach((i) => { i.setAttribute('aria-label', `Count the order of ${ORDERS.find((o) => o.no === i.dataset.no).who}`); });
+  }
+  const tell = () => ui.say($('#t').textContent);
+  $('#out').addEventListener('change', (e) => { ORDERS.forEach((o) => { if (o.v >= min) o.out = e.target.checked; }); draw(); tell(); });
+  $('#list').addEventListener('change', (e) => { ORDERS.find((o) => o.no === e.target.dataset.no).out = !e.target.checked; draw('list'); tell(); });
+  $('#min').addEventListener('change', (e) => { min = +e.target.value; ORDERS.forEach((o) => { o.out = o.v >= min && $('#out').checked; }); draw(); });
+  if (ui.state === 'left-out') ORDERS.forEach((o) => { o.out = o.v >= min; }); if (ui.state === 'one-left-out') ORDERS[0].out = true; if (ui.state === 'none') { min = 100000; $('#min').value = '100000'; }
+  draw(); let wide = innerWidth > 640; addEventListener('resize', () => { if (wide !== innerWidth > 640) { wide = !wide; draw(); } });
+</script>
+</body>
+</html>

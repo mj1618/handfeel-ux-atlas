@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  html, body { overflow: hidden; }
+  .mt { --lh: 20px; position: relative; width: 100%; height: 100%; padding: 10px 14px; background: var(--bg); color: var(--text); font: 14px/var(--lh) var(--font-mono); display: flex; flex-direction: column; outline: 0; font-variant-ligatures: none; }
+  .mt pre, .mt p { margin: 0; font: inherit; }
+  .mt-bar { flex: none; display: flex; justify-content: space-between; gap: 2ch; padding: 0 1ch; background: var(--surface-2); white-space: pre; overflow: hidden; } .mt-bar b { color: var(--accent); }
+  .mt-list { flex: none; overflow: hidden; outline: 0; }
+  .mt-row { display: grid; grid-template-columns: 5ch 11ch 24ch minmax(0, 1fr); padding: 0 1ch; height: var(--lh); white-space: pre; cursor: default; color: var(--text-muted); } .mt-row > * { overflow: hidden; text-overflow: ellipsis; } .mt-row > :nth-child(3) { margin-right: 2ch; }
+  .mt-row.new { color: var(--text); font-weight: 700; } .mt-row.new > :first-child { color: var(--accent); } .mt-row.tag > :first-child, .mt-row.tag > :nth-child(3) { color: var(--warn); }
+  .mt-row[aria-selected="true"] { background: var(--accent); color: var(--on-accent); } .mt-row[aria-selected="true"] > * { color: inherit !important; }
+  .mt.split .mt-row[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 22%, var(--bg)); color: var(--text); }
+  .mt-pager { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 1ch 0; white-space: pre-wrap; outline: 0; overflow-wrap: anywhere; } .mt-pager > p { max-width: 80ch; margin-bottom: var(--lh); } .mt-pager dl { margin: 0 0 var(--lh); display: grid; grid-template-columns: 9ch minmax(0, 1fr); } .mt-pager dt { color: var(--c1); color: var(--info); } .mt-pager dd { margin: 0; } .mt-pager .q { color: var(--good); }
+  .mt-edit { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 8px 1ch 0; } .mt-edit textarea { flex: 1; min-height: 0; margin-top: 6px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; resize: none; outline: 0; caret-color: var(--accent); } .mt-edit textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .mt-fill { flex: 1; min-height: 0; padding: 8px 1ch; color: var(--text-muted); white-space: pre-wrap; overflow: hidden; } .mt-fill b { color: var(--text); } .mt-fill .bad { color: var(--bad); }
+  .mt-help { display: grid; grid-template-columns: repeat(2, 12ch minmax(0, 1fr)); gap: 0 1ch; max-width: 92ch; } .mt-help b { color: var(--accent); }
+  .mt-keys { flex: none; display: flex; gap: 0 2ch; overflow: hidden; white-space: pre; height: var(--lh); padding: 0 1ch; background: var(--surface-2); } .mt-keys button { padding: 0; border: 0; background: none; color: var(--text-muted); cursor: pointer; font: inherit; } .mt-keys b { color: var(--accent); } .mt-keys button:hover { color: var(--text); }
+  .mt-cmd { flex: none; height: var(--lh); padding: 0 1ch; display: flex; white-space: pre; overflow: hidden; } .mt-cmd label { color: var(--accent); font-weight: 700; } .mt-cmd input { flex: 1; padding: 0; border: 0; background: none; font: inherit; color: var(--text); outline: 0; caret-color: var(--accent); } .mt-cmd .ok { color: var(--good); } .mt-cmd .bad { color: var(--bad); } .mt-cmd .ask { color: var(--warn); }
+</style>
+<main class="mt" id="mt"></main>
+<script>
+(() => {
+  const root = document.getElementById('mt'), $ = (s) => root.querySelector(s), esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const RAW = [
+    ['Today', 'Priya Raman', 'Benchtop: we are going with the oak', 'The samples arrived and it is not even close, we want the oak.|Can you confirm two things: is the price still $6,840, and does installing on Tuesday 24 March still work? The plumber needs to know by tomorrow lunchtime.', '9:12 am', 1, '', 'Lovely choice. Yes, the price is still $6,840 and Tuesday 24 March works. We will be there at 7:30 am.'],
+    ['Today', 'Site Bookings', 'New booking: measure-up on Tue 17 March, 2:00 pm', 'Anneke Visser booked a measure-up for Tuesday 17 March at 2:00 pm, at 9 Orchard Rise.', '9:05 am', 1],
+    ['Today', 'Dimitri Kostas', 'Oak goes up 8% on Monday', 'Heads up before the new price list goes out. Oak goes up 8% from Monday 16 March.|If your order is in by 4 pm tomorrow I can hold the old price.', '8:47 am', 1, '', 'Thanks for the warning. Please put 14 boards of the 40 mm oak aside for us at the old price.'],
+    ['Today', 'Paylane', 'Payment received: $2,150.00 from Oscar Bell', 'Oscar Bell paid $2,150.00 for invoice 1177. It reaches your bank account on Friday 13 March.', '8:30 am', 1],
+    ['Today', 'Marcus Oyelaran', 'The panel saw is down again', 'The panel saw stopped halfway through the café doors. Same fault as January, the motor overheats.|The technician can be here at 1 pm today. The call-out is $380 plus parts. I need a yes or no by 10:30.', '8:05 am', 1, '', 'Yes, go ahead with the $380 call-out for 1 pm today.'],
+    ['Today', 'Lena Brandt', 'Invoice 1182: the GST looks wrong', 'Invoice 1182 shows GST of $312, but 10% of $2,840 is $284. Could you check it and send a new one? I cannot pay it as it is.', '7:31 am', 1, 'invoice-1182.pdf', 'You are right, the GST should be $284. I will send a corrected invoice 1182 today.'],
+    ['Today', 'Ines Duarte', 'Still waiting about the drawer fronts', 'I wrote yesterday about the scratches and have not heard anything. We have guests from Saturday. Is somebody coming to look or not?', '6:50 am', 1, '', 'I am sorry you had to ask twice. Marcus can come tomorrow at 9 am with replacement fronts. Does that suit you?'],
+    ['Today', 'Tool Depot', '20% off saw blades until Sunday', 'Until Sunday every saw blade is 20% off. Orders over $80 travel free.', '6:00 am', 1],
+    ['Yesterday', 'Noah Lindqvist', 'Can you come at 7 instead of 8 on Friday?', 'The tilers want the room from 10. Can your crew start at 7 on Friday instead of 8? I will open up.', '6:30 pm', 1, '', 'Yes, 7 am on Friday works. Marcus and Yusuf will be at the door.'],
+    ['Yesterday', 'Priya Raman', 'Side gate code for the installers', 'The code for the side gate is 4471. Please ask them to close it behind them, the dog is quick.', '5:40 pm', 1],
+    ['Yesterday', 'Tomasz Wilk', 'Quote for a built-in wardrobe, 3.2 m', 'We are renovating a bedroom and would like a built-in wardrobe along one wall, 3.2 m wide and 2.7 m high, painted, with a desk in the middle.|Is that something you do, and roughly what would it cost?', '4:20 pm', 1, 'floor-plan-level-1.pdf'],
+    ['Yesterday', 'Freightline', 'Your delivery moved to Monday, 7 am to 11 am', 'Your delivery of 3 pallets has moved from Friday 13 March to Monday 16 March, between 7 am and 11 am.', '3:35 pm', 0],
+    ['Yesterday', 'Alexandra Papadopoulos-Whitmore', 'Re: Fwd: Variation 4 to the kitchen contract for units 2, 5, 11 and 14, with the revised door schedule', 'Please find variation 4 attached, with the revised door schedule for units 2, 5, 11 and 14.|The only change to the price is the four fire-rated doors, an extra $3,960. We need a signed copy back by Wednesday 18 March so the board can approve it.', '2:02 pm', 0, 'variation-4.pdf', 'Thank you, Alexandra. I will send variation 4 back signed before Wednesday.'],
+    ['Yesterday', 'Handley Hardware', 'Receipt: sandpaper and glue, $86.40', 'Sandpaper 120 grit, 10 sheets, and wood glue, 2 litres. Paid by card ending 4410.', '1:25 pm', 0],
+    ['Yesterday', 'Paylane', 'Payment failed: Harbour Street Café, $1,320.00', 'The card payment of $1,320.00 for invoice 1169 did not go through. The bank answered “card expired”.', '9:00 am', 0],
+    ['Yesterday', 'Grain Magazine', 'Five finishes that survive a café', 'We put five clear finishes on the same oak bench and served coffee on it for ninety days.', '7:00 am', 0],
+    ['Tuesday', 'Hana Mori', 'Handles: brass or black?', 'The client likes both. Which one holds up better in a kitchen with three children?', '4:45 pm', 0, '', 'Black, powder-coated. Brass marks within a month.'],
+    ['Tuesday', 'Oscar Bell', 'Thank you, the bookshelf is perfect', 'It fits to the millimetre and the children have already filled it. Thank you to the whole team.', '12:08 pm', 0],
+    ['Tuesday', 'Kitchen Expo', 'The floor plan for May is out', 'Hall 2 is for machines, hall 3 for boards and surfaces.', '10:10 am', 0],
+    ['Tuesday', 'Grace Achebe', 'Three things I need for the March quarter', 'For the quarter I still need the February bank statement, the fuel receipts and the invoice for the spray booth. Friday 27 March is early enough.', '9:30 am', 0],
+    ['Tuesday', 'Shiftwell', 'Receipt for March, $29.00', 'Your monthly plan for 5 people. Paid by card ending 4410.', '6:00 am', 0],
+    ['Monday', 'Yusuf Demir', 'First aid course on the 19th', 'There is a place on the first aid course next Thursday, 9 to 3. It is $165. Shall I book it?', '11:05 am', 0],
+    ['Monday', 'Eastmere Council', 'Noise complaint about the workshop, reference 5530', 'We received a complaint about noise from your workshop before 7 am on 2 and 4 March. Please reply by Monday 23 March.', '9:00 am', 0],
+    ['Monday', 'Quayside Fuel', 'Fuel receipt, pump 3, $112.75', 'Diesel, 58.4 litres. Paid by card ending 4410.', '7:12 am', 0],
+  ];
+  const DATE = { Today: '', Yesterday: 'Wed 11 Mar', Tuesday: 'Tue 10 Mar', Monday: 'Mon 09 Mar' }, addr = (w) => `${w.toLowerCase().replace(/[^a-z]+/g, '.')}@post.example`;
+  let all = RAW.map(([day, who, sub, text, time, fresh, file, draft], id) => ({ id, who, sub, text: text.split('|'), date: DATE[day] || time.padStart(8), full: `${day}, ${time}`, fresh: !!fresh, file, draft }));
+  // three months of older mail, so that finding and tagging has something to do
+  const OLD = [['Quayside Fuel', 'Fuel receipt, pump 3'], ['Shiftwell', 'Roster for next week'], ['Dimitri Kostas', 'Delivery slip needs a signature'], ['Handley Hardware', 'Receipt: screws and clamps'], ['Grain Magazine', 'What we learned about glue'], ['Priya Raman', 'Photos of the kitchen'], ['Paylane', 'Payment received'], ['Marcus Oyelaran', 'Order for the workshop'], ['Freightline', 'Your delivery is on the way'], ['Tool Depot', 'Offers this week']];
+  for (let i = 0; i < 216; i++) { const d = new Date(2026, 2, 8 - Math.floor(i * .42)), [who, sub] = OLD[(i * 7) % 10]; all.push({ id: 100 + i, who, sub: `${sub}${i % 3 ? '' : `, ${1100 + i}`}`, text: ['Nothing to do here. Kept for the records.'], date: `${d.toLocaleDateString('en-AU', { weekday: 'short' }).slice(0, 3)} ${String(d.getDate()).padStart(2, '0')} ${d.toLocaleDateString('en-AU', { month: 'short' }).slice(0, 3)}`, full: d.toDateString(), fresh: false }); }
+  let at = 0, top = 0, mode = 'index', limit = '', msg = null, undo = null, tries = 0, prompt = null, busy = '', count = 0; const tags = new Set(), drafts = {};
+  const shown = () => { if (!limit) return all; const w = limit.toLowerCase().match(/\S+/g) || []; return all.filter((m) => w.every((t) => t === 'is:new' ? m.fresh : t === 'has:file' ? m.file : t.startsWith('from:') ? m.who.toLowerCase().includes(t.slice(5)) : `${m.who} ${m.sub} ${m.text.join(' ')}`.toLowerCase().includes(t))); };
+  const cur = () => shown()[at], lines = () => Math.max(6, Math.floor((root.clientHeight - 20) / 20) - 3), picked = () => { const t = all.filter((m) => tags.has(m.id)); return t.length ? t : [cur()].filter(Boolean); };
+  const say = (text, cls = 'ok') => { msg = { text, cls }; hf.announce(text); };
+
+  const KEYS = () => tags.size && mode === 'index' ? [['e', `archive ${tags.size} tagged`], ['s', `snooze ${tags.size}`], ['t', 'tag'], ['Esc', 'untag all'], ['u', 'undo'], ['?', 'all keys']]
+    : { index: [['Enter', 'open'], ['r', 'reply'], ['e', 'archive'], ['s', 'snooze'], ['t', 'tag'], ['l', 'limit'], ['u', 'undo'], ['?', 'all keys']], pager: [['q', 'back'], ['j', 'next'], ['k', 'previous'], ['Space', 'page down'], ['r', 'reply'], ['e', 'archive'], ['s', 'snooze']], edit: [['Ctrl+Enter', 'send'], ['Esc', 'keep as draft']], help: [['q', 'back']] }[mode];
+  function draw() {
+    const l = shown(), split = mode === 'pager' || mode === 'edit', n = split ? 8 : lines(); at = Math.max(0, Math.min(at, l.length - 1)); top = Math.max(0, Math.min(top, Math.max(0, l.length - n))); if (at < top) top = at; if (at >= top + n) top = at - n + 1; const m = l[at];
+    root.classList.toggle('split', split); const fresh = all.filter((x) => x.fresh).length, y = $('.mt-pager')?.scrollTop, same = $('.mt-pager')?.dataset.id === String(m?.id);
+    root.innerHTML = `<div class="mt-bar"><span><b>inbox</b>  ${all.length} messages, ${fresh} new${limit ? `  limit: ${esc(limit)} (${l.length})` : ''}</span><span>${tags.size ? `${tags.size} tagged  ` : ''}${l.length ? `${at + 1}/${l.length}` : ''}</span></div>`
+      + (mode === 'help' ? help() : `<div class="mt-list" role="listbox" tabindex="0" aria-label="Messages" aria-activedescendant="mt-${m?.id}" ${l.length ? '' : 'hidden'}>${l.slice(top, top + n).map((x, i) => `<div class="mt-row${x.fresh ? ' new' : ''}${tags.has(x.id) ? ' tag' : ''}" id="mt-${x.id}" role="option" aria-setsize="${l.length}" aria-posinset="${top + i + 1}" aria-selected="${top + i === at}" data-i="${top + i}"><span aria-label="${[x.fresh && 'new', tags.has(x.id) && 'tagged'].filter(Boolean).join(', ') || 'read'}">${x.fresh ? 'N' : ' '}${drafts[x.id] ? 'D' : ' '}${tags.has(x.id) ? '*' : ' '}</span><span>${x.date}</span><span>${esc(x.who)}</span><span>${esc(x.sub)}${x.file ? '  [file]' : ''}</span></div>`).join('')}</div>`
+        + (!l.length ? `<div class="mt-fill">${busy ? 'fetching...' : limit ? `No message matches <b>${esc(limit)}</b>\nEsc clears the limit.` : '<b>Inbox zero.</b>\nPress $ to fetch new mail.'}</div>` : mode === 'pager' ? pager(m) : mode === 'edit' ? `<div class="mt-edit"><div class="mt-bar"><span>To: ${esc(m.who)} &lt;${addr(m.who)}&gt;</span><span>reply</span></div><textarea aria-label="Reply to ${esc(m.who)}" spellcheck="false" placeholder="Type here.${m.draft ? ' Tab fills in a suggested answer.' : ''}">${esc(drafts[m.id] || '')}</textarea></div>` : '<div style="flex:1"></div>'))
+      + `<div class="mt-keys" role="toolbar" aria-label="Keys">${KEYS().map(([k, t]) => `<button tabindex="-1" data-k="${k}"><b>${k}</b> ${t}</button>`).join('')}</div><div class="mt-cmd">${prompt ? (prompt.input ? `<label for="mt-in">${prompt.label}</label><input id="mt-in" value="${esc(limit)}" autocomplete="off" spellcheck="false">` : `<span class="ask">${prompt.label}</span>`) : busy ? `<span>${busy}</span>` : msg ? `<span class="${msg.cls}">${esc(msg.text)}</span>` : ''}</div>`;
+    if (same && y) $('.mt-pager').scrollTop = y; if (hf.preview) return;
+    if (prompt?.input) { const i = $('#mt-in'); i.focus(); i.setSelectionRange(99, 99); } else if (mode === 'edit') { const t = $('textarea'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); } else ($('.mt-pager') || $('.mt-list:not([hidden])') || root).focus({ preventScroll: true });
+  }
+  const pager = (m) => `<div class="mt-pager" tabindex="0" data-id="${m.id}" aria-label="Message from ${esc(m.who)}"><dl><dt>From</dt><dd>${esc(m.who)} &lt;${addr(m.who)}&gt;</dd><dt>Date</dt><dd>${m.full}</dd><dt>Subject</dt><dd>${esc(m.sub)}</dd>${m.file ? `<dt>File</dt><dd>${m.file}</dd>` : ''}</dl>${m.text.map((p) => `<p>${esc(p)}</p>`).join('')}${m.sent ? `<p class="q">You wrote: ${esc(m.sent)}</p>` : ''}</div>`;
+  const help = () => `<div class="mt-fill"><div class="mt-help">${[['j k, arrows', 'next, previous'], ['Enter', 'open'], ['g G', 'first, last'], ['q Esc', 'back'], ['Space', 'page down'], ['r', 'reply'], ['t', 'tag and move on'], ['T', 'tag everything in the limit'], ['e', 'archive (all tagged, if any)'], ['s', 'snooze (all tagged, if any)'], ['l /', 'limit the list while you type'], ['u', 'undo the last action'], ['$', 'fetch new mail'], ['5j', 'a number repeats a move']].map(([k, t]) => `<b>${k}</b><span>${t}</span>`).join('')}</div>\nIn a limit: words, <b>from:priya</b>, <b>is:new</b>, <b>has:file</b></div>`;
+  function remove(list, text) { const before = all, a = at, t = [...tags]; const ids = new Set(list.map((m) => m.id)); if (!ids.size) return; all = all.filter((m) => !ids.has(m.id)); tags.clear(); undo = () => { all = before; at = a; t.forEach((i) => tags.add(i)); }; say(`${text}. u to undo`); if (!shown().length) mode = 'index'; if (mode === 'pager' && cur()) cur().fresh = false; }
+  function step(d) { at = Math.max(0, Math.min(shown().length - 1, at + d)); if (mode === 'pager' && cur()) cur().fresh = false; msg = null; }
+  const what = (l) => (l.length === 1 ? l[0].who : `${l.length} messages`);
+  function fetchNew() { busy = 'fetching...'; draw(); hf.announce('Fetching'); const n = ++tries; setTimeout(() => { busy = ''; if (n === 1) say('No connection. Your mail here is safe. $ tries again', 'bad'); else if (n === 2) { all.unshift({ id: 99, who: 'Yusuf Demir', sub: 'The hinges have arrived', text: ['All 40 pairs are here, soft close. I put them on shelf 3.'], date: ' 9:41 am', full: 'Today, 9:41 am', fresh: true }); if (at || mode !== 'index') at++; say('1 new message'); } else say('Nothing new'); draw(); }, 1100); }
+  function press(k) {
+    if (prompt && !prompt.input) { const p = prompt; prompt = null; p.key(k); return draw(); }
+    if (/^[0-9]$/.test(k) && (count || k !== '0') && mode !== 'help') { count = Math.min(999, count * 10 + +k); return; } const n = count || 1; count = 0;
+    const m = cur();
+    if (k === 'j' || k === 'ArrowDown') step(n); else if (k === 'k' || k === 'ArrowUp') step(-n); else if (k === 'g' || k === 'Home') { at = 0; step(0); } else if (k === 'G' || k === 'End') step(9999);
+    else if (k === ' ' || k === 'Space' || k === 'PageDown') { const p = $('.mt-pager'); if (p) { if (p.scrollTop + p.clientHeight >= p.scrollHeight - 2) step(1); else { p.scrollTop += p.clientHeight - 40; return; } } else step(lines()); } else if (k === 'PageUp') { const p = $('.mt-pager'); if (p) { p.scrollTop -= p.clientHeight - 40; return; } step(-lines()); }
+    else if (k === '?') mode = 'help'; else if (k === 'q' || k === 'Escape' || k === 'Esc') { if (mode !== 'index') mode = 'index'; else if (tags.size) tags.clear(); else if (limit) { const id = m?.id; limit = ''; at = Math.max(0, all.findIndex((x) => x.id === id)); } msg = null; }
+    else if (k === '$') return fetchNew(); else if (k === 'l' || k === '/') { mode = 'index'; prompt = { input: true, label: 'limit: ' }; }
+    else if (k === 'u') { if (undo) { undo(); undo = null; say('Undone'); } else say('Nothing to undo', 'ask'); }
+    else if (m && mode !== 'help') {
+      if (k === 'Enter') { if (mode === 'index') { mode = 'pager'; m.fresh = false; msg = null; hf.announce(`${m.who}. ${m.sub}`); } } else if (k === 'r') { mode = 'edit'; m.fresh = false; tags.clear(); msg = null; }
+      else if (k === 'e') { const l = picked(); remove(l, `Archived ${what(l)}`); } else if (k === 't') { tags.has(m.id) ? tags.delete(m.id) : tags.add(m.id); step(1); } else if (k === 'T') { const l = shown(), on = l.some((x) => !tags.has(x.id)); l.forEach((x) => (on ? tags.add(x.id) : tags.delete(x.id))); say(on ? `${l.length} tagged` : 'Tags removed'); }
+      else if (k === 's') { const l = picked(), W = { 1: 'until 2 pm', 2: 'until tomorrow', 3: 'until Monday' }; prompt = { label: `Snooze ${what(l)}:  1 until 2 pm   2 until tomorrow   3 until Monday   Esc cancel`, key: (c) => (W[c] ? remove(l, `Snoozed ${what(l)} ${W[c]}`) : say('Not snoozed', 'ask')) }; hf.announce(prompt.label); } else return;
+    } else return;
+    draw();
+  }
+  function send() { const m = cur(), t = (drafts[m.id] || '').trim(); if (!t) { say('Nothing written yet', 'ask'); return draw(); } delete drafts[m.id]; m.sent = t; mode = 'pager'; undo = () => { m.sent = ''; drafts[m.id] = t; at = Math.max(0, shown().indexOf(m)); mode = 'edit'; }; say(`Sent to ${m.who}. u to undo`); draw(); }
+  root.addEventListener('keydown', (e) => {
+    if (e.target.id === 'mt-in') { if (e.key === 'Enter') { prompt = null; draw(); } else if (e.key === 'Escape') { prompt = null; limit = ''; draw(); } else if (e.key === 'ArrowDown') { e.preventDefault(); prompt = null; draw(); } return; }
+    if (e.target.matches('textarea')) { const m = cur(); if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); } else if (e.key === 'Escape') { mode = 'pager'; if (drafts[m.id]) say('Kept as a draft'); draw(); } else if (e.key === 'Tab' && !e.shiftKey && !e.target.value && m.draft) { e.preventDefault(); e.target.value = drafts[m.id] = m.draft; } return; }
+    if (e.ctrlKey || e.metaKey || e.altKey || e.key === 'Tab' || e.key === 'Shift') return; e.preventDefault(); press(e.key);
+  });
+  document.addEventListener('keydown', (e) => { if (e.target === document.body && e.key !== 'Tab' && !e.metaKey && !e.ctrlKey) { e.preventDefault(); press(e.key); } });
+  root.addEventListener('input', (e) => { if (e.target.id === 'mt-in') { limit = e.target.value; at = top = 0; const p = e.target.selectionStart; draw(); $('#mt-in').setSelectionRange(p, p); hf.announce(`${shown().length} match`); } else drafts[cur().id] = e.target.value; });
+  root.addEventListener('click', (e) => { const r = e.target.closest('.mt-row'), b = e.target.closest('[data-k]'); if (r) { const i = +r.dataset.i; if (i === at && mode === 'index') press('Enter'); else { at = i; step(0); draw(); } } else if (b) { const k = b.dataset.k; if (k === 'Ctrl+Enter') send(); else if (mode === 'edit') { mode = 'pager'; draw(); } else press(k); } });
+  let acc = 0; root.addEventListener('wheel', (e) => { if (e.target.closest('.mt-pager, textarea')) return; e.preventDefault(); acc += e.deltaY; if (Math.abs(acc) > 30) { step(Math.sign(acc) * Math.max(1, Math.round(Math.abs(acc) / 60))); acc = 0; draw(); } }, { passive: false });
+  addEventListener('resize', draw);
+  if (hf.preview) { let i = 0, t; const S = [() => { mode = 'pager'; at = 0; all[0].fresh = false; tags.clear(); }, () => step(1), () => step(1), () => { mode = 'index'; at = 0; }, () => press('t'), () => press('t'), () => press('t')]; S[0](); draw(); const run = () => { clearInterval(t); t = setInterval(() => { S[i = (i + 1) % 7](); draw(); }, 1800); }; hf.on('pause', () => clearInterval(t)); hf.on('resume', run); if (!hf.paused) run(); } else draw();
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

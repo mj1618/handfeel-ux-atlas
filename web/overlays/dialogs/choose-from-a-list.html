@@ -47,7 +47,7 @@
     .ui-dialog__head { padding-left: var(--sp-4); }
     .ui-option { min-height: 60px; } .box { width: 20px; height: 20px; } .box > .ui-icon { width: 15px; height: 15px; }
     #pick .ui-dialog__foot { flex-wrap: wrap; padding: var(--sp-2) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom)); }
-    #count { flex: 1 0 100%; min-height: 36px; } #count .ui-btn { margin-left: auto; align-self: start; } #cancel { display: none; } #add { flex: 1; --_h: var(--h-xl); }
+    #count { flex: 1 0 100%; min-height: 36px; } #count .ui-btn { align-self: start; } #count > span + .ui-btn { margin-left: auto; } #cancel { display: none; } #add { flex: 1; --_h: var(--h-xl); }
   }
 </style>
 </head>
@@ -116,7 +116,7 @@
   function count(hint) {
     const n = picked.size, left = LIMIT - team.length, over = n - left, c = $('count');
     c.classList.toggle('is-over', over > 0 || !!hint);
-    c.innerHTML = hint ?? (!n ? `<span class="ui-muted">${plural(left, 'seat')} left</span>` : `<span>${over > 0 ? `${n} chosen, but only ${plural(left, 'seat')} left. Take ${over} off.` : `<b class="ui-strong">${n} chosen</b>, ${plural(left - n, 'seat')} left`}</span><button class="ui-btn ui-btn--link ui-btn--sm" type="button" data-do="only" aria-pressed="${only}">${only ? 'Show all' : 'Show them'}</button>`);
+    c.innerHTML = hint ?? (!n ? `<span class="ui-muted">${plural(left, 'seat')} left</span>` : `<span>${over > 0 ? `${n} chosen, but only ${plural(left, 'seat')} left. Take ${over} off.` : `<b class="ui-strong">${n} chosen</b>, ${plural(left - n, 'seat')} left`}</span><button class="ui-btn ui-btn--link ui-btn--sm" type="button" data-do="only" aria-pressed="${only}">${only ? 'Show all' : 'Show them'}</button>${only ? '<button class="ui-btn ui-btn--link ui-btn--sm" type="button" data-do="none">Clear all</button>' : ''}`);
     $('add').firstElementChild.textContent = n ? `Add ${plural(n, 'person', 'people')}` : 'Add people';
     $('add').setAttribute('aria-disabled', !n || over > 0);
   }
@@ -139,6 +139,7 @@
   dlg.addEventListener('click', (e) => {
     const act = e.target.closest('[data-do]')?.dataset.do;
     if (act === 'only') { only = !only; q.value = ''; draw(); count(); dlg.querySelector('[data-do="only"]')?.focus(); }
+    if (act === 'none') { picked.clear(); only = false; draw(); count(); ui.say('Nobody chosen'); (matchMedia('(pointer: coarse)').matches ? dlg : q).focus({ focusVisible: false }); }
     if (act === 'all') { only = false; draw(); count(); q.focus(); }
     if (act === 'retry') { ui.state = 'loading'; waiting(); setTimeout(() => { ready = true; list.removeAttribute('aria-busy'); draw(); q.focus(); }, 900); }
     if (act === 'guest') { const m = { id: PEOPLE.length, name: q.value.trim(), role: 'Guest', office: '', guest: true }; PEOPLE.push(m); picked.add(m.id); q.value = ''; draw(); count(); ui.say(`${m.name} chosen as a guest`); q.focus(); }

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox on an e-ink tablet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ei-i-chevron-left" viewBox="0 0 20 20"><path d="m12 6-4 4 4 4"/></symbol><symbol id="ei-i-chevron-right" viewBox="0 0 20 20"><path d="m8 6 4 4-4 4"/></symbol><symbol id="ei-i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.75 3.75 7.25-8.5"/></symbol><symbol id="ei-i-edit" viewBox="0 0 20 20"><path d="M3.5 16.5l.75-3.75L13 4l3 3-8.75 8.75z"/><path d="m11 6 3 3"/></symbol><symbol id="ei-i-undo" viewBox="0 0 20 20"><path d="M4 7.5h8a4 4 0 0 1 0 8H7.5M7.25 4 3.75 7.5l3.5 3.5"/></symbol><symbol id="ei-i-refresh" viewBox="0 0 20 20"><path d="M16.25 8.5A6.5 6.5 0 0 0 4.5 6.75M4 3.5v3.75h3.75M3.75 11.5a6.5 6.5 0 0 0 11.75 1.75M16 16.5v-3.75h-3.75"/></symbol><symbol id="ei-i-offline" viewBox="0 0 20 20"><path d="M3 3l14 14M2.5 8.25A11 11 0 0 1 5.25 6.3M9 5a11 11 0 0 1 8.5 3.25M5.25 11.25A7 7 0 0 1 8 9.5M12.75 10a7 7 0 0 1 2 1.25M8 14a3 3 0 0 1 3.5-.25"/><circle cx="10" cy="16.25" r="0.9" fill="currentColor" stroke="none"/></symbol><symbol id="ei-i-arrow-left" viewBox="0 0 20 20"><path d="M16 10H4M8.5 5.5 4 10l4.5 4.5"/></symbol><symbol id="ei-i-paperclip" viewBox="0 0 20 20"><path d="m15.5 9.5-5.75 5.75a3.5 3.5 0 0 1-5-5l6.25-6.25a2.3 2.3 0 0 1 3.3 3.3l-6 6a1.15 1.15 0 0 1-1.65-1.65L11.75 6.5"/></symbol></svg>
+<style>
+  html, body { overflow: hidden; }
+  .ei { --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) minmax(60px, auto); width: 100%; height: 100%; padding: 26px 34px 20px; background: var(--bg); color: var(--text); font-size: 17px; line-height: 23px; user-select: none; -webkit-user-select: none; }
+  .ei.flash > * { visibility: hidden; } .ei.flash { background: var(--text); }
+  .ei button { border: 0; background: none; color: inherit; cursor: pointer; text-align: left; touch-action: manipulation; border-radius: 0; } .ei :focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  .ei .ic { width: 26px; height: 26px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .ei-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 3px solid var(--text); } .ei-head h1 { margin: 0; font: 600 38px/42px var(--serif); letter-spacing: -.01em; } .ei-head span { padding-bottom: 3px; }
+  .ei .ei-t { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 48px; min-height: 48px; padding: 0 14px; font-weight: 600; } .ei .ei-t.box { border: 2px solid var(--text); } .ei .ei-t.go { background: var(--text); color: var(--bg); } .ei .ei-t:disabled { visibility: hidden; }
+
+  /* one page of the list. The box in the margin is for the pen */
+  .ei-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-rows: repeat(8, 1fr); } .ei-list li { display: grid; grid-template-columns: 58px minmax(0, 1fr); border-bottom: 1px solid var(--text-muted); min-height: 0; }
+  .ei .ei-tick { display: grid; place-items: center; width: 50px; touch-action: none; } .ei-tick i { display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--text); } .ei-tick .ic { width: 40px; height: 40px; margin: -10px 0 0 6px; stroke-width: 2.2; display: none; } .ei-tick[aria-pressed="true"] .ic { display: block; }
+  .ei .ei-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-content: center; min-width: 0; } .ei-row > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ei-row b { font: 400 21px/27px var(--serif); } .ei-row.new b { font-weight: 700; } .ei-row time { color: var(--text-muted); font-size: 16px; line-height: 27px; } .ei-row span { grid-column: 1 / -1; font-size: 17px; }
+  li.off .ei-row > * { text-decoration: line-through; color: var(--text-muted); } .ei-row em { font-style: normal; font-weight: 600; }
+
+  .ei-foot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-top: 12px; } .ei-foot > :last-child { justify-self: end; } .ei-turn { display: flex; align-items: center; gap: 2px; font-variant-numeric: tabular-nums; }
+
+  /* a letter, in pages */
+  .ei-letter { display: flex; flex-direction: column; min-height: 0; padding-top: 18px; } .ei-letter h2 { flex: none; margin: 0 0 4px; font: 600 29px/35px var(--serif); overflow-wrap: anywhere; } .ei-by { flex: none; margin: 0 0 14px; color: var(--text-muted); } .ei-by b { color: var(--text); font-weight: 600; }
+  .ei-text { flex: 0 1 auto; min-height: 0; overflow: hidden; } .ei-cols { height: 100%; column-gap: 40px; column-fill: auto; } .ei-cols p { margin: 0 0 16px; font: 400 22px/33px var(--serif); hyphens: auto; } .ei-letter.long .ei-text { flex: 1; }
+  .ei-write { position: relative; flex: 1; min-height: 0; margin-top: 6px; border: 2px solid var(--text); background: repeating-linear-gradient(transparent 0 53px, color-mix(in srgb, var(--text) 32%, transparent) 53px 54px); } .ei-write canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; } .ei-write label { position: absolute; left: 14px; top: 14px; color: var(--text-muted); pointer-events: none; } .ei-write textarea { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 12px 16px; background: none; resize: none; font: 400 24px/54px var(--serif); outline-offset: -5px !important; } .ei-write .ei-t { position: absolute; bottom: 8px; background: var(--bg); }
+  .ei-done { flex: 1; border: 2px dashed var(--text); display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; margin-top: 6px; } .ei-done canvas { width: 420px; height: 220px; }
+
+  .ei-c { display: grid; align-content: center; justify-items: start; gap: 8px; padding: 0 30px; } .ei-c h2 { margin: 0; font: 600 34px/41px var(--serif); } .ei-c p { margin: 0 0 12px; font-size: 20px; line-height: 29px; } .ei-c ul { margin: 0 0 18px; padding: 0; list-style: none; width: 100%; border-top: 1px solid var(--text-muted); } .ei-c li { padding: 12px 0; border-bottom: 1px solid var(--text-muted); font-size: 20px; } .ei-c > .ic { width: 52px; height: 52px; } .ei-c > div { display: flex; gap: 10px; }
+</style>
+<main class="ei" id="ei" aria-label="Inbox"></main>
+<script>
+(() => {
+  const root = document.getElementById('ei'), $ = (s) => root.querySelector(s), esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ic = (n) => `<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><use href="#ei-i-${n}"/></svg>`;
+  const RAW = [
+    ['Today', 'Priya Raman', 'Benchtop: we are going with the oak', 'The samples arrived and it is not even close, we want the oak.|Can you confirm two things: is the price still $6,840, and does installing on Tuesday 24 March still work? The plumber needs to know by tomorrow lunchtime.', '9:12 am', 1, '', 'Lovely choice. Yes, the price is still $6,840 and Tuesday 24 March works. We will be there at 7:30 am.'],
+    ['Today', 'Site Bookings', 'New booking: measure-up on Tue 17 March, 2:00 pm', 'Anneke Visser booked a measure-up for Tuesday 17 March at 2:00 pm, at 9 Orchard Rise.', '9:05 am', 1],
+    ['Today', 'Dimitri Kostas', 'Oak goes up 8% on Monday', 'Heads up before the new price list goes out. Oak goes up 8% from Monday 16 March.|If your order is in by 4 pm tomorrow I can hold the old price.', '8:47 am', 1, '', 'Thanks for the warning. Please put 14 boards of the 40 mm oak aside for us at the old price.'],
+    ['Today', 'Paylane', 'Payment received: $2,150.00 from Oscar Bell', 'Oscar Bell paid $2,150.00 for invoice 1177. It reaches your bank account on Friday 13 March.', '8:30 am', 1],
+    ['Today', 'Marcus Oyelaran', 'The panel saw is down again', 'The panel saw stopped halfway through the café doors. Same fault as January, the motor overheats.|The technician can be here at 1 pm today. The call-out is $380 plus parts. I need a yes or no by 10:30.', '8:05 am', 1, '', 'Yes, go ahead with the $380 call-out for 1 pm today.'],
+    ['Today', 'Lena Brandt', 'Invoice 1182: the GST looks wrong', 'Invoice 1182 shows GST of $312, but 10% of $2,840 is $284. Could you check it and send a new one? I cannot pay it as it is.', '7:31 am', 1, 'invoice-1182.pdf', 'You are right, the GST should be $284. I will send a corrected invoice 1182 today.'],
+    ['Today', 'Ines Duarte', 'Still waiting about the drawer fronts', 'I wrote yesterday about the scratches and have not heard anything. We have guests from Saturday. Is somebody coming to look or not?', '6:50 am', 1, '', 'I am sorry you had to ask twice. Marcus can come tomorrow at 9 am with replacement fronts. Does that suit you?'],
+    ['Today', 'Tool Depot', '20% off saw blades until Sunday', 'Until Sunday every saw blade is 20% off. Orders over $80 travel free.', '6:00 am', 1],
+    ['Yesterday', 'Noah Lindqvist', 'Can you come at 7 instead of 8 on Friday?', 'The tilers want the room from 10. Can your crew start at 7 on Friday instead of 8? I will open up.', '6:30 pm', 1, '', 'Yes, 7 am on Friday works. Marcus and Yusuf will be at the door.'],
+    ['Yesterday', 'Priya Raman', 'Side gate code for the installers', 'The code for the side gate is 4471. Please ask them to close it behind them, the dog is quick.', '5:40 pm', 1],
+    ['Yesterday', 'Tomasz Wilk', 'Quote for a built-in wardrobe, 3.2 m', 'We are renovating a bedroom and would like a built-in wardrobe along one wall, 3.2 m wide and 2.7 m high, painted, with a desk in the middle.|Is that something you do, and roughly what would it cost?', '4:20 pm', 1, 'floor-plan-level-1.pdf'],
+    ['Yesterday', 'Freightline', 'Your delivery moved to Monday, 7 am to 11 am', 'Your delivery of 3 pallets has moved from Friday 13 March to Monday 16 March, between 7 am and 11 am.', '3:35 pm', 0],
+    ['Yesterday', 'Alexandra Papadopoulos-Whitmore', 'Re: Fwd: Variation 4 to the kitchen contract for units 2, 5, 11 and 14, with the revised door schedule', 'Please find variation 4 attached, with the revised door schedule for units 2, 5, 11 and 14.|The only change to the price is the four fire-rated doors, an extra $3,960. We need a signed copy back by Wednesday 18 March so the board can approve it.', '2:02 pm', 0, 'variation-4.pdf', 'Thank you, Alexandra. I will send variation 4 back signed before Wednesday.'],
+    ['Yesterday', 'Handley Hardware', 'Receipt: sandpaper and glue, $86.40', 'Sandpaper 120 grit, 10 sheets, and wood glue, 2 litres. Paid by card ending 4410.', '1:25 pm', 0],
+    ['Yesterday', 'Paylane', 'Payment failed: Harbour Street Café, $1,320.00', 'The card payment of $1,320.00 for invoice 1169 did not go through. The bank answered “card expired”.', '9:00 am', 0],
+    ['Yesterday', 'Grain Magazine', 'Five finishes that survive a café', 'We put five clear finishes on the same oak bench and served coffee on it for ninety days.', '7:00 am', 0],
+    ['Tuesday', 'Hana Mori', 'Handles: brass or black?', 'The client likes both. Which one holds up better in a kitchen with three children?', '4:45 pm', 0, '', 'Black, powder-coated. Brass marks within a month.'],
+    ['Tuesday', 'Oscar Bell', 'Thank you, the bookshelf is perfect', 'It fits to the millimetre and the children have already filled it. Thank you to the whole team.', '12:08 pm', 0],
+    ['Tuesday', 'Kitchen Expo', 'The floor plan for May is out', 'Hall 2 is for machines, hall 3 for boards and surfaces.', '10:10 am', 0],
+    ['Tuesday', 'Grace Achebe', 'Three things I need for the March quarter', 'For the quarter I still need the February bank statement, the fuel receipts and the invoice for the spray booth. Friday 27 March is early enough.', '9:30 am', 0],
+    ['Tuesday', 'Shiftwell', 'Receipt for March, $29.00', 'Your monthly plan for 5 people. Paid by card ending 4410.', '6:00 am', 0],
+    ['Monday', 'Yusuf Demir', 'First aid course on the 19th', 'There is a place on the first aid course next Thursday, 9 to 3. It is $165. Shall I book it?', '11:05 am', 0],
+    ['Monday', 'Eastmere Council', 'Noise complaint about the workshop, reference 5530', 'We received a complaint about noise from your workshop before 7 am on 2 and 4 March. Please reply by Monday 23 March.', '9:00 am', 0],
+    ['Monday', 'Quayside Fuel', 'Fuel receipt, pump 3, $112.75', 'Diesel, 58.4 litres. Paid by card ending 4410.', '7:12 am', 0],
+  ];
+  const LONG = ['We put five clear finishes on the same oak bench and served coffee on it for ninety days. Every spill was left for ten minutes before anybody wiped it up, because that is what happens in a café on a Saturday.', 'Hard-wax oil came second. It marks early, within the first week, but the marks fade when a new coat goes on, and anybody can put on a new coat before opening time.', 'The winner was a two-part lacquer that nobody on our team likes to spray. After ninety days there was one dull patch under the milk jug, and nothing else.', 'The surprise was how little the number of coats mattered after the third. Benches with three, four and five coats could not be told apart, and the fifth coat took longer to dry than the first two together.', 'Water-based varnish went cloudy around hot cups. Shellac looked best on the first morning and worst on the last evening. We would still use it on a shelf that nobody touches.', 'If you only remember one thing: finish the underside as well. The two boards that cupped were the two we left bare below, and no finish on top could hold them flat.'];
+  let all = RAW.map(([day, who, sub, text, time, fresh, file], id) => ({ id, who, sub, text: who === 'Grain Magazine' ? LONG : text.split('|'), when: day === 'Today' ? time : day, full: `${day}, ${time}`, fresh, file }));
+  const PER = 8; let view = 'list', page = 0, sheet = 0, sheets = 1, open = null, typing = false, tries = 0;
+  const off = new Set(), ink = {}, typed = {}, ready = new Set();
+  const pages = () => Math.max(1, Math.ceil(all.length / PER)), changes = () => off.size + ready.size, words = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+
+  /* e-ink has no motion: the page goes dark once and the next one is there */
+  function flash(then) { if (hf.reducedMotion) return then(); root.classList.add('flash'); setTimeout(() => { then(); root.classList.remove('flash'); }, 110); }
+  const turn = (i, n, l) => `<div class="ei-turn"><button class="ei-t" data-do="prev" aria-label="Previous page" ${i ? '' : 'disabled'}>${ic('chevron-left')}</button><span>${l} ${i + 1} of ${n}</span><button class="ei-t" data-do="next" aria-label="Next page" ${i < n - 1 ? '' : 'disabled'}>${ic('chevron-right')}</button></div>`;
+
+  function draw(focus) {
+    const f = document.activeElement?.dataset || {}, keep = f.do ? `[data-do="${f.do}"]` : f.row ? `[data-row="${f.row}"]` : f.tick ? `[data-tick="${f.tick}"]` : null;
+    if (view === 'list') {
+      page = Math.min(page, pages() - 1); const n = all.filter((m) => m.fresh).length;
+      root.innerHTML = `<header class="ei-head"><h1>Inbox</h1><span>${all.length ? `${n} unread of ${all.length}` : ''}</span></header>${!all.length ? `<section class="ei-c">${ic('check')}<h2>Nothing left to read</h2><p>New messages arrive when you connect.</p></section>` : `<ul class="ei-list">${all.slice(page * PER, page * PER + PER).map((m) => `<li class="${off.has(m.id) ? 'off' : ''}"><button class="ei-tick" data-tick="${m.id}" aria-pressed="${off.has(m.id)}" aria-label="Archive ${esc(m.who)}, ${esc(m.sub)}"><i>${ic('check')}</i></button><button class="ei-row${m.fresh ? ' new' : ''}" data-row="${m.id}"><b>${esc(m.who)}</b><time>${m.when}</time><span>${ready.has(m.id) ? '<em>Reply ready.</em> ' : ink[m.id]?.length || typed[m.id] ? '<em>Reply started.</em> ' : ''}${esc(m.sub)}</span></button></li>`).join('')}</ul>`}
+        <footer class="ei-foot"><span>${off.size ? `${off.size} ticked to archive` : 'Tick to archive'}</span>${all.length ? turn(page, pages(), 'Page') : '<span></span>'}<button class="ei-t ${changes() ? 'go' : 'box'}" data-do="sync">${ic('refresh')}${changes() ? `Send ${changes()}` : 'Connect'}</button></footer>`;
+    } else if (view === 'letter') {
+      const m = open; root.innerHTML = `<header class="ei-head"><button class="ei-t" data-do="list" style="margin:-6px 0 -8px -14px">${ic('arrow-left')}Inbox</button><button class="ei-t" data-tick="${m.id}" aria-pressed="${off.has(m.id)}" style="margin:-6px -14px -8px 0">${off.has(m.id) ? `${ic('check')}Ticked to archive` : 'Archive'}</button></header><article class="ei-letter"><h2>${esc(m.sub)}</h2><p class="ei-by"><b>${esc(m.who)}</b>, ${m.full}</p><div class="ei-text"><div class="ei-cols">${m.text.map((p) => `<p>${esc(p)}</p>`).join('')}${m.file ? `<p style="font:inherit;display:flex;gap:8px;align-items:center">${ic('paperclip')}${m.file}</p>` : ''}</div></div></article><footer class="ei-foot"></footer>`;
+      const art = $('.ei-letter'), box = $('.ei-text'), cols = $('.ei-cols'), room = art.clientHeight - box.offsetTop + art.offsetTop, w = box.clientWidth, short = cols.scrollHeight <= room - 250;
+      if (short) { sheets = 1; sheet = 0; } else { art.classList.add('long'); cols.style.columnWidth = `${w}px`; sheets = Math.round((cols.scrollWidth + 40) / (w + 40)) + 1; sheet = Math.min(sheet, sheets - 1); }
+      if (!short && sheet < sheets - 1) cols.style.transform = `translateX(${-sheet * (w + 40)}px)`; else { if (!short) box.remove(); art.append(writing(m)); }
+      $('.ei-foot').innerHTML = `<span>${sheets > 1 && sheet === sheets - 1 ? 'Your reply' : ''}</span>${sheets > 1 ? turn(sheet, sheets, 'Page') : ''}<span></span>`; paint();
+    } else if (view === 'sync') root.innerHTML = `<header class="ei-head"><h1>Connect</h1></header><section class="ei-c"><h2>${changes() ? 'This goes out' : 'Fetch new messages'}</h2>${changes() ? `<ul>${[...ready].map((id) => `<li>Reply to ${esc(all.find((m) => m.id === id).who)}, ${ink[id]?.length && !typed[id] ? 'in your handwriting' : 'typed'}</li>`).join('')}${off.size ? `<li>${words(off.size, 'message goes', 'messages go')} to the archive</li>` : ''}</ul>` : '<p>The connection is off most of the time. That keeps it quiet, and the battery lasts for weeks.</p>'}<div><button class="ei-t go" data-do="connect">${ic('refresh')}${changes() ? 'Connect and send' : 'Connect'}</button><button class="ei-t box" data-do="list">Not now</button></div></section><footer></footer>`;
+    else if (view === 'busy') root.innerHTML = '<header class="ei-head"><h1>Connect</h1></header><section class="ei-c" role="status"><h2>Connecting</h2><p>This takes a few seconds.</p></section><footer></footer>';
+    else if (view === 'fail') root.innerHTML = `<header class="ei-head"><h1>Connect</h1></header><section class="ei-c" role="alert">${ic('offline')}<h2>No Wi-Fi here</h2><p>${changes() ? `Your ${words(changes(), 'change is', 'changes are')} kept and can go out later.` : 'The messages you have are still here.'}</p><div><button class="ei-t go" data-do="connect">Try again</button><button class="ei-t box" data-do="list">Later</button></div></section><footer></footer>`;
+    if (hf.preview) return; const t = focus ? $(focus) : keep && $(keep); if (t && !t.disabled) t.focus({ preventScroll: true });
+  }
+
+  /* writing on the letter itself */
+  function writing(m) {
+    const d = document.createElement('div');
+    if (ready.has(m.id)) { d.className = 'ei-done'; d.innerHTML = `${typed[m.id] ? `<p style="font:400 22px/32px var(--serif);margin:0 30px">${esc(typed[m.id])}</p>` : '<canvas aria-label="Your handwritten reply"></canvas>'}<span>Goes out when you connect</span><button class="ei-t box" data-do="change">${ic('edit')}Change it</button>`; return d; }
+    const has = typing ? typed[m.id] : ink[m.id]?.length; d.className = 'ei-write';
+    d.innerHTML = `${typing ? `<textarea aria-label="Your reply" placeholder="Type your reply">${esc(typed[m.id] || '')}</textarea>` : `<canvas role="img" aria-label="Write your reply here with the pen"></canvas>${has ? '' : '<label>Write your reply here</label>'}`}<button class="ei-t" data-do="mode" style="left:8px">${typing ? 'Use the pen' : 'Type instead'}</button>${!typing ? `<button class="ei-t" data-do="rub" style="right:128px;${has ? '' : 'visibility:hidden'}">${ic('undo')}Undo</button>` : ''}<button class="ei-t go" data-do="ready" style="right:8px;background:var(--text);${has ? '' : 'visibility:hidden'}">Done</button>`;
+    return d;
+  }
+  function paint() {
+    const c = $('canvas'); if (!c || !open) return; const w = c.clientWidth, h = c.clientHeight, done = !!c.closest('.ei-done'), r = devicePixelRatio || 1; c.width = w * r; c.height = h * r; const g = c.getContext('2d'); g.scale(r, r);
+    if (done) { const pts = ink[open.id].flat(), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), s = Math.min(1, (w - 20) / (Math.max(...xs) - x0 + 1), (h - 20) / (Math.max(...ys) - y0 + 1)); g.translate(10, 10); g.scale(s, s); g.translate(-x0, -y0); }
+    g.strokeStyle = getComputedStyle(root).color; g.lineCap = g.lineJoin = 'round'; for (const s of ink[open.id] || []) stroke(g, s);
+  }
+  function stroke(g, s, from = 1) { if (s.length === 1) { g.lineWidth = 4; g.beginPath(); g.moveTo(s[0][0], s[0][1]); g.lineTo(s[0][0] + .1, s[0][1]); g.stroke(); } for (let i = Math.max(1, from); i < s.length; i++) { g.lineWidth = 1.6 + s[i][2] * 3; g.beginPath(); g.moveTo(s[i - 1][0], s[i - 1][1]); g.lineTo(s[i][0], s[i][1]); g.stroke(); } }
+  let pen = null;
+  root.addEventListener('pointerdown', (e) => { if (!e.target.matches('.ei-write canvas')) return; e.preventDefault(); const b = e.target.getBoundingClientRect(); pen = { id: e.pointerId, b, s: [[e.clientX - b.left, e.clientY - b.top, e.pressure || .5]], g: e.target.getContext('2d') }; pen.g.strokeStyle = getComputedStyle(root).color; pen.g.lineCap = 'round'; e.target.setPointerCapture(e.pointerId); $('.ei-write label')?.remove(); stroke(pen.g, pen.s); });
+  root.addEventListener('pointermove', (e) => { if (pen?.id !== e.pointerId) return; const n = pen.s.length; for (const p of e.getCoalescedEvents?.() || [e]) pen.s.push([p.clientX - pen.b.left, p.clientY - pen.b.top, p.pressure || .5]); if (pen.s.length === n) pen.s.push([e.clientX - pen.b.left, e.clientY - pen.b.top, e.pressure || .5]); stroke(pen.g, pen.s, n); });
+  const lift = (keep) => (e) => { if (pen?.id !== e.pointerId) return; if (keep) (ink[open.id] ??= []).push(pen.s); pen = null; if (!keep) paint(); ['rub', 'ready'].forEach((k) => { const b = $(`[data-do="${k}"]`); if (b && ink[open.id]?.length) b.style.visibility = ''; }); };
+  addEventListener('pointerup', lift(true)); addEventListener('pointercancel', lift(false));
+
+  const act = {
+    prev: () => move(-1), next: () => move(1), list: () => flash(() => { view = 'list'; draw(open ? `[data-row="${open.id}"]` : null); open = null; }), sync: () => flash(() => { view = 'sync'; draw('.go'); }),
+    mode: () => { typing = !typing; draw(typing ? 'textarea' : '[data-do="mode"]'); }, rub: () => { ink[open.id].pop(); draw(ink[open.id].length ? '[data-do="rub"]' : '[data-do="mode"]'); },
+    ready: () => { if (!typing) delete typed[open.id]; ready.add(open.id); hf.announce('Reply ready. It goes out when you connect.'); draw('[data-do="change"]'); }, change: () => { ready.delete(open.id); typing = !!typed[open.id]; draw('[data-do="mode"]'); },
+    connect: () => flash(() => { view = 'busy'; draw(); hf.announce('Connecting'); const n = ++tries; setTimeout(() => flash(() => {
+      if (n === 1) { view = 'fail'; draw('.go'); return; } const a = off.size, b = ready.size; all = all.filter((m) => !off.has(m.id)); for (const id of ready) { delete ink[id]; delete typed[id]; } off.clear(); ready.clear();
+      if (n === 2) all.unshift({ id: 99, who: 'Yusuf Demir', sub: 'The hinges have arrived', text: ['All 40 pairs are here, soft close. I put them on shelf 3.'], when: '9:41 am', full: 'Today, 9:41 am', fresh: 1 });
+      const s = [b && `${words(b, 'reply', 'replies')} sent`, a && `${a} archived`, n === 2 ? '1 new message' : 'nothing new'].filter(Boolean).join(', '); page = 0; view = 'list'; draw('.ei-row'); $('.ei-head span').textContent = s[0].toUpperCase() + s.slice(1); hf.announce(s);
+    }), 1300); }),
+  };
+  function move(d) { if (view === 'list') { const to = page + d; if (to < 0 || to >= pages()) return; flash(() => { page = to; draw('.ei-row'); hf.announce(`Page ${page + 1} of ${pages()}`); }); } else if (view === 'letter') { const to = sheet + d; if (to < 0 || to >= sheets) return; flash(() => { sheet = to; draw(); hf.announce(`Page ${sheet + 1} of ${sheets}`); }); } }
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.row) { open = all.find((m) => m.id === +b.dataset.row); open.fresh = 0; sheet = 0; typing = !!typed[open.id]; flash(() => { view = 'letter'; draw('[data-do="list"]'); }); }
+    else if (b.dataset.tick) { const id = +b.dataset.tick; off.has(id) ? off.delete(id) : off.add(id); hf.announce(off.has(id) ? 'Ticked to archive' : 'Kept'); draw(); } else act[b.dataset.do]?.();
+  });
+  root.addEventListener('input', (e) => { typed[open.id] = e.target.value; $('[data-do="ready"]').style.visibility = e.target.value.trim() ? '' : 'hidden'; });
+  addEventListener('keydown', (e) => {
+    if (e.target.matches?.('textarea')) { if (e.key === 'Escape') $('[data-do="mode"]').focus(); return; }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); move(1); } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); move(-1); } else if (e.key === 'Escape') { if (view !== 'list') act.list(); }
+    else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && view === 'list') { e.preventDefault(); const r = [...root.querySelectorAll('.ei-row')], i = r.indexOf(document.activeElement); (r[i + (e.key === 'ArrowDown' ? 1 : -1)] || r[i < 0 ? 0 : i])?.focus(); } else if (e.key === 'x' && e.target.dataset?.row) e.target.previousElementSibling.click();
+  });
+  hf.on('theme', () => paint()); let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => draw(), 80); });
+  draw();
+  if (hf.preview) { off.add(1); off.add(7); all[0].fresh = 0; ready.add(0); typed[0] = 'Yes'; draw(); let i = 0, t; const run = () => { clearInterval(t); t = setInterval(() => { i = (i + 1) % 2; page = i; draw(); }, 5000); }; hf.on('pause', () => clearInterval(t)); hf.on('resume', run); if (!hf.paused) run(); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

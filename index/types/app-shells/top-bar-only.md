@@ -36,6 +36,8 @@ Rebuild it with the product's own components. Not tested yet.
 - One link may carry a count, as plain grey figures
 - Tables use the same column as text. Below 640 px of width they turn into two-line rows
 - Below 861 px the links go behind Menu all together, never one by one
+- The browser's Back closes an open menu, search or dialog first and leaves the page where it is. Only the next Back changes the page
+- There is nothing to fold away: the bar takes 52 px at every moment, and pages keep the same width
 
 ## States
 

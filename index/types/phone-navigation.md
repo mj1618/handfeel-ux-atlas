@@ -3,7 +3,7 @@
 
 Let people get to the main parts of an app on a phone.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 5 options, most useful first. Usefulness 88 of 100, which is how likely a normal product needs this. Also called: bottom navigation, tab bar, bottom nav, hamburger menu, mobile menu, mobile navigation, drawer menu, side drawer, off-canvas menu, more tab, overflow menu, navigation hub, drill-down menu, springboard, list menu, swipeable tabs, scrollable tabs, swipe views, mobile navbar.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -23,33 +23,33 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Hamburger menu | Only the Menu button | 2 | Any number, in groups | Count on the Menu button | None beyond the top bar | List yes, button no |
 | Bottom tab bar with More | Four, and More | 1, or 2 under More | 6 to 12 | Counts, and a dot on More | 56 px at the bottom | Yes |
 | Menu as the home screen | Nothing inside a place | 2, back and in | Up to about 12 | A line for each, home only | None inside a place | List yes, arrow no |
-| Scrollable tabs at the top | Three or four of them | 1, or a swipe | 5 to 12 | Only on places in view | 52 px at the top | Swipe yes, row no |
+| Scrollable tabs at the top | Three or four of them | 1, or a swipe | 5 to 12 | Counts, and a dot on the arrow | 52 px at the top | Swipe yes, row no |
 
 ## Options
 
 ### 1. Bottom tab bar (`bottom-bar`)
 
-Three to five main places in a fixed bar at the bottom, always in view. Best for: Apps people open many times a day and that have three to five main places. Avoid when: There are more than five main places, or people visit once to read. Then the bar takes space without paying for it.
+Three to five main places in a fixed bar at the bottom, always in view. Best for: Apps people open many times a day and that have three to five main places. Avoid when: There are more than five main places, or people visit once to read. Then the bar takes space without paying for it. In the test: Calm and quick. The places never move, and going away and coming back costs nothing.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bottom-bar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/bottom-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/bottom-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/bottom-bar.html)
 
 ### 2. Hamburger menu (`menu-drawer`)
 
-A Menu button opens a panel from the side with every place in it. Best for: Websites and apps with many places, or people who mostly read one page at a time. Avoid when: People switch between two or three places all day. Every switch costs two presses.
+A Menu button opens a panel from the side with every place in it. Best for: Websites and apps with many places, or people who mostly read one page at a time. Avoid when: People switch between two or three places all day. Every switch costs two presses. In the test: Clear once open, with room to spare. Changing place often becomes tiresome.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/menu-drawer.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/menu-drawer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/menu-drawer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/menu-drawer.html)
 
 ### 3. Bottom tab bar with More (`bar-with-more`)
 
-Four places in the bar, the rest in a sheet under More. You choose which four. Best for: Business apps with six to twelve places, where each person uses a different few. Avoid when: There are five places or fewer: put them all in the bar. With twenty or more, use a menu.
+Four places in the bar, the rest in a sheet under More. You choose which four. Best for: Business apps with six to twelve places, where each person uses a different few. Avoid when: There are five places or fewer: put them all in the bar. With twenty or more, use a menu. In the test: As quick as the plain bar for the main four, and the rest is one clear sheet away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bar-with-more.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/bar-with-more.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/bar-with-more-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/bar-with-more.html)
 
 ### 4. Menu as the home screen (`one-list-then-in`)
 
-The first screen is a list of all places. Each one opens full screen, with Back. Best for: One job per visit: settings, account areas, staff tools, check-in, booking a service. Avoid when: People jump between places. Every change goes back through the list first.
+The first screen is a list of all places. Each one opens full screen, with Back. Best for: One job per visit: settings, account areas, staff tools, check-in, booking a service. Avoid when: People jump between places. Every change goes back through the list first. In the test: The first screen answers half the questions. Moving between two places is slow.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/one-list-then-in.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/one-list-then-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/one-list-then-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/one-list-then-in.html)
 
 ### 5. Scrollable tabs at the top (`scrolling-row`)
 
-All places in one row at the top. Scroll the row or swipe the page to the next. Best for: Equal places that people look through one after the other: news sections, categories, days, accounts. Avoid when: Pages use sideways gestures themselves (maps, wide tables, swipe on rows), or the places are very different jobs.
+All places in one row at the top. Scroll the row or swipe the page to the next. Best for: Equal places that people look through one after the other: news sections, categories, days, accounts. Avoid when: Pages use sideways gestures themselves (maps, wide tables, swipe on rows), or the places are very different jobs. In the test: Pleasant for going next door by swipe. Far places need the arrow.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/scrolling-row.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/scrolling-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/scrolling-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/scrolling-row.html)
 
 ## Pitfalls
@@ -57,6 +57,7 @@ All places in one row at the top. Scroll the row or swipe the page to the next. 
 - The bar sits under the phone's own line at the bottom: add the safe area
 - The bar stays above the keyboard and leaves two lines to type in
 - Back leaves the app while a menu or sheet is open, instead of closing it
+- Close sits exactly where Menu was, so a double press opens and shuts the menu: ignore a second press within 350 ms
 - A page opened from a notification has no way up
 - Switching places throws away the page and scroll position people left
 - Icons without words
@@ -64,6 +65,31 @@ All places in one row at the top. Scroll the row or swipe the page to the next. 
 - Six or more places squeezed into one bar
 - A menu that opens with a swipe from the edge, which the browser uses for Back
 - A sticky button or message that covers the bar
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for An app used all day with three to five main places: **Bottom tab bar**. Looking something up and returning to an open order took 3 presses; the menu took 6 and the menu as home screen 8.
+- Best for Six to twelve places, used by people with different jobs: **Bottom tab bar with More**. All eight places were within 2 presses, open orders were kept as in the plain bar, and a place could be swapped into the bar.
+- Best for Many places in groups, or a website: **Hamburger menu**. Every place was found on the first try by its name, but each change costs 2 presses.
+- Best for One quick job per visit: **Menu as the home screen**. Fewest presses on two of the five goals (1 and 2), because the first screen already says what waits.
+- Best for Alike places that people go through in turn: **Scrollable tabs at the top**. One swipe reaches the neighbour. For jumping about it was weaker: three of five goals needed the list behind the arrow.
+
+Goals:
+1. Read the newest thing a customer has written to you.
+2. Find out when you next get paid.
+3. Somebody wants to give back what they bought. Agree to it.
+4. Hard: open the most expensive purchase of the day, leave it to see how many brass lamps are left, then get back to that same purchase.
+5. You do not want a ping each time somebody buys something.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Bottom tab bar | 5/5 | 2.6 | 5/5 | 6 | 5/5 | 2.6 | 5/5 | 6 | 0 |
+| Hamburger menu | 5/5 | 3.4 | 5/5 | 5.2 | 5/5 | 3.4 | 5/5 | 5.2 | 0 |
+| Bottom tab bar with More | 5/5 | 2.6 | 5/5 | 6.4 | 5/5 | 2.6 | 5/5 | 6.4 | 0 |
+| Menu as the home screen | 5/5 | 3 | 5/5 | 6 | 5/5 | 3 | 5/5 | 6 | 0 |
+| Scrollable tabs at the top | 5/5 | 3 | 5/5 | 5 | 5/5 | 3 | 5/5 | 5 | 0 |
 
 ## Often used with it
 

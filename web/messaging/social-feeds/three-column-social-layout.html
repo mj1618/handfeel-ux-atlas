@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three-column social layout</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); min-height: 100dvh; }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 24px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-weight: var(--fw-strong); color: var(--text); text-decoration: none; white-space: nowrap; }
+  .brand > span:first-child { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; background: var(--strong); color: var(--on-strong); }
+  .me { border: 0; background: none; padding: 4px; border-radius: 50%; cursor: pointer; }
+  .off { display: flex; align-items: center; gap: 12px; justify-content: center; padding: 8px 24px; border-bottom: 1px solid var(--line); background: var(--surface-2); font-size: var(--fs-14); }
+  .off p { margin: 0; } .off .ui-icon { flex: none; }
+  /* one post */
+  .post { position: relative; display: grid; gap: 10px; min-width: 0; padding: 16px 20px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .post:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .post__by { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .post__by .ui-two { flex: 1; min-width: 0; }
+  .post__by > .ui-btn { margin: -4px -8px -4px 0; color: var(--text-muted); }
+  .post__t { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); letter-spacing: -.006em; text-wrap: pretty; overflow-wrap: anywhere; }
+  .post__x { margin: 0; line-height: 21px; text-wrap: pretty; overflow-wrap: anywhere; } .post__x + .post__x { margin-top: 10px; }
+  .post__text.is-cut { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+  .post__foot { display: flex; align-items: center; gap: 4px; margin: 0 -10px; }
+  .post__foot .ui-btn { color: var(--text-muted); font-variant-numeric: tabular-nums; } .post__foot .ui-btn[aria-pressed="true"] { color: var(--accent); } .post__foot .ui-btn[aria-pressed="true"] .ui-icon { fill: color-mix(in oklab, var(--accent) 22%, transparent); }
+  .post__foot > .is-end { margin-left: auto; }
+  .media { position: relative; overflow: hidden; border-radius: var(--r-md); border: 0; padding: 0; background: var(--surface-2); max-width: 100%; }
+  .media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .media--feed { width: min(100%, calc(440px / var(--ratio))); aspect-ratio: 1 / var(--ratio); }
+  .gone { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 20px; color: var(--text-muted); } .gone p { flex: 1; margin: 0; }
+  .event { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); }
+  .day { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-12); line-height: 14px; color: var(--text-muted); } .day b { font-size: var(--fs-16); line-height: 20px; color: var(--text); }
+  .event .ui-two { flex: 1; min-width: 0; }
+  /* answers */
+  .thread { display: grid; gap: 14px; padding: 14px 0 8px; border-top: 1px solid var(--line); }
+  .thread .ui-comment { gap: 2px 10px; } .thread .ui-comment > .ui-avatar { grid-row: span 2; } .thread__none { margin: 0; color: var(--text-muted); }
+  .answer { display: flex; align-items: flex-end; gap: 8px; } .answer .ui-textarea { flex: 1; min-width: 0; min-height: var(--h-md); padding-block: 5px; resize: none; field-sizing: content; height: auto; max-height: 140px; }
+  /* a short film */
+  .film { position: relative; display: block; width: 100%; height: 100%; } .film__pic { position: absolute; inset: 0; }
+  .film__bar { position: absolute; inset: auto 0 0; height: 4px; background: color-mix(in oklab, var(--strong) 40%, transparent); } .film__bar i { display: block; height: 100%; width: 0; background: var(--on-strong); }
+  .film__say { position: absolute; inset: auto 12px 16px; margin: 0; text-align: center; pointer-events: none; } .film__say span { display: inline-block; padding: 4px 10px; border-radius: 6px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-14); line-height: 20px; text-wrap: balance; }
+  .film__play { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; border: 0; background: none; cursor: pointer; color: var(--on-strong); } .film__play:focus-visible { outline-offset: -3px; }
+  .film__play > span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--strong); } .film.is-on .film__play > span { visibility: hidden; }
+  .film__len { position: absolute; top: 10px; left: 10px; padding: 2px 7px; border-radius: 5px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-12); line-height: 18px; font-variant-numeric: tabular-nums; }
+  /* reading one post in a window */
+  .read { display: grid; } .read .post { border: 0; border-radius: 0; padding: 8px 24px 16px; background: none; } .read__bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 4px; padding: 10px 12px 10px 24px; background: inherit; } .read__bar h2 { flex: 1; margin: 0; font-size: var(--fs-14); }
+  @media (min-width: 861px) { .is-pictured .read .post { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); column-gap: 28px; align-content: start; grid-auto-rows: min-content; padding-top: 0; } .is-pictured .read .post > * { grid-column: 2; } .is-pictured .read .post > .media { grid-column: 1; grid-row: 1 / span 12; width: min(100%, calc(620px / var(--ratio))); justify-self: center; } }
+  .compose { display: grid; gap: 14px; } .compose__foot { display: flex; align-items: center; gap: 8px; } .compose__foot .is-end { margin-left: auto; } .compose__pic { position: relative; width: 120px; height: 90px; } .compose__pic .ui-btn { position: absolute; top: 4px; right: 4px; background: var(--surface); }
+  .compose__file { position: relative; overflow: hidden; } .compose__file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .compose__file:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .finds { display: grid; margin: 0 -12px; } .finds .ui-list__row { width: 100%; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+  .pill { box-shadow: var(--shadow); border-radius: 99px; background: var(--surface-float); }
+  .tick { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
+  @media (max-width: 859px) { .top { padding: 0 8px 0 16px; } }
+  @media (max-width: 639px), (pointer: coarse) { .answer .ui-textarea { padding-block: 8px; } }
+  @media (max-width: 639px) { .newpost { width: 44px; padding: 0; justify-content: center; } .newpost > span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; } .me { padding: 6px; } .post { padding-inline: 16px; } .post__foot { gap: 0; } .post__foot .ui-btn { min-height: 44px; } .read .post { padding-inline: 16px; } .read__bar { padding-left: 16px; } .media--feed { width: 100%; aspect-ratio: 1 / min(var(--ratio), 1.4); } }
+  .pic { --mix: light-dark(var(--surface), color-mix(in oklab, var(--text) 88%, var(--surface))); --ink: light-dark(var(--text), var(--bg)); display: block; width: 100%; height: 100%; background: var(--w);
+    --w: color-mix(in oklab, var(--h0) 17%, var(--mix)); --a: color-mix(in oklab, var(--h1) 80%, var(--mix)); --b: color-mix(in oklab, var(--h2) 72%, var(--mix)); --c: color-mix(in oklab, var(--h3) 58%, var(--mix)); --p: color-mix(in oklab, var(--c4) 7%, var(--mix)); --dk: color-mix(in oklab, var(--h0) 22%, light-dark(var(--text-muted), color-mix(in oklab, var(--bg) 60%, var(--text-muted)))); --wood: color-mix(in oklab, color-mix(in oklab, var(--c4) 62%, var(--c2)) 46%, var(--mix)); }
+  .tone-warm { --h0: var(--c4); --h1: var(--c2); --h2: var(--c1); --h3: var(--c3); } .tone-clay { --h0: var(--c2); --h1: var(--c2); --h2: var(--c1); --h3: var(--c4); } .tone-kraft { --h0: var(--c1); --h1: var(--c2); --h2: var(--c1); --h3: var(--c5); }
+  .tone-dusk { --h0: var(--c3); --h1: var(--c5); --h2: var(--c3); --h3: var(--c2); } .tone-cool { --h0: var(--c1); --h1: var(--c2); --h2: var(--c1); --h3: var(--c5); } .tone-gold { --h0: var(--c4); --h1: var(--c2); --h2: var(--c6); --h3: var(--c5); }
+  .tone-berry { --h0: var(--c5); --h1: var(--c5); --h2: var(--c3); --h3: var(--c1); } .tone-green { --h0: var(--c6); --h1: var(--c2); --h2: var(--c1); --h3: var(--c5); }
+  .pic .n { fill: var(--w); } .pic .f { fill: color-mix(in oklab, var(--h0) 32%, var(--mix)); } .pic .a { fill: var(--a); } .pic .a2 { fill: color-mix(in oklab, var(--a) 82%, var(--ink)); } .pic .b { fill: var(--b); } .pic .b2 { fill: color-mix(in oklab, var(--b) 60%, var(--mix)); } .pic .c { fill: var(--c); }
+  .pic .p { fill: var(--p); } .pic .p2 { fill: color-mix(in oklab, var(--p) 80%, var(--wood)); } .pic .t { fill: var(--wood); } .pic .t2 { fill: color-mix(in oklab, var(--wood) 62%, var(--mix)); } .pic .d { fill: color-mix(in oklab, var(--dk) 82%, var(--ink)); } .pic .d2 { fill: var(--dk); }
+  .pic .g { fill: color-mix(in oklab, var(--c6) 82%, var(--mix)); } .pic .g2 { fill: color-mix(in oklab, var(--c6) 58%, var(--mix)); } .pic .fl { fill: color-mix(in oklab, var(--c4) 68%, var(--mix)); } .pic .skin { fill: color-mix(in oklab, color-mix(in oklab, var(--c2) 60%, var(--c4)) 52%, var(--mix)); }
+  .pic .sh { fill: color-mix(in oklab, var(--ink) 12%, transparent); } .pic .hl { fill: color-mix(in oklab, var(--mix) 48%, transparent); } .pic .hl3 { fill: color-mix(in oklab, var(--mix) 34%, transparent); } .pic .glow { fill: color-mix(in oklab, var(--c4) 20%, transparent); } .pic .hole { fill: color-mix(in oklab, var(--ink) 18%, var(--w)); }
+  .pic :is(.st, .k) { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; } .pic .k { stroke: color-mix(in oklab, var(--dk) 45%, var(--mix)); stroke-width: 6; } .pic .thin { stroke-width: 3; } .pic .wide { stroke-width: 10; }
+  .pic .st.a { stroke: var(--a); } .pic .st.b { stroke: var(--b); } .pic .st.c { stroke: var(--c); } .pic .st.b2 { stroke: color-mix(in oklab, var(--b) 60%, var(--mix)); } .pic .st.p { stroke: var(--p); } .pic .st.fl { stroke: color-mix(in oklab, var(--c4) 68%, var(--mix)); } .pic .st.d { stroke: color-mix(in oklab, var(--dk) 82%, var(--ink)); } .pic .st.g3 { stroke: color-mix(in oklab, var(--c6) 82%, var(--mix)); }
+  .pic .hl2 { stroke: color-mix(in oklab, var(--mix) 42%, transparent); stroke-width: 3; } .pic .sh2 { stroke: color-mix(in oklab, var(--ink) 14%, transparent); stroke-width: 4; } .pic .line { stroke: color-mix(in oklab, var(--ink) 9%, transparent); stroke-width: 3; }
+  /* this layout */
+  .wrap { display: grid; grid-template-columns: 224px minmax(0, 600px) 300px; justify-content: center; align-items: start; gap: 28px; padding: 24px; max-width: 1240px; margin: 0 auto; }
+  .side { position: sticky; top: 80px; max-height: calc(100dvh - 96px); overflow-y: auto; min-width: 0; scrollbar-width: thin; }
+  .left { margin: -8px; padding: 8px; } .left .ui-nav__label { margin-top: 20px; } .left .ui-nav__item[aria-current] { background: var(--wash-3); }
+  .left button.ui-nav__item { border: 0; background: none; text-align: left; font: inherit; font-weight: var(--fw-medium); cursor: pointer; } .left button.ui-nav__item:hover { background: var(--wash-1); }
+  #head:has(.ui-sr) { position: absolute; }
+  .mid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); padding-bottom: 48px; } .mid h1 { margin: 0; }
+  .right { display: grid; gap: 20px; } .block { display: grid; gap: 10px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); min-width: 0; } .block h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .block p { margin: 0; }
+  .pick { display: grid; gap: 2px; padding: 8px; margin: 0 -8px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .pick:hover { background: var(--wash-1); } .pick > span:first-child { font-weight: var(--fw-medium); line-height: 19px; text-wrap: pretty; } .pick + .pick { margin-top: -8px; }
+  .who { display: flex; align-items: center; gap: 10px; min-width: 0; } .who .ui-two { flex: 1; min-width: 0; }
+  .ask { display: grid; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); } .ask__in { display: flex; align-items: center; gap: 12px; } .ask__in button { flex: 1; justify-content: flex-start; color: var(--text-muted); font-weight: var(--fw-regular); border-color: var(--line-field); }
+  .grouphead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } .grouphead > div { flex: 1; min-width: 0; } .grouphead p { margin: 2px 0 0; }
+  .feed { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+  .end { display: grid; justify-items: center; gap: 6px; padding: 20px 16px; text-align: center; } .end p { margin: 0; } .end .ui-btn { margin-top: 8px; }
+  .fresh { position: sticky; top: 68px; z-index: 5; height: 0; display: grid; justify-items: center; }
+  .in-feed { display: none; }
+  @media (max-width: 1159px) { .wrap { grid-template-columns: 208px minmax(0, 640px); } .right { display: none; } .in-feed { display: grid; } }
+  @media (max-width: 859px) { .left { display: none; } .wrap { grid-template-columns: minmax(0, 640px); padding: 16px 0 88px; } .mid { gap: 12px; } .grouphead, .mid > h1 { margin-inline: 16px; } }
+  @media (max-width: 679px) { .ask, .feed .post, .block { border-inline: 0; border-radius: 0; } .feed { gap: 8px; } .ask__in > .ui-avatar { display: none; } }
+</style>
+</head>
+<body>
+<div id="topbar"></div>
+<div class="wrap">
+  <aside class="side left" aria-label="Places"><nav aria-label="Main" id="nav"></nav></aside>
+  <main class="mid" id="main">
+    <div id="head"></div>
+    <section class="ask" aria-label="Write a post"></section>
+    <div class="fresh" id="fresh" hidden><button class="ui-btn pill" id="fresh-b"></button></div>
+    <div id="body"></div>
+  </main>
+  <aside class="side right" aria-label="Around you" id="right"></aside>
+</div>
+<nav class="ui-tabbar" aria-label="Main on a phone" id="tabs"></nav>
+<dialog class="ui-dialog ui-dialog--sheet" id="groups" aria-labelledby="gr-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="gr-t">All groups</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="gr-b"></div></dialog>
+<script>
+/* Pictures: drawn here from theme colours, so they follow every theme. */
+const PIC = (() => {
+  const R = (c, x, y, w, h, r = 0) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+  const C = (c, x, y, r) => `<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
+  const P = (c, d) => `<path class="${c}" d="${d}"/>`;
+  const G = (x, y, s, inner, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${inner}</g>`;
+  const N = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  const bowl = (c, w = 90) => P(c, `M${-w / 2} 0H${w / 2}C${w / 2} ${w * .42} ${w * .24} ${w * .5} 0 ${w * .5}S${-w / 2} ${w * .42} ${-w / 2} 0Z`) + R(c + ' sh', -w / 2, 0, w, 7, 3) + R(c, -w * .18, w * .47, w * .36, 7, 2);
+  const vase = (c, h = 110) => P(c, `M-14 ${-h}H14V${-h * .78}C14 ${-h * .62} 34 ${-h * .56} 34 ${-h * .3}S20 0 14 0H-14C-20 0-34 ${-h * .06}-34 ${-h * .3}S-14 ${-h * .62}-14 ${-h * .78}Z`) + R(c + ' sh', -16, -h, 32, 8, 3);
+  const mug = (c) => R(c, -30, -58, 60, 58, 9) + P('st ' + c, 'M30-44h8a13 13 0 0 1 0 28h-8') + R('hl', -20, -48, 7, 34, 3);
+  const star = (c, r) => P(c, 'M' + N(10, (i) => { const a = Math.PI * (i / 5 - .5), q = i % 2 ? r * .45 : r; return `${i ? 'L' : ''}${(Math.cos(a) * q).toFixed(1)} ${(Math.sin(a) * q).toFixed(1)}`; }) + 'Z');
+  const leaf = (c, l = 40, r = 0) => `<g transform="rotate(${r})">${P(c, `M0 0C${-l * .4}${-l * .3} ${-l * .36}${-l * .8} 0${-l}C${l * .36}${-l * .8} ${l * .4}${-l * .3} 0 0Z`)}</g>`;
+  const gift = (c, k, w, h) => R(c, 0, 0, w, h, 4) + R(k, w / 2 - 7, 0, 14, h) + P(k, `M${w / 2} 0c-34-2-40-36-22-36 14 0 20 18 22 36 2-18 8-36 22-36 18 0 12 34-22 36Z`) + P('sh', `M${w * .72} 0H${w - 4}a4 4 0 0 1 4 4V${h - 4}a4 4 0 0 1-4 4H${w * .72}Z`);
+  const lines = (x, y, ws, gap = 16, c = 'k') => P(c, ws.map((w, i) => `M${x} ${y + i * gap}h${w}`).join(''));
+  const awn = (x, y, n, w, h) => N(n, (i) => P(i % 2 ? 'p' : 'a', `M${x + i * w} ${y}h${w}v${h}a${w / 2} ${w * .42} 0 0 1-${w} 0Z`)) + P('sh', `M${x} ${y}h${n * w}v10H${x}Z`);
+  const candle = (c, w = 64, h = 74) => P('fl', `M0 ${-h - 34}c13 15 8 27 0 27s-13-12 0-27Z`) + P('st d thin', `M0 ${-h - 9}v12`) + R(c, -w / 2, -h, w, h, 7) + R('p', -w / 2 + 9, -h + 24, w - 18, 30, 2) + lines(-w / 2 + 17, -h + 34, [w - 34, w - 44], 10, 'k thin') + R('hl', -w / 2 + 4, -h + 6, 4, h - 14, 2);
+  const yarn = (c) => C(c, 0, 0, 27) + P('st hl2', 'M-20-10C-6-20 10-20 22-8M-24 4C-8-8 12-6 25 6M-20 16C-6 6 8 8 18 18');
+  const bag = (c) => P(c, 'M-40-104H40L46 0H-46Z') + P('sh', 'M-40-104H40L41-86H-41Z') + R('p', -27, -66, 54, 42, 3) + C(c, 0, -52, 7) + lines(-16, -36, [32], 1, 'k thin');
+  const book = (c, x, w, h, t) => R(c, x, -h, w, h, 2) + R('hl', x + 4, -h + 12, w - 8, 5, 1) + (t ? R('hl', x + 4, -h + 24, w - 8, 3, 1) : '');
+  const hand = (x, y, r) => G(x, y, 1, P('skin', 'M-30 460L-26 10C-26-14-18-26-6-26 2-26 6-20 6-10V-34c0-14 18-14 18 0v24C24-22 42-20 42-6V60C42 86 36 100 36 130L44 460Z'), r);
+
+  const D = {
+    window: [400, 500, 'warm', () => R('f', 0, 0, 400, 500) + R('n', 26, 96, 348, 344, 4) + C('glow', 200, 190, 150) + N(5, (i) => P('st p thin', `M${70 + i * 65} 96v${[60, 104, 40, 92, 66][i]}`) + G(70 + i * 65, 96 + [78, 124, 60, 112, 84][i], 1, star(i % 2 ? 'p' : 'fl', [20, 26, 18, 24, 20][i])))
+      + R('t', 26, 396, 348, 44) + G(74, 314, 1, gift('a', 'p', 92, 82)) + G(176, 346, 1, gift('b', 'fl', 70, 50)) + G(256, 290, 1, gift('p', 'a', 84, 106)) + G(340, 396, .7, leaf('g', 90, -16) + leaf('g2', 100, 6) + leaf('g', 80, 26)) + awn(10, 34, 8, 47.5, 44) + R('d', 10, 22, 380, 16, 3) + R('d', 0, 440, 400, 10) + R('hl3', 60, 96, 26, 300) + R('hl3', 96, 96, 10, 300)],
+    shelf: [400, 500, 'clay', () => R('n', 0, 0, 400, 500) + [150, 306, 462].map((y) => R('t', 24, y, 352, 14, 2) + R('sh', 24, y + 14, 352, 6)).join('') + G(84, 105, 1, bowl('a')) + G(84, 66, .8, bowl('p')) + G(196, 150, 1, vase('b', 112)) + G(300, 105, 1, bowl('b', 90)) + G(302, 306, 1, vase('a', 128)) + [0, 1, 2, 3].map((i) => R(i % 2 ? 'p' : 'c', 62, 292 - i * 15, 116, 12, 6)).join('') + G(228, 306, .9, vase('p', 74)) + G(84, 462, 1, vase('c', 96)) + G(194, 417, 1.02, bowl('a')) + G(312, 462, 1.1, mug('b')) + G(84, 370, 1, leaf('g', 44, -24) + leaf('g2', 52, 4) + leaf('g', 40, 30))],
+    parcel: [400, 400, 'kraft', () => R('n', 0, 0, 400, 400) + G(200, 206, 1, R('sh', -134, -104, 280, 232, 6) + R('t', -140, -116, 280, 232, 5) + R('t2', -118, -94, 236, 188, 3) + P('p', 'M-118-94L-40-50-10-94ZM118-94L36-40-10-94ZM-118 94L-30 40 20 94ZM118 94L44 46 20 94ZM-118-94L-60-10-118 60ZM118-94L70 4 118 70Z') + C('a', 0, 4, 62) + C('p', 0, 4, 50) + G(0, 34, .82, mug('b')) , -6) + G(330, 78, 1, R('p', -50, -32, 100, 64, 3) + lines(-34, -12, [66, 48, 58], 14), 12) + G(70, 338, 1, P('st a wide', 'M-60 20C-20-30 10 40 40-6S80 20 96-20'))],
+    candles: [400, 520, 'dusk', () => R('n', 0, 0, 400, 520) + C('hl3', 200, 230, 170) + R('t', 0, 402, 400, 118) + R('sh', 0, 402, 400, 8) + G(92, 402, 1.15, candle('a', 70, 84)) + G(200, 402, 1.3, candle('p', 72, 118)) + G(312, 402, 1.15, candle('b', 70, 84)) + G(146, 462, 1, candle('c', 62, 62)) + G(262, 466, 1, candle('a', 62, 62)) + P('st g3', 'M20 402C40 330 34 270 60 220') + G(60, 220, 1, leaf('g', 40, 10)) + G(48, 262, 1, leaf('g2', 36, -50) + leaf('g', 34, 60)) + G(38, 318, 1, leaf('g', 36, -48) + leaf('g2', 34, 58))],
+    books: [480, 360, 'warm', () => R('n', 0, 0, 480, 360) + R('t', 0, 286, 480, 74) + R('sh', 0, 286, 480, 8) + R('t', 30, 118, 420, 12, 2) + G(48, 118, 1, book('b', 0, 24, 82, 1) + book('a', 26, 30, 70) + book('p', 58, 20, 88, 1) + book('c', 80, 34, 76, 1) + book('b2', 116, 22, 64) + book('fl', 140, 28, 86, 1)) + G(330, 118, 1, book('a', 0, 26, 78, 1) + book('b', 28, 32, 86) + book('p', 62, 24, 70, 1)) + [['a', 150], ['p', 138], ['b', 156], ['c', 132], ['p', 146], ['fl', 128]].map(([c, w], i) => R(c, 60 + (156 - w) / 2, 262 - i * 24, w, 23, 3) + R('hl', 74 + (156 - w) / 2, 271 - i * 24, 50, 5, 1)).join('') + G(330, 286, 1, R('d', -74, -136, 148, 108, 5) + R('p', -66, -128, 132, 92, 3) + lines(-46, -106, [92, 66, 80], 18) + R('a', -46, -56, 52, 10, 3) + P('st d', 'M0-28V0M-26 0h52'))],
+    bikes: [400, 400, 'cool', () => R('n', 0, 0, 400, 400) + N(7, (i) => P('st line', `M0 ${i * 60 + 20}H400`)) + R('t', 0, 344, 400, 56) + G(200, 214, 1, C('st d', -92, 40, 66) + C('st d', 92, 40, 66) + C('st line', -92, 40, 56) + C('st line', 92, 40, 56) + P('st a wide', 'M-92 40L-46-54H56L0 40H-92M-46-54L0 40M56-54L92 40') + P('st a wide', 'M-46-54L-54-78M56-54L48-84') + P('st d wide', 'M-74-80H-36M48-84H76C92-84 90-62 78-60') + C('d', 0, 40, 13) + P('st d', 'M0 40L18 68M8 70H30') + C('d', -92, 40, 7) + C('d', 92, 40, 7) + R('t2', 62, -56, 66, 42, 6) + P('st d thin', 'M66-42H124M66-30H124M82-56V-16M98-56V-16M112-56V-16')) + G(62, 88, 1, C('st b wide', 0, 0, 34)) + G(336, 78, 1, R('p', -34, -40, 68, 80, 3) + lines(-20, -20, [40, 28, 36], 16))],
+    spices: [400, 520, 'gold', () => R('n', 0, 0, 400, 520) + [0, 1, 2].map((r) => R('t', 18, 160 + r * 158, 364, 14, 2) + R('sh', 18, 174 + r * 158, 364, 6) + [0, 1, 2, 3].map((k) => { const c = ['a', 'fl', 'c', 'b', 'a2', 'g', 'fl', 'b2', 'a', 'c', 'g', 'fl'][r * 4 + k]; return G(68 + k * 88, 160 + r * 158, 1, R('p', -32, -100, 64, 100, 10) + R(c, -27, -74 + ((k * 7 + r * 5) % 20), 54, 69 - ((k * 7 + r * 5) % 20), 7) + R('d', -26, -114, 52, 18, 4) + R('p', -20, -50, 40, 28, 2) + lines(-12, -40, [24, 16], 9, 'k thin') + R('hl', -26, -88, 5, 74, 2)); }).join('')).join('')],
+    linen: [480, 360, 'cool', () => R('n', 0, 0, 480, 360) + R('t', 0, 290, 480, 70) + R('sh', 0, 290, 480, 8) + [['b', 210], ['p', 200], ['a', 214], ['c', 196], ['p', 206], ['b2', 200]].map(([c, w], i) => R(c, 60 + (214 - w) / 2, 256 - i * 34, w, 33, 14) + P('sh', `M${84 + (214 - w) / 2} ${280 - i * 34}h${w - 40}v3h-${w - 40}Z`)).join('') + G(368, 290, 1, P('t2', 'M-66-92H66L54 0H-54Z') + N(5, (i) => P('st sh2', `M${-62 + i * 2} ${-76 + i * 17}H${62 - i * 2}`)) + P('p', 'M-54-92C-50-136-20-120-6-134 14-150 48-130 52-92Z') + P('a', 'M-10-92C-6-120 20-118 30-126 44-120 52-110 52-92Z'))],
+    coffee: [400, 400, 'clay', () => R('n', 0, 0, 400, 400) + R('t', 0, 296, 400, 104) + R('sh', 0, 296, 400, 8) + R('t', 40, 128, 320, 12, 2) + [0, 1, 2].map((i) => G(90 + i * 110, 128, .72, bag(['b', 'p2', 'a'][i]))).join('') + G(86, 330, 1.12, bag('a')) + G(200, 336, 1.2, bag('b')) + G(316, 330, 1.12, bag('c')) + N(9, (i) => G(60 + i * 36, 366 + (i * 13) % 18, 1, `<ellipse class="d" rx="9" ry="6" transform="rotate(${i * 37})"/>`))],
+    wool: [400, 600, 'berry', () => R('t', 0, 0, 400, 600) + N(20, (i) => { const x = i % 4, y = Math.floor(i / 4), c = ['a', 'b', 'c', 'fl', 'p', 'a2', 'g', 'b2', 'fl', 'a', 'p', 'c', 'b', 'g', 'a', 'p', 'c', 'fl', 'b2', 'a'][i]; return R('t2', 14 + x * 94, 16 + y * 116, 86, 106, 3) + G(39 + x * 94, 94 + y * 116, .92, yarn(c)) + G(75 + x * 94, 94 + y * 116, .92, yarn(c)) + G(57 + x * 94, 52 + y * 116, .92, yarn(c)); })],
+    stall: [480, 360, 'green', () => R('n', 0, 0, 480, 360) + C('hl3', 400, 60, 90) + R('f', 0, 306, 480, 54) + R('d', 62, 70, 8, 240) + R('d', 410, 70, 8, 240) + awn(36, 52, 8, 51, 46) + R('t', 50, 214, 380, 96, 3) + P('sh', 'M50 214h380v10H50Z') + N(3, (i) => G(68 + i * 122, 172, 1, P('t2', 'M0 0H104L96 42H8Z') + N(5, (k) => C(['a', 'fl', 'g'][i], 14 + k * 19, -4, 13)) + N(4, (k) => C(['a2', 'fl', 'g2'][i], 24 + k * 19, -16, 12)))) + G(240, 262, 1, R('p', -70, -20, 140, 46, 3) + lines(-52, -4, [104, 70], 15))],
+    board: [400, 520, 'cool', () => R('n', 0, 0, 400, 520) + R('f', 0, 432, 400, 88) + N(5, (i) => P('st line', `M${i * 100} 432L${i * 120 - 40} 520`)) + P('t2', 'M96 470L122 96H278L304 470H280L274 420H126L120 470Z') + R('d', 126, 112, 148, 290, 3) + lines(150, 148, [100], 1, 'st p wide') + lines(162, 178, [76], 1, 'st p wide') + G(200, 254, 1, star('fl', 40)) + lines(148, 322, [104, 78, 92], 22, 'st p') + G(62, 470, 1.2, P('a', 'M-30-44H30L22 0H-22Z') + leaf('g', 70, -26) + leaf('g2', 80, 4) + leaf('g', 66, 32)) + G(62, 470, 1.2, P('a', 'M-30-44H30L22 0H-22Z') + R('a2', -33, -50, 66, 10, 3))],
+    labels: [480, 360, 'cool', () => R('n', 0, 0, 480, 360) + R('t', 0, 258, 480, 102) + R('sh', 0, 258, 480, 8) + G(160, 270, 1, P('d', 'M-100-110a16 16 0 0 1 16-16H84a16 16 0 0 1 16 16V0H-100Z') + R('d2', -100, -34, 200, 34, 4) + R('p', -66, -52, 132, 118, 2) + lines(-50, 6, [74, 54], 14) + N(14, (i) => R('d', -50 + i * 7.4, 34, i % 3 ? 2.5 : 4.5, 22)) + C('fl', 74, -104, 6)) + G(372, 262, 1, R('t2', -64, -86, 128, 86, 4) + R('sh', -64, -86, 128, 12) + R('p', -34, -66, 58, 38, 2) + lines(-26, -54, [38, 28], 12, 'k thin') + R('t2', -48, -146, 96, 60, 4) + R('a', -8, -146, 16, 60))],
+    gifts: [400, 400, 'berry', () => R('n', 0, 0, 400, 400) + R('t', 0, 320, 400, 80) + R('sh', 0, 320, 400, 8) + G(52, 196, 1, gift('a', 'p', 150, 124)) + G(222, 236, 1, gift('p', 'b', 124, 84)) + G(92, 96, 1, gift('b', 'fl', 92, 62)) + G(248, 152, 1, gift('fl', 'a', 80, 48)) + G(340, 370, 1, leaf('g', 60, 60) + leaf('g2', 60, 100) + leaf('g', 54, 20))],
+    till: [480, 360, 'warm', () => R('n', 0, 0, 480, 360) + R('t', 40, 84, 400, 12, 2) + G(90, 84, .7, vase('b', 84)) + G(150, 84, .7, vase('p', 60)) + G(330, 44, .8, bowl('a')) + G(398, 84, .8, mug('c')) + R('t', 0, 268, 480, 92) + R('sh', 0, 268, 480, 8) + G(170, 268, 1, R('d', -92, -146, 184, 118, 8) + R('p', -84, -138, 168, 102, 4) + N(6, (i) => R(['a', 'b', 'c', 'fl', 'b2', 'a2'][i], -74 + (i % 3) * 36, -128 + Math.floor(i / 3) * 42, 30, 34, 4)) + lines(42, -122, [32, 24, 30], 16) + R('g', 40, -66, 38, 20, 4) + R('d2', -16, -28, 32, 18) + R('d', -50, -12, 100, 12, 4)) + G(360, 262, 1, R('d', -40, -66, 80, 104, 10) + R('p', -30, -56, 60, 32, 3) + N(9, (i) => R('d2', -30 + (i % 3) * 21, -14 + Math.floor(i / 3) * 14, 18, 10, 2)) + R('a', -24, -102, 48, 66, 4) + R('hl', -16, -90, 14, 10, 2), 0)],
+    tools: [400, 520, 'gold', () => R('n', 0, 0, 400, 520) + N(80, (i) => C('hole', 40 + (i % 8) * 46, 34 + Math.floor(i / 8) * 50, 3)) + G(92, 60, 1, R('t', -8, 40, 16, 130, 5) + P('d', 'M-40 8H26C40 8 46 20 46 40H22V46H-40Z')) + G(210, 60, 1, R('a', -12, 90, 24, 84, 8) + R('d', -4, 6, 8, 86) + P('d', 'M-8 0H8L4 14H-4Z')) + G(312, 60, 1, P('st d wide', 'M0 60V166') + C('st d wide', 0, 34, 24) + P('n', 'M-10-6H10V30H-10Z') + C('st d', 0, 170, 12)) + G(92, 262, 1, P('st d', 'M-34 0H34V30M-34 0V30') + R('b', -46, 28, 92, 60, 6) + R('hl', -36, 40, 72, 8, 2)) + G(210, 270, 1, P('d', 'M-48 0L48 14 48 30-48 74Z') + R('a', -76, 22, 40, 38, 8)) + G(320, 270, 1, C('fl', 0, 36, 38) + C('p', 0, 36, 24) + C('d', 0, 36, 7) + R('d', 30, 58, 26, 10, 2)) + R('t', 24, 410, 352, 14, 2) + N(4, (i) => G(72 + i * 86, 410, 1, R(['b', 'a', 'fl', 'p'][i], -30, -44, 60, 44, 3) + R('p', -20, -32, 40, 18, 2))) + N(4, (i) => G(72 + i * 86, 500, 1, R(['a', 'p', 'b', 'c'][i], -30, -50, 60, 50, 3) + R('hl', -20, -36, 40, 18, 2)))],
+    plants: [400, 600, 'green', () => R('n', 0, 0, 400, 600) + R('hl3', 60, 40, 280, 360, 4) + P('st p wide', 'M60 40H340V400H60ZM200 40V400M60 220H340') + R('t', 0, 430, 400, 170) + R('sh', 0, 430, 400, 8) + G(110, 520, 1.3, leaf('g', 130, -34) + leaf('g2', 150, -8) + leaf('g', 130, 20) + leaf('g2', 100, 44) + leaf('g', 96, -60) + P('a', 'M-46-56H46L34 14H-34Z') + R('a2', -50, -62, 100, 14, 3)) + G(286, 520, 1.1, P('st g3', 'M0-50C-10-120 10-160 0-230') + N(6, (i) => G(0, -78 - i * 26, 1, leaf(i % 2 ? 'g' : 'g2', 58 - i * 4, i % 2 ? 62 : -62))) + leaf('g', 30, 0) + P('p', 'M-40-54H40L30 14H-30Z') + R('sh', -40, -54, 80, 10)) + G(200, 566, 1, leaf('g2', 60, -40) + leaf('g', 70, 0) + leaf('g2', 60, 40) + P('b', 'M-30-34H30L22 14H-22Z') + R('b2', -33, -40, 66, 10, 3))],
+    mugs: [400, 400, 'dusk', () => R('n', 0, 0, 400, 400) + R('t', 24, 66, 352, 16, 3) + R('t', 24, 226, 352, 16, 3) + N(8, (i) => { const x = 72 + (i % 4) * 84, y = i < 4 ? 82 : 242; return P('st d', `M${x} ${y}v16a8 8 0 0 0 14 4`) + G(x - 2, y + 96, 1.05, mug(['a', 'p', 'b', 'fl', 'c', 'b2', 'a', 'p'][i]), 8); })],
+    card: [400, 500, 'berry', () => R('n', 0, 0, 400, 500) + G(214, 262, 1, R('sh', -112, -148, 240, 312, 4) + R('t2', -120, -156, 240, 312, 4), 7) + G(196, 246, 1, R('p', -120, -156, 240, 312, 4) + G(0, -40, 1, leaf('g', 90, -50) + leaf('g2', 96, -20) + leaf('g', 90, 14) + leaf('g2', 88, 48) + C('a', -34, -54, 20) + C('a', 26, -70, 24) + C('fl', 26, -70, 9) + C('fl', -34, -54, 8) + C('b', 0, -20, 17)) + lines(-76, 44, [152], 1, 'st d wide') + lines(-50, 76, [100], 1, 'st d') + lines(-60, 116, [120], 1, 'k'), -5)]
+  };
+
+  /* Short films: four drawings, each with its line of speech. */
+  const desk = () => R('n', 0, 0, 400, 700) + R('t', 0, 470, 400, 230) + R('sh', 0, 470, 400, 10) + G(330, 470, 1, vase('p', 120)) + G(330, 350, 1, leaf('g', 60, -26) + leaf('g2', 76, 2) + leaf('g', 56, 30));
+  const paper = R('p', -120, -84, 240, 168, 3) + lines(-90, -50, [120, 80], 20, 'k thin');
+  const F = {
+    wrap: ['warm', [
+      () => desk() + G(186, 556, 1.36, paper, -4) + G(170, 596, 1.7, mug('a')) + hand(330, 590, -24),
+      () => desk() + G(178, 520, 1.6, P('p', 'M-120-60L0-110 120-60 90 60H-90Z') + P('sh', 'M-120-60L0-20 120-60 90 60H-90Z')) + G(176, 500, 1.2, R('a', -30, -58, 60, 40, 9)) + hand(320, 520, -40) + hand(40, 540, 30),
+      () => desk() + G(180, 520, 1.5, P('p', 'M-70 60C-96 10-76-60-30-80L-40-104H40L30-80C76-60 96 10 70 60Z') + P('sh', 'M10-80C60-50 60 20 40 60H70C96 10 76-60 30-80Z') + R('b', -46, -90, 92, 13, 6)) + hand(310, 440, -48),
+      () => desk() + G(180, 540, 1.5, R('t2', -100, -120, 200, 150, 5) + P('sh', 'M-100-120H100V-96H-100Z') + P('p', 'M-46-120C-60-160-30-176-20-190H26C34-176 60-160 46-120Z') + R('a', -12, -120, 24, 150) + R('p', 26, -70, 60, 44, 2) + lines(34, -56, [44, 30], 14, 'k thin'))]],
+    sign: ['cool', [
+      () => desk() + G(186, 430, 1.25, R('d', -110, -130, 220, 200, 6)) + hand(290, 520, -30),
+      () => desk() + G(186, 430, 1.25, R('d', -110, -130, 220, 200, 6) + lines(-70, -84, [140], 1, 'st p wide')) + hand(300, 380, -30),
+      () => desk() + G(186, 430, 1.25, R('d', -110, -130, 220, 200, 6) + lines(-70, -84, [140], 1, 'st p wide') + G(0, -14, 1, star('fl', 44))) + hand(280, 470, -30),
+      () => desk() + G(186, 430, 1.25, R('d', -110, -130, 220, 200, 6) + lines(-70, -84, [140], 1, 'st p wide') + G(0, -14, 1, star('fl', 44)) + lines(-56, 44, [112], 1, 'st a wide'))]],
+    count: ['gold', [
+      () => R('n', 0, 0, 400, 700) + [240, 420, 600].map((y, r) => R('t', 20, y, 360, 16, 2) + N(4, (i) => G(76 + i * 84, y, 1.15, i % 2 ^ r % 2 ? mug(['a', 'b', 'c'][r]) : candle(['p', 'fl', 'b'][r], 60, 70)))).join('') + hand(300, 560, -20),
+      () => R('n', 0, 0, 400, 700) + [240, 420, 600].map((y, r) => R('t', 20, y, 360, 16, 2) + N(4, (i) => G(76 + i * 84, y, 1.15, mug(['a', 'b', 'c'][r])))).join('') + G(200, 420, 1, R('d', -86, -150, 172, 320, 22) + R('p', -76, -138, 152, 296, 12) + R('b', -58, -110, 116, 90, 6) + N(12, (i) => R('p', -44 + i * 7.6, -92, i % 3 ? 3 : 5, 54)) + lines(-56, 20, [110, 80, 96], 26)) + hand(270, 640, -14),
+      () => R('n', 0, 0, 400, 700) + G(200, 350, 1.5, R('p', -100, -150, 200, 300, 8) + N(6, (i) => R(i < 4 ? 'g' : 't', -80, -120 + i * 42, 22, 22, 5) + lines(-44, -110 + i * 42, [[90, 70, 100, 60, 84, 72][i]], 1, 'k'))) + hand(320, 560, -30),
+      () => R('n', 0, 0, 400, 700) + [240, 420, 600].map((y, r) => R('t', 20, y, 360, 16, 2) + N(4, (i) => G(76 + i * 84, y, 1.15, mug(['a', 'b', 'c'][r])) + R('fl', 58 + i * 84, y + 2, 36, 12, 2))).join('') + G(320, 120, 1, C('g', 0, 0, 44) + P('st p wide', 'M-18 2L-5 15 20-12'))]]
+  };
+  const svg = (w, h, tone, inner, alt, fit = 'Mid') => `<svg class="pic tone-${tone}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidY${fit} slice" ${alt ? `role="img" aria-label="${ui.escape(alt)}"` : 'aria-hidden="true"'}>${inner}</svg>`;
+  const f = (name, alt) => { const [w, h, tone, d] = D[name]; return svg(w, h, tone, d(), alt); };
+  f.film = (name, n, alt) => svg(400, 700, F[name][0], F[name][1][n](), alt, 'Max');
+  f.shape = (name) => (D[name] ? D[name][1] / D[name][0] : 1.5);
+  f.names = Object.keys(D); f.films = Object.keys(F);
+  return f;
+})();
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape, icon = ui.icon, state = ui.state, still = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 859px)');
+
+/* People, groups and posts. The time in the demo is Monday 28 December 2026, 9:41 am. */
+const PEOPLE = {
+  nadia: ['Nadia Ferris', 'Ferris Homewares', 1], tom: ['Tom Whitlock', 'Whitlock Hardware', 2], grace: ['Grace Okoro', 'Okoro Ceramics', 3], mei: ['Mei Tanaka', 'Small Batch Candles', 5], hannah: ['Hannah Lindqvist', 'Lindqvist Linen', 4], arjun: ['Arjun Nair', 'Nair Spice and Pantry', 6],
+  josie: ['Josie Bell', 'Bell Street Books', 1], ruth: ['Ruth Abernathy-Castellanos', 'The Wool and Haberdashery Room', 5], dan: ['Dan Petrov', 'Corner Cycle Works', 3], leila: ['Leila Haddad', 'Paper Lane Stationery', 2], carlos: ['Carlos Mendes', 'Mendes Coffee Roasters', 4], team: ['Main Street team', 'Organisers', 0]
+};
+const GROUPS = { show: ['Shop displays', 214], pack: ['Packing and shipping', 188], market: ['Marketing', 243], money: ['Money and stock', 156], supply: ['Suppliers', 97], news: ['Announcements', 312] };
+const POSTS = [
+ {id:'p1', who:'tom', group:'pack', kind:'question', at:'2026-12-28T09:22', title:'Courier says no pick-up until Wednesday. Anyone else?', text:'My usual 3 pm pick-up was cancelled this morning with no reason given. I have 14 parcels on the counter and customers asking. Is it only my street, or is everybody waiting?', like:6, tags:'courier', re:[['grace','09:31','Same here, whole south side. The depot told me Tuesday afternoon at the earliest.'],['arjun','09:36','I dropped mine at the post office on Hill Road. Open until 5 today.']]},
+ {id:'p2', who:'grace', group:'show', kind:'photo', at:'2026-12-28T09:05', pic:'shelf', alt:'Three shelves with bowls, vases and stacked plates in three colours', title:'Fewer pieces on the shelf, more sold', text:'I took a third of the pieces off these shelves before Christmas and gave each one some air. Same week as last year, 22% more sold. Nothing else changed apart from the price labels, which now face the door.', like:48, re:[['mei','09:12','What did you do with the pieces you took off? Mine would just sit in the back room.'],['grace','09:15','Second shelf row in the back, and I swap them in every Monday.'],['leila','09:20','Trying this today.']]},
+ {id:'p3', who:'mei', group:'pack', kind:'film', at:'2026-12-28T08:48', film:'wrap', secs:20, alt:'A mug is wrapped in paper and put in a box', title:'Wrap a mug in 20 seconds, no bubble wrap', text:'Two sheets of paper and one sticker. I have sent about 600 this way and two arrived broken.', say:['Lay two sheets flat, with the mug on its side.','Fold the bottom up, then both sides in.','Roll it, twist the top, one sticker to hold it.','Put it in the box with the handle facing up.'], like:93, re:[['hannah','08:55','The handle facing up is the part I was missing.'],['tom','09:02','Does this work for glasses too?'],['mei','09:04','For tumblers yes. For anything with a stem I still use a divider.']]},
+ {id:'p4', who:'team', group:'news', kind:'news', at:'2026-12-28T08:00', title:'January meet-up: Tuesday 12 January, 6:30 pm', text:'We are at the library on Station Street. Topic: getting through the quiet months. Bring one thing that worked for you last January. There is room for 40 people, and 26 are coming so far.', like:31, event:{day:'12',mon:'Jan',name:'January meet-up',when:'Tue 12 Jan, 6:30 pm',where:'Library, Station Street',going:26}, re:[['josie','08:20','I can bring the folding chairs again.']]},
+ {id:'p5', who:'hannah', group:'money', kind:'question', at:'2026-12-28T07:41', title:'Do you refund postage when somebody returns a gift?', text:'I have had nine returns since Boxing Day and three people asked for the delivery cost as well. My returns page does not say anything about it. What do you all do?', like:12, re:[]},
+ {id:'p6', who:'arjun', group:'supply', kind:'tip', at:'2026-12-27T18:30', title:'Glass jar prices go up 9% on 4 January', text:'Our supplier wrote to everybody yesterday. If you use the 250 ml round jars, order this week. They still take orders at the old price until Sunday 3 January, and a half pallet is enough.', like:27, re:[['mei','18:44','Thank you, I would have missed this. Want to share a pallet?'],['arjun','18:52','Yes, I need about half. I will message you.']]},
+ {id:'p7', who:'mei', group:'show', kind:'photo', at:'2026-12-27T17:15', pic:'candles', alt:'Five candles in three colours with a green branch beside them', title:'Three colours in the window, not ten', text:'I used to show every scent we make. This year only three, with one tall candle in the middle. People now ask for "the ones in the window" by colour.', like:64, re:[['josie','17:30','Copying this with book covers.'],['leila','17:41','Lovely. Which paper is under them?']]},
+ {id:'p8', who:'ruth', group:'show', kind:'photo', at:'2026-12-27T16:02', pic:'wool', alt:'A wall of wooden boxes, each filled with balls of wool in one colour', title:'The wool wall is finally finished', text:'Forty boxes, two weekends and one very patient brother-in-law. Sorting by colour instead of by brand was the right call: people walk straight to it and take photos.', like:112, re:[['dan','16:10','How is it fixed to the wall?'],['ruth','16:21','Rails at the top, screwed into the studs. Each column hangs on its own.'],['nadia','16:40','This is gorgeous.']]},
+ {id:'p9', who:'dan', group:'money', kind:'question', at:'2026-12-27T14:20', title:'Counting stock alone: close for a day, or do it in the evenings?', text:'About 1,900 items, just me. Last year I closed on 2 January and lost a good Saturday. Has anybody done it shelf by shelf over a week without the numbers going wrong?', like:9, re:[['carlos','14:55','Shelf by shelf works if you write down the time for each shelf, then add what was sold after it.']]},
+ {id:'p10', who:'josie', group:'money', kind:'film', at:'2026-12-27T12:10', film:'count', secs:24, alt:'Shelves are sorted, scanned with a phone and ticked off on a list', title:'How I count 1,200 books in one evening', text:'Sort first, scan second, never both at once.', say:['First sort every shelf. One kind of thing in each row.','Then scan with your phone, left to right, top to bottom.','Tick the shelf off on paper as you finish it.','Leave a yellow slip on shelves that are done.'], like:71, re:[['dan','12:32','Just what I needed. Which app do you scan with?'],['josie','12:40','The one that came with my till. Most tills have it under Stock.']]},
+ {id:'p11', who:'leila', group:'market', kind:'tip', at:'2026-12-27T10:36', title:'The email that brought 40 people back in January', text:'Last year I wrote to everybody who bought once in December and never again. One line about the shop, one photo, one reason to come by before the end of the month: free gift wrap for birthdays.\n\nNo discount. I sent it on a Thursday morning to 610 people. 41 came in, and they spent $34 each on average.\n\nTwo things I would change. I would send it a week earlier, around 8 January, because by the end of the month everybody is careful with money. And I would leave out the second photo, since it made the email slow to open on phones and three people told me so.', like:86, re:[['nadia','10:58','Would you share the wording?'],['leila','11:20','Of course. I will post it here tonight.']]},
+ {id:'p12', who:'carlos', group:'show', kind:'photo', at:'2026-12-26T16:48', pic:'coffee', alt:'Bags of coffee in three colours on a counter with loose beans', title:'New bags, one colour for each roast', text:'Dark is orange, medium is blue, light is sand. Staff stopped mixing them up on day one, and so did customers.', like:39, re:[['arjun','17:05','Who printed them? The minimum order is always my problem.']]},
+ {id:'p13', who:'dan', group:'show', kind:'photo', at:'2026-12-26T15:10', pic:'bikes', alt:'An orange bicycle with a basket hanging on a pale blue wall', title:'One bike on the wall instead of six on the floor', text:'More room to walk, and the one on the wall is the one everybody asks about. I change it on the first of the month.', like:44, re:[['tom','15:31','Which hooks do you use? Mine scratch the frame.']]},
+ {id:'p14', who:'tom', group:'show', kind:'photo', at:'2026-12-26T13:25', pic:'tools', alt:'A board with holes, with tools hanging on it and boxes of screws below', title:'Hang one of each tool where people can hold it', text:'Boxed tools sat for months. Since I hung one of each on a pegboard at hand height, people pick them up, and then they buy the box underneath.', like:52, re:[['ruth','13:50','Same with knitting needles. Let people touch.']]},
+ {id:'p15', who:'leila', group:'market', kind:'film', at:'2026-12-26T11:05', film:'sign', secs:16, alt:'A chalkboard sign is written, with a line, a star and an underline', title:'A pavement sign people can read from across the road', text:'Six words or fewer, one drawing, a lot of empty space.', say:['Start with a clean, dry board.','Six words or fewer, as wide as your hand.','One simple drawing. A star is fine.','Underline the word that matters. Stop there.'], like:58, re:[['carlos','11:30','Six words or fewer. That is my problem right there.']]},
+ {id:'p16', who:'arjun', group:'show', kind:'photo', at:'2026-12-26T09:40', pic:'spices', alt:'Twelve spice jars on three shelves with white labels', title:'Plain labels, all at the same height', text:'Same jar, same label, same place. The colours of the spices do the rest.', like:77, re:[['mei','10:02','So calm to look at.']]},
+ {id:'p17', who:'nadia', group:'pack', kind:'photo', at:'2026-12-24T15:30', pic:'parcel', alt:'An open parcel with folded paper and a round sticker showing a mug', title:'The last parcel before Christmas', text:'Order 212 for December. Paper, one sticker, a handwritten card, and no plastic at all this year.', like:35, re:[['grace','15:44','Congratulations! Go and sit down.'],['hannah','16:02','Where is the sticker from?']]},
+ {id:'p18', who:'carlos', group:'market', kind:'question', at:'2026-12-24T11:12', title:'Is a loyalty card on paper still worth it?', text:'Ten stamps, one free coffee. I print 500 a month and maybe 60 come back full. I like them, but I cannot tell if they do anything.', like:18, re:[['josie','11:40','Mine is paper as well. People keep it in the phone case, so they see it every day.'],['ruth','12:15','I moved to phone numbers at the till. Slower, but now I know who is a regular.']]},
+ {id:'p19', who:'josie', group:'show', kind:'photo', at:'2026-12-23T17:20', pic:'books', alt:'A pile of books beside a small sign on a table', title:'A table for "books under $15"', text:'It paid for the week. People who came in for one present left with three.', like:66, re:[['leila','17:35','Under $15 is the magic number for cards as well.']]},
+ {id:'p20', who:'hannah', group:'show', kind:'photo', at:'2026-12-23T14:05', pic:'linen', alt:'Folded towels in a pile beside a basket', title:'Fold everything to the same width', text:'I cut a piece of card to 38 cm and fold around it. The pile stays straight all day, even on a Saturday.', like:41, re:[['tom','14:30','A piece of card. So simple.']]},
+ {id:'p21', who:'tom', group:'market', kind:'photo', at:'2026-12-22T10:15', pic:'board', alt:'A chalkboard sign with a star, standing on the pavement beside a plant', title:'My pavement sign, version four', text:'Thanks to everybody who said "less". It now says "Keys cut while you wait", and I cut 31 last week.', like:47, re:[['leila','10:40','Much better than version one. Well done.']]},
+ {id:'p22', who:'grace', group:'show', kind:'photo', at:'2026-12-21T16:35', pic:'mugs', alt:'Eight mugs in different colours hanging on hooks', title:'Hooks under the shelf doubled the space', text:'Eight more mugs in the same spot, and nobody has to move one to get to another.', like:33, re:[]},
+ {id:'p23', who:'team', group:'news', kind:'news', at:'2026-12-21T09:00', title:'Street parking is free on Hill Road until 4 January', text:'The council confirmed it this morning, all day and at weekends too. Tell your customers.', like:58, re:[['dan','09:25','Put it on my door already.']]},
+ {id:'p24', who:'ruth', group:'show', kind:'photo', at:'2026-12-20T15:50', pic:'gifts', alt:'A pile of wrapped presents with ribbons in several colours', title:'Free wrapping: worth it, if you set a limit', text:'Two papers, one ribbon, no choices beyond that. Each one takes three minutes now. Last year it was ten.', like:54, re:[['hannah','16:05','Two papers. I offered eight. Never again.']]},
+ {id:'p25', who:'mei', group:'pack', kind:'photo', at:'2026-12-19T10:20', pic:'labels', alt:'A small label printer with a printed label beside two boxes', title:'A label printer saves me 40 minutes a day', text:'I held out for two years. It cost $140, it needs no ink, and I no longer copy addresses by hand.', like:69, re:[['arjun','10:45','And no more wrong postcodes.']]},
+ {id:'p26', who:'leila', group:'show', kind:'photo', at:'2026-12-18T13:10', pic:'card', alt:'A card with painted flowers on top of an envelope', title:'Cards for January: thank you, not sorry we missed Christmas', text:'Thank-you cards outsell everything in the first two weeks of the year. Put them by the till.', like:29, re:[]},
+ {id:'p27', who:'carlos', group:'show', kind:'photo', at:'2026-12-17T08:55', pic:'window', alt:'A shop window with paper stars, wrapped presents and a striped awning', title:'Window done with paper and string, $18 in total', text:'Stars from old roasting bags, boxes that are empty inside. It took one evening and stays up until Twelfth Night.', like:97, re:[['mei','09:15','From old bags! You would never know.']]},
+ {id:'p28', who:'hannah', group:'supply', kind:'question', at:'2026-12-16T12:30', title:'Looking for a small-batch printer for fabric labels', text:'I need 200, not 2,000. Woven or printed, both are fine.', like:7, re:[['ruth','13:00','I will send you the name of mine. The minimum is 100.']]},
+ {id:'p29', who:'josie', group:'market', kind:'photo', at:'2026-12-15T17:45', pic:'stall', alt:'A market stall with a striped awning and baskets of fruit', title:'Sharing a market stall halves the cost and the cold', text:'Arjun and I split a stall on Sundays. He sells pantry things, I sell cookbooks, and one of us can always get a hot drink.', like:62, re:[['arjun','18:00','And I sold out of cumin twice.']]},
+ {id:'p30', who:'dan', group:'supply', kind:'tip', at:'2026-12-14T09:30', title:'Ask your supplier for "sale or return" on new lines', text:'I asked five and three said yes. The worst they can say is no.', like:38, re:[['tom','10:00','Worked for me with paint, too.']]},
+ {id:'p31', who:'arjun', group:'show', kind:'photo', at:'2026-12-13T11:25', pic:'plants', alt:'Three plants in pots by a bright window', title:'Plants by the door, and nothing to sell there', text:'I gave up a metre of shelf for these. People slow down, look around, and stay longer.', like:45, re:[]},
+ {id:'p32', who:'grace', group:'money', kind:'photo', at:'2026-12-12T14:40', pic:'till', alt:'A counter with a screen, a card reader and a shelf behind it', title:'Card reader on the left, bags on the right', text:'People pay while I pack. The queue is shorter, and I did not buy anything.', like:36, re:[['nadia','15:02','I turned my counter around because of this.']]}
+];
+const WAITING = [
+ {id:'w1', who:'leila', group:'market', kind:'tip', at:'2026-12-28T09:40', title:'As promised: the January email, word for word', text:'"Hello, you bought something lovely from us in December. Come by before 31 January and we will wrap your next birthday present for free." Change the last part to whatever costs you little.', like:3, re:[]},
+ {id:'w2', who:'ruth', group:'money', kind:'question', at:'2026-12-28T09:39', title:'Is anybody open on New Year’s Day?', text:'I opened last year from 11 to 3 and it was busier than I expected. If a few of us do it, I will make a poster for the street.', like:4, re:[]},
+ {id:'w3', who:'arjun', group:'pack', kind:'tip', at:'2026-12-28T09:38', title:'Hill Road post office takes parcels until 5 pm today', text:'No queue ten minutes ago. Bring them with the labels on.', like:8, re:[]}
+];
+const NOW = '2026-12-28T09:41', LAST = '2026-12-27T18:00', ME = 'nadia';
+const S = { posts: POSTS, liked: new Set(['p2', 'p11', 'p16']), saved: new Set(['p3', 'p8', 'p25']), muted: new Set(), gone: new Map(), open: new Set(), full: new Set(), draft: {}, going: false, offline: false };
+const get = (id) => S.posts.find((p) => p.id === id) ?? WAITING.find((p) => p.id === id), name = (w) => PEOPLE[w][0], first = (w) => (w === 'team' ? 'the team' : name(w).split(' ')[0]);
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const clock = (t) => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const dayText = (iso, long) => { const d = ui.date.fromIso(iso.slice(0, 10)), w = d.toLocaleDateString('en-AU', { weekday: long ? 'long' : 'short' }), m = d.toLocaleDateString('en-AU', { month: long ? 'long' : 'short' }); return `${w} ${d.getDate()} ${m}`; };
+const mins = (at) => Math.round((new Date(NOW + ':00Z') - new Date(at + ':00Z')) / 6e4);
+const when = (at) => { if (at === 'now') return 'Just now'; const n = mins(at), d = at.slice(0, 10); return n < 1 ? 'Just now' : n < 60 ? `${n} min ago` : d === NOW.slice(0, 10) ? clock(at.slice(11)) : d === '2026-12-27' ? `Yesterday, ${clock(at.slice(11))}` : dayText(at); };
+const ago = (at) => { const n = mins(at); return n < 1 ? 'now' : n < 60 ? `${n} min` : n < 1440 ? `${Math.round(n / 60)} h` : `${Math.round(n / 1440)} d`; };
+/** An open question has one answer or none, not counting your own. */
+const openQ = (p) => p.kind === 'question' && p.re.filter((r) => r[0] !== ME).length < 2;
+const isNew = (p) => p.at > LAST;
+const face = (w, size = '') => `<span class="ui-avatar ${size && `ui-avatar--${size}`} ${w === 'team' ? 'ui-avatar--mark' : `ui-avatar--${PEOPLE[w][2]}`}" aria-hidden="true">${w === 'team' ? 'M' : name(w).split(' ').map((x) => x[0]).join('').slice(0, 2)}</span>`;
+const likes = (p) => p.like + (S.liked.has(p.id) ? 1 : 0);
+POSTS.forEach((p) => { if (S.liked.has(p.id)) p.like -= 1; });
+/** What can be shown: no muted people, except the post where the person was muted (it holds the Undo). */
+const shown = (list = S.posts) => list.filter((p) => S.gone.has(p.id) || !S.muted.has(p.who));
+const byTime = (a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0), byLikes = (a, b) => likes(b) - likes(a);
+
+/* ---- pictures and short films ---- */
+const ratioOf = (p) => (p.film ? 1.4 : p.pic ? PIC.shape(p.pic) : .75);
+const picture = (p) => (p.img ? `<img src="${p.img}" alt="${esc(p.alt)}">` : p.film ? PIC.film(p.film, 0, p.alt) : PIC(p.pic, p.alt));
+const film = (p) => `<span class="film" data-film="${p.id}"><span class="film__pic">${PIC.film(p.film, 0, p.alt)}</span><span class="film__len">0:${p.secs}</span><p class="film__say" hidden><span></span></p><span class="film__bar"><i></i></span><button class="film__play" type="button" data-act="play" aria-label="Play: ${esc(p.title)}"><span>${icon('play')}</span></button></span>`;
+const media = (p, cls = 'media--feed') => (p.pic || p.film || p.img ? `<div class="media ${cls}" style="--ratio:${ratioOf(p)}">${p.film ? film(p) : picture(p)}</div>` : '');
+/** Runs one film: four drawings with a line of speech each. A second one starting stops the first. */
+const Film = { el: null, t: 0, at: 0, raf: 0,
+  show(el, t) { const p = get(el.dataset.film), n = Math.max(0, Math.min(3, Math.floor(t / p.secs * 4))); $('.film__bar i', el).style.width = `${Math.min(100, t / p.secs * 100)}%`; if (el.dataset.n !== String(n)) { el.dataset.n = n; $('.film__pic', el).innerHTML = PIC.film(p.film, n, p.alt); $('.film__say span', el).textContent = p.say[n]; } },
+  play(el, from) { if (Film.el && Film.el !== el) Film.pause(); const p = get(el.dataset.film); Film.el = el; Film.t = from ?? (Film.t >= p.secs || el.dataset.t === undefined ? 0 : +el.dataset.t); Film.at = performance.now(); el.classList.add('is-on'); $('.film__say', el).hidden = el.dataset.say === 'off'; $('.film__play', el).setAttribute('aria-label', 'Pause'); cancelAnimationFrame(Film.raf);
+    const tick = (now) => { if (!el.isConnected) { Film.el = null; return; } if (!hf.paused) Film.t += Math.max(0, now - Film.at) / 1000; Film.at = now; Film.show(el, Film.t); if (Film.t >= p.secs) return Film.pause(true); Film.raf = requestAnimationFrame(tick); }; Film.raf = requestAnimationFrame(tick); },
+  pause(ended) { const el = Film.el; if (!el) return; cancelAnimationFrame(Film.raf); el.dataset.t = ended ? 0 : Film.t; el.classList.remove('is-on'); const b = $('.film__play', el); b.setAttribute('aria-label', ended ? 'Play again' : 'Play'); $('span', b).innerHTML = icon(ended ? 'undo' : 'play'); Film.el = null; el.dispatchEvent(new CustomEvent('film', { bubbles: true, detail: { ended: !!ended } })); },
+  toggle(el) { if (Film.el === el) Film.pause(); else Film.play(el); } };
+
+/* ---- one post ---- */
+const WHY = { hide: () => 'Hidden. You will see less like this.', mute: (p) => `You will not see posts by ${name(p.who)}.`, report: () => 'Thank you. We look at reports within a day. The post is hidden for you.', deleted: (p) => `${name(p.who)} deleted this post.` };
+const goneLine = (p, tag = 'article', cls = 'post') => `<${tag} class="${cls} gone" data-id="${p.id}" tabindex="-1"><p>${esc(WHY[S.gone.get(p.id)](p))}</p>${S.gone.get(p.id) === 'deleted' ? '' : '<button class="ui-btn ui-btn--sm" data-act="back">Undo</button>'}</${tag}>`;
+const paras = (t) => t.split('\n\n').map((x) => `<p class="post__x">${esc(x)}</p>`).join('');
+const eventBox = (e) => `<div class="event"><span class="day"><b>${e.day}</b>${e.mon}</span><span class="ui-two ui-two--wrap"><span class="ui-strong">${esc(e.name)}</span><small>${esc(e.when)}. ${esc(e.where)}. ${e.going + (S.going ? 1 : 0)} going</small></span><button class="ui-btn ui-btn--sm" data-act="going" aria-pressed="${S.going}">${S.going ? `${icon('check', 'sm')}Going` : 'I am going'}</button></div>`;
+const reply = ([w, t, text, wait]) => `<div class="ui-comment">${face(w, 'sm')}<div class="ui-comment__head"><b>${esc(name(w))}</b><time>${wait ? 'Waiting to send' : t === 'now' ? 'Just now' : clock(t)}</time></div><p class="ui-comment__body">${esc(text)}</p></div>`;
+const thread = (p) => `<div class="thread">${p.re.length ? p.re.map(reply).join('') : `<p class="thread__none">No answers yet. ${p.kind === 'question' ? `Yours would be the first ${esc(first(p.who))} gets.` : ''}</p>`}<form class="answer" data-act-form="reply"><textarea class="ui-textarea" rows="1" aria-label="Your answer to ${esc(first(p.who))}" placeholder="Answer ${esc(first(p.who))}" data-f="answer">${esc(S.draft[p.id] ?? '')}</textarea><button class="ui-btn">Send</button></form></div>`;
+const moreBtn = (p) => `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="pm" data-ui-align="end" data-f="more" aria-label="More about this post by ${esc(first(p.who))}">${icon('more')}</button>`;
+const likeBtn = (p) => `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-act="like" data-f="like" aria-pressed="${S.liked.has(p.id)}" aria-label="Helpful, ${likes(p)}">${icon('thumb-up', 'sm')}<span>Helpful</span><span>${likes(p)}</span></button>`;
+const saveBtn = (p, cls = '') => `<button class="ui-btn ui-btn--ghost ui-btn--sm ${cls}" data-act="save" data-f="save" aria-pressed="${S.saved.has(p.id)}">${icon('bookmark', 'sm')}<span>${S.saved.has(p.id) ? 'Saved' : 'Save'}</span></button>`;
+const answers = (p) => (p.re.length ? plural(p.re.length, 'answer') : 'Answer');
+function card(p, { h = 2, all = false, inline = true } = {}) {
+  if (S.gone.has(p.id)) return goneLine(p);
+  const cut = !all && p.text.length > 330 && !S.full.has(p.id), open = inline && (all || S.open.has(p.id));
+  return `<article class="post" data-id="${p.id}" data-view="${all ? 'full' : 'card'}" tabindex="-1" aria-labelledby="t-${all ? 'r' : ''}${p.id}">
+    <div class="post__by">${face(p.who)}<span class="ui-two"><span class="ui-strong">${esc(name(p.who))}</span><small>${esc(PEOPLE[p.who][1])}${App.inGroup ? '' : `, in ${GROUPS[p.group][0]}`}</small></span><span class="ui-small ui-muted ui-num">${when(p.at)}</span>${p.who === ME ? '' : moreBtn(p)}</div>
+    <h${h} class="post__t" id="t-${all ? 'r' : ''}${p.id}">${esc(p.title)}</h${h}>
+    <div class="post__text ${cut ? 'is-cut' : ''}">${paras(p.text)}</div>${cut ? '<div><button class="ui-btn ui-btn--link" data-act="full" data-f="full">Read the rest</button></div>' : ''}
+    ${media(p)}${p.event ? eventBox(p.event) : ''}
+    <div class="post__foot">${likeBtn(p)}<button class="ui-btn ui-btn--ghost ui-btn--sm" data-act="${inline ? 'thread' : 'read'}" data-f="thread" ${inline && !all ? `aria-expanded="${open}"` : ''}>${icon('chat', 'sm')}<span>${answers(p)}</span></button>${saveBtn(p, 'is-end')}</div>
+    ${open ? thread(p) : ''}</article>`;
+}
+const VIEWS = { card, full: (p) => card(p, { all: true }) };
+const App = { render() {}, scroller: () => document.scrollingElement, posted: null, went: null };
+
+/** Draw one post again wherever it is on the page, and leave the focus where it was. */
+let paint = function (id) {
+  const p = get(id), a = document.activeElement, host = a?.closest?.('[data-id]'), f = a?.dataset?.f, view = host?.dataset.view;
+  if (!App.keepFilm && Film.el?.dataset.film === id) Film.pause();
+  $$(`[data-id="${id}"][data-view]`).forEach((el) => { const v = el.dataset.view, t = document.createElement('template'); t.innerHTML = (VIEWS[v] ?? card)(p).trim(); const n = t.content.firstElementChild; for (const k of ['style', 'aria-posinset', 'aria-setsize']) if (el.hasAttribute(k) && !n.hasAttribute(k)) n.setAttribute(k, el.getAttribute(k)); el.replaceWith(n); });
+  if (host?.dataset.id === id && f && !host.isConnected) $(`[data-id="${id}"][data-view="${view}"] [data-f="${f}"]`)?.focus({ preventScroll: true });
+};
+/** Draw the list again without moving what is being read. */
+function redraw(anchor) {
+  const box = App.scroller(), edge = box === document.scrollingElement ? 60 : box.getBoundingClientRect().top;
+  const el = anchor ? $(`[data-id="${anchor}"]`) : $$('[data-id]', box).find((x) => x.getBoundingClientRect().bottom > edge + 20), id = el?.dataset.id, was = el?.getBoundingClientRect().top;
+  App.render(); const now = id && $(`[data-id="${id}"]`, box); if (now) box.scrollTop += now.getBoundingClientRect().top - was;
+}
+const numbered = (html, list) => { let n = 0; return html.replace(/<article class="post/g, () => `<article aria-posinset="${++n}" aria-setsize="${list.length}" class="post`); };
+
+/* ---- what buttons do ---- */
+const A = {
+  like(id) { S.liked.has(id) ? S.liked.delete(id) : S.liked.add(id); paint(id); },
+  save(id) { const on = !S.saved.has(id); on ? S.saved.add(id) : S.saved.delete(id); paint(id); App.saved?.(id, on); ui.toast(on ? 'Saved. Find it under your picture, top right.' : 'Taken out of your saved posts', { action: 'Undo', onAction: () => { on ? S.saved.delete(id) : S.saved.add(id); paint(id); App.saved?.(id, !on); } }); },
+  thread(id, b) { if (b.closest('[data-view="full"]')) return $('textarea', b.closest('.post')).focus(); S.open.has(id) ? S.open.delete(id) : S.open.add(id); paint(id); },
+  full(id) { S.full.add(id); paint(id); const el = $(`[data-id="${id}"] .post__text`); el.tabIndex = -1; el.focus({ preventScroll: true }); },
+  play(id, b) { Film.toggle(b.closest('.film')); },
+  read(id) { openPost(id); },
+  going(id) { S.going = !S.going; id ? paint(id) : 0; App.went?.(); if (id === undefined || !$(`[data-id="${id}"]`)) return; $(`[data-id="${id}"] [data-act="going"]`)?.focus({ preventScroll: true }); },
+  back(id) { const why = S.gone.get(id); S.gone.delete(id); if (why === 'mute') S.muted.delete(get(id).who); redraw(id); $(`[data-id="${id}"] [data-f="more"]`)?.focus({ preventScroll: true }); },
+  online() { S.offline = false; let n = 0; S.posts.forEach((p) => p.re.forEach((r) => { if (r[3]) { r.length = 3; n++; } })); $('.off')?.remove(); App.online?.(); redraw(); ui.toast(n ? `Connected again. ${plural(n, 'answer')} sent.` : 'Connected again'); },
+  tell(id, why) { S.gone.set(id, why); if (why === 'mute') S.muted.add(get(id).who); ui.close('reader'); redraw(id); const el = $(`[data-id="${id}"].gone`); if (el) $('button', el)?.focus({ preventScroll: true }); else ui.toast(WHY[why](get(id)), { action: 'Undo', onAction: () => A.back(id) }); }
+};
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b && A[b.dataset.act]) A[b.dataset.act](b.dataset.of ?? b.closest('[data-id]')?.dataset.id, b, e); });
+document.addEventListener('input', (e) => { const f = e.target.closest('.answer'); if (f) S.draft[f.closest('[data-id]').dataset.id] = e.target.value; });
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.target.closest?.('.answer textarea')) { e.preventDefault(); e.target.form.requestSubmit(); } });
+document.addEventListener('submit', (e) => { const f = e.target.closest('[data-act-form="reply"]'); if (!f) return; e.preventDefault(); const id = f.closest('[data-id]').dataset.id, t = $('textarea', f), text = t.value.trim(); if (!text) return t.focus(); t.focus(); get(id).re.push([ME, 'now', text, S.offline]); S.draft[id] = ''; S.open.add(id); paint(id); ui.say(S.offline ? 'Kept. It is sent when you are back online.' : 'Your answer is there.'); });
+/* Page Up and Page Down go from post to post, as in every feed. */
+document.addEventListener('keydown', (e) => { if (!['PageDown', 'PageUp'].includes(e.key) || e.target.closest('textarea, input, dialog')) return; const feed = e.target.closest('[role="feed"]'); if (!feed) return; const all = $$('.post', feed), at = all.findIndex((x) => x.contains(e.target)), to = all[at + (e.key === 'PageDown' ? 1 : -1)]; if (to) { e.preventDefault(); to.focus({ preventScroll: true }); to.scrollIntoView({ block: 'start' }); } });
+
+/* ---- the "..." menu, reading one post, reporting, writing, searching ---- */
+document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet" id="pm" popover aria-label="This post"></div>
+<div class="ui-menu" id="mm" popover aria-label="You"><button class="ui-menu__item" data-act="saved">${icon('bookmark')}<span>Saved posts</span></button><button class="ui-menu__item" data-act="people">${icon('eye-off')}<span>Muted people</span></button></div>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="reader" aria-label="Post"><div class="read"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="report" aria-labelledby="rep-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rep-t">What is wrong with this post?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><form method="dialog" id="rep-f"><div class="ui-dialog__body"><fieldset class="ui-choices"><legend class="ui-sr">Reason</legend>${['It is advertising', 'It is rude or attacks somebody', 'It shares private information', 'It is false or a scam'].map((x, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="${i}" ${i ? '' : 'checked'}><span>${x}</span></label>`).join('')}</fieldset><p class="ui-small">The person is not told who reported it.</p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" value="send">Send report</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="write" aria-labelledby="wr-h" data-ui-strict><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="wr-h">New post</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body" id="write-b"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="find" aria-labelledby="fi-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="fi-t">Search</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body"><div class="ui-control" id="fi-c">${icon('search')}<input class="ui-input" type="search" id="fi" aria-label="Search posts" placeholder="Search posts, shops and people"></div><div class="finds" id="fi-l"></div></div></dialog>`);
+let about = null;
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-ui-menu="pm"]'); if (!b) return; about = b.dataset.of ?? b.closest('[data-id]').dataset.id; const p = get(about);
+  $('#pm').innerHTML = `${App.menu?.(p) ?? ''}<button class="ui-menu__item" data-m="copy">${icon('link')}<span>Copy link</span></button><button class="ui-menu__item" data-m="hide">${icon('eye-off')}<span>Hide this post</span></button><button class="ui-menu__item" data-m="mute">${icon('user')}<span>Mute ${esc(name(p.who))}</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-m="report">${icon('flag')}<span>Report post</span></button>`; }, true);
+$('#pm').addEventListener('click', (e) => { const m = e.target.closest('[data-m]')?.dataset.m, id = about; if (!m) return; if (m === 'copy') ui.toast('Link copied'); else if (m === 'report') setTimeout(() => ui.open('report')); else if (m === 'hide' || m === 'mute') setTimeout(() => A.tell(id, m)); });
+$('#report').addEventListener('close', (e) => { if (e.target.returnValue === 'send') setTimeout(() => A.tell(about, 'report')); });
+
+let run = [];
+function openPost(id, list = run) {
+  run = list; const p = get(id), at = list.indexOf(id), d = $('#reader'); S.seen?.add(id); App.opened?.(id);
+  d.classList.toggle('is-pictured', !!(p.pic || p.film || p.img)); d.classList.toggle('ui-dialog--xl', !!(p.pic || p.film || p.img)); d.classList.toggle('ui-dialog--lg', !(p.pic || p.film || p.img));
+  $('.read', d).innerHTML = `<div class="read__bar"><h2 class="ui-muted">${esc(GROUPS[p.group][0])}</h2>${list.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-step="-1" aria-label="Post before" ${at < 1 ? 'disabled' : ''}>${icon('chevron-left')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-step="1" aria-label="Next post" ${at === list.length - 1 ? 'disabled' : ''}>${icon('chevron-right')}</button>` : ''}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div>${card(p, { all: true })}`;
+  if (!d.open) { ui.open('reader', document.activeElement); $('.post', d).focus({ focusVisible: false }); } d.scrollTop = 0;
+}
+$('#reader').addEventListener('click', (e) => { const b = e.target.closest('[data-step]'); if (b) { const s = b.dataset.step; openPost(run[run.indexOf($('#reader .post').dataset.id) + +s]); ($(`#reader [data-step="${s}"]:enabled`) ?? $('#reader .post')).focus(); } });
+$('#reader').addEventListener('keydown', (e) => { if (e.target.matches('textarea')) return; const s = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (s) $(`#reader [data-step="${s}"]:enabled`)?.click(); });
+$('#reader').addEventListener('close', () => { if (Film.el) Film.pause(); });
+
+const composer = (k) => `<form class="compose" id="${k}-form"><div class="ui-field"><label class="ui-label" for="${k}-t">Title</label><input class="ui-input" id="${k}-t" maxlength="90" placeholder="Say it in one line"></div><div class="ui-field"><label class="ui-label" for="${k}-x">Text <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="${k}-x" rows="3"></textarea></div><div class="ui-field"><label class="ui-label" for="${k}-g">Group</label><span class="ui-select"><select id="${k}-g">${Object.entries(GROUPS).filter(([g]) => g !== 'news').map(([g, [n]]) => `<option value="${g}">${n}</option>`).join('')}</select></span></div><div class="compose__pic" hidden></div><div class="compose__foot"><label class="ui-btn compose__file">${icon('image')}Add a picture<input type="file" accept="image/*" aria-label="Add a picture"></label>${k === 'in' ? '<button class="ui-btn is-end" type="button" data-cancel>Cancel</button>' : '<span class="is-end"></span>'}<button class="ui-btn ui-btn--primary">Post</button></div></form>`;
+function wire(k, done) {
+  const f = document.getElementById(`${k}-form`), box = $('.compose__pic', f), t = document.getElementById(`${k}-t`); let img = null;
+  $('input[type=file]', f).addEventListener('change', (e) => { const file = e.target.files[0]; if (!file) return; img = URL.createObjectURL(file); box.hidden = false; box.innerHTML = `<div class="media" style="height:100%"><img src="${img}" alt="${esc(file.name)}"></div><button class="ui-btn ui-btn--icon ui-btn--sm" type="button" aria-label="Take the picture out">${icon('x', 'sm')}</button>`; e.target.value = ''; });
+  box.addEventListener('click', (e) => { if (e.target.closest('button')) { img = null; box.hidden = true; } });
+  t.addEventListener('input', () => { t.removeAttribute('aria-invalid'); $('.ui-error', f)?.remove(); });
+  f.addEventListener('submit', (e) => { e.preventDefault(); const title = t.value.trim(); if (!title) { t.setAttribute('aria-invalid', true); if (!$('.ui-error', f)) t.insertAdjacentHTML('afterend', `<p class="ui-error">${icon('alert', 'sm')}<span>Write a title, so people know what it is about.</span></p>`); return t.focus(); }
+    const p = { id: `m${S.posts.length}`, who: ME, group: document.getElementById(`${k}-g`).value, kind: img ? 'photo' : 'tip', at: NOW, title, text: document.getElementById(`${k}-x`).value.trim(), img, alt: 'Your picture', like: 0, re: [] }; S.posts.unshift(p); f.reset(); img = null; box.hidden = true; done(p); App.render(); App.posted?.(p);
+    const el = $(`[data-id="${p.id}"]`); el?.scrollIntoView({ block: 'center' }); el?.focus?.({ preventScroll: true }); ui.toast(`Posted in ${GROUPS[p.group][0]}`, { action: 'Undo', onAction: () => { S.posts.splice(S.posts.indexOf(p), 1); App.render(); } }); });
+}
+$('#write-b').innerHTML = composer('wr'); wire('wr', () => ui.close('write'));
+A.write = (id, b) => { ui.open('write', b); if (App.group?.()) $('#wr-g').value = App.group(); $('#write input').focus(); };
+/* The same window lists search results, saved posts and muted people. */
+let mode = 'find';
+function finds() {
+  const q = $('#fi').value.trim(), row = (p) => `<button class="ui-list__row" data-go="${p.id}">${face(p.who)}<span class="ui-two"><span>${ui.mark(p.title, q)}</span><small>${esc(name(p.who))}, ${when(p.at)}</small></span></button>`;
+  $('#fi-t').textContent = { find: 'Search', saved: 'Saved posts', people: 'Muted people' }[mode]; $('#fi-c').hidden = mode !== 'find';
+  if (mode === 'people') return ($('#fi-l').innerHTML = S.muted.size ? [...S.muted].map((w) => `<div class="ui-list__row">${face(w)}<span class="ui-two"><span>${esc(name(w))}</span><small>${esc(PEOPLE[w][1])}</small></span><span class="ui-list__end"><button class="ui-btn ui-btn--sm" data-un="${w}">Unmute</button></span></div>`).join('') : '<p class="ui-muted" style="margin:0 12px">You have not muted anybody.</p>');
+  const hits = mode === 'saved' ? S.posts.filter((p) => S.saved.has(p.id)) : q ? shown().filter((p) => ui.matches(`${p.title} ${p.text} ${name(p.who)} ${PEOPLE[p.who][1]}`, q)) : [];
+  $('#fi-l').innerHTML = hits.length ? hits.slice(0, 8).map(row).join('') : `<p class="ui-muted" style="margin:0 12px">${mode === 'saved' ? 'Nothing saved yet. Press Save under a post to keep it here.' : q ? `No post mentions “${esc(q)}”.` : 'Try “parcel”, “sign” or a name.'}</p>`;
+}
+const look = (m, b) => { mode = m; $('#fi').value = ''; finds(); ui.open('find', b); if (m === 'find') $('#fi').focus(); };
+A.search = (id, b) => look('find', b); A.saved = () => setTimeout(() => look('saved', $('.me'))); A.people = () => setTimeout(() => look('people', $('.me')));
+$('#fi').addEventListener('input', finds);
+$('#fi-l').addEventListener('click', (e) => { const g = e.target.closest('[data-go]'), u = e.target.closest('[data-un]'); if (g) { ui.close('find'); setTimeout(() => openPost(g.dataset.go, [])); } if (u) { S.muted.delete(u.dataset.un); for (const [id, w] of S.gone) if (w === 'mute' && get(id).who === u.dataset.un) S.gone.delete(id); finds(); redraw(); } });
+
+const topBar = (write = true) => `<header class="top"><a class="brand" href="#top"><span>${icon('store', 'sm')}</span><span>Main Street</span></a><button class="ui-btn ui-btn--ghost ui-btn--icon" data-act="search" data-ui-key="/" aria-label="Search">${icon('search')}</button>${write ? `<button class="ui-btn ui-btn--primary newpost" data-act="write">${icon('plus')}<span>New post</span></button>` : ''}<button class="me" data-ui-menu="mm" data-ui-align="end" aria-label="You, Nadia Ferris">${face(ME)}</button></header>`;
+const offBar = () => `<div class="off" role="status">${icon('offline', 'sm')}<p>No connection since 9:32 am. There may be newer posts than these.</p><button class="ui-btn ui-btn--sm" data-act="online">Try again</button></div>`;
+document.addEventListener('click', (e) => { if (e.target.closest('.brand')) { e.preventDefault(); App.scroller().scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' }); } });
+
+/* ---- this layout ---- */
+$('#topbar').outerHTML = topBar(false);
+let place = 'home', older = 0, waiting = [], last = LAST;
+const joined = new Set(['show', 'pack', 'market', 'money', 'news']), follows = new Set(['mei', 'leila']), seen = new Set();
+const ABOUT = { show: 'Windows, shelves, tables and signs. Show what you tried and say what happened.', pack: 'Parcels, couriers, returns and what survives the post.', market: 'Email, signs, markets and getting people back.', money: 'Tills, stock counts, tax and prices.', supply: 'Who sells what, at which minimum order.', news: 'Written by the organisers: events, parking, council.' };
+const HOST = { show: 'grace', pack: 'mei', market: 'leila', money: 'josie', supply: 'arjun', news: 'team' };
+App.group = () => (GROUPS[place] && place !== 'news' ? place : null);
+
+const ask = $('.ask');
+ask.innerHTML = `<div class="ask__in">${face(ME)}<button class="ui-btn" type="button" id="ask-b">Ask or share something</button></div>${composer('in')}`;
+const askOpen = (on, focus = true) => { $('.ask__in').hidden = on; $('#in-form').hidden = !on; if (focus) (on ? $('#in-t') : $('#ask-b')).focus(); if (!on) $('#ask-b').textContent = $('#in-t').value ? `Draft: ${$('#in-t').value}` : 'Ask or share something'; };
+askOpen(false, false); wire('in', () => askOpen(false, false));
+$('#ask-b').addEventListener('click', () => { if (App.group()) $('#in-g').value = place; askOpen(true); });
+$('#in-form').addEventListener('click', (e) => { if (e.target.closest('[data-cancel]')) askOpen(false); });
+ask.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#in-form').hidden) askOpen(false); });
+
+const unread = (g) => shown().filter((p) => p.group === g && p.at > last && !seen.has(g)).length;
+const open = () => shown().filter(openQ);
+const link = (id, ic, text, n) => `<li><a class="ui-nav__item" href="#${id}" data-place="${id}" ${place === id ? 'aria-current="page"' : ''}>${icon(ic)}<span>${text}</span>${n ? `<span class="ui-count" aria-label="${n} ${id === 'open' ? 'open' : 'new'}">${n}</span>` : ''}</a></li>`;
+const GI = { show: 'store', pack: 'box', market: 'chart', money: 'cash', supply: 'truck', news: 'bell' };
+const coming = (cls = '') => `<section class="block ${cls}"><h2>Coming up</h2><div class="who"><span class="day"><b>12</b>Jan</span><span class="ui-two ui-two--wrap"><span class="ui-strong">January meet-up</span><small>Tuesday, 6:30 pm, at the library on Station Street</small></span></div><div class="who"><span class="ui-small ui-muted" style="flex:1">${26 + (S.going ? 1 : 0)} of 40 places taken</span><button class="ui-btn ui-btn--sm" data-act="going" aria-pressed="${S.going}">${S.going ? `${icon('check', 'sm')}Going` : 'I am going'}</button></div></section>`;
+const popular = (cls = '') => `<section class="block ${cls}"><h2>Most helpful this week</h2>${[...shown()].filter((p) => p.at > '2026-12-22' && (!GROUPS[place] || p.group === place)).sort(byLikes).slice(0, 3).map((p) => `<button class="pick" data-act="read" data-of="${p.id}"><span>${esc(p.title)}</span><span class="ui-small ui-muted">${esc(name(p.who))}, ${likes(p)} found it helpful</span></button>`).join('')}</section>`;
+const people = () => `<section class="block"><h2>Shops to follow</h2>${['ruth', 'josie', 'carlos'].map((w) => `<div class="who">${face(w)}<span class="ui-two"><span>${esc(PEOPLE[w][1])}</span><small>${esc(name(w))}</small></span><button class="ui-btn ui-btn--sm" data-follow="${w}" aria-pressed="${follows.has(w)}" aria-label="${follows.has(w) ? 'Following' : 'Follow'} ${esc(PEOPLE[w][1])}">${follows.has(w) ? 'Following' : 'Follow'}</button></div>`).join('')}</section>`;
+const aboutGroup = () => `<section class="block"><h2>About this group</h2><p>${ABOUT[place]}</p><div class="who">${face(HOST[place], 'sm')}<span class="ui-two"><span>${esc(name(HOST[place]))}</span><small>Looks after the group</small></span></div></section>`;
+
+function sides() {
+  $('#nav').innerHTML = `<ul class="ui-nav">${link('home', 'home', 'Home', 0)}${link('open', 'help', 'Questions to answer', open().length)}${link('events', 'calendar', 'Events', 0)}${link('saved', 'bookmark', 'Saved', 0)}</ul><p class="ui-nav__label">Your groups</p><ul class="ui-nav">${Object.entries(GROUPS).filter(([k]) => joined.has(k)).map(([k, [n]]) => link(k, GI[k], n, unread(k))).join('')}<li><button class="ui-nav__item" data-ui-dialog="groups" style="width:100%">${icon('plus')}<span>Find groups</span></button></li></ul>`;
+  $('#right').innerHTML = GROUPS[place] ? aboutGroup() + popular() + coming() : coming() + popular() + people();
+  $('#tabs').innerHTML = [['home', 'home', 'Home'], ['groups', 'users', 'Groups'], ['events', 'calendar', 'Events'], ['saved', 'bookmark', 'Saved']].map(([k, i, n]) => `<a href="#${k}" data-place="${k}" ${place === k || (k === 'groups' && GROUPS[place]) ? 'aria-current="page"' : ''}>${icon(i)}<span>${n}</span></a>`).join('');
+}
+const groupRows = () => Object.entries(GROUPS).map(([k, [n, m]]) => `<div class="who"><a class="ui-two ui-link--quiet" href="#${k}" data-place="${k}" style="color:inherit"><span class="ui-strong">${n}</span><small>${plural(m, 'member')}${unread(k) && joined.has(k) ? `, ${unread(k)} new` : ''}</small></a><button class="ui-btn ui-btn--sm" data-join="${k}" aria-pressed="${joined.has(k)}" aria-label="${joined.has(k) ? 'Leave' : 'Join'} ${n}">${joined.has(k) ? 'Joined' : 'Join'}</button></div>`).join('');
+
+App.render = () => {
+  App.inGroup = !!GROUPS[place]; const g = GROUPS[place];
+  let list = shown().filter((p) => (g ? p.group === place : place === 'open' ? openQ(p) : place === 'saved' ? S.saved.has(p.id) : joined.has(p.group) || p.who === ME)), whole = place !== 'home';
+  const fresh = whole ? list : list.filter((p) => p.at > last), rest = whole ? [] : list.filter((p) => p.at <= last), old = rest.slice(0, older);
+  $('#head').innerHTML = g ? `<div class="grouphead"><div><h1 class="ui-title" tabindex="-1">${g[0]}</h1><p class="ui-small ui-muted">${plural(g[1] + (joined.has(place) && place === 'supply' ? 1 : 0), 'member')}</p></div><button class="ui-btn ${joined.has(place) ? '' : 'ui-btn--primary'}" data-join="${place}" aria-pressed="${joined.has(place)}">${joined.has(place) ? `${icon('check', 'sm')}Joined` : 'Join group'}</button></div>` : `<h1 class="${place === 'home' ? 'ui-sr' : 'ui-title'}" tabindex="-1">${{ home: 'Home', open: 'Questions to answer', events: 'Events', saved: 'Saved posts', groups: 'Groups' }[place]}</h1>`;
+  ask.hidden = ['events', 'saved', 'groups', 'open', 'news'].includes(place);
+  const html = fresh.map((p) => card(p)); if (place === 'home') html.splice(3, 0, popular('in-feed')); if (place === 'home' && html.length < 4) html.push(coming('in-feed'));
+  $('#body').innerHTML = place === 'groups' ? `<div class="block">${groupRows()}</div>` : place === 'events' ? `<div class="feed" role="feed" aria-label="Events">${coming()}${card(get('p4'))}</div>`
+    : `<div class="feed" role="feed" aria-label="Posts">${numbered(html.join(''), fresh)}</div>` + (place === 'home' && !joined.size ? `<div class="ui-empty">${ui.art('people')}<h3>Your feed is empty because you are in no groups</h3><p>Join two or three. You can leave with one press.</p></div><div class="block">${groupRows()}</div>`
+    : `<div class="end">${list.length || place === 'home' ? `<span class="tick">${icon('check')}</span>` : ''}<p class="ui-strong">${place === 'saved' ? (list.length ? 'That is everything you saved' : 'Nothing saved yet') : place === 'open' ? (list.length ? 'No other questions are waiting' : 'Every question has an answer') : g ? `That is every post in ${g[0]}` : 'You are up to date'}</p>${place === 'home' ? `<p class="ui-muted">${fresh.length ? 'That was everything since yesterday, 6:00 pm.' : 'Nothing new in your groups since 9:40 am today.'}</p>${old.length ? '' : '<button class="ui-btn" id="older">Show older posts</button>'}` : place === 'saved' && !list.length ? '<p class="ui-muted">Press Save under a post to keep it here.</p>' : ''}</div>`)
+    + (old.length ? `<div class="feed" role="feed" id="old" aria-label="Older posts">${numbered(old.map((p) => card(p)).join(''), old)}</div>${rest.length > old.length ? '<div class="end"><button class="ui-btn" id="older">Show 10 more</button></div>' : ''}` : '')
+    + (place === 'home' && !fresh.length && joined.size ? `<section class="block"><h2>From a group you are not in: Suppliers</h2>${S.posts.filter((p) => p.group === 'supply').slice(0, 2).map((p) => `<button class="pick" data-act="read" data-of="${p.id}"><span>${esc(p.title)}</span><span class="ui-small ui-muted">${esc(name(p.who))}, ${when(p.at)}</span></button>`).join('')}<div><button class="ui-btn ui-btn--sm" data-join="supply">Join Suppliers</button></div></section>` : '');
+  sides(); $('#gr-b').innerHTML = groupRows(); $('#fresh').hidden = !waiting.length; $('#fresh-b').innerHTML = `${icon('arrow-up', 'sm')}Show ${plural(waiting.length, 'new post')}`;
+};
+/* Each place remembers how far down it was. */
+const spot = {};
+function go(to) { spot[place] = scrollY; if (GROUPS[place]) seen.add(place); place = to; App.render(); scrollTo(0, spot[to] ?? 0); $('#head h1').focus({ preventScroll: true, focusVisible: false }); }
+document.addEventListener('click', (e) => {
+  const l = e.target.closest('[data-place]'), j = e.target.closest('[data-join]'), f = e.target.closest('[data-follow]');
+  if (l) { e.preventDefault(); ui.close('groups'); go(l.dataset.place); }
+  if (j) { const k = j.dataset.join, on = !joined.has(k), box = j.closest('#gr-b, #head, #body')?.id; const set = (v) => { v ? joined.add(k) : joined.delete(k); redraw(); }; set(on); $(`#${box} [data-join="${k}"]`)?.focus({ preventScroll: true }); ui.toast(`You ${on ? 'joined' : 'left'} ${GROUPS[k][0]}`, { action: 'Undo', onAction: () => set(!on) }); }
+  if (f) { const w = f.dataset.follow; follows.has(w) ? follows.delete(w) : follows.add(w); sides(); $(`[data-follow="${w}"]`).focus(); }
+  if (e.target.closest('#older')) { const at = $$('#old .post').length; older += 10; App.render(); $$('#old .post')[at]?.focus({ preventScroll: true, focusVisible: false }); }
+});
+App.went = () => { sides(); if (place === 'home' || place === 'events') redraw(); $('#right [data-act="going"]')?.focus({ preventScroll: true }); };
+App.saved = () => place === 'saved' && redraw();
+const arrive = (p) => { if (waiting.includes(p) || S.posts.includes(p)) return; waiting.unshift(p); if (place === 'home') { $('#fresh').hidden = false; $('#fresh-b').innerHTML = `${icon('arrow-up', 'sm')}Show ${plural(waiting.length, 'new post')}`; } ui.say(plural(waiting.length, 'new post')); };
+$('#fresh-b').addEventListener('click', () => { const f = waiting[0]; S.posts.unshift(...waiting); waiting = []; place = 'home'; App.render(); scrollTo(0, 0); $(`[data-id="${f.id}"]`)?.focus({ preventScroll: true, focusVisible: false }); });
+
+if (state === 'group') place = 'pack';
+if (state === 'quiet') last = '2026-12-28T09:40';
+if (state === 'empty') joined.clear();
+App.render();
+if (state === 'default' && !hf.preview) setTimeout(() => arrive(WAITING[2]), 9000);
+document.documentElement.style.scrollPaddingTop = '72px';
+</script>
+</body>
+</html>

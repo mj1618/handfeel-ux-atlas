@@ -32,7 +32,7 @@
   .sw .ui-two small { font-size: var(--fs-13); }
   @media (max-width: 767px) {
     .stagebox { padding: 0; }
-    .frame { display: block; height: auto; min-height: 100dvh; border: 0; border-radius: 0; }
+    .frame { display: block; height: auto; min-height: 100dvh; border: 0; border-radius: 0; overflow: visible; }
     .side { display: none; } .body { overflow: visible; }
     .bar { display: flex; align-items: center; gap: 4px; min-height: 56px; padding: 0 8px; border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 5; }
     .pg { padding: 20px 16px 40px; }
@@ -112,7 +112,7 @@ function pageHtml(id, page) {
   if (page === 'bills') return top_(id, 'Bills', pay.length ? `${count(pay.length, 'bill')} to pay this week, ${total(pay)}.` : 'Nothing to pay this week.') + table(['Supplier', 'Due', '#Amount', 'Status'], b.bills);
   return top_(id, 'Payroll', 'The next pay day is 31 December.') + table(['Pay run', 'Pay day', '#Amount', 'Status'], b.payroll);
 }
-const navHtml = (page) => `<nav aria-label="Main"><ul class="ui-nav">${Object.entries(PAGES).map(([p, [name, icon]]) => `<li><a class="ui-nav__item" href="#${p}" data-page="${p}"${p === page ? ' aria-current="page"' : ''}>${ui.icon(icon)}<span>${name}</span></a></li>`).join('')}</ul></nav>`;
+const navHtml = (page) => `<nav aria-label="Main"><ul class="ui-nav">${Object.entries(PAGES).filter(([p]) => !CO[app.co].no?.includes(p)).map(([p, [name, icon]]) => `<li><a class="ui-nav__item" href="#${p}" data-page="${p}"${p === page ? ' aria-current="page"' : ''}>${ui.icon(icon)}<span>${name}</span></a></li>`).join('')}</ul></nav>`;
 
 /* Go somewhere. The same page in the other company if it has one, its Home if not. */
 const app = { co: 'fitzroy', page: 'invoices', draw() {} };
@@ -121,7 +121,7 @@ function go(id, page = app.page, { focus = true, quiet } = {}) {
   if (lost) page = 'home'; $$('.ui-toast').forEach((x) => x.remove());
   Object.assign(app, { co: id, page }); app.draw();
   $('.pg').innerHTML = pageHtml(id, page); $('.body').scrollTop = 0; document.title = `${PAGES[page][0]}, ${full(id)}`;
-  if (lost) { $('.pg__top').insertAdjacentHTML('afterend', `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p>${esc(CO[id].name)} does not use Payroll here, so this is its Home.</p></div></div>`); }
+  if (lost) { $('.pg__top').insertAdjacentHTML('afterend', `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p>${esc(CO[id].name)} does not use Payroll, so this is its Home.</p></div></div>`); }
   if (quiet) return;
   if (had) ui.toast(`Your invoice draft is kept in ${full(had)}`, { action: 'Go back', onAction: () => go(had, 'invoices') });
   if (moved) ui.say(`Now in ${full(id)}, ${PAGES[page][0]}`);
@@ -156,7 +156,8 @@ function draw() {
   $('#save').textContent = `Save in ${full(co)}`;
 }
 function list() { $('#list').innerHTML = bills.map((b) => `<li class="ui-list__row${b.n === newest ? ' is-new' : ''}">${face(b.co, 'md')}<span class="ui-two ui-list__main"><span>${esc(b.who)}</span><small>${esc(full(b.co))}</small></span><span class="ui-list__end"><span class="ui-num">${ui.money(b.sum)}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-menu="move" data-ui-align="end" data-n="${b.n}" aria-label="Move the bill from ${esc(b.who)} to another company">Move</button></span></li>`).join(''); }
-function suppliers() { const keep = supplier(); $('.ui-listbox', box).innerHTML = SUP[co].map((s) => `<div class="ui-option" role="option"${s === keep ? ' aria-selected="true"' : ''}><span class="ui-option__text">${s}</span></div>`).join(''); box.uiRefresh?.(); if ($('#sup').value !== keep) $('#sup').value = keep; }
+function suppliers() { const keep = supplier(); const row = (s, end = '') => `<div class="ui-option" role="option" data-value="${s}" data-label="${s}"${s === keep ? ' aria-selected="true"' : ''}><span class="ui-option__text">${s}</span>${end && `<span class="ui-option__end">${esc(end)}</span>`}</div>`, far = [...new Set(IDS.flatMap((id) => SUP[id]))].filter((s) => !known(co, s)).sort();
+  $('.ui-listbox', box).innerHTML = SUP[co].map((s) => row(s)).join('') + (far.length ? `<div class="ui-listbox__label">From your other companies</div>${far.map((s) => { const at = IDS.filter((id) => known(id, s)); return row(s, at.length > 1 ? `${at.length} companies` : CO[at[0]].name); }).join('')}` : ''); box.uiRefresh?.(); if ($('#sup').value !== keep) $('#sup').value = keep; }
 function categories(keep) { const ok = CAT[co].includes(keep); $('#cat').innerHTML = `<option value="">Choose a category</option>${CAT[co].map((c) => `<option${c === keep ? ' selected' : ''}>${c}</option>`).join('')}`; $('#cat-n').innerHTML = keep && !ok ? `<p class="ui-help">${esc(CO[co].name)} has no “${esc(keep)}”. Choose one of its own.</p>` : ''; }
 /* A supplier only one other company buys from is a sign that this bill belongs there. Said once, never changed alone. */
 function check() {

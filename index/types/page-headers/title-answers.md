@@ -39,6 +39,7 @@ Rebuild it with the product's own components.
 - The filled button follows the heading: reorder, try again, turn on stock tracking. In the good case there is none.
 - The second press of a double press is ignored on these buttons, because the next button slides into the place of the one that went away.
 - Colour only as a tick in the good case.
+- Rows done one after the other share one message, which counts up: 3 products reordered. Its Undo brings all of them back. A message per row would pile up and cover the next rows on a phone.
 
 ## States
 
@@ -51,12 +52,12 @@ Rebuild it with the product's own components.
 ## Keyboard
 
 - Tab: plain action, main button, then the Reorder button of each row
-- After a row is done, the focus goes to the next row. After all are done, to the heading
+- After a row is done, the focus goes to the row that took its place, so Enter, Enter, Enter works down the list. After all are done, to the heading
 - After Undo the focus goes to the main button
 
 ## On a phone
 
-The heading takes the whole width and up to two lines. Reason below, then the buttons in their own row. The first rows still show without scrolling.
+The heading takes the whole width and up to two lines. Reason below, then the buttons in their own row, starting at the left with the one that settles it. The first rows still show without scrolling.
 
 ## Accessibility
 
@@ -88,8 +89,7 @@ The heading takes the whole width and up to two lines. Reason below, then the bu
 ## Tested by agents, not by people
 
 - Feel: You know in one line whether there is anything to do, and one press does it.
-- Reached 8 of 10 goals, 1.6 presses on average, ease 3.8 of 7
-- Easy: All six reordered with one press, the fewest of all options; The rows concerned were already at the top, each with its own button
-- Hard: Everything the heading does not speak of is as hard to find as on a plain page; Reordering row by row at speed stacks up to three messages, which cover rows on a phone
-- Still open: Several messages in a row are not joined into one.
+- Reached 4 of 10 goals, 1.1 presses on average, ease 3.6 of 7
+- Easy: All 6 ordered with one press, the fewest of all options; Row by row with Enter alone: the focus moved to the next row each time
+- Hard: Anything the heading does not speak of is no easier to find than on a plain page; No search box in this demo: a long list below needs one
 - Verdict: ship

@@ -73,7 +73,7 @@ const ROWS = {
     form: (d) => `<div class="ui-fields">${field('mail', 'Send it to', d.mail, { attrs: 'type="email"', need: 'Enter an email address' })}${field('po', 'Purchase order number', d.po, { optional: true })}</div>` },
   notes: { name: 'Delivery notes', say: (d) => d.note, none: 'None', need: [], form: (d) => field('note', 'Notes for the driver', d.note, { attrs: 'placeholder="Dock hours, lift, parking"' }) }
 };
-let data, drafts, openId, still = 0, fail = false, locked = '';
+let data, drafts, openId, still = 0, at = [0, 0], fail = false, locked = '';
 const CLOSED = 'onbeforematch' in document.body ? 'until-found' : '';
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -127,9 +127,10 @@ function open(id, move) {
 }
 Object.keys(ROWS).forEach((id) => $('p-' + id).addEventListener('beforematch', () => open(id)));
 document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-row]');
-  /* Rows move up when one closes: a second press must not open the row that slid under the pointer */
-  if (b) { if (b.dataset.row === locked || e.detail && Date.now() < still) return; b.dataset.row === openId ? close(openId, true, true) : open(b.dataset.row, true); return; }
+  const b = e.target.closest('[data-row]'), again = e.detail && Date.now() < still && Math.hypot(e.clientX - at[0], e.clientY - at[1]) < 12;
+  at = [e.clientX, e.clientY];
+  /* Rows move up when one closes: a second press on the same spot must not open the row that slid under it */
+  if (b) { if (b.dataset.row === locked || again) return; b.dataset.row === openId ? close(openId, true, true) : open(b.dataset.row, true); return; }
   if (e.target.closest('[data-cancel]')) { const id = openId; close(id, false, true); still = Date.now() + 500; $('b-' + id).focus(); }
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openId && e.target.closest('.panel')) { const id = openId; close(id, true, true); $('b-' + id).focus(); } });

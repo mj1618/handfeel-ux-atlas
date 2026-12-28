@@ -4,7 +4,7 @@
 Scan a code with a phone that is already signed in, and confirm there.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products that live on the phone and are sometimes used on a computer, and any screen without a keyboard.
 - Avoid when: There is no app, or people use the product only on the computer.
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - A code is good for two minutes, used once, and the time left is shown.
-- After that the code fades and waits for Show a new code. It does not renew by itself, so an unattended screen has no working code.
+- After that the code fades and waits for Show a new code, which brings other letters. It does not renew by itself, so an unattended screen has no working code.
 - As soon as a phone has read it, no other phone can.
 - The letters leave out vowels and digits, so they cannot be misread or spell something. Capitals and the dash do not matter.
 - The phone never says yes by scanning alone; it asks, and No is as easy to reach as Yes.
@@ -85,3 +85,12 @@ Nobody can scan the phone they hold. The page offers the app and a link by email
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
 - [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md): No password: we email a link and a code that sign you in.
 - [Push approval with number matching](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/approve-on-your-phone.md) in Second factor and extra checks: The screen shows a number; press the same number in the app on your phone.
+
+## Tested by agents, not by people
+
+- Feel: Good when the phone is in your hand. Without it, the page is a detour to an email link.
+- Reached 8 of 8 goals, 3.3 presses on average, ease 5 of 7
+- Easy: Nothing typed on the computer; The phone shows place, device and matching letters before yes; On a phone the page skips the code and offers the app
+- Hard: Two devices for one job; If the phone belongs to somebody else it takes five presses and a mail
+- Still open: The phone is drawn beside the page; scanning with a real camera was not tested.; A new code brings new letters, but the demo draws the same QR picture.
+- Verdict: ship-with-caveats
