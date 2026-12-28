@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reading groups: tags from a shared list</title>
+<title>Tag picker</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -11,31 +11,29 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   body { background: var(--surface); }
-  .invite { width: min(var(--w, 560px), 100%); margin-inline: auto; }
-  .invite form { display: grid; gap: var(--sp-6); }
+  .sheet { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 520px); justify-content: center; gap: 24px 56px; max-width: 1100px; margin: 0 auto; padding: 40px 24px 48px; }
+  .sheet__more { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-content: start; }
+  figure { margin: 0; min-width: 0; } figcaption { margin: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  @media (max-width: 860px) { .sheet { grid-template-columns: minmax(0, 480px); padding: 24px 16px 40px; } }
+  @media (max-width: 640px) { .sheet { gap: 28px; } .sheet__more { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
   input[type="search"]::-webkit-search-cancel-button { display: none; }
-  .note, .result, .said { align-items: center; } @media (min-width: 641px) and (pointer: fine) { .note .ui-btn, .result .ui-btn, .said .ui-btn { height: 24px; min-height: 0; font-size: inherit; } }
-  .done { outline: 0; } .done p { margin: 0; } .done ul { margin: 0; padding: 0; list-style: none; columns: 2 200px; color: var(--text-muted); } .done li { padding: 2px 0; break-inside: avoid; }
+  .note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-height: 20px; margin: 0; }
+  @media (min-width: 641px) and (pointer: fine) { .note .ui-btn { height: 20px; min-height: 0; font-size: inherit; } }
   .box { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--line-field); border-radius: min(var(--r-sm), 5px); background: var(--surface); color: transparent; }
   .box > .ui-icon { width: 14px; height: 14px; stroke-width: 2.2; }
   [aria-selected="true"] > .box, .is-some > .box { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
   [aria-disabled="true"] > .box { background: var(--surface-2); border-color: var(--line-press); }
-  .invite { --w: 860px; }
-  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; padding: 0 0 0 0; border-bottom: 1px solid var(--line-press); }
-  .bar > label { display: flex; align-items: center; gap: 12px; min-height: 40px; cursor: pointer; } .bar > .ui-btn { margin-left: auto; }
-  .groups { margin: 0; padding: 0; list-style: none; }
-  .groups > li { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.25fr) 36px; align-items: center; gap: 0 12px; min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); }
-  .groups > li:has(:checked) { background: var(--wash-accent); }
-  .tags { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; } .tags > .ui-token { padding-right: 8px; max-width: 200px; height: 26px; } .tags > .ui-token > span { overflow: hidden; text-overflow: ellipsis; } .tags > .is-new { outline: 1px solid var(--accent); }
+  .tagfield { height: auto; min-height: var(--h-lg); width: 100%; padding: 4px 10px 4px 4px; gap: 8px; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .tagfield > .ui-icon { flex: none; color: var(--text-muted); }
+  .tags { flex: 1; display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; } .tags > .ui-token { padding-right: 8px; max-width: 100%; height: 26px; } .tags > .ui-token > span { overflow: hidden; text-overflow: ellipsis; } .tags > .ui-token > small { flex: none; margin-left: 6px; font-size: inherit; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .tags > .none { padding: 0 8px; color: var(--text-muted); }
   .panel { width: min(360px, calc(100vw - 16px)); } .panel:popover-open { display: flex; flex-direction: column; }
   .panel__title { margin: 0; padding: 12px 14px 0; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); outline: 0; } .panel__title b { color: var(--text); font-weight: var(--fw-strong); }
-  .panel__top { padding: 8px 12px 8px; } .panel__list { height: 292px; border-top: 1px solid var(--line); } .panel__list .ui-option { min-height: 40px; }
+  .panel__top { padding: 8px 12px 8px; } .panel__list { height: clamp(140px, 100dvh - 330px, 252px); border-top: 1px solid var(--line); } .panel__list .ui-option { min-height: 40px; }
   .panel__list .is-make { margin-top: 4px; } .panel__list .is-make::before { content: ""; position: absolute; inset: -3px 4px auto; border-top: 1px solid var(--line); } .panel__list > .is-make:first-child::before { display: none; }
   .panel__foot { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 12px 8px 14px; border-top: 1px solid var(--line); } .panel__foot > p { flex: 1; min-width: 0; margin: 0; }
   .empty { margin: 0; padding: 16px 10px; color: var(--text-muted); }
   @media (max-width: 640px) {
-    .groups > li { grid-template-columns: auto minmax(0, 1fr) 44px; gap: 6px 12px; padding: 12px 0; } .groups > li > .tags { grid-column: 2; grid-row: 2; } .groups > li > .ui-btn { grid-column: 3; grid-row: 1; }
-    .bar { position: sticky; top: 0; z-index: 2; min-height: 56px; background: var(--surface); }
     .panel[popover] { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: 100vw; max-width: none; height: 84dvh; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; }
     .panel::backdrop { background: color-mix(in oklab, var(--strong) 44%, transparent); }
     .panel__title { padding: 16px 16px 0; font-size: 14px; } .panel__top { padding: 10px 16px; } .panel__list { flex: 1; height: auto; padding-inline: 8px; } .panel__list .ui-option { min-height: 52px; } .panel__foot { padding: 8px 16px calc(12px + env(safe-area-inset-bottom)); }
@@ -43,13 +41,14 @@
 </style>
 </head>
 <body>
-<main class="ui-page invite">
-  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Reading groups</h1></div>
-    <p class="ui-pagehead__lead">Tag them so that everyone at Peppercorn Lane can find the right ones to invite.</p></header>
-  <section aria-label="Groups">
-    <div class="bar"><label><input class="ui-check" type="checkbox" id="all"><span id="count"></span></label><button class="ui-btn" type="button" id="many" hidden><i data-ui-icon="tag sm"></i><span></span></button></div>
-    <ul class="groups" id="groups"></ul>
-  </section>
+<main class="sheet">
+  <figure><figcaption>Try it: Maya Patel</figcaption><div class="ui-field" data-tags="one"></div></figure>
+  <div class="sheet__more">
+    <figure><figcaption>Ben, Emma and Sam together</figcaption><div class="ui-field" data-tags="three"></div></figure>
+    <figure><figcaption>No tags yet</figcaption><div class="ui-field" data-tags="none"></div></figure>
+    <figure><figcaption>Long tags</figcaption><div class="ui-field" data-tags="long"></div></figure>
+    <figure><figcaption>You may not add new tags</figcaption><div class="ui-field" data-tags="fixed"></div></figure>
+  </div>
 </main>
 <div class="ui-popover ui-popover--flush panel" id="panel" popover role="dialog" aria-labelledby="title">
   <h2 class="panel__title" id="title" tabindex="-1"></h2>
@@ -59,68 +58,44 @@
 </div>
 <script>
 (() => {
-  // name, who runs it, people, when they meet
-  const GROUPS = [
-    ['Attic Poets', 'Wren Halvorsen', 6, 'Tuesday evenings'], ['Baby and Book', 'Tamsin Adeyemi', 14, 'Wednesday mornings'], ['Backroom Biographies', 'Casper Lindqvist', 9, 'Thursday evenings'],
-    ['Between Shifts', 'Nuria Valcourt', 7, 'Online, any day'], ['Bilingual Bedtime', 'Mirela Stanciu', 11, 'Friday afternoons'], ['Bread and Novels', 'Hamish Okonkwo', 10, 'Saturday mornings'],
-    ['Canal Street Classics', 'Odette Farrow', 8, 'Monday evenings'], ['Commuter Chapters', 'Idris Penhaligon', 12, 'Online, weekdays'], ['Crossbank Memoir Circle', 'Petra Vasquez', 6, 'Thursday afternoons'],
-    ['Dockside Crime Club', 'Rafferty Nwosu', 12, 'Tuesday evenings'], ['Eastfield Audiobooks', 'Solveig Marsh', 9, 'Monday afternoons'], ['First Chapter Fathers', 'Dermot Achterberg', 5, 'Sunday mornings'],
-    ['Footnotes', 'Yusra Templeton', 8, 'Wednesday evenings'], ['Friends of the Fitzwilliam-Abernathy Memorial Reading Room and Garden', 'Cordelia Abernathy', 10, 'First Friday of the month'], ['Garden Shed Readers', 'Bram Oduya', 4, 'Saturday afternoons'],
-    ['Graphic Novel Night', 'Kit Marchetti', 15, 'Friday evenings'], ['Harbour Haiku', 'Sakura Lindgren', 6, 'Sunday evenings'], ['Hill Road Teens', 'Zadie Kowalczyk', 13, 'Thursday afternoons'],
-    ['History on Tap', 'Lorcan Whitfield', 16, 'Monday evenings'], ['In Translation', 'Anneliese Duarte', 9, 'Wednesday evenings'], ['Kiln Lane Readers', 'Maeve Osterberg', 7, 'Tuesday afternoons'],
-    ['Large Print Lunch', 'Winifred Acheampong', 11, 'Thursday lunchtimes'], ['Late Shelf', 'Jonah Brightwater', 8, 'Thursday evenings'], ['Lighthouse Fantasy', 'Elowen Sato', 14, 'Saturday evenings'],
-    ['Listening Hour', 'Gideon Prakash', 6, 'Friday mornings'], ['Market Square Mysteries', 'Bettina Corrigan', 10, 'Wednesday afternoons'], ['New Arrivals Reading', 'Farida Holmqvist', 12, 'Saturday mornings'],
-    ['Night Owls', 'Silas Montague', 9, 'Online, after 9 pm'], ['Northside Nonfiction', 'Greta Ibekwe', 8, 'Tuesday evenings'], ['Old Mill Readers', 'Fergus Delacroix', 10, 'Monday mornings'],
-    ['One Book a Year', 'Philippa Stroud', 3, 'Every December'], ['Peppercorn Lane Readers', 'Imogen Kettleworth', 10, 'First Thursday of the month'], ['Poetry Kitchen', 'Lucian Brandvold', 7, 'Friday evenings'],
-    ['Quillpen Society', 'Ambrose Tully', 5, 'Stopped meeting in November', true], ['River Walk Readers', 'Saoirse Mbeki', 9, 'Saturday mornings'], ['Science Fiction Sundays', 'Otis Vandermeer', 13, 'Sunday evenings'],
-    ['Short Story Sprint', 'Noor Castellanos', 8, 'Wednesday lunchtimes'], ['Slow Sunday Readers', 'Hester Quigley', 6, 'Sunday afternoons'], ['Sunday Slow Readers', 'Milo Achebe', 8, 'Sunday mornings'],
-    ['Tidewater Book Circle', 'Rosalind Ferreira', 9, 'Thursday evenings'], ['Under 26', 'Tobias Lund', 17, 'Friday evenings'], ['Walk and Talk Books', 'Ines Thorburn', 10, 'Sunday mornings'], ['Yarn and Chapters', 'Delphine Okoro', 12, 'Monday afternoons'],
-  ].map(([name, lead, people, when, gone]) => ({ name, lead, people, when, gone }));
-  const byName = (name) => GROUPS.find((g) => g.name === name), LIVE = GROUPS.filter((g) => !g.gone);
+  // One company, 42 people, and one who has left
+  const PEOPLE = `Aisha Khan, Sales|Alexandria Montgomery-Fitzgerald de la Cruz, Finance|Amy Chen, Design|Ben Carter, Engineering|Carlos Mendes, Support|Chloe Martin, Marketing|Daniel Price, Left in November|David Okafor, Operations|Elena Rossi, Finance|Emma Wilson, Sales|Ethan Brooks, Engineering|Fatima Ali, HR|Finn Murphy, Support|Grace Kim, Finance|Hannah Schmidt, Marketing|Hugo Laurent, Design|Isla Fraser, Sales|Ivan Petrov, Engineering|Jack Turner, Operations|James Wright, Sales|Jenny Park, Support|Josh Bennett, Engineering|Kate Sullivan, HR|Kofi Mensah, Operations|Laura Gomez, Marketing|Leo Fischer, Engineering|Lily Barnes, Sales|Lucas Silva, Support|Maria Santos, Finance|Mark Dawson, Operations|Maya Patel, Design|Nina Novak, Marketing|Noah Clarke, Engineering|Oliver Hughes, Sales|Owen Clark, Support|Priya Nair, Engineering|Rachel Adams, HR|Ryan Walsh, Sales|Sam Lee, Support|Sam Leigh, Sales|Sarah Johnson, Marketing|Tom Harding, Operations|Zoe Taylor, Design`
+    .split('|').map((x) => { const [name, team] = x.split(', '), w = name.toLowerCase().replace(/[^a-z ]/g, '').split(' '); return { name, team, gone: team.startsWith('Left'), mail: `${w[0]}.${w[1]}@example.com` }; });
+  const LIVE = PEOPLE.filter((p) => !p.gone), byName = (name) => PEOPLE.find((p) => p.name === name), esc = ui.escape;
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const many = (n, one = 'group', more = `${one}s`) => `${n} ${n === 1 ? one : more}`, sum = (list) => list.reduce((n, g) => n + g.people, 0);
+  const many = (n, one = 'person', more = 'people') => `${n} ${n === 1 ? one : more}`;
+  const near = (p, q) => ui.matches(`${p.name} ${p.team}`, q);
   const TAGS = {   // the shared list, with other words people use for the same thing
-    'Evenings': ['night', 'after work'], 'Daytime': ['morning', 'afternoon'], 'Weekend': ['saturday', 'sunday'], 'Meets online': ['remote', 'video'], 'Large print': ['big text'], 'Audiobooks': ['listening'], 'Crime': ['mystery', 'detective'],
-    'Poetry': ['poems', 'verse'], 'Memoir': ['biography', 'life stories'], 'Translated fiction': ['translation'], 'Teenagers': ['teens', 'young people'], 'Families': ['children', 'kids'], 'Beginners welcome': ['new readers'], 'Takes new members': ['open'],
-    'Needs a ground floor room with a lift': ['step-free', 'wheelchair', 'access'], 'Borrows 10 copies or more': ['multiple copies'], 'Gardening': ['garden'] };
-  const HAS = { 'Attic Poets': 'Poetry|Evenings', 'Baby and Book': 'Families|Daytime|Takes new members', 'Backroom Biographies': 'Memoir|Evenings', 'Between Shifts': 'Meets online|Takes new members', 'Bilingual Bedtime': 'Families', 'Bread and Novels': 'Weekend|Takes new members', 'Canal Street Classics': 'Evenings', 'Commuter Chapters': 'Meets online|Audiobooks', 'Crossbank Memoir Circle': 'Memoir|Daytime',
-    'Dockside Crime Club': 'Crime|Evenings|Borrows 10 copies or more', 'Eastfield Audiobooks': 'Audiobooks|Daytime', 'First Chapter Fathers': 'Families|Weekend|Beginners welcome', 'Friends of the Fitzwilliam-Abernathy Memorial Reading Room and Garden': 'Needs a ground floor room with a lift|Memoir|Takes new members|Borrows 10 copies or more|Daytime', 'Garden Shed Readers': 'Gardening|Weekend', 'Hill Road Teens': 'Teenagers|Daytime', 'In Translation': 'Translated fiction|Evenings',
-    'Kiln Lane Readers': 'Daytime|Takes new members', 'Large Print Lunch': 'Large print|Daytime|Needs a ground floor room with a lift', 'Late Shelf': 'Evenings|Takes new members', 'Listening Hour': 'Audiobooks|Daytime', 'Market Square Mysteries': 'Crime|Daytime', 'Night Owls': 'Meets online|Evenings', 'Poetry Kitchen': 'Poetry|Evenings', 'River Walk Readers': 'Gardening|Weekend', 'Walk and Talk Books': 'Gardening|Weekend', 'Slow Sunday Readers': 'Weekend|Large print', 'Sunday Slow Readers': 'Weekend', 'Tidewater Book Circle': 'Evenings', 'Under 26': 'Evenings|Teenagers' };
+    'Remote': ['home', 'works from home'], 'Office': ['on site'], 'Manager': ['lead', 'boss'], 'New starter': ['new hire', 'joined'], 'Contractor': ['freelance', 'temp'], 'Part-time': ['reduced hours'], 'On call': ['rota', 'standby'], 'First aid': ['medical'],
+    'Speaks Spanish': ['language'], 'Speaks French': ['language'], 'Trainer': ['onboarding'], 'Can approve invoices up to 10,000': ['finance approval', 'expenses'] };
+  const HAS = { 'Maya Patel': 'Remote|Part-time|Trainer', 'Ben Carter': 'On call', 'Sam Lee': 'Remote|New starter', 'Alexandria Montgomery-Fitzgerald de la Cruz': 'Manager|Can approve invoices up to 10,000|Speaks French|Office', 'Emma Wilson': 'Remote|On call', 'Priya Nair': 'Remote|On call|Trainer', 'Carlos Mendes': 'Speaks Spanish|Office', 'David Okafor': 'Manager|First aid|Office', 'Grace Kim': 'Office|Manager', 'James Wright': 'Remote|Contractor', 'Laura Gomez': 'Speaks Spanish|Remote', 'Tom Harding': 'First aid|Office', 'Zoe Taylor': 'New starter|Office', 'Hugo Laurent': 'Speaks French|Contractor' };
   LIVE.forEach((g) => { g.tags = HAS[g.name]?.split('|') ?? []; });
-  const PAGE = ['Attic Poets', 'Dockside Crime Club', 'Friends of the Fitzwilliam-Abernathy Memorial Reading Room and Garden', 'Garden Shed Readers', 'Kiln Lane Readers', 'Night Owls', 'Short Story Sprint', 'Slow Sunday Readers', 'Sunday Slow Readers', 'Tidewater Book Circle'].map(byName);
-  const MAY_ADD = ui.state !== 'no-permission';
+  const FIELDS = [['one', ['Maya Patel']], ['three', ['Ben Carter', 'Emma Wilson', 'Sam Lee']], ['none', ['Finn Murphy']], ['long', ['Alexandria Montgomery-Fitzgerald de la Cruz']], ['fixed', ['James Wright']]].map(([id, names]) => ({ id, who: names.map(byName) }));
   const find = $('#find'), list = $('#list'), panel = $('#panel'), phone = matchMedia('(max-width: 640px)');
-  const picked = new Set(['Dockside Crime Club', 'Night Owls', 'Tidewater Book Circle'].map(byName));
-  let on = [], order = [], start = null, undo = null, fresh = [];
+  let on = [], order = [], start = null, undo = null, may = true;
   const uses = (t) => LIVE.filter((g) => g.tags.includes(t)).length, have = (t) => on.filter((g) => g.tags.includes(t)).length;
 
-  /* ---- the page ---- */
-  const chips = (g) => { const t = [...g.tags].sort((a, b) => fresh.includes(b) - fresh.includes(a)), more = t.length - 3; return t.slice(0, more > 0 ? 2 : 3).map((x) => `<span class="ui-token${fresh.includes(x) && on.includes(g) ? ' is-new' : ''}" title="${ui.escape(x)}"><span>${ui.escape(x)}</span></span>`).join('') + (more > 0 ? `<span class="ui-token">+${t.length - 2}<span class="ui-sr"> more</span></span>` : '') || '<span class="ui-small ui-muted">No tags</span>'; };
+  /* ---- the closed fields ---- */
+  for (const f of FIELDS) $(`[data-tags="${f.id}"]`).innerHTML = `<span class="ui-label" id="${f.id}-l">${f.who.length === 1 ? 'Tags' : `Tags on ${many(f.who.length)}`}</span><button class="ui-control tagfield" type="button" id="${f.id}-b" data-tag="${f.id}" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="${f.id}-l ${f.id}-t"><span class="tags" id="${f.id}-t"></span>${ui.icon('chevron-down', 'sm')}</button>`;
   function page() {
-    PAGE.forEach((g, i) => {
-      let li = $('#groups').children[i];
-      if (!li) { $('#groups').insertAdjacentHTML('beforeend', `<li><input class="ui-check" type="checkbox" data-i="${i}" aria-label="Choose ${ui.escape(g.name)}"><span class="ui-two ui-two--wrap"><span>${ui.escape(g.name)}</span><small>${ui.escape(g.lead)}, ${ui.escape(g.when)}</small></span><span class="tags"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-tag="${i}" aria-haspopup="dialog" aria-expanded="false" aria-label="Tags for ${ui.escape(g.name)}">${ui.icon('tag')}</button></li>`); li = $('#groups').children[i]; }
-      $('.ui-check', li).checked = picked.has(g); $('.tags', li).innerHTML = chips(g);
-    });
-    const n = picked.size, all = $('#all'); all.checked = n === PAGE.length; all.indeterminate = n > 0 && n < PAGE.length;
-    $('#count').textContent = n ? `${n} chosen` : `Choose all ${PAGE.length}`; $('#many').hidden = !n; $('#many > span').textContent = `Tag ${many(n)}`;
+    for (const f of FIELDS) {
+      const n = (t) => f.who.filter((g) => g.tags.includes(t)).length, tags = [...new Set(f.who.flatMap((g) => g.tags))].sort((a, b) => n(b) - n(a));
+      $(`#${f.id}-t`).innerHTML = tags.map((t) => `<span class="ui-token" title="${esc(t)}"><span>${esc(t)}</span>${n(t) < f.who.length ? `<small>${n(t)} of ${f.who.length}</small>` : ''}</span>`).join(' ') || '<span class="none">Add tags</span>';
+    }
   }
-  $('#all').onchange = (e) => { PAGE.forEach((g) => (e.target.checked ? picked.add(g) : picked.delete(g))); page(); };
-  $('#groups').addEventListener('change', (e) => { const g = PAGE[e.target.dataset.i]; e.target.checked ? picked.add(g) : picked.delete(g); page(); });
-  $('#groups').addEventListener('click', (e) => { const b = e.target.closest('[data-tag]'); if (b) open(b, [PAGE[b.dataset.tag]]); });
-  $('#many').onclick = (e) => open(e.currentTarget, PAGE.filter((g) => picked.has(g)));
+  $$('[data-tag]').forEach((b) => { b.onclick = () => open(b, FIELDS.find((f) => f.id === b.dataset.tag)); });
 
   /* ---- the picker ---- */
   let by = null, shutAt = 0, shutBy = null;
-  function open(b, groups, quiet) {
+  function open(b, f, quiet) {
     if (shutBy === b && performance.now() - shutAt < 250) return;   // the press that closed it does not open it again
-    by = b; on = groups; undo = null; fresh = []; start = new Map(on.map((g) => [g, [...g.tags]])); find.value = '';
-    $('#title').innerHTML = `Tags for <b>${on.length === 1 ? ui.escape(on[0].name) : many(on.length)}</b>`; $('#did').textContent = '';
+    by = b; on = f.who; may = f.id !== 'fixed'; undo = null; start = new Map(on.map((g) => [g, [...g.tags]])); find.value = ''; find.placeholder = may ? 'Find or add a tag' : 'Find a tag'; find.setAttribute('aria-label', find.placeholder);
+    $('#title').innerHTML = `Tags on <b>${on.length === 1 ? esc(on[0].name) : many(on.length)}</b>`; $('#did').textContent = '';
     order = Object.keys(TAGS).sort((a, c) => (have(c) > 0) - (have(a) > 0) || uses(c) - uses(a) || a.localeCompare(c));   // fixed until it closes
-    rows(); ui.show(panel, b, { align: b.id === 'many' && !phone.matches ? 'end' : undefined }); b.setAttribute('aria-expanded', true); if (!quiet) (phone.matches ? $('#title') : find).focus({ focusVisible: false });
+    rows(); ui.show(panel, b); b.setAttribute('aria-expanded', true); if (!quiet) (phone.matches ? $('#title') : find).focus({ focusVisible: false });
   }
   panel.addEventListener('beforetoggle', (e) => { if (e.newState === 'closed') { shutAt = performance.now(); shutBy = by; } });
-  panel.addEventListener('toggle', (e) => { if (e.newState === 'open') return; by?.setAttribute('aria-expanded', false); if (document.activeElement === document.body || panel.contains(document.activeElement)) by?.focus({ preventScroll: true }); fresh = []; page(); });
+  panel.addEventListener('toggle', (e) => { if (e.newState === 'open') return; by?.setAttribute('aria-expanded', false); if (document.activeElement === document.body || panel.contains(document.activeElement)) by?.focus({ preventScroll: true }); });
 
   const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '').replace(/s$/, '');
   function far(a, b) { let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = c; } return p[b.length]; }
@@ -131,14 +106,14 @@
     return { same, hits, also, near, alias };
   }
   const tick = (t, note) => { const n = have(t), all = n === on.length, some = n > 0 && !all;
-    return `<div class="ui-option${some ? ' is-some' : ''}" role="option" data-tag="${ui.escape(t)}" aria-selected="${all}"><span class="box">${ui.icon(some ? 'minus' : 'check')}</span><span class="ui-two ui-two--wrap"><span>${ui.mark(t, find.value)}</span>${note ? `<small>${ui.escape(note)}</small>` : ''}</span><span class="ui-option__end">${some ? `${n} of ${on.length} have it` : `${uses(t)}<span class="ui-sr"> groups have it</span>`}</span></div>`; };
+    return `<div class="ui-option${some ? ' is-some' : ''}" role="option" data-tag="${ui.escape(t)}" aria-selected="${all}"><span class="box">${ui.icon(some ? 'minus' : 'check')}</span><span class="ui-two ui-two--wrap"><span>${ui.mark(t, find.value)}</span>${note ? `<small>${ui.escape(note)}</small>` : ''}</span><span class="ui-option__end">${some ? `${n} of ${on.length} have it` : `${uses(t)}<span class="ui-sr"> people have it</span>`}</span></div>`; };
   function rows(keep) {
     const q = find.value.trim().replace(/\s+/g, ' '), top = list.scrollTop, was = nav?.active?.dataset.tag; $('[data-ui-clear]').hidden = !find.value;
     if (!q) list.innerHTML = order.map((t) => tick(t)).join('');
     else {
       const { same, hits, also, near, alias } = look(q), ask = near.length + also.length > 0 && !hits.length;
-      const make = same ? '' : MAY_ADD ? `<div class="ui-option is-make" role="option" data-make="${ui.escape(q)}">${ui.icon('plus')}<span class="ui-two ui-two--wrap"><span>New tag “${ui.escape(q)}”</span><small>Everyone at the library will see it</small></span></div>`
-        : `<p class="empty">“${ui.escape(q)}” is not on the list. Imogen Kettleworth looks after the tags and can add it.</p>`;
+      const make = same ? '' : may ? `<div class="ui-option is-make" role="option" data-make="${ui.escape(q)}">${ui.icon('plus')}<span class="ui-two ui-two--wrap"><span>New tag “${ui.escape(q)}”</span><small>Everyone in the company will see it</small></span></div>`
+        : `<p class="empty">“${ui.escape(q)}” is not on the list. Ask an administrator to add it.</p>`;
       list.innerHTML = (ask ? '<div class="ui-listbox__label">Did you mean</div>' : '') + [...hits.map((t) => tick(t)), ...also.map((t) => tick(t, `Also found by “${alias(t)}”`)), ...near.map((t) => tick(t))].join('') + make;
     }
     nav.refresh(); if (keep) { list.scrollTop = top; const o = $$('[data-tag]', list).find((x) => x.dataset.tag === was); if (o) nav.set(o, false); } else if (q) nav.set(nav.all()[0] ?? null, false);
@@ -150,12 +125,12 @@
     const before = new Map(on.map((g) => [g, [...g.tags]])), n = have(t), had = on.filter((g) => start.get(g).includes(t)), mixed = had.length > 0 && had.length < on.length;
     const to = n === on.length ? [] : n === 0 && mixed && undo?.tag === t ? had : on;
     on.forEach((g) => { g.tags = to.includes(g) ? [...new Set([...g.tags, t])] : g.tags.filter((x) => x !== t); });
-    fresh = to.length ? [...new Set([...fresh, t])] : fresh.filter((x) => x !== t); undo = { tag: t, before };
-    tell(to === had ? `“${t}” is back on ${had.length} of ${on.length}` : to.length ? on.length > 1 ? `“${t}” is on all ${on.length}` : `Added “${t}”` : on.length > 1 ? `Took “${t}” off all ${on.length}` : `Took off “${t}”`); rows(true); page(); if (typed && find.value && document.activeElement === find) find.select();
+    undo = { tag: t, before };
+    tell(to === had ? `“${t}” is back on ${had.length} of ${on.length}` : to.length ? on.length > 1 ? `“${t}” is on all ${on.length}` : `“${t}” added` : on.length > 1 ? `“${t}” removed from all ${on.length}` : `“${t}” removed`); rows(true); page(); if (typed && find.value && document.activeElement === find) find.select();
   }
   function make(name) { name = name[0].toUpperCase() + name.slice(1); TAGS[name] = []; order.unshift(name); find.value = ''; undo = null; turn(name); undo.made = name; tell(`New tag “${name}” added`); list.scrollTop = 0; find.focus(); }
   function tell(text) { $('#did').innerHTML = `${ui.escape(text)}. <button class="ui-btn ui-btn--link" type="button" id="undo">Undo</button>`; ui.say(text); }
-  function back() { if (!undo) return; undo.before.forEach((t, g) => { g.tags = t; }); if (undo.made) { delete TAGS[undo.made]; order = order.filter((t) => t !== undo.made); } fresh = fresh.filter((t) => t !== undo.tag); undo = null; $('#did').textContent = 'Undone.'; ui.say('Undone'); rows(true); page(); if (!phone.matches) find.focus(); }
+  function back() { if (!undo) return; undo.before.forEach((t, g) => { g.tags = t; }); if (undo.made) { delete TAGS[undo.made]; order = order.filter((t) => t !== undo.made); } undo = null; $('#did').textContent = 'Undone.'; ui.say('Undone'); rows(true); page(); if (!phone.matches) find.focus(); }
   $('#did').onclick = (e) => e.target.closest('#undo') && back();
   find.addEventListener('input', () => rows());
   find.addEventListener('keydown', (e) => {
@@ -163,9 +138,8 @@
     else if (ui.isKey(e, 'mod+z') && !find.value && undo) { e.preventDefault(); back(); }
   }, true);
   page();
-  const words = { 'near-duplicate': 'gardning', 'new-tag': 'Quiz night', 'no-permission': 'Quiz night' }[ui.state];
-  if (words || hf.preview) { open($('#many'), PAGE.filter((g) => picked.has(g)), hf.preview); if (words) { find.value = words; rows(); } }
-  if (ui.state === 'one') open($$('[data-tag]')[2], [PAGE[2]]);
+  const st = ui.state, go = (id, q) => { open($(`#${id}-b`), FIELDS.find((f) => f.id === id), hf.preview); if (q) { find.value = q; rows(); } };
+  if (st === 'near-duplicate') go('one', 'remotee'); else if (st === 'new-tag') go('one', 'Night shift'); else if (st === 'no-permission') go('fixed', 'Night shift'); else if (st === 'mixed') go('three'); else if (st === 'open' || hf.preview) go('one');
 })();
 </script>
 </body>

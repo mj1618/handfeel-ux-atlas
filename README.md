@@ -42,7 +42,7 @@ npm test
 
 ## Find something
 
-Search on the site, start from the kind of app or screen you are building, or use the command line:
+Search or filter on the site, or use the command line:
 
 ```
 node scripts/find.mjs command palette
@@ -79,7 +79,7 @@ Some agents choose a skill by its name alone, and "handfeel-ui-library" does not
 For new or changed pages and components, use the handfeel-ui-library skill.
 ```
 
-That line counts as your yes, so the agent will not ask each session. To remove it all, delete the folder and the line.
+That line counts as your yes in every session, so the agent will not ask again. Each tester costs about 80,000 tokens, and a new page uses several. To remove it all, delete the folder and the line.
 
 ## How it is tested
 

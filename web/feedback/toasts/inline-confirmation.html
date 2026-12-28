@@ -11,7 +11,7 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   body { display: grid; place-items: center; min-height: 100dvh; background: var(--bg); }
-  .stage { position: relative; display: flex; flex-direction: column; width: min(600px, calc(100vw - 24px)); height: var(--tall, 300px); margin: 24px 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .stage { position: relative; display: flex; flex-direction: column; width: min(600px, calc(100vw - 24px)); height: var(--tall, 275px); margin: 24px 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
   .bar { display: flex; align-items: center; gap: var(--sp-2); padding: 4px var(--sp-3) 0 var(--sp-4); border-bottom: 1px solid var(--line); }
   .bar > .ui-tabs { flex: 1; background: none; } .bar .ui-tab { height: 44px; } .bar .ui-tab::after { bottom: 0; }
   .bar:has(#tab-paid[aria-selected="true"]) [data-do="all"] { visibility: hidden; }
@@ -27,7 +27,7 @@
   @media (max-width: 640px) { .row { gap: var(--sp-3); } .row > .ui-num { display: none; } .row__sum { display: inline; } }
   /* The tick stands where "Mark paid" was, Undo beside it: a double-click can never undo. */
   .tidy[hidden] { display: none; } .tidy { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 var(--sp-2) 0 var(--sp-4); border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
-  .scroll { padding-bottom: var(--sp-4); } .stage { --tall: 330px; } #copy { width: 104px; padding: 0; }
+  .scroll { padding-bottom: var(--sp-4); } .stage { --tall: 331px; } #copy { width: 104px; padding: 0; }
   @media (max-width: 480px) { .row .is-said.slot { width: 28px; font-size: 0; gap: 0; } .bar .ui-badge { display: none; } }
 </style>
 </head>
@@ -92,7 +92,7 @@ const onTab = () => $('[role="tab"][aria-selected="true"]');
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-do]'); if (!b) return; const what = b.dataset.do, n = +b.dataset.n;
   if (performance.now() < quietUntil && e.detail) return;
-  if (what === 'pay') { const all = $$('#todo [data-do="pay"]'), next = all[all.indexOf(b) + 1] ?? all[all.indexOf(b) - 1], k = next?.dataset.key; markPaid([n]); ($(`[data-key="${k}"]`) ?? onTab()).focus({ preventScroll: true }); $(`[data-key="${k}"]`)?.scrollIntoView({ block: 'nearest' }); }
+  if (what === 'pay') { const all = $$('#todo [data-do="pay"]'), next = all[all.indexOf(b) + 1] ?? all[all.indexOf(b) - 1], k = next?.dataset.key; markPaid([n]); ($(`[data-key="${k}"]`) ?? onTab()).focus({ preventScroll: true }); if (!e.detail) $(`[data-key="${k}"]`)?.scrollIntoView({ block: 'nearest' }); } // only for the keyboard: under a pointer nothing may move
   if (what === 'all' && todo().length) { markPaid(todo().map((o) => o.n)); if (!b.isConnected) onTab().focus(); }
   if (what === 'back') { const all = $$('#paid [data-do="back"]'), k = (all[all.indexOf(b) + 1] ?? all[all.indexOf(b) - 1])?.dataset.key; putBack([n]); ($(`[data-key="${k}"]`) ?? onTab()).focus({ preventScroll: true }); wentBack(n); }
 });

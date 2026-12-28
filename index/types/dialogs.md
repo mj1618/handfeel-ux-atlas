@@ -196,7 +196,7 @@ Stays a small window in the middle with 16 px on each side. Two buttons share th
 **Also consider**
 
 - Say what will happen (`confirmations/say-what-it-does`): A short window counts what goes with it, who is affected and what stays, above a button that names the act. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/say-what-it-does.jpg)
-- Note in the section (`inline-messages/note-in-the-section`): A box between the heading of a section and its content, with a title, one line and one or two actions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/note-in-the-section.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/note-in-the-section.jpg)
+- Alert box (`inline-messages/note-in-the-section`): A box above the content with an icon, a title, one line of text and an action. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/note-in-the-section.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/note-in-the-section.jpg)
 
 ### 3. Picker dialog (`dialogs/choose-from-a-list`)
 
@@ -283,7 +283,7 @@ Fills the screen. The count stands above a full-width button. Cancel is left out
 
 **Also consider**
 
-- Checkbox dropdown with a count (`multi-selects/ticks-with-a-count`): Closed, it is one line that says "6 groups chosen". Open, it is a searchable list of ticks that stays open. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
+- Checkbox dropdown (`multi-selects/ticks-with-a-count`): Closed, it says "6 people selected". Open, it is a searchable list of checkboxes. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
 - Small form dialog (`dialogs/one-short-job`): A small window with a few fields and one button that saves. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/one-short-job.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-short-job.jpg)
 
 ### 4. Scrollable dialog with sticky footer (`dialogs/long-with-fixed-ends`)

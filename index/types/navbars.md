@@ -109,8 +109,8 @@ Bar with the logo and short name, the most used link (Orders) with its count, an
 
 **The same job elsewhere**
 
-- phone: In an app used every day the same three to five pages move to a bar under the thumb. See phone-navigation/bottom-bar (not in the index yet)
-- phone: On a website all links go behind a Menu button, best with one link left outside. See phone-navigation/menu-drawer (not in the index yet)
+- phone: In an app used every day the same three to five pages move to a bar under the thumb. See Bottom tab bar (`phone-navigation/bottom-bar`): Three to five main places in a fixed bar at the bottom, always in view. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/bottom-bar.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/bottom-bar.jpg)
+- phone: On a website all links go behind a Menu button, best with one link left outside. See Hamburger menu (`phone-navigation/menu-drawer`): A Menu button opens a panel from the side with every place in it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/menu-drawer.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/menu-drawer.jpg)
 - tablet: The same bar in landscape. In portrait it fits with four links or fewer.
 - tv: A row of words at the top, moved through with left and right. Down goes into the page.
 
@@ -374,7 +374,7 @@ First row: logo, name and account. Second row: the area as a menu button on the 
 
 **The same job elsewhere**
 
-- phone: Areas move to the bar at the bottom, pages stay as a row that scrolls sideways at the top. See phone-navigation/bottom-bar (not in the index yet)
+- phone: Areas move to the bar at the bottom, pages stay as a row that scrolls sideways at the top. See Bottom tab bar (`phone-navigation/bottom-bar`): Three to five main places in a fixed bar at the bottom, always in view. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/bottom-bar.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/bottom-bar.jpg)
 - tablet: Areas in a narrow strip at the side, pages in a second column. See Icon rail with second panel (`sidebars/rail-and-panel`): A narrow strip picks the area, and a second column lists its pages. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/rail-and-panel.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/rail-and-panel.jpg)
 - desktop: In a native app the areas become a segmented control in the title bar and the pages a source list.
 
@@ -456,7 +456,7 @@ The same bar: logo, two or three links, More and the account. The list under Mor
 
 **The same job elsewhere**
 
-- phone: Four pages in the bar at the bottom and the rest in a sheet. See phone-navigation/bar-with-more (not in the index yet)
+- phone: Four pages in the bar at the bottom and the rest in a sheet. See Bottom tab bar with More (`phone-navigation/bar-with-more`): Four places in the bar, the rest in a sheet under More. You choose which four. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/bar-with-more.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/bar-with-more.jpg)
 - tablet: The same bar. Side-by-side windows make it narrower and wider all day, which is what it is made for.
 - desktop: The same idea for buttons in a toolbar. See toolbars/folds-into-more (not in the index yet)
 
@@ -588,7 +588,7 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- phone-navigation (not in the index yet)
+- Phone navigation (`phone-navigation`): Let people get to the main parts of an app on a phone. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md)
 - Sidebars (`sidebars`): Let people move between the pages of a product and see where they are. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md)
 - Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md)
 - switchers (not in the index yet)

@@ -10,9 +10,12 @@
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .demo { max-width: 720px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-6); }
+  .demo { max-width: 688px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-6); }
   .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); padding: var(--sp-5) var(--sp-5) var(--sp-4); }
-  .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .top h1 { margin: 0 auto 0 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  /* One step larger than the kit's badge, here and in every option of this type. */
+  .ui-badge { height: 28px; padding: 0 10px; font-size: var(--fs-14); line-height: 28px; }
+  .top .ui-status { font-size: var(--fs-14); }
   .top p { flex-basis: 100%; margin: 0; color: var(--text-muted); }
   .part { padding: var(--sp-5); border-top: 1px solid var(--line); }
   .part h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
@@ -22,7 +25,7 @@
   .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
   /* One square per order: empty is still to come, a tick was quiet, a filled one had the noise */
   .beads { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--sp-4) 0 0; padding: 0; list-style: none; }
-  .beads li { display: grid; place-items: center; width: 28px; height: 28px; border: 1px dashed var(--line-field); border-radius: var(--r-sm); color: var(--text-muted); }
+  .beads li { display: grid; place-items: center; width: 36px; height: 36px; border: 1px dashed var(--line-field); border-radius: var(--r-sm); color: var(--text-muted); }
   .beads .no { border-style: solid; border-color: var(--line-press); } .beads .yes { border: 0; background: var(--warn); color: var(--surface); }
   .beads .ui-icon { width: 16px; height: 16px; stroke-width: 2; }
   .key { margin: var(--sp-2) 0 0 !important; font-size: var(--fs-13); }
@@ -32,21 +35,18 @@
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5) var(--sp-4); align-items: start; }
   form .ui-stepper { justify-self: start; } form .acts { margin-top: 0; }
   .plan { margin: 0; padding-left: var(--sp-3); border-left: 2px solid var(--line-press); text-wrap: pretty; }
-  .ui-list__row[aria-current="true"] { background: var(--wash-1); }
-  .ui-heading { margin-bottom: var(--sp-2); }
   .decide { background: color-mix(in oklab, var(--warn) 6%, var(--surface)); }
   @media (max-width: 640px) {
     .demo { padding: var(--sp-4); }
     .top, .part { padding-inline: var(--sp-4); }
     .two { grid-template-columns: 1fr; } .part .acts > .ui-btn { flex: 1 1 auto; }
-    .list .ui-list__row { flex-wrap: wrap; row-gap: 4px; } .list .ui-list__row > .ui-two { flex-basis: 100%; }
+    .top h1 { flex-basis: 100%; }
   }
 </style>
 </head>
 <body>
 <main class="demo">
   <article class="ui-card" id="who"></article>
-  <section class="list"><div class="ui-heading"><h2 id="lh">Watched customers</h2></div><div class="ui-card"><ul class="ui-list" id="others"></ul></div></section>
 </main>
 
 <script>
@@ -56,9 +56,8 @@
   const BY = [['in two weeks', 'Monday 11 January'], ['in a month', 'Thursday 28 January'], ['in three months', 'Sunday 28 March']];
   const entry = (who, when, yes) => ({ who, when, yes });
   const customers = [
-    { n: 1, name: 'Thornbury School', about: 'Customer since 2021. 31 orders.', state: 'ok', watch: { what: 'late payment', orders: 5, by: BY[1][1], then: 'upfront', log: [entry('1018', '2 December', false), entry('1027', '9 December', true), entry('1035', '15 December', false)] } },
-    { n: 2, name: 'Oskar Lindgren', about: 'Customer since May. 8 orders.', state: 'ok', watch: { what: 'returned parcels', orders: 3, by: BY[0][1], then: 'call', log: [entry('1031', '14 December', false)] } },
-    { n: 3, name: 'Hana Takahashi', about: 'Customer since August. 4 orders.', state: 'ok', watch: { what: 'card disputes', orders: 5, by: 'Sunday 27 December', passed: true, then: 'upfront', log: [entry('1009', '27 November', true)] } },
+    { n: 1, name: 'Thornbury School', about: 'Customer since 2021, 31 orders', state: 'ok', watch: { what: 'late payment', orders: 5, by: BY[1][1], then: 'upfront', log: [entry('1018', '2 December', false), entry('1027', '9 December', true), entry('1035', '15 December', false)] } },
+    { n: 3, name: 'Hana Takahashi', about: 'Customer since August, 4 orders', state: 'ok', watch: { what: 'card disputes', orders: 5, by: 'Sunday 27 December', passed: true, then: 'upfront', log: [entry('1009', '27 November', true)] } },
   ];
   const next = ['1046', '1049', '1052', '1058', '1061'];
   const STATE = { ok: ['Active', ''], upfront: ['Pays up front', 'ui-status--stopped'], stop: ['No new orders', 'ui-status--stopped'], call: ['To be called', 'ui-status--part'] };
@@ -67,13 +66,13 @@
   const heard = (w) => w.log.filter((x) => x.yes).length;
   const due = (w) => w && (w.passed || w.log.length >= w.orders);
   const cap = (s) => s[0].toUpperCase() + s.slice(1), orders = (n) => `${n} ${n === 1 ? 'order' : 'orders'}`;
-  const plan = (what, n, by, then) => `After ${orders(n)}, or on ${by} at the latest, decide about ${what}. If it happens again: ${THEN[then][0].toLowerCase()}.`;
+  const plan = (what, n, by, then) => `Decide after ${orders(n)}, or on ${by}. If ${what} happens again: ${THEN[then][0].toLowerCase()}.`;
 
-  /* The label says watching, what for, and how far along the plan is. It only gets loud when the plan is up. */
-  function label(b, full) {
+  /* The badge says watching and how far along the plan is. It gets loud when the plan is up. */
+  function label(b) {
     const w = b.watch; if (!w) return `<span class="ui-status ${STATE[b.state][1]}">${STATE[b.state][0]}</span>`;
-    if (due(w)) return `<span class="ui-badge ui-badge--warn">${ui.icon('flag')}Decide${full ? '' : w.passed && w.log.length < w.orders ? ', date has passed' : `, ${orders(w.orders)} done`}</span>`;
-    return `<span class="ui-badge ui-badge--outline">${ui.icon('eye')}Watching, ${w.log.length} of ${orders(w.orders)}</span>`;
+    if (due(w)) return `<span class="ui-badge ui-badge--warn">${ui.icon('flag')}Decide now</span>`;
+    return `<span class="ui-badge ui-badge--info">${ui.icon('eye')}Watching, ${w.log.length} of ${orders(w.orders)}</span>`;
   }
 
   function draw(focus) {
@@ -88,18 +87,16 @@
     else if (!w) part = `<div class="part"><h2 tabindex="-1" id="head">${b.said ? e(b.said[0]) : 'Nothing is being watched'}</h2><p>${b.said ? e(b.said[1]) : 'Not sure about this customer? Watch them, and be asked again after a few orders.'}</p>${b.state === 'ok' ? '<button type="button" class="ui-btn" data-do="form">Watch this customer</button>' : '<button type="button" class="ui-btn" data-do="ready">Make active again</button>'}</div>`;
     else {
       const beads = `<ul class="beads" aria-label="${w.log.length} of ${orders(w.orders)}">${w.log.map((x) => `<li class="${x.yes ? 'yes' : 'no'}" title="Order ${x.who}, ${x.when}">${ui.icon(x.yes ? 'alert' : 'check')}<span class="ui-sr">Order ${x.who}, ${x.when}: ${x.yes ? 'yes' : 'no'}</span></li>`).join('')}${Array.from({ length: Math.max(0, w.orders - w.log.length) }, () => '<li><span class="ui-sr">Still to come</span></li>').join('')}</ul>
-        <p class="key">Seen in ${heard(w)} of ${orders(w.log.length)}${up ? "" : " so far"}.${w.log.some((x) => x.yes) ? ` Last on order ${w.log.findLast((x) => x.yes).who}, ${w.log.findLast((x) => x.yes).when}.` : ''}</p>`;
+        <p class="key">${cap(e(w.what))} on ${heard(w)} of ${orders(w.log.length)}${up ? "" : " so far"}.</p>`;
       if (up) {
         const [text] = THEN[w.then], still = heard(w) > 0;
         part = `<div class="part decide"><h2 tabindex="-1" id="head">${cap(e(w.what))}: ${still ? `${text.toLowerCase()}?` : 'is it over?'}</h2><p>${w.log.length >= w.orders ? `The ${orders(w.orders)} are done.` : `${w.by} has passed with ${w.log.length} of ${orders(w.orders)}, so there is less to go on.`}</p>${beads}
           <div class="acts"><button type="button" class="ui-btn ${still ? 'ui-btn--primary' : ''}" data-do="then">${text}</button><button type="button" class="ui-btn ${still ? '' : 'ui-btn--primary'}" data-do="fine">It is fine</button><button type="button" class="ui-btn" data-do="again">Watch ${orders(w.orders)} more</button></div></div>`;
       } else part = `<div class="part"><h2 tabindex="-1" id="head">Watching for ${e(w.what)}</h2><p>${e(plan(w.what, w.orders, w.by, w.then))}</p>${beads}
           <div class="acts"><button type="button" class="ui-btn" data-do="form">Change the plan</button><button type="button" class="ui-btn ui-btn--ghost" data-do="fine">Stop watching</button></div></div>
-        <div class="part ask"><h2>Order ${next[w.log.length % next.length]} is done. ${cap(e(w.what))}?</h2><p>Asked after every order while the customer is watched.</p><div class="acts"><button type="button" class="ui-btn" data-do="yes">Yes</button><button type="button" class="ui-btn" data-do="no">No</button></div></div>`;
+        <div class="part ask"><h2>Any ${e(w.what)} on order ${next[w.log.length % next.length]}?</h2><p>Asked after each order.</p><div class="acts"><button type="button" class="ui-btn" data-do="yes">Yes</button><button type="button" class="ui-btn" data-do="no">No</button></div></div>`;
     }
-    $('who').innerHTML = `<header class="top"><h1>${e(b.name)}</h1>${label(b, true)}<p>${b.about}</p></header>${part}`;
-    const list = customers.filter((x) => x.watch || x.n === now); 
-    $('others').innerHTML = list.map((x) => `<li><button type="button" class="ui-list__row" data-open="${x.n}" ${x.n === now ? 'aria-current="true"' : ''}><span class="ui-two"><span>${e(x.name)}</span><small>${x.watch ? cap(e(x.watch.what)) : x.about}</small></span><span>${label(x)}</span></button></li>`).join('');
+    $('who').innerHTML = `<header class="top"><h1>${e(b.name)}</h1>${label(b)}<p>${b.about}</p></header>${part}`;
     if (form) { sum(); }
     if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
   }
@@ -132,7 +129,6 @@
     const n = Math.max(1, Math.min(20, Math.round(count()) || 1)), made = { what: what[0].toLowerCase() + what.slice(1), orders: n, by: $('by').value, then: $('then').value };
     change(cur().watch ? 'Plan changed' : `Watching ${cur().name}`, (b) => { b.watch = { log: b.watch?.log ?? [], ...made }; b.state = 'ok'; });
   };
-  $('others').onclick = (ev) => { const t = ev.target.closest('[data-open]'); if (t) { now = Number(t.dataset.open); form = false; draw('#head'); scrollTo({ top: 0 }); } };
 
   if (ui.state === 'setting') { cur().watch = null; form = true; }
   if (ui.state === 'decide') cur().watch.log.push(entry('1041', '21 December', true), entry('1046', 'today', false));

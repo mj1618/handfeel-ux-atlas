@@ -23,14 +23,14 @@
   .nothing { padding: var(--sp-8) var(--sp-5); gap: 6px; }
   .nothing > .ui-art { width: 200px; height: 150px; margin-bottom: var(--sp-3); }
   .nothing h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
-  .nothing h2:focus { outline: 0; }
+  .nothing h2, #rows b, .small p { overflow-wrap: anywhere; } .nothing h2:focus { outline: 0; }
   .nothing p { max-width: 46ch; }
   .nothing .ui-empty__actions { flex-wrap: wrap; justify-content: center; margin-top: var(--sp-5); }
   @container ui-table (max-width: 640px) { .panel .ui-table--reflow tbody tr:not(:has([data-m="check"])) { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; padding-inline: var(--sp-4); } .ui-table--reflow tbody :is([data-m="end"], [data-m="meta-end"]) { padding-left: 14px; } }
   @media (max-width: 640px) { .stage { align-content: start; padding: 12px 12px 96px; } .panel > .ui-card__head { padding-left: var(--sp-4); } }
   #rows b { font-weight: var(--fw-medium); }
   #list th:first-child, #rows td:first-child { padding-left: var(--sp-5); }
-  @container ui-table (max-width: 640px) { #rows td:first-child { padding-left: 0; } #rows td[data-m="meta"] { text-align: left; justify-self: start; padding-left: 0; } #rows .bin { grid-column: 3; grid-row: 2 / span 2; justify-self: end; width: auto; margin-right: -8px; } }
+  @container ui-table (max-width: 640px) { #rows td:first-child { padding-left: 0; } #rows td[data-m="meta"] { text-align: left; justify-self: start; padding-left: 0; } .panel #rows tr { grid-template-columns: 0 minmax(0, 1fr) auto auto; } #rows .bin { grid-column: 4; grid-row: 1 / span 2; width: auto; margin: -8px -12px -8px 0; } }
   /* The usual forms next to each other, each with a caption */
   .stage { max-width: 1160px; }
   .forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); }
@@ -107,7 +107,7 @@
   $('#addform').onsubmit = (e) => {
     e.preventDefault(); const name = $('#a-name').value.trim(); if (!name) { complain(true); $('#a-name').focus(); return; }
     const p = { name, price: parseFloat($('#a-price').value.replace(/[^\d.]/g, '')) || 0, stock: parseInt($('#a-stock').value, 10) || 0 };
-    ui.close('add'); setTimeout(() => added([p], `${name} added`), 40);
+    ui.close('add'); added([p], `${name} added`); const i = items.length - 1; setTimeout(() => $('#p' + i)?.focus({ focusVisible: false }), 40);
   };
   /* Somebody who deletes the last one had some: no "yet" */
   function emptied(undone) { $('#e-title').textContent = undone ? 'No products yet' : 'No products'; $('#e-text').textContent = undone ? 'Add your first product to start selling.' : 'You deleted the last one. Your shop is empty until you add another.'; $('#e-title').focus({ focusVisible: false }); }

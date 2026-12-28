@@ -110,7 +110,7 @@ A 56 px bar with Menu, the company name and search. The bar shows the page title
 
 **The same job elsewhere**
 
-- phone: The list goes behind Menu. If four places take most visits, put those in a bar below instead. See phone-navigation/menu-drawer (not in the index yet)
+- phone: The list goes behind Menu. If four places take most visits, put those in a bar below instead. See Hamburger menu (`phone-navigation/menu-drawer`): A Menu button opens a panel from the side with every place in it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/menu-drawer.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/menu-drawer.jpg)
 - tablet: Icons only in portrait, names in landscape. See Collapsible icon sidebar (`sidebars/folds-to-icons`): One click shrinks the menu to icons. Hover an icon to see its name. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/folds-to-icons.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folds-to-icons.jpg)
 - tv: The list opens when focus reaches the left edge and leaves again. See Immersive Focus Rail (`immersive-focus-rail`): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/), [notes](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/preview.jpg)
 - spatial: Icons beside the window that show names when looked at. See Gaze-Expand Tab Rail (`gaze-expand-tab-rail`): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/), [notes](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/preview.jpg)
@@ -192,7 +192,7 @@ A 56 px bar with Menu, name and search. Menu lets a panel down from the bar, as 
 
 **The same job elsewhere**
 
-- phone: Five places fit a bar at the bottom, which saves the menu. Use it when people come back daily. See phone-navigation/bottom-bar (not in the index yet)
+- phone: Five places fit a bar at the bottom, which saves the menu. Use it when people come back daily. See Bottom tab bar (`phone-navigation/bottom-bar`): Three to five main places in a fixed bar at the bottom, always in view. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/bottom-bar.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/bottom-bar.jpg)
 - tablet: Same bar with 44 px targets. See Simple navbar (`navbars/links-and-account`): Logo, a few links with the current one marked, and your account on the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/links-and-account.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/links-and-account.jpg)
 - tv: The line of places on top works with left and right on a remote. Down goes into the page.
 - watch: Drop the bar. The places become a list that is the first screen.
@@ -273,7 +273,7 @@ The bar has Menu, the area name and search. Once the title has scrolled away the
 
 **The same job elsewhere**
 
-- phone: With many pages per area, use a list of areas first and the pages behind it. See phone-navigation/one-list-then-in (not in the index yet)
+- phone: With many pages per area, use a list of areas first and the pages behind it. See Menu as the home screen (`phone-navigation/one-list-then-in`): The first screen is a list of all places. Each one opens full screen, with Back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/one-list-then-in.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/one-list-then-in.jpg)
 - tablet: Areas on top, pages of the area in a second line, and no sidebar. See Two-row navbar (`navbars/two-rows`): Areas of the product in the top row, pages of the chosen area below it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/two-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/two-rows.jpg)
 - desktop: The same two levels, both at the left. See Icon rail with second panel (`sidebars/rail-and-panel`): A narrow strip picks the area, and a second column lists its pages. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/rail-and-panel.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/rail-and-panel.jpg)
 
@@ -357,7 +357,7 @@ This option is the phone form: five entries, each at least 64 by 56 px, names al
 
 **The same job elsewhere**
 
-- phone: The bar alone, with its details. See phone-navigation/bar-with-more (not in the index yet)
+- phone: The bar alone, with its details. See Bottom tab bar with More (`phone-navigation/bar-with-more`): Four places in the bar, the rest in a sheet under More. You choose which four. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/bar-with-more.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/bar-with-more.jpg)
 - phone: A bar that also answers to holding and sliding, for native apps. See Hold-and-Slide Thumb Button (`thumb-hold-tab-dock`): Hold one button at the bottom of the screen, slide out to a recent tab or page action, and let go to jump there. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/thumb-hold-tab-dock/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/thumb-hold-tab-dock/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/thumb-hold-tab-dock/preview.jpg)
 - tablet: The rail, when icons need no names. See Collapsible icon sidebar (`sidebars/folds-to-icons`): One click shrinks the menu to icons. Hover an icon to see its name. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/folds-to-icons.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folds-to-icons.jpg)
 - watch: No bar. The places are a list and the main action sits at the edge. See Edge-Hugging List Action (`edge-hugging-list-action`): Scroll a round list and the main action swells up from the bottom curve when you reach the end. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/edge-hugging-list-action/preview.jpg)
@@ -366,8 +366,8 @@ This option is the phone form: five entries, each at least 64 by 56 px, names al
 **Also consider**
 
 - Sidebar layout (`app-shells/sidebar-and-page`): All places in a list at the left, the page at the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/sidebar-and-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/sidebar-and-page.jpg)
-- phone-navigation/bottom-bar (not in the index yet)
-- phone-navigation/menu-drawer (not in the index yet)
+- Bottom tab bar (`phone-navigation/bottom-bar`): Three to five main places in a fixed bar at the bottom, always in view. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/bottom-bar.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/bottom-bar.jpg)
+- Hamburger menu (`phone-navigation/menu-drawer`): A Menu button opens a panel from the side with every place in it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/menu-drawer.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/menu-drawer.jpg)
 
 ### 5. Layout with right side panel (`app-shells/with-a-side-helper`)
 
@@ -681,7 +681,7 @@ Not separate options. Vary these yourself.
 
 - Sidebars (`sidebars`): Let people move between the pages of a product and see where they are. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md)
 - Navbars (`navbars`): See where you are and get to the main pages, search and your account. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md)
-- phone-navigation (not in the index yet)
+- Phone navigation (`phone-navigation`): Let people get to the main parts of an app on a phone. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md)
 - Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md)
 - switchers (not in the index yet)
 - List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md)

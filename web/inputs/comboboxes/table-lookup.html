@@ -35,6 +35,7 @@
   .pick__busy::after { content: ""; position: absolute; inset: 0; width: 30%; background: var(--accent); animation: slide 1s linear infinite; }
   @keyframes slide { from { translate: -100% 0; } to { translate: 340% 0; } }
   @media (prefers-reduced-motion: reduce) { .pick__busy::after { width: 100%; animation: none; opacity: .6; } }
+  .pick .ui-option__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .ui-option--note { cursor: default; color: var(--text-muted); }
   .full .ui-command__head { padding-left: 4px; }
   /* On a phone the count goes above the rows: the keyboard covers the bottom of the screen */
@@ -175,7 +176,7 @@
     };
 
     /** The list never covers the field: it is as tall as the larger space above or below it, and it has a limit. */
-    const fit = () => { const b = box.getBoundingClientRect(); under.wrap.style.setProperty('--room', `${Math.max(innerHeight - b.bottom, b.top) - 16}px`); ui.place(under.wrap, box, { width: true }); };
+    const fit = () => { const b = box.getBoundingClientRect(); under.wrap.style.setProperty('--room', `${Math.max(innerHeight - b.bottom, b.top) - 16}px`); under.wrap.style.width = `${b.width}px`; ui.place(under.wrap, box, { width: true }); };
     const under = surface(input, $('.pick', root)), over = surface($('input', dialog), $('.pick', dialog)); under.popup = true;
     input.setAttribute('aria-describedby', help.id);
     const setMode = () => { input.readOnly = narrow.matches; input.setAttribute('aria-haspopup', narrow.matches ? 'dialog' : 'listbox'); if (live) shut(); };
@@ -213,7 +214,7 @@
     clear.addEventListener('click', () => { set(null); input.focus(); });
     for (const b of [clear, arrow]) b.addEventListener('pointerdown', (e) => e.preventDefault()); // keep the focus in the text box
     input.addEventListener('blur', () => { if (live === over || document.activeElement === input) return; if (live) shut(); leave(); });
-    document.addEventListener('pointerdown', (e) => { if (live === under && document.activeElement !== input && !root.contains(e.target)) { shut(); leave(); } });
+    document.addEventListener('pointerdown', (e) => { if (live === under && document.activeElement !== input && !root.contains(e.target)) shut(); });
     /** Leaving never picks and never throws the words away. An empty box means: nobody chosen. */
     const leave = () => { if (!typed) return; if (!input.value.trim()) set(null); else { const m = o.unfinished(input.value.trim()); if (m) tell(m, true); } };
     dialog.addEventListener('close', () => { if (live === over) { live = null; over.stop(); input.setAttribute('aria-expanded', false); } });

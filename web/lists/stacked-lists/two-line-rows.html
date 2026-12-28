@@ -69,8 +69,9 @@
 
 <div class="ui-menu" id="row-menu" popover aria-label="Actions">
   <button class="ui-menu__item" id="print"><i data-ui-icon="printer"></i><span>Print packing slip</span></button>
-  <button class="ui-menu__item" data-ui-menu="days"><i data-ui-icon="calendar"></i><span>Change delivery day</span></button>
-  <div class="ui-menu" id="days" popover aria-label="Delivery day"></div>
+  <div class="ui-menu__sep"></div>
+  <div class="ui-menu__label" id="days-label">Deliver on</div>
+  <div id="days" role="group" aria-labelledby="days-label"></div>
 </div>
 <script>
 /* An online shop's orders. The same 61 in every option of this type.
@@ -215,8 +216,7 @@ $('find').addEventListener('input', () => { shown = FIRST; paint(); });
 for (const t of ['click', 'keydown']) document.addEventListener(t, (e) => {
   const by = e.target.closest?.('.main .row > .ui-btn'); if (by) menuFor = list.find((o) => o.id === +by.closest('li').dataset.id);
 }, true);
-/* Filled as it opens: a ticked day inside the closed submenu would catch the focus meant for the first item. */
-$('days').addEventListener('beforetoggle', (e) => {
+$('row-menu').addEventListener('beforetoggle', (e) => {
   if (e.newState === 'open') $('days').innerHTML = DAYS.map((d, i) => (d.closed ? '' : `<button class="ui-menu__item" role="menuitemradio" aria-checked="${i === menuFor.day}" data-day="${i}">${ui.icon('check', 'sm')}<span>${d.short}</span></button>`)).join('');
 });
 $('print').onclick = () => ui.toast(`Packing slip for ${menuFor.name} sent to the printer`);
@@ -226,7 +226,7 @@ $('days').onclick = (e) => {
   /* The row keeps its place until the list is next opened: a row that jumps away looks deleted. */
   const set = (day) => { o.day = day; const c = $('card').querySelector(`[data-id="${o.id}"] .day`); if (c) c.textContent = DAYS[day].short; };
   set(+to.dataset.day);
-  ui.toast(`${o.name} is now delivered ${when(o.day)}`, { action: 'Undo', onAction: () => set(was) });
+  ui.toast(`${o.name} is now delivered ${when(o.day)}`, { action: 'Undo', onAction: () => { set(was); $('card').querySelector(`[data-id="${o.id}"] > .ui-btn`)?.focus({ preventScroll: true, focusVisible: false }); } });
 };
 
 if (state === 'default') {

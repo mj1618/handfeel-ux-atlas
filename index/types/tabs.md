@@ -106,7 +106,7 @@ The same row, 44 px high, slides sideways. The edge where more waits fades out a
 
 **The same job elsewhere**
 
-- phone: For more than five parts on a phone, a list of names that each open their own screen. See phone-navigation/one-list-then-in (not in the index yet)
+- phone: For more than five parts on a phone, a list of names that each open their own screen. See Menu as the home screen (`phone-navigation/one-list-then-in`): The first screen is a list of all places. Each one opens full screen, with Back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/one-list-then-in.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/one-list-then-in.jpg)
 - phone: Stacked headings when people read several parts. See Tabs that become an accordion (`tabs/becomes-a-list-on-phone`): Tabs on a wide screen, an accordion of the same sections on a narrow one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
 - tablet: The same row. In an upright tablet all names still fit, so nothing slides.
 - tv: A row across the top. Left and right move and open, down goes into the content, Back returns to the row.
@@ -198,7 +198,7 @@ The same rule leaves three or four names and More at 390 px. The menu has 44 px 
 
 - phone: With ten parts or more, the plain list of names is easier on a phone than a menu. See Vertical tabs (`tabs/down-the-side`): Section names in a list on the left, with groups and a tick when complete. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/down-the-side.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/down-the-side.jpg)
 - tablet: Same rule. Upright shows fewer names than lying down, and turning keeps the open one in the row.
-- phone: The bottom bar version of the same idea, for the main areas of an app. See phone-navigation/bar-with-more (not in the index yet)
+- phone: The bottom bar version of the same idea, for the main areas of an app. See Bottom tab bar with More (`phone-navigation/bar-with-more`): Four places in the bar, the rest in a sheet under More. You choose which four. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/bar-with-more.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/bar-with-more.jpg)
 - tv: Do not hide any: the row scrolls with the focus.
 - desktop: The same folding for buttons. See toolbars/folds-into-more (not in the index yet)
 
@@ -207,7 +207,7 @@ The same rule leaves three or four names and More at 390 px. The menu has 44 px 
 - Horizontal tabs (`tabs/in-one-row`): Section names in one row; press one to show its content below. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/in-one-row.jpg)
 - Vertical tabs (`tabs/down-the-side`): Section names in a list on the left, with groups and a tick when complete. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/down-the-side.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/down-the-side.jpg)
 - toolbars/folds-into-more (not in the index yet)
-- phone-navigation/bar-with-more (not in the index yet)
+- Bottom tab bar with More (`phone-navigation/bar-with-more`): Four places in the bar, the rest in a sheet under More. You choose which four. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/bar-with-more.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/bar-with-more.jpg)
 
 ### 3. Tabs that become an accordion (`tabs/becomes-a-list-on-phone`)
 
@@ -364,7 +364,7 @@ Not side by side. The names are a list of 52 px lines with their marks and an ar
 
 **The same job elsewhere**
 
-- phone: The list of names, then one screen for each. See phone-navigation/one-list-then-in (not in the index yet)
+- phone: The list of names, then one screen for each. See Menu as the home screen (`phone-navigation/one-list-then-in`): The first screen is a list of all places. Each one opens full screen, with Back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/one-list-then-in.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/one-list-then-in.jpg)
 - tablet: Lying down as on a desk. Upright the list narrows to 220 px, or turns into the phone form.
 - desktop: The same frame for settings, where every part is a page. See Menu beside the page (`settings-pages/menu-and-page`): Topics stay at the side, each opens one readable page, and a single bar saves everything changed on that page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/menu-and-page.jpg)
 - spatial: A narrow strip that widens with the names when you look at it. See Gaze-Expand Tab Rail (`gaze-expand-tab-rail`): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/), [notes](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/preview.jpg)

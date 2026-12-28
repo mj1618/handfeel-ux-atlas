@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open orders, Applegarth Cider Works</title>
+<title>Open orders</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -11,13 +11,14 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   body { background: var(--surface); }
-  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
-  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
-  .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .head p { margin: 0; color: var(--text-muted); }
   .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .big small { margin-left: 1px; font-size: var(--fs-16); font-weight: var(--fw-regular); line-height: 1; letter-spacing: 0; color: var(--text-muted); }
   .is-good { color: var(--good); } .is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
-  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-4); } }
 
   /* this option */
   .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); }
@@ -43,7 +44,7 @@
 </head>
 <body>
 <main class="demo">
-  <header class="head"><div><h1>Open orders</h1><p>Everything that still needs somebody, today at 2:40 pm</p></div>
+  <header class="head"><div><h1>Open orders</h1><p>Paid, packed or refunded orders leave this list</p></div>
     <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" placeholder="Customer or order number" aria-label="Find an open order" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></header>
   <div class="tiles" id="tiles" role="group" aria-label="Show only these orders"></div>
   <section>
@@ -53,11 +54,11 @@
 </main>
 
 <script>
-  /* Applegarth Cider Works, 1 to 28 December 2026, up to 2:40 pm on the 28th. The same numbers in every option of this type. */
+  /* An online shop, 1 to 28 December 2026, up to 2:40 pm on the 28th. The same numbers in every option of this type. */
   const DAYS = {
     sales: [[822,1002,1121,1748,1983,1747,958,1194,1503,1603,2183,2878,2155,1295,1364,2124,2493,2641,3856,2871,1849,2170,1654,1523,166,1257,1342,814], [731,939,912,937,2039,1850,1632,921,1094,1130,1344,2257,2840,2185,1092,1629,1943,1974,2475,3238,2817,1322,1559,985,129,954,2025,952]],
     orders: [[10,14,15,21,28,22,13,15,17,19,28,33,28,15,17,25,30,36,49,38,25,27,21,19,2,16,20,9], [13,14,14,17,26,28,22,14,16,17,23,30,37,31,16,23,26,31,43,50,45,23,22,16,2,15,27,14]],
-    litres: [[65,89,97,138,180,148,89,94,124,126,202,227,193,101,114,174,220,235,344,240,170,175,135,124,14,116,122,64], [69,80,75,90,168,153,132,75,92,101,124,191,234,196,101,146,160,172,224,279,238,120,132,88,12,87,164,77]],
+    items: [[65,89,97,138,180,148,89,94,124,126,202,227,193,101,114,174,220,235,344,240,170,175,135,124,14,116,122,64], [69,80,75,90,168,153,132,75,92,101,124,191,234,196,101,146,160,172,224,279,238,120,132,88,12,87,164,77]],
     returns: [[0,1,0,0,2,1,0,1,0,1,2,6,1,0,1,1,0,2,1,1,0,1,2,1,0,0,1,1], [1,0,0,1,0,1,1,0,1,0,1,1,2,0,0,1,1,0,1,2,1,0,1,0,0,1,1,0]],
   };
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -67,39 +68,39 @@
 
   /* number|customer|placed|state|why|amount. Every open order is in exactly one state, so the four tiles add up to the list. */
   const STATES = { unpaid: { name: 'Unpaid', job: 'Mark as paid', done: 'paid', next: 'pack', why: 'Paid just now' }, pack: { name: 'To pack', job: 'Mark as packed', done: 'packed' }, stock: { name: 'Waiting for stock', job: 'Stock is here', done: 'ready to pack', next: 'pack', why: 'Stock came just now' }, back: { name: 'Returned', job: 'Refund', done: 'refunded' } };
-  const ROWS = `6112|Bellbird Bottle Shop|Today, 2:18 pm|pack|Express, courier at 4 pm|186.00
+  const ROWS = `6112|Northside Office Supplies|Today, 2:18 pm|pack|Express, courier at 4 pm|186.00
 6111|Tamsin Oduya|Today, 1:52 pm|pack|Standard post|54.00
-6110|Harrow Street Social Club and Community Garden|Today, 12:40 pm|unpaid|Due 11 January|1240.00
+6110|Harrow Street Community Centre and Library|Today, 12:40 pm|unpaid|Due 11 January|1240.00
 6109|Wendell Marchetti|Today, 11:26 am|pack|Standard post|72.00
 6108|Ines Falkenrath|Today, 10:05 am|pack|Gift note to print|96.50
-6107|Joaquim Teal|Today, 9:47 am|stock|Perry 2025, expected 30 Dec|64.00
-6105|The Quarry Hotel|Today, 8:31 am|unpaid|Due 11 January|885.60
+6107|Joaquim Teal|Today, 9:47 am|stock|Desk lamp, expected 30 Dec|64.00
+6105|Quarry Hotel|Today, 8:31 am|unpaid|Due 11 January|885.60
 6104|Saoirse Lindqvist|Today, 8:02 am|pack|Standard post|48.00
 6103|Odette Vanterpool|Yesterday|pack|Standard post|118.00
 6102|Pavel Hartigan|Yesterday|pack|Pick-up tomorrow|36.00
-6099|Mireille Asante|Yesterday|stock|Perry 2025, expected 30 Dec|128.00
-6098|Cobble and Vine|Yesterday|pack|Two pallets|2310.00
-6096|Dashiell Ngata|Yesterday|back|Two bottles broken|44.00
+6099|Mireille Asante|Yesterday|stock|Desk lamp, expected 30 Dec|128.00
+6098|Lakeside Property Group|Yesterday|pack|Two pallets|2310.00
+6096|Dashiell Ngata|Yesterday|back|Arrived damaged|44.00
 6094|Rosalind Petrakis|Yesterday|pack|Standard post|81.00
 6091|Theo Bramwell|Sat 26 Dec|pack|Standard post|54.00
-6090|Hollis and Daughters|Sat 26 Dec|unpaid|Due 9 January|432.00
+6090|Hollis and Partners|Sat 26 Dec|unpaid|Due 9 January|432.00
 6088|Anneliese Okoro|Sat 26 Dec|pack|Standard post|67.50
-6087|Fergus Delacroix|Sat 26 Dec|back|Wrong cider sent|72.00
+6087|Fergus Delacroix|Sat 26 Dec|back|Wrong item sent|72.00
 6083|Ottoline Reyes|Thu 24 Dec|pack|Address checked today|54.00
-6081|Station Street Cellars|Thu 24 Dec|unpaid|Due 7 January|1098.00
-6079|Lachlan Ferreira|Thu 24 Dec|stock|Keg coupler, no date yet|215.00
+6081|Station Street Pharmacy|Thu 24 Dec|unpaid|Due 7 January|1098.00
+6079|Lachlan Ferreira|Thu 24 Dec|stock|Office chair, no date yet|215.00
 6077|Birdie Castellane|Thu 24 Dec|pack|Standard post|39.00
 6074|Marguerite Yilmaz|Wed 23 Dec|back|Came too late|96.50
-6071|Orchard Lane Grocers|Wed 23 Dec|pack|One pallet|1450.00
-6066|Emeka Sandoval|Wed 23 Dec|back|Two bottles broken|44.00
-6060|Priory Park Tennis Club|Tue 22 Dec|unpaid|Due 5 January|318.00
-6052|Linnea Abernathy|Mon 21 Dec|stock|Keg coupler, no date yet|215.00
-6044|Copperfield Kitchen|Sat 19 Dec|unpaid|Due 2 January|764.40
+6071|Westfield Primary School|Wed 23 Dec|pack|One pallet|1450.00
+6066|Emeka Sandoval|Wed 23 Dec|back|Arrived damaged|44.00
+6060|Park Street Dental|Tue 22 Dec|unpaid|Due 5 January|318.00
+6052|Linnea Abernathy|Mon 21 Dec|stock|Office chair, no date yet|215.00
+6044|Copperfield Kitchens|Sat 19 Dec|unpaid|Due 2 January|764.40
 6031|Gideon Stavros|Fri 18 Dec|back|Changed their mind|54.00
-6012|Willa Ostrander|Thu 17 Dec|back|Two bottles broken|44.00
-5987|Moonah Street Deli|Mon 14 Dec|unpaid|Due today|276.00
+6012|Willa Ostrander|Thu 17 Dec|back|Arrived damaged|44.00
+5987|Moore Street Café|Mon 14 Dec|unpaid|Due today|276.00
 5941|Basil Whitcombe|Fri 11 Dec|back|Never collected|81.00
-5836|The Lamplighter|Fri 27 Nov|unpaid|17 days late|690.00
+5836|Alder Accounting|Fri 27 Nov|unpaid|17 days late|690.00
 5790|Verity Nakashima|Mon 23 Nov|unpaid|21 days late|128.00`;
   let rows = ROWS.split('\n').map((r) => { const [no, who, placed, state, why, amount] = r.split('|'); return { no, who, placed, state, why, amount: Number(amount) }; });
   const on = new Set({ pressed: ['unpaid'], 'two-pressed': ['unpaid', 'pack'], 'none-left': ['stock'] }[ui.state] ?? []);

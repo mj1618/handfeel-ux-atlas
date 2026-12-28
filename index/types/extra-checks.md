@@ -127,8 +127,8 @@ One column, places up to 48 px wide and 56 px high, number keyboard. The system 
 - Push approval with number matching (`extra-checks/approve-on-your-phone`): The screen shows a number; press the same number in the app on your phone. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/approve-on-your-phone.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/approve-on-your-phone.jpg)
 - Step-up authentication (`extra-checks/just-before-it-matters`): A dialog asks you to confirm it is you, only when you do something risky. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/just-before-it-matters.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/just-before-it-matters.jpg)
 - Alternative verification methods (`extra-checks/choose-another-way`): A list of every way to sign in, with what you need and how long each takes. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/choose-another-way.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/choose-another-way.jpg)
-- sign-in/link-by-email (not in the index yet)
-- sign-in/passkey-first (not in the index yet)
+- Magic link sign-in (`sign-in/link-by-email`): No password: we email a link and a code that sign you in. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/link-by-email.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/link-by-email.jpg)
+- Passkey sign-in (`sign-in/passkey-first`): One button, then your fingerprint, face or screen lock. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/passkey-first.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/passkey-first.jpg)
 
 ### 2. Two-factor setup (`extra-checks/set-it-up`)
 
@@ -219,7 +219,7 @@ Nobody can scan their own screen. Step 1 is a full-width button "Open my authent
 
 **Also consider**
 
-- sign-in/passkey-first (not in the index yet)
+- Passkey sign-in (`sign-in/passkey-first`): One button, then your fingerprint, face or screen lock. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/passkey-first.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/passkey-first.jpg)
 - connect-and-verify (not in the index yet)
 
 ### 3. Alternative verification methods (`extra-checks/choose-another-way`)
@@ -311,7 +311,7 @@ The same rows across the full width, at least 68 px high, with the field under t
 
 - One-time code input (`extra-checks/one-code-field`): Type or paste the 6 digits we texted you, and you are signed in. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/one-code-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/one-code-field.jpg)
 - Password reset and session timeout (`account-recovery`): Get back in after forgetting your password or being signed out. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md)
-- sign-in/pick-your-account (not in the index yet)
+- Account chooser (`sign-in/pick-your-account`): Pick your name from the accounts on this device, then enter your password or PIN. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/pick-your-account.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/pick-your-account.jpg)
 
 ### 4. Step-up authentication (`extra-checks/just-before-it-matters`)
 
@@ -492,7 +492,7 @@ Paying on the phone that has the app: the title is "Approve it in the Pebblecrof
 
 - One-time code input (`extra-checks/one-code-field`): Type or paste the 6 digits we texted you, and you are signed in. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/one-code-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/one-code-field.jpg)
 - Step-up authentication (`extra-checks/just-before-it-matters`): A dialog asks you to confirm it is you, only when you do something risky. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/just-before-it-matters.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/just-before-it-matters.jpg)
-- sign-in/passkey-first (not in the index yet)
+- Passkey sign-in (`sign-in/passkey-first`): One button, then your fingerprint, face or screen lock. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/passkey-first.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/passkey-first.jpg)
 
 ## Pitfalls
 
@@ -526,7 +526,7 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- sign-in (not in the index yet)
+- Sign-in (`sign-in`): Let someone get back into their account. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md)
 - Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - Password reset and session timeout (`account-recovery`): Get back in after forgetting your password or being signed out. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md)
 - profile-security (not in the index yet)
@@ -534,7 +534,7 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- sign-in (not in the index yet)
+- Sign-in (`sign-in`): Let someone get back into their account. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md)
 - Password reset and session timeout (`account-recovery`): Get back in after forgetting your password or being signed out. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md)
 - profile-security (not in the index yet)
 - Sign-up and joining (`sign-up`): Let someone create an account and start using the product quickly. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md)

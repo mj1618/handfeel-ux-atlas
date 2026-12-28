@@ -118,7 +118,7 @@ One column. The picture becomes a strip on top, and goes away once the email is 
 **Also consider**
 
 - Password reset by code (`account-recovery/code-on-the-same-page`): Type a six-digit code and a new password without leaving the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/code-on-the-same-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/code-on-the-same-page.jpg)
-- sign-in/link-by-email (not in the index yet)
+- Magic link sign-in (`sign-in/link-by-email`): No password: we email a link and a code that sign you in. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/link-by-email.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/link-by-email.jpg)
 
 ### 2. Session expired dialog (`account-recovery/sign-in-again-in-place`)
 
@@ -283,7 +283,7 @@ The basket becomes one line on top: the total and how long it is held. The code 
 
 - Password reset by email link (`account-recovery/link-in-the-mail`): Give your email, open the link, choose a new password, and you are signed in. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/link-in-the-mail.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/link-in-the-mail.jpg)
 - One-time code input (`extra-checks/one-code-field`): Type or paste the 6 digits we texted you, and you are signed in. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/one-code-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/extra-checks/previews/one-code-field.jpg)
-- sign-in/link-by-email (not in the index yet)
+- Magic link sign-in (`sign-in/link-by-email`): No password: we email a link and a code that sign you in. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/link-by-email.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/link-by-email.jpg)
 
 ### 4. Session timeout warning (`account-recovery/about-to-sign-out`)
 
@@ -454,7 +454,7 @@ The clock shrinks to a bar on top, and the pad gets the space, with keys 76 by 5
 **Also consider**
 
 - Session timeout warning (`account-recovery/about-to-sign-out`): A countdown asks if you are still there before it signs you out. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/about-to-sign-out.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/account-recovery/previews/about-to-sign-out.jpg)
-- sign-in/pick-your-account (not in the index yet)
+- Account chooser (`sign-in/pick-your-account`): Pick your name from the accounts on this device, then enter your password or PIN. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/pick-your-account.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/pick-your-account.jpg)
 - switchers (not in the index yet)
 
 ## Pitfalls
@@ -493,7 +493,7 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- sign-in (not in the index yet)
+- Sign-in (`sign-in`): Let someone get back into their account. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md)
 - Sign-up and joining (`sign-up`): Let someone create an account and start using the product quickly. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md)
 - Second factor and extra checks (`extra-checks`): Prove it is really you, with something besides a password. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md)
 - profile-security (not in the index yet)

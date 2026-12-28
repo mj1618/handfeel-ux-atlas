@@ -10,21 +10,23 @@
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .demo { max-width: 768px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
+  .demo { max-width: 688px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
   .group + .group { border-top: 1px solid var(--line); }
-  .sum { display: grid; grid-template-columns: 16px minmax(0, 1fr) 316px; align-items: center; gap: 0 var(--sp-3); width: 100%; min-height: 60px; padding: 8px var(--sp-4); border: 0; background: none; text-align: left; cursor: pointer; }
+  /* One step larger than the kit's badge, here and in every option of this type. */
+  .ui-badge { height: 24px; padding: 0 8px; font-size: var(--fs-13); line-height: 24px; }
+  .sum { display: grid; grid-template-columns: 16px minmax(0, 1fr) 272px; align-items: center; gap: 0 var(--sp-3); width: 100%; min-height: 60px; padding: 8px var(--sp-4); border: 0; background: none; text-align: left; cursor: pointer; }
   .group:first-child > .sum { border-radius: var(--r-lg) var(--r-lg) 0 0; } .group:last-child > .sum[aria-expanded="false"] { border-radius: 0 0 var(--r-lg) var(--r-lg); }
   .sum:hover { background: var(--wash-1); } .sum:focus-visible { outline-offset: -2px; }
   .sum > .ui-icon { color: var(--text-muted); transition: rotate var(--dur-1); } .sum[aria-expanded="true"] > .ui-icon { rotate: 90deg; }
   .roll { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--sp-2); min-width: 0; }
-  .roll .ui-badge { margin-left: -6px; }
+  .roll .ui-badge { margin-left: -8px; }
   .roll small { font-size: var(--fs-13); color: var(--text-muted); }
   .ui-status--unknown::before { border-style: dashed; background: none; }
   /* The parts. Same columns as the line above, so the states sit under the state. */
   .parts { margin: 0; padding: 0 0 var(--sp-2); list-style: none; }
-  .part { display: grid; grid-template-columns: minmax(0, 1fr) 316px; align-items: center; gap: 0 var(--sp-3); min-height: 44px; padding: 4px var(--sp-4) 4px 44px; }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr) 272px; align-items: center; gap: 0 var(--sp-3); min-height: 44px; padding: 4px var(--sp-4) 4px 44px; }
   .part > .end { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
-  .part .ui-badge { margin-left: -6px; }
+  .part .ui-badge { margin-left: -8px; }
   .part--rest { align-items: baseline; padding-block: 10px; color: var(--text-muted); }
   .part--rest .ui-status { color: var(--text-muted); }
   @media (max-width: 640px) {
@@ -51,15 +53,14 @@
   let id = 0;
   const item = (name, what, note, by) => ({ n: ++id, name, what, note, by }), make = (count, what) => Array.from({ length: count }, () => item('', what));
   let groups = [
-    { id: 'o1046', name: 'Thornbury School', no: 1046, items: [item('Desk lamp, black', 'failed', 'More stock on Wednesday'), item('Office chair, grey', 'late', 'Promised for Saturday', '2 days'), item('Whiteboard, 120 cm', 'late', 'Promised for Saturday', '2 days'), ...make(8, 'shipped')] },
-    { id: 'o1045', name: 'Mei-Ling Castellanos', no: 1045, items: [item('Standing desk, oak', 'late', 'Promised for this morning', '5 h'), item('Cable tray', 'unknown', 'Courier last heard at 11:20 am'), ...make(2, 'shipped')] },
-    { id: 'o1047', name: 'Aroha Ngata', no: 1047, items: [item('Monitor arm', 'hold', 'Customer is choosing a colour'), ...make(4, 'packing')] },
-    { id: 'o1044', name: 'Bartholomew Fitzgerald-Nakamura', no: 1044, items: make(22, 'packing') },
-    { id: 'o1043', name: 'Oskar Lindgren', no: 1043, items: make(5, 'shipped') },
+    { id: 'o1045', name: 'Mei-Ling Castellanos', no: 1045, items: [item('Standing desk, oak', 'late', 'Promised for Saturday', '2 days'), item('Office chair, grey', 'hold', 'Waiting for stock'), ...make(3, 'shipped')] },
+    { id: 'o1046', name: 'Thornbury School', no: 1046, items: [item('Desk lamp, black', 'failed', 'More stock on Wednesday'), item('Whiteboard, 120 cm', 'late', 'Promised for this morning', '5 h'), item('Cable tray', 'late', 'Promised for this morning', '5 h'), ...make(9, 'shipped')] },
+    { id: 'o1047', name: 'Aroha Ngata', no: 1047, items: [item('Monitor arm', 'hold', 'Customer is choosing a colour'), ...make(3, 'packing')] },
+    { id: 'o1043', name: 'Bartholomew Fitzgerald-Nakamura', no: 1043, items: make(22, 'shipped') },
   ];
   if (ui.state === 'all-fine') groups.forEach((g) => g.items.forEach((b) => { if (ODD.includes(b.what)) b.what = g.no === 1047 ? 'packing' : 'shipped'; }));
-  if (ui.state === 'not-known') groups.forEach((g) => { const quiet = [1045, 1047, 1044].includes(g.no); g.items.forEach((b, i) => { if (ODD.includes(b.what)) b.what = 'shipped'; if (quiet && (b.what === 'packing' || i < 2)) { b.what = 'unknown'; b.name ||= `Item ${i + 1}`; b.note = 'Courier last heard at 1:05 pm'; } }); });
-  const open = new Set(ui.state === 'open' ? ['o1046'] : []);
+  if (ui.state === 'not-known') groups.forEach((g) => { const quiet = [1045, 1047].includes(g.no); g.items.forEach((b, i) => { if (ODD.includes(b.what)) b.what = 'shipped'; if (quiet && (b.what === 'packing' || i < 2)) { b.what = 'unknown'; b.name ||= `Item ${i + 1}`; b.note = 'Courier last heard at 1:05 pm'; } }); });
+  const open = new Set(['all-fine', 'all-closed'].includes(ui.state) ? [] : [ui.state === 'many-problems' ? 'o1046' : 'o1045']);
 
   const tally = (g) => RANK.map((what) => [what, g.items.filter((b) => b.what === what).length]).filter(([, n]) => n);
   function say(g) {

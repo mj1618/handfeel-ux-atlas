@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a call page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ct { gap: var(--sp-8); padding-block: var(--sp-8) var(--sp-16); }
+  .ct p, .ct h1, .ct h2, .ct h3, .ct ul, .ct ol, .ct dl, .ct dd, dialog p { margin: 0; } .ct ul, .ct ol { padding: 0; list-style: none; }
+  .ct p { text-wrap: pretty; }
+  .top { display: grid; gap: var(--sp-2); max-width: 680px; }
+  .top h1 { font: var(--fw-strong) var(--fs-32)/40px var(--font-display); letter-spacing: -.022em; text-wrap: balance; }
+  .top p { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: balance; }
+  .h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .h2, .h3 { scroll-margin-top: 80px; } .h2:focus, .h3:focus { outline: 0; }
+  .h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .urgent { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-1) var(--sp-6); padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); }
+  .urgent p { grid-column: 1; } .urgent .ui-btn { grid-column: 2; grid-row: 1 / span 2; }
+  .now { display: inline-flex; align-items: baseline; gap: 8px; } .now::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--text-muted); } .now.is-open::before { border-color: var(--good); background: var(--good); }
+  .now b { font-weight: var(--fw-medium); }
+  .num { color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 28px; } .num:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .num--big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; }
+  .depots { display: grid; gap: var(--sp-4); } .depots > ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-8); }
+  .depots li { display: grid; gap: var(--sp-1); align-content: start; justify-items: start; padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+  .depots address, address { font-style: normal; color: var(--text-muted); overflow-wrap: anywhere; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
+  .acts .ui-link, .lnk { display: inline-flex; align-items: center; min-height: 28px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+  [data-cb]:empty { display: none; }
+  .hours { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 2px var(--sp-3); font-variant-numeric: tabular-nums; } .hours dt { color: var(--text-muted); } .hours .is-new { color: var(--text); font-weight: var(--fw-medium); }
+  .ct > .depots, .ct > .ways { margin-top: var(--sp-6); }
+  .ways { display: grid; gap: var(--sp-4); } .ways > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--sp-6) var(--sp-8); } .ways li { display: grid; gap: 2px; align-content: start; justify-items: start; padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+  .cbnote { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); padding: 10px 14px; border-radius: var(--r-md); background: var(--wash-accent); } .cbnote p { flex: 1 1 200px; }
+  .wform { display: grid; gap: var(--sp-5); } .wform .ui-textarea { min-height: 120px; } .wform__send { display: grid; gap: var(--sp-3); justify-items: start; } .wform__send > .ui-alert { width: 100%; }
+  .rcpt { display: grid; gap: var(--sp-5); } .rcpt__say { display: grid; gap: var(--sp-2); } .rcpt .ui-icon--ok { color: var(--good); }
+  .rcpt blockquote { margin: 0; padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-md); white-space: pre-wrap; overflow-wrap: anywhere; display: grid; gap: var(--sp-3); } .rcpt blockquote small { font-size: var(--fs-13); color: var(--text-muted); }
+  .foot { border-top: 1px solid var(--line); background: var(--bg); } .foot > div { max-width: 1280px; margin: 0 auto; padding: var(--sp-6) var(--sp-8); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-8); font-size: var(--fs-13); color: var(--text-muted); } .foot nav { display: flex; flex-wrap: wrap; gap: 0 var(--sp-5); } .foot a { color: inherit; display: inline-flex; align-items: center; min-height: 28px; text-decoration: none; } .foot a:hover { color: var(--text); text-decoration: underline; }
+  #write-b, #call-b { padding-top: var(--sp-3); }
+  #chat .ui-dialog__body { display: flex; flex-direction: column; } #chat-log { flex: 1; } .chat__in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); width: 100%; }
+  .mark { width: 24px; height: 24px; color: var(--accent); } .mark svg { display: block; width: 100%; height: 100%; }
+  .ui-topbar .mark { margin-left: 8px; } .ui-topbar .ui-truncate { margin-left: 4px; }
+  @media (max-width: 860px) {
+    .ct { gap: var(--sp-6); padding-block: var(--sp-5) var(--sp-10); } .top h1 { font-size: 26px; line-height: 32px; }
+    .depots > ul { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .foot > div { padding: var(--sp-5) var(--sp-4); }
+  }
+  @media (max-width: 640px) {
+    .urgent { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .urgent .ui-btn { grid-column: 1; grid-row: auto; margin-top: var(--sp-2); }
+    .num, .acts .ui-link, .lnk, .foot a { min-height: 44px; } .wform__send .ui-btn--primary { width: 100%; }
+    .ways > ul { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  }
+  .bk { display: grid; grid-template-columns: 300px minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .bk > * { padding: var(--sp-8); min-width: 0; } .host { display: grid; gap: var(--sp-5); align-content: start; border-right: 1px solid var(--line); }
+  .host__who { display: grid; gap: var(--sp-1); justify-items: start; } .host__who .ui-avatar { margin-bottom: var(--sp-3); }
+  .facts { display: grid; gap: var(--sp-3); } .facts li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; } .facts .ui-icon { color: var(--text-muted); }
+  .steps { display: grid; gap: var(--sp-8); align-content: start; } .steps > section, #who { display: grid; gap: var(--sp-4); }
+  .hd { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 32px; } .hd .ui-row { gap: 0; } .hd .ui-num { color: var(--text-muted); margin-right: var(--sp-2); }
+  .about { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .opt { position: relative; display: grid; place-items: center; min-height: 36px; padding: 4px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; text-align: center; font-variant-numeric: tabular-nums; } .opt:hover { border-color: var(--text-muted); } .opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .opt:has(:checked) { background: var(--wash-accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: var(--fw-medium); } .opt:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .opt:has(:disabled) { border-color: var(--line); background: var(--bg); color: var(--text-muted); cursor: default; } .opt:has(:disabled) input { cursor: default; }
+  .days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-2); } .days .opt { padding: 8px 4px; line-height: 20px; } .days b { font-weight: var(--fw-medium); } .days small { font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); }
+  .times { display: grid; gap: var(--sp-3); } .times > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: baseline; gap: var(--sp-2); } .times > div > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--sp-2); }
+  #who { max-width: 560px; } #who .ui-fields { width: 100%; }
+  .none { display: grid; gap: var(--sp-3); justify-items: start; padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); }
+  .done { display: grid; gap: var(--sp-5); align-content: start; } .done .ui-dl { max-width: 460px; }
+  @media (max-width: 1000px) { .bk { grid-template-columns: 240px minmax(0, 1fr); } .bk > * { padding: var(--sp-6); } }
+  @media (max-width: 860px) {
+    .bk { grid-template-columns: minmax(0, 1fr); border: 0; border-radius: 0; gap: var(--sp-6); } .bk > * { padding: 0; } .host { border: 0; gap: var(--sp-4); }
+    .is-booked .host { order: 2; } .host__who { grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--sp-3); } .host__who .ui-avatar { grid-row: span 2; margin: 0; }
+  }
+  @media (max-width: 640px) { .about { display: grid; grid-template-columns: auto auto 1fr; } .about .opt { padding-inline: 8px; font-size: var(--fs-13); } .facts li:nth-child(2) { display: none; } .opt { min-height: 44px; } .times > div { grid-template-columns: minmax(0, 1fr); } .times > div > div { grid-template-columns: repeat(3, minmax(0, 1fr)); } #book-b { width: 100%; } .days .opt { padding-inline: 2px; } .days small { font-size: var(--fs-12); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c4.4 0 7-2.7 7-6.6C19 9.500 14.500 8 13 3c-3.500 2.300-3.600 5.400-3.200 7.200C8.300 9.900 7.700 8.900 7.500 8 5.900 9.700 5 11.900 5 14.400 5 18.300 7.600 21 12 21Z"/><path d="M12 21v-6m0 0 2.500-2M12 17.500 9.800 16"/></svg></span>Whitethorn Boiler Care</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#">Repairs</a><a class="ui-tab" href="#">Servicing</a><a class="ui-tab" href="#">New boilers</a><a class="ui-tab" href="#">Care plans</a><a class="ui-tab" href="#" aria-current="page">Contact</a></nav>
+  <div class="ui-navbar__end"><a class="ui-btn ui-btn--ghost" href="#">Your account</a></div>
+</header>
+<header class="ui-topbar"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c4.4 0 7-2.7 7-6.6C19 9.500 14.500 8 13 3c-3.500 2.300-3.600 5.400-3.200 7.200C8.300 9.900 7.700 8.900 7.500 8 5.900 9.700 5 11.900 5 14.400 5 18.300 7.600 21 12 21Z"/><path d="M12 21v-6m0 0 2.500-2M12 17.500 9.800 16"/></svg></span><span class="ui-truncate">Whitethorn Boiler Care</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button></header>
+<main class="ui-page ui-page--wide ct" id="page"></main>
+<footer class="foot"><div><span>Whitethorn Boiler Care Ltd, Unit 4, Kiln Road, Kelderby WT1 4QP</span><nav aria-label="Small print"><a href="#">Privacy</a><a href="#">Complaints</a><a href="#">Accessibility</a></nav></div></footer>
+<dialog class="ui-dialog ui-dialog--drawer" id="nav" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Menu</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><nav aria-label="Main on a phone"><ul class="ui-nav"><li><a class="ui-nav__item" href="#"><span>Repairs</span></a></li><li><a class="ui-nav__item" href="#"><span>Servicing</span></a></li><li><a class="ui-nav__item" href="#"><span>New boilers</span></a></li><li><a class="ui-nav__item" href="#"><span>Care plans</span></a></li><li><a class="ui-nav__item" href="#" aria-current="page"><span>Contact</span></a></li><li><a class="ui-nav__item" href="#"><span>Your account</span></a></li></ul></nav></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="write" data-ui-strict aria-labelledby="write-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="write-t">Send us a message</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="write-b"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="call" aria-labelledby="call-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="call-t">When should we call you?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="call-b"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" type="submit" form="call-f">Request the call</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="chat" aria-labelledby="chat-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="chat-t">Chat with the office</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close the chat"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" tabindex="0" role="region" aria-label="Messages"><div class="ui-chat" id="chat-log"></div></div><div class="ui-dialog__foot"><form class="chat__in" id="chat-f"><input class="ui-input" id="chat-i" aria-label="Your question" placeholder="My visit on Thursday" autocomplete="off"><button class="ui-btn ui-btn--primary" type="submit">Send</button></form></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- the same firm, hours and people on every contact page of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, date } = ui, h = ui.escape;
+  const MAIN = '0808 157 0142', URGENT = '0808 157 0199', MAIL = 'hello@whitethorn.example';
+  const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const min = (hh, mm = 0) => hh * 60 + mm;
+  /* opening hours: a list per weekday, Sunday first, and the days that differ */
+  const OFFICE = { week: [null, [480, 1080], [480, 1080], [480, 1080], [480, 1080], [480, 1080], [540, 780]], other: { '2026-12-28': [540, 960], '2027-01-01': null } };
+  const DEPOTS = [
+    { id: 'kelderby', name: 'Kelderby', note: 'Main branch and boiler showroom', street: 'Unit 4, Kiln Road', town: 'Kelderby WT1 4QP', phone: '01632 960 114', at: [35, 27], extra: 'Parts counter, showroom, step-free',
+      hours: { week: [null, [450, 1020], [450, 1020], [450, 1020], [450, 1020], [450, 1020], [480, 750]], other: { '2026-12-28': [540, 960], '2027-01-01': null } },
+      list: [['Mon to Fri', '7:30 am to 5 pm'], ['Saturday', '8 am to 12:30 pm'], ['Sunday', 'Closed']] },
+    { id: 'millfold', name: 'Millfold', note: 'Parts counter', street: '18 Station Yard', town: 'Millfold WT3 7DR', phone: '01632 960 131', at: [23, 70], extra: 'Parts counter, step-free',
+      hours: { week: [null, [480, 990], [480, 990], [480, 990], [480, 990], [480, 990], null], other: { '2026-12-28': null, '2027-01-01': null } },
+      list: [['Mon to Fri', '8 am to 4:30 pm'], ['Sat and Sun', 'Closed']] },
+    { id: 'saltersea', name: 'Saltersea and the Marsh Villages', note: 'Parts counter', street: 'Unit 11B, Old Ropeworks Trading Estate, Quayside Approach', town: 'Saltersea WT5 2LN', phone: '01632 960 158', at: [67, 58], extra: 'Parts counter, two steps at the door',
+      hours: { week: [null, null, [540, 900], [540, 900], [540, 900], [540, 900], null], other: { '2027-01-01': null } },
+      list: [['Tue to Fri', '9 am to 3 pm'], ['Sat to Mon', 'Closed']] }];
+
+  const NOW = { day: ui.date.today(), min: min(14, 20) };
+  const WAIT = { phone: 3, chat: 6, call: 20, urgent: 2 };
+  const clock = (m) => m === 720 ? 'noon' : `${(Math.floor(m / 60) + 11) % 12 + 1}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ''} ${m < 720 ? 'am' : 'pm'}`;
+  const plus = (n) => date.addDays(NOW.day, n);
+  const dayName = (d) => { const n = Math.round((d - NOW.day) / 864e5); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : `${WEEK[d.getDay()]} ${d.getDate()} ${date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const span = (hrs, d) => { const iso = date.iso(d); return iso in hrs.other ? hrs.other[iso] : hrs.week[d.getDay()]; };
+  const isOpen = (hrs) => { const s = span(hrs, NOW.day); return !!s && NOW.min >= s[0] && NOW.min < s[1]; };
+  const opens = (hrs) => { for (let n = 0; n < 14; n++) { const s = span(hrs, plus(n)); if (s && (n || NOW.min < s[0])) return `${dayName(plus(n))} at ${clock(s[0])}`; } return ''; };
+  const holiday = () => ({ '2026-12-28': 'bank holiday hours', '2027-01-01': 'New Year’s Day' })[date.iso(NOW.day)];
+  const nowLine = (hrs) => isOpen(hrs)
+    ? `<span class="now is-open"><span><b>Open until ${clock(span(hrs, NOW.day)[1])}</b>${holiday() && date.iso(NOW.day) in hrs.other ? `, ${holiday()}` : ''}</span></span>`
+    : `<span class="now"><span><b>Closed now.</b> Opens ${opens(hrs)}</span></span>`;
+  /* four opening hours after now, across nights and holidays */
+  const replyBy = (need = 240) => {
+    for (let n = 0; n < 14; n++) {
+      const s = span(OFFICE, plus(n)); if (!s) continue;
+      const from = n ? s[0] : Math.max(s[0], NOW.min); if (from >= s[1]) continue;
+      if (s[1] - from >= need) return `${clock(from + need)} ${n < 2 ? dayName(plus(n)) : 'on ' + dayName(plus(n))}`;
+      need -= s[1] - from;
+    }
+  };
+  /* the usual week, then the days that differ and are still to come */
+  const hoursHtml = (list, hrs) => `<dl class="hours">${list.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}${[['2026-12-28', 'Mon 28 Dec'], ['2027-01-01', 'Fri 1 Jan']].filter(([iso]) => iso in hrs.other && iso >= date.iso(NOW.day)).map(([iso, n]) => { const s = hrs.other[iso]; return `<dt class="is-new">${n}</dt><dd class="is-new">${s ? `${clock(s[0])} to ${clock(s[1])}` : 'Closed'}, holiday</dd>`; }).join('')}</dl>`;
+  const OFFICE_LIST = [['Mon to Fri', '8 am to 6 pm'], ['Saturday', '9 am to 1 pm'], ['Sunday', 'Closed']];
+  const tel = (n, cls = 'num', text = n) => `<a class="${cls}" href="tel:${n.replaceAll(' ', '')}" data-tel="${n}">${text}</a>`;
+  const callBtn = (n, cls = '') => tel(n, `ui-btn ui-num ${cls}`, `${icon('phone')}${n}`);
+
+  document.addEventListener('click', async (e) => {
+    const a = e.target.closest('[data-tel]');
+    if (a) {
+      e.preventDefault(); const n = a.dataset.tel;
+      if (matchMedia('(pointer: coarse)').matches) return toast(`Your phone now calls ${n}`);
+      try { await navigator.clipboard.writeText(n); toast(`Copied ${n}`); } catch { toast(`Call ${n} from any phone`); }
+      return;
+    }
+    const d = e.target.closest('[data-way]')?.dataset.way;
+    if (d) { say.by = e.target.closest('[data-way]'); if (d === 'write') openWrite(); if (d === 'chat') openChat(); if (d === 'call') openCall(); }
+    const maps = e.target.closest('[data-go]');
+    if (maps) { e.preventDefault(); toast(`Your maps app opens with ${maps.dataset.go}`); }
+    if (e.target.closest('a[href="#"]')) e.preventDefault();
+  });
+  const say = { by: null };
+
+  /* ---- pieces used on every page ---- */
+  const urgent = () => `<section class="urgent" aria-label="Emergency line">
+      <p class="ui-strong">No heating, no hot water or a leak? Call any time, day or night.</p>
+      <p class="ui-small ui-muted">Answered in about ${WAIT.urgent} minutes. If you smell gas, leave the building first and call the gas emergency number on your meter.</p>
+      ${callBtn(URGENT, 'ui-btn--lg')}</section>`;
+  const depots = (title = 'Visit a branch') => `<section class="depots" aria-labelledby="dep-h"><h2 class="h2" id="dep-h" tabindex="-1">${title}</h2><ul>${DEPOTS.map((d) => `<li>
+      <h3 class="h3">${d.name}</h3>${nowLine(d.hours)}
+      <address>${d.street}, ${d.town}</address>
+      <span class="acts">${tel(d.phone)}<a class="ui-link" href="#" data-go="${d.street}, ${d.town}" aria-label="Directions to ${d.name}">Directions</a></span></li>`).join('')}</ul></section>`;
+  const cbNote = () => `<div data-cb>${cbHtml()}</div>`;
+  const ways = (title, skip = []) => {
+    const on = isOpen(OFFICE);
+    const all = {
+      phone: `<li><h3 class="h3">Call us</h3>${nowLine(OFFICE)}<span class="ui-muted">${on ? `Answered in about ${WAIT.phone} minutes` : 'The emergency line is open'}</span>${tel(MAIN)}</li>`,
+      chat: `<li><h3 class="h3">Chat</h3>${nowLine(OFFICE)}<span class="ui-muted">${on ? `A person, in about ${WAIT.chat} minutes` : 'Messages are answered in the morning'}</span>${on ? '<button class="lnk ui-link" type="button" data-way="chat">Start a chat</button>' : ''}</li>`,
+      call: `<li><h3 class="h3">Request a callback</h3><span>${on ? `In about ${WAIT.call} minutes` : 'When the office opens'}</span><span class="ui-muted">Or at a time you choose</span><button class="lnk ui-link" type="button" data-way="call">Request a callback</button></li>`,
+      write: `<li><h3 class="h3">Send a message</h3><span>Usually answered by ${replyBy()}</span><span class="ui-muted">${MAIL}</span><button class="lnk ui-link" type="button" data-way="write">Send a message</button></li>` };
+    return `<section class="ways" aria-labelledby="ways-h"><h2 class="h2" id="ways-h">${title}</h2>${skip.includes('call') ? '' : cbNote()}<ul>${Object.keys(all).filter((k) => !skip.includes(k)).map((k) => all[k]).join('')}</ul></section>`;
+  };
+
+  /* ---- a message: four questions, one receipt, never sent twice ---- */
+  const draft = { name: '', reach: '', post: '', extra: '', text: '' };
+  let sent = null, lastSent = '', count = 4471;
+  const check = {
+    name: (v) => v.trim() ? '' : 'Enter your name, so we know who to ask for',
+    reach: (v) => {
+      v = v.trim(); if (!v) return 'Enter an email address or a phone number, so we can answer';
+      if (v.includes('@')) return /^\S+@[^\s.@]+(\.[^\s.@]+)+$/.test(v) ? '' : /^\S+@[^\s.@]+$/.test(v) ? 'Add the ending of the address, such as .com' : 'Check this address. It should look like name@company.com';
+      const n = v.replace(/\D/g, '').length; if (/[a-z]/i.test(v)) return 'Add the @ part of the address, or enter a phone number';
+      return n < 10 ? `This number has ${n} digits. Most have 11` : '';
+    },
+    phone: (v) => { const n = v.replace(/\D/g, '').length; return !v.trim() ? 'Enter the number we should call' : /[a-z@]/i.test(v) ? 'Enter a phone number, such as 07700 900 118' : n < 10 ? `This number has ${n} digits. Most have 11` : ''; },
+    text: (v) => v.trim() ? '' : 'Write a line about what you need' };
+  const field = (id, label, input, hint = '', help = '') => `<div class="ui-field"><label class="ui-label" for="${id}">${label}${hint ? ` <span class="ui-label__hint">${hint}</span>` : ''}</label>${input}${help ? `<p class="ui-help" id="${id}-h">${help}</p>` : ''}<p class="ui-error" id="${id}-e" hidden></p></div>`;
+  const mark = (inp, msg) => {
+    const p = document.getElementById(`${inp.id}-e`); p.hidden = !msg; p.innerHTML = msg ? `${icon('alert', 'sm')}<span>${h(msg)}</span>` : '';
+    if (msg) { inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', p.id); } else { inp.removeAttribute('aria-invalid'); inp.removeAttribute('aria-describedby'); }
+    return !msg;
+  };
+  /* checks on leaving a field, and clears the error as soon as it is right */
+  const watch = (inp, test) => {
+    inp.addEventListener('blur', () => { if (inp.value.trim() || inp.hasAttribute('aria-invalid')) mark(inp, test(inp.value)); });
+    inp.addEventListener('input', () => { if (inp.hasAttribute('aria-invalid') && !test(inp.value)) mark(inp, ''); });
+  };
+  const viaMail = (v) => v.includes('@');
+  /* o: to, extra (label of one more optional field), fail (first send fails), done(), id prefix, need (minutes until an answer) */
+  function writeForm(box, o = {}) {
+    const p = o.id || 'w', post = o.extra || 'Postcode', key = o.extra ? 'extra' : 'post';
+    box.innerHTML = `<form class="wform" novalidate>
+      ${field(`${p}-name`, 'Your name', `<input class="ui-input" id="${p}-name" autocomplete="name" value="${h(draft.name)}">`)}
+      ${field(`${p}-reach`, 'Email or phone number', `<input class="ui-input" id="${p}-reach" autocomplete="email" value="${h(draft.reach)}">`)}
+      ${field(`${p}-post`, post, `<input class="ui-input" id="${p}-post" ${o.extra ? '' : 'autocomplete="postal-code"'} value="${h(draft[key])}">`, 'Optional')}
+      ${field(`${p}-text`, 'How can we help?', `<textarea class="ui-textarea" id="${p}-text" rows="5">${h(draft.text)}</textarea>`)}
+      <div class="wform__send"><div data-fail hidden style="width:100%"></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="submit"><span>Send message</span></button>
+      <p class="ui-small ui-muted">Usually answered by ${replyBy(o.need)}. We use your details for this answer only.</p></div></form>`;
+    const f = $('form', box), els = { name: $(`#${p}-name`), reach: $(`#${p}-reach`), text: $(`#${p}-text`) }, btn = $('[type=submit]', f), bad = $('[data-fail]', f);
+    for (const k in els) { watch(els[k], check[k]); els[k].addEventListener('input', () => { draft[k] = els[k].value; }); }
+    $(`#${p}-post`).addEventListener('input', (e) => { draft[key] = e.target.value; });
+    let busy = false, fails = o.fail ? 1 : 0;
+    const say2 = (kind, title, text, acts = '') => { bad.hidden = false; bad.innerHTML = `<div class="ui-alert ui-alert--${kind}" role="alert">${icon(kind === 'bad' ? 'x-circle' : 'info')}<div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div>${acts}</div>`; };
+    f.addEventListener('submit', (e) => {
+      e.preventDefault(); if (busy) return; bad.hidden = true;
+      const wrong = Object.keys(els).filter((k) => !mark(els[k], check[k](els[k].value)));
+      if (wrong.length) { els[wrong[0]].focus(); return; }
+      const print = [draft.reach, draft.text].map((x) => x.trim().toLowerCase()).join('|');
+      if (print === lastSent) { say2('info', 'You have already sent this one', `It arrived with reference ${sent.ref}. You will hear by ${sent.by}.`); return; }
+      busy = true; btn.setAttribute('aria-busy', 'true');
+      setTimeout(() => {
+        busy = false; btn.removeAttribute('aria-busy');
+        if (fails) { fails--; say2('bad', 'Not sent: the connection dropped', `Your message is still here. Press Send again, or call ${MAIN}.`); return; }
+        lastSent = print; sent = { ...draft, to: o.to, ref: `WB-${count++}`, by: replyBy(o.need), more: [] }; draft.text = ''; draft.extra = '';
+        receipt(box, o, true); o.done?.(sent);
+      }, o.now ? 0 : 900);
+    });
+    if (o.try) f.requestSubmit();
+  }
+  function receipt(box, o, focus) {
+    const s = sent, mail = viaMail(s.reach);
+    box.innerHTML = `<div class="rcpt"><div class="rcpt__say"><h2 class="h2" tabindex="-1">We have your message</h2>
+      <p>${s.to ? `It is with ${s.to}. ` : ''}You will usually hear by <b>${s.by}</b>, ${mail ? `by email to ${h(s.reach.trim())}` : `by phone on ${h(s.reach.trim())}`}.</p><p class="ui-muted">Reference <b class="ui-num">${s.ref}</b></p></div>
+      <blockquote>${h(s.text.trim())}${s.more.map((m) => `<span><small>Added at ${clock(NOW.min)}</small>\n${h(m)}</span>`).join('')}</blockquote>
+      <div data-more hidden>${field(`${o.id || 'w'}-more`, 'Add to this message', `<textarea class="ui-textarea" id="${o.id || 'w'}-more" rows="3"></textarea>`)}</div>
+      <div class="acts"><button class="ui-btn" type="button" data-a="add">Add something</button><button class="ui-btn ui-btn--ghost" type="button" data-a="new">Write another message</button></div></div>`;
+    const more = $('[data-more]', box), ta = $('textarea', more);
+    $('[data-a=add]', box).onclick = (e) => {
+      if (more.hidden) { more.hidden = false; e.target.textContent = 'Add to message'; ta.focus(); return; }
+      if (!mark(ta, ta.value.trim() ? '' : 'Write what you want to add')) return ta.focus();
+      s.more.push(ta.value.trim()); receipt(box, o, true); toast(`Added to ${s.ref}`);
+    };
+    $('[data-a=new]', box).onclick = () => { writeForm(box, { ...o, fail: false, try: false }); $('textarea', box).focus(); };
+    if (focus) $('h2', box).focus();
+  }
+  const openWrite = (o = {}) => { ui.open('write', say.by); $('#write-t').textContent = o.title || 'Send us a message'; sent && !draft.text && !o.title ? receipt($('#write-b'), { id: 'dw' }) : writeForm($('#write-b'), { id: 'dw', to: 'the office team in Kelderby', ...o }); if (o.text) { $('#dw-text').value = draft.text = o.text; } $('#dw-name, #write-b h2')?.focus(); };
+
+  /* ---- a call back, kept on the page until it happens ---- */
+  let callAt = null;
+  const slots = () => isOpen(OFFICE) ? [['soon', 'As soon as possible', `In about ${WAIT.call} minutes`], ['a', 'Today, 3 to 4 pm', ''], ['b', 'Tomorrow, 8 to 10 am', ''], ['c', 'Tomorrow, 4 to 6 pm', '']]
+    : [['b', `${dayName(plus(1))[0].toUpperCase()}${dayName(plus(1)).slice(1)}, 8 to 10 am`, 'As soon as the office opens'], ['c', 'Tomorrow, 4 to 6 pm', '']];
+  function cbHtml() { return callAt ? `<div class="cbnote"><p>We will call you on <b class="ui-num">${h(callAt.on)}</b> ${callAt.when}.</p><button class="ui-btn ui-btn--sm" type="button" data-cb-off>Cancel the call</button></div>` : ''; }
+  const cbDraw = () => { $$('[data-cb]').forEach((el) => { el.innerHTML = cbHtml(); }); };
+  function openCall() {
+    $('#call-b').innerHTML = `<form class="ui-stack ui-stack--lg" id="call-f" novalidate>
+      <fieldset class="ui-choices ui-choices--list"><legend class="ui-sr">When</legend>${slots().map(([id, t, s], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="cb" value="${id}" ${i ? '' : 'checked'}><span class="ui-choice__text"><span>${t}</span>${s ? `<span class="ui-small ui-muted">${s}</span>` : ''}</span></label>`).join('')}</fieldset>
+      ${field('cb-n', 'Your phone number', `<input class="ui-input" id="cb-n" type="tel" autocomplete="tel" value="${viaMail(draft.reach) ? '' : h(draft.reach)}">`)}</form>`;
+    ui.open('call', say.by); const n = $('#cb-n'); watch(n, check.phone); n.focus();
+    $('#call-f').onsubmit = (e) => {
+      e.preventDefault(); if (!mark(n, check.phone(n.value))) return n.focus();
+      const s = slots().find((x) => x[0] === $('[name=cb]:checked').value);
+      callAt = { on: n.value.trim(), when: s[0] === 'soon' ? s[2][0].toLowerCase() + s[2].slice(1) : s[1][0].toLowerCase() + s[1].slice(1).replace(', ', ' between ').replace(' to ', ' and ').replace(/ ([ap]m)$/, '\u00a0$1') };
+      ui.close('call'); cbDraw(); toast(`We will call you ${callAt.when}`);
+    };
+  }
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-cb-off]')) { const old = callAt; callAt = null; cbDraw(); toast('Call cancelled', { action: 'Undo', onAction() { callAt = old; cbDraw(); } }); } });
+
+  /* ---- chat with a person ---- */
+  let talk = 0;
+  function openChat() {
+    ui.open('chat', say.by);
+    if (!talk) { $('#chat-log').innerHTML = `<span class="ui-chat__day">Today</span><span class="ui-chat__meta" id="chat-q">Write your question. A person answers in about ${WAIT.chat} minutes.</span>`; }
+    $('#chat-i').focus();
+  }
+  $('#chat-f').onsubmit = (e) => {
+    e.preventDefault(); const i = $('#chat-i'), v = i.value.trim(), log = $('#chat-log'); if (!v) return; i.value = '';
+    const add = (html) => { log.insertAdjacentHTML('beforeend', html); log.parentElement.scrollTop = 1e6; };
+    add(`<div class="ui-bubble ui-bubble--me">${h(v)}</div><span class="ui-chat__meta ui-chat__meta--me">${clock(NOW.min)}, delivered</span>`);
+    if (talk++) return;
+    add(`<span class="ui-chat__meta" id="chat-w">You are next. You can close this window and keep your place.</span>`);
+    setTimeout(() => { $('#chat-w')?.remove(); add(`<div class="ui-bubble">Hello, this is Ruby in Kelderby. I am reading your question now. What is your postcode?</div><span class="ui-chat__meta">Ruby Adeyemi, ${clock(NOW.min + 1)}</span>`); ui.say('Ruby Adeyemi answered'); }, 2200);
+  };
+
+  /* ---- this layout: a named person and their free times take the place of the form ---- */
+  const st = ui.state;
+  const P = {
+    malcolm: { name: 'Malcolm Reeve', role: 'Heating adviser, 22 years with us', av: ['MR', 1], free: { '2026-12-30': ['11:45 am', '3:30 pm'], '2026-12-31': ['9 am', '10:30 am', '11:15 am', '1:30 pm'], '2027-01-04': ['8:30 am', '9 am', '9:45 am', '2 pm', '2:45 pm', '4:30 pm', '5:15 pm'], '2027-01-05': ['10 am', '1 pm', '1:45 pm'], '2027-01-07': ['8:30 am', '11 am', '3 pm', '3:45 pm', '4:30 pm'], '2027-01-08': ['9 am'] } },
+    ivy: { name: 'Ivy Lockett', role: 'Runs the office in Kelderby', av: ['IL', 5], free: { '2026-12-28': ['3 pm', '3:30 pm'], '2026-12-29': ['8:15 am', '10 am', '2:30 pm', '4 pm'], '2026-12-30': ['9 am', '9:30 am', '1 pm', '5 pm'], '2026-12-31': ['10 am', '2 pm'], '2027-01-04': ['8:15 am', '11:30 am', '3 pm'], '2027-01-05': ['9 am', '9:30 am', '4:15 pm'], '2027-01-06': ['10 am', '10:30 am', '2 pm'], '2027-01-07': ['1 pm'], '2027-01-08': ['8:15 am', '12:30 pm'] } } };
+  const A = [{ id: 'boiler', name: 'A new boiler', mins: 15, by: 'malcolm', about: 'Which size and make suits your home, what it costs and how long the work takes. Nothing is sold on the call.', bring: 'It helps to know how many bedrooms and bathrooms you have.' },
+    { id: 'plan', name: 'A care plan', mins: 10, by: 'ivy', about: 'What the plans cover, and whether yours still fits.', bring: 'Have your plan number to hand if you have one.' },
+    { id: 'visit', name: 'A visit or a bill', mins: 10, by: 'ivy', about: 'A visit that needs explaining, or a bill that does not look right.', bring: 'Have the visit or bill number to hand.' }];
+  let about = A[0], day = null, time = '', week = 0, booked = null, moving = null, gone = null, busy = false; const f = { name: '', phone: '', note: '' };
+  if (st === 'no-times') P.malcolm.free = {};
+  const DAYS = (w) => [0, 1, 2, 3, 4].map((n) => plus(w * 7 + n)), who = () => P[about.by], freeOn = (d) => who().free[date.iso(d)] || [];
+  const nice = (iso) => { const n = dayName(date.fromIso(iso)); return n; }, cap = (s) => s[0].toUpperCase() + s.slice(1);
+  const firstDay = () => { const iso = Object.keys(who().free).find((k) => who().free[k].length); day = iso || null; week = iso && iso >= '2027-01-04' ? 1 : 0; time = ''; };
+  $('#page').innerHTML = `<header class="top"><h1>Book a call</h1><p>The person who can help calls you at a time you choose. It is free.</p></header>
+    ${urgent()}<div class="bk"><section class="host" id="host" aria-label="Who calls you"></section><div id="right"></div></div>${ways('Other ways to contact us', ['call'])}${depots()}`;
+  const host = () => { const p = who(); $('#host').innerHTML = `<div class="host__who"><span class="ui-avatar ui-avatar--xl ui-avatar--${p.av[1]}" aria-hidden="true">${p.av[0]}</span><h2 class="h3">${p.name}</h2><span class="ui-muted">${p.role}</span></div>
+      <p>${about.about}</p><ul class="facts"><li>${icon('clock')}<span>${about.mins} minutes, by phone</span></li><li>${icon('phone')}<span>${p.name.split(' ')[0]} calls you from <span class="ui-num">${MAIN}</span></span></li><li>${icon('info')}<span>${about.bring}</span></li></ul>`; };
+  const radios = (name, list, cls = '') => list.map(([v, html, on, off]) => `<label class="opt ${cls}"><input type="radio" name="${name}" value="${v}" ${on ? 'checked' : ''} ${off ? 'disabled' : ''}><span>${html}</span></label>`).join('');
+  const label = () => day && time ? `${moving ? 'Move it to' : 'Book'} ${nice(day)} at ${time}` : moving ? 'Move the call' : 'Book the call';
+  function pickHtml() {
+    const any = Object.values(who().free).some((x) => x.length), first = who().name.split(' ')[0];
+    if (!any) return `<div class="none"><h3 class="h3">${first} has no free time before Mon 11 Jan</h3><p>He adds new times every Friday afternoon. If it cannot wait:</p><div class="acts"><button class="ui-btn ui-btn--primary" type="button" data-ivy>Talk to Ivy Lockett today at 3 pm</button><button class="ui-btn" type="button" data-ask>Write to ${first} instead</button></div><p class="ui-small ui-muted">Ivy knows the prices and sizes. She cannot plan the pipework.</p></div>`;
+    const ds = DAYS(week), times = day ? freeOn(date.fromIso(day)) : [], am = times.filter((t) => t.endsWith('am')), pm = times.filter((t) => !t.endsWith('am'));
+    const row = (n, l) => l.length ? `<div><span class="ui-muted" id="t-${n[0]}">${n}</span><div>${radios('time', l.map((t) => [t, t, t === time]))}</div></div>` : '';
+    return `<div class="hd"><h2 class="h3" id="d-h">Pick a time</h2><span class="ui-row"><span class="ui-num">${ds[0].getDate()} ${date.MONTHS[ds[0].getMonth()].slice(0, 3)} to ${ds[4].getDate()} ${date.MONTHS[ds[4].getMonth()].slice(0, 3)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-week="-1" aria-label="Week before" ${week ? '' : 'disabled'}>${icon('chevron-left')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-week="1" aria-label="Next week" ${week ? 'disabled' : ''}>${icon('chevron-right')}</button></span></div>
+      ${moving ? `<div class="cbnote"><p>Your call ${nice(moving.day)} at ${moving.time} stays booked until you confirm a new time.</p><button class="ui-btn ui-btn--sm" type="button" data-keep>Keep that time</button></div>` : ''}
+      ${gone ? `<div class="ui-alert ui-alert--warn" role="alert">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${gone} was taken a moment ago</p><p>Your details are kept. The closest free time is 11:15 am.</p></div><button class="ui-btn ui-btn--sm" type="button" data-near>Take 11:15 am</button></div>` : ''}
+      <div class="days" role="radiogroup" aria-label="Day">${radios('day', ds.map((d) => { const iso = date.iso(d), n = freeOn(d).length, shut = !span(OFFICE, d); return [iso, `${WEEK[d.getDay()]}<br><b>${d.getDate()}</b><br><small>${shut ? 'Closed' : n ? `${n} free` : 'Full'}</small>`, iso === day, !n]; }))}</div>
+      <div class="times" role="radiogroup" aria-label="Time on ${day ? nice(day) : 'this day'}">${times.length ? row('Morning', am) + row('Afternoon', pm) : '<p class="ui-muted">Pick a day to see its times.</p>'}</div><p class="ui-error" id="t-e" hidden></p>`;
+  }
+  const drawPick = () => { $('#pick').innerHTML = pickHtml(); $('#who').hidden = !Object.values(who().free).some((x) => x.length); $('#book-b span').textContent = label(); };
+  function page() {
+    host(); $('.bk').classList.toggle('is-booked', !!booked);
+    if (booked) return done();
+    $('#right').className = 'steps';
+    $('#right').innerHTML = `<section><h2 class="h3" id="a-h">What is it about?</h2><div class="about" role="radiogroup" aria-labelledby="a-h">${radios('about', A.map((a) => [a.id, a.name, a === about]))}</div></section><section id="pick" aria-label="Day and time"></section>
+      <form id="who" novalidate><h2 class="h3">Who should we call?</h2><div class="ui-fields"><div class="is-half">${field('b-name', 'Your name', `<input class="ui-input" id="b-name" autocomplete="name" value="${h(f.name)}">`)}</div><div class="is-half">${field('b-phone', 'Phone number', `<input class="ui-input" id="b-phone" type="tel" autocomplete="tel" value="${h(f.phone)}">`)}</div>${field('b-note', 'What would you like to know?', `<input class="ui-input" id="b-note" value="${h(f.note)}">`, 'Optional')}</div>
+      <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" type="submit" id="book-b"><span></span></button><p class="ui-small ui-muted">You can move or cancel it until an hour before.</p></div></form>`;
+    drawPick();
+    const n = $('#b-name'), p = $('#b-phone'); watch(n, check.name); watch(p, check.phone);
+    ['name', 'phone', 'note'].forEach((k) => $(`#b-${k}`).addEventListener('input', (e) => { f[k] = e.target.value; }));
+    $('#who').onsubmit = (e) => {
+      e.preventDefault(); if (busy) return; const noTime = !time, te = $('#t-e'); te.hidden = !noTime; te.innerHTML = noTime ? `${icon('alert', 'sm')}<span>Pick a time first</span>` : '';
+      const bad = [[n, check.name], [p, check.phone]].filter(([el, c]) => !mark(el, c(el.value)));
+      if (noTime) { ($('[name=time]') || $('[name=day]:not(:disabled)')).focus(); te.scrollIntoView({ block: 'center' }); return; }
+      if (bad.length) return bad[0][0].focus();
+      busy = true; $('#book-b').setAttribute('aria-busy', 'true');
+      setTimeout(() => { busy = false; moving = null; booked = { day, time, ...f }; page(); $('#ok-h').focus(); $('#right').scrollIntoView({ block: 'nearest' }); }, 800);
+    };
+  }
+  function done() {
+    const b = booked, first = who().name.split(' ')[0];
+    $('#right').className = 'done';
+    $('#right').innerHTML = `<div class="rcpt__say"><h2 class="h2" id="ok-h" tabindex="-1">${first} calls you ${nice(b.day)} at ${b.time}</h2><p class="ui-muted">Keep the phone near from ${b.time}. If you miss it, ${about.by === 'ivy' ? 'she' : 'he'} tries once more ten minutes later. The call comes from <span class="ui-num">${MAIN}</span>.</p></div>
+      <dl class="ui-dl ui-dl--start"><dt>Number</dt><dd class="ui-num">${h(b.phone.trim())}</dd><dt>Name</dt><dd>${h(b.name.trim())}</dd><dt>About</dt><dd>${about.name}${b.note.trim() ? `: ${h(b.note.trim())}` : ''}</dd><dt>Length</dt><dd>${about.mins} minutes</dd></dl>
+      <div class="acts"><button class="ui-btn" type="button" data-ics>${icon('calendar')}Add to calendar</button><button class="ui-btn" type="button" data-move>Move it</button><button class="ui-btn ui-btn--danger-quiet" type="button" data-off>Cancel the call</button></div>`;
+  }
+  $('#right').addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.name === 'about') { about = A.find((a) => a.id === t.value); const by = who(); gone = null; if (!(day && time && freeOn(date.fromIso(day)).includes(time))) firstDay(); host(); drawPick(); ui.say(`${by.name} calls you`); }
+    if (t.name === 'day') { day = t.value; time = ''; gone = null; drawPick(); $(`[name=day][value="${day}"]`).focus(); }
+    if (t.name === 'time') { time = t.value; gone = null; $('#t-e').hidden = true; $('#pick .ui-alert')?.remove(); $('#book-b span').textContent = label(); }
+  });
+  const to24 = (t) => { const [hm, half] = t.split(' '), [a, b = '00'] = hm.split(':'); return `${String(a % 12 + (half === 'pm' ? 12 : 0)).padStart(2, '0')}${b}00`; };
+  $('#right').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.week) { week += +b.dataset.week; const d = DAYS(week).find((x) => freeOn(x).length); day = d ? date.iso(d) : null; time = ''; drawPick(); $(`[name=day]:checked`)?.focus(); }
+    if ('near' in b.dataset) { time = '11:15 am'; gone = null; drawPick(); $('[name=time]:checked').focus(); }
+    if ('ivy' in b.dataset) { P.malcolm.free = {}; about = { ...A[0], by: 'ivy', about: 'Which boiler sizes and prices fit your home, and what happens next.' }; A[0] = about; firstDay(); time = '3 pm'; page(); $('[name=time]:checked').focus(); }
+    if ('ask' in b.dataset) { say.by = b; openWrite({ to: 'Malcolm Reeve', title: 'Write to Malcolm' }); }
+    if ('move' in b.dataset) { const old = moving = booked; booked = null; day = old.day; week = day >= '2027-01-04' ? 1 : 0; time = ''; page(); $('[name=time]')?.focus(); }
+    if ('keep' in b.dataset) { booked = moving; moving = null; day = booked.day; time = booked.time; page(); $('#ok-h').focus(); }
+    if ('off' in b.dataset) { const old = booked; booked = null; firstDay(); page(); $('#a-h').scrollIntoView({ block: 'nearest' }); $('[name=about]:checked').focus(); toast('Call cancelled', { action: 'Undo', onAction() { booked = old; day = old.day; time = old.time; page(); $('#ok-h').focus(); } }); }
+    if ('ics' in b.dataset) {
+      const s = booked.day.replaceAll('-', ''), t = to24(booked.time), text = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Whitethorn//Calls//EN', 'BEGIN:VEVENT', 'UID:call-4471@whitethorn.example', `DTSTART:${s}T${t}`, `DURATION:PT${about.mins}M`, `SUMMARY:${who().name} calls me about ${about.name.toLowerCase()}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/calendar' })); a.download = 'whitethorn-call.ics'; a.click(); toast('Calendar file saved. Open it to add the call');
+    }
+  });
+  firstDay();
+  if (st === 'booked' || st === 'just-taken') Object.assign(f, { name: 'Rosalind Achterberg', phone: '07700 900 118', note: 'Is a 24 kW boiler enough for two bathrooms?' });
+  if (st === 'booked') booked = { day: '2026-12-31', time: '10:30 am', ...f };
+  if (st === 'just-taken') { day = '2026-12-31'; P.malcolm.free[day] = ['9 am', '11:15 am', '1:30 pm']; gone = '10:30 am'; }
+  if (st === 'booked') { day = '2026-12-31'; time = '10:30 am'; }
+  page();
+}
+</script>
+</body>
+</html>

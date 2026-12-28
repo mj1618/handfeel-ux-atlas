@@ -67,28 +67,28 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   /* One message at a time: an old Undo must not undo something newer */
   const note = (text, options) => { $$('.ui-toasts').forEach((t) => t.replaceChildren()); ui.toast(text, options); };
-  let mode = { default: 'waiting', arrived: 'arrived', 'taking-long': 'long' }[ui.state] ?? 'waiting', test = null, since = '2:36 pm', timer;
+  let mode = { default: 'waiting', arrived: 'arrived', 'taking-long': 'long' }[ui.state] ?? 'waiting', test = null, since = '2:36 pm', again = false, timer;
   const step = (kind, title, time, text) => `<li class="${kind}">${kind === 'is-now' || kind === 'is-bad' ? `<b class="ui-strong">${title}</b>` : `<span>${title}</span>`}${time ? `<time>${time}</time>` : '<span></span>'}${text ? `<small>${text}</small>` : ''}</li>`;
   function draw(focus) {
     const long = mode === 'long'; $('#wait').hidden = mode === 'arrived'; $('#arrived').hidden = mode !== 'arrived';
     if (mode === 'arrived') return;
     $('#w-title').textContent = long ? 'No payments received in 2 days' : 'Waiting for the first payment';
-    $('#w-text').textContent = long ? 'You had 2 paid orders, but no payment arrived. Something may be wrong with the connection.' : 'Your account is connected. Payments usually appear within an hour of an order.';
+    $('#w-text').textContent = long ? 'You had 2 paid orders, but no payment arrived. Something may be wrong with the connection.' : again ? 'Your account is connected again. Your 2 paid orders usually appear within an hour.' : 'Your account is connected. Payments usually appear within an hour of an order.';
     $('#track').innerHTML = long
       ? step('is-done', 'Account connected', 'Sat 26 Dec', 'Ending in 4471') + step('is-done', '2 orders paid', 'Sun 27 Dec', 'Orders 1001 and 1002, $200.00 in total') + (test === 'failed' ? step('is-bad', 'Test payment failed', '2:41 pm', 'The connection needs to be set up again.') : step('is-bad', 'No payment received', '2 days', 'Last checked at 2:41 pm'))
       : step('is-done', 'Account connected', `Today, ${since}`, 'Ending in 4471') + (test === 'ok' ? step('is-done is-ok', 'Test payment arrived', '2:41 pm', 'It works. Test payments are not counted.') : '') + step('is-now', test === 'going' ? 'Sending test payment' : 'Checking for payments', test === 'going' ? '' : '2:41 pm', test === 'going' ? 'This takes a few seconds.' : 'Checked every minute. This page updates by itself.') + step('is-next', 'Payments appear here', '');
     $('#acts').innerHTML = long
-      ? `<button class="ui-btn ui-btn--primary" data-do="connect">Reconnect</button>${test === 'failed' ? '' : '<button class="ui-btn" data-do="test"><span>Send a test payment</span></button>'}`
+      ? `<button class="ui-btn ui-btn--primary" data-do="connect"><span>Reconnect</span></button>${test === 'failed' ? '' : '<button class="ui-btn" data-do="test"><span>Send a test payment</span></button>'}`
       : test === 'ok' ? '' : `<button class="ui-btn" data-do="test" ${test === 'going' ? 'aria-busy="true"' : ''}><span>Send a test payment</span></button><span class="ui-small ui-muted">Free, takes a few seconds</span>`;
     $('#acts').hidden = !$('#acts').children.length;
     if (focus) $('#w-title').focus({ focusVisible: false });
   }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-do]'); if (!b || b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', true); clearTimeout(timer);
-    if (b.dataset.do === 'connect') timer = setTimeout(() => { mode = 'waiting'; test = null; since = '2:41 pm'; draw(true); note('Account reconnected', { kind: 'good' }); }, 1300);
+    if (b.dataset.do === 'connect') timer = setTimeout(() => { mode = 'waiting'; again = true; test = null; since = '2:41 pm'; draw(true); note('Account reconnected', { kind: 'good' }); }, 1300);
     else if (mode === 'long') timer = setTimeout(() => { test = 'failed'; draw(); $('[data-do="connect"]').focus({ focusVisible: false }); ui.say('Test payment failed. Reconnect.'); }, 1800);
     else {
-      test = 'going'; draw(); ui.say('Test payment sent');
+      test = 'going'; draw(); $('[data-do="test"]').focus({ focusVisible: false }); ui.say('Test payment sent');
       timer = setTimeout(() => { test = 'ok'; draw(true); ui.say('Test payment arrived. The connection works.');
         /* and a while later the real thing, whether or not anybody is looking */
         timer = setTimeout(() => { const here = $('#wait').contains(document.activeElement); mode = 'arrived'; draw(); if (here) $('#news').focus({ focusVisible: false, preventScroll: true }); ui.say('Your first payment is in: $140.00 from Rosa Lindqvist'); }, 9000); }, 3000);

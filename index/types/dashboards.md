@@ -116,7 +116,7 @@ Figures in two by two. The chart labels every second day. The table keeps the na
 - Dashboard with tabs by area (`dashboards/dashboard-with-tabs-by-area`): One tab per area, such as Money or Teachers, under one shared period. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/dashboard-with-tabs-by-area.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/dashboard-with-tabs-by-area.jpg)
 - Cross-filter dashboard (`dashboards/press-to-narrow`): Press a bar in one chart and all the other charts show only that. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/press-to-narrow.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/press-to-narrow.jpg)
 - analytics-screen/overview-that-opens (not in the index yet)
-- Stat tiles as filters (`stat-tiles/press-to-filter`): Tiles above a list count its rows and filter them. Several can be on, and pressing again lets go. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/press-to-filter.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/press-to-filter.jpg)
+- Stat tiles as filters (`stat-tiles/press-to-filter`): Tiles above a list count its rows. Press one to show only those rows. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/press-to-filter.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/press-to-filter.jpg)
 
 ### 2. Task-first dashboard (`dashboards/what-needs-you`)
 
@@ -436,7 +436,7 @@ Charts under each other, rows 44 px high. The line with the figure and chips sta
 - KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail.jpg)
 - table-filters/panel-at-the-side (not in the index yet)
 - analytics-screen/one-question (not in the index yet)
-- Stat tiles as filters (`stat-tiles/press-to-filter`): Tiles above a list count its rows and filter them. Several can be on, and pressing again lets go. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/press-to-filter.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/press-to-filter.jpg)
+- Stat tiles as filters (`stat-tiles/press-to-filter`): Tiles above a list count its rows. Press one to show only those rows. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/press-to-filter.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/press-to-filter.jpg)
 
 ### 6. Table of all locations (`dashboards/table-of-all-locations`)
 
@@ -714,7 +714,7 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md)
-- Figures and stat tiles (`stat-tiles`): See the few numbers that matter, whether they are good, and what is behind them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md)
+- Figures and stat tiles (`stat-tiles`): Show a few key numbers and whether they are good. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md)
 - trend-charts (not in the index yet)
 - bar-share-charts (not in the index yet)
 - date-ranges (not in the index yet)

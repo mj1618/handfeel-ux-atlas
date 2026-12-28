@@ -452,7 +452,7 @@ This is the phone form. On a wide screen use the command palette or the action p
 
 - Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/sheet-from-below.jpg)
 - Bottom sheet with snap points (`drawers/half-open-sheet`): Drag it to one of three heights, so a list and a map share the screen. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/half-open-sheet.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/half-open-sheet.jpg)
-- phone-navigation/bottom-bar (not in the index yet)
+- Bottom tab bar (`phone-navigation/bottom-bar`): Three to five main places in a fixed bar at the bottom, always in view. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/bottom-bar.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/bottom-bar.jpg)
 
 ### 6. AI command bar (`launchers/ask-bar`)
 
@@ -663,7 +663,7 @@ Not separate options. Vary these yourself.
 - Menus (`menus`): Let people see what they can do with something, and do it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md)
 - Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
 - text-editors (not in the index yet)
-- phone-navigation (not in the index yet)
+- Phone navigation (`phone-navigation`): Let people get to the main parts of an app on a phone. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md)
 
 ## Sources
 

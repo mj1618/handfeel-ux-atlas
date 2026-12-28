@@ -73,9 +73,9 @@
   const at = (place) => box.filter((m) => m.place === place);
   const row = (m) => { const i = box.indexOf(m); return `<li><div class="ui-list__row"><span class="ui-avatar ui-avatar--${m.av[1]}" aria-hidden="true">${m.av[0]}</span><div class="ui-list__main"><span class="who"><b tabindex="-1" id="m${i}">${m.who}</b><span class="ui-small ui-muted">${m.place === 'later' ? `back on ${m.until}` : `today, ${m.when}`}</span></span><p>${m.text}</p>${m.reply ? `<p class="mine">You: ${ui.escape(m.reply)}</p>` : ''}${
     m.open ? `<form data-send="${i}"><textarea class="ui-textarea" id="reply" aria-label="Reply to ${m.who}">${ui.escape(m.draft ?? '')}</textarea><div class="ui-row"><button class="ui-btn ui-btn--primary" type="submit">Send reply</button><button class="ui-btn" type="button" data-do="shut" data-i="${i}">Cancel</button></div></form>`
-    : `<div class="acts">${m.place === 'now' ? `<button class="ui-btn ui-btn--sm" data-do="open" data-i="${i}">Reply</button><button class="ui-btn ui-btn--sm" data-do="later" data-i="${i}">Snooze</button><button class="ui-btn ui-btn--sm" data-do="settle" data-i="${i}">Mark as done</button>` : `<button class="ui-btn ui-btn--sm" data-do="now" data-i="${i}">${m.place === 'later' ? 'Reopen' : 'Reopen'}</button>`}</div>`}</div></div></li>`; };
+    : `<div class="acts">${m.place === 'now' ? `<button class="ui-btn ui-btn--sm" data-do="open" data-i="${i}">Reply</button><button class="ui-btn ui-btn--sm" data-do="later" data-i="${i}">Snooze</button><button class="ui-btn ui-btn--sm" data-do="settle" data-i="${i}">Mark as done</button>` : `<button class="ui-btn ui-btn--sm" data-do="now" data-i="${i}">Reopen</button>`}</div>`}</div></div></li>`; };
   function draw() {
-    for (const p of ['now', 'later', 'past']) { $('#l-' + p).innerHTML = at(p).map(row).join(''); $('#n-' + p).textContent = p === 'past' ? at(p).length + 9 : at(p).length; }
+    for (const p of ['now', 'later', 'past']) { $('#l-' + p).innerHTML = at(p).map(row).join(''); $('#n-' + p).textContent = at(p).length; }
     $('#no-later').hidden = !!at('later').length;
     const left = at('now').length, later = at('later'); $('#done').hidden = !!left; $('#back').hidden = !later.length; $('#back button').textContent = later.length > 1 ? 'Show them now' : 'Show it now';
     document.title = left ? `(${left}) Messages` : 'Messages';
@@ -84,9 +84,9 @@
   }
   /* Every move can be taken back. When the last one goes, the result takes its place and gets the focus. */
   function move(m, to, text) {
-    const was = { ...m }; Object.assign(m, { open: false }, to); draw(); const none = !at('now').length;
+    const was = { ...m }, tab = $('[role="tab"][aria-selected="true"]'); Object.assign(m, { open: false }, to); draw(); const none = !at('now').length;
     if ($('#t-now').getAttribute('aria-selected') === 'true') (none ? $('#d-title') : $('#m' + box.indexOf(at('now')[0])))?.focus({ focusVisible: false });
-    note(text, { action: 'Undo', onAction: () => { Object.assign(m, { reply: null, until: null }, was); draw(); ($('#reply') ?? $('#m' + box.indexOf(m)))?.focus({ focusVisible: false }); } });
+    note(text, { action: 'Undo', onAction: () => { Object.assign(m, { reply: null, until: null }, was); draw(); tab?.click(); ($('#reply') ?? $('#m' + box.indexOf(m)))?.focus({ focusVisible: false }); } });
   }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-do]'); if (!b) return; const m = box[b.dataset.i], first = m.who.split(' ')[0];
@@ -97,10 +97,10 @@
     })[b.dataset.do]();
   });
   document.addEventListener('submit', (e) => { e.preventDefault(); const m = box[e.target.dataset.send], text = $('#reply').value.trim(); if (!text) return $('#reply').focus(); m.draft = text; move(m, { place: 'past', reply: text, at: '2:41 pm' }, `Reply sent to ${m.who.split(' ')[0]}`); });
-  $('#back button').onclick = () => { at('later').forEach((m) => Object.assign(m, { place: 'now', until: null })); draw(); $('#m' + box.indexOf(at('now')[0])).focus({ focusVisible: false }); };
+  $('#back button').onclick = () => { const back = at('later'), was = back.map((m) => m.until); back.forEach((m) => Object.assign(m, { place: 'now', until: null })); draw(); $('#m' + box.indexOf(back[0])).focus({ focusVisible: false }); note(back.length > 1 ? `${back.length} messages reopened` : 'Reopened', { action: 'Undo', onAction: () => { back.forEach((m, i) => Object.assign(m, { place: 'later', until: was[i], open: false })); draw(); $('#t-now').click(); $('#d-title').focus({ focusVisible: false }); } }); };
   /* Something new: it takes the place of the quiet, without taking the focus */
   if (state === 'new-arrives') setTimeout(() => { box.unshift({ who: 'Jonah Petrakis', av: ['JP', 4], when: '2:41 pm', text: 'Can I return a hat that does not fit?', place: 'now' }); draw(); ui.say('New message from Jonah Petrakis'); }, 2500);
-  draw(); if (state === 'new-arrives') $('#d-text').textContent += ' One arrives in a moment.';
+  draw();
 </script>
 </body>
 </html>

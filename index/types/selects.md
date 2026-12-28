@@ -405,7 +405,7 @@ Not columns: one level per screen in a sheet that keeps one height (74% of the s
 
 **The same job elsewhere**
 
-- phone: One level per screen, with a back arrow and the way so far under the title. See phone-navigation/one-list-then-in (not in the index yet)
+- phone: One level per screen, with a back arrow and the way so far under the title. See Menu as the home screen (`phone-navigation/one-list-then-in`): The first screen is a list of all places. Each one opens full screen, with Back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/one-list-then-in.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/one-list-then-in.jpg)
 - tablet: Upright: two columns, the current one and the one before. Sideways: as on a computer.
 - tv: Two columns at a time. Right goes deeper, Left goes back, and the way so far stands at the top.
 - kiosk: One level per screen in large tiles, the steps on top, each of them a way back.
@@ -511,7 +511,7 @@ The same tree in a sheet of 80% of the screen, with search on top. Rows are 48 p
 
 - Cascading select (`selects/column-by-column`): Pick a level and the next one opens in a column beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/column-by-column.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/column-by-column.jpg)
 - Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
-- Checkbox dropdown with a count (`multi-selects/ticks-with-a-count`): Closed, it is one line that says "6 groups chosen". Open, it is a searchable list of ticks that stays open. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
+- Checkbox dropdown (`multi-selects/ticks-with-a-count`): Closed, it says "6 people selected". Open, it is a searchable list of checkboxes. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
 - trees-reordering/folders-that-open (not in the index yet)
 - tree-tables (not in the index yet)
 
@@ -560,7 +560,7 @@ Not separate options. Vary these yourself.
 - Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
 - Search and pick fields (`comboboxes`): Find one record or person in a long list by typing a little, and pick it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md)
 - Radio groups and choice cards (`choice-lists`): Choose one of a few options with everything needed to decide in view. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md)
-- Multi-selects, tags and recipients (`multi-selects`): Pick several from a list, or label something, without losing track of what is chosen. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md)
+- Multi-selects and tag inputs (`multi-selects`): Let someone pick several things from a list, and see what they picked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md)
 - saving-changes (not in the index yet)
 - description-lists (not in the index yet)
 

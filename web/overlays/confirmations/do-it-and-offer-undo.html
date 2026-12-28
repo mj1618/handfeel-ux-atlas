@@ -11,86 +11,82 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   body { background: var(--surface); }
-  .station { max-width: 960px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); }
-  .station__name { display: flex; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-5); color: var(--text-muted); }
-  .station h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
-  .station__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 40px; margin-bottom: var(--sp-3); }
-  .shows { table-layout: fixed; }
-  .shows .c-check { width: 40px; } .shows .c-air { width: 25%; } .shows .c-rec { width: 116px; } .shows .c-act { width: 56px; }
-  .shows td:last-child { text-align: right; padding-right: 8px; }
-  .shows td[data-m="title"] { padding-block: 7px; }
-  .shows .also { display: none; }
+  .page { max-width: 800px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); }
+  .page h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .page__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 40px; margin-bottom: var(--sp-3); }
+  .projects { table-layout: fixed; }
+  .projects .c-check { width: 40px; } .projects .c-due { width: 25%; } .projects .c-tasks { width: 116px; } .projects .c-act { width: 56px; }
+  .projects td:last-child { text-align: right; padding-right: 8px; }
+  .projects td[data-m="title"] { padding-block: 7px; }
+  .projects .also { display: none; }
   .why p { margin: 0; } .why p + p { margin-top: 4px; color: var(--text-muted); }
   @container ui-table (max-width: 640px) {
-    .shows td.act { display: block; grid-column: 3; grid-row: 1 / span 2; }
-    .shows .also { display: inline; } .ui-table--reflow.shows td[data-m="title"] { padding: 0; }
-    .ui-table--reflow.shows tbody tr { padding-inline: 0; min-height: 68px; }
-    .shows:not([data-ui-select]) tbody tr { column-gap: 0; } .shows:not([data-ui-select]) td.act { padding-left: 14px; }
+    .projects td.act { display: block; grid-column: 3; grid-row: 1 / span 2; }
+    .projects .also { display: inline; } .ui-table--reflow.projects td[data-m="title"] { padding: 0; }
+    .ui-table--reflow.projects tbody tr { padding-inline: 0; min-height: 68px; }
+    .projects:not([data-ui-select]) tbody tr { column-gap: 0; } .projects:not([data-ui-select]) td.act { padding-left: 14px; }
   }
-  @media (max-width: 640px) { .station { padding: var(--sp-4) var(--sp-4) var(--sp-8); } .station__name { margin-bottom: var(--sp-3); } }
+  @media (max-width: 640px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-8); } }
   /* The bar takes the place of the table's head. On a phone it floats above the thumb. */
   .list { position: relative; }
   .list > .ui-bulk { position: absolute; inset: -6px 0 auto; z-index: 3; }
   .list > .ui-bulk p { margin: 0; flex: 1; min-width: 0; }
-  @media (max-width: 640px) { .list > .ui-bulk { position: fixed; inset: auto 12px 12px; height: auto; min-height: 56px; padding-block: 6px; box-shadow: var(--shadow); } .station { padding-bottom: 88px; } }
+  @media (max-width: 640px) { .list > .ui-bulk { position: fixed; inset: auto 12px 12px; height: auto; min-height: 56px; padding-block: 6px; box-shadow: var(--shadow); } .page { padding-bottom: 88px; } }
   /* The deleted row keeps its place and says so, so nothing slides under the pointer. */
-  .shows tr.is-gone > td { height: 0; padding: 0; }
+  .projects tr.is-gone > td { height: 0; padding: 0; }
   .gone { display: flex; align-items: center; gap: var(--sp-3); height: var(--was, 52px); padding: 0 var(--sp-3) 0 52px; overflow: hidden; background: var(--bg); color: var(--text-muted); transition: height var(--dur-2) var(--ease-out); }
   .gone p { margin: 0; min-width: 0; } .gone b { color: var(--text); font-weight: var(--fw-medium); }
   .gone.is-closing { height: 0; }
-  .ui-table.shows tr.is-back { background: var(--wash-accent); } .shows tr { transition: background-color var(--dur-3); }
-  .shows .ui-error { margin-top: 2px; }
+  .ui-table.projects tr.is-back { background: var(--wash-accent); } .projects tr { transition: background-color var(--dur-3); }
+  .projects .ui-error { margin-top: 2px; }
   .bin .ui-list__row { align-items: flex-start; padding-block: 12px; } .bin .ui-list__end { min-height: 36px; }
-  @container ui-table (max-width: 640px) { .ui-table--reflow.shows tr.is-gone { display: block; padding: 0; min-height: 0; } .ui-table--reflow.shows tr.is-gone > td { display: block; height: auto; } .gone { padding-left: 34px; } }
+  @container ui-table (max-width: 640px) { .ui-table--reflow.projects tr.is-gone { display: block; padding: 0; min-height: 0; } .ui-table--reflow.projects tr.is-gone > td { display: block; height: auto; } .gone { padding-left: 34px; } }
 </style>
 </head>
 <body>
-<main class="station">
-  <p class="station__name"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">E</span>Ember Lane Radio</p>
-  <div class="station__head"><h1 tabindex="-1">Shows</h1><button type="button" class="ui-btn" data-ui-dialog="bin">Deleted shows <span class="ui-count" id="binCount"></span></button></div>
+<main class="page">
+  <div class="page__head"><h1 tabindex="-1">Projects</h1><button type="button" class="ui-btn" data-ui-dialog="bin">Deleted projects <span class="ui-count" id="binCount"></span></button></div>
   <div class="list">
-  <div class="ui-bulk" id="bulk" data-ui-cover hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select every show"><b data-ui-count></b><span class="ui-bulk__sep"></span><button type="button" class="ui-btn ui-btn--sm" id="deletePicked">Delete</button></div>
+  <div class="ui-bulk" id="bulk" data-ui-cover hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select every project"><b data-ui-count></b><span class="ui-bulk__sep"></span><button type="button" class="ui-btn ui-btn--sm" id="deletePicked">Delete</button></div>
   <div class="ui-bulk" id="told" hidden></div>
-  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow shows" data-ui-select="bulk">
-    <thead><tr><th class="c-check is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select every show"></th><th class="c-show">Show</th><th class="c-air">On air</th><th class="c-rec is-num">Recordings</th><th class="c-act"><span class="ui-sr">Delete</span></th></tr></thead>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow projects" data-ui-select="bulk">
+    <thead><tr><th class="c-check is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select every project"></th><th class="c-name">Project</th><th class="c-due">Due</th><th class="c-tasks is-num">Tasks</th><th class="c-act"><span class="ui-sr">Delete</span></th></tr></thead>
     <tbody id="rows"></tbody>
   </table></div></div>
 </main>
-<div class="ui-popover why" id="why" popover aria-label="Why it cannot be deleted"><p>Only Northlight Network can delete this show.</p><p>They share it with 14 stations.</p></div>
-<dialog class="ui-dialog ui-dialog--drawer bin" id="bin"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Deleted shows</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
-  <div class="ui-dialog__body"><p>Kept for 30 days with all their recordings.</p><ul class="ui-list ui-list--flush" id="binList"></ul></div></dialog>
+<div class="ui-popover why" id="why" popover aria-label="Why it cannot be deleted"><p>Only Head office can delete this project.</p><p>They share it with 14 teams.</p></div>
+<dialog class="ui-dialog ui-dialog--drawer bin" id="bin"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Deleted projects</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p>Kept for 30 days with all their tasks.</p><ul class="ui-list ui-list--flush" id="binList"></ul></div></dialog>
 <script>
-  /* ---- The station's shows. The same list and the same job in every option of this type: delete a show. ---- */
-  const SHOWS = [
-    { id: 'plumber', name: 'Ask a Plumber', by: 'Dougal Petrie', air: 'Wednesdays, 12:30 pm', recs: 67, hours: 34, fans: 240, notes: 3, mail: 118, next: { day: '30 December', guests: [] } },
-    { id: 'dust', name: 'Dust and Vinyl', by: 'Ignatius Fairweather', air: 'Not on air yet', recs: 0, hours: 0, fans: 0, notes: 0, mail: 0 },
-    { id: 'archive', name: 'Ember Lane 2009 to 2019', by: 'Station archive', air: 'Off air since 2019', recs: 1204, hours: 1310, fans: 0, notes: 0, mail: 0 },
-    { id: 'harbour', name: 'Harbour Breakfast', by: 'Bettina Okonkwo', air: 'Weekdays, 6:00 am', recs: 312, hours: 780, fans: 1940, notes: 6, mail: 402, next: { day: '29 December', guests: [] } },
-    { id: 'kettle', name: 'The Late Kettle', by: 'Ignatius Fairweather', air: 'Fridays, 9:00 pm', recs: 41, hours: 38, fans: 186, notes: 12, mail: 64, next: { day: '1 January', guests: ['Odette Varga', 'Samir Haddad'] } },
-    { id: 'ferry', name: 'Letters from the Night Ferry, Read Aloud by the People Who Wrote Them', code: 'night-ferry', by: 'Philippa Vandersteen-Achebe', air: 'Sundays, 10:00 pm', recs: 19, hours: 9, fans: 88, notes: 2, mail: 31, next: { day: '3 January', guests: [] } },
-    { id: 'news', name: 'News on the Hour', by: 'Northlight Network', air: 'Every hour', recs: 2208, locked: true },
-    { id: 'soul', name: 'Soul Cellar', by: 'Marisol Quintero', air: 'Saturdays, 7:00 pm', recs: 128, hours: 250, fans: 655, notes: 4, mail: 97, next: { day: '2 January', guests: ['Tomasz Wren'] } },
+  /* ---- A team's projects. The same list and the same job in every option of this type: delete a project. ---- */
+  const PROJECTS = [
+    { id: 'catalogue', name: 'Autumn catalogue', by: 'Daniel Petrie', due: '30 January', tasks: 67, open: 34, people: 6, files: 3, hours: 118, meeting: { day: '30 December', guests: [] } },
+    { id: 'brand', name: 'Brand guidelines', by: 'Head office', due: 'No end date', tasks: 208, locked: true },
+    { id: 'survey', name: 'Customer survey', by: 'Bettina Okonkwo', due: '14 March', tasks: 312, open: 78, people: 19, files: 6, hours: 402, meeting: { day: '6 January', guests: ['Thomas Wren'] } },
+    { id: 'app', name: 'Mobile app', by: 'James Fairweather', due: '27 March', tasks: 41, open: 12, people: 8, files: 12, hours: 64, meeting: { day: '5 January', guests: ['Maya Cohen', 'Samir Haddad'] } },
+    { id: 'office', name: 'Office move', by: 'James Fairweather', due: 'No date yet', tasks: 0, open: 0, people: 0, files: 0, hours: 0 },
+    { id: 'translation', name: 'Translation of the help centre into French, German and Spanish', code: 'help-centre', by: 'Philippa Vandersteen-Achebe', due: '8 May', tasks: 19, open: 9, people: 4, files: 2, hours: 31, meeting: { day: '8 January', guests: [] } },
   ];
-  const show = (id) => SHOWS.find((s) => s.id === id), $ = (sel, at = document) => at.querySelector(sel), $$ = (sel, at = document) => [...at.querySelectorAll(sel)];
+  const project = (id) => PROJECTS.find((s) => s.id === id), $ = (sel, at = document) => at.querySelector(sel), $$ = (sel, at = document) => [...at.querySelectorAll(sel)];
   const count = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
   const esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const state = ui.state;
 
-  /* A row. A show that others own has a lock with the reason in place of the bin. */
-  const cells = (s, { pick, air, act } = {}) => `${pick ? `<td class="is-check" data-m="check"><input class="ui-check" type="checkbox" value="${s.id}" aria-label="Select ${esc(s.name)}"></td>` : ''}
+  /* A row. A project that others own has a lock with the reason in place of the bin. */
+  const cells = (s, { pick, due, act } = {}) => `${pick ? `<td class="is-check" data-m="check"><input class="ui-check" type="checkbox" value="${s.id}" aria-label="Select ${esc(s.name)}"></td>` : ''}
     <td data-m="title"><span class="ui-two ui-two--wrap"><span>${esc(s.name)}</span><small>${esc(s.by)}</small></span></td>
-    <td data-m="meta">${air ?? `${s.air}<span class="also">, ${count(s.recs, 'recording')}</span>`}</td><td class="is-num">${s.recs.toLocaleString('en-AU')}</td>
+    <td data-m="meta">${due ?? `${/^\d/.test(s.due) ? '<span class="also">Due </span>' : ''}${s.due}<span class="also">, ${count(s.tasks, 'task')}</span>`}</td><td class="is-num">${s.tasks.toLocaleString('en-AU')}</td>
     <td class="act">${act ?? (s.locked ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-popover="why" data-ui-align="end" aria-label="Why ${esc(s.name)} cannot be deleted">${ui.icon('lock')}</button>` : `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-delete="${s.id}" data-ui-tip="Delete" aria-label="Delete ${esc(s.name)}">${ui.icon('trash')}</button>`)}</td>`;
 
   /* ---- Do it, offer undo ---- */
   const STAY = 10000, GUARD = 400; // how long the line stays, and how long Undo ignores a second press
-  const EARLIER = { id: 'leftovers', name: 'Breakfast Leftovers', by: 'Bettina Okonkwo', air: 'Saturdays, 9:00 am', recs: 29 };
+  const EARLIER = { id: 'fair', name: 'Trade fair stand', by: 'Bettina Okonkwo', due: 'Finished', tasks: 29 };
   const bin = [{ s: EARLIER, when: '19 December by Bettina', until: '18 January' }];
   const rows = $('#rows'), told = $('#told'), bulk = $('#bulk'), rowOf = (id) => $(`tr[data-id="${id}"]`, rows);
   let failNext = false, clock = 0, busy = false, last = null;
 
   const live = (s) => cells(s, { pick: true });
-  rows.innerHTML = SHOWS.map((s) => `<tr data-id="${s.id}">${live(s)}</tr>`).join('');
+  rows.innerHTML = PROJECTS.map((s) => `<tr data-id="${s.id}">${live(s)}</tr>`).join('');
 
   /* Lines close together, 10 seconds after the pointer and the focus have left the list. */
   const inUse = () => $('.list').matches(':hover:not(.by-touch)') || $('.gone', rows)?.closest('table').contains(document.activeElement) && document.activeElement !== document.body || told.contains(document.activeElement);
@@ -104,7 +100,7 @@
 
   function paintBin() {
     $('#binCount').textContent = bin.filter((b) => !b.back).length;
-    $('#binList').innerHTML = bin.map((b, i) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${esc(b.s.name)}</span><small>${count(b.s.recs, 'recording')}. Deleted ${b.when}, erased on ${b.until}.</small></span><span class="ui-list__end">${b.back ? '<span class="ui-muted">Back in Shows</span>' : `<button type="button" class="ui-btn ui-btn--sm" data-restore="${i}" aria-label="Restore ${esc(b.s.name)}">Restore</button>`}</span></li>`).join('') || '<li class="ui-muted">Nothing here.</li>';
+    $('#binList').innerHTML = bin.map((b, i) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${esc(b.s.name)}</span><small>${count(b.s.tasks, 'task')}. Deleted ${b.when}, erased on ${b.until}.</small></span><span class="ui-list__end">${b.back ? '<span class="ui-muted">Back in Projects</span>' : `<button type="button" class="ui-btn ui-btn--sm" data-restore="${i}" aria-label="Restore ${esc(b.s.name)}">Restore</button>`}</span></li>`).join('') || '<li class="ui-muted">Nothing here.</li>';
   }
   function paintLine(s) {
     const tr = rowOf(s.id), was = tr.offsetHeight;
@@ -118,23 +114,23 @@
   }
 
   function remove(ids, byKey) {
-    const going = ids.map(show).filter((s) => !s.locked), staying = ids.map(show).filter((s) => s.locked), at = performance.now();
-    if (!going.length) { say2(`${staying[0].name} stays: only Northlight Network can delete it.`); return; }
+    const going = ids.map(project).filter((s) => !s.locked), staying = ids.map(project).filter((s) => s.locked), at = performance.now();
+    if (!going.length) { say2(`${staying[0].name} stays: only Head office can delete it.`); return; }
     going.forEach((s) => { paintLine(s); bin.unshift({ s, when: 'just now by you', until: '27 January' }); });
     last = { ids: going.map((s) => s.id), at }; paintBin(); clearPicks();
-    if (ids.length > 1) say2(`<b>${count(going.length, 'show')} deleted.</b>${staying.length ? ' News on the Hour stays: it is run by Northlight.' : ''}`, 'Undo all');
+    if (ids.length > 1) say2(`<b>${count(going.length, 'project')} deleted.</b>${staying.length ? ' Brand guidelines stays: it is run by Head office.' : ''}`, 'Undo all');
     else told.hidden = true;
-    ui.say(`${going.length > 1 ? `${going.length} shows` : going[0].name} deleted. Undo is available.`);
+    ui.say(`${going.length > 1 ? `${going.length} projects` : going[0].name} deleted. Undo is available.`);
     if (byKey) $(ids.length > 1 ? '#told .ui-btn' : `[data-undo="${going[0].id}"]`)?.focus();
     startClock();
     if (failNext) { failNext = false; wait(900).then(() => { going.forEach((s) => { if (rowOf(s.id).matches('.is-gone')) { drop(s.id); paintBack(s, true); } }); told.hidden = true; $('thead').style.visibility = ''; paintBin(); ui.say(`${going[0].name} was not deleted. We could not reach the server.`); }); }
   }
   const drop = (id) => { const i = bin.findIndex((b) => b.s.id === id && !b.back); if (i >= 0) bin.splice(i, 1); };
   function undo(ids, byKey) {
-    ids.forEach((id) => { if (rowOf(id).matches('.is-gone')) { drop(id); paintBack(show(id)); } });
+    ids.forEach((id) => { if (rowOf(id).matches('.is-gone')) { drop(id); paintBack(project(id)); } });
     if (!$('.gone', rows)) told.hidden = true;
     if (told.hidden) $('thead').style.visibility = '';
-    paintBin(); last = null; ui.say(`${ids.length > 1 ? `${ids.length} shows are` : `${show(ids[0]).name} is`} back.`);
+    paintBin(); last = null; ui.say(`${ids.length > 1 ? `${ids.length} projects are` : `${project(ids[0]).name} is`} back.`);
     if (byKey) $('[data-delete]', rowOf(ids[0]))?.focus();
   }
   function say2(html, action) {
@@ -152,19 +148,19 @@
     else if (b.id === 'undoAll' && !fresh) undo(last?.ids ?? $$('.is-gone', rows).map((r) => r.dataset.id), key);
     else if (b.dataset.restore) {
       const it = bin[b.dataset.restore]; it.back = true; paintBin(); $('#bin [data-ui-close]').focus({ focusVisible: false });
-      if (!rowOf(it.s.id)) { SHOWS.push(it.s); rowOf('dust').insertAdjacentHTML('beforebegin', `<tr data-id="${it.s.id}"></tr>`); }
-      paintBack(it.s); ui.say(`${it.s.name} is back in Shows.`);
+      if (!rowOf(it.s.id)) { PROJECTS.push(it.s); rowOf('translation').insertAdjacentHTML('beforebegin', `<tr data-id="${it.s.id}"></tr>`); }
+      paintBack(it.s); ui.say(`${it.s.name} is back in Projects.`);
     }
   });
   document.addEventListener('mousedown', (e) => { if (last && performance.now() - last.at < GUARD) e.preventDefault(); }); // the second half of a double-click selects no words
   document.addEventListener('keydown', (e) => { if (last && ui.isKey(e, 'mod+z') && !e.target.matches('input:not([type=checkbox]), textarea')) { e.preventDefault(); undo(last.ids.filter((id) => rowOf(id).matches('.is-gone')), true); } });
 
   /* ---- States ---- */
-  if (state === 'default' || state === 'done') { paintLine(show('kettle')); bin.unshift({ s: show('kettle'), when: 'just now by you', until: '27 January' }); last = { ids: ['kettle'], at: -1e4 }; addEventListener('pointermove', startClock, { once: true }); addEventListener('keydown', startClock, { once: true }); }
-  if (state === 'undone') { paintBack(show('kettle')); }
-  if (state === 'many') remove(SHOWS.filter((s) => s.id !== 'harbour').map((s) => s.id));
-  if (state === 'failed') { paintBack(show('kettle'), true); }
-  if (state === 'expired') { rowOf('kettle').className = 'is-gone'; rowOf('kettle').hidden = true; bin.unshift({ s: show('kettle'), when: '2 minutes ago by you', until: '27 January' }); addEventListener('DOMContentLoaded', () => ui.open('bin', $('[data-ui-dialog="bin"]'))); }
+  if (state === 'default' || state === 'done') { paintLine(project('app')); bin.unshift({ s: project('app'), when: 'just now by you', until: '27 January' }); last = { ids: ['app'], at: -1e4 }; addEventListener('pointermove', startClock, { once: true }); addEventListener('keydown', startClock, { once: true }); }
+  if (state === 'undone') { paintBack(project('app')); }
+  if (state === 'many') remove(PROJECTS.filter((s) => s.id !== 'survey').map((s) => s.id));
+  if (state === 'failed') { paintBack(project('app'), true); }
+  if (state === 'expired') { rowOf('app').className = 'is-gone'; rowOf('app').hidden = true; bin.unshift({ s: project('app'), when: '2 minutes ago by you', until: '27 January' }); addEventListener('DOMContentLoaded', () => ui.open('bin', $('[data-ui-dialog="bin"]'))); }
   paintBin();
 </script>
 </body>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email-first sign-in</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The form is the page: one card in the middle */
+  .door { --h-lg: 44px; min-height: 100dvh; display: grid; justify-items: center; align-content: start; padding: 56px 20px 24px; }
+  .door__side { width: 100%; max-width: 432px; display: flex; flex-direction: column; }
+  body { background: var(--bg); }
+  .box { padding: 32px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 4px); background: var(--surface); }
+  .brand { white-space: nowrap; display: flex; align-items: center; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .brand svg { width: 28px; height: 28px; flex: none; border-radius: 7px; background: var(--primary); color: var(--on-primary); }
+  .step { display: grid; gap: 20px; margin-top: 24px; }
+  .step :is(.ui-input, .ui-control):not(.ui-input--code) { font-size: var(--fs-16); } .step .ui-btn--lg { font-size: 15px; }
+  .step h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; outline: 0; }
+  .step h1 + p { margin: 6px 0 0; color: var(--text-muted); text-wrap: pretty; }
+  .step form { display: grid; gap: 16px; }
+  .step p { margin: 0; text-wrap: pretty; }
+  .step .ui-error, .slot { min-height: 18px; }
+  .slot { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .slot--warn { color: var(--warn); }
+  .between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  form > .between { margin-top: -8px; }
+  .foot { color: var(--text-muted); }
+  .textbtn { position: relative; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+  .textbtn::before { content: ""; position: absolute; inset: -4px -2px; }
+  .long { overflow-wrap: anywhere; }
+  .ui-btn[aria-busy="true"] { color: transparent; }
+  .you { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border-radius: var(--r-md); background: var(--bg); }
+  .you > .ui-icon { color: var(--text-muted); }
+  .you > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .try { padding-top: 12px; display: flex; justify-content: center; color: var(--text-muted); font-size: var(--fs-13); }
+  .try .ui-btn { color: var(--text-muted); }
+  #tries { max-width: min(340px, calc(100vw - 32px)); }
+  @media (max-width: 480px) { .door { padding: 0; background: var(--surface); } .door__side { min-height: 100dvh; } .box { padding: 24px 20px; border: 0; border-radius: 0; } .try { margin-top: auto; padding-bottom: 12px; } }
+
+  /* Inside: the page that was asked for */
+  .in { min-height: 100dvh; background: var(--surface); }
+  .in .ui-navbar { display: flex; }
+  .in main { max-width: 760px; margin: 0 auto; padding: 40px 24px 56px; display: grid; gap: 28px; }
+  .in h1 { margin: 0; font-size: var(--fs-32); line-height: 40px; letter-spacing: -.022em; font-weight: var(--fw-strong); outline: 0; }
+  .in h1 + p { margin: 4px 0 0; color: var(--text-muted); }
+  .in__ok { display: flex; gap: 8px; margin: 0; } .in__ok .ui-icon { color: var(--good); }
+  .in__table { overflow-x: auto; }
+  @media (max-width: 640px) { .in .ui-navbar { padding: 0 16px; } .in .ui-navbar__links { display: none; } .in main { padding: 24px 16px 40px; gap: 24px; } .in h1 { font-size: var(--fs-24); line-height: 32px; } }
+
+  .bill { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; } .bill > div { flex: 1 1 260px; min-width: 0; }
+  .in .ui-table :is(th, td):not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; } .in tfoot :is(th, td) { font-weight: var(--fw-strong); border-bottom: 0; } .in tfoot th { text-align: left; }
+  @media (max-width: 480px) { .in .ui-table :is(th, td):nth-child(2) { display: none; } }
+
+  /* Stand-in for the mail program, so the whole way can be tried */
+  .peek { position: fixed; z-index: 6; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 12px; width: 360px; padding: 12px 8px 12px 14px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); animation: ui-rise var(--dur-2) var(--ease-out); }
+  .peek .ui-two { flex: 1; }
+  .letter { display: grid; gap: 16px; } .letter p { margin: 0; } .letter .from { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  @media (max-width: 860px) { .peek { right: 12px; left: 12px; bottom: 12px; width: auto; } }
+
+  /* Stand-in for somebody else's site: another address, another look */
+  .away { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; background: var(--bg); }
+  .away__bar { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); font-size: var(--fs-13); }
+  .away__card { width: min(400px, calc(100% - 32px)); margin: 48px auto; align-self: start; padding: 28px; display: grid; gap: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .away__card h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; outline: 0; } .away__card p { margin: 0; } .away__card ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+  .away__card .ui-btn { --_h: 40px; } .away__acts { display: grid; gap: 8px; }
+  @media (max-width: 640px) { .away__card { margin-top: 24px; padding: 20px; } .away__card .ui-btn { --_h: 44px; } }
+
+  .mean { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div class="door" id="door">
+  <div class="door__side">
+    <div class="box"><div class="brand"><span id="mark" style="display: contents"></span>Plainbook</div><main class="step" id="step"></main></div>
+    <div class="try"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="tries">Things to try in this demo</button><div class="ui-menu" id="tries" popover></div></div>
+  </div>
+</div>
+<div class="in" id="inside" hidden></div>
+<div class="away" id="away" hidden></div>
+<div id="extra"></div>
+<!-- handfeel:component:end -->
+<script>
+  const $ = (s, at = document) => at.querySelector(s), esc = ui.escape, I = ui.icon;
+  const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 10h9M9 16h14M9 22h11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+  const known = { 'anna@keller.example': { name: 'Anna Keller', password: 'quarterly-report' }, 'ben@postbox.example': { name: 'Ben Okafor' }, 'anna@northfield.example': { name: 'Anna Keller' } };
+  const nameOf = (email) => known[email]?.name ?? email.split('@')[0].split(/[._-]+/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+  const letters = (name) => name.split(' ').map((w) => w[0]).slice(0, 2).join('');
+  const now = { email: '', wrong: 0 }; // what this visit remembers
+  const views = {}, acts = {};
+  let timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const every = (fn, ms) => { const t = setInterval(() => fn(() => clearInterval(t)), ms); timers.push(t); };
+  const calm = () => { timers.forEach((t) => { clearTimeout(t); clearInterval(t); }); timers = []; $('#extra').replaceChildren(); };
+
+  /** Puts a step on the page. Focus goes to the field to fill in, otherwise to the title. */
+  function show(name, data = {}) {
+    calm(); Object.assign(now, data); now.view = name;
+    $('#inside').hidden = true; $('#away').hidden = true; $('#door').hidden = false;
+    $('#step').innerHTML = views[name](); land($('#step'));
+  }
+  let first = true;
+  function land(at) {
+    window.scrollTo(0, 0);
+    if (first && window.parent !== window) { first = false; return; } // never take focus from the page around the demo
+    first = false; const to = $('[data-focus]', at) ?? $('h1', at); if (!to) return;
+    if (to.matches('h1')) to.tabIndex = -1; to.focus({ preventScroll: true });
+  }
+  const title = (h, p) => `<header><h1>${h}</h1>${p ? `<p>${p}</p>` : ''}</header>`;
+  const PLACE = 'To see invoice INV-1042';
+
+  const emailField = ({ label = 'Email', focus = false, auto = 'username' } = {}) => `<div class="ui-field"><label class="ui-label" for="email">${label}</label><input class="ui-input" id="email" name="email" type="email" autocomplete="${auto}" autocapitalize="none" spellcheck="false" value="${esc(now.email)}"${focus ? ' data-focus' : ''}></div>`;
+  const passwordField = ({ label = 'Password', focus = false, auto = 'current-password', hint = '' } = {}) => `<div class="ui-field"><label class="ui-label" for="password">${label}</label><div class="ui-control"><input class="ui-input" id="password" name="password" type="password" autocomplete="${auto}" aria-describedby="slot"${focus ? ' data-focus' : ''}><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-reveal="password" aria-label="Show password">${I('eye')}</button></div><p class="slot" id="slot" data-hint="${esc(hint)}">${hint}</p></div>`;
+  const you = (icon = 'mail') => `<div class="you">${I(icon)}<span>${esc(now.email)}</span><button type="button" class="textbtn ui-link" data-do="change">Change<span class="ui-sr"> the address</span></button></div>`;
+
+  /** One message per field, under it, in a line that is always there so the button below does not jump. */
+  function complain(input, text) {
+    const f = input.closest('.ui-field'); $('.ui-error', f)?.remove(); const slot = $('.slot', f); if (slot) slot.hidden = true;
+    f.insertAdjacentHTML('beforeend', `<p class="ui-error" id="${input.id}-error">${I('alert', 'sm')}<span>${text}</span></p>`);
+    input.setAttribute('aria-invalid', true); input.setAttribute('aria-describedby', `${input.id}-error`); input.focus(); window.hf?.announce(text);
+  }
+  function clear(input) {
+    if (!input.hasAttribute('aria-invalid')) return; const f = input.closest('.ui-field'); $('.ui-error', f)?.remove();
+    const slot = $('.slot', f); if (slot) slot.hidden = false; input.removeAttribute('aria-invalid'); if (slot) input.setAttribute('aria-describedby', 'slot'); else input.removeAttribute('aria-describedby');
+  }
+  function readEmail(input) {
+    const v = input.value.trim(); input.value = v;
+    if (!v) { complain(input, 'Enter your email address.'); return null; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { complain(input, 'This needs an @ and an ending, like name@postbox.example.'); return null; }
+    return (now.email = v.toLowerCase());
+  }
+  /** The button turns while we wait, and nothing can be sent twice. */
+  function work(button, then, ms = 900) {
+    button.setAttribute('aria-busy', true); button.closest('form')?.querySelectorAll('input').forEach((i) => { i.readOnly = true; });
+    window.hf?.announce('One moment'); if (then) later(then, ms);
+  }
+  document.addEventListener('submit', (e) => { e.preventDefault(); const b = $('[type=submit]', e.target); if (b.getAttribute('aria-busy') === 'true' || b.getAttribute('aria-disabled') === 'true') return; acts[e.target.dataset.do](e.target, b); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('button[data-do], a[data-do]'); if (!b || b.getAttribute('aria-busy') === 'true') return; e.preventDefault(); acts[b.dataset.do](b, b); });
+  document.addEventListener('input', (e) => e.target.matches('.step input') && clear(e.target));
+  document.addEventListener('keyup', (e) => {
+    const s = $('#slot'); if (e.target.id !== 'password' || !s || !e.getModifierState) return; const on = e.getModifierState('CapsLock');
+    s.textContent = on ? 'Caps Lock is on.' : s.dataset.hint; s.classList.toggle('slot--warn', on);
+  });
+  acts.joinpage = () => ui.toast('Creating an account is its own page: see Sign-up in this index.', { kind: 'info' });
+
+  /** Signed in: straight to the page that was asked for. */
+  function arrive(o = {}) {
+    calm(); $('#door').hidden = true; $('#away').hidden = true; const at = $('#inside'); at.hidden = false;
+    const p = { email: now.email || 'anna@keller.example', note: '', ...o }; p.name ??= nameOf(p.email); 
+    at.innerHTML = `<header class="ui-navbar"><span class="brand">${LOGO}Plainbook</span><div class="ui-navbar__end"><button type="button" class="ui-btn ui-btn--ghost" data-ui-menu="me"><span class="ui-avatar ui-avatar--sm ui-avatar--${p.colour ?? 1}">${letters(p.name)}</span><span class="ui-truncate" style="max-width: min(150px, 32vw)">${esc(p.name)}</span>${I('chevron-down', 'sm')}</button></div></header>
+      <div class="ui-menu" id="me" popover><div class="ui-menu__label long">${esc(p.email)}</div><button class="ui-menu__item" data-do="leave">${I('logout')}<span>Sign out</span></button></div>
+      <main><p class="in__ok" role="status">${I('check-circle')}<span>Signed in as ${esc(p.name)}.${p.note ? ` ${p.note}` : ''}</span></p>${invoice()}</main>`;
+    window.hf?.announce(`Signed in as ${p.name}`); land(at);
+  }
+  acts.leave = () => { if (typeof leaving === 'function') leaving(); else { now.wrong = 0; show(START); } };
+
+  /** "Things to try" under the form: fills in what a person would have typed. */
+  function tries(list) {
+    $('#tries').innerHTML = list.map(([label, hint], i) => `<button class="ui-menu__item" data-try="${i}"><span class="ui-two ui-two--wrap"><span>${label}</span><small>${hint}</small></span></button>`).join('');
+    $('#tries').addEventListener('click', (e) => { const b = e.target.closest('[data-try]'); if (b) setTimeout(list[b.dataset.try][2], 60); });
+  }
+  const fill = (id, v) => { const i = $(`#${id}`); if (i) { i.value = v; clear(i); } };
+
+  let paid = false;
+  const mark = () => (paid ? '<span class="ui-badge ui-badge--good">Paid today</span>' : '<span class="ui-badge ui-badge--warn">Due in 4 days</span>');
+  const invoice = () => `<div class="bill"><div><h1>Invoice INV-1042</h1><p>Bright Dental Studio, due 1 January 2027 <span id="state">${mark()}</span></p></div><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-do="paid">${paid ? 'Undo' : 'Mark as paid'}</button></div>
+      <div class="in__table"><table class="ui-table"><thead><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Amount</th></tr></thead><tbody><tr><td>Website design</td><td>1</td><td>$2,400.00</td></tr><tr><td>Hosting, 12 months</td><td>12</td><td>$360.00</td></tr><tr><td>Support, hours</td><td>5</td><td>$475.00</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td></td><td>$3,235.00</td></tr></tfoot></table></div>`;
+  acts.paid = (b) => { paid = !paid; b.textContent = paid ? 'Undo' : 'Mark as paid'; $('#state').innerHTML = mark(); window.hf?.announce(paid ? 'Marked as paid' : 'Not paid'); };
+
+  /* The mail arrives a moment later in a stand-in for the inbox */
+  function post({ subject, button, code, act, more = '' }) {
+    later(() => {
+      $('#extra').innerHTML = `<div class="peek" role="status"><span class="ui-avatar ui-avatar--1">${I('mail')}</span><span class="ui-two"><span class="ui-strong">${subject}</span><small>Your mail, just now</small></span><button type="button" class="ui-btn ui-btn--sm" data-ui-dialog="letter">Open mail</button></div>
+        <dialog class="ui-dialog" id="letter" aria-labelledby="letter-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="letter-t">${subject}</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close mail">${I('x')}</button></div>
+        <div class="ui-dialog__body letter"><p class="from ui-small long">From Plainbook, hello@plainbook.example<br>To ${esc(now.email)}</p><p style="color: var(--text)">Press the button on the device you asked from. It works once, until ${clock(15)}.</p><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" data-letter="go">${button}</button>${code ? `<p>Or type this code where you asked: <b class="ui-num" style="color: var(--text)">${code}</b></p>` : ''}${more}<p class="ui-small">Did not ask for this? Leave it. Nobody can get in without this mail.</p></div></dialog>`;
+      $('#letter').addEventListener('click', (e) => { const b = e.target.closest('[data-letter]'); if (!b) return; ui.close($('#letter')); act(b.dataset.letter); });
+    }, 1400);
+  }
+  const clock = (plus = 0) => { const t = new Date(Date.now() + plus * 60000); return `${t.getHours()}:${String(t.getMinutes()).padStart(2, '0')}`; };
+
+  views.sent = () => `${title('Check your mail', `If <b class="long">${esc(now.email)}</b> has an account, a link is on its way. It works once, for 15 minutes.`)}<p class="foot">Nothing after a minute? Look in junk mail, or check the address above.</p><button type="button" class="ui-btn ui-btn--lg ui-btn--block" data-do="back">${I('arrow-left')}Back</button>`;
+  function sendLink(back) { now.back = back; show('sent'); post({ subject: 'Your link to sign in', button: 'Sign in to Plainbook', act: () => (typeof linked === 'function' ? linked() : arrive()) }); }
+  acts.back = () => show(now.back);
+  acts.link = (b) => { const i = $('#email'); if (i && i.type !== 'hidden' && !readEmail(i)) return; const back = now.view; work(b, () => sendLink(back), 500); };
+
+  /** Somebody else's page, with its own address. `then` gets the answer that was pressed there. */
+  function away({ site, card, then }) {
+    calm(); $('#door').hidden = true; $('#inside').hidden = true; const at = $('#away'); at.hidden = false;
+    at.innerHTML = `<div class="away__bar">${I('lock', 'sm')}<span class="ui-truncate">${site}</span></div><main class="away__card">${card}</main>`;
+    at.onclick = (e) => { const b = e.target.closest('[data-answer]'); if (!b || b.getAttribute('aria-busy')) return; work(b, () => then(b.dataset.answer), 500); }; land(at);
+  }
+  const START = 'email';
+  const viaMail = 'ben@postbox.example', staff = 'anna@northfield.example';
+  const companies = { 'northfield.example': { name: 'Northfield Group', site: 'signin.northfield.example' } };
+  const madeWith = { [viaMail]: { name: known[viaMail].name, way: 'Postbox Mail', site: 'account.postbox.example' } };
+  const DOMAINS = ['postbox.example', 'postbox.example', 'northfield.example'];
+  const START_P = `${PLACE}.`;
+
+  views.email = () => `${title('Sign in or create an account', START_P)}
+    <form novalidate data-do="next">${emailField({ focus: true })}<div id="mean" class="mean" hidden></div>
+      <input class="ui-sr" type="password" name="ahead" autocomplete="current-password" tabindex="-1" aria-hidden="true">
+      <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="submit">Continue</button></form>
+    <p class="foot">Next we ask for your password, or send you to your company’s sign-in page.</p>`;
+
+  /** The address decides. Company first, then a known person, then somebody new. */
+  function route(email) {
+    const at = email.split('@')[1];
+    if (companies[at]) return 'company'; if (madeWith[email]) return 'provider'; return known[email] ? 'password' : 'new-here';
+  }
+  function step(name) { show(name); history.pushState({ step: name }, ''); }
+  window.addEventListener('popstate', () => { if (now.view !== 'email' && $('#inside').hidden) show('email'); });
+  const near = (a, b) => { // one letter off, missing, extra or swapped
+    if (a === b || Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i += 1;
+    return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  };
+  acts.next = (form, b) => {
+    const email = readEmail($('#email')); if (!email) return; now.ahead = form.ahead.value;
+    const [who, at] = email.split('@'), better = DOMAINS.find((d) => near(at, d));
+    if (better && now.sure !== email) {
+      $('#mean').hidden = false; $('#mean').innerHTML = `<p>Did you mean <b class="long">${esc(who)}@${better}</b>?</p><div class="ui-row"><button type="button" class="ui-btn" data-do="better" data-email="${esc(who)}@${better}">Yes, use that</button><button type="button" class="ui-btn ui-btn--ghost" data-do="sure">No, keep mine</button></div>`;
+      $('#mean button').focus(); return;
+    }
+    work(b, () => step(route(email)), 500);
+  };
+  acts.better = (b) => { now.email = b.dataset.email; $('#email').value = now.email; $('#mean').hidden = true; acts.next($('form'), $('[type=submit]')); };
+  acts.sure = () => { now.sure = now.email; $('#mean').hidden = true; acts.next($('form'), $('[type=submit]')); };
+  document.addEventListener('input', (e) => { if (e.target.id === 'email' && $('#mean')) $('#mean').hidden = true; });
+  acts.change = () => show('email');
+
+  views.password = () => `${title('Welcome back', START_P)}
+    <form novalidate data-do="signin">${you()}<input type="hidden" name="username" autocomplete="username" value="${esc(now.email)}">${passwordField({ focus: true })}
+      <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="submit">Sign in</button>
+      <button type="button" class="ui-btn ui-btn--lg ui-btn--block" data-do="link">${I('mail')}Email me a link instead</button></form>`;
+  acts.signin = (form, b) => {
+    const p = $('#password'); if (!p.value) { complain(p, 'Enter your password.'); return; }
+    work(b, () => { if (known[now.email]?.password === p.value) { arrive(); return; } b.removeAttribute('aria-busy'); p.readOnly = false; p.value = ''; complain(p, 'That password does not match. Try again, or use a link.'); });
+  };
+
+  views.company = () => { const c = companies[now.email.split('@')[1]]; return `${title(`Sign in with ${c.name}`, 'Your company uses its own sign-in page. Plainbook never sees that password.')}
+    <div class="ui-stack">${you('building')}<button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-do="company" data-focus>Continue to ${c.name}${I('external')}</button><p class="ui-small foot">Opens ${c.site}</p></div>`; };
+  acts.company = (b) => work(b, () => { const c = companies[now.email.split('@')[1]];
+    away({ site: c.site, card: `<div class="ui-person"><span class="ui-avatar ui-avatar--square ui-avatar--lg ui-avatar--2">HC</span><span class="ui-two"><b>${c.name} staff</b><small>Company sign-in</small></span></div><h1>Continue to Plainbook?</h1><p class="ui-muted long">You are signed in here as ${esc(now.email)}.</p><div class="away__acts"><button type="button" class="ui-btn ui-btn--primary" data-answer="yes">Continue</button><button type="button" class="ui-btn" data-answer="no">Cancel</button></div>`,
+      then: (a) => (a === 'yes' ? arrive({ note: 'Northfield Group confirmed it is you.' }) : show('company')) }); }, 500);
+
+  views.provider = () => { const w = madeWith[now.email]; return `${title(`Sign in with ${w.way}`, 'You used it when you created this account, so there is no password here.')}
+    <div class="ui-stack">${you()}<button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-do="provider" data-focus>Continue with ${w.way}${I('external')}</button><button type="button" class="ui-btn ui-btn--lg ui-btn--block" data-do="link">${I('mail')}Email me a link instead</button></div>`; };
+  acts.provider = (b) => work(b, () => { const w = madeWith[now.email];
+    away({ site: w.site, card: `<div class="ui-person"><span class="ui-avatar ui-avatar--lg ui-avatar--5">TL</span><span class="ui-two"><b>${w.name}</b><small>${esc(now.email)}</small></span></div><h1>Sign in to Plainbook?</h1><p class="ui-muted">It gets your name and address, nothing else.</p><div class="away__acts"><button type="button" class="ui-btn ui-btn--primary" data-answer="yes">Continue</button><button type="button" class="ui-btn" data-answer="no">Cancel</button></div>`,
+      then: (a) => (a === 'yes' ? arrive({ name: w.name, colour: 5 }) : show('provider')) }); }, 500);
+  
+
+  views['new-here'] = () => `${title('Create your account', 'No account uses this email yet.')}
+    <form novalidate data-do="join">${you()}<input type="hidden" name="username" autocomplete="username" value="${esc(now.email)}">
+      <div class="ui-field"><label class="ui-label" for="name">Your name</label><input class="ui-input" id="name" autocomplete="name" data-focus></div>
+      ${passwordField({ label: 'Choose a password', auto: 'new-password', hint: '10 characters or more. A few words are easy to remember.' })}
+      <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="submit">Create account</button></form>
+    <p class="foot">Already have an account? Try <button type="button" class="textbtn ui-link" data-do="change">another address</button>.</p>`;
+  acts.join = (form, b) => {
+    const n = $('#name'), p = $('#password'); const short = p.value.length < 10, none = !n.value.trim();
+    if (short) complain(p, p.value ? `${p.value.length} of 10 characters so far.` : 'Choose a password of 10 characters or more.'); if (none) complain(n, 'Enter your name.'); if (short || none) return;
+    work(b, () => { known[now.email] = { name: n.value.trim(), password: p.value }; arrive({ name: n.value.trim(), note: `We sent a mail to ${esc(now.email)} to confirm the address.`, colour: 4 }); });
+  };
+
+  const go = (email) => () => { if (now.view !== 'email') show('email'); fill('email', email); $('#mean').hidden = true; $('[type=submit]').focus(); };
+  tries([
+    ['Has a password', 'anna@keller.example, password quarterly-report', go('anna@keller.example')],
+    ['Works for a company', staff, go(staff)],
+    ['Signed up with another account', viaMail, go(viaMail)],
+    ['Somebody new', 'sam@riverastudio.example', go('sam@riverastudio.example')],
+    ['A slip in the address', 'anna@postbx.example', go('anna@postbx.example')]]);
+  const starts = {
+    email: () => show('email'), password: () => show('password', { email: 'anna@keller.example' }), company: () => show('company', { email: staff }),
+    provider: () => show('provider', { email: viaMail }), 'new-here': () => show('new-here', { email: 'sam@riverastudio.example' }),
+  };
+
+  $('#mark').innerHTML = LOGO;
+  const begin = ui.state === 'default' ? Object.keys(starts)[0] : ui.state;
+  (starts[begin] ?? Object.values(starts)[0])();
+</script>
+</body>
+</html>

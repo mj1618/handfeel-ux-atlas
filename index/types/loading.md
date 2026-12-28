@@ -427,12 +427,12 @@ Not separate options. Vary these yourself.
 
 - Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
 - Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md)
-- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
+- Alerts and inline messages (`inline-messages`): Tell someone what happened or what needs attention, inside the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
 - long-jobs (not in the index yet)
 - Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
 - table-filters (not in the index yet)
 - Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
-- Figures and stat tiles (`stat-tiles`): See the few numbers that matter, whether they are good, and what is behind them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md)
+- Figures and stat tiles (`stat-tiles`): Show a few key numbers and whether they are good. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md)
 - Buttons (`buttons`): Do the next thing, know which of several actions is the main one, and see that the press worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
 
 ## Sources

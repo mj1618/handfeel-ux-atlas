@@ -10,16 +10,18 @@
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .demo { max-width: 768px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
-  .row { display: grid; grid-template-columns: 148px minmax(0, 1fr); align-items: center; gap: 0 var(--sp-4); min-height: 60px; padding: 6px var(--sp-4); border-bottom: 1px solid var(--line); }
+  .demo { max-width: 688px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
+  /* One step larger than the kit's badge, here and in every option of this type. */
+  .ui-badge { height: 24px; padding: 0 8px; font-size: var(--fs-13); line-height: 24px; }
+  .row { display: grid; grid-template-columns: 184px minmax(0, 1fr); align-items: center; gap: 0 var(--sp-3); padding: 6px var(--sp-2) 6px var(--sp-5); border-bottom: 1px solid var(--line); }
   .row:last-child { border-bottom: 0; }
-  /* The label: state first, then the reason in a quieter voice. The whole thing is one button. */
-  .why { display: grid; grid-template-columns: 88px minmax(0, 1fr) 16px; align-items: center; gap: 0 var(--sp-3); width: 100%; min-height: 44px; padding: 6px 10px; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; }
+  /* The badge, and under it the reason in a quieter voice. The whole thing is one button. */
+  .why { display: grid; grid-template-columns: minmax(0, 1fr) 16px; align-items: center; gap: 4px var(--sp-3); width: 100%; min-height: 68px; padding: 8px 12px; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; }
   .why:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); }
-  .why > .ui-icon { color: var(--text-muted); }
-  .why .ui-badge { justify-self: start; margin-left: -6px; }
-  .reason { color: var(--text-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; text-wrap: pretty; }
-  .late { color: var(--warn); font-weight: var(--fw-medium); }
+  .why > .ui-icon { grid-area: 1 / 2 / span 2; color: var(--text-muted); }
+  .why > :first-child { justify-self: start; } .why .ui-status { min-height: 24px; }
+  .reason { grid-area: 2 / 1; color: var(--text); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; text-wrap: pretty; }
+  .late { color: var(--bad); font-weight: var(--fw-medium); }
   .pop { width: min(340px, calc(100vw - 32px)); }
   .of { display: none; }
   .pop h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); text-wrap: pretty; }
@@ -31,10 +33,9 @@
   .pop form .acts { margin-top: 0; }
   @media (max-width: 640px) {
     .demo { padding: var(--sp-4); } .pop p.of { display: block; margin: 0; font-size: var(--fs-13); }
-    .row { grid-template-columns: minmax(0, 1fr); padding: 10px var(--sp-4) 4px; }
-    .row > .ui-two { display: flex; gap: 6px; } .row > .ui-two > small { line-height: 18px; }
-    .why { grid-template-columns: minmax(0, 1fr) 16px; gap: 2px var(--sp-3); margin: 0 -10px; width: calc(100% + 20px); min-height: 52px; }
-    .why > :first-child { grid-area: 1 / 1; justify-self: start; } .reason { grid-area: 2 / 1; } .why > .ui-icon { grid-area: 1 / 2 / span 2; }
+    .row { grid-template-columns: minmax(0, 1fr); padding: 12px var(--sp-4) 4px; }
+    .row > .ui-two { display: flex; gap: 6px; } .row > .ui-two > small { line-height: 20px; }
+    .why { margin: 0 -10px; padding: 6px 10px 8px; width: calc(100% + 20px); }
   }
 </style>
 </head>
@@ -49,28 +50,28 @@
   const $ = (id) => document.getElementById(id), e = ui.escape, NOW = '2:40 pm';
   // since: today is a time, this week a day, older a date. late: the promised date has gone by.
   let orders = [
-    { n: 1045, who: 'Mei-Ling Castellanos', state: 'late', reason: 'no answer from the courier to 2 calls', since: '1:55 pm', more: 'The parcel was due to be picked up this morning. Last call 2:20 pm.', facts: [['Promised', 'Saturday 26 December']], calls: 2,
-      acts: [['Log another call', (o) => { o.calls += 1; o.reason = `no answer from the courier to ${o.calls} calls`; o.more = `The parcel was due to be picked up this morning. Last call ${NOW}.`; }], ['It has shipped', (o) => set(o, 'shipped', 'picked up by the courier', 'Tracking was sent to Mei-Ling Castellanos.')]] },
+    { n: 1045, who: 'Mei-Ling Castellanos', state: 'late', reason: 'courier did not pick it up', since: '1:55 pm', more: 'The parcel is packed. A new pick-up is booked for 4 pm.', facts: [['Promised', 'Saturday 26 December']],
+      acts: [['It has shipped', (o) => set(o, 'shipped', 'picked up by the courier', 'Tracking was sent to Mei-Ling Castellanos.')]] },
     { n: 1046, who: 'Thornbury School', state: 'hold', reason: 'waiting for a purchase order number', since: 'Wednesday', more: 'The school cannot pay the invoice without one. Asked by email on Wednesday.', facts: [['Total', '$980.00'], ['Looking after it', 'Imogen Kerr']], ask: { label: 'Purchase order number', button: 'Save number', done: (o, v) => { set(o, 'packing', 'released', `Purchase order ${v}.`); } }, acts: [] },
     { n: 1047, who: 'Aroha Ngata', state: 'hold', reason: 'waiting for stock', since: 'Friday', more: 'Desk lamp, black. 40 are on their way from the supplier.', facts: [['Expected', 'Wednesday 30 December'], ['Looking after it', 'Malik Osei']],
       acts: [['The stock has come', (o) => { set(o, 'packing', 'released', 'Desk lamp, black.'); }]] },
-    { n: 1039, who: 'Hana Takahashi', state: 'hold', reason: 'waiting for a replacement part from the supplier', since: '2 December', late: 'promised by 18 December', more: 'The supplier has not written since 9 December.', facts: [['Promised', 'Friday 18 December'], ['Looking after it', 'Malik Osei']],
-      acts: [['Mark as chased', (o) => { o.late = null; o.reason = 'supplier chased for the replacement part'; o.since = NOW; o.more = 'Waiting for an answer. Look again on Thursday.'; o.facts = [['Look again', 'Thursday 31 December']]; o.acts = [shipped]; }]] },
+    { n: 1039, who: 'Hana Takahashi', state: 'hold', reason: 'waiting for the supplier', since: '2 December', late: 'promised by 18 December', more: 'The supplier has not written since 9 December.', facts: [['Promised', 'Friday 18 December'], ['Looking after it', 'Malik Osei']],
+      acts: [['Mark as chased', (o) => { o.late = null; o.reason = 'supplier reminded'; o.since = NOW; o.more = 'Waiting for an answer. Look again on Thursday.'; o.facts = [['Look again', 'Thursday 31 December']]; o.acts = [shipped]; }]] },
     { n: 1036, who: 'Oskar Lindgren', state: 'hold', reason: '', since: '14 December', more: 'Put on hold by Tobias Lindqvist without a note.', facts: [], acts: [],
       pick: ['Waiting for stock', 'Waiting for payment', 'Waiting for the customer'] },
   ];
   const shipped = ['It has shipped', (o) => set(o, 'shipped', 'picked up by the courier', 'Tracking was sent to the customer.')];
   function set(o, state, reason, more) { Object.assign(o, { state, reason, more, since: NOW, late: null, facts: [], ask: null, pick: null, acts: state === 'shipped' ? [] : [shipped] }); }
 
-  const STATE = { hold: ['On hold', 'ui-status--stopped'], packing: ['Packing', 'ui-status--part'], shipped: ['Shipped', 'ui-status--done'] };
-  const word = { ...Object.fromEntries(Object.entries(STATE).map(([k, v]) => [k, v[0]])), late: 'Late' };
-  const mark = (b) => (STATE[b.state] ? `<span class="ui-status ${STATE[b.state][1]}">${STATE[b.state][0]}</span>` : `<span class="ui-badge ui-badge--bad">${ui.icon('clock')}${word[b.state]}</span>`);
+  const STATE = { packing: ['Packing', 'ui-status--part'], shipped: ['Shipped', 'ui-status--done'] };
+  const word = { ...Object.fromEntries(Object.entries(STATE).map(([k, v]) => [k, v[0]])), hold: 'On hold', late: 'Late' };
+  const mark = (b) => (STATE[b.state] ? `<span class="ui-status ${STATE[b.state][1]}">${STATE[b.state][0]}</span>` : `<span class="ui-badge ui-badge--${b.state === 'late' ? 'bad' : 'warn'}">${ui.icon(b.state === 'late' ? 'clock' : 'pause')}${word[b.state]}</span>`);
   const short = (s) => (s.length <= 84 ? s : `${s.slice(0, 84).replace(/\s+\S*$/, '')}...`); // the reason is cut, never the date
   const sentence = (b) => (b.reason ? `${short(b.reason)}, since ${b.since}` : '');
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
   function draw(focus) {
-    $('rows').innerHTML = orders.map((b) => `<div class="row"><span class="ui-two"><span>#${b.n}</span><small>${e(b.who)}</small></span>
+    $('rows').innerHTML = orders.map((b) => `<div class="row"><span class="ui-two"><span>${e(b.who)}</span><small>#${b.n}</small></span>
       <button type="button" class="why" id="why-${b.n}" data-ui-popover="pop-${b.n}" aria-label="Order ${b.n}: ${e(word[b.state])}, ${e(b.reason ? sentence(b) : `no reason given, since ${b.since}`)}${b.late ? `, ${b.late}` : ''}">${mark(b)}
       <span class="reason">${b.reason ? e(cap(sentence(b))) : `<span class="late">No reason given</span>, since ${b.since}`}${b.late ? `. <span class="late">${cap(b.late)}</span>` : ''}</span>${ui.icon('chevron-down', 'sm')}</button></div>`).join('');
     $('pops').innerHTML = orders.map((b) => `<div class="ui-popover pop" id="pop-${b.n}" popover aria-label="Order ${b.n}"><p class="of">Order ${b.n}, ${word[b.state].toLowerCase()}</p>
@@ -105,7 +106,7 @@
   }
   draw();
   if (ui.state === 'no-reason') { orders = [orders[4], ...orders.slice(0, 4)]; draw(); }
-  const first = { open: 1047, 'no-reason': 1036 }[ui.state];
+  const first = { open: 1047, 'no-reason': 1036 }[ui.state] ?? (window.hf?.preview && ui.state === 'default' && innerWidth > 640 ? 1047 : 0);
   if (first) addEventListener('load', () => $(`why-${first}`).click());
 </script>
 </body>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>December so far, one chart, Applegarth Cider Works</title>
+<title>December so far, one chart</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -11,13 +11,14 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   body { background: var(--surface); }
-  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
-  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
-  .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .head p { margin: 0; color: var(--text-muted); }
   .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .big small { margin-left: 1px; font-size: var(--fs-16); font-weight: var(--fw-regular); line-height: 1; letter-spacing: 0; color: var(--text-muted); }
   .is-good { color: var(--good); } .is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
-  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-4); } }
 
   /* this option */
   .block { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--line); }
@@ -41,7 +42,7 @@
 </head>
 <body>
 <main class="demo">
-  <header class="head"><div><h1>December so far</h1><p>1 to 28 December, up to 2:40 pm today, beside the same days last year</p></div></header>
+  <header class="head"><div><h1>December so far</h1><p>1 to 28 December, up to 2:40 pm today, compared with the same days last year</p></div></header>
   <div class="block">
     <div class="ui-figs" id="figs" role="tablist" aria-label="Show in the chart"></div>
     <section class="panel" id="panel" role="tabpanel">
@@ -52,11 +53,11 @@
 </main>
 
 <script>
-  /* Applegarth Cider Works, 1 to 28 December 2026, up to 2:40 pm on the 28th. The same numbers in every option of this type. */
+  /* An online shop, 1 to 28 December 2026, up to 2:40 pm on the 28th. The same numbers in every option of this type. */
   const DAYS = {
     sales: [[822,1002,1121,1748,1983,1747,958,1194,1503,1603,2183,2878,2155,1295,1364,2124,2493,2641,3856,2871,1849,2170,1654,1523,166,1257,1342,814], [731,939,912,937,2039,1850,1632,921,1094,1130,1344,2257,2840,2185,1092,1629,1943,1974,2475,3238,2817,1322,1559,985,129,954,2025,952]],
     orders: [[10,14,15,21,28,22,13,15,17,19,28,33,28,15,17,25,30,36,49,38,25,27,21,19,2,16,20,9], [13,14,14,17,26,28,22,14,16,17,23,30,37,31,16,23,26,31,43,50,45,23,22,16,2,15,27,14]],
-    litres: [[65,89,97,138,180,148,89,94,124,126,202,227,193,101,114,174,220,235,344,240,170,175,135,124,14,116,122,64], [69,80,75,90,168,153,132,75,92,101,124,191,234,196,101,146,160,172,224,279,238,120,132,88,12,87,164,77]],
+    items: [[65,89,97,138,180,148,89,94,124,126,202,227,193,101,114,174,220,235,344,240,170,175,135,124,14,116,122,64], [69,80,75,90,168,153,132,75,92,101,124,191,234,196,101,146,160,172,224,279,238,120,132,88,12,87,164,77]],
     returns: [[0,1,0,0,2,1,0,1,0,1,2,6,1,0,1,1,0,2,1,1,0,1,2,1,0,0,1,1], [1,0,0,1,0,1,1,0,1,0,1,1,2,0,0,1,1,0,1,2,1,0,1,0,0,1,1,0]],
   };
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -67,12 +68,12 @@
   const FIGS = [
     { id: 'sales', name: 'Net sales', good: 'up', pre: '$', fewer: 'less' },
     { id: 'orders', name: 'Orders', good: 'up', fewer: 'fewer' },
-    { id: 'litres', name: 'Cider sold', good: 'up', unit: ' L', fewer: 'less' },
+    { id: 'items', name: 'Items sold', good: 'up', fewer: 'fewer' },
     { id: 'returns', name: 'Returns', good: 'down', bars: true, fewer: 'fewer' },
   ].map((f) => ({ ...f, v: DAYS[f.id].map((a) => [...a]) }));
   const wait = ui.state === 'loading', LAST = 27;
   if (ui.state === 'gap-in-data') { const f = FIGS[2]; f.v[0][7] = f.v[0][8] = null; f.hole = 'No count on 8 and 9 December'; }
-  let on = { 'other-tile': 'returns', 'gap-in-data': 'litres' }[ui.state] ?? 'sales', day = null;
+  let on = { 'other-tile': 'returns', 'gap-in-data': 'items' }[ui.state] ?? 'sales', day = null;
   const fig = () => FIGS.find((f) => f.id === on), show = (f, n) => (n === null ? 'No count' : `${f.pre ?? ''}${n0(n)}${f.unit ?? ''}`);
 
   function note(f) {
@@ -89,7 +90,7 @@
   let geo;
   function draw() {
     const f = fig(), el = $('#plot'), svg = $('svg', el), W = el.clientWidth, H = el.clientHeight; if (!W) return;
-    $('#what').textContent = `${f.name} by day${f.unit ? ', litres' : ''}`; $('#panel').setAttribute('aria-labelledby', `tab-${on}`); el.setAttribute('aria-label', `${f.name} by day`);
+    $('#what').textContent = `${f.name} by day`; $('#panel').setAttribute('aria-labelledby', `tab-${on}`); el.setAttribute('aria-label', `${f.name} by day`);
     $('#legend').className = `ui-legend${f.bars ? ' is-bars' : ''}`; $('#legend').innerHTML = `<li class="ui-s1">This December</li><li class="ui-s0">Last December</li>${f.hole ? `<li class="none">${f.hole}</li>` : ''}`;
     if (wait) { el.innerHTML = '<span class="ui-skel"></span>'; el.removeAttribute('role'); el.removeAttribute('tabindex'); return; }
     const [now, was] = f.v, { step, top } = scale(Math.max(...now, ...was)), L = `${f.pre ?? ''}${n0(top)}`.length * 7 + 12, B = 24, T = 8, slot = (W - L) / 28;

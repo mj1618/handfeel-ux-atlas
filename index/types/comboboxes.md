@@ -214,7 +214,7 @@ The search is a full screen with the add row under the results. Adding closes it
 **Also consider**
 
 - Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
-- Tag picker with near-match check (`multi-selects/shared-tags`): Pick from the team's tags or make a new one, after seeing those that nearly match. Works on one record or on many. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/shared-tags.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/shared-tags.jpg)
+- Tag picker (`multi-selects/shared-tags`): Tick tags from a shared list, or type a new one; near matches are shown first. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/shared-tags.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/shared-tags.jpg)
 - form-layouts/quick-then-more (not in the index yet)
 
 ### 3. Pick by who is free (`comboboxes/who-is-free`)
@@ -388,7 +388,7 @@ The dialog is the whole screen. Filters fold behind a button that says how many 
 - Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
 - Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
 - table-filters/row-of-dropdowns (not in the index yet)
-- Dual list box (transfer list) (`multi-selects/two-lists`): What is out on the left, what is in on the right, numbered. Both can be reviewed, and the order can be changed. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/two-lists.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/two-lists.jpg)
+- Transfer list (`multi-selects/two-lists`): Available on the left, selected on the right; move items across and put them in order. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/two-lists.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/two-lists.jpg)
 
 ### 5. Paste, scan or type a code (`comboboxes/paste-or-scan-to-find`)
 
@@ -516,7 +516,7 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md)
-- Multi-selects, tags and recipients (`multi-selects`): Pick several from a list, or label something, without losing track of what is chosen. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md)
+- Multi-selects and tag inputs (`multi-selects`): Let someone pick several things from a list, and see what they picked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md)
 - Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
 - Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md)
 - address-fields (not in the index yet)

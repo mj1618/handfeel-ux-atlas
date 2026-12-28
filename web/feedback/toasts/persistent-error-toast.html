@@ -11,7 +11,7 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   body { display: grid; place-items: center; min-height: 100dvh; background: var(--bg); }
-  .stage { position: relative; display: flex; flex-direction: column; width: min(600px, calc(100vw - 24px)); height: var(--tall, 300px); margin: 24px 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .stage { position: relative; display: flex; flex-direction: column; width: min(600px, calc(100vw - 24px)); height: var(--tall, 275px); margin: 24px 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
   .bar { display: flex; align-items: center; gap: var(--sp-2); padding: 4px var(--sp-3) 0 var(--sp-4); border-bottom: 1px solid var(--line); }
   .bar > .ui-tabs { flex: 1; background: none; } .bar .ui-tab { height: 44px; } .bar .ui-tab::after { bottom: 0; }
   .bar:has(#tab-paid[aria-selected="true"]) [data-do="all"] { visibility: hidden; }
@@ -38,7 +38,7 @@
   .toast--two { flex-wrap: wrap; row-gap: 8px; } .toast--two > .toast__acts { order: 9; flex-basis: 100%; padding-left: 30px; } .toast--two > .toast__text { flex-basis: 200px; }
   .toast--two > .ui-icon { align-self: flex-start; margin-top: 1px; } .toast--two small { white-space: normal; }
   @media (max-width: 640px) { .toasts { left: 10px; right: 10px; bottom: 10px; width: auto; } .toasts.is-over-keys { bottom: calc(var(--keys) + 8px); } }
-  .stage { --tall: 330px; }
+  .stage { --tall: 331px; }
   .log { width: 420px; max-width: calc(100vw - 16px); max-height: min(560px, 80dvh); overflow: auto; }
   .log__head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 12px 8px 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface-float); } .log__head h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
   .log ul { margin: 0; padding: 0; list-style: none; } .log li { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 16px; border-bottom: 1px solid var(--line); } .log li:last-child { border: 0; }
@@ -54,7 +54,7 @@
   <div class="bar"><div class="ui-tabs" role="tablist" aria-label="Invoices"><button class="ui-tab" role="tab" id="tab-todo" aria-controls="todo" data-value="todo">Unpaid <span class="ui-tab__n" id="n-todo"></span></button><button class="ui-tab" role="tab" id="tab-paid" aria-controls="paid" data-value="paid">Paid <span class="ui-tab__n" id="n-paid"></span></button></div><button class="ui-btn ui-btn--ghost ui-btn--sm logbtn" data-ui-popover="log" data-ui-align="end"><i data-ui-icon="history"></i><span>Messages</span><span class="ui-count ui-count--bad" hidden></span></button></div>
   <div class="scroll" id="todo"></div><div class="scroll" id="paid" hidden></div>
 </main>
-<div class="ui-popover ui-popover--flush log" id="log" popover aria-labelledby="log-h"><div class="log__head"><h2 id="log-h" tabindex="-1">Messages</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close messages"><i data-ui-icon="x"></i></button></div><ul id="log-l"></ul><p>The last 20 messages of today.</p></div>
+<div class="ui-popover ui-popover--flush log" id="log" popover aria-labelledby="log-h"><div class="log__head"><h2 id="log-h" tabindex="-1">Messages</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close messages"><i data-ui-icon="x"></i></button></div><ul id="log-l"></ul><p>The last 20 messages.</p></div>
 <script>
 /* ---------- A short list of invoices to press on ---------- */
 const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
@@ -109,7 +109,7 @@ const onTab = () => $('[role="tab"][aria-selected="true"]');
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-do]'); if (!b) return; const what = b.dataset.do, n = +b.dataset.n;
   if (performance.now() < quietUntil && e.detail) return;
-  if (what === 'pay') { const all = $$('#todo [data-do="pay"]'), next = all[all.indexOf(b) + 1] ?? all[all.indexOf(b) - 1], k = next?.dataset.key; markPaid([n]); ($(`[data-key="${k}"]`) ?? onTab()).focus({ preventScroll: true }); $(`[data-key="${k}"]`)?.scrollIntoView({ block: 'nearest' }); }
+  if (what === 'pay') { const all = $$('#todo [data-do="pay"]'), next = all[all.indexOf(b) + 1] ?? all[all.indexOf(b) - 1], k = next?.dataset.key; markPaid([n]); ($(`[data-key="${k}"]`) ?? onTab()).focus({ preventScroll: true }); if (!e.detail) $(`[data-key="${k}"]`)?.scrollIntoView({ block: 'nearest' }); } // only for the keyboard: under a pointer nothing may move
   if (what === 'all' && todo().length) { markPaid(todo().map((o) => o.n)); if (!b.isConnected) onTab().focus(); }
   if (what === 'back') { const all = $$('#paid [data-do="back"]'), k = (all[all.indexOf(b) + 1] ?? all[all.indexOf(b) - 1])?.dataset.key; putBack([n]); ($(`[data-key="${k}"]`) ?? onTab()).focus({ preventScroll: true }); wentBack(n); }
 });

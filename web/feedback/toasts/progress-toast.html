@@ -11,7 +11,7 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   body { display: grid; place-items: center; min-height: 100dvh; background: var(--bg); }
-  .stage { position: relative; display: flex; flex-direction: column; width: min(600px, calc(100vw - 24px)); height: var(--tall, 300px); margin: 24px 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .stage { position: relative; display: flex; flex-direction: column; width: min(600px, calc(100vw - 24px)); height: var(--tall, 275px); margin: 24px 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
   .bar { display: flex; align-items: center; gap: var(--sp-2); padding: 4px var(--sp-3) 0 var(--sp-4); border-bottom: 1px solid var(--line); }
   .bar > .ui-tabs { flex: 1; background: none; } .bar .ui-tab { height: 44px; } .bar .ui-tab::after { bottom: 0; }
   .bar:has(#tab-paid[aria-selected="true"]) [data-do="all"] { visibility: hidden; }
@@ -38,7 +38,7 @@
   .toast--two { flex-wrap: wrap; row-gap: 8px; } .toast--two > .toast__acts { order: 9; flex-basis: 100%; padding-left: 30px; } .toast--two > .toast__text { flex-basis: 200px; }
   .toast--two > .ui-icon { align-self: flex-start; margin-top: 1px; } .toast--two small { white-space: normal; }
   @media (max-width: 640px) { .toasts { left: 10px; right: 10px; bottom: 10px; width: auto; } .toasts.is-over-keys { bottom: calc(var(--keys) + 8px); } }
-  .stage { --tall: 320px; }
+  .stage { --tall: 331px; }
   .sent { max-height: 46dvh; margin: 0; padding: 0; overflow: auto; list-style: none; } .sent li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
   .mails { display: grid; gap: var(--sp-3); }
   @media (max-width: 640px) { .bar { flex-wrap: wrap; padding-bottom: 12px; padding-right: var(--sp-4); } .bar > .ui-tabs { flex-basis: 100%; } .bar > .ui-btn { flex: 1; } }
@@ -109,7 +109,7 @@ const onTab = () => $('[role="tab"][aria-selected="true"]');
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-do]'); if (!b) return; const what = b.dataset.do, n = +b.dataset.n;
   if (performance.now() < quietUntil && e.detail) return;
-  if (what === 'pay') { const all = $$('#todo [data-do="pay"]'), next = all[all.indexOf(b) + 1] ?? all[all.indexOf(b) - 1], k = next?.dataset.key; markPaid([n]); ($(`[data-key="${k}"]`) ?? onTab()).focus({ preventScroll: true }); $(`[data-key="${k}"]`)?.scrollIntoView({ block: 'nearest' }); }
+  if (what === 'pay') { const all = $$('#todo [data-do="pay"]'), next = all[all.indexOf(b) + 1] ?? all[all.indexOf(b) - 1], k = next?.dataset.key; markPaid([n]); ($(`[data-key="${k}"]`) ?? onTab()).focus({ preventScroll: true }); if (!e.detail) $(`[data-key="${k}"]`)?.scrollIntoView({ block: 'nearest' }); } // only for the keyboard: under a pointer nothing may move
   if (what === 'all' && todo().length) { markPaid(todo().map((o) => o.n)); if (!b.isConnected) onTab().focus(); }
   if (what === 'back') { const all = $$('#paid [data-do="back"]'), k = (all[all.indexOf(b) + 1] ?? all[all.indexOf(b) - 1])?.dataset.key; putBack([n]); ($(`[data-key="${k}"]`) ?? onTab()).focus({ preventScroll: true }); wentBack(n); }
 });

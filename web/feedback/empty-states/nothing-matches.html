@@ -23,7 +23,7 @@
   .nothing { padding: var(--sp-8) var(--sp-5); gap: 6px; }
   .nothing > .ui-art { width: 200px; height: 150px; margin-bottom: var(--sp-3); }
   .nothing h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
-  .nothing h2:focus { outline: 0; }
+  .nothing h2, .count, .ways .ui-two > * { overflow-wrap: anywhere; } .nothing h2:focus { outline: 0; }
   .nothing p { max-width: 46ch; }
   .nothing .ui-empty__actions { flex-wrap: wrap; justify-content: center; margin-top: var(--sp-5); }
   @container ui-table (max-width: 640px) { .panel .ui-table--reflow tbody tr:not(:has([data-m="check"])) { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; padding-inline: var(--sp-4); } .ui-table--reflow tbody :is([data-m="end"], [data-m="meta-end"]) { padding-left: 14px; } }
@@ -86,9 +86,10 @@
   const NONE = { q: '', category: '', status: '', open: false };
   let ask = { ...NONE, ...START[ui.state === 'default' ? 'filters' : ui.state] };
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
+  const short = (q) => { const t = q.trim(); return t.length > 40 ? t.slice(0, 38).trimEnd() + '…' : t; };
   const find = (a) => PRODUCTS.filter((p) => ui.matches(p.name, a.q) && (!a.category || p.category === a.category) && (!a.status || p.status === a.status) && (!a.open || p.stock > 0));
   /* One sentence for the question, whatever it is made of: "3 draft jackets in stock" */
-  const say = (a, n) => { const what = a.category || 'products'; return `${n || 'No'} ${a.status ? a.status + ' ' : ''}${n === 1 ? what.slice(0, -1) : what}${a.open ? ' in stock' : ''}${a.q.trim() ? ` ${n === 1 ? 'matches' : 'match'} “${a.q.trim()}”` : ''}`; };
+  const say = (a, n) => { const what = a.category || 'products'; return `${n || 'No'} ${a.status ? a.status + ' ' : ''}${n === 1 ? what.slice(0, -1) : what}${a.open ? ' in stock' : ''}${a.q.trim() ? ` ${n === 1 ? 'matches' : 'match'} “${short(a.q)}”` : ''}`; };
 
   /* A misspelt word: the nearest word that is in the list, if it is one or two letters off */
   const WORDS = [...new Set(PRODUCTS.flatMap((p) => p.name.split(/[^\p{L}-]+/u)).filter((w) => w.length > 3))];
@@ -98,7 +99,7 @@
 
   /* Everything one step looser, that brings something. Most first. */
   function ways(a) {
-    const steps = [['category', 'Any category'], ['status', 'Any status'], ['open', 'Out of stock too'], ['q', `Without “${a.q.trim()}”`]].filter(([k]) => a[k] && a[k] !== '').map(([k, label]) => ({ label, to: { ...a, [k]: NONE[k] } }));
+    const steps = [['category', 'Any category', 'Category filter removed'], ['status', 'Any status', 'Status filter removed'], ['open', 'Out of stock too', 'Stock filter removed'], ['q', `Without “${short(a.q)}”`, 'Search cleared']].filter(([k]) => a[k] && a[k] !== '').map(([k, label, done]) => ({ label, done, to: { ...a, [k]: NONE[k] } }));
     const word = meant(a.q), list = steps.length > 1 ? steps : [];
     if (word) for (const to of [{ ...a, q: word }, { ...NONE, q: word }]) if (find(to).length) { list.unshift({ label: `Did you mean “${word}”?`, to, first: true }); break; }
     return list.map((w) => ({ ...w, n: find(w.to).length, full: a.open && !w.to.open && find(w.to).every((p) => !p.stock) })).filter((w) => w.n).sort((x, y) => !!y.first - !!x.first || y.n - x.n);
@@ -119,10 +120,10 @@
     }
     offered = ways(ask);
     $('#n-title').textContent = say(ask, 0);
-    $('#n-text').textContent = offered.some((w) => !w.first) ? 'Try removing one filter:' : offered.length ? 'Check the spelling, or clear the search.' : asks.length > 1 ? 'Clear the filters to see all products.' : 'Check the spelling, or clear the search.';
+    $('#n-text').textContent = offered.some((w) => !w.first) ? 'Try removing one filter:' : offered.length ? 'Check the spelling, or clear the search.' : asks.length > 1 ? 'Removing one filter is not enough.' : 'Check the spelling, or clear the search.';
     $('#ways').hidden = !offered.length;
     $('#ways').innerHTML = offered.map((w, i) => `<li><button class="ui-list__row" data-way="${i}"><span class="ui-two"><span>${ui.escape(w.label)}</span><small>${ui.escape(say(w.to, w.n) + (w.full ? ', out of stock' : ''))}</small></span>${ui.icon('chevron-right', 'sm')}</button></li>`).join('');
-    $('#more').innerHTML = `<button class="ui-btn" id="all">${asks.length > 1 ? 'Clear all filters' : ask.q ? 'Clear search' : 'Clear filter'}</button>`;
+    $('#more').innerHTML = `<button class="ui-btn" id="all">${asks.length > 1 ? (ask.q.trim() ? 'Clear search and filters' : 'Clear all filters') : ask.q ? 'Clear search' : 'Clear filter'}</button>`;
   }
   let told; const tell = () => { clearTimeout(told); told = setTimeout(() => ui.say(say(ask, find(ask).length) + (find(ask).length || !offered.length ? '' : `. ${offered.length} suggestion${offered.length > 1 ? 's' : ''} below`)), 600); };
   function set(next, how) {
@@ -130,8 +131,8 @@
     draw(); tell(); if (!how) $('.ui-toasts')?.replaceChildren();
     if (how) { $(find(ask).length ? '#count' : '#n-title').focus({ focusVisible: false }); note(how, { kind: 'info', action: 'Undo', onAction: () => { ask = before; $('#q').value = ask.q; $('[data-ui-clear]').hidden = !ask.q; draw(); tell(); $(find(ask).length ? '#count' : '#n-title').focus({ focusVisible: false }); } }); }
   }
-  $('#ways').onclick = (e) => { const b = e.target.closest('[data-way]'); if (!b) return; const w = offered[b.dataset.way]; set(w.to, w.first ? `Showing results for “${w.to.q}”` : w.label); };
-  $('#more').onclick = (e) => { if (e.target.closest('#all')) set(NONE, 'Filters cleared'); };
+  $('#ways').onclick = (e) => { const b = e.target.closest('[data-way]'); if (!b) return; const w = offered[b.dataset.way]; set(w.to, w.first ? `Showing results for “${w.to.q}”` : w.done); };
+  $('#more').onclick = (e) => { if (e.target.closest('#all')) set(NONE, `${e.target.closest('#all').textContent.replace('Clear all', 'All').replace('Clear s', 'S').replace('Clear f', 'F')} cleared`); };
   let typing; $('#q').addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => set({ q: $('#q').value }), 150); });
   $('#openb').onclick = () => set({ open: !ask.open });
   for (const k of ['category', 'status']) $('#m-' + k).addEventListener('click', (e) => { const i = e.target.closest('[data-v]'); if (i) set({ [k]: i.dataset.v }); });

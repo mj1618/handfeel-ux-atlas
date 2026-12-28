@@ -304,7 +304,7 @@ One column. The account row keeps its button on a second line if the email is lo
 
 - 404 page with suggestions and search (`error-pages/not-found-with-ways-on`): It compares the address with pages that exist, offers the closest one as the main button, and has search for the rest. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/not-found-with-ways-on.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/not-found-with-ways-on.jpg)
 - share-dialogs/ask-to-get-in (not in the index yet)
-- sign-in/pick-your-account (not in the index yet)
+- Account chooser (`sign-in/pick-your-account`): Pick your name from the accounts on this device, then enter your password or PIN. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/pick-your-account.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/pick-your-account.jpg)
 
 ### 4. Error inside one section (`error-pages/one-part-failed`)
 
@@ -387,7 +387,7 @@ Blocks stand one under the other in the usual order. A failed block may shrink t
 
 - 500 page with retry and saved work (`error-pages/broken-try-again`): It admits the fault, shows that the work is kept, and goes on trying by itself, so the person can stay or leave. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/broken-try-again.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/broken-try-again.jpg)
 - Piece by piece (`loading/piece-by-piece`): The important part comes first and each part stands on its own, so one failure does not take the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/piece-by-piece.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/piece-by-piece.jpg)
-- Note in the section (`inline-messages/note-in-the-section`): A box between the heading of a section and its content, with a title, one line and one or two actions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/note-in-the-section.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/note-in-the-section.jpg)
+- Alert box (`inline-messages/note-in-the-section`): A box above the content with an icon, a title, one line of text and an action. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/note-in-the-section.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/note-in-the-section.jpg)
 
 ### 5. Maintenance page with live status (`error-pages/down-for-work`)
 
@@ -517,7 +517,7 @@ Not separate options. Vary these yourself.
 - Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)
 - Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
 - Loading states (`loading`): Know that it is coming, keep your place while it does, and know what to do when it does not. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
-- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
+- Alerts and inline messages (`inline-messages`): Tell someone what happened or what needs attention, inside the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
 - banners (not in the index yet)
 - share-dialogs (not in the index yet)
 - Password reset and session timeout (`account-recovery`): Get back in after forgetting your password or being signed out. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md)

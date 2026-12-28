@@ -115,7 +115,7 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 
 - Toast with undo (`toasts/toast-with-undo`): Says what happened and gives you a few seconds to take it back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/toast-with-undo.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/toast-with-undo.jpg)
 - Inline confirmation (`toasts/inline-confirmation`): No toast: the row or button you pressed says it worked, with Undo beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/inline-confirmation.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/inline-confirmation.jpg)
-- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
+- Alerts and inline messages (`inline-messages`): Tell someone what happened or what needs attention, inside the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
 - banners (not in the index yet)
 
 ### 2. Toast with undo (`toasts/toast-with-undo`)
@@ -289,7 +289,7 @@ The same rows. "Paid" shrinks to the tick alone, and Undo keeps a 44 px target. 
 - Basic toast (`toasts/basic-toast`): A small card slides in at the bottom, says one thing and leaves by itself. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/basic-toast.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/basic-toast.jpg)
 - Toast with undo (`toasts/toast-with-undo`): Says what happened and gives you a few seconds to take it back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/toast-with-undo.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/toast-with-undo.jpg)
 - Stacked toasts (`toasts/stacked-toasts`): Several toasts pile up; open the pile to undo any one of them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/stacked-toasts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/stacked-toasts.jpg)
-- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
+- Alerts and inline messages (`inline-messages`): Tell someone what happened or what needs attention, inside the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
 - Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 
 ### 4. Progress toast (`toasts/progress-toast`)
@@ -415,7 +415,7 @@ An error stays until you retry or close it, and is kept in a Messages list.
 - An error has no clock. Everything else leaves after 8 seconds (with Undo) or 5 (without).
 - There is one error toast, however many fail: "3 invoices were not saved", the first three numbers, "Try all 3 again", "Show invoices".
 - The count on Messages is what still needs doing, not what is unread. Opening the list does not clear it; solving does.
-- One line per action. A line is rewritten when things change: "INV-2048 marked as paid. Saved on try 2". The list keeps the last 20 of today.
+- One line per action. A line is rewritten when things change: "INV-2048 marked as paid. Saved on try 2". The list keeps the last 20.
 - Pressing "Mark paid" on the red row counts as a new try.
 - "Show invoice" opens Unpaid, scrolls to the row and puts the focus on its button.
 - The error is nearest to the screen edge and good news comes above it, so "Try again" never moves.
@@ -467,7 +467,7 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 - Progress toast (`toasts/progress-toast`): One toast counts up while the job runs, then shows the result. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/progress-toast.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/progress-toast.jpg)
 - Notification centres (`notification-centres`): Show people what is new, and take them to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md)
 - banners (not in the index yet)
-- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
+- Alerts and inline messages (`inline-messages`): Tell someone what happened or what needs attention, inside the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
 - sync-presence (not in the index yet)
 
 ### 6. Stacked toasts (`toasts/stacked-toasts`)
@@ -588,7 +588,7 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
-- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
+- Alerts and inline messages (`inline-messages`): Tell someone what happened or what needs attention, inside the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
 - Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md)
 - long-jobs (not in the index yet)
 - Notification centres (`notification-centres`): Show people what is new, and take them to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md)

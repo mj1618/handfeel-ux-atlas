@@ -213,7 +213,7 @@ The list fills the width and each line is at least 40 px high with a rule betwee
 
 - Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/beside-each-field.jpg)
 - Review and submit step (`multi-step-forms/check-then-send`): All answers on one page, each with a Change button, before you send. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/check-then-send.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/check-then-send.jpg)
-- Opens to the details (`inline-messages/opens-to-the-list`): One line says how many of how many failed, and opening it lists each case with its reason and its own fix. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/opens-to-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/opens-to-the-list.jpg)
+- Expandable alert (`inline-messages/opens-to-the-list`): One line says how many failed. Open it to see each one with its reason and fix. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/opens-to-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/opens-to-the-list.jpg)
 
 ### 3. Requirements checklist (`form-validation/rules-that-tick-off`)
 
@@ -599,7 +599,7 @@ Not separate options. Vary these yourself.
 - Text fields (`text-fields`): Type a short or long piece of text and know at once whether it is what was wanted. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md)
 - Number, money and slider fields (`number-fields`): Let someone enter a number, an amount of money or a range. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md)
 - date-ranges (not in the index yet)
-- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
+- Alerts and inline messages (`inline-messages`): Tell someone what happened or what needs attention, inside the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
 - saving-changes (not in the index yet)
 - Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 - long-jobs (not in the index yet)

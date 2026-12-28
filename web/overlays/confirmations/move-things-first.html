@@ -11,23 +11,22 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   body { background: var(--surface); }
-  .station { max-width: 960px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); }
-  .station__name { display: flex; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-5); color: var(--text-muted); }
-  .station h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
-  .station__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 40px; margin-bottom: var(--sp-3); }
-  .shows { table-layout: fixed; }
-  .shows .c-check { width: 40px; } .shows .c-air { width: 25%; } .shows .c-rec { width: 116px; } .shows .c-act { width: 56px; }
-  .shows td:last-child { text-align: right; padding-right: 8px; }
-  .shows td[data-m="title"] { padding-block: 7px; }
-  .shows .also { display: none; }
+  .page { max-width: 800px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); }
+  .page h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .page__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 40px; margin-bottom: var(--sp-3); }
+  .projects { table-layout: fixed; }
+  .projects .c-check { width: 40px; } .projects .c-due { width: 25%; } .projects .c-tasks { width: 116px; } .projects .c-act { width: 56px; }
+  .projects td:last-child { text-align: right; padding-right: 8px; }
+  .projects td[data-m="title"] { padding-block: 7px; }
+  .projects .also { display: none; }
   .why p { margin: 0; } .why p + p { margin-top: 4px; color: var(--text-muted); }
   @container ui-table (max-width: 640px) {
-    .shows td.act { display: block; grid-column: 3; grid-row: 1 / span 2; }
-    .shows .also { display: inline; } .ui-table--reflow.shows td[data-m="title"] { padding: 0; }
-    .ui-table--reflow.shows tbody tr { padding-inline: 0; min-height: 68px; }
-    .shows:not([data-ui-select]) tbody tr { column-gap: 0; } .shows:not([data-ui-select]) td.act { padding-left: 14px; }
+    .projects td.act { display: block; grid-column: 3; grid-row: 1 / span 2; }
+    .projects .also { display: inline; } .ui-table--reflow.projects td[data-m="title"] { padding: 0; }
+    .ui-table--reflow.projects tbody tr { padding-inline: 0; min-height: 68px; }
+    .projects:not([data-ui-select]) tbody tr { column-gap: 0; } .projects:not([data-ui-select]) td.act { padding-left: 14px; }
   }
-  @media (max-width: 640px) { .station { padding: var(--sp-4) var(--sp-4) var(--sp-8); } .station__name { margin-bottom: var(--sp-3); } }
+  @media (max-width: 640px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-8); } }
   #ask { width: min(620px, calc(100vw - 32px)); }
   @media (max-width: 640px) { #ask { width: 100vw; } }
   .homes { margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line); }
@@ -40,50 +39,47 @@
   .home--all { padding: 0; } .home--all .ui-label { grid-column: 1 / 3; font-weight: var(--fw-regular); color: var(--text-muted); }
   .home--part { padding: 0 0 12px; } .home--part .ui-two { grid-column: 2; } .home--part .ui-two > span { font-weight: var(--fw-regular); }
   .placed { color: var(--text-muted); font-size: var(--fs-13); }
-  .ui-table.shows tr.is-new { background: var(--wash-accent); } .shows tr { transition: background-color var(--dur-3); }
+  .ui-table.projects tr.is-new { background: var(--wash-accent); } .projects tr { transition: background-color var(--dur-3); }
   @media (max-width: 640px) { .home { grid-template-columns: 20px minmax(0, 1fr); } .home > .ui-select, .home__after, .home__at { grid-column: 2; } .home > .ui-select, .home__at { margin-top: 4px; } .home--all .ui-label { grid-column: 1 / -1; } .home--all > .ui-select { grid-column: 1 / -1; margin: 0; } #ask .ui-dialog__foot { flex-wrap: wrap; } .placed { flex-basis: 100%; } }
 </style>
 </head>
 <body>
-<main class="station">
-  <p class="station__name"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">E</span>Ember Lane Radio</p>
-  <div class="station__head"><h1 tabindex="-1">Shows</h1></div>
+<main class="page">
+  <div class="page__head"><h1 tabindex="-1">Projects</h1></div>
   <div class="list">
-  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow shows">
-    <thead><tr><th class="c-show">Show</th><th class="c-air">On air</th><th class="c-rec is-num">Recordings</th><th class="c-act"><span class="ui-sr">Delete</span></th></tr></thead>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow projects">
+    <thead><tr><th class="c-name">Project</th><th class="c-due">Due</th><th class="c-tasks is-num">Tasks</th><th class="c-act"><span class="ui-sr">Delete</span></th></tr></thead>
     <tbody id="rows"></tbody>
   </table></div></div>
 </main>
-<div class="ui-popover why" id="why" popover aria-label="Why it cannot be deleted"><p>Only Northlight Network can delete this show.</p><p>They share it with 14 stations.</p></div>
+<div class="ui-popover why" id="why" popover aria-label="Why it cannot be deleted"><p>Only Head office can delete this project.</p><p>They share it with 14 teams.</p></div>
 <dialog class="ui-dialog ui-dialog--sheet" id="ask"></dialog>
 <script>
-  /* ---- The station's shows. The same list and the same job in every option of this type: delete a show. ---- */
-  const SHOWS = [
-    { id: 'plumber', name: 'Ask a Plumber', by: 'Dougal Petrie', air: 'Wednesdays, 12:30 pm', recs: 67, hours: 34, fans: 240, notes: 3, mail: 118, next: { day: '30 December', guests: [] } },
-    { id: 'dust', name: 'Dust and Vinyl', by: 'Ignatius Fairweather', air: 'Not on air yet', recs: 0, hours: 0, fans: 0, notes: 0, mail: 0 },
-    { id: 'archive', name: 'Ember Lane 2009 to 2019', by: 'Station archive', air: 'Off air since 2019', recs: 1204, hours: 1310, fans: 0, notes: 0, mail: 0 },
-    { id: 'harbour', name: 'Harbour Breakfast', by: 'Bettina Okonkwo', air: 'Weekdays, 6:00 am', recs: 312, hours: 780, fans: 1940, notes: 6, mail: 402, next: { day: '29 December', guests: [] } },
-    { id: 'kettle', name: 'The Late Kettle', by: 'Ignatius Fairweather', air: 'Fridays, 9:00 pm', recs: 41, hours: 38, fans: 186, notes: 12, mail: 64, next: { day: '1 January', guests: ['Odette Varga', 'Samir Haddad'] } },
-    { id: 'ferry', name: 'Letters from the Night Ferry, Read Aloud by the People Who Wrote Them', code: 'night-ferry', by: 'Philippa Vandersteen-Achebe', air: 'Sundays, 10:00 pm', recs: 19, hours: 9, fans: 88, notes: 2, mail: 31, next: { day: '3 January', guests: [] } },
-    { id: 'news', name: 'News on the Hour', by: 'Northlight Network', air: 'Every hour', recs: 2208, locked: true },
-    { id: 'soul', name: 'Soul Cellar', by: 'Marisol Quintero', air: 'Saturdays, 7:00 pm', recs: 128, hours: 250, fans: 655, notes: 4, mail: 97, next: { day: '2 January', guests: ['Tomasz Wren'] } },
+  /* ---- A team's projects. The same list and the same job in every option of this type: delete a project. ---- */
+  const PROJECTS = [
+    { id: 'catalogue', name: 'Autumn catalogue', by: 'Daniel Petrie', due: '30 January', tasks: 67, open: 34, people: 6, files: 3, hours: 118, meeting: { day: '30 December', guests: [] } },
+    { id: 'brand', name: 'Brand guidelines', by: 'Head office', due: 'No end date', tasks: 208, locked: true },
+    { id: 'survey', name: 'Customer survey', by: 'Bettina Okonkwo', due: '14 March', tasks: 312, open: 78, people: 19, files: 6, hours: 402, meeting: { day: '6 January', guests: ['Thomas Wren'] } },
+    { id: 'app', name: 'Mobile app', by: 'James Fairweather', due: '27 March', tasks: 41, open: 12, people: 8, files: 12, hours: 64, meeting: { day: '5 January', guests: ['Maya Cohen', 'Samir Haddad'] } },
+    { id: 'office', name: 'Office move', by: 'James Fairweather', due: 'No date yet', tasks: 0, open: 0, people: 0, files: 0, hours: 0 },
+    { id: 'translation', name: 'Translation of the help centre into French, German and Spanish', code: 'help-centre', by: 'Philippa Vandersteen-Achebe', due: '8 May', tasks: 19, open: 9, people: 4, files: 2, hours: 31, meeting: { day: '8 January', guests: [] } },
   ];
-  const show = (id) => SHOWS.find((s) => s.id === id), $ = (sel, at = document) => at.querySelector(sel), $$ = (sel, at = document) => [...at.querySelectorAll(sel)];
+  const project = (id) => PROJECTS.find((s) => s.id === id), $ = (sel, at = document) => at.querySelector(sel), $$ = (sel, at = document) => [...at.querySelectorAll(sel)];
   const count = (n, one, many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
   const esc = ui.escape, wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const state = ui.state;
 
-  /* A row. A show that others own has a lock with the reason in place of the bin. */
-  const cells = (s, { pick, air, act } = {}) => `${pick ? `<td class="is-check" data-m="check"><input class="ui-check" type="checkbox" value="${s.id}" aria-label="Select ${esc(s.name)}"></td>` : ''}
+  /* A row. A project that others own has a lock with the reason in place of the bin. */
+  const cells = (s, { pick, due, act } = {}) => `${pick ? `<td class="is-check" data-m="check"><input class="ui-check" type="checkbox" value="${s.id}" aria-label="Select ${esc(s.name)}"></td>` : ''}
     <td data-m="title"><span class="ui-two ui-two--wrap"><span>${esc(s.name)}</span><small>${esc(s.by)}</small></span></td>
-    <td data-m="meta">${air ?? `${s.air}<span class="also">, ${count(s.recs, 'recording')}</span>`}</td><td class="is-num">${s.recs.toLocaleString('en-AU')}</td>
+    <td data-m="meta">${due ?? `${/^\d/.test(s.due) ? '<span class="also">Due </span>' : ''}${s.due}<span class="also">, ${count(s.tasks, 'task')}</span>`}</td><td class="is-num">${s.tasks.toLocaleString('en-AU')}</td>
     <td class="act">${act ?? (s.locked ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-popover="why" data-ui-align="end" aria-label="Why ${esc(s.name)} cannot be deleted">${ui.icon('lock')}</button>` : `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-delete="${s.id}" data-ui-tip="Delete" aria-label="Delete ${esc(s.name)}">${ui.icon('trash')}</button>`)}</td>`;
 
   /* ---- Give everything a new home first ---- */
-  const paintRows = () => { $('#rows').innerHTML = SHOWS.map((s) => `<tr data-id="${s.id}">${cells(s)}</tr>`).join(''); };
+  const paintRows = () => { $('#rows').innerHTML = PROJECTS.map((s) => `<tr data-id="${s.id}">${cells(s)}</tr>`).join(''); };
   paintRows();
   let failNext = state === 'failed', now = null, parts = [], split = false;
-  /* ---- One dialog, filled for the show in hand ---- */
+  /* ---- One dialog, filled for the project in hand ---- */
   const box = $('#ask'); let openedAt = 0, working = false;
   function openAsk(html, by) {
     box.innerHTML = `<button class="ui-sheet__grip" type="button" aria-label="Close"></button>${html}`;
@@ -106,46 +102,46 @@
   }
   const failure = (title, text) => `<div class="ui-alert ui-alert--bad" role="alert" id="failure">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div></div>`;
 
-  /* What is inside, and what may happen to it besides going to another show. */
+  /* What is inside, and what may happen to it besides going to another project. */
   function inside(s) {
-    const a = Math.round(s.recs * .1), b = Math.round(s.recs * .5);
+    const doing = Math.floor(s.open / 3);
     return [
-      s.recs && { id: 'recs', icon: 'mic', what: count(s.recs, 'recording'), note: `${count(s.hours, 'hour')} of radio`, take: 'all', other: ['erase', 'Erase them'], years: [['2024', a], ['2025', b], ['2026', s.recs - a - b]] },
-      s.next && { id: 'air', icon: 'calendar', what: s.air, note: `Next on ${s.next.day}${s.next.guests.length ? `, with ${count(s.next.guests.length, 'guest')}` : ''}`, take: 'air', other: ['empty', 'Leave it to the night mix'] },
-      s.notes && { id: 'notes', icon: 'file', what: count(s.notes, 'draft script'), note: `By ${s.by}`, take: 'all', other: ['shared', 'Shared drafts'] },
-      s.fans && { id: 'fans', icon: 'users', what: count(s.fans, 'follower'), note: 'They get the show’s new episodes', take: 'all', other: ['leave', 'Let them go'] },
+      s.tasks && { id: 'tasks', icon: 'list-check', what: count(s.tasks, 'task'), note: `${s.open} still open`, other: ['erase', 'Erase them'], lists: [['todo', 'To do', s.open - doing], ['doing', 'In progress', doing], ['done', 'Done', s.tasks - s.open]] },
+      s.files && { id: 'files', icon: 'file', what: count(s.files, 'file'), note: `Added by ${s.by}`, other: ['shared', 'Shared files'] },
+      s.meeting && { id: 'meeting', icon: 'calendar', what: `Meeting on ${s.meeting.day}`, note: s.meeting.guests.length ? `${count(s.meeting.guests.length, 'guest')} invited` : 'Team only', other: ['cancel', 'Cancel it'] },
+      s.people && { id: 'people', icon: 'users', what: count(s.people, 'member'), note: 'They work in this project', other: ['leave', 'Remove them'] },
     ].filter(Boolean);
   }
-  const AFTER = { erase: 'Gone for good. Nobody can bring them back.', empty: 'Music plays at that time until you choose a show.', leave: 'They get nothing in its place.' };
-  /* Shows by the same person come first, because things usually go there. */
-  const targets = () => SHOWS.filter((s) => s.id !== now.id && !s.locked).sort((a, b) => (b.by === now.by) - (a.by === now.by));
-  const options = (extra = '') => `<option value="">Choose</option><optgroup label="Another show">${targets().map((s) => `<option value="${s.id}">${esc(s.name.length > 40 ? `${s.name.slice(0, 38).trim()}...` : s.name)}</option>`).join('')}<option disabled>News on the Hour (run by Northlight)</option></optgroup>${extra}`;
+  const AFTER = { erase: 'Gone for good. Nobody can bring them back.', cancel: 'Everybody invited gets an email.', leave: 'They lose access to these tasks.' };
+  /* Projects of the same person come first, because things usually go there. */
+  const targets = () => PROJECTS.filter((s) => s.id !== now.id && !s.locked).sort((a, b) => (b.by === now.by) - (a.by === now.by));
+  const options = (extra = '') => `<option value="">Choose</option><optgroup label="Another project">${targets().map((s) => `<option value="${s.id}">${esc(s.name.length > 40 ? `${s.name.slice(0, 38).trim()}...` : s.name)}</option>`).join('')}<option disabled>Brand guidelines (run by Head office)</option></optgroup>${extra}`;
   const pick = (id, label, extra) => `<span class="ui-select"><select id="${id}" aria-label="${label}">${options(extra)}</select></span>`;
 
   function ask(id, by) {
-    now = show(id); parts = inside(now); split = false;
+    now = project(id); parts = inside(now); split = false;
     if (!parts.length) {
       return openAsk(`<div class="ui-dialog__head"><h2 class="ui-dialog__title">Delete ${esc(now.name)}?</h2></div><div class="ui-dialog__body"><p>It is empty, so there is nothing to move.</p></div>
-        <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close autofocus>Keep the show</button><button type="button" class="ui-btn ui-btn--danger" id="go"><span>Delete show</span></button></div>`, by);
+        <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close autofocus>Keep the project</button><button type="button" class="ui-btn ui-btn--danger" id="go"><span>Delete project</span></button></div>`, by);
     }
     openAsk(`<div class="ui-dialog__head"><h2 class="ui-dialog__title">Where should everything in ${esc(now.name)} go?</h2></div>
-      <div class="ui-dialog__body"><p>Give each part a new place, then delete the show. The show itself cannot be brought back.</p>
-      ${parts.length > 1 ? `<div class="home home--all"><label class="ui-label" for="all">Put it all in one show</label><span class="ui-select"><select id="all">${options()}</select></span></div>` : ''}
-      <ul class="homes">${parts.map((p) => `<li data-part="${p.id}"><div class="home">${ui.icon(p.icon)}<span class="ui-two ui-two--wrap"><span>${p.what}</span><small>${p.note}</small></span>${pick(`to-${p.id}`, `Where ${p.what} should go`, `<optgroup label="Or">${p.years && now.recs > 9 ? '<option value="split">Decide year by year</option>' : ''}<option value="${p.other[0]}">${p.other[1]}</option></optgroup>`)}</div></li>`).join('')}</ul></div>
-      <div class="ui-dialog__foot"><span class="placed is-start" id="placed" role="status"></span><button type="button" class="ui-btn" data-ui-close autofocus>Keep the show</button><button type="button" class="ui-btn ui-btn--danger" id="go"><span>Move and delete</span></button></div>`, by);
+      <div class="ui-dialog__body"><p>Give each part a new place, then delete the project. The project itself cannot be brought back.</p>
+      ${parts.length > 1 ? `<div class="home home--all"><label class="ui-label" for="all">Put it all in one project</label><span class="ui-select"><select id="all">${options()}</select></span></div>` : ''}
+      <ul class="homes">${parts.map((p) => `<li data-part="${p.id}"><div class="home">${ui.icon(p.icon)}<span class="ui-two ui-two--wrap"><span>${p.what}</span><small>${p.note}</small></span>${pick(`to-${p.id}`, `Where ${p.what} should go`, `<optgroup label="Or">${p.lists && now.tasks > 9 ? '<option value="split">Decide list by list</option>' : ''}<option value="${p.other[0]}">${p.other[1]}</option></optgroup>`)}</div></li>`).join('')}</ul></div>
+      <div class="ui-dialog__foot"><span class="placed is-start" id="placed" role="status"></span><button type="button" class="ui-btn" data-ui-close autofocus>Keep the project</button><button type="button" class="ui-btn ui-btn--danger" id="go"><span>Move and delete</span></button></div>`, by);
     paint();
   }
-  const val = (id) => $(`#${id}`)?.value ?? '', nameOf = (v) => show(v)?.name;
-  const years = () => parts.find((p) => p.years)?.years.filter(([, n]) => n) ?? [];
-  const placed = (p) => p.done || (val(`to-${p.id}`) === 'split' ? years().every(([y]) => val(`year-${y}`)) : !!val(`to-${p.id}`));
+  const val = (id) => $(`#${id}`)?.value ?? '', nameOf = (v) => project(v)?.name;
+  const lists = () => parts.find((p) => p.lists)?.lists.filter(([, , n]) => n) ?? [];
+  const placed = (p) => p.done || (val(`to-${p.id}`) === 'split' ? lists().every(([l]) => val(`list-${l}`)) : !!val(`to-${p.id}`));
   function paint() {
     parts.forEach((p) => {
       const li = $(`[data-part="${p.id}"]`), row = $('.home', li), v = val(`to-${p.id}`), ok = placed(p);
       if (p.done) return;
       row.classList.toggle('is-placed', ok); $('.ui-icon use', row).setAttribute('href', `#i-${ok ? 'check' : p.icon}`);
       $('.home__after', row)?.remove(); if (AFTER[v]) row.insertAdjacentHTML('beforeend', `<p class="home__after">${AFTER[v]}</p>`);
-      if (p.years) {
-        if (v === 'split' && !$('.home--part', li)) li.insertAdjacentHTML('beforeend', years().map(([y, n]) => `<div class="home home--part"><span class="ui-two"><span>${y}</span><small>${count(n, 'recording')}</small></span>${pick(`year-${y}`, `Where the recordings from ${y} should go`, '<optgroup label="Or"><option value="erase">Erase them</option></optgroup>')}</div>`).join(''));
+      if (p.lists) {
+        if (v === 'split' && !$('.home--part', li)) li.insertAdjacentHTML('beforeend', lists().map(([l, name, n]) => `<div class="home home--part"><span class="ui-two"><span>${name}</span><small>${count(n, 'task')}</small></span>${pick(`list-${l}`, `Where the tasks in ${name} should go`, '<optgroup label="Or"><option value="erase">Erase them</option></optgroup>')}</div>`).join(''));
         if (v !== 'split') $$('.home--part', li).forEach((x) => x.remove());
       }
     });
@@ -154,19 +150,19 @@
     if (ready) $('#go').removeAttribute('aria-disabled'); else $('#go').setAttribute('aria-disabled', 'true');
     return ready;
   }
-  /* The effect on the page: the numbers and times of the shows that took something change. */
+  /* The effect on the page: the numbers of the projects that took something change. */
   function apply(p) {
-    const v = val(`to-${p.id}`), to = show(v);
-    if (p.id === 'recs') { if (v === 'split') years().forEach(([y, n]) => { const t = show(val(`year-${y}`)); if (t) { t.recs += n; t.isNew = true; } }); else if (to) { to.recs += now.recs; to.isNew = true; } now.recs = 0; }
-    if (p.id === 'air' && to) { to.air = to.next ? `${to.air} and ${now.air}` : now.air; to.next ??= now.next; to.isNew = true; }
-    if (p.id === 'air') { now.air = 'Not on air'; now.next = undefined; }
-    if (p.id === 'fans') { if (to) to.fans += now.fans; now.fans = 0; } if (p.id === 'notes') { if (to) to.notes += now.notes; now.notes = 0; }
-    p.at = { split: 'Moved, year by year', erase: 'Erased', empty: 'Left to the night mix', leave: 'Let go', shared: 'Now in Shared drafts' }[v] ?? `Now in ${to.name}`;
+    const v = val(`to-${p.id}`), to = project(v);
+    if (p.id === 'tasks') { if (v === 'split') lists().forEach(([l, , n]) => { const t = project(val(`list-${l}`)); if (t) { t.tasks += n; if (l !== 'done') t.open += n; t.isNew = true; } }); else if (to) { to.tasks += now.tasks; to.open += now.open; } now.tasks = now.open = 0; }
+    if (p.id === 'meeting') { if (to) to.meeting ??= now.meeting; now.meeting = undefined; }
+    if (p.id === 'people') { if (to) to.people += now.people; now.people = 0; } if (p.id === 'files') { if (to) to.files += now.files; now.files = 0; }
+    if (to) to.isNew = true;
+    p.at = { split: 'Moved, list by list', erase: 'Erased', cancel: 'Cancelled', leave: 'Removed', shared: 'Now in Shared files' }[v] ?? `Now in ${to.name}`;
   }
   async function go() {
     if (working || !settled()) return;
     if (parts.length && !paint()) {
-      const p = parts.find((x) => !placed(x)), f = val(`to-${p.id}`) === 'split' ? $(`#year-${years().find(([y]) => !val(`year-${y}`))[0]}`) : $(`#to-${p.id}`);
+      const p = parts.find((x) => !placed(x)), f = val(`to-${p.id}`) === 'split' ? $(`#list-${lists().find(([l]) => !val(`list-${l}`))[0]}`) : $(`#to-${p.id}`);
       $$('select[aria-invalid]', box).forEach((x) => x.removeAttribute('aria-invalid')); f.setAttribute('aria-invalid', 'true'); f.focus(); ui.say(`Choose where this goes first: ${p.what}.`); $('#placed').textContent = 'Choose a place for this first'; return;
     }
     $('#failure')?.remove(); setWorking(true); $$('select', box).forEach((x) => { x.disabled = true; });
@@ -176,31 +172,31 @@
       await wait(650);
       if (failNext && i === 2) {
         failNext = false; $('.ui-spinner', row).outerHTML = ui.icon(p.icon); setWorking(false); $$('select', box).forEach((x) => { x.disabled = false; }); if ($('#all')) $('#all').closest('.home').remove();
-        $('.ui-dialog__body', box).insertAdjacentHTML('beforeend', failure('Stopped halfway', 'We lost the server. What has moved stays where it is now, and the show is still here with the rest.'));
+        $('.ui-dialog__body', box).insertAdjacentHTML('beforeend', failure('Stopped halfway', 'We lost the server. What has moved stays where it is now, and the project is still here with the rest.'));
         paint(); $('#placed').textContent = `${parts.filter((x) => x.done).length} of ${parts.length} moved`; $('#go span').textContent = 'Move the rest and delete'; $('#go').focus({ focusVisible: false }); $('#failure').scrollIntoView({ block: 'nearest' }); paintRows(); box.uiBack = $(`[data-delete="${now.id}"]`); return;
       }
       p.done = true; apply(p); $('.ui-spinner', row).outerHTML = ui.icon('check'); row.classList.add('is-placed'); $('.home__after', row)?.remove(); $('.ui-select', row).outerHTML = `<span class="home__at">${esc(p.at)}</span>`; $$('.home--part', row.parentElement).forEach((x) => x.remove()); ui.say(`${p.what}: ${p.at}`);
     }
     await wait(500); setWorking(false);
-    const id = now.id; ui.close(box); SHOWS.splice(SHOWS.indexOf(now), 1); const old = $(`tr[data-id="${id}"]`), at = [...$('#rows').children].indexOf(old); paintRows();
-    SHOWS.forEach((s) => { if (s.isNew) { const tr = $(`tr[data-id="${s.id}"]`); tr.classList.add('is-new'); setTimeout(() => tr.classList.remove('is-new'), 6000); s.isNew = false; } });
-    ($('.act .ui-btn', $('#rows').children[Math.min(at, SHOWS.length - 1)]) ?? $('h1')).focus({ focusVisible: false });
-    const recs = parts.find((p) => p.id === 'recs'); ui.toast(`${now.name} deleted.${recs ? ` Its recordings ${recs.at.startsWith('Now') ? `are ${recs.at.replace('Now', 'now')}` : `were ${recs.at[0].toLowerCase()}${recs.at.slice(1)}`}.` : ''}`, { ms: 9000 });
+    const id = now.id; ui.close(box); PROJECTS.splice(PROJECTS.indexOf(now), 1); const old = $(`tr[data-id="${id}"]`), at = [...$('#rows').children].indexOf(old); paintRows();
+    PROJECTS.forEach((s) => { if (s.isNew) { const tr = $(`tr[data-id="${s.id}"]`); tr.classList.add('is-new'); setTimeout(() => tr.classList.remove('is-new'), 6000); s.isNew = false; } });
+    ($('.act .ui-btn', $('#rows').children[Math.min(at, PROJECTS.length - 1)]) ?? $('h1')).focus({ focusVisible: false });
+    const t = parts.find((p) => p.id === 'tasks'); ui.toast(`${now.name} deleted.${t ? ` Its tasks ${t.at.startsWith('Now') ? `are ${t.at.replace('Now', 'now')}` : `were ${t.at[0].toLowerCase()}${t.at.slice(1)}`}.` : ''}`, { ms: 9000 });
   }
   box.addEventListener('change', (e) => {
     const f = e.target; f.removeAttribute('aria-invalid');
     if (f.id === 'all') parts.forEach((p) => { const x = $(`#to-${p.id}`); if (x) x.value = f.value; });
-    else if ($('#all')) { const v = parts.map((p) => val(`to-${p.id}`)); $('#all').value = v.every((x) => x === v[0]) && show(v[0]) ? v[0] : ''; }
+    else if ($('#all')) { const v = parts.map((p) => val(`to-${p.id}`)); $('#all').value = v.every((x) => x === v[0]) && project(v[0]) ? v[0] : ''; }
     paint();
   });
   document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b?.dataset.delete) ask(b.dataset.delete, b); else if (b?.id === 'go') go(); });
 
   /* ---- States ---- */
   const choose = (list) => { Object.entries(list).forEach(([k, v]) => { $(`#to-${k}`).value = v; }); paint(); };
-  ask(state === 'empty' ? 'dust' : 'kettle', $(`[data-delete="${state === 'empty' ? 'dust' : 'kettle'}"]`));
-  const full = { recs: 'soul', air: 'dust', notes: 'shared', fans: 'dust' };
-  if (['default', 'partly'].includes(state)) choose({ recs: 'soul', notes: 'shared' });
-  if (state === 'split') choose({ recs: 'split', notes: 'shared' });
+  ask(state === 'empty' ? 'office' : 'app', $(`[data-delete="${state === 'empty' ? 'office' : 'app'}"]`));
+  const full = { tasks: 'survey', files: 'shared', meeting: 'office', people: 'office' };
+  if (['default', 'partly'].includes(state)) choose({ tasks: 'survey', files: 'shared' });
+  if (state === 'split') choose({ tasks: 'split', files: 'shared' });
   if (['ready', 'failed'].includes(state)) choose(full);
   if (state === 'failed') { openedAt = -1e4; go(); }
 </script>

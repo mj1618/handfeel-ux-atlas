@@ -176,7 +176,7 @@ function paint() {
     : ABC.map((l) => ({ id: `letter-${l}`, title: l, note: '', rows: ORDERS.filter((h) => h.name[0] === l).sort((a, b) => a.name.localeCompare(b.name, 'en')) })).filter((g) => g.rows.length);
   $('split').classList.toggle('by-name', by === 'name');
   $('groups').innerHTML = groups.map((g) => `<section class="group" aria-labelledby="${g.id}">
-    <h2 class="ui-list__group" id="${g.id}" tabindex="-1"><b>${g.title}</b> <span class="date">${g.note}</span><span class="ui-num">${g.closed ? '' : by === 'day' ? `${g.rows.length} orders` : g.rows.length}</span></h2>
+    <h2 class="ui-list__group" id="${g.id}" tabindex="-1"><b>${g.title}</b> <span class="date">${g.note}</span><span class="ui-num">${g.closed ? '' : by === 'day' ? `${g.rows.length} orders${g.rows.some((h) => h.done) ? `, ${g.rows.filter((h) => h.done).length} packed` : ""}` : g.rows.length}</span></h2>
     ${g.closed ? '<p class="closed">No deliveries</p>' : `<ul class="ui-list">${g.rows.map(row).join('')}</ul>`}</section>`).join('');
   if (by === 'day') {
     $('index').innerHTML = `<nav aria-label="Jump to a day"><ul class="days">${groups.map((g) => `<li><button type="button" class="ui-nav__item" data-to="${g.id}"><span>${g.short}</span><span class="ui-num">${g.closed ? 'None' : g.rows.length}</span></button></li>`).join('')}</ul></nav>`;

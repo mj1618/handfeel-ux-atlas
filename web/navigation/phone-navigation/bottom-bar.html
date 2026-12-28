@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bottom tab bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The phone: fills a real phone; on a larger screen it is a phone in the middle, with the phone's own buttons beside it. */
+body { background: var(--bg); overflow: hidden; }
+.phone { --safe-b: env(safe-area-inset-bottom, 0px); --bar: 56px; --h-sm: 36px; --h-md: 40px; --h-lg: 44px; --h-xl: 48px;
+  container: phone / size; position: relative; display: flex; flex-direction: column; overflow: hidden; width: 100%; height: 100dvh; background: var(--surface); }
+.beside, .clock, .homeline, .keys-drawn { display: none; }
+@media (min-width: 640px) and (min-height: 500px) {
+  body { overflow: auto; }
+  .stage { min-height: 100dvh; display: flex; align-items: center; justify-content: center; gap: clamp(32px, 6vw, 80px); padding: 24px; }
+  .beside { display: grid; gap: var(--sp-8); width: 184px; flex: none; }
+  .beside h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-14); line-height: var(--lh-14); } .beside .ui-btn { justify-content: flex-start; } .beside__said { min-height: 60px; margin: var(--sp-3) 0 0; }
+  .phone { --safe-b: 22px; flex: none; width: 390px; height: min(780px, calc(100dvh - 48px)); border-radius: 40px; outline: 9px solid var(--strong); box-shadow: 0 24px 60px -12px rgb(10 15 17 / .32); }
+  .phone.is-side { width: min(780px, calc(100vw - 312px)); height: 390px; }
+  .clock { display: flex; justify-content: space-between; align-items: center; flex: none; height: 38px; padding: 6px 28px 0; font-size: var(--fs-13); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .clock svg { width: 24px; height: 12px; } .phone.is-side .clock { height: 26px; padding-top: 4px; }
+  .homeline { display: block; position: absolute; z-index: 40; left: 50%; bottom: 7px; width: 128px; height: 4px; margin-left: -64px; border-radius: 2px; background: var(--text); pointer-events: none; }
+  .is-typing .keys-drawn { display: grid; }
+}
+/* Drawn only beside the phone's frame. A real phone brings its own. */
+.keys-drawn { flex: none; gap: 8px; padding: 8px 4px 30px; background: var(--surface-2); user-select: none; touch-action: none; }
+.keys-drawn div { display: flex; justify-content: center; gap: 5px; } .keys-drawn span { flex: 0 1 33px; display: grid; place-items: center; height: 40px; border-radius: 6px; background: var(--surface); box-shadow: 0 1px 0 var(--line-press); font-size: 18px; cursor: pointer; }
+.keys-drawn span.wide { flex: 1 1 60px; font-size: 14px; } .phone.is-side .keys-drawn { gap: 4px; padding-bottom: 24px; } .phone.is-side .keys-drawn span { height: 26px; }
+
+.phone .ui-input, .phone textarea { font-size: 16px; }
+.phone :focus-visible { outline-offset: -2px; } .phone h1:focus { outline: none; }
+
+/* Top of every screen */
+.top { flex: none; position: relative; z-index: 3; display: flex; align-items: center; gap: var(--sp-1); min-height: 56px; padding: 0 var(--sp-2) 0 var(--sp-4); background: var(--surface); border-bottom: 1px solid transparent; transition: border-color var(--dur-1); }
+.top.is-stuck { border-color: var(--line); } .top.has-back { padding-left: var(--sp-1); }
+.top h1 { flex: 1; min-width: 0; margin: 0; font-size: 22px; line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top h1.is-small { font-size: var(--fs-16); line-height: var(--lh-16); letter-spacing: 0; } .top .grow { flex: 1; }
+.backlink { display: inline-flex; align-items: center; gap: 2px; min-width: 44px; max-width: 60%; height: 44px; padding: 0 10px 0 4px; border: 0; border-radius: var(--r-md); background: none; color: var(--accent); font-weight: var(--fw-medium); font-size: 16px; cursor: pointer; }
+.backlink:hover { background: var(--wash-1); } .backlink .ui-icon { flex: none; } .backlink span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.view { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; position: relative; scrollbar-width: none; } .view::-webkit-scrollbar { display: none; }
+.pg { display: grid; gap: var(--sp-5); align-content: start; max-width: 640px; min-height: 100%; margin: 0 auto; padding: var(--sp-2) var(--sp-4) var(--sp-6); } .pg > * { min-width: 0; }
+.pg h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .pg p { margin: 0; }
+.pg .lead { color: var(--text-muted); margin-top: -4px; } .pg .name { margin: 0; font-size: 24px; line-height: 30px; letter-spacing: -.015em; text-wrap: balance; }
+.sec { display: grid; gap: var(--sp-1); } .sec > .ui-spread { min-height: 28px; }
+.rows { list-style: none; margin: 0 calc(-1 * var(--sp-4)); padding: 0; } .rows li + li { border-top: 1px solid var(--line); } .rows.has-pic li + li { border: 0; }
+.rows.has-pic li + li .row::before { content: ""; position: absolute; top: 0; right: 0; left: 64px; border-top: 1px solid var(--line); }
+.row { position: relative; display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 60px; padding: 8px var(--sp-4); color: var(--text); text-decoration: none; background: none; border: 0; text-align: left; }
+a.row:hover { background: var(--wash-1); } a.row:active { background: var(--wash-2); } .row .ui-two { flex: 1; min-width: 0; } .row .ui-two > span { font-weight: var(--fw-medium); font-size: 15px; } .row > .ui-icon { color: var(--text-muted); flex: none; } .row .ui-btn { flex: none; }
+.row time, .row .end { flex: none; color: var(--text-muted); font-size: var(--fs-13); } .row.is-new .ui-two > span { font-weight: var(--fw-strong); } .row.is-new .ui-two small { color: var(--text); }
+.facts { margin: 0; } .facts > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: var(--sp-3); align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; } .facts a { display: flex; align-items: center; min-height: 44px; color: var(--accent); text-underline-offset: 3px; }
+.note { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); } .note b { font-weight: var(--fw-strong); }
+.lines { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 0; margin: 0; } .lines dd { margin: 0; padding-left: var(--sp-4); text-align: right; font-variant-numeric: tabular-nums; } .lines .sum { font-weight: var(--fw-strong); padding-top: 8px; border-top: 1px solid var(--line-press); }
+.big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.pg .switch { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 60px; border-bottom: 1px solid var(--line); } .switch .ui-switch { flex: none; }
+
+.figs { display: flex; gap: var(--sp-8); margin: 0; } .figs dt { color: var(--text-muted); } .figs dd { margin: 0; font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; font-variant-numeric: tabular-nums; }
+.row .end { display: grid; justify-items: end; gap: 2px; } .row .end .ui-num { color: var(--text); font-size: 15px; }
+.facts .ui-status { justify-self: start; }
+
+/* Thread */
+.thread { display: flex; flex-direction: column; min-height: 100%; padding: 0; gap: 0; } .thread .ui-chat { flex: 1; padding: var(--sp-3) var(--sp-4); }
+.write { position: sticky; bottom: 0; display: flex; gap: var(--sp-2); align-items: center; padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } .write .ui-input { flex: 1; height: 44px; border-radius: 22px; padding-inline: 16px; } .write .ui-btn { width: 44px; height: 44px; border-radius: 50%; }
+
+/* Short message, above whatever is at the bottom */
+.snack { position: absolute; z-index: 20; left: 12px; right: 12px; bottom: calc(var(--under, 0px) + 12px); max-width: 480px; margin: 0 auto; display: flex; align-items: center; gap: var(--sp-2); min-height: 52px; padding: 4px 6px 4px 16px; border-radius: var(--r-lg); background: var(--strong); color: var(--on-strong); box-shadow: var(--shadow); } .snack p { flex: 1; margin: 0; } .snack button { min-height: 44px; padding: 0 12px; border: 0; background: none; color: inherit; font-weight: var(--fw-strong); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .snack button:focus-visible { outline-color: currentColor; }
+
+/* The bar at the bottom */
+.bar { flex: none; position: relative; z-index: 12; display: flex; padding: 0 4px var(--safe-b); border-top: 1px solid var(--line); background: var(--surface); }
+.bar > * { position: relative; flex: 1 1 0; min-width: 0; height: var(--bar); display: grid; justify-items: center; align-content: center; gap: 1px; padding: 0; border: 0; background: none; color: var(--text-muted); font-size: 12px; line-height: 16px; font-weight: var(--fw-medium); text-decoration: none; cursor: pointer; user-select: none; -webkit-touch-callout: none; }
+.bar .ic { position: relative; display: grid; place-items: center; width: 52px; height: 28px; border-radius: 14px; transition: background-color var(--dur-1); } .bar > :hover .ic { background: var(--wash-1); } .bar > :active .ic { background: var(--wash-2); }
+.bar .tx { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar > [aria-current] { color: var(--accent); font-weight: var(--fw-strong); } .bar > [aria-current] .ic { background: var(--wash-accent); }
+.n { position: absolute; left: 50%; top: -1px; margin-left: 5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 2px var(--surface); font-size: 12px; line-height: 18px; font-weight: var(--fw-strong); text-align: center; font-variant-numeric: tabular-nums; } .n--dot { min-width: 0; width: 10px; height: 10px; padding: 0; top: 2px; }
+.is-typing .bar { display: none; }
+@container phone (max-height: 480px) {
+  .bar > * { grid-auto-flow: column; align-items: center; justify-content: center; gap: 10px; height: 44px; font-size: 13px; } .bar .ic { width: 48px; } .bar .n:not(.n--dot) { margin-left: 0; }
+  .top { min-height: 48px; padding-inline: max(var(--sp-4), calc(50cqw - 304px)) max(var(--sp-2), calc(50cqw - 312px)); } .top.has-back { padding-left: max(var(--sp-1), calc(50cqw - 316px)); }
+}
+.over { position: absolute; inset: 0; z-index: 10; background: rgb(10 15 17 / .44); animation: fade var(--dur-2) both; } @keyframes fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .go-in > * { animation: in 200ms var(--ease-out); } .go-back > * { animation: back 200ms var(--ease-out); }
+  @keyframes in { from { translate: 36px 0; opacity: 0; } } @keyframes back { from { translate: -24px 0; opacity: 0; } } .snack { animation: rise 180ms var(--ease-out); } @keyframes rise { from { translate: 0 12px; opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { .over { animation: none; } }
+
+/* Bottom tab bar */
+.you { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; text-decoration: none; }
+.forms { display: none; }
+@media (min-width: 1040px) and (min-height: 500px) { .beside { width: 360px; } .forms { display: grid; gap: var(--sp-5); } .forms figure { margin: 0; display: grid; gap: 6px; } .forms figcaption { color: var(--text-muted); font-size: var(--fs-13); } .forms h2 { margin-bottom: calc(-1 * var(--sp-2)); }
+  .forms .bar { padding: 0 4px; border: 1px solid var(--line); border-radius: var(--r-lg); } .forms .bar > * { cursor: default; } .forms .bar > :hover:not([aria-current]) .ic { background: none; } .forms .bar.is-flat > * { grid-auto-flow: column; align-items: center; justify-content: center; gap: 4px; height: 44px; font-size: 13px; } .forms .bar.is-flat .ic { width: 28px; }
+  .forms ~ div .ui-stack { grid-template-columns: repeat(3, auto); justify-content: start; } .forms ~ div .ui-btn { padding-inline: 10px; } .phone.is-side { width: min(780px, calc(100vw - 490px)); } }
+@media (max-width: 1039px) { .forms[id] { display: none; } }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone">
+    <div class="clock" aria-hidden="true"><span>11:20</span><svg viewBox="0 0 24 12"><rect x=".75" y=".75" width="19.5" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.500"/><rect x="2.500" y="2.500" width="12" height="7" rx="1.500" fill="currentColor"/><path d="M22 4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <header class="top"></header>
+    <main class="view" tabindex="-1"></main>
+    <nav class="bar" aria-label="Main"></nav>
+    <div class="keys-drawn" aria-hidden="true"><div><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span></div><div><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span></div><div><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span><span class="wide" data-k="del">delete</span></div><div><span class="wide" style="flex-grow:4" data-k=" ">space</span><span class="wide" data-k="done">Done</span></div></div>
+    <div class="homeline" aria-hidden="true"></div>
+  </div>
+  <aside class="beside" aria-label="Beside the phone">
+    <div class="forms" id="forms"><h2>Usual forms</h2></div>
+    <div><h2>Try the phone</h2><div class="ui-stack ui-stack--sm">
+      <button class="ui-btn" id="hw-back"><i data-ui-icon="arrow-left"></i>Phone's Back</button>
+      <button class="ui-btn" id="hw-turn" aria-pressed="false"><i data-ui-icon="refresh"></i>Turn sideways</button>
+      <button class="ui-btn" id="hw-link"><i data-ui-icon="bell"></i>Open notification</button></div>
+      <p class="beside__said ui-small ui-muted" id="said" role="status"></p></div>
+  </aside>
+</div>
+<script>
+/* Four places in the bar. Everything else has a home inside one of them, or behind the initials. */
+const LONG = { home: 'Overview', orders: 'Transactions', products: 'Merchandise', messages: 'Conversations' };
+const opt = {
+  top: ['home', 'orders', 'products', 'messages', 'you'],
+  parents: { returns: 'orders', discounts: 'products', payouts: 'you', settings: 'you' },
+  titles: { you: 'You' },
+  extra: {
+    orders: () => list(`<li>${link('returns', place('returns').icon + two('Returns', place('returns').now()) + go1)}</li>`),
+    products: () => list(`<li>${link('discounts', place('discounts').icon + two('Discounts', place('discounts').now()) + go1)}</li>`)
+  },
+  screens: { you: () => `<div class="pg"><div class="ui-person"><span class="ui-avatar ui-avatar--xl ui-avatar--4" aria-hidden="true">MC</span><span class="ui-two"><span class="ui-strong">Maya Collins</span><small>Owner, Alder and Pine</small></span></div>${list(['payouts', 'settings'].map((id) => `<li>${link(id, place(id).icon + two(place(id).name, place(id).now()) + go1)}</li>`).join(''))}</div>` },
+  right: (p) => p.includes('/') || upTo() || p === 'you' ? '' : '<a class="you" href="#/you" data-go="you" aria-label="You: payouts and settings"><span class="ui-avatar ui-avatar--4" aria-hidden="true">MC</span></a>',
+  nav() {
+    const at = inPlace(cur.path);
+    $('.bar').innerHTML === '' && ($('.bar').innerHTML = ['home', 'orders', 'products', 'messages'].map((id) => `<a href="#/${id}" data-go="${id}"><span class="ic">${place(id).icon}<span data-n></span></span><span class="tx"></span><span class="ui-sr" data-s></span></a>`).join(''));
+    $$('.bar a').forEach((a) => {
+      const p = place(a.dataset.go), n = p.count?.() ?? 0; a.toggleAttribute('aria-current', at === p.id); if (at === p.id) a.setAttribute('aria-current', 'page');
+      $('.tx', a).textContent = ui.state === 'long-words' ? LONG[p.id] : p.name; $('[data-n]', a).innerHTML = badge(n); $('[data-s]', a).textContent = n ? `, ${n} new` : '';
+    });
+  },
+  state: { typing() { go('messages/margaux', { replace: true, how: 'in' }); $('.write input').focus(); }, 'many-new'() { THREADS[0].fresh = 126; opt.nav(); } }
+};
+
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+const phone = $('.phone'), view = $('.view'), framed = matchMedia('(min-width: 640px) and (min-height: 500px)');
+
+/* ---- The shop ---- */
+const ORDERS = [
+  ['4182', 'Margaux Oyelaran', 'To pack', '10:52 am', 'margaux', '14 Wattle Street, Brunswick', 'Standard, 3 to 5 days', '', [['Linen apron, natural', 1, 48], ['Stoneware mug, set of 4', 2, 64.5], ['Oak serving board', 1, 35.5]]],
+  ['4181', 'Tomasz Wren', 'To pack', '10:15 am', 'tomasz', '3 Quarry Lane, Coburg', 'Express, tomorrow', 'welcome', [['Glass carafe, 1 litre', 1, 58]]],
+  ['4180', 'Leilani Ashdown-Fairweather Interiors and Styling', 'To pack', '9:41 am', 'leilani', 'Suite 12, 88 Upper Brackenridge Road, Fairfield', 'Courier, Wednesday', 'trade', [['Wool throw, charcoal', 6, 129], ['Table lamp, brass', 4, 185]]],
+  ['4179', 'Haruto Bell', 'Packed', '8:30 am', 'haruto', '21 Station Street, Preston', 'Standard, 3 to 5 days', '', [['Cotton tea towels, set of 3', 2, 27]]],
+  ['4178', 'Marguerite Osei', 'Packed', '8:12 am', '', '9 Creek Road, Kew', 'Standard, 3 to 5 days', 'delivery', [['Wool throw, oat', 1, 129], ['Beeswax candles, 6', 1, 32]]],
+  ['4177', 'Sunniva Hart', 'Packed', 'Sunday', '', '40 Mill Lane, Northcote', 'Express, tomorrow', '', [['Oak serving board', 1, 35.5]]],
+  ['4176', 'Emeka Lindqvist', 'Sent', 'Sunday', '', '2 Orchard Close, Ivanhoe', 'Standard, 3 to 5 days', 'welcome', [['Stoneware bowl, large', 3, 42]]],
+  ['4175', 'Rosa Whitlock', 'Sent', 'Saturday', '', '17 Wattle Street, Brunswick', 'Standard, 3 to 5 days', '', [['Glass carafe, 1 litre', 1, 58]]],
+  ['4174', 'Anselm Brady', 'Sent', 'Saturday', '', '5 Station Street, Preston', 'Collected in store', '', [['Table lamp, brass', 1, 185]]],
+  ...[['4173', 'Imogen Kaye', 'Friday', 'Wool throw, oat', 129], ['4172', 'Duncan Reyes', 'Friday', 'Glass carafe, 1 litre', 58], ['4171', 'Yusuf Adeyemi', 'Friday', 'Stoneware mug, set of 4', 64.5], ['4170', 'Freya Halloran', 'Thursday', 'Linen apron, natural', 48], ['4169', 'Bellbird Primary School', 'Thursday', 'Cotton tea towels, set of 3', 27], ['4168', 'Ailsa McKinnon', 'Thursday', 'Oak serving board', 35.5], ['4167', 'Okafor and Daughters', 'Wednesday', 'Beeswax candles, 6', 32], ['4166', 'Nadia Petrakis', 'Wednesday', 'Wool throw, charcoal', 129]].map(([id, who, when, item, price]) => [id, who, 'Sent', when, '', '', 'Collected in store', '', [[item, 1, price]]])
+].map(([id, who, status, when, thread, street, by, code, items]) => ({ id, who, status, when, thread, street, by, code, items, off: items.reduce((n, i) => n + i[1] * i[2], 0) * ({ welcome: .1, trade: .15 }[code] ?? 0), get total() { return this.items.reduce((n, i) => n + i[1] * i[2], 0) - this.off; } }));
+const TODAY = ORDERS.filter((o) => o.when.endsWith('am')), sales = ui.money(TODAY.reduce((n, o) => n + o.total, 0));
+const PRODUCTS = [['Beeswax candles, 6', 32, 46], ['Cotton tea towels, set of 3', 27, 112], ['Glass carafe, 1 litre', 58, 19], ['Linen apron, natural', 48, 2], ['Oak serving board', 35.5, 31], ['Stoneware mug, set of 4', 64.5, 27], ['Table lamp, brass', 185, 0], ['Wool throw, charcoal', 129, 14]];
+const THREADS = [
+  ['margaux', 'Margaux Oyelaran', '11:12 am', 1, [['Hi, I just placed order 4182.', 0, '11:09 am'], ['Can you send it to my work address instead?', 0, '11:12 am']]],
+  ['tomasz', 'Tomasz Wren', '10:48 am', 1, [['Is the carafe safe in the dishwasher?', 0, 'Thu 4:20 pm'], ['Yes, on the top rack.', 1, 'Thu 4:31 pm'], ['Great, I have ordered one. Will it come tomorrow?', 0, '10:48 am']]],
+  ['priya', 'Priya Raghunathan', '9:30 am', 1, [['The apron is too small. Can I change it for a large?', 0, '9:30 am']]],
+  ['leilani', 'Leilani Ashdown-Fairweather', 'Yesterday', 0, [['Could we pay on the 14th as usual?', 0, 'Sun 6:02 pm'], ['Of course. The invoice has that date.', 1, 'Sun 6:15 pm']]],
+  ['haruto', 'Haruto Bell', 'Saturday', 0, [['Do you gift wrap?', 0, 'Sat 1:40 pm'], ['We do, at no charge. I have added it.', 1, 'Sat 1:52 pm']]]
+].map(([id, name, when, fresh, says]) => ({ id, name, when, fresh, says: says.map(([t, me, at]) => ({ t, me, at })) }));
+const DISCOUNTS = [
+  { id: 'welcome', name: 'WELCOME10', what: '10% off the first order', facts: [['Applies to', 'All products'], ['Who', 'New customers, once each'], ['Used', '214 times'], ['Ends', 'No end date']] },
+  { id: 'delivery', name: 'Free delivery over $150 to Victoria and Tasmania', what: 'Added by itself in the basket', facts: [['Applies to', 'Standard delivery'], ['Who', 'Everyone'], ['Used', '88 times'], ['Ends', '31 January 2027']] },
+  { id: 'trade', name: 'TRADE15', what: '15% off for trade customers', facts: [['Applies to', 'Lamps and textiles'], ['Who', '12 trade customers'], ['Used', '37 times'], ['Ends', '30 June 2027']] }
+];
+const RETURNS = [['4159', 'Priya Raghunathan', 'Linen apron, too small', 48], ['4151', 'Duncan Reyes', 'Glass carafe, arrived chipped', 58]];
+const OLD_RETURNS = [['4138', 'Rosa Whitlock', 'Refunded $32.00 on 23 December'], ['4120', 'Imogen Kaye', 'Refunded $129.00 on 18 December']];
+const shop = { approved: new Set(), prefs: { a: true, b: true, c: false } };
+const order = (id) => ORDERS.find((o) => o.id === id), thread = (id) => THREADS.find((t) => t.id === id), discount = (id) => DISCOUNTS.find((d) => d.id === id);
+const news = () => THREADS.reduce((n, t) => n + t.fresh, 0), returnsLeft = () => RETURNS.length - shop.approved.size, inState = (s) => ORDERS.filter((o) => o.status === s), toPack = () => inState('To pack').length;
+
+/* The eight places. "now" is the one thing worth knowing about each before opening it. */
+const PLACES = [
+  { id: 'home', name: 'Home', icon: ui.icon('home'), now: () => `${sales} today` },
+  { id: 'orders', name: 'Orders', icon: ui.icon('inbox'), now: () => toPack() ? `${toPack()} to pack` : 'All packed' },
+  { id: 'products', name: 'Products', icon: ui.icon('tag'), now: () => '1 sold out' },
+  { id: 'messages', name: 'Messages', icon: ui.icon('chat'), count: news, now: () => news() ? `${news()} new` : 'Nothing new' },
+  { id: 'returns', name: 'Returns', icon: ui.icon('undo'), count: returnsLeft, now: () => returnsLeft() ? `${returnsLeft()} to approve` : 'None waiting' },
+  { id: 'discounts', name: 'Discounts', icon: ui.icon('percent'), now: () => '3 active' },
+  { id: 'payouts', name: 'Payouts', icon: ui.icon('bank'), now: () => '$1,846.20 on Thursday' },
+  { id: 'settings', name: 'Settings', icon: ui.icon('settings'), now: () => 'Notifications' }
+];
+const place = (id) => PLACES.find((p) => p.id === id);
+const badge = (n, dot) => n ? dot ? '<span class="n n--dot" aria-hidden="true"></span>' : `<span class="n" aria-hidden="true">${n > 99 ? '99+' : n}</span>` : '';
+
+/* ---- The screens ---- */
+const link = (path, inner, cls = '') => `<a class="row ${cls}" href="#/${path}">${inner}</a>`;
+const two = (a, b) => `<span class="ui-two"><span>${esc(a)}</span><small>${esc(b)}</small></span>`, go1 = ui.icon('chevron-right', 'sm');
+const list = (html, pic) => `<ul class="rows${pic ? ' has-pic' : ''}">${html}</ul>`;
+const initials = (name) => name.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const statusMark = (s) => `<span class="ui-status${s === 'Packed' ? ' ui-status--part' : s === 'Sent' ? ' ui-status--done' : ''}">${s}</span>`;
+const orderRow = (o, status) => link('orders/' + o.id, two(o.who, `Order ${o.id}, ${o.when}`) + `<span class="end"><span class="ui-num">${ui.money(o.total)}</span>${status ? statusMark(o.status) : ''}</span>`);
+const orderList = (s) => list(inState(s).slice(0, 3).map((o) => `<li>${orderRow(o)}</li>`).join(''));
+const SCREENS = {
+  home: () => `<div class="pg"><dl class="figs"><div><dt>Sales today</dt><dd>${sales}</dd></div><div><dt>Orders today</dt><dd>${TODAY.length}</dd></div></dl>
+    <section class="sec"><h2>To pack</h2>${toPack() ? orderList('To pack') : '<p class="ui-muted">Everything is packed.</p>'}</section>
+    <p class="note"><b>Table lamp, brass</b> is sold out. The next delivery is on 6 January.</p>
+    <section class="sec"><h2>Packed</h2>${orderList('Packed')}</section><section class="sec"><h2>Sent</h2>${orderList('Sent')}</section></div>`,
+  orders: () => `<div class="pg"><div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input" type="search" placeholder="Order number or customer" aria-label="Find an order" data-find autocomplete="off"></div>${extra('orders')}
+    <section class="sec">${list(ORDERS.map((o) => `<li data-t="${o.id} ${esc(o.who)}">${orderRow(o, 1)}</li>`).join(''))}<p class="ui-muted" data-none hidden></p></section></div>`,
+  products: () => `<div class="pg">${extra('products')}${list(PRODUCTS.map(([n, p, s]) => `<li><div class="row">${two(n, s ? `${s} in stock` : 'Sold out')}<span class="ui-num">${ui.money(p)}</span></div></li>`).join(''))}</div>`,
+  messages: () => `<div class="pg">${list(THREADS.map((t) => `<li>${link('messages/' + t.id, `<span class="ui-avatar" aria-hidden="true">${initials(t.name)}</span>` + two(t.name, t.says.at(-1).t) + `<time>${t.when}</time>${t.fresh ? `<span class="ui-count ui-count--accent">${t.fresh > 99 ? '99+' : t.fresh}<span class="ui-sr"> new</span></span>` : ''}`, t.fresh ? 'is-new' : '')}</li>`).join(''), 1)}</div>`,
+  returns: () => { const due = RETURNS.filter((r) => !shop.approved.has(r[0]));
+    return `<div class="pg"><section class="sec"><h2>To approve</h2>${due.length ? list(due.map(([id, who, why, sum]) => `<li><div class="row">${two(who, `${why}, ${ui.money(sum)}`)}<button class="ui-btn" data-do="approve" data-id="${id}" aria-label="Approve return for order ${id}">Approve</button></div></li>`).join('')) : '<p class="ui-muted">No returns are waiting.</p>'}</section>
+      <section class="sec"><h2>Finished</h2>${list(OLD_RETURNS.map(([id, who, what]) => `<li><div class="row">${two(who, `Order ${id}. ${what}`)}</div></li>`).join(''))}</section></div>`; },
+  discounts: () => `<div class="pg">${list(DISCOUNTS.map((d) => `<li>${link('discounts/' + d.id, two(d.name, d.what) + go1)}</li>`).join(''))}</div>`,
+  payouts: () => `<div class="pg"><section class="sec"><p class="ui-muted">Arrives on Thursday 31 December</p><p class="big">$1,846.20</p></section><dl class="lines"><dt>Sales</dt><dd>1,982.50</dd><dt>Refunds</dt><dd>${ui.money(-48, '')}</dd><dt>Card fees</dt><dd>${ui.money(-88.3, '')}</dd><dt class="sum">21 to 27 December</dt><dd class="sum">1,846.20</dd></dl>
+    <section class="sec"><h2>Paid out</h2>${list([['24 December', '2,310.75'], ['17 December', '1,968.00'], ['10 December', '1,402.35']].map(([d, m]) => `<li><div class="row"><span class="ui-two"><span>${d}</span></span><span class="ui-num">$${m}</span></div></li>`).join(''))}</section></div>`,
+  settings: () => `<div class="pg"><section><h2>Notifications</h2>${[['a', 'New orders', 'As they arrive'], ['b', 'New messages', 'As they arrive'], ['c', 'Daily summary', 'Every evening at 6 pm']].map(([k, a, b]) => `<label class="switch"><span class="ui-two"><span>${a}</span><small>${b}</small></span><input class="ui-switch" type="checkbox" role="switch" data-pref="${k}" ${shop.prefs[k] ? 'checked' : ''}></label>`).join('')}</section></div>`
+};
+const facts = (rows) => `<dl class="facts">${rows.filter(Boolean).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+const DEEP = {
+  orders: (id) => { const o = order(id), c = o.code && discount(o.code); return `<div class="pg"><section><h1 class="name" tabindex="-1">Order ${o.id}</h1><p class="ui-muted">${esc(o.who)}</p></section>
+    <dl class="lines">${o.items.map(([n, q, p]) => `<dt>${n}${q > 1 ? ` <span class="ui-muted">× ${q}</span>` : ''}</dt><dd>${ui.money(q * p, '')}</dd>`).join('')}${o.off ? `<dt>${c.name}</dt><dd>${ui.money(-o.off, '')}</dd>` : ''}<dt class="sum">Total</dt><dd class="sum">${ui.money(o.total)}</dd></dl>
+    ${facts([['Status', statusMark(o.status)], ['Placed', o.when], o.street && ['Send to', o.street], ['Delivery', o.by], c && ['Discount', `<a href="#/discounts/${c.id}">${c.name}</a>`]])}
+    <div class="ui-stack ui-stack--sm">${o.status === 'To pack' ? '<button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-do="pack">Mark as packed</button>' : ''}${o.thread ? `<a class="ui-btn ui-btn--xl ui-btn--block" href="#/messages/${o.thread}">${ui.icon('chat')}Message ${o.who.split(' ')[0]}</a>` : ''}</div></div>`; },
+  messages: (id) => { const t = thread(id); return `<div class="pg thread"><div class="ui-chat">${t.says.map((m) => `<div class="ui-bubble${m.me ? ' ui-bubble--me' : ''}">${esc(m.t)}</div><span class="ui-chat__meta${m.me ? ' ui-chat__meta--me' : ''}">${m.at}</span>`).join('')}</div>
+    <form class="write" data-to="${id}"><input class="ui-input" aria-label="Message to ${esc(t.name)}" placeholder="Message" autocomplete="off" enterkeyhint="send"><button class="ui-btn ui-btn--primary ui-btn--icon" aria-label="Send"><i data-ui-icon="send"></i></button></form></div>`; },
+  discounts: (id) => { const d = discount(id); return `<div class="pg"><section><h1 class="name" tabindex="-1">${d.name}</h1><p class="ui-muted">${d.what}</p></section>${facts(d.facts)}</div>`; }
+};
+const extra = (at) => opt.extra?.[at]?.() ?? '';
+const known = (path) => { const [a, b] = path.split('/'); return (SCREENS[a] || opt.screens?.[a]) && (!b || (DEEP[a] && { orders: order, messages: thread, discounts: discount }[a](b))); };
+const page = (path) => { const [a, b] = path.split('/'); return b ? DEEP[a](b) : (opt.screens?.[a] ?? SCREENS[a])(); };
+const titleOf = (path) => { const [a, b] = path.split('/'); return b ? { orders: () => `Order ${b}`, messages: () => thread(b).name, discounts: () => discount(b).name }[a]() : opt.titles?.[a] ?? place(a).name; };
+const parentOf = (path) => path.includes('/') ? path.split('/')[0] : opt.parents?.[path] ?? null;
+/* Which place is marked in the menu: the place itself, or the one it lives in. */
+const inPlace = (path) => { let p = path.split('/')[0]; while (opt.parents?.[p] && !opt.top.includes(p)) p = opt.parents[p]; return p; };
+
+/* ---- Going places. One entry in the browser's history per screen, so the phone's own Back works by itself. ---- */
+let cur = { path: 'home', i: 0 };
+const kept = {}, last = {};                                 /* scroll position of each screen; the screen each place was left on */
+const scroller = () => opt.scroller?.() ?? view;
+const hash = (s) => `${location.pathname}${location.search}#/${s.path}`;
+function keep() { kept[cur.path] = scroller().scrollTop; }
+function go(path, { replace, how = 'in', via } = {}) {
+  if (!known(path)) return;
+  keep(); const from = cur;
+  cur = { path, i: replace ? cur.i : cur.i + 1, prev: replace ? cur.prev : from.path, via };
+  history[replace ? 'replaceState' : 'pushState'](cur, '', hash(cur));
+  if (how === 'in') delete kept[path];
+  paint(how); arrived(how, from.path);
+}
+/* The arrow says where it leads. It is the same as Back when that is where you came from; otherwise it goes up one level. */
+const upTo = () => cur.via ?? parentOf(cur.path);
+function up() { const to = upTo(); if (cur.i && cur.prev === to) history.back(); else go(to, { replace: true, how: 'back' }); }
+addEventListener('popstate', (e) => {
+  if (!e.state?.path) { const p = location.hash.slice(2); if (p !== cur.path && known(p)) go(p, { replace: true }); return; }
+  keep(); const from = cur, over = !!from.over, back = e.state.i < from.i; cur = e.state;
+  if (from.path !== cur.path) paint(back ? 'back' : 'in');
+  if (over !== !!cur.over) opt.over?.(!!cur.over);
+  if (from.path !== cur.path) arrived(back ? 'back' : 'in', from.path);
+  tell(''); const then = after; after = null; then?.();
+});
+let after = null;                                          /* what to do once the open menu has left the history */
+function openOver(quiet) { if (cur.over) return; cur = { ...cur, over: 1, i: cur.i + (quiet ? 0 : 1), prev: cur.path }; history[quiet ? 'replaceState' : 'pushState'](cur, '', hash(cur)); opt.over(true); }
+function closeOver(then) { if (!cur.over) return; if (cur.i) { after = then ?? null; history.back(); } else { cur = { ...cur, over: 0 }; history.replaceState(cur, '', hash(cur)); opt.over(false); then?.(); } }
+
+function topHTML(path) {
+  const deep = !!upTo(), thr = path.startsWith('messages/');
+  return `${deep ? `<button class="backlink" data-do="up" aria-label="Back to ${esc(titleOf(upTo()))}">${ui.icon('chevron-left')}<span>${esc(titleOf(upTo()))}</span></button>` : ''}
+    ${path.includes('/') ? thr ? `<h1 class="is-small" tabindex="-1">${esc(titleOf(path))}</h1>` : '<span class="grow"></span>' : `<h1 tabindex="-1" class="${deep ? 'is-small' : ''}">${titleOf(path)}</h1>`}${opt.right?.(path) ?? ''}`;
+}
+function paint(how) {
+  const p = cur.path, top = $('.top'); last[inPlace(p)] = p; document.title = `${titleOf(p)}, Alder and Pine`;
+  phone.classList.remove('is-typing'); if (p.startsWith('messages/')) thread(p.split('/')[1]).fresh = 0;
+  if (top) { top.innerHTML = opt.topHTML?.(p) ?? topHTML(p); top.classList.toggle('has-back', !!upTo()); }
+  (opt.paint ?? ((path) => { view.className = `view${how === 'in' ? ' go-in' : how === 'back' ? ' go-back' : ''}`; view.innerHTML = page(path); }))(p, how);
+  scroller().scrollTop = kept[p] ?? (p.startsWith('messages/') ? 1e6 : 0); stuck(); opt.nav();
+}
+function again() { const y = scroller().scrollTop; (opt.again ?? (() => { view.className = 'view'; view.innerHTML = page(cur.path); }))(); scroller().scrollTop = y; opt.nav(); }
+/* Focus: into a new screen, back onto the row you came from. A press in the menu keeps the focus there and the name is read out. */
+function arrived(how, from) {
+  if (how === 'switch') return ui.say(titleOf(cur.path));
+  const row = how === 'back' && $(`a[href="#/${from}"]`, scroller());
+  (row || $('h1:not([hidden])', $('.view:not([hidden]), .panel:not([inert])')) || $('.top h1') || view).focus({ preventScroll: true });
+}
+const stuck = () => { $('.top')?.classList.toggle('is-stuck', scroller().scrollTop > 2); opt.scrolled?.(); };
+/* A press on a place: where you left it. On the place you are in: its first screen, then the top of it. */
+function visit(id) {
+  if (inPlace(cur.path) !== id) return go(last[id] ?? id, { how: 'switch' });
+  if (cur.path !== id) { if (cur.i && cur.prev === id) return history.back(); return go(id, { how: 'back' }); }
+  scroller().scrollTo({ top: 0, behavior: hf.reducedMotion ? 'auto' : 'smooth' }); ui.say(`Top of ${titleOf(id)}`);
+}
+
+/* ---- Presses, typing ---- */
+let snackTimer;
+function snack(text, undo) {
+  $('.snack', phone)?.remove(); clearTimeout(snackTimer); const s = document.createElement('div'); s.className = 'snack'; s.innerHTML = `<p>${esc(text)}</p>${undo ? '<button type="button">Undo</button>' : ''}`;
+  if (undo) $('button', s).onclick = () => { undo(); s.remove(); };
+  phone.style.setProperty('--under', `${($('.phone > .bar')?.offsetHeight ?? 0)}px`); phone.append(s); ui.say(text); snackTimer = setTimeout(() => s.contains(document.activeElement) || s.remove(), 8000);
+}
+const DO = {
+  up,
+  pack() { const o = order(cur.path.split('/')[1]); o.status = 'Packed'; again(); view.focus({ preventScroll: true }); snack(`Order ${o.id} marked as packed`, () => { o.status = 'To pack'; again(); }); },
+  approve(b) { const id = b.dataset.id; shop.approved.add(id); again(); snack(`Return for order ${id} approved`, () => { shop.approved.delete(id); again(); }); }
+};
+phone.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (b) return (opt.do?.[b.dataset.do] ?? DO[b.dataset.do])(b, e);
+  const a = e.target.closest('a[href^="#/"]'); if (!a || e.metaKey || e.ctrlKey) return;
+  e.preventDefault(); const to = a.getAttribute('href').slice(2); if (a.dataset.go) return opt.pick ? opt.pick(a.dataset.go, a) : visit(a.dataset.go);
+  const over = !!cur.over, here = cur.path; if (over) opt.over(false);
+  /* A link in a page: the arrow leads back to the page it was on. */
+  go(to, { replace: over, via: !over && parentOf(to) !== here ? here : undefined });
+});
+phone.addEventListener('change', (e) => { const k = e.target.dataset?.pref; if (k) shop.prefs[k] = e.target.checked; });
+phone.addEventListener('input', (e) => {
+  if (!('find' in e.target.dataset)) return; const box = e.target.closest('.pg'), q = e.target.value.trim(); let n = 0;
+  $$('[data-t]', box).forEach((li) => { li.hidden = !ui.matches(li.dataset.t, q); n += !li.hidden; }); const none = $('[data-none]', box); none.hidden = n > 0; none.textContent = `No order number or customer matches “${q}”.`;
+});
+phone.addEventListener('submit', (e) => {
+  e.preventDefault(); const box = $('input', e.target), text = box.value.trim(); if (!text) return; const t = thread(e.target.dataset.to);
+  t.says.push({ t: text, me: 1, at: '11:20 am' }); t.when = '11:20 am'; again(); $('.write input', scroller()).focus(); scroller().scrollTop = 1e6; ui.say('Sent');
+});
+const typed = (el) => el?.matches?.('input:not([type=checkbox]), textarea');
+phone.addEventListener('focusin', (e) => { if (typed(e.target)) { phone.classList.add('is-typing'); if (e.target.closest('.write')) requestAnimationFrame(() => { scroller().scrollTop = 1e6; }); } });
+phone.addEventListener('focusout', () => setTimeout(() => typed(document.activeElement) || phone.classList.remove('is-typing'), 60));
+addEventListener('scroll', (e) => { if (e.target === scroller()) stuck(); }, true);
+window.visualViewport?.addEventListener('resize', () => { phone.style.height = framed.matches ? '' : `${visualViewport.height}px`; });
+framed.addEventListener('change', () => { phone.style.height = ''; });
+$('.keys-drawn').addEventListener('pointerdown', (e) => {
+  e.preventDefault(); const k = e.target.closest('span'), box = document.activeElement; if (!k || !typed(box)) return; const c = k.dataset.k ?? k.textContent;
+  if (c === 'done') return box.blur(); if (c === 'del') box.setRangeText('', Math.max(0, box.selectionStart - (box.selectionStart === box.selectionEnd ? 1 : 0)), box.selectionEnd, 'end'); else box.setRangeText(c, box.selectionStart, box.selectionEnd, 'end');
+  box.dispatchEvent(new Event('input', { bubbles: true }));
+});
+
+/* ---- Beside the phone, on a larger screen ---- */
+const tell = (text) => { $('#said').textContent = text; };
+$('#hw-back').onclick = () => { if (cur.i) history.back(); else tell('There is nothing before this screen. Back would leave the app.'); };
+$('#hw-turn').onclick = (e) => { const on = phone.classList.toggle('is-side'); e.currentTarget.setAttribute('aria-pressed', on); };
+$('#hw-link').onclick = () => { arriveBy('orders/4181'); tell('Opened from outside, so no screen comes before it. The arrow still leads up to Orders.'); };
+/* A link from a notification: this screen is the first one, so the arrow goes up a level and Back leaves. */
+function arriveBy(path) { if (cur.over) opt.over(false); cur = { path, i: 0 }; history.replaceState(cur, '', hash(cur)); delete kept[path]; paint('first'); }
+
+let begun = false, arriving = false;                      /* opening the page never takes the focus */
+function start() {
+  const wanted = location.hash.slice(2), s = ui.state; cur = { path: 'home', i: 0 }; if (known(wanted) && s === 'default') cur = !begun && history.state?.path === wanted ? { ...history.state, over: 0 } : { path: wanted, i: 0 }; begun = true; if (s === 'deep-page') cur.path = 'orders/4181';
+  kept.home = 0; history.replaceState(cur, '', location.hash || s !== 'default' ? hash(cur) : location.href); paint('first'); arriving = true; opt.state?.[s]?.(); arriving = false;
+  if (s !== 'typing' && document.activeElement !== document.body) document.activeElement.blur();
+}
+document.addEventListener('ui:state', start);
+
+/* The same bar in its usual forms. Pictures only: the working one is in the phone. */
+const still = (at, { counts = {}, dot, names = {}, five, flat } = {}) => `<div class="bar${flat ? ' is-flat' : ''}">${['home', 'orders', 'products', 'messages', ...(five ? ['settings'] : [])].map((id) => `<span${id === at ? ' aria-current="page"' : ''}><span class="ic">${place(id).icon}${badge(counts[id], dot)}</span><span class="tx">${names[id] ?? place(id).name}</span></span>`).join('')}</div>`;
+$('#forms').insertAdjacentHTML('beforeend', [['With a count', still('home', { counts: { messages: 3 } })], ['With a dot: something is new', still('home', { counts: { messages: 1 }, dot: 1 })], ['More than 99, and five places', still('orders', { counts: { messages: 126 }, five: 1 })], ['Long words', still('orders', { names: LONG })], ['Phone on its side', still('products', { counts: { messages: 1 }, dot: 1, flat: 1 })]]
+  .map(([a, b]) => `<figure><div aria-hidden="true" inert>${b}</div><figcaption>${a}</figcaption></figure>`).join(''));
+
+</script>
+</body>
+</html>

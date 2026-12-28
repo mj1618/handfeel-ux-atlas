@@ -21,7 +21,7 @@ Before the first UI task of the session that is more than a quick check:
 
 - **Yes** holds for every UI task this session. **No:** use the index as a lookup and do not bring it up again.
 - Starting this skill by name, or project instructions that say to use it, is already a yes. If nobody can answer, take it as a no.
-- Adding the skill, or a line about it, to the project needs its own yes.
+- Adding the skill, or a line about it, to the project needs its own yes. Ask it together with the first question, and only when it is useful there: "If yes, shall I also keep it in this project? That adds four small text files, and a line in the project instructions that counts as a yes in every later session, at about 80,000 tokens per tester."
 
 This is the only standing question. After it, choose yourself, and ask only when a real product decision is open, such as whether deleted records can be restored.
 
@@ -39,7 +39,7 @@ Cost in our own trial: about 80,000 tokens and one to one and a half minutes per
 ## The loop
 
 1. **Know the job.** Who, how often, on what, how much data on a bad day. Use the existing screen and find the design system.
-2. **Write the goals before you look at solutions**, or they will fit your favourite. With each, what the screen shows when it is done.
+2. **Write the goals before you look at solutions**, or they will fit your favourite. Already read the index? Write them now, from the job and not from an option. With each, what the screen shows when it is done.
 3. **Look it up** in the index. No good match: three or four real products. Add an idea of your own when you can finish the sentence "None of these fit, because ...".
 4. **Shortlist** options that differ in structure, flow, input or order of information, not in looks. One line each: why it could win here.
 5. **Build them quickly** in the user's stack, with their components, on the same data, as much and as messy as the real thing. Switch with something like `?ux=a`, neutral names, unreachable in production. Do every goal yourself once in each, so that no tester is spent on a broken button or on missing data.

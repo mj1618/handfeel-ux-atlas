@@ -38,7 +38,7 @@ Slides over the dimmed page. Finish or close it to go back.
 - Avoid when: People need the page behind while they work, go through many records in a row, or only have to answer yes or no
 - Gains: One clear task: nothing else can be pressed by mistake; Long forms fit, with Save always in view; Same behaviour from phone to wide screen; The list, its scroll and its filters are untouched underneath
 - Costs: The page behind cannot be used, so looking something up means closing; Going through ten records costs twenty presses; Needs a proper answer for unsaved changes
-- Seen in: Fluent 2 (overlay drawer), Base UI (drawer), shadcn/ui (sheet)
+- Seen in: Fluent 2 (overlay drawer), Base UI (drawer)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/over-the-page.html (add `?state=loading`, `?state=unsaved`, `?state=view-only`, `?state=error`)
 - Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/over-the-page.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/over-the-page-phone.jpg)
 
@@ -75,7 +75,7 @@ Slides over the dimmed page. Finish or close it to go back.
 - Error: "This order did not load" with Try again
 - Unsaved: the footer asks
 - View only: plain text instead of fields, and the footer says who can make changes
-- On hold: a warning on top says what is missing and whom to call
+- On hold: a warning on top says what is missing
 
 **Keyboard**
 
@@ -197,7 +197,7 @@ Under 860 px the panel covers the list like a page, with "Orders" and a back arr
 
 **The same job elsewhere**
 
-- phone: The record is its own page, with previous and next in the head so nobody has to go back to the list each time. See phone-navigation/one-list-then-in (not in the index yet)
+- phone: The record is its own page, with previous and next in the head so nobody has to go back to the list each time. See Menu as the home screen (`phone-navigation/one-list-then-in`): The first screen is a list of all places. Each one opens full screen, with Back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/one-list-then-in.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/one-list-then-in.jpg)
 - tablet: List and detail as two fixed panes in landscape, one at a time in portrait. See Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/two-panes.jpg)
 - desktop: An inspector pane or a second window that follows the selection.
 
@@ -309,7 +309,7 @@ Opens under the table at full width. Drag the edge to change its height.
 - Avoid when: Most people work on small laptops, or the detail is a short list of facts that fits a narrow panel
 - Gains: No column is lost in the list; A detail table can have eight columns of its own; Height can be shared out as the work needs it; Folds to one line without losing the choice
 - Costs: Only six or seven rows of the list stay in view; Long, narrow content looks lost in it; Eyes travel up and down between row and detail; Needs a different form on a phone
-- Seen in: Cloudscape (split panel at the bottom), Browser developer tools
+- Seen in: Cloudscape (split panel at the bottom)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/docked-below.html (add `?state=customer`, `?state=folded`, `?state=nothing-chosen`, `?state=long-order`)
 - Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/docked-below.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/docked-below-phone.jpg)
 
@@ -374,7 +374,7 @@ Under 860 px it covers the table like a page: "Orders" with a back arrow, previo
 
 **The same job elsewhere**
 
-- phone: The order is its own page, with previous and next in the head. See phone-navigation/one-list-then-in (not in the index yet)
+- phone: The order is its own page, with previous and next in the head. See Menu as the home screen (`phone-navigation/one-list-then-in`): The first screen is a list of all places. Each one opens full screen, with Back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/one-list-then-in.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/one-list-then-in.jpg)
 - tablet: Works in landscape with a two-thirds split; in portrait the record takes the screen.
 - desktop: A pane at the bottom of the window, as in mail apps and code editors.
 

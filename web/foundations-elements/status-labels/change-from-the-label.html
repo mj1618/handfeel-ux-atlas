@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Status dropdown</title>
+<title>Status dropdown badge</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .demo { max-width: 768px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
+  .demo { max-width: 688px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
   .demo > p { margin: 0; }
-  .ui-table td { height: 52px; }
-  .set-cell { width: 216px; } th.c-no { width: 104px; } th.c-total { width: 120px; }
+  .ui-table td { height: 56px; }
+  .set-cell { width: 188px; } th.c-no { width: 88px; } th.c-total { width: 104px; }
   thead th:first-child { border-top-left-radius: calc(var(--r-lg) - 1px); } thead th:last-child { border-top-right-radius: calc(var(--r-lg) - 1px); }
   .until { display: none; }
   .note { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; overflow-wrap: anywhere; } .who { padding-block: 8px; }
-  /* A label you can press: same words and marks as a plain label, plus the arrow. The arrow is always there. */
-  .set { position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: var(--sp-2); width: 176px; height: 32px; margin-left: -10px; padding: 0 8px 0 10px; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; }
-  .set:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); }
-  .set > .ui-icon { color: var(--text-muted); }
-  .set .ui-badge, .plain .ui-badge { margin-left: -6px; }
-  .set[aria-busy="true"] { cursor: progress; background: none; }
+  /* One step larger than the kit's badge, here and in every option of this type. */
+  .ui-badge { height: 24px; padding: 0 8px; font-size: var(--fs-13); line-height: 24px; }
+  /* A badge you can press: filled in the tone of its state, with an arrow that is always there. */
+  .set { --_c: var(--text-muted); display: inline-flex; align-items: center; justify-content: space-between; gap: var(--sp-2); width: 152px; height: 32px; padding: 0 8px 0 12px; border: 0; border-radius: var(--r-md); background: color-mix(in oklab, var(--_c) 12%, var(--surface)); color: var(--text); font-weight: var(--fw-medium); text-align: left; cursor: pointer; }
+  .set.is-good { --_c: var(--good); color: var(--good); } .set.is-warn { --_c: var(--warn); color: var(--warn); } .set.is-bad { --_c: var(--bad); color: var(--bad); } .set.is-info { --_c: var(--info); color: var(--info); }
+  .set:is(:hover, [aria-expanded="true"]) { background: color-mix(in oklab, var(--_c) 20%, var(--surface)); }
+  .set[aria-busy="true"] { cursor: progress; }
   .set .ui-spinner { width: 14px; height: 14px; margin-right: 1px; }
   .failed { display: flex; align-items: center; gap: 4px; color: var(--bad); font-size: var(--fs-13); line-height: 18px; padding-bottom: 6px; }
   .failed .ui-btn { --_h: 24px; }
@@ -34,7 +35,7 @@
   dialog form { display: contents; }
   @media (max-width: 640px) {
     .demo { padding: var(--sp-4); }
-    .set { width: auto; height: 44px; margin: -10px -8px -10px 0; }
+    .set { width: 132px; height: 44px; }
     .set-cell { width: auto; } .until { display: inline; } .who { padding-block: 0; }
     .ui-table--reflow tbody td { height: auto; }
     .ui-table--reflow tbody tr { min-height: 64px; }
@@ -87,13 +88,15 @@
     cancelled: [['new', 'Opens the order again']],
   }[b.what === 'late' ? 'packing' : b.what]);
   const icon = (what) => `<span class="slot">${what === 'cancelled' ? ui.icon('x', 'sm') : `<span class="ui-status ${MARK[what]}"></span>`}</span>`;
-  const label = (b) => (b.what === 'late' ? `<span class="ui-badge ui-badge--bad">${ui.icon('clock')}Late ${b.late}</span>` : `<span class="ui-status ${MARK[b.what]}">${WORD[b.what]}</span>`);
+  const TONE = { new: 'info', packing: 'warn', late: 'bad', hold: '', shipped: 'good', delivered: '', cancelled: '' };
+  const text = (b) => (b.what === 'late' ? `Late ${b.late}` : WORD[b.what]);
+  const label = (b) => `<span class="ui-badge${TONE[b.what] ? ` ui-badge--${TONE[b.what]}` : ''}">${text(b)}</span>`;
   const readonly = ui.state === 'read-only';
   let wait = 700, breaks = ui.state === 'not-saved';
 
   function row(b) {
     const control = readonly ? `<span class="plain">${label(b)}</span>`
-      : `<button type="button" class="set" id="set-${b.n}" ${b.saving ? 'aria-busy="true"' : `data-ui-menu="menu-${b.n}"`} aria-label="Order ${b.n}, ${WORD[b.what]}${b.saving ? ', saving' : ', change status'}">${label(b)}${b.saving ? '<span class="ui-spinner"></span>' : ui.icon('chevron-down', 'sm')}</button>`;
+      : `<button type="button" class="set${TONE[b.what] ? ` is-${TONE[b.what]}` : ''}" id="set-${b.n}" ${b.saving ? 'aria-busy="true"' : `data-ui-menu="menu-${b.n}"`} aria-label="Order ${b.n}, ${WORD[b.what]}${b.saving ? ', saving' : ', change status'}"><span>${text(b)}</span>${b.saving ? '<span class="ui-spinner"></span>' : ui.icon('chevron-down', 'sm')}</button>`;
     return `<td class="ui-num ui-muted" data-m="meta">#${b.n}<span class="until">, ${ui.money(b.total)}</span></td><td class="who" data-m="title">${e(b.who)}${b.note ? `<span class="note">${e(b.note)}</span>` : ''}</td><td class="is-num">${ui.money(b.total)}</td>
       <td class="set-cell" data-m="end">${control}${b.failed ? `<div class="failed"><span>Not saved as ${WORD[b.failed].toLowerCase()}</span><button type="button" class="ui-btn ui-btn--link ui-btn--sm" data-retry="${b.n}">Try again</button></div>` : ''}</td>`;
   }
@@ -138,7 +141,7 @@
   if (!readonly) $('menus').innerHTML = orders.map(menu).join('');
   orders.forEach((b) => draw(b));
   const by = (n) => orders.find((b) => b.n === n);
-  if (ui.state === 'open') addEventListener('load', () => $('set-1047').click());
+  if (ui.state === 'open' || (window.hf?.preview && ui.state === 'default' && innerWidth > 640)) addEventListener('load', () => $('set-1047').click());
   if (ui.state === 'blocked-move') addEventListener('load', () => $('set-1046').click());
   if (ui.state === 'saving') { wait = 60000; change(by(1047), 'shipped'); wait = 700; }
   if (ui.state === 'not-saved') { wait = 0; change(by(1047), 'shipped'); wait = 700; }

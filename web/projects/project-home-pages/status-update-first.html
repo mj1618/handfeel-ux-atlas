@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project home page: Latest status update first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by the options of this type ---- */
+  body { background: var(--surface); }
+  .pg { gap: var(--sp-5); padding-top: var(--sp-5); }
+  .pg p { margin: 0; text-wrap: pretty; }
+  .pg h2:focus, .pg h1:focus { outline: 0; }
+  .pg .ui-link { padding: 2px 0; }
+  .hd { display: grid; gap: var(--sp-1); }
+  .hd .ui-crumbs a { padding: 4px 0; }
+  .hd__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
+  .hd h1 { flex: 1 1 320px; min-width: 0; margin: 0; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; }
+  .hd__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .hd__lead { color: var(--text-muted); max-width: 72ch; }
+  .tabs { margin-top: calc(var(--sp-2) * -1); }
+  .home, .area { display: grid; gap: var(--sp-6); align-content: start; grid-template-columns: minmax(0, 1fr); }
+  .blk { display: grid; gap: var(--sp-2); align-content: start; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .blk h2, .blk h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .side .blk h2, .side .blk h3 { font-size: var(--fs-14); line-height: 20px; letter-spacing: 0; }
+  .side { display: grid; gap: var(--sp-6); align-content: start; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .side .blk + .blk { padding-top: var(--sp-5); border-top: 1px solid var(--line); }
+  .side { gap: var(--sp-5); }
+  .sign { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); min-width: 0; }
+  .more { justify-self: start; font-size: var(--fs-13); }
+  .was { color: var(--text-muted); font-size: var(--fs-13); }
+  .ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; } .ul li::marker { color: var(--text-muted); }
+  /* rows: files, messages, dates, people */
+  .rows { margin: 0; padding: 0; list-style: none; }
+  .row { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 52px; padding: 7px 0; margin: 0; position: relative; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; text-align: left; text-decoration: none; }
+  .rows > li:last-child > .row { border-bottom: 0; }
+  :is(a, button).row { cursor: pointer; } :is(a, button).row:hover::before { content: ""; position: absolute; inset: 0 -8px; border-radius: var(--r-md); background: var(--wash-1); }
+  .row > .ui-two { flex: 1; } .row > .ui-icon { color: var(--text-muted); flex: none; } .row__end { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+    .new { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+  .is-new b, .is-new > .ui-two > span { font-weight: var(--fw-strong); }
+  /* tasks */
+  .tk { display: grid; grid-template-columns: 20px minmax(0, 1fr) 120px 164px; align-items: center; gap: 0 var(--sp-3); min-height: 44px; border-bottom: 1px solid var(--line); }
+  .tks { margin: 0; padding: 0; list-style: none; } .tks > li:last-child > .tk { border-bottom: 0; }
+  .tk__t { min-height: 32px; padding: 6px 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; text-wrap: pretty; line-height: 20px; border-radius: 3px; } .tk__t:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-field); }
+  .tk__w { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); min-width: 0; }
+  .tk__d { color: var(--text-muted); font-size: var(--fs-13); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; } .is-late .tk__d { color: var(--bad); }
+  .tk.is-done .tk__t { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--line-field); } .tk.is-done .tk__d { color: var(--text-muted); }
+  .tk--s { grid-template-columns: 20px minmax(0, 1fr); padding: 4px 0; } .tk--s > .ui-check { align-self: start; margin-top: 8px; } .tk--s .tk__w { display: none; } .tk--s .tk__d { grid-column: 2; text-align: left; margin-top: -4px; padding-bottom: 4px; }
+  .grp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); margin: 0; padding: var(--sp-5) 0 var(--sp-1); border-bottom: 1px solid var(--line-press); } .grp:first-child { padding-top: 0; }
+  .grp h3 { margin: 0; font-size: var(--fs-14); line-height: 24px; font-weight: var(--fw-strong); } .grp span { color: var(--text-muted); font-size: var(--fs-13); } .grp span:last-child { margin-left: auto; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+  .add { display: flex; gap: var(--sp-2); max-width: 640px; } .add .ui-control, .add .ui-input { flex: 1; }
+  /* the plan */
+  .plan { margin: 0; padding: 0; list-style: none; }
+  .plan li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 0 10px; align-items: baseline; padding: 6px 0; }
+  .plan li > i { width: 10px; height: 10px; border: 1.5px solid var(--line-field); border-radius: 50%; align-self: start; margin-top: 5px; } .plan .is-done > i { background: var(--line-field); } .plan .is-now > i { border-color: var(--text); border-width: 3px; }
+  .plan .is-done { color: var(--text-muted); } .plan .is-now b { font-weight: var(--fw-strong); } .plan b { font-weight: var(--fw-regular); }
+  .plan time { font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; } .plan small { grid-column: 3; font-size: var(--fs-12); color: var(--text-muted); text-align: right; }
+  .ppl { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 var(--sp-6); margin: 0; padding: 0; list-style: none; } .ppl li { display: flex; align-items: center; gap: 10px; min-height: 52px; border-bottom: 1px solid var(--line); }
+  .upd { display: grid; gap: var(--sp-2); padding: var(--sp-5) 0; border-bottom: 1px solid var(--line); max-width: 760px; } .upd:first-of-type { padding-top: 0; } .upd h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .mv { width: 100%; max-width: 560px; border-collapse: collapse; } .mv th { text-align: left; font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); } .mv :is(td, th) { padding: 6px 16px 6px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; } .mv td:nth-child(2) { color: var(--text-muted); } .mv td:nth-child(3) { font-weight: var(--fw-medium); } .mv :is(td, th):last-child { padding-right: 0; }
+  .bubble { padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .dlg { display: grid; gap: var(--sp-4); } .dlg p { margin: 0; text-wrap: pretty; }
+  .bud { width: 100%; border-collapse: collapse; } .bud :is(th, td) { padding: 10px 0 10px 16px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .bud :is(th, td):first-child { text-align: left; padding-left: 0; white-space: normal; } .bud thead th { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); padding-block: 6px; border-color: var(--line-press); } .bud tbody th { font-weight: var(--fw-regular); } .bud tfoot :is(th, td) { font-weight: var(--fw-strong); border: 0; } .bud .is-over { color: var(--bad); }
+  .sum { display: none; }
+  @media (max-width: 860px) {
+    .hd__row { display: contents; } .hd__row[hidden] { display: none; } .hd h1 { order: 1; } #lead { order: 2; } .hd__do { order: 3; margin-top: var(--sp-2); }
+    .sum { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 6px 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: none; color: inherit; text-align: left; text-decoration: none; cursor: pointer; } .sum > .ui-two { flex: 1; } .sum > .ui-icon { color: var(--text-muted); }
+    .wide { display: none !important; } .side .wide + .blk { padding-top: 0; border: 0; }
+    .pg { padding-top: var(--sp-4); gap: var(--sp-4); }
+    .hd .ui-crumbs { display: none; } .hd h1 { font-size: 22px; line-height: 28px; flex-basis: 100%; }
+    .tabs { margin-top: 0; margin-inline: -16px; padding-inline: 16px; --_in: 16px; }
+  }
+  @media (max-width: 640px) {
+    .tk { grid-template-columns: 24px minmax(0, 1fr) auto; padding: 6px 0; min-height: 60px; } .tk__t { grid-column: 2 / -1; min-height: 36px; padding: 8px 0 4px; } .tk__w { grid-column: 2; } .tk__w .ui-avatar { display: none; } .tk > .ui-check { grid-row: 1 / span 2; align-self: start; margin-top: 8px; }
+    .tk--s { grid-template-columns: 24px minmax(0, 1fr); }
+    .more, .side .more { display: inline-block; line-height: 40px; margin-block: -6px; } .row { min-height: 56px; } .plan li { padding: 8px 0; }
+    .grp span:last-child { margin-left: 0; } .hd__do { width: 100%; } .hd__do > .ui-btn { flex: 1; }
+    .bud .opt { display: none; }
+    .ui-alert { flex-wrap: wrap; } .ui-alert__body { flex: 1 1 calc(100% - 40px); } .ui-alert > .ui-btn { margin-left: 30px; }
+  }
+  /* ---- this layout ---- */
+  .lead { display: grid; gap: var(--sp-4); max-width: 760px; }
+  .lead h2 { margin: 0; font: var(--fw-strong) 28px/36px var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+  .lead__p { font-size: 16px; line-height: 25px; max-width: 42em; } .lead__p + .lead__p { margin-top: calc(var(--sp-1) * -1); }
+  .lead .ui-badge { height: 24px; line-height: 24px; padding: 0 8px; font-size: var(--fs-13); }
+  .need { display: flex; gap: 10px; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg); background: var(--bg); } .need .ui-icon { color: var(--text-muted); flex: none; } .need b { font-weight: var(--fw-strong); }
+  .re { display: grid; gap: var(--sp-4); max-width: 760px; padding-top: var(--sp-5); border-top: 1px solid var(--line); } .re form { display: flex; gap: var(--sp-2); } .re form .ui-input { flex: 1; }
+  .old { max-width: 760px; } .old details { border-bottom: 1px solid var(--line); } .old summary { display: grid; grid-template-columns: 84px 76px minmax(0, 1fr) 20px; gap: var(--sp-3); align-items: center; min-height: 48px; cursor: pointer; list-style: none; } .old summary::-webkit-details-marker { display: none; }
+  .old summary time { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .old summary > .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2); } .old details[open] summary > .ui-icon { rotate: 90deg; } .old summary .ui-badge { justify-self: start; } .old summary:hover b { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-field); } .old summary b { font-weight: var(--fw-regular); }
+  .old details > div { display: grid; gap: var(--sp-2); padding: 0 0 var(--sp-4) 184px; }
+  .col { display: grid; gap: var(--sp-6); min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 860px) { .lead h2 { font-size: 22px; line-height: 29px; } }
+  @media (max-width: 640px) { .old summary { grid-template-columns: auto auto minmax(0, 1fr) 20px; padding: 10px 0; gap: 4px 10px; } .old summary b { grid-column: 1 / -2; grid-row: 2; } .old summary > .ui-icon { grid-column: 4; grid-row: 1 / span 2; } .old details > div { padding-left: 0; } .mv { font-size: var(--fs-13); } .mv :is(td, th) { padding-right: 10px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div id="app"></div>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* ---- this layout ---- */
+  const LAYOUT = {
+    home: 'Status', skip: ['updates'],
+    actions: () => FINISHED || !latest() ? '' : `<button class="ui-btn ui-btn--primary" data-act="update">Write an update</button>`,
+    lead: () => `<p class="hd__lead">${PURPOSE}</p>`,
+    draw() {
+      const u = latest(), posted = LAYOUT.posted, due = posted ? iso(D.addDays(today(), 14)) : NEW ? '2026-09-15' : OVERDUE ? '2026-12-08' : '2027-01-05';
+      const overdue = OVERDUE && !posted;
+      const facts = `<section class="blk"><h2>Since then, without an update</h2><ul class="ul"><li>17 tasks were finished</li><li>Page templates built, on ${day('2026-12-16')}</li><li>3 messages, the last one today</li></ul></section>`;
+      return `<div class="ui-with-aside"><div class="col">
+        ${overdue ? `<div class="ui-alert ui-alert--warn">${icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">The update is 20 days late</p><p>It was due on Tue 8 December, from Marcus. What stands below is five weeks old, so do not count on it.</p></div><button class="ui-btn ui-btn--sm" data-act="remind">Remind Marcus</button></div>${facts}` : ''}
+        ${!u ? `<div class="ui-empty"><i data-ui-art="chat"></i><h3>No update yet</h3><p>Every second Tuesday somebody says in one sentence how it is going. The first is due on ${day(due)}.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-act="update">Write the first one</button></div></div>` : `
+        <article class="lead" aria-label="Latest update"><div class="bar">${overdue ? `<span class="ui-badge ui-badge--outline">Was on track</span>` : badge(u.health)}${sign(u)}</div><h2>${h(u.head)}</h2>${u.text.map((t) => `<p class="lead__p">${h(t)}</p>`).join('')}${movedTable(u)}${u.need ? `<div class="need">${icon('flag')}<p><b>Needed:</b> ${h(u.need)}</p></div>` : ''}</article>
+        <section class="re" aria-label="Replies">${u.replies?.length ? talk(u.replies) : ''}${FINISHED ? '' : `<form data-say><input class="ui-input" id="say" aria-label="Reply to this update" placeholder="Reply to ${first(u.by) === 'You' ? 'your update' : first(u.by)}" autocomplete="off"><button class="ui-btn">Reply</button></form>`}</section>
+        ${updates.length > 1 ? `<section class="blk old"><h2>Earlier updates</h2><div>${updates.slice(1).map((x) => `<details><summary><time datetime="${x.on}">${day(x.on)}</time>${badge(x.health)}<b>${h(x.head)}</b>${icon('chevron-right', 'sm')}</summary><div>${x.text.map((t) => `<p>${h(t)}</p>`).join('')}${movedTable(x)}<span class="ui-small ui-muted">${who(x.by)}</span></div></details>`).join('')}</div></section>` : ''}`}
+      </div>
+      <aside class="side" aria-label="Project facts">
+        <section class="blk"><h2>${FINISHED ? 'Launched' : 'Launch'}</h2><p><span class="ui-title">${day(LAUNCH.date)}</span>${slip() ? `<br><span class="was">${slip()}, 3 weeks later</span>` : FINISHED ? '<br><span class="was">3 weeks after the first plan</span>' : '<br><span class="was">as planned</span>'}</p>${FINISHED ? '' : `<p class="ui-small ui-muted">${overdue ? 'Update was due' : 'Next update due'} ${day(due)}.</p>`}</section>
+        <section class="blk"><h2>Plan</h2>${plan()}</section>
+        ${FINISHED ? '' : `<section class="blk"><h2>Your next tasks</h2>${myTasks()}</section>`}
+        <section class="blk"><h2>Key files</h2>${papers(PAPERS.slice(0, 3))}<a class="ui-link more" href="#files">All files</a></section>
+        <section class="blk"><h2>Messages</h2>${msgs(2)}</section>
+        <section class="blk"><h2>People</h2>${people(3)}</section>
+      </aside></div>`;
+    },
+    act: { remind(b) { if (b.ariaDisabled === 'true') return; b.setAttribute('aria-disabled', 'true'); b.textContent = 'Reminded today'; toast('Marcus gets a reminder by email'); } }
+  };
+  document.addEventListener('submit', (e) => { if (!e.target.matches('[data-say]')) return; const f = e.target.querySelector('input'), v = f.value.trim(); if (!v) return f.focus(); (latest().replies ??= []).push([ME, NOW, v]); draw(); document.getElementById('say').focus({ preventScroll: true }); ui.say('Reply sent'); });
+
+  /* ---- the project: the same one in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui, h = ui.escape, state = ui.state;
+  const NEW = state === 'new-project' || state === 'empty-tiles' || state === 'first-update' || state === 'no-data', FINISHED = state === 'finished', GUEST = state === 'guest';
+  if (FINISHED) document.documentElement.dataset.today = '2027-06-14';
+  if (NEW) document.documentElement.dataset.today = '2026-09-02';
+  const D = ui.date, today = () => D.today(), iso = D.iso, NOW = iso(today());
+  const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const day = (s) => { const d = D.fromIso(s); return `${WEEK[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}`; };
+  const long = (s) => { const d = D.fromIso(s); return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`; };
+  const gap = (s) => Math.round((D.fromIso(s) - today()) / 864e5);
+  const ago = (s) => { const n = -gap(s); return n === 0 ? 'today' : n === 1 ? 'yesterday' : n < 14 ? `${n} days ago` : `${Math.round(n / 7)} weeks ago`; };
+  const when = (s) => { const n = gap(s); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : day(s); };
+  const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+
+  const PEOPLE = {
+    hannah: ['Hannah Reid', 'HR', 1, 'Project lead'], marcus: ['Marcus Bell', 'MB', 2, 'Lead developer'], priya: ['Priya Nair', 'PN', 5, 'Designer, Studio Lark'], daniel: ['Daniel Okafor', 'DO', 3, 'Content'],
+    sofia: ['Sofia Marino', 'SM', 4, 'Budget'], tom: ['Tom Becker', 'TB', 6, 'Developer'], grace: ['Grace Lin', 'GL', 2, 'Product data'], james: ['James Whitaker', 'JW', 3, 'Customer service'],
+    aisha: ['Aisha Rahman', 'AR', 5, 'Testing'], lucas: ['Lucas Moreau', 'LM', 4, 'Photos and video'], emily: ['Emily Carter', 'EC', 6, 'Marketing'], alex: ['Alexander Papadopoulos-Winter', 'AP', 1, 'Security and hosting']
+  };
+  const ME = GUEST ? 'priya' : 'hannah';
+  const TEAM = NEW ? ['hannah', 'marcus', 'priya'] : Object.keys(PEOPLE);
+  const who = (p) => PEOPLE[p][0], first = (p) => p === ME ? 'You' : who(p).split(' ')[0];
+  const by = (p) => p === ME ? 'you' : first(p);
+  const face = (p, size = 'xs') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${PEOPLE[p][1]}</span>`;
+
+  const PURPOSE = 'Replace our 2019 website so that customers can order online, day or night, without calling us.';
+  const GOALS = ['Customers find a product and order it in under three minutes', 'All 1,140 products are on it, each with a photo and a price', 'Customer service gets half as many calls about orders', 'Our own team can change any page without a developer'];
+  const NOT = ['A phone app. We decide on that in autumn 2027.', 'New product names or a new logo', 'The staff site'];
+  /* id, name, date, planned date, tasks done, tasks in all */
+  const PARTS = [
+    { id: 'plan', name: 'Research and plan', date: '2026-10-14', was: '2026-10-14', base: 18 },
+    { id: 'design', name: 'Design approved', date: '2026-11-20', was: '2026-11-20', base: 21 },
+    { id: 'templates', name: 'Page templates built', date: '2026-12-16', was: '2026-12-16', base: 17 },
+    { id: 'orders', name: 'Online ordering works', date: '2027-02-08', was: '2027-01-18', base: 6 },
+    { id: 'content', name: 'Content moved over', date: '2027-04-16', was: '2027-03-26', base: 0 },
+    { id: 'launch', name: 'Launch', date: '2027-05-11', was: '2027-04-20', base: 0 }];
+  const ONTRACK = state === 'on-track' || state === 'update-overdue';
+  if (NEW || ONTRACK) for (const p of PARTS) p.date = p.was;
+  if (NEW) for (const p of PARTS) p.base = 0;
+  if (FINISHED) for (const p of PARTS) p.base = { plan: 18, design: 21, templates: 17, orders: 17, content: 10, launch: 7 }[p.id];
+  const part = (id) => PARTS.find((p) => p.id === id), LAUNCH = part('launch');
+
+  const T = (part, who, due, title) => ({ part, who, due, title, done: false });
+  let tasks = NEW ? [
+    T('plan', 'hannah', '2026-09-04', 'Invite the rest of the team'), T('plan', 'hannah', '2026-09-08', 'Write down what "done" looks like'), T('plan', 'marcus', '2026-09-11', 'List every page of the old website'),
+    T('plan', 'priya', '2026-09-18', 'Talk to eight customers about ordering'), T('plan', 'hannah', '2026-09-25', 'Agree the budget with Sofia')
+  ] : FINISHED ? [] : [
+    T('orders', 'tom', '2026-12-17', 'Fix the basket losing items on older phones'), T('orders', 'alex', '2026-12-21', 'Send the security form back to the payment provider'), T('orders', 'marcus', '2026-12-23', 'Connect the stock figures to the product pages'),
+    T('orders', 'hannah', '2026-12-29', 'Tell customer service about the new launch date'), T('orders', 'hannah', '2026-12-30', 'Ask Sofia to approve $9,400 for the extra three weeks'), T('orders', 'aisha', '2027-01-06', 'Test ordering with a discount code'),
+    T('orders', 'tom', '2027-01-08', 'Order confirmation email'), T('orders', 'priya', '2027-01-12', 'Design the page for a payment that fails'), T('orders', 'marcus', '2027-01-15', 'Delivery prices for islands and remote areas'),
+    T('orders', 'alex', '2027-02-04', 'Switch on live payments when the account is approved'), T('orders', 'aisha', '2027-02-08', 'Place 50 test orders from start to finish'),
+    T('content', 'grace', '2026-12-18', 'Correct 64 products without a weight'), T('content', 'hannah', '2027-01-11', 'Decide which 30 old pages we keep'), T('content', 'daniel', '2027-01-15', 'Rewrite the delivery and returns pages'),
+    T('content', 'lucas', '2027-01-22', 'Photograph the office chairs'), T('content', 'daniel', '2027-01-29', 'Rewrite the help pages with customer service'), T('content', 'grace', '2027-02-12', 'Load all 1,140 products'),
+    T('content', 'lucas', '2027-02-26', 'Cut the twelve product videos'), T('content', 'daniel', '2027-03-12', 'About us and contact pages'), T('content', 'james', '2027-03-26', 'Read every help page as a customer would'), T('content', 'daniel', '2027-04-16', 'Point the old addresses to the new pages'),
+    T('launch', 'hannah', '2027-01-08', 'Choose five customers to try it first'), T('launch', 'emily', '2027-03-19', 'Write the launch email'), T('launch', 'aisha', '2027-04-22', 'Check the site with a screen reader'), T('launch', 'alex', '2027-04-28', 'Load test with 2,000 visitors at once'),
+    T('launch', 'james', '2027-05-04', 'Train the customer service team'), T('launch', 'hannah', '2027-05-07', 'Decide: go or wait'), T('launch', 'marcus', '2027-05-11', 'Switch the address to the new website')];
+  const DONE = NEW ? [] : FINISHED ? [['launch', 'marcus', '2027-05-11', 'Switch the address to the new website'], ['launch', 'hannah', '2027-05-07', 'Decide: go or wait'], ['launch', 'james', '2027-05-04', 'Train the customer service team'], ['launch', 'alex', '2027-04-28', 'Load test with 2,000 visitors at once'], ['content', 'daniel', '2027-04-16', 'Point the old addresses to the new pages']]
+    : [['orders', 'tom', '2026-12-22', 'Save the basket between visits'], ['orders', 'marcus', '2026-12-21', 'Prices with and without tax'], ['templates', 'marcus', '2026-12-16', 'Product page on phones'], ['templates', 'tom', '2026-12-15', 'Search page'], ['templates', 'priya', '2026-12-11', 'Check colours for contrast']];
+  if (state === 'update-overdue') tasks.forEach((t) => { if (gap(t.due) < 0) t.due = '2026-12-30'; });
+  if (state === 'empty-tiles') tasks = [];
+  tasks.forEach((t, i) => { t.id = `t${i + 1}`; });
+  if (GUEST) tasks = tasks.filter((t) => t.who === 'priya');
+  const open = () => tasks.filter((t) => !t.done), late = () => open().filter((t) => t.due && gap(t.due) < 0), mine = () => open().filter((t) => t.who === ME);
+  const doneN = () => (GUEST ? 9 : PARTS.reduce((s, p) => s + p.base, 0)) + tasks.filter((t) => t.done).length, allN = () => doneN() + open().length;
+  const inPart = (id) => { const p = part(id), list = tasks.filter((t) => t.part === id), left = list.filter((t) => !t.done).length; return { done: p.base + list.length - left, left, all: p.base + list.length, late: list.filter((t) => !t.done && t.due && gap(t.due) < 0).length }; };
+  const nowPart = () => PARTS.find((p) => inPart(p.id).left > 0);
+
+  const U = (o) => o;
+  let updates = [
+    U({ on: '2026-12-22', by: 'hannah', health: 'At risk', head: 'Payments are three weeks late, so we launch on 11 May', text: ['The payment provider wants a second security check before it opens our account. Its answer comes on Thu 4 February, not on 14 January. Online ordering has to wait for it, and everything after that moves by three weeks.', 'Page templates were finished on 16 December, on time. Daniel uses the gap to start on the help pages early.'],
+      moved: [['Online ordering works', '2027-01-18', '2027-02-08'], ['Content moved over', '2027-03-26', '2027-04-16'], ['Launch', '2027-04-20', '2027-05-11']], need: 'Sofia approves $9,400 for the extra three weeks, by Fri 8 January.', replies: [['sofia', '2026-12-23', 'I can take it from the content part. You have my answer on Monday the 4th.'], ['james', '2026-12-24', 'Easter is out of the way by then, so May is easier for my team.']] }),
+    U({ on: '2026-12-08', by: 'hannah', health: 'On track', head: 'Page templates are done next week', text: ['Twelve of fourteen templates work on phones and computers. The last two are search and the basket.'] }),
+    U({ on: '2026-11-24', by: 'marcus', health: 'On track', head: 'The design is approved and building has started', text: ['All five department heads signed the design on Friday. We changed the product page once more, after three customers could not find the delivery price.'] }),
+    U({ on: '2026-11-10', by: 'hannah', health: 'At risk', head: 'The design needs a second round', text: ['Customers liked the start page and got lost in the menu. Priya redraws it, which costs a week we still have.'] }),
+    U({ on: '2026-10-27', by: 'priya', health: 'On track', head: 'First designs shown to eight customers', text: ['Six of eight ordered a chair without help. The menu is the weak spot.'] })];
+  if (state === 'on-track') { updates.shift(); updates.unshift(U({ on: '2026-12-22', by: 'hannah', health: 'On track', head: 'Page templates are done, online ordering is next', text: ['All fourteen templates were finished on 16 December, on time. Tom and Marcus have started on the basket and the payment page.', 'The payment provider opens our account on Thu 14 January. That is the date to watch.'], replies: [['james', '2026-12-23', 'Tried it on my phone. Much faster than the old one.']] })); }
+  if (state === 'update-overdue') updates.splice(0, 2);
+  if (NEW) updates = [];
+  if (FINISHED) updates.unshift(U({ on: '2027-05-12', by: 'hannah', health: 'Finished', head: 'The new website is live', text: ['We switched over on Tue 11 May at 6 am. 312 orders came in on the first day, and customer service took 41 calls instead of the usual 90.', 'Two things are left over and moved to the project "Website care": faster search and more product videos.'], replies: [['emily', '2027-05-12', 'The launch email was opened by six in ten customers.']] }));
+  const latest = () => updates[0];
+  const badge = (x) => `<span class="ui-badge${x === 'At risk' ? ' ui-badge--warn' : x === 'Off track' ? ' ui-badge--bad' : ''}">${x}</span>`;
+  const OVERDUE = state === 'update-overdue';
+  const health = () => LAYOUT.posted ? badge(latest().health) : NEW ? badge('Not started') : OVERDUE ? '<span class="ui-badge ui-badge--outline">No recent update</span>' : badge(latest().health);
+  const sign = (u) => `<span class="sign">${face(u.by)}<span>${who(u.by)}, <time datetime="${u.on}">${day(u.on)}</time>, ${ago(u.on)}</span></span>`;
+
+  const FOLDERS = [
+    { id: 'design', name: 'Design', n: 23, on: '2026-12-21', by: 'priya', note: 'Version 3 of the product page', files: ['design', 'sitemap'] }, { id: 'content', name: 'Content', n: 41, on: '2026-12-22', by: 'daniel', note: 'Delivery and returns, first draft', files: ['sitemap'] },
+    { id: 'photos', name: 'Photos', n: 212, on: '2026-12-18', by: 'lucas', note: '34 photos of desks', files: [] }, { id: 'research', name: 'Research', n: 11, on: '2026-10-30', by: 'priya', note: 'Notes from eight customers', files: [] },
+    { id: 'meetings', name: 'Meeting notes', n: 17, on: '2026-12-21', by: 'hannah', note: 'Monday 21 December', files: [] }, { id: 'contracts', name: 'Contracts and budget', n: 15, on: '2026-12-18', by: 'sofia', note: 'Budget, December', files: ['budget', 'contract'], locked: true }];
+  const FILES = {
+    plan: ['Project plan', 'Document', '2026-12-22', 'hannah', 'file', ['What happens when, and who does it', 'The new dates since the payment delay', 'Risks, and what we do about each']],
+    design: ['Design files, version 3', 'Design', '2026-12-21', 'priya', 'layers', ['Start page, product page, basket and payment', 'Phone and computer', 'Version 2 is in the folder "Old"']],
+    sitemap: ['List of all pages', 'Table', '2026-12-17', 'daniel', 'table', ['186 pages: 30 stay, 94 are rewritten, 62 go', 'Who writes each page, and by when']],
+    budget: ['Budget', 'Table', '2026-12-18', 'sofia', 'table', ['Planned, spent and still to come', 'Updated on the 18th of every month']],
+    contract: ['Contract with Studio Lark', 'PDF, 14 pages', '2026-09-21', 'sofia', 'file', ['What the agency delivers', 'Two rounds of changes are included']]
+  };
+  const PAPERS = NEW ? ['plan'] : GUEST ? ['plan', 'design', 'sitemap'] : Object.keys(FILES);
+  if (NEW) { FILES.plan[2] = '2026-09-01'; FILES.plan[5] = ['A first draft with six steps']; }
+  if (FINISHED) FILES.plan = ['What we learned', 'Document', '2027-06-02', 'hannah', 'file', ['Ask the payment provider in month one', 'Show the menu to customers before drawing pages', 'Write pages while templates are being built']];
+  const files = () => FOLDERS.filter((f) => !(GUEST && f.locked)), filesN = () => NEW ? 1 : files().reduce((s, f) => s + f.n, 0);
+
+  let messages = NEW ? [{ id: 'm1', by: 'hannah', on: '2026-09-01', at: '9:10 am', title: 'Welcome to the project', text: 'We have nine months to replace the website. First job: read the plan and tell me what is missing.', replies: [] }] : [
+    { id: 'm1', by: 'daniel', on: '2026-12-28', at: '9:12 am', fresh: true, title: 'Do we keep the old blog?', text: 'It has 140 posts and hardly any visitors. I would keep the ten that people still read and let the rest go. Any objections?', replies: [['emily', '2026-12-28', 'None from me. The guide to desk heights must stay, it brings in customers every week.']] },
+    { id: 'm2', by: 'marcus', on: '2026-12-24', at: '11:40 am', fresh: true, title: 'Test website is back up', text: 'It was down for an hour this morning while we moved it. Same address, same password.', replies: [] },
+    { id: 'm3', by: 'james', on: '2026-12-18', at: '3:05 pm', title: 'The ten questions customers ask most', text: 'Six of them are about delivery. I put the list in the folder Content.', replies: [['daniel', '2026-12-18', 'Gold. I start with those.']] }];
+  if (state === 'empty-tiles') messages = [];
+  if (FINISHED) messages = [{ id: 'm1', by: 'hannah', on: '2027-05-14', at: '4:20 pm', title: 'Thank you, all twelve of you', text: 'Nine months, 90 tasks, one website. Lunch is on Friday.', replies: [] }];
+  const fresh = () => messages.filter((m) => m.fresh).length;
+  const EVENTS = NEW ? [['2026-09-07', '10:00 am', 'First meeting with everyone'], ['2026-09-18', '', 'Customer talks finished']] : FINISHED ? [['2027-06-18', '12:30 pm', 'Lunch for the team']] : [['2027-01-04', '10:00 am', 'Monday meeting'], ['2027-01-08', '', 'Budget decision for the extra weeks'], ['2027-02-04', '', 'Answer from the payment provider'], ['2027-02-08', '', 'Online ordering works']];
+  if (ONTRACK) EVENTS.splice(1, 3, ['2027-01-14', '', 'Payment account opens'], ['2027-01-18', '', 'Online ordering works']);
+
+  const OVER = state === 'over-budget';
+  /* part, planned, spent, still to come */
+  const COSTS = NEW ? [] : [['Design', 41000, 43180, 0], ['Development', 78000, OVER ? 68960 : 52960, OVER ? 24600 : 21000], ['Content and photos', 24000, 11400, 9200], ['Software and hosting', 23000, 15200, 6100], ['Testing and launch', 18000, 7900, 9600]];
+  if (FINISHED) COSTS.forEach((c) => { c[2] += c[3]; c[3] = 0; });
+  const sum = (i) => COSTS.reduce((s, c) => s + c[i], 0), round = (n) => money(n).replace(/\.00$/, ''), spentPct = () => Math.round(sum(2) / sum(1) * 100);
+
+  /* ---- pieces every option shares ---- */
+  const dueText = (t) => { if (t.done) return 'Done'; if (!t.due) return 'No date'; const n = gap(t.due); return n < 0 ? `${day(t.due)}, ${many(-n, 'day')} late` : when(t.due); };
+  const taskRow = (t, small) => `<li><div class="tk${small ? ' tk--s' : ''}${t.done ? ' is-done' : ''}${!t.done && t.due && gap(t.due) < 0 ? ' is-late' : ''}" data-task="${t.id}"><input class="ui-check" type="checkbox" data-tick="${t.id}" aria-label="Done: ${h(t.title)}"${t.done ? ' checked' : ''}><button class="tk__t" data-open-task="${t.id}">${h(t.title)}</button><span class="tk__w">${face(t.who)}<span class="ui-truncate">${first(t.who)}</span></span><span class="tk__d">${dueText(t)}</span></div></li>`;
+  const byDue = (a, b) => (a.due || '9').localeCompare(b.due || '9');
+  const taskList = (list, small) => `<ul class="tks">${[...list].sort(byDue).map((t) => taskRow(t, small)).join('')}</ul>`;
+  const myTasks = (n = 3) => { const l = mine().sort(byDue); return l.length ? `${taskList(l.slice(0, n), true)}${l.length > n ? `<a class="ui-link more" href="#tasks/mine">All <span data-n="mine">${l.length}</span> of your tasks</a>` : ''}` : `<p class="ui-muted">Nothing for you to do${FINISHED ? '. All 90 tasks are done.' : ' right now.'}</p>`; };
+  const fileRow = (id) => { const f = FILES[id]; return `<li><button class="row" data-file="${id}">${icon(f[4])}<span class="ui-two"><span>${f[0]}</span><small>${f[1]}, changed ${day(f[2])} by ${by(f[3])}</small></span></button></li>`; };
+  const papers = (ids = PAPERS) => `<ul class="rows">${ids.map(fileRow).join('')}</ul>`;
+  const msgRow = (m) => `<li><button class="row${m.fresh ? ' is-new' : ''}" data-msg="${m.id}">${face(m.by, 'sm')}<span class="ui-two"><span>${h(m.title)}</span><small>${first(m.by)}, ${when(m.on).replace(/^(T|Y)/, (c) => c.toLowerCase()).replace(/^(tu|th)/, (c) => c[0].toUpperCase() + c[1])}${m.replies.length ? `, ${many(m.replies.length, 'reply', 'replies')}` : ''}</small></span>${m.fresh ? '<span class="new"></span><span class="ui-sr">New</span>' : ''}</button></li>`;
+  const msgs = (n = 9) => `<ul class="rows">${messages.slice(0, n).map(msgRow).join('')}</ul>`;
+  const plan = (full) => { const cur = nowPart(); return `<ol class="plan">${PARTS.map((p) => { const c = inPart(p.id), done = c.all > 0 && !c.left; const moved = p.date !== p.was; return `<li class="${done ? 'is-done' : p === cur ? 'is-now' : ''}"><i aria-hidden="true"></i><b>${p.name}${done ? '<span class="ui-sr">, done</span>' : ''}${full && p === cur ? ' <span class="ui-badge">Now</span>' : ''}</b><time datetime="${p.date}">${day(p.date)}</time>${moved && !done ? `<small>was ${day(p.was)}</small>` : ''}</li>`; }).join('')}</ol>`; };
+  const people = (n = 5) => `<ul class="rows">${TEAM.slice(0, n).map((p) => `<li><div class="row" style="border:0;min-height:44px;padding-block:4px">${face(p, 'sm')}<span class="ui-two"><span>${who(p)}</span><small>${PEOPLE[p][3]}</small></span></div></li>`).join('')}</ul>${TEAM.length > n ? `<a class="ui-link more" href="#people">All ${TEAM.length} people</a>` : ''}`;
+  const events = (n = 9) => `<ul class="rows">${EVENTS.slice(0, n).map(([d, t, name]) => `<li><div class="row">${icon('calendar')}<span class="ui-two"><span>${name}</span><small>${day(d)}${t ? `, ${t}` : ''}</small></span></div></li>`).join('')}</ul>`;
+  const movedTable = (u) => u.moved ? `<table class="mv"><thead><tr><th scope="col">What moved</th><th scope="col">Was</th><th scope="col">Now</th></tr></thead><tbody>${u.moved.map(([n, a, b]) => `<tr><td>${n}</td><td>${day(a)}</td><td>${day(b)}</td></tr>`).join('')}</tbody></table>` : '';
+  const launchText = () => FINISHED ? 'Launched Tue 11 May 2027' : `Launch ${day(LAUNCH.date)}`;
+  const slip = () => LAUNCH.date !== LAUNCH.was && !FINISHED ? `was ${day(LAUNCH.was)}` : '';
+  const statusShort = () => NEW && !LAYOUT.posted ? `<div class="bar">${health()}</div><p class="ui-muted">Nobody has reported on it yet. The first update is due on ${day('2026-09-15')}.</p>${GUEST ? '' : '<button class="ui-btn" style="justify-self:start" data-act="update">Write an update</button>'}`
+    : `<div class="bar">${health()}</div><p><b>${h(latest().head)}</b></p>${sign(latest())}<a class="ui-link more" href="#updates">Read the update</a>`;
+  const sumText = () => `${health()}<span class="ui-two"><span>${launchText()}</span><small>${slip() ? `${slip()}, 3 weeks later` : FINISHED ? 'Read the last update' : 'as planned'}</small></span>${icon('chevron-right', 'sm')}`;
+  const costTable = () => `<table class="bud"><thead><tr><th scope="col">Part</th><th scope="col">Planned</th><th scope="col">Spent</th><th scope="col" class="opt">Still to come</th><th scope="col">Left over</th></tr></thead><tbody>${COSTS.map(([n, a, b, c]) => { const l = a - b - c; return `<tr><th scope="row">${n}</th><td>${round(a)}</td><td>${round(b)}</td><td class="opt">${round(c)}</td><td class="${l < 0 ? 'is-over' : ''}">${l < 0 ? `${round(-l)} over` : round(l)}</td></tr>`; }).join('')}</tbody><tfoot><tr><th scope="row">Total</th><td>${round(sum(1))}</td><td>${round(sum(2))}</td><td class="opt">${round(sum(3))}</td><td class="${sum(1) - sum(2) - sum(3) < 0 ? 'is-over' : ''}">${sum(1) - sum(2) - sum(3) < 0 ? `${round(sum(2) + sum(3) - sum(1))} over` : round(sum(1) - sum(2) - sum(3))}</td></tr></tfoot></table>`;
+  const asAt = () => `Figures from Sofia, ${FINISHED ? 'final' : 'as at Fri 18 December'}.`;
+  const empty = (ic, title, text, act = '') => `<div class="ui-empty">${icon(ic)}<h3>${title}</h3><p>${text}</p>${act ? `<div class="ui-empty__actions">${act}</div>` : ''}</div>`;
+
+  /* ---- the pages behind the home page ---- */
+  const FILTERS = [['open', 'To do', open], ['mine', 'Mine', mine], ['late', 'Late', late], ['done', 'Done', null]];
+  function taskArea(filter = 'open', { heading = 'Tasks', bare } = {}) {
+    const one = part(filter), n = (k, f) => f ? f().length : doneN();
+    const tools = `<div class="bar"><span class="ui-segment" role="group" aria-label="Show">${FILTERS.filter(([k]) => !(k === 'late' && !late().length && filter !== 'late')).map(([k, name, f]) => `<button aria-pressed="${filter === k}" data-go="${bare ? 'home' : 'tasks'}/${k}">${name} <span class="ui-num" data-n="${k}">${n(k, f)}</span></button>`).join('')}</span></div>`;
+    const add = FINISHED || GUEST || filter === 'done' || filter === 'late' ? '' : `<form class="add" data-add><input class="ui-input" aria-label="New task" placeholder="Add a task" autocomplete="off" enterkeyhint="done"><button class="ui-btn">Add</button></form>`;
+    let body;
+    if (filter === 'done') { const extra = tasks.filter((t) => t.done), shown = extra.length + DONE.length; body = doneN() ? `<div class="grp"><h3>Done</h3><span>newest first</span><span>${shown < doneN() ? `the last ${shown} of ${doneN()}` : `${doneN()} tasks`}</span></div><ul class="tks">${extra.map((t) => taskRow(t)).join('')}${DONE.map(([p, w, d, t]) => `<li><div class="tk is-done"><span style="color:var(--text-muted);display:grid">${icon('check')}</span><span style="padding:6px 0">${h(t)}</span><span class="tk__w">${face(w)}<span>${first(w)}</span></span><span class="tk__d">${day(d)}</span></div></li>`).join('')}</ul>` : empty('check', 'Nothing done yet', 'Finished tasks move here.'); }
+    else if (filter === 'late' || filter === 'mine') { const l = filter === 'late' ? late() : mine(); body = l.length ? taskList(l) : empty('check', filter === 'late' ? 'Nothing is late' : 'Nothing for you to do', filter === 'late' ? 'Every open task still has time.' : 'New tasks with your name turn up here.'); }
+    else { const ps = (one ? [one] : PARTS).filter((p) => inPart(p.id).left); body = ps.length ? ps.map((p) => { const c = inPart(p.id); return `<div class="grp"><h3>${p.name}</h3><span>${day(p.date)}</span><span>${c.done} of ${c.all} done</span></div>${taskList(tasks.filter((t) => t.part === p.id && !t.done))}`; }).join('') : empty('check', FINISHED ? 'All 90 tasks are done' : 'Nothing left to do', FINISHED ? 'The project finished on 11 May 2027.' : 'Add a task above.'); }
+    return `${bare ? '' : `<h2 class="ui-title" tabindex="-1">${one ? one.name : heading}</h2>`}${tools}${add}<div>${body}</div>`;
+  }
+  const AREAS = {
+    tasks: (f) => taskArea(f),
+    messages: () => !messages.length ? `<h2 class="ui-title" tabindex="-1">Messages</h2>${empty('chat', 'No messages yet', 'Say hello and tell people what this is about.', '<button class="ui-btn" data-act="message">Write a message</button>')}` : `<div class="bar"><h2 class="ui-title" tabindex="-1" style="flex:1">Messages</h2>${FINISHED ? '' : '<button class="ui-btn" data-act="message">Write a message</button>'}</div>${msgs()}`,
+    files: (id) => { const f = files().find((x) => x.id === id); return f ? `<nav aria-label="Folder"><ol class="ui-crumbs"><li><a href="#${LAYOUT.skip?.includes('files') ? 'home' : 'files'}">Files</a></li><li aria-current="page">${f.name}</li></ol></nav><h2 class="ui-title" tabindex="-1">${f.name}</h2>${f.locked && state === 'locked-folders' ? empty('lock', 'You cannot open this folder', 'Contracts and budget are for Hannah, Sofia, Marcus and Alexander.', `<button class="ui-btn" data-act="ask">Ask Sofia</button>`) : `<p class="ui-muted">${many(f.n, 'file')}. Newest: ${f.note}, ${day(f.on)} by ${by(f.by)}.</p>${f.files.length ? papers(f.files) : ''}`}` : `<h2 class="ui-title" tabindex="-1">Files</h2>${NEW ? '' : folderRows()}<section class="blk"><h3>Key files</h3>${papers()}</section>`; },
+    calendar: () => `<h2 class="ui-title" tabindex="-1">Calendar</h2><div class="ui-cols" style="--min:300px;--gap:40px"><section class="blk"><h3>Coming up</h3>${events()}</section><section class="blk"><h3>Plan</h3>${plan(true)}</section></div>`,
+    updates: () => `<div class="bar"><h2 class="ui-title" tabindex="-1" style="flex:1">Status updates</h2>${FINISHED || GUEST ? '' : '<button class="ui-btn" data-act="update">Write an update</button>'}</div>${updates.length ? `<div>${updates.map((u) => `<article class="upd"><div class="bar">${badge(u.health)}${sign(u)}</div><h3>${h(u.head)}</h3>${u.text.map((t) => `<p>${h(t)}</p>`).join('')}${movedTable(u)}</article>`).join('')}</div>` : empty('flag', 'No updates yet', 'Every second Tuesday the lead says how it is going.')}`,
+    budget: () => GUEST ? `<h2 class="ui-title" tabindex="-1">Budget</h2>${empty('lock', 'You cannot see the budget', 'Ask Hannah Reid if you need a figure.')}` : `<h2 class="ui-title" tabindex="-1">Budget</h2>${COSTS.length ? `<p class="ui-muted">${asAt()}</p>${costTable()}` : empty('cash', 'No budget yet', 'Sofia adds it once it is agreed, planned for 25 September.')}`,
+    people: () => `<h2 class="ui-title" tabindex="-1">${many(TEAM.length, 'person', 'people')}</h2><ul class="ppl">${TEAM.map((p) => `<li>${face(p, '')}<span class="ui-two"><span>${who(p)}${p === ME ? ' (you)' : ''}</span><small>${PEOPLE[p][3]}</small></span></li>`).join('')}</ul>`
+  };
+  const folderRows = () => `<ul class="rows">${files().map((f) => `<li><a class="row" href="#files/${f.id}">${icon(f.locked && state === 'locked-folders' ? 'lock' : 'folder')}<span class="ui-two"><span>${f.name}</span><small>${f.note}</small></span><span class="row__end">${many(f.n, 'file')}</span></a></li>`).join('')}</ul>`;
+
+  /* ---- the frame: header, tabs, routes ---- */
+  const TABS = [['home', LAYOUT.home], ['tasks', 'Tasks', () => open().length, 'open'], ['messages', 'Messages', fresh, 'fresh'], ['files', 'Files'], ['calendar', 'Calendar'], ['updates', 'Updates'], ['budget', 'Budget']].filter(([k]) => !(LAYOUT.skip || []).includes(k) && !(GUEST && k === 'budget'));
+  const NOTE = FINISHED ? `<div class="ui-alert">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Finished on Tue 11 May 2027</p><p>Everything stays here to read. Tasks and updates are closed.</p></div></div>` : GUEST ? `<div class="ui-alert">${icon('eye')}<div class="ui-alert__body"><p class="ui-alert__title">You are a guest from Studio Lark</p><p>You see your own tasks, the messages and the shared files. The budget is only for the team.</p></div></div>` : '';
+  document.getElementById('app').innerHTML = `
+  <header class="ui-navbar"><a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">M</span>Marlow Office</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#home" aria-current="page">Projects</a><a class="ui-tab" href="#tasks/mine">My work</a><a class="ui-tab" href="#people">People</a></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--${PEOPLE[ME][2]}" role="img" aria-label="${who(ME)}">${PEOPLE[ME][1]}</span></div></header>
+  <div class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#home" aria-label="Back" id="up">${icon('arrow-left')}</a><span class="ui-truncate" id="bar-title">Projects</span></div>
+  <main class="ui-page ui-page--wide pg"><header class="hd"><nav aria-label="Breadcrumb"><ol class="ui-crumbs" id="crumbs"></ol></nav><div class="hd__row"><h1 id="h1">Website relaunch</h1><div class="hd__do" id="do">${LAYOUT.actions?.() ?? ''}</div></div><div id="lead">${LAYOUT.lead?.() ?? ''}</div></header>
+  ${LAYOUT.tabs === false ? '' : `<nav class="ui-tabs tabs" aria-label="Website relaunch" id="tabs"></nav>`}<div id="note">${NOTE}</div><div id="view"></div></main>`;
+  const view = document.getElementById('view');
+  let route = 'home', arg = '';
+  function drawTabs() { const el = document.getElementById('tabs'); if (el) el.innerHTML = TABS.map(([k, name, n, key]) => `<a class="ui-tab" href="#${k}"${k === (LAYOUT.skip?.includes(route) ? 'home' : route) ? ' aria-current="page"' : ''}>${name}${n && n() ? ` <span class="ui-tab__n" data-n="${key}">${n()}</span>${key === 'fresh' ? '<span class="ui-sr">new</span>' : ''}` : ''}</a>`).join(''); }
+  function draw() {
+    const home = route === 'home';
+    drawTabs();
+    document.getElementById('note').hidden = !NOTE || !home;
+    const name = home ? '' : route[0].toUpperCase() + route.slice(1);
+    document.getElementById('crumbs').innerHTML = `<li><a href="#home">Projects</a></li>${home || LAYOUT.tabs !== false ? '' : `<li><a href="#home">Website relaunch</a></li><li aria-current="page">${name}</li>`}`;
+    document.getElementById('bar-title').textContent = home ? 'Projects' : 'Website relaunch';
+    const lead = document.getElementById('lead'), acts = document.getElementById('do'); const now = LAYOUT.actions?.() ?? ''; if (acts.was !== now) { if (acts.was !== undefined) acts.innerHTML = now; acts.was = now; } lead.hidden = !home || !lead.innerHTML; acts.hidden = !home || !acts.innerHTML.trim();
+    if (LAYOUT.tabs === false) $('.hd__row').hidden = !home;
+    view.className = home ? 'home' : 'area';
+    view.innerHTML = home ? LAYOUT.draw(arg) : AREAS[route](arg);
+    if (home) LAYOUT.after?.(arg);
+  }
+  function go(focus = true) {
+    if (dlg.open) { from = ''; ui.close('win'); }
+    const [r, a] = location.hash.slice(1).split('/'), was = route, wasArg = arg;
+    route = r === 'home' || (AREAS[r] && !(LAYOUT.skip?.includes(r) && !(r === 'files' && a))) ? r : 'home'; arg = a || ''; draw();
+    if (!focus) return;
+    if (route !== was) scrollTo(0, 0);
+    if (route !== was) { const t = route === 'home' ? document.getElementById('h1') : $('h2', view); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } $('#tabs [aria-current]')?.scrollIntoView?.({ block: 'nearest', inline: 'center' }); }
+    else if (arg !== wasArg) { const b = $(`[data-go="${route}/${arg}"], [data-pick="${arg}"]`); if (b) b.focus({ preventScroll: true }); else { const t = $('h2', view); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } scrollTo(0, 0); } }
+  }
+  const counts = () => { const v = { open: open().length, mine: mine().length, late: late().length, done: doneN(), fresh: fresh(), all: allN() }; $$('[data-n]').forEach((el) => { if (el.dataset.n in v) el.textContent = v[el.dataset.n]; }); LAYOUT.counted?.(); };
+  function tick(id, on, quiet) {
+    const t = tasks.find((x) => x.id === id); t.done = on;
+    $$(`[data-task="${id}"]`).forEach((row) => { row.classList.toggle('is-done', on); row.classList.toggle('is-late', !on && !!t.due && gap(t.due) < 0); $('input', row).checked = on; $('.tk__d', row).textContent = dueText(t); });
+    counts();
+    if (on && !quiet) toast(`Done: ${t.title}`, { action: 'Undo', onAction() { tick(id, false, true); $(`[data-tick="${id}"]`)?.focus({ preventScroll: true }); } });
+  }
+
+  /* ---- windows ---- */
+  const dlg = document.createElement('dialog'); dlg.className = 'ui-dialog ui-dialog--sheet'; dlg.id = 'win'; document.body.append(dlg);
+  /* the page behind may have been drawn again: find the button that opened the window by what it does */
+  let from = '';
+  dlg.addEventListener('close', () => setTimeout(() => { if (document.activeElement !== document.body || !from) return; const el = $$(from).find((x) => !dlg.contains(x) && x.offsetParent) || document.getElementById('h1'); if (el.id === 'h1') el.tabIndex = -1; el.focus({ preventScroll: true }); }, 30));
+  const show = (title, body, foot, by, strict) => { dlg.toggleAttribute('data-ui-strict', !!strict); dlg.setAttribute('aria-label', title); dlg.innerHTML = `<button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">${h(title)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body dlg">${body}</div>${foot ? `<div class="ui-dialog__foot">${foot}</div>` : ''}`; if (!dlg.open) ui.open('win', by); };
+  const talk = (list) => list.map(([p, d, t]) => `<div class="ui-comment">${face(p, 'sm')}<div class="ui-comment__head"><b>${who(p)}</b><time>${when(d)}</time></div><p class="ui-comment__body">${h(t)}</p></div>`).join('');
+  function openMessage(id, by) {
+    const m = messages.find((x) => x.id === id); m.fresh = false;
+    show(m.title, `${talk([[m.by, m.on, m.text], ...m.replies])}${FINISHED ? '' : `<form data-reply="${id}" class="ui-field"><label class="ui-label" for="re">Reply</label><textarea class="ui-textarea" id="re" rows="2"></textarea></form>`}`, FINISHED ? '' : `<button class="ui-btn ui-btn--primary" data-send="${id}">Send reply</button>`, by);
+    counts(); $$(`[data-msg="${id}"]`).forEach((r) => { r.classList.remove('is-new'); $('.new', r)?.remove(); }); drawTabs();
+  }
+  const openTask = (id, by) => { const t = tasks.find((x) => x.id === id); show(t.title, `<dl class="ui-dl ui-dl--start"><dt>Who</dt><dd>${who(t.who)}</dd><dt>Due</dt><dd>${dueText(t)}</dd><dt>Part of</dt><dd>${part(t.part).name}</dd></dl>`, `<button class="ui-btn" data-ui-close>Close</button><button class="ui-btn ui-btn--primary" data-ui-close data-do-task="${id}">${t.done ? 'Open it again' : 'Mark as done'}</button>`, by); };
+  const openFile = (id, by) => { const f = FILES[id]; show(f[0], `<p class="ui-muted">${f[1]}. Changed ${day(f[2])} by ${who(f[3])}.</p><div class="blk"><h3>What is in it</h3><ul class="ul">${f[5].map((x) => `<li>${h(x)}</li>`).join('')}</ul></div>`, `<button class="ui-btn" data-ui-close>Close</button><button class="ui-btn" data-ui-copy="marlow.example/files/${id}">Copy link</button>`, by); };
+  const writeUpdate = (by) => show('Write an update', `<form id="uf" class="ui-stack"><div class="ui-field"><span class="ui-label" id="ul">How is it going?</span><span class="ui-segment" role="group" aria-labelledby="ul" id="uh">${['On track', 'At risk', 'Off track'].map((x) => `<button type="button" aria-pressed="${x === (NEW ? 'On track' : latest().health)}">${x}</button>`).join('')}</span></div><div class="ui-field"><label class="ui-label" for="u1">In one sentence</label><input class="ui-input" id="u1" autofocus placeholder="What would you tell somebody in the lift?" aria-describedby="u1e"><p class="ui-error" id="u1e" hidden>${icon('alert', 'sm')}<span>Write one sentence. It is all that most people read.</span></p></div><div class="ui-field"><label class="ui-label" for="u2">More <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="u2" rows="4"></textarea></div><p class="ui-small ui-muted">Goes to ${TEAM.length - 1} people, signed with your name and today's date.</p></form>`, '<button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-post>Post update</button>', by, true);
+  const writeMessage = (by) => show('Write a message', `<form class="ui-stack"><div class="ui-field"><label class="ui-label" for="m1">Subject</label><input class="ui-input" id="m1" autofocus aria-describedby="m1e"><p class="ui-error" id="m1e" hidden>${icon('alert', 'sm')}<span>Give it a subject, so people can find it again.</span></p></div><div class="ui-field"><label class="ui-label" for="m2">Message</label><textarea class="ui-textarea" id="m2" rows="4"></textarea></div></form>`, '<button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-postmsg>Send to everyone</button>', by, true);
+  const need = (id) => { const f = document.getElementById(id), bad = !f.value.trim(); f.setAttribute('aria-invalid', bad); document.getElementById(`${id}e`).hidden = !bad; if (bad) f.focus(); return !bad; };
+  const ACT = { update: writeUpdate, message: writeMessage, ask: () => toast('Sofia has your question') };
+
+  document.addEventListener('change', (e) => { const id = e.target.dataset?.tick; if (id) tick(id, e.target.checked); });
+  document.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (e.target.matches('[data-add]')) { const f = $('input', e.target), title = f.value.trim(); if (!title) return f.focus(); const p = part(arg) || nowPart() || PARTS[0]; tasks.push({ id: `t${Date.now()}`, part: p.id, who: ME, due: '', title, done: false }); draw(); counts(); $('[data-add] input')?.focus(); toast(`Added to ${p.name}, for you`); }
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-go], [data-open-task], [data-file], [data-msg], [data-act], [data-do-task], [data-send], [data-post], [data-postmsg]'); if (!b) return; const d = b.dataset;
+    if (!dlg.contains(b)) from = ['openTask', 'file', 'msg', 'act'].filter((k) => d[k]).map((k) => `[data-${k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}="${d[k]}"]`)[0] || '';
+    if (d.go) location.hash = d.go;
+    else if (d.openTask) openTask(d.openTask, b);
+    else if (d.file) openFile(d.file, b);
+    else if (d.msg) openMessage(d.msg, b);
+    else if (d.act) (ACT[d.act] || LAYOUT.act?.[d.act])?.(b);
+    else if (d.doTask) { const t = tasks.find((x) => x.id === d.doTask); tick(t.id, !t.done); }
+    else if (d.send) { const v = $('#re').value.trim(); if (!v) return $('#re').focus(); messages.find((x) => x.id === d.send).replies.push([ME, NOW, v]); openMessage(d.send); draw(); $('#re').focus(); toast('Reply sent'); }
+    else if ('post' in d) { if (!need('u1')) return; updates.unshift({ on: NOW, by: ME, health: $('#uh [aria-pressed="true"]').textContent, head: $('#u1').value.trim(), text: $('#u2').value.trim() ? [$('#u2').value.trim()] : [] }); LAYOUT.posted = true; ui.close('win'); draw(); toast(`Update posted. Next one is due on ${day(iso(D.addDays(today(), 14)))}`); }
+    else if ('postmsg' in d) { if (!need('m1')) return; messages.unshift({ id: `m${Date.now()}`, by: ME, on: NOW, at: '', title: $('#m1').value.trim(), text: $('#m2').value.trim(), replies: [] }); ui.close('win'); draw(); toast('Message sent to everyone'); }
+  });
+  addEventListener('hashchange', () => go());
+
+  go(false);
+}
+</script>
+</body>
+</html>

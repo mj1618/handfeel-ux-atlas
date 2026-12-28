@@ -3,23 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Status badge with dot</title>
+<title>Status badge</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .demo { max-width: 768px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-6); }
-  /* The forms, each with its caption. */
-  .forms { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: var(--sp-4) var(--sp-5); margin: 0; padding: var(--sp-5); }
-  .forms dt { color: var(--text-muted); font-size: var(--fs-13); line-height: 24px; }
-  .forms dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-5); min-height: 24px; }
-  .forms .tight { column-gap: var(--sp-2); }
+  .demo { max-width: 688px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-6); }
+  /* One step larger than the kit's badge, here and in every option of this type. */
+  .ui-badge { height: 24px; padding: 0 8px; font-size: var(--fs-13); line-height: 24px; }
+  /* The usual forms, each with its caption. */
+  .forms { display: grid; grid-template-columns: 1fr 1fr; margin: 0; }
+  .forms > div { padding: var(--sp-4) var(--sp-5) var(--sp-5); border-top: 1px solid var(--line); }
+  .forms > div:nth-child(-n+2) { border-top: 0; } .forms > div:nth-child(even):not(.wide) { border-left: 1px solid var(--line); }
+  .forms dt { margin-bottom: var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .forms dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); min-height: 28px; }
+  .forms dd.loose { column-gap: var(--sp-4); }
+  .forms .wide { grid-column: 1 / -1; } .forms .wide dd { display: block; }
+  .ui-badge--solid { background: var(--bad) !important; color: var(--surface) !important; }
+  .ui-badge--lg { height: 28px; padding: 0 10px; font-size: var(--fs-14); line-height: 28px; } .ui-badge--sm { height: 20px; padding: 0 6px; font-size: var(--fs-12); line-height: 20px; }
+  .with-count { display: inline-flex; align-items: center; gap: 6px; }
+  .bell { position: relative; display: inline-flex; } .bell::after { content: ""; position: absolute; top: 0; right: 1px; width: 8px; height: 8px; border-radius: 50%; background: var(--bad); box-shadow: 0 0 0 2px var(--surface); }
+  .eg { margin: 0; padding: 0; list-style: none; } .eg li { display: grid; grid-template-columns: 64px minmax(0, 1fr) 128px; align-items: center; min-height: 40px; border-top: 1px solid var(--line); } .eg li:first-child { border-top: 0; }
+  .eg .ui-badge { justify-self: start; margin-left: -8px; } .busy { display: inline-flex; align-items: center; gap: 7px; color: var(--text-muted); } .busy .ui-spinner { width: 12px; height: 12px; }
   .bar { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-3); }
   .bar .ui-small { margin-left: auto; }
   .ui-status--unknown::before { border-style: dashed; background: none; }
-  td .ui-badge { vertical-align: middle; margin-left: -6px; }
+  td .ui-badge { vertical-align: middle; margin-left: -8px; }
   col.c-no { width: 15%; } col.c-who { width: 37%; } col.c-st { width: 24%; }
   thead th:first-child { border-top-left-radius: calc(var(--r-lg) - 1px); } thead th:last-child { border-top-right-radius: calc(var(--r-lg) - 1px); }
   td.act { text-align: right; padding-right: 8px; }
@@ -27,8 +38,8 @@
   #offline { margin-bottom: var(--sp-3); }
   @media (max-width: 640px) {
     .demo { padding: var(--sp-4); }
-    .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); padding: var(--sp-4); }
-    .forms dd + dt { margin-top: var(--sp-3); }
+    .forms { grid-template-columns: minmax(0, 1fr); } .forms > div { padding: var(--sp-3) var(--sp-4) var(--sp-4); border-left: 0 !important; } .forms > div:nth-child(2) { border-top: 1px solid var(--line); }
+    .forms dt { margin-bottom: var(--sp-2); } .eg li { grid-template-columns: 56px minmax(0, 1fr) auto; } .eg .ui-badge { margin-left: 0; }
     td .ui-badge { margin-left: 0; }
     .ui-table--reflow tbody [data-m="act"] { grid-column: 3; grid-row: 2; align-self: end; }
     .ui-table--reflow tbody tr { min-height: 64px; }
@@ -40,12 +51,21 @@
 <main class="demo">
   <h1 class="ui-sr">Status badges</h1>
   <dl class="ui-card forms" id="forms">
-    <dt>Badge</dt><dd class="tight"><span class="ui-badge">Draft</span><span class="ui-badge ui-badge--info">Sent</span><span class="ui-badge ui-badge--good">Paid</span><span class="ui-badge ui-badge--warn">Due today</span><span class="ui-badge ui-badge--bad">Overdue</span></dd>
-    <dt>Dot and label</dt><dd><span class="ui-status">New</span><span class="ui-status ui-status--part">Packing</span><span class="ui-status ui-status--done">Shipped</span><span class="ui-status ui-status--stopped">Cancelled</span><span class="ui-status ui-status--unknown">Not known</span></dd>
-    <dt>With icon</dt><dd class="tight"><span class="ui-badge ui-badge--bad"><i data-ui-icon="clock"></i>Late 2 days</span><span class="ui-badge ui-badge--bad"><i data-ui-icon="alert"></i>Payment failed</span><span class="ui-badge ui-badge--good"><i data-ui-icon="check"></i>Approved</span></dd>
-    <dt>Outline and count</dt><dd class="tight"><span class="ui-badge ui-badge--outline">Beta</span><span class="ui-badge ui-badge--outline">Archived</span><span class="ui-count">12</span><span class="ui-count ui-count--bad">99+</span></dd>
+    <div><dt>Badge</dt><dd><span class="ui-badge">Draft</span><span class="ui-badge ui-badge--info">Sent</span><span class="ui-badge ui-badge--good">Paid</span><span class="ui-badge ui-badge--bad">Overdue</span></dd></div>
+    <div><dt>Dot and label</dt><dd class="loose"><span class="ui-status ui-status--done ui-status--good">Active</span><span class="ui-status ui-status--done ui-status--warn">Paused</span><span class="ui-status ui-status--done ui-status--bad">Failed</span></dd></div>
+    <div><dt>With icon</dt><dd><span class="ui-badge ui-badge--good"><i data-ui-icon="check"></i>Approved</span><span class="ui-badge ui-badge--warn"><i data-ui-icon="clock"></i>Due today</span></dd></div>
+    <div><dt>With count</dt><dd class="loose"><span class="with-count">Orders <span class="ui-count">12</span></span><span class="with-count">Inbox <span class="ui-count ui-count--bad">99+</span></span><span class="bell"><i data-ui-icon="bell"></i><span class="ui-sr">New notifications</span></span></dd></div>
+    <div><dt>Outline and solid</dt><dd><span class="ui-badge ui-badge--outline">Beta</span><span class="ui-badge ui-badge--outline">Archived</span><span class="ui-badge ui-badge--solid">Blocked</span></dd></div>
+    <div><dt>Small, medium, large</dt><dd><span class="ui-badge ui-badge--info ui-badge--sm">Sent</span><span class="ui-badge ui-badge--info">Sent</span><span class="ui-badge ui-badge--info ui-badge--lg">Sent</span></dd></div>
+    <div><dt>Long text stays on one line</dt><dd><span class="ui-badge ui-badge--warn">Waiting for customer approval</span></dd></div>
+    <div><dt>Updating and not known</dt><dd class="loose"><span class="busy"><span class="ui-spinner"></span>Updating</span><span class="ui-status ui-status--unknown">Not known</span></dd></div>
+    <div class="wide"><dt>In a list: a dot when all is well, a filled badge when somebody must act</dt><dd><ul class="eg">
+      <li><span class="ui-num ui-muted">#1048</span><span class="ui-truncate">Priya Raghunathan</span><span class="ui-status">New</span></li>
+      <li><span class="ui-num ui-muted">#1047</span><span class="ui-truncate">Aroha Ngata</span><span class="ui-status ui-status--part">Packing</span></li>
+      <li><span class="ui-num ui-muted">#1045</span><span class="ui-truncate">Mei-Ling Castellanos</span><span class="ui-badge ui-badge--bad"><i data-ui-icon="clock"></i>Late 2 days</span></li>
+      <li><span class="ui-num ui-muted">#1044</span><span class="ui-truncate">Oskar Lindgren</span><span class="ui-status ui-status--done">Shipped</span></li></ul></dd></div>
   </dl>
-  <section aria-label="Orders">
+  <section aria-label="Orders" id="list" hidden>
     <div class="bar">
       <div class="ui-segment" role="group" aria-label="Which orders">
         <button type="button" aria-pressed="true" value="all">All <span class="ui-num" id="nAll"></span></button>
@@ -136,7 +156,7 @@
     ui.toast(`Order ${n} is ${paid ? 'paid' : 'shipped'}`, { action: 'Undo', onAction: () => { Object.assign(o, was); draw(`[data-fix="${n}"]`); } });
   };
 
-  if (ui.state && ui.state !== 'default') $('forms').hidden = true;
+  if (ui.state && ui.state !== 'default') { $('forms').hidden = true; $('list').hidden = false; }
   if (ui.state === 'all-quiet') { near[2].what = 'packing'; near[2].by = START + DAY; near[3].what = 'shipped'; only = 'loud'; document.querySelectorAll('.ui-segment button').forEach((x) => x.setAttribute('aria-pressed', x.value === 'loud')); }
   if (ui.state === 'unknown') { offline = true; near.forEach((o) => { if (o.what === 'shipped') { o.was = o.what; o.what = 'unknown'; } }); }
   if (ui.state === 'many') everyone = true;

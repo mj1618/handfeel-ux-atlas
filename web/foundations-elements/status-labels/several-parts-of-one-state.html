@@ -10,18 +10,15 @@
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .demo { max-width: 768px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
-  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
-  .bar .ui-select { width: 176px; }
-  .bar #odd { margin-left: auto; }
-  th.c-no { width: 88px; }
+  .demo { max-width: 688px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
+  .heads { display: grid; grid-template-columns: var(--left, 1fr) var(--right, 1fr); } .heads span { padding-left: 11px; }
   thead th:first-child { border-top-left-radius: calc(var(--r-lg) - 1px); } thead th:last-child { border-top-right-radius: calc(var(--r-lg) - 1px); }
   .of { display: none; }
-  td.pairs { width: 1px; padding-block: 8px !important; }
+  td.pairs { width: 1px; padding-block: 12px !important; }
   /* One label, two halves. Payment is always left, delivery always right, and the line between them falls in the same place in every row. */
   .pair { display: grid; grid-template-columns: var(--left, auto) var(--right, auto); padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); text-align: left; cursor: pointer; }
   .pair:is(:hover, [aria-expanded="true"]) { border-color: var(--text-muted); }
-  .half { --_c: var(--text-muted); display: flex; align-items: center; gap: 7px; min-height: 28px; padding: 3px 10px; font-size: var(--fs-13); line-height: 18px; white-space: nowrap; }
+  .half { --_c: var(--text-muted); display: flex; align-items: center; gap: 7px; min-height: 32px; padding: 5px 12px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); white-space: nowrap; }
   .half + .half { border-left: 1px solid var(--line-press); }
   .half .ui-status { font-size: inherit; }
   .half .ui-icon { width: 14px; height: 14px; stroke-width: 2; margin-left: -2px; margin-right: -2px; }
@@ -38,9 +35,8 @@
   .side .ui-btn { justify-self: start; margin-top: var(--sp-3); }
   @media (max-width: 640px) {
     .demo { padding: var(--sp-4); }
-    .bar .ui-select { flex: 1; width: auto; } .bar #odd { margin-left: 0; flex: 1 0 100%; }
     .of { display: block; padding: var(--sp-3) var(--sp-4) 0; font-weight: var(--fw-strong); }
-    .ui-table--reflow tbody .pairs { grid-column: 2 / span 2; width: auto; padding: 0 !important; margin-top: 8px; }
+    .ui-table--reflow tbody .pairs { grid-column: 1 / -1; width: auto; padding: 0 !important; margin-top: 8px; }
     .pair { width: 100%; grid-template-columns: 1fr 1fr !important; } .half { min-height: 42px; white-space: normal; }
     .half .ui-status { white-space: normal; }
     .sides { grid-template-columns: 1fr; } .side + .side { border-left: 0; border-top: 1px solid var(--line); }
@@ -50,16 +46,10 @@
 <body>
 <main class="demo">
   <h1 class="ui-sr">Orders</h1>
-  <div class="bar">
-    <label class="ui-select ui-select--sm"><span class="ui-sr">Payment</span><select id="fMoney"></select></label>
-    <label class="ui-select ui-select--sm"><span class="ui-sr">Delivery</span><select id="fShip"></select></label>
-    <button type="button" class="ui-btn" id="odd" aria-pressed="false"></button>
-  </div>
   <div class="ui-card">
     <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--card ui-table--reflow">
-      <thead><tr><th class="c-no">Order</th><th>Customer</th><th>Payment and delivery</th></tr></thead>
+      <thead><tr><th>Order</th><th><span class="heads"><span>Payment</span><span>Delivery</span></span></th></tr></thead>
       <tbody id="rows"></tbody></table></div>
-    <div class="ui-empty" id="none" hidden><i data-ui-icon="filter"></i><h3 id="noneTitle"></h3><p>The two filters work together.</p><div class="ui-empty__actions"><button type="button" class="ui-btn" id="clear">Show all orders</button></div></div>
   </div>
 </main>
 <div id="pops"></div>
@@ -71,12 +61,11 @@
   const SHIP = { none: ['Not shipped', ''], packing: ['Packing', 'ui-status--part'], some: ['Partly shipped', 'ui-status--part'], late: ['Late', '', 'clock'], shipped: ['Shipped', 'ui-status--done'], stopped: ['Stopped', 'ui-status--stopped'] };
   const orders = [
     { n: 1048, who: 'Priya Raghunathan', total: 128, money: 'paid', mText: 'By card today, 9:04 am.', ship: 'none', sText: '2 items, promised for Wednesday.' },
-    { n: 1047, who: 'Aroha Ngata', total: 64, money: 'declined', mText: 'Refused twice today, 10:20 am.', ship: 'packing', sText: '1 item, promised for tomorrow.' },
+    { n: 1047, who: 'Aroha Ngata', total: 64, money: 'declined', mText: 'Refused twice today, 10:20 am.', ship: 'none', sText: '1 item, promised for tomorrow.' },
     { n: 1046, who: 'Thornbury School', total: 980, money: 'bill', mText: 'Invoice sent Monday, due 18 January.', ship: 'some', done: 12, count: 14, sText: '2 desk lamps are still to come.' },
     { n: 1045, who: 'Mei-Ling Castellanos', total: 45, money: 'paid', mText: 'By card on Thursday, 8:50 am.', ship: 'late', late: '2 days', sText: 'Promised for Saturday. Not picked up yet.' },
     { n: 1044, who: 'Oskar Lindgren', total: 64, money: 'refunded', mText: 'Given back today, 11:15 am, by Tobias Lindqvist.', ship: 'packing', sText: '1 item, on the packing list since 9:30 am.' },
     { n: 1043, who: 'Bartholomew Fitzgerald-Nakamura', total: 210, money: 'part', mText: '$60.00 on Friday. $150.00 is still to pay.', ship: 'shipped', sText: 'Picked up today at 1:10 pm.' },
-    { n: 1042, who: 'Lucía Fernández', total: 76, money: 'unpaid', mText: 'Nothing taken yet.', ship: 'shipped', sText: 'Picked up on Wednesday at 4:40 pm.' },
   ];
   if (ui.state === 'long-text') { Object.entries({ part: 'Anzahlung eingegangen', refunded: 'Vollständig erstattet', declined: 'Karte abgelehnt', paid: 'Bezahlt', bill: 'In Rechnung gestellt', unpaid: 'Nicht bezahlt' }).forEach(([k, w]) => { MONEY[k][0] = w; }); Object.entries({ none: 'Noch nicht versendet', packing: 'Wird verpackt', shipped: 'Versendet', late: 'Verspätet seit' }).forEach(([k, w]) => { SHIP[k][0] = w; }); orders.forEach((h) => { if (h.late) h.late = '2 Tagen'; }); }
   const german = ui.state === 'long-text' ? ' lang="de"' : '';
@@ -87,8 +76,6 @@
   const wordB = (h) => (h.ship === 'some' ? german ? `${h.done} von ${h.count} versendet` : `${h.done} of ${h.count} shipped` : h.ship === 'late' ? `${SHIP.late[0]} ${h.late}` : SHIP[h.ship][0]);
   const half = (word, [, mark, icon], bad) => `<span class="half${bad ? ' is-bad' : ''}">${bad ? ui.icon(icon) + word : `<span class="ui-status ${mark}">${word}</span>`}</span>`;
 
-  let oddOnly = false;
-  const fill = (sel, any, words, key) => { const v = sel.value || 'any'; sel.innerHTML = `<option value="any">${any}</option>` + Object.entries(words).filter(([k]) => orders.some((h) => h[key] === k) || k === v).map(([k, w]) => `<option value="${k}">${w[0]} (${orders.filter((h) => h[key] === k).length})</option>`).join(''); sel.value = v; };
 
   function act(h) {
     const money = { unpaid: [`Record ${cash(h.total)}`, `${cash(h.total)} recorded at 2:40 pm.`], declined: [`Take ${cash(h.total)} again`, 'Went through today, 2:40 pm.'], part: ['Take $150.00', 'In full, today at 2:40 pm.'], bill: ['Mark as paid', 'Marked as paid today, 2:40 pm.'], refunded: h.ship === 'stopped' ? null : [`Charge ${cash(h.total)} again`, 'Charged again today, 2:40 pm.'], paid: null }[h.money];
@@ -96,28 +83,21 @@
     return { money, ship };
   }
   function draw(focus) {
-    fill($('fMoney'), 'Any payment', MONEY, 'money'); fill($('fShip'), 'Any delivery', SHIP, 'ship');
-    const odd = orders.filter(clash).length;
-    $('odd').hidden = !odd && !oddOnly; $('odd').textContent = odd ? `${odd} ${odd === 1 ? 'does' : 'do'} not add up` : 'All of them add up'; $('odd').setAttribute('aria-pressed', oddOnly);
-    const m = $('fMoney').value, b = $('fShip').value;
-    const shown = orders.filter((h) => (m === 'any' || h.money === m) && (b === 'any' || h.ship === b) && (!oddOnly || clash(h) || h.kept));
-    $('rows').innerHTML = shown.map((h) => { const c = clash(h); return `<tr><td class="ui-num ui-muted" data-m="meta">#${h.n}</td>
-      <td data-m="title"><span class="ui-two"><span>${e(h.who)}</span><small class="ui-num">${cash(h.total)}</small></span></td>
+    const shown = orders;
+    $('rows').innerHTML = shown.map((h) => { const c = clash(h); return `<tr><td data-m="title"><span class="ui-two"><span>${e(h.who)}</span><small class="ui-num">#${h.n}, ${cash(h.total)}</small></span></td>
       <td class="pairs" data-m="status"${german}><button type="button" class="pair" id="pair-${h.n}" data-ui-popover="pop-${h.n}" aria-label="Order ${h.n}. Payment: ${wordM(h)}. Delivery: ${wordB(h)}.${c ? ` ${c}.` : ''}">${half(wordM(h), MONEY[h.money], badMoney(h))}${half(wordB(h), SHIP[h.ship], h.ship === 'late')}</button>
       ${c ? `<div class="clash">${ui.icon('alert')}${c}</div>` : ''}</td></tr>`; }).join('');
     $('pops').innerHTML = shown.map((h) => { const a = act(h), c = clash(h); return `<div class="ui-popover pop" id="pop-${h.n}" popover aria-label="Order ${h.n}, ${e(h.who)}"><div class="of">${e(h.who)}, order ${h.n}</div>${c ? `<p>${ui.icon('alert')}<span>${c}. ${h.money === 'refunded' ? 'Stop the packing, or charge the customer again.' : 'Ask for the money before the order is closed.'}</span></p>` : ''}
       <div class="sides"><section class="side"><h3>Payment</h3><b>${wordM(h)}</b><span>${h.mText}</span>${a.money ? `<button type="button" class="ui-btn ui-btn--sm" data-n="${h.n}" data-do="money">${a.money[0]}</button>` : ''}</section>
       <section class="side"><h3>Delivery</h3><b>${wordB(h)}</b><span>${h.sText}</span>${a.ship ? `<button type="button" class="ui-btn ui-btn--sm" data-n="${h.n}" data-do="ship">${a.ship[0]}</button>` : ''}</section></div></div>`; }).join('');
-    $('wrap').hidden = !shown.length; $('none').hidden = shown.length > 0;
-    $('noneTitle').textContent = m === 'any' || b === 'any' ? 'No order matches' : `No order is both “${MONEY[m][0]}” and “${SHIP[b][0]}”`;
     fit();
-    if (focus) ($(`pair-${focus}`) ?? $('fMoney')).focus();
+    if (focus) $(`pair-${focus}`).focus();
   }
   /* The widest word sets the width of its half for the whole column, so the two halves read as two columns. */
   function fit() {
-    const t = $('rows'); t.style.removeProperty('--left'); t.style.removeProperty('--right');
+    const t = $('wrap'); t.style.removeProperty('--left'); t.style.removeProperty('--right');
     const widest = (s) => Math.ceil(Math.max(0, ...[...t.querySelectorAll(s)].map((x) => x.getBoundingClientRect().width)));
-    if (innerWidth > 640) { const l = widest('.half:first-child'), r = widest('.half:last-child'); t.style.setProperty('--left', `${Math.max(124, l)}px`); t.style.setProperty('--right', `minmax(${Math.max(136, r)}px, 1fr)`); }
+    if (innerWidth > 640) { const l = widest('.half:first-child'), r = widest('.half:last-child'); t.style.setProperty('--left', `${Math.max(140, l)}px`); t.style.setProperty('--right', `minmax(${Math.max(150, r)}px, 1fr)`); }
   }
   addEventListener('resize', fit);
 
@@ -125,16 +105,11 @@
     const t = ev.target.closest('[data-do]'); if (!t) return;
     const h = orders.find((x) => x.n === Number(t.dataset.n)), was = { ...h }, a = act(h);
     if (t.dataset.do === 'money') { h.money = 'paid'; h.mText = a.money[1]; } else { h.ship = a.ship[1]; h.sText = a.ship[2]; }
-    h.kept = true; draw(h.n);
+    draw(h.n);
     document.querySelectorAll('.ui-toast').forEach((t) => t.remove()); // one undo at a time, always for the last change
     ui.toast(t.dataset.do === 'money' ? `Order ${h.n} is paid` : `Order ${h.n}: ${SHIP[h.ship][0].toLowerCase()}`, { action: 'Undo', onAction: () => { Object.assign(h, was); draw(h.n); } });
   };
-  const clean = () => orders.forEach((h) => { h.kept = false; });
-  $('fMoney').onchange = $('fShip').onchange = () => { clean(); draw(); ui.say(`${$('rows').children.length} orders`); };
-  $('odd').onclick = () => { oddOnly = !oddOnly; clean(); draw(); };
-  $('clear').onclick = () => { $('fMoney').value = $('fShip').value = 'any'; oddOnly = false; draw(1048); };
   draw();
-  if (ui.state === 'nothing-matches') { $('fMoney').value = 'declined'; $('fShip').value = 'some'; draw(); }
   if (ui.state === 'conflict') addEventListener('load', () => $('pair-1044').click());
 </script>
 </body>

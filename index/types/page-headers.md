@@ -103,7 +103,7 @@ Name and count on the left, menu and main button on the right, all in one 40 px 
 
 **The same job elsewhere**
 
-- phone: In a native app the name is a large title that shrinks into the bar while scrolling. The main action sits in the bar, or floats above the list if it is used all day. See phone-navigation (not in the index yet)
+- phone: In a native app the name is a large title that shrinks into the bar while scrolling. The main action sits in the bar, or floats above the list if it is used all day. See Phone navigation (`phone-navigation`): Let people get to the main parts of an app on a phone. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md)
 - tablet: The same row, with two plain buttons in landscape and none in portrait.
 - watch: The name in the small line beside the time. The main action is the first or the last row of the list.
 - tv: A name without a button. The action is the first item of the row, because the focus starts there.
@@ -264,7 +264,7 @@ Two by two instead of a row that scrolls, because a hidden figure answers nothin
 
 **The same job elsewhere**
 
-- phone: Two by two under the large title, or only the one figure that needs something. See Stat tiles as filters (`stat-tiles/press-to-filter`): Tiles above a list count its rows and filter them. Several can be on, and pressing again lets go. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/press-to-filter.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/press-to-filter.jpg)
+- phone: Two by two under the large title, or only the one figure that needs something. See Stat tiles as filters (`stat-tiles/press-to-filter`): Tiles above a list count its rows. Press one to show only those rows. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/press-to-filter.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/press-to-filter.jpg)
 - watch: One figure per screen, the most urgent first. Its label opens the matching list.
 - wall screen: The same four figures fill the screen, without buttons. See Wall display dashboard (`dashboards/live-on-the-wall`): A few very large numbers that update by themselves, for a screen on the wall. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/live-on-the-wall.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/live-on-the-wall.jpg)
 - voice: Asked for the plants, it says only what is above zero: fourteen to reorder and five unwell.
@@ -273,7 +273,7 @@ Two by two instead of a row that scrolls, because a hidden figure answers nothin
 
 - A title that answers (`page-headers/title-answers`): The heading is the answer to the question people came with, worked out from the data, and it changes as they do the work. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-answers.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-answers.jpg)
 - Title and one action (`page-headers/title-and-action`): The name of the page and the one thing people come to do. Everything else steps back into a menu, in order of importance. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/title-and-action.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/page-headers/previews/title-and-action.jpg)
-- Stat tiles as filters (`stat-tiles/press-to-filter`): Tiles above a list count its rows and filter them. Several can be on, and pressing again lets go. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/press-to-filter.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/press-to-filter.jpg)
+- Stat tiles as filters (`stat-tiles/press-to-filter`): Tiles above a list count its rows. Press one to show only those rows. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/press-to-filter.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/press-to-filter.jpg)
 - saved-views/views-as-tabs (not in the index yet)
 
 ### 4. A title that answers (`page-headers/title-answers`)

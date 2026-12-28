@@ -115,13 +115,13 @@ The picture is left out. One column, controls 44 px high, field text 16 px so th
 - phone: In an app: the platform's account button or a passkey first, the form behind "Use an email".
 - tv: No typing. Show a short address, a code and a square code to scan, and finish on the phone.
 - kiosk: Take only a phone number or an email on large keys, and send the rest as a link.
-- email: The confirmation has one button, and says what happens if you did not ask for it. See sign-in/link-by-email (not in the index yet)
+- email: The confirmation has one button, and says what happens if you did not ask for it. See Magic link sign-in (`sign-in/link-by-email`): No password: we email a link and a code that sign you in. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/link-by-email.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/link-by-email.jpg)
 
 **Also consider**
 
 - Try first, sign up later (`sign-up/after-the-first-use`): Use the product without an account. Enter an email to save your work. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/after-the-first-use.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/after-the-first-use.jpg)
-- sign-in/email-first (not in the index yet)
-- sign-in/passkey-first (not in the index yet)
+- Email-first sign-in (`sign-in/email-first`): Type your email first, then get the right next step: password, SSO or sign-up. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/email-first.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/email-first.jpg)
+- Passkey sign-in (`sign-in/passkey-first`): One button, then your fingerprint, face or screen lock. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/passkey-first.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/passkey-first.jpg)
 - Application with approval (`sign-up/steps-with-approval`): Apply in steps, then follow a status page until someone approves you. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/steps-with-approval.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/steps-with-approval.jpg)
 
 ### 2. Invitation sign-up (`sign-up/by-invitation`)
@@ -379,7 +379,7 @@ One column. Buttons go under the text of their team, 44 px high. The code field 
 **Also consider**
 
 - Invitation sign-up (`sign-up/by-invitation`): Shows who invited you and to what. You only choose a password. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/by-invitation.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/by-invitation.jpg)
-- sign-in/company-sign-in (not in the index yet)
+- Single sign-on (SSO) (`sign-in/company-sign-in`): Type your work email and sign in on your company’s own page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/company-sign-in.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/company-sign-in.jpg)
 - team-members/link-or-domain (not in the index yet)
 
 ### 5. Application with approval (`sign-up/steps-with-approval`)
@@ -503,7 +503,7 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- sign-in (not in the index yet)
+- Sign-in (`sign-in`): Let someone get back into their account. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md)
 - Password reset and session timeout (`account-recovery`): Get back in after forgetting your password or being signed out. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md)
 - Second factor and extra checks (`extra-checks`): Prove it is really you, with something besides a password. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md)
 - first-run (not in the index yet)

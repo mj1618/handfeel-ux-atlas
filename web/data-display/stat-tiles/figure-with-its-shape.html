@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>December by day, Applegarth Cider Works</title>
+<title>December by day</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -11,13 +11,14 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   body { background: var(--surface); }
-  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
-  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
-  .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .head p { margin: 0; color: var(--text-muted); }
   .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .big small { margin-left: 1px; font-size: var(--fs-16); font-weight: var(--fw-regular); line-height: 1; letter-spacing: 0; color: var(--text-muted); }
   .is-good { color: var(--good); } .is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
-  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-4); } }
 
   /* this option */
   .reading { display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-2); min-height: 32px; margin: 0; color: var(--text-muted); } .reading b { color: var(--text); font-weight: var(--fw-strong); }
@@ -51,11 +52,11 @@
 </main>
 
 <script>
-  /* Applegarth Cider Works, 1 to 28 December 2026, up to 2:40 pm on the 28th. The same numbers in every option of this type. */
+  /* An online shop, 1 to 28 December 2026, up to 2:40 pm on the 28th. The same numbers in every option of this type. */
   const DAYS = {
     sales: [[822,1002,1121,1748,1983,1747,958,1194,1503,1603,2183,2878,2155,1295,1364,2124,2493,2641,3856,2871,1849,2170,1654,1523,166,1257,1342,814], [731,939,912,937,2039,1850,1632,921,1094,1130,1344,2257,2840,2185,1092,1629,1943,1974,2475,3238,2817,1322,1559,985,129,954,2025,952]],
     orders: [[10,14,15,21,28,22,13,15,17,19,28,33,28,15,17,25,30,36,49,38,25,27,21,19,2,16,20,9], [13,14,14,17,26,28,22,14,16,17,23,30,37,31,16,23,26,31,43,50,45,23,22,16,2,15,27,14]],
-    litres: [[65,89,97,138,180,148,89,94,124,126,202,227,193,101,114,174,220,235,344,240,170,175,135,124,14,116,122,64], [69,80,75,90,168,153,132,75,92,101,124,191,234,196,101,146,160,172,224,279,238,120,132,88,12,87,164,77]],
+    items: [[65,89,97,138,180,148,89,94,124,126,202,227,193,101,114,174,220,235,344,240,170,175,135,124,14,116,122,64], [69,80,75,90,168,153,132,75,92,101,124,191,234,196,101,146,160,172,224,279,238,120,132,88,12,87,164,77]],
     returns: [[0,1,0,0,2,1,0,1,0,1,2,6,1,0,1,1,0,2,1,1,0,1,2,1,0,0,1,1], [1,0,0,1,0,1,1,0,1,0,1,1,2,0,0,1,1,0,1,2,1,0,1,0,0,1,1,0]],
   };
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -66,11 +67,11 @@
   const FIGS = [
     { id: 'sales', name: 'Net sales', show: (n) => `$${n0(n)}` },
     { id: 'orders', name: 'Orders', show: (n) => `${n0(n)} orders`, one: '1 order' },
-    { id: 'litres', name: 'Cider sold', unit: 'L', show: (n) => `${n0(n)} L` },
+    { id: 'items', name: 'Items sold', show: (n) => `${n0(n)} items` },
     { id: 'returns', name: 'Returns', bars: true, show: (n) => (n ? `${n} returns` : 'no returns'), one: '1 return' },
   ].map((f) => ({ ...f, v: [...DAYS[f.id][0]] }));
   const few = ui.state === 'three-days', wait = ui.state === 'loading', N = 28;
-  if (ui.state === 'gap-in-data') { FIGS[2].v[7] = FIGS[2].v[8] = null; FIGS[2].part = 'Without 8 and 9 December. The bottling line sent no count.'; }
+  if (ui.state === 'gap-in-data') { FIGS[2].v[7] = FIGS[2].v[8] = null; FIGS[2].part = 'Without 8 and 9 December. The stock system was offline.'; }
   if (few) { FIGS.forEach((f) => { f.v.length = 3; }); $('.head p').textContent = '1 to 3 December, up to 2:40 pm today'; }
   const LAST = FIGS[0].v.length - 1; // today, not over yet
 

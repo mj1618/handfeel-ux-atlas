@@ -124,7 +124,7 @@ The same stack over the full width. Rows are at least 52 px high with 16 px text
 - Accordion with value summary (`accordions/heading-with-an-answer`): Each closed row shows its current value; open it to change that value. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/heading-with-an-answer.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/heading-with-an-answer.jpg)
 - Horizontal tabs (`tabs/in-one-row`): Section names in one row; press one to show its content below. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/in-one-row.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/in-one-row.jpg)
 - Tabs that become an accordion (`tabs/becomes-a-list-on-phone`): Tabs on a wide screen, an accordion of the same sections on a narrow one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
-- faq-pages/open-question-list (not in the index yet)
+- FAQ with all answers open (`faq-pages/open-question-list`): Every answer is open on one page, with a list of links to jump from on top. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/open-question-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/faq-pages/previews/open-question-list.jpg)
 
 ### 2. Show details link (`accordions/details-link`)
 
@@ -414,7 +414,7 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- faq-pages (not in the index yet)
+- FAQ pages (`faq-pages`): Help visitors find the answer to a common question without contacting support. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md)
 - help-centres (not in the index yet)
 - product-pages (not in the index yet)
 - checkouts (not in the index yet)
@@ -429,7 +429,7 @@ Not separate options. Vary these yourself.
 - description-lists (not in the index yet)
 - Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - form-layouts (not in the index yet)
-- Inline messages (`inline-messages`): Learn what happened, or what to watch for, right where it matters, and put it right from there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
+- Alerts and inline messages (`inline-messages`): Tell someone what happened or what needs attention, inside the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
 
 ## Sources
 

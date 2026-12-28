@@ -285,7 +285,7 @@ A sheet of half the screen from the bottom, with Done at the top. The table abov
 
 **Also consider**
 
-- Checkbox dropdown with a count (`multi-selects/ticks-with-a-count`): Closed, it is one line that says "6 groups chosen". Open, it is a searchable list of ticks that stays open. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
+- Checkbox dropdown (`multi-selects/ticks-with-a-count`): Closed, it says "6 people selected". Open, it is a searchable list of checkboxes. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
 - table-filters/row-of-dropdowns (not in the index yet)
 - table-filters/panel-at-the-side (not in the index yet)
 

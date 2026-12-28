@@ -21,7 +21,7 @@
   @media (min-width: 641px) and (pointer: fine) { .note .ui-btn { height: 20px; min-height: 0; font-size: inherit; } }
   .field { height: auto; min-height: var(--h-lg); flex-wrap: wrap; gap: 4px; padding: 4px 36px 4px 4px; position: relative; cursor: text; }
   .field.is-bad { border-color: var(--bad); }
-  .field > .ui-input.ui-input.ui-input { flex: 1 1 70px; width: 70px; min-width: 50px; height: 26px; padding-left: 6px; }
+  .field > .ui-input.ui-input.ui-input { flex: 1 1 48px; width: 48px; min-width: 48px; height: 26px; padding: 0 0 0 6px; }
   .field.is-folded > .ui-input.ui-input.ui-input { flex-basis: 20px; min-width: 20px; }
   .chip > .ui-icon { flex: none; margin-right: 4px; } .chip > span { overflow: hidden; text-overflow: ellipsis; } .chip { max-width: min(100%, 220px); cursor: default; }
   .chip:has(:focus) { background: var(--primary); color: var(--on-primary); } .chip > button:focus { outline: 0; color: inherit; background: none; }
@@ -86,10 +86,11 @@
       note.innerHTML = `<span>${left() <= 0 ? `That is all ${most}. Remove one to add another.` : left() <= 2 ? `${left()} more can be added` : `Up to ${most} people`}</span>${last ? `<span>${last.list.length === 1 ? `${esc(last.list[0].name)} removed.` : `${last.list.length} removed.`}</span><button class="ui-btn ui-btn--link" type="button" data-back>Undo</button>` : ''}`;
       error.hidden = !say; error.innerHTML = `${ui.icon('alert', 'sm')}<span>${esc(say)}</span>`; field.classList.toggle('is-bad', !!say);
     }
-    const opt = (p, had) => `<div class="ui-option" role="option"${had ? ' aria-disabled="true"' : ` data-name="${esc(p.name)}"`}><span class="ui-option__text">${ui.mark(p.name, find.value)}</span><span class="ui-option__end">${had ? 'Already added' : ui.mark(p.team, find.value)}</span></div>`;
+    const opt = (p, had) => `<div class="ui-option" role="option"${had ? ' aria-disabled="true"' : ` data-name="${esc(p.name)}"`}><span class="ui-option__text">${ui.mark(p.name, find.value)}</span><span class="ui-option__end"><span>${had ? 'Already added' : ui.mark(p.team, find.value)}</span></span></div>`;
     function rows() {
       const q = find.value.trim(), free = LIVE.filter((p) => !sel.includes(p) && near(p, q)), had = q ? sel.filter((p) => ui.matches(p.name, q)) : [];
-      free.sort((a, b) => (q ? ui.matches(b.name, q) - ui.matches(a.name, q) : 0)); const recent = q ? [] : free.filter((p) => RECENT.includes(p));
+      const rank = (p) => { const n = p.name.toLowerCase(), t = q.toLowerCase(); return n.startsWith(t) ? 0 : n.includes(` ${t}`) ? 1 : n.includes(t) ? 2 : 3; };   // the name first, then the surname, then the team
+      if (q) free.sort((a, b) => rank(a) - rank(b)); const recent = q ? [] : free.filter((p) => RECENT.includes(p));
       list.innerHTML = left() <= 0 ? `<p class="full">That is all ${most}. Remove one first.</p>`
         : (recent.length ? `<div class="ui-listbox__label">Recent</div>${recent.map((p) => opt(p)).join('')}<div class="ui-listbox__label">Everybody</div>` : '') + free.filter((p) => !recent.includes(p)).map((p) => opt(p)).join('') + had.map((p) => opt(p, true)).join('') || `<p class="full">Nobody matches “${esc(q)}”</p>`;
       $$('.chip', field).forEach((c) => c.classList.toggle('is-twice', !!q && !free.length && had.some((p) => p.name === c.dataset.name)));

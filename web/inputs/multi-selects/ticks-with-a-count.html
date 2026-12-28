@@ -50,7 +50,7 @@
   <div class="sheet__more">
     <figure><figcaption>Empty</figcaption><div data-pick="empty"></div></figure>
     <figure><figcaption>One selected</figcaption><div data-pick="one"></div></figure>
-    <figure><figcaption>All selected</figcaption><div data-pick="all"></div></figure>
+    <figure><figcaption>All selected</figcaption><div data-pick="every"></div></figure>
     <figure><figcaption>Disabled</figcaption><div data-pick="off"></div></figure>
     <figure><figcaption>Required, nothing selected</figcaption><div data-pick="bad"></div></figure>
     <figure><figcaption>Somebody has left</figcaption><div data-pick="gone"></div></figure>
@@ -78,7 +78,7 @@
   const near = (p, q) => ui.matches(`${p.name} ${p.team}`, q);
   const find = $('#find'), list = $('#list'), panel = $('#panel'), phone = matchMedia('(max-width: 640px)');
   const SOME = ['Aisha Khan', 'Amy Chen', 'Carlos Mendes', 'Emma Wilson', 'Sam Lee', 'Zoe Taylor'];
-  const START = { try: SOME, empty: [], one: ['Alexandria Montgomery-Fitzgerald de la Cruz'], all: LIVE.map((p) => p.name), off: SOME, bad: [], gone: ['Amy Chen', 'Daniel Price', 'Emma Wilson'] };
+  const START = { try: SOME, empty: [], one: ['Alexandria Montgomery-Fitzgerald de la Cruz'], every: LIVE.map((p) => p.name), off: SOME, bad: [], gone: ['Amy Chen', 'Daniel Price', 'Emma Wilson'] };
 
   /* ---- the closed control: one line, whatever is selected ---- */
   const picks = {};
@@ -108,7 +108,7 @@
 
   /* ---- the open list ---- */
   const pool = () => (view === 'selected' ? frozen : PEOPLE.filter((p) => !p.gone || cur.sel.has(p) || frozen.includes(p))), shown = () => pool().filter((p) => near(p, find.value));
-  const row = (p) => `<div class="ui-option" role="option" data-name="${esc(p.name)}" aria-selected="${cur.sel.has(p)}"${p.gone && !cur.sel.has(p) ? ' aria-disabled="true"' : ''}><span class="box">${ui.icon('check')}</span><span class="ui-option__text">${ui.mark(p.name, find.value)}</span><span class="ui-option__end">${ui.mark(p.team, find.value)}</span></div>`;
+  const row = (p) => `<div class="ui-option" role="option" data-name="${esc(p.name)}" aria-selected="${cur.sel.has(p)}"${p.gone && !cur.sel.has(p) ? ' aria-disabled="true"' : ''}><span class="box">${ui.icon('check')}</span><span class="ui-option__text">${ui.mark(p.name, find.value)}</span><span class="ui-option__end"><span>${ui.mark(p.team, find.value)}</span></span></div>`;
   const nav = ui.listbox(find, list, { first: false, pick: (o) => flip(byName(o.dataset.name)) });
   function flip(p) {
     cur.cleared = null; const on = !cur.sel.has(p); on ? cur.sel.add(p) : cur.sel.delete(p); if (!on && p.gone && !frozen.includes(p)) frozen.push(p);

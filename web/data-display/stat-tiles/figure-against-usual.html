@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>December so far, Applegarth Cider Works</title>
+<title>Stat tiles with a comparison</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -11,50 +11,43 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   body { background: var(--surface); }
-  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
-  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
-  .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .head p { margin: 0; color: var(--text-muted); }
   .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .big small { margin-left: 1px; font-size: var(--fs-16); font-weight: var(--fw-regular); line-height: 1; letter-spacing: 0; color: var(--text-muted); }
   .is-good { color: var(--good); } .is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
-  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-4); } }
 
   /* this option */
-  .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--line); }
-  .fig { min-width: 0; padding: var(--sp-5) var(--sp-6) var(--sp-6); border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); }
-  .fig:nth-child(3n + 1) { padding-left: 0; border-left: 0; }
-  .fig dt { display: flex; align-items: center; gap: 2px; min-height: 28px; font-weight: var(--fw-medium); }
-  .fig dd { margin: 0; }
-  .why { --ui-h: 28px; width: 28px; min-width: 28px; height: 28px; min-height: 28px; padding: 0; color: var(--text-muted); }
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); margin: 0; padding: 0; list-style: none; }
+  .tile { min-width: 0; padding: 10px var(--sp-4) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .name { display: flex; align-items: center; justify-content: space-between; min-height: 28px; margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+  .tile .big { margin: 0; } .why { width: 28px; min-width: 28px; height: 28px; min-height: 28px; margin-right: -8px; padding: 0; color: var(--text-muted); }
   /* The verdict is a word first; the arrow and the colour repeat it. */
-  .said { display: flex; gap: 6px; margin-top: 6px; line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
-  .said > :first-child:not(.none) { flex: none; display: flex; align-items: center; height: 20px; } .said b { font-weight: var(--fw-strong); }
-  .said span { min-width: 0; }
-  .said .is-good { color: var(--good); } .said .is-bad { color: var(--bad); } .said .is-warn { color: var(--warn); } .said .is-same { color: var(--text); }
-  .pop { width: min(320px, calc(100vw - 32px)); } .pop h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .pop p { margin: 4px 0 0; color: var(--text-muted); text-wrap: pretty; }
-  .pop .ui-dl { margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--line); }
-  .fig .ui-skel { display: block; } .against { display: flex; align-items: center; gap: var(--sp-2); }
-  .head .none { max-width: 380px; text-align: right; text-wrap: pretty; }
-  @media (max-width: 860px) { .figs { grid-template-columns: 1fr 1fr; } .fig { padding-inline: var(--sp-5); } .fig:nth-child(n) { padding-left: var(--sp-5); border-left: 1px solid var(--line); } .fig:nth-child(odd) { padding-left: 0; border-left: 0; } }
+  .said { display: flex; gap: 6px; min-height: 40px; margin: 6px 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .said > :first-child:not(:last-child) { flex: none; display: flex; align-items: center; height: 20px; } .said b { font-weight: var(--fw-strong); }
+  .said .is-same { color: var(--text); }
+  .forms { gap: var(--sp-5) var(--sp-4); padding-top: var(--sp-4); } .forms > li { display: grid; grid-template-rows: auto 1fr; gap: 6px; min-width: 0; } .cap { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .tile .ui-skel { display: block; } .tile .again { margin-top: 6px; } .off { color: var(--text-muted); }
+  .pop { width: min(320px, calc(100vw - 32px)); } .pop h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .pop p { margin: 4px 0 0; color: var(--text-muted); text-wrap: pretty; } .pop .ui-dl { margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--line); }
+  .against { display: flex; align-items: center; gap: var(--sp-2); }
+  @media (max-width: 960px) { .tiles { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 640px) {
-    .head .none { text-align: left; } .against { width: 100%; } .against .ui-btn { flex: 1; justify-content: space-between; }
-    .figs { grid-template-columns: minmax(0, 1fr); }
-    /* One row each: the name on the left, the figure on the right, the verdict below in full */
-    .fig, .fig:nth-child(n) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--sp-3); padding: 6px 0 14px; border-left: 0; }
-    .fig dt { min-height: 44px; } .why { width: 44px; height: 44px; margin-left: -8px; }
-    .fig .big { font-size: var(--fs-24); line-height: 32px; } .fig .big small { font-size: var(--fs-14); }
-    .fig .said { grid-column: 1 / -1; margin-top: 0; }
+    .against { width: 100%; } .against .ui-btn { flex: 1; justify-content: space-between; } .tiles { gap: var(--sp-3) var(--sp-2); }
+    .tile { padding: 4px 12px 12px; } .tile .big { font-size: var(--fs-24); line-height: 32px; } .tile .big small { font-size: var(--fs-14); } .name { min-height: 40px; } .why { width: 40px; height: 40px; margin-right: -12px; }
   }
 </style>
 </head>
 <body>
 <main class="demo">
   <header class="head">
-    <div><h1>December so far</h1><p id="span">1 to 28 December, up to 2:40 pm today</p></div>
+    <div><h1>December so far</h1><p id="span">1 to 28 December</p></div>
     <div class="against" id="against"><span class="ui-muted" id="cmp-l">Compared with</span>
       <button type="button" class="ui-btn" data-ui-menu="cmp" data-ui-align="end" aria-labelledby="cmp-l cmp-v"><span data-ui-label id="cmp-v">the same days last year</span><i data-ui-icon="chevron-down sm"></i></button></div>
   </header>
-  <dl class="figs" id="figs"></dl>
+  <ul class="tiles" id="live" aria-label="Key figures"></ul>
+  <ul class="tiles forms" id="forms" aria-label="Other forms and states"></ul>
 </main>
 <div class="ui-menu" id="cmp" popover>
   <button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-cmp="last"><i data-ui-icon="check"></i><span>the same days last year</span></button>
@@ -64,11 +57,11 @@
 <div id="pops"></div>
 
 <script>
-  /* Applegarth Cider Works, 1 to 28 December 2026, up to 2:40 pm on the 28th. The same numbers in every option of this type. */
+  /* An online shop, 1 to 28 December 2026, up to 2:40 pm on the 28th. The same numbers in every option of this type. */
   const DAYS = {
     sales: [[822,1002,1121,1748,1983,1747,958,1194,1503,1603,2183,2878,2155,1295,1364,2124,2493,2641,3856,2871,1849,2170,1654,1523,166,1257,1342,814], [731,939,912,937,2039,1850,1632,921,1094,1130,1344,2257,2840,2185,1092,1629,1943,1974,2475,3238,2817,1322,1559,985,129,954,2025,952]],
     orders: [[10,14,15,21,28,22,13,15,17,19,28,33,28,15,17,25,30,36,49,38,25,27,21,19,2,16,20,9], [13,14,14,17,26,28,22,14,16,17,23,30,37,31,16,23,26,31,43,50,45,23,22,16,2,15,27,14]],
-    litres: [[65,89,97,138,180,148,89,94,124,126,202,227,193,101,114,174,220,235,344,240,170,175,135,124,14,116,122,64], [69,80,75,90,168,153,132,75,92,101,124,191,234,196,101,146,160,172,224,279,238,120,132,88,12,87,164,77]],
+    items: [[65,89,97,138,180,148,89,94,124,126,202,227,193,101,114,174,220,235,344,240,170,175,135,124,14,116,122,64], [69,80,75,90,168,153,132,75,92,101,124,191,234,196,101,146,160,172,224,279,238,120,132,88,12,87,164,77]],
     returns: [[0,1,0,0,2,1,0,1,0,1,2,6,1,0,1,1,0,2,1,1,0,1,2,1,0,0,1,1], [1,0,0,1,0,1,1,0,1,0,1,1,2,0,0,1,1,0,1,2,1,0,1,0,0,1,1,0]],
   };
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -76,20 +69,28 @@
   const n0 = (n, d = 0) => n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
   const dayName = (i, long) => { const d = ui.date.fromIso(`2026-12-${String(i + 1).padStart(2, '0')}`), w = ui.date.DAYS[d.getDay()]; return long ? `${w} ${i + 1} December` : `${w.slice(0, 3)} ${i + 1} Dec`; };
 
-  /* good: which direction is better. dec: decimals. was: what each comparison says, null when there is nothing. */
-  let figs = [
+  /* good: which direction is better. dec: decimals. was: the number each comparison gives, null when there is none. */
+  const LIVE = [
     { id: 'sales', name: 'Net sales', money: true, good: 'up', now: sum(DAYS.sales[0]), was: { last: sum(DAYS.sales[1]), usual: 41870, nov: 35240 }, how: 'Orders less returns and discounts, without GST. An order counts on the day it was placed, paid or not.' },
-    { id: 'orders', name: 'Orders', good: 'up', now: sum(DAYS.orders[0]), was: { last: sum(DAYS.orders[1]), usual: 604, nov: 498 }, how: 'Online shop, trade customers and cellar door. Cancelled orders are left out.' },
-    { id: 'litres', name: 'Cider sold', unit: 'L', good: 'up', now: sum(DAYS.litres[0]), was: { last: sum(DAYS.litres[1]), usual: 3765, nov: 3012 }, how: 'Bottles, cans and kegs together. Tastings and breakages are not in it.' },
+    { id: 'orders', name: 'Orders', good: 'up', now: sum(DAYS.orders[0]), was: { last: sum(DAYS.orders[1]), usual: 604, nov: 498 }, how: 'All orders from the online shop, wholesale and the store. Cancelled orders are left out.' },
     { id: 'returns', name: 'Returns', good: 'down', now: sum(DAYS.returns[0]), was: { last: sum(DAYS.returns[1]), usual: 19, nov: 15 }, how: 'Parcels that came back, counted on the day the warehouse opened them.' },
-    { id: 'dispatch', name: 'Time to dispatch', unit: 'days', dec: 1, good: 'down', now: 1.4, was: { last: 2, usual: 1.9, nov: 1.4 }, how: 'From payment to the courier’s first scan. The middle order: half were quicker, half slower.' },
-    { id: 'club', name: 'Cider club sign-ups', good: 'up', now: 61, was: { last: null, usual: null, nov: 44 }, none: 'The club opened in March 2026, so there is no last December.', how: 'New members this month. People who left again are still counted.' },
+    { id: 'dispatch', name: 'Time to dispatch', unit: 'days', dec: 1, good: 'down', now: 1.4, was: { last: 2, usual: 1.9, nov: 1.4 }, how: 'From payment to the courier’s first scan. Half of the orders were quicker, half slower.' },
+  ];
+  const FORMS = [
+    { cap: 'Number only', name: 'Active products', now: 248 },
+    { cap: 'About the same', name: 'Store visits', good: 'up', now: 2310, was: 2298 },
+    { cap: 'Zero', name: 'Complaints', good: 'down', now: 0, was: 4 },
+    { cap: 'Large number', id: 'views', name: 'Page views', good: 'up', now: 1284316, was: 1090448, how: 'Every page opened in the online shop. The tile rounds, the exact number is here.' },
+    { cap: 'Nothing to compare', name: 'App orders', now: 61, note: 'No last year: the app opened in March.' },
+    { cap: 'Data is late', name: 'Refunds paid', money: true, now: 1940, late: '<b class="is-warn">Up to Thursday.</b> The bank has not reported since 24 Dec.' },
+    { cap: 'Loading', name: 'Stock value', wait: true },
+    { cap: 'Could not load', id: 'stock', name: 'Stock value', money: true, good: 'up', now: 86420, was: 79300, failed: true },
   ];
   const WITH = { last: 'Same days last year', usual: 'Usual December, average of 3 years', nov: '1 to 28 November' };
   let against = 'last';
 
   const full = (f, n) => (f.money ? `$${n0(n)}` : `${n0(n, f.dec)}${f.unit ? ` ${f.unit}` : ''}`);
-  /* Seven digits and more are shortened to three that count; the exact figure is behind the i. */
+  /* A million and more is shortened to three digits; the exact figure is behind the i. */
   function short(f, n) {
     const [k, w] = n >= 1e9 ? [1e9, 'billion'] : n >= 1e6 ? [1e6, 'million'] : [1, ''];
     if (k === 1) return [`${f.money ? '$' : ''}${n0(n, f.dec)}`, f.unit];
@@ -99,50 +100,43 @@
 
   /* The rule book: from two numbers to a word and a plain comparison. */
   function verdict(f, now, was) {
-    if (was === null || was === undefined) return null;
-    const d = +(now - was).toFixed(2), share = was ? Math.abs(d) / was : 1, more = d > 0;
-    const fewer = f.money || f.unit ? 'less' : 'fewer', ref = was ? text(f, was) : 'none';
-    if (!d) return { tone: 'same', icon: 'minus', word: 'The same', rest: `as then: ${ref}` };
-    if (share < .02) return { tone: 'same', icon: 'minus', word: 'About the same', rest: `as ${ref}` };
+    const d = +(now - was).toFixed(2), share = was ? Math.abs(d) / was : 1, more = d > 0, fewer = f.money || f.unit ? 'less' : 'fewer', ref = was ? text(f, was) : 'none';
+    if (!d) return ['same', 'minus', 'The same', `as then: ${ref}`];
+    if (share < .02) return ['same', 'minus', 'About the same', `as ${ref}`];
     const amount = f.dec ? `${n0(Math.abs(d), f.dec)} ${f.unit} ${more ? 'more' : 'less'} than ${ref}`
       : was < 20 ? `${n0(Math.abs(d))} ${more ? 'more' : fewer} than ${ref}`
       : now / was >= 3 ? `${n0(now / was, 1)} times ${ref}`
       : `${Math.round(share * 100)}% ${more ? 'more' : fewer} than ${ref}`;
     const better = more === (f.good === 'up');
-    return { tone: better ? 'good' : 'bad', icon: more ? 'trend-up' : 'trend-down', word: better ? 'Better' : 'Worse', rest: amount };
+    return [better ? 'good' : 'bad', more ? 'trend-up' : 'trend-down', better ? 'Better' : 'Worse', amount];
   }
-  const said = (f) => {
-    if (ui.state === 'first-year') return '';
-    if (f.late) { const v = verdict(f, f.now, f.late.was); return `<dd class="said"><span class="is-warn">${ui.icon('clock', 'sm')}</span><span><b class="is-warn">${f.late.word}</b> ${f.late.why} Until then: ${v.word.toLowerCase()}, ${v.rest}.</span></dd>`; }
-    const v = verdict(f, f.now, f.was[against]);
-    if (!v) return `<dd class="said"><span class="none">Nothing to compare with. ${f.none}</span></dd>`;
-    return `<dd class="said"><span class="is-${v.tone}">${ui.icon(v.icon, 'sm')}</span><span><b class="is-${v.tone}">${v.word}</b> ${v.rest}</span></dd>`;
-  };
-
+  function tile(f, was, first) {
+    const why = f.how ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon why" data-ui-popover="how-${f.id}" aria-label="How ${f.name.toLowerCase()} is counted">${ui.icon('info', 'sm')}</button>` : '';
+    const top = `<h2 class="name">${f.name}${why}</h2>`, wait = f.wait || (ui.state === 'loading' && first);
+    if (wait) return `<div class="tile" aria-busy="true">${top}<p class="big"><span class="ui-skel" style="width:112px;height:22px;margin:9px 0"></span></p><p class="said"><span class="ui-skel" style="width:148px;height:10px;margin:5px 0"></span></p></div>`;
+    if (f.failed) return `<div class="tile" id="failed">${top}<p class="off">Could not load</p><button type="button" class="ui-btn ui-btn--sm again" id="again"><span>Try again</span></button></div>`;
+    const [num, unit] = short(f, f.now), v = was === undefined || was === null ? null : verdict(f, f.now, was);
+    const said = f.late ? `<span class="is-warn">${ui.icon('clock', 'sm')}</span><span>${f.late}</span>` : v ? `<span class="is-${v[0]}">${ui.icon(v[1], 'sm')}</span><span><b class="is-${v[0]}">${v[2]}</b> ${v[3]}</span>` : f.note ? `<span>${f.note}</span>` : '';
+    return `<div class="tile">${top}<p class="big">${num}${unit ? `<small> ${unit}</small>` : ''}</p>${said ? `<p class="said">${said}</p>` : ''}</div>`;
+  }
+  function pop(f, was, label) {
+    const d = f.now - was;
+    return `<div class="ui-popover pop" id="how-${f.id}" popover aria-label="How ${f.name.toLowerCase()} is counted"><h2>${f.name}</h2><p>${f.how}</p>${was === undefined ? '' : `<dl class="ui-dl"><dt>Now</dt><dd class="ui-num">${full(f, f.now)}</dd><dt>${label}</dt><dd class="ui-num">${full(f, was)}</dd><dt>Difference</dt><dd class="ui-num">${d > 0 ? '+' : d < 0 ? '−' : ''}${full(f, Math.abs(d))}</dd></dl>`}</div>`;
+  }
+  const bare = ui.state === 'first-year' || ui.state === 'loading';
   function draw() {
-    const wait = ui.state === 'loading';
-    $('#figs').setAttribute('aria-busy', wait);
-    $('#figs').innerHTML = figs.map((f) => {
-      const [num, unit] = short(f, f.now);
-      return `<div class="fig"><dt><span>${f.name}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon why" data-ui-popover="how-${f.id}" aria-label="How ${f.name.toLowerCase()} is counted">${ui.icon('info', 'sm')}</button></dt>
-        ${wait ? '<dd class="big"><span class="ui-skel" style="width:112px;height:24px;margin:8px 0"></span></dd><dd class="said"><span class="ui-skel" style="width:176px;height:12px;margin:4px 0"></span></dd>'
-          : `<dd class="big">${num}${unit ? `<small> ${unit}</small>` : ''}</dd>${said(f)}`}</div>`;
-    }).join('');
-    $('#pops').innerHTML = figs.map((f) => { const was = f.late ? f.late.was : f.was[against], d = was === null ? 0 : f.now - was; return `<div class="ui-popover pop" id="how-${f.id}" popover aria-label="How ${f.name.toLowerCase()} is counted">
-      <h2>${f.name}</h2><p>${f.how}</p>${wait || ui.state === 'first-year' ? '' : `<dl class="ui-dl"><dt>${f.late ? '1 to 24 December' : 'Now'}</dt><dd class="ui-num">${full(f, f.now)}</dd>${was === null ? '' : `<dt>${f.late ? 'Those days last year' : WITH[against]}</dt><dd class="ui-num">${full(f, was)}</dd><dt>Difference</dt><dd class="ui-num">${d > 0 ? '+' : d < 0 ? '−' : ''}${full(f, Math.abs(d))}</dd>`}</dl>`}</div>`; }).join('');
+    $('#live').innerHTML = LIVE.map((f) => `<li>${tile(f, bare ? undefined : f.was[against], true)}</li>`).join('');
+    $('#pops').innerHTML = LIVE.map((f) => pop(f, bare ? undefined : f.was[against], WITH[against])).join('') + pop(FORMS[3], FORMS[3].was, WITH.last);
   }
-  $('#cmp').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-cmp]'); if (!b) return;
-    against = b.dataset.cmp; draw(); ui.say(`Compared with ${b.textContent.trim()}`);
-  });
+  $('#cmp').addEventListener('click', (e) => { const b = e.target.closest('[data-cmp]'); if (!b) return; against = b.dataset.cmp; draw(); ui.say(`Compared with ${b.textContent.trim()}`); });
 
-  if (ui.state === 'late-data') Object.assign(figs[3], { now: sum(DAYS.returns[0].slice(0, 24)), late: { was: sum(DAYS.returns[1].slice(0, 24)), word: 'Counted to Thursday.', why: 'The warehouse has not sent its list since 24 December.' } });
-  if (ui.state === 'first-year') { $('#against').outerHTML = '<p class="none">The shop opened on 1 December. From January each figure says whether it is better or worse.</p>'; figs.forEach((f) => { f.was = { last: null }; }); }
-  if (ui.state === 'loading') { $('#against .ui-btn').disabled = true; $('#span').textContent = '1 to 28 December'; }
-  if (ui.state === 'extremes') {
-    const set = (id, now, last) => { const f = figs.find((x) => x.id === id); f.now = now; f.was = { last, usual: last, nov: last }; f.none = ''; };
-    set('sales', 1284316920, 1190448305); set('orders', 1846210, 412055); set('litres', 24817300, 24790110); set('returns', 0, 4); set('dispatch', 12.5, 2); set('club', 3, 0);
-  }
+  if (ui.state === 'first-year') $('#against').outerHTML = '<p>The shop opened on 1 December. Comparisons start in January.</p>';
+  if (ui.state === 'loading') $('#against .ui-btn').disabled = true;
+  $('#forms').innerHTML = FORMS.map((f) => `<li><p class="cap">${f.cap}</p>${tile(f, f.was)}</li>`).join('');
+  $('#again').addEventListener('click', (e) => {
+    const b = e.currentTarget; if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', true);
+    setTimeout(() => { const f = FORMS[7]; f.failed = false; const li = $('#failed').closest('li'); li.innerHTML = `<p class="cap">Loaded after trying again</p>${tile(f, f.was)}`; $('.tile', li).tabIndex = -1; $('.tile', li).focus({ preventScroll: true }); ui.say(`${f.name}, ${full(f, f.now)}`); }, 900);
+  });
   draw();
 </script>
 </body>

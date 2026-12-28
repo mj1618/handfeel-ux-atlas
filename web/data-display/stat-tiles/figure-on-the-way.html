@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>December goals, Applegarth Cider Works</title>
+<title>December goals</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -11,13 +11,14 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   body { background: var(--surface); }
-  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
-  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
-  .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .head p { margin: 0; color: var(--text-muted); }
   .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .big small { margin-left: 1px; font-size: var(--fs-16); font-weight: var(--fw-regular); line-height: 1; letter-spacing: 0; color: var(--text-muted); }
   .is-good { color: var(--good); } .is-bad { color: var(--bad); } .is-warn { color: var(--warn); }
-  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-5); } }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-4); } }
 
   /* this option */
   .goals { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
@@ -37,17 +38,17 @@
 </head>
 <body>
 <main class="demo">
-  <header class="head"><div><h1>December goals</h1><p id="span">Day 28 of 31, up to 2:40 pm today</p></div></header>
+  <header class="head"><div><h1>Goals for December</h1><p id="span">Day 28 of 31, up to 2:40 pm today</p></div></header>
   <div class="goals" id="goals"></div>
 </main>
 <div id="pops"></div>
 
 <script>
-  /* Applegarth Cider Works, 1 to 28 December 2026, up to 2:40 pm on the 28th. The same numbers in every option of this type. */
+  /* An online shop, 1 to 28 December 2026, up to 2:40 pm on the 28th. The same numbers in every option of this type. */
   const DAYS = {
     sales: [[822,1002,1121,1748,1983,1747,958,1194,1503,1603,2183,2878,2155,1295,1364,2124,2493,2641,3856,2871,1849,2170,1654,1523,166,1257,1342,814], [731,939,912,937,2039,1850,1632,921,1094,1130,1344,2257,2840,2185,1092,1629,1943,1974,2475,3238,2817,1322,1559,985,129,954,2025,952]],
     orders: [[10,14,15,21,28,22,13,15,17,19,28,33,28,15,17,25,30,36,49,38,25,27,21,19,2,16,20,9], [13,14,14,17,26,28,22,14,16,17,23,30,37,31,16,23,26,31,43,50,45,23,22,16,2,15,27,14]],
-    litres: [[65,89,97,138,180,148,89,94,124,126,202,227,193,101,114,174,220,235,344,240,170,175,135,124,14,116,122,64], [69,80,75,90,168,153,132,75,92,101,124,191,234,196,101,146,160,172,224,279,238,120,132,88,12,87,164,77]],
+    items: [[65,89,97,138,180,148,89,94,124,126,202,227,193,101,114,174,220,235,344,240,170,175,135,124,14,116,122,64], [69,80,75,90,168,153,132,75,92,101,124,191,234,196,101,146,160,172,224,279,238,120,132,88,12,87,164,77]],
     returns: [[0,1,0,0,2,1,0,1,0,1,2,6,1,0,1,1,0,2,1,1,0,1,2,1,0,0,1,1], [1,0,0,1,0,1,1,0,1,0,1,1,2,0,0,1,1,0,1,2,1,0,1,0,0,1,1,0]],
   };
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -59,8 +60,8 @@
   let NOW = 27.61, today = 28; // days gone since 1 December, to the hour, so a morning is not called a bad day
   let goals = [
     { id: 'sales', name: 'Net sales', pre: '$', now: sum(DAYS.sales[0]), goal: 56000, by: 31, kind: 'reach', likeLast: .905, plan: 'even' },
-    { id: 'litres', name: 'Cider sold', unit: ' L', now: sum(DAYS.litres[0]), goal: 4300, by: 31, kind: 'reach', likeLast: .9, plan: 'even' },
-    { id: 'club', name: 'Cider club sign-ups', now: 61, goal: 60, by: 31, kind: 'reach', hit: 26, plan: 'even' },
+    { id: 'items', name: 'Items sold', now: sum(DAYS.items[0]), goal: 4300, by: 31, kind: 'reach', likeLast: .9, plan: 'even' },
+    { id: 'club', name: 'New customers', now: 61, goal: 60, by: 31, kind: 'reach', hit: 26, plan: 'even' },
     { id: 'returns', name: 'Returns', now: sum(DAYS.returns[0]), goal: 30, by: 31, kind: 'under', plan: 'even' },
   ];
   const say = (g, n) => `${n < 0 ? '−' : ''}${g.pre ?? ''}${n0(Math.abs(n))}${g.unit ?? ''}`;
@@ -118,8 +119,8 @@
 
   $('#pops').addEventListener('input', (e) => { if (Number(e.target.value.replace(/[^\d.]/g, ''))) { e.target.removeAttribute('aria-invalid'); $('.ui-error', e.target.closest('form')).hidden = true; } });
 
-  if (ui.state === 'first-days') { NOW = 1.61; today = 2; $('#span').textContent = 'Day 2 of 31, up to 2:40 pm today'; const two = (k) => sum(DAYS[k][0].slice(0, 2)); Object.assign(goals[0], { now: two('sales') }); Object.assign(goals[1], { now: two('litres') }); Object.assign(goals[2], { now: 4, hit: undefined }); goals[3].now = 1; goals[3].goal = 30; }
-  if (ui.state === 'ended') { goals[0].by = 24; goals[0].goal = 44000; goals[0].now = sum(DAYS.sales[0].slice(0, 24)); goals[0].hit = 23; goals[1].by = 24; goals[1].now = sum(DAYS.litres[0].slice(0, 24)); goals[1].goal = 4000; Object.assign(goals[2], { by: 24, now: 60, hit: 23 }); Object.assign(goals[3], { goal: 25 }); }
+  if (ui.state === 'first-days') { NOW = 1.61; today = 2; $('#span').textContent = 'Day 2 of 31, up to 2:40 pm today'; const two = (k) => sum(DAYS[k][0].slice(0, 2)); Object.assign(goals[0], { now: two('sales') }); Object.assign(goals[1], { now: two('items') }); Object.assign(goals[2], { now: 4, hit: undefined }); goals[3].now = 1; goals[3].goal = 30; }
+  if (ui.state === 'ended') { goals[0].by = 24; goals[0].goal = 44000; goals[0].now = sum(DAYS.sales[0].slice(0, 24)); goals[0].hit = 23; goals[1].by = 24; goals[1].now = sum(DAYS.items[0].slice(0, 24)); goals[1].goal = 4000; Object.assign(goals[2], { by: 24, now: 60, hit: 23 }); Object.assign(goals[3], { goal: 25 }); }
   if (ui.state === 'no-goal') { Object.assign(goals[0], { goal: null, before: 35240 }); }
   if (ui.state === 'first-days') { const f = work; work = (g) => { const r = f(g); return g.kind === 'under' ? { ...r, tone: '', icon: 'clock', word: 'Too early to say', more: 'The first verdict comes after three days.' } : r; }; }
   draw();

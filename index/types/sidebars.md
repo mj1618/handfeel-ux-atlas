@@ -106,7 +106,7 @@ Below 768 px a 56 px bar holds a menu button and the shop name. The button opens
 
 **The same job elsewhere**
 
-- phone: Up to five places become a bar at the bottom; more go into a drawer behind a menu button. See phone-navigation/menu-drawer (not in the index yet)
+- phone: Up to five places become a bar at the bottom; more go into a drawer behind a menu button. See Hamburger menu (`phone-navigation/menu-drawer`): A Menu button opens a panel from the side with every place in it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/menu-drawer.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/menu-drawer.jpg)
 - tablet: Lying down it stays open beside the page. Upright it is a drawer that slides over. See Sidebar layout (`app-shells/sidebar-and-page`): All places in a list at the left, the page at the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/sidebar-and-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/sidebar-and-page.jpg)
 - tv: A short column of words that widens when focus moves left into it. Keep it under seven entries, because every step is a press. See Immersive Focus Rail (`immersive-focus-rail`): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/), [notes](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/preview.jpg)
 - voice: No list at all: people say the name of the page. See AI command bar (`launchers/ask-bar`): Type what you want in plain words, check the proposed changes, confirm. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/ask-bar.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/ask-bar.jpg)
@@ -193,7 +193,7 @@ Never folded: there is nowhere to rest a pointer. Below 768 px it is a drawer wi
 
 **The same job elsewhere**
 
-- phone: No icon form on a phone. Use a bar with four or five icons and their names below, or a drawer. See phone-navigation/bar-with-more (not in the index yet)
+- phone: No icon form on a phone. Use a bar with four or five icons and their names below, or a drawer. See Bottom tab bar with More (`phone-navigation/bar-with-more`): Four places in the bar, the rest in a sheet under More. You choose which four. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/bar-with-more.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/bar-with-more.jpg)
 - spatial: The strip widens to words when you look at it, so nobody has to press to read. See Gaze-Expand Tab Rail (`gaze-expand-tab-rail`): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/), [notes](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/preview.jpg)
 - tv: The column shows icons, and words as soon as focus enters it. See Immersive Focus Rail (`immersive-focus-rail`): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/), [notes](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/preview.jpg)
 - tablet: Upright: icons with small words below them, 76 px wide, because there is no hover. Lying down: words.
@@ -276,7 +276,7 @@ The same tree in a drawer, with rows of 44 px and arrows that can be pressed on 
 
 **The same job elsewhere**
 
-- phone: One level per screen: a list, then the list inside it. See phone-navigation/one-list-then-in (not in the index yet)
+- phone: One level per screen: a list, then the list inside it. See Menu as the home screen (`phone-navigation/one-list-then-in`): The first screen is a list of all places. Each one opens full screen, with Back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/one-list-then-in.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/one-list-then-in.jpg)
 - terminal: The same folding tree drawn in characters, with the arrow keys doing all the work. See Process Tree with Signal Menu (`process-tree-signal-menu`): Watch a live process list, fold it into a family tree, tag the culprits and choose exactly how to stop them. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/process-tree-signal-menu/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/process-tree-signal-menu/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/process-tree-signal-menu/preview.jpg)
 - tablet: Two levels can stand side by side as columns instead of folding. See Three-pane layout (`list-and-detail/three-panes`): Folders, then the list, then the item, all side by side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/three-panes.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/three-panes.jpg)
 
@@ -357,7 +357,7 @@ The rail becomes a bar at the bottom with four areas and More. A tab opens the l
 
 **The same job elsewhere**
 
-- phone: The rail turns into the bar below, and the panel into the first screen of each tab. See phone-navigation/bottom-bar (not in the index yet)
+- phone: The rail turns into the bar below, and the panel into the first screen of each tab. See Bottom tab bar (`phone-navigation/bottom-bar`): Three to five main places in a fixed bar at the bottom, always in view. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/bottom-bar.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/bottom-bar.jpg)
 - tablet: Upright: the rail stays, the panel floats in after a press. Lying down: both. See Sidebar layout (`app-shells/sidebar-and-page`): All places in a list at the left, the page at the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/sidebar-and-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/sidebar-and-page.jpg)
 - spatial: A strip outside the window switches between whole windows. See Gaze-Expand Tab Rail (`gaze-expand-tab-rail`): Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/), [notes](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/spatial/gaze-expand-tab-rail/preview.jpg)
 - desktop: In a desktop application the areas can also be numbered shortcuts: Command 1 to Command 7.
@@ -444,7 +444,7 @@ The menu is a drawer without the three dots: there is no hover, and a wrong pres
 
 **The same job elsewhere**
 
-- phone: Up to four places in the bar below can be chosen by the person; everything else is under More. See phone-navigation/bar-with-more (not in the index yet)
+- phone: Up to four places in the bar below can be chosen by the person; everything else is under More. See Bottom tab bar with More (`phone-navigation/bar-with-more`): Four places in the bar, the rest in a sheet under More. You choose which four. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/bar-with-more.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/bar-with-more.jpg)
 - desktop: What somebody opens most comes first in the launcher by itself, without any arranging. See Launcher with Action Panel (`action-panel-launcher`): Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/action-panel-launcher/preview.jpg)
 - watch: The order is set on the phone; the watch shows the first five.
 
@@ -527,7 +527,7 @@ The best of the options for a phone: the same thing in a drawer. Going in and ba
 
 **The same job elsewhere**
 
-- phone: The lists are screens of their own: a list, then the list inside it, then the page. See phone-navigation/one-list-then-in (not in the index yet)
+- phone: The lists are screens of their own: a list, then the list inside it, then the page. See Menu as the home screen (`phone-navigation/one-list-then-in`): The first screen is a list of all places. Each one opens full screen, with Back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/one-list-then-in.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/one-list-then-in.jpg)
 - phone: A swipe from the edge shows the level above before you let go. See Predictive Back Peek (`predictive-back-peek`): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/preview.jpg)
 - watch: The only form that fits: one short list per screen, a swipe to go back.
 - tv: Right goes in, left goes back; the level above stays visible as a narrow strip.
@@ -608,7 +608,7 @@ The menu is a drawer, so a new row would not be seen. What is urgent therefore a
 
 **The same job elsewhere**
 
-- phone: A button in the top bar for what is urgent; the rest as a badge on More. See phone-navigation/bar-with-more (not in the index yet)
+- phone: A button in the top bar for what is urgent; the rest as a badge on More. See Bottom tab bar with More (`phone-navigation/bar-with-more`): Four places in the bar, the rest in a sheet under More. You choose which four. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/bar-with-more.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/bar-with-more.jpg)
 - phone: Snoozing is a longer swipe on its row. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/preview.jpg)
 - watch: Nothing to open: the failed payment arrives as a notification with one answer, "Send payment link".
 - car: Only what is urgent is read out, and once.
@@ -663,7 +663,7 @@ Not separate options. Vary these yourself.
 - App shells (`app-shells`): Move around the product and still have room for the work. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md)
 - Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md)
 - switchers (not in the index yet)
-- phone-navigation (not in the index yet)
+- Phone navigation (`phone-navigation`): Let people get to the main parts of an app on a phone. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md)
 - Navbars (`navbars`): See where you are and get to the main pages, search and your account. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md)
 - Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md)
 - Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md)
