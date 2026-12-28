@@ -4,7 +4,7 @@
 Names at the left, a large live preview at the right that takes your name and dates.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Up to about 60 templates with a lot inside, such as projects, websites, forms, reports and contracts
 - Avoid when: There are hundreds, or the templates differ mainly in looks and people want to see many at once
@@ -84,3 +84,12 @@ The list is the first page, one row per template with two lines. A press opens t
 - [Describe it to start](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/describe-it-to-start.md): Say what you need in a sentence, get three drafts, with close templates under them.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - [Results with preview pane](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-preview-pane.md) in Search results pages: The list stays at the left; the chosen result is open beside it.
+
+## Tested by agents, not by people
+
+- Feel: The surest. What you see is what you get, and the date changes every task before your eyes.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 6.3 of 7
+- Easy: Comparing two in the same place; Name, date and parts without a dialog
+- Hard: On a phone, choosing from names alone
+- Still open: With no hit, the earlier template stays open beside the message, with Create project.
+- Verdict: ship

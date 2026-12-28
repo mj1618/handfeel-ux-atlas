@@ -30,10 +30,13 @@
   main > p, .tail p { max-width: none; } .tail { display: grid; gap: var(--sp-2); }
   main p .ui-link { white-space: nowrap; } main .ui-spread > .ui-link, main p > .ui-link:only-child { display: inline-flex; align-items: center; min-height: 24px; }
   .folds { border-top: 1px solid var(--line-press); }
+  .fold__body .upd { color: var(--text); } .fold__body .upd > li:first-child { border-top: 0; padding-top: var(--sp-1); }
+  .fold--link { border: 0; } .fold--link > summary { min-height: 32px; padding: 4px 0; width: fit-content; gap: 6px; color: var(--accent); font-weight: var(--fw-medium); } .fold--link > summary > .chev { color: inherit; } .fold--link > summary:hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
+  .nowline__do { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 var(--sp-5); margin-top: var(--sp-1); } .nowline__do > .fold[open] { flex: 1 0 100%; } .nowline > div { flex: 1; min-width: 0; } .nowline p { max-width: none; } .nowline .upd > li { border-color: color-mix(in oklab, var(--bad) 20%, var(--line)); }
   #subs .ui-dialog__body { display: grid; gap: var(--sp-5); }
   @media (max-width: 639px) {
     .wrap { padding-inline: var(--sp-4); } main { gap: var(--sp-6); padding-block: var(--sp-5) var(--sp-10); } h1 { font-size: 22px; line-height: 28px; }
-    .upd > li { grid-template-columns: minmax(0, 1fr); gap: 2px; } main .ui-link:not(p .ui-link), .foot a { min-height: 44px; display: inline-flex; align-items: center; } .foot p { flex-basis: 100%; } .foot .wrap { justify-content: space-between; }
+    .upd > li { grid-template-columns: minmax(0, 1fr); gap: 2px; } .fold--link > summary { min-height: 44px; } main .ui-link:not(p .ui-link), .foot a { min-height: 44px; display: inline-flex; align-items: center; } .foot p { flex-basis: 100%; } .foot .wrap { justify-content: space-between; }
   }
   /* this option */
   .head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-3) var(--sp-4); } .head > div:first-child { flex: 1 1 380px; display: grid; gap: 4px; } .head__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
@@ -58,15 +61,15 @@
 </head>
 <body>
 <a class="ui-btn skip" href="#main">Skip to the status</a>
-<header class="top"><div class="wrap"><a class="brand" href="#home"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><span>Harrow status</span></a><div class="top__end"><button class="ui-btn" data-ui-dialog="subs"><i data-ui-icon="bell"></i>Get updates</button></div></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="#top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><span>Harrow status</span></a><div class="top__end"><button class="ui-btn" data-ui-dialog="subs"><i data-ui-icon="bell"></i>Get updates</button></div></div></header>
 <main class="wrap" id="main" tabindex="-1">
 <header class="head"><div><h1>Uptime history</h1><p class="ui-muted" id="lead"></p></div><div class="head__do"><span class="ui-segment" role="group" aria-label="Period" id="range"><button aria-pressed="false" data-value="30">30 days</button><button aria-pressed="true" data-value="90">90 days</button></span><button class="ui-btn" id="csv"><i data-ui-icon="download"></i>CSV</button></div></header>
-<div class="nowline is-bad"><i data-ui-icon="alert"></i><p><b>Right now some card payments are failing</b> in Australia and New Zealand. We expect to fix it by 3:15 pm. <a class="ui-link" href="#now">Follow this problem</a></p></div>
+<div class="nowline is-bad" id="now"></div>
 <section aria-label="Uptime for each service"><div class="hist" id="hist"></div><div class="axis"><div><span id="ax1"></span><span>Press a day to see what happened</span><span>Today</span></div></div></section>
 <div class="bot"><ul class="key" aria-label="What the bars mean"><li><i></i>No problems</li><li><i class="is-slow"></i>Slow</li><li><i class="is-part"></i>Partly down</li><li><i class="is-down"></i>Down</li><li><i class="is-work"></i>Planned work</li><li><i class="is-none"></i>Not measured yet</li></ul>
 <p class="ui-small ui-muted">How we count: every minute a service was down or partly down in any region is lost uptime, in full. Slow minutes and planned work do not count, but we show them.</p></div>
 <section class="probs" aria-labelledby="h-l"><div class="ui-heading"><h2 id="h-l">Days with problems</h2></div><div class="folds" id="list"></div></section>
-<p class="ui-muted">Next planned work: Sunday 3 January, 2:00 to 4:00 am, shop admin and reports. <a class="ui-link" href="#planned">See planned work</a></p>
+<div class="folds" id="plan"></div>
 </main>
 <footer class="foot" id="foot"></footer>
 <dialog class="ui-dialog ui-dialog--sheet" id="subs" aria-label="Get updates"></dialog>
@@ -123,23 +126,36 @@ const updates = (list) => `<ol class="upd">${list.map((u) => `<li><time>${time(u
 const names = (ids) => ids.map((i, n) => n ? svc(i).name.toLowerCase().replace(/^api/, 'API') : svc(i).name).join(' and ');
 const chev = `<span class="chev">${ui.icon('chevron-down', 'sm')}</span>`;
 const $ = (s, el = document) => el.querySelector(s);
+const readAll = (list) => `<details class="fold fold--link"><summary><span>${list.length > 1 ? `Read all ${list.length} updates` : 'Read the update'}</span>${chev}</summary>${updates(list)}</details>`;
+const planList = () => `<ol class="upd">${PLAN.map((p) => `<li><time>${day(p.a, SYD, true)}</time><div><b>${names(p.off)}</b><p>${span(p.a, p.b)}, ${p.where.replace('All', 'all')}. ${p.stops} ${p.keeps}</p></div></li>`).join('')}</ol>`;
+const pastList = () => `<ol class="upd">${PAST.map((p) => `<li><time>${day(p.a, SYD, true)}</time><div><b>${p.title}</b><p>${p.where}, ${long((p.b - p.a) / 6e4)}. ${p.text}</p></div></li>`).join('')}</ol>`;
+const foldRow = (title, sub, body) => `<details class="fold"><summary><span class="fold__main"><span>${title}</span><small>${sub}</small></span>${chev}</summary><div class="fold__body">${body}</div></details>`;
+const planRow = () => foldRow('Next planned work: Sunday 3 January, 2:00 to 4:00 am', 'Shop admin and reports. Three more until February', planList());
+const pastRow = () => foldRow('Last problem before today: Friday 11 December', 'The shop admin was slow for 1 h 10 min. Four more since October', pastList());
+const nowLine = () => `${ui.icon('alert')}<div data-problem><p><b>Right now some card payments are failing</b> in Australia and New Zealand. We expect to fix it by 3:15 pm.</p><div class="nowline__do">${readAll(NOWBAD.updates)}<button class="ui-btn ui-btn--link" data-ui-dialog="subs" data-follow="problem">Follow this problem</button></div></div>`;
 
 // Header end, footer and the "Get updates" dialog, the same in every option.
 document.addEventListener('DOMContentLoaded', () => {
-  $('#foot').innerHTML = `<div class="wrap"><p>This page runs on servers of its own, so it stays up when Harrow does not.</p><span>Times are for Sydney, UTC+11</span><a class="ui-link" href="#support">Contact support</a></div>`;
+  $('#foot').innerHTML = `<div class="wrap"><p>This page runs on servers of its own, so it stays up when Harrow does not.</p><span>Times are for Sydney, UTC+11</span><a class="ui-link" href="mailto:support@harrow.example">Contact support</a></div>`;
   $('#subs').innerHTML = `<div class="ui-dialog__head"><h2 class="ui-dialog__title">Get updates</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
     <form class="ui-dialog__body" id="subsform" novalidate><div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" autofocus type="email" autocomplete="email" placeholder="name@company.example" aria-describedby="mail-e"><p class="ui-error" id="mail-e" hidden>${ui.icon('alert', 'sm')}<span>Enter an address such as name@company.example</span></p></div>
-    <fieldset class="ui-choices"><legend>Send me news about</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="what" value="all" checked><span>Every service</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="what" value="some"><span>Only the ones I pick</span></label></fieldset>
-    <fieldset class="ui-choices" id="pick" hidden><legend>Services</legend>${SERVICES.map((s) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${s.id}"${s.id === 'checkout' ? ' checked' : ''}><span>${s.name}</span></label>`).join('')}</fieldset>
-    <p class="ui-small ui-muted">We write when something breaks, changes or is solved, and two days before planned work.</p></form>
+    <fieldset class="ui-choices"><legend>Send me news about</legend><label class="ui-choice" id="this" hidden><input class="ui-radio" type="radio" name="what" value="this"><span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="what" value="all" checked><span>Every service</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="what" value="some"><span>Only the ones I pick</span></label></fieldset>
+    <fieldset class="ui-choices" id="pick" hidden><legend>Services</legend>${SERVICES.map((s) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${s.id}"${s.id === 'checkout' ? ' checked' : ''}><span>${s.name}</span></label>`).join('')}<p class="ui-error" id="pick-e" hidden>${ui.icon('alert', 'sm')}<span>Pick at least one service</span></p></fieldset>
+    <p class="ui-small ui-muted" id="subs-h"></p></form>
     <div class="ui-dialog__foot"><button class="ui-btn ui-btn--ghost is-start" data-ui-copy="https://status.harrow.example/feed">Copy feed address</button><button class="ui-btn ui-btn--primary" form="subsform">Send me updates</button></div>`;
   const form = $('#subsform'), mail = $('#mail');
-  form.addEventListener('change', () => { $('#pick').hidden = form.what.value !== 'some'; });
+  // Opened from a problem or a piece of work, the dialog offers just that first; from the header it offers everything.
+  const JUST = { problem: ['Only this problem, until it is solved', 'We write at every update and once it is solved. Then we stop.'], work: ['Only this planned work', 'We write two days before, when it starts and when it is finished.'], plans: ['Planned work only', 'We write when work is planned or moved, and two days before.'] };
+  let just = '';
+  const sync = () => { const w = form.what.value; $('#pick').hidden = w !== 'some'; $('#pick-e').hidden = true; $('#subs-h').textContent = w === 'this' ? JUST[just][1] : 'We write when something breaks, changes or is solved, and two days before planned work.'; };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-ui-dialog="subs"]'); if (!b) return;
+    just = b.dataset.follow || ($('[data-problem]') ? 'problem' : ''); $('#this').hidden = !just; $('#this span').textContent = just ? JUST[just][0] : ''; form.what.value = b.dataset.follow ? 'this' : 'all'; if (typeof known === 'function') mail.value = known(); sync(); }, true);
+  form.addEventListener('change', sync); sync();
   mail.addEventListener('input', () => { if (mail.validity.valid) { mail.removeAttribute('aria-invalid'); $('#mail-e').hidden = true; } });
   form.addEventListener('submit', (e) => { e.preventDefault();
     const ok = /^\S+@\S+\.\S+$/.test(mail.value); $('#mail-e').hidden = ok; mail.toggleAttribute('aria-invalid', !ok); if (!ok) { mail.setAttribute('aria-invalid', 'true'); mail.focus(); return; }
-    ui.close('subs'); ui.toast(`Check ${mail.value} and press the link we sent to start the updates`, { kind: 'good' }); });
-  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]:not(.skip, [href^="#go-"])')) e.preventDefault(); });
+    if (form.what.value === 'some' && !$('#pick :checked')) { $('#pick-e').hidden = false; $('#pick input').focus(); return; }
+    ui.close('subs'); ui.toast(typeof known === 'function' && known() === mail.value ? `Saved. We write to ${mail.value}` : `Check ${mail.value} and press the link we sent to start the updates`, { kind: 'good' }); });
 });
 const download = (name, type, text) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
 </script>
@@ -197,6 +213,7 @@ hist.addEventListener('keydown', (e) => { const el = e.target.closest('.strip');
 $('#range').addEventListener('ui:change', (e) => { range = parseInt(e.detail.value, 10); if (open && open.i < N - range) open = null; draw(); });
 $('#csv').onclick = () => { download('harrow-uptime-90-days.csv', 'text/csv', 'date,service,state,minutes\n' + SERVICES.flatMap((v) => Array.from({ length: N }, (_, i) => { const d = dayOf(v.id, i), p = parts(D0 + i * 864e5); return `${p.y}-${String(p.m + 1).padStart(2, '0')}-${String(p.d).padStart(2, '0')},${v.name},${{ ok: 'No problems', none: 'Not measured' }[d.kind] || WORD[d.kind]},${d.p ? mins(d.p) : 0}`; })).join('\n')); ui.toast('harrow-uptime-90-days.csv saved'); };
 function state() { if (ui.state === 'day-open') { open = { s: 'store', i: idx(at(2026, 11, 27)) }; range = 90; } else if (ui.state === 'thirty-days') { range = 30; open = null; } else { open = null; } draw(); }
+$('#now').innerHTML = nowLine(); $('#plan').innerHTML = planRow();
 state(); document.addEventListener('ui:state', state);
 </script>
 </body>

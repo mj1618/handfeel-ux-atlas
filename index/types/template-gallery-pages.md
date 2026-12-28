@@ -3,7 +3,7 @@
 
 Pick a good starting point instead of an empty page.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: templates page, template library, template picker, template center, theme store, starter gallery, use a template, new from template, start from template, preset gallery.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Template grid with filters (`template-grid-with-filters`)
 
-A grid of filled-in previews, with search, filters and sorting on top. Best for: A dozen to some thousands of templates that look different from each other, such as pages, posters, boards and calendars. Avoid when: The previews all look alike, such as contracts or plain checklists: then use categories with a line each.
+A grid of filled-in previews, with search, filters and sorting on top. Best for: A dozen to some thousands of templates that look different from each other, such as pages, posters, boards and calendars. Avoid when: The previews all look alike, such as contracts or plain checklists: then use categories with a line each. In the test: Quick and familiar. The pictures and the count do the work, and nothing needs explaining.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-grid-with-filters.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/template-grid-with-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/template-grid-with-filters-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/template-grid-with-filters.html)
 
 ### 2. Template categories sidebar (`template-categories-sidebar`)
 
-Purposes at the left; the chosen one lists its templates with a line on when to use each. Best for: Work tools with 20 to some hundreds of templates, where people arrive with a task and need to know which template fits it. Avoid when: People browse for ideas or choose by looks, or you have fewer than ten templates.
+Purposes at the left; the chosen one lists its templates with a line on when to use each. Best for: Work tools with 20 to some hundreds of templates, where people arrive with a task and need to know which template fits it. Avoid when: People browse for ideas or choose by looks, or you have fewer than ten templates. In the test: Calm and clear. The line on when to use a template settles most choices without a preview.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-categories-sidebar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/template-categories-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/template-categories-sidebar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/template-categories-sidebar.html)
 
 ### 3. Template preview and use (`template-preview-and-use`)
 
-Names at the left, a large live preview at the right that takes your name and dates. Best for: Up to about 60 templates with a lot inside, such as projects, websites, forms, reports and contracts. Avoid when: There are hundreds, or the templates differ mainly in looks and people want to see many at once.
+Names at the left, a large live preview at the right that takes your name and dates. Best for: Up to about 60 templates with a lot inside, such as projects, websites, forms, reports and contracts. Avoid when: There are hundreds, or the templates differ mainly in looks and people want to see many at once. In the test: The surest. What you see is what you get, and the date changes every task before your eyes.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-preview-and-use.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/template-preview-and-use.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/template-preview-and-use-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/template-preview-and-use.html)
 
 ### 4. Template strip above recent files (`template-strip-above-recent-files`)
 
-One row of starters above your recent projects; a press asks for a name, and it is made. Best for: Tools people open every day to make another one of the same few things: documents, projects, designs, reports. Avoid when: New customers have to discover what is possible, or starting something new is rare.
+One row of starters above your recent projects; a press asks for a name, and it is made. Best for: Tools people open every day to make another one of the same few things: documents, projects, designs, reports. Avoid when: New customers have to discover what is possible, or starting something new is rare. In the test: Made for repeating: two presses for what you did last month. Anything else takes a detour.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-strip-above-recent-files.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/template-strip-above-recent-files.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/template-strip-above-recent-files-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/template-strip-above-recent-files.html)
 
 ### 5. Editorial template collections (`editorial-template-collections`)
 
-A magazine front: picked sets, new ones and the people who made them. Best for: Large public galleries and stores with many makers, where people come for ideas or have to trust strangers. Avoid when: You have under 50 templates, or nobody whose job it is to pick and write every month.
+A magazine front: picked sets, new ones and the people who made them. Best for: Large public galleries and stores with many makers, where people come for ideas or have to trust strangers. Avoid when: You have under 50 templates, or nobody whose job it is to pick and write every month. In the test: Pleasant to read and good for ideas. Slow as soon as you know what you want.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/editorial-template-collections.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/editorial-template-collections.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/editorial-template-collections-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/editorial-template-collections.html)
 
 ### 6. Describe it to start (`describe-it-to-start`)
 
-Say what you need in a sentence, get three drafts, with close templates under them. Best for: Work that differs every time, and people who know their goal but not what the product calls it. Avoid when: People come to copy a known form, or a wrong step does harm, such as in tax, safety or law.
+Say what you need in a sentence, get three drafts, with close templates under them. Best for: Work that differs every time, and people who know their goal but not what the product calls it. Avoid when: People come to copy a known form, or a wrong step does harm, such as in tax, safety or law. In the test: Feels like asking a colleague. Good when it understands, but every draft wants checking.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/describe-it-to-start.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/describe-it-to-start.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/previews/describe-it-to-start-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/template-gallery-pages/describe-it-to-start.html)
 
 ## Pitfalls
@@ -72,6 +72,33 @@ Say what you need in a sentence, get three drafts, with close templates under th
 - Not saying who made a template and what it can see, when strangers can publish.
 - Nothing said when no template fits. Offer blank, or a way to describe it.
 - A suggested name that is not selected. People type into it and make "Client onboardVale Dentaling".
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Most products, and any number of templates: **Template grid with filters**. Every goal reached in 2 to 6 presses on both widths without a wrong turn, and a phone still shows two pictures across.
+- Best for People who know their task but not the name of a template: **Template categories sidebar**. The move and the monthly books were found without typing, in 2 and 3 presses at 1280 px. On a phone it takes swipes to get to the last purposes.
+- Best for Templates with a lot inside, or a choice between two: **Template preview and use**. Fewest presses to compare two templates and start one: 4 against 6 or 7 for the other galleries. Name and date needed no dialog.
+- Best for The same few things every week or month: **Template strip above recent files**. Two presses for the monthly books, the fewest of all together with the open preview. Worst for the unknown: 7 presses to compare two.
+- Best for Visitors who come for ideas: **Editorial template collections**. Two of the five goals had a collection that explained which template to use and in what order. The others went through the search only.
+- Best for Work that no template covers: **Describe it to start**. The only option that gave more than an empty project for the podcast, and it took name of the work and dates from the sentence. Comparing kinds was its weakest goal.
+
+Goals:
+1. A company just said yes. Set up the work for them, called Vale Dental, beginning on the 11th.
+2. We give up these rooms in March. See everything the ready-made version holds before committing to it.
+3. We need more staff and do not know what help exists. Look at two ways and take the better one.
+4. Do the bookkeeping again, just as last time.
+5. Hard case: we want to record a podcast, and nothing here is made for that. Notice it, and still get going.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Template grid with filters | 5/5 | 3.8 | 5/5 | 6.2 | 5/5 | 4 | 5/5 | 6.2 | 0 |
+| Template categories sidebar | 5/5 | 3.6 | 5/5 | 6.6 | 5/5 | 4 | 5/5 | 5.6 | 0 |
+| Template preview and use | 5/5 | 2.8 | 5/5 | 6.6 | 5/5 | 3.6 | 5/5 | 6 | 0 |
+| Template strip above recent files | 5/5 | 4 | 5/5 | 6 | 5/5 | 4 | 5/5 | 5.8 | 0 |
+| Editorial template collections | 5/5 | 4 | 5/5 | 5.8 | 5/5 | 4 | 5/5 | 5.4 | 0 |
+| Describe it to start | 5/5 | 2.6 | 5/5 | 5.6 | 5/5 | 3.8 | 5/5 | 5.2 | 0 |
 
 ## Often used with it
 

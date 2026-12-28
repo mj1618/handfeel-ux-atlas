@@ -3,7 +3,7 @@
 
 A bar with Previous, Next and "7 of 23" walks through the list you came from.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Looking at many records in a row and deciding the same thing on each.
@@ -87,6 +87,7 @@ Previous, "7 of 23" and Next sit in a bar at the bottom, within reach of the thu
 
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - [Previous and next only](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/next-and-previous.md) in Pagination and loading more: Two buttons, Newer and Older, with the dates you are looking at between them.
+- [Auto-assigned next ticket](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/auto-assigned-next-ticket.md) in Support inboxes and tickets: No list to choose from: the most urgent ticket opens by itself, then the next one.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md): Activity in the wide column, editable details in a sidebar next to it.
 

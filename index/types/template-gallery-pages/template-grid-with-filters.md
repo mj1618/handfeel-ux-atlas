@@ -4,7 +4,7 @@
 A grid of filled-in previews, with search, filters and sorting on top.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A dozen to some thousands of templates that look different from each other, such as pages, posters, boards and calendars
 - Avoid when: The previews all look alike, such as contracts or plain checklists: then use categories with a line each
@@ -87,3 +87,12 @@ Two cards across. Search takes a full row, the filters a block of two by two, st
 - [Template preview and use](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-preview-and-use.md): Names at the left, a large live preview at the right that takes your name and dates.
 - [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
 - [Filterable directory list](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
+
+## Tested by agents, not by people
+
+- Feel: Quick and familiar. The pictures and the count do the work, and nothing needs explaining.
+- Reached 10 of 10 goals, 3.9 presses on average, ease 6.2 of 7
+- Easy: Search by a word that is not in the name; Going through several in the preview
+- Hard: Two templates that look alike, without opening them
+- Still open: A template name that was searched without success has to be typed again for the blank project.
+- Verdict: ship

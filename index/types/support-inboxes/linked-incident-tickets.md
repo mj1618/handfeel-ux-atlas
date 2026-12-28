@@ -10,7 +10,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Avoid when: The cases only sound alike and each needs its own look.
 - Gains: Ten or a thousand people get an answer in the time of one; Everybody hears the same facts; Each email still has the right name, order and amount; Later reports get the same answer with one press
 - Costs: A wrongly linked ticket gets a wrong answer; A mistake in the text reaches everybody; A second question in a ticket is easily lost; It is no inbox: it needs one of the others around it
-- Seen in: Zendesk (problem and incident tickets), Intercom (tracker tickets), Freshdesk (linked tickets)
+- Seen in: Zendesk (problem and incident tickets), Intercom (tracker tickets)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/linked-incident-tickets.html (add `?state=suspected`, `?state=answered`, `?state=cannot-fill`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/linked-incident-tickets.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/linked-incident-tickets-phone.jpg)
 

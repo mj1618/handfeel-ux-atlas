@@ -16,7 +16,7 @@ Rebuild it with the product's own components.
 
 ## Anatomy
 
-1. Title, “3 of 11 done. Any area, any order.”, “Finish later”, and one filled button that names the next task
+1. Title, “3 of 11 done, about 10 min left. Any area, any order.”, “Finish later”, and one filled button that names the next task
 2. Left, 280 px: areas with a ring, a name and “1 of 3 done”
 3. Right: the area’s name, one line on what it is for, then its tasks
 4. Task row of 60 px, all of it pressable: mark, name, a grey line below, time or status, arrow
@@ -34,7 +34,7 @@ Rebuild it with the product's own components.
 
 - Statuses: not started (shows the minutes), in progress, waiting, cannot start yet, done, not needed
 - Next is first a task in progress, then an open one in this area, then in any other
-- Before: the grey line says what the task is about. After: it shows the answer
+- Before: the grey line says what the task is about. After: it shows the answer. The minutes on top are the sum of the open tasks
 - Optional tasks have “We do not need this” in their form. That takes them out of the count: 11 becomes 10. Pressing the row brings them back
 - A task that cannot start is plain text with the reason. When what it needs is done, it opens without moving
 - When only waiting is left, the filled button goes and the line says “Nothing for you to do now: we email you when your bank answers.”
@@ -84,7 +84,7 @@ Areas become folding rows with their tasks right under them, one open at a time.
 ## Also consider
 
 - [Task list form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
-- [Required steps, then optional ones](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/musts-then-extras.md): Three required steps, then “You can start now”, and only then the optional ones.
+- [Required steps, then optional ones](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/musts-then-extras.md): Three required steps, then “You can start now”, with the optional ones kept quiet below.
 - [Shared onboarding plan](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/shared-between-people.md): Every task has a person and a date, and both companies see the same page.
 - [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
 

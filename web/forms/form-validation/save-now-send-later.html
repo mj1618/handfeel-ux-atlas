@@ -103,7 +103,9 @@ function tag(id) {
   s.className = `tag ${f.step === 'send' && t ? 'ui-badge' : 'ui-label__hint'}`; s.textContent = t; s.hidden = !t;
 }
 function paint() {
-  IDS.forEach(tag); const d = typed(), left = needs(d), l = el('line'), names = left.map((id) => (gap(id, d[id]).missing ? FIELDS[id].short : FIELDS[id].whole));
+  IDS.forEach(tag); const d = typed(), a = document.activeElement?.id;
+  if (FIELDS[a] && !el(a).hasAttribute('aria-invalid') && gap(a, d[a])) d[a] = ''; // half typed is still missing, not wrong
+  const left = needs(d), l = el('line'), names = left.map((id) => (gap(id, d[id]).missing ? FIELDS[id].short : FIELDS[id].whole));
   l.className = asked && left.length ? 'is-bad' : 'ui-muted';
   l.textContent = savedNow && !dirty ? `Saved. ${left.length ? `To send it you still need ${left.length > 3 ? `${left.length} things` : and(names)}.` : 'It is ready to send.'}` : left.length ? count(d).replace(/^(\d+) missing/, (_, n) => `${n} ${n === '1' ? 'thing' : 'things'} missing`) : 'Nothing missing';
   /* The filled button is the one that will go through. Neither ever moves or turns grey. */
@@ -126,7 +128,7 @@ function save(quiet) {
 let next = 2048;
 function load(d, jump) {
   now = d; dirty = asked = savedNow = false; el('form').hidden = false; el('done').hidden = true;
-  IDS.forEach((id) => { el(id).value = d?.[id] ?? ''; mark(id, ''); }); paint(); rows();
+  IDS.forEach((id) => { el(id).value = d?.[id] ?? ''; const g = gap(id, el(id).value); mark(id, g && !g.missing ? g.text : ''); }); paint(); rows(); // a wrong value saved earlier is marked again
   if (!jump) return; const first = d ? needs(d)[0] : 'customer'; first ? goTo(first) : el('title').focus({ preventScroll: true }); if (!first) el('form').scrollIntoView({ block: 'nearest' });
 }
 /* Leaving with something typed saves it first: saving always works */
@@ -139,12 +141,12 @@ function leave(go) {
 el('stuck').addEventListener('close', () => { const drop = el('stuck').returnValue === 'drop'; el('stuck').returnValue = ''; if (drop) return then(); mark('customer', FIELDS.customer.add); setTimeout(() => goTo('customer')); });
 
 const form = el('form');
-form.addEventListener('input', (e) => { const id = e.target.id; if (!FIELDS[id]) return; dirty = true; const g = gap(id, e.target.value); if (!g) mark(id, ''); if (!needs(typed()).length) asked = false; paint(); });
+form.addEventListener('input', (e) => { const id = e.target.id; if (!FIELDS[id]) return; dirty = true; const g = gap(id, e.target.value); if (!g) mark(id, ''); else if (!g.missing && $(`#${id}-e`) && $(`#${id}-e`).textContent.trim() !== FIELDS[id].add) mark(id, g.text); if (!needs(typed()).length) asked = false; paint(); });
 /* A value that cannot be right is pointed out on leaving. An empty field never is. The press on a button goes first. */
 let pressing = false;
 document.addEventListener('pointerdown', (e) => { pressing = !!e.target.closest('button'); }, true);
 for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, () => setTimeout(() => { pressing = false; }, 400), true);
-const check = (id) => { const g = gap(id, el(id).value); if (g && !g.missing) { mark(id, g.text); ui.say(g.text); } };
+const check = (id) => { const g = gap(id, el(id).value); if (g && !g.missing) { const was = el(id).hasAttribute('aria-invalid'); mark(id, g.text); if (!was) ui.say(g.text); paint(); } };
 form.addEventListener('focusout', (e) => { const id = e.target.id; if (FIELDS[id] && !pressing) check(id); });
 form.addEventListener('submit', (e) => e.preventDefault());
 form.addEventListener('keydown', (e) => { if (e.key === 'Enter' && FIELDS[e.target.id]) { e.preventDefault(); save(); } });

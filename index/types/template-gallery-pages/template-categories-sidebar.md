@@ -4,7 +4,7 @@
 Purposes at the left; the chosen one lists its templates with a line on when to use each.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Work tools with 20 to some hundreds of templates, where people arrive with a task and need to know which template fits it
 - Avoid when: People browse for ideas or choose by looks, or you have fewer than ten templates
@@ -83,3 +83,12 @@ The purposes become one row of round buttons that scrolls sideways, with the cho
 - [Template grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-grid-with-filters.md): A grid of filled-in previews, with search, filters and sorting on top.
 - [Template preview and use](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-preview-and-use.md): Names at the left, a large live preview at the right that takes your name and dates.
 - [Category directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
+
+## Tested by agents, not by people
+
+- Feel: Calm and clear. The line on when to use a template settles most choices without a preview.
+- Reached 10 of 10 goals, 3.8 presses on average, ease 6.1 of 7
+- Easy: Finding something without typing; Close calls, thanks to the lines
+- Hard: On a phone the last purposes are two swipes away
+- Still open: While somebody searches, Suggested for you leaves the sidebar and the purposes move up a row.
+- Verdict: ship

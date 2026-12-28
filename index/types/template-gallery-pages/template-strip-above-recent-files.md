@@ -4,7 +4,7 @@
 One row of starters above your recent projects; a press asks for a name, and it is made.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Tools people open every day to make another one of the same few things: documents, projects, designs, reports
 - Avoid when: New customers have to discover what is possible, or starting something new is rare
@@ -81,3 +81,12 @@ The strip scrolls sideways with the third tile cut off, so it is clear that ther
 - [Template grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-grid-with-filters.md): A grid of filled-in previews, with search, filters and sorting on top.
 - [Recent and starred](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/recent-and-starred.md) in App home pages: Shows the last thing you had open, then what you starred, then everything recent.
 - [Simple list with search and filters](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
+
+## Tested by agents, not by people
+
+- Feel: Made for repeating: two presses for what you did last month. Anything else takes a detour.
+- Reached 10 of 10 goals, 4 presses on average, ease 5.9 of 7
+- Easy: Doing the same as last time; Going back to a running project
+- Hard: Looking for something you have never used
+- Still open: The visible search finds projects, not templates, while the templates are closed.
+- Verdict: ship

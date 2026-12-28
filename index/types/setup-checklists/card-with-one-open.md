@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. Card at the top of the home page, up to 880 px wide
 2. Head: “Set up your account”, and “Hide steps” at the right
-3. Line below: “1 of 6 done” and a thin bar
+3. Line below: “1 of 6 done, about 7 min left” and a thin bar
 4. Steps in order, 44 px each: mark, name, and at the right the time or what it waits for
 5. The open step: one or two lines on why, one filled button, a small picture at the right
 6. Below the card the normal home page, with its real figures at zero
@@ -39,8 +39,8 @@ Rebuild it with the product's own components.
 - A step that needs another one stays in its place with a lock and the reason at the right. Opened, it links to the step it needs
 - A step that waits for somebody outside, such as the bank, shows a clock. It is not counted as done and does not hold up the others
 - When the answer arrives, its row changes and a message offers the step it unlocked. An open step the person could be working on stays open
-- Optional steps say so and have “Skip this step”, with undo. Skipped counts as settled, not as done
-- “Hide steps” folds the card to one line with the count and the next step. It stays folded on the next visit and stays on the page until the end
+- Optional steps say so and have “Skip this step”, with undo. Skipped counts as settled, not as done, and takes its minutes off the total
+- “Hide steps” folds the card to one line with the count and the next step. It stays folded on the next visit and stays on the page until the end. “Show steps” opens the step that the line named
 - Folded, the line turns red when something is wrong: “Needs a fix: connect your bank account”
 - Closing the finished guide removes it for good, after an undo of 6 seconds
 - The form for a fix opens with the refused value selected and the reason under the field. The same value is not accepted again
@@ -91,7 +91,7 @@ Same card, 12 px from the edge. The time moves under the name, the picture goes,
 ## Also consider
 
 - [Floating checklist widget](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/follows-you-around.md): A small guide in the corner of every page that leads you to each step.
-- [Required steps, then optional ones](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/musts-then-extras.md): Three required steps, then “You can start now”, and only then the optional ones.
+- [Required steps, then optional ones](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/musts-then-extras.md): Three required steps, then “You can start now”, with the optional ones kept quiet below.
 - [Set-up guide as home](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/set-up-guide-as-home.md) in App home pages: Shows the set-up steps that are left until the account is ready to use.
 - [First-use empty state](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/first-use-one-step.md) in Empty states: Says nothing is here yet and gives one button to add the first item.
 

@@ -30,10 +30,13 @@
   main > p, .tail p { max-width: none; } .tail { display: grid; gap: var(--sp-2); }
   main p .ui-link { white-space: nowrap; } main .ui-spread > .ui-link, main p > .ui-link:only-child { display: inline-flex; align-items: center; min-height: 24px; }
   .folds { border-top: 1px solid var(--line-press); }
+  .fold__body .upd { color: var(--text); } .fold__body .upd > li:first-child { border-top: 0; padding-top: var(--sp-1); }
+  .fold--link { border: 0; } .fold--link > summary { min-height: 32px; padding: 4px 0; width: fit-content; gap: 6px; color: var(--accent); font-weight: var(--fw-medium); } .fold--link > summary > .chev { color: inherit; } .fold--link > summary:hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
+  .nowline__do { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 var(--sp-5); margin-top: var(--sp-1); } .nowline__do > .fold[open] { flex: 1 0 100%; } .nowline > div { flex: 1; min-width: 0; } .nowline p { max-width: none; } .nowline .upd > li { border-color: color-mix(in oklab, var(--bad) 20%, var(--line)); }
   #subs .ui-dialog__body { display: grid; gap: var(--sp-5); }
   @media (max-width: 639px) {
     .wrap { padding-inline: var(--sp-4); } main { gap: var(--sp-6); padding-block: var(--sp-5) var(--sp-10); } h1 { font-size: 22px; line-height: 28px; }
-    .upd > li { grid-template-columns: minmax(0, 1fr); gap: 2px; } main .ui-link:not(p .ui-link), .foot a { min-height: 44px; display: inline-flex; align-items: center; } .foot p { flex-basis: 100%; } .foot .wrap { justify-content: space-between; }
+    .upd > li { grid-template-columns: minmax(0, 1fr); gap: 2px; } .fold--link > summary { min-height: 44px; } main .ui-link:not(p .ui-link), .foot a { min-height: 44px; display: inline-flex; align-items: center; } .foot p { flex-basis: 100%; } .foot .wrap { justify-content: space-between; }
   }
   /* this option */
   :root { --w: 1120px; }
@@ -53,13 +56,13 @@
 </head>
 <body>
 <a class="ui-btn skip" href="#main">Skip to the status</a>
-<header class="top"><div class="wrap"><a class="brand" href="#home"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><span>Harrow status</span></a><div class="top__end"><button class="ui-btn" data-ui-dialog="subs"><i data-ui-icon="bell"></i>Get updates</button></div></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="#top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><span>Harrow status</span></a><div class="top__end"><button class="ui-btn" data-ui-dialog="subs"><i data-ui-icon="bell"></i>Get updates</button></div></div></header>
 <main class="wrap" id="main" tabindex="-1">
 <div class="nowline" id="now"></div>
 <header class="head"><div><h1>Planned maintenance</h1><p class="ui-muted" id="lead"></p></div><div class="head__do" id="tools"><div class="ui-field"><label class="ui-label" for="svc">Service</label><span class="ui-select"><select id="svc"></select></span></div><div class="ui-field"><label class="ui-label" for="zone">Time zone</label><span class="ui-select"><select id="zone"></select></span></div><button class="ui-btn ui-btn--lg" style="align-self:end" data-ui-copy="https://status.harrow.example/planned.ics"><i data-ui-icon="calendar"></i>Copy calendar link</button></div></header>
 <div class="cols" id="cols"><div><div class="mbar"><h2 id="mname" aria-live="polite"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Month before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="nextm" aria-label="Next month"><i data-ui-icon="chevron-right"></i></button></div><table class="month" id="month" aria-labelledby="mname"></table></div><aside class="panel" id="panel" aria-label="The chosen work"></aside></div>
 <div class="agenda" id="agenda"></div>
-<p class="ui-muted">Last problem before today: Friday 11 December, the shop admin was slow for 1 h 10 min. <a class="ui-link" href="#past">See past problems</a></p>
+<div class="folds" id="past"></div>
 </main>
 <footer class="foot" id="foot"></footer>
 <dialog class="ui-dialog ui-dialog--sheet" id="subs" aria-label="Get updates"></dialog>
@@ -116,23 +119,36 @@ const updates = (list) => `<ol class="upd">${list.map((u) => `<li><time>${time(u
 const names = (ids) => ids.map((i, n) => n ? svc(i).name.toLowerCase().replace(/^api/, 'API') : svc(i).name).join(' and ');
 const chev = `<span class="chev">${ui.icon('chevron-down', 'sm')}</span>`;
 const $ = (s, el = document) => el.querySelector(s);
+const readAll = (list) => `<details class="fold fold--link"><summary><span>${list.length > 1 ? `Read all ${list.length} updates` : 'Read the update'}</span>${chev}</summary>${updates(list)}</details>`;
+const planList = () => `<ol class="upd">${PLAN.map((p) => `<li><time>${day(p.a, SYD, true)}</time><div><b>${names(p.off)}</b><p>${span(p.a, p.b)}, ${p.where.replace('All', 'all')}. ${p.stops} ${p.keeps}</p></div></li>`).join('')}</ol>`;
+const pastList = () => `<ol class="upd">${PAST.map((p) => `<li><time>${day(p.a, SYD, true)}</time><div><b>${p.title}</b><p>${p.where}, ${long((p.b - p.a) / 6e4)}. ${p.text}</p></div></li>`).join('')}</ol>`;
+const foldRow = (title, sub, body) => `<details class="fold"><summary><span class="fold__main"><span>${title}</span><small>${sub}</small></span>${chev}</summary><div class="fold__body">${body}</div></details>`;
+const planRow = () => foldRow('Next planned work: Sunday 3 January, 2:00 to 4:00 am', 'Shop admin and reports. Three more until February', planList());
+const pastRow = () => foldRow('Last problem before today: Friday 11 December', 'The shop admin was slow for 1 h 10 min. Four more since October', pastList());
+const nowLine = () => `${ui.icon('alert')}<div data-problem><p><b>Right now some card payments are failing</b> in Australia and New Zealand. We expect to fix it by 3:15 pm.</p><div class="nowline__do">${readAll(NOWBAD.updates)}<button class="ui-btn ui-btn--link" data-ui-dialog="subs" data-follow="problem">Follow this problem</button></div></div>`;
 
 // Header end, footer and the "Get updates" dialog, the same in every option.
 document.addEventListener('DOMContentLoaded', () => {
-  $('#foot').innerHTML = `<div class="wrap"><p>This page runs on servers of its own, so it stays up when Harrow does not.</p><span>Times are for Sydney, UTC+11</span><a class="ui-link" href="#support">Contact support</a></div>`;
+  $('#foot').innerHTML = `<div class="wrap"><p>This page runs on servers of its own, so it stays up when Harrow does not.</p><span>Times are for Sydney, UTC+11</span><a class="ui-link" href="mailto:support@harrow.example">Contact support</a></div>`;
   $('#subs').innerHTML = `<div class="ui-dialog__head"><h2 class="ui-dialog__title">Get updates</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
     <form class="ui-dialog__body" id="subsform" novalidate><div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" autofocus type="email" autocomplete="email" placeholder="name@company.example" aria-describedby="mail-e"><p class="ui-error" id="mail-e" hidden>${ui.icon('alert', 'sm')}<span>Enter an address such as name@company.example</span></p></div>
-    <fieldset class="ui-choices"><legend>Send me news about</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="what" value="all" checked><span>Every service</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="what" value="some"><span>Only the ones I pick</span></label></fieldset>
-    <fieldset class="ui-choices" id="pick" hidden><legend>Services</legend>${SERVICES.map((s) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${s.id}"${s.id === 'checkout' ? ' checked' : ''}><span>${s.name}</span></label>`).join('')}</fieldset>
-    <p class="ui-small ui-muted">We write when something breaks, changes or is solved, and two days before planned work.</p></form>
+    <fieldset class="ui-choices"><legend>Send me news about</legend><label class="ui-choice" id="this" hidden><input class="ui-radio" type="radio" name="what" value="this"><span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="what" value="all" checked><span>Every service</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="what" value="some"><span>Only the ones I pick</span></label></fieldset>
+    <fieldset class="ui-choices" id="pick" hidden><legend>Services</legend>${SERVICES.map((s) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${s.id}"${s.id === 'checkout' ? ' checked' : ''}><span>${s.name}</span></label>`).join('')}<p class="ui-error" id="pick-e" hidden>${ui.icon('alert', 'sm')}<span>Pick at least one service</span></p></fieldset>
+    <p class="ui-small ui-muted" id="subs-h"></p></form>
     <div class="ui-dialog__foot"><button class="ui-btn ui-btn--ghost is-start" data-ui-copy="https://status.harrow.example/feed">Copy feed address</button><button class="ui-btn ui-btn--primary" form="subsform">Send me updates</button></div>`;
   const form = $('#subsform'), mail = $('#mail');
-  form.addEventListener('change', () => { $('#pick').hidden = form.what.value !== 'some'; });
+  // Opened from a problem or a piece of work, the dialog offers just that first; from the header it offers everything.
+  const JUST = { problem: ['Only this problem, until it is solved', 'We write at every update and once it is solved. Then we stop.'], work: ['Only this planned work', 'We write two days before, when it starts and when it is finished.'], plans: ['Planned work only', 'We write when work is planned or moved, and two days before.'] };
+  let just = '';
+  const sync = () => { const w = form.what.value; $('#pick').hidden = w !== 'some'; $('#pick-e').hidden = true; $('#subs-h').textContent = w === 'this' ? JUST[just][1] : 'We write when something breaks, changes or is solved, and two days before planned work.'; };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-ui-dialog="subs"]'); if (!b) return;
+    just = b.dataset.follow || ($('[data-problem]') ? 'problem' : ''); $('#this').hidden = !just; $('#this span').textContent = just ? JUST[just][0] : ''; form.what.value = b.dataset.follow ? 'this' : 'all'; if (typeof known === 'function') mail.value = known(); sync(); }, true);
+  form.addEventListener('change', sync); sync();
   mail.addEventListener('input', () => { if (mail.validity.valid) { mail.removeAttribute('aria-invalid'); $('#mail-e').hidden = true; } });
   form.addEventListener('submit', (e) => { e.preventDefault();
     const ok = /^\S+@\S+\.\S+$/.test(mail.value); $('#mail-e').hidden = ok; mail.toggleAttribute('aria-invalid', !ok); if (!ok) { mail.setAttribute('aria-invalid', 'true'); mail.focus(); return; }
-    ui.close('subs'); ui.toast(`Check ${mail.value} and press the link we sent to start the updates`, { kind: 'good' }); });
-  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]:not(.skip, [href^="#go-"])')) e.preventDefault(); });
+    if (form.what.value === 'some' && !$('#pick :checked')) { $('#pick-e').hidden = false; $('#pick input').focus(); return; }
+    ui.close('subs'); ui.toast(typeof known === 'function' && known() === mail.value ? `Saved. We write to ${mail.value}` : `Check ${mail.value} and press the link we sent to start the updates`, { kind: 'good' }); });
 });
 const download = (name, type, text) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
 </script>
@@ -150,12 +166,12 @@ function detail(p, tag) {
   return `<div class="det">${tag ? `<div><h2>${short(p.off)}</h2><p class="ui-muted">${p.title}</p></div><p class="when">${when(p)}<br><span class="ui-muted" style="font-weight:400;font-size:var(--fs-14)">${on(p) ? '1 h 20 min left' : p.done ? 'Finished' : `${len(p)}, ${p.where === 'All regions' ? 'all regions' : p.where}`}</span></p>` : `<p class="ui-muted">${p.title}. ${p.done ? 'Finished' : len(p)}, ${p.where === 'All regions' ? 'all regions' : p.where}.</p>`}
     ${p.was ? `<div class="moved"><b>Moved</b> from ${day(p.was, off())}. The courier needs one more week. If you added the old time to your calendar, delete it and add this one.</div>` : ''}
     <dl><div><dt>${p.done ? 'What stopped' : on(p) ? 'Off right now' : 'What stops'}</dt><dd>${p.stops}</dd></div><div><dt>${p.done ? 'What kept working' : 'What keeps working'}</dt><dd>${p.keeps}</dd></div>${p.tip && !on(p) ? `<div><dt>What to do before</dt><dd>${p.tip}</dd></div>` : ''}</dl>
-    ${p.done || on(p) ? (on(p) ? '<div class="det__do"><button class="ui-btn ui-btn--primary" data-ui-dialog="subs">Tell me when it is finished</button></div>' : '') : `<div class="det__do"><button class="ui-btn ui-btn--primary" data-ics="${p.id}">Add to calendar</button><button class="ui-btn" data-ui-dialog="subs">Remind me by email</button></div>`}</div>`;
+    ${p.done || on(p) ? (on(p) ? '<div class="det__do"><button class="ui-btn ui-btn--primary" data-ui-dialog="subs" data-follow="work">Tell me when it is finished</button></div>' : '') : `<div class="det__do"><button class="ui-btn ui-btn--primary" data-ics="${p.id}">Add to calendar</button><button class="ui-btn" data-ui-dialog="subs" data-follow="work">Remind me by email</button></div>`}</div>`;
 }
 function draw() {
   const list = works(), coming = list.filter((p) => !p.done), none = !coming.length;
   $('#now').className = `nowline${live() ? '' : ' is-bad'}`;
-  $('#now').innerHTML = live() ? `${ui.icon('gear')}<p><b>Planned work is under way.</b> The shop admin and reports are off until ${time(at(2027, 1, 3, 4), off())}, 1 h 20 min from now. Online stores, checkout and tills keep selling.</p>` : `${ui.icon('alert')}<p><b>Right now some card payments are failing</b> in Australia and New Zealand. This is not planned work. <a class="ui-link" href="#now-problem">Follow this problem</a></p>`;
+  $('#now').innerHTML = live() ? `${ui.icon('gear')}<p><b>Planned work is under way.</b> The shop admin and reports are off until ${time(at(2027, 1, 3, 4), off())}, 1 h 20 min from now. Online stores, checkout and tills keep selling.</p>` : nowLine();
   $('#lead').textContent = none ? (only ? `No work planned for ${svc(only).name.toLowerCase().replace('api', 'API')}` : 'Nothing planned until the end of March') : on(coming[0]) ? 'One under way, then three more until March' : `Next: ${when(coming[0])}`;
   $('#zone').innerHTML = ZONES.map((z, i) => `<option value="${i}"${i === zone ? ' selected' : ''}>${z[0]}${z[0] === 'UTC' ? '' : `, UTC${z[1] < 0 ? '−' + -z[1] : '+' + z[1]}`}</option>`).join('');
   $('#svc').innerHTML = `<option value="">All services</option>` + SERVICES.map((s) => `<option value="${s.id}"${s.id === only ? ' selected' : ''}>${s.name}</option>`).join('');
@@ -166,7 +182,7 @@ function draw() {
   const same = (ts, d) => { const p = parts(ts, off()), q = new Date(d); return p.y === q.getUTCFullYear() && p.m === q.getUTCMonth() && p.d === q.getUTCDate(); };
   $('#month').innerHTML = `<thead><tr>${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((d) => `<th scope="col" abbr="${d}">${d.slice(0, 3)}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: weeks }, (_, w) => `<tr>${Array.from({ length: 7 }, (_, k) => { const d = Date.UTC(y, m, 1 - lead + w * 7 + k), q = new Date(d), out = q.getUTCMonth() !== m, now = t.y === q.getUTCFullYear() && t.m === q.getUTCMonth() && t.d === q.getUTCDate();
     return `<td class="${out ? 'is-out' : ''}${now ? ' is-today' : ''}"><span class="n"${now ? ' aria-label="Today, ' + q.getUTCDate() + '"' : ''}>${q.getUTCDate()}</span>${list.filter((p) => same(p.a, d)).map((p) => `<button class="ev${p.done ? ' is-past' : ''}" data-id="${p.id}" aria-pressed="${p.id === pick}" aria-label="${short(p.off)}, ${when(p)}"><b>${time(p.a, off())}</b>${short(p.off)}</button>`).join('')}${list.filter((p) => p.was && same(p.was, d)).map((p) => `<button class="ev is-old" data-id="${p.id}" data-old aria-label="${short(p.off)}: moved to ${day(p.a, off())}"><b>${time(p.was, off())}</b>Moved to ${day(p.a, off(), true).slice(4)}</button>`).join('')}</td>`; }).join('')}</tr>`).join('')}</tbody>`;
-  const p = list.find((x) => x.id === pick); $('#panel').innerHTML = p ? detail(p, true) : `<div class="det"><h2>Nothing planned</h2><p>We announce work at least 7 days ahead, here and by email.</p><div class="det__do"><button class="ui-btn ui-btn--primary" data-ui-dialog="subs">Tell me about new work</button></div></div>`;
+  const p = list.find((x) => x.id === pick); $('#panel').innerHTML = p ? detail(p, true) : `<div class="det"><h2>Nothing planned</h2><p>We announce work at least 7 days ahead, here and by email.</p><div class="det__do"><button class="ui-btn ui-btn--primary" data-ui-dialog="subs" data-follow="plans">Tell me about new work</button></div></div>`;
   const by = {}; [...coming, ...list.filter((x) => x.done)].forEach((x) => { const q = parts(x.a, off()), k = x.done ? 'Finished' : `${MON[q.m]} ${q.y}`; (by[k] ||= []).push(x); });
   const wasOpen = new Set([...document.querySelectorAll('#agenda details[open]')].map((d) => d.dataset.id));
   $('#agenda').innerHTML = (none ? `<section><h2>Nothing planned</h2><p>We announce work at least 7 days ahead, here and by email.</p></section>` : '') + Object.entries(by).map(([k, v]) => `<section><h2>${k}</h2><div class="folds">${v.map((x) => `<details class="fold" data-id="${x.id}"${x.id === pick || wasOpen.has(x.id) ? ' open' : ''}><summary><span class="fold__main"><span class="ui-strong">${when(x)}</span><small>${short(x.off)}${x.was ? `, moved from ${day(x.was, off(), true)}` : ''}</small></span>${on(x) ? st('work', 'Under way') : ''}${chev}</summary><div class="fold__body">${detail(x)}</div></details>`).join('')}</div></section>`).join('');
@@ -180,6 +196,7 @@ document.addEventListener('click', (e) => {
 const step = (n) => { month += n; draw(); }; $('#prev').onclick = () => step(-1); $('#nextm').onclick = () => step(1);
 $('#zone').onchange = (e) => { zone = +e.target.value; month = null; draw(); }; $('#svc').onchange = (e) => { only = e.target.value; month = null; draw(); };
 function state() { month = null; only = ''; zone = 0; pick = moved() ? 'jan6' : 'jan3'; draw(); }
+$('#past').innerHTML = pastRow();
 state(); document.addEventListener('ui:state', state);
 document.addEventListener('DOMContentLoaded', () => { $('#foot span').textContent = 'Times are for the time zone you choose above'; });
 </script>

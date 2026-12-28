@@ -4,7 +4,7 @@
 Show one customer, order or case, and what to do next.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 87 of 100, which is how likely a normal product needs this. Also called: detail page, record header, object page, profile page, show page, resource page, entity page, item view, case page.
+9 options, most useful first. Usefulness 87 of 100, which is how likely a normal product needs this. Also called: detail page, record header, object page, profile page, show page, resource page, entity page, item view, case page, document flow, related documents, connected records, smart buttons, what changed.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -12,9 +12,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you need a safe default for customers, orders, cases or jobs: **Main column with details sidebar** (`story-and-facts`). Activity and details are in one view, and any detail can be changed in place.
 - If people work on wide screens and keep jumping to contacts, parts, files or other records: **Three-column record page** (`three-column-record-page`). Related records stay in view beside the activity, so nobody has to press a tab to see them.
 - If the record owns four or more kinds of things, or hundreds of one kind: **Tabbed record page** (`tabbed-record`). Each kind gets a full page with search, its own tools and its own address.
+- If an order or job turns into a quote, a delivery, an invoice and a payment: **Record page with related documents bar** (`related-documents-bar`). It shows what was sent, billed and paid, and marks the document nobody made.
 - If most visits are for one quick fact, often on the phone with a customer: **Record page with highlights strip** (`summary-strip`). Six answers sit in the same place on every record, and a press shows more.
 - If the work follows fixed steps, such as a sale, a claim or a repair: **Record page with stage path** (`stage-on-top`). It shows the current step and what is still missing before the next one.
 - If somebody has to decide on many records in a row: **Record page with previous and next** (`through-the-list`). Next and Previous keep the list order. The bar fits on top of any other layout.
+- If several people change the same record between your visits: **Record page with changes since your last visit** (`changes-since-last-visit`). One line says what is new and where. It fits on top of any other layout.
 
 ## Compare
 
@@ -23,16 +25,18 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Main column with details sidebar | Good, details beside the activity | Best, it is the page | Short lines and a link | Block above the activity | 1000 px and up | Next step, details, then activity |
 | Tabbed record page | Only on the overview | Own tab | Best for hundreds | Only on the overview | Any width | Tabs scroll sideways |
 | Three-column record page | Good, details at the left | Good, but a narrow column | Best for a few of each | Block across the top | 1200 px and up | Three tabs under the next step |
+| Record page with related documents bar | Best for sent, billed, paid | Note box and last four entries | Best for a fixed series | Only a missing document | 900 px and up | One line that unfolds |
 | Record page with highlights strip | Best, always the same spot | Note box and last three entries | Weak | Button in the header | 1100 px and up | Six facts in two columns |
 | Record page with stage path | Good, below the path | Note box and last three entries | Weak | Best, lists what is missing | 900 px and up | All five steps fit |
 | Single-page record with section navigation | Good near the top, else scroll | Last section, one jump away | Short lists only | Block at the top | 1000 px and up | Long, section menu stays on top |
+| Record page with changes since your last visit | Best for what is new | New entries are marked | Short lines and a link | Block under the changes | 1000 px and up | Two changes, more on request |
 | Record page with previous and next | Good for one question | Last message, notes, short history | One line for parts | Best for repeated decisions | Any width | Buttons at the bottom |
 
 ## Options
 
 ### 1. Main column with details sidebar (`story-and-facts`)
 
-Activity in the wide column, editable details in a sidebar next to it. Best for: Customers, cases, orders and jobs that several people come back to over days or weeks. Avoid when: The record has eight fields and no history, or it owns hundreds of things that need their own table. In the test: The steadiest of the seven. Every goal took two presses or fewer at both widths, and little scrolling on a wide screen.
+Activity in the wide column, editable details in a sidebar next to it. Best for: Customers, cases, orders and jobs that several people come back to over days or weeks. Avoid when: The record has eight fields and no history, or it owns hundreds of things that need their own table. In the test: The steadiest of the first seven. Every goal took two presses or fewer at both widths, and little scrolling on a wide screen.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/story-and-facts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/story-and-facts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/story-and-facts.html)
 
 ### 2. Tabbed record page (`tabbed-record`)
@@ -45,22 +49,32 @@ The header stays; messages, parts, files and money each get a tab. Best for: Rec
 Details at the left, activity in the middle, related records at the right. Best for: CRM and support teams on wide screens who move between a record and its related records all day. Avoid when: Screens are often under 1200 px, or the record has few related things. In the test: Dense, but the most complete picture on a wide screen. Buying the part took one press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/three-column-record-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/three-column-record-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/three-column-record-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/three-column-record-page.html)
 
-### 4. Record page with highlights strip (`summary-strip`)
+### 4. Record page with related documents bar (`related-documents-bar`)
+
+Quote, order, invoice and payment in one row, with the missing one marked. Best for: Orders, jobs, purchases and projects that turn into a fixed series of documents, where people keep asking: sent, billed, paid?. Avoid when: The record has no fixed sequence, such as a contact or a ticket, or it leads to one document only. In the test: The gap jumps out. Buying the part took one press at both widths, and the row stays put from quote to payment.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/related-documents-bar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/related-documents-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/related-documents-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/related-documents-bar.html)
+
+### 5. Record page with highlights strip (`summary-strip`)
 
 Six key details in a strip under the title. Click one to see more or change it. Best for: Records opened for one quick fact, often while the customer is on the phone. Avoid when: The facts are long texts, or every record needs different ones. In the test: Fastest to answer a caller. Day and balance are the first thing seen at both widths.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/summary-strip.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/summary-strip.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/summary-strip-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/summary-strip.html)
 
-### 5. Record page with stage path (`stage-on-top`)
+### 6. Record page with stage path (`stage-on-top`)
 
 The steps of the work across the top, with what the current step still needs. Best for: Work with a known path: repairs, sales, hiring, claims, permits, onboarding. Avoid when: The state jumps about, or people care about the person and not about the process. In the test: Clear about what is missing now, slow for anything that belongs to a later step.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/stage-on-top.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/stage-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/stage-on-top-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/stage-on-top.html)
 
-### 6. Single-page record with section navigation (`sections-on-one-page`)
+### 7. Single-page record with section navigation (`sections-on-one-page`)
 
 Everything on one long page, with a list of sections beside it. Best for: Reading, checking or printing a whole record, and finding a word anywhere in it. Avoid when: A part can hold hundreds of rows, or people only ever need one part. In the test: Reads like a complete file. Good for checking, slow for one small change.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/sections-on-one-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/sections-on-one-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/sections-on-one-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/sections-on-one-page.html)
 
-### 7. Record page with previous and next (`through-the-list`)
+### 8. Record page with changes since your last visit (`changes-since-last-visit`)
+
+A line says what others changed since you last opened it, and marks each change. Best for: Orders, cases and projects that several people work on, and that each of them opens again every few days. Avoid when: One person owns the record, it is read once, or most changes are made by the system. In the test: As steady as the main column with sidebar it is built on, and the moved date is answered by the line and the field itself.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/changes-since-last-visit.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/changes-since-last-visit.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/changes-since-last-visit-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/changes-since-last-visit.html)
+
+### 9. Record page with previous and next (`through-the-list`)
 
 A bar with Previous, Next and "7 of 23" walks through the list you came from. Best for: Looking at many records in a row and deciding the same thing on each. Avoid when: Records are mostly opened from a link or a search, one at a time. In the test: Quick and still. One press answers, and nothing moves until Next is pressed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/through-the-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/through-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/previews/through-the-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-headers/record-pages/through-the-list.html)
@@ -80,18 +94,22 @@ A bar with Previous, Next and "7 of 23" walks through the list you came from. Be
 - A wrong answer can only be taken back while the Undo note is on screen. Keep a way to correct it on the record.
 - Opening a second field throws away what was typed in the first. Save it, or ask before it goes.
 - The money part is hidden from some people, but the same amount is still in the next step, the activity or a file name.
+- A document that is not due yet looks like one that was forgotten. Say when it comes, and mark only what is late.
+- Everything counts as a change, the hourly sync too, and after a week nobody reads the line.
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
 - Best for A default for customers, cases, orders and jobs: **Main column with details sidebar**. No goal took more than two presses at 1280 or 390 px, and none had a wrong turn.
+- Best for Jobs and orders that end in an invoice and a payment: **Record page with related documents bar**. The part that was not bought was found and ordered with one press at both widths. It is the only option where a missing invoice shows, and making and sending it took two presses.
 - Best for Records with many messages, parts, files or older jobs: **Tabbed record page**. Four of five goals were done on the overview. The fifth took one tab, and a dot on it showed where to go.
 - Best for One quick answer while the customer is on the phone: **Record page with highlights strip**. Day and balance were read without a press or a scroll at both widths.
 - Best for The same decision on many records in a row: **Record page with previous and next**. Recording the answer took one press, against two or three everywhere else, and Next leads on without the list.
 - Best for Wide screens where parts, files and contacts are used all day: **Three-column record page**. The missing part was in view and ordered with one press at 1280 px. On a phone it took two.
 - Best for Work with fixed steps that several people share: **Record page with stage path**. It lists what is missing with the button for it. It was the slowest for a later step: four presses to order the part, six with a look ahead first.
 - Best for Reading, checking or printing a whole record: **Single-page record with section navigation**. All nine sections are on one page and one jump away. Handing over took four presses, the most of all options.
+- Best for Records that several people change between two visits: **Record page with changes since your last visit**. Who moved the day, and from when, was read on the field at both widths. In the main column with sidebar the same answer is in the activity, and nothing says where the last visit ended.
 
 Goals:
 1. They ring: which day do they get it, and how much do they still owe?
@@ -105,9 +123,11 @@ Goals:
 | Main column with details sidebar | 5/5 | 1 | 5/5 | 7 | 5/5 | 1.2 | 5/5 | 6.4 | 0 |
 | Tabbed record page | 5/5 | 1.2 | 5/5 | 6.6 | 5/5 | 1.2 | 5/5 | 5.6 | 0 |
 | Three-column record page | 5/5 | 1 | 5/5 | 6.8 | 5/5 | 1.6 | 5/5 | 6.2 | 0 |
+| Record page with related documents bar | 5/5 | 1 | 5/5 | 6.8 | 5/5 | 1.2 | 5/5 | 6.2 | 0 |
 | Record page with highlights strip | 5/5 | 1 | 5/5 | 6.8 | 5/5 | 1 | 5/5 | 6.6 | 0 |
 | Record page with stage path | 5/5 | 1.8 | 5/5 | 5.4 | 5/5 | 2.2 | 4/5 | 4.6 | 1 |
 | Single-page record with section navigation | 5/5 | 2 | 5/5 | 5.8 | 5/5 | 2.6 | 5/5 | 5.2 | 0 |
+| Record page with changes since your last visit | 5/5 | 1 | 5/5 | 7 | 5/5 | 1.2 | 5/5 | 6.4 | 0 |
 | Record page with previous and next | 5/5 | 0.8 | 5/5 | 6.4 | 5/5 | 0.8 | 5/5 | 5.4 | 0 |
 
 ## Often used with it

@@ -3,7 +3,7 @@
 
 The steps of the work across the top, with what the current step still needs.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Work with a known path: repairs, sales, hiring, claims, permits, onboarding.
@@ -92,6 +92,7 @@ All five steps stay visible as five equal cells with the mark above a 12 px name
 - [Required fields per stage](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/asks-at-the-door.md) in Sales pipelines: Pick the next stage and fill in only what it needs. Losing a deal asks why.
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
+- [Record page with related documents bar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/related-documents-bar.md): Quote, order, invoice and payment in one row, with the missing one marked.
 
 ## Tested by agents, not by people
 

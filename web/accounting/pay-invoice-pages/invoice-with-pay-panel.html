@@ -60,7 +60,7 @@
   <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="q">Your question to Alder Joinery</label><textarea class="ui-textarea" id="q" rows="4" autofocus aria-describedby="q-e"></textarea><p class="ui-error" id="q-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><p class="ui-help">The answer comes by email. You can still pay in the meantime.</p></div></div>
   <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send question</button></div></form></dialog>
 <dialog class="ui-dialog" id="wrong" aria-labelledby="wrong-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="wrong-t">Is this invoice not for you?</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
-  <div class="ui-dialog__body"><p>We tell Alder Joinery that it reached the wrong person. They stop writing to this address, and this page closes. Nothing is paid.</p></div>
+  <div class="ui-dialog__body ui-stack"><p>We tell Alder Joinery that it reached the wrong person. They stop writing to this address, and this page closes. Nothing is paid.</p><hr class="ui-divider"><div class="ui-spread"><p>Does a colleague pay it? Send them this page.</p><button type="button" class="ui-btn ui-btn--sm" data-ui-copy="https://pay.alderjoinery.example/i/7QK4-M2XD">Copy link</button></div></div>
   <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Back to the invoice</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Tell Alder Joinery</button></div></dialog>
 <script>
 /* ---- shared by the options of this type ---- */
@@ -75,7 +75,7 @@ function busy(b, then) { if (b.getAttribute('aria-busy') === 'true') return; b.s
 function land(id, words) { const el = $(id); el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest' }); if (words) ui.say(words); }
 /* ---- ways to pay: fields are checked on leaving them and on Pay, and never redrawn while somebody types ---- */
 const RULES = {
-  'c-num': (v) => (!v ? 'Enter the card number' : digits(v).length < 15 ? 'Some digits are missing' : ''),
+  'c-num': (v) => (!v ? 'Enter the card number' : digits(v).length < 15 ? 'Some digits are missing' : digits(v).length > 19 ? 'There are too many digits' : ''),
   'c-exp': (v) => { const d = digits(v).padStart(4, '0'), m = +d.slice(0, 2), y = 2000 + +d.slice(2); return !v ? 'Enter the expiry date' : d.length > 4 || m < 1 || m > 12 ? 'Use month and year, such as 04 / 28' : y < today.getFullYear() || (y === today.getFullYear() && m < today.getMonth() + 1) ? 'This card has expired' : ''; },
   'c-cvc': (v) => (!v ? 'Enter the security code' : digits(v).length < 3 ? 'It has 3 or 4 digits' : ''),
   'c-mail': (v) => (/^\S+@\S+\.\S+$/.test(v) ? '' : 'Enter an email address, such as name@company.example'),

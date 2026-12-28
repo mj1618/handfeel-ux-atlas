@@ -7,8 +7,8 @@ One of 5 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Steps that are done in different parts of the product, on a computer.
-- Avoid when: Most people start on a phone, or the corner is already taken by a chat button.
-- Gains: Always within reach, on every page; Takes people to the real button, so they learn where things are; Doing something without the guide still ticks it
+- Avoid when: Most people start on a phone, or a chat button already has the corner.
+- Gains: Always within reach, on every page, with the time that is left; Takes people to the real button, so they learn where things are; Doing something without the guide still ticks it
 - Costs: Covers a corner of the page while it is open; Fights with chat buttons and messages for the same place; Has to know every page and button it points at
 - Seen in: Userflow, Jimo
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/follows-you-around.html (add `?state=small`, `?state=guiding`, `?state=ticked`, `?state=waiting`, `?state=problem`, `?state=done`)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components.
 ## Anatomy
 
 1. Open: panel of 344 px, 24 px from the lower right corner
-2. Head: ring, “Setup guide”, “1 of 6 done”, a button that makes it small
+2. Head: ring, “Setup guide”, “1 of 6 done, about 7 min left”, a button that makes it small
 3. Steps of 44 px: mark, name, arrow. The next one is bold. A locked one says what it comes after
 4. Foot: Close guide
 5. Small: a round button with ring, “Setup guide” and “5 left”
@@ -26,7 +26,7 @@ Rebuild it with the product's own components.
 
 ## Flow
 
-1. On the first visit the panel is open
+1. On the first visit the panel is open; on a phone it is one line with the next step
 2. Press a step: the page it belongs to opens, the panel shrinks to one line, and the button to press gets a ring
 3. Press that button and do the thing, in the product’s own form
 4. The panel opens again with the new tick and the next step in bold
@@ -41,6 +41,7 @@ Rebuild it with the product's own components.
 - Small stays small on every page and on the next visit
 - “Close guide” before the end removes it from the corner, says where to find it, and offers undo
 - The page keeps 88 px free at the bottom, so the small button never covers the last row
+- The minutes left leave out what is done and what waits for the bank
 - Pressing a locked step lights up the step it needs for a moment, or shows the page where it waits
 - Messages of the product must not appear on top of it
 - The form for a fix opens with the refused value selected and the reason under the field. The same value is not accepted again
@@ -64,7 +65,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Sits above the tab bar, as wide as the screen, and covers half of it. So it is small except on the first visit and right after a tick. A list button in the top bar opens it again, and the message after closing says so. Messages sit above the tab bar. Prefer the card on the home page when most people come by phone.
+The open list would cover half the screen, so the guide is one line above the tab bar: “Setup: 1 of 6 done”, the next step, and a Start button that goes there. Pressing the line opens the whole list. After a tick the line comes back, not the list. When a step needs a fix, the line is red and the button says Fix. A list button in the top bar opens a closed guide again, and the message after closing says so. Messages sit above the tab bar. Prefer the card on the home page when most people come by phone.
 
 ## Accessibility
 

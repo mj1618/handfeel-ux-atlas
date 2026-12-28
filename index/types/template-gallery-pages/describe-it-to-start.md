@@ -4,7 +4,7 @@
 Say what you need in a sentence, get three drafts, with close templates under them.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Work that differs every time, and people who know their goal but not what the product calls it
 - Avoid when: People come to copy a known form, or a wrong step does harm, such as in tax, safety or law
@@ -86,3 +86,12 @@ Drafts are stacked and show only their steps with the number of tasks; Show the 
 - [Template preview and use](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-preview-and-use.md): Names at the left, a large live preview at the right that takes your name and dates.
 - [Prompt home with templates](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/prompt-home-with-templates.md) in AI assistant pages: A start page with one large question box and ready-made examples to fill in.
 - [Prompt boxes](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
+
+## Tested by agents, not by people
+
+- Feel: Feels like asking a colleague. Good when it understands, but every draft wants checking.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 5.4 of 7
+- Easy: Starting without knowing any names; Dates taken from the sentence
+- Hard: Comparing different kinds of template; Seeing what the product can do
+- Still open: The drafts are put together by rules in this demo. A real service adds waiting time and mistakes that were not tested.
+- Verdict: ship-with-caveats

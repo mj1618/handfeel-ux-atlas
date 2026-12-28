@@ -3,7 +3,7 @@
 
 Activity in the wide column, editable details in a sidebar next to it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Customers, cases, orders and jobs that several people come back to over days or weeks.
@@ -91,12 +91,15 @@ One column in this order: name and state, next step, four details (when it is du
 
 - [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md): The header stays; messages, parts, files and money each get a tab.
 - [Single-page record with section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/sections-on-one-page.md): Everything on one long page, with a list of sections beside it.
+- [Customer profile with highlights](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-profile-with-highlights.md) in Customer profiles and duplicates: Name on top, then what is open now, then the history with details beside it.
+- [Customer context panel](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/customer-context-panel.md) in Customer profiles and duplicates: A narrow panel beside the message shows who is writing and what is open.
 - [Click-to-edit values](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/press-a-value.md) in Details and inline editing: Click a value to edit it in place. It saves by itself, with Undo in the row.
 - [Activity timeline with notes](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
+- [Record page with changes since your last visit](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/changes-since-last-visit.md): A line says what others changed since you last opened it, and marks each change.
 
 ## Tested by agents, not by people
 
-- Feel: The steadiest of the seven. Every goal took two presses or fewer at both widths, and little scrolling on a wide screen.
+- Feel: The steadiest of the first seven. Every goal took two presses or fewer at both widths, and little scrolling on a wide screen.
 - Reached 10 of 10 goals, 1.1 presses on average, ease 6.7 of 7
 - Easy: Day, person, place and balance can be read together, also on a phone; Opening a second detail saves the first, with Undo beside it
 - Hard: On a phone the parts wait behind All details; The pop-up note can cover the lower part of the side column for some seconds

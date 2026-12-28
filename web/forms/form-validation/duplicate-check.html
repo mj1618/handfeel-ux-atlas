@@ -44,6 +44,7 @@
   .new .done { display: flex; gap: 10px; padding: 12px 0; }
   .new b { font-weight: var(--fw-strong); overflow-wrap: anywhere; }
   .page > .acts { align-items: center; }
+  .out { margin: 0; color: var(--text-muted); overflow-wrap: anywhere; }
   .twin { display: grid; justify-items: start; gap: var(--sp-3); padding: 14px 16px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
   .twin p { margin: 0; }
   #rec .ui-dl { margin-bottom: var(--sp-6); }
@@ -122,6 +123,7 @@ const not = new Set(); // "Not the same", for as long as this form is open
 const find = (keep) => { const t = typed(); return RECORDS.map((r) => judge(r, t)).filter((m) => m.points >= 2 && (m.same || keep || !not.has(m.r.id))).sort((x, y) => y.points - x.points).slice(0, 3); };
 
 const beside = el('beside'), wide = matchMedia('(min-width: 861px)'); let shown = [], key = '', at = 'phone';
+const since = new Map(); // when each match came on the screen: one that comes with the press on Save has not been read
 const card = (m) => {
   const { r } = m;
   if (not.has(r.id) && !m.same) return `<li class="no" data-id="${r.id}"><div><span>${esc(r.name)}: not the same</span><button type="button" class="ui-btn ui-btn--sm" data-do="undo">Undo</button></div></li>`;
@@ -142,6 +144,8 @@ function look(from, quiet) {
   emailTaken(list.find((m) => m.same));
   if (next === key) return;
   const stays = shown.some((m) => list.some((n) => n.r === m.r)); // moving it would push the field away in which somebody is typing
+  for (const m of list) if (!since.has(m.r.id)) since.set(m.r.id, Date.now());
+  for (const id of since.keys()) if (!list.some((m) => m.r.id === id)) since.delete(id);
   key = next; shown = list; if (from && list.length && !stays) at = from; place(); draw();
   if (!quiet) ui.say(!list.length ? 'No match any more' : list[0].same ? `${list[0].r.hidden ? 'Somebody' : list[0].r.name} already has this email` : `${list.length} possible ${list.length === 1 ? 'match' : 'matches'}. ${list[0].r.hidden ? `Ask ${list[0].r.ask}` : `${list[0].r.name}, ${list[0].why}`}`);
 }
@@ -196,10 +200,11 @@ function leaveForm(html) { el('edit').hidden = true; const p = el('page'); p.hid
 function back() { el('page').hidden = true; el('edit').hidden = false; el('name').focus({ preventScroll: true }); }
 function use(r, ticks, extra) { // extra: the name of a customer just saved, who turns out to be this one
   const t = typed(), facts = Object.keys(LABEL).filter((id) => t[id].trim() && !basicBad(id) && !same(id, t[id], r[id]) && !(id === 'terms' && t.terms === '30'));
+  const bad = ['email', 'terms'].filter((id) => t[id].trim() && basicBad(id));
   const on = (id) => (ticks ? ticks.includes(id) : !r[id]);
-  leaveForm(`<div><h1 tabindex="-1">${esc(r.name)}</h1><p class="lead">Already a customer, last order ${r.last}. ${extra ? `The new ${esc(extra)} is removed when you go on.` : 'No new customer is made.'}</p></div>${facts.length ? `<div><h2 class="ui-heading">You typed something new. Add it?</h2><ul class="new">${facts.map((id) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" value="${id}"${on(id) ? ' checked' : ''}><span class="ui-choice__text"><span>${LABEL[id]} <b>${esc(val(id, t[id].trim()))}</b></span><span class="ui-small ui-muted">${r[id] ? `Would replace ${esc(val(id, r[id]))}` : 'Nothing on file yet'}</span></span></label></li>`).join('')}</ul></div>` : '<p>Everything you typed is already on file.</p>'}<div class="acts"><button type="button" class="ui-btn ui-btn--primary" id="add"></button><button type="button" class="ui-btn" id="back">${extra ? 'Keep both' : 'Back to the form'}</button></div>`);
+  leaveForm(`<div><h1 tabindex="-1">${esc(r.name)}</h1><p class="lead">Already a customer, last order ${r.last}. ${extra ? `The new ${esc(extra)} is removed when you go on.` : 'No new customer is made.'}</p></div>${facts.length ? `<div><h2 class="ui-heading">You typed something new. Add it?</h2><ul class="new">${facts.map((id) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" value="${id}"${on(id) ? ' checked' : ''}><span class="ui-choice__text"><span>${LABEL[id]} <b>${esc(val(id, t[id].trim()))}</b></span><span class="ui-small ui-muted">${r[id] ? `Would replace ${esc(val(id, r[id]))}` : 'Nothing on file yet'}</span></span></label></li>`).join('')}</ul></div>` : bad.length ? '' : '<p>Everything you typed is already on file.</p>'}${bad.map((id) => `<p class="out">Left out: ${LABEL[id].toLowerCase()} <b>${esc(val(id, t[id].trim()))}</b>. ${esc(basic(id))}</p>`).join('')}<div class="acts"><button type="button" class="ui-btn ui-btn--primary" id="add"></button><button type="button" class="ui-btn" id="back">${extra ? 'Keep both' : 'Back to the form'}</button></div>`);
   const boxes = [...el('page').querySelectorAll('input')], n = () => boxes.filter((b) => b.checked).length, name = () => { el('add').textContent = n() === 1 ? `Add ${LABEL[boxes.find((b) => b.checked).value].toLowerCase()} to ${r.name}` : n() ? `Add ${n()} facts to ${r.name}` : `Go on with ${r.name}`; }; name();
-  el('page').onchange = name; el('back').onclick = extra ? saved : back;
+  el('page').onchange = name; el('back').onclick = extra ? () => saved() : back;
   el('add').onclick = () => {
     const ids = boxes.filter((b) => b.checked).map((b) => b.value);
     leaveForm(`<div><h1 tabindex="-1">${esc(r.name)}${ids.length ? ' is updated' : ''}</h1><p class="lead">You have one record for them. ${extra ? `The new ${esc(extra)} is removed.` : 'No new customer was made.'}</p></div>${ids.length ? `<ul class="new">${ids.map((id) => `<li class="done">${ui.icon('check', 'sm')}<span>${LABEL[id]} <b>${esc(val(id, t[id].trim()))}</b> ${r[id] ? `replaces ${esc(val(id, r[id]))}` : 'added'}</span></li>`).join('')}</ul>` : ''}<div class="acts"><button type="button" class="ui-btn" id="undo">${ids.length ? 'Undo' : 'Back'}</button></div>`);
@@ -210,17 +215,18 @@ const basicBad = (id) => (id === 'email' || id === 'terms') && !!basic(id);
 
 form.addEventListener('submit', (e) => {
   e.preventDefault(); const b = el('send'); if (b.getAttribute('aria-busy')) return; clearTimeout(timer);
-  look(last); const taken = find().find((m) => m.same);
+  look(last); const taken = find().find((m) => m.same), pressed = Date.now(), unread = shown.filter((m) => pressed - since.get(m.r.id) < 1000).map((m) => m.r.id);
   for (const id of MUST) if (!(id === 'email' && taken)) wrong(id, basic(id));
   const bad = MUST.filter((id) => el(id).hasAttribute('aria-invalid')), l = el('left');
   l.hidden = !bad.length; l.textContent = taken && bad.length === 1 ? 'This email belongs to another customer' : bad.length === 1 ? '1 answer still needs fixing' : `${bad.length} answers still need fixing`;
   if (bad.length) { const i = el(bad[0]); i.focus(); i.setSelectionRange(i.value.length, i.value.length); i.closest('.ui-field').scrollIntoView({ block: 'nearest' }); return ui.say(l.textContent); }
-  b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); saved(); }, 800);
+  b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); saved(unread); }, 800);
 });
-function saved() {
-  const t = typed(), twin = find().find((m) => m.points >= 3 && !m.r.hidden);
-  leaveForm(`<div><h1 tabindex="-1">${esc(t.name.trim())} is saved</h1><p class="lead">A new customer. You can send them an invoice now.</p></div><dl class="ui-dl"><dt>Email</dt><dd>${esc(t.email.trim())}</dd>${t.phone.trim() ? `<dt>Phone</dt><dd class="ui-num">${esc(t.phone.trim())}</dd>` : ''}${t.post.trim() ? `<dt>Postcode</dt><dd class="ui-num">${esc(t.post.trim())}</dd>` : ''}<dt>Pays within</dt><dd class="ui-num">${esc(t.terms.trim())} days</dd></dl>${twin ? `<div class="twin"><p class="why">${ui.icon('alert', 'sm')}<span>${esc(twin.r.name)} was already on file. ${esc(twin.why)}.</span></p><button type="button" class="ui-btn" id="twin">Use ${esc(twin.r.name)} instead</button></div>` : ''}<div class="acts"><button type="button" class="ui-btn" id="undo">Change an answer</button></div>`);
-  el('undo').onclick = back; if (twin) el('twin').onclick = () => use(twin.r, null, t.name.trim());
+let unreadThen = [];
+function saved(unread = unreadThen) {
+  unreadThen = unread; const t = typed(), twin = find().find((m) => unread.includes(m.r.id) || (m.points >= 3 && !m.r.hidden));
+  leaveForm(`<div><h1 tabindex="-1">${esc(t.name.trim())} is saved</h1><p class="lead">A new customer. You can send them an invoice now.</p></div><dl class="ui-dl"><dt>Email</dt><dd>${esc(t.email.trim())}</dd>${t.phone.trim() ? `<dt>Phone</dt><dd class="ui-num">${esc(t.phone.trim())}</dd>` : ''}${t.post.trim() ? `<dt>Postcode</dt><dd class="ui-num">${esc(t.post.trim())}</dd>` : ''}<dt>Pays within</dt><dd class="ui-num">${esc(t.terms.trim())} days</dd></dl>${!twin ? '' : twin.r.hidden ? `<div class="twin"><p class="why">${ui.icon('lock', 'sm')}<span>Another team may already have this customer. Ask ${esc(twin.r.ask)}.</span></p></div>` : `<div class="twin"><p class="why">${ui.icon('alert', 'sm')}<span>${esc(twin.r.name)} was already on file. ${esc(twin.why)}.</span></p><button type="button" class="ui-btn" id="twin">Use ${esc(twin.r.name)} instead</button></div>`}<div class="acts"><button type="button" class="ui-btn" id="undo">Change an answer</button></div>`);
+  el('undo').onclick = back; if (twin && !twin.r.hidden) el('twin').onclick = () => use(twin.r, null, t.name.trim());
 }
 
 const fill = (o, from) => { IDS.forEach((id) => { el(id).value = o[id] ?? (id === 'terms' ? '30' : ''); }); look(from, true); };

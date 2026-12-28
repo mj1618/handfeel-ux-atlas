@@ -11,7 +11,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If the account needs 4 to 7 short steps and has a home page: **Checklist card on the home page** (`card-with-one-open`). The next step and its button are the first thing people see each day.
 - If the steps are done on different pages: **Floating checklist widget** (`follows-you-around`). The list goes along, so nobody has to find their way back to it.
-- If people can start after 2 to 4 steps, and the rest is nice to have: **Required steps, then optional ones** (`musts-then-extras`). They hear “you are ready” early, before any optional work.
+- If people can start after 2 to 4 steps, and the rest is nice to have: **Required steps, then optional ones** (`musts-then-extras`). They hear “you are ready” early, and optional work never looks like a duty.
 - If there are 8 to 20 tasks in clear areas, done over several days: **Setup page grouped by area** (`setup-page-by-area`). Four short lists are easier to face than one long one.
 - If your team does part of the work, or a customer sends you things: **Shared onboarding plan** (`shared-between-people`). Every task has a person and a date, so nobody waits without knowing for whom.
 
@@ -21,7 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Checklist card on the home page | 4 to 7 | A card on the home page | Suggested, one step open | One person or a team | Folds to one line | Good |
 | Required steps, then optional ones | 2 to 4, then extras | Its own page | Required first | One person | Finish later, strip leads back | Good |
-| Floating checklist widget | 4 to 7 | A corner of every page | Free, next one marked | One person | Small button, or closed | Fair: covers half the page |
+| Floating checklist widget | 4 to 7 | A corner of every page | Free, next one marked | One person | Small button, or closed | Fair: one line above the tab bar |
 | Setup page grouped by area | 8 to 20 | Its own page, kept in Settings | Free, by area | One person or a team | Finish later, line leads back | Good, areas fold |
 | Shared onboarding plan | 8 to 30 | A page both companies open | By date and dependency | Two companies | Cannot, come back by link | Fair: many rows |
 
@@ -34,12 +34,12 @@ All steps in one card on the home page, with the next one open. Best for: New ac
 
 ### 2. Required steps, then optional ones (`musts-then-extras`)
 
-Three required steps, then “You can start now”, and only then the optional ones. Best for: Products with a clear minimum: sending an invoice, opening a shop, taking a booking. Avoid when: Every step is optional, or people can use the product without any setup. In the test: The title answers “can I start?” before the list is read, and “You can send invoices now” comes early.
+Three required steps, then “You can start now”, with the optional ones kept quiet below. Best for: Products with a clear minimum: sending an invoice, opening a shop, taking a booking. Avoid when: Every step is optional, or people can use the product without any setup. In the test: The title answers “can I start?” before the list is read, and “You can send invoices now” comes early.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/musts-then-extras.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/musts-then-extras.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/musts-then-extras-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/musts-then-extras.html)
 
 ### 3. Floating checklist widget (`follows-you-around`)
 
-A small guide in the corner of every page that leads you to each step. Best for: Steps that are done in different parts of the product, on a computer. Avoid when: Most people start on a phone, or the corner is already taken by a chat button. In the test: Like somebody pointing at the right button. Pleasant at a desk, in the way on a phone.
+A small guide in the corner of every page that leads you to each step. Best for: Steps that are done in different parts of the product, on a computer. Avoid when: Most people start on a phone, or a chat button already has the corner. In the test: Like somebody pointing at the right button. Pleasant at a desk, in the way on a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/follows-you-around.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/follows-you-around.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/follows-you-around-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/follows-you-around.html)
 
 ### 4. Setup page grouped by area (`setup-page-by-area`)
@@ -57,7 +57,7 @@ Every task has a person and a date, and both companies see the same page. Best f
 - Ticks people set themselves. Tick a step when the thing exists, wherever it was done.
 - Steps that only say “look at this page”. A step makes something the person keeps.
 - More than 7 steps in one list. Move the rest to an optional part, or group them by area.
-- A locked step without a reason. Say what it waits for, and link to it.
+- A locked step without a reason. Say what it waits for, and link to it. Lock only what cannot work yet: inviting a colleague never has to wait.
 - Starting at zero. What sign-up already answered counts as done.
 - No way to put it away, or no way to find it again.
 - A list that stays for weeks after everything is done. End it, and say what they can do now.

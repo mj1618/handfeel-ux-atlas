@@ -4,7 +4,7 @@
 A magazine front: picked sets, new ones and the people who made them.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Large public galleries and stores with many makers, where people come for ideas or have to trust strangers
 - Avoid when: You have under 50 templates, or nobody whose job it is to pick and write every month
@@ -86,3 +86,12 @@ One column. The big collection keeps its two pictures under the text, collection
 - [Template grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/template-grid-with-filters.md): A grid of filled-in previews, with search, filters and sorting on top.
 - [Curated collections directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/curated-collections-directory.md) in Directory pages: An editor's themed picks come first, each with a reason. Categories follow.
 - [News front page](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/newspaper-front-page.md) in Blog and news front pages: Stories in different sizes, placed by an editor: the biggest matters most.
+
+## Tested by agents, not by people
+
+- Feel: Pleasant to read and good for ideas. Slow as soon as you know what you want.
+- Reached 10 of 10 goals, 4 presses on average, ease 5.6 of 7
+- Easy: Seeing which templates belong together; Trust, through names and reasons
+- Hard: A known template: only the search leads to it
+- Still open: On a phone the purposes are at the very end of a long page.
+- Verdict: ship

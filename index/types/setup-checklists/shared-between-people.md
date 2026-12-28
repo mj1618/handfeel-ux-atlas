@@ -8,19 +8,19 @@ Rebuild it with the product's own components.
 
 - Best for: Paid onboarding with a setup team, client onboarding, and new staff with a manager.
 - Avoid when: One person can do everything alone in an hour.
-- Gains: Shows at once whose turn it is; A late task shows what it does to the start date; Questions and files stay with the task instead of in email; Works for ten tasks or thirty
-- Costs: Somebody has to keep the plan and the dates true; Needs invitations, emails and rights for people outside; A long list to look at on a phone; Too heavy for a simple account; It tracks the work but does not do it: connecting a bank still happens elsewhere, then somebody ticks it
+- Gains: Shows at once whose turn it is; A late task shows what it does to the start date; Questions and files stay with the task instead of in email; Works for ten tasks or thirty, and a new colleague can take one at once
+- Costs: Somebody has to keep the plan and the dates true; Needs invitations, emails and rights for people outside; A long list to look at on a phone; Too heavy for a simple account; Gives dates, not minutes, and cannot be put away: people leave the page and come back by link or email
 - Seen in: Appian
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/shared-between-people.html (add `?state=theirs`, `?state=late`, `?state=nothing`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/shared-between-people.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/onboarding/setup-checklists/previews/shared-between-people-phone.jpg)
 
 ## Anatomy
 
-1. Title with the date that matters: “Going live on Monday 11 January”, then “3 of 10 tasks done. 2 tasks are yours, the next one is due Wednesday 30 December.”
-2. Top right: the people of both sides
+1. Title with the date that matters: “Going live on Monday 11 January”, then “3 of 11 tasks done. 2 tasks are yours, the next one is due Wednesday 30 December.”
+2. Top right: the people of both sides, and Invite
 3. Waiting for your side, with the number. Your side always comes first
 4. Waiting for the other side
-5. Later: tasks that wait for another task, with its name
+5. Later: tasks that wait for another task, with its name, or for somebody outside, such as the bank
 6. Done, folded
 7. Row: mark, name, what it is needed for, person, date, one action
 8. Task panel at the right: what to do, who, due date and its effect, file or preview, messages, one button
@@ -32,13 +32,15 @@ Rebuild it with the product's own components.
 3. Add the file and send it. The task moves to Done, and the task that waited for it moves to the other side’s list
 4. A message names who can start now, with undo
 5. Press Remind beside a colleague’s task: they get an email, and the row says “Reminded today”
-6. Give a task to a colleague or move its date in the panel. The line below says whether going live moves
+6. Give a task to a colleague or move its date in the panel. “Invite somebody new” in the same list adds a person and gives them the task
 
 ## Behaviour
 
 - Both sides see the same tasks, dates and messages. Only the order of the two parts and the word “You” differ
 - Sorted by date inside each part
 - Each side changes its own tasks: person, date, done. For the other side’s tasks there is only a message and a reminder
+- What can be done in the product is done in the panel: the bank form is there, not a tick for work done elsewhere. After sending it the task has a clock, not a tick, until the bank answers
+- Each side invites only its own people
 - One reminder per task and day
 - A late task shows “5 days late” in red instead of the date
 - Late work moves the tasks that depend on it and the going-live date, skipping weekends, and an alert names the cause
@@ -49,6 +51,7 @@ Rebuild it with the product's own components.
 ## States
 
 - Yours: two tasks for you, one for a colleague, one for the setup team
+- Waiting for the bank: a clock and “Harbour Bank is checking the account”, in Later; card payments stay locked until it answers
 - Theirs: the same page seen by the setup team
 - Late: red alert with old and new date and the task that causes it, late row in red
 - Moved: nothing is late any more, or a date was changed. The alert turns amber and names the task that moved the date
@@ -66,7 +69,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Each task is two lines: name and date, then the person, with the action below. The panel fills the screen with its button at the bottom. The parts for your side come first, so the other side’s work starts below the fold.
+Each task is two lines: name and date, then the person, with the action below. A task that cannot start yet says what it waits for under its name. The panel fills the screen with its button at the bottom. The parts for your side come first, so the other side’s work starts below the fold.
 
 ## Accessibility
 
