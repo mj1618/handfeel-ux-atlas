@@ -3,60 +3,60 @@
 
 Know that the order worked, what happens next, and keep proof of it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: thank you page, success page, order complete, order received, checkout success, payment successful page, booking confirmation, outcome page, application sent, order status page.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+6 options, most useful first. Usefulness 67 of 100, which is how likely a normal product needs this. Also called: thank you page, success page, order complete, order received, checkout success, payment successful page, booking confirmation, outcome page, application sent, order status page, order confirmation page, payment pending, order status, post-purchase page.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If it is paid and people mainly need proof: a shop, a fee, a donation: **Receipt confirmation page** (`receipt-confirmation`). Number, items, tax and address stand on one sheet that prints as it looks. The safe default.
-- If it takes days, or the customer still has something to do: **What happens next page** (`what-happens-next`). Each date says who acts, and what to do if it does not happen. That answers what people would otherwise phone about.
+- If it is paid and people mainly need proof: a shop, a fee, a donation: **Receipt confirmation page** (`receipt-confirmation`). Number, items, tax and address stand on one sheet, and the first button prints it. The safe default.
+- If it takes days, or the customer still has something to do: **What happens next page** (`what-happens-next`). The heading says whether anything is asked of you. Each date says who acts, and what to do if it does not happen.
+- If A parcel travels and people will look again until it is there: **Confirmation that becomes order tracking** (`confirmation-that-becomes-tracking`). The heading always has the newest arrival day, at one address from the first minute until it is there.
 - If they bought something to show or open: a class, an event, a trip, a file: **Confirmation with ticket or download** (`confirmation-with-ticket`). The ticket or file is on the page, so a late email no longer matters.
 - If the money is not certain yet: bank transfer, slow card check, approval: **Payment pending page** (`payment-pending-page`). It says that it is not finished and that nobody should pay twice. Show it first, then one of the other pages.
-- If A parcel travels and people will look again until it is there: **Confirmation that becomes order tracking** (`confirmation-that-becomes-tracking`). One address from the first minute to the day it arrives, with no second page to find.
 - If one extra still fits the same order, or a guest should get an account: **Thank-you page with add-on offer** (`confirmation-with-one-next-offer`). The order is safe, so asking costs no sale. Leave it out when nothing really fits.
 
 ## Compare
 
 | Option | Main thing on the page | Works as proof | Tells you what to do | On a second visit | What you must keep true | On a phone |
 |---|---|---|---|---|---|---|
-| Receipt confirmation page | The receipt, as one sheet | Best: prints as it looks | Little: only the arrival days | Same sheet, for years | Nothing after the sale | Sheet in one column |
-| What happens next page | Dated steps and who acts | Weak: totals at the side | Best: most steps have a fallback | Good: done steps fold away | Every single date | Long: steps first, sums last |
-| Confirmation with ticket or download | Codes to show at the door | Good for entry | Good: where, when, what to bring | Best on the day itself | Day, place and ticket holders | Best: big code first |
-| Payment pending page | What still has to be paid | None, and it says so | Good: one thing, one deadline | Good: always the present state | A check that notices the money | Copy buttons for the bank app |
-| Confirmation that becomes order tracking | Five stages and the latest news | Fair: sums further down | Fair: change address, get texts | Best while the parcel travels | A feed from the courier | Stages become an upright list |
-| Thank-you page with add-on offer | One extra to add or decline | Fair: a plain item list | One question, then nothing | The offer ends by itself | Stock, deadline and saved card | Facts and offer come first |
+| Receipt confirmation page | The receipt, as one sheet | Best: first button prints it | Little: only the arrival days | Same sheet, no news | Nothing after the sale | Sheet in one column |
+| What happens next page | Dated steps and who acts | Fair: receipt button comes last | Best: most steps have a fallback | Good: done steps fold away | Every single date | Long: steps first, sums last |
+| Confirmation that becomes order tracking | Five stages and the latest news | Fair: receipt button below the news | Fair: change address, get texts | Best while the parcel travels | A feed from the courier | Stages become an upright list |
+| Confirmation with ticket or download | Codes to show at the door | Entry first, receipt at the end | Good: where, when, what to bring | Best on the day itself | Day, place and ticket holders | Best: big code first |
+| Payment pending page | What still has to be paid | None until the money arrives | Good: one thing, one deadline | Good: always the present state | A check that notices the money | Copy buttons for the bank app |
+| Thank-you page with add-on offer | One extra to add or decline | Fair: receipt button after the offer | One question, no other steps | Keeps your answer, little news | Stock, deadline and saved card | Facts and offer come first |
 
 ## Options
 
 ### 1. Receipt confirmation page (`receipt-confirmation`)
 
-The page is the receipt: number, items, tax and address on one sheet you can print. Best for: Shops, donations, fees and paid bookings where people need proof for themselves, a partner or an employer. Avoid when: Somebody must still decide or pay, or the customer has to do something before it works.
+The page is the receipt: number, items, tax and address on one sheet you can print. Best for: Shops, donations, fees and paid bookings where people need proof for themselves, a partner or an employer. Avoid when: Somebody must still decide or pay, or the customer has to do something before it works. In the test: Calm and finished. It answers what I bought and paid, and nothing about what comes now.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/receipt-confirmation.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/receipt-confirmation.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/receipt-confirmation-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/receipt-confirmation.html)
 
 ### 2. What happens next page (`what-happens-next`)
 
-A dated list shows every step after the order, and marks the ones you have to do. Best for: Bookings, applications, made-to-order goods and anything that takes days and has more than one step. Avoid when: Downloads and other instant goods, or when you cannot stand by the dates.
+A dated list shows every step after the order, and marks the ones you have to do. Best for: Bookings, applications, made-to-order goods and anything that takes days and has more than one step. Avoid when: Downloads and other instant goods, or when you cannot stand by the dates. In the test: Like a friend with a calendar: who does what, when, and what if not. Long on a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/what-happens-next.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/what-happens-next.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/what-happens-next-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/what-happens-next.html)
 
-### 3. Confirmation with ticket or download (`confirmation-with-ticket`)
+### 3. Confirmation that becomes order tracking (`confirmation-that-becomes-tracking`)
 
-Your tickets with their codes, or your download, are right on the page. Best for: Classes, events, travel, visits, downloads and licence keys. Avoid when: Goods arrive by courier, or the ticket is only issued after a check.
+The thank-you page later shows packing, shipping and delivery at the same address. Best for: Goods that travel, above all when people look several times and order as guests. Avoid when: Services without stages, or when nobody records packing and sending. In the test: One question, one answer, every time I look. The class in the same order stays a side note.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/confirmation-that-becomes-tracking.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/confirmation-that-becomes-tracking-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/confirmation-that-becomes-tracking.html)
+
+### 4. Confirmation with ticket or download (`confirmation-with-ticket`)
+
+Your tickets with their codes, or your download, are right on the page. Best for: Classes, events, travel, visits, downloads and licence keys. Avoid when: Goods arrive by courier, or the ticket is only issued after a check. In the test: I am in, and I hold the thing in my hand. The mugs in the same order feel forgotten.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-ticket.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/confirmation-with-ticket.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/confirmation-with-ticket-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/confirmation-with-ticket.html)
 
-### 4. Payment pending page (`payment-pending-page`)
+### 5. Payment pending page (`payment-pending-page`)
 
-Says it is not paid yet, how to pay or what we wait for, and until when. Best for: Bank transfers, slow card checks, bank debits, buy-now-pay-later and requests that somebody approves. Avoid when: The payment answers within a second or two; then a busy button in the checkout is enough.
+Says it is not paid yet, how to pay or what we wait for, and until when. Best for: Bank transfers, slow card checks, bank debits, buy-now-pay-later and requests that somebody approves. Avoid when: The payment answers within a second or two; then a busy button in the checkout is enough. In the test: Honest and unhurried. I know what is missing, by when, and that I must not pay twice.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/payment-pending-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/payment-pending-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/payment-pending-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/payment-pending-page.html)
-
-### 5. Confirmation that becomes order tracking (`confirmation-that-becomes-tracking`)
-
-The thank-you page later shows packing, shipping and delivery at the same address. Best for: Goods that travel, above all when people look several times and order as guests. Avoid when: Services without stages, or when nobody records packing and sending.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/confirmation-that-becomes-tracking.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/confirmation-that-becomes-tracking-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/confirmation-that-becomes-tracking.html)
 
 ### 6. Thank-you page with add-on offer (`confirmation-with-one-next-offer`)
 
-After the order facts comes one extra that you add or decline with one press. Best for: Shops and events with regular customers, where one extra fits this order and the same parcel. Avoid when: Anything sad, official, urgent or expensive, or when you only have a generic bestseller to show.
+After the order facts comes one extra that you add or decline with one press. Best for: Shops and events with regular customers, where one extra fits this order and the same parcel. Avoid when: Anything sad, official, urgent or expensive, or when you only have a generic bestseller to show. In the test: The facts come first, so the offer does not feel like a trap. Still, it takes the best place.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-one-next-offer.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/confirmation-with-one-next-offer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/confirmation-with-one-next-offer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/confirmation-with-one-next-offer.html)
 
 ## Pitfalls
@@ -64,7 +64,9 @@ After the order facts comes one extra that you add or decline with one press. Be
 - Saying "thank you, all done" while the bank is still thinking. Say what is known, and what is awaited.
 - A page that only lives in the session. A reload shows an empty basket or, worse, orders again.
 - Only "check your email". The address may be wrong, so write it out and let people correct it here.
-- A big tick and a thank-you, with the number, the date and the sum below the first screen.
+- A big tick and a thank-you, with the number, the date and the sum below the first screen. One line of text holds all three.
+- No receipt on a page that leads with something else. People still need proof, so keep a print button under the total.
+- Asking for the full amount again after a part has arrived. Every bank box shows only what is still missing.
 - Dates that nobody looks after. A missed date with no word about it costs more trust than no date.
 - Hiding that a part failed under a general success. Say which part, what happens to the money and what the choices are.
 - Three banners, a newsletter, an app and a survey at once. After the facts there is room for one question.
@@ -72,6 +74,33 @@ After the order facts comes one extra that you add or decline with one press. Be
 - An open link that shows name, address and price to anybody. Show the progress, ask for the postcode for the rest.
 - Forcing an account to see the order again. Offer it, and let the link work without.
 - The same page title as the checkout. "Order 4471 is placed" is what people look for in their tabs and history.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Proof for work, tax or a partner: **Receipt confirmation page**. The only page where the receipt is the first button: one press at both widths, ease 7. On the others the button sat 990 to 1,900 px down on a phone, or came only after the payment.
+- Best for Several days, or something asked of the customer: **What happens next page**. The only one that says in its heading whether anything is expected: ease 7 on that goal, 3 to 6 on the others.
+- Best for A parcel that people look up again: **Confirmation that becomes order tracking**. On a later visit the heading alone gave the newest day, also when late or left next door. The receipt page failed this goal.
+- Best for Showing something at the door: **Confirmation with ticket or download**. The code is on the first screen on a phone and works again on the day. For proof of payment it was the weakest: the first press printed tickets.
+- Best for Bank transfer or a slow card check: **Payment pending page**. The only one that says no to "is it paid?" and shows what is missing and until when. Follow it with one of the other pages.
+- Best for One extra that fits, or an account for a guest: **Thank-you page with add-on offer**. Order and total are as quick to read as on the receipt page, and a refused extra left the order untouched. The price is a receipt further down.
+
+Goals:
+1. Did my purchase go through, and how much did I spend?
+2. Get proof for my bookkeeper, to put in a folder.
+3. When will I have the crockery, and is anything expected of me first?
+4. I mistyped my mailbox. Make sure the messages find me.
+5. Hard: I come back some days later. Does it tell me how things are going?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Receipt confirmation page | 4/5 | 0.6 | 5/5 | 5.4 | 4/5 | 0.6 | 5/5 | 5 | 0 |
+| What happens next page | 5/5 | 0.6 | 5/5 | 6.2 | 5/5 | 0.6 | 5/5 | 5.8 | 0 |
+| Confirmation that becomes order tracking | 5/5 | 0.6 | 5/5 | 6.2 | 5/5 | 0.6 | 5/5 | 6 | 0 |
+| Confirmation with ticket or download | 5/5 | 0.8 | 4/5 | 5.6 | 5/5 | 0.8 | 4/5 | 5 | 2 |
+| Payment pending page | 5/5 | 0.8 | 5/5 | 5.8 | 5/5 | 0.8 | 5/5 | 5.6 | 0 |
+| Thank-you page with add-on offer | 5/5 | 0.6 | 5/5 | 5.6 | 5/5 | 0.6 | 5/5 | 5.4 | 0 |
 
 ## Often used with it
 

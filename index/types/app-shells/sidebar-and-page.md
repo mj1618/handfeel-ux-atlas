@@ -95,9 +95,9 @@ A 56 px bar with Menu, the company name and search. The bar shows the page title
 
 ## Tested by agents, not by people
 
-- Feel: Ordinary in the best sense. Every place is in view and one press away, and Back puts you on the row you left.
-- Reached 10 of 10 goals, 1.9 presses on average, ease 6.1 of 7
-- Easy: Reports in one press from the very end of a long list; Counts and groups are read without opening anything; Folding gives 168 px back to the page
-- Hard: On a phone every place costs an extra press on Menu; The fold button is not under the pointer any more after a press
-- Still open: Minor: the fold button moves 168 px to the left when the sidebar folds. Do not press twice in the same spot.; Minor: a New order dialog that is closed before it is started keeps the chosen customer only.
+- Feel: Nothing to learn. Every place is in view, the marked row says where you are, and one press gives a wide table 168 px more.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6 of 7
+- Easy: Reading the whole product without opening anything; Changing place in one press from anywhere on a long page; More room in one press, and still one press to any place
+- Hard: On a phone every place is hidden behind Menu; Pressing the place again loses your spot in the list. Only Back keeps it
+- Still open: Minor: the fold button moves 168 px to the left when the sidebar folds, so a second press in the same spot hits the search field.; Minor: Enter in the search takes the first order of a company, not the company.
 - Verdict: ship

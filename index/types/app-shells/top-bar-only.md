@@ -86,9 +86,9 @@ A 56 px bar with Menu, name and search. Menu lets a panel down from the bar, as 
 
 ## Tested by agents, not by people
 
-- Feel: Calm and quick with five places. The page comes first, and there is nothing to fold or manage.
-- Reached 10 of 10 goals, 1.7 presses on average, ease 5.9 of 7
-- Easy: Reports in one press; The phone menu is short enough to see at once
-- Hard: Settings sits behind the initials, with nothing that says so; No way to give a wide table more than the centred column
-- Still open: Minor: Settings can only be reached through the account button on a computer.
+- Feel: Light and quick. Five words on top, the page below, and nothing to manage.
+- Reached 9 of 10 goals, 1.7 presses on average, ease 5.8 of 7
+- Easy: One press to each of the five places; The phone menu shows everything at once in six rows
+- Hard: A wide table cannot get more than the centred column; Quotes, stocktakes, suppliers and price lists are buttons inside other pages, so you have to know where they live
+- Still open: Minor: on a computer Settings is only behind the initials at the right.
 - Verdict: ship

@@ -3,7 +3,7 @@
 
 Let someone keep their own details, look and sign-in right and safe.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 75 of 100, which is how likely a normal product needs this. Also called: account page, account settings, user profile, edit profile, my account, personal info, security settings, active sessions, signed-in devices, theme picker, dark mode setting, language settings, delete account, close account.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -25,51 +25,81 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Sign-in methods and password | Password, passkeys, second step | Add, change or remove a way | At once, after proof | Password, once per 10 minutes | Add it again | Dialogs become bottom sheets |
 | Active sessions list | Every signed-in device | One press per device | At once | None: signing out is safe | Sign in again there | Two-line rows, same buttons |
 | Appearance settings with previews | Theme, text, rows, formats | Pick a picture | At once, saved by itself | None | Undo beside Saved | Pictures beside names |
-| Delete account flow | Ending the account | Read, confirm, wait | After 30 days | Password | Sign in within 30 days | One column, full-width buttons |
+| Delete account flow | Ending the account | Read, confirm, wait | Closed now, deleted in 30 days | Password | Sign in within 30 days | One column, full-width buttons |
 
 ## Options
 
 ### 1. Profile form with preview (`profile-with-preview`)
 
-Edit your photo and details, and see the card that others see change beside it. Best for: Products where teammates, customers or members see each other: teams, help desks, marketplaces, communities. Avoid when: Nobody else ever sees the person. Then account details in rows are enough.
+Edit your photo and details, and see the card that others see change beside it. Best for: Products where teammates, customers or members see each other: teams, help desks, marketplaces, communities. Avoid when: Nobody else ever sees the person. Then account details in rows are enough. In the test: You see your own card change while you type, so Save holds no surprise.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/profile-with-preview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/profile-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/profile-with-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/profile-with-preview.html)
 
 ### 2. Account details with inline edit (`account-details`)
 
-Each detail is a row with an Edit button; the email changes only after a code. Best for: Almost every account page: a few private details that are read often and changed rarely, one at a time. Avoid when: People fill in many fields in one go, as on a new profile. Use one form then.
+Each detail is a row with an Edit button; the email changes only after a code. Best for: Almost every account page: a few private details that are read often and changed rarely, one at a time. Avoid when: People fill in many fields in one go, as on a new profile. Use one form then. In the test: Quiet to read. An email change is slower than a name, and says why at each step.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/account-details.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/account-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/account-details-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/account-details.html)
 
 ### 3. Sign-in methods and password (`sign-in-methods`)
 
-One list of every way into the account, and the last one cannot be removed. Best for: Accounts that can be opened with a password, passkeys or another account, with or without a second step. Avoid when: The company signs everybody in centrally. Show one line that says so, and who to ask.
+One list of every way into the account, and the last one cannot be removed. Best for: Accounts that can be opened with a password, passkeys or another account, with or without a second step. Avoid when: The company signs everybody in centrally. Show one line that says so, and who to ask. In the test: Many small steps, but the page always says what is left and never shuts you out.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/sign-in-methods.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/sign-in-methods.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/sign-in-methods-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/sign-in-methods.html)
 
 ### 4. Active sessions list (`where-you-are-signed-in`)
 
-See every device you are signed in on, and sign out any of them with one press. Best for: Any account with customer, money or private data, and people who also use shared computers. Avoid when: People have no accounts, or a session ends when the browser closes.
+See every device you are signed in on, and sign out any of them with one press. Best for: Any account with customer, money or private data, and people who also use shared computers. Avoid when: People have no accounts, or a session ends when the browser closes. In the test: One press and it is done. The three steps after a stranger feel calm and in order.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/where-you-are-signed-in.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/where-you-are-signed-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/where-you-are-signed-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/where-you-are-signed-in.html)
 
 ### 5. Appearance settings with previews (`look-by-eye`)
 
-Choose theme, text size and row height from small pictures of the product. Best for: Tools that are open all day, on different screens and by people with different eyes. Avoid when: A site people visit once. Follow the device’s dark mode and text size and offer nothing.
+Choose theme, text size and row height from small pictures of the product. Best for: Tools that are open all day, on different screens and by people with different eyes. Avoid when: A site people visit once. Follow the device’s dark mode and text size and offer nothing. In the test: You look, press, and the page is already like that. Undo is always in sight.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/look-by-eye.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/look-by-eye.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/look-by-eye-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/look-by-eye.html)
 
 ### 6. Delete account flow (`leaving`)
 
-See what is deleted and what stays, confirm, then have 30 days to come back. Best for: Accounts people opened by themselves, with personal data in them. Avoid when: The company owns the account. Then an admin removes the person, and their work is handed over.
+See what is deleted and what stays, confirm, then have 30 days to come back. Best for: Accounts people opened by themselves, with personal data in them. Avoid when: The company owns the account. Then an admin removes the person, and their work is handed over. In the test: Honest and unhurried. The date is always named, and going back is one press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/leaving.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/leaving.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/leaving-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/leaving.html)
 
 ## Pitfalls
 
 - The sign-in email changes at once. A typing mistake locks the person out, and a thief can take the account. Keep the old address until the new one is confirmed, and tell the old one.
 - Remove is allowed on the last way to sign in, or the button is grey without a reason. Leave it on, explain, and offer to add another way.
+- A password field with no way out. Somebody who forgot it cannot change their email, sign-in or account: put “Forgot your password?” under every such field.
+- “Get new codes” kills the old backup codes at the first press. Stop the old ones only when the person says the new ones are saved.
 - Devices listed by browser code. “Mozilla/5.0 (X11)” says nothing. Write device, app, place and when it was last used.
-- “That was not me” leads to a help article. It should sign the device out at once, then ask for a new password.
+- “That was not me” leads to a help article. It should sign the device out at once, then ask for a new password, with the present one.
 - A place shown as if it were exact. It comes from the internet address and is often the next town: say so, or people panic.
 - Dark mode as an on and off switch. People whose device changes at sunset need System, and it should be the default.
 - Dates and numbers tied to the language. Many people read English and write 28.12.2026. Follow the language, but let them set formats separately.
+- A wrong language cannot be undone by somebody who cannot read it. Write Undo in the old language and keep it in view.
 - The delete page only says “this cannot be undone”. List what goes and what stays, and offer a copy first.
 - Visibility settings on another page than the field. Put “who can see your phone” beside the phone.
+
+## Test results
+
+agent-driven browser session, same goals on every option, each with its own setting: a name, an email, a password, a device, a theme, the account itself. Typing is not counted as a press. The keyboard goal was done at 1280 only, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Being sure what other people see: **Profile form with preview**. One press showed the customer view, and the card followed every letter before Save
+- Best for Looking up or changing one private detail: **Account details with inline edit**. 0 presses to read all of it. A new email took 3 presses, and the old one worked until the code was right
+- Best for Never being locked out: **Sign-in methods and password**. The last way in could not be removed, and the refusal had the button that solved it
+- Best for A lost phone or a stranger: **Active sessions list**. 1 press signed a device out. After No, secure my account the stranger was out before the password was asked
+- Best for Making it comfortable to look at: **Appearance settings with previews**. 1 press to alter and 1 to undo, also from a language you cannot read
+- Best for Leaving without regret: **Delete account flow**. 2 presses and a password to delete, 1 press to have everything back within 30 days
+
+Goals:
+1. Find out what it holds or shows about you right now, without altering anything
+2. Alter the main thing here and be sure that it counted
+3. That was a mistake: put it back
+4. Do the alteration without a mouse
+5. Hard: it goes wrong or is not allowed. Get it right without losing anything or being shut out
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Profile form with preview | 5/5 | 1.6 | 5/5 | 6.8 | 4/4 | 1.5 | 4/4 | 6.3 | 0 |
+| Account details with inline edit | 5/5 | 2.4 | 5/5 | 6.2 | 4/4 | 1.8 | 4/4 | 6.3 | 0 |
+| Sign-in methods and password | 5/5 | 3.2 | 5/5 | 5.6 | 4/4 | 2.3 | 4/4 | 5.8 | 0 |
+| Active sessions list | 4/5 | 1.8 | 4/5 | 6.2 | 3/4 | 1.3 | 3/4 | 6 | 0 |
+| Appearance settings with previews | 5/5 | 1.2 | 5/5 | 6.8 | 4/4 | 0.8 | 4/4 | 6.8 | 0 |
+| Delete account flow | 5/5 | 2.4 | 5/5 | 6.2 | 4/4 | 1.8 | 4/4 | 6.3 | 0 |
 
 ## Often used with it
 

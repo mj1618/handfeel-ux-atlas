@@ -33,7 +33,7 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Every number is saved as it is typed. There is no Save button and no question on leaving
-- Save and leave returns to the list the task was started from, in the normal frame, with a message that says what was saved and Carry on beside the task
+- Save and leave returns to the list the task was started from, in the normal frame, with a message that says what was saved and Carry on beside the task. The whole row resumes it, and the message goes away as soon as the task is open again
 - The browser's Back goes one step back, and from the first step out to the list. Nothing is lost either way
 - The expected number is not shown before the person has typed theirs, so they count and do not confirm
 - The comparison appears on leaving the field: same, slightly off, or far off. Far off is a request to look again, never a block
@@ -94,8 +94,8 @@ Save and leave, the time of saving and help stay in the top bar. The name of the
 
 ## Tested by agents, not by people
 
-- Feel: Quiet and safe. One column, one button, and leaving never costs a number.
-- Reached 10 of 10 goals, 2.5 presses on average, ease 5.5 of 7
-- Easy: Enter moves from field to field, then to the button; Leaving and carrying on in two presses; Works the same on a phone
-- Hard: Looking up one fact takes four presses, six on a phone; Search is out of reach until you leave
+- Feel: Calm. One column, one next button, and a way out that says your work is safe. Looking something up is a detour.
+- Reached 10 of 10 goals, 3.1 presses on average, ease 4.9 of 7
+- Easy: Knowing how far along you are; Filling fields with only the number keys and Enter; Finding the unfinished task again: it says how much is done
+- Hard: Any look elsewhere means leaving, four presses, six on a phone
 - Verdict: ship

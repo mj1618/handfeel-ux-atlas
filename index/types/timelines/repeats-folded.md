@@ -4,7 +4,7 @@
 The same event many times in a row becomes one line with a count.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Histories written by machines: tracking, syncs, reminders, email opens.
 - Avoid when: There are few events, or every single entry matters: use a log.
@@ -22,6 +22,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. A group: a stacked mark, what happened, a grey badge "22 times", the last value ("Last seen at Harbour Road"), first and last time, and an arrow
 5. An open group: its entries in small type along a thin line, newest first
 6. A problem: warning icon, bold and coloured, always a line of its own
+7. At the end "Show 20 earlier events", which also raises the sum
 
 ## Flow
 
@@ -38,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The line shows the newest value, because that is the question people have.
 - New events of the same kind raise the count and the last time. The line does not move and does not flash.
 - Open groups stay open when new events arrive.
-- The switch is remembered per person.
+- Remember the switch per person (the demo does not).
 
 ## States
 
@@ -61,7 +62,7 @@ The first and last time move under the last value, the arrow stays at the right.
 
 - The group is a button with aria-expanded; its name holds the count and the times
 - The entries follow the button in the markup, as an ordered list
-- The sum is a status, so switching is announced
+- The new sum is read out after switching or loading more
 - Counting up is not announced each time
 
 ## Wording
@@ -82,3 +83,11 @@ The first and last time move under the last value, the arrow stays at the right.
 - [Basic vertical timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md): Events run down a line, each with what happened and when.
 - [Timeline with type tabs](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/several-kinds-in-tabs.md): Tabs show only messages, orders, money or files, and keep your place in time.
 - [Grouped notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
+
+## Tested by agents, not by people
+
+- Feel: Calm. 64 events read like 17, and the stop between 35 location updates is still the first thing seen.
+- Reached 8 of 8 goals, 0.3 presses on average, ease 6 of 7
+- Easy: The delay stands alone between two groups of location updates; A group opens in place and closes with the same press; An open group stays open while new events arrive
+- Hard: With the switch off, the delay is pushed far below the first screen; What is still to come is only in a note
+- Verdict: ship

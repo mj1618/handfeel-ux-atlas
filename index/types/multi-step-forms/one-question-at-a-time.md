@@ -92,6 +92,7 @@ Continue sticks to the bottom at full width. The numbers and â€œor press Enterâ€
 ## Also consider
 
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md): Named steps in a line on top; you fill in one step at a time and press Next.
+- [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/questions-that-change-it.md) in First-run questions and templates: Answer three short questions; a preview of your workspace changes with every answer.
 - [Product finder quiz](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
 
 ## Tested by agents, not by people

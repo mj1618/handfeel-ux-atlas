@@ -3,7 +3,7 @@
 
 Show what has happened to something, and what comes next.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 76 of 100, which is how likely a normal product needs this. Also called: activity feed, activity log, history, event log, activity stream, audit trail, case history, vertical timeline, customer timeline, order timeline, milestones, chronology.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -13,61 +13,62 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several people work on the record and leave each other notes: **Activity timeline with notes** (`newest-first-with-notes`). The note stands beside the event it is about, so nobody has to look in two places.
 - If the record has planned calls, visits, deliveries or due dates: **Timeline with upcoming events** (`next-above-past`). One look answers both "what happened?" and "what do I do next?"
 - If machines write most of the events: **Timeline with collapsed repeats** (`repeats-folded`). Forty location updates take one line, and the one problem between them is still seen.
-- If the history has more than about 30 events of three or more kinds: **Timeline with type tabs** (`several-kinds-in-tabs`). People look for one kind of thing, and usually know roughly when it was.
+- If the history has more than about 30 events of three or more kinds: **Timeline with type tabs** (`several-kinds-in-tabs`). One press leaves only payments, or only messages, and keeps the place in time.
 - If there are few events and the gaps between the dates matter: **Horizontal timeline** (`horizontal-timeline`). Distance shows time. A vertical list gives a day and a year the same space.
 
 ## Compare
 
 | Option | Main strength | Suits | Order | What people can do | On a phone | Work to build |
 |---|---|---|---|---|---|---|
-| Basic vertical timeline | Understood at once | 3 to 50 events | Newest or oldest first | Read | Unchanged | Small |
+| Basic vertical timeline | Understood at once | 3 to 50 events | Newest or oldest first | Read, change the order | Unchanged | Small |
 | Activity timeline with notes | Notes beside the facts | 10 to 500 events | Newest first | Write, edit, log a call | Very good | Medium |
-| Timeline with upcoming events | Shows what to do next | Up to 10 planned events | Furthest future first | Plan, move, finish | Good, taller rows | Medium |
+| Timeline with upcoming events | Shows what to do next | Up to 10 planned events | Furthest future first | Plan, move, finish | Good, history starts lower | Medium |
 | Timeline with collapsed repeats | Hides noise, keeps problems | Hundreds a day | Newest first | Open a group | Very good | Medium: grouping rules |
-| Timeline with type tabs | Finds one kind fast | 30 to 1,000 events | Newest first | Switch kind, jump to month | Good, tabs scroll sideways | Medium: keeping the place |
-| Horizontal timeline | Shows gaps between dates | 3 to 15 per view | Left to right | Zoom, step through | Dots and one card | Large: labels must not collide |
-| Shared event across timelines | One event, no copies | Mail and calls about several records | Newest first | Follow links, refile | Works, tall rows | Large: links between records |
+| Timeline with type tabs | Shows one kind in one press | 30 to 1,000 events | Newest first | Switch kind, jump to month | Good, tabs scroll sideways | Medium: keeping the place |
+| Horizontal timeline | Shows gaps between dates | Milestones, 3 to 15 per view | Left to right | Zoom, step through | Weak: dots without labels | Large: labels must not collide |
+| Shared event across timelines | One event, no copies | Mail and calls about several records | Newest first | Follow links, refile | Works, half as many events | Large: links between records |
 
 ## Options
 
 ### 1. Basic vertical timeline (`vertical-timeline`)
 
-Events run down a line, each with what happened and when. Best for: Order history, delivery history, account history: anything that is only read. Avoid when: People need to add notes or find one event among hundreds.
+Events run down a line, each with what happened and when. Best for: Order history, delivery history, account history: anything that is only read. Avoid when: People need to add notes or find one event among hundreds. In the test: Plain and quick to read. It answers "what happened?" and has nothing to say about what comes next.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/vertical-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/vertical-timeline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/vertical-timeline.html)
 
 ### 2. Activity timeline with notes (`newest-first-with-notes`)
 
-A box on top adds your note or call to the same line as the system events. Best for: Customers, orders, tickets and deals that several people work on. Avoid when: Nobody writes, or people need long discussions: use comments.
+A box on top adds your note or call to the same line as the system events. Best for: Customers, orders, tickets and deals that several people work on. Avoid when: Nobody writes, or people need long discussions: use comments. In the test: Reads like a shared notebook. What people wrote stands out from what the system wrote.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/newest-first-with-notes.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/newest-first-with-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/newest-first-with-notes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/newest-first-with-notes.html)
 
 ### 3. Timeline with upcoming events (`next-above-past`)
 
-Planned events stand above a Now line and move below it when done. Best for: Records with calls, visits, deliveries and due dates: sales, care, bookings, projects. Avoid when: Nothing is ever planned, or people plan across many records: use a task list.
+Planned events stand above a Now line and move below it when done. Best for: Records with calls, visits, deliveries and due dates: sales, care, bookings, projects. Avoid when: Nothing is ever planned, or people plan across many records: use a task list. In the test: The Now line makes sense at once. It is the only list that gives a clear answer about what is still to come.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/next-above-past.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/next-above-past-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/next-above-past.html)
 
 ### 4. Timeline with collapsed repeats (`repeats-folded`)
 
-The same event many times in a row becomes one line with a count. Best for: Histories written by machines: tracking, syncs, reminders, email opens. Avoid when: There are few events, or every single entry matters: use a log.
+The same event many times in a row becomes one line with a count. Best for: Histories written by machines: tracking, syncs, reminders, email opens. Avoid when: There are few events, or every single entry matters: use a log. In the test: Calm. 64 events read like 17, and the stop between 35 location updates is still the first thing seen.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/repeats-folded.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/repeats-folded.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/repeats-folded-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/repeats-folded.html)
 
 ### 5. Timeline with type tabs (`several-kinds-in-tabs`)
 
-Tabs show only messages, orders, money or files, and keep your place in time. Best for: Long customer or patient histories with three to six kinds of events. Avoid when: There are under 30 events, or one kind only.
+Tabs show only messages, orders, money or files, and keep your place in time. Best for: Long customer or patient histories with three to six kinds of events. Avoid when: There are under 30 events, or one kind only. In the test: Quick for one kind of thing. You land at the same date after changing the tab, and a thin line says so.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/several-kinds-in-tabs.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/several-kinds-in-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/several-kinds-in-tabs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/several-kinds-in-tabs.html)
 
 ### 6. Horizontal timeline (`horizontal-timeline`)
 
-Events sit left to right on a date scale, so gaps between them are visible. Best for: Milestones of an order, contract or project, and a year at a glance. Avoid when: Events have long texts, or there are dozens a day: use a vertical one.
+Events sit left to right on a date scale, so gaps between them are visible. Best for: Milestones of an order, contract or project, and a year at a glance. Avoid when: Events have long texts, or there are dozens a day: use a vertical one. In the test: Shows the rhythm of a customer in one picture. Good for dates and gaps, poor for detail.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/horizontal-timeline.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/horizontal-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/horizontal-timeline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/horizontal-timeline.html)
 
 ### 7. Shared event across timelines (`one-thing-many-histories`)
 
-One email or call shows on several records, with links to each of them. Best for: Mail and calls that concern a customer, a person, an order and an invoice at once. Avoid when: Each event has exactly one owner.
+One email or call shows on several records, with links to each of them. Best for: Mail and calls that concern a customer, a person, an order and an invoice at once. Avoid when: Each event has exactly one owner. In the test: Links do real work: one press from an event to the full story of its order, and one press back to the same place.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/one-thing-many-histories.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/one-thing-many-histories.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/one-thing-many-histories-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/one-thing-many-histories.html)
 
 ## Pitfalls
 
 - Notes from people look the same as lines from the system, so they are missed.
+- The list stops without a word. Say "Show 20 earlier", or that this is the start.
 - Only "3 days ago": nobody can settle a dispute with that. Give the exact time and the time zone.
 - The order is not clear. Put a day heading on top, and offer the other order where people read from the start.
 - A problem disappears inside a collapsed group.
@@ -76,6 +77,34 @@ One email or call shows on several records, with links to each of them. Best for
 - A correction overwrites the past. Mark it as edited and keep the old text.
 - The timeline is the only place that says what must be done today.
 - Saying "No activity" when loading has failed.
+
+## Test results
+
+agent-driven browser session, same goals on every option; scrolling is not counted as a press, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for People ask what is still to come: **Timeline with upcoming events**. The only option that gave day, hour and days to go without a press at both widths. The plain vertical timeline did not answer it, and four others had it only in a note.
+- Best for Reading what happened, on any screen: **Basic vertical timeline**. Last event and delay found with 0 presses at 1280 and 390 px, with the least to build.
+- Best for A team that leaves remarks on a record: **Activity timeline with notes**. Notes and emails stand out as cards, and a note was added with the keyboard alone.
+- Best for Histories full of automatic updates: **Timeline with collapsed repeats**. 64 events took 17 lines, and the one delay stayed visible on the first screen.
+- Best for Looking up one kind of thing in a long history: **Timeline with type tabs**. One press on Money put the payments from November to July on one screen. A question about two kinds took two presses.
+- Best for Seeing gaps, dates and plans on a wide screen: **Horizontal timeline**. The next delivery and its date were seen without a press at 1280 px. At 390 px the hard goal took 3 presses, the most of all.
+- Best for One event that belongs to several records: **Shared event across timelines**. One press went from an event to the order it belongs to, and Back returned to the same event.
+
+Goals:
+1. What was the very last thing that took place with these people?
+2. Did the furniture get there, and did anything hold it up?
+3. What do we still have to bring them, and on which day?
+4. Hard: some weeks ago they bought something else. What was it, and have they settled the bill?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Basic vertical timeline | 3/4 | 0.3 | 3/4 | 5.5 | 3/4 | 0.3 | 3/4 | 5.5 | 0 |
+| Activity timeline with notes | 4/4 | 0.3 | 4/4 | 6 | 4/4 | 0.3 | 4/4 | 5.5 | 0 |
+| Timeline with upcoming events | 4/4 | 0.3 | 4/4 | 6.3 | 4/4 | 0.3 | 4/4 | 5.5 | 0 |
+| Timeline with collapsed repeats | 4/4 | 0.3 | 4/4 | 6 | 4/4 | 0.3 | 4/4 | 6 | 0 |
+| Timeline with type tabs | 4/4 | 0.5 | 4/4 | 6 | 4/4 | 0.5 | 4/4 | 5.8 | 0 |
+| Horizontal timeline | 3/4 | 0.5 | 3/4 | 5.5 | 3/4 | 1 | 3/4 | 4.5 | 0 |
+| Shared event across timelines | 4/4 | 0.5 | 4/4 | 5.5 | 4/4 | 0.5 | 4/4 | 5 | 0 |
 
 ## Often used with it
 

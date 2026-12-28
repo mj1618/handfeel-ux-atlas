@@ -33,7 +33,7 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Choose the four from what people do away from the desk, not from the order of the sidebar
-- Each entry opens at the page and scroll position it was left at. What was typed in the filter of a page waits there too. Pressing the entry you are in clears the filter and goes to its first page, and from there to its top
+- Each entry of the bottom bar and the rail opens at the page and scroll position it was left at. The sidebar opens a place at its top, and Back returns to the spot. What was typed in the filter of a page waits there too. Pressing the entry you are in clears the filter and goes to its first page, and from there to its top
 - While a field has focus and the keyboard is up, the bar is gone, so it neither rides on the keyboard nor takes room. It is back when the field is left
 - The page has free room at its end as high as the bar, and toasts appear above the bar
 - Fixed main buttons of a page (Save, Pay) take the place of the bar on that page. Never stack the two
@@ -89,8 +89,8 @@ This option is the phone form: five entries, each at least 64 by 56 px, names al
 
 ## Tested by agents, not by people
 
-- Feel: The best phone of the set. Places are under the thumb, and each one waits as you left it.
-- Reached 8 of 10 goals, 1.5 presses on average, ease 6 of 7
-- Easy: Look something up and return in two presses on a phone; A filter you typed is still there when you come back
-- Hard: Everything that is not one of the four is behind More; The bar cannot be put away for a long page
+- Feel: On the phone it feels like an app. A thumb goes back and forth and each place waits as it was.
+- Reached 8 of 10 goals, 1.5 presses on average, ease 5.9 of 7
+- Easy: Going back and forth between two places on a phone; Seeing on a phone where you are and what is waiting
+- Hard: Six of the ten places take a second press through More; The sidebar forgets your spot in the list, while the bottom bar keeps it
 - Verdict: ship

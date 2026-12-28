@@ -92,6 +92,6 @@ It fills the width in equal parts, 44 px high. Three or four short words fit at 
 
 - Feel: Nothing to work out: the raised part jumps and the total, dates and bars follow at once.
 - Reached 6 of 10 goals, 0.6 presses on average, ease 4.6 of 7
-- Easy: One press there, one press back, and every choice readable with none; Keyboard: Tab lands on the chosen part, arrows change the view and go round at the ends, Home works; Pressing Day while Month was still loading ended on Day; the late month did not stay
+- Easy: One press there, one press back, and every choice readable with none; Keyboard: Tab lands on the chosen part, arrows change the view and go round at the ends, Home works; Pressing Week while Day was still loading ended on Week
 - Hard: Only one at a time: a second press replaces the first; While a slow choice loads, the highlight says Month and the figures are still the week’s; only a small spinner says so
 - Verdict: ship

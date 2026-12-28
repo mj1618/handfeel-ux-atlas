@@ -4,12 +4,12 @@
 Says it is not paid yet, how to pay or what we wait for, and until when.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Bank transfers, slow card checks, bank debits, buy-now-pay-later and requests that somebody approves
 - Avoid when: The payment answers within a second or two; then a busy button in the checkout is enough
 - Gains: Stops second orders and double payments; One page for all outcomes: waiting, paid, too little, twice, refused, too late; People can close it without worry
-- Costs: Something has to watch the bank and update page and mail; Goods are held for people who never pay; No feeling of being done
+- Costs: Something has to watch the bank and update page and mail; Goods are held for people who never pay; No feeling of being done; No proof to print until the money is in
 - Seen in: WooCommerce (bank details on the order received page), Stripe (processing as its own state)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/payment-pending-page.html (add `?state=sent`, `?state=checking`, `?state=arrived`, `?state=short`, `?state=paid-twice`, `?state=failed`, `?state=expired`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/payment-pending-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/payment-pending-page-phone.jpg)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. One line: that it is not paid yet, and until when things are held
 4. Bank details in one box. Top: the exact amount, 32 px. Then reference with "This is how we know that it is yours", account name, bank code, account number. Each has its own Copy
 5. Buttons: "I have sent it" (filled) and "Pay by card instead"
-6. Two or three facts with icons: how long it takes, where the same details went
+6. Three or four facts with icons: how long it takes, when things arrive once it is paid, where the same details went
 7. Side column of 300 px: order number, held until, items, and the sum labelled with its state (To pay, On its way, Being checked, Paid)
 8. Footer: this address always shows how things stand, and contact
 
@@ -30,7 +30,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. The person copies amount, reference and account into the banking app, one press each
 2. They press "I have sent it". The heading becomes "We are waiting for your bank", the details fold away behind a link, and the page says not to pay or order again and that it can be closed
 3. The page looks for the money by itself. "Check now" looks once more and writes the time of the last look
-4. The money comes: heading "Paid. Order 4471 is confirmed.", with arrival, class and receipt. A mail says the same
+4. The money comes: heading "Paid. Order 4471 is confirmed.", with arrival, class and Print or save receipt. A mail says the same
 5. Or they change to card. A small dialog names amount and card, and warns about a transfer that is already on its way
 6. A refused payment offers the ways to pay again with the basket untouched
 
@@ -41,7 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Ask the payment service every 5 seconds in the first minute, then every minute, and stop after 15 minutes; the mail takes over. Fall back to the button if the page was asleep
 - Card check longer than a minute: keep the page, say that it goes on without it
 - Copy buttons copy the plain value: 183.50 without the sign, numbers without spaces
-- Too little arrived: the same box with only the missing amount, what came and when, and the option to drop something so that nothing more is due
+- Too little arrived: the same box with only the missing amount, also after "I have sent the rest", what came and when, and the option to drop something so that nothing more is due
 - Paid twice: say it before they notice, say when the second payment is back, and that there is one order
 - Time is up: goods are released, the order closes by itself, one button puts everything back in the basket. Money that comes later goes back or opens the order again
 - The deadline is a day and a time, and a weekend or a holiday in between is counted in
@@ -95,3 +95,12 @@ Labels stand above the values and each Copy is at least 40 px high at the right 
 - [Receipt confirmation page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/receipt-confirmation.md): The page is the receipt: number, items, tax and address on one sheet you can print.
 - [Purchase order checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/on-account.md) in Checkouts: Companies give an order number instead of a card, and a manager approves.
 - [Notify when ready](https://mj1618.github.io/handfeel-ui-library/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
+
+## Tested by agents, not by people
+
+- Feel: Honest and unhurried. I know what is missing, by when, and that I must not pay twice.
+- Reached 10 of 10 goals, 0.8 presses on average, ease 5.7 of 7
+- Easy: Copying amount, reference and account one by one; Knowing that the page can be closed; Too little arrived: only the rest is asked for, or the mugs can go
+- Hard: Getting any proof while the bank is still working
+- Still open: Is only the first half: once it is paid, one of the other pages does more
+- Verdict: ship

@@ -4,12 +4,12 @@
 Tabs show only messages, orders, money or files, and keep your place in time.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Long customer or patient histories with three to six kinds of events.
 - Avoid when: There are under 30 events, or one kind only.
-- Gains: The payment from July is found in two presses; Counts show what there is before you press; You stay in July when you change the tab
-- Costs: The bar on top takes 100 px all the time; What led to a payment is on another tab; Keeping the place needs exact scroll handling
+- Gains: One press on Money shows only payments and invoices; Counts show what there is before you press; You stay in July when you change the tab
+- Costs: The bar on top takes 100 px all the time; What was bought and whether it was paid are on two tabs; Keeping the place needs exact scroll handling
 - Seen in: HubSpot records
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/several-kinds-in-tabs.html (add `?state=messages`, `?state=money`, `?state=files`, `?state=no-files`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/several-kinds-in-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/several-kinds-in-tabs-phone.jpg)
@@ -49,7 +49,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Left and Right: from tab to tab, the list changes at once
 - Tab: from the tabs into the list
-- Enter on the month button, arrow keys, Enter: goes to the month
+- Enter on the month button: the list opens on the month you are in. Arrow keys and Enter go to another
 
 ## On a phone
 
@@ -82,3 +82,11 @@ The tabs scroll sideways and the last one is cut off to show it. Date and time s
 - [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
 - [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
 - [Horizontal tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/in-one-row.md) in Tabs: Section names in one row; press one to show its content below.
+
+## Tested by agents, not by people
+
+- Feel: Quick for one kind of thing. You land at the same date after changing the tab, and a thin line says so.
+- Reached 8 of 8 goals, 0.5 presses on average, ease 5.9 of 7
+- Easy: One press on Money brings payments from November to July onto one screen; The month list shows how many events each month has
+- Hard: One question that touches two kinds needs two tabs; At 390 px the Files tab is half cut off and its count is hidden
+- Verdict: ship

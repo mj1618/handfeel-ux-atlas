@@ -4,7 +4,7 @@
 One list of every way into the account, and the last one cannot be removed.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Accounts that can be opened with a password, passkeys or another account, with or without a second step.
 - Avoid when: The company signs everybody in centrally. Show one line that says so, and who to ask.
@@ -24,16 +24,18 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Change password: the row opens in place with current password, new password, and “Sign out my 3 other devices”, ticked. Save, and the row says “Changed just now. Your 3 other devices are signed out.”
-2. Add: a menu of the kinds not yet there, each with a few words. A passkey explains itself in a dialog, then the device asks for finger, face or screen lock
+2. Add: a menu of the kinds not yet there, each with a few words. A passkey explains itself in a dialog, asks for the password if it was not asked in the last 10 minutes, then the device asks for finger, face or screen lock
 3. Remove: a dialog names what is left (“After this you sign in with your password or your Postbox Mail account”) and asks for the password
 4. Remove the only one: no dialog. A warning opens under the row: “This is your only way to sign in”, with buttons to set a password or add a passkey
-5. New backup codes: ten codes, Copy, and “I have saved them”. The old ones stop working
+5. New backup codes: password first, then ten codes, Copy, and “I have saved them”. Only that press stops the old ones. Close or Escape keeps them
 
 ## Behaviour
 
 - Order: password first, then passkeys by date added, newest first, then other accounts
 - Remove is never greyed out. The reason comes when it is pressed
-- Proof is asked at the first sensitive change and then holds for 10 minutes. Without a password the passkey is the proof
+- Proof is asked at the first sensitive change (add, remove, replace, change number, new codes, turn off) and then holds for 10 minutes. Without a password the passkey is the proof
+- “Forgot your password?” stands under every field that asks for the present one, and sends a link
+- The help lines follow what is there. With no password, two-step is “a second check when you sign in on a new device”. With one way left, the line says to add a second
 - A new password needs 12 characters or more and must differ from the present one. No rules about signs and capitals. Check it against lists of leaked passwords
 - Changing the password signs out other devices unless the person unticks it
 - Kinds already there stay in the Add menu, greyed, with “Already added”
@@ -59,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The same rows with names over two lines and buttons with a 44 px target. The Add menu and the dialogs come up from the bottom. Add offers the passkey for the phone in hand first.
+The same rows with names over two lines and buttons with a 44 px target. The Add menu and the dialogs come up from the bottom. Add offers a passkey on this device first.
 
 ## Accessibility
 
@@ -71,8 +73,9 @@ The same rows with names over two lines and buttons with a 44 px target. The Add
 ## Wording
 
 - Explain a passkey by what you do: “Fingerprint, face or screen lock”
-- Name a passkey after its device, never after its key
+- Name a passkey after its device, never after its key. The one in hand is “this device”
 - In the dialog say what is left, not only what goes
+- An error is a whole sentence: “That is only 5. Use 12 characters or more.”
 - “Your password is the only check”, not “Your account is at risk”
 
 ## The same job elsewhere
@@ -87,3 +90,12 @@ The same rows with names over two lines and buttons with a 44 px target. The Add
 - [Two-factor setup](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/set-it-up.md) in Second factor and extra checks: Scan a QR code with your app, type one code to test it, save ten recovery codes.
 - [Step-up authentication](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/just-before-it-matters.md) in Second factor and extra checks: A dialog asks you to confirm it is you, only when you do something risky.
 - [Password reset by email link](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
+
+## Tested by agents, not by people
+
+- Feel: Many small steps, but the page always says what is left and never shuts you out.
+- Reached 9 of 9 goals, 2.8 presses on average, ease 5.7 of 7
+- Easy: The last way in cannot be removed, and the reason comes with a way on; New backup codes replace the old ones only after I have saved them
+- Hard: A removed way comes back only by adding it again; Backup codes, authenticator app and passkey are three ideas to learn on one page
+- Still open: Phone: when a dialog opens as a sheet without a field, the focus starts on its Close grip. That comes from the kit
+- Verdict: ship

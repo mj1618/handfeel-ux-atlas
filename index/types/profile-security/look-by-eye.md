@@ -4,7 +4,7 @@
 Choose theme, text size and row height from small pictures of the product.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Tools that are open all day, on different screens and by people with different eyes.
 - Avoid when: A site people visit once. Follow the device’s dark mode and text size and offer nothing.
@@ -16,7 +16,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. Title “Appearance” and “Only for you. Changes are saved as you make them.” At the right, after a change: “Saved” and Undo
+1. Title “Appearance” and “Only for you. Changes are saved as you make them.” At the right, after a change: “Saved” and Undo, which stay in view while the page scrolls
 2. Theme: three small pictures of the product, System (half light, half dark), Light, Dark, with a radio button and the name below
 3. Text size: four samples of the same two lines, Small, Default, Large, Extra large
 4. Lists and tables: two samples of the same height, Comfortable with 3 rows and Compact with 5
@@ -25,7 +25,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Press a picture: it is chosen and the whole page takes it on at once
-2. “Saved” appears at the top with Undo, which takes back the last change
+2. “Saved” appears at the top with Undo, which takes back the last change. After a change of language this Undo is still in the language the person came from
 3. Choose a language: the page changes to it, and dates and numbers follow
 4. Choose a date format of your own: it stays, also when the language changes later
 
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The pictures are drawn with the colours of their theme, whatever theme is on now, and in the present language
 - Text size changes text and line height of the whole product, not only this page. The samples always show their own size
 - Row height is for lists and tables only. With a finger, rows are never under 44 px, whatever is chosen
-- Dates and Numbers start on “Same as language: 28/12/2026”. The options are examples, not patterns such as DD/MM/YYYY
+- Dates and Numbers start on “28/12/2026, same as language”, with the example first, so a narrow menu cuts the words and not the date. The options are examples, not patterns such as DD/MM/YYYY
 - Languages are written in their own language and never marked with flags
 - Theme and text size are kept per device, language and formats per account
 - Apply the theme before the first paint, or a white page flashes in the dark
@@ -55,6 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: from group to group
 - Arrow keys: choose inside a group; the page changes with each step
+- Shift + Tab from the first group: Undo
 
 ## On a phone
 
@@ -86,3 +87,12 @@ Themes stand in rows, picture left and name right. Text sizes and row heights ar
 - [Swatch picker with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
 - [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
+
+## Tested by agents, not by people
+
+- Feel: You look, press, and the page is already like that. Undo is always in sight.
+- Reached 9 of 9 goals, 1 presses on average, ease 6.8 of 7
+- Easy: No names to understand, only pictures to compare; A wrong language is one press away from being right again
+- Hard: On a phone it takes long scrolling to reach the language
+- Still open: The message for a failed save is described in the text, and the demo does not show it
+- Verdict: ship

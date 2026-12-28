@@ -4,12 +4,12 @@
 The page is the receipt: number, items, tax and address on one sheet you can print.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops, donations, fees and paid bookings where people need proof for themselves, a partner or an employer
 - Avoid when: Somebody must still decide or pay, or the customer has to do something before it works
-- Gains: Doubles as proof: no attachment to look for; Everything people check after paying is in one place, in the order of a paper receipt; Needs no data after the sale, so it can never be out of date
-- Costs: Says little about what happens now; Reads like paperwork, not like a welcome; A long order pushes address and tax off the first screen
+- Gains: Doubles as proof: no attachment to look for; Everything people check after paying is in one place, in the order of a paper receipt; Needs no data after the sale
+- Costs: Says nothing about how the order is going, today or next week; Reads like paperwork, not like a welcome; A long order pushes address and tax off the first screen
 - Seen in: WooCommerce order received page, Advice by Baymard Institute (summary, arrival, mail note), GOV.UK (a way to save a record)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/receipt-confirmation.html (add `?state=guest`, `?state=mail-wrong`, `?state=reopened`, `?state=part-failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/receipt-confirmation.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/receipt-confirmation-phone.jpg)
@@ -54,7 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Paid: as described
 - Guest: the account offer stands under the sheet, never above it
 - Mail wrong: "It is paid and safe with us. Only the email did not get through." and the field
-- Opened again: other heading, same sheet, no thank-you
+- Opened again or reloaded: other heading, same sheet, no thank-you
 - Part failed: struck line, refund, new total, one alternative
 - Many items: the table grows, sums and addresses follow; in print the table head repeats on each page
 
@@ -100,3 +100,11 @@ The sheet keeps its order in one column at 16 px from the edge. Quantity and pri
 - [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md): The thank-you page later shows packing, shipping and delivery at the same address.
 - [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md): Let someone make a correct invoice and send it to the customer.
 - [Order cards by date](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/order-cards-by-date.md) in Order history pages: One card per order, newest first, with pictures, arrival day and its next action.
+
+## Tested by agents, not by people
+
+- Feel: Calm and finished. It answers what I bought and paid, and nothing about what comes now.
+- Reached 8 of 10 goals, 0.6 presses on average, ease 5.2 of 7
+- Easy: Proof in one press, at both widths; The wrong address can be put right in the second line; When a part fails, the heading, the struck line and the refund agree
+- Hard: Learning whether anything is expected of me; Learning how the order is going a week later
+- Verdict: ship

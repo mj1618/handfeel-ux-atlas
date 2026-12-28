@@ -4,12 +4,12 @@
 Events run down a line, each with what happened and when.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Order history, delivery history, account history: anything that is only read.
 - Avoid when: People need to add notes or find one event among hundreds.
 - Gains: Nothing to learn; The same on a page, in a side panel and on a phone; Plain list markup, little to build
-- Costs: A day and a year take the same space; Long histories mean a lot of scrolling; Everything has the same weight unless you mark the exception
+- Costs: A day and a year take the same space; Long histories mean a lot of scrolling; Planned events are not on it: what comes next has to stand elsewhere
 - Seen in: GitHub Primer, MUI, SAP UI5 Web Components
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/vertical-timeline.html (add `?state=in-a-page`, `?state=one`, `?state=loading`, `?state=empty`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/vertical-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/vertical-timeline-phone.jpg)
@@ -26,7 +26,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. The list opens with the 8 newest events
-2. Press "Show 8 earlier": they are added below, the page does not jump and the focus goes to the first new one
+2. Press "Show 8 earlier": they are added below and the focus goes to the first new one. The last time the button gives the real number, "Show 7 earlier"
 3. Choose "Oldest first": the list starts again at the first event and the button says "Show 8 later"
 4. At the end a line says so: "That is the start: customer since 2 March 2026"
 
@@ -84,3 +84,11 @@ The same, from edge to edge with 16 px padding. A left time column of 64 px stil
 - [Horizontal timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/horizontal-timeline.md): Events sit left to right on a date scale, so gaps between them are visible.
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+
+## Tested by agents, not by people
+
+- Feel: Plain and quick to read. It answers "what happened?" and has nothing to say about what comes next.
+- Reached 6 of 8 goals, 0.3 presses on average, ease 5.5 of 7
+- Easy: The newest event and the one problem are seen without a press; Looks and works the same at 390 px
+- Hard: A replacement that is still to come cannot be found here; Older events need the button again and again: 31 events took 3 presses
+- Verdict: ship

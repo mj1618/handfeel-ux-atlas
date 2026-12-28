@@ -4,12 +4,12 @@
 Your tickets with their codes, or your download, are right on the page.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Classes, events, travel, visits, downloads and licence keys
 - Avoid when: Goods arrive by courier, or the ticket is only issued after a check
 - Gains: Nothing to find in an inbox at the door; Each guest gets an own ticket that can be sent and taken back; Changes of day reach everybody, because the page is the ticket
-- Costs: The link is worth money, so sharing and copying need rules; Other things in the order get little attention; Needs a plan for a door without a connection
+- Costs: The link is worth money, so sharing and copying need rules; Other things in the order, their arrival day and the receipt come last; Needs a plan for a door without a connection
 - Seen in: WooCommerce (downloads on the order received page), Tour confirmation described by Baymard Institute
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/confirmation-with-ticket.html (add `?state=on-the-day`, `?state=moved`, `?state=used`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/confirmation-with-ticket.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/confirmation-with-ticket-phone.jpg)
@@ -18,11 +18,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Shop header
 2. Heading, 24 px, with day and time: "You are in on Saturday 9 January, 10 am"
-3. One line: paid, and where the tickets went as well
+3. One line: paid, the amount, and where the tickets went as well
 4. Actions at the right: Add to calendar (filled), Print or save tickets
 5. One ticket per person, two in a row. Left part: name, what, when, and what can be done with it. Right part, behind a dashed line: the code, 128 px on white, and the same number in letters
 6. "Before you come": place and how to find the door, when it opens and how late is too late, what to bring, until when to cancel
-7. "Also in order 4471": the other goods, their arrival, sums
+7. "Also in order 4471": the other goods, their arrival, sums, Print or save receipt
 8. Footer with contact
 
 ## Flow
@@ -36,12 +36,12 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - The code sits on a white field in every theme, with a margin of at least 2 modules, or readers fail on dark screens
-- The text form of the code (4471-A) is always there for a broken reader or a cracked screen
+- A ticket that is taken back gets a new code and a new letter (4471-B becomes 4471-C). The text form of the code (4471-A) is always there for a broken reader or a cracked screen
 - From 12 hours before, the page switches to the day: way, parking, phone number for being late. Store it on the device then, so that it opens without a connection
 - A forwarded ticket shows name, time and place, never the price or the other goods
 - Until a name is given the ticket says "Your guest" and is valid anyway
 - Moved by the organiser: the tickets already carry the new day, a notice asks whether it suits, and refund is one press with the full amount on the button. Not answering means keeping the new day
-- Cancelled by the customer: tickets go away at once, Undo stands in a toast, and the line below the heading says what goes back and that the other goods still come
+- Cancelled by the customer: tickets go away at once, Undo stands in a toast, the refund becomes a line in the sums, and the line below the heading says what goes back and that the other goods still come
 - For a file or a key: the same place holds the download button with size and format, or the key with Copy, and how often and until when it can be fetched
 - The page has its own lasting address. The payment answer redirects to it, so reloading, Back and a bookmark only read the order and never place it again
 
@@ -56,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Tab: Add to calendar, Print, then the action of each ticket
+- Tab: Add to calendar, Print, then the action of each ticket, the receipt last
 - Enter in the send form: send
 - Escape in a dialog: close it, the focus goes back to the button. After sending it goes to Take it back
 
@@ -75,7 +75,7 @@ Tickets stack, each with the code on top at 200 px and the dashed line across. T
 
 - Heading: that you are in, and when. Not "booking confirmed"
 - "Take it back" and "no longer works" instead of "revoke"
-- Say how late is too late in clock times: "We start at 10:05 and let you in until 10:20"
+- Say how late is too late in clock times: "The class starts at 10:00, latest entry is 10:20"
 
 ## The same job elsewhere
 
@@ -90,3 +90,12 @@ Tickets stack, each with the code on top at 200 px and the dashed line across. T
 - [What happens next page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/what-happens-next.md): A dated list shows every step after the order, and marks the ones you have to do.
 - [Ticket wallet](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/ticket-wallet.md) in My bookings and trips pages: Each booking is a ticket with a large code, one per person, ready to scan.
 - [Event details with ticket box](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
+
+## Tested by agents, not by people
+
+- Feel: I am in, and I hold the thing in my hand. The mugs in the same order feel forgotten.
+- Reached 10 of 10 goals, 0.8 presses on average, ease 5.3 of 7
+- Easy: Showing the code at the door: first thing on a phone; Giving the second ticket away and taking it back, which makes a new code; A moved class: new tickets already there, two clear answers
+- Hard: Telling the tickets from the receipt when both can be printed; Finding out about the other goods on a phone
+- Still open: Two print buttons for two different papers: the first press can be the wrong one
+- Verdict: ship-with-caveats

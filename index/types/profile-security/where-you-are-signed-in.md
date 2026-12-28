@@ -4,7 +4,7 @@
 See every device you are signed in on, and sign out any of them with one press.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Any account with customer, money or private data, and people who also use shared computers.
 - Avoid when: People have no accounts, or a session ends when the browser closes.
@@ -29,7 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Press Sign out: no question. The row stays, turns quiet and says “Signed out”, and the number goes down
 3. Press the arrow: the details open under the row, one row at a time
 4. New sign-in: “Was this you?” names the device, the place and the time. “Yes, it was me” closes it and removes the label
-5. “No, secure my account” signs that device out at once and opens three steps in the same place: signed out (done), choose a new password (this signs out all other devices), check what they did, with the actions and times and a button to tell a store owner
+5. “No, secure my account” signs that device out at once and opens three steps in the same place: signed out (done), choose a new password (asks for the present one too, and signs out all other devices), check what they did, with the actions and times and a button to tell a store owner
 
 ## Behaviour
 
@@ -39,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - No undo and no question: signing in again is the way back
 - “New” means a device and a region not seen in the last 90 days. The same message goes out by email, with a link to this page
 - The question stays until it is answered, on every visit
+- The present password is asked before a new one is set, or a stranger at an open computer could take the account. “Forgot your password?” is beside it
 - Last use is exact up to a week (“35 minutes ago”, “Yesterday, 11:42 pm”), then a date
 - Sessions of the same browser on the same device are one row
 - More than 10 devices: show the 10 last used, then “Show all 23”
@@ -67,6 +68,7 @@ Name, place and time over two or three lines, Sign out and the arrow at the righ
 - The rows are a list named by its heading; each button names its device
 - The arrow has aria-expanded
 - After signing out, the focus goes to the heading with the new number, and the result is announced
+- After “No, secure my account” the focus goes to the first password field
 - “Signed out” and “New” are words, not only colours
 
 ## Wording
@@ -87,3 +89,11 @@ Name, place and time over two or three lines, Sign out and the arrow at the righ
 - [Sign-in methods and password](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/sign-in-methods.md): One list of every way into the account, and the last one cannot be removed.
 - [Session timeout warning](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/about-to-sign-out.md) in Password reset and session timeout: A countdown asks if you are still there before it signs you out.
 - [Screen lock with PIN](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/quick-lock.md) in Password reset and session timeout: Lock a shared screen, and unlock it or switch person with four digits.
+
+## Tested by agents, not by people
+
+- Feel: One press and it is done. The three steps after a stranger feel calm and in order.
+- Reached 7 of 9 goals, 1.6 presses on average, ease 6.1 of 7
+- Easy: One press signs out a device, without a question; A stranger is signed out before anything else is asked
+- Hard: Nothing brings a session back but signing in there; Enter in the first password field already points out that the second is empty
+- Verdict: ship

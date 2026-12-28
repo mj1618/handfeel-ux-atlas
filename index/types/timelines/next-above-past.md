@@ -4,7 +4,7 @@
 Planned events stand above a Now line and move below it when done.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Records with calls, visits, deliveries and due dates: sales, care, bookings, projects.
 - Avoid when: Nothing is ever planned, or people plan across many records: use a task list.
@@ -21,11 +21,11 @@ Rebuild it with the product's own components. Not tested yet.
 3. Planned events on a dashed line with dashed marks, the furthest on top and the nearest just above now
 4. Each planned event: what, day and time with "in 2 days", who, one button to finish it and a menu to move or cancel it
 5. The Now line across the page, with the time
-6. The past below: solid line, plain rows under day headings, no buttons
+6. The past below: solid line, plain rows under day headings, no buttons. At the end "Show 20 earlier" and "11 of 45"
 
 ## Flow
 
-1. Press "Mark done": the event moves under the Now line with the time of now and "Planned for today, 3:00 pm". A field asks "What came out of it?"; it may stay empty. The message has Undo
+1. Press "Mark done": the event moves under the Now line with the time of now and "Planned for today, 3:00 pm". A field asks "What came out of it?" and may stay empty. The message has Undo
 2. Open the menu to move it: Later today, Tomorrow, Next Monday, each with its time, or pick a day and time
 3. A moved event goes to its new place, is tinted, and says "Moved from today, 3:00 pm"
 4. Cancel it: it goes, with Undo. The message says what was not done: "Nina has not been told"
@@ -39,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - 5 minutes before the time the mark is filled.
 - A missed event never slides into the past by itself. It stays just above the line, in red, with "4 days late", until somebody finishes, moves or cancels it.
 - Undo puts everything back as it was, including the old time.
+- A double press finishes one event only. The next one moves up under the pointer, so the second press must not count.
 
 ## States
 
@@ -87,3 +88,11 @@ The finish button goes under the text, the menu stays at the top right of each e
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
+
+## Tested by agents, not by people
+
+- Feel: The Now line makes sense at once. It is the only list that gives a clear answer about what is still to come.
+- Reached 8 of 8 goals, 0.3 presses on average, ease 5.9 of 7
+- Easy: The next delivery with day, hour and days to go, without a press; Finishing a call writes it into the past, with Undo; All of it worked with the keyboard alone
+- Hard: On a phone the past starts in the lower half of the screen; The nearest event is at the bottom of the upper list, which needs a moment
+- Verdict: ship

@@ -4,7 +4,7 @@
 See what is deleted and what stays, confirm, then have 30 days to come back.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Accounts people opened by themselves, with personal data in them.
 - Avoid when: The company owns the account. Then an admin removes the person, and their work is handed over.
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Reached from a quiet row at the end of the account page, never from a menu
 2. Screen 1, “Delete your account”: 30 days to change your mind; two lists side by side, “What is deleted” and “What stays with the store”, with real numbers; “Before you go” with a copy of your data and one gentler choice (turn off all emails); “Continue to delete”
-3. Screen 2, “Confirm with your password”: today and the day of deletion, a note if no copy was taken, password, optional reason, “Delete my account” and “Keep my account”
+3. Screen 2, “Confirm with your password”: today and the day of deletion, a note with “Prepare copy” if none was taken, password with “Forgot your password?”, optional reason, “Delete my account” and “Keep my account”
 4. Screen 3, “Your account will be deleted on 27 January 2027”: four dates, and “Keep my account”
 5. Screen 4, “Welcome back”: what is back, and what is not
 
@@ -64,7 +64,7 @@ The two lists stand one below the other, deleted first. Buttons are full width, 
 ## Accessibility
 
 - Every screen moves the focus to its heading
-- The progress bar has a name, and the end is announced
+- The progress bar takes the focus from the button that started it and hands it to Download. It has a name, and the end is announced
 - Red is used only for the delete buttons, and their words say what they do
 - The dates are an ordered list
 
@@ -87,3 +87,11 @@ The two lists stand one below the other, deleted first. Buttons are full width, 
 - [Type to confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/type-its-name.md) in Confirmations and undo: The delete button stays locked until you type the name.
 - [Reassign before delete](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/move-things-first.md) in Confirmations and undo: You choose where the contents go, then it is deleted.
 - [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
+
+## Tested by agents, not by people
+
+- Feel: Honest and unhurried. The date is always named, and going back is one press.
+- Reached 9 of 9 goals, 2.1 presses on average, ease 6.2 of 7
+- Easy: What stays with the store is said before the password; A copy can still be made on the last screen
+- Hard: The way out is three screens, also for somebody who is quite sure
+- Verdict: ship

@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Records people discuss or look things up for: orders, tickets, deals, drafts with comments or an assistant
 - Avoid when: The page is a wide table, or the side content is needed to finish the page. Then it belongs in the page.
 - Gains: Page and context in view together, nothing covered; The panel stays open while you go through a list of records; The page itself can stay short; One known spot for notes, history and help in the whole product
-- Costs: Takes 340 px. Tables get tight below about 1300 px; Things in the panel are missed by people who never open it; Two areas that scroll; Needs a floating form and a phone form of its own
+- Costs: Takes 340 px. Tables get tight below about 1160 px; Things in the panel are missed by people who never open it; Two areas that scroll; Needs a floating form and a phone form of its own
 - Seen in: Android supporting pane layout, Carbon UI shell right panel
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/with-a-side-helper.html (add `?state=closed`, `?state=wide`, `?state=no-notes`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/with-a-side-helper.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/with-a-side-helper-phone.jpg)
@@ -37,7 +37,7 @@ Rebuild it with the product's own components.
 - The panel follows the page. On a page with nothing to say (the list of orders) it is gone with its button, and it returns with the next order, if it was open
 - Half-written notes are kept for each order, also while you are on another page. With the panel closed the button says Draft instead of the number
 - Changing order with the arrows keeps the focus on the arrow, so it can be pressed again
-- From 1160 px it stands beside the page and may open by itself. From 861 to 1159 px it lies over the right of the page with a shadow, and only opens when asked
+- From 1160 px it stands beside the page and may open by itself. From 1000 to 1159 px it still stands beside the page, at 320 px, but only opens when asked, and tables turn into two-line rows so that no amount is hidden. From 861 to 999 px it lies over the right of the page with a shadow
 - It is not a dialog: the page stays usable, a press on the page does not close it
 - Nothing may exist only in the panel that is needed to finish the page. A hold or a warning is on the page itself
 - The panel scrolls by itself and does not pass its scrolling on to the page
@@ -64,7 +64,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The button Notes sits in the top bar with its number. The panel is a sheet over the lower 58 percent, and the page above it can still be scrolled, so pressing the item under a note shows that line above the sheet. While somebody types, the sheet takes the whole height below the bar. It never opens by itself on a phone. The places are behind Menu.
+The button Notes sits in the top bar with its number. The panel is a sheet over the lower 58 percent, and the page above it can still be scrolled, so pressing the item under a note shows that line above the sheet. While somebody types, or when the phone is held sideways, the sheet takes the whole height below the bar. It never opens by itself on a phone. The places are behind Menu.
 
 ## Accessibility
 
@@ -96,9 +96,9 @@ The button Notes sits in the top bar with its number. The panel is a sheet over 
 
 ## Tested by agents, not by people
 
-- Feel: The order and what people said about it stay together. You can write, leave and come back without a thought.
-- Reached 10 of 10 goals, 1.9 presses on average, ease 6.4 of 7
-- Easy: Go through orders with J and K while the same tab of the panel stays open; A note leads to the line it is about, and back; One press gives 340 px back
-- Hard: At 1024 px the open panel lies over the price and amount columns; On a phone the sheet covers the lower half of the order
-- Still open: Minor: at 1024 px the panel covers two columns of the table until it is closed.
+- Feel: The talk about an order stays beside the order. You read a note, press it, and the line it means lights up.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.1 of 7
+- Easy: Going through orders with the panel open: it follows; Leaving a note half written
+- Hard: With the panel open on a 1024 px laptop the order lines turn into two-line rows; Two buttons at the top right mean close: the cross and Notes
+- Still open: Minor: from 861 to 999 px, such as a tablet on its side, the open panel still covers the main button and the amounts.; Minor: the list of orders does not show which order has a draft note.
 - Verdict: ship

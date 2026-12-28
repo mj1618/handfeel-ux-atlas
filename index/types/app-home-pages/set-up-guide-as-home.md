@@ -81,4 +81,5 @@ The steps run from edge to edge, the time a step takes is left out, and its butt
 ## Also consider
 
 - [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
+- [First-run questions and templates](https://mj1618.github.io/handfeel-ui-library/index/types/first-run.md): Get a new account from empty to something that fits, in a minute or two.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.

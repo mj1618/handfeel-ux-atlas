@@ -4,12 +4,12 @@
 A box on top adds your note or call to the same line as the system events.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Customers, orders, tickets and deals that several people work on.
 - Avoid when: Nobody writes, or people need long discussions: use comments.
 - Gains: One place for facts and remarks; Notes stand out as cards between plain system lines; Calls and visits can be entered later, at the time they happened
-- Costs: System events push notes down the page; Needs clear rules about who sees what; Editing, deleting and failed saving all have to be built
+- Costs: System events push notes down, and a plan is only found by reading a note; Needs clear rules about who sees what; Editing, deleting and failed saving all have to be built
 - Seen in: Shopify admin timeline, HubSpot records, Microsoft Dynamics 365 timeline
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/newest-first-with-notes.html (add `?state=adding`, `?state=filtered`, `?state=long`, `?state=one`, `?state=not-saved`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/newest-first-with-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/newest-first-with-notes-phone.jpg)
@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Notes are for the team only, and the box says so before you write.
 - Only your own notes can be changed. System lines never can.
-- Text in the box is kept while the page is open, also after Escape.
+- Text in the box is kept while the page is open. A box with text in it never folds away, so an unsent note cannot be taken for a saved one.
 - An empty note cannot be added; the focus goes back to the box.
 - If saving fails the note stays where it is, with "Not saved. Only you can see this." and Try again.
 - If you write while the filter hides notes, the filter goes back to All activity so you see your note.
@@ -59,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: filter, box, then the events
 - Ctrl or Cmd+Enter in the box: adds the note
-- Escape in the box: closes it and keeps the text
+- Escape in the box: leaves it. An empty box folds up, a box with text stays open
 - Escape while editing: cancels
 - After adding, the focus is on the new note
 
@@ -94,3 +94,12 @@ The avatar beside the box goes away. In the open box the line about who sees it 
 - [Basic vertical timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md): Events run down a line, each with what happened and when.
 - [Timeline with type tabs](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/several-kinds-in-tabs.md): Tabs show only messages, orders, money or files, and keep your place in time.
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a shared notebook. What people wrote stands out from what the system wrote.
+- Reached 8 of 8 goals, 0.3 presses on average, ease 5.8 of 7
+- Easy: Adding a note takes one press, typing and one press, also with the keyboard alone; A double press on Add note adds one note; "Edited" shows the earlier words
+- Hard: A plan is only known if somebody wrote it down, and then without a date; Every time is a stop for the Tab key: 14 stops before the button for more
+- Still open: Many Tab stops, because each time is a button with the exact date
+- Verdict: ship

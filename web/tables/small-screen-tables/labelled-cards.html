@@ -190,7 +190,10 @@ function table(root, sfx, state) {
 
   /* What the list shows: one place for search, filters and order. Values that are not set always come last. */
   const compare = (a, b) => { const k = S.sort, x = a[k], y = b[k]; if (x === null || y === null) return (x === null) - (y === null); return (typeof x === 'number' ? x - y : k === 'status' ? STATUS.indexOf(x) - STATUS.indexOf(y) : x.localeCompare(y)) * S.dir || a.date.localeCompare(b.date) || a.no.localeCompare(b.no); };
-  const visible = () => S.mode === 'ready' ? rows.filter((r) => (!S.q || searched(r, S.q)) && (!S.status.size || S.status.has(r.status)) && (!S.city.size || S.city.has(r.city))).sort(compare) : [];
+  /* After Mark as paid every card stays where it is until the next search, filter or order. Otherwise the next card slides under the finger and a second press pays that one too. */
+  let held = null;
+  const release = () => { held = null; };
+  const visible = () => S.mode === 'ready' && held ? held : S.mode === 'ready' ? rows.filter((r) => (!S.q || searched(r, S.q)) && (!S.status.size || S.status.has(r.status)) && (!S.city.size || S.city.has(r.city))).sort(compare) : [];
   const filters = () => S.status.size + S.city.size;
   const countText = (list) => S.mode !== 'ready' ? '' : list.length === rows.length ? plural(rows.length, 'invoice') : `${list.length} of ${plural(rows.length, 'invoice')}`;
 
@@ -213,7 +216,7 @@ function table(root, sfx, state) {
     option(shown, instead(shown));
     clearTimeout(spoken); if (said) spoken = setTimeout(() => ui.say(said === true ? countText(shown) : said), 400);
   }
-  find.addEventListener('input', () => { S.q = find.value.trim(); body.scrollTop = 0; draw(true); });
+  find.addEventListener('input', () => { release(); S.q = find.value.trim(); body.scrollTop = 0; draw(true); });
   root.addEventListener('click', (e) => {
     if (e.target.closest('[data-clear]')) { S.q = find.value = ''; S.status.clear(); S.city.clear(); find.dispatchEvent(new Event('input', { bubbles: true })); syncFilter(); find.focus(); }
     if (e.target.closest('[data-retry]')) { S.mode = 'loading'; draw(); setTimeout(() => { S.mode = 'ready'; draw(true); find.focus(); }, 900); }
@@ -225,8 +228,9 @@ function table(root, sfx, state) {
     sayFilter();
   };
   const sayFilter = () => { const n = visible().length; $('#f-go').textContent = n ? `Show ${plural(n, 'invoice')}` : 'Nothing matches'; $('#f-none').disabled = !filters(); };
-  $('#filter').addEventListener('change', (e) => { const { f } = e.target.dataset; S[f][e.target.checked ? 'add' : 'delete'](e.target.value); body.scrollTop = 0; draw(); sayFilter(); });
-  $('#f-none').addEventListener('click', () => { S.status.clear(); S.city.clear(); syncFilter(); draw(); $('#f-go').focus(); });
+  $('#filter').addEventListener('ui:open', () => syncFilter()); // the counts change when invoices are paid
+  $('#filter').addEventListener('change', (e) => { release(); const { f } = e.target.dataset; S[f][e.target.checked ? 'add' : 'delete'](e.target.value); body.scrollTop = 0; draw(); sayFilter(); });
+  $('#f-none').addEventListener('click', () => { release(); S.status.clear(); S.city.clear(); syncFilter(); draw(); $('#f-go').focus(); });
 
   /* On a wide screen a sheet opens inside its own phone, not over the page */
   const seat = (d) => { const b = $('#phone').getBoundingClientRect(), W = document.documentElement.clientWidth, top = Math.max(0, b.top), bottom = Math.max(0, innerHeight - b.bottom); for (const [k, v] of [['l', b.left + 1], ['r', W - b.right + 1], ['t', top + 1], ['b', bottom + 1], ['w', b.width - 2], ['h', innerHeight - bottom - top]]) d.style.setProperty('--p-' + k, v + 'px'); };
@@ -248,7 +252,7 @@ function table(root, sfx, state) {
     drawDir();
   };
   const drawDir = () => { $('#sort-dir').innerHTML = [FIRST[S.sort], -FIRST[S.sort]].map((d) => `<button type="button" data-dir="${d}" aria-pressed="${S.dir === d}">${cap(ORDER(S.sort, d))}</button>`).join(''); };
-  const resort = () => { body.scrollTop = 0; draw(`Sorted by ${LABEL[S.sort].toLowerCase()}, ${ORDER(S.sort, S.dir)}`); sayOrder(); };
+  const resort = () => { release(); body.scrollTop = 0; draw(`Sorted by ${LABEL[S.sort].toLowerCase()}, ${ORDER(S.sort, S.dir)}`); sayOrder(); };
   const sayOrder = () => { $('#order').textContent = `${S.sort === 'date' ? 'Due date' : LABEL[S.sort]}, ${ORDER(S.sort, S.dir)}`; };
   $('#sort').addEventListener('ui:open', drawSort);
   $('#sort').addEventListener('change', (e) => { S.sort = e.target.value; S.dir = FIRST[S.sort]; drawDir(); resort(); });
@@ -279,7 +283,7 @@ function table(root, sfx, state) {
     const c = e.target.closest('.card'), no = c?.dataset.no;
     if (e.target.closest('[data-next]')) { const n = limit; limit += STEP; again(); const h = $$('.card h3')[n]; if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } ui.say(`${$$('.card').length} of ${shown.length} shown`); }
     else if (e.target.closest('[data-more]')) { opened[opened.has(no) ? 'delete' : 'add'](no); $('[data-more]', again(no)).focus({ preventScroll: true }); }
-    else if (e.target.closest('[data-pay]')) { const r = rows.find((x) => x.no === no), { undo } = pay([r]); const li = again(no), h = li && $('h3', li); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } mark(no); say(`${r.no} marked as paid`, { action: 'Undo', onAction() { undo(); again(); } }); }
+    else if (e.target.closest('[data-pay]')) { held = shown; const r = rows.find((x) => x.no === no), { undo } = pay([r]); const li = again(no), h = li && $('h3', li); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } mark(no); say(`${r.no} marked as paid`, { action: 'Undo', onAction() { undo(); again(); } }); }
   });
   find.addEventListener('input', () => { limit = STEP; });
   const drawFields = () => { $('#fields-list').innerHTML = FACTS.map((k) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${k}"${shows(k) ? ' checked' : ''}${k === S.sort ? ' disabled' : ''}><span>${LABEL[k]}</span>${k === S.sort ? '<span class="ui-small ui-muted">Sorted by this</span>' : ''}</label>`).join(''); };

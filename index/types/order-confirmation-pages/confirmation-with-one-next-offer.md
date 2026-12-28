@@ -4,12 +4,12 @@
 After the order facts comes one extra that you add or decline with one press.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops and events with regular customers, where one extra fits this order and the same parcel
 - Avoid when: Anything sad, official, urgent or expensive, or when you only have a generic bestseller to show
 - Gains: No sale is at risk: the order is already paid; No card, address or postage to enter again; Saying no takes one press and leaves a way back
-- Costs: One offer too many and the thanks turn into an advert; Charging a stored card needs consent, a limit and an easy way back; Orders must wait a while before packing
+- Costs: One offer too many and the thanks turn into an advert; Charging a stored card needs consent, a limit and an easy way back; Orders must wait a while before packing; The receipt and the item list slip below the first screen
 - Seen in: Shopify (offer between payment and thank-you page), Shops shown by Baymard Institute (add to order, account in one press)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/confirmation-with-one-next-offer.html (add `?state=added`, `?state=declined`, `?state=add-failed`, `?state=too-late`, `?state=guest`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/confirmation-with-one-next-offer.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/confirmation-with-one-next-offer-phone.jpg)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Strip with three facts: paid and with what, when the goods arrive, when the class is
 4. The offer in one box: picture at the left, 240 px; a question as its title; one sentence why it fits; price and what it does not cost ("no extra delivery cost"); Add for $24.00 (the only filled button) and No, thanks, side by side in the same size
 5. Under the buttons: which card is charged at once, and until when it can be taken out
-6. The order with pictures and sums
+6. The order with pictures, sums and Print or save receipt
 7. Footer: addresses, keep this page, contact
 
 ## Flow
@@ -56,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Tab: change the mail address, Add, No, thanks
+- Tab: change the mail address, Add, No, thanks, receipt
 - After an answer the focus goes to the line that replaces the box, then to its button
 - Enter in the password field: save the account
 - Escape in a dialog: close it, the focus goes back to the button
@@ -90,3 +90,12 @@ The three facts become three rows. The picture turns into a strip of 132 px abov
 - [What happens next page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/what-happens-next.md): A dated list shows every step after the order, and marks the ones you have to do.
 - [Try first, sign up later](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/after-the-first-use.md) in Sign-up and joining: Use the product without an account. Enter an email to save your work.
 - [Full cart page](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
+
+## Tested by agents, not by people
+
+- Feel: The facts come first, so the offer does not feel like a trap. Still, it takes the best place.
+- Reached 10 of 10 goals, 0.6 presses on average, ease 5.5 of 7
+- Easy: Reading the whole order in three facts; Saying no in one press, with a way back; Double press on Add charged once, and a refused card left the order alone
+- Hard: Getting to the receipt and the items below the offer
+- Still open: Wins on none of the five goals alone: it earns its place only when the extra really fits
+- Verdict: ship-with-caveats

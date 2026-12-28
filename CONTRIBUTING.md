@@ -21,7 +21,7 @@ Search first: `node scripts/find.mjs your words here`. Improve what is close ins
 1. Create `component.json` and `index.html`. `components/watch/crown-value-scrubber/` is a good model. Set `level`, `tier` and `usefulness`.
 2. Have it tested by somebody other than the builder. If you work with an agent, give a fresh one [prompts/test-and-fix.md](prompts/test-and-fix.md) and then another [prompts/final-test.md](prompts/final-test.md). Pieces with the tier `everyday` get [prompts/blind-test.md](prompts/blind-test.md) in between.
 
-You can open a pull request without a test and say so: it is listed as untested until somebody does it.
+You can open a pull request without a test and say so: it is tested here before it is merged.
 
 ## Before you open the pull request
 

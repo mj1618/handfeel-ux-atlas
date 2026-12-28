@@ -4,7 +4,7 @@
 Edit your photo and details, and see the card that others see change beside it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products where teammates, customers or members see each other: teams, help desks, marketplaces, communities.
 - Avoid when: Nobody else ever sees the person. Then account details in rows are enough.
@@ -23,7 +23,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Flow
 
-1. Type in a field: the card changes with every letter
+1. Type in a field: the card changes with every letter. The preview turns by itself to the people who see that field, so “Name customers see” shows the customer view
 2. Open “Change photo”: upload, take the one from the staff directory, move or zoom the present one, or remove it
 3. After choosing a photo, the photo row turns into the crop tool in the same place: a 240 px square with a round window, a zoom slider, “Use photo” and “Cancel”. The preview shows the crop live
 4. Switch to Customers: the same person as a customer meets them, in a chat reply with first name only
@@ -40,6 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Hidden fields are named under the card with who does see them: “Your phone is hidden here. Only store owners see it.”
 - The character counter shows the limit first, counts down from 40 left, and then says how many are too many. Typing is never cut off
 - Undo after saving puts the whole profile back, until the next change
+- Save with an error on a phone goes back from Preview to Edit, with the focus in the field that is wrong
 
 ## States
 
@@ -68,6 +69,7 @@ One column. A switch at the top right, Edit / Preview, shows the form or the car
 - Every field has a visible label; errors and the counter are tied to theirs
 - The preview is a labelled region and is not read out while typing; saving, undoing and errors are
 - The photo in the card is decoration, because the name stands beside it
+- After Save the focus goes to Undo, and after Undo back to the form. It never drops to the top of the page
 
 ## Wording
 
@@ -88,3 +90,11 @@ One column. A switch at the top right, Edit / Preview, shows the form or the car
 - [Profile hover card](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/card-on-hover-or-press.md) in People and avatars: Hover or press a name to see a small card with role, local time and contact buttons.
 - [Swatch picker with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
 - [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md) in Saving changes: A bar comes up with the first change: 3 unsaved changes, Discard, Save.
+
+## Tested by agents, not by people
+
+- Feel: You see your own card change while you type, so Save holds no surprise.
+- Reached 9 of 9 goals, 1.6 presses on average, ease 6.6 of 7
+- Easy: The card shows who sees what before anything is saved; One Undo puts the whole profile back
+- Hard: On a phone the form and the card are never on the screen together
+- Verdict: ship

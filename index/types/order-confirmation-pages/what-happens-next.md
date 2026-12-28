@@ -4,12 +4,12 @@
 A dated list shows every step after the order, and marks the ones you have to do.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Bookings, applications, made-to-order goods and anything that takes days and has more than one step
 - Avoid when: Downloads and other instant goods, or when you cannot stand by the dates
 - Gains: Answers the questions people phone about, each beside its date; Your own steps stand out from what the shop does; Holds goods and appointments in one list, in the order of time
-- Costs: Every date is a promise that somebody has to keep or correct; Long on a phone, and the sum comes last; Poor as proof for an employer or the tax office
+- Costs: Every date is a promise that somebody has to keep or correct; Long on a phone: items, total and receipt come after every step; A receipt is only a button at the end
 - Seen in: GOV.UK (what happens next is a required part), Citizens and visa services described by Nielsen Norman Group, Tour and food orders shown by Baymard Institute
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/what-happens-next.html (add `?state=action-needed`, `?state=later`, `?state=slipped`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/what-happens-next.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/order-confirmation-pages/previews/what-happens-next-phone.jpg)
@@ -18,11 +18,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Shop header
 2. Heading, 24 px, is the answer to "do I have to do anything?": "Order 4471 is in. Nothing to do until Saturday 9 January."
-3. One line of thanks and "Everything is paid"
+3. One line of thanks with the amount: "$183.50 is paid."
 4. Only if something is needed: a box with the question, the choices and the one filled button
 5. The list. Each step: date in bold and time at the left, a mark on a line, then title, one or two sentences, a small grey line with the fallback, and at most two small buttons
 6. Marks: filled circle = now, empty circle = the shop does it, diamond = you do it, grey circle = done
-7. Side column of 300 px: order number, items with pictures, sums
+7. Side column of 300 px: order number, items with pictures, sums, Print or save receipt
 8. Footer: keep this address, contact with opening hours
 
 ## Flow
@@ -52,7 +52,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Something needed: box above the list, the class step points up to it. The button says what it sends: "We eat everything" while no box is ticked, then "Send to the kitchen"
 - Later: done steps folded, today marked, parcel number with a button to follow it
 - Slipped: new dates, an apology in one sentence, a way out
-- Mail sent again: the line changes to when it was sent, the buttons go
+- Mail sent again: the line changes to when it was sent. Change the address stays, and gets the focus
 - One part cancelled: its steps are gone and the refund stands under the heading
 
 ## Keyboard
@@ -94,3 +94,12 @@ One column. The date moves above each title, on one line with the time, and the 
 - [Thank-you page with add-on offer](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-one-next-offer.md): After the order facts comes one extra that you add or decline with one press.
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
+
+## Tested by agents, not by people
+
+- Feel: Like a friend with a calendar: who does what, when, and what if not. Long on a phone.
+- Reached 10 of 10 goals, 0.6 presses on average, ease 6 of 7
+- Easy: Knowing at once whether anything is asked of me; Moving the class or cancelling the mugs right at its step, with Undo; A slipped date is told first, with a way out
+- Hard: Finding the receipt on a phone; Six steps to read when only one is mine
+- Still open: Every date must be kept true by somebody
+- Verdict: ship

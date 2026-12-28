@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Template picker for a new account</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { width: min(1136px, 100%); margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .top { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-8); } .top b { flex: 1; min-width: 0; }
+  .wrap h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.018em; text-wrap: balance; } .wrap h1:focus { outline: 0; }
+  .lead { margin: var(--sp-1) 0 var(--sp-5); color: var(--text-muted); max-width: 64ch; text-wrap: pretty; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-5); } .bar .ui-control { flex: 0 1 280px; margin-left: auto; min-width: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(248px, 100%), 1fr)); gap: var(--sp-4); list-style: none; margin: 0; padding: 0; }
+  .tpl { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 208px; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); text-align: left; font: inherit; cursor: pointer; transition: border-color var(--dur-1), background-color var(--dur-1); }
+  .tpl:hover { border-color: var(--text-muted); background: var(--wash-1); }
+  .tpl b { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .tpl__fit { font-size: var(--fs-13); line-height: 18px; color: var(--accent); font-weight: var(--fw-medium); }
+  .tpl ul { list-style: none; margin: var(--sp-3) 0 var(--sp-3); padding: 0; } .tpl li { display: flex; gap: var(--sp-2); padding: 5px 0; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; } .tpl li span:first-child { flex: 1; min-width: 0; } .tpl li span + span { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tpl__n { margin-top: auto; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .tpl--empty { border-style: dashed; border-color: var(--line-field); align-items: center; justify-content: center; text-align: center; gap: 2px; } .tpl--empty .ui-icon { margin-bottom: var(--sp-2); width: 24px; height: 24px; } .tpl--empty .tpl__n { margin: 0; max-width: 24ch; }
+  .none { margin: 0 0 var(--sp-5); }
+
+  .look { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--sp-8); }
+  .look h3 { margin: 0 0 var(--sp-1); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .look section + section { margin-top: var(--sp-5); }
+  .pick { list-style: none; margin: 0; padding: 0; } .pick li { border-top: 1px solid var(--line); }
+  .pick label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: var(--sp-3); align-items: center; min-height: 40px; cursor: pointer; } .pick label > span { min-width: 0; } .pick .q { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .pick .p { min-width: 56px; text-align: right; }
+  .look details { border-top: 1px solid var(--line); } .look summary { padding: 9px 0; cursor: pointer; } .look details p, .look details ol { margin: 0 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); } .look details ol { padding-left: 20px; }
+  .facts { margin: 0; padding: 0; list-style: none; } .facts li { padding: 9px 0; border-top: 1px solid var(--line); }
+
+  .used { width: min(880px, 100%); }
+  .used .ui-pagehead { margin-bottom: var(--sp-5); } .used .ui-alert { margin-bottom: var(--sp-5); }
+  .svc { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); } .svc li { display: grid; grid-template-columns: minmax(0, 1fr) 120px 116px; gap: var(--sp-4); align-items: center; padding: 8px 0; border-top: 1px solid var(--line); min-height: 52px; }
+  .svc .ok { justify-self: end; display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); white-space: nowrap; }
+  @media (max-width: 640px) {
+    .wrap { padding: var(--sp-4) var(--sp-4) var(--sp-10); } .top { margin-bottom: var(--sp-5); }
+    .bar .ui-control { flex: 1 1 100%; margin: 0; } .bar .ui-segment { flex: 1 1 100%; } .bar .ui-segment button { flex: 1; }
+    .grid { gap: var(--sp-3); } .tpl { min-height: 0; } .tpl--empty { flex-direction: row; justify-content: flex-start; text-align: left; flex-wrap: wrap; column-gap: var(--sp-3); } .tpl--empty .ui-icon { margin: 0; } .tpl--empty .tpl__n { flex: 1 1 100%; max-width: none; padding-left: 36px; }
+    .look { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .pick label { min-height: 48px; } .look summary { padding: 13px 0; }
+    .svc li { grid-template-columns: minmax(0, 1fr) 108px; row-gap: 6px; } .svc li > :first-child { grid-column: 1 / -1; } .svc .ok { justify-self: start; order: 3; min-height: 40px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap" id="choose">
+  <div class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">O</span><b class="ui-truncate">Oakline Cleaning</b></div>
+  <h1 id="h" tabindex="-1">Start with a set-up for your trade</h1>
+  <p class="lead">Each one brings services with example prices, checklists and messages. You can change all of it later.</p>
+  <div class="bar"><span class="ui-segment" role="group" aria-label="Whose set-ups" id="whose"><button aria-pressed="true" data-value="all">All trades</button><button aria-pressed="false" data-value="mine">Yours (2)</button></span>
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a trade" placeholder="Find a trade" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+  <p class="none" id="none" role="status" hidden></p>
+  <ul class="grid" id="grid"></ul>
+</main>
+<main class="wrap used" id="used" hidden>
+  <div class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">O</span><b class="ui-truncate">Oakline Cleaning</b><button class="ui-btn" id="change">Change set-up</button></div>
+  <h1 id="uh" tabindex="-1">Services</h1><p class="lead" id="ulead"></p>
+  <div class="ui-alert ui-alert--info" id="ual"><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title" id="ual-t"></p><p>Clients see a service once you have confirmed its price.</p></div><button class="ui-btn ui-btn--sm" id="okall">Confirm all</button></div>
+  <ul class="svc" id="svc"></ul>
+  <div class="ui-empty" id="uempty" hidden><i data-ui-art="files"></i><h3>No services yet</h3><p>Add the first thing you sell, or take a set-up for your trade after all.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="uadd">Add a service</button><button class="ui-btn" id="uback">See the set-ups</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="look" aria-labelledby="look-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="look-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="look" id="look-b"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Back to all</button><button class="ui-btn ui-btn--primary" id="use"></button></div>
+</dialog>
+<script>
+  const $ = (s) => document.getElementById(s), E = ui.escape, I = ui.icon, D = (n) => '$' + n.toLocaleString('en-AU');
+  const S = (t) => t.split('; ').map((x) => { const [name, len, price] = x.split(', '); return { name, len, price: +price }; });
+  const SETS = [
+    { id: 'clean', name: 'Home and office cleaning', more: 'cleaner maid housekeeping bond', fit: 'Fits your business name', s: S('Weekly home clean, 2 h, 140; End of lease clean, 5 h, 420; Office clean, 2 h 30 min, 180; Deep clean, 4 h, 340; Oven clean, 1 h, 95; Fridge clean, 45 min, 60'), c: [['Weekly home clean', ['Kitchen: benches, sink, stove top', 'Bathrooms: shower, basin, mirror', 'Floors: vacuum, then mop', 'Bins out, new liners']], ['End of lease clean', ['Photograph every room first', 'Inside cupboards and drawers', 'Window tracks and skirting boards', 'Photograph again, send to the agent']], ['Office clean', ['Desks and phones', 'Kitchenette', 'Lock up and set the alarm']]] },
+    { id: 'window', name: 'Window cleaning', more: 'glass gutters', s: S('Windows, single storey, 1 h 30 min, 160; Windows, two storeys, 2 h 30 min, 260; Shopfront, 30 min, 45; Fly screens, 45 min, 70; Gutter clean, 2 h, 220'), c: [['Before you start', ['Check ladder and ground', 'Move pot plants and furniture']], ['Shopfront', ['Glass inside and out', 'Door handles', 'Sign in with the manager']]] },
+    { id: 'garden', name: 'Gardening and lawns', more: 'landscaping mowing hedge', s: S('Lawn mowing, 45 min, 65; Hedge trimming, 2 h, 180; Garden tidy, 3 h, 240; Green waste removal, 1 h, 90; Planting day, 6 h, 540'), c: [['Lawn visit', ['Edges first', 'Mow', 'Blow paths clean', 'Close the gate']]] },
+    { id: 'elec', name: 'Electrical', more: 'electrician wiring', s: S('Call-out and first hour, 1 h, 160; Power point, 45 min, 120; Ceiling fan, 1 h 30 min, 210; Switchboard upgrade, 4 h, 1450; Safety check, 1 h, 190'), c: [['Safety check', ['Test every safety switch', 'Smoke alarms', 'Certificate to the owner']], ['Leaving a job', ['Test the circuit', 'Photograph the work']]] },
+    { id: 'plumb', name: 'Plumbing', more: 'plumber drains hot water', s: S('Call-out and first hour, 1 h, 170; Blocked drain, 1 h 30 min, 260; Tap replacement, 1 h, 190; Hot water service, 5 h, 1890'), c: [['Leaving a job', ['Water back on', 'Check for leaks after 5 minutes', 'Photograph the work']]] },
+    { id: 'hair', name: 'Hair and beauty', more: 'salon barber nails', s: S('Cut, 45 min, 75; Colour, 2 h, 190; Blow-dry, 45 min, 55; Brows, 20 min, 30; Manicure, 45 min, 60'), c: [['New client', ['Allergies and patch test', 'Photo of the result']]] },
+    { id: 'train', name: 'Personal training', more: 'fitness coach gym', s: S('First session, 1 h, 60; Session, 45 min, 85; Pack of 10 sessions, 45 min, 765; Pair session, 45 min, 110'), c: [['First session', ['Health questions', 'Goals', 'Next three dates']]] },
+    { id: 'photo', name: 'Photography', more: 'photographer weddings portraits', s: S('Portrait session, 1 h, 320; Half day event, 4 h, 980; Product photos, 2 h, 450; Extra edits, 1 h, 90'), c: [['After a shoot', ['Two copies of the files', 'First ten to the client in 2 days']]] },
+    { id: 'tutor', name: 'Tutoring', more: 'teacher lessons music', s: S('Trial lesson, 30 min, 25; Lesson, 1 h, 70; Pack of 8 lessons, 1 h, 520; Exam week, 1 h, 85'), c: [['After a lesson', ['Note on what was covered', 'Homework', 'Message to the parents']]] }];
+  const MINE = [
+    { id: 'm1', name: 'Oakline Windows', own: true, note: 'Your other business, with its own prices', s: S('Windows, single storey, 1 h 30 min, 175; Windows, two storeys, 2 h 30 min, 285; Shopfront, 30 min, 48; Gutter clean, 2 h, 235'), c: [['Before you start', ['Check ladder and ground', 'Move pot plants and furniture']]] },
+    { id: 'm2', name: 'Oakline Cleaning, old account', own: true, note: 'Saved by Tom Becker on 14 November', s: S('Weekly home clean, 2 h, 135; End of lease clean, 5 h, 410; Office clean, 2 h, 170'), c: [['Weekly home clean', ['Kitchen', 'Bathrooms', 'Floors']]] }];
+  const all = [...SETS, ...MINE], n = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
+  let whose = 'all', mine = [], from = null, cur = null;
+
+  const card = (t) => `<li><button class="tpl" data-id="${t.id}"><b>${t.name}</b>${t.fit ? `<span class="tpl__fit">${t.fit}</span>` : t.note ? `<span class="tpl__n" style="margin:0">${t.note}</span>` : ''}<ul>${t.s.slice(0, 3).map((s) => `<li><span>${s.name}</span><span>${D(s.price)}</span></li>`).join('')}</ul><span class="tpl__n">${n(t.s.length, 'service')}, ${n(t.c.length, 'checklist')}, 3 messages</span></button></li>`;
+  const empty = '<li><button class="tpl tpl--empty" data-id="empty">' + I('plus') + '<b>Start empty</b><span class="tpl__n">Add your own services, one by one</span></button></li>';
+  function draw() {
+    const q = $('find').value.trim(), pool = whose === 'mine' ? MINE : SETS, hit = pool.filter((t) => ui.matches(`${t.name} ${t.more ?? ''} ${t.s.map((s) => s.name).join(' ')}`, q));
+    $('grid').innerHTML = empty + hit.map(card).join('');
+    $('none').hidden = hit.length > 0 || !q;
+    $('none').textContent = `No set-up for “${q}”. Start empty, or clear the search and take the closest trade: you can rename everything in it.`;
+  }
+  $('find').addEventListener('input', draw);
+  $('whose').addEventListener('ui:change', (e) => { whose = e.detail.value; draw(); });
+  $('grid').addEventListener('click', (e) => { const b = e.target.closest('.tpl'); if (!b) return; if (b.dataset.id === 'empty') return take(null, []); lookInside(b.dataset.id, b); });
+
+  function lookInside(id, by) {
+    const t = cur = all.find((x) => x.id === id); $('look-t').textContent = t.name;
+    $('look-b').innerHTML = `<div><section><h3>Services</h3><ul class="pick">${t.s.map((s, i) => `<li><label><input class="ui-check" type="checkbox" checked data-i="${i}"><span>${s.name}</span><span class="q">${s.len}</span><span class="p ui-num">${D(s.price)}</span></label></li>`).join('')}</ul><p class="ui-help">${t.own ? 'These are your own prices.' : 'Example prices. You confirm each one before a client sees it.'}</p></section></div>
+      <div><section><h3>Checklists</h3>${t.c.map(([a, l]) => `<details><summary>${a}, ${n(l.length, 'step')}</summary><ol>${l.map((x) => `<li>${x}</li>`).join('')}</ol></details>`).join('')}</section>
+      <section><h3>Messages</h3>${[['The day before', `Hi Karen, we are coming tomorrow at 9:00 am for your ${t.s[0].name.toLowerCase()}.`], ['On the way', 'Hi Karen, Sofia is about 20 minutes away.'], ['Invoice', `Thanks, Karen. Here is the invoice for ${D(t.s[0].price)}, due in 7 days.`]].map(([a, b]) => `<details><summary>${a}</summary><p>${b}</p></details>`).join('')}</section>
+      <section><h3>Settings</h3><ul class="facts"><li>Invoices are due in 7 days</li></ul></section></div>`;
+    count(); ui.open('look', by);
+  }
+  const chosen = () => [...$('look-b').querySelectorAll('.ui-check:checked')].map((x) => cur.s[x.dataset.i]);
+  function count() { const k = chosen().length; $('use').textContent = k === cur.s.length ? 'Use this set-up' : k ? `Use with ${n(k, 'service')}` : 'Use without services'; }
+  $('look-b').addEventListener('change', count);
+  $('use').onclick = () => { const s = chosen(), t = cur; ui.close('look', 'use'); take(t, s); };
+
+  /* ---- after choosing: the services page, with prices to confirm ---- */
+  function take(t, s) {
+    const kept = mine.filter((x) => x.ok); from = t;
+    mine = [...kept, ...s.filter((x) => !kept.some((k) => k.name === x.name)).map((x) => ({ ...x, ok: !!t?.own }))];
+    $('choose').hidden = true; $('used').hidden = false; page(); $('uh').focus(); scrollTo(0, 0);
+    if (t && kept.length) ui.toast(`${n(kept.length, 'service')} you had confirmed ${kept.length === 1 ? 'was' : 'were'} kept`);
+  }
+  function page() {
+    const open = mine.filter((x) => !x.ok).length;
+    $('ulead').textContent = from ? `From “${from.name}”, with ${n(from.c.length, 'checklist')} and 3 messages.` : '';
+    $('ulead').hidden = !from; $('uempty').hidden = mine.length > 0; $('ual').hidden = !open; $('ual-t').textContent = `${n(open, 'example price')} to confirm`;
+    $('svc').hidden = !mine.length;
+    $('svc').innerHTML = mine.map((s, i) => `<li><span class="ui-two"><span>${E(s.name)}</span><small>${s.len}</small></span><span class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="decimal" value="${s.price || ''}" data-i="${i}" aria-label="Price of ${E(s.name)}"></span><span class="ok">${state(s, i)}</span></li>`).join('');
+  }
+  const state = (s, i) => (s.ok ? `${I('check', 'sm')}Confirmed` : `<button class="ui-btn ui-btn--sm" data-ok="${i}" aria-label="Confirm the price of ${E(s.name)}">Confirm price</button>`);
+  function mark(i) { mine[i].ok = true; const li = $('svc').children[i], had = li.contains(document.activeElement); li.lastElementChild.innerHTML = state(mine[i], i); const open = mine.filter((x) => !x.ok).length; $('ual').hidden = !open; $('ual-t').textContent = `${n(open, 'example price')} to confirm`; if (had) ($('svc').querySelector('[data-ok]') ?? $('uh')).focus(); if (!open) ui.toast('All prices are confirmed. Clients can book now.', { kind: 'good' }); }
+  $('svc').addEventListener('click', (e) => { const b = e.target.closest('[data-ok]'); if (!b) return; const f = b.closest('li').querySelector('input'); if (!mine[b.dataset.ok].price) { f.setAttribute('aria-invalid', 'true'); ui.say('Enter a price first'); return f.focus(); } mark(+b.dataset.ok); });
+  $('svc').addEventListener('change', (e) => { const i = e.target.dataset.i, v = parseFloat(e.target.value.replace(/[,$\s]/g, '')); if (v > 0) { mine[i].price = v; e.target.removeAttribute('aria-invalid'); if (!mine[i].ok) mark(+i); } else { e.target.setAttribute('aria-invalid', 'true'); ui.say('Enter a price above 0'); } });
+  $('svc').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.ui-input')) e.target.blur(); });
+  $('okall').onclick = () => { mine.forEach((s) => (s.ok = s.price > 0)); page(); $('uh').focus(); if (mine.every((s) => s.ok)) ui.toast('All prices are confirmed. Clients can book now.', { kind: 'good' }); };
+  const back = () => { $('used').hidden = true; $('choose').hidden = false; draw(); $('h').focus(); scrollTo(0, 0); };
+  $('change').onclick = back; $('uback').onclick = back;
+  $('uadd').onclick = () => { mine.push({ name: 'New service', len: '1 h', price: 0, ok: false }); page(); $('svc').querySelector('input').focus(); };
+
+  function start(s) {
+    mine = []; from = null; whose = 'all'; $('find').value = ''; $('used').hidden = true; $('choose').hidden = false; if ($('look').open) ui.close('look');
+    if (s === 'mine') whose = 'mine'; if (s === 'none') $('find').value = 'dog walking';
+    [...$('whose').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === whose)); draw();
+    if (s === 'inside') lookInside('clean'); if (s === 'used') take(SETS[0], SETS[0].s); if (s === 'empty') take(null, []);
+  }
+  document.addEventListener('ui:state', () => start(ui.state)); addEventListener('load', () => start(ui.state)); draw();
+</script>
+</body>
+</html>

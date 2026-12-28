@@ -15,7 +15,11 @@
     "booking confirmation",
     "outcome page",
     "application sent",
-    "order status page"
+    "order status page",
+    "order confirmation page",
+    "payment pending",
+    "order status",
+    "post-purchase page"
   ],
   "tags": [
     "checkout",
@@ -33,12 +37,17 @@
     {
       "if": "It is paid and people mainly need proof: a shop, a fee, a donation",
       "use": "receipt-confirmation",
-      "because": "Number, items, tax and address stand on one sheet that prints as it looks. The safe default."
+      "because": "Number, items, tax and address stand on one sheet, and the first button prints it. The safe default."
     },
     {
       "if": "It takes days, or the customer still has something to do",
       "use": "what-happens-next",
-      "because": "Each date says who acts, and what to do if it does not happen. That answers what people would otherwise phone about."
+      "because": "The heading says whether anything is asked of you. Each date says who acts, and what to do if it does not happen."
+    },
+    {
+      "if": "A parcel travels and people will look again until it is there",
+      "use": "confirmation-that-becomes-tracking",
+      "because": "The heading always has the newest arrival day, at one address from the first minute until it is there."
     },
     {
       "if": "They bought something to show or open: a class, an event, a trip, a file",
@@ -49,11 +58,6 @@
       "if": "The money is not certain yet: bank transfer, slow card check, approval",
       "use": "payment-pending-page",
       "because": "It says that it is not finished and that nobody should pay twice. Show it first, then one of the other pages."
-    },
-    {
-      "if": "A parcel travels and people will look again until it is there",
-      "use": "confirmation-that-becomes-tracking",
-      "because": "One address from the first minute to the day it arrives, with no second page to find."
     },
     {
       "if": "One extra still fits the same order, or a guest should get an account",
@@ -73,23 +77,31 @@
     "rows": {
       "receipt-confirmation": [
         "The receipt, as one sheet",
-        "Best: prints as it looks",
+        "Best: first button prints it",
         "Little: only the arrival days",
-        "Same sheet, for years",
+        "Same sheet, no news",
         "Nothing after the sale",
         "Sheet in one column"
       ],
       "what-happens-next": [
         "Dated steps and who acts",
-        "Weak: totals at the side",
+        "Fair: receipt button comes last",
         "Best: most steps have a fallback",
         "Good: done steps fold away",
         "Every single date",
         "Long: steps first, sums last"
       ],
+      "confirmation-that-becomes-tracking": [
+        "Five stages and the latest news",
+        "Fair: receipt button below the news",
+        "Fair: change address, get texts",
+        "Best while the parcel travels",
+        "A feed from the courier",
+        "Stages become an upright list"
+      ],
       "confirmation-with-ticket": [
         "Codes to show at the door",
-        "Good for entry",
+        "Entry first, receipt at the end",
         "Good: where, when, what to bring",
         "Best on the day itself",
         "Day, place and ticket holders",
@@ -97,25 +109,17 @@
       ],
       "payment-pending-page": [
         "What still has to be paid",
-        "None, and it says so",
+        "None until the money arrives",
         "Good: one thing, one deadline",
         "Good: always the present state",
         "A check that notices the money",
         "Copy buttons for the bank app"
       ],
-      "confirmation-that-becomes-tracking": [
-        "Five stages and the latest news",
-        "Fair: sums further down",
-        "Fair: change address, get texts",
-        "Best while the parcel travels",
-        "A feed from the courier",
-        "Stages become an upright list"
-      ],
       "confirmation-with-one-next-offer": [
         "One extra to add or decline",
-        "Fair: a plain item list",
-        "One question, then nothing",
-        "The offer ends by itself",
+        "Fair: receipt button after the offer",
+        "One question, no other steps",
+        "Keeps your answer, little news",
         "Stock, deadline and saved card",
         "Facts and offer come first"
       ]
@@ -136,7 +140,9 @@
     "Saying \"thank you, all done\" while the bank is still thinking. Say what is known, and what is awaited.",
     "A page that only lives in the session. A reload shows an empty basket or, worse, orders again.",
     "Only \"check your email\". The address may be wrong, so write it out and let people correct it here.",
-    "A big tick and a thank-you, with the number, the date and the sum below the first screen.",
+    "A big tick and a thank-you, with the number, the date and the sum below the first screen. One line of text holds all three.",
+    "No receipt on a page that leads with something else. People still need proof, so keep a print button under the total.",
+    "Asking for the full amount again after a part has arrived. Every bank box shows only what is still missing.",
     "Dates that nobody looks after. A missed date with no word about it costs more trust than no date.",
     "Hiding that a part failed under a general success. Say which part, what happens to the money and what the choices are.",
     "Three banners, a newsletter, an app and a survey at once. After the facts there is room for one question.",
@@ -257,10 +263,10 @@
         "gains": [
           "Doubles as proof: no attachment to look for",
           "Everything people check after paying is in one place, in the order of a paper receipt",
-          "Needs no data after the sale, so it can never be out of date"
+          "Needs no data after the sale"
         ],
         "costs": [
-          "Says little about what happens now",
+          "Says nothing about how the order is going, today or next week",
           "Reads like paperwork, not like a welcome",
           "A long order pushes address and tax off the first screen"
         ]
@@ -307,7 +313,7 @@
           "Paid: as described",
           "Guest: the account offer stands under the sheet, never above it",
           "Mail wrong: \"It is paid and safe with us. Only the email did not get through.\" and the field",
-          "Opened again: other heading, same sheet, no thank-you",
+          "Opened again or reloaded: other heading, same sheet, no thank-you",
           "Part failed: struck line, refund, new total, one alternative",
           "Many items: the table grows, sums and addresses follow; in print the table head repeats on each page"
         ],
@@ -394,8 +400,8 @@
         ],
         "costs": [
           "Every date is a promise that somebody has to keep or correct",
-          "Long on a phone, and the sum comes last",
-          "Poor as proof for an employer or the tax office"
+          "Long on a phone: items, total and receipt come after every step",
+          "A receipt is only a button at the end"
         ]
       },
       "seenIn": [
@@ -407,11 +413,11 @@
         "anatomy": [
           "Shop header",
           "Heading, 24 px, is the answer to \"do I have to do anything?\": \"Order 4471 is in. Nothing to do until Saturday 9 January.\"",
-          "One line of thanks and \"Everything is paid\"",
+          "One line of thanks with the amount: \"$183.50 is paid.\"",
           "Only if something is needed: a box with the question, the choices and the one filled button",
           "The list. Each step: date in bold and time at the left, a mark on a line, then title, one or two sentences, a small grey line with the fallback, and at most two small buttons",
           "Marks: filled circle = now, empty circle = the shop does it, diamond = you do it, grey circle = done",
-          "Side column of 300 px: order number, items with pictures, sums",
+          "Side column of 300 px: order number, items with pictures, sums, Print or save receipt",
           "Footer: keep this address, contact with opening hours"
         ],
         "flow": [
@@ -438,7 +444,7 @@
           "Something needed: box above the list, the class step points up to it. The button says what it sends: \"We eat everything\" while no box is ticked, then \"Send to the kitchen\"",
           "Later: done steps folded, today marked, parcel number with a button to follow it",
           "Slipped: new dates, an apology in one sentence, a way out",
-          "Mail sent again: the line changes to when it was sent, the buttons go",
+          "Mail sent again: the line changes to when it was sent. Change the address stays, and gets the focus",
           "One part cancelled: its steps are gone and the refund stands under the heading"
         ],
         "keyboard": [
@@ -508,6 +514,131 @@
       ]
     },
     {
+      "id": "confirmation-that-becomes-tracking",
+      "name": "Confirmation that becomes order tracking",
+      "usefulness": 70,
+      "idea": "The thank-you page later shows packing, shipping and delivery at the same address.",
+      "bestFor": "Goods that travel, above all when people look several times and order as guests",
+      "avoidWhen": "Services without stages, or when nobody records packing and sending",
+      "tradeoffs": {
+        "gains": [
+          "One link to keep from the first minute to the parcel at the door",
+          "The heading answers \"when does it come?\" every time",
+          "Changes and problems start where people already look"
+        ],
+        "costs": [
+          "Needs a steady feed from packing and the carrier; a page that stands still worries people",
+          "An open link needs a second check before it shows an address",
+          "Appointments in the same order fit badly into the stages"
+        ]
+      },
+      "seenIn": [
+        "Shopify order status page",
+        "Parcel and visa trackers described by Nielsen Norman Group"
+      ],
+      "spec": {
+        "anatomy": [
+          "Shop header",
+          "Heading, 24 px, with the arrival day. First visit: \"Thank you, Noor. Your mugs arrive Wed 6 to Fri 8 January.\"",
+          "One line: order placed, the amount paid, and where the link went; later the time window or what happened",
+          "One action at the right when there is one: track with the courier, or something is wrong with it",
+          "Notice, only when late",
+          "Five stages in a row with a date each: Ordered, Packed, Shipped, Out for delivery, Delivered",
+          "Left: \"Everything so far\", newest first, time and event. Then the items, sums and Print or save receipt",
+          "Right, 340 px: where it goes with Change address, the class as its own block, a mobile number for texts",
+          "Footer: \"This page is the only link you need\" with Copy the link"
+        ],
+        "flow": [
+          "Right after paying, the person sees the arrival days and that the first stage is reached",
+          "Until packing they can change the address. The change shows up in the list of events",
+          "They leave a mobile number, or do nothing and get two mails: when it leaves and when it arrives",
+          "Any later visit through the mail or a bookmark: the heading has the newest day, the list the newest event",
+          "It arrives: where it was left, when and who took it. \"Something is wrong with it\" offers damaged, not here, send back",
+          "Somebody else opens the link: progress and items only. The postcode of the delivery shows the rest"
+        ],
+        "behaviour": [
+          "The heading is written from the newest known arrival: a span, then a day, then a time window, then the place it was left",
+          "Dates ahead are the plan, dates behind are facts. A changed date shows the old one as well: \"Mon 11 Jan, was 8 Jan\"",
+          "Events are in plain words; codes of the carrier are translated or left out",
+          "Late: say it before they ask, give the new day, name the day on which you replace it without being asked, and offer the money back",
+          "Money back instead of waiting: the stages, the courier button and the texts go, the refund becomes a line in the sums, and a toast has Undo",
+          "The address can be changed until packing. After that the page says why not, and who can",
+          "Things that do not travel are not forced into the stages. The class has a block of its own with its date",
+          "The link holds a long random part, not only the order number. Without the postcode it shows no name, address, price or parcel number. The field counts down five tries, then closes for an hour and gives the phone number",
+          "After delivery the page stays as it is. Three months later it becomes the receipt",
+          "The address the mail went to is always written out, with \"Not right? Change it\" behind it. That opens a small dialog; saving sends the mail again to the new address and changes it on the whole page"
+        ],
+        "states": [
+          "Just ordered: first stage, plan dates, address can be changed",
+          "Sent: day and window, link to the carrier, address locked",
+          "Late: notice, amber mark, old and new day, money back",
+          "Delivered: where and with whom, report a problem",
+          "Problem reported: what you do about it and until when they hear",
+          "Opened by somebody else: progress only, postcode field",
+          "Several parcels: one set of stages per parcel, the heading speaks for the last one"
+        ],
+        "keyboard": [
+          "Tab: main action, notice, receipt, address, calendar, mobile number, copy the link",
+          "Enter in the postcode or mobile field: send",
+          "Escape in a dialog: close it, the focus goes back to the button"
+        ],
+        "phone": "The five stages turn into a short upright list with the dates at the right edge, about 170 px high, so the newest event is still on the first screen. The main action is full width under the heading. Items, address and class follow.",
+        "a11y": [
+          "Stages are an ordered list with aria-current=\"step\" on the present one, and \"done\" as hidden text",
+          "Late is said in the heading and the notice, the amber mark only repeats it",
+          "Showing the whole order moves the focus to the heading and is announced",
+          "Refresh quietly: announce only a new heading"
+        ],
+        "copy": [
+          "Say where the thing is, not what the system did: \"Left with the neighbour at number 16\"",
+          "Quote the source for a promise that is not yours: \"Between 9 am and 1 pm, says the courier\"",
+          "Never \"delivered\" when it is only \"out for delivery\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "status-trackers/live-until-the-door",
+          "how": "On the last day a live card on the lock screen with the stage and the time window."
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The arrival time only, and a tap on the wrist when it is there."
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "A line in a corner for ten seconds: \"Your parcel is at the door\"."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Your mugs come tomorrow between 9 and 1.\" The newest news, nothing older."
+        }
+      ],
+      "alternatives": [
+        "what-happens-next",
+        "receipt-confirmation",
+        "status-trackers/live-until-the-door",
+        "status-trackers/it-is-late",
+        "order-history-pages/open-orders-then-past"
+      ],
+      "states": [
+        "default",
+        "sent",
+        "late",
+        "delivered",
+        "other-device"
+      ],
+      "height": 920,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "logistics"
+      ]
+    },
+    {
       "id": "confirmation-with-ticket",
       "name": "Confirmation with ticket or download",
       "usefulness": 63,
@@ -522,7 +653,7 @@
         ],
         "costs": [
           "The link is worth money, so sharing and copying need rules",
-          "Other things in the order get little attention",
+          "Other things in the order, their arrival day and the receipt come last",
           "Needs a plan for a door without a connection"
         ]
       },
@@ -534,11 +665,11 @@
         "anatomy": [
           "Shop header",
           "Heading, 24 px, with day and time: \"You are in on Saturday 9 January, 10 am\"",
-          "One line: paid, and where the tickets went as well",
+          "One line: paid, the amount, and where the tickets went as well",
           "Actions at the right: Add to calendar (filled), Print or save tickets",
           "One ticket per person, two in a row. Left part: name, what, when, and what can be done with it. Right part, behind a dashed line: the code, 128 px on white, and the same number in letters",
           "\"Before you come\": place and how to find the door, when it opens and how late is too late, what to bring, until when to cancel",
-          "\"Also in order 4471\": the other goods, their arrival, sums",
+          "\"Also in order 4471\": the other goods, their arrival, sums, Print or save receipt",
           "Footer with contact"
         ],
         "flow": [
@@ -550,12 +681,12 @@
         ],
         "behaviour": [
           "The code sits on a white field in every theme, with a margin of at least 2 modules, or readers fail on dark screens",
-          "The text form of the code (4471-A) is always there for a broken reader or a cracked screen",
+          "A ticket that is taken back gets a new code and a new letter (4471-B becomes 4471-C). The text form of the code (4471-A) is always there for a broken reader or a cracked screen",
           "From 12 hours before, the page switches to the day: way, parking, phone number for being late. Store it on the device then, so that it opens without a connection",
           "A forwarded ticket shows name, time and place, never the price or the other goods",
           "Until a name is given the ticket says \"Your guest\" and is valid anyway",
           "Moved by the organiser: the tickets already carry the new day, a notice asks whether it suits, and refund is one press with the full amount on the button. Not answering means keeping the new day",
-          "Cancelled by the customer: tickets go away at once, Undo stands in a toast, and the line below the heading says what goes back and that the other goods still come",
+          "Cancelled by the customer: tickets go away at once, Undo stands in a toast, the refund becomes a line in the sums, and the line below the heading says what goes back and that the other goods still come",
           "For a file or a key: the same place holds the download button with size and format, or the key with Copy, and how often and until when it can be fetched",
           "The page has its own lasting address. The payment answer redirects to it, so reloading, Back and a bookmark only read the order and never place it again"
         ],
@@ -568,7 +699,7 @@
           "Cancelled: no tickets, refund with a date"
         ],
         "keyboard": [
-          "Tab: Add to calendar, Print, then the action of each ticket",
+          "Tab: Add to calendar, Print, then the action of each ticket, the receipt last",
           "Enter in the send form: send",
           "Escape in a dialog: close it, the focus goes back to the button. After sending it goes to Take it back"
         ],
@@ -582,7 +713,7 @@
         "copy": [
           "Heading: that you are in, and when. Not \"booking confirmed\"",
           "\"Take it back\" and \"no longer works\" instead of \"revoke\"",
-          "Say how late is too late in clock times: \"We start at 10:05 and let you in until 10:20\""
+          "Say how late is too late in clock times: \"The class starts at 10:00, latest entry is 10:20\""
         ]
       },
       "equivalents": [
@@ -644,7 +775,8 @@
         "costs": [
           "Something has to watch the bank and update page and mail",
           "Goods are held for people who never pay",
-          "No feeling of being done"
+          "No feeling of being done",
+          "No proof to print until the money is in"
         ]
       },
       "seenIn": [
@@ -658,7 +790,7 @@
           "One line: that it is not paid yet, and until when things are held",
           "Bank details in one box. Top: the exact amount, 32 px. Then reference with \"This is how we know that it is yours\", account name, bank code, account number. Each has its own Copy",
           "Buttons: \"I have sent it\" (filled) and \"Pay by card instead\"",
-          "Two or three facts with icons: how long it takes, where the same details went",
+          "Three or four facts with icons: how long it takes, when things arrive once it is paid, where the same details went",
           "Side column of 300 px: order number, held until, items, and the sum labelled with its state (To pay, On its way, Being checked, Paid)",
           "Footer: this address always shows how things stand, and contact"
         ],
@@ -666,7 +798,7 @@
           "The person copies amount, reference and account into the banking app, one press each",
           "They press \"I have sent it\". The heading becomes \"We are waiting for your bank\", the details fold away behind a link, and the page says not to pay or order again and that it can be closed",
           "The page looks for the money by itself. \"Check now\" looks once more and writes the time of the last look",
-          "The money comes: heading \"Paid. Order 4471 is confirmed.\", with arrival, class and receipt. A mail says the same",
+          "The money comes: heading \"Paid. Order 4471 is confirmed.\", with arrival, class and Print or save receipt. A mail says the same",
           "Or they change to card. A small dialog names amount and card, and warns about a transfer that is already on its way",
           "A refused payment offers the ways to pay again with the basket untouched"
         ],
@@ -676,7 +808,7 @@
           "Ask the payment service every 5 seconds in the first minute, then every minute, and stop after 15 minutes; the mail takes over. Fall back to the button if the page was asleep",
           "Card check longer than a minute: keep the page, say that it goes on without it",
           "Copy buttons copy the plain value: 183.50 without the sign, numbers without spaces",
-          "Too little arrived: the same box with only the missing amount, what came and when, and the option to drop something so that nothing more is due",
+          "Too little arrived: the same box with only the missing amount, also after \"I have sent the rest\", what came and when, and the option to drop something so that nothing more is due",
           "Paid twice: say it before they notice, say when the second payment is back, and that there is one order",
           "Time is up: goods are released, the order closes by itself, one button puts everything back in the basket. Money that comes later goes back or opens the order again",
           "The deadline is a day and a time, and a weekend or a holiday in between is counted in",
@@ -760,130 +892,6 @@
       ]
     },
     {
-      "id": "confirmation-that-becomes-tracking",
-      "name": "Confirmation that becomes order tracking",
-      "usefulness": 59,
-      "idea": "The thank-you page later shows packing, shipping and delivery at the same address.",
-      "bestFor": "Goods that travel, above all when people look several times and order as guests",
-      "avoidWhen": "Services without stages, or when nobody records packing and sending",
-      "tradeoffs": {
-        "gains": [
-          "One link to keep from the first minute to the parcel at the door",
-          "The heading answers \"when does it come?\" every time",
-          "Changes and problems start where people already look"
-        ],
-        "costs": [
-          "Needs a steady feed from packing and the carrier; a page that stands still worries people",
-          "An open link needs a second check before it shows an address",
-          "Appointments in the same order fit badly into the stages"
-        ]
-      },
-      "seenIn": [
-        "Shopify order status page",
-        "Parcel and visa trackers described by Nielsen Norman Group"
-      ],
-      "spec": {
-        "anatomy": [
-          "Shop header",
-          "Heading, 24 px, with the arrival day. First visit: \"Thank you, Noor. Your mugs arrive Wed 6 to Fri 8 January.\"",
-          "One line: order placed and where the link went; later the time window or what happened",
-          "One action at the right when there is one: track with the courier, or something is wrong with it",
-          "Notice, only when late",
-          "Five stages in a row with a date each: Ordered, Packed, Shipped, Out for delivery, Delivered",
-          "Left: \"Everything so far\", newest first, time and event. Then the items and sums",
-          "Right, 340 px: where it goes with Change address, the class as its own block, a mobile number for texts",
-          "Footer: \"This page is the only link you need\" with Copy the link"
-        ],
-        "flow": [
-          "Right after paying, the person sees the arrival days and that the first stage is reached",
-          "Until packing they can change the address. The change shows up in the list of events",
-          "They leave a mobile number, or do nothing and get two mails: when it leaves and when it arrives",
-          "Any later visit through the mail or a bookmark: the heading has the newest day, the list the newest event",
-          "It arrives: where it was left, when and who took it. \"Something is wrong with it\" offers damaged, not here, send back",
-          "Somebody else opens the link: progress and items only. The postcode of the delivery shows the rest"
-        ],
-        "behaviour": [
-          "The heading is written from the newest known arrival: a span, then a day, then a time window, then the place it was left",
-          "Dates ahead are the plan, dates behind are facts. A changed date shows the old one as well: \"Mon 11 Jan, was 8 Jan\"",
-          "Events are in plain words; codes of the carrier are translated or left out",
-          "Late: say it before they ask, give the new day, name the day on which you replace it without being asked, and offer the money back",
-          "The address can be changed until packing. After that the page says why not, and who can",
-          "Things that do not travel are not forced into the stages. The class has a block of its own with its date",
-          "The link holds a long random part, not only the order number. Without the postcode it shows no name, address, price or parcel number. Five wrong tries close it for an hour",
-          "After delivery the page stays as it is. Three months later it becomes the receipt",
-          "The address the mail went to is always written out, with \"Not right? Change it\" behind it. That opens a small dialog; saving sends the mail again to the new address and changes it on the whole page"
-        ],
-        "states": [
-          "Just ordered: first stage, plan dates, address can be changed",
-          "Sent: day and window, link to the carrier, address locked",
-          "Late: notice, amber mark, old and new day",
-          "Delivered: where and with whom, report a problem",
-          "Problem reported: what you do about it and until when they hear",
-          "Opened by somebody else: progress only, postcode field",
-          "Several parcels: one set of stages per parcel, the heading speaks for the last one"
-        ],
-        "keyboard": [
-          "Tab: main action, notice, address, calendar, mobile number, copy the link",
-          "Enter in the postcode or mobile field: send",
-          "Escape in a dialog: close it, the focus goes back to the button"
-        ],
-        "phone": "The five stages turn into a short upright list with the dates at the right edge, about 160 px high, so the newest event is still on the first screen. The main action is full width under the heading. Items, address and class follow.",
-        "a11y": [
-          "Stages are an ordered list with aria-current=\"step\" on the present one, and \"done\" as hidden text",
-          "Late is said in the heading and the notice, the amber mark only repeats it",
-          "Showing the whole order moves the focus to the heading and is announced",
-          "Refresh quietly: announce only a new heading"
-        ],
-        "copy": [
-          "Say where the thing is, not what the system did: \"Left with the neighbour at number 16\"",
-          "Quote the source for a promise that is not yours: \"Between 9 am and 1 pm, says the courier\"",
-          "Never \"delivered\" when it is only \"out for delivery\""
-        ]
-      },
-      "equivalents": [
-        {
-          "formFactor": "phone",
-          "ref": "status-trackers/live-until-the-door",
-          "how": "On the last day a live card on the lock screen with the stage and the time window."
-        },
-        {
-          "formFactor": "watch",
-          "ref": "",
-          "how": "The arrival time only, and a tap on the wrist when it is there."
-        },
-        {
-          "formFactor": "tv",
-          "ref": "",
-          "how": "A line in a corner for ten seconds: \"Your parcel is at the door\"."
-        },
-        {
-          "formFactor": "voice",
-          "ref": "",
-          "how": "\"Your mugs come tomorrow between 9 and 1.\" The newest news, nothing older."
-        }
-      ],
-      "alternatives": [
-        "what-happens-next",
-        "receipt-confirmation",
-        "status-trackers/live-until-the-door",
-        "status-trackers/it-is-late",
-        "order-history-pages/open-orders-then-past"
-      ],
-      "states": [
-        "default",
-        "sent",
-        "late",
-        "delivered",
-        "other-device"
-      ],
-      "height": 920,
-      "width": "full",
-      "apps": [
-        "commerce",
-        "logistics"
-      ]
-    },
-    {
       "id": "confirmation-with-one-next-offer",
       "name": "Thank-you page with add-on offer",
       "usefulness": 46,
@@ -899,7 +907,8 @@
         "costs": [
           "One offer too many and the thanks turn into an advert",
           "Charging a stored card needs consent, a limit and an easy way back",
-          "Orders must wait a while before packing"
+          "Orders must wait a while before packing",
+          "The receipt and the item list slip below the first screen"
         ]
       },
       "seenIn": [
@@ -913,7 +922,7 @@
           "Strip with three facts: paid and with what, when the goods arrive, when the class is",
           "The offer in one box: picture at the left, 240 px; a question as its title; one sentence why it fits; price and what it does not cost (\"no extra delivery cost\"); Add for $24.00 (the only filled button) and No, thanks, side by side in the same size",
           "Under the buttons: which card is charged at once, and until when it can be taken out",
-          "The order with pictures and sums",
+          "The order with pictures, sums and Print or save receipt",
           "Footer: addresses, keep this page, contact"
         ],
         "flow": [
@@ -944,7 +953,7 @@
           "Guest: the account is the offer"
         ],
         "keyboard": [
-          "Tab: change the mail address, Add, No, thanks",
+          "Tab: change the mail address, Add, No, thanks, receipt",
           "After an answer the focus goes to the line that replaces the box, then to its button",
           "Enter in the password field: save the account",
           "Escape in a dialog: close it, the focus goes back to the button"

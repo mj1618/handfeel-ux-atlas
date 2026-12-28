@@ -4,12 +4,12 @@
 Events sit left to right on a date scale, so gaps between them are visible.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Milestones of an order, contract or project, and a year at a glance.
 - Avoid when: Events have long texts, or there are dozens a day: use a vertical one.
 - Gains: Long waits and busy weeks are seen at once; Past, today and planned on one line; A whole year fits on one screen
-- Costs: Room for a few words per event only; Labels collide, so crowded events become numbers; Weak on a phone
+- Costs: Milestones only: the very latest small event is not on it; Room for a few words per event; Weak on a phone; Labels collide, so crowded events become numbers
 - Seen in: SAP UI5 Web Components, horizontal layout, vis.js Timeline
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/horizontal-timeline.html (add `?state=quarter`, `?state=year`, `?state=few`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/horizontal-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/horizontal-timeline-phone.jpg)
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. It opens on Month with today at about a third, and the latest event chosen
 2. Press a dot or its label: the card shows it
-3. Press a numbered dot: the card lists its first 4 events and offers "Zoom in on these 4"
+3. Press a numbered dot: the card lists its first 4 events and offers "Zoom in on these 4", which goes to the scale that pulls them apart
 4. Next goes to the following event. If it is outside, the scale moves just far enough
 5. Change to Year: the chosen event stays in view
 
@@ -37,9 +37,10 @@ Rebuild it with the product's own components. Not tested yet.
 - Places on the line are true to the date. Dots move apart only as far as needed to press them.
 - Dots closer than 22 px join into one with a number, 40 px on a phone. Happened and planned never join.
 - Labels are at most 150 px wide and two lines plus the date.
-- A label that reaches over later dots goes one row higher than their labels, so no stem crosses words. After 4 rows the label is left out and the dot stays.
+- A label that reaches over later dots goes one row higher than their labels, so no stem crosses words. The line grows to 6 rows of labels. A dot within 76 px of the right edge has no label.
 - Earlier and Later move by most of a screen and stop at the first and last event.
 - Only milestones go in. Notes and small system events do not.
+- The chosen dot takes the accent colour. A chosen event that is only planned stays an open dot.
 
 ## States
 
@@ -83,3 +84,12 @@ Labels go away: a scale with dots of 44 px, and the card with Previous and Next 
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md): Planned events stand above a Now line and move below it when done.
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
 - [Company history timeline](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-history-timeline.md) in About pages: The years run down the page, each with a title, a short text and often a picture.
+
+## Tested by agents, not by people
+
+- Feel: Shows the rhythm of a customer in one picture. Good for dates and gaps, poor for detail.
+- Reached 6 of 8 goals, 0.8 presses on average, ease 5 of 7
+- Easy: Past, today and planned are told apart at once; The year view shows the quiet months without reading
+- Hard: Small events are left out, so it cannot say what happened last; On a phone it is a row of dots, read one card at a time
+- Still open: At 390 px the vertical timeline is the better choice; Labels near Today cover parts of the Today line in the quarter view
+- Verdict: ship-with-caveats

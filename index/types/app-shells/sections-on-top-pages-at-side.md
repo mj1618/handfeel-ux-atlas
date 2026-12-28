@@ -85,8 +85,8 @@ The bar has Menu, the area name and search. Once the title has scrolled away the
 
 ## Tested by agents, not by people
 
-- Feel: Tidy once you know the areas. Each short list is quick, but you first have to know where a page lives.
-- Reached 9 of 10 goals, 2.1 presses on average, ease 5.4 of 7
-- Easy: An area opens on the page you left in it, also a half-made order; Never more than a handful of pages to read
-- Hard: One press more than a plain sidebar for a page in another area, on both widths; A page in another area is out of sight until you open that area
+- Feel: Short lists and a good memory: an area is as you left it. You first have to know which area a page is in.
+- Reached 9 of 10 goals, 2 presses on average, ease 5.4 of 7
+- Easy: Going between two areas and finding both as they were; Reading a sidebar of three or four rows
+- Hard: Three presses to a page in another area on a phone; Bar and sidebar always take their space; Knowing whether suppliers are in Stock or in Money
 - Verdict: ship

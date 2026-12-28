@@ -38,7 +38,7 @@ Rebuild it with the product's own components.
 - Every change is saved within a second: Saving, then Saved. After publishing: Saved, not published yet
 - Undo covers everything, up to 100 steps. Letters typed in one field count as one step
 - Leaving asks nothing, because nothing is unsaved. Only Publish asks
-- Hide the tools removes the bar and both panels. A small button Show the tools stays at the top right
+- Hide the tools removes the bar and both panels. A small button Show the tools stays at the top right. There is no such button on a phone, where the panels are closed anyway
 - Zoom starts at the width that fits and follows the window until the person chooses a value
 - Offline: changes are kept on the device, the bar says so, and Publish is off with the reason
 - From 861 to 1080 px the panels are 184 and 264 px, and the zoom buttons are gone
@@ -95,9 +95,9 @@ The page fits the width. Below it two buttons, Sections and Settings, each open 
 
 ## Tested by agents, not by people
 
-- Feel: A proper workbench on a computer: the result is big and changes as you type. On a phone it is for small corrections.
-- Reached 10 of 10 goals, 2.7 presses on average, ease 5.1 of 7
-- Easy: One press hides all tools, one brings them back; Every change shows at once in the page; Undo and saving need no thought
-- Hard: Everything else in the product is two to six presses away; On a phone the panel covers the lower half and the page text is tiny
-- Still open: Minor: on a phone the whole page is shown at reading width, so its text is very small, and there are no zoom buttons.
+- Feel: A desk with everything around the document. Changes show as you type. On a phone the page is a small picture.
+- Reached 9 of 10 goals, 3.2 presses on average, ease 4.7 of 7
+- Easy: Seeing the result while changing it; Clearing the screen with one press; Undoing a change, also after leaving and coming back
+- Hard: Reading the document on a phone, where its text is very small; Getting to the rest of the product
+- Still open: Minor: on a phone the whole page is shown at once, so its text is very small, and there are no zoom buttons.; Minor: on a phone the field for the name of the price list is 32 px high.
 - Verdict: ship-with-caveats

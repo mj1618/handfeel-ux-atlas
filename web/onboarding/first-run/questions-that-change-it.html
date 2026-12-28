@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding questions with live preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ask { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 100dvh; background: var(--surface); }
+  .ask__q { display: flex; flex-direction: column; padding: var(--sp-6) var(--sp-8); max-width: 560px; width: 100%; justify-self: end; }
+  .ask__top { display: flex; align-items: center; gap: var(--sp-3); min-height: 32px; margin-bottom: var(--sp-10); }
+  .ask__top b { flex: 1; min-width: 0; }
+  .ask__count { margin: 0 0 var(--sp-1); color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+  .ask h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; } .ask h1:focus { outline: 0; }
+  .ask__why { margin: var(--sp-1) 0 var(--sp-5); color: var(--text-muted); text-wrap: pretty; }
+  .opts { display: grid; gap: var(--sp-2); }
+  .opts .ui-choice--card { align-items: center; padding: 10px 14px; min-height: 56px; }
+  .opts .ui-choice__text { flex: 1; min-width: 0; } .opts .ui-choice__text b { font-weight: var(--fw-medium); }
+  .own { padding: var(--sp-1) 0 var(--sp-2) 42px; }
+  .ask__foot { display: flex; align-items: center; gap: var(--sp-2); margin-top: auto; padding-top: var(--sp-6); } .ask__foot .is-gap { flex: 1; }
+
+  .ask__p { display: flex; flex-direction: column; justify-content: center; gap: var(--sp-3); min-width: 0; padding: var(--sp-8); background: var(--bg); border-left: 1px solid var(--line); }
+  .ask__p > div, .ask__p > p { width: 100%; max-width: 760px; }
+  .cap { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); min-height: 40px; text-wrap: pretty; } .cap b { color: var(--text); font-weight: var(--fw-medium); }
+  .capt { margin: 0; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
+
+  /* The small copy of the product. The finished workspace uses the same parts at full size. */
+  .mini { display: grid; grid-template-columns: 176px minmax(0, 1fr); min-height: 468px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+  .mini__side { padding: var(--sp-3) var(--sp-2); background: var(--bg); border-right: 1px solid var(--line); min-width: 0; }
+  .mini__name { display: flex; align-items: center; gap: 8px; padding: 2px 6px 10px; font-weight: var(--fw-strong); font-size: var(--fs-13); min-width: 0; }
+  .mini__nav { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+  .mini__nav li { display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 8px; border-radius: var(--r-md); font-size: var(--fs-13); min-width: 0; }
+  .mini__nav li > span { min-width: 0; overflow-wrap: anywhere; } .mini__nav .ui-icon { color: var(--text-muted); width: 16px; height: 16px; flex: none; }
+  .mini__nav li.is-here { background: var(--wash-2); font-weight: var(--fw-medium); } .mini__more { display: none !important; }
+  .mini__main { padding: var(--sp-5); display: grid; align-content: start; gap: var(--sp-5); min-width: 0; container-type: inline-size; }
+  .mini__main h2, .mini__main h3 { margin: 0; font-weight: var(--fw-strong); } .mini__main h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } .mini__main h3 { font-size: var(--fs-14); line-height: 20px; margin-bottom: var(--sp-1); }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: 9px 0; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; }
+  .rows li > :first-child { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rows small { display: block; color: var(--text-muted); font-size: inherit; } .rows .end { white-space: nowrap; }
+  .is-new { border-radius: var(--r-md); background: var(--wash-accent) !important; box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 45%, var(--surface)); }
+  .mini__main .is-new { box-shadow: 0 0 0 8px var(--wash-accent), 0 0 0 9px color-mix(in oklab, var(--accent) 45%, var(--surface)); border-radius: 1px; }
+  @media (prefers-reduced-motion: no-preference) { .is-fresh .is-new { animation: come var(--dur-3) var(--ease-out); } @keyframes come { from { opacity: 0; translate: 0 6px; } } }
+
+  .ready .ui-main { display: flex; flex-direction: column; } .ready__in { padding: var(--sp-6) var(--sp-8) var(--sp-12); display: grid; gap: var(--sp-6); align-content: start; max-width: 960px; width: 100%; }
+  .ready__in h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; } .ready__in h1:focus { outline: 0; }
+  .ready .rows li { font-size: var(--fs-14); line-height: 20px; padding: 12px 0; grid-template-columns: 80px minmax(0, 1fr) auto; } .ready .mini__main { padding: 0; gap: var(--sp-8); } .ready .mini__main > h2 { display: none; } .ready .mini__main h3 { font-size: var(--fs-16); }
+
+  @media (max-width: 860px) {
+    .ask { grid-template-columns: minmax(0, 1fr); align-content: start; grid-template-rows: auto 1fr; }
+    .ask__p { order: -1; border: 0; border-bottom: 1px solid var(--line); padding: var(--sp-3) var(--sp-4); gap: var(--sp-2); }
+    .ask__p > div, .ask__p > p { margin-inline: auto; } .capt { display: none; }
+    .ask__q { padding: var(--sp-4); max-width: 792px; justify-self: center; } .ask__top { margin-bottom: var(--sp-4); }
+    .ask__p .mini { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .ask__p .mini__main { padding: var(--sp-3) var(--sp-4); gap: 0; height: 128px; overflow: hidden; align-content: start; } .ask__p .mini__main > section:not(:first-of-type) { display: none; } .ask__p .mini__main h2 { font-size: var(--fs-16); line-height: 24px; } .ask__p .mini__main h3 { display: none; }
+    .ask__p .mini__side { order: 2; border: 0; border-top: 1px solid var(--line); padding: 6px 4px; } .ask__p .mini__name { display: none; }
+    .ask__p .mini__nav { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; } .ask__p .mini__nav li { flex-direction: column; justify-content: center; gap: 2px; padding: 4px 2px; font-size: var(--fs-12); line-height: 16px; text-align: center; min-height: 44px; }
+    .ask__p .mini__nav li.is-over { display: none; } .ask__p .mini__more { display: flex !important; }
+    .ask__p .mini__main .is-new { box-shadow: none; } .cap { min-height: 40px; }
+    .ask__foot { position: sticky; bottom: 0; margin: auto calc(var(--sp-4) * -1) calc(var(--sp-4) * -1); padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); }
+    .ready__in { padding: var(--sp-5) var(--sp-4) var(--sp-10); }
+  }
+</style>
+</head>
+<body>
+<main class="ask" id="ask">
+  <form class="ask__q" id="q">
+    <div class="ask__top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">O</span><b class="ui-truncate">Oakline Cleaning</b><button class="ui-btn ui-btn--ghost" type="button" id="skipall">Skip all</button></div>
+    <p class="ask__count" id="count"></p>
+    <h1 id="title" tabindex="-1"></h1>
+    <p class="ask__why" id="why"></p>
+    <div class="opts" id="opts"></div>
+    <div class="ask__foot"><button class="ui-btn ui-btn--lg" type="button" id="back">Back</button><span class="is-gap"></span><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" id="skip">Skip question</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Continue</button></div>
+  </form>
+  <section class="ask__p" aria-label="Preview of your workspace"><p class="capt">Your workspace</p><div class="mini" id="mini"></div><p class="cap" id="cap"></p></section>
+</main>
+<div class="ui-app ready" id="ready" hidden>
+  <aside class="ui-sidebar"><div class="mini__name" style="font-size:var(--fs-14)"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">O</span><span>Oakline Cleaning</span></div><nav aria-label="Main"><ul class="ui-nav" id="rnav"></ul></nav></aside>
+  <main class="ui-main">
+    <div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Oakline Cleaning</span></div>
+    <div class="ready__in"><div class="ui-alert ui-alert--info" id="note"><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title" id="note-t"></p><p id="note-p"></p></div><button class="ui-btn ui-btn--sm" id="again"></button></div><h1 id="rh" tabindex="-1">Today</h1><div class="mini__main" id="rmain"></div></div>
+  </main>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body"><ul class="ui-nav" id="rnav2"></ul></div></dialog>
+<script>
+  const $ = (s) => document.getElementById(s), E = ui.escape, I = ui.icon;
+  /* Each question, and what each answer does to the workspace. Nothing is asked that does not change it. */
+  const Q = [
+    { key: 'work', kind: 'radio', title: 'What kind of work do you do?', why: 'This decides the words in your menu and what a job looks like.', opts: [
+      ['clean', 'home', 'Cleaning and home services', 'You go to the client'],
+      ['beauty', 'scissors', 'Hair, beauty and health', 'Clients come to you'],
+      ['studio', 'briefcase', 'Design and consulting', 'Projects that run for weeks'],
+      ['class', 'users', 'Classes and courses', 'Groups at set times'],
+      ['other', 'edit', 'Something else', 'You choose the word for it']] },
+    { key: 'way', kind: 'checkbox', title: 'How does work come in?', why: 'Choose all that fit. Each one adds a page for it.', opts: [
+      ['book', 'calendar-check', 'Clients book a time online', 'From a page with your free times'],
+      ['quote', 'file', 'We send a quote first', 'And start when the client accepts'],
+      ['call', 'phone', 'By phone or email', 'We write it down ourselves'],
+      ['repeat', 'refresh', 'The same clients every week or month', 'Work repeats without asking']] },
+    { key: 'team', kind: 'radio', title: 'Who does the work?', why: 'With a team, every job gets a person.', opts: [
+      ['me', 'user', 'Just me', 'No team pages'],
+      ['few', 'users', '2 to 10 people', 'A schedule per person'],
+      ['many', 'building', 'More than 10', 'Teams with a lead each']] }];
+  const WORK = {
+    none: { page: ['briefcase', 'Work'], who: 'Clients', rows: [['9:00', 'Karen Doyle', 'First visit'], ['11:30', 'Harbour Dental', 'Monthly visit'], ['2:00', 'Hugh Pemberton', 'Follow-up']] },
+    clean: { page: ['home', 'Jobs'], who: 'Clients', extra: ['list-check', 'Checklists'], rows: [['9:00', 'Weekly home clean', 'Karen Doyle, 14 Alder Street'], ['11:30', 'Office clean', 'Harbour Dental, 2 Quay Road'], ['2:00', 'End of lease clean', 'Hugh Pemberton, 8/41 Mill Lane']], said: '<b>Jobs</b> with an address and a time, and <b>Checklists</b> for every kind of clean.' },
+    beauty: { page: ['calendar', 'Appointments'], who: 'Clients', extra: ['tag', 'Treatments'], rows: [['9:00', 'Cut and colour', 'Karen Doyle, 90 min'], ['11:30', 'Blow-dry', 'Amara Singh, 45 min'], ['2:00', 'Cut', 'Hugh Pemberton, 30 min']], said: '<b>Appointments</b> with a length instead of an address, and a list of <b>Treatments</b>.' },
+    studio: { page: ['folder', 'Projects'], who: 'Clients', extra: ['clock', 'Time sheets'], rows: [['Wed 30', 'First draft of the brochure', 'Harbour Dental'], ['Fri 8', 'Website plan', 'Bellbird Primary School'], ['Mon 11', 'Logo, second round', 'Pemberton Legal']], said: '<b>Projects</b> with due dates instead of times of day, and <b>Time sheets</b>.' },
+    class: { page: ['users', 'Classes'], who: 'Students', extra: ['list-check', 'Attendance'], rows: [['9:00', 'Pottery for beginners', '9 of 12 places taken'], ['11:30', 'Glazing', '12 of 12 places taken'], ['6:00', 'Evening class', '4 of 10 places taken']], said: '<b>Classes</b> with places, <b>Students</b> instead of clients, and <b>Attendance</b>.' },
+    other: { page: ['briefcase', 'Work'], who: 'Clients', rows: [['9:00', 'Karen Doyle', 'First visit'], ['11:30', 'Harbour Dental', 'Monthly visit'], ['2:00', 'Hugh Pemberton', 'Follow-up']] } };
+  const PEOPLE = [['SM', 1], ['TB', 3], ['PN', 5]];
+  const usual = () => ({ work: 'clean', way: [], team: '', word: '' });
+  let a = usual(), step = 0, touched = false, skipped = [];
+
+  function model() {
+    const w = WORK[a.work || 'none'], word = a.work === 'other' && a.word.trim() ? a.word.trim() : w.page[1], N = [];
+    const add = (icon, label, q) => N.push({ icon, label, fresh: q === step });
+    add('sun', 'Today', -1); add(w.page[0], word, a.work ? 0 : -1);
+    if (w.extra) add(...w.extra, 0);
+    if (a.way.includes('book')) add('calendar-check', 'Booking page', 1);
+    if (a.way.includes('quote')) add('file', 'Quotes', 1);
+    if (a.way.includes('repeat')) add('refresh', 'Repeating', 1);
+    if (a.team === 'few') add('grid', 'Schedule', 2);
+    if (a.team === 'many') { add('grid', 'Schedule', 2); add('layers', 'Teams', 2); }
+    add('users', w.who, a.work === 'class' ? 0 : -1); add('receipt', 'Invoices', -1);
+    return { w, word, N };
+  }
+  const row = (r) => `<li><span>${r[0]}</span><span>${E(r[1])}<small>${E(r[2])}</small></span><span class="end">${r[3] ?? ''}</span></li>`;
+  function body(mark) {
+    const { w, word } = model(), nu = (q) => (mark && step === q ? ' class="is-new"' : '');
+    const face = (i) => a.team === 'few' || a.team === 'many' ? `<span class="ui-avatar ui-avatar--xs ui-avatar--${PEOPLE[i][1]}">${PEOPLE[i][0]}</span>` : '';
+    const parts = [`<section${(step === 0 && a.work) || (step === 2 && a.team && a.team !== 'me') ? nu(step) : ''}><h3>${a.work === 'studio' ? 'Due next' : E(word) + ' today'}</h3><ul class="rows">${w.rows.map((r, i) => row([...r, face(i)])).join('')}</ul></section>`];
+    const W = [];
+    if (a.way.includes('book')) W.push(['10:12', 'New booking from your page', 'Priya Raman, Tue 5 Jan, 10:00 am', 'Confirmed']);
+    if (a.way.includes('quote')) W.push(['Quote', 'Bellbird Primary School', '$1,860.00, sent on Thursday', 'Waiting']);
+    if (a.way.includes('call')) W.push(['To do', 'Call back Leon Fischer', 'Wants a price for Friday', '']);
+    if (a.way.includes('repeat')) W.push(['Mondays', 'Karen Doyle', 'Next on 4 January', 'Repeats']);
+    if (W.length) parts.push(`<section${nu(1)}><h3>Coming in</h3><ul class="rows">${W.map(row).join('')}</ul></section>`);
+    if (a.team === 'many') parts.push(`<section${nu(2)}><h3>Teams today</h3><ul class="rows">${[['North', 'Sofia Marsh leads', '6 people'], ['South', 'Tom Becker leads', '5 people']].map(row).join('')}</ul></section>`);
+    return `<h2>Today</h2>${parts.join('')}`;
+  }
+  function said() {
+    const k = Q[step].key;
+    if (k === 'work') return a.work === 'other' ? `Your own word goes in the menu: <b>${E(model().word)}</b>.` : a.work ? 'Marked: what this answer gives you. ' + WORK[a.work].said : 'Nothing chosen yet. This is the plain workspace.';
+    if (k === 'way') { const t = { book: '<b>Booking page</b>', quote: '<b>Quotes</b>', repeat: '<b>Repeating</b>' }, l = ['book', 'quote', 'repeat'].filter((x) => a.way.includes(x)).map((x) => t[x]); return a.way.length ? `Marked: ${l.length ? 'new in your menu: ' + l.join(', ') + '. ' : ''}“Coming in” shows what waits for you.` : 'Nothing chosen. New work is added by hand.'; }
+    return { me: 'No names on the work: it is all yours. You can add people later.', few: 'Marked: a <b>Schedule</b> page, and the person on every line.', many: 'Marked: <b>Schedule</b> and <b>Teams</b>, with a lead for each team.', '': 'Nothing chosen yet. The work has no names on it.' }[a.team];
+  }
+  function preview(fresh) {
+    const { N } = model(), sort = [...N.filter((n) => n.fresh), ...N.filter((n) => !n.fresh)].slice(0, 3), show = N.length > 4 ? new Set([N[0], ...N.filter((n) => n.fresh), ...N.slice(1)].slice(0, 3)) : new Set(N);
+    const m = $('mini'); m.classList.toggle('is-fresh', !!fresh);
+    m.innerHTML = `<div class="mini__side"><div class="mini__name"><span class="ui-avatar ui-avatar--square ui-avatar--mark ui-avatar--xs" aria-hidden="true">O</span><span class="ui-truncate">Oakline Cleaning</span></div><ul class="mini__nav" aria-label="Menu">${N.map((n, i) => `<li class="${i ? '' : 'is-here'}${n.fresh ? ' is-new' : ''}${show.has(n) ? '' : ' is-over'}">${I(n.icon, 'sm')}<span>${E(n.label)}</span></li>`).join('')}${N.length > show.size ? `<li class="mini__more">${I('more', 'sm')}<span>${N.length - show.size} more</span></li>` : ''}</ul></div><div class="mini__main">${body(true)}</div>`;
+    $('cap').innerHTML = said(); if (fresh) ui.say($('cap').textContent);
+  }
+  function question(focus) {
+    const q = Q[step]; $('count').textContent = `Question ${step + 1} of ${Q.length}`; $('title').textContent = q.title;
+    $('why').textContent = step === 0 && a.work === 'clean' && !touched ? 'We chose one from your business name. It decides the words in your menu.' : q.why;
+    $('opts').setAttribute('role', q.kind === 'radio' ? 'radiogroup' : 'group'); $('opts').setAttribute('aria-labelledby', 'title');
+    $('opts').innerHTML = q.opts.map(([v, icon, t, s]) => `<label class="ui-choice ui-choice--card"><input class="${q.kind === 'radio' ? 'ui-radio' : 'ui-check'}" type="${q.kind}" name="${q.key}" value="${v}" ${[].concat(a[q.key]).includes(v) ? 'checked' : ''}><span class="ui-choice__text"><b>${t}</b><span class="ui-small ui-muted">${s}</span></span></label>`).join('')
+      + (step === 0 ? `<div class="ui-field own" id="own" ${a.work === 'other' ? '' : 'hidden'}><label class="ui-label" for="word">What do you call one piece of work, in the plural?</label><input class="ui-input" id="word" maxlength="20" placeholder="Visits, shoots, repairs" value="${E(a.word)}" autocomplete="off"></div>` : '');
+    $('back').hidden = step === 0; $('next').textContent = step === Q.length - 1 ? 'Open my workspace' : 'Continue';
+    preview(false); if (focus) { $('title').focus(); scrollTo(0, 0); }
+  }
+  $('opts').addEventListener('change', (e) => {
+    const q = Q[step]; if (e.target.name !== q.key) return; touched = true; skipped = skipped.filter((k) => k !== q.key);
+    if (q.kind === 'radio') a[q.key] = e.target.value; else a[q.key] = [...$('opts').querySelectorAll(':checked')].map((x) => x.value);
+    if (step === 0) { $('own').hidden = a.work !== 'other'; $('why').textContent = q.why; }
+    preview(true);
+  });
+  $('opts').addEventListener('input', (e) => { if (e.target.id === 'word') { a.word = e.target.value; preview(false); } });
+  const go = () => { if (step < Q.length - 1) { step++; question(true); } else enter('done'); };
+  $('q').onsubmit = (e) => { e.preventDefault(); go(); };
+  $('skip').onclick = () => { const q = Q[step]; a[q.key] = q.kind === 'radio' ? '' : []; if (!skipped.includes(q.key)) skipped.push(q.key); go(); };
+  $('back').onclick = () => { step--; question(true); };
+  $('skipall').onclick = () => { a = { work: '', way: [], team: '', word: '' }; enter('skipped'); };
+  function enter(how) {
+    $('ask').hidden = true; $('ready').hidden = false;
+    const { N } = model(), items = N.map((n, i) => `<li><a class="ui-nav__item" href="#x" ${i ? '' : 'aria-current="page"'}>${I(n.icon)}<span>${E(n.label)}</span></a></li>`).join(''); $('rnav').innerHTML = $('rnav2').innerHTML = items;
+    $('rmain').innerHTML = body(false);
+    const left = Q.length - skipped.length, all = how === 'skipped' || left === 0;
+    $('note-t').textContent = all ? 'This is the plain workspace' : 'Your workspace is ready';
+    $('note-p').textContent = all ? 'Three short questions fit it to your work. The names and jobs below are examples.' : `Set up from ${left} answer${left > 1 ? 's' : ''}. The names and jobs below are examples and go when you add your own.`;
+    $('again').textContent = all ? 'Answer them' : 'Change answers'; $('rh').focus(); scrollTo(0, 0);
+  }
+  $('again').onclick = () => { if (!a.work && !a.way.length && !a.team) a = { ...usual(), work: '' }; $('ready').hidden = true; $('ask').hidden = false; step = 0; skipped = []; question(true); };
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#x"]')) e.preventDefault(); });
+  function start(s) {
+    a = usual(); step = 0; skipped = []; touched = false; $('ready').hidden = true; $('ask').hidden = false;
+    if (s === 'several') { a.way = ['book', 'quote', 'repeat']; step = 1; }
+    if (s === 'own-word') { a.work = 'other'; a.word = 'Repairs'; touched = true; }
+    if (s === 'finished') { a.way = ['quote', 'repeat']; a.team = 'few'; return enter('done'); }
+    if (s === 'skipped') { a.work = ''; return enter('skipped'); }
+    question(false);
+  }
+  document.addEventListener('ui:state', () => start(ui.state)); start(ui.state);
+</script>
+</body>
+</html>

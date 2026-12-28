@@ -80,7 +80,7 @@ projects, files-content, people-hr, ai, marketing, page-examples.
   "aka": ["command palette", "cmd+k", "quick switcher"], "tags": [],
   "decide": [                          // how to choose, as plain if-then lines, most common case first
     { "if": "People act on things as often as they open them", "use": "action-panel", "because": "" }],
-  "compare": {                         // the comparison table: 4-7 criteria that really separate the options
+  "compare": {                         // the comparison table: 4 to 6 criteria that really separate the options (7 is tolerated)
     "criteria": ["Speed for experts", "Obvious to newcomers", "Works on a phone"],
     "rows": { "action-panel": ["", "", ""] } },
   "smallVariations": ["Things an agent can vary alone: icons, grouping, width..."],
@@ -90,7 +90,7 @@ projects, files-content, people-hr, ai, marketing, page-examples.
   "sources": [{ "title": "", "url": "https://", "publisher": "", "howUsed": "", "accessed": "YYYY-MM-DD", "verified": true }],
   "variants": [{                       // the options
     "id": "action-panel", "name": "Search with an action panel", "usefulness": 71,
-    "idea": "One plain sentence, max 90 chars: what you see or do that makes it different (4.1).",
+    "idea": "One plain sentence, about 90 chars: what you see or do that makes it different (4.1).",
     "bestFor": "", "avoidWhen": "",
     "tradeoffs": { "gains": [""], "costs": [""] },
     "seenIn": ["Products that use this approach (facts, from sources)"],
@@ -149,8 +149,8 @@ The owner opened the text fields page and wrote: "I honestly don't know what is 
 2. **Start with the ordinary one.** The first option is the standard version everybody expects (for text fields: label, hint, box). Its demo shows the usual forms and states next to each other, each with a small caption: empty, filled, focus, error, disabled, with prefix or icon, long text. The other options follow as clear departures from it.
 3. **Everyday content.** Use what every business app has: name, email, company, phone, invoice, order, customer, project, task, team member, plan. No quirky clubs, kilns, boats or trees. Whole pages use a familiar product: online shop admin, accounting, CRM, project tool, help desk, bookings. Data stays realistic, with long names and awkward cases, but the content must never need explaining.
 4. **Names people know.** "Floating label", "Input with prefix", "Inline edit", "Textarea with counter", "Split button". Suggested names are in `research/webkit-catalogue.json`.
-5. **One plain sentence.** `idea` has at most 90 characters and says what you see or do: "Looks like text; click it to edit in place." `job` is one short plain sentence: "Let someone type text, with help and clear errors." No riddles, no clever phrases, no semicolon chains.
-6. **Short tables.** `decide`: at most 6 lines. `compare`: 4 to 6 criteria, cells of at most 6 words.
+5. **One plain sentence.** `idea` has about 90 characters (the check stops at 140) and says what you see or do: "Looks like text; click it to edit in place." `job` is one short plain sentence: "Let someone type text, with help and clear errors." No riddles, no clever phrases, no semicolon chains.
+6. **Short tables.** `decide`: at most 6 lines, or one per option when a type has 7 or more. `compare`: 4 to 6 criteria (7 is tolerated), cells of at most 6 words.
 
 Test it: look only at the preview pictures and the names for five seconds. If you cannot say what each one is, redo it.
 

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interest picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ask { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: 100dvh; }
+  .left { display: flex; flex-direction: column; padding: var(--sp-6) var(--sp-8); width: 100%; max-width: 760px; justify-self: end; }
+  .top { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-8); } .top b { flex: 1; min-width: 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.018em; text-wrap: balance; } h1:focus { outline: 0; }
+  .lead { margin: var(--sp-1) 0 var(--sp-5); color: var(--text-muted); text-wrap: pretty; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(152px, 46%), 1fr)); gap: var(--sp-2); }
+  .tile { position: relative; display: grid; gap: var(--sp-3); align-content: space-between; min-height: 92px; padding: 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .tile:hover { border-color: var(--text-muted); }
+  .tile > .ui-icon { color: var(--text-muted); } .tile .on { position: absolute; top: 10px; right: 10px; display: none; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--primary); color: var(--on-primary); } .tile .on .ui-icon { width: 14px; height: 14px; stroke-width: 2.4; }
+  .tile[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: linear-gradient(var(--wash-accent), var(--wash-accent)) var(--surface); } .tile[aria-pressed="true"] .on { display: grid; } .tile[aria-pressed="true"] > .ui-icon { color: var(--accent); }
+  .more { margin-top: var(--sp-5); min-height: 72px; } .more h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); color: var(--text-muted); } .more div { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .more button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; } .more button:hover { border-color: var(--text-muted); } .more button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
+  .foot { display: flex; align-items: center; gap: var(--sp-3); margin-top: auto; padding-top: var(--sp-5); } .foot p { flex: 1; min-width: 0; margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .foot p b { display: block; color: var(--text); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); }
+  .right { padding: var(--sp-8); background: var(--bg); border-left: 1px solid var(--line); min-width: 0; display: flex; flex-direction: column; justify-content: center; } .right > * { width: 100%; max-width: 440px; } .capt { margin: 0 0 var(--sp-2); font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
+  .feed { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+  .lead1 { display: grid; } .lead1 .ui-art { width: 100%; height: 148px; background: var(--surface-2); } .lead1 > div { padding: var(--sp-3) var(--sp-4) var(--sp-4); } .lead1 b { display: block; font-size: var(--fs-16); line-height: 22px; text-wrap: pretty; }
+  .feed ul { list-style: none; margin: 0; padding: 0; } .feed li { padding: 10px var(--sp-4); border-top: 1px solid var(--line); } .feed li b { display: block; font-weight: var(--fw-medium); } .feed small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .is-new { background: var(--wash-accent); box-shadow: inset 2px 0 0 var(--accent); }
+  .home { width: min(760px, 100%); margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-12); }
+  .home .hd { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-3); } .home .hd h1 { flex: 1; }
+  .home ul { list-style: none; margin: var(--sp-4) 0 0; padding: 0; } .home li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .home li .ui-art { width: 96px; height: 72px; background: var(--surface-2); border-radius: var(--r-md); } .home li a { color: var(--text); font-weight: var(--fw-medium); text-decoration: none; } .home li a:hover { text-decoration: underline; text-underline-offset: 3px; } .home li small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  @media (max-width: 860px) {
+    .ask { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; } .left { justify-self: center; padding: var(--sp-4) var(--sp-4) 0; } .top { margin-bottom: var(--sp-5); }
+    .right { border: 0; border-top: 1px solid var(--line); padding: var(--sp-5) var(--sp-4) 112px; } .right > * { max-width: 728px; } .feed { margin: 0; }
+    .foot { position: fixed; z-index: 3; inset: auto 0 0; padding: var(--sp-3) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); } .more button { min-height: 44px; } .more { margin-bottom: var(--sp-5); }
+    .home { padding: var(--sp-4) var(--sp-4) var(--sp-10); }
+  }
+  @media (max-width: 480px) { .tile { min-height: 84px; } .foot .ui-btn { flex: none; } .home li { grid-template-columns: minmax(0, 1fr) auto; } .home li .ui-art { display: none; } .lead1 .ui-art { height: 112px; } }
+</style>
+</head>
+<body>
+<main class="ask" id="ask">
+  <div class="left">
+    <div class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">O</span><b class="ui-truncate">Oakline Cleaning</b></div>
+    <h1 id="h" tabindex="-1">What do you want help with?</h1><p class="lead">Pick a few topics. Your home page fills with guides on them.</p>
+    <div class="tiles" id="tiles" role="group" aria-labelledby="h"></div>
+    <div class="more" id="more"></div>
+    <div class="foot"><p id="n" role="status"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+  </div>
+  <section class="right" aria-label="Preview of your home page"><p class="capt" id="capt"></p><div class="feed" id="feed"></div></section>
+</main>
+<main class="home" id="home" hidden><div class="top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">O</span><b class="ui-truncate">Oakline Cleaning</b></div><div class="hd"><h1 id="hh" tabindex="-1">Guides for you</h1><button class="ui-btn" id="topics">Change topics</button></div><ul id="list"></ul></main>
+<script>
+  const $ = (s) => document.getElementById(s), E = ui.escape, I = ui.icon;
+  const T = {
+    price: ['cash', 'Setting prices', 'money', ['What to charge for a first clean', 'Raise prices without losing regulars', 'Price by the hour or by the job'], ['Discounts', 'Packages']],
+    clients: ['user-plus', 'Finding new clients', 'people', ['Your first ten clients in one suburb', 'Flyers that still work', 'Offices nearby: who to ask for'], ['Local ads', 'Referral cards']],
+    paid: ['wallet', 'Getting paid on time', 'money', ['Three reminders that get answered', 'When to ask for a deposit', 'Card payments: what they cost'], ['Late payers', 'Deposits']],
+    hire: ['users', 'Hiring and training', 'people', ['A first week plan for a new cleaner', 'Questions for a short interview', 'Pay rates and rosters, explained'], ['Rosters', 'First week']],
+    book: ['calendar-check', 'Taking bookings online', 'calendar', ['Show free times without double bookings', 'How long to leave between jobs', 'What to ask on a booking form'], ['Cancellations', 'Travel time']],
+    quote: ['file', 'Writing better quotes', 'files', ['A quote that fits on one page', 'Follow up after three days', 'Photos that explain the price'], ['Site visits']],
+    review: ['star', 'Reviews and referrals', 'chat', ['Ask for a review on the right day', 'Answer a bad review in four lines', 'Thank people who send you work'], ['Bad reviews']],
+    route: ['map-pin', 'Planning the day', 'calendar', ['Group jobs by suburb', 'Plan around school traffic', 'What to do when a job runs over'], ['Travel time']],
+    tax: ['receipt', 'Tax and records', 'files', ['Receipts to keep, and for how long', 'A quarter in 20 minutes', 'Car costs: two ways to claim'], ['Car costs']],
+    safe: ['shield', 'Safety and insurance', 'done', ['Chemicals: store and label them', 'What public liability covers', 'Keys and alarm codes'], ['Keys']],
+    admin: ['clock', 'Less paperwork', 'done', ['Five messages to write only once', 'Invoices that write themselves', 'A Friday routine of 15 minutes'], ['Message wording']],
+    web: ['globe', 'Logo and website', 'search', ['One page is enough: what goes on it', 'Photos of your work, with a phone', 'Get found on the map'], ['Photos']] };
+  const POP = ['clients', 'paid', 'admin', 'price', 'book'];
+  let on = ['price', 'paid'], sub = new Set(), last = '', less = new Set();
+  $('tiles').innerHTML = Object.entries(T).map(([k, [i, t]]) => `<button class="tile" type="button" data-k="${k}" aria-pressed="false">${I(i)}<span>${t}</span><span class="on">${I('check', 'sm')}</span></button>`).join('');
+  const kinds = ['Guide, 4 min', 'Guide, 6 min', 'Video, 3 min', 'Checklist', 'Guide, 5 min'];
+  /* One from each topic in turn, newest topic first, so every press can be seen at the top. */
+  function feed(max) {
+    const src = on.length ? [...on].reverse() : POP, out = []; for (const s of [...sub].reverse()) out.push({ k: [...src].find((k) => T[k][4].includes(s)) ?? src[0], t: `${s}: where to start`, why: s, kind: 'Guide, 5 min', s });
+    for (let r = 0; r < 3; r++) for (const k of src) if (!less.has(k) || r === 0) out.push({ k, t: T[k][3][r], why: T[k][1], kind: kinds[(r * 2 + k.length) % 5] });
+    return out.slice(0, max);
+  }
+  function draw() {
+    document.querySelectorAll('.tile').forEach((b) => b.setAttribute('aria-pressed', on.includes(b.dataset.k)));
+    const f = feed(5), k = on.length + sub.size, why = (x) => (on.length ? `${x.kind}, from ${x.why}` : x.kind), mark = (x) => (last && (x.s ? x.s === last : x.k === last) ? ' is-new' : '');
+    $('capt').textContent = on.length ? 'Your home page' : 'Your home page, with what other owners read most';
+    $('feed').innerHTML = `<div class="lead1${mark(f[0])}">${ui.art(T[f[0].k][2])}<div><b>${E(f[0].t)}</b><small>${E(why(f[0]))}</small></div></div><ul>${f.slice(1).map((x) => `<li class="${mark(x).trim()}"><b>${E(x.t)}</b><small>${E(why(x))}</small></li>`).join('')}</ul>`;
+    const m = on.at(-1); const holds = $('more').contains(document.activeElement) && document.activeElement.dataset.s;
+    $('more').innerHTML = m ? `<h2 id="mh">More like “${T[m][1]}”</h2><div role="group" aria-labelledby="mh">${T[m][4].map((s) => `<button type="button" data-s="${s}" aria-pressed="${sub.has(s)}">${I(sub.has(s) ? 'check' : 'plus', 'sm')}${s}</button>`).join('')}</div>` : '';
+    if (holds) $('more').querySelector(`[data-s="${holds}"]`)?.focus();
+    $('n').innerHTML = `<b>${k ? `${k} picked` : 'Nothing picked'}</b>${k >= 3 ? 'That makes a full page. Add more if you like.' : k ? 'Three or more make a fuller page.' : 'You can also start without.'}`;
+    $('go').textContent = k ? 'Show my home page' : 'Start with popular guides';
+  }
+  $('tiles').onclick = (e) => { const b = e.target.closest('.tile'); if (!b) return; const k = b.dataset.k; if (on.includes(k)) { on = on.filter((x) => x !== k); T[k][4].forEach((s) => { if (!on.some((o) => T[o][4].includes(s))) sub.delete(s); }); last = ''; } else { on.push(k); less.delete(k); last = k; } draw(); };
+  $('more').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const s = b.dataset.s; if (sub.has(s)) { sub.delete(s); last = ''; } else { sub.add(s); last = s; } draw(); };
+  function list() { $('hh').textContent = on.length ? 'Guides for you' : 'Popular guides'; $('list').innerHTML = feed(10).map((x) => `<li>${ui.art(T[x.k][2])}<div><a href="#x">${E(x.t)}</a><small>${E(x.kind)}${on.length ? `. Because you picked ${E(x.why)}` : ''}</small></div>${on.length ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-less="${x.s ? '' : x.k}" data-sub="${x.s ?? ''}" aria-label="Fewer guides on ${E(x.why)}" title="Fewer guides on ${E(x.why)}">${I('thumb-down')}</button>` : ''}</li>`).join(''); }
+  function home() { $('ask').hidden = true; $('home').hidden = false; list(); $('hh').focus(); scrollTo(0, 0); }
+  $('go').onclick = home; $('topics').onclick = () => { $('home').hidden = true; $('ask').hidden = false; last = ''; draw(); $('h').focus(); scrollTo(0, 0); };
+  $('list').onclick = (e) => { if (e.target.closest('a')) e.preventDefault(); const b = e.target.closest('[data-less]'); if (!b) return; const k = b.dataset.less, s = b.dataset.sub, name = s || T[k][1]; if (s) sub.delete(s); else less.add(k); list(); $('hh').focus(); ui.toast(`Fewer guides on ${name}`, { action: 'Undo', onAction() { if (s) sub.add(s); else less.delete(k); list(); } }); };
+  function start(s) { on = s === 'start' ? [] : s === 'enough' || s === 'home' ? ['price', 'paid', 'hire', 'book'] : ['price', 'paid']; sub = new Set(s === 'enough' ? ['Travel time'] : []); less.clear(); last = s === 'start' ? '' : s === 'enough' ? 'Travel time' : 'paid'; $('home').hidden = true; $('ask').hidden = false; draw(); if (s === 'home') home(); }
+  document.addEventListener('ui:state', () => start(ui.state)); start(ui.state);
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 Each detail is a row with an Edit button; the email changes only after a code.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Almost every account page: a few private details that are read often and changed rarely, one at a time.
 - Avoid when: People fill in many fields in one go, as on a new profile. Use one form then.
@@ -39,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The old address always gets a message with a way to undo. That is the protection when somebody else made the change
 - People with two-step verification prove it with that instead of the password
 - No password on the account: send a code to the old address first
+- “Forgot your password?” stands under the password field and sends a link to the present address. Without it, a person who signs in with a saved session is stuck here
 - Checked on Save, not while typing: address shape, same as now, already used by another account
 
 ## States
@@ -87,3 +88,11 @@ Label above the value, Edit at the right with a 44 px target. An open row takes 
 - [Change link on each row](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/change-each-row.md) in Details and inline editing: Each row has a Change link. It opens a small dialog for that one value.
 - [Edit one section at a time](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/section-by-section.md) in Saving changes: The page shows plain text. Edit opens one section as a form, with its own Save.
 - [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
+
+## Tested by agents, not by people
+
+- Feel: Quiet to read. An email change is slower than a name, and says why at each step.
+- Reached 9 of 9 goals, 2.1 presses on average, ease 6.2 of 7
+- Easy: Every value can be read without a press; The old email works until the new one is confirmed
+- Hard: Several changes mean opening and saving several rows
+- Verdict: ship

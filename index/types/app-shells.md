@@ -23,7 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Sidebar layout | 6 to 20, all in view | 984 px, 1152 folded | Behind Menu | One press, two on a phone | With Back only |
 | Top navigation layout | 3 to 5 | 1040 px, centred | Behind Menu, few rows | One press, two on a phone | With Back only |
 | Header and sidebar layout | 15 to 40, in areas | 1000 px | Areas and pages behind Menu | One or two, phone three | Each area reopens its last page |
-| Responsive sidebar and bottom bar | About 10, four on the phone | 1008 px | Four places always in view | One press, or two through More | Press the place again |
+| Responsive sidebar and bottom bar | About 10, four on the phone | 1008 px | Four places always in view | One press, or two through More | Phone: press it again. Desk: Back |
 | Layout with right side panel | 6 to 9 | 792 px, 1132 closed | Panel becomes a sheet | One press, two on a phone | With Back, draft note kept |
 | Focus mode layout | None, only a way out | 560 px column | Same column, works very well | Leave first, then one press | Carry on, at the same step |
 | Full-screen editor layout | None, only a way back | 712 px, 1232 tools hidden | Fair, for small corrections | Leave first, then one press | Reopen it, same spot |
@@ -32,37 +32,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Sidebar layout (`sidebar-and-page`)
 
-All places in a list at the left, the page at the right. Best for: Back offices and business tools with 6 to 20 places that people move between all day. Avoid when: There are five places or fewer, or the page is mostly reading. An empty sidebar only takes width. In the test: Ordinary in the best sense. Every place is in view and one press away, and Back puts you on the row you left.
+All places in a list at the left, the page at the right. Best for: Back offices and business tools with 6 to 20 places that people move between all day. Avoid when: There are five places or fewer, or the page is mostly reading. An empty sidebar only takes width. In the test: Nothing to learn. Every place is in view, the marked row says where you are, and one press gives a wide table 168 px more.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/sidebar-and-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/sidebar-and-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/sidebar-and-page.html)
 
 ### 2. Top navigation layout (`top-bar-only`)
 
-Up to five links on top, the page in a centred column below. Best for: Small products, customer portals and personal tools with three to five places. Avoid when: There are more than about six places, long place names, or wide tables that need the whole screen. In the test: Calm and quick with five places. The page comes first, and there is nothing to fold or manage.
+Up to five links on top, the page in a centred column below. Best for: Small products, customer portals and personal tools with three to five places. Avoid when: There are more than about six places, long place names, or wide tables that need the whole screen. In the test: Light and quick. Five words on top, the page below, and nothing to manage.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/top-bar-only.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/top-bar-only.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/top-bar-only-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/top-bar-only.html)
 
 ### 3. Header and sidebar layout (`sections-on-top-pages-at-side`)
 
-The top bar picks an area, the sidebar shows the pages of that area. Best for: Large suites whose areas are used by different people: selling, stock, money. Avoid when: There are fewer than about twelve pages, or people cross between areas for every task. In the test: Tidy once you know the areas. Each short list is quick, but you first have to know where a page lives.
+The top bar picks an area, the sidebar shows the pages of that area. Best for: Large suites whose areas are used by different people: selling, stock, money. Avoid when: There are fewer than about twelve pages, or people cross between areas for every task. In the test: Short lists and a good memory: an area is as you left it. You first have to know which area a page is in.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sections-on-top-pages-at-side.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/sections-on-top-pages-at-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/sections-on-top-pages-at-side-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/sections-on-top-pages-at-side.html)
 
 ### 4. Responsive sidebar and bottom bar (`tabs-below-on-phone`)
 
-A sidebar on a computer, a bar with four places at the bottom of a phone. Best for: Tools used at a desk and while moving: warehouses, field work, shops, care. Avoid when: The product is only used at a desk, or no four places clearly lead on the phone. In the test: The best phone of the set. Places are under the thumb, and each one waits as you left it.
+A sidebar on a computer, a bar with four places at the bottom of a phone. Best for: Tools used at a desk and while moving: warehouses, field work, shops, care. Avoid when: The product is only used at a desk, or no four places clearly lead on the phone. In the test: On the phone it feels like an app. A thumb goes back and forth and each place waits as it was.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/tabs-below-on-phone.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/tabs-below-on-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/tabs-below-on-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/tabs-below-on-phone.html)
 
 ### 5. Layout with right side panel (`with-a-side-helper`)
 
-Notes, customer and history beside the page, in a panel you open and close. Best for: Records people discuss or look things up for: orders, tickets, deals, drafts with comments or an assistant. Avoid when: The page is a wide table, or the side content is needed to finish the page. Then it belongs in the page. In the test: The order and what people said about it stay together. You can write, leave and come back without a thought.
+Notes, customer and history beside the page, in a panel you open and close. Best for: Records people discuss or look things up for: orders, tickets, deals, drafts with comments or an assistant. Avoid when: The page is a wide table, or the side content is needed to finish the page. Then it belongs in the page. In the test: The talk about an order stays beside the order. You read a note, press it, and the line it means lights up.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/with-a-side-helper.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/with-a-side-helper.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/with-a-side-helper-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/with-a-side-helper.html)
 
 ### 6. Focus mode layout (`one-task-no-distraction`)
 
-The menu disappears until one task is finished or left. Best for: Checkouts, applications, set-ups, counts and other tasks with a clear end. Avoid when: People need other pages to answer, or the task is a single short form. In the test: Quiet and safe. One column, one button, and leaving never costs a number.
+The menu disappears until one task is finished or left. Best for: Checkouts, applications, set-ups, counts and other tasks with a clear end. Avoid when: People need other pages to answer, or the task is a single short form. In the test: Calm. One column, one next button, and a way out that says your work is safe. Looking something up is a detour.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/one-task-no-distraction.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/one-task-no-distraction.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/one-task-no-distraction-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/one-task-no-distraction.html)
 
 ### 7. Full-screen editor layout (`full-screen-tool`)
 
-The document fills the screen, with tools around it that you can hide. Best for: Editors, page and form builders, planners, maps: long sessions on one document. Avoid when: People stay less than a few minutes, or fill in a form that needs no picture of the result. In the test: A proper workbench on a computer: the result is big and changes as you type. On a phone it is for small corrections.
+The document fills the screen, with tools around it that you can hide. Best for: Editors, page and form builders, planners, maps: long sessions on one document. Avoid when: People stay less than a few minutes, or fill in a form that needs no picture of the result. In the test: A desk with everything around the document. Changes show as you type. On a phone the page is a small picture.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/full-screen-tool.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/full-screen-tool.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/previews/full-screen-tool-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/app-shells/full-screen-tool.html)
 
 ## Pitfalls
@@ -87,30 +87,30 @@ The document fills the screen, with tools around it that you can hide. Best for:
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Most business tools, at a desk: **Sidebar layout**. Every place in view and one press away, two presses to look something up and return, and it can still fold for 168 px more.
-- Best for The same people on a phone: **Responsive sidebar and bottom bar**. The only one that looked something up and returned in two presses on a phone. The others took three to six.
-- Best for A small product with up to five places: **Top navigation layout**. As few presses as the sidebar on every goal, with nothing to fold or manage.
-- Best for A large product in areas: **Header and sidebar layout**. Each area opened again on the page left in it, for one extra press to reach a page elsewhere.
-- Best for Working through records with notes: **Layout with right side panel**. The half-written note survived leaving on both widths, and one press gave 340 px back.
-- Best for Getting one job finished, with interruptions: **Focus mode layout**. Leave and carry on took two presses and lost nothing. It is the worst place to look something up: four presses, six on a phone.
-- Best for Making one document, at a desk: **Full-screen editor layout**. The most room of all, 1232 px with one press, and changes were saved while typing.
+- Best for Most business tools, at a desk: **Sidebar layout**. All five goals in one or two presses, and the only one with every place in view that could also make room: 984 to 1152 px.
+- Best for People who work on a phone as well: **Responsive sidebar and bottom bar**. On a phone it needed one press to another place and two to look something up and return. The others needed two to three and three to six.
+- Best for A small product with up to five places: **Top navigation layout**. As few presses as the sidebar for everything except more room, which it cannot give.
+- Best for A large product in areas: **Header and sidebar layout**. Each area reopened on the same page and scroll position without using Back. On a phone it costs one press more than the sidebar.
+- Best for Records with notes, history or an assistant: **Layout with right side panel**. A half-written note survived leaving at both widths, and one press gave 340 px back to the page.
+- Best for One task with a clear end, often interrupted: **Focus mode layout**. The unfinished task was easy to find again and nothing was lost. Do not use it when people must look things up: that took four presses, six on a phone.
+- Best for Making one document, at a desk: **Full-screen editor layout**. The most room of all with one press, 1232 px. On a phone the tools could not be hidden and the text was very small.
 
 Goals:
-1. Find out how many screen risers we have, then return to exactly where you were.
-2. From the very end of what you are working on, go straight to the numbers for the boss.
-3. Get as much room as you can for the work, then bring everything back.
-4. Open the firm that looks after teeth without leafing through a list.
-5. You are halfway through, get called away and come back later. Nothing may be lost.
+1. Get from here to a different side of the business.
+2. From far down a long page, look something up elsewhere and return to the exact spot.
+3. Give what I am working on as much of the screen as possible.
+4. Track down one company when I only know how its name starts.
+5. Called away halfway through: do another job, then pick this one up with nothing lost.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Sidebar layout | 5/5 | 1.8 | 5/5 | 6.4 | 5/5 | 2 | 5/5 | 5.8 | 0 |
-| Top navigation layout | 5/5 | 1.4 | 5/5 | 6 | 5/5 | 2 | 5/5 | 5.8 | 0 |
-| Header and sidebar layout | 4/5 | 1.6 | 4/5 | 5.6 | 5/5 | 2.6 | 5/5 | 5.2 | 0 |
-| Responsive sidebar and bottom bar | 4/5 | 1.4 | 4/5 | 5.8 | 4/5 | 1.6 | 4/5 | 6.2 | 0 |
-| Layout with right side panel | 5/5 | 1.8 | 5/5 | 6.8 | 5/5 | 2 | 5/5 | 6 | 0 |
-| Focus mode layout | 5/5 | 2.2 | 5/5 | 5.6 | 5/5 | 2.8 | 5/5 | 5.4 | 0 |
-| Full-screen editor layout | 5/5 | 2.6 | 5/5 | 5.6 | 5/5 | 2.8 | 5/5 | 4.6 | 0 |
+| Sidebar layout | 5/5 | 1.6 | 5/5 | 6.2 | 5/5 | 2 | 5/5 | 5.8 | 0 |
+| Top navigation layout | 4/5 | 1.4 | 4/5 | 5.8 | 5/5 | 2 | 5/5 | 5.8 | 0 |
+| Header and sidebar layout | 4/5 | 1.4 | 4/5 | 5.8 | 5/5 | 2.6 | 5/5 | 5 | 0 |
+| Responsive sidebar and bottom bar | 4/5 | 1.6 | 4/5 | 5.4 | 4/5 | 1.4 | 4/5 | 6.4 | 0 |
+| Layout with right side panel | 5/5 | 1.6 | 5/5 | 6.2 | 5/5 | 2 | 5/5 | 6 | 0 |
+| Focus mode layout | 5/5 | 2.6 | 5/5 | 5 | 5/5 | 3.6 | 5/5 | 4.8 | 0 |
+| Full-screen editor layout | 5/5 | 2.8 | 5/5 | 5.2 | 4/5 | 3.6 | 4/5 | 4.2 | 0 |
 
 ## Often used with it
 

@@ -4,7 +4,7 @@
 The thank-you page later shows packing, shipping and delivery at the same address.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Goods that travel, above all when people look several times and order as guests
 - Avoid when: Services without stages, or when nobody records packing and sending
@@ -18,11 +18,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Shop header
 2. Heading, 24 px, with the arrival day. First visit: "Thank you, Noor. Your mugs arrive Wed 6 to Fri 8 January."
-3. One line: order placed and where the link went; later the time window or what happened
+3. One line: order placed, the amount paid, and where the link went; later the time window or what happened
 4. One action at the right when there is one: track with the courier, or something is wrong with it
 5. Notice, only when late
 6. Five stages in a row with a date each: Ordered, Packed, Shipped, Out for delivery, Delivered
-7. Left: "Everything so far", newest first, time and event. Then the items and sums
+7. Left: "Everything so far", newest first, time and event. Then the items, sums and Print or save receipt
 8. Right, 340 px: where it goes with Change address, the class as its own block, a mobile number for texts
 9. Footer: "This page is the only link you need" with Copy the link
 
@@ -41,9 +41,10 @@ Rebuild it with the product's own components. Not tested yet.
 - Dates ahead are the plan, dates behind are facts. A changed date shows the old one as well: "Mon 11 Jan, was 8 Jan"
 - Events are in plain words; codes of the carrier are translated or left out
 - Late: say it before they ask, give the new day, name the day on which you replace it without being asked, and offer the money back
+- Money back instead of waiting: the stages, the courier button and the texts go, the refund becomes a line in the sums, and a toast has Undo
 - The address can be changed until packing. After that the page says why not, and who can
 - Things that do not travel are not forced into the stages. The class has a block of its own with its date
-- The link holds a long random part, not only the order number. Without the postcode it shows no name, address, price or parcel number. Five wrong tries close it for an hour
+- The link holds a long random part, not only the order number. Without the postcode it shows no name, address, price or parcel number. The field counts down five tries, then closes for an hour and gives the phone number
 - After delivery the page stays as it is. Three months later it becomes the receipt
 - The address the mail went to is always written out, with "Not right? Change it" behind it. That opens a small dialog; saving sends the mail again to the new address and changes it on the whole page
 
@@ -51,7 +52,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Just ordered: first stage, plan dates, address can be changed
 - Sent: day and window, link to the carrier, address locked
-- Late: notice, amber mark, old and new day
+- Late: notice, amber mark, old and new day, money back
 - Delivered: where and with whom, report a problem
 - Problem reported: what you do about it and until when they hear
 - Opened by somebody else: progress only, postcode field
@@ -59,13 +60,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Tab: main action, notice, address, calendar, mobile number, copy the link
+- Tab: main action, notice, receipt, address, calendar, mobile number, copy the link
 - Enter in the postcode or mobile field: send
 - Escape in a dialog: close it, the focus goes back to the button
 
 ## On a phone
 
-The five stages turn into a short upright list with the dates at the right edge, about 160 px high, so the newest event is still on the first screen. The main action is full width under the heading. Items, address and class follow.
+The five stages turn into a short upright list with the dates at the right edge, about 170 px high, so the newest event is still on the first screen. The main action is full width under the heading. Items, address and class follow.
 
 ## Accessibility
 
@@ -94,3 +95,12 @@ The five stages turn into a short upright list with the dates at the right edge,
 - [Live delivery map](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
 - [Delay notice with choices](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
 - [Open orders first, then past orders](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
+
+## Tested by agents, not by people
+
+- Feel: One question, one answer, every time I look. The class in the same order stays a side note.
+- Reached 10 of 10 goals, 0.6 presses on average, ease 6.1 of 7
+- Easy: Seeing the newest arrival day without reading further; Being late comes with a new day, a promise and the money back; A stranger with the link sees no address and no price
+- Hard: Seeing whether anything is expected of me; Things that do not travel have no place in the stages
+- Still open: Only as good as the feed from packing and courier
+- Verdict: ship
