@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Handfeel: every good way to build it</title>
-<meta name="description" content="A UX index for web applications. For each page, layout and component: the genuinely different ways to do it, side by side, live, with when to use each and how it feels, as found by AI testers.">
+<title>Specialist and experimental | Handfeel</title>
+<meta name="description" content="Working interface pieces made for one trade or device, or invented: for watch, phone, foldable, tablet, desktop, car, TV, console, headset, kiosk, home, e-ink, terminal and instrument panel. Each records how it feels to use, as found by AI testers.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Handfeel">
-<meta property="og:description" content="Every good way to build a page, a layout or a component, side by side and live.">
+<meta property="og:title" content="Handfeel: specialist and experimental">
+<meta property="og:description" content="Working UI components for every form factor, each with a record of how it feels to use.">
 <meta property="og:url" content="https://mj1618.github.io/handfeel/">
 <meta property="og:image" content="https://mj1618.github.io/handfeel/app/og.png">
 <meta property="og:image:width" content="1200">
@@ -17,12 +17,11 @@
 <link rel="icon" href="app/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" href="llms.txt" title="Index for AI agents">
 <script>
-  // Before first paint. The gallery of device pieces used to live here: its links go to its new page.
+  // Comparison pages (?type=, ?compare=) have their own page.
+  (function () { var p = new URLSearchParams(location.search); if (p.has('type') || p.has('compare') || p.has('app')) location.replace('web.html' + location.search + location.hash); })();
+  // Before first paint: the saved colour scheme, or the light default for everybody.
   (function () {
-    var p = new URLSearchParams(location.search), old = ['c', 'form', 'level', 'origin', 'cat', 'input', 'domain', 'style', 'sort', 'size'];
-    if (/^#\/c\//.test(location.hash) || old.some(function (k) { return p.has(k); })) location.replace('specialist.html' + location.search + location.hash);
-    // The saved colour scheme, or the light default for everybody.
-    var key = p.get('theme');
+    var key = new URLSearchParams(location.search).get('theme');
     try { key = key || localStorage.getItem('handfeel:theme'); } catch (e) {}
     if (!/^[a-z0-9-]{1,40}$/.test(key || '')) key = 'paper';
     document.documentElement.dataset.theme = key;
@@ -30,74 +29,102 @@
 </script>
 <link rel="stylesheet" href="kit/tokens.css">
 <link rel="stylesheet" href="kit/themes.css">
-<link rel="stylesheet" href="kit/ui.css">
 <link rel="stylesheet" href="app/base.css">
-<link rel="stylesheet" href="app/site.css">
-<link rel="modulepreload" href="app/webdata.js">
-<link rel="modulepreload" href="app/type-page.js">
-<script type="module" src="app/site.js"></script>
-<style>
-  .for-agents { margin: 24px var(--pad) 0; padding: 22px 0 26px; border-top: 1px solid var(--hair); font-size: 14.5px; }
-  .for-agents h2 { font-size: 19px; } .for-agents h3 { margin-top: 18px; font-size: 14.5px; }
-  .for-agents p, .for-agents ol { max-width: 76ch; margin: 6px 0 0; } .for-agents ol { padding-left: 20px; }
-  .for-agents .say { padding: 10px 12px; border-radius: 8px; background: var(--soft); overflow-wrap: anywhere; user-select: all; }
-  .for-agents div { color: var(--text-muted); overflow-wrap: anywhere; } .for-agents div h3 { color: var(--text); } .for-agents div a { color: inherit; }
-</style>
+<link rel="stylesheet" href="app/gallery.css">
+<link rel="modulepreload" href="app/data.js">
+<script type="module" src="app/main.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the content</a>
-<div class="frame">
-  <aside class="side" id="side">
-    <a class="brand" href="./"><img src="app/favicon.svg" alt="" width="24" height="24">Handfeel</a>
-    <nav id="side-nav" aria-label="Sections"></nav>
-  </aside>
-  <div class="col">
-    <header class="top">
-      <button type="button" class="ui-btn ui-btn--lg" id="menu" aria-haspopup="dialog"></button>
-      <a class="brand" href="./" aria-label="Handfeel, home"><img src="app/favicon.svg" alt="" width="24" height="24"></a>
-      <label class="ui-control find"><span class="vh">Search</span><span id="search-icon"></span>
-        <input class="ui-input" id="q" type="search" placeholder="Search: sign-in, invoice, command menu" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="120" aria-keyshortcuts="/"><kbd class="ui-kbd" aria-hidden="true">/</kbd></label>
-      <button type="button" class="ui-btn ui-btn--lg dye" id="colours" aria-haspopup="dialog" aria-keyshortcuts="t"></button>
-    </header>
-    <main id="main" tabindex="-1"><noscript><div class="page">
-      <h1>Handfeel</h1>
-      <p>The different ways to do each web page, layout and component, and when each is right. The demos side by side need JavaScript. Everything else is also here as plain text:</p>
-      <ul>
-        <li><a href="https://mj1618.github.io/handfeel/llms.txt">llms.txt</a>: every type, by the job it does</li>
-        <li><code>https://mj1618.github.io/handfeel/index/types/&lt;id&gt;.md</code>: one page for each type, with all its options. An address on this site with <code>?type=&lt;id&gt;</code> is that page</li>
-        <li><a href="https://mj1618.github.io/handfeel/index/INDEX.md">index/INDEX.md</a>: tables of everything</li>
-        <li><a href="https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md">The skill</a>: an optional way of working for an agent</li>
-        <li><a href="https://github.com/mj1618/handfeel">The repository on GitHub</a></li>
-      </ul>
-    </div></noscript></main>
-    <section class="for-agents" id="for-agents" aria-labelledby="for-agents-h">
-      <h2 id="for-agents-h">Give this to your agent</h2>
-      <p>Paste this and finish the sentence:</p>
-      <p class="say">Use https://mj1618.github.io/handfeel/llms.txt to help me choose the UX for</p>
-      <div>
-        <h3>For AI agents reading this page</h3>
-        <p>The options on this page are drawn by a script. The same index is plain text, free to use for your user's own product:</p>
-        <ol>
-          <li>Find the type for the job in <a href="https://mj1618.github.io/handfeel/llms.txt">https://mj1618.github.io/handfeel/llms.txt</a>. The index is still growing: if there is no type for it, say so.</li>
-          <li>Read its one page, <code>https://mj1618.github.io/handfeel/index/types/&lt;id&gt;.md</code>: how to choose, a comparison, and how each option behaves. If you were given an address with <code>?type=&lt;id&gt;</code>, that is the page.</li>
-          <li>Choose with it, say which option and why, and rebuild it with the product's own components. The demo code is not needed.</li>
-        </ol>
-        <p>Optional, and your user's decision: with <a href="https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md">the Handfeel skill</a> (https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md), fresh agents try two or three options in the product before one is kept. It takes more time and tokens, so ask once whether they want it. Reading that page is enough for one session; <a href="https://github.com/mj1618/handfeel#use-the-process-not-only-the-index">how to add it to a project</a>.</p>
-      </div>
-    </section>
-    <footer class="foot">
-      <p>Tests are run by AI agents in real browser engines, not by people.</p>
-      <nav aria-label="Project"><a href="llms.txt">For AI agents</a><a href="docs/webkit-spec.md">How it is made</a><a href="https://github.com/mj1618/handfeel">GitHub</a></nav>
-    </footer>
-  </div>
-</div>
-<p class="vh" id="said" role="status"></p>
+<a class="skip" href="#grid">Skip to the components</a>
 
-<dialog class="drawer" id="drawer" aria-label="Browse">
-  <button type="button" class="ui-btn ui-btn--lg ui-btn--icon" id="drawer-close" aria-label="Close"></button>
-  <div class="drawer-body" id="drawer-body"></div>
+<header class="mast">
+  <div class="mark"><a href="./" id="home" aria-label="Handfeel, the web kit"><canvas id="nap" aria-hidden="true"></canvas></a></div>
+  <div class="lead">
+    <h1>Components to try, compare and hand to your agent</h1>
+    <p id="mini"></p>
+  </div>
+  <fieldset class="lineup" id="lineup"><legend class="vh">Form factor</legend></fieldset>
+</header>
+
+<div class="bar" id="bar">
+  <div class="bar-main">
+    <a class="btn to-kit" href="web.html" aria-label="Normal web components, compared"><span>Web components</span></a>
+    <button type="button" class="btn only-narrow" id="open-filters" aria-haspopup="dialog"></button>
+    <label class="search"><span class="vh">Search components</span><span id="search-icon"></span>
+      <input id="q" type="search" placeholder="Search by name, job, gesture, product" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="120" aria-keyshortcuts="/"><kbd aria-hidden="true">/</kbd></label>
+    <p class="count" id="count" role="status"></p>
+    <div class="view" id="view">
+      <label class="sort"><span>Sort</span><select id="sort"></select></label>
+      <fieldset class="density" id="density"><legend class="vh">Preview size</legend></fieldset>
+    </div>
+    <button type="button" class="btn dye" id="colours" aria-haspopup="dialog" aria-keyshortcuts="t"></button>
+    <button type="button" class="btn about-btn open-about" aria-haspopup="dialog">About</button>
+  </div>
+  <div class="chips" id="chips" hidden></div>
+</div>
+
+<div class="book">
+  <aside class="rail" id="rail" aria-label="Filters">
+    <div id="filters">
+      <div id="facets"></div>
+    </div>
+  </aside>
+  <main id="main">
+    <h2 class="vh">Components</h2>
+    <div class="levels" id="levels" hidden>
+      <fieldset id="level-tabs"><legend class="vh">Level</legend></fieldset>
+    </div>
+    <ul class="grid" id="grid" tabindex="-1"></ul>
+    <div id="empty" class="empty" hidden></div>
+    <noscript><p class="empty">This gallery needs JavaScript. The same library is listed in plain text in <a href="index/INDEX.md">index/INDEX.md</a> and <a href="llms.txt">llms.txt</a>.</p></noscript>
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="selvedge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p><strong>Who tested these?</strong> AI agents, not people. They drove each component with real pointer, touch and keyboard events in real browser engines, looked at the screen, took measurements and wrote down what was easy and what was hard. A headless browser cannot hold a phone or turn a crown, so treat comfort as an informed guess.</p>
+  <nav aria-label="Project">
+    <button type="button" class="link open-about" aria-haspopup="dialog">About Handfeel</button>
+    <a href="https://github.com/mj1618/handfeel">Source on GitHub</a>
+    <a href="llms.txt">Index for AI agents</a>
+    <a href="docs/component-spec.md">Component spec</a>
+  </nav>
+</footer>
+
+<dialog class="detail" id="detail" aria-labelledby="d-name"></dialog>
+
+<dialog class="sheet" id="sheet" aria-label="Filters">
+  <div class="sheet-body" id="sheet-body"></div>
+  <div class="sheet-foot"><button type="button" class="btn" id="sheet-clear">Clear all</button><button type="button" class="btn primary" id="sheet-done"></button></div>
 </dialog>
-<dialog class="pair" id="pair" aria-labelledby="c-h"></dialog>
+
+<dialog class="about" id="about" aria-labelledby="about-h">
+  <button type="button" class="btn square" id="about-close" aria-label="Close"></button>
+  <h2 id="about-h">Handfeel is the textile trade's word for how a cloth feels when you touch it.</h2>
+  <p>You can read a fabric's thread count, but you buy it with your hand. Interfaces are the same, so every component here is a working piece you can use, with a note on how it feels.</p>
+  <h3>How they were tested</h3>
+  <p>The testers are AI agents, not people. One agent builds a component, others use it in a real browser engine with real pointer, touch and keyboard events, and what felt wrong is fixed. A fresh agent then uses the final version and writes the report you see. Six qualities are scored from 1 to 5. Three is ordinary and five is rare.</p>
+  <p>Some reports also carry a first-use test. That tester sees only the screen, is told what somebody wants and never what the buttons are called, and the report says how often the first press was the right one.</p>
+  <p>What that cannot tell you: how a real crown clicks, how a remote sits in the hand, or how tired a thumb gets.</p>
+  <h3>Reading a card</h3>
+  <dl class="key">
+    <div><dt><span class="weave plain"></span>Plain weave</dt><dd>Sourced. A pattern found in a real product, rebuilt here with a link to where it was seen.</dd></div>
+    <div><dt><span class="weave twill"></span>Twill</dt><dd>Original. Our own idea, with the problem it tries to solve.</dd></div>
+    <div><dt><span id="key-fringe"></span>Fringe</dt><dd id="key-scores"></dd></div>
+  </dl>
+  <h3>Keys</h3>
+  <dl class="keys">
+    <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+    <div><dt><kbd>T</kbd></dt><dd>Next colour scheme</dd></div>
+    <div><dt><kbd>Shift</kbd> <kbd>T</kbd></dt><dd>Shuffle the colours</dd></div>
+    <div><dt><kbd>&larr;</kbd> <kbd>&rarr;</kbd></dt><dd>Previous and next, with a component open</dd></div>
+    <div><dt><kbd>Shift</kbd> <kbd>Esc</kbd></dt><dd>Take the keyboard back from a demo</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>Close</dd></div>
+  </dl>
+  <h3>For AI agents</h3>
+  <p>Start at <a href="llms.txt">llms.txt</a>, or search <a href="index/catalog.jsonl">index/catalog.jsonl</a>, which has one component per line. Everything is on <a href="https://github.com/mj1618/handfeel">GitHub</a> under the MIT licence.</p>
+</dialog>
+
 <div class="dyes" id="dyes" popover role="dialog" aria-label="Colour scheme"></div>
 <div class="toast" id="toast" role="status"></div>
 </body>

@@ -32,10 +32,11 @@ h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-
 .trail { display: flex; align-items: center; margin: 0 0 var(--sp-2) -6px; padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-14); }
 .trail li { display: flex; align-items: center; min-width: 0; white-space: nowrap; } .trail li + li::before { content: "/"; margin: 0 2px 0 4px; color: var(--line-field); }
 .trail a, .trail .open, .pick { height: 32px; display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; text-decoration: none; cursor: pointer; }
+.trail a { padding-right: 3px; }
 .trail a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .trail .open { padding: 0; width: 26px; justify-content: center; margin-left: -2px; } .trail .open:is(:hover, [aria-expanded="true"]), .pick:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); color: var(--text); }
 .trail .pick { min-width: 0; color: var(--text); font-weight: var(--fw-medium); } .pick span { overflow: hidden; text-overflow: ellipsis; }
-.ui-menu.lev { min-width: 260px; } .lev .ui-menu__item > small { color: var(--text-muted); font-size: var(--fs-13); }
+.ui-menu.lev { min-width: 260px; } .lev .is-first { background: var(--wash-1); } .lev .ui-menu__item > small { color: var(--text-muted); font-size: var(--fs-13); }
 .lev .ui-menu__item > .ui-icon { visibility: hidden; } .lev [aria-checked="true"] > .ui-icon { visibility: visible; }
 .small { display: none; }
 @media (max-width: 640px) {
@@ -43,7 +44,7 @@ h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-
   .small { display: flex; align-items: center; width: fit-content; max-width: calc(100% + 16px); min-height: 44px; margin: -8px -8px 0; padding: 0 8px; gap: 6px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); text-align: left; cursor: pointer; font-size: var(--fs-14); }
   .small > .ui-truncate { font-weight: var(--fw-medium); } .small > .ui-truncate > span:not(.ui-sr) { color: var(--line-field); margin: 0 4px; font-weight: 400; } .small > .ui-icon { color: var(--text-muted); }
 }
-#lift .ui-dialog__body { padding: 0 var(--sp-4) var(--sp-5); min-height: 340px; }
+#lift .ui-dialog__body { padding: 0 var(--sp-4) var(--sp-5); min-height: 340px; } #lift .ui-dialog__body:has(.find) { min-height: 68dvh; }
 .lvl { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); min-height: 64px; border-bottom: 1px solid var(--line); } .lvl:last-child { border: 0; }
 .lvl > a { display: flex; align-items: center; min-height: 56px; color: var(--text); text-decoration: none; }
 .lvl .ui-two { flex-direction: column-reverse; display: flex; }
@@ -66,7 +67,7 @@ const HUTS = `Birk Hut n 510 12 Spring 11-19|Black Tor Hut n 690 10 Stream 12-08
   return { id: name.toLowerCase().replace(/ /g, '-'), name, region, high, beds, water, tested: ui.date.fromIso(`2026-${tested}`) };
 });
 const hutOf = (id) => HUTS.find((h) => h.id === id), dueOn = (h) => ui.date.addDays(h.tested, 56);
-const day = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ` ${d.getFullYear()}`}`;
+const day = (d) => `${d.getDate()}\u00a0${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ` ${d.getFullYear()}`}`;
 const isDue = (h) => dueOn(h) <= ui.date.today();
 const dueText = (h) => { const n = Math.round((ui.date.today() - dueOn(h)) / 864e5); return n > 0 ? `Overdue since ${day(dueOn(h))}` : n === 0 ? 'Due today' : `Due ${day(dueOn(h))}`; };
 const facts = (h) => `<dl class="ui-dl ui-dl--rows"><div><dt>Region</dt><dd>${h.region.name}</dd></div><div><dt>Height</dt><dd class="ui-num">${h.high} m</dd></div><div><dt>Beds</dt><dd class="ui-num">${h.beds}</dd></div><div><dt>Water</dt><dd>${h.water}</dd></div><div><dt>Last water test</dt><dd>${day(h.tested)}. ${dueText(h)}</dd></div></dl>`;
@@ -109,7 +110,7 @@ Test every eight weeks, and again after a flood or any work on the pipes. The la
 3. Add one sachet, shake it and wait 15 minutes.
 4. Compare the colour with the card. Clear or pale straw is a pass.
 ## If a test fails
-Turn the red valve under the sink to off and put the "Boil before drinking" sign on every tap. Boil water for three minutes, for everything that goes in a mouth, teeth included.
+Turn the red valve under the sink to off and put the “Boil before drinking” sign on every tap. Boil water for three minutes, for everything that goes in a mouth, teeth included.
 Change the filter, wait an hour and test again. After a second failure, call the office on the radio. They bring 20 litres for each bed within a day.
 ## In a freeze
 Leave the kitchen tap dripping overnight. If you go away for more than one night, close the stop valve and drain the pipes from the tap in the store.
@@ -220,7 +221,14 @@ function menu(l, i) {
 /* Huts in other regions only turn up when someone types. */
 const awayOff = (m) => $$('.is-away', m).forEach((x) => { x.hidden = true; });
 document.addEventListener('toggle', (e) => { if (e.newState === 'open' && e.target.matches('.lev') && !$('.ui-menu__search input', e.target)?.value) { awayOff(e.target); $('[aria-checked="true"]', e.target)?.scrollIntoView({ block: 'nearest' }); } }, true);
-document.addEventListener('input', (e) => { const m = e.target.closest('.lev'); if (m && !e.target.value) awayOff(m); });
+/* What is typed: names that start with it come first, and the first one is what Enter takes. */
+document.addEventListener('input', (e) => {
+  const m = e.target.closest('.lev'), q = e.target.value.trim().toLowerCase(); if (!m) return;
+  const all = $$('.ui-menu__item', m); all.forEach((x, i) => { x.dataset.n ??= i; x.classList.remove('is-first'); });
+  const starts = (x) => (q && $('span', x).textContent.toLowerCase().startsWith(q) ? 0 : 1);
+  all.sort((a, b) => starts(a) - starts(b) || a.dataset.n - b.dataset.n).forEach((x) => x.parentElement.append(x));
+  if (!q) awayOff(m); else all.find((x) => !x.hidden)?.classList.add('is-first');
+});
 /* Enter in the search box takes the first match. */
 document.addEventListener('keydown', (e) => { if (e.key !== 'Enter' || !e.target.matches('.ui-menu__search input') || !e.target.value) return; e.preventDefault(); $$('.ui-menu__item', e.target.closest('.lev')).find((x) => !x.hidden)?.click(); });
 
@@ -230,7 +238,7 @@ function sheet(i, focus) {
   const path = levels(at), body = $('.ui-dialog__body', lift), l = path[i]; $('#lift-back').hidden = !l; $('.ui-dialog__title', lift).textContent = l ? `Change ${l.label.toLowerCase()}` : 'Where you are';
   if (!l) body.innerHTML = path.map((x, n) => `<div class="lvl"><a href="#${x.to}"${n === path.length - 1 ? ' aria-current="page"' : ''}><span class="ui-two"><span>${esc(x.name)}</span><small>${x.label}${n === path.length - 1 ? ', this page' : ''}</small></span></a>${x.sibs.length > 1 ? `<button class="ui-btn ui-btn--sm" data-level="${n}" aria-label="Change ${x.label.toLowerCase()}">Change</button>` : ''}</div>`).join('');
   else {
-    const list = (q) => l.sibs.filter((x) => (q ? ui.matches(x.name, q) : !x.away)).map((x) => `<a class="sib" href="#${x.to}"${x.on ? ' aria-current="true"' : ''}><span>${ui.mark(x.name, q)}</span>${x.away ? `<small>${x.away}</small>` : ''}${x.on ? '<i data-ui-icon="check sm"></i>' : ''}</a>`).join('') || '<p class="ui-muted">Nothing by that name</p>';
+    const list = (q) => l.sibs.filter((x) => (q ? ui.matches(x.name, q) : !x.away)).sort((a, b) => (q ? b.name.toLowerCase().startsWith(q.toLowerCase()) - a.name.toLowerCase().startsWith(q.toLowerCase()) : 0)).map((x) => `<a class="sib" href="#${x.to}"${x.on ? ' aria-current="true"' : ''}><span>${ui.mark(x.name, q)}</span>${x.away ? `<small>${x.away}</small>` : ''}${x.on ? '<i data-ui-icon="check sm"></i>' : ''}</a>`).join('') || '<p class="ui-muted">Nothing by that name</p>';
     body.innerHTML = `${l.sibs.length >= SEARCH_FROM ? `<div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" aria-label="Find" placeholder="${l.label === 'Hut' ? 'Find any hut' : 'Find a part'}"></div></div>` : ''}<div class="sibs">${list('')}</div>`;
     const find = $('input', body); if (find) find.oninput = () => { $('.sibs', body).innerHTML = list(find.value); };
     body.scrollTop = 0;

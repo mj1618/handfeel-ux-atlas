@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs board, filtered by person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-avatar > img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+  .face--none { background: var(--surface); border: 1.5px dashed var(--line-field); color: var(--text-muted); }
+  .face--left { background: var(--surface-2); color: var(--text-muted); }
+  :is(.ui-menu__item, .ui-option) > .ui-avatar { flex: none; }
+  .ui-avatars > .ui-avatar { font-size: 11px; } .ui-avatars > .ui-avatar + .ui-avatar { margin-left: -4px; }
+  .demo { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .ui-pagehead__lead { max-width: none; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-6); } .bar > .ui-control { width: 224px; flex: none; }
+  .faces { display: flex; gap: 2px; margin-left: -8px; }
+  .face { position: relative; display: grid; justify-items: center; align-content: start; gap: 6px; width: 76px; padding: 6px 2px; border: 0; border-radius: var(--r-md); background: none; color: inherit; cursor: pointer; font-size: var(--fs-13); line-height: 16px; }
+  .face:hover { background: var(--wash-1); } .face > span:last-child { max-width: 72px; }
+  .face > .ui-avatar { outline: 2px solid transparent; outline-offset: 2px; } .face .n { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .face[aria-pressed="true"] { font-weight: var(--fw-strong); } .face[aria-pressed="true"] > .ui-avatar { outline-color: var(--accent); } .face[aria-pressed="true"] .n { color: inherit; }
+  .tick { position: absolute; right: -5px; bottom: -4px; display: none; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 2px var(--bg); } .tick .ui-icon { width: 12px; height: 12px; stroke-width: 2.6; } .face[aria-pressed="true"] .tick { display: grid; }
+  .more { background: var(--surface-2); color: var(--text); }
+  .said { display: flex; align-items: center; flex-wrap: wrap; gap: 4px var(--sp-3); min-height: 32px; } .said p { margin: 0; }
+  .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); align-items: start; }
+  .col { padding: var(--sp-3) var(--sp-2) var(--sp-2); border-radius: var(--r-lg); background: var(--surface-2); min-height: 148px; } .col h2 { margin: 0 var(--sp-2) var(--sp-3); font-size: var(--fs-14); display: flex; gap: var(--sp-2); } .col h2 span { font-weight: var(--fw-regular); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .col ul { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; } .col > p { margin: 0 var(--sp-2) var(--sp-2); }
+  .job { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-3); align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); } .job b { font-weight: var(--fw-medium); } .job > :first-child { display: grid; gap: 2px; }
+  #none { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  @media (max-width: 860px) { .bar { flex-direction: column-reverse; align-items: stretch; gap: var(--sp-3); } .bar > .ui-control { width: 100%; } }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-5) var(--sp-4); gap: var(--sp-3); } .face.is-more { display: none; }
+    .faces { overflow-x: auto; margin: 0 calc(var(--sp-4) * -1); padding: 0 var(--sp-2); scrollbar-width: none; overscroll-behavior-x: contain; } .face { width: 72px; flex: none; min-height: 74px; }
+    .board { grid-template-columns: minmax(0, 1fr); } .col { min-height: 0; } .col.is-empty { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="ui-pagehead"><h1>Jobs before opening night</h1><p class="ui-pagehead__lead">The Lighthouse Year opens on Friday 12 March.</p></header>
+  <div class="bar"><div class="faces" id="faces" role="toolbar" aria-label="Show the jobs of"></div><div class="ui-control"><i data-ui-icon="search sm"></i><input class="ui-input" id="find" type="search" placeholder="Find a job" aria-label="Find a job" autocomplete="off"></div></div>
+  <div class="ui-menu" id="more" popover aria-label="More people"></div>
+  <div class="said"><p id="said" role="status"></p><button class="ui-btn ui-btn--sm" type="button" id="all" hidden>Show all jobs</button></div>
+  <div class="board" id="board"></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-icon="search"></i><h3>No job fits both</h3><p id="noneText"></p><div class="ui-empty__actions" id="ways"></div></div>
+</main>
+<script>
+  // Quillfeather Theatre: 32 people are making "The Lighthouse Year", which opens on Friday 12 March 2027. You are Josie.
+  const PEOPLE = Object.fromEntries([
+    ['josie', 'Josie Tanaka', 'Production manager', 'Production'], ['ambrose', 'Ambrose Quill', 'Director', 'Production'], ['delphine', 'Delphine Marchetti', 'Choreographer', 'Production'],
+    ['kwame', 'Kwame Adjei', 'Stage manager', 'Stage management'], ['saoirse', 'Saoirse Flanagan', 'Deputy stage manager', 'Stage management'], ['milo', 'Milo Ostrander', 'Assistant stage manager', 'Stage management'],
+    ['maya', 'Maya Okonkwo', 'Lighting designer', 'Lighting and sound'], ['ravi', 'Ravi Subramaniam', 'Lighting operator', 'Lighting and sound'], ['linnea', 'Linnea Berg', 'Sound designer', 'Lighting and sound'], ['tane', 'Tane Walker', 'Sound operator', 'Lighting and sound'], ['yusuf', 'Yusuf Demir', 'Followspot operator', 'Lighting and sound'],
+    ['wil', 'Wilhelmina Featherstonehaugh-Vandersteen', 'Head of props', 'Set and props'], ['hector', 'Hector Villalobos', 'Master carpenter', 'Set and props'], ['ngaire', 'Ngaire', 'Scenic painter', 'Set and props'], ['dmitri', 'Dmitri Volkov', 'Rigger', 'Set and props'], ['bea', 'Bea Lindqvist', 'Set builder', 'Set and props'], ['omar', 'Omar Haddad', 'Set builder', 'Set and props'],
+    ['colette', 'Colette Aubert', 'Costume designer', 'Costume'], ['ifeoma', 'Ifeoma Nwosu', 'Cutter', 'Costume'], ['naoko', '山本 直子 (Naoko Yamamoto)', 'Dresser', 'Costume'],
+    ['rafael', 'Rafael Duarte', 'The keeper', 'Cast'], ['ingrid', 'Ingrid Solheim', 'The keeper’s wife', 'Cast'], ['tess', 'Tess Calloway', 'Young Annie', 'Cast'], ['gwilym', 'Gwilym Pryce', 'The captain', 'Cast'], ['zara', 'Zara Hussain', 'Storm', 'Cast'], ['leo', 'Leopold Finch', 'Harbour master', 'Cast'], ['amara', 'Amara Diallo', 'Annie', 'Cast'], ['otis', 'Otis Bellweather', 'Storm', 'Cast'], ['meiling', 'Mei-Ling Zhao', 'Storm', 'Cast'], ['finn', 'Finn Gallagher', 'Ship’s boy', 'Cast'], ['rosalind', 'Rosalind Achterberg', 'The aunt', 'Cast'], ['jonah', 'Jonah Stein', 'Storm', 'Cast'],
+    ['tobias', 'Tobias Renn', 'Lighting programmer', 'Lighting and sound', { left: 'Left 11 December' }],
+    ['checker', 'Cue checker', 'Automation, set up by Maya', 'Lighting and sound', { kind: 'agent' }],
+    ['timber', 'Harbour Timber', 'Supplier', 'Set and props', { kind: 'company' }],
+  ].map(([id, name, role, team, more]) => [id, { id, name, role, team, ...more }]));
+  const ALL = Object.values(PEOPLE).filter((p) => !p.left && !p.kind), YOU = 'josie';
+  Object.assign(PEOPLE.maya, { away: 'Away, back Monday 4 January' }); Object.assign(PEOPLE.otis, { away: 'Away, back Thursday 7 January' });
+  // First letters of the first and last word. One name: one letter. A name in another script: its own first two signs.
+  const initials = (p) => { const w = p.name.replace(/\(.*\)/, '').trim().split(/\s+/); return /[^\u0000-\u024f]/.test(w[0]) ? w[0].slice(0, 2) : w.length > 1 ? w[0][0] + w.at(-1)[0] : w[0][0]; };
+  const latin = (p) => p.name.match(/\((.*)\)/)?.[1] ?? p.name;
+  const first = (p) => latin(p).split(' ')[0];
+  // The colour comes from the name, so a person has the same one on every screen.
+  const hue = (p) => [...p.id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7) % 6 + 1;
+
+  // Stand-ins for photographs, painted here so the demo needs no files. Skin, hair, clothes, room; then the cut of the hair.
+  const SITTERS = { josie: 'e8bd98 2a2024 3f6b74 d9cfc0 bob', maya: '6f4630 1d1512 c98b2f 8fa39a curls', wil: 'f0c9b0 c9c4bd 5a4a78 b9c4c9 bun glasses', dmitri: 'e6b594 6b4a30 39424c a8a08f short beard', naoko: 'efc7a3 1b1719 8c3b46 cfd3c6 bun', kwame: '5b3826 15110f 2f4a3b c7b79c crop', linnea: 'f3cdb4 d9b66f 7d8fa0 9aa893 long', hector: 'c98f66 3a3330 7a4a32 b3b9bd short beard', ingrid: 'f1c8ae a5512c 4a5b48 c9bfb4 long', rafael: 'cf9a73 251c19 26323f 9fa9a2 short', amara: '4f3022 140f0e a3483a d6c8ae curls', gwilym: 'efc2a8 b8b2aa 38454f a39d92 bald beard glasses', delphine: 'eebf9f 4a2c20 1f2529 c4a99c long', ravi: '9c6a47 17120f 5c6c8a bdc1b4 short glasses', saoirse: 'f6d2bf 9c3f1f 3c5c56 b4b0a4 bob', colette: 'ecc0a2 57402f b86a4c a9b4b5 bun glasses' };
+  const photo = (p) => {
+    if (!SITTERS[p.id]) return '';
+    const [skin, hair, top, room, ...cut] = SITTERS[p.id].split(' '), has = (x) => cut.includes(x), c = (x) => `%23${x}`;
+    const back = has('long') ? '<path d="M27 40c0-17 10-24 21-24s21 7 21 24l3 34H24z"/>' : has('bob') ? '<path d="M28 41c0-17 9-25 20-25s20 8 20 25l1 16H27z"/>' : has('curls') ? '<circle cx="48" cy="31" r="21"/><circle cx="31" cy="40" r="10"/><circle cx="65" cy="40" r="10"/><circle cx="33" cy="26" r="9"/><circle cx="63" cy="26" r="9"/>' : has('bun') ? '<circle cx="48" cy="13" r="8"/><path d="M31 40c0-15 7-23 17-23s17 8 17 23z"/>' : has('short') || has('crop') ? '<path d="M31 42c-2-17 6-26 17-26s19 9 17 26z"/>' : '';
+    const front = has('bald') ? '' : has('crop') ? '<path d="M33 34c0-10 6-16 15-16s15 6 15 16c-3-6-8-9-15-9s-12 3-15 9z"/>' : has('short') ? '<path d="M32 37c-1-13 6-20 17-20 10 0 16 7 15 19-3-5-5-8-8-10-6 3-15 2-19 1-3 3-4 6-5 10z"/>' : has('curls') ? '<path d="M33 34c1-9 7-14 15-14s14 5 15 14c-4-5-8-7-15-7s-11 2-15 7z"/>' : '<path d="M32 40c-1-14 6-21 16-21 11 0 17 7 16 21-3-8-8-12-13-13-5 5-14 5-19 13z"/>';
+    return `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='12 6 72 72'>${`<defs><filter id="b"><feGaussianBlur stdDeviation=".55"/></filter><filter id="s"><feGaussianBlur stdDeviation="3.2"/></filter><radialGradient id="r" cx=".3" cy=".25" r="1"><stop stop-color="${c('ffffff')}" stop-opacity=".45"/><stop offset="1" stop-color="${c('10181c')}" stop-opacity=".28"/></radialGradient><clipPath id="f"><ellipse cx="48" cy="41" rx="14.5" ry="18"/></clipPath></defs>
+      <rect width="96" height="96" fill="${c(room)}"/><rect width="96" height="96" fill="url(%23r)"/><g filter="url(%23b)"><g fill="${c(hair)}">${back}</g>
+      <path d="M41 52h14v14c0 5-14 5-14 0z" fill="${c(skin)}"/><path d="M41 56c5 5 9 5 14 0v7H41z" fill="${c('201410')}" opacity=".28"/><path d="M12 84c2-15 13-20 27-22 4 6 14 6 18 0 14 2 25 7 27 22v12H12z" fill="${c(top)}"/><path d="M60 62c12 2 22 8 24 22v12H56z" fill="${c('0a1014')}" opacity=".16"/>
+      <ellipse cx="48" cy="41" rx="14.5" ry="18" fill="${c(skin)}"/><g clip-path="url(%23f)"><ellipse cx="66" cy="46" rx="12" ry="24" fill="${c('2a1510')}" opacity=".3" filter="url(%23s)"/><ellipse cx="41" cy="32" rx="8" ry="6" fill="${c('ffffff')}" opacity=".28" filter="url(%23s)"/>${has('beard') ? `<path d="M31 42c2 6 4 7 8 7 3-2 15-2 18 0 4 0 6-1 8-7v24H31z" fill="${c(hair)}" opacity=".9"/>` : ''}</g>
+      <g fill="${c('20140f')}"><ellipse cx="42" cy="40" rx="1.9" ry="1.3" opacity=".85"/><ellipse cx="54" cy="40" rx="1.9" ry="1.3" opacity=".85"/><path d="M38.500 36.500c2-1.500 4.500-1.500 6.500-.4M51 36.100c2-1.100 4.500-1.100 6.500.4" fill="none" stroke="${c('20140f')}" stroke-width="1.300" opacity=".55"/><path d="M49 41c1 3 1.500 5-1.500 5.500" fill="none" stroke="${c('20140f')}" stroke-width="1" opacity=".35"/></g>
+      <path d="M43.500 50.500c3 2.600 6.500 2.600 9 0" fill="none" stroke="${c('7a2f2a')}" stroke-width="1.700" stroke-linecap="round" opacity=".75"/><g fill="${c(hair)}">${front}</g>${has('glasses') ? `<g fill="none" stroke="${c('1a1a1e')}" stroke-width="1.200"><rect x="36.500" y="36.500" width="10" height="7" rx="3"/><rect x="49.500" y="36.500" width="10" height="7" rx="3"/><path d="M46.500 39h3"/></g>` : ''}</g>`.replaceAll('"', "'").replace(/\n\s*/g, '')}</svg>`;
+  };
+  let photosWork = true;
+  // Initials are always there. The photo lies on top once it has loaded, so nothing jumps and a broken photo is never seen.
+  const face = (p, size = '', extra = '') => {
+    if (!p) return `<span class="ui-avatar ${size} face--none" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+    if (p.kind === 'agent') return `<span class="ui-avatar ${size} ui-avatar--square" aria-hidden="true">${ui.icon('bolt', 'sm')}</span>`;
+    const look = p.left ? 'face--left' : `ui-avatar--${hue(p)}`, src = p.left || p.kind ? '' : photosWork ? photo(p) : photo(p) && 'data:image/png,broken';
+    return `<span class="ui-avatar ${size} ${look} ${p.kind ? 'ui-avatar--square' : ''}" aria-hidden="true">${initials(p)}${src ? `<img src="${src}" alt="" onerror="this.remove()">` : ''}${extra}</span>`;
+  };
+
+  // The same jobs in every option. id, job, team, who, due
+  const JOBS = [
+    ['calls', 'Print the call sheets', 'Stage management', 'josie', '2027-01-04'], ['boards', 'Deliver 40 m of oak boards', 'Set and props', 'timber', '2027-01-05'], ['tuner', 'Book the piano tuner', 'Production', 'josie', '2027-01-06'], ['gel', 'Order gaffer tape and gel', 'Lighting and sound', 'maya', '2027-01-07'],
+    ['rig', 'Hang the lantern rig', 'Set and props', 'dmitri', '2027-01-08'], ['steps', 'Repair the harbour steps', 'Set and props', 'wil', '2027-01-08'], ['book', 'Mark up the prompt book', 'Stage management', 'milo', '2027-01-08'],
+    ['focus', 'Focus the lamps for act two', 'Lighting and sound', 'maya', '2027-01-11'], ['coat', 'Fit the captain’s coat', 'Costume', 'naoko', '2027-01-12'], ['spots', 'Test the followspots', 'Lighting and sound', 'yusuf', '2027-01-12'], ['storm', 'Programme the storm cues', 'Lighting and sound', 'tobias', '2027-01-13'], ['gulls', 'Record the gulls', 'Lighting and sound', 'linnea', '2027-01-14'], ['lamp', 'Paint the lamp room', 'Set and props', 'ngaire', '2027-01-15'], ['fog', 'Hire the fog machine', 'Set and props', null, '2027-01-15'],
+    ['trap', 'Check the trapdoor', 'Set and props', 'dmitri', '2027-01-18'], ['fire', 'Write the evacuation notes', 'Stage management', 'kwame', '2027-01-19'], ['stairs', 'Build the lighthouse stairs', 'Set and props', 'hector', '2027-01-20'], ['capes', 'Sew the storm capes', 'Costume', 'ifeoma', '2027-01-21'], ['van', 'Plan the load-in', 'Set and props', null, '2027-01-22'], ['floor', 'Sand the stage floor', 'Set and props', 'hector', '2027-01-25'],
+  ].map(([id, job, team, who, due]) => ({ id, job, team, who, due }));
+  const day = (iso) => { const d = ui.date.fromIso(iso); return `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()]} ${d.getDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()]}`; };
+  const $ = (id) => document.getElementById(id), jobs = JOBS.filter((j) => j.who !== 'timber');
+  const STAGE = { calls: 1, gel: 2, rig: 1, steps: 1, book: 2, focus: 0, coat: 1, storm: 1, lamp: 1, stairs: 1, capes: 0, fire: 2, tuner: 2 };
+  const COLUMNS = ['To do', 'Under way', 'Ready'], NOBODY = 'nobody';
+  const key = (j) => j.who ?? NOBODY, n = (id) => jobs.filter((j) => key(j) === id).length;
+  const name = (id) => (id === NOBODY ? 'Nobody' : id === YOU ? 'You' : first(PEOPLE[id])), full = (id) => (id === NOBODY ? 'nobody' : id === YOU ? 'you' : PEOPLE[id].name);
+  // You, nobody, then whoever has most. Set once when the page opens, so a face never moves while you work.
+  const people = [...new Set(jobs.map(key))].sort((a, b) => (b === YOU) - (a === YOU) || (b === NOBODY) - (a === NOBODY) || n(b) - n(a) || name(a).localeCompare(name(b)));
+  const ROOM = 8, row = people.slice(0, ROOM), wide = matchMedia('(min-width: 641px)');
+  const on = new Set((new URLSearchParams(location.search).get('who') ?? '').split(',').filter((x) => people.includes(x)));
+
+  function drawFaces() {
+    const shown = wide.matches ? [...row, ...people.slice(ROOM).filter((id) => on.has(id) || row.includes(id))].filter((x, i, l) => l.indexOf(x) === i) : people, rest = people.length - shown.length;
+    const had = document.activeElement?.dataset?.who;
+    $('faces').innerHTML = shown.map((id) => { const p = PEOPLE[id]; return `<button class="face" type="button" data-who="${id}" aria-pressed="${on.has(id)}" aria-label="${ui.escape(id === NOBODY ? 'Nobody yet' : id === YOU ? 'You' : p.name)}, ${n(id)} ${n(id) > 1 ? 'jobs' : 'job'}" ${p && p.name !== name(id) && id !== YOU ? `data-ui-tip="${ui.escape(p.name)}${p.left ? `, ${p.left.toLowerCase()}` : ''}"` : ''}>${face(p, 'ui-avatar--lg', `<span class="tick">${ui.icon('check')}</span>`).replace('<span class="ui-avatar ui-avatar--lg face--none" aria-hidden="true">', `<span class="ui-avatar ui-avatar--lg face--none" aria-hidden="true"><span class="tick">${ui.icon('check')}</span>`)}<span class="ui-truncate">${ui.escape(name(id))} <span class="n">${n(id)}</span></span></button>`; }).join('')
+      + (rest > 0 ? `<button class="face is-more" type="button" data-ui-menu="more" data-ui-align="end" aria-label="${rest} more people"><span class="ui-avatar ui-avatar--lg more">+${rest}</span><span>More</span></button>` : '');
+    const all = [...$('faces').children]; all.forEach((b, i) => { b.tabIndex = (had ? b.dataset.who === had : !i) ? 0 : -1; }); if (had) all.find((b) => b.dataset.who === had)?.focus();
+  }
+  $('more').innerHTML = people.slice(ROOM).map((id) => `<button class="ui-menu__item" type="button" role="menuitemcheckbox" aria-checked="${on.has(id)}" data-more="${id}">${ui.icon('check')}${face(PEOPLE[id], 'ui-avatar--sm')}<span>${ui.escape(PEOPLE[id].name)}</span><kbd>${n(id)}</kbd></button>`).join('');
+
+  function draw() {
+    const q = $('find').value.trim(), hits = jobs.filter((j) => (!on.size || on.has(key(j))) && (!q || ui.matches(j.job, q))), who = people.filter((id) => on.has(id)), word = (l) => `${l} ${l === 1 ? 'job' : 'jobs'}`;
+    const names = who.filter((id) => id !== NOBODY).map((id) => `<b>${ui.escape(full(id))}</b>`), list = names.length > 1 ? `${names.slice(0, -1).join(', ')} or ${names.at(-1)}` : names[0];
+    $('said').innerHTML = `${hits.length ? word(hits.length) : 'No jobs'}${list ? ` for ${list}` : ''}${on.has(NOBODY) ? `${list ? ' or' : ''} with <b>nobody yet</b>` : ''}${q ? ` that ${hits.length === 1 ? 'has' : 'have'} “${ui.escape(q)}”` : ''}`; $('all').hidden = !who.length && !q;
+    $('board').innerHTML = COLUMNS.map((c, i) => { const all = jobs.filter((j) => (STAGE[j.id] ?? 0) === i), l = hits.filter((j) => all.includes(j));
+      return `<section class="col ${l.length ? '' : 'is-empty'}"><h2>${c}<span>${l.length === all.length ? all.length : `${l.length} of ${all.length}`}</span></h2>${l.length ? `<ul>${l.map((j) => { const p = PEOPLE[j.who]; return `<li class="job"><div><b>${ui.mark(j.job, q)}</b><span class="ui-small ui-muted ui-num">${day(j.due)}</span></div><span>${face(p, 'ui-avatar--sm')}<span class="ui-sr">${p ? ui.escape(p.name) : 'Nobody yet'}</span></span></li>`; }).join('')}</ul>` : '<p class="ui-small ui-muted">Nothing here</p>'}</section>`; }).join('');
+    $('board').hidden = !hits.length; $('none').hidden = !!hits.length;
+    if (!hits.length) { $('noneText').textContent = who.length ? `The people you chose have no job called “${q}”.` : `Nothing on the board is called “${q}”.`; $('none').querySelector('h3').textContent = who.length ? 'No job fits both' : 'No job found'; $('ways').innerHTML = `${who.length ? '<button class="ui-btn" type="button" data-way="who">Look at everyone’s jobs</button>' : ''}<button class="ui-btn" type="button" data-way="q">Clear the search</button>`; }
+    const u = new URL(location.href); on.size ? u.searchParams.set('who', [...on].join(',')) : u.searchParams.delete('who'); history.replaceState(null, '', u);
+  }
+  const sync = () => { $('more').querySelectorAll('[data-more]').forEach((b) => b.setAttribute('aria-checked', on.has(b.dataset.more))); draw(); };
+  const flip = (id) => { on.has(id) ? on.delete(id) : on.add(id); if (!row.includes(id)) row.push(id); };
+  const clear = () => { on.clear(); $('find').value = ''; drawFaces(); sync(); };
+  $('faces').addEventListener('click', (e) => { const b = e.target.closest('[data-who]'); if (!b) return; flip(b.dataset.who); b.setAttribute('aria-pressed', on.has(b.dataset.who)); sync(); });
+  $('faces').addEventListener('keydown', (e) => {
+    const l = [...$('faces').children], i = l.indexOf(document.activeElement), to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: l.length - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); const b = l[(to + l.length) % l.length]; l.forEach((x) => { x.tabIndex = x === b ? 0 : -1; }); b.focus(); }
+  });
+  $('more').addEventListener('click', (e) => { const b = e.target.closest('[data-more]'); if (b) { flip(b.dataset.more); draw(); } });
+  // The row changes only once the menu has closed, so nothing moves under the pointer.
+  $('more').addEventListener('toggle', (e) => { if (e.newState === 'closed') { const mine = document.activeElement === document.body || $('more').contains(document.activeElement); drawFaces(); if (mine) ($('faces').querySelector('.is-more') ?? $('faces').lastElementChild).focus({ focusVisible: false }); } });
+  $('find').oninput = draw; $('all').onclick = () => { clear(); $('faces').firstElementChild.focus({ focusVisible: false }); };
+  $('ways').onclick = (e) => { const w = e.target.closest('[data-way]')?.dataset.way; if (w === 'who') { on.clear(); drawFaces(); sync(); } if (w === 'q') { $('find').value = ''; draw(); } if (w) $('find').focus(); };
+  wide.addEventListener('change', drawFaces);
+  if (ui.state === 'default' && !on.size) on.add('maya').add('dmitri');
+  if (ui.state === 'nobody-yet') on.add(NOBODY); if (ui.state === 'nothing-fits') { on.add('maya'); $('find').value = 'cape'; }
+  drawFaces(); sync();
+</script>
+</body>
+</html>

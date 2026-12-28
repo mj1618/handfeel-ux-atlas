@@ -60,7 +60,7 @@ const HUTS = `Birk Hut n 510 12 Spring 11-19|Black Tor Hut n 690 10 Stream 12-08
   return { id: name.toLowerCase().replace(/ /g, '-'), name, region, high, beds, water, tested: ui.date.fromIso(`2026-${tested}`) };
 });
 const hutOf = (id) => HUTS.find((h) => h.id === id), dueOn = (h) => ui.date.addDays(h.tested, 56);
-const day = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ` ${d.getFullYear()}`}`;
+const day = (d) => `${d.getDate()}\u00a0${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ` ${d.getFullYear()}`}`;
 const isDue = (h) => dueOn(h) <= ui.date.today();
 const dueText = (h) => { const n = Math.round((ui.date.today() - dueOn(h)) / 864e5); return n > 0 ? `Overdue since ${day(dueOn(h))}` : n === 0 ? 'Due today' : `Due ${day(dueOn(h))}`; };
 const facts = (h) => `<dl class="ui-dl ui-dl--rows"><div><dt>Region</dt><dd>${h.region.name}</dd></div><div><dt>Height</dt><dd class="ui-num">${h.high} m</dd></div><div><dt>Beds</dt><dd class="ui-num">${h.beds}</dd></div><div><dt>Water</dt><dd>${h.water}</dd></div><div><dt>Last water test</dt><dd>${day(h.tested)}. ${dueText(h)}</dd></div></dl>`;
@@ -103,7 +103,7 @@ Test every eight weeks, and again after a flood or any work on the pipes. The la
 3. Add one sachet, shake it and wait 15 minutes.
 4. Compare the colour with the card. Clear or pale straw is a pass.
 ## If a test fails
-Turn the red valve under the sink to off and put the "Boil before drinking" sign on every tap. Boil water for three minutes, for everything that goes in a mouth, teeth included.
+Turn the red valve under the sink to off and put the “Boil before drinking” sign on every tap. Boil water for three minutes, for everything that goes in a mouth, teeth included.
 Change the filter, wait an hour and test again. After a second failure, call the office on the radio. They bring 20 litres for each bed within a day.
 ## In a freeze
 Leave the kitchen tap dripping overnight. If you go away for more than one night, close the stop valve and drain the pipes from the tap in the store.
@@ -159,13 +159,15 @@ function partHtml(p, h, level = 3) {
 }
 
 /* ---- the tree. A page knows its one parent; the trail is read from that, never from where you came from ---- */
-const QUOTES = [['Fellside Roofing', 41200, 6850, '31 January'], ['Askrigg and Daughter', 44750, 5900, '15 February'], ['Dale Slate Company', 39900, 8120, '20 January']];
+const QUOTES = [['Fellside Roofing', 41200, 6850, '31 January', 'fellside'], ['Askrigg and Daughter', 44750, 5900, '15 February', 'askrigg'], ['Dale Slate Company', 39900, 8120, '20 January', 'dale']];
 const LONG = 'Statement of significance and photographs of the original 1936 dry-stone walls, gable ends and chimney';
 const CRAG = {
   'crag-hut/main-hut/roof': { name: 'Roof renewal 2031', lead: 'New slate, battens and leadwork on both slopes. Work starts in May 2031.', kids: ['survey', 'quotes', 'scaffold'], also: { to: 'works', name: 'Works programme' } },
-  'crag-hut/main-hut/history': { name: LONG, lead: 'Kept for the listed building file. Nothing here may change without the conservation officer.', facts: [['Photographs', '64'], ['Last checked', '9 October']] },
+  'crag-hut/main-hut/history': { name: LONG, lead: 'Kept for the listed building file. Nothing here may change without the conservation officer.', facts: [['Last checked', '9 October']], kids: ['1936'] },
+  'crag-hut/main-hut/history/1936': { name: 'Photographs from 1936', lead: 'Taken by the builders. The prints are in the office, in the fireproof cupboard.', facts: [['Photographs', '64'], ['Scanned', 'March 2024']] },
   'crag-hut/main-hut/roof/survey': { name: 'Survey and photographs', lead: 'The north slope has lost 40 slates since 2024. The timbers underneath are sound.', facts: [['Surveyed', '14 September'], ['Photographs', '31']] },
   'crag-hut/main-hut/roof/quotes': { name: 'Slate and leadwork quotes', lead: 'Three quotes for both slopes. The trust decides on 18 January.', table: true },
+  ...Object.fromEntries(QUOTES.map(([name, slate, lead, until, id]) => [`crag-hut/main-hut/roof/quotes/${id}`, { name, lead: 'Quote for both slopes of the main hut.', facts: [['Slate', ui.money(slate)], ['Leadwork', ui.money(lead)], ['Total', ui.money(slate + lead)], ['Valid until', until]] }])),
   'crag-hut/main-hut/roof/scaffold': { name: 'Scaffold and access plan', lead: 'Material comes up by helicopter in two lifts. The path stays open.', facts: [['Lifts booked', '4 and 5 May 2031'], ['Scaffold up', '11 May 2031']] },
 };
 function node(p) {
@@ -184,7 +186,7 @@ function node(p) {
 /** The levels from the top down to this page. */
 function levels(p) { const out = []; for (let n = node(p); n; p = n.up, n = p && node(p)) out.unshift({ to: p, name: n.name }); return out; }
 /** A long parent keeps its beginning and its end. */
-const short = (s, max = 28) => (s.length <= max ? s : `${s.slice(0, max - 10).trimEnd()}…${s.slice(-9).trimStart()}`);
+const short = (s, max = 28) => (s.length <= max ? s : `${s.slice(0, max - 10).trimEnd()}…${s.split(' ').at(-1).slice(-9)}`);
 
 /* ---- the trail ---- */
 const MOST = 5;
@@ -209,7 +211,7 @@ function drawTrail() {
 /* ---- the page ---- */
 let at;
 function draw(moved) {
-  if (!node(here())) history.replaceState(null, '', '#' + ({ short: 'crag-hut', 'long-names': 'crag-hut/main-hut/history' }[ui.state] ?? 'crag-hut/main-hut/roof/quotes'));
+  if (!node(here())) history.replaceState(null, '', '#' + ({ short: 'crag-hut', 'long-names': 'crag-hut/main-hut/history/1936' }[ui.state] ?? 'crag-hut/main-hut/roof/quotes/fellside'));
   at = here(); const n = node(at), kids = (n.kids ?? []).map((k) => ({ to: k, ...node(k) }));
   $('#main').innerHTML = `<div class="ui-stack ui-stack--sm"><nav class="trail" id="trail" aria-label="Breadcrumb"></nav>
     <div><h1 tabindex="-1">${esc(n.title ?? n.name)}</h1>${n.lead ? `<p class="lead">${esc(n.lead)}</p>` : ''}</div></div>
@@ -220,7 +222,7 @@ function draw(moved) {
   document.title = `${n.name}, Moorland Hut Trust`; drawTrail();
   if (moved) { scrollTo(0, 0); $('h1').focus({ preventScroll: true }); }
 }
-const quotes = () => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Company</th><th class="is-num">Slate</th><th class="is-num">Leadwork</th><th class="is-num">Total</th><th>Valid until</th></tr></thead><tbody>${QUOTES.map(([a, s, l, v]) => `<tr><td data-m="title">${a}</td><td class="is-num">${ui.money(s)}</td><td class="is-num">${ui.money(l)}</td><td class="is-num" data-m="end">${ui.money(s + l)}</td><td data-m="meta"><span class="pre">Valid until </span>${v}</td></tr>`).join('')}</tbody></table></div>`;
+const quotes = () => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Company</th><th class="is-num">Slate</th><th class="is-num">Leadwork</th><th class="is-num">Total</th><th>Valid until</th></tr></thead><tbody>${QUOTES.map(([a, s, l, v, id]) => `<tr><td data-m="title"><a class="ui-link ui-link--quiet" href="#${at}/${id}">${a}</a></td><td class="is-num">${ui.money(s)}</td><td class="is-num">${ui.money(l)}</td><td class="is-num" data-m="end">${ui.money(s + l)}</td><td data-m="meta"><span class="pre">Valid until </span>${v}</td></tr>`).join('')}</tbody></table></div>`;
 addEventListener('hashchange', () => draw(true));
 document.addEventListener('ui:state', () => { history.replaceState(null, '', '#'); draw(); });
 draw();

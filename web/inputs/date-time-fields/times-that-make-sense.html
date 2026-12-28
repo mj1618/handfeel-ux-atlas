@@ -105,9 +105,10 @@ document.addEventListener('DOMContentLoaded', () => {
   function result(note = '') {
     const over = Math.floor(end / 1440) > Math.floor(start / 1440), long1 = end - start > MOST, late = end > SHUT;
     boxes[1].input.toggleAttribute('aria-invalid', false); if (long1 || late) boxes[1].input.setAttribute('aria-invalid', true); boxes[0].input.removeAttribute('aria-invalid');
+    if (start < OPEN || start >= SHUT) { boxes[0].input.setAttribute('aria-invalid', true); return tell(`<b>${clock(start)}</b><span>is outside opening hours, ${clock(OPEN)} to ${clock(SHUT)}.</span>`, true); }
     if (long1) return tell(`<b>${length(end - start)}</b><span>is too long. A visit can last up to ${length(MOST)}.</span>`, true);
     if (late) return tell(`<b>${clock(end)}</b><span>is after the telescope closes, at ${clock(SHUT)}.</span>`, true);
-    tell(`<b>${length(end - start)}</b><span>${over ? `ends ${long(day(end))}` : start >= 1440 ? `on ${long(day(start))}` : ''}${note ? `${over ? ', ' : ''}${note}` : ''}</span>`);
+    tell(`<b>${length(end - start)}</b><span>${[over ? `ends ${long(day(end))}` : start >= 1440 && `on ${long(day(start))}`, note].filter(Boolean).join(', ')}</span>`);
   }
 
   /* One box with its list. Typing never filters: it moves to that time, and puts it in the list when it is not there. */
@@ -137,7 +138,8 @@ document.addEventListener('DOMContentLoaded', () => {
     input.addEventListener('keydown', (e) => {
       if (/^Arrow(Down|Up)$/.test(e.key) && !isOpen()) { e.preventDefault(); e.stopImmediatePropagation(); show(); }
       else if (e.key === 'Escape' && isOpen()) { e.preventDefault(); shut(); }
-      else if (e.key === 'Enter' && typed !== null) { e.preventDefault(); settle(); shut(); }
+      else if (/^(Arrow|Page)(Down|Up)$/.test(e.key)) setTimeout(() => { if (nav.active) { typed = input.value = clock(+nav.active.dataset.m); input.select(); } }); // the box shows the row in focus, so Tab takes it too
+      else if (e.key === 'Enter' && typed !== null && !(isOpen() && nav.active)) { e.preventDefault(); settle(); shut(); input.select(); }
     }, true);
     holder.addEventListener('click', (e) => { const was = isOpen(); input.focus(); if (was && e.target !== input) shut(); else show(); if (e.target !== input || typed === null) input.select(); });
     input.addEventListener('blur', () => { settle(); shut(); });
@@ -152,7 +154,6 @@ document.addEventListener('DOMContentLoaded', () => {
       set(m) {
         const len = end - start, moved = m !== start; start = m; end = m + len; if (end > SHUT && start < SHUT) end = Math.max(start + STEP, SHUT);
         boxes.forEach((b) => b.draw());
-        if (start < OPEN || start >= SHUT) { boxes[0].input.setAttribute('aria-invalid', true); return tell(`<b>${clock(start)}</b><span>is outside opening hours, ${clock(OPEN)} to ${clock(SHUT)}.</span>`, true); }
         result(moved ? (end - start === len ? 'the end moved with the start' : `cut short, because the telescope closes at ${clock(SHUT)}`) : '');
       },
     }),

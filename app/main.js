@@ -40,7 +40,7 @@ const detail = createDetail({
 const total = data.items.length, tested = data.items.filter((c) => c.review).length;
 const some = total === 1 ? '1 working component' : `${total} working components`;
 const testing = !tested ? 'AI testers have not been through them yet.' : `${tested === total ? 'Each one was' : `${tested} so far ${tested === 1 ? 'was' : 'were'}`} tried by AI testers who wrote down how it feels.`;
-$('mini').textContent = `${some} for ${data.forms.length} kinds of device, made for one trade or gadget, or simply an idea worth trying. ${testing}`;
+$('mini').textContent = `${some} for ${data.forms.length} kinds of device. ${testing}`;
 if (innerWidth < 960) el.q.placeholder = 'Search';
 
 const formFacet = data.facets[0];

@@ -127,7 +127,8 @@ document.addEventListener('DOMContentLoaded', () => {
   /* The next clock change that alters the difference between the two, within the coming half year */
   function change(ms) {
     const diff = (t) => ahead(t, people[1].city.zone) - ahead(t, people[0].city.zone), first = diff(ms);
-    for (let n = 1; n < 183; n++) { const t = ms + n * 24 * HOUR; if (diff(t) === first) continue; const p = people.find((x) => ahead(t, x.city.zone) !== ahead(t - 24 * HOUR, x.city.zone)); const day = local(t, p.city.zone).d; return { p, day: day.getDay() === 1 ? D.addDays(day, -1) : day, back: ahead(t, p.city.zone) < ahead(ms, p.city.zone), first: D.addDays(date, Math.ceil(n / 7) * 7), days: n }; }
+    for (let n = 1; n < 183; n++) { const t = ms + n * 24 * HOUR; if (diff(t) === first) continue; const p = people.find((x) => ahead(t, x.city.zone) !== ahead(t - 24 * HOUR, x.city.zone)); const day = local(t, p.city.zone).d; let until = null; for (let k = Math.ceil(n / 7); k < Math.ceil(n / 7) + 10; k++) if (diff(ms + k * 168 * HOUR) === first) { until = D.addDays(date, (k - 1) * 7); break; } if (until && until < D.addDays(date, Math.ceil(n / 7) * 7)) return null; // back in step before the next call
+      return { p, until, day: day.getDay() === 1 ? D.addDays(day, -1) : day, back: ahead(t, p.city.zone) < ahead(ms, p.city.zone), first: D.addDays(date, Math.ceil(n / 7) * 7), days: n }; }
     return null;
   }
 
@@ -156,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!weekly) h += `<p class="back">${head} This call is not affected.</p>`;
       else {
         const w = keep === 0 ? { hold: 0, moves: 1 } : { hold: 1, moves: 0 }, now = local(ms, people[w.hold].city.zone), t = moment(D.addDays(now.d, gap(date, c.first)), now.min, people[w.hold].city.zone).ms, then = local(t, people[w.moves].city.zone).min, before = local(ms, people[w.moves].city.zone).min;
-        h += `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${head}</p><p>From ${long(c.first)} the call is at <b class="ui-num">${clock(then)}</b> for ${w.moves ? other : 'you'}, not ${clock(before)}.</p>
+        h += `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${head}</p><p>${!c.until ? `From ${long(c.first)}` : iso(c.until) === iso(c.first) ? `On ${long(c.first)} only,` : `From ${long(c.first)} to ${long(c.until)}`} the call is at <b class="ui-num">${clock(then)}</b> for ${w.moves ? other : 'you'}, not ${clock(before)}.</p>
           <div class="keep" role="radiogroup" aria-label="Which clock the weekly call keeps">${people.map((p, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="keep" value="${i}"${keep === i ? ' checked' : ''}><span>Keep ${clock(local(ms, p.city.zone).min)} in ${p.city.name}</span></label>`).join('')}</div></div></div>`;
       }
     }

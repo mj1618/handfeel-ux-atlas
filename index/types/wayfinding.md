@@ -56,7 +56,7 @@ The path from the top to this page in one line. Whatever does not fit folds into
 
 **Flow**
 
-1. Arrive on Slate and leadwork quotes, eight levels down. The line reads Home / ... / Main hut / Roof renewal 2031 / Slate and leadwork quotes
+1. Arrive on one roofer's quote, eight levels down. The line reads Home / ... / Roof renewal 2031 / Slate and leadwork quotes / Fellside Roofing
 2. Press Roof renewal 2031: that page opens at its top, and the trail is one level shorter
 3. Press the dots: a menu lists the hidden levels from the top down, each indented a little more
 4. Press North region in it: the menu closes and that page opens
@@ -269,7 +269,7 @@ Goes back to the list you made, filters and place included, and steps through th
 
 **On a phone**
 
-The back link stays on top, 44 px high, and may be cut at its end. Previous, "3 of 5" and next move to a bar at the bottom edge, together with the main action, so a run of records needs one thumb. Table rows become cards.
+The back link stays on top, 44 px high, and may be cut at its end. Previous, "3 of 5" and next move to a bar at the bottom edge, together with the main action, so a run of records needs one thumb. Messages appear above that bar, never over it. Table rows become cards.
 
 **Accessibility**
 
@@ -415,7 +415,7 @@ Each level of the trail opens a list of its siblings. Pick another hut and you l
 
 - The name goes up to that level. The arrow opens the siblings of that level. Hovering opens nothing
 - Changing a level keeps everything below it. If the same page does not exist there, go to the nearest level above that does, and say so in one line on the page
-- The menu shows the siblings under the same parent, in the order the parent page uses. As soon as somebody types, records from other parents turn up as well, with the parent's name at the right
+- The menu shows the siblings under the same parent, in the order the parent page uses. As soon as somebody types, records from other parents turn up as well, with the parent's name at the right. Names that start with the letters come before names that only contain them, and the first one is tinted: Enter takes it
 - The ticked row is scrolled into view when the menu opens
 - A level with only one member has no arrow
 - Changing a level is a normal page visit: the browser's Back undoes it
@@ -505,7 +505,7 @@ One part at a time, each a short page of its own. The list of parts folds on top
 - The current part is in the list as text and not as a link
 - Part 1 has only Next, on the right where it always is. The last part has only Previous
 - Every part is a page: own address, own title in the tab ("Water (6 of 14), Warden handbook, Crag Hut"), own entry in the history
-- Opening a part scrolls to the guide's title, not to the very top of the site
+- Opening a part starts at the top, with the guide's title, the folded line and the part's heading all in view
 - The one-page view has every part in order and a link back to parts. Its address can be shared
 - A part longer than about five screens should be split, or get its own contents list
 

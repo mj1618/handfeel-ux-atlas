@@ -130,7 +130,7 @@
       const act = s === 'in' ? '<span class="ui-status ui-status--done ui-status--good">You are in</span>' : s === 'asked' ? '<span class="ui-status ui-status--part">Asked today</span>' : s === 'writing' ? '' : `<button class="ui-btn ${first ? 'ui-btn--primary' : ''}" data-act="${c.id}" aria-label="${c.act}: ${c.name}"><span>${c.act}</span></button>`;
       const more = s === 'writing' ? `<form class="crew__more" data-ask novalidate><div class="ui-field"><label class="ui-label" for="say">Tell Perpetua who you are <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="say" rows="2" style="min-height:64px" placeholder="I am on ward 4 with Tobias"></textarea></div><div class="ui-row"><button class="ui-btn ui-btn--primary"><span>Send to Perpetua</span></button><button class="ui-btn" type="button" data-stop>Cancel</button></div></form>`
         : s === 'asked' ? `<div class="crew__more"><div class="ui-row"><button class="ui-btn ui-btn--sm" data-stop>Take it back</button></div></div>` : s === 'in' ? `<div class="crew__more"><div class="ui-row"><button class="ui-btn ui-btn--sm" data-open="${c.id}">Open the crew</button></div></div>` : '';
-      return `<li class="crew" data-crew="${c.id}"><span class="ui-avatar ui-avatar--lg ui-avatar--square ui-avatar--${c.tone}" aria-hidden="true">${c.mark}</span><div><h2>${c.name}</h2><p>${c.sub}</p><p class="fine">${c.why}</p></div><div class="crew__act">${act}</div>${more}</li>`; }).join('');
+      return `<li class="crew" data-crew="${c.id}"><span class="ui-avatar ui-avatar--lg ui-avatar--square ui-avatar--${c.tone}" aria-hidden="true">${c.mark}</span><div><h2>${ui.escape(c.name)}</h2><p>${c.sub}</p><p class="fine">${c.why}</p></div><div class="crew__act">${act}</div>${more}</li>`; }).join('');
   }
   function drawYou(editing) {
     id('you').innerHTML = editing || !person ? `<form class="ui-field" id="nm-f" style="flex:1" novalidate><label class="ui-label" for="nm">Name the crews see</label><div class="ui-row"><input class="ui-input" id="nm" autocomplete="name" value="${ui.escape(person)}"><button class="ui-btn ui-btn--lg">Save</button></div></form>`
@@ -139,6 +139,7 @@
   }
   id('you').addEventListener('click', (e) => { if (e.target.closest('#nm-go')) drawYou(true); if (e.target.closest('#ad-go')) restart(); });
   id('you').addEventListener('submit', (e) => { e.preventDefault(); const v = id('nm').value.trim(); if (!v) return id('nm').focus(); person = v; drawYou(); id('nm-go').focus(); });
+  id('you').addEventListener('keydown', (e) => { if (e.key === 'Escape' && person && id('nm')) { drawYou(); id('nm-go').focus(); } });
   const at = (c, sel) => $(`[data-crew="${c}"] ${sel}`)?.focus();
   id('crews').addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]'), stop = e.target.closest('[data-stop]'), open = e.target.closest('[data-open]');
@@ -153,7 +154,7 @@
   document.querySelectorAll('[data-new]').forEach((b) => b.addEventListener('click', () => { id('crew-name').value = ''; set('crew-name', ''); id('same').hidden = true; id('open-name').textContent = dom(); id('open-l').hidden = dom() !== WORK; id('open-dom').checked = dom() === WORK; ui.open('newcrew', b); id('crew-name').focus(); }));
   const twin = (v) => { const w = (t) => t.toLowerCase().match(/[a-z]{4,}/g) ?? [], mine = w(v); return dom() === WORK && CREWS.find((c) => mine.filter((x) => w(c.name).includes(x) && x !== 'crew').length >= 2); };
   id('crew-name').addEventListener('input', () => { set('crew-name', ''); id('crew-name').focus(); const t = twin(id('crew-name').value); id('same').hidden = !t; if (t && id('same-t').textContent !== t.name) { ui.say(`${t.name} is here already`); } if (t) { id('same-t').textContent = `${t.name} is here already`; id('same-p').textContent = `${t.sub}. You can still start your own.`; } });
-  id('new-f').addEventListener('submit', (e) => { e.preventDefault(); const v = id('crew-name').value.trim(); if (!v) return set('crew-name', 'Give it a name people will recognise.'); busy(id('new-go'), 600, () => { ui.close(id('newcrew')); enter({ name: v, fresh: true }); }); });
+  id('new-f').addEventListener('submit', (e) => { e.preventDefault(); const v = id('crew-name').value.trim(); if (!v) return set('crew-name', 'Give it a name people will recognise.'); busy(id('new-go'), 600, () => { ui.close(id('newcrew')); const c = { id: `new-${CREWS.length}`, name: v, mark: ui.escape(v.split(/\s+/).slice(0, 2).map((w) => w[0].toUpperCase()).join('')), tone: 6, sub: 'Only you so far', why: 'You started it today', how: 'open', act: 'Join', fresh: true }; CREWS.unshift(c); st[c.id] = 'in'; enter(c); }); });
 
   /* 5. in */
   const SUN = [{ on: 'Sun 3 Jan', at: '8:00 am', name: 'Upstream to the old lock', sub: '3 coming, one seat free' }, { on: 'Sun 10 Jan', at: '8:00 am', name: 'Steady row, then breakfast', sub: '2 coming' }];

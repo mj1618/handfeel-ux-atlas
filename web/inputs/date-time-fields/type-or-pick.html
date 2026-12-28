@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const real = (y, m, d) => { const x = make(y, m, d); return x.getMonth() === m && x.getDate() === d ? x : null; };
     const full = (y) => +y + (y.length < 3 ? 2000 : 0);
     const fits = (d) => d && (gap(first, d) >= 0) && (!last || gap(d, last) >= 0);
-    const next = (m, d) => { const x = real(YEAR, m, d); return x && gap(today, x) < 0 ? real(YEAR + 1, m, d) : x; }; // no year: the next time that day comes round
+    const next = (m, d) => { for (let y = YEAR; y < YEAR + (m === 1 && d === 29 ? 5 : 2); y++) { const x = real(y, m, d); if (x && gap(today, x) >= 0) return x; } return null; }; // no year: the next time that day comes round
     const missing = (m, y = YEAR) => { const n = make(y, m + 1, 0).getDate(); return { bad: `${D.MONTHS[m]}${y === YEAR ? '' : ` ${y}`} has ${n} days.` }; };
     let m;
     if (s === 'today' || s === 'tod') return { d: today }; if (s === 'tomorrow' || s === 'tom') return { d: D.addDays(today, 1) }; if (s === 'yesterday') return { d: D.addDays(today, -1) };
@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if ((m = /^(\d{1,2})[ /.-](\d{1,2})(?:[ /.-](\d{4}|\d{2}))?$/.exec(s))) {
       const [a, b] = [+m[1], +m[2]], y = m[3] && full(m[3]), at = (d, mo) => (mo < 1 || mo > 12 || !d ? null : y ? real(y, mo - 1, d) : next(mo - 1, d));
       const here = at(a, b), there = a === b ? null : at(b, a);
-      if (here && there) return fits(here) === fits(there) ? { either: [here, there] } : { d: fits(here) ? here : there }; // only ask when both could be meant
+      if (here && there) return fits(here) && fits(there) ? { either: [here, there] } : { d: fits(there) && !fits(here) ? there : here }; // only ask when both could be meant
       if (here || there) return { d: here ?? there };
       return b >= 1 && b <= 12 ? missing(b - 1, y || YEAR) : { bad: 'There is no such day.' };
     }

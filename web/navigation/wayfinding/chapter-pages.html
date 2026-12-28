@@ -37,7 +37,7 @@ h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-
 .parts ol { margin: 0; padding: 0 0 var(--sp-4); list-style: none; columns: 2; column-gap: var(--sp-8); }
 .parts li { break-inside: avoid; }
 .parts li > * { display: flex; gap: var(--sp-3); min-height: 32px; align-items: center; } .parts li a { color: var(--accent); text-decoration: none; } .parts li a:hover > span:last-child { text-decoration: underline; text-underline-offset: 3px; }
-.parts li span:first-child { flex: none; width: 20px; text-align: right; color: var(--text-muted); } .parts [aria-current] { font-weight: var(--fw-strong); }
+.parts li .ui-num { flex: none; width: 20px; text-align: right; color: var(--text-muted); } .parts [aria-current] { font-weight: var(--fw-strong); }
 .chapter > h2 { margin: var(--sp-8) 0 var(--sp-3); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
 .prose section + section { margin-top: var(--sp-8); padding-top: var(--sp-6); border-top: 1px solid var(--line); }
 .turn { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); margin-top: var(--sp-8); }
@@ -61,7 +61,7 @@ const HUTS = `Birk Hut n 510 12 Spring 11-19|Black Tor Hut n 690 10 Stream 12-08
   return { id: name.toLowerCase().replace(/ /g, '-'), name, region, high, beds, water, tested: ui.date.fromIso(`2026-${tested}`) };
 });
 const hutOf = (id) => HUTS.find((h) => h.id === id), dueOn = (h) => ui.date.addDays(h.tested, 56);
-const day = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ` ${d.getFullYear()}`}`;
+const day = (d) => `${d.getDate()}\u00a0${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ` ${d.getFullYear()}`}`;
 const isDue = (h) => dueOn(h) <= ui.date.today();
 const dueText = (h) => { const n = Math.round((ui.date.today() - dueOn(h)) / 864e5); return n > 0 ? `Overdue since ${day(dueOn(h))}` : n === 0 ? 'Due today' : `Due ${day(dueOn(h))}`; };
 const facts = (h) => `<dl class="ui-dl ui-dl--rows"><div><dt>Region</dt><dd>${h.region.name}</dd></div><div><dt>Height</dt><dd class="ui-num">${h.high} m</dd></div><div><dt>Beds</dt><dd class="ui-num">${h.beds}</dd></div><div><dt>Water</dt><dd>${h.water}</dd></div><div><dt>Last water test</dt><dd>${day(h.tested)}. ${dueText(h)}</dd></div></dl>`;
@@ -104,7 +104,7 @@ Test every eight weeks, and again after a flood or any work on the pipes. The la
 3. Add one sachet, shake it and wait 15 minutes.
 4. Compare the colour with the card. Clear or pale straw is a pass.
 ## If a test fails
-Turn the red valve under the sink to off and put the "Boil before drinking" sign on every tap. Boil water for three minutes, for everything that goes in a mouth, teeth included.
+Turn the red valve under the sink to off and put the “Boil before drinking” sign on every tap. Boil water for three minutes, for everything that goes in a mouth, teeth included.
 Change the filter, wait an hour and test again. After a second failure, call the office on the radio. They bring 20 litres for each bed within a day.
 ## In a freeze
 Leave the kitchen tap dripping overnight. If you go away for more than one night, close the stop valve and drain the pipes from the tap in the store.
@@ -166,7 +166,7 @@ function draw(moved) {
   else if (h) simple(h.name, '', facts(h) + rows([{ to: `${h.id}/handbook/${BOOK[0].id}`, name: 'Warden handbook', sub: 'How to run the hut, in 14 parts' }]), { to: h.region.id, name: h.region.name });
   else if (region) simple(region.name, `${HUTS.filter((x) => x.region === region).length} huts.`, rows(HUTS.filter((x) => x.region === region).map(hutRow)), { to: 'huts', name: 'Huts' });
   else simple('Huts', '38 huts in four regions.', rows(REGIONS.map((r) => ({ to: r.id, name: r.name, sub: `${HUTS.filter((x) => x.region === r).length} huts` }))));
-  if (moved) { scrollTo(0, 0); ($('.chapter > h2') ?? $('h1')).focus({ preventScroll: true }); if ($('.chapter')) $('.guide').scrollIntoView(); }
+  if (moved) { scrollTo(0, 0); ($('.chapter > h2') ?? $('h1')).focus({ preventScroll: true }); }
 }
 function simple(name, lead, body, up) {
   document.title = `${name}, Moorland Hut Trust`;

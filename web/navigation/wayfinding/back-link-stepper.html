@@ -44,7 +44,8 @@ h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-
   .step, .titl .ui-btn { display: none; } .back { min-height: 44px; } .crumb { margin-bottom: var(--sp-1); }
   .has-dock { padding-bottom: 96px; } .done { margin-left: 0; width: 100%; }
   .dock { display: flex; align-items: center; gap: var(--sp-2); position: fixed; inset: auto 0 0; z-index: 6; padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .dock .step { display: flex; margin: 0; } .dock .step > span { order: 1; margin: 0; min-width: 48px; text-align: center; } .dock .step > :last-child { order: 2; } .dock > .ui-btn { flex: 1; }
-  .ui-toolbar { gap: var(--sp-2); } .ui-toolbar .ui-select { flex: 1; min-width: 0; }
+  .ui-toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); } .ui-toolbar .ui-select { min-width: 0; width: 100%; } .ui-toolbar .ui-segment { grid-column: 1 / -1; grid-row: 2; display: flex; } .ui-toolbar .ui-segment > button { flex: 1; }
+  body:has(.dock) .ui-toasts { bottom: 88px; }
 }
 </style>
 </head>
@@ -61,7 +62,7 @@ const HUTS = `Birk Hut n 510 12 Spring 11-19|Black Tor Hut n 690 10 Stream 12-08
   return { id: name.toLowerCase().replace(/ /g, '-'), name, region, high, beds, water, tested: ui.date.fromIso(`2026-${tested}`) };
 });
 const hutOf = (id) => HUTS.find((h) => h.id === id), dueOn = (h) => ui.date.addDays(h.tested, 56);
-const day = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ` ${d.getFullYear()}`}`;
+const day = (d) => `${d.getDate()}\u00a0${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ` ${d.getFullYear()}`}`;
 const isDue = (h) => dueOn(h) <= ui.date.today();
 const dueText = (h) => { const n = Math.round((ui.date.today() - dueOn(h)) / 864e5); return n > 0 ? `Overdue since ${day(dueOn(h))}` : n === 0 ? 'Due today' : `Due ${day(dueOn(h))}`; };
 const facts = (h) => `<dl class="ui-dl ui-dl--rows"><div><dt>Region</dt><dd>${h.region.name}</dd></div><div><dt>Height</dt><dd class="ui-num">${h.high} m</dd></div><div><dt>Beds</dt><dd class="ui-num">${h.beds}</dd></div><div><dt>Water</dt><dd>${h.water}</dd></div><div><dt>Last water test</dt><dd>${day(h.tested)}. ${dueText(h)}</dd></div></dl>`;
@@ -94,7 +95,7 @@ function list(moved) {
   view = { ...FRESH, ...history.state }; const huts = chosen(view); document.title = `${label(view)}, Moorland Hut Trust`;
   $('#main').innerHTML = `<div class="ui-page"><h1 tabindex="-1">Huts</h1>
     <div class="ui-toolbar"><span class="ui-select"><select id="reg" aria-label="Region"><option value="all">All regions</option>${REGIONS.map((r) => `<option value="${r.id}"${r.id === view.region ? ' selected' : ''}>${r.name}</option>`).join('')}</select></span>
-      <span class="ui-segment" role="group" aria-label="Water test" id="due"><button data-value="all" aria-pressed="${view.due === 'all'}">All</button><button data-value="due" aria-pressed="${view.due === 'due'}">Test due</button></span>
+      <span class="ui-segment" role="group" aria-label="Water test" id="due"><button value="all" aria-pressed="${view.due === 'all'}">All</button><button value="due" aria-pressed="${view.due === 'due'}">Test due</button></span>
       <span class="ui-select ui-toolbar__end"><select id="sort" aria-label="Sort by">${Object.entries(SORTS).map(([k, [n]]) => `<option value="${k}"${k === view.sort ? ' selected' : ''}>Sort by ${n.toLowerCase()}</option>`).join('')}</select></span></div>
     ${huts.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Hut</th><th>Region</th><th>Water</th><th class="is-num">Height</th><th class="is-num">Beds</th><th>Next water test</th></tr></thead><tbody>${huts.map((h) => `<tr data-id="${h.id}"${h.id === view.last ? ' class="is-last"' : ''}><td data-m="title"><a href="#${h.id}">${h.name}</a></td><td data-m="meta">${h.region.name}</td><td>${h.water}</td><td class="is-num" data-m="meta">${h.high} m</td><td class="is-num">${h.beds}</td><td data-m="status">${badge(h)}</td></tr>`).join('')}</tbody></table></div>`
     : `<div class="ui-empty"><i data-ui-icon="check"></i><h3>No tests due in ${REGIONS.find((r) => r.id === view.region).name}</h3><p>Nothing falls due before ${day(soon)}.</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all huts</button></div></div>`}</div>`;
@@ -108,7 +109,7 @@ function list(moved) {
   a.focus({ preventScroll: true }); const r = a.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) a.scrollIntoView({ block: 'center' });
 }
 function change(what, back) { const { region, due, sort } = { ...view, ...what }; history.replaceState({ region, due, sort }, '', '#huts'); list(); $(back)?.focus(); ui.say(`${chosen(view).length} huts`); }
-document.addEventListener('ui:change', (e) => { if (e.target.id === 'due') change({ due: e.detail.value }, '#due [aria-pressed="true"]'); });
+document.addEventListener('ui:change', (e) => { if (e.target.closest('#due')) change({ due: e.detail.value }, '#due [aria-pressed="true"]'); });
 
 const step = (s, i) => `<div class="step"><span class="ui-num">${i + 1} of ${s.list.length}</span>${[[-1, 'up', 'Previous', 'k'], [1, 'down', 'Next', 'j']].map(([d, icon, word, key]) => { const h = hutOf(s.list[i + d]); return `<button class="ui-btn ui-btn--icon" data-step="${d}" aria-label="${word}${h ? `: ${h.name}` : ''}"${h ? ` data-ui-tip="${h.name}" data-ui-tip-key="${key}"` : ' aria-disabled="true"'}><i data-ui-icon="arrow-${icon}"></i></button>`; }).join('')}</div>`;
 function record(h, moved) {

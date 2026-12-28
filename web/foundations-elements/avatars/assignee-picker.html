@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who has each job</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-avatar > img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+  .face--none { background: var(--surface); border: 1.5px dashed var(--line-field); color: var(--text-muted); }
+  .face--left { background: var(--surface-2); color: var(--text-muted); }
+  :is(.ui-menu__item, .ui-option) > .ui-avatar { flex: none; }
+  .ui-avatars > .ui-avatar { font-size: 11px; } .ui-avatars > .ui-avatar + .ui-avatar { margin-left: -4px; }
+  .demo { max-width: 944px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); display: grid; gap: var(--sp-5); }
+  .ui-pagehead__lead { max-width: none; }
+  col.c-job { width: 38%; } col.c-who { width: 46%; }
+  .own { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; margin: 0 -9px; padding: 4px 8px; border: 1px solid transparent; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; }
+  .own .ui-two { flex: 1; } .own > .ui-icon { color: var(--text-muted); }
+  tr:hover .own { border-color: var(--line-press); } .own:hover { background: var(--wash-1); } .own[aria-expanded="true"] { border-color: var(--line-press); background: var(--wash-2); }
+  .is-gone { color: var(--bad) !important; }
+  .foot { justify-content: space-between; } .foot kbd { margin-inline: 2px; }
+  .pick { width: 336px; overflow: hidden; } .pick:popover-open { display: flex; flex-direction: column; height: min(416px, var(--room, 416px)); }
+  .pick__head { padding: var(--sp-2); border-bottom: 1px solid var(--line); } .pick__title { display: none; margin: 0; font-size: var(--fs-16); }
+  .pick .ui-listbox { flex: 1; min-height: 0; background: var(--surface-float); } .pick .ui-option { min-height: 44px; }
+  .pick__none { padding: var(--sp-4); } .pick__none p { margin: 0 0 var(--sp-3); }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-5) 0; } .ui-pagehead { margin-inline: var(--sp-4); } .ui-card { border-radius: 0; border-inline: 0; } .foot { display: none; }
+    .jobs tbody tr { column-gap: 0; row-gap: 6px; } .jobs [data-m="meta"] { grid-column: 1 / -1; color: var(--text); font-size: var(--fs-14); } .jobs [data-m="meta"] .ui-two { display: grid; } .jobs [data-m="title"] { font-weight: var(--fw-medium); }
+    .own { min-height: 44px; margin: 0; border-color: var(--line-press); }
+    .pick[popover] { inset: auto 0 0 !important; width: 100vw; max-width: none; height: 82dvh !important; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; }
+    .pick::backdrop { background: color-mix(in srgb, var(--text) 40%, transparent); }
+    .pick__head { padding: var(--sp-3) var(--sp-4); } .pick__title { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-2); } .pick .ui-option { min-height: 52px; padding-inline: 12px; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="ui-pagehead"><h1>Jobs before opening night</h1><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-card">
+    <div class="ui-tablewrap"><table class="ui-table ui-table--card ui-table--reflow jobs"><colgroup><col class="c-job"><col class="c-who"><col></colgroup><thead><tr><th>Job</th><th>Who has it</th><th>Due</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="ui-card__foot foot" id="foot"><span class="ui-small ui-muted">On a job, <kbd class="ui-kbd">A</kbd> changes who has it and <kbd class="ui-kbd">I</kbd> gives it to you.</span></div>
+  </div>
+</main>
+<div class="ui-popover ui-popover--flush pick" id="pick" popover role="dialog">
+  <div class="pick__head"><h2 class="pick__title"><span id="pickTitle"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></h2>
+    <div class="ui-control"><i data-ui-icon="search sm"></i><input class="ui-input" id="find" type="search" role="combobox" aria-expanded="true" aria-controls="people" aria-autocomplete="list" aria-label="Find a person" placeholder="Name or role" autocomplete="off" spellcheck="false"></div></div>
+  <div class="ui-listbox" id="people" role="listbox" aria-label="People"></div>
+  <div class="pick__none" id="none" hidden><p id="noneText"></p><button class="ui-btn ui-btn--sm" type="button" id="clear">Show everyone</button></div>
+</div>
+<script>
+  // Quillfeather Theatre: 32 people are making "The Lighthouse Year", which opens on Friday 12 March 2027. You are Josie.
+  const PEOPLE = Object.fromEntries([
+    ['josie', 'Josie Tanaka', 'Production manager', 'Production'], ['ambrose', 'Ambrose Quill', 'Director', 'Production'], ['delphine', 'Delphine Marchetti', 'Choreographer', 'Production'],
+    ['kwame', 'Kwame Adjei', 'Stage manager', 'Stage management'], ['saoirse', 'Saoirse Flanagan', 'Deputy stage manager', 'Stage management'], ['milo', 'Milo Ostrander', 'Assistant stage manager', 'Stage management'],
+    ['maya', 'Maya Okonkwo', 'Lighting designer', 'Lighting and sound'], ['ravi', 'Ravi Subramaniam', 'Lighting operator', 'Lighting and sound'], ['linnea', 'Linnea Berg', 'Sound designer', 'Lighting and sound'], ['tane', 'Tane Walker', 'Sound operator', 'Lighting and sound'], ['yusuf', 'Yusuf Demir', 'Followspot operator', 'Lighting and sound'],
+    ['wil', 'Wilhelmina Featherstonehaugh-Vandersteen', 'Head of props', 'Set and props'], ['hector', 'Hector Villalobos', 'Master carpenter', 'Set and props'], ['ngaire', 'Ngaire', 'Scenic painter', 'Set and props'], ['dmitri', 'Dmitri Volkov', 'Rigger', 'Set and props'], ['bea', 'Bea Lindqvist', 'Set builder', 'Set and props'], ['omar', 'Omar Haddad', 'Set builder', 'Set and props'],
+    ['colette', 'Colette Aubert', 'Costume designer', 'Costume'], ['ifeoma', 'Ifeoma Nwosu', 'Cutter', 'Costume'], ['naoko', '山本 直子 (Naoko Yamamoto)', 'Dresser', 'Costume'],
+    ['rafael', 'Rafael Duarte', 'The keeper', 'Cast'], ['ingrid', 'Ingrid Solheim', 'The keeper’s wife', 'Cast'], ['tess', 'Tess Calloway', 'Young Annie', 'Cast'], ['gwilym', 'Gwilym Pryce', 'The captain', 'Cast'], ['zara', 'Zara Hussain', 'Storm', 'Cast'], ['leo', 'Leopold Finch', 'Harbour master', 'Cast'], ['amara', 'Amara Diallo', 'Annie', 'Cast'], ['otis', 'Otis Bellweather', 'Storm', 'Cast'], ['meiling', 'Mei-Ling Zhao', 'Storm', 'Cast'], ['finn', 'Finn Gallagher', 'Ship’s boy', 'Cast'], ['rosalind', 'Rosalind Achterberg', 'The aunt', 'Cast'], ['jonah', 'Jonah Stein', 'Storm', 'Cast'],
+    ['tobias', 'Tobias Renn', 'Lighting programmer', 'Lighting and sound', { left: 'Left 11 December' }],
+    ['checker', 'Cue checker', 'Automation, set up by Maya', 'Lighting and sound', { kind: 'agent' }],
+    ['timber', 'Harbour Timber', 'Supplier', 'Set and props', { kind: 'company' }],
+  ].map(([id, name, role, team, more]) => [id, { id, name, role, team, ...more }]));
+  const ALL = Object.values(PEOPLE).filter((p) => !p.left && !p.kind), YOU = 'josie';
+  Object.assign(PEOPLE.maya, { away: 'Away, back Monday 4 January' }); Object.assign(PEOPLE.otis, { away: 'Away, back Thursday 7 January' });
+  // First letters of the first and last word. One name: one letter. A name in another script: its own first two signs.
+  const initials = (p) => { const w = p.name.replace(/\(.*\)/, '').trim().split(/\s+/); return /[^\u0000-\u024f]/.test(w[0]) ? w[0].slice(0, 2) : w.length > 1 ? w[0][0] + w.at(-1)[0] : w[0][0]; };
+  const latin = (p) => p.name.match(/\((.*)\)/)?.[1] ?? p.name;
+  const first = (p) => latin(p).split(' ')[0];
+  // The colour comes from the name, so a person has the same one on every screen.
+  const hue = (p) => [...p.id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7) % 6 + 1;
+
+  // Stand-ins for photographs, painted here so the demo needs no files. Skin, hair, clothes, room; then the cut of the hair.
+  const SITTERS = { josie: 'e8bd98 2a2024 3f6b74 d9cfc0 bob', maya: '6f4630 1d1512 c98b2f 8fa39a curls', wil: 'f0c9b0 c9c4bd 5a4a78 b9c4c9 bun glasses', dmitri: 'e6b594 6b4a30 39424c a8a08f short beard', naoko: 'efc7a3 1b1719 8c3b46 cfd3c6 bun', kwame: '5b3826 15110f 2f4a3b c7b79c crop', linnea: 'f3cdb4 d9b66f 7d8fa0 9aa893 long', hector: 'c98f66 3a3330 7a4a32 b3b9bd short beard', ingrid: 'f1c8ae a5512c 4a5b48 c9bfb4 long', rafael: 'cf9a73 251c19 26323f 9fa9a2 short', amara: '4f3022 140f0e a3483a d6c8ae curls', gwilym: 'efc2a8 b8b2aa 38454f a39d92 bald beard glasses', delphine: 'eebf9f 4a2c20 1f2529 c4a99c long', ravi: '9c6a47 17120f 5c6c8a bdc1b4 short glasses', saoirse: 'f6d2bf 9c3f1f 3c5c56 b4b0a4 bob', colette: 'ecc0a2 57402f b86a4c a9b4b5 bun glasses' };
+  const photo = (p) => {
+    if (!SITTERS[p.id]) return '';
+    const [skin, hair, top, room, ...cut] = SITTERS[p.id].split(' '), has = (x) => cut.includes(x), c = (x) => `%23${x}`;
+    const back = has('long') ? '<path d="M27 40c0-17 10-24 21-24s21 7 21 24l3 34H24z"/>' : has('bob') ? '<path d="M28 41c0-17 9-25 20-25s20 8 20 25l1 16H27z"/>' : has('curls') ? '<circle cx="48" cy="31" r="21"/><circle cx="31" cy="40" r="10"/><circle cx="65" cy="40" r="10"/><circle cx="33" cy="26" r="9"/><circle cx="63" cy="26" r="9"/>' : has('bun') ? '<circle cx="48" cy="13" r="8"/><path d="M31 40c0-15 7-23 17-23s17 8 17 23z"/>' : has('short') || has('crop') ? '<path d="M31 42c-2-17 6-26 17-26s19 9 17 26z"/>' : '';
+    const front = has('bald') ? '' : has('crop') ? '<path d="M33 34c0-10 6-16 15-16s15 6 15 16c-3-6-8-9-15-9s-12 3-15 9z"/>' : has('short') ? '<path d="M32 37c-1-13 6-20 17-20 10 0 16 7 15 19-3-5-5-8-8-10-6 3-15 2-19 1-3 3-4 6-5 10z"/>' : has('curls') ? '<path d="M33 34c1-9 7-14 15-14s14 5 15 14c-4-5-8-7-15-7s-11 2-15 7z"/>' : '<path d="M32 40c-1-14 6-21 16-21 11 0 17 7 16 21-3-8-8-12-13-13-5 5-14 5-19 13z"/>';
+    return `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='12 6 72 72'>${`<defs><filter id="b"><feGaussianBlur stdDeviation=".55"/></filter><filter id="s"><feGaussianBlur stdDeviation="3.2"/></filter><radialGradient id="r" cx=".3" cy=".25" r="1"><stop stop-color="${c('ffffff')}" stop-opacity=".45"/><stop offset="1" stop-color="${c('10181c')}" stop-opacity=".28"/></radialGradient><clipPath id="f"><ellipse cx="48" cy="41" rx="14.5" ry="18"/></clipPath></defs>
+      <rect width="96" height="96" fill="${c(room)}"/><rect width="96" height="96" fill="url(%23r)"/><g filter="url(%23b)"><g fill="${c(hair)}">${back}</g>
+      <path d="M41 52h14v14c0 5-14 5-14 0z" fill="${c(skin)}"/><path d="M41 56c5 5 9 5 14 0v7H41z" fill="${c('201410')}" opacity=".28"/><path d="M12 84c2-15 13-20 27-22 4 6 14 6 18 0 14 2 25 7 27 22v12H12z" fill="${c(top)}"/><path d="M60 62c12 2 22 8 24 22v12H56z" fill="${c('0a1014')}" opacity=".16"/>
+      <ellipse cx="48" cy="41" rx="14.5" ry="18" fill="${c(skin)}"/><g clip-path="url(%23f)"><ellipse cx="66" cy="46" rx="12" ry="24" fill="${c('2a1510')}" opacity=".3" filter="url(%23s)"/><ellipse cx="41" cy="32" rx="8" ry="6" fill="${c('ffffff')}" opacity=".28" filter="url(%23s)"/>${has('beard') ? `<path d="M31 42c2 6 4 7 8 7 3-2 15-2 18 0 4 0 6-1 8-7v24H31z" fill="${c(hair)}" opacity=".9"/>` : ''}</g>
+      <g fill="${c('20140f')}"><ellipse cx="42" cy="40" rx="1.9" ry="1.3" opacity=".85"/><ellipse cx="54" cy="40" rx="1.9" ry="1.3" opacity=".85"/><path d="M38.500 36.500c2-1.500 4.500-1.500 6.500-.4M51 36.100c2-1.100 4.500-1.100 6.500.4" fill="none" stroke="${c('20140f')}" stroke-width="1.300" opacity=".55"/><path d="M49 41c1 3 1.500 5-1.500 5.500" fill="none" stroke="${c('20140f')}" stroke-width="1" opacity=".35"/></g>
+      <path d="M43.500 50.500c3 2.600 6.500 2.600 9 0" fill="none" stroke="${c('7a2f2a')}" stroke-width="1.700" stroke-linecap="round" opacity=".75"/><g fill="${c(hair)}">${front}</g>${has('glasses') ? `<g fill="none" stroke="${c('1a1a1e')}" stroke-width="1.200"><rect x="36.500" y="36.500" width="10" height="7" rx="3"/><rect x="49.500" y="36.500" width="10" height="7" rx="3"/><path d="M46.500 39h3"/></g>` : ''}</g>`.replaceAll('"', "'").replace(/\n\s*/g, '')}</svg>`;
+  };
+  let photosWork = true;
+  // Initials are always there. The photo lies on top once it has loaded, so nothing jumps and a broken photo is never seen.
+  const face = (p, size = '', extra = '') => {
+    if (!p) return `<span class="ui-avatar ${size} face--none" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+    if (p.kind === 'agent') return `<span class="ui-avatar ${size} ui-avatar--square" aria-hidden="true">${ui.icon('bolt', 'sm')}</span>`;
+    const look = p.left ? 'face--left' : `ui-avatar--${hue(p)}`, src = p.left || p.kind ? '' : photosWork ? photo(p) : photo(p) && 'data:image/png,broken';
+    return `<span class="ui-avatar ${size} ${look} ${p.kind ? 'ui-avatar--square' : ''}" aria-hidden="true">${initials(p)}${src ? `<img src="${src}" alt="" onerror="this.remove()">` : ''}${extra}</span>`;
+  };
+
+  // The same jobs in every option. id, job, team, who, due
+  const JOBS = [
+    ['calls', 'Print the call sheets', 'Stage management', 'josie', '2027-01-04'], ['boards', 'Deliver 40 m of oak boards', 'Set and props', 'timber', '2027-01-05'], ['tuner', 'Book the piano tuner', 'Production', 'josie', '2027-01-06'], ['gel', 'Order gaffer tape and gel', 'Lighting and sound', 'maya', '2027-01-07'],
+    ['rig', 'Hang the lantern rig', 'Set and props', 'dmitri', '2027-01-08'], ['steps', 'Repair the harbour steps', 'Set and props', 'wil', '2027-01-08'], ['book', 'Mark up the prompt book', 'Stage management', 'milo', '2027-01-08'],
+    ['focus', 'Focus the lamps for act two', 'Lighting and sound', 'maya', '2027-01-11'], ['coat', 'Fit the captain’s coat', 'Costume', 'naoko', '2027-01-12'], ['spots', 'Test the followspots', 'Lighting and sound', 'yusuf', '2027-01-12'], ['storm', 'Programme the storm cues', 'Lighting and sound', 'tobias', '2027-01-13'], ['gulls', 'Record the gulls', 'Lighting and sound', 'linnea', '2027-01-14'], ['lamp', 'Paint the lamp room', 'Set and props', 'ngaire', '2027-01-15'], ['fog', 'Hire the fog machine', 'Set and props', null, '2027-01-15'],
+    ['trap', 'Check the trapdoor', 'Set and props', 'dmitri', '2027-01-18'], ['fire', 'Write the evacuation notes', 'Stage management', 'kwame', '2027-01-19'], ['stairs', 'Build the lighthouse stairs', 'Set and props', 'hector', '2027-01-20'], ['capes', 'Sew the storm capes', 'Costume', 'ifeoma', '2027-01-21'], ['van', 'Plan the load-in', 'Set and props', null, '2027-01-22'], ['floor', 'Sand the stage floor', 'Set and props', 'hector', '2027-01-25'],
+  ].map(([id, job, team, who, due]) => ({ id, job, team, who, due }));
+  const day = (iso) => { const d = ui.date.fromIso(iso); return `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()]} ${d.getDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()]}`; };
+  const $ = (id) => document.getElementById(id), may = ui.state !== 'view-only', fails = ui.state === 'cannot-save';
+  const jobs = JOBS.filter((j) => !['boards', 'gel', 'tuner', 'spots'].includes(j.id)).slice(0, 12);
+  const load = (id) => jobs.filter((j) => j.who === id).length;
+  const note = (p) => (p.left ? `<small class="is-gone">${p.left}</small>` : p.away ? `<small>${p.away}</small>` : '');
+  const you = (p) => (p.id === YOU ? ' <span class="ui-muted">(you)</span>' : '');
+
+  function cell(j) {
+    const p = PEOPLE[j.who], inner = `${face(p, 'ui-avatar--sm')}<span class="ui-two"><span${p ? '' : ' class="ui-muted"'}>${p ? ui.escape(p.name) + you(p) : 'Nobody yet'}</span>${p ? note(p) : ''}</span>`;
+    return may ? `<button class="own" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="${j.job}: ${p ? `${ui.escape(p.name)}${p.left ? `, ${p.left.toLowerCase()}` : p.away ? `, ${p.away.toLowerCase()}` : ''}` : 'nobody yet'}. Change">${inner}${ui.icon('chevron-down', 'sm')}</button>` : `<span class="ui-person">${inner}</span>`;
+  }
+  $('rows').innerHTML = jobs.map((j) => `<tr data-id="${j.id}"><td data-m="title">${j.job}</td><td data-m="meta">${cell(j)}</td><td class="ui-num" data-m="end">${day(j.due)}</td></tr>`).join('');
+  $('lead').textContent = may ? 'The Lighthouse Year opens on Friday 12 March.' : 'Only the production team can change who has a job.';
+  $('foot').hidden = !may;
+
+  // The picker is one element, filled for the job it was opened on.
+  let job = null, button = null;
+  const option = (p, o = {}) => `<div class="ui-option" role="option" data-id="${p?.id ?? ''}" aria-selected="${!!o.now}" ${p?.left ? 'aria-disabled="true"' : ''}>${face(p, 'ui-avatar--sm')}<span class="ui-two"><span>${p ? ui.mark(p.name, o.q ?? '') + you(p) : 'Nobody'}</span>${p ? note(p) || `<small>${ui.mark(p.role, o.q ?? '')}</small>` : ''}</span>${o.now && !p?.left ? ui.icon('check', 'sm ui-option__check') : ''}${p && !p.left && !o.now && load(p.id) ? `<span class="ui-option__end">${load(p.id)} ${load(p.id) > 1 ? 'jobs' : 'job'}</span>` : ''}</div>`;
+  function fill() {
+    const q = $('find').value.trim(), now = PEOPLE[job.who], rest = ALL.filter((p) => p !== now), byName = (a, b) => latin(a).localeCompare(latin(b));
+    let html;
+    if (q) html = ALL.filter((p) => ui.matches(`${p.name} ${p.role} ${p.team}`, q)).sort((a, b) => ui.matches(b.name, q) - ui.matches(a.name, q) || byName(a, b)).map((p) => option(p, { q, now: p === now })).join('');
+    else {
+      const team = rest.filter((p) => p.team === job.team && p.id !== YOU).sort((a, b) => !!a.away - !!b.away || byName(a, b)), others = rest.filter((p) => p.team !== job.team && p.id !== YOU).sort(byName);
+      html = (now ? `<div class="ui-listbox__label">Has it now</div>${option(now, { now: true })}` : '') + (now?.id !== YOU ? option(PEOPLE[YOU]) : '') + (now ? option(null) : '')
+        + (team.length ? `<div class="ui-listbox__label">${job.team}</div>${team.map((p) => option(p)).join('')}` : '') + `<div class="ui-listbox__label">Everyone else</div>${others.map((p) => option(p)).join('')}`;
+    }
+    $('people').innerHTML = html; $('people').hidden = !html; $('none').hidden = !!html; $('noneText').innerHTML = `Nobody here is called “${ui.escape(q)}” or does that job.`;
+    nav.refresh(); if (!q) nav.set(null); // nothing is chosen for you: Enter in an empty search does nothing
+  }
+  const nav = ui.listbox($('find'), $('people'), { pick: (o) => { const j = job; ui.close('pick'); give(j, o.dataset.id || null); } });
+  $('find').oninput = fill; $('clear').onclick = () => { $('find').value = ''; fill(); $('find').focus(); };
+  const rowOf = (j) => document.querySelector(`tr[data-id="${j.id}"]`);
+  function openFor(j) {
+    job = j; button = rowOf(j).querySelector('.own'); $('find').value = ''; $('pickTitle').textContent = `Who takes “${j.job}”?`; $('pick').setAttribute('aria-label', `Who takes “${j.job}”?`);
+    const b = button, box = b.getBoundingClientRect(); $('pick').style.setProperty('--room', `${Math.max(innerHeight - box.bottom, box.top) - 14}px`); // as high as fits on one side, so it never covers what opened it
+    ui.show($('pick'), b); button.setAttribute('aria-expanded', true); fill();
+    // With a finger the list comes first; the keyboard only when somebody presses the search field.
+    if (matchMedia('(pointer: coarse)').matches) { $('pick').tabIndex = -1; $('pick').focus({ focusVisible: false }); } else $('find').focus({ preventScroll: true });
+  }
+  $('pick').addEventListener('toggle', (e) => { if (e.newState === 'closed') { button?.setAttribute('aria-expanded', false); if (document.activeElement === document.body || $('pick').contains(document.activeElement)) button?.focus(); } });
+  let again = false; document.addEventListener('pointerdown', (e) => { again = $('pick').matches(':popover-open') && e.target.closest('.own') === button; }, true);
+
+  function give(j, who, quiet) {
+    const was = j.who; if (who === was) return;
+    const put = (id) => { j.who = id; const r = rowOf(j); r.children[1].innerHTML = cell(j); r.querySelector('.own').focus({ focusVisible: false }); };
+    put(who); const name = who ? PEOPLE[who].name : 'Nobody';
+    if (fails) return setTimeout(() => { put(was); ui.toast(`Not saved. ${was ? PEOPLE[was].name : 'Nobody'} still has “${j.job}”.`, { kind: 'bad', ms: 0, action: 'Try again', onAction: () => give(j, who) }); }, 900);
+    if (!quiet) ui.toast(`${name} has “${j.job}”`, { action: 'Undo', onAction: () => { put(was); ui.say(`${was ? PEOPLE[was].name : 'Nobody'} has it again`); } });
+  }
+  $('rows').addEventListener('click', (e) => { const b = e.target.closest('.own'); if (b && !(again && e.detail)) openFor(jobs.find((j) => j.id === b.closest('tr').dataset.id)); again = false; });
+  let over = null; $('rows').addEventListener('pointerover', (e) => { over = e.target.closest('tr'); }); $('rows').addEventListener('pointerleave', () => { over = null; });
+  document.addEventListener('keydown', (e) => {
+    if (!may || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, [popover]')) return;
+    const r = e.target.closest?.('tr[data-id]') ?? over; if (!r) return; const j = jobs.find((x) => x.id === r.dataset.id), k = e.key.toLowerCase();
+    if (k === 'a') { e.preventDefault(); openFor(j); } if (k === 'i') { e.preventDefault(); give(j, YOU); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); r[e.key === 'ArrowDown' ? 'nextElementSibling' : 'previousElementSibling']?.querySelector('.own').focus(); }
+  });
+  if (ui.state === 'default' || ui.state === 'open') addEventListener('load', () => openFor(jobs.find((j) => j.id === 'storm')));
+  if (ui.state === 'nobody-found') addEventListener('load', () => { openFor(jobs.find((j) => j.id === 'fog')); $('find').value = 'plumber'; fill(); });
+  if (fails) addEventListener('load', () => give(jobs.find((j) => j.id === 'fog'), 'bea'));
+</script>
+</body>
+</html>

@@ -160,6 +160,7 @@
     return true;
   }
   ['dd', 'mm', 'yy'].forEach((k, i) => id(k).addEventListener('input', () => { id(k).value = id(k).value.replace(/\D/g, ''); if (i < 2 && id(k).value.length === 2) id(['mm', 'yy'][i]).focus(); dob(); }));
+  for (const f of ['dd', 'mm', 'yy', 'rel', 'med']) id(f).addEventListener('change', () => { keep(); saveNote(); });
   for (const f of ['full', 'mail', 'who', 'tel']) { id(f).addEventListener('input', () => err(f, '')); id(f).addEventListener('change', () => { keep(); saveNote(); }); }
 
   function check(n) {
@@ -173,7 +174,7 @@
 
   /* ---- the swimming answer and its file ---- */
   const nest = () => { const v = $('[name=swim]:checked')?.value; document.querySelectorAll('[data-for]').forEach((n) => { n.hidden = n.dataset.for !== v; }); err('swim', '', null); };
-  id('swim').addEventListener('change', (e) => { if (e.target.name === 'swim') nest(); else err('swim', '', null); keep(); });
+  id('swim').addEventListener('change', (e) => { if (e.target.name === 'swim') nest(); else err('swim', '', null); keep(); saveNote(); });
   function take(file, box, drop, errId, set) {
     const text = !/\.(jpe?g|png|heic|webp|pdf)$/i.test(file.name) ? `${file.name} is not a photo or a PDF.` : file.size > 10e6 ? `${file.name} is over 10 MB. A photo from your phone is small enough.` : '';
     if (!err(errId, text, null)) return; set(file.name); box.hidden = false; drop.hidden = true;
@@ -211,7 +212,7 @@
     const s = asked, fill = (born) => { for (const k of ['full', 'mail', 'who', 'rel', 'tel', 'med', 'when']) id(k).value = data[k]; ['dd', 'mm', 'yy'].forEach((k, i) => { id(k).value = born[i]; }); id('later').checked = data.later; if (data.swim) { $(`[value=${data.swim}]`).checked = true; nest(); } if (data.file) take({ name: data.file, size: 1840000 }, id('filebox'), id('drop'), 'swim', (n) => { data.file = n; }); document.activeElement?.blur?.(); };
     if (s) { Object.assign(data, { full: 'Rosalind Achterberg', mail: 'rosalind@achterberg.example', dob: '14 March 1991', swim: 'paper', file: 'certificate.jpg', who: 'Tobias Achterberg-Lindqvist', rel: 'Partner', tel: '0491 570 156', med: 'Asthma. I carry an inhaler.' }); fill([14, 3, 1991]); }
     let old; if (!s) try { old = JSON.parse(sessionStorage.getItem(STORE)); } catch { /* nothing kept */ }
-    if (old?.reached) { Object.assign(data, old.data); fill(old.born); reached = old.reached; return go(old.at, false); }
+    if (old) { Object.assign(data, old.data); fill(old.born); reached = old.reached; return go(old.at, false); }
     go(0, false);
     if (s === 'check') go(3, false); if (['in-review', 'more-needed', 'waiting-list', 'approved'].includes(s)) after(s, false);
   });

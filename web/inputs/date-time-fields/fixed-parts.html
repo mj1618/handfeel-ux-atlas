@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (k === 'h' && buffer.length === 2 && (n > 12 || n === 0)) { if (n < 24) { v.p = n >= 12 ? 1 : 0; n = n % 12 || 12; } else { buffer = c; n = +c; } } // 21 means 9 pm
       else if (n > hi) { buffer = c; n = +c; }
       v[k] = k === 'y' ? (buffer.length === 4 ? n : null) : k === 'i' ? n : n || null;
-      const full = buffer.length === len || (k !== 'y' && n * 10 > hi); reset(); draw(); // no second figure could follow: go on
+      const full = buffer.length === len || (k !== 'y' && n * 10 > (k === 'h' ? 23 : hi)); reset(); draw(); // no second figure could follow: go on
       if (full) { buffer = ''; if (k !== 'y' || v.y) fit(); draw(); if (!go(i, 1)) i.select(); }
     }
     el.addEventListener('keydown', (e) => {
@@ -143,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return { el, v, time, draw, before, get note() { return note; }, first: () => inputs.find((i) => v[i.dataset.k] == null) ?? inputs[0], put(x) { Object.assign(v, x); } };
   }
 
-  const reset = footer($('form'), { label: 'Save the correction', done: 'Saved', said: () => `${length((B.time() - A.time()) / 6e4)} at the telescope.`, check() { tried = true; judge(); const bad = [A, B].find((f) => f.bad); return bad && bad.first(); } });
+  const reset = footer($('form'), { label: 'Save the correction', done: 'Saved', said: () => { const n = B.time() - A.time(); return n > 864e5 ? 'Saved, with the dates as they are.' : `${length(n / 6e4)} at the telescope.`; }, check() { tried = true; judge(); const bad = [A, B].find((f) => f.bad); return bad && bad.first(); } });
   let tried = false;
   const A = field('in', stamp(new Date(YEAR, 4, 7, 20, 52))), B = field('out', stamp(new Date(YEAR, 4, 7, 23, 40)));
   const when = (t) => `${long(t)}, ${clock(t.getHours() * 60 + t.getMinutes())}`;

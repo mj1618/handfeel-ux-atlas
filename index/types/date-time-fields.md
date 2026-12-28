@@ -46,6 +46,7 @@ One box that understands many ways of writing a date and says back the day it he
 - Costs: Has to be told that it understands words, in one short line; Reading dates in other languages is real work; Now and then it has to ask which day was meant
 - Seen in: Todoist, IBM Carbon
 - Live demo: https://mj1618.github.io/handfeel/web/inputs/date-time-fields/type-or-pick.html (add `?state=typed`, `?state=open`, `?state=unclear`, `?state=error`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/type-or-pick.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/type-or-pick-phone.jpg)
 
 **Anatomy**
 
@@ -112,16 +113,16 @@ Same field, 44 px high with 16 px text. The calendar opens under it with 44 px d
 
 **The same job elsewhere**
 
-- phone: The same field. Offer three or four quick days above the keyboard, because typing costs more there. See Quick days first (`date-time-fields/quick-days`): The likely days are a short list with their real dates; writing or the calendar waits behind Another day. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/quick-days.html)
+- phone: The same field. Offer three or four quick days above the keyboard, because typing costs more there. See Quick days first (`date-time-fields/quick-days`): The likely days are a short list with their real dates; writing or the calendar waits behind Another day. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/quick-days.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/quick-days.jpg)
 - voice: Say the day any way you like; the answer repeats weekday and date and asks when two days fit.
 - tablet: The same field; keep the month open beside the form when there is room.
 - terminal: The same words after a flag, such as --due fri, with the full date echoed before anything runs.
 
 **Also consider**
 
-- Quick days first (`date-time-fields/quick-days`): The likely days are a short list with their real dates; writing or the calendar waits behind Another day. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/quick-days.html)
-- Three plain parts (`date-time-fields/three-parts`): Day, month and year in three labelled boxes, for a date people know by heart or copy from a card. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/three-parts.html)
-- Calendar that explains itself (`date-time-fields/days-explained`): The month is always open, every day says in a word whether it is possible, and a day that is not says why and what is. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/days-explained.html)
+- Quick days first (`date-time-fields/quick-days`): The likely days are a short list with their real dates; writing or the calendar waits behind Another day. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/quick-days.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/quick-days.jpg)
+- Three plain parts (`date-time-fields/three-parts`): Day, month and year in three labelled boxes, for a date people know by heart or copy from a card. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/three-parts.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/three-parts.jpg)
+- Calendar that explains itself (`date-time-fields/days-explained`): The month is always open, every day says in a word whether it is possible, and a day that is not says why and what is. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/days-explained.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/days-explained.jpg)
 - date-ranges/presets-then-calendar (not in the index yet)
 
 ### 2. Times that make sense (`date-time-fields/times-that-make-sense`)
@@ -133,8 +134,9 @@ Type any time, or pick from a list where every end time already says how long th
 - Avoid when: There are only a few fixed times (show them as buttons), or people log a length and not a clock time.
 - Gains: The length is seen before the choice, not worked out after it; Midnight is ordinary: the next day has its own heading; Moving the start keeps the length
 - Costs: Two boxes and two lists where a plain duration might do; Needs opening hours or a longest stay to guess well
-- Seen in: IBM Carbon, MUI X
+- Seen in: Smart Date for Drupal, Atlassian Design System
 - Live demo: https://mj1618.github.io/handfeel/web/inputs/date-time-fields/times-that-make-sense.html (add `?state=open`, `?state=typed`, `?state=ends-next-day`, `?state=too-long`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/times-that-make-sense.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/times-that-make-sense-phone.jpg)
 
 **Anatomy**
 
@@ -202,8 +204,8 @@ The two boxes stay side by side. The list is as wide as its box and at least 224
 
 **Also consider**
 
-- Length in your own words (`date-time-fields/how-long`): Write 1h 30, 90m or 1.5, and the field says back one clear length and adds it up. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/how-long.html)
-- One box, fixed parts (`date-time-fields/fixed-parts`): A whole date and time in one box made of small parts: type through them, or nudge a single part with the arrows. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/fixed-parts.html)
+- Length in your own words (`date-time-fields/how-long`): Write 1h 30, 90m or 1.5, and the field says back one clear length and adds it up. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/how-long.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/how-long.jpg)
+- One box, fixed parts (`date-time-fields/fixed-parts`): A whole date and time in one box made of small parts: type through them, or nudge a single part with the arrows. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/fixed-parts.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/fixed-parts.jpg)
 - slot-pickers/day-then-time (not in the index yet)
 
 ### 3. Three plain parts (`date-time-fields/three-parts`)
@@ -217,6 +219,7 @@ Day, month and year in three labelled boxes, for a date people know by heart or 
 - Costs: Three stops instead of one; Useless for "a week on Thursday"; Each part has to be checked and put together by you
 - Seen in: GOV.UK, IBM Carbon
 - Live demo: https://mj1618.github.io/handfeel/web/inputs/date-time-fields/three-parts.html (add `?state=filled`, `?state=error-in-one-part`, `?state=day-and-month-swapped`, `?state=under-age`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/three-parts.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/three-parts-phone.jpg)
 
 **Anatomy**
 
@@ -282,8 +285,8 @@ The same three boxes in one row. Day and year bring up number keys; the month ke
 
 **Also consider**
 
-- One box, fixed parts (`date-time-fields/fixed-parts`): A whole date and time in one box made of small parts: type through them, or nudge a single part with the arrows. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/fixed-parts.html)
-- Type it or pick it (`date-time-fields/type-or-pick`): One box that understands many ways of writing a date and says back the day it heard, with a month beside it for browsing. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/type-or-pick.html)
+- One box, fixed parts (`date-time-fields/fixed-parts`): A whole date and time in one box made of small parts: type through them, or nudge a single part with the arrows. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/fixed-parts.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/fixed-parts.jpg)
+- Type it or pick it (`date-time-fields/type-or-pick`): One box that understands many ways of writing a date and says back the day it heard, with a month beside it for browsing. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/type-or-pick.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/type-or-pick.jpg)
 - Beside each field, on leaving (`form-validation/beside-each-field`): Each field is checked when you leave it, and the message goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html)
 
 ### 4. Quick days first (`date-time-fields/quick-days`)
@@ -297,6 +300,7 @@ The likely days are a short list with their real dates; writing or the calendar 
 - Costs: A day outside the list costs one step more; Somebody has to decide which days are likely; Labels like Tomorrow grow old: they must be drawn again each day
 - Seen in: Todoist
 - Live demo: https://mj1618.github.io/handfeel/web/inputs/date-time-fields/quick-days.html (add `?state=open`, `?state=custom`, `?state=after-the-visit`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/quick-days.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/quick-days-phone.jpg)
 
 **Anatomy**
 
@@ -364,7 +368,7 @@ The panel is a sheet at the bottom with the task as its title, a close button an
 
 **Also consider**
 
-- Type it or pick it (`date-time-fields/type-or-pick`): One box that understands many ways of writing a date and says back the day it heard, with a month beside it for browsing. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/type-or-pick.html)
+- Type it or pick it (`date-time-fields/type-or-pick`): One box that understands many ways of writing a date and says back the day it heard, with a month beside it for browsing. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/type-or-pick.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/type-or-pick.jpg)
 - task-lists/by-when (not in the index yet)
 
 ### 5. One box, fixed parts (`date-time-fields/fixed-parts`)
@@ -378,6 +382,7 @@ A whole date and time in one box made of small parts: type through them, or nudg
 - Costs: It looks like a text box but is not one: no words, no cursor; Small targets for a finger; Slower than words for a near day
 - Seen in: Adobe React Aria, MUI X
 - Live demo: https://mj1618.github.io/handfeel/web/inputs/date-time-fields/fixed-parts.html (add `?state=part-missing`, `?state=day-corrected`, `?state=before-arriving`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/fixed-parts.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/fixed-parts-phone.jpg)
 
 **Anatomy**
 
@@ -388,7 +393,7 @@ A whole date and time in one box made of small parts: type through them, or nudg
 **Flow**
 
 1. Press a part, or the empty space next to it, and the nearest part is chosen whole.
-2. Type its figures. When no further figure could follow, the next part is chosen by itself: 7 moves on in the day only as 07, 5 moves on in the month at once.
+2. Type its figures. When no further figure could follow, the next part is chosen by itself: 7 as a day moves on at once, 3 waits for 30 or 31.
 3. Or press the up and down arrows to change the part by one.
 4. The line below follows every key.
 
@@ -396,7 +401,7 @@ A whole date and time in one box made of small parts: type through them, or nudg
 
 - Each part goes round on its own: minute 59 goes to 00 without touching the hour. The exception is hour and am or pm, which stay independent too.
 - An empty part starts from the present moment when it is stepped.
-- Typing 21 in the hour gives 9 and pm.
+- Typing 21 in the hour gives 9 and pm, so the hour waits after a 1 or a 2.
 - A figure that is too high starts the part again with that figure.
 - When the month changes and the day no longer exists, the day goes back to the last one, and the line says so: "April has 30 days, so the 31st became the 30th."
 - Backspace empties a part; in an empty part it goes back one. Typing / . : or a space goes on to the next.
@@ -445,9 +450,9 @@ Parts are 40 px high with number keys. When you can, use the system date and tim
 
 **Also consider**
 
-- Three plain parts (`date-time-fields/three-parts`): Day, month and year in three labelled boxes, for a date people know by heart or copy from a card. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/three-parts.html)
-- Type it or pick it (`date-time-fields/type-or-pick`): One box that understands many ways of writing a date and says back the day it heard, with a month beside it for browsing. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/type-or-pick.html)
-- Times that make sense (`date-time-fields/times-that-make-sense`): Type any time, or pick from a list where every end time already says how long that makes it. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/times-that-make-sense.html)
+- Three plain parts (`date-time-fields/three-parts`): Day, month and year in three labelled boxes, for a date people know by heart or copy from a card. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/three-parts.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/three-parts.jpg)
+- Type it or pick it (`date-time-fields/type-or-pick`): One box that understands many ways of writing a date and says back the day it heard, with a month beside it for browsing. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/type-or-pick.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/type-or-pick.jpg)
+- Times that make sense (`date-time-fields/times-that-make-sense`): Type any time, or pick from a list where every end time already says how long that makes it. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/times-that-make-sense.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/times-that-make-sense.jpg)
 
 ### 6. Calendar that explains itself (`date-time-fields/days-explained`)
 
@@ -458,8 +463,9 @@ The month is always open, every day says in a word whether it is possible, and a
 - Avoid when: Every day works: then it is a lot of screen for one date.
 - Gains: The choice and its limits are seen together; A dead end always offers the nearest days that work; Changing the size of the party redraws what is possible
 - Costs: Takes a third of the page; Needs the state of every day before it can be drawn; One word per day is all that fits on a phone
-- Seen in: Adobe Spectrum, SAP Fiori
+- Seen in: Adobe React Aria, SAP UI5 Web Components
 - Live demo: https://mj1618.github.io/handfeel/web/inputs/date-time-fields/days-explained.html (add `?state=blocked-day`, `?state=too-few-places`, `?state=moonlit`, `?state=none`, `?state=could-not-load`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/days-explained.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/days-explained-phone.jpg)
 
 **Anatomy**
 
@@ -527,7 +533,7 @@ The month takes the full width with 48 px days and 11 px words. The panel sticks
 
 **Also consider**
 
-- Type it or pick it (`date-time-fields/type-or-pick`): One box that understands many ways of writing a date and says back the day it heard, with a month beside it for browsing. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/type-or-pick.html)
+- Type it or pick it (`date-time-fields/type-or-pick`): One box that understands many ways of writing a date and says back the day it heard, with a month beside it for browsing. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/type-or-pick.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/type-or-pick.jpg)
 - slot-pickers/day-then-time (not in the index yet)
 - working-hours/why-not-this-time (not in the index yet)
 
@@ -542,6 +548,7 @@ Write 1h 30, 90m or 1.5, and the field says back one clear length and adds it up
 - Costs: A bare number is a guess that has to be shown; Easy to round and to forget: it records a claim, not a clock
 - Seen in: Jira
 - Live demo: https://mj1618.github.io/handfeel/web/inputs/date-time-fields/how-long.html (add `?state=typed`, `?state=read-back`, `?state=too-long`, `?state=not-a-length`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/how-long.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/how-long-phone.jpg)
 
 **Anatomy**
 
@@ -605,7 +612,7 @@ One row each, the box 148 px wide with 16 px text. The add buttons are the quick
 
 **Also consider**
 
-- Times that make sense (`date-time-fields/times-that-make-sense`): Type any time, or pick from a list where every end time already says how long that makes it. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/times-that-make-sense.html)
+- Times that make sense (`date-time-fields/times-that-make-sense`): Type any time, or pick from a list where every end time already says how long that makes it. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/times-that-make-sense.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/times-that-make-sense.jpg)
 - time-tracking/fill-in-the-week (not in the index yet)
 - Step or type (`number-fields/step-or-type`): Plus and minus for small changes round a real field for big ones. The step follows the pack, and the limit explains itself. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/step-or-type.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/step-or-type.jpg)
 
@@ -620,6 +627,7 @@ Every person has a row with their place and their clock; type on either clock an
 - Costs: Two rows where one field would do; Needs real zone data and care with clock changes; Gets long with more than four places
 - Seen in: Google Calendar
 - Live demo: https://mj1618.github.io/handfeel/web/inputs/date-time-fields/time-and-place.html (add `?state=asleep`, `?state=clock-change`, `?state=same-zone`, `?state=places`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/time-and-place.jpg), [phone](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/time-and-place-phone.jpg)
 
 **Anatomy**
 
@@ -643,7 +651,7 @@ Every person has a row with their place and their clock; type on either clock an
 - Hours: before 6 Asleep, before 8 Early, from 10 pm Late. The offer covers starts that keep the whole call between 8 am and 10 pm for everybody.
 - Differences come from the zone rules for that date, never from a stored number of hours.
 - If the clocks change within seven days of a single call, one line says so and that the call is not affected.
-- For a weekly call the notice names the date of the change and the new time, and asks which clock the call keeps: yours or theirs.
+- For a weekly call the notice names the date of the change and the new time, and asks which clock the call keeps: yours or theirs. When the two places change on different dates, it names the calls in between: "On Thursday 4 November only".
 - A time the clocks jump over is moved forward, and that is said.
 - People get the invitation in their own time.
 
@@ -689,7 +697,7 @@ The same two rows with the time at the right edge. The day takes the full width,
 
 **Also consider**
 
-- Times that make sense (`date-time-fields/times-that-make-sense`): Type any time, or pick from a list where every end time already says how long that makes it. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/times-that-make-sense.html)
+- Times that make sense (`date-time-fields/times-that-make-sense`): Type any time, or pick from a list where every end time already says how long that makes it. [Page](https://mj1618.github.io/handfeel/index/types/date-time-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/times-that-make-sense.html), [picture](https://mj1618.github.io/handfeel/web/inputs/date-time-fields/previews/times-that-make-sense.jpg)
 - event-editors/find-a-time-for-all (not in the index yet)
 - slot-pickers/week-in-columns (not in the index yet)
 
@@ -752,4 +760,8 @@ Not separate options. Vary these yourself.
 - [Use Google Calendar in different time zones](https://support.google.com/calendar/answer/37064), Google. Zones are found by city or country, and clock changes are handled by storing the moment.
 - [Date Picker Dialog Example](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/), W3C. Keys inside a month grid: arrows, Home and End, Page Up and Down, with Shift for years.
 - [Spinbutton Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/), W3C. Keys and roles for a value that is stepped, with a larger step on Page Up and Down.
-- [Date and Time Pickers](https://mui.com/x/react-date-pickers/), MUI. Splits the job into date, time, date-time and range components, each as a field or a picker.
+- [Fields](https://mui.com/x/react-date-pickers/fields.md), MUI. Splits a date field into sections, one for each part of the format, and edits them one at a time.
+- [Calendar](https://react-aria.adobe.com/Calendar), Adobe React Aria. A month that is always open, with single days marked as unavailable by a rule.
+- [Calendar](https://ui5.github.io/webcomponents/components/Calendar/), SAP. Special days of several kinds in one month, with a legend that names them.
+- [Time picker: examples](https://atlassian.design/components/datetime-picker/time-picker/examples), Atlassian. A list of times that can also be typed in when it is made editable.
+- [Smart Date for Drupal: read me](https://git.drupalcode.org/project/smart_date/-/raw/4.2.x/README.md), Drupal. The end time is filled in from the start and a usual length, as calendar applications do.

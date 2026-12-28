@@ -25,7 +25,7 @@
   .shots p { margin: 6px 0 0; font-size: var(--fs-13); line-height: 18px; } .shots small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
   .ui-table :is(th, td):first-child { padding-left: 0; } .ui-table :is(th, td):last-child { padding-right: 0; } .ui-table tbody tr:hover { background: none; }
   .ui-table--reflow :is([data-m="title"], [data-m="meta"], [data-m="status"]) { grid-column: 1 / span 2 !important; }
-  .only-narrow { display: none; } @container ui-table (max-width: 640px) { .only-narrow { display: inline; } .ui-table--reflow tbody tr { padding-inline: 0; } }
+  .only-narrow { display: none; } @container ui-table (max-width: 640px) { .only-narrow { display: inline; } .ui-tablewrap .ui-table--reflow tbody tr:not(:has([data-m="check"])) { padding-inline: 0; } }
   .price { width: 92px; margin-left: auto; } .price .ui-input { height: 32px; }
   .note { display: grid; gap: var(--sp-2); margin-bottom: var(--sp-6); max-width: 640px; } .note > div { display: flex; align-items: center; gap: var(--sp-3); }
   .was { max-width: 640px; }
@@ -176,7 +176,7 @@
   let y = scrollY; addEventListener('scroll', () => { y = scrollY; }, { passive: true }); // read before a shorter panel can shrink the page
   function show(id, first) {
     if (id === now) return;
-    const stuck = y > topOf(); if (now) read[now] = stuck ? y : 0;
+    const stuck = y > topOf() - 1; if (now) read[now] = stuck ? y : 0;
     TABS.forEach(([t]) => { const is = t === id; tabOf(t).setAttribute('aria-selected', is); tabOf(t).tabIndex = is ? 0 : -1; panelOf(t).hidden = !is; });
     now = id; panelOf(id).style.minHeight = stuck ? `${innerHeight - strip.offsetHeight}px` : '';
     if (stuck) scrollTo({ top: Math.max(read[id] || 0, topOf()), behavior: 'instant' });

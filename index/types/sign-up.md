@@ -39,6 +39,7 @@ Email and password, one press, and you are inside. Everything else is asked when
 - Gains: Shortest way in for a stranger; Works with password managers and providers; Nothing to learn
 - Costs: Asks before it has given anything; The email is not proven yet, so a typo has to be caught later; Everybody starts alone, also when their team is here
 - Live demo: https://mj1618.github.io/handfeel/web/auth/sign-up/one-short-form.html (add `?state=weak-password`, `?state=exists`, `?state=no-email`, `?state=done`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/one-short-form.jpg), [phone](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/one-short-form-phone.jpg)
 
 **Anatomy**
 
@@ -118,10 +119,10 @@ The picture becomes a strip of 104 px on top. One column, controls 44 px high, f
 
 **Also consider**
 
-- Use it first, sign up to keep it (`sign-up/after-the-first-use`): People do the real thing first, and are asked for an email when there is something of theirs to keep. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel/web/auth/sign-up/after-the-first-use.html)
+- Use it first, sign up to keep it (`sign-up/after-the-first-use`): People do the real thing first, and are asked for an email when there is something of theirs to keep. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel/web/auth/sign-up/after-the-first-use.html), [picture](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/after-the-first-use.jpg)
 - sign-in/email-first (not in the index yet)
 - sign-in/passkey-first (not in the index yet)
-- In steps, then checked (`sign-up/steps-with-approval`): A longer application in short parts, and then a page that says who is checking it, by when, and what is missing. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel/web/auth/sign-up/steps-with-approval.html)
+- In steps, then checked (`sign-up/steps-with-approval`): A longer application in short parts, and then a page that says who is checking it, by when, and what is missing. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel/web/auth/sign-up/steps-with-approval.html), [picture](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/steps-with-approval.jpg)
 
 ### 2. By invitation (`sign-up/by-invitation`)
 
@@ -134,6 +135,7 @@ The page knows who invited you, to what and in which role, and asks only for wha
 - Costs: Many ways to go wrong: run out, used, another account; Somebody has to send it first; Tied to one address, and people have several
 - Seen in: Slack
 - Live demo: https://mj1618.github.io/handfeel/web/auth/sign-up/by-invitation.html (add `?state=has-account`, `?state=expired`, `?state=wrong-account`, `?state=already-in`, `?state=joined`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/by-invitation.jpg), [phone](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/by-invitation-phone.jpg)
 
 **Anatomy**
 
@@ -205,7 +207,7 @@ The halves stack, the letter first. Keep it to one screen: who, what, note, role
 
 **Also consider**
 
-- Finds your team (`sign-up/finds-your-team`): Once the email is proven it shows the teams that are here already, before anybody starts a second one. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel/web/auth/sign-up/finds-your-team.html)
+- Finds your team (`sign-up/finds-your-team`): Once the email is proven it shows the teams that are here already, before anybody starts a second one. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel/web/auth/sign-up/finds-your-team.html), [picture](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/finds-your-team.jpg)
 - team-members/invite-many (not in the index yet)
 - team-members/link-or-domain (not in the index yet)
 
@@ -219,6 +221,7 @@ People do the real thing first, and are asked for an email when there is somethi
 - Gains: The product explains itself; One field, asked at the moment it makes sense; Nobody fills in a form for something they do not want
 - Costs: You need a version that works without an account; The work is in one browser until it is kept, and you have to say so; Adding it to an account that exists needs care
 - Live demo: https://mj1618.github.io/handfeel/web/auth/sign-up/after-the-first-use.html (add `?state=save-prompt`, `?state=exists`, `?state=kept`, `?state=nothing-yet`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/after-the-first-use.jpg), [phone](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/after-the-first-use-phone.jpg)
 
 **Anatomy**
 
@@ -292,7 +295,7 @@ The week becomes seven rows: day, sessions, a plus. Menus and the question are s
 
 **Also consider**
 
-- One short form (`sign-up/one-short-form`): Email and password, one press, and you are inside. Everything else is asked when it is used. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel/web/auth/sign-up/one-short-form.html)
+- One short form (`sign-up/one-short-form`): Email and password, one press, and you are inside. Everything else is asked when it is used. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel/web/auth/sign-up/one-short-form.html), [picture](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/one-short-form.jpg)
 - An example, filled in (`empty-states/example-filled-in`): The page works with made-up data, marked on every side, that clears in one press or leaves with the first real record. [Page](https://mj1618.github.io/handfeel/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel/web/feedback/empty-states/example-filled-in.html), [picture](https://mj1618.github.io/handfeel/web/feedback/empty-states/previews/example-filled-in.jpg)
 
 ### 4. Finds your team (`sign-up/finds-your-team`)
@@ -306,6 +309,7 @@ Once the email is proven it shows the teams that are here already, before anybod
 - Costs: A trip to the mailbox before anything is shown; Teams must choose whether they can be found; Personal addresses find nothing, and need a good answer
 - Seen in: Slack, Notion (allowed email domains)
 - Live demo: https://mj1618.github.io/handfeel/web/auth/sign-up/finds-your-team.html (add `?state=start`, `?state=request-sent`, `?state=none`, `?state=joined`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/finds-your-team.jpg), [phone](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/finds-your-team-phone.jpg)
 
 **Anatomy**
 
@@ -376,7 +380,7 @@ One column. Buttons go under the text of their team, 44 px high. The code field 
 
 **Also consider**
 
-- By invitation (`sign-up/by-invitation`): The page knows who invited you, to what and in which role, and asks only for what is still missing. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel/web/auth/sign-up/by-invitation.html)
+- By invitation (`sign-up/by-invitation`): The page knows who invited you, to what and in which role, and asks only for what is still missing. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel/web/auth/sign-up/by-invitation.html), [picture](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/by-invitation.jpg)
 - sign-in/company-sign-in (not in the index yet)
 - team-members/link-or-domain (not in the index yet)
 
@@ -390,6 +394,7 @@ A longer application in short parts, and then a page that says who is checking i
 - Gains: Room for papers and hard questions; The wait is explained, so fewer people ask how it is going; One missing thing is one thing to send, not a new application
 - Costs: Days instead of seconds, and people drop out; Somebody has to keep the promised day; Many states to build and to test
 - Live demo: https://mj1618.github.io/handfeel/web/auth/sign-up/steps-with-approval.html (add `?state=check`, `?state=in-review`, `?state=more-needed`, `?state=waiting-list`, `?state=approved`)
+- Pictures: [desktop](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/steps-with-approval.jpg), [phone](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/steps-with-approval-phone.jpg)
 
 **Anatomy**
 
@@ -466,7 +471,7 @@ The steps become a bar with only the current name. The box on the right moves un
 
 - multi-step-forms/check-then-send (not in the index yet)
 - multi-step-forms/numbered-steps (not in the index yet)
-- One short form (`sign-up/one-short-form`): Email and password, one press, and you are inside. Everything else is asked when it is used. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel/web/auth/sign-up/one-short-form.html)
+- One short form (`sign-up/one-short-form`): Email and password, one press, and you are inside. Everything else is asked when it is used. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel/web/auth/sign-up/one-short-form.html), [picture](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/one-short-form.jpg)
 
 ## Pitfalls
 

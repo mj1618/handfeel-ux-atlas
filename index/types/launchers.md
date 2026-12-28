@@ -202,7 +202,7 @@ The field stays in the top bar beside the menu button. Tapping it opens the sear
 - Command palette (`launchers/command-palette`): Press Cmd+K, type a few letters, and open a page or start an action. [Page](https://mj1618.github.io/handfeel/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel/web/navigation/launchers/command-palette.html), [picture](https://mj1618.github.io/handfeel/web/navigation/launchers/previews/command-palette.jpg)
 - search-boxes/everything-by-kind (not in the index yet)
 - search-boxes/results-page (not in the index yet)
-- navbars/search-in-the-middle (not in the index yet)
+- Search in the middle (`navbars/search-in-the-middle`): A wide search field is the main way around, and the few links step back to the edge. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/search-in-the-middle.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/search-in-the-middle.jpg)
 
 ### 3. Command palette with action panel (`launchers/action-panel`)
 
@@ -658,7 +658,7 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - sidebars (not in the index yet)
-- navbars (not in the index yet)
+- Navbars (`navbars`): See where you are, get to the main places, and find search and your account. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md)
 - search-boxes (not in the index yet)
 - menus (not in the index yet)
 - toasts (not in the index yet)

@@ -439,7 +439,7 @@ The app bar scrolls away and the slim line takes its place, still 56 px: name, 3
 
 - Title and one action (`page-headers/title-and-action`): The name of the page and the one thing people come to do. Everything else steps back into a menu, in order of importance. [Page](https://mj1618.github.io/handfeel/index/types/page-headers.md), [demo](https://mj1618.github.io/handfeel/web/page-headers/page-headers/title-and-action.html), [picture](https://mj1618.github.io/handfeel/web/page-headers/page-headers/previews/title-and-action.jpg)
 - saving-changes/bar-when-changed (not in the index yet)
-- navbars/keeps-the-important (not in the index yet)
+- Keeps the important ones (`navbars/keeps-the-important`): As room runs out, the least used links slip under More one by one, in an order you set. [Page](https://mj1618.github.io/handfeel/index/types/navbars.md), [demo](https://mj1618.github.io/handfeel/web/navigation/navbars/keeps-the-important.html), [picture](https://mj1618.github.io/handfeel/web/navigation/navbars/previews/keeps-the-important.jpg)
 
 ### 6. The title is the menu (`page-headers/title-is-a-menu`)
 

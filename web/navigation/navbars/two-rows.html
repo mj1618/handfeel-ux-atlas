@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two rows</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- The links: a mark under the current one, and heavier type that never pushes its neighbours ---- */
+  .links { display: flex; align-items: stretch; margin: 0 0 0 -10px; padding: 0; list-style: none; } .links > li { display: flex; }
+  .links .ui-tab { height: 100%; padding: 0 10px; font-weight: var(--fw-regular); }
+  .links .ui-tab::after { inset: auto 10px -1px; } .links .ui-tab:focus-visible::before { inset: 10px 2px; }
+  .links .ui-tab[aria-current] { color: var(--text); font-weight: var(--fw-medium); } .links .ui-tab[aria-current]::after { background: var(--text); }
+  .t { display: inline-grid; } .t::after { content: attr(data-t); height: 0; overflow: hidden; visibility: hidden; font-weight: var(--fw-medium); }
+
+  /* ---- This option: the whole product above, the pages of one area below ---- */
+  :root { --row1: 48px; --row2: 48px; }
+  body { background: var(--surface); }
+  .skip { position: absolute; left: 12px; top: 8px; z-index: 30; translate: 0 -64px; } .skip:focus { translate: 0 0; }
+  .wrap { padding-inline: 24px; }
+  /* Sticks one row too high on purpose: the first row slides away with the page, the second stays */
+  .bar { position: sticky; top: calc(var(--row1) * -1); z-index: 10; }
+  .one-row { display: flex; align-items: center; gap: 24px; height: var(--row1); background: var(--surface-2); }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: var(--fw-strong); text-decoration: none; white-space: nowrap; border-radius: var(--r-sm); } .brand svg { width: 26px; height: 26px; color: var(--primary); }
+  .areas { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .areas a { position: relative; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: var(--r-md); color: var(--text-muted); text-decoration: none; } .areas a:hover { background: var(--wash-2); color: var(--text); }
+  .areas a[aria-current] { background: var(--surface); color: var(--text); font-weight: var(--fw-medium); box-shadow: 0 0 0 1px var(--line-press); }
+  .late { width: 7px; height: 7px; border-radius: 50%; background: var(--bad); }
+  .end { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+  .account { width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; } .account:is(:hover, [aria-expanded="true"]) { background: var(--wash-3); } .account .ui-avatar { --_s: 28px; }
+  .two-row { display: flex; align-items: stretch; height: var(--row2); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .two-row nav { position: relative; flex: 1; min-width: 0; display: flex; }
+  .two-row .links { overflow-x: auto; scrollbar-width: none; margin: 0; padding-bottom: 1px; margin-bottom: -1px; scroll-padding-inline: 48px; } .two-row .links::-webkit-scrollbar { display: none; } .two-row .links .ui-tab::after { bottom: 0; }
+  /* The name of the area. While the first row is in view it is a label; once that has gone it is the way to the other areas. */
+  .area { display: flex; align-items: center; gap: 2px; width: 92px; height: 32px; margin: auto 8px auto -8px; padding: 0 8px; border: 0; border-radius: var(--r-md); background: none; font-weight: var(--fw-strong); text-align: left; cursor: pointer; } .area .ui-icon { color: var(--text-muted); opacity: 0; transition: opacity var(--dur-2); } .is-stuck .area .ui-icon { opacity: 1; } .area:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); }
+  .areas-menu small { white-space: nowrap; } .areas-menu .ui-menu__item[aria-current] { font-weight: var(--fw-medium); background: var(--wash-2); }
+
+  .page { padding-block: 24px 64px; outline: 0; } .page h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .page h1 + p { margin: 4px 0 16px; color: var(--text-muted); }
+  .ui-table :is(th, td):first-child { padding-left: 0; } .ui-table :is(th, td):last-child { padding-right: 0; }
+  .phone-stage { display: none; } .is-framed body { background: var(--bg); } .is-framed body > :not(.phone-stage, [data-hf-live]) { display: none !important; } .is-framed .phone-stage { display: grid; place-items: center; min-height: 100dvh; padding: 24px 0; } .phone-stage iframe { width: 392px; height: min(760px, calc(100dvh - 48px)); min-height: 520px; border: 1px solid var(--line-press); border-radius: 28px; background: var(--surface); }
+
+  /* Narrow: the areas fold into that name, and the pages scroll sideways beside it */
+  @media (max-width: 760px) {
+    .wrap { padding-inline: 16px; } .areas, .end .help { display: none; } .account { width: 44px; height: 44px; margin-right: -6px; }
+    .area { width: auto; height: 44px; gap: 4px; margin: auto 4px auto -8px; } .area .ui-icon { opacity: 1; } .two-row { padding-right: 0; } .two-row nav { border-left: 1px solid var(--line); margin-block: 0; }
+    .two-row nav::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 32px; background: linear-gradient(to right, transparent, var(--surface)); pointer-events: none; opacity: 0; transition: opacity var(--dur-1); } .two-row nav.has-more::after { opacity: 1; } .two-row .links .ui-tab { padding: 0 12px; } .two-row .links .ui-tab::after { inset-inline: 12px; }
+    .page { padding-block: 20px 48px; } .ui-tablewrap { margin-inline: -16px; }
+  }
+</style>
+</head>
+<body>
+<svg hidden>
+  <symbol id="g-mark" viewBox="0 0 28 28"><rect width="28" height="28" rx="7" fill="currentColor"/><path d="M5.5 17.500 14 6l8.500 11.500h-5.700L14 13.300l-2.800 4.200z" fill="var(--on-primary)"/><path d="M5.500 21.500c1.700 0 1.700-1 3.400-1s1.700 1 3.400 1 1.700-1 3.400-1 1.700 1 3.400 1 1.700-1 3.400-1" fill="none" stroke="var(--on-primary)" stroke-width="1.600" stroke-linecap="round"/></symbol>
+</svg>
+<a class="ui-btn skip" href="#main">Skip to the page</a>
+<!-- handfeel:component:start -->
+<header class="bar" id="bar">
+  <div class="one-row wrap">
+    <a class="brand" href="#fleet/boats"><svg aria-hidden="true"><use href="#g-mark"/></svg>Hazelmere</a>
+    <nav aria-label="Areas"><ul class="areas" id="areas"></ul></nav>
+    <div class="end"><button type="button" class="account" data-ui-menu="me" data-ui-align="end" aria-label="Imke Vanterpool, your account"><span class="ui-avatar ui-avatar--5" aria-hidden="true">IV</span></button></div>
+  </div>
+  <div class="two-row wrap">
+    <button type="button" class="area" id="area" data-ui-menu="areas-menu" aria-label="Area"><span id="area-name"></span><i data-ui-icon="chevron-down sm"></i></button>
+    <nav id="pages-nav"><ul class="links" id="pages"></ul></nav>
+  </div>
+</header>
+<div class="ui-menu areas-menu" id="areas-menu" popover aria-label="Areas"></div>
+<div class="ui-menu" id="me" popover aria-label="Your account">
+  <div class="ui-person" style="padding:8px"><span class="ui-avatar ui-avatar--5" aria-hidden="true">IV</span><span class="ui-two"><b class="ui-strong">Imke Vanterpool</b><small>Lake Street, workshop and walks</small></span></div>
+  <div class="ui-menu__sep" role="separator"></div>
+  <button type="button" class="ui-menu__item" onclick="location.hash = '#staff/rota'"><i data-ui-icon="calendar"></i><span>Your shifts</span></button>
+  <button type="button" class="ui-menu__item" onclick="location.hash = '#staff/leave'"><i data-ui-icon="sun"></i><span>Ask for leave</span></button>
+</div>
+<!-- handfeel:component:end -->
+<main class="wrap page" id="main" tabindex="-1"></main>
+<script>
+(() => {
+  const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+  /* ---- The staff side of the hire firm: areas, their pages, and a table on each ---- */
+  const st = (kind, text) => `<span class="ui-status ${{ ok: 'ui-status--done', part: 'ui-status--part', open: '', late: 'ui-status--part ui-status--bad', stop: 'ui-status--stopped' }[kind]}">${text}</span>`;
+  const boats = [], away = { 'Open canoe 02': 'Wed 30', 'Open canoe 08': 'Sun 3 Jan', 'Family canoe 03': 'Tue 29', 'Day kayak 02': 'Thu 31', 'Day kayak 05': 'today', 'Tandem kayak 01': 'Tue 29', 'Tandem kayak 03': 'Tue 29', 'Paddleboard 02': 'Wed 30' };
+  [['Open canoe', 9], ['Family canoe', 4], ['Day kayak', 6], ['Tandem kayak', 3], ['Paddleboard', 4]].forEach(([name, n], k) => {
+    for (let i = 1; i <= n; i++) {
+      const id = `${name} ${String(i).padStart(2, '0')}`, back = away[id];
+      boats.push([id, id === 'Open canoe 07' ? 'Workshop' : back || id === 'Open canoe 04' ? 'Out on the water' : 'Jetty rack', id === 'Open canoe 07' ? st('stop', 'Being repaired') : id === 'Open canoe 04' ? st('late', '2 days late') : back ? st('part', `Back ${back}`) : st('ok', 'Ready'), `${1 + ((i * 7 + k * 5) % 27)} Jan`]);
+    }
+  });
+  const AREAS = [
+    ['shop', 'Shop', [
+      ['bookings', 'Bookings', '', 'Everything from today on.', ['Customer', 'What', 'Status', 'Total'], [['Noor Castellanos', 'Open canoe, two vests', st('open', 'Starts Fri 1 Jan'), '$246.00'], ['Bartholomew Fitzgerald-Nakamura', 'Homestead 8, eight sleeping bags', st('open', 'Starts Wed 30 Dec'), '$876.00'], ['Priya Lindqvist', 'Two tandem kayaks', st('part', 'Out until Tue 29 Dec'), '$304.00'], ['Corran Primary School', 'Four day kayaks', st('stop', 'Waiting for a purchase order'), '$192.00'], ['Otis Marchetti', 'Bell tent, 5 metres', st('open', 'Starts Thu 31 Dec'), '$285.00'], ['Wanda Oyelaran', 'Ridge 2, two mats', st('open', 'Starts Fri 1 Jan'), '$120.00']]],
+      ['collections', 'Pick-ups', 4, 'To get ready for today.', ['Customer', 'What', 'Status', 'From'], [['Halvard Teixeira', 'Family canoe, dog coat', st('ok', 'On the rack'), '9:00 am'], ['Mei-Lin Abernathy', 'Fell 1 Winter', st('ok', 'On the rack'), '10:30 am'], ['Rosco Villanueva', 'Two paddleboards', st('part', 'One of two ready'), '1:00 pm'], ['Greta Ostrowski', 'Cool box, lantern', st('open', 'Not started'), '3:30 pm']]],
+      ['returns', 'Returns', 5, 'Two are late.', ['Customer', 'What', 'Status', 'Deposit'], [['Dashiell Kowalczyk', 'Open canoe', st('late', '2 days late'), '$150.00'], ['Saoirse Mbeki', 'Homestead 4', st('late', '1 day late'), '$80.00'], ['Priya Lindqvist', 'Two tandem kayaks', st('open', 'Due Tue 29 Dec'), '$300.00'], ['Anton Beaumont', 'Winter sleeping bag', st('open', 'Due today'), '$40.00'], ['Yusuf Halloran', 'Day kayak', st('open', 'Due today'), '$100.00']]],
+      ['prices', 'Prices', '', 'Prices for summer, until 28 February.', ['What', 'Kind', 'Status', 'Price'], [['Open canoe', 'By the day', st('ok', 'On the site'), '$70.00'], ['Family canoe', 'By the day', st('ok', 'On the site'), '$85.00'], ['Bell tent, 5 metres', 'By the night', st('ok', 'On the site'), '$95.00'], ['Sauna raft', 'By the hour', st('open', 'Draft'), '$120.00']]]], '2 returns are late'],
+    ['fleet', 'Fleet', [
+      ['boats', 'Boats', '', `${boats.length} boats and boards at Lake Street.`, ['Boat', 'Where', 'Status', 'Next check'], boats],
+      ['tents', 'Tents', '', 'The ones that go out most.', ['Tent', 'Where', 'Status', 'Next check'], [['Fell 1, four of them', 'Shelf A', st('ok', 'Ready'), '14 Feb'], ['Ridge 2, nine of them', 'Shelf A', st('part', 'Six ready'), '2 Feb'], ['Homestead 4, seven of them', 'Shelf C', st('part', 'Two drying'), '9 Jan'], ['Homestead 8, two of them', 'Shelf C', st('stop', 'Torn door on one'), '4 Jan'], ['Bell tent, three of them', 'Boat shed', st('ok', 'Ready'), '20 Jan']]],
+      ['repairs', 'Repairs', 3, 'Three things are on the bench.', ['What', 'Problem', 'Status', 'Back by'], [['Open canoe 07', 'Crack under the front seat', st('part', 'Resin is drying'), '30 Dec'], ['Homestead 8, no. 2', 'Torn door', st('open', 'Waiting for fabric'), '6 Jan'], ['Two-burner stove 11', 'Valve sticks', st('open', 'Not started'), '4 Jan']]],
+      ['checks', 'Checks', 9, 'Nine of twelve are still to do, all by Thursday.', ['What', 'Check', 'Status', 'Due'], ['Open canoe 02', 'Open canoe 05', 'Family canoe 01', 'Day kayak 03', 'Day kayak 06', 'Tandem kayak 02', 'Paddleboard 01', 'Paddleboard 04', 'Child vests, box of 10', 'Adult vests, box of 12', 'Roof rack 03', 'Roof rack 08'].map((n, i) => [n, i < 8 ? 'Hull and fittings' : i < 10 ? 'Straps and buoyancy' : 'Clamps', st(i < 3 ? 'ok' : 'open', i < 3 ? 'Done today' : 'To do'), `${29 + (i % 3)} Dec`])]]],
+    ['walks', 'Walks', [
+      ['coming', 'Coming up', '', 'Four walks in January.', ['Walk', 'Guide', 'Status', 'When'], [['Corran Gorge at first light', 'Imke Vanterpool', st('part', '4 of 10 places left'), '9 Jan'], ['Bats and owls after dark', 'Tobias Ferreira', st('ok', 'Full'), '15 Jan'], ['High tops and the old fire tower', 'Imke Vanterpool', st('open', '7 of 8 places left'), '17 Jan'], ['First night out: camp with a guide', 'Rosalind Achterberg', st('part', '2 of 6 places left'), '23 Jan']]],
+      ['routes', 'Routes', '', 'Checked after every storm.', ['Route', 'Length', 'Status', 'Walked'], [['Corran Gorge', '7 km', st('ok', 'Open'), '19 Dec'], ['Fire tower loop', '16 km', st('part', 'Muddy after km 9'), '22 Dec'], ['Lake shore', '4 km', st('ok', 'Open'), '27 Dec']]]]],
+    ['staff', 'Staff', [
+      ['rota', 'Rota', '', 'This week at Lake Street.', ['Person', 'Where', 'Status', 'Hours'], [['Imke Vanterpool', 'Workshop, walks', st('ok', 'All shifts agreed'), '34 h'], ['Tobias Ferreira', 'Shop, walks', st('part', 'One to agree'), '28 h'], ['Rosalind Achterberg', 'Shop', st('ok', 'All shifts agreed'), '38 h'], ['Kofi Lindgren', 'Jetty', st('ok', 'All shifts agreed'), '20 h']]],
+      ['leave', 'Leave', 1, 'One request is waiting.', ['Person', 'Days', 'Status', 'Asked'], [['Tobias Ferreira', '11 to 15 January', st('open', 'Waiting for an answer'), '26 Dec'], ['Rosalind Achterberg', '2 to 6 February', st('ok', 'Agreed'), '14 Dec']]],
+      ['tickets', 'Licences', '', 'First aid and boat licences.', ['Person', 'Licence', 'Status', 'Until'], [['Imke Vanterpool', 'Swift water rescue', st('ok', 'Valid'), 'Nov 2028'], ['Kofi Lindgren', 'Boat licence', st('ok', 'Valid'), 'Mar 2027'], ['Tobias Ferreira', 'First aid', st('part', 'Renew soon'), 'Feb 2027']]]]],
+  ];
+
+  /* ---- The two rows ---- */
+  const last = {}; // the page each area was left on
+  const bar = $('#bar'), pages = $('#pages'), small = matchMedia('(max-width: 760px)');
+  const link = (area, page) => `#${area}/${page}`;
+  let area = '';
+  function route(first) {
+    const [a, p] = location.hash.slice(1).split('/'), found = AREAS.find(([id]) => id === a); if (!found && first !== true) return;
+    const held = first !== true && scrollY >= 48;
+    const A = found ?? AREAS[1], P = A[2].find(([id]) => id === p) ?? A[2][0]; last[A[0]] = P[0];
+    $('#areas').innerHTML = AREAS.map(([id, name, list, late]) => `<li><a href="${link(id, last[id] ?? list[0][0])}"${id === A[0] ? ' aria-current="true"' : ''} data-area="${id}">${name}${late && id !== A[0] ? `<span class="late" aria-hidden="true"></span><span class="ui-sr">, ${late}</span>` : ''}</a></li>`).join('');
+    $('#areas-menu').innerHTML = AREAS.map(([id, name, list, late]) => `<button type="button" class="ui-menu__item" data-go="${link(id, last[id] ?? list[0][0])}"${id === A[0] ? ' aria-current="true"' : ''}><span>${name}</span>${late ? `<small class="ui-small ui-muted">${late}</small>` : ''}</button>`).join('');
+    if (area !== A[0]) {
+      area = A[0]; $('#area-name').textContent = A[1]; $('#area').setAttribute('aria-label', `${A[1]}, choose another area`); $('#pages-nav').setAttribute('aria-label', A[1]); pages.scrollLeft = 0;
+      pages.innerHTML = A[2].map(([id, name, n]) => `<li><a class="ui-tab" href="${link(A[0], id)}"><span class="t" data-t="${name}">${name}</span>${n ? `<span class="ui-count">${n}</span>` : ''}</a></li>`).join('');
+    }
+    $$('a', pages).forEach((x) => { const is = x.getAttribute('href') === link(A[0], P[0]); if (is) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+    const [, name, , lead, heads, rows] = P;
+    $('#main').innerHTML = `<h1>${name}</h1><p>${lead}</p><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr>${heads.map((h, i) => `<th${i === 3 ? ' class="is-num"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr><td data-m="title"><b style="font-weight:500">${r[0]}</b></td><td data-m="meta" class="ui-muted">${r[1]}</td><td data-m="status">${r[2]}</td><td data-m="end" class="is-num">${r[3]}</td></tr>`).join('')}</tbody></table></div>`;
+    document.title = `${name}, ${A[1]}, Hazelmere`; reveal();
+    // Coming from further down: a short page is held long enough to keep the second row at the edge, where the pointer is
+    $('#main').style.minHeight = held ? 'calc(100dvh - var(--row2))' : '';
+    if (first !== true) { if (held) scrollTo(0, 48); hf.announce(`${A[1]}, ${name}`); }
+  }
+  // The current page is always in view, in the middle when there is room
+  function reveal() { const c = $('[aria-current]', pages); if (c) pages.scrollLeft = c.offsetLeft - (pages.clientWidth - c.offsetWidth) / 2; more(); }
+  const more = () => $('#pages-nav').classList.toggle('has-more', pages.scrollLeft + pages.clientWidth < pages.scrollWidth - 4);
+  pages.addEventListener('scroll', more, { passive: true });
+  addEventListener('hashchange', route);
+  $('#areas').addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { const id = a.dataset.area; addEventListener('hashchange', () => $(`#areas [data-area="${id}"]`)?.focus({ focusVisible: false }), { once: true }); } });
+  $('#areas-menu').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) location.hash = b.dataset.go; });
+  function stuck() { const is = scrollY > 40; bar.classList.toggle('is-stuck', is); $('#area').inert = !is && !small.matches; $('.one-row').inert = scrollY >= 48; }
+  addEventListener('scroll', stuck, { passive: true }); addEventListener('resize', () => { stuck(); reveal(); });
+
+  if (/phone/.test(ui.state) && !small.matches && window.name !== 'phone') {
+    document.documentElement.classList.add('is-framed'); const box = document.createElement('div'); box.className = 'phone-stage';
+    box.innerHTML = `<iframe name="phone" title="The bar on a phone" src="${location.pathname}?state=phone&amp;theme=${hf.theme}"></iframe>`; document.body.append(box);
+    hf.on('theme', (t) => $('iframe', box).contentWindow.hf?.setTheme(t)); return;
+  }
+  addEventListener('DOMContentLoaded', () => { if (ui.state === 'shop') location.hash = '#shop/returns'; if (ui.state === 'phone') location.hash = '#fleet/checks'; route(true); if (ui.state === 'scrolled') scrollTo(0, 360); stuck(); });
+})();
+</script>
+</body>
+</html>

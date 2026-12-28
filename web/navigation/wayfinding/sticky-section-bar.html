@@ -50,7 +50,7 @@ h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-
 }
 @media (max-width: 640px) {
   .bar .wrap { padding-inline: 0; } .bar .ui-tabs { margin: 0; padding-inline: var(--sp-4); gap: var(--sp-5); mask: linear-gradient(90deg, transparent, var(--text) 16px calc(100% - 24px), transparent); } .bar .act { display: none; }
-  .dock { position: fixed; inset: auto 0 0; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .hero .ui-row { display: none; } .sec:last-child { padding-bottom: 104px; }
+  .dock { position: fixed; inset: auto 0 0; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .hero .ui-row { display: none; } .sec:last-child { padding-bottom: 104px; } body:has(.dock) .ui-toasts { bottom: 88px; }
 }
 </style>
 </head>
@@ -70,7 +70,7 @@ const HUTS = `Birk Hut n 510 12 Spring 11-19|Black Tor Hut n 690 10 Stream 12-08
   return { id: name.toLowerCase().replace(/ /g, '-'), name, region, high, beds, water, tested: ui.date.fromIso(`2026-${tested}`) };
 });
 const hutOf = (id) => HUTS.find((h) => h.id === id), dueOn = (h) => ui.date.addDays(h.tested, 56);
-const day = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ` ${d.getFullYear()}`}`;
+const day = (d) => `${d.getDate()}\u00a0${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ` ${d.getFullYear()}`}`;
 const isDue = (h) => dueOn(h) <= ui.date.today();
 const dueText = (h) => { const n = Math.round((ui.date.today() - dueOn(h)) / 864e5); return n > 0 ? `Overdue since ${day(dueOn(h))}` : n === 0 ? 'Due today' : `Due ${day(dueOn(h))}`; };
 const facts = (h) => `<dl class="ui-dl ui-dl--rows"><div><dt>Region</dt><dd>${h.region.name}</dd></div><div><dt>Height</dt><dd class="ui-num">${h.high} m</dd></div><div><dt>Beds</dt><dd class="ui-num">${h.beds}</dd></div><div><dt>Water</dt><dd>${h.water}</dd></div><div><dt>Last water test</dt><dd>${day(h.tested)}. ${dueText(h)}</dd></div></dl>`;
@@ -101,7 +101,7 @@ function draw(moved) {
     else if (region) simple(region.name, `${HUTS.filter((x) => x.region === region).length} huts.`, rows(HUTS.filter((x) => x.region === region).map(hutRow)), { to: 'huts', name: 'Huts' });
     else simple('Huts', '38 huts in four regions.', rows(REGIONS.map((r) => ({ to: r.id, name: r.name, sub: `${HUTS.filter((x) => x.region === r).length} huts` }))));
     if (moved && !part) { scrollTo(0, 0); $('h1').focus({ preventScroll: true }); }
-    if (part) jump(part, moved, true); else follow();
+    if (part) jump(part, moved, true); follow();
   } else if (h) jump(part, moved);
 }
 function simple(name, lead, body, up) {

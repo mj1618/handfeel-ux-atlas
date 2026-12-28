@@ -234,7 +234,7 @@
     id('in-title').textContent = me.known ? `${me.name ? `Hello ${me.name.split(' ')[0]}. ` : ''}Book a session` : 'You are in. Book your first session';
     draw(); view('inside', focus); }
   let want;
-  id('list').addEventListener('click', (e) => { const b = e.target.closest('[data-book]'); if (!b) return; want = +b.dataset.book; if (me.name) return book(); id('book-it').textContent = `Book ${SESSIONS[want].on}`; ui.open('named', b); });
+  id('list').addEventListener('click', (e) => { const b = e.target.closest('[data-book]'); if (!b) return; want = +b.dataset.book; if (me.name) return book(); id('book-it').textContent = `Book ${SESSIONS[want].on}`; ui.open('named', b); id('name').focus(); });
   id('nameform').addEventListener('submit', (e) => { e.preventDefault(); const v = id('name').value.trim(); if (!v) { fail(id('name'), id('name-e'), 'Type the name you go by.'); return id('name').focus(); } me.name = v; ui.close(id('named')); book(); });
   function book() { const s = SESSIONS[want]; s.booked = true; draw(); ui.toast(`Booked ${s.on}, ${s.at}, for ${me.name}`, { action: 'Undo', onAction: () => { s.booked = false; draw(); $(`[data-book="${SESSIONS.indexOf(s)}"]`)?.focus(); } }); }
   id('again').addEventListener('click', () => ui.toast(`Sent again to ${me.email}`));

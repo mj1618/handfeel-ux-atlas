@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const quiet = () => { below.innerHTML = ''; Object.values(box).forEach((i) => i.removeAttribute('aria-invalid')); };
 
   /* While typing: only good news. After a failed try, the message goes as soon as it is put right. */
-  set.addEventListener('input', () => { reset(); const r = read(), ready = r.date && box.y.value.trim().length === 4; if (ready || tried) judge(); else quiet(); });
+  set.addEventListener('input', (e) => { reset(); if (e.target === box.y && box.y.value.trim().length < 4) return quiet(); const r = read(), ready = r.date && box.y.value.trim().length === 4; if (ready || tried) judge(); else quiet(); });
   /* Mistakes are named when the person leaves the whole date, not between two boxes. */
   set.addEventListener('focusout', (e) => { if (set.contains(e.relatedTarget)) return; const r = read(); if (r.empty && !tried) return; if (!r.bad) box.y.value = r.date.getFullYear(); judge(); });
   /* A whole date pasted, or put in one box by the browser, is shared out over the three. */
