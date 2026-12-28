@@ -1,0 +1,1914 @@
+{
+ "territory": "everyday-layouts-desktop",
+ "candidates": [
+  {
+   "id": "collapsible-sidebar-app-shell",
+   "name": "Collapsible Sidebar App Shell",
+   "origin": "sourced",
+   "level": "layout",
+   "summary": "Move around an app from a left sidebar that folds to icons, or to a menu button when space is short.",
+   "description": "The frame most web apps live in: a sidebar for places, a top bar for where you are and what you can do, and the page itself. The sidebar folds to an icon strip when you ask, does it by itself on a medium width, and becomes a drawer on a narrow one. Your own choice is remembered and comes back when there is room again.",
+   "formFactors": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "category": "layout",
+   "domains": [
+    "health",
+    "productivity"
+   ],
+   "styles": [
+    "material",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "hover",
+    "keyboard",
+    "drag"
+   ],
+   "aka": [
+    "app shell",
+    "sidebar layout",
+    "left navigation",
+    "navigation rail",
+    "admin layout",
+    "collapsible side nav",
+    "navigation drawer",
+    "dashboard shell"
+   ],
+   "tags": [
+    "landmarks",
+    "skip-link",
+    "remembered-choice",
+    "container-queries",
+    "responsive"
+   ],
+   "sources": [
+    {
+     "title": "NavigationView",
+     "url": "https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/navigationview",
+     "product": "Windows apps",
+     "publisher": "Microsoft Learn",
+     "howUsed": "In its automatic mode the control shows a full left pane on windows of 1008px or more, an icon-only pane from 641 to 1007px, and only a menu button at 640px or less. Those three stages are the ones used here.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "UI shell left panel",
+     "url": "https://www.carbondesignsystem.com/building-blocks/core/components/ui-shell-left-panel/guidelines",
+     "product": "IBM products",
+     "publisher": "IBM Carbon Design System",
+     "howUsed": "Recommends a left panel when there are more than five secondary places or people switch between them often, with sub-menus that open on click and push the rest down, and no third level.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Sidebars",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/sidebars",
+     "product": "macOS and iPadOS apps",
+     "publisher": "Apple Human Interface Guidelines",
+     "howUsed": "Advises letting people hide the sidebar, not hiding it by default, keeping it to two levels, and using short group labels. Read as the Markdown version of the page.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Navigate with the sidebar",
+     "url": "https://www.notion.com/help/navigate-with-the-sidebar",
+     "product": "Notion",
+     "publisher": "Notion Help Center",
+     "howUsed": "The sidebar opens and closes with a chevron button or Cmd/Ctrl and backslash, the shortcut used here.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "One fictional app with six places instead of a component with options. The exact widths follow the Windows control; remembering the choice across widths and naming the hidden count on a folded group are additions.",
+   "whenToUse": [
+    "Five or more places that people switch between all day",
+    "Apps with a workspace or site switcher and an account menu",
+    "When the content sometimes needs the whole width"
+   ],
+   "whenNotToUse": [
+    "Two to four places: use a top bar or tabs",
+    "A site people visit once: a header with links is calmer",
+    "Deep trees with many levels: add a list pane instead of a third level"
+   ],
+   "controls": [
+    {
+     "input": "Click a place",
+     "does": "Open it; the top bar and page title change together"
+    },
+    {
+     "input": "Click the fold button, or Ctrl/Cmd+\\",
+     "does": "Fold the sidebar to icons, or unfold it"
+    },
+    {
+     "input": "Hover or focus an icon when folded",
+     "does": "Show its full name"
+    },
+    {
+     "input": "Menu button on a narrow page",
+     "does": "Open the sidebar as a drawer"
+    },
+    {
+     "input": "Escape or click outside",
+     "does": "Close the drawer and return focus to the menu button"
+    },
+    {
+     "input": "Drag the right-edge grip, or Left / Right on it",
+     "does": "Make the page narrower or wider and watch it reflow"
+    }
+   ],
+   "portingNotes": "SwiftUI NavigationSplitView with columnVisibility; Compose NavigationSuiteScaffold or a NavigationRail that becomes a ModalNavigationDrawer; WinUI NavigationView in Auto mode. On the web use nav, header and main landmarks, a skip link and aria-current=page.",
+   "tasks": [
+    "The list feels cramped. Give it extra width without losing your way around",
+    "With the left strip showing only pictures, find where unpaid bills are kept",
+    "Imagine you are holding a phone: get to the pets' records and back again",
+    "One area did not come through. Get it to show"
+   ],
+   "related": [
+    "three-pane-list-detail",
+    "dashboard-grid",
+    "record-detail-page",
+    "collapsible-sidebar"
+   ],
+   "buildNotes": "Scene: the front desk of a fictional vet practice, Fernhill. Sidebar 248px, folded 64px, top bar 56px, content padding 24px. Sidebar from top: practice switcher (Fernhill, with a second branch whose name is very long: 'Fernhill and Upper Marsh Lane Companion Animal Hospital'; it wraps to two lines in the menu and ends with an ellipsis in the bar, full name in title), six places in one flat group, one group 'Reports' that opens to two children, and the account row fixed at the bottom. Use simple line icons, one per place, all the same weight.\nCurrent place: soft accent fill, bold text and aria-current=page, never colour alone. The place Invoices carries a count badge; when folded the badge becomes a dot at the icon corner and the tooltip reads 'Invoices, 12'. Tooltips on the folded strip appear after 300ms on hover, at once on focus, to the right, and are never the only name (aria-label on the link).\nFolding: 200ms width change on the sidebar only; labels fade in 80ms so text never squashes; content does not re-wrap more than once (set the grid column at the end if reduced motion is on). Folded 'Reports' opens a small flyout beside the icon on click with its two children.\nWidths: frame 1008px or more shows the full sidebar unless the person folded it. 641 to 1007 shows the strip; pressing the unfold button there lays the full sidebar over the page with a light scrim rather than squeezing the page. 640 or less hides it: the top bar gains a menu button, and the drawer is 300px or 85 percent, with focus moved inside, background inert, Escape and scrim to close. Widening again restores the person's last full or folded choice: this is the considered detail. Store it in a variable, and localStorage inside try/catch.\nPages: Today = a plain list of nine visits (time, animal, owner, reason, status text). Waiting room = one animal only. Messages = none, with a sentence and one button. Invoices = 12 rows. Animals = a skeleton for 700ms, then 30 rows that scroll under a sticky header. Stock = fails the first time with a plain message and a retry button that works; the shell stays usable all the time.\nKeyboard: first Tab stop is a skip link. Sidebar links are ordinary links in DOM order; no arrow-key roving. Changing place moves focus to the page heading (tabindex -1) and sets the document title. Preview: page narrows slowly from full to 700 to 400 and back, sidebar folding at each step. WIDTH CONTROL (same in all 14 layouts of this set): the page sits in a frame that fills the viewport except a 16px strip on the right. In that strip is one quiet vertical grip, role=separator, aria-orientation=vertical, aria-label 'Page width', aria-valuenow/min/max in px, 24px hit area. Drag it, click one of three small tick marks above it (narrow 400, medium 760, full), or use Left/Right (16px), Shift+arrow (64px), Home (360px), End (full), Enter or double-click to go back to full. A small px readout shows beside the grip only while it moves. All reflow uses CSS container queries on the frame, not viewport media queries, so the layout also adapts in a truly narrow window. Reflow keeps scroll position, focus, selection and typed text. No instructions on the page. EXACT COPY: Places: 'Today', 'Waiting room', 'Messages', 'Animals', 'Invoices' (12), 'Stock', group 'Reports' with 'Visits by week' and 'Income'. Top bar: page title, search field 'Search Fernhill', button 'New visit'. Fold button name: 'Fold sidebar' / 'Unfold sidebar'. Account row: 'Robin Vale, Front desk'. Visits: '09:00 Biscuit, Dana Whitlock, Vaccination, Arrived'; '09:20 Pepper, Sam Oduya, Limping, Waiting'; '09:40 Princess Marmalade of Thistledown, Aleksandra Konstantinopoulou-Reyes, Check-up, Booked'; six more in the same shape. Empty: 'No messages yet. When an owner writes to you, it lands here.' button 'Write to an owner'. Error: 'Stock could not load. Nothing is lost.' button 'Try again'. Keep the words used in 'tasks' off the screen, so testers cannot match words instead of understanding the page. Neighbour: 'collapsible-sidebar' (planned separately) is the single part or another device; this one is the whole page and its reflow, so put the effort there.",
+   "created": "2026-12-28",
+   "simulates": ""
+  },
+  {
+   "id": "three-pane-list-detail",
+   "name": "Three-Pane List and Detail",
+   "origin": "sourced",
+   "level": "layout",
+   "summary": "Pick a folder, pick an item and read it, all in one view that drops to two panes and then one.",
+   "description": "Folders on the left, a list in the middle, the chosen item on the right. As space runs out the folders tuck away first, then the list and the item take turns, with a back button that returns you to the same row. The item you were reading always stays with you.",
+   "formFactors": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "category": "layout",
+   "domains": [
+    "productivity"
+   ],
+   "styles": [
+    "native-ios",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard",
+    "scroll",
+    "drag"
+   ],
+   "aka": [
+    "master detail",
+    "list-detail layout",
+    "split view",
+    "mail layout",
+    "reading pane",
+    "shared inbox layout",
+    "two-pane layout",
+    "sidebar list content"
+   ],
+   "tags": [
+    "selection",
+    "back-button",
+    "keyboard-list",
+    "container-queries",
+    "responsive"
+   ],
+   "sources": [
+    {
+     "title": "Canonical layouts",
+     "url": "https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts",
+     "product": "Android adaptive layouts",
+     "publisher": "Android Developers",
+     "howUsed": "Describes list and detail side by side on wide windows and one at a time on narrow ones. When a wide window narrows, the detail stays and the list hides; when it widens again both show and the list marks the open item; with nothing chosen a placeholder fills the detail.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Split views",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/split-views",
+     "product": "Mail and Keynote",
+     "publisher": "Apple Human Interface Guidelines",
+     "howUsed": "Asks apps to keep the current selection highlighted in every pane that leads to the detail, and to plan for in-between widths. Names Mail as an example. Read as the Markdown version of the page.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "List/details pattern",
+     "url": "https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/list-details",
+     "product": "Windows apps",
+     "publisher": "Microsoft Learn",
+     "howUsed": "Stacks list and details below 641px and puts them side by side above it. Recommends it for email, address books and working through a large collection.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Listbox Pattern",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/listbox/",
+     "product": "ARIA Authoring Practices",
+     "publisher": "W3C WAI",
+     "howUsed": "Defines arrow keys, Home, End and type-ahead for a single-choice list, and what a selected option exposes to a screen reader.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Fixed fictional messages and no server. The third pane, the exact widths and moving on to the next item after closing one are our choices, not rules in the sources.",
+   "whenToUse": [
+    "Working through many items one after another: messages, orders, candidates",
+    "When people need the list in sight while they read",
+    "Items that need more than a row but less than a whole page"
+   ],
+   "whenNotToUse": [
+    "People compare fields across many rows: use a table",
+    "Each item is a large workspace of its own: open a full page",
+    "Fewer than about five items: show them all at once"
+   ],
+   "controls": [
+    {
+     "input": "Click a folder, then a row",
+     "does": "Show that list, then that item"
+    },
+    {
+     "input": "Up / Down in the list",
+     "does": "Move to the next or previous item and show it"
+    },
+    {
+     "input": "Home / End",
+     "does": "First or last item"
+    },
+    {
+     "input": "Enter on a row",
+     "does": "Move into the open item"
+    },
+    {
+     "input": "Back button, or Escape on a narrow page",
+     "does": "Return to the list at the same row"
+    },
+    {
+     "input": "E",
+     "does": "Close the open item and move to the next"
+    },
+    {
+     "input": "Drag the right-edge grip, or Left / Right on it",
+     "does": "Make the page narrower or wider and watch it reflow"
+    }
+   ],
+   "portingNotes": "SwiftUI NavigationSplitView with three columns; Compose ListDetailPaneScaffold, which also handles back; WinUI TwoPaneView or a SplitView. On the web keep the open item in the URL so refresh and back work.",
+   "tasks": [
+    "Someone has water dripping through a ceiling. Find what they wrote",
+    "Deal with three people in a row without touching the mouse",
+    "Pretend the window is tiny: look at one, then return to where you were",
+    "Look somewhere that has nothing in it, then find your way out"
+   ],
+   "related": [
+    "collapsible-sidebar-app-shell",
+    "resizable-split-panes",
+    "filterable-table-page",
+    "folding-list-detail"
+   ],
+   "buildNotes": "Scene: the shared inbox of a fictional letting agent, Marlow Homes. Calm, native look: grouped grey sidebar, white panes, hairline dividers, 13 to 15px text, no cards.\nWide (960px or more): folders 200px, list 320px, item takes the rest with text capped at 68 characters. Medium (640 to 959): folders fold into a button at the top of the list that opens them as a menu; list 300px plus item. Narrow (below 640): one pane at a time. If an item is open when the frame narrows, the item stays; if none was chosen, the list stays. Going back returns focus and scroll to the same row. Widening shows both with the row marked.\nRow: sender (bold if unread), time at the right, subject, one line of preview, all single-line with ellipsis; unread also has a dot and the word 'Unread' for screen readers. Selected row: solid tint plus a 3px bar. Selected folder is marked too.\nList is one Tab stop (role listbox or roving buttons); arrows move and open at once; the item pane updates after 80ms so holding the key does not flicker. Opening marks read after 1 second, not at once, so passing by does not lose the unread mark: that is the considered detail, with 'Mark unread' in the item header.\nClosing (button or E) takes the row out with a 180ms height change, opens the next one, and shows a status line with undo for 8 seconds. Closing the last one leads to the empty state.\nFolders: Open 14, Waiting 3, Closed 40 (list loads 20, then a 'Show more' button), Spam 0 = empty. Waiting contains one item only after two are closed. Loading: opening Closed shows six grey rows for 600ms. Error: one message fails to load its body; header stays, body shows a short note and a retry that works. Long names: 'Maximiliana Featherstonehaugh-Okonkwo' and a subject of 120 characters which wraps fully in the item pane.\nFocus order: folders, list, item. F6 moves between panes. Announce 'Closed. Next: Boiler making a noise'. Preview: rows step down one by one while the item changes, then the frame narrows to one pane. WIDTH CONTROL (same in all 14 layouts of this set): the page sits in a frame that fills the viewport except a 16px strip on the right. In that strip is one quiet vertical grip, role=separator, aria-orientation=vertical, aria-label 'Page width', aria-valuenow/min/max in px, 24px hit area. Drag it, click one of three small tick marks above it (narrow 400, medium 760, full), or use Left/Right (16px), Shift+arrow (64px), Home (360px), End (full), Enter or double-click to go back to full. A small px readout shows beside the grip only while it moves. All reflow uses CSS container queries on the frame, not viewport media queries, so the layout also adapts in a truly narrow window. Reflow keeps scroll position, focus, selection and typed text. No instructions on the page. EXACT COPY: Folders: 'Open', 'Waiting', 'Closed', 'Spam'. Item buttons: 'Reply', 'Close', 'Mark unread', 'More'. Back: 'Back'. Messages: 'Priya Nair, Leak above the kitchen, It started last night and the bucket is nearly full.'; 'Tom Okafor, Boiler making a noise, A low hum every morning at six.'; 'Lena Fischer, Keys for Saturday, Could my brother pick up the spare set?'; 'Maximiliana Featherstonehaugh-Okonkwo, Moving out in March, Here is my written notice.'; ten more. No choice made: 'Choose a message to read it here.' Empty: 'Spam is empty. That is good news.' Status: 'Closed. Undo'. Error: 'This message did not load.' button 'Try again'. Keep the words used in 'tasks' off the screen, so testers cannot match words instead of understanding the page. Neighbour: 'folding-list-detail' (planned separately) is the single part or another device; this one is the whole page and its reflow, so put the effort there.",
+   "created": "2026-12-28",
+   "simulates": ""
+  },
+  {
+   "id": "dashboard-grid",
+   "name": "Dashboard Grid",
+   "origin": "sourced",
+   "level": "layout",
+   "summary": "See the day's numbers at a glance, then move or resize cards while the grid keeps itself tidy.",
+   "description": "One headline card, a row of small ones and two charts, laid on a grid that goes from four columns to two to one. An edit mode lets you drag cards, resize them or do both from a menu, and nothing overlaps or leaves holes. Each card handles its own loading, emptiness and failure so one bad feed never blanks the page.",
+   "formFactors": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "category": "layout",
+   "domains": [
+    "retail",
+    "food",
+    "finance"
+   ],
+   "styles": [
+    "material",
+    "playful"
+   ],
+   "interactions": [
+    "tap",
+    "drag",
+    "keyboard",
+    "hover"
+   ],
+   "aka": [
+    "dashboard layout",
+    "KPI dashboard",
+    "widget grid",
+    "card dashboard",
+    "draggable dashboard",
+    "home dashboard",
+    "metrics overview",
+    "tile layout"
+   ],
+   "tags": [
+    "edit-mode",
+    "drag-reorder",
+    "per-card-states",
+    "undo",
+    "responsive"
+   ],
+   "sources": [
+    {
+     "title": "Dashboards",
+     "url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/dashboards",
+     "product": "Carbon data visualization",
+     "publisher": "IBM Carbon Design System",
+     "howUsed": "Advises putting the most important figure largest and at the top left, limiting the number of metrics, and using the same colour for the same data on every card.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Create a dashboard in the Azure portal",
+     "url": "https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-dashboards",
+     "product": "Azure portal",
+     "publisher": "Microsoft Learn",
+     "howUsed": "Tiles are dragged to a new place on a grid, resized from a menu in the corner with named sizes, or dragged by a corner handle. The menu route is why every drag here has a non-drag twin.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Create dashboards",
+     "url": "https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/create-dashboard/",
+     "product": "Grafana",
+     "publisher": "Grafana Labs",
+     "howUsed": "Moving and resizing panels happens only in an editing mode, separate from viewing, with an automatic grid that fits panels by a minimum column width.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Dashboards: Making Charts and Graphs Easier to Understand",
+     "url": "https://www.nngroup.com/articles/dashboards-preattentive/",
+     "product": "Research article",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Explains that length and position are read faster and more accurately than area or angle, which is why cards here use bars and lines, not dials.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Seven fixed cards and made-up figures. Three named sizes replace free sizing, and the cards reflow around a dragged one as you move it.",
+   "whenToUse": [
+    "A daily check on a handful of numbers",
+    "Different people care about different cards",
+    "Numbers that come from several places and load at different speeds"
+   ],
+   "whenNotToUse": [
+    "One number matters: show that number, not a grid",
+    "People need to act on rows: use a table or a list",
+    "More than about ten cards: split by question"
+   ],
+   "controls": [
+    {
+     "input": "Edit button",
+     "does": "Turn arranging on and off"
+    },
+    {
+     "input": "Drag a card's top edge",
+     "does": "Move it; the others make room"
+    },
+    {
+     "input": "Drag a card's corner",
+     "does": "Step between small, wide and large"
+    },
+    {
+     "input": "Card menu",
+     "does": "Move earlier or later, change size, hide"
+    },
+    {
+     "input": "Space, arrows, Space on a card handle",
+     "does": "Pick up, move, drop; Escape puts it back"
+    },
+    {
+     "input": "Point at or arrow through a bar",
+     "does": "Read its exact value"
+    },
+    {
+     "input": "Drag the right-edge grip, or Left / Right on it",
+     "does": "Make the page narrower or wider and watch it reflow"
+    }
+   ],
+   "portingNotes": "CSS grid with fixed row tracks and span classes; keep DOM order equal to visual order. SwiftUI LazyVGrid or Grid with gridCellColumns; Compose LazyVerticalGrid with GridItemSpan. Store the arrangement as an ordered list of id and size, not coordinates, so it survives any width.",
+   "tasks": [
+    "What are customers buying most today, and by how much?",
+    "Put the staff information nearer the start and make it bigger",
+    "You moved something by mistake. Put it back how it was",
+    "One box failed to arrive. Bring it in without disturbing the others"
+   ],
+   "related": [
+    "collapsible-sidebar-app-shell",
+    "bento-masonry-card-grid",
+    "filterable-table-page"
+   ],
+   "buildNotes": "Scene: the morning view of a fictional bakery chain, Crumb and Kettle. Friendly material look: rounded cards, soft shadow, one accent.\nGrid: 4 columns from 960px, 2 from 560, 1 below; gap 16; row track 132px. Sizes: small 1x1, wide 2x1, large 2x2; at 2 columns wide and large fill the row; at 1 column every card is full width and as tall as its content. Never use grid-auto-flow dense: order on screen must match reading and Tab order.\nCards in order: 1 takings (large: one big figure, plain comparison, seven bars, today outlined), 2 orders (small), 3 average basket (small), 4 top items (wide: five horizontal bars with names and counts at the bar end), 5 busiest hours (wide line), 6 team in (small: three names, plus 'and 4 more'), 7 low stock (small). Numbers must add up: takings divided by orders equals the basket figure.\nView mode has no handles at all. The edit button switches on: a dotted top edge as handle (24px high), corner handle, a menu button per card, and a calm bar with done, undo and reset. Drag: lift after 5px, card follows, others slide 180ms into the order they would take, a tinted slot shows the landing place. Drop outside returns it. Resize snaps between the three sizes. Hidden cards go to a short list in the bar and can be added back.\nConsidered detail: comparisons are written in words with the reason to care ('£180 more than last Monday by this time'), compared at the same time of day, not against a full day.\nStates: cards load on their own (skeletons of the true shape after 250ms); 'Low stock' shows none; 'Team in' can be one; 'Busiest hours' fails first and has its own retry; a long item name, 'Roasted hazelnut and salted caramel morning bun', wraps to two lines before the bar. Failed refresh keeps the old figure with the time it was read.\nAnnounce moves: 'Team in, position 2 of 7'. Charts have a text summary. Preview: a card lifts, slides, settles, frame narrows to two columns, loop. WIDTH CONTROL (same in all 14 layouts of this set): the page sits in a frame that fills the viewport except a 16px strip on the right. In that strip is one quiet vertical grip, role=separator, aria-orientation=vertical, aria-label 'Page width', aria-valuenow/min/max in px, 24px hit area. Drag it, click one of three small tick marks above it (narrow 400, medium 760, full), or use Left/Right (16px), Shift+arrow (64px), Home (360px), End (full), Enter or double-click to go back to full. A small px readout shows beside the grip only while it moves. All reflow uses CSS container queries on the frame, not viewport media queries, so the layout also adapts in a truly narrow window. Reflow keeps scroll position, focus, selection and typed text. No instructions on the page. EXACT COPY: Title: 'Good morning, Crumb and Kettle'. Sub: 'Monday 14 September, 11:20'. Buttons: 'Edit cards', 'Done', 'Undo', 'Reset'. Cards: 'Takings' '£1,840' '£180 more than last Monday by this time'; 'Orders' '230'; 'Average basket' '£8.00'; 'Top items': 'Butter croissant 64', 'Sourdough loaf 41', 'Flat white 38', 'Cinnamon knot 27', 'Roasted hazelnut and salted caramel morning bun 19'; 'Busiest hours'; 'Team in': 'Asha, Ben, Lucia and 4 more'; 'Low stock': 'Nothing running low'. Menu: 'Move earlier', 'Move later', 'Small', 'Wide', 'Large', 'Hide'. Error: 'Could not load. Figures from 10:50 are shown.' button 'Try again'. Keep the words used in 'tasks' off the screen, so testers cannot match words instead of understanding the page.",
+   "created": "2026-12-28",
+   "simulates": ""
+  },
+  {
+   "id": "settings-page",
+   "name": "Settings Page",
+   "origin": "sourced",
+   "level": "layout",
+   "summary": "Find a setting by section or search, change it, and save or undo everything from one bar.",
+   "description": "Sections on the left, one readable column of grouped options on the right, each with a sentence saying what it does. Change anything and a bar appears that counts what is unsaved and lets you save or discard it. Options you cannot change say why and who can.",
+   "formFactors": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "category": "layout",
+   "domains": [
+    "education",
+    "productivity"
+   ],
+   "styles": [
+    "minimal",
+    "native-ios"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard",
+    "scroll",
+    "drag"
+   ],
+   "aka": [
+    "preferences page",
+    "account settings layout",
+    "settings screen",
+    "options page",
+    "save bar",
+    "admin settings",
+    "configuration page",
+    "settings with sections"
+   ],
+   "tags": [
+    "save-bar",
+    "unsaved-changes",
+    "settings-search",
+    "locked-setting",
+    "responsive"
+   ],
+   "sources": [
+    {
+     "title": "Settings",
+     "url": "https://shopify.dev/docs/api/app-home/latest/patterns/templates/settings",
+     "product": "Shopify admin apps",
+     "publisher": "Shopify",
+     "howUsed": "The template groups related options into named sections with a line of help, and shows a bar with save and discard as soon as a form has unsaved changes.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Saving",
+     "url": "https://primer.style/product/ui-patterns/saving/",
+     "product": "GitHub",
+     "publisher": "Primer",
+     "howUsed": "Asks for explicit saving by default, never mixing it with automatic saving in one form, keeping what was typed when saving fails, and not disabling the save button.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Settings management",
+     "url": "https://design.gitlab.com/patterns/settings-management/",
+     "product": "GitLab",
+     "publisher": "Pajamas Design System",
+     "howUsed": "Says a person should never have to wonder why something cannot be changed: explain when a setting depends on a role or another setting.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Customize your Mac with System Settings",
+     "url": "https://support.apple.com/guide/mac-help/change-system-settings-mh15217/mac",
+     "product": "macOS System Settings",
+     "publisher": "Apple Support",
+     "howUsed": "Options are organised into named groups listed in a sidebar; clicking one shows its options, and an info button gives more about most of them.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Four sections of a fictional app. The changed marker on each row, the count in the bar and the walk to a problem on save are additions.",
+   "whenToUse": [
+    "More than about ten options that fall into clear groups",
+    "Changes that should take effect together",
+    "Teams where some options belong to an administrator"
+   ],
+   "whenNotToUse": [
+    "One or two options: put them where they are used",
+    "Instant, harmless choices such as theme: apply at once and say so",
+    "First-time setup: use a short step-by-step flow"
+   ],
+   "controls": [
+    {
+     "input": "Click a section",
+     "does": "Show its options"
+    },
+    {
+     "input": "Type in search",
+     "does": "Jump to a matching option in any section"
+    },
+    {
+     "input": "Change any option",
+     "does": "Mark it changed and raise the save bar"
+    },
+    {
+     "input": "Ctrl/Cmd+S",
+     "does": "Save"
+    },
+    {
+     "input": "Discard",
+     "does": "Return every option to its last saved value, with undo"
+    },
+    {
+     "input": "Drag the right-edge grip, or Left / Right on it",
+     "does": "Make the page narrower or wider and watch it reflow"
+    }
+   ],
+   "portingNotes": "SwiftUI Form with grouped style inside NavigationSplitView; Compose ListDetailPaneScaffold with preference rows. On the web use fieldset and legend per group, real inputs, beforeunload for unsaved changes, and a hash per section.",
+   "tasks": [
+    "Stop getting emails at night but still hear about urgent problems",
+    "Alter two things, then decide only the second was a good idea",
+    "Work out why you are not allowed to alter the price, and who could",
+    "Walk away with something half done, and see whether you are protected"
+   ],
+   "related": [
+    "collapsible-sidebar-app-shell",
+    "wizard-page",
+    "record-detail-page",
+    "settings-list"
+   ],
+   "buildNotes": "Scene: settings for a fictional swim school's booking app, Tidewell. Very plain: white, one accent, no cards inside cards, groups split by space and a hairline.\nWide (880px or more): section list 208px, content column up to 640px, left-aligned near the list rather than floating in the middle. Medium (600 to 879): section list becomes a row of tabs that scrolls sideways with a fade at the cut edge. Narrow: first a list of sections with a one-line summary of the current values, then one section with a back button.\nRow: label, one sentence of help, control at the right on wide, control under the text below 600px. Labels are complete phrases. Use a switch only for on or off, select for 5 or more choices, radio for 2 to 4.\nSaving is explicit for the whole page, so switches here behave like the rest: they wait for the bar. The bar is fixed to the bottom of the content column, slides up in 180ms, and says how many changes and lists their names. Changed rows get a small dot and a text 'Changed' plus a link that restores just that one row: that per-row way back is the considered detail. Changing a value back by hand clears the mark; at zero the bar leaves.\nSave: button shows progress for 700ms, then the bar becomes a quiet saved note for 3 seconds. First save fails on purpose if the reply address is invalid: focus goes to the field, message below it in words, everything typed is kept. A server failure option: the second save of a session fails once with a retry, nothing lost.\nLeaving a section keeps edits (dot on the section name). Trying to leave the page with edits opens a dialog with three clear choices.\nLocked option: control replaced by its plain value, a lock icon and a sentence naming the person to ask. Not a greyed-out field.\nSearch: matches label, help and synonyms (email finds notifications); results listed by section; Enter opens and briefly tints the row; no match offers the section list. Long values: the school name field with 90 characters scrolls inside; the address wraps.\nStates also: 'Instructors' section with nobody, one and many people. Preview: a switch flips, the bar rises, saves, leaves. WIDTH CONTROL (same in all 14 layouts of this set): the page sits in a frame that fills the viewport except a 16px strip on the right. In that strip is one quiet vertical grip, role=separator, aria-orientation=vertical, aria-label 'Page width', aria-valuenow/min/max in px, 24px hit area. Drag it, click one of three small tick marks above it (narrow 400, medium 760, full), or use Left/Right (16px), Shift+arrow (64px), Home (360px), End (full), Enter or double-click to go back to full. A small px readout shows beside the grip only while it moves. All reflow uses CSS container queries on the frame, not viewport media queries, so the layout also adapts in a truly narrow window. Reflow keeps scroll position, focus, selection and typed text. No instructions on the page. EXACT COPY: Title: 'Settings'. Search: 'Search settings'. Sections: 'School', 'Notifications', 'Bookings', 'Instructors'. Notifications: 'Send me a summary each day'; 'Quiet hours, 21:00 to 07:00' 'We hold messages until the morning.'; 'Always tell me about pool closures' 'Even during quiet hours.'. Bookings: 'How far ahead people can book' with '2 weeks', '1 month', '3 months'; 'Lesson fee £14.50' 'Set by the account owner. Ask Marta Lindqvist to change it.'. School: 'School name', 'Reply address'. Bar: '2 changes not saved' 'Quiet hours, Reply address' 'Discard' 'Save'. Row link: 'Put back'. Saved: 'Saved'. Address error: 'Enter an address like name@example.com'. Dialog: 'Save your changes first?' 'Save and leave', 'Leave without saving', 'Stay here'. No match: 'Nothing found for \"parking\". Browse the sections instead.' Instructors empty: 'No instructors yet' 'Add an instructor'. Keep the words used in 'tasks' off the screen, so testers cannot match words instead of understanding the page. Neighbour: 'settings-list' (planned separately) is the single part or another device; this one is the whole page and its reflow, so put the effort there.",
+   "created": "2026-12-28",
+   "simulates": ""
+  },
+  {
+   "id": "record-detail-page",
+   "name": "Record Detail Page with Side Panel",
+   "origin": "sourced",
+   "level": "layout",
+   "summary": "Read one customer's story in the main column with the key facts beside it, and edit either in place.",
+   "description": "A header that says who this is and what to do next, a main column for the work, and a side panel for the facts people look up all day. The panel can be folded away, and on a narrow page its essentials move under the header instead of dropping to the bottom. Facts are edited where they stand.",
+   "formFactors": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "category": "layout",
+   "domains": [
+    "productivity",
+    "logistics"
+   ],
+   "styles": [
+    "swiss",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard",
+    "drag",
+    "scroll"
+   ],
+   "aka": [
+    "customer detail page",
+    "CRM record page",
+    "detail page layout",
+    "object page",
+    "profile page with sidebar",
+    "inspector panel layout",
+    "contact record",
+    "two-column detail page"
+   ],
+   "tags": [
+    "inline-edit",
+    "side-panel",
+    "activity-history",
+    "sticky-header",
+    "responsive"
+   ],
+   "sources": [
+    {
+     "title": "Details",
+     "url": "https://shopify.dev/docs/api/app-home/latest/patterns/templates/details",
+     "product": "Shopify admin apps",
+     "publisher": "Shopify",
+     "howUsed": "Main column for what defines the item and a side column for status, summary and notes, with a breadcrumb back to the list and actions held in each section's header.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "PageLayout",
+     "url": "https://primer.style/product/components/page-layout/",
+     "product": "GitHub",
+     "publisher": "Primer",
+     "howUsed": "Splits a page into header, content, pane and footer. The pane beside the content can be given a width, resized by drag or keyboard with the size remembered, or hidden at chosen widths.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Canonical layouts",
+     "url": "https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts",
+     "product": "Android adaptive layouts",
+     "publisher": "Android Developers",
+     "howUsed": "Its supporting-pane layout gives about two thirds of a wide window to the main content and the rest to supporting content, and on narrower ones the support can start hidden in a sheet opened by a button.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Summary list",
+     "url": "https://design-system.service.gov.uk/components/summary-list/",
+     "product": "GOV.UK services",
+     "publisher": "GOV.UK Design System",
+     "howUsed": "Shows facts as label and value pairs with a change link on the row, worded for screen readers with the name of the fact.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "One fictional customer with three neighbours to step through. Folding the panel and promoting three key facts under the header on narrow pages are our additions.",
+   "whenToUse": [
+    "One person, order, case or property with a history and a set of facts",
+    "People arrive from a list, do one thing and go back",
+    "Facts are looked up more often than they are edited"
+   ],
+   "whenNotToUse": [
+    "Moving quickly through many items: use a list and detail view",
+    "Creating something new with many fields: use a form or a wizard",
+    "Fewer than about eight facts and no history: a single column is enough"
+   ],
+   "controls": [
+    {
+     "input": "Click a fact",
+     "does": "Edit it in place; Enter saves, Escape restores"
+    },
+    {
+     "input": "Panel button, or ]",
+     "does": "Fold the side panel away or bring it back"
+    },
+    {
+     "input": "Tabs, with Left / Right",
+     "does": "Switch between history, jobs and files"
+    },
+    {
+     "input": "Previous / Next",
+     "does": "Step through the list you came from"
+    },
+    {
+     "input": "Type a note, Ctrl/Cmd+Enter",
+     "does": "Add it to the history"
+    },
+    {
+     "input": "Drag the right-edge grip, or Left / Right on it",
+     "does": "Make the page narrower or wider and watch it reflow"
+    }
+   ],
+   "portingNotes": "Compose SupportingPaneScaffold; SwiftUI inspector(isPresented:) on iPadOS and macOS; on the web a grid with main and aside landmarks. Keep the panel after the header and before the long history in DOM order.",
+   "tasks": [
+    "Before you ring: is there anything you must know about getting in?",
+    "The mobile you have for her is wrong. Correct it",
+    "Write down that you spoke and she wants mornings only",
+    "Get rid of the right-hand part for a while, then bring it back"
+   ],
+   "related": [
+    "three-pane-list-detail",
+    "settings-page",
+    "filterable-table-page"
+   ],
+   "buildNotes": "Scene: a customer record at a fictional heating repair firm, Alder Heating. Swiss look: strong left grid, big name, thin rules, one accent, lots of alignment and almost no boxes.\nHeader: breadcrumb link to the list, name as h1, one line (status, customer since), primary action, secondary actions, step buttons with position. After 120px of scroll the header shrinks to a 48px bar with the name and primary action.\nWide (960px or more): main column flexible up to 720px, panel 320px at the right, its own scroll only if taller than the frame. Fold button leaves a thin 40px strip with the panel's name. 640 to 959: panel becomes a two-column block under the header. Below 640: the three pinned facts (phone, address, access note) sit under the header; the rest is behind one 'All details' button.\nConsidered detail: the access note is a fact people must not miss, so it stays visible at every width, is written by staff in their own words, and shows who wrote it and when.\nFacts: label above value; whole row is a button on hover and focus with a small pencil; edit swaps in an input of the same height so nothing jumps. Save shows a tick for 2 seconds; undo in the status line. A failed save keeps the typed value and offers retry. Empty fact reads 'Add email', not a dash. Validation: phone accepts spaces, letters are refused with a sentence.\nMain: tabs History, Jobs, Files. History is newest first, grouped by day, plain sentences; the note box is on top. Jobs: one job. Files: none, with an add button. History loads 10 then 'Show older'. Loading: header text first, then skeleton lines. Error: history fails while facts still work.\nLong values: name 'Wilhelmina Papadimitriou-Castellanos' wraps to two lines at 40px type; address of five lines; email breaks anywhere.\nStep buttons go through three customers, one with a full history, one brand new with nothing, one with everything very long. Keyboard: tabs per ARIA pattern, ] is ignored while typing. Preview: panel folds, frame narrows, access note stays. WIDTH CONTROL (same in all 14 layouts of this set): the page sits in a frame that fills the viewport except a 16px strip on the right. In that strip is one quiet vertical grip, role=separator, aria-orientation=vertical, aria-label 'Page width', aria-valuenow/min/max in px, 24px hit area. Drag it, click one of three small tick marks above it (narrow 400, medium 760, full), or use Left/Right (16px), Shift+arrow (64px), Home (360px), End (full), Enter or double-click to go back to full. A small px readout shows beside the grip only while it moves. All reflow uses CSS container queries on the frame, not viewport media queries, so the layout also adapts in a truly narrow window. Reflow keeps scroll position, focus, selection and typed text. No instructions on the page. EXACT COPY: Breadcrumb: 'Customers'. Name: 'Wilhelmina Papadimitriou-Castellanos'. Line: 'Service plan, customer since 2019'. Buttons: 'Book a visit', 'Send email', 'More'. Steps: '2 of 3', 'Previous', 'Next'. Panel: 'Details': 'Phone 020 7946 0812', 'Email w.papadimitriou@example.com', 'Address Flat 4, 18 Quarry Rise', 'Access note Side gate sticks, push hard. Dog is friendly.' 'Added by Jo Marsh, 3 June', 'Boiler Corvane 24, fitted 2021', 'Next service 9 October'. Tabs: 'History', 'Jobs', 'Files'. Note box: 'Add a note' button 'Save note'. History: 'Jo Marsh replaced the pressure valve.'; 'Annual service completed. No faults found.'; 'Invoice 3317 paid, £94.00.' Empty: 'No files yet' 'Add a file'. Error: 'History could not load. The details beside it are up to date.' 'Try again'. Narrow button: 'All details'. Keep the words used in 'tasks' off the screen, so testers cannot match words instead of understanding the page.",
+   "created": "2026-12-28",
+   "simulates": ""
+  },
+  {
+   "id": "filterable-table-page",
+   "name": "Table Page with Filters",
+   "origin": "sourced",
+   "level": "layout",
+   "summary": "Narrow a long list of orders with a few filters, sort it, and act on several rows at once.",
+   "description": "A table that fills the page, with search and three filters above it and every active filter shown as a removable chip. The header and first column stay put while the rest scrolls, and selecting rows swaps the toolbar for the actions that apply. On a narrow page each row becomes a short stacked entry with the same information.",
+   "formFactors": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "category": "layout",
+   "domains": [
+    "agriculture",
+    "retail",
+    "logistics"
+   ],
+   "styles": [
+    "dense-pro",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard",
+    "scroll",
+    "drag"
+   ],
+   "aka": [
+    "data table page",
+    "list view with filters",
+    "index page",
+    "admin table",
+    "orders table",
+    "bulk actions table",
+    "resource list",
+    "sortable table"
+   ],
+   "tags": [
+    "filter-chips",
+    "bulk-actions",
+    "sticky-header",
+    "empty-results",
+    "responsive-table"
+   ],
+   "sources": [
+    {
+     "title": "Data Tables: Four Major User Tasks",
+     "url": "https://www.nngroup.com/articles/data-tables/",
+     "product": "Research article",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Names the main jobs a table serves: find, compare, work on one row, act on several. Asks for a readable name in the first column, a clear sign that filters are on, and frozen header rows and first column.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Filtering",
+     "url": "https://www.carbondesignsystem.com/building-blocks/core/patterns/filtering",
+     "product": "Carbon",
+     "publisher": "IBM Carbon Design System",
+     "howUsed": "Distinguishes filters that update at once from ones applied together, and asks for a count of active filters when they are hidden, plus a way to clear one group or all of them.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Data table",
+     "url": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines",
+     "product": "Carbon",
+     "publisher": "IBM Carbon Design System",
+     "howUsed": "Describes the toolbar above the table, a batch action bar for selected rows, five row heights and pagination, and advises giving the table the widest place on the page.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Empty states",
+     "url": "https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states",
+     "product": "Carbon",
+     "publisher": "IBM Carbon Design System",
+     "howUsed": "Says an empty message should replace the whole table, headings included, explain why nothing shows, and suggest changing the search or filters.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Sortable Table Example",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/",
+     "product": "ARIA Authoring Practices",
+     "publisher": "W3C WAI",
+     "howUsed": "Column headings hold buttons, and the sorted column carries aria-sort so the order is announced.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "64 fictional orders filtered in the browser. Pages of 25, the stacked narrow rows and keeping hidden selected rows out of a bulk action are our decisions.",
+   "whenToUse": [
+    "More than about 20 similar records with several comparable fields",
+    "People look for a few rows, then act on them",
+    "The same views are wanted every day"
+   ],
+   "whenNotToUse": [
+    "Records are mostly pictures: use a grid of cards",
+    "Each record is read in full: use a list and detail view",
+    "Under about ten rows: a plain table without tools is enough"
+   ],
+   "controls": [
+    {
+     "input": "Type in search",
+     "does": "Narrow the rows after a short pause"
+    },
+    {
+     "input": "Filter menus",
+     "does": "Tick one or more values; rows update at once"
+    },
+    {
+     "input": "Chip cross, or clear all",
+     "does": "Remove one filter or every filter"
+    },
+    {
+     "input": "Click a column heading",
+     "does": "Sort, reverse, then return to the usual order"
+    },
+    {
+     "input": "Row checkbox, Shift+click for a run",
+     "does": "Select rows and show their actions"
+    },
+    {
+     "input": "Enter or click on a name",
+     "does": "Open the order"
+    },
+    {
+     "input": "Drag the right-edge grip, or Left / Right on it",
+     "does": "Make the page narrower or wider and watch it reflow"
+    }
+   ],
+   "portingNotes": "Use a real table with th scope and aria-sort; position sticky for header and first column. SwiftUI Table with sortOrder on macOS and iPadOS, List on iPhone; Compose has no data table, so use LazyColumn with a pinned header. Keep filters in the URL so a view can be shared.",
+   "tasks": [
+    "Which garden centres owe you money and have waited longest?",
+    "Tell three buyers at once that their plants are on the way",
+    "You narrowed it so far that nothing is left. Recover without starting again",
+    "Find the most expensive one, then see who bought it"
+   ],
+   "related": [
+    "three-pane-list-detail",
+    "dashboard-grid",
+    "record-detail-page",
+    "sortable-table-with-bulk-select"
+   ],
+   "buildNotes": "Scene: wholesale orders at a fictional plant nursery, Fenwick Growers. Dense but calm: 40px rows, 13px text, tabular figures right-aligned, only horizontal hairlines, no zebra, status as word plus small shape.\nColumns: checkbox, Customer (name, with the order number small below), Placed, Items, Total, Payment, Delivery. 64 rows generated from a fixed seed so results repeat; make counts in the menus come from the data, never typed in by hand. Include one customer called 'Bartholomew and Daughters Garden Centre, Tea Room and Aquatic Supplies' (ellipsis at one line, full name in title and in the opened order), one total of £0.00 and one of £12,480.00.\nToolbar: search, three filter menus (Payment, Delivery, Placed), a saved-view row of tabs. Menus are multi-select with counts beside each value; they stay open while ticking and rows update at once behind them. Values with no rows stay listed with 0, not hidden. Active filters show as chips on their own line only when there are any; the result count sits at the left of that line and is announced politely.\nSort cycles down, up, usual order; aria-sort on the th and an arrow that is visible at rest only on the sorted column. Ties keep their usual order.\nSelecting a row replaces the toolbar, in the same height so nothing jumps, with the count and the actions. Header checkbox selects the 25 on this page, then offers a link to select every match. Considered detail: changing a filter keeps the selection, but rows out of sight are listed as '2 selected rows are hidden by filters' with a link to show them, and an action never touches a hidden row without saying so.\nMarking as sent changes the rows in place with a status line and undo for 8 seconds. If one of several fails, that row says why and stays selected.\nWidths: 1000px or more shows all columns. 700 to 999 drops Items and folds filters into two menus plus 'More filters' with a count. Below 700: each row becomes a block, name and total on the first line, payment and delivery on the second; filters open as one full sheet with an apply button that shows the number of matches. Horizontal scroll is never needed.\nStates: first load has 8 skeleton rows after 200ms; no match replaces the table including headings; a nursery with no orders yet is reachable through the view tabs ('Samples'); an error keeps the toolbar and offers retry. Paging at the bottom: 25 per page, range text, focus goes to the table top on page change.\nKeyboard: Tab through toolbar, headings, then per row checkbox and name. Shift+Space extends. Preview: a filter is ticked, rows close up, one chip appears, chip removed. WIDTH CONTROL (same in all 14 layouts of this set): the page sits in a frame that fills the viewport except a 16px strip on the right. In that strip is one quiet vertical grip, role=separator, aria-orientation=vertical, aria-label 'Page width', aria-valuenow/min/max in px, 24px hit area. Drag it, click one of three small tick marks above it (narrow 400, medium 760, full), or use Left/Right (16px), Shift+arrow (64px), Home (360px), End (full), Enter or double-click to go back to full. A small px readout shows beside the grip only while it moves. All reflow uses CSS container queries on the frame, not viewport media queries, so the layout also adapts in a truly narrow window. Reflow keeps scroll position, focus, selection and typed text. No instructions on the page. EXACT COPY: Title: 'Orders'. Views: 'All', 'Unpaid', 'Leaving today', 'Samples'. Search: 'Search by customer or number'. Filters: 'Payment' with 'Paid', 'Unpaid', 'Part paid'; 'Delivery' with 'Being packed', 'Sent', 'Delivered'; 'Placed' with 'Last 7 days', 'Last 30 days', 'Older'. Columns: 'Customer', 'Placed', 'Items', 'Total', 'Payment', 'Delivery'. Rows: 'Hollybrook Nurseries 4182, 9 Sep, 120, £864.00, Unpaid, Being packed'; 'Petra Lang Landscapes 4181, 9 Sep, 36, £412.50, Paid, Sent'. Chips line: '18 orders' 'Payment: Unpaid' 'Clear all'. Selection: '3 selected' 'Mark as sent' 'Print labels' 'Cancel'. Status: '3 orders marked as sent. Undo'. No match: 'No orders match these filters.' 'Clear all'. Samples empty: 'No sample orders yet.' Error: 'Orders could not load.' 'Try again'. Paging: '1 to 25 of 64' 'Previous' 'Next'. Keep the words used in 'tasks' off the screen, so testers cannot match words instead of understanding the page. Neighbour: 'sortable-table-with-bulk-select' (planned separately) is the single part or another device; this one is the whole page and its reflow, so put the effort there.",
+   "created": "2026-12-28",
+   "simulates": ""
+  },
+  {
+   "id": "document-with-contents",
+   "name": "Document with Table of Contents",
+   "origin": "sourced",
+   "level": "layout",
+   "summary": "Read a long document with its contents beside it, always see where you are, and jump to any part.",
+   "description": "A comfortable reading column with a list of its headings on the left that marks the section you are in. Links jump to a section and leave a way back to where you were. On a narrow page the list sits at the top of the text and a small bar keeps the current section name within reach.",
+   "formFactors": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "category": "layout",
+   "domains": [
+    "education",
+    "legal",
+    "productivity"
+   ],
+   "styles": [
+    "editorial",
+    "paper"
+   ],
+   "interactions": [
+    "scroll",
+    "tap",
+    "keyboard",
+    "drag"
+   ],
+   "aka": [
+    "table of contents",
+    "documentation layout",
+    "on this page navigation",
+    "scrollspy",
+    "article with sidebar",
+    "handbook layout",
+    "long-form page",
+    "in-page navigation"
+   ],
+   "tags": [
+    "scrollspy",
+    "reading-width",
+    "anchor-links",
+    "print-friendly",
+    "responsive"
+   ],
+   "sources": [
+    {
+     "title": "Table of Contents: The Ultimate Design Guide",
+     "url": "https://www.nngroup.com/articles/table-of-contents/",
+     "product": "Research article",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Finds a left rail or the body of the page to be the reliable places, warns that right rails are overlooked and that collapsed sticky versions were missed by many in testing, and recommends marking the current section while scrolling.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "In-page navigation",
+     "url": "https://designsystem.digital.gov/components/in-page-navigation/",
+     "product": "U.S. government sites",
+     "publisher": "U.S. Web Design System",
+     "howUsed": "Builds the list from the page's own headings, asks for a clear title so people know they stay on the page, and moves focus to the target section when a link is used by keyboard.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "In-Page Links for Content Navigation",
+     "url": "https://www.nngroup.com/articles/in-page-links-content-navigation/",
+     "product": "Research article",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Reports that most people in the study knew and used such links, but were caught out when they looked the same as links to other pages.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "One fictional handbook. The return link after a jump and the slim bar on narrow pages, kept in addition to the list in the text, are additions to deal with problems the sources describe.",
+   "whenToUse": [
+    "Pages longer than about four screens with real headings",
+    "Reference text people come back to: policies, guides, contracts",
+    "When people want to send someone to one part"
+   ],
+   "whenNotToUse": [
+    "Short pages: it is clutter",
+    "Endless feeds or text without headings",
+    "A set of many pages: use site navigation, and this inside each page"
+   ],
+   "controls": [
+    {
+     "input": "Scroll",
+     "does": "Read; the list marks the current section"
+    },
+    {
+     "input": "Click a heading in the list",
+     "does": "Go there; focus follows for keyboard users"
+    },
+    {
+     "input": "Return link",
+     "does": "Go back to where you were reading"
+    },
+    {
+     "input": "Link icon beside a heading, or Enter on it",
+     "does": "Copy a link to that part"
+    },
+    {
+     "input": "Alt+Up / Alt+Down",
+     "does": "Previous or next section"
+    },
+    {
+     "input": "Drag the right-edge grip, or Left / Right on it",
+     "does": "Make the page narrower or wider and watch it reflow"
+    }
+   ],
+   "portingNotes": "IntersectionObserver or a scroll handler with heading offsets, plus scroll-margin-top so headings are not hidden. SwiftUI ScrollViewReader with scrollPosition(id:); Compose LazyListState.animateScrollToItem. Native document viewers call this an outline.",
+   "tasks": [
+    "Your child has a fever and you cannot come in. What must you do, and by when?",
+    "See how much notice you must give before a trip, then carry on from where you had been reading",
+    "Send a colleague straight to the bit about broken laptops",
+    "Without scrolling, say which part you are in and how much is left"
+   ],
+   "related": [
+    "help-centre-page",
+    "settings-page",
+    "on-this-page-contents"
+   ],
+   "buildNotes": "Scene: the staff handbook of a fictional architecture practice, Rowan and Pike. Looks like a well-made printed booklet: serif body 18px on 30px lines, 66 characters, warm paper surface, generous margins, one accent used only for links and the current mark.\nWrite about 1,600 words of real, sensible text in 9 sections with 6 sub-headings, one table, one numbered list and one short aside. No lorem ipsum. Numbers in the text must be consistent (25 days, 8 weeks and so on).\nWide (960px or more): contents 232px at the left, sticky, text column centred in the rest, empty space at the right rather than wider lines. The list shows main sections; sub-headings open only under the current one. If the list is taller than the frame it scrolls by itself and keeps the current item in view.\nCurrent section: the last heading that has passed a line 96px from the top; at the very end the last section is forced current even if short. Mark: bold plus a 2px bar and aria-current=true. No jitter: update at most once per frame, and hold the clicked item as current until the scroll it caused is over.\nJumping: smooth 300ms for short distances, instant beyond three screens or with reduced motion. Focus goes to the heading when Enter was used. After any jump of more than one screen a small button appears at the bottom of the column offering the way back to the earlier section by name; it goes after 10 seconds of further reading or when used. This is the considered detail.\nNarrow (below 960): the list moves into the text after the introduction, as an open block with all sections; a 44px bar sticks to the top after that block has scrolled past, showing the current section and opening the same list as a sheet. Table becomes stacked label and value below 560.\nCopying a link shows a small confirmation at the heading and falls back to a selectable field if the clipboard is refused. The hash in the address updates with replaceState. Print styles: list first, no sticky parts.\nStates: one section fails to load its table and says so in place with a retry; a very long heading ('Working from another country, visiting clients abroad and what the practice will pay for') wraps in both places; a page with one heading hides the list altogether (reachable through the document switch in the header). Loading: title first, then text lines.\nPreview: slow scroll with the mark moving, one jump, return. WIDTH CONTROL (same in all 14 layouts of this set): the page sits in a frame that fills the viewport except a 16px strip on the right. In that strip is one quiet vertical grip, role=separator, aria-orientation=vertical, aria-label 'Page width', aria-valuenow/min/max in px, 24px hit area. Drag it, click one of three small tick marks above it (narrow 400, medium 760, full), or use Left/Right (16px), Shift+arrow (64px), Home (360px), End (full), Enter or double-click to go back to full. A small px readout shows beside the grip only while it moves. All reflow uses CSS container queries on the frame, not viewport media queries, so the layout also adapts in a truly narrow window. Reflow keeps scroll position, focus, selection and typed text. No instructions on the page. EXACT COPY: Title: 'How we work'. Sub: 'Rowan and Pike staff handbook, updated 4 May'. List heading: 'On this page'. Sections: 'Hours and flexibility', 'Holiday', 'Sickness and caring for others', 'Pay and expenses', 'Equipment', 'Working from another country, visiting clients abroad and what the practice will pay for', 'Training', 'Safety on site', 'Who to ask'. Holiday text: 'You have 25 days a year, plus public holidays. Ask at least twice as long ahead as the time you want off.'. Sickness text: 'Message your team lead before 09:00. You do not need a certificate for the first seven days.'. Equipment text: 'If a computer is damaged, stop using it and write to the studio desk.'. Buttons: 'Back to Pay and expenses', 'Copy link', 'Link copied'. Header switch: 'Handbook', 'Visitor note'. Keep the words used in 'tasks' off the screen, so testers cannot match words instead of understanding the page. Neighbour: 'on-this-page-contents' (planned separately) is the single part or another device; this one is the whole page and its reflow, so put the effort there.",
+   "created": "2026-12-28",
+   "simulates": ""
+  },
+  {
+   "id": "resizable-split-panes",
+   "name": "Resizable Split Panes",
+   "origin": "sourced",
+   "level": "layout",
+   "summary": "Drag the divider between two or three panes to give the space to what you are working on.",
+   "description": "A document, a form and a notes strip share the screen, with thin dividers you can drag, nudge with arrow keys or double-click to reset. Panes have sensible smallest sizes and snap shut when pushed past them, leaving a visible edge to open them again. When the page is too narrow for panes, the same content becomes tabs.",
+   "formFactors": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "category": "layout",
+   "domains": [
+    "finance",
+    "productivity"
+   ],
+   "styles": [
+    "dense-pro",
+    "minimal"
+   ],
+   "interactions": [
+    "drag",
+    "keyboard",
+    "double-tap",
+    "tap",
+    "type"
+   ],
+   "aka": [
+    "splitter",
+    "split view",
+    "resizable panels",
+    "drag divider",
+    "split pane layout",
+    "window splitter",
+    "adjustable columns",
+    "side-by-side view"
+   ],
+   "tags": [
+    "divider",
+    "collapse",
+    "minimum-size",
+    "remembered-size",
+    "keyboard-resize"
+   ],
+   "sources": [
+    {
+     "title": "Window Splitter Pattern",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/",
+     "product": "ARIA Authoring Practices",
+     "publisher": "W3C WAI",
+     "howUsed": "Defines the divider as a focusable separator with a value, arrows to move it, Enter to collapse and restore, Home and End for the extremes and F6 to move between panes. The page notes that its review is not finished and has no example yet.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Split views",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/split-views",
+     "product": "macOS apps such as Keynote",
+     "publisher": "Apple Human Interface Guidelines",
+     "howUsed": "Advises sensible smallest and largest sizes so the divider never disappears, letting people hide a pane, giving several ways to bring it back, and preferring a thin divider. Read as the Markdown version of the page.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "User interface",
+     "url": "https://code.visualstudio.com/docs/editing/getting-started/userinterface",
+     "product": "Visual Studio Code",
+     "publisher": "Microsoft",
+     "howUsed": "Side bars and the panel below the editor can be shown or hidden, editors sit side by side and can be resized, and the arrangement is the same next time the program opens.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Understanding SC 2.5.7: Dragging Movements",
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+     "product": "WCAG 2.2",
+     "publisher": "W3C WAI",
+     "howUsed": "Anything done by dragging needs a way to do it with single clicks, which is why each divider here also has a small menu of sizes.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "One fixed scene with two dividers. Snap-shut distances, the size menu and the change to tabs on narrow pages are ours.",
+   "whenToUse": [
+    "People look at one thing while working on another",
+    "The best split depends on the task, the document or the screen",
+    "Long sessions where a remembered arrangement pays off"
+   ],
+   "whenNotToUse": [
+    "One good ratio suits everyone: fix it",
+    "Phones, or panes that would be under about 240px",
+    "A side panel that is only sometimes needed: use show and hide alone"
+   ],
+   "controls": [
+    {
+     "input": "Drag a divider",
+     "does": "Resize the panes either side"
+    },
+    {
+     "input": "Arrows on a divider; Shift for bigger steps",
+     "does": "Move it by 16px or 64px"
+    },
+    {
+     "input": "Enter on a divider",
+     "does": "Fold the smaller pane away or bring it back"
+    },
+    {
+     "input": "Double-click a divider",
+     "does": "Return to the usual split"
+    },
+    {
+     "input": "Click the grip on a divider",
+     "does": "Choose even, more left, more right or fold"
+    },
+    {
+     "input": "F6",
+     "does": "Move to the next pane"
+    },
+    {
+     "input": "Drag the right-edge grip, or Left / Right on it",
+     "does": "Make the page narrower or wider and watch it reflow"
+    }
+   ],
+   "portingNotes": "AppKit NSSplitView or SwiftUI HSplitView on macOS; on Android the adaptive pane scaffolds have a drag handle; WinUI needs the Community Toolkit GridSplitter. On the web set grid tracks in fractions, use pointer capture, and put role=separator on the handle.",
+   "tasks": [
+    "You cannot make out the tiny figures you were sent. Give it more space",
+    "You need the whole width for typing, then want the picture back",
+    "Everything is squashed. Put it back to how it started",
+    "Do all of that without a mouse"
+   ],
+   "related": [
+    "three-pane-list-detail",
+    "record-detail-page",
+    "collapsible-sidebar-app-shell"
+   ],
+   "buildNotes": "Scene: entering a supplier's bill in a fictional bookkeeping app, Tallow. Left pane: the scanned bill, drawn in SVG as a slightly tilted sheet with real figures, zoom to pane width. Right pane: the entry form. Bottom strip under the form: notes from colleagues. Restrained professional look, small type, grey surfaces, accent only on the active divider and main button.\nStart split 50 to 50, strip 150px. Smallest: bill 280, form 320, strip 88. Dividers draw as 1px lines with an 11px hit area; on hover or focus the line thickens to 3px and turns accent; a short grip dot row in the middle hints that it moves. Cursor col-resize or row-resize, kept during the drag by pointer capture; text selection off while dragging.\nPushing 60px past a smallest size folds the pane: it previews with a dimmed pane before letting go, so letting go early keeps it. A folded pane leaves a 32px labelled edge with a button. Unfolding restores the earlier size, not the smallest. Escape during a drag returns the divider to where it began.\nSizes are kept as fractions so that a page change scales them, with the smallest sizes winning; the typed form and scroll positions are untouched. Remember the split per person (localStorage in try/catch).\nConsidered detail: focusing a field in the form outlines the matching spot on the bill, and if that spot is outside the visible part the bill scrolls to it, so resizing is needed less often.\nBill figures: 'Brindle Paper Co', number 20771, 12 August, two lines £140.00 and £55.00, subtotal £195.00, VAT 20 percent £39.00, total £234.00. The form checks the sum: if the total differs it says by how much. A second bill has a very long supplier name and 14 lines; a third has not been scanned yet (none state); a fourth is still loading, then fails and offers retry while the form can still be used.\nBelow 640px: dividers go, a two-tab bar shows either pane, with the notes under the form; the current tab stays put when widening. Between 640 and 800 the smallest sizes are enforced and the strip starts folded.\naria: separator named after its first pane ('Bill width'), aria-valuenow in percent, aria-valuetext '62 percent'. Announce fold and unfold. Preview: divider glides right, bill grows, back to the middle, strip folds. WIDTH CONTROL (same in all 14 layouts of this set): the page sits in a frame that fills the viewport except a 16px strip on the right. In that strip is one quiet vertical grip, role=separator, aria-orientation=vertical, aria-label 'Page width', aria-valuenow/min/max in px, 24px hit area. Drag it, click one of three small tick marks above it (narrow 400, medium 760, full), or use Left/Right (16px), Shift+arrow (64px), Home (360px), End (full), Enter or double-click to go back to full. A small px readout shows beside the grip only while it moves. All reflow uses CSS container queries on the frame, not viewport media queries, so the layout also adapts in a truly narrow window. Reflow keeps scroll position, focus, selection and typed text. No instructions on the page. EXACT COPY: Header: 'Bills to enter', '1 of 4', 'Previous', 'Next'. Form: 'Supplier' 'Brindle Paper Co', 'Bill number' '20771', 'Bill date' '12 August', 'Before tax' '£195.00', 'VAT' '£39.00', 'Total' '£234.00', button 'Save bill'. Strip: 'Notes': 'Ines: second delivery is still missing.' field 'Write a note'. Divider menu: 'Even', 'Bigger left', 'Bigger right', 'Fold left', 'Fold right'. Folded edge: 'Show bill', 'Show form', 'Show notes'. Tabs on narrow: 'Bill', 'Form'. Sum check: 'These do not add up. The total is £3.00 too high.' None: 'No scan attached' 'Add a scan'. Error: 'The scan did not open.' 'Try again'. Keep the words used in 'tasks' off the screen, so testers cannot match words instead of understanding the page.",
+   "created": "2026-12-28",
+   "simulates": ""
+  },
+  {
+   "id": "wizard-page",
+   "name": "Wizard Page",
+   "origin": "sourced",
+   "level": "layout",
+   "summary": "Answer a long application one step at a time, see what is left, and change any answer before sending.",
+   "description": "One question group per page, with a list of steps at the side that shows done, current and still to come. Answers decide which steps you see, going back never loses anything, and the last page lists every answer with a change link. You can leave and pick it up later.",
+   "formFactors": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "category": "layout",
+   "domains": [
+    "government",
+    "retail"
+   ],
+   "styles": [
+    "swiss",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard",
+    "drag"
+   ],
+   "aka": [
+    "multi-step form",
+    "step-by-step form",
+    "stepper",
+    "setup wizard",
+    "application form",
+    "form wizard",
+    "checkout steps",
+    "progress steps"
+   ],
+   "tags": [
+    "check-answers",
+    "save-and-return",
+    "branching",
+    "one-thing-per-page",
+    "error-recovery"
+   ],
+   "sources": [
+    {
+     "title": "Wizards: Definition and Design Recommendations",
+     "url": "https://www.nngroup.com/articles/wizards/",
+     "product": "Research article",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Recommends wizards for rare or unfamiliar jobs, a visible list of steps with the current one marked, buttons that name the next step, and letting people leave midway and resume.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Question pages",
+     "url": "https://design-system.service.gov.uk/patterns/question-pages/",
+     "product": "GOV.UK services",
+     "publisher": "GOV.UK Design System",
+     "howUsed": "Starts from one question per page, always with a back link, a heading and a continue button, and never asks for the same information twice.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Check answers",
+     "url": "https://design-system.service.gov.uk/patterns/check-answers/",
+     "product": "GOV.UK services",
+     "publisher": "GOV.UK Design System",
+     "howUsed": "A page before sending lists the answers that apply, each with a change link, says that nothing is sent yet, and names the final button after what it does.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Step indicator",
+     "url": "https://designsystem.digital.gov/components/step-indicator/",
+     "product": "U.S. government forms",
+     "publisher": "U.S. Web Design System",
+     "howUsed": "Shows the steps as segments, marks which are complete, and states the current step number and name in text.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Multi-page Forms",
+     "url": "https://www.w3.org/WAI/tutorials/forms/multi-page/",
+     "product": "WAI Forms Tutorial",
+     "publisher": "W3C WAI",
+     "howUsed": "Puts the step position in the page title and main heading, and suggests an approximate total when the number of steps depends on the answers.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "A fictional council form that sends nothing. Steps that appear or vanish as you answer are explained in a sentence, which the sources only touch on.",
+   "whenToUse": [
+    "People do it once or rarely, and do not know what is involved",
+    "Later questions depend on earlier answers",
+    "Long forms that may need a break in the middle"
+   ],
+   "whenNotToUse": [
+    "Short forms of up to about five fields: use one page",
+    "The same people do it every day: use a compact form",
+    "Steps that can be done in any order: use a task list"
+   ],
+   "controls": [
+    {
+     "input": "Continue button or Enter",
+     "does": "Check this step and go on"
+    },
+    {
+     "input": "Back link",
+     "does": "Previous step with your answers kept"
+    },
+    {
+     "input": "Click a finished step",
+     "does": "Go back to it"
+    },
+    {
+     "input": "Change link on the last page",
+     "does": "Edit one answer and return straight to the last page"
+    },
+    {
+     "input": "Leave and return",
+     "does": "Keep everything and show how to come back"
+    },
+    {
+     "input": "Drag the right-edge grip, or Left / Right on it",
+     "does": "Make the page narrower or wider and watch it reflow"
+    }
+   ],
+   "portingNotes": "SwiftUI NavigationStack with one view per step; Compose Navigation with a shared view model. On the web give each step a URL, move focus to the heading, and keep answers in session storage.",
+   "tasks": [
+    "You make hot soup. Get as far as you can and count how many screens it takes",
+    "You typed the wrong van size three screens ago. Put it right without going through everything again",
+    "You have to run. Stop here without losing anything, then pick it up",
+    "Skip something you must fill in and see how it treats you"
+   ],
+   "related": [
+    "settings-page",
+    "sign-in-page",
+    "progress-stepper"
+   ],
+   "buildNotes": "Scene: applying for a market stall with a fictional town council, Hollin Bridge. Swiss look: big plain headings, black on white with one strong accent, generous space, no icons except ticks.\nSteps: 1 About you, 2 What you sell, 3 Food hygiene (only if food is chosen), 4 Your pitch, 5 Dates, 6 Check and send. Choosing food adds step 3 with a sentence at the list: 'Food hygiene was added because you sell food.' Choosing otherwise removes it and keeps any answers in case the choice changes back.\nWide (880px or more): step list 240px at the left, question column up to 560px, and a small help note at the right of the question, not over it. 560 to 879: the list becomes a segmented bar with 'Step 2 of 5' and the step name. Below 560: only the text line and a thin bar; buttons full width.\nSteps: done has a tick and is a link, current is bold with aria-current=step, later ones are plain text and cannot be clicked. Number and total always match the visible steps. Update document title 'Step 2 of 5: What you sell'.\nButtons name the next step. The continue button is never disabled; pressing it with something missing moves focus to a short summary at the top with links, marks the field and keeps all input. Enter submits. Two or three questions per step, none marked with an asterisk; optional ones say so.\nGoing to a finished step from the check page, or through its change link, returns to the check page after saving, not through all steps again; if the change creates a new unanswered step, go there first and say why. This is the considered detail.\nSave: answers are kept on every continue. The leave link opens a page with a reference and two ways to return; a resume button goes to the first unfinished step. Reload also resumes.\nSending: 900ms wait with the button showing progress, once it fails with everything kept and a retry, then a confirmation page with a reference, what happens next and a date. Browser back after that shows a page saying it has been sent.\nContent cases: business name of 80 characters wraps on the check page; no dates chosen; one date; all twelve dates (listed as a range). No trading name: 'Not given', with an add link. Preview: step 2 answered, the list grows by one, moves on. WIDTH CONTROL (same in all 14 layouts of this set): the page sits in a frame that fills the viewport except a 16px strip on the right. In that strip is one quiet vertical grip, role=separator, aria-orientation=vertical, aria-label 'Page width', aria-valuenow/min/max in px, 24px hit area. Drag it, click one of three small tick marks above it (narrow 400, medium 760, full), or use Left/Right (16px), Shift+arrow (64px), Home (360px), End (full), Enter or double-click to go back to full. A small px readout shows beside the grip only while it moves. All reflow uses CSS container queries on the frame, not viewport media queries, so the layout also adapts in a truly narrow window. Reflow keeps scroll position, focus, selection and typed text. No instructions on the page. EXACT COPY: Header: 'Hollin Bridge Council', 'Apply for a market stall'. Steps: 'About you', 'What you sell', 'Food hygiene', 'Your pitch', 'Dates', 'Check and send'. Questions: 'What is your name?'; 'Trading name (optional)'; 'What will you sell?' with 'Food or drink', 'Crafts and gifts', 'Plants and flowers', 'Something else'; 'What is your hygiene rating?'; 'How long is your vehicle?' with 'Under 5 metres', '5 to 7 metres', 'Over 7 metres'; 'Do you need electricity?' 'Yes', 'No', 'I am not sure yet'; 'Which Saturdays would you like?'. Buttons: 'Continue to food hygiene', 'Continue to your pitch', 'Back', 'Save and come back later', 'Send application'. Check page: 'Check your answers' 'Nothing has been sent yet.' 'Change'. Error: 'There is a problem' 'Choose what you will sell'. Sent: 'Application sent' 'Reference HB 4471' 'We will write to you by 2 October.' Failure: 'We could not send it. Your answers are safe.' 'Try again'. Keep the words used in 'tasks' off the screen, so testers cannot match words instead of understanding the page. Neighbour: 'progress-stepper' (planned separately) is the single part or another device; this one is the whole page and its reflow, so put the effort there.",
+   "created": "2026-12-28",
+   "simulates": ""
+  },
+  {
+   "id": "bento-masonry-card-grid",
+   "name": "Bento and Masonry Card Grid",
+   "origin": "sourced",
+   "level": "layout",
+   "summary": "See the same pieces as a planned mosaic or as packed columns, and watch both re-form at any width.",
+   "description": "Two ways to lay out cards of different sizes. The arranged view gives a few pieces more room on a strict grid; the packed view keeps every picture whole and fills columns from the shortest. Both keep a sensible reading order, and the open card stays in place when you switch or resize.",
+   "formFactors": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "category": "layout",
+   "domains": [
+    "retail"
+   ],
+   "styles": [
+    "playful",
+    "organic"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard",
+    "scroll",
+    "hover",
+    "drag"
+   ],
+   "aka": [
+    "bento grid",
+    "masonry layout",
+    "pinterest layout",
+    "mosaic grid",
+    "photo grid",
+    "card grid",
+    "waterfall layout",
+    "gallery layout"
+   ],
+   "tags": [
+    "css-grid",
+    "reading-order",
+    "mixed-aspect-ratios",
+    "image-loading",
+    "responsive"
+   ],
+   "sources": [
+    {
+     "title": "Grid lanes layout",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Grid_lanes",
+     "product": "CSS",
+     "publisher": "MDN Web Docs",
+     "howUsed": "Explains the packed layout often called masonry, where each item goes to the lane with the most room, and notes that browser support is still limited, which is why the demo positions cards itself.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Grid layout and accessibility",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Accessibility",
+     "product": "CSS",
+     "publisher": "MDN Web Docs",
+     "howUsed": "Warns that dense packing and placed items change only what is seen, not the order for keyboard and screen reader users, so focus can jump about the page.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Auto-placement in grid layout",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Auto-placement",
+     "product": "CSS",
+     "publisher": "MDN Web Docs",
+     "howUsed": "Shows cards spanning several tracks, and suggests dense filling only for things with no logical order such as a photo gallery.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Cards: UI-Component Definition",
+     "url": "https://www.nngroup.com/articles/cards-component/",
+     "product": "Research article",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Describes cards as summaries that link to more, usually of fixed width and varying height, good for grouping mixed items, with Pinterest as an example.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Fourteen drawn pieces instead of photographs. Offering both arrangements of one collection, and allowing a small height difference to keep the order readable, are ours.",
+   "whenToUse": [
+    "Arranged: a small set, up to about 12, where some items matter more",
+    "Packed: many pictures of different shapes that must not be cropped",
+    "Browsing for pleasure or ideas rather than looking for one thing"
+   ],
+   "whenNotToUse": [
+    "People compare prices or dates: use a table or equal cards",
+    "Order matters, as in search results: use a list",
+    "All items are the same shape: a plain grid is calmer"
+   ],
+   "controls": [
+    {
+     "input": "Arrangement switch",
+     "does": "Change between the mosaic and the packed columns"
+    },
+    {
+     "input": "Click a card, or Enter",
+     "does": "Open it larger with its details"
+    },
+    {
+     "input": "Escape",
+     "does": "Close it and return to the same card"
+    },
+    {
+     "input": "Heart button",
+     "does": "Keep a piece for later"
+    },
+    {
+     "input": "Tab",
+     "does": "Go through cards in reading order"
+    },
+    {
+     "input": "Drag the right-edge grip, or Left / Right on it",
+     "does": "Make the page narrower or wider and watch it reflow"
+    }
+   ],
+   "portingNotes": "CSS grid with span classes for the mosaic; grid lanes where supported, otherwise measured columns. SwiftUI: Grid with gridCellColumns, or a custom Layout for packed columns. Compose: LazyVerticalStaggeredGrid does the packed version.",
+   "tasks": [
+    "Find something for flowers and see how tall it is",
+    "You would rather see each photo whole, not cropped. Make that happen",
+    "Put aside two favourites, then look at only those",
+    "Imagine holding a phone. Is it all still in a sensible order?"
+   ],
+   "related": [
+    "dashboard-grid",
+    "marketing-home-page"
+   ],
+   "buildNotes": "Scene: the shop window of a fictional pottery studio, Oda and Fell. Playful and handmade: rounded shapes, warm tints mixed from tokens, simple SVG drawings of pots, bowls and a kiln, each with its own proportions.\n14 cards: ten pieces, one short quote, one opening hours card, one class card, one 'new glaze' colour card. Each card's drawing has a true aspect ratio from 2:3 to 16:9 stored with it, so space is reserved and nothing shifts while pictures load (tinted block first, then a 200ms fade).\nMosaic: 6 columns from 1000px, 4 from 640, 2 below; rows 120px, gap 14. Sizes in cards: big 2x2, wide 2x1, tall 1x2, small 1x1 in units of two columns where needed; set the pattern by hand for each of the three widths so that there are no holes and the last row is full. Do not use dense filling. Cropping is allowed here, with a focus point per drawing. Text cards must never be cut: at narrow width they take the full row.\nPacked: column width at least 220px, so 4, 3, 2 or 1 columns; place each card in source order in the shortest column, but treat columns within 24px as equal and take the leftmost. That small tolerance keeps the visual order close to the source order: this is the considered detail. Pictures are never cropped. Cards are absolutely placed or sorted into columns, but DOM order never changes.\nSwitching moves cards to their new places in 350ms (transform only), all at once, no stagger; instant with reduced motion. The card nearest the top of the view stays nearest the top. During width dragging cards move without animation.\nCard: whole card is one button named by its title; name and price sit under the picture in packed view, on a readable strip in the mosaic; hearts are separate buttons outside that button, 32px on pointer, 44px on narrow. Opening shows a centred sheet with the full drawing, size, price and next/previous; focus returns to the card.\nStates: kept list with none, one, many (one card must not stretch across the page: cap its width at 360); a 70-character name wraps to three lines; a picture that fails shows the name on a plain tint with a retry; loading as described. Sold pieces stay with a text label.\nPreview: mosaic, switch to packed, narrow, back. WIDTH CONTROL (same in all 14 layouts of this set): the page sits in a frame that fills the viewport except a 16px strip on the right. In that strip is one quiet vertical grip, role=separator, aria-orientation=vertical, aria-label 'Page width', aria-valuenow/min/max in px, 24px hit area. Drag it, click one of three small tick marks above it (narrow 400, medium 760, full), or use Left/Right (16px), Shift+arrow (64px), Home (360px), End (full), Enter or double-click to go back to full. A small px readout shows beside the grip only while it moves. All reflow uses CSS container queries on the frame, not viewport media queries, so the layout also adapts in a truly narrow window. Reflow keeps scroll position, focus, selection and typed text. No instructions on the page. EXACT COPY: Title: 'Oda and Fell, pots for every day'. Switch: 'Mosaic', 'Columns'. Tabs: 'Everything', 'Saved'. Pieces: 'Moon jar, 31 cm, £140', 'Breakfast bowl, 14 cm, £24', 'Bud vase, 12 cm, £18', 'Large speckled serving platter with a folded rim and iron spots, 38 cm, £95', 'Milk jug, 16 cm, £36', 'Egg cups, set of four, £32'. Cards: 'Open Thursday to Sunday, 10 to 5'; 'Throw your first bowl, Saturdays, £45'; 'New glaze: river green'. Label: 'Sold'. Saved empty: 'Nothing saved yet. Press the heart on a piece you like.' Failure: 'Picture did not load' 'Try again'. Buttons: 'Close', 'Previous', 'Next'. Keep the words used in 'tasks' off the screen, so testers cannot match words instead of understanding the page.",
+   "created": "2026-12-28",
+   "simulates": ""
+  },
+  {
+   "id": "sign-in-page",
+   "name": "Sign-in Page",
+   "origin": "sourced",
+   "level": "layout",
+   "summary": "Sign in with an email and password, recover from any mistake, or get a link sent instead.",
+   "description": "One small form with nothing competing for attention. Password managers and paste work, the password can be shown, and a failed try keeps the email and never says which half was wrong. A link by email covers a forgotten password, and the page is honest when the connection is the problem.",
+   "formFactors": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "category": "layout",
+   "domains": [
+    "education",
+    "security"
+   ],
+   "styles": [
+    "minimal",
+    "paper"
+   ],
+   "interactions": [
+    "type",
+    "tap",
+    "keyboard",
+    "drag"
+   ],
+   "aka": [
+    "login page",
+    "log in form",
+    "sign in screen",
+    "authentication page",
+    "split login layout",
+    "forgot password",
+    "account access",
+    "magic link sign in"
+   ],
+   "tags": [
+    "password-manager",
+    "show-password",
+    "secure-errors",
+    "caps-lock",
+    "responsive"
+   ],
+   "sources": [
+    {
+     "title": "Sign-in form best practices",
+     "url": "https://web.dev/articles/sign-in-form-best-practices",
+     "product": "Web platform guidance",
+     "publisher": "web.dev",
+     "howUsed": "Asks for real form, label and button elements, labels above the fields, autocomplete values that password managers understand, a show password control, and no disabled submit button.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Sign-in",
+     "url": "https://designsystem.digital.gov/templates/authentication-pages/sign-in/",
+     "product": "U.S. government sites",
+     "publisher": "U.S. Web Design System",
+     "howUsed": "A stripped-back page with a visible way to reset, errors that do not say which field was wrong, paste allowed, and an easy switch to creating an account.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Passwords",
+     "url": "https://design-system.service.gov.uk/patterns/passwords/",
+     "product": "GOV.UK services",
+     "publisher": "GOV.UK Design System",
+     "howUsed": "Says to give between five and ten tries before locking, not to keep the wrong password in the field, not to reveal which part failed, and to reset through a link sent by email.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Nothing is sent and any details in the demo are made up; a test account is built in. The caps lock hint and the calm lockout with a clock time are additions.",
+   "whenToUse": [
+    "Any product where people return to their own account",
+    "When most visitors already have an account",
+    "As the page behind a link that needs signing in first"
+   ],
+   "whenNotToUse": [
+    "Occasional purchases: let people carry on as a guest",
+    "Shared or public screens: use a code from a phone",
+    "Company single sign-on only: go straight there"
+   ],
+   "controls": [
+    {
+     "input": "Type email and password, then Enter",
+     "does": "Sign in"
+    },
+    {
+     "input": "Show button",
+     "does": "See the password; press again to hide it"
+    },
+    {
+     "input": "Send a link instead",
+     "does": "Sign in or reset through an email"
+    },
+    {
+     "input": "Create account link",
+     "does": "Switch forms and keep the email you typed"
+    },
+    {
+     "input": "Drag the right-edge grip, or Left / Right on it",
+     "does": "Make the page narrower or wider and watch it reflow"
+    }
+   ],
+   "portingNotes": "iOS: textContentType username and password with associated domains, plus passkeys. Android: Credential Manager. Web: autocomplete username and current-password, one real form, and passkeys through conditional mediation when available.",
+   "tasks": [
+    "You are certain you typed it properly, but it refuses you. Find the reason",
+    "You have no idea what your secret word is. Get in anyway",
+    "You have never been before. Join without typing your address twice",
+    "The wifi drops just as you submit. Do you know what happened and what to do?"
+   ],
+   "related": [
+    "wizard-page",
+    "settings-page"
+   ],
+   "buildNotes": "Scene: a fictional town library, Larkspur Library. Quiet and papery: off-white, one ink colour, a small drawn sprig of larkspur. No stock photo, no slogans.\nWide (840px or more): two halves; left holds the form in a 360px column, right a flat drawn bookshelf with one useful line, today's opening hours. Below 840 the drawing goes and the hours move under the form; below 480 the form fills the width with 20px sides and starts 48px from the top so a phone keyboard does not cover the button.\nForm: heading, email, password with a show button inside the field edge (type=button, aria-pressed, keeps the cursor position), a stay-signed-in checkbox, one main button, one quiet alternative, one line for new members. Labels above. No placeholders. Real form element, name and autocomplete set, so managers fill it; the demo must not break pasting.\nChecks happen on submit, not while typing. Empty fields: message under each, focus to the first. Email without @: one sentence. Wrong details: one message above the form that does not say which part failed, email kept, password cleared and focused. After three misses the message leads with the link by email. After five, a pause of 10 minutes shown as a clock time, with the email link still working. In the demo, a small reset is available by reloading.\nBuilt-in test account: put it in a comment at the top of the source and in 'controls' of the final record, never on the page.\nCaps lock: a hint under the password while it is on and the field has focus, gone when it is off. This is the considered detail, together with keeping the email across all three forms.\nSubmit: button keeps its width and shows a spinner after 200ms; success swaps to a short greeting and the account's one reason for coming (loans due). Email link: always gives the same answer whether or not the address is known, offers to send again after 30 seconds, counted in plain text. Offline: a message that nothing was wrong with the details, and the typed password stays in this one case.\nIf someone came from a protected page, a line says what they will return to. Long email of 70 characters scrolls inside the field and wraps in messages. Already signed in: a small page with the name and two choices.\nPreview: fields fill, one miss, message, then success. WIDTH CONTROL (same in all 14 layouts of this set): the page sits in a frame that fills the viewport except a 16px strip on the right. In that strip is one quiet vertical grip, role=separator, aria-orientation=vertical, aria-label 'Page width', aria-valuenow/min/max in px, 24px hit area. Drag it, click one of three small tick marks above it (narrow 400, medium 760, full), or use Left/Right (16px), Shift+arrow (64px), Home (360px), End (full), Enter or double-click to go back to full. A small px readout shows beside the grip only while it moves. All reflow uses CSS container queries on the frame, not viewport media queries, so the layout also adapts in a truly narrow window. Reflow keeps scroll position, focus, selection and typed text. No instructions on the page. EXACT COPY: Title: 'Larkspur Library'. Heading: 'Sign in'. Fields: 'Email', 'Password', button 'Show' / 'Hide'. Checkbox: 'Stay signed in on this computer'. Buttons: 'Sign in', 'Email me a link instead'. Line: 'New member? Create an account'. Context: 'Sign in to renew your books.' Error: 'That email and password do not match an account. Check both, or have a link emailed to you.' Empty: 'Enter your email', 'Enter your password'. Hint: 'Caps lock is on'. Pause: 'Too many tries. You can try again at 14:20, or use an email link now.' Link sent: 'If there is an account for that email, a link is on its way. It works for 15 minutes.' 'Send again'. Offline: 'You seem to be offline. Your details were not checked.' Success: 'Hello Noor. Two books are due on Friday.' Hours: 'Open today until 18:00'. Keep the words used in 'tasks' off the screen, so testers cannot match words instead of understanding the page.",
+   "created": "2026-12-28",
+   "simulates": ""
+  },
+  {
+   "id": "marketing-home-page",
+   "name": "Marketing Home Page",
+   "origin": "sourced",
+   "level": "layout",
+   "summary": "Learn in one glance what a product does, see it working, and start or read on.",
+   "description": "A plain headline that says what the thing is and for whom, one main button, and a real working piece of the product beside it. Below come three feature sections with examples, a customer's words, an honest price line and a last invitation. The next section always peeks above the fold, so nobody stops too early.",
+   "formFactors": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "category": "layout",
+   "domains": [
+    "food",
+    "productivity"
+   ],
+   "styles": [
+    "organic",
+    "editorial"
+   ],
+   "interactions": [
+    "scroll",
+    "tap",
+    "keyboard",
+    "drag"
+   ],
+   "aka": [
+    "landing page",
+    "hero section",
+    "homepage layout",
+    "feature sections",
+    "product page",
+    "marketing site",
+    "call to action",
+    "above the fold"
+   ],
+   "tags": [
+    "hero",
+    "live-example",
+    "clear-value",
+    "no-carousel",
+    "responsive"
+   ],
+   "sources": [
+    {
+     "title": "Homepage Design: 5 Fundamental Principles",
+     "url": "https://www.nngroup.com/articles/homepage-design-principles/",
+     "product": "Research article",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Put the name top left, say what you do in a plain tagline, show real examples, avoid a first screen that looks like the whole page, and make the most important action the most prominent.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Landing page",
+     "url": "https://designsystem.digital.gov/templates/landing-page/",
+     "product": "U.S. government sites",
+     "publisher": "U.S. Web Design System",
+     "howUsed": "A template of hero, graphic list and button for people who arrive without context. Advises keeping it simple, with no forms or side navigation, and removing any part you do not need.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Scrolling and Attention",
+     "url": "https://www.nngroup.com/articles/scrolling-and-attention/",
+     "product": "Eye-tracking study",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "People spent about 57 percent of viewing time above the fold and 74 percent in the first two screens, so the order of sections matters.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "The Negative Impact of Mobile-First Web Design on Desktop",
+     "url": "https://www.nngroup.com/articles/content-dispersion/",
+     "product": "Research article",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Shows that text and pictures blown up on wide screens make people scroll more and understand less, which is why sections here stay compact.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "A fictional product with invented customers. The small working rota in the hero stands in for the usual picture and is ours.",
+   "whenToUse": [
+    "People arrive without knowing the product",
+    "One main action you want most visitors to take",
+    "A product that can be shown better than described"
+   ],
+   "whenNotToUse": [
+    "Returning customers who want to get in: send them to the app",
+    "Several unrelated products: use a directory page",
+    "Detailed documentation or support content"
+   ],
+   "controls": [
+    {
+     "input": "Main button",
+     "does": "Start; a small form opens in place"
+    },
+    {
+     "input": "Drag or tap a shift in the example",
+     "does": "Move it to another person and see the hours change"
+    },
+    {
+     "input": "Header links",
+     "does": "Go to a section on the page"
+    },
+    {
+     "input": "Menu button on narrow",
+     "does": "Open the same links as a panel"
+    },
+    {
+     "input": "Drag the right-edge grip, or Left / Right on it",
+     "does": "Make the page narrower or wider and watch it reflow"
+    }
+   ],
+   "portingNotes": "Web only in most cases. Use one h1, sections with headings, real links, and responsive type with clamp. For an app store or in-app version keep the same order: what it is, proof, price, action.",
+   "tasks": [
+    "Glance for a moment, then say what this is and who would want it",
+    "Would it cope with somebody calling in ill? Try it here",
+    "Find out what it costs for a team of eight before giving any details",
+    "You are convinced. Begin, then change your mind"
+   ],
+   "related": [
+    "pricing-page",
+    "bento-masonry-card-grid",
+    "help-centre-page"
+   ],
+   "buildNotes": "Scene: a fictional staff planner for small cafes, Sunday Rota. Warm and organic: cream surface, leafy accent, slightly rounded serif headline, hand-drawn style SVG cups and plants used sparingly. No gradients behind text, no carousel, no pop-ups, no counters that tick up, no autoplay.\nHeader: name at top left, three section links, sign in, and the main button only after the hero's button has scrolled away, so there are never two at once.\nHero, wide (900px or more): two columns, text 5 parts and example 7 parts, no taller than 78 percent of the frame, so the top of the next section shows: this is the considered detail, and it must hold at every width. Headline two lines at most, 44 to 52px. One sentence under it. One main button, one text link. Under it a plain reassurance line.\nExample: a real three-day rota with four people and nine shifts. Drag a shift, or pick it with Enter and move with arrows, onto someone else: weekly hours and wage cost update, and a clash (two shifts at once, or over 40 hours) is explained in a sentence with one suggested swap. A 'reset' text button. Figures must be true sums.\nSections, each one idea: 1 swap shifts (small phone drawing that answers yes or no), 2 hours add up by themselves (a short table), 3 everyone knows (message list). Layout alternates only once; text measured to 60 characters; pictures never wider than 560px. Then one quote with name and place, the price line with a link, four common questions as disclosure rows, last invitation, small footer.\nMain button opens an inline email field in the hero, not a new page; wrong address gets one sentence; success replaces the field; a cancel text button closes it and returns focus. Fails once when offline is simulated, email kept.\nWidths: 900 and up as above; 600 to 899 hero stacks with example below the button, sections in one column; under 600 the example shows one day with a day switch, links go into a menu panel, buttons are full width.\nStates: long German-style word in a translated headline test ('Schichtplanungssoftware') must break nicely; no quote available: the section is left out, not shown empty; example with a single person still reads well.\nKeyboard: skip link, section links move focus to headings. Preview: hero, a shift moves, hours change, gentle scroll to the first section. WIDTH CONTROL (same in all 14 layouts of this set): the page sits in a frame that fills the viewport except a 16px strip on the right. In that strip is one quiet vertical grip, role=separator, aria-orientation=vertical, aria-label 'Page width', aria-valuenow/min/max in px, 24px hit area. Drag it, click one of three small tick marks above it (narrow 400, medium 760, full), or use Left/Right (16px), Shift+arrow (64px), Home (360px), End (full), Enter or double-click to go back to full. A small px readout shows beside the grip only while it moves. All reflow uses CSS container queries on the frame, not viewport media queries, so the layout also adapts in a truly narrow window. Reflow keeps scroll position, focus, selection and typed text. No instructions on the page. EXACT COPY: Name: 'Sunday Rota'. Links: 'How it works', 'Prices', 'Questions', 'Sign in'. Headline: 'Plan your cafe rota in ten minutes'. Sub: 'Drag shifts, see hours and wages add up, and send everyone their week.' Buttons: 'Plan my first week', 'See how it works'. Reassurance: 'Free for up to five people. No card needed.' Example: 'Fri', 'Sat', 'Sun', 'Ama', 'Joel', 'Mina', 'Theo', 'Open 7 to 1', 'Close 1 to 7', 'Reset'. Clash: 'Joel already closes on Saturday. Give this one to Mina?' Sections: 'Swaps without the group chat', 'Hours that add up by themselves', 'Everyone sees the same week'. Quote: 'I used to do this at the kitchen table every Sunday night.' 'Bea Larkin, Copper Spoon'. Price line: 'Then £2 a month for each extra person.' Form: 'Your email' 'Start' 'Cancel'. Done: 'Check your inbox. Your blank week is ready.' Error: 'Enter an address like name@example.com'. Keep the words used in 'tasks' off the screen, so testers cannot match words instead of understanding the page.",
+   "created": "2026-12-28",
+   "simulates": ""
+  },
+  {
+   "id": "pricing-page",
+   "name": "Pricing Page",
+   "origin": "sourced",
+   "level": "layout",
+   "summary": "Say how much you use, see which plan costs least for you, and compare what each one includes.",
+   "description": "Three plans side by side with the real price, what it is for and what you get. A single amount control works out your monthly cost on every plan and points out the cheapest, even when that is the free one. The full comparison below keeps plan names in view and can show only the differences.",
+   "formFactors": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "category": "layout",
+   "domains": [
+    "finance",
+    "logistics",
+    "retail"
+   ],
+   "styles": [
+    "playful",
+    "swiss"
+   ],
+   "interactions": [
+    "tap",
+    "drag",
+    "keyboard",
+    "scroll"
+   ],
+   "aka": [
+    "pricing table",
+    "plan comparison",
+    "subscription tiers",
+    "plans page",
+    "pricing cards",
+    "feature comparison table",
+    "monthly yearly toggle",
+    "choose a plan"
+   ],
+   "tags": [
+    "honest-pricing",
+    "cost-estimate",
+    "sticky-header",
+    "show-differences",
+    "responsive"
+   ],
+   "sources": [
+    {
+     "title": "Comparison Tables for Products, Services, and Features",
+     "url": "https://www.nngroup.com/articles/comparison-tables/",
+     "product": "Research article",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Tables suit choices between a handful of plans, need column headings that stay in view, gain from a switch that points out differences, and can show about two items at a time on small screens.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Pricing information gives B2B sites a competitive advantage",
+     "url": "https://www.nngroup.com/articles/show-price/",
+     "product": "Research article",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Business buyers named price the most needed information and left sites that hid it. Suggests costs for typical cases rather than complicated calculators.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Notion pricing",
+     "url": "https://www.notion.com/pricing",
+     "product": "Notion",
+     "publisher": "Notion",
+     "howUsed": "Plans in columns with a monthly or yearly choice, a line on who each is for, one marked as recommended, and an everything-in-the-previous-plan list.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Basecamp pricing",
+     "url": "https://basecamp.com/pricing",
+     "product": "Basecamp",
+     "publisher": "37signals",
+     "howUsed": "Each package states its limits in plain numbers with a flat price, and notes what is not included in the smaller ones.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Invented plans and prices. Recommending by actual cost instead of marking a favourite, and including the free plan in that, is our choice.",
+   "whenToUse": [
+    "Two to four plans that people can choose themselves",
+    "When cost depends on one amount that people know",
+    "Products bought online without a sales call"
+   ],
+   "whenNotToUse": [
+    "One price: just say it",
+    "Prices that truly need a survey: give typical examples instead",
+    "More than about five plans: reduce them, or filter first"
+   ],
+   "controls": [
+    {
+     "input": "Slider, stepper or typing",
+     "does": "Set your monthly amount; costs update on all plans"
+    },
+    {
+     "input": "Monthly / Yearly",
+     "does": "Switch how you pay and see the real total"
+    },
+    {
+     "input": "Differences only",
+     "does": "Hide rows where all plans are the same"
+    },
+    {
+     "input": "Choose button",
+     "does": "Pick a plan and see a short summary first"
+    },
+    {
+     "input": "Info button on a row",
+     "does": "Explain the feature in a sentence"
+    },
+    {
+     "input": "Drag the right-edge grip, or Left / Right on it",
+     "does": "Make the page narrower or wider and watch it reflow"
+    }
+   ],
+   "portingNotes": "On the web use a real table for the comparison with sticky headings, and radio buttons for the payment period. In app stores prices must come from StoreKit or Play Billing, already formatted for the buyer's country.",
+   "tasks": [
+    "You post about 320 orders in a normal four weeks. Which choice is cheapest?",
+    "Is settling up front really worth it? Say how much stays in your pocket",
+    "Your colleague needs to get in too. Which one allows that?",
+    "You are tiny and just starting. Does the page push you to spend anyway?"
+   ],
+   "related": [
+    "marketing-home-page",
+    "filterable-table-page",
+    "help-centre-page",
+    "comparison-table"
+   ],
+   "buildNotes": "Scene: a fictional label-printing service for small online shops, Parcelwing. Playful but tidy: big friendly numerals, three plan columns on one shared surface with hairlines instead of floating cards, one bright accent, a small drawn parcel.\nPlans: Starter £0, 20 parcels included, each extra 40p. Shop £18 a month or £180 a year (£15 a month), 200 included, extra 10p. Busy £42 a month or £420 a year (£35 a month), 1,000 included, extra 6p. Yearly saves £36 on Shop and £84 on Busy; extras are always paid monthly.\nCost = plan + extras above the included number. Cheapest wins, a tie goes to the smaller plan. Check: 320 parcels monthly gives Starter £120.00, Shop £30.00, Busy £42.00; yearly gives Shop £27.00 and Busy £35.00 a month. With monthly payment Starter is cheapest up to 65 parcels, Shop from 66 to 440, Busy above. Compute, never hard-code.\nAmount control: slider with uneven steps (0 to 2,000), number field and minus/plus; they stay in step. Default 150. Above 2,000 the field still works. Every plan shows its own cost line; the cheapest gets a text label and a stronger outline, with no crossed-out prices, countdowns or 'most popular'. That honesty is the considered detail.\nPeriod: two radio buttons, monthly first and preselected. Yearly shows the price per month and, equally readable, the full amount charged today. Changing it must not move the layout; use tabular figures and reserve the line.\nComparison: real table, 14 rows in three groups, words and numbers rather than ticks alone (tick has the text 'Included'). Plan names and choose buttons stick to the top. Differences switch hides equal rows and says how many were hidden.\nChoosing opens a summary panel with plan, amount today, next charge date and a cancel sentence; nothing is bought. Downgrade case: for a signed-in customer (switch in the header) the current plan is marked and the button reads differently.\nWidths: 900 and up three columns; 600 to 899 columns shrink and descriptions go under the names; under 600 plans stack with the cheapest first after the amount is touched (otherwise in price order), and the comparison shows two plans at a time chosen from two menus.\nUnder it: four questions with answers. States: prices loading (numeral-sized blocks), prices failed to load (say so and offer retry; never show £0 by mistake), a plan name of 30 characters, prices in a longer currency format ('1 260,00 kr'), zero parcels.\nAnnounce 'Shop costs least, £30.00 a month' 500ms after the last change. Preview: slider moves from 40 to 500 and the label travels across the plans. WIDTH CONTROL (same in all 14 layouts of this set): the page sits in a frame that fills the viewport except a 16px strip on the right. In that strip is one quiet vertical grip, role=separator, aria-orientation=vertical, aria-label 'Page width', aria-valuenow/min/max in px, 24px hit area. Drag it, click one of three small tick marks above it (narrow 400, medium 760, full), or use Left/Right (16px), Shift+arrow (64px), Home (360px), End (full), Enter or double-click to go back to full. A small px readout shows beside the grip only while it moves. All reflow uses CSS container queries on the frame, not viewport media queries, so the layout also adapts in a truly narrow window. Reflow keeps scroll position, focus, selection and typed text. No instructions on the page. EXACT COPY: Title: 'Pay for the parcels you send'. Control: 'Parcels a month'. Period: 'Monthly', 'Yearly'. Plans: 'Starter' 'For trying it out' '£0'; 'Shop' 'For a steady little business' '£18 a month'; 'Busy' 'For daily collections' '£42 a month'. Lines: '200 included, then 10p each', 'Your cost £30.00 a month', '£180 charged today', 'Costs least for you'. Buttons: 'Choose Starter', 'Choose Shop', 'Choose Busy', 'Your current plan'. Table groups: 'Sending', 'People', 'Help'; rows: 'Return labels', 'Couriers', 'Logins' '1' '3' 'Unlimited', 'Packing slips', 'Phone line'. Switch: 'Only show differences' '6 matching rows hidden'. Summary: 'Shop, yearly' 'Cancel any time. We refund full months you have not used.' Error: 'Prices could not load.' 'Try again'. Keep the words used in 'tasks' off the screen, so testers cannot match words instead of understanding the page. Neighbour: 'comparison-table' (planned separately) is the single part or another device; this one is the whole page and its reflow, so put the effort there.",
+   "created": "2026-12-28",
+   "simulates": ""
+  },
+  {
+   "id": "help-centre-page",
+   "name": "Help Centre Page",
+   "origin": "sourced",
+   "level": "layout",
+   "summary": "Search or browse for an answer, check today's known problems, and reach a person if it does not help.",
+   "description": "A search box that understands everyday words, the few questions most people have right now, topics to browse, and an open door to a human. Answers open on the same page with short numbered steps. When nothing matches, your words stay, nearby answers are offered, and contacting someone carries your question along.",
+   "formFactors": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "category": "layout",
+   "domains": [
+    "travel",
+    "education"
+   ],
+   "styles": [
+    "material",
+    "paper"
+   ],
+   "interactions": [
+    "type",
+    "tap",
+    "keyboard",
+    "scroll",
+    "drag"
+   ],
+   "aka": [
+    "help center",
+    "support page",
+    "knowledge base",
+    "FAQ page",
+    "support centre",
+    "self-service help",
+    "help docs layout",
+    "contact support"
+   ],
+   "tags": [
+    "search-synonyms",
+    "no-results",
+    "contact-handoff",
+    "service-status",
+    "responsive"
+   ],
+   "sources": [
+    {
+     "title": "Getting started with your help center",
+     "url": "https://support.zendesk.com/hc/en-us/articles/4408846795674-Getting-started-with-your-help-center",
+     "product": "Zendesk",
+     "publisher": "Zendesk help",
+     "howUsed": "Organises answers as categories, sections and articles, with a route to send a request to a person when the answer cannot be found.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "FAQs Still Deliver Great Value",
+     "url": "https://www.nngroup.com/articles/faqs-deliver-value/",
+     "product": "Research article",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Search alone is rarely enough because people and companies use different words. Recommends real questions in customers' own words, grouped by topic and easy to scan.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "3 Guidelines for Search Engine 'No Results' Pages",
+     "url": "https://www.nngroup.com/articles/search-no-results-serp/",
+     "product": "Research article",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Say plainly that nothing was found, keep the typed words in the box for editing, and offer other searches and starting points instead of a dead end.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Help and Documentation",
+     "url": "https://www.nngroup.com/articles/help-and-documentation/",
+     "product": "Research article",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Separates help offered in advance from help sought when something is wrong, and asks for the latter to be thorough, easy to search and organised by topic.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "24 fictional articles searched in the browser with a hand-made list of synonyms. Carrying the search words and the articles already read into the message is our addition.",
+   "whenToUse": [
+    "The same questions arrive again and again",
+    "People need help outside office hours",
+    "As the page behind every help link in a product"
+   ],
+   "whenNotToUse": [
+    "A handful of questions: put them on the page they concern",
+    "Urgent safety matters: show the phone number first",
+    "Help with the screen in front of you: explain it there"
+   ],
+   "controls": [
+    {
+     "input": "Type in search",
+     "does": "See matching answers while typing"
+    },
+    {
+     "input": "Up / Down, Enter",
+     "does": "Choose a match"
+    },
+    {
+     "input": "Click a topic",
+     "does": "List its questions"
+    },
+    {
+     "input": "Yes / No under an answer",
+     "does": "Say whether it helped; No offers a person"
+    },
+    {
+     "input": "Escape",
+     "does": "Clear the search, or go back from an answer"
+    },
+    {
+     "input": "Drag the right-edge grip, or Left / Right on it",
+     "does": "Make the page narrower or wider and watch it reflow"
+    }
+   ],
+   "portingNotes": "On the web follow the ARIA combobox pattern for suggestions and give every article its own address. In apps show the same articles in a sheet and pass the current screen as context. SwiftUI: searchable with suggestions; Compose: SearchBar.",
+   "tasks": [
+    "The thing will not come off its stand and you are late. What now?",
+    "You were charged for longer than you rode. Get it looked at by someone",
+    "Describe a problem in your own odd words, with a spelling mistake",
+    "Is it just you, or is something broken for everybody today?"
+   ],
+   "related": [
+    "document-with-contents",
+    "pricing-page",
+    "marketing-home-page"
+   ],
+   "buildNotes": "Scene: help for a fictional shared bicycle scheme, Juniper Bikes. Friendly material look: tonal surfaces, medium rounding, simple line drawings, high contrast text. Calm, because visitors are often annoyed.\nOrder of the page: search; a status line (all fine, or one known problem with a time); 'right now' list of six real questions; six topics; ways to reach a person with honest waiting times. No big banner picture: the search and the first three questions must be visible without scrolling at every width.\nSearch: suggestions from two letters, after 120ms, at most six, each with the topic in small text and the matching word marked. Synonyms and typos matter: dock, stand, rack and station are the same; charged, billed, money and refund lead to payments; allow one wrong letter in words of five or more. Enter without choosing opens a results view. 24 articles, all with real content of 60 to 140 words, numbered steps first.\nNo match: the message is the first and largest thing, the words stay in the box, then three nearest topics and a button to ask a person with the words filled in.\nTopic view: questions as links, grouped if more than eight. One topic has a single question, one has none yet and is therefore left out of the grid. A question of 110 characters wraps, never cut.\nArticle: opens in the main column with the topic's other questions at the side on wide (900px and up), breadcrumb, last checked date, answer, then yes or no. Yes gives thanks in place. No asks one question (three choices), then offers a person.\nContact: form pre-filled with the search words and a line listing the answers already read, so nobody suggests them again: this is the considered detail. Ride number optional. Sending fails once, text kept, then shows a reference and a time to expect a reply. Phone line outside hours says when it opens, not only that it is closed.\nStatus: tapping the line opens what is known, which stations, and when the next update comes.\nWidths: 900 and up three topic columns; 560 to 899 two; below that topics become a plain list with chevrons and the contact choices stick to the end of the page, not over the text.\nLoading: page frame first, articles in under 300ms without a skeleton, a skeleton after that. Offline: saved common answers still open, search says it is limited.\nKeyboard: slash focuses search unless typing; focus moves to the article heading on open and back to the same link on return. Preview: words are typed, a match opens, steps show, back. WIDTH CONTROL (same in all 14 layouts of this set): the page sits in a frame that fills the viewport except a 16px strip on the right. In that strip is one quiet vertical grip, role=separator, aria-orientation=vertical, aria-label 'Page width', aria-valuenow/min/max in px, 24px hit area. Drag it, click one of three small tick marks above it (narrow 400, medium 760, full), or use Left/Right (16px), Shift+arrow (64px), Home (360px), End (full), Enter or double-click to go back to full. A small px readout shows beside the grip only while it moves. All reflow uses CSS container queries on the frame, not viewport media queries, so the layout also adapts in a truly narrow window. Reflow keeps scroll position, focus, selection and typed text. No instructions on the page. EXACT COPY: Title: 'How can we help?'. Search: 'Search for an answer'. Status: 'Harbour station is out of order. Next update at 09:30.' / 'Everything is running normally.' List: 'Common this week': 'My bike will not unlock', 'The dock did not accept my bike', 'I was billed after I returned it', 'How do I add a second rider?', 'Where can I leave a bike?', 'My helmet is missing'. Topics: 'Unlocking and returning', 'Payments and refunds', 'Your account', 'Accidents and damage', 'Stations and map', 'Passes'. Article: 'My bike will not unlock' '1. Wait for the light to turn off. 2. Push the front wheel in firmly. 3. Scan again.' 'Did this solve it?' 'Yes' 'No'. No match: 'No answers for \"wobbly saddel\".' 'Ask a person'. Contact: 'Chat, about 4 minutes', 'Email, by tomorrow', 'Phone, opens at 08:00' 'Send'. Sent: 'We have your message. Reference JB 2093.' Error: 'It did not send. Your message is still here.' 'Try again'. Keep the words used in 'tasks' off the screen, so testers cannot match words instead of understanding the page.",
+   "created": "2026-12-28",
+   "simulates": ""
+  }
+ ]
+}

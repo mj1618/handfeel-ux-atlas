@@ -59,6 +59,8 @@ MIT licensed. The patterns come from the products in `sources`; the code and art
 
 ## You came to add or change something
 
+**Working on this library?** Read [memory/README.md](memory/README.md) first, `memory/state.md` above all: the goals, the owner's decisions, known pitfalls, what is open and what comes next. Update it before you stop.
+
 **From another project?** Made something other products could use, or found advice here that is wrong? Ask your user, then follow https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/references/contribute.md: fork, rebuild with invented content, check, open a pull request. Every pull request needs its own yes. Nothing from your user's product goes in.
 
 1. Read the contract: [docs/webkit-spec.md](docs/webkit-spec.md) for `web/`, [docs/component-spec.md](docs/component-spec.md) for `components/`. It wins over every other document. Read [docs/PRINCIPLES.md](docs/PRINCIPLES.md) too.

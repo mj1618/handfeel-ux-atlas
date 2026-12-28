@@ -1,0 +1,1183 @@
+{
+ "territory": "everyday-feedback",
+ "candidates": [
+  {
+   "origin": "sourced",
+   "id": "inline-message",
+   "name": "Inline Message",
+   "level": "component",
+   "formFactors": [
+    "desktop",
+    "phone"
+   ],
+   "category": "feedback-status",
+   "domains": [
+    "health",
+    "productivity"
+   ],
+   "styles": [
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard"
+   ],
+   "summary": "See what happened right under the button you pressed, with the way to fix it in the same sentence.",
+   "description": "A short message appears directly below the thing it is about and stays until it is no longer true. It covers done, heads-up, went wrong and please wait. The considered detail is that every message says what did or did not happen, so nobody wonders whether pressing again will do it twice. A limit on repeats is shown as a calm wait with a clear end, not as an error.",
+   "aka": [
+    "inline alert",
+    "inline notification",
+    "form message",
+    "error message with retry",
+    "success message",
+    "rate limit message",
+    "too many attempts",
+    "callout"
+   ],
+   "tags": [
+    "in-context",
+    "retry",
+    "rate-limit",
+    "no-auto-dismiss",
+    "live-region"
+   ],
+   "sources": [
+    {
+     "title": "InlineMessage",
+     "url": "https://primer.style/product/components/inline-message/",
+     "product": "Primer",
+     "publisher": "GitHub",
+     "howUsed": "Reports the result of an action right where it happened: under a field, beside a button or inside a table. Offers critical, warning, success and unavailable versions.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Accessible notifications and messages",
+     "url": "https://primer.style/accessibility/patterns/accessible-notifications-and-messages/",
+     "product": "Primer",
+     "publisher": "GitHub",
+     "howUsed": "Advises messages that stay until the person is done with them instead of ones that vanish, always announcing failed actions, and looking after focus when a message is removed.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "429 Too Many Requests",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429",
+     "product": "HTTP",
+     "publisher": "MDN Web Docs",
+     "howUsed": "A server that is being asked too often can answer with how long to wait before the next try. The message turns that wait into a visible end time.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Adds a waiting version with a short countdown, which the source component does not describe. Sending is simulated, each patient has a fixed outcome, and the wait is shortened to 20 seconds.",
+   "whenToUse": [
+    "The result belongs to one row, field or button",
+    "The person can fix the problem on the spot",
+    "An action is limited and the person needs to know when it opens again"
+   ],
+   "whenNotToUse": [
+    "News about the whole service: use a page banner",
+    "Many field errors after submitting a long form: add a summary at the top",
+    "The new state is already obvious on screen, so a message only adds noise"
+   ],
+   "controls": [
+    {
+     "input": "Tap a row's button",
+     "does": "Send that text and show the result beneath it"
+    },
+    {
+     "input": "Tap the action in a message",
+     "does": "Fix or retry in place"
+    },
+    {
+     "input": "Tab, Enter or Space",
+     "does": "Reach and press every button in reading order"
+    },
+    {
+     "input": "Escape in the number field",
+     "does": "Close it and return to the message"
+    }
+   ],
+   "portingNotes": "Web: keep one role=status container per row and put text into it; use role=alert for failures only. SwiftUI: a Label below the control plus AccessibilityNotification.Announcement. Compose: a Row with liveRegion semantics. Drive the wait from the server's end time, not a local counter.",
+   "tasks": [
+    "Remind the person with the longest surname about their visit, and be certain it reached them",
+    "One person cannot be reached yet. Sort that out without leaving this page",
+    "Something fails partway. Find out if it is safe to do it over, then finish the job",
+    "One person has been contacted too often. Work out how long you must hold off, then get it done"
+   ],
+   "buildNotes": "ON-SCREEN COPY IS IN CURLY QUOTES. Scenario: a reception screen at the fictional Fennel Street Dental. Heading “Tomorrow's appointments”, subheading “Tuesday 29 December”. Six rows, each with time, name, treatment and a “Send text” button: 9:00 Amara Osei, Check-up; 9:30 Bartholomew Featherstonehaugh-Villanueva, Crown fitting; 10:15 Priya Nair, Hygienist; 11:00 Tomasz Wilk, Filling; 11:45 Grace Liu, Check-up; 14:00 Owen Pryce, Root canal, second visit.\nOUTCOMES (fixed, so every state can be reached by ordinary use). Amara and Bartholomew: “Sent at 10:42.”, and the button becomes a quiet “Send again”. Priya: “Not sent. Priya has no mobile number.” with “Add mobile”, which opens one labelled field in the message; a valid number (10 to 11 digits, spaces allowed) sends straight away, a short one says “This number is 2 digits short.” and keeps what was typed. Tomasz: “Not sent. The text service did not answer, so nothing went out.” with “Try again”; the second attempt works. Grace: heads-up “This will arrive at 8:00 am. Grace prefers mornings.” with “Send now instead”. Owen: “Owen has had 3 texts this hour. The next can go in 20 seconds.” The button stays focusable with aria-disabled and says why if pressed; the text counts down each second visually; at zero it becomes “You can text Owen now.” and the button works.\nBEHAVIOUR: button shows a small spinner beside its own label after 200ms, width never changes, double presses ignored. The message opens below the row in 180ms by height, pushing rows once, and never disappears on a timer. A new result replaces the old one in the same place; two messages never stack in one row. Messages in other rows stay put.\nLOOK: white space, thin rules, one 16px icon, a tinted 2px left edge, normal text colour for the sentence. Only icon and edge carry colour, and the first word carries the meaning without colour.\nSTATES: none (no message, no reserved gap), one, all six at once, very long name (wraps to two lines, button stays aligned to the first line), sending, failed, waiting.\nKEYBOARD: Tab goes row button, then that row's message action. Focus stays on the button after sending. If an action removes itself, focus moves to the row's button. Announce success politely and failure assertively; announce the wait once at the start and once when it ends, never each second.\nRESPONSIVE: over 640px the button sits at the right of the row; below that it goes full width under the name with 44px height, and the message goes under it.\nPREVIEW: Tomasz's failure is showing, retry is pressed, it settles to sent, then loop calmly.",
+   "related": [
+    "page-banner",
+    "error-summary-jump-form",
+    "undo-toast-stack"
+   ],
+   "simulates": "",
+   "inspiration": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "page-banner",
+   "name": "Page Banner",
+   "level": "pattern",
+   "formFactors": [
+    "desktop",
+    "phone"
+   ],
+   "category": "feedback-status",
+   "domains": [
+    "logistics",
+    "travel"
+   ],
+   "styles": [
+    "swiss"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard"
+   ],
+   "summary": "Know ahead of time that a service will close, what happens to your work, and when it is open again.",
+   "description": "One strip at the top of the page carries the single most important piece of news. It gives notice before planned downtime, becomes a plain closed page while the service is off, then says when things are back. A second notice waits behind a count, so banners never pile up. Hiding a notice puts it in the header, where it can be read again.",
+   "aka": [
+    "site banner",
+    "announcement bar",
+    "system message",
+    "maintenance banner",
+    "scheduled maintenance page",
+    "service unavailable page",
+    "downtime notice",
+    "payment failed banner"
+   ],
+   "tags": [
+    "maintenance",
+    "planned-downtime",
+    "one-at-a-time",
+    "dismissible",
+    "503"
+   ],
+   "sources": [
+    {
+     "title": "Notification banner",
+     "url": "https://design-system.service.gov.uk/components/notification-banner/",
+     "product": "GOV.UK Design System",
+     "publisher": "Government Digital Service",
+     "howUsed": "Used for news not directly about the current task, such as a service problem or a deadline. It sits before the main heading, at content width, and only the most important one is shown.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Service unavailable pages",
+     "url": "https://design-system.service.gov.uk/patterns/service-unavailable-pages/",
+     "product": "GOV.UK Design System",
+     "publisher": "Government Digital Service",
+     "howUsed": "For planned closures: says plainly that the service is unavailable, gives the day and time it returns and what happened to saved answers, and avoids vague words such as maintenance.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Banner usage",
+     "url": "https://atlassian.design/components/banner/usage",
+     "product": "Atlassian Design System",
+     "publisher": "Atlassian",
+     "howUsed": "Reserved for critical messages at the top of the screen. It pushes content down, appears one at a time and goes when it is no longer needed.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Joins the notice, the closed page and the reopening message into one sequence. A demo clock runs fast: one minute passes every five seconds. Unlike the Atlassian banner, notices that need no action can be hidden, then found again in the header.",
+   "whenToUse": [
+    "News that affects the whole product: planned closure, an outage, an overdue bill",
+    "Something will change soon and people should plan around it"
+   ],
+   "whenNotToUse": [
+    "The result of something the person just did: use an inline message",
+    "Marketing: people learn to ignore the space",
+    "More than one message at once: show the most urgent and count the rest"
+   ],
+   "controls": [
+    {
+     "input": "Tap the notice count",
+     "does": "Open the list of current notices"
+    },
+    {
+     "input": "Tap Hide",
+     "does": "Move this notice to the header"
+    },
+    {
+     "input": "Tap Check again on the closed page",
+     "does": "See whether the service is back"
+    },
+    {
+     "input": "Escape",
+     "does": "Close the notice list and return focus"
+    }
+   ],
+   "portingNotes": "Web: a labelled region before the h1, not role=alert on load. Return 503 with Retry-After for the closed page. SwiftUI: safeAreaInset(edge: .top). Compose: a banner slot above the content in Scaffold. Drive start and end times from the server and show them in the reader's time zone.",
+   "tasks": [
+    "Find out how long you will be locked out this evening and whether the half-finished form is safe",
+    "Get rid of the strip at the top, then change your mind and read it once more",
+    "You owe money. Find out what that will stop you doing, and by which day",
+    "Stick around as you get shut out, then return to exactly where you were"
+   ],
+   "buildNotes": "ON-SCREEN COPY IS IN CURLY QUOTES. Scenario: the trade portal of the fictional Halden Freight Ferries. Page heading “New crossing”, a short part-filled form: “Route” (Halden to Tor Bay), “Sailing” (Tuesday 5 January, 06:30), “Vehicle” (18 m curtain-side trailer), “Reference” (HF-20418), button “Reserve space”. Header: wordmark, “Crossings”, “Invoices”, “Notices”. The demo clock starts Sunday 3 January 21:48 and shows in the header.\nNOTICES. A, urgent: “We could not take your December payment. From Friday 8 January you will not be able to reserve space.” with “View invoice”; no Hide, it leaves when the invoice screen's “Mark as paid” is used. B, planned: “This site closes tonight from 22:00 to 02:00. Your draft will be kept.” with “Hide”. Show A first with “1 more notice”; the count opens both as a simple list.\nBUILD ORDER BY TIME: at 21:55 B becomes the front notice even if it was hidden, wording “This site closes in 5 minutes. Your draft is saved.” At 22:00 the page area becomes the closed page: heading “Closed until 02:00”, body “We are updating the timetable. Your draft HF-20418 is saved and will be here when we open.”, “Need to travel tonight? Call the port desk on 01632 960 118, open all night.”, button “Check again” and “Last checked 22:00”. First press says “Still closed. We expect to open at 02:00.” and moves the clock to 01:58; second press opens the service, restores the form unchanged and shows “Open again. Your draft is here.” with “Hide”.\nRULE: exactly one strip at a time. Order: needs action, then about to happen, then planned, then good news. The considered detail is that hiding never loses anything: header “Notices” shows a count and lists what was hidden, and a notice only returns if its facts change.\nLOOK: swiss. Strong left alignment, one grotesque weight pair, hairline grid, no rounded pills. Banner is a flat tinted band with an icon and words; never red for the closed page.\nSTATES: no notice (no gap left), one, two or more, long text (wraps, never truncates), closed, still closed, reopened, and a check that fails: “We could not check. Look again in a minute.” (real offline event).\nKEYBOARD: banner is a labelled region before the h1. Do not take focus on load. When the page swaps to closed or open, move focus to the new h1. After Hide, focus goes to header “Notices” and the change is announced politely.\nRESPONSIVE: over 720px text and action share a row; below, the action goes underneath at 44px height. The banner scrolls away with the page and is not sticky.\nPREVIEW: planned notice, count opens, closes, then the closed page for three seconds.",
+   "related": [
+    "inline-message",
+    "session-expiring-dialog",
+    "offline-outbox-banner"
+   ],
+   "simulates": "",
+   "inspiration": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "notification-centre",
+   "name": "Notification Centre",
+   "level": "component",
+   "formFactors": [
+    "desktop",
+    "phone"
+   ],
+   "category": "feedback-status",
+   "domains": [
+    "productivity"
+   ],
+   "styles": [
+    "material"
+   ],
+   "interactions": [
+    "tap",
+    "scroll",
+    "keyboard"
+   ],
+   "summary": "Open the bell, see what is new since last time, go straight to it, and clear the rest in one go.",
+   "description": "A bell with a count opens a short dated list of what happened. Looking at the list clears the count, but each entry keeps its dot until it has been opened, so nothing is lost by a quick glance. Repeats about the same thing are folded into one line. Entries that arrive while you are reading wait at the top instead of pushing the list down.",
+   "aka": [
+    "notification center",
+    "notifications dropdown",
+    "bell icon",
+    "notification bell",
+    "activity feed",
+    "notification inbox",
+    "unread badge",
+    "alerts panel"
+   ],
+   "tags": [
+    "badge-count",
+    "unread",
+    "grouping",
+    "mark-all-read",
+    "popover"
+   ],
+   "sources": [
+    {
+     "title": "Notification pattern",
+     "url": "https://carbondesignsystem.com/patterns/notification-pattern/",
+     "product": "Carbon",
+     "publisher": "IBM",
+     "howUsed": "A panel that people open and close holds system messages for later review, in time order and optionally grouped, with control over which kinds they receive.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Managing notifications from your inbox",
+     "url": "https://docs.github.com/en/subscriptions-and-notifications/how-tos/viewing-and-triaging-notifications/managing-notifications-from-your-inbox",
+     "product": "GitHub",
+     "publisher": "GitHub Docs",
+     "howUsed": "The inbox shows read and unread together and can be narrowed to unread. Finished entries leave the inbox and can still be found in their own view.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Explore the Activity feed in Microsoft Teams",
+     "url": "https://support.microsoft.com/en-us/office/explore-the-activity-feed-in-microsoft-teams-91c635a1-644a-4c60-9c98-233db3e13a56",
+     "product": "Microsoft Teams",
+     "publisher": "Microsoft",
+     "howUsed": "A red mark by the Activity icon shows that something is waiting. The feed can be limited to unread entries, and a menu marks everything as read.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Splits seen from read: opening the panel clears the number, opening an entry clears its dot. Repeats are folded into one line. New entries are simulated once, 12 seconds after opening.",
+   "whenToUse": [
+    "Things happen while people are away and they need to catch up",
+    "News comes from several parts of a product and each entry leads somewhere"
+   ],
+   "whenNotToUse": [
+    "The news must be acted on now: use a banner or dialog",
+    "A steady stream that nobody could read: send a daily summary instead",
+    "The only copy of something important: keep it on its own page as well"
+   ],
+   "controls": [
+    {
+     "input": "Tap the bell",
+     "does": "Open or close the list"
+    },
+    {
+     "input": "Tap an entry",
+     "does": "Go to it and clear its dot"
+    },
+    {
+     "input": "Tap the dot",
+     "does": "Switch between read and unread without opening it"
+    },
+    {
+     "input": "Up / Down, Home / End",
+     "does": "Move between entries"
+    },
+    {
+     "input": "Escape",
+     "does": "Close and return to the bell"
+    }
+   ],
+   "portingNotes": "Web: a button with aria-expanded and a non-modal dialog (popover attribute), not role=menu. SwiftUI: a toolbar button with a popover on iPad and a sheet on iPhone. Compose: BadgedBox with a DropdownMenu-sized Popup, or a full screen on compact width. Store seen-at per person and read-at per entry.",
+   "tasks": [
+    "Find out what happened about the leaking boiler and go straight there",
+    "You glanced but have no time. Make sure you can still tell what you have not dealt with",
+    "Clear everything in one go, then realise that was a mistake and put it back",
+    "Stop hearing about parking, while keeping the rest"
+   ],
+   "buildNotes": "ON-SCREEN COPY IS IN CURLY QUOTES. Scenario: Brightwater Lettings, a fictional property manager. Behind the panel is a simple page, “Properties”, with six addresses. The bell in the top bar starts with “4”.\nENTRIES. “Today”: “Dev Anand booked a plumber for Flat 4, Chandlery Court”, 10:31, unread; “3 new photos of 12 Quay Street”, 9:58, unread, folded from three; “Rent received from Marguerite Oyelaran-Whitcombe and Sebastian Achterberg”, 9:05, unread, wraps to two lines and then ends in an ellipsis with the full text in the accessible name; “New permit request for Bay 7”, 8:40, unread. “Yesterday”: “Viewing moved to 2:30 pm at 8 Tannery Row”; “Tenancy signed for Flat 1, Chandlery Court”. “Last week”: three older ones. Each has a small round icon by kind, text, time and dot.\nOPENING: panel 400px wide, max 70% of the height, anchored under the bell. If the list takes over 300ms show three quiet placeholder rows, never a spinner for less. Opening clears the number after one second (so a mis-tap does not); dots stay. Tapping an entry closes the panel, opens a simple detail page with the matching title and clears that dot. The considered detail is seen versus read: say so only through behaviour.\nACTIONS: header “Notifications”, a two-way switch “All” / “Unread”, and “Mark all read”. That swaps itself for “Undo” for as long as the panel is open. Each entry has a “More” button with “Mark unread” and “Turn off permit requests” (named after its kind); turning off shows in place “Permit requests are off.” with “Turn back on”.\nNEW WHILE OPEN: after 12 seconds one arrives. Do not shift the list: show a pill “1 new” at the top edge; tapping it scrolls up and inserts. If the list is already at the very top and has no focus inside, insert it directly.\nSTATES: none ever “Nothing yet. Repairs, rent and viewings will show here.”; none unread “You are up to date.”; one; many, with the badge capped at “99+”; loading; failure, reached by “Show earlier”, which fails the first time: “Earlier ones did not load.” with “Try again”; the list already shown must stay.\nKEYBOARD: bell is a button named “Notifications, 4 new”. Enter opens and moves focus to the panel heading. Tab reaches header controls, then the list as one stop; Up, Down, Home and End move between entries, Enter opens, Right moves to dot and More. Escape or a click outside closes and returns to the bell. Announce arrivals politely as one count, at most every 30 seconds.\nLOOK: material: tonal surface, 28px panel corner, 40px round icons, filled dot in accent.\nRESPONSIVE: under 600px it is a full-height screen with a back arrow and 56px or taller rows. Dot hit area is 44px everywhere on touch.\nPREVIEW: bell count, panel opens, number fades while dots stay, one entry arrives as a pill.",
+   "related": [
+    "undo-toast-stack",
+    "peek-hold-notifications",
+    "page-banner"
+   ],
+   "simulates": "",
+   "inspiration": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "list-with-every-state",
+   "name": "List With Every State",
+   "level": "pattern",
+   "formFactors": [
+    "desktop",
+    "phone"
+   ],
+   "category": "feedback-status",
+   "domains": [
+    "retail"
+   ],
+   "styles": [
+    "paper",
+    "editorial"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard"
+   ],
+   "summary": "Always know whether a list is still loading, truly empty, filtered down to nothing, or broken, and what to do next.",
+   "description": "One ordinary list with every state it can be in. The heading, search and tabs never move; only the rows change. First use, no matches and failure each have their own words and one next step. When a search finds nothing here, the list looks next door and says where the match is. If a refresh fails, the old rows stay with the time they were last right.",
+   "aka": [
+    "empty state",
+    "no results",
+    "loading state",
+    "error state",
+    "zero state",
+    "blank slate",
+    "skeleton list",
+    "list placeholder"
+   ],
+   "tags": [
+    "empty",
+    "no-results",
+    "skeleton",
+    "stale-data",
+    "retry"
+   ],
+   "sources": [
+    {
+     "title": "Empty states pattern",
+     "url": "https://carbondesignsystem.com/patterns/empty-states-pattern/",
+     "product": "Carbon",
+     "publisher": "IBM",
+     "howUsed": "Separates first use, no results and error or permission cases. Each gets a short title, a plain reason and one useful next step, and the empty state replaces the table it stands in for.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Designing empty states in complex applications",
+     "url": "https://www.nngroup.com/articles/empty-state-interface-design/",
+     "product": "Research article",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Argues that a blank area leaves people guessing between loading, failed and no data. Saying there is nothing while still loading is the worst case, because people leave before results arrive.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Degraded experiences",
+     "url": "https://primer.style/product/ui-patterns/degraded-experiences/",
+     "product": "Primer",
+     "publisher": "GitHub",
+     "howUsed": "When part of a page fails, keep the rest working, say that the content is unavailable instead of showing a normal empty state, and avoid making people think data was lost.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Understanding SC 4.1.3: Status Messages",
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+     "product": "WCAG 2.2",
+     "publisher": "W3C",
+     "howUsed": "Explains that short results such as a count of matches, a save confirmation or progress should reach screen readers without moving focus, using status, alert or log roles.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Puts all states in one working list, each reached by ordinary use and not by a switcher. Adds a hint when the match is under another tab. Delays and the one failure are simulated.",
+   "whenToUse": [
+    "Any list, table or feed that loads from somewhere",
+    "As the checklist for a team's shared list component"
+   ],
+   "whenNotToUse": [
+    "Short fixed lists that ship with the page",
+    "Whole-page failure: use a full error page",
+    "A dashboard of many small panels: use shorter, text-only versions"
+   ],
+   "controls": [
+    {
+     "input": "Type in the search box",
+     "does": "Narrow the rows as you type"
+    },
+    {
+     "input": "Tap a tab",
+     "does": "Switch between groups"
+    },
+    {
+     "input": "Choose another shop",
+     "does": "Load that shop's rows"
+    },
+    {
+     "input": "Slash",
+     "does": "Jump to the search box"
+    },
+    {
+     "input": "Escape in the search box",
+     "does": "Clear it"
+    }
+   ],
+   "portingNotes": "Web: keep one table and swap tbody for a message block; set aria-busy while loading and announce the count. SwiftUI: List with ContentUnavailableView and .searchable. Compose: LazyColumn with a sealed UiState. Model the state as one value (loading, ready, empty, no match, failed, stale) so two can never show together.",
+   "tasks": [
+    "Mr Pemberley swears he never came in for his parcel. See if he is right (the surname is the only word you are given)",
+    "See what the newest branch has, and work out what would make something appear there",
+    "One branch shows you a blank. Work out if anything has gone missing, and get it to appear",
+    "Hunt for a person who does not exist, then return to seeing everybody"
+   ],
+   "buildNotes": "ON-SCREEN COPY IS IN CURLY QUOTES. Scenario: Orchard Lane Books, a fictional small bookshop group. Page heading “Customer orders”. A shop chooser: “Orchard Lane”, “Mill Road”, “Station Kiosk”. Tabs: “Waiting 23”, “Collected 148”, “Cancelled 0”. Search field labelled “Find by customer or book”. Columns: “Customer”, “Books”, “Ordered”, “Shelf”.\nROWS (use invented titles): Ines Castellano, The Tin Lighthouse, 22 Dec, B4; Hugo Brandt, A Field Guide to Rain and 2 more, 21 Dec, A1; Konstantina Papadimitriou-Ravenscroft, The Extraordinarily Long Winter of Miss Adelaide Plum: Collected Letters, 19 Dec, C2 (wraps to two lines, never cut); and so on to 23. J. Pemberley, Small Boats, 11 Dec, is only under Collected, picked up 14 Dec.\nSTATES AND HOW TO REACH THEM. Loading: changing shop. Nothing for the first 200ms, then six placeholder rows with real column widths, shown for at least 400ms. Ready: Orchard Lane. Empty group: Cancelled, “No cancelled orders.” and no button, because nothing needs doing. First use: Mill Road, “No orders here yet. When someone orders a book for this shop it will be listed here.” with “Add an order”, which adds one real row (the one-row state, tab count 1). Failed: Station Kiosk, first try only: “These orders did not load. They are safe, we just could not reach them.” with “Try again”; works second time with four rows. No match: “Nothing under Waiting for “pemberley”.”, then “1 match under Collected” as a button that switches tab and keeps the search; if there is none anywhere, “Check the spelling, or try the book title.” with “Clear search”. Stale: “Refresh” fails once on Orchard Lane: rows stay and a line above says “Could not refresh. Showing orders from 9:14.” with “Try again”.\nRULES: the page frame never moves; the message block takes the place of rows and column heads, left-aligned with where the first row would start and not floating in the middle. Tab counts show a dash until known, never 0. A slow older reply must never replace a newer one. Matches are highlighted by weight as well as tint.\nLOOK: paper: warm page, serif heading and customer names, small caps heads, ruled lines, no cards, no cartoon pictures.\nKEYBOARD: tabs use arrow keys; rows are plain; search clears on Escape and keeps focus. After Try again, focus moves to the list heading. Announce “23 orders”, “1 order”, “No matches” politely, 500ms after typing stops.\nRESPONSIVE: under 640px each row becomes two lines (customer and shelf, then book and date); tabs scroll sideways; the shop chooser goes above search. 44px targets.\nPREVIEW: rows, a search with no match, the hint is tapped, the row appears.",
+   "related": [
+    "no-flash-skeleton",
+    "inline-message"
+   ],
+   "simulates": "",
+   "inspiration": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "saved-indicator",
+   "name": "Saved Indicator",
+   "level": "element",
+   "formFactors": [
+    "tablet",
+    "desktop",
+    "phone"
+   ],
+   "category": "feedback-status",
+   "domains": [
+    "news",
+    "productivity"
+   ],
+   "styles": [
+    "editorial",
+    "minimal"
+   ],
+   "interactions": [
+    "type",
+    "tap",
+    "keyboard"
+   ],
+   "summary": "Keep writing without a save button and glance up any time to know your words are safe, and how safe.",
+   "description": "A few quiet words beside the title say whether your work is stored. They change only when the answer changes, sit in a fixed space so nothing twitches, and never claim to be saved before it is confirmed. If saving fails they say where your words are in the meantime. Tapping them shows recent versions, so the same place that reassures you can also take you back.",
+   "aka": [
+    "autosave indicator",
+    "autosave status",
+    "all changes saved",
+    "save status",
+    "saving indicator",
+    "cloud save",
+    "draft saved",
+    "sync status"
+   ],
+   "tags": [
+    "autosave",
+    "reassurance",
+    "version-history",
+    "offline",
+    "quiet-ui"
+   ],
+   "sources": [
+    {
+     "title": "What can I do offline in Figma?",
+     "url": "https://help.figma.com/hc/en-us/articles/360040328553-What-can-I-do-offline-in-Figma",
+     "product": "Figma",
+     "publisher": "Figma",
+     "howUsed": "When the connection drops, a toolbar icon separates still trying to save from being offline, and a notice at the bottom says the file has unsaved changes.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Revisions",
+     "url": "https://wordpress.org/documentation/article/revisions/",
+     "product": "WordPress",
+     "publisher": "WordPress.org",
+     "howUsed": "Drafts are stored on their own while writing, a backup is kept in the browser if the connection drops, and an earlier version can be compared and restored. Current unsaved edits are stored first.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "What is AutoSave?",
+     "url": "https://support.microsoft.com/en-us/office/what-is-autosave-6d6bd723-ebfd-4e40-b5f6-ae6e8088f7a5",
+     "product": "Microsoft 365",
+     "publisher": "Microsoft",
+     "howUsed": "Files save every few seconds during work, with the setting shown in the title bar and earlier versions opened from the file name.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Saving",
+     "url": "https://primer.style/product/ui-patterns/saving/",
+     "product": "Primer",
+     "publisher": "GitHub",
+     "howUsed": "Advises against mixing automatic and manual saving in one form, and says people must be able to tell that something saved without relying on a visual mark alone.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Joins the status and the version list in one small control. Saving is simulated on the page: the fourth save fails twice on purpose, and a real loss of connection is respected too.",
+   "whenToUse": [
+    "Documents, notes and long forms that save by themselves",
+    "Anywhere people have learned to worry about losing work"
+   ],
+   "whenNotToUse": [
+    "Settings with a clear Save button: use an unsaved changes bar",
+    "Changes that go live to others at once: say published, not saved",
+    "As the only sign of a serious failure that lasts: add a banner"
+   ],
+   "controls": [
+    {
+     "input": "Type",
+     "does": "Save by itself after a short pause"
+    },
+    {
+     "input": "Tap the status",
+     "does": "Open recent versions"
+    },
+    {
+     "input": "Cmd/Ctrl + S",
+     "does": "Save now and hear it confirmed"
+    },
+    {
+     "input": "Escape",
+     "does": "Close the versions list"
+    }
+   ],
+   "portingNotes": "Web: debounce edits, keep a local copy in IndexedDB before the network call, and listen for online/offline. SwiftUI: a toolbar text item fed by the document's state. Compose: a TopAppBar subtitle from a StateFlow. Compare revision numbers, not times, before saying it is saved.",
+   "tasks": [
+    "Write two more sentences and satisfy yourself that closing the lid would lose nothing",
+    "Something breaks while you write. Work out where your latest sentence is living",
+    "You deleted a good paragraph ten minutes ago. Bring it back without losing what you wrote since"
+   ],
+   "buildNotes": "ON-SCREEN COPY IS IN CURLY QUOTES. Scenario: the article editor of the fictional Saltmarsh Gazette. Top bar: back arrow, the story name, the status, “Preview”. Body: headline “Ferry steps to reopen in spring”, byline “By Nell Abernathy”, four short believable paragraphs, all editable. Long-name case: the headline can be two lines; the top bar shortens the name in the middle and never the status.\nWORDS, in one fixed-width slot (sized to the longest, left-aligned): “Saved”; “Saving” only if it takes over 600ms; “Edited” is never shown. After five minutes “Saved” becomes “Saved 10:42”. Failure: “Not saved yet” plus “Try now”, with a line in the opened panel: “Your words are kept on this device. We will try again in 8 seconds.” No connection: “Kept on this device”. Recovery: “Saved” with a small tick that fades after 2 seconds.\nTIMING: save 1s after typing stops, or every 10s during steady typing. Retry after 4, 8, 16 then every 30 seconds. The considered detail: quick saves cause no change at all, so the words stay still while you write; only news moves. Never show “Saved” until the newest edit is confirmed, even if an older save lands late.\nFAILURE TO REACH: the fourth save fails twice, then succeeds. Also obey the browser's offline and online events.\nPANEL: tapping the status opens “Recent versions”: “Now”, “10:31, 2 paragraphs shorter”, “10:12”, “Yesterday 16:50”. Seed the 10:31 one with a paragraph that is missing from the current text. Choosing one shows it read-only in place with added parts marked by underline as well as tint, and two buttons: “Use this version” and “Back to now”. Using it first stores the present text as its own version, and the status area offers “Undo”.\nSTATES: new document (“Not saved yet” is wrong here: show nothing until there is something to store), one version, many (scrolls after eight), versions loading, versions failed: “Versions did not load.” with “Try again”.\nKEYBOARD: status is a button after the title in Tab order. Cmd/Ctrl+S prevents the browser dialog, saves at once and announces “Saved”. Otherwise announce only failure and recovery, never routine saves. Escape closes the panel and returns to the caret position.\nLEAVING: warn on closing the tab only while the newest edit is stored nowhere.\nLOOK: editorial. Generous serif column of about 64 characters, tiny muted sans status, no cloud icon.\nRESPONSIVE: under 600px the status sits under the story name on its own line; the panel is a bottom sheet with 48px rows.\nPREVIEW: text types itself, status stays still, one failure, recovery with a tick.",
+   "related": [
+    "unsaved-changes-bar",
+    "offline-outbox-banner"
+   ],
+   "simulates": "",
+   "inspiration": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "unsaved-changes-bar",
+   "name": "Unsaved Changes Bar",
+   "level": "component",
+   "formFactors": [
+    "desktop",
+    "phone"
+   ],
+   "category": "feedback-status",
+   "domains": [
+    "retail",
+    "productivity"
+   ],
+   "styles": [
+    "playful"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard"
+   ],
+   "summary": "Change several settings, see exactly what you changed, then keep or drop them all from one bar that stays in reach.",
+   "description": "A bar rises from the bottom the moment something differs from what is stored, and goes if you put it back yourself. It counts the changes and can list each one, old next to new. If something needs fixing, the bar says so and takes you there. Leaving the page with changes gives three clear choices: save and go, go without, or stay.",
+   "aka": [
+    "sticky save bar",
+    "contextual save bar",
+    "save changes bar",
+    "dirty form bar",
+    "discard changes",
+    "unsaved changes warning",
+    "leave page warning",
+    "settings save bar"
+   ],
+   "tags": [
+    "dirty-state",
+    "settings",
+    "sticky",
+    "leave-guard",
+    "diff"
+   ],
+   "sources": [
+    {
+     "title": "Save bar",
+     "url": "https://shopify.dev/docs/api/app-home/app-bridge-web-components/save-bar",
+     "product": "Shopify App Bridge",
+     "publisher": "Shopify",
+     "howUsed": "The bar shows when a field differs from its stored value, offers save and discard, can ask before discarding, and blocks moving elsewhere in the admin while it is showing.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Saving",
+     "url": "https://primer.style/product/ui-patterns/saving/",
+     "product": "Primer",
+     "publisher": "GitHub",
+     "howUsed": "Forms save explicitly by default with one clearly worded button that stays enabled. If saving fails, what was typed is kept and the problem is explained.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Error message",
+     "url": "https://design-system.service.gov.uk/components/error-message/",
+     "product": "GOV.UK Design System",
+     "publisher": "Government Digital Service",
+     "howUsed": "Errors sit with their field, say what went wrong and how to put it right, and never clear what the person entered.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Adds a count and an old-to-new list of changes. Dropping changes can be undone in place of a confirmation question. Storage is local and one save fails on purpose.",
+   "whenToUse": [
+    "Settings or profile pages with several fields and one save",
+    "Long pages where the save button would be off screen"
+   ],
+   "whenNotToUse": [
+    "Documents that save by themselves: use a saved indicator",
+    "A single switch that should act at once",
+    "Short forms where the button is always visible"
+   ],
+   "controls": [
+    {
+     "input": "Edit any field",
+     "does": "Raise the bar"
+    },
+    {
+     "input": "Tap the change count",
+     "does": "List what changed, old and new"
+    },
+    {
+     "input": "Cmd/Ctrl + S",
+     "does": "Save"
+    },
+    {
+     "input": "Tap a listed change",
+     "does": "Go to that field"
+    },
+    {
+     "input": "Escape",
+     "does": "Close the list or the leaving question"
+    }
+   ],
+   "portingNotes": "Web: compare current values with a stored snapshot, do not set a dirty flag on input. Use beforeunload for closing the tab and your router's blocker for links. SwiftUI: safeAreaInset(edge: .bottom) with interactiveDismissDisabled. Compose: a bottomBar in Scaffold with BackHandler.",
+   "tasks": [
+    "Trade for an extra hour on Saturdays and make it stick",
+    "You have been fiddling and lost track. See what is different from before you began",
+    "Throw all your edits away, then get them back",
+    "Head off to another page halfway through without losing what you did"
+   ],
+   "buildNotes": "ON-SCREEN COPY IS IN CURLY QUOTES. Scenario: Pip & Pocket, a fictional toy shop's admin. Side menu: “Orders”, “Toys”, “Shop details”. This page is “Shop details” with groups: “Name” (Pip & Pocket), “Phone” (01632 960 754), “Opening times” with seven day rows, each an on switch, “From” and “Until” (Mon to Fri 9:30 to 17:30, Sat 10:00 to 16:00, Sun off), “Gift wrap” switch and “Wrap price” (£2.50), “Note for customers” (a longer text box).\nBAR: floats 16px above the bottom, 640px max, rises in 220ms. Text “1 change” or “3 changes”, then “Drop” and “Save”. One day row counts as one change. The count is a button that opens a list upward: “Sat, until: 16:00 → 17:00”, each with “Put back”. The page gets bottom padding equal to the bar so the last field is never covered.\nCONSIDERED DETAIL: the bar compares values. Putting a field back by hand lowers the count, and at zero the bar slides away without fuss. Changed fields carry a small dot by their label with hidden text “changed”.\nSAVE: “Saving” keeps the button's width; fields stay readable. Success: the bar turns into “Saved” for 2 seconds, then leaves. Failure (the second save fails once): “Not saved. Your changes are still here.” with “Try again”. Success lasts in hidden live text as well.\nDROP: puts everything back at once and the bar reads “3 changes dropped” with “Undo” until the next edit or page change.\nNOT VALID: Until earlier than From. The field shows “Closing time must be after 10:00.” Save stays enabled; pressing it changes the bar to “1 thing to fix” with “Show me”, which scrolls and focuses the field.\nLEAVING: side menu or browser back with changes opens a small dialog: “Save your 3 changes first?” with “Save and go”, “Go without saving”, “Stay here”. Focus starts on Stay here. If saving fails or is not valid, stay and say why. No dialog when nothing changed. Closing the tab uses the browser's own prompt.\nSTATES: none, one, many, very long note (list shows the first 40 characters each side), saving, failed, not valid.\nLOOK: playful but calm: rounded 14px fields, chunky switch, one cheerful accent, small spinning-top mark, friendly round type. No confetti.\nKEYBOARD: the bar comes last in Tab order and is a labelled region “Unsaved changes”; announce it once when it appears, then only on new counts after a pause. Cmd/Ctrl+S works from any field. Never move focus when it rises; if focus was in the bar when it leaves, return it to the last edited field.\nRESPONSIVE: under 640px the bar spans the width against the bottom safe area, buttons 48px, count above them; it sits above the on-screen keyboard using visualViewport. Day rows stack.\nPREVIEW: Saturday time changes, bar rises, second change, list opens, saved.",
+   "related": [
+    "saved-indicator",
+    "error-summary-jump-form",
+    "consequence-confirm-dialog"
+   ],
+   "simulates": "",
+   "inspiration": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "long-job-progress",
+   "name": "Long Job Progress",
+   "level": "pattern",
+   "formFactors": [
+    "desktop",
+    "phone"
+   ],
+   "category": "feedback-status",
+   "domains": [
+    "retail",
+    "logistics"
+   ],
+   "styles": [
+    "dense-pro"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard"
+   ],
+   "summary": "Start a job that takes minutes, carry on with other work, and come back to a clear result with the few that failed.",
+   "description": "A long import shows how many are done out of how many, with a rough time left that never pretends to be exact. You can leave: it shrinks to a small chip in the header and tells you when it finishes. Stopping says what has already changed and offers to put it back. The end result separates what worked from what needs a look, and lets you fix those without starting over.",
+   "aka": [
+    "progress bar",
+    "import progress",
+    "background task",
+    "bulk update progress",
+    "determinate progress",
+    "batch job status",
+    "processing indicator",
+    "partial success"
+   ],
+   "tags": [
+    "background-job",
+    "bulk-import",
+    "partial-failure",
+    "time-remaining",
+    "cancel"
+   ],
+   "sources": [
+    {
+     "title": "Progress indicators make a slow system less insufferable",
+     "url": "https://www.nngroup.com/articles/progress-indicators/",
+     "product": "Research article",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Waits over about ten seconds need a sense of how much is done. Counting steps and giving a rough, slightly generous time works better than false precision, and people should be able to stop.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Progress indicators",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/progress-indicators",
+     "product": "Human Interface Guidelines",
+     "publisher": "Apple",
+     "howUsed": "Prefers a bar that fills when the length is known, switching to it once it can be worked out. It should advance evenly, explain stalls, and warn if stopping loses progress.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Troubleshoot import errors",
+     "url": "https://knowledge.hubspot.com/import-and-export/troubleshoot-import-errors",
+     "product": "HubSpot",
+     "publisher": "HubSpot",
+     "howUsed": "After an import, a summary gives rows imported, created and updated, and a table lists what failed and why. The affected rows can be viewed and downloaded.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Runs in about 45 seconds instead of minutes. Failed rows can be corrected in the result itself, and stopping offers to reverse what was done. The file and rows are made up on the page.",
+   "whenToUse": [
+    "Imports, exports and bulk edits that take more than about ten seconds",
+    "Jobs made of many items where a few may fail"
+   ],
+   "whenNotToUse": [
+    "Waits of a second or two: show it on the button",
+    "File uploads with their own pause and resume: use an upload queue",
+    "Jobs that run overnight: send a message when done"
+   ],
+   "controls": [
+    {
+     "input": "Tap Start",
+     "does": "Begin the job"
+    },
+    {
+     "input": "Go to any other page",
+     "does": "Shrink progress to the header chip"
+    },
+    {
+     "input": "Tap the chip",
+     "does": "Come back to the job"
+    },
+    {
+     "input": "Tap Stop",
+     "does": "Pause and choose what happens to finished rows"
+    },
+    {
+     "input": "Tab, Enter",
+     "does": "Reach every action"
+    }
+   ],
+   "portingNotes": "Web: run it on the server and poll or stream counts; role=progressbar with aria-valuetext. iOS: BGContinuedProcessingTask with a Live Activity. Android: WorkManager with a progress notification. Give each row its own result so a retry touches only failures.",
+   "tasks": [
+    "Get the new figures in, and do something useful elsewhere in the system while it runs",
+    "Find out which lines went wrong and correct one of them",
+    "Halfway through you realise it is the wrong spreadsheet. Get everything back to how it was",
+    "Judge whether you have time to make tea before it is done"
+   ],
+   "buildNotes": "ON-SCREEN COPY IS IN CURLY QUOTES. Scenario: Northgate Timber, a fictional builders' merchant. Left menu: “Products”, “Prices”, “Suppliers”. Page “Prices” with a ready file: “january-prices.csv, 1,240 rows” and “Start update”. The Products page is a plain table of about 15 items, so there is something real to do while waiting.\nSTAGES: 1 “Checking the file” with a moving bar and no number, 3 seconds. 2 “Updating prices”, “412 of 1,240”, bar with true proportion. Time left appears only after 5 seconds of data, in words: “About 2 minutes left”, “Less than a minute left”; it may fall but must not jump up by more than one step. Demo runs about 45 seconds in all; scale the words to the pretend length. 3 “Finishing up”, 2 seconds.\nSTALL: around row 800 it holds for 6 seconds. After 3 seconds without movement the line becomes “Still working. This part is slower.” The bar never goes backwards and never sits at 100% while work remains.\nLEAVING: any menu item keeps the job running. A chip in the header shows “Prices 33%”, is a button, and turns into “Prices updated, 23 to check” when done and stays until opened. Say once under the bar: “You can leave this page. We will tell you when it is done.”\nSTOP: pauses at once and asks in place, not in a dialog: “Stopped at 412. Those prices have already changed.” with “Carry on”, “Keep the 412”, “Put them back”. Putting back runs a short bar of its own and ends “All prices are as they were.”\nRESULT: “1,217 prices updated” and below “23 need a look”. A table of the 23, grouped by reason: “No price given”, 14; “Code not found”, 8; “Price is not a number”, 1. Each row: line number, code, item, what the file said, and an edit field. Fixing rows enables “Update these 3”, which runs only those. Also “Download the 23”. The considered detail: the result leads with what worked and never calls a mostly good job a failure.\nSTATES: nothing started; one row file (“1 price updated”, no bar if under a second); all good (“1,240 prices updated”, no second section); all failed (“No prices were changed.” with the single reason); long names such as “Cedar shiplap cladding, tongue and groove, 19 x 150 x 4800 mm, unsorted grade” cut in the middle with full text on focus and hover; connection lost: “Lost touch with the update. It is still running.” and it reconnects (real offline event).\nKEYBOARD: focus moves to the progress heading on start. role=progressbar with value text “412 of 1,240”. Announce at 25, 50 and 75 percent, on stall and at the end, never per row. In the results table Tab goes field to field; Enter in a field moves down.\nLOOK: dense-pro: 13px text, 32px rows, tabular figures, thin 6px bar, neutral greys, one accent.\nRESPONSIVE: under 700px the menu becomes a top row, results become cards with label and field, targets 44px, chip drops to icon and percent.\nPREVIEW: starts at 60 percent, chip appears during a page change, returns to the result.",
+   "related": [
+    "resumable-upload-queue",
+    "notification-centre"
+   ],
+   "simulates": "",
+   "inspiration": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "consequence-confirm-dialog",
+   "name": "Consequence Confirm Dialog",
+   "level": "component",
+   "formFactors": [
+    "phone",
+    "desktop"
+   ],
+   "category": "overlay",
+   "domains": [
+    "education",
+    "sports"
+   ],
+   "styles": [
+    "native-ios"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard"
+   ],
+   "summary": "Before you do something you cannot take back, see who it affects and what it costs, then choose between two clear verbs.",
+   "description": "Instead of asking whether you are sure, the dialog states what will happen, using real numbers from this very item. The buttons name the two outcomes, so they make sense without reading the rest. The safe choice has focus. If nobody would be affected, it does not ask at all: it does the thing and offers Undo, so people do not learn to press through without reading.",
+   "aka": [
+    "confirmation dialog",
+    "confirm modal",
+    "are you sure dialog",
+    "delete confirmation",
+    "destructive action alert",
+    "alert dialog",
+    "cancel confirmation",
+    "warning dialog"
+   ],
+   "tags": [
+    "destructive",
+    "alertdialog",
+    "plain-language",
+    "undo-when-possible",
+    "button-labels"
+   ],
+   "sources": [
+    {
+     "title": "Confirmation dialogs can prevent user errors, if not overused",
+     "url": "https://www.nngroup.com/articles/confirmation-dialog/",
+     "product": "Research article",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Keep these for serious actions, say exactly what is about to happen to which item, name the outcome on each button instead of yes and no, and offer undo where possible.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Alerts",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/alerts",
+     "product": "Human Interface Guidelines",
+     "publisher": "Apple",
+     "howUsed": "Alerts are for uncommon destructive actions that cannot be undone, not for everyday ones that can. Titles are specific and buttons use verbs that describe the result.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Alert and Message Dialogs Pattern",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C",
+     "howUsed": "A modal that interrupts to get a response uses the alertdialog role, is labelled by its title and is described by the message it contains.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Apple asks for a button titled Cancel. Here the action is itself a cancellation, so that word would mean two things and both buttons name an outcome instead. Texts and refunds are simulated.",
+   "whenToUse": [
+    "The action cannot be undone and affects other people, money or work",
+    "The consequence depends on the item, so real numbers help"
+   ],
+   "whenNotToUse": [
+    "Anything that can be undone: do it and offer Undo",
+    "Destroying a whole account or project: ask for the name to be typed",
+    "Several choices of equal weight: use a menu or a page"
+   ],
+   "controls": [
+    {
+     "input": "Tap Call off class",
+     "does": "Ask first if anyone is booked, otherwise do it with Undo"
+    },
+    {
+     "input": "Tab / Shift+Tab",
+     "does": "Move inside the dialog only"
+    },
+    {
+     "input": "Enter or Space",
+     "does": "Press the focused button"
+    },
+    {
+     "input": "Escape or tap outside",
+     "does": "Close it and change nothing"
+    }
+   ],
+   "portingNotes": "Web: dialog element with showModal and role=alertdialog. SwiftUI: .alert when it fits in two lines, otherwise a sheet with .medium detent. Compose: AlertDialog. Fetch the numbers before opening, and check them again on the server when confirmed.",
+   "tasks": [
+    "A teacher is ill. Deal with the biggest group and know exactly who hears about it",
+    "Start to scrap a group, get cold feet, and make sure nobody was bothered",
+    "Scrap a group that no one has joined, then bring it back",
+    "It breaks at the last step. Work out whether any parents were told"
+   ],
+   "buildNotes": "ON-SCREEN COPY IS IN CURLY QUOTES. Scenario: Kestrel Swim School, a fictional phone app for the office. Screen “This week”, a grouped list: “Thursday 31 December”: “Tadpoles, 4:15 pm”, 11 booked, with Coach Imogen; “Dolphins, 5:00 pm”, 1 booked; “Friday 1 January”: “Adult beginners, 7:00 pm”, 0 booked; “Saturday 2 January”: “Parent and baby splash with gentle water confidence, 9:00 am”, 8 booked. Tapping a row opens its detail with facts, a list of swimmers and, last, a red text button “Call off class”.\nDIALOG for Tadpoles: title “Call off Tadpoles on Thursday?”. Three short lines, each with a small icon: “11 families get a text straight away”, “£132.00 goes back to their cards in 3 to 5 days”, “Bookings cannot be brought back”. A quiet “See the text” opens the exact wording in place: “Hello from Kestrel. Tadpoles on Thursday at 4:15 pm is not running. We have refunded £12.00.” Buttons stacked: “Call off and text 11 families” (destructive style), “Keep the class”.\nONE: “1 family gets a text straight away”, “£12.00 goes back to their card”; the button says “Call off and text 1 family”. NONE: no dialog. The class is struck through in the list with “Called off” and a bottom message “Adult beginners called off” with “Undo” that stays until the next action. That difference is the considered detail.\nLONG NAME: title wraps to three lines at most and the buttons never leave the screen; the middle scrolls if needed.\nLOADING: numbers are fetched when the detail opens. If not ready, show “Checking who is booked” in place of the lines and keep the destructive button unavailable; never show a dialog with missing numbers. WORKING: both buttons hold still, the first shows a spinner and “Calling off”; no closing by tapping outside.\nFAILED (Dolphins, first try): the dialog stays with “The class is still on. No one was texted.” and “Try again”. CHANGED (Parent and baby): someone books while it is open; on confirming, the lines update to 9 with “1 more family just booked” and it asks once more.\nDONE: return to the detail with “Called off. 11 families texted at 10:42.” kept on the page, not in a passing message.\nKEYBOARD: role=alertdialog, labelled by the title, described by the lines. Focus starts on “Keep the class”. Focus stays inside; Escape and tapping outside keep the class; focus returns to the button that opened it, or to the detail heading if that button is gone. No default Enter action.\nLOOK: native-ios: grouped inset list, 17px text, sheet with 20px corners rising 260ms, dimmed page. Original icons.\nRESPONSIVE: phone uses a bottom sheet with full-width 50px buttons; over 700px a centred 420px dialog with buttons in a row, safe choice at the left. With reduced motion, fade only.\nPREVIEW: detail screen, sheet rises, text wording opens, the safe choice is pressed.",
+   "related": [
+    "type-to-confirm-delete",
+    "undo-toast-stack",
+    "edible-exit-confirm"
+   ],
+   "simulates": "",
+   "inspiration": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "no-access-page",
+   "name": "No Access Page",
+   "level": "pattern",
+   "formFactors": [
+    "desktop",
+    "phone"
+   ],
+   "category": "feedback-status",
+   "domains": [
+    "security",
+    "productivity"
+   ],
+   "styles": [
+    "organic",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard"
+   ],
+   "summary": "Hit a page you are not allowed to see, find out why, ask the right person in one step, and get told when you are in.",
+   "description": "A locked page that is not a dead end. It says which account you are using, since the wrong account is a common cause, and who can let you in. Asking takes one press, with an optional line saying why. The page remembers that you asked, so coming back shows where things stand. It opens by itself once someone says yes.",
+   "aka": [
+    "permission denied",
+    "403 page",
+    "request access",
+    "access denied",
+    "you need permission",
+    "unauthorized page",
+    "forbidden page",
+    "ask for access"
+   ],
+   "tags": [
+    "403",
+    "permissions",
+    "request-access",
+    "wrong-account",
+    "pending-state"
+   ],
+   "sources": [
+    {
+     "title": "Sharing and permissions",
+     "url": "https://www.notion.com/help/sharing-and-permissions",
+     "product": "Notion",
+     "publisher": "Notion",
+     "howUsed": "Someone who opens a page they cannot see can send a request from that page. People with rights over it are told and can accept or refuse.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Empty states pattern",
+     "url": "https://carbondesignsystem.com/patterns/empty-states-pattern/",
+     "product": "Carbon",
+     "publisher": "IBM",
+     "howUsed": "Separates first use, no results and error or permission cases. Each gets a short title, a plain reason and one useful next step, and the empty state replaces the table it stands in for.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Error message",
+     "url": "https://design-system.service.gov.uk/components/error-message/",
+     "product": "GOV.UK Design System",
+     "publisher": "Government Digital Service",
+     "howUsed": "Says permission problems should not be shown as a field error but on their own page that explains the problem and what to do next, and advises against words like forbidden.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Adds the account check, the remembered request and the page opening on approval. The owner's answer is simulated: yes after 10 seconds for one page, no for another. No real sign-in takes place.",
+   "whenToUse": [
+    "Shared links that reach people without permission",
+    "Parts of a product limited by role"
+   ],
+   "whenNotToUse": [
+    "Signed-out visitors: send them to sign in and bring them back",
+    "When even the existence of the page is private: show a not found page",
+    "A single button that is off limits: explain it next to the button"
+   ],
+   "controls": [
+    {
+     "input": "Tap Ask to see it",
+     "does": "Send the request"
+    },
+    {
+     "input": "Add a reason",
+     "does": "Include a short note, optional"
+    },
+    {
+     "input": "Tap Use another account",
+     "does": "Switch and check again at once"
+    },
+    {
+     "input": "Enter in the note",
+     "does": "New line; Cmd/Ctrl + Enter sends"
+    }
+   ],
+   "portingNotes": "Web: return 403 and render this inside the normal page frame so navigation still works. Never include the page's title or contents unless policy allows it. SwiftUI: ContentUnavailableView with actions. Compose: a full-screen state. Keep one open request per person and page on the server.",
+   "tasks": [
+    "A colleague sent you a link that is blocked. Get in, and explain it is for Friday's meeting",
+    "You suspect you are logged in with your personal login. Fix that",
+    "Return later and find out whether you have been answered, without pestering anybody twice",
+    "You are turned down. Find something useful to do next"
+   ],
+   "buildNotes": "ON-SCREEN COPY IS IN CURLY QUOTES. Scenario: Moss & Alder Garden Trust, a fictional charity's shared workspace. The normal top bar stays usable: “Home”, “Plans”, “People”, account button. The locked page sits where the content would be.\nMAIN STATE: heading “You need permission to see this”. Line “Only people added by Rosalind Achebe can view it.” Account line with initials: “You are using wren.ito@mossandalder.example” and “Use another account”. A box “Why do you need it? (optional)”, 200 characters, count shown only in the last 30. Button “Ask to see it”. Below, quieter: “Go to Home”. Do not show the page's name: the server may not want it known.\nSENDING: spinner on the button after 200ms, text kept. FAILED (first try only): “Your request did not go. Nothing you wrote is lost.” with “Try again”. SENT: the form is replaced in the same place by “Asked at 10:42” and “Rosalind usually replies within a day. We will email you.”, the note as sent, and “Take back request”. Reloading or coming back shows this same state from local storage: this is the considered detail, one request and never a pile. After a pretend day, show “Send a reminder” once.\nYES: 10 seconds after asking, the page changes to “Rosalind let you in” and opens the document after 1.5 seconds, or at once with “Open it”; if the person is typing or focused elsewhere, wait for the press. The document is a simple planting plan: “Spring beds 2027” with six plant rows.\nNO: reached from the second entry in Plans: “Rosalind said no this time”, her words “This one has staff pay in it. The summary has what you need.” and a link “Open the summary” that works.\nACCOUNT: choosing another opens a small list of two: “wren.ito@mossandalder.example” and “wren@homepost.example”. Picking one checks again: “Checking” then the right result. Start signed in with the home address when opened from the third entry in Plans, so switching fixes it without asking anybody.\nWHO: one owner by name; several: “Rosalind Achebe, Teo Lindqvist or 3 others can add you.”; none left: “Ask a workspace admin” and the request goes there; very long names wrap, and email addresses break after the @ and never overflow.\nTONE: no blame, no code numbers, no warning red, no padlock picture filling the page.\nLOOK: organic and minimal: soft green-grey, rounded shapes, one small hand-drawn gate in SVG, plenty of space, one column 480px wide placed in the upper third.\nKEYBOARD: focus goes to the h1 on arrival (it is a page change). Order: account, note, main button, other links. After sending, focus moves to the “Asked” heading. The yes or no arrives politely in a live region.\nRESPONSIVE: under 600px one column with 20px sides, buttons full width at 48px, account address on its own line.\nPREVIEW: main state, request sent, permission arrives, the plan opens.",
+   "related": [
+    "inline-message",
+    "scan-or-type-tv-sign-in"
+   ],
+   "simulates": "",
+   "inspiration": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "sourced",
+   "id": "session-expiring-dialog",
+   "name": "Session Expiring Dialog",
+   "level": "pattern",
+   "formFactors": [
+    "phone",
+    "desktop"
+   ],
+   "category": "overlay",
+   "domains": [
+    "government",
+    "education"
+   ],
+   "styles": [
+    "material",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard"
+   ],
+   "summary": "Get a calm warning before you are signed out, stay with one tap, and lose nothing even if you were away too long.",
+   "description": "After a spell with no activity, a dialog says how long is left and that your answers are stored. One press carries on. If nobody is there it signs you out safely, then a plain page says what was kept and brings you back to the same question. It never appears while you are typing, and the time is worked out from the clock, so a sleeping phone does not fool it.",
+   "aka": [
+    "session timeout",
+    "session timeout modal",
+    "inactivity warning",
+    "are you still there",
+    "auto logout warning",
+    "idle timeout",
+    "session expired page",
+    "stay signed in"
+   ],
+   "tags": [
+    "timeout",
+    "countdown",
+    "security",
+    "return-to-place",
+    "multi-tab"
+   ],
+   "sources": [
+    {
+     "title": "Timeout modal",
+     "url": "https://service-manual.ons.gov.uk/design-system/components/timeout-modal",
+     "product": "ONS Design System",
+     "publisher": "Office for National Statistics",
+     "howUsed": "Warns at least 60 seconds before the end with one button to continue. A hidden timer is read out every 15 seconds, and the true end time is checked with the server in case another tab extended it.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Understanding SC 2.2.1: Timing Adjustable",
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html",
+     "product": "WCAG 2.2",
+     "publisher": "W3C",
+     "howUsed": "One accepted way to meet the rule is to warn before time runs out and give at least 20 seconds to extend with a simple action, at least ten times over.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Understanding SC 2.2.6: Timeouts",
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/timeouts.html",
+     "product": "WCAG 2.2",
+     "publisher": "W3C",
+     "howUsed": "People should be told at the start how long they may be inactive before data is lost, unless it is kept for more than 20 hours.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Times are shortened: the warning comes after 15 idle seconds and lasts 60. Adds the signed-out page and the return to the same question. Signing in again is one button with no real credentials.",
+   "whenToUse": [
+    "Services with personal or financial details that must end idle sessions",
+    "Long forms that people start, leave and return to"
+   ],
+   "whenNotToUse": [
+    "Products where a long session is safe: do not time people out",
+    "People who are plainly active: extend quietly instead",
+    "Short tasks that keep nothing private"
+   ],
+   "controls": [
+    {
+     "input": "Type, tap or scroll",
+     "does": "Counts as being here; time extends silently"
+    },
+    {
+     "input": "Tap Carry on, or Escape",
+     "does": "Stay and return to where you were"
+    },
+    {
+     "input": "Tap Sign out now",
+     "does": "Leave at once, answers kept"
+    },
+    {
+     "input": "Tab / Shift+Tab",
+     "does": "Move between the two buttons"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "Web: dialog element, an absolute end time from the server, BroadcastChannel so one tab's reply closes the dialog in all. SwiftUI: scenePhase plus an alert, and re-check on foreground. Compose: Lifecycle ON_RESUME plus AlertDialog. Save the draft on the server before ending the session.",
+   "tasks": [
+    "Wander off briefly, return before it is too late, and pick up the thought you were writing",
+    "You were gone far too long. Get to the same spot and check your writing survived",
+    "You are on a shared computer and must go this second. Make sure the next person sees nothing of yours"
+   ],
+   "buildNotes": "ON-SCREEN COPY IS IN CURLY QUOTES. Scenario: the fictional Wexmoor Council, “Apply for a school place”. Page shows “Question 4 of 7”, heading “Is there anything we should know about your child?”, a text box with a part-written answer (“Leila has a nut allergy and is happiest when”), “Back” and “Continue”. Under the heading, once, at the start: “If you leave this for 15 minutes we will sign you out. We keep your answers for 30 days.” Sign-out link in the header with the name “Farah Siddiqui”; long-name case “Alexandrina Montgomery-Szczepanska” wraps to a second line.\nTIMING: any key, tap or scroll resets the idle time without showing anything, at most one keep-alive every 10 seconds. After 15 idle seconds (standing in for 13 minutes) the dialog opens with 60 seconds left. The considered detail: it never opens during typing or within 3 seconds of the last key, and time left is end time minus now, checked again on visibilitychange, so waking a phone goes straight to the right state.\nDIALOG: title “Do you need more time?”, body “You will be signed out in 1 minute to protect your details. Your answers are saved.”, buttons “Carry on” (main) and “Sign out now”. Visible time: “1 minute”, then “45 seconds”, “30 seconds”, “15 seconds”, then each second from 10. No red, no flashing, no ring. The page title becomes “45 seconds left, Wexmoor Council” so it shows in the tab.\nCARRYING ON: brief “One moment” if over 300ms, then close and put focus and caret exactly where they were. If it fails once (second time only): “We could not reach the service. Trying again.” and the countdown pauses for up to 10 seconds; if it still fails, treat as signed out.\nOTHER TAB: use BroadcastChannel; carrying on in one closes it in all, signing out in one signs out all.\nSIGNED OUT PAGE replaces the content, so nothing personal stays on screen or in the back history: “You have been signed out”, “You were away for a while, so we closed your application to protect it. Your answers up to question 4 are saved until 27 January.”, button “Sign in and go back to question 4”. It returns with the text and a short line “Welcome back. Everything is here.” If the person chose to leave: heading “You are signed out” and “It is safe to close this page.” Answer not saved because the last save failed: say so plainly, “Your last sentence was not saved.”\nSTATES: active, warning, extending, extend failed, signed out by time, signed out by choice, returned.\nKEYBOARD: modal dialog; focus starts on Carry on; Tab stays inside; Escape carries on; tapping outside does nothing. Screen readers hear the title and body once, then the time every 15 seconds from a hidden polite region; the visible digits are aria-hidden. On signed out, focus goes to the h1.\nLOOK: material and minimal: tonal surface, 28px dialog corner, filled main button with a text button beside it, large readable form type (18px), calm blue-grey accent.\nRESPONSIVE: phone: centred card with 24px margins, stacked full-width 48px buttons; over 600px: 440px dialog, buttons at the lower right. Must fit at 200% text without cutting off a button.\nPREVIEW: form, dialog opens at 45 seconds, Carry on is pressed, caret returns. Loop.",
+   "related": [
+    "page-banner",
+    "one-time-code-slots",
+    "saved-indicator"
+   ],
+   "inspiration": "",
+   "created": "2026-12-28"
+  }
+ ]
+}

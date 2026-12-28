@@ -1,0 +1,15 @@
+# Decisions by the owner
+
+All from 2026-12-28, the first day. The reason settles the cases nobody thought of.
+
+- **Agents choose, people only look.** The site is there for a person to see whether they want their agents to use this library. No text or button that asks people to try, compare, copy or choose. No code exports or framework versions either: agents write their own from the behaviour.
+- **The home page is the light gallery with every component on it**, light for everybody unless they pick dark. An approved design is never replaced without showing the new one first. It happened once, and the owner had to ask for the old one back.
+- **Nothing is deleted for being fancy or niche.** Deleting 76 such pieces was considered and rejected. Score them low, so that they sink.
+- **Most valuable next thing first.** A missing, useful type beats an 11th option for a covered one, but extra options still get a turn. When the obvious things are done the order is a matter of judgement: decide, do not ask.
+- **Research and invent, always both.** Look at real products, and add our own idea where they all still do it badly.
+- **What is built for desktop also gets versions for other devices**, those that make sense.
+- **The owner should not have to correct the course.** Hours once went into research and specialist pieces while not one normal component existed. Judge by what is live, not by the plan.
+- **Many sub-agents at once are welcome**, no need to ask. Push to `main` as you go.
+- **The skill asks its questions once** and saves the answers in the user's own `AGENTS.md` and `CLAUDE.md`. Effort fits the task; in doubt, what the user asks for.
+- **The yardstick is Tailwind Plus:** the owner used it, liked it and found it far too small. It may be read for missing ideas. Its designs, code, pictures and texts are licensed and never go in here.
+- **The name is handfeel-ui-library**, never plain "Handfeel" in new text. The markers `handfeel:component:*` in the demos and the temporary names in `scripts/lib/live.mjs` still have the old name. Rename them in one go, when no agent is building.

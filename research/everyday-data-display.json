@@ -1,0 +1,1708 @@
+{
+ "territory": "everyday-data-display",
+ "candidates": [
+  {
+   "id": "sortable-table-with-bulk-select",
+   "name": "Sortable Table with Bulk Select",
+   "origin": "sourced",
+   "level": "component",
+   "summary": "Sort a list of records by any column, tick the ones you want and act on all of them at once.",
+   "description": "A plain table of records. Clicking a heading sorts, clicking again reverses. Ticking a row swaps the bar above the table for the actions that apply to the ticked rows, in the same space, so nothing below it jumps. Ticks belong to the record and survive sorting and moving between pages.",
+   "formFactors": [
+    "desktop",
+    "tablet"
+   ],
+   "category": "data-display",
+   "domains": [
+    "finance",
+    "productivity"
+   ],
+   "styles": [
+    "dense-pro",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "hover",
+    "keyboard",
+    "scroll"
+   ],
+   "aka": [
+    "data table",
+    "sortable table",
+    "bulk actions table",
+    "multi-select table",
+    "select all rows",
+    "batch actions",
+    "admin table",
+    "data grid"
+   ],
+   "tags": [
+    "bulk-action",
+    "sorting",
+    "select-all",
+    "undo",
+    "pagination"
+   ],
+   "sources": [
+    {
+     "title": "Sortable Table Example",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C",
+     "howUsed": "Puts a real button inside each sortable header and makes it fill the whole header cell, so the words and the arrow are one target. Only the sorted column carries aria-sort, and columns that can be sorted but are not get a differently shaped mark.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Data table: usage",
+     "url": "https://carbondesignsystem.com/components/data-table/usage/",
+     "product": "Carbon Design System",
+     "publisher": "IBM",
+     "howUsed": "Row checkboxes have two states and the header one has three. Choosing any row brings up a bar of group actions at the top of the table, with a cancel button to leave. Column headings sort up or down, and slow data shows skeleton rows instead of a spinner.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Delete messages in Gmail",
+     "url": "https://support.google.com/mail/answer/7401",
+     "product": "Gmail",
+     "publisher": "Google",
+     "howUsed": "The box at the top ticks only the current page. A line above the list then states how many are ticked and offers a link to extend that to every conversation in the inbox, so the wider reach is always a separate step.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Data Tables: Four Major User Tasks",
+     "url": "https://www.nngroup.com/articles/data-tables/",
+     "product": "NN/g research articles",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Names finding, comparing, editing and acting on records as the core jobs of a table. Recommends a first column people can read, not a system ID, and checkboxes with a set of actions near the table when several records need the same thing.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "",
+   "differsFromSource": "Forty-eight invented invoices held in the page, with sorting and paging done locally and a short fake delay on group actions. No filters, column chooser or column resizing: those are separate parts.",
+   "whenToUse": [
+    "People work through a set of similar records and often do the same thing to several",
+    "Every record has the same few facts and people compare them"
+   ],
+   "whenNotToUse": [
+    "Fewer than about five records, where a simple list with one button each is quicker",
+    "People need to type into the cells: use an editable table",
+    "Records are mostly prose or pictures"
+   ],
+   "controls": [
+    {
+     "input": "Click a column heading",
+     "does": "Sorts by it; click again to reverse"
+    },
+    {
+     "input": "Click a checkbox",
+     "does": "Ticks that row"
+    },
+    {
+     "input": "Shift+click a checkbox",
+     "does": "Ticks everything between it and the last one"
+    },
+    {
+     "input": "Heading checkbox",
+     "does": "Ticks or clears this page, then offers every page"
+    },
+    {
+     "input": "Tab, Space, Enter",
+     "does": "Moves through headings, checkboxes and actions, and uses them"
+    },
+    {
+     "input": "Escape",
+     "does": "Clears all ticks"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI Table on macOS and iPadOS has selection and sortOrder built in. On the web keep a native <table> with <caption>, buttons in <th> and aria-sort; add TanStack Table or similar only when columns must be configured. Store ticks as a set of record ids, never row positions.",
+   "tasks": [
+    "Work out who owes you the most money, then chase the three biggest debts in one go",
+    "You picked one shop too many: leave it out without starting again",
+    "Tell the system that every single debt, not just the ones you can see, should go in a spreadsheet",
+    "You dealt with the wrong ones: put them back how they were"
+   ],
+   "related": [
+    "selection-sum-status-bar",
+    "undo-toast-stack",
+    "table-that-becomes-cards",
+    "status-chips"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "SCENARIO: the bookkeeper at a fictional cheese wholesaler, \"Fennel & Rye Dairy\", on the unpaid invoices page. Dense but calm: 44px rows, 14px text, tabular figures, hairline dividers, no zebra stripes, one accent colour. LAYOUT: page heading \"Invoices\" with the count \"48 unpaid\"; a 48px bar; the table; a footer \"1 to 12 of 48\" with \"Previous\" and \"Next\". COLUMNS: checkbox (whole 44px cell is the target), \"Customer\" (left, the row header), \"Invoice\" (FR-2207 and so on), \"Due\" (date, with \"12 days late\" beneath in --bad where late), \"Status\" (Not due, Overdue, Disputed), \"Amount\" (right aligned, two decimals). CONTENT: Alma's Corner Deli 1,284.50; Pickett & Daughters 312.00; The Low Door 2,960.75; Bridgewater Primary School Kitchen 88.20; Oxbow Hotel 4,118.00; a deliberately long one, \"The Worshipful Company of Millers and Bakers Catering Trust (Northern Branch)\", 640.00; one invoice with no due date, shown as \"Not set\"; one credit of -45.00. Default order: Due, oldest first. SORTING: the whole heading cell is a button; the sorted column shows a solid arrow; the others show a faint two-way mark on hover and focus. First click uses the useful direction: words A to Z, dates oldest first, money largest first. Missing values always go last in both directions. Sort is stable. Going to page 1 on sort is right; losing ticks or keyboard focus is not. SELECTING: tick one and the bar changes in place from search and \"Export\" to \"1 selected\", \"Send reminder\", \"Mark as paid\", \"Export\", \"Clear\". Same height, so rows never move. When the whole page is ticked, a line under the bar says \"All 12 on this page are selected. Select all 48 unpaid invoices\". When ticks exist on other pages, say \"5 selected, 2 on other pages\". The heading checkbox shows the mixed state. THE CONSIDERED DETAIL: the group buttons describe exactly what will happen, for example \"Send 3 reminders\", and a row that cannot take the action is not silently skipped: \"Send 2 reminders (1 has no email)\". ACTIONS: button shows progress for 700ms, rows update, a message says \"3 marked as paid\" with \"Undo\" for 10 seconds. If one in three fails, the two succeed, the failed one stays ticked and the message names it. NONE: \"Nothing unpaid. Everything is up to date.\" ONE: heading checkbox still works; footer hides. LOADING: keep headings, show 8 grey rows only if the wait passes 400ms. ERROR: headings stay, body says \"We could not load your invoices\" with \"Try again\". NARROW: below 760px hide Invoice then Status, never Customer or Amount; below 560px hand over to the card layout described in table-that-becomes-cards. KEYBOARD: natural tab order, Space ticks, Shift+Space extends, Escape clears; announce \"Sorted by amount, largest first\" and \"3 selected\" politely, not per row. PREVIEW: sorted by Amount with three rows ticked and the action bar visible. STATES FOR REVIEW: every state above must be reachable by using the page; also accept ?state=none|one|many|loading|error in the URL so testers can open one directly, with no visible switch for it on screen."
+  },
+  {
+   "id": "table-that-becomes-cards",
+   "name": "Table That Becomes Cards",
+   "origin": "sourced",
+   "level": "component",
+   "summary": "Read the same bookings as a table when there is room and as labelled cards when there is not, without losing your place.",
+   "description": "One set of records with two shapes. The space the list actually has, not the device, decides which one shows. In card form each fact carries its own label, the least useful columns drop out first, and sorting moves from the headings into a small menu. The record you were on stays where it was when the shape changes.",
+   "formFactors": [
+    "desktop",
+    "phone",
+    "tablet"
+   ],
+   "category": "data-display",
+   "domains": [
+    "travel",
+    "productivity"
+   ],
+   "styles": [
+    "swiss",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard",
+    "scroll",
+    "drag"
+   ],
+   "aka": [
+    "responsive table",
+    "mobile table",
+    "table to cards",
+    "stacked table",
+    "collapsing table",
+    "container query table",
+    "table on phone"
+   ],
+   "tags": [
+    "responsive",
+    "container-query",
+    "side-panel",
+    "keeps-place"
+   ],
+   "sources": [
+    {
+     "title": "A Responsive Accessible Table",
+     "url": "https://adrianroselli.com/2017/11/a-responsive-accessible-table.html",
+     "product": "Worked example with code",
+     "publisher": "Adrian Roselli",
+     "howUsed": "Turns table rows into stacked blocks at a narrow width and prints each column name in front of its value. Warns that changing the CSS display type makes screen readers stop treating it as a table, and keeps a focusable scrolling region as the fallback.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Mobile Tables: Comparisons and Other Data Tables",
+     "url": "https://www.nngroup.com/articles/mobile-tables/",
+     "product": "NN/g research articles",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Reviews tables on phones: people lose track without visible headings, sideways scrolling needs an obvious cue such as a cut-off column, and letting people choose which data they see beats squeezing in every column.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Table",
+     "url": "https://designsystem.digital.gov/components/table/",
+     "product": "U.S. Web Design System",
+     "publisher": "U.S. General Services Administration",
+     "howUsed": "Offers a stacked variant that shows each row as a block on small screens, with the column name repeated beside every value, next to a separate horizontally scrolling variant.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "",
+   "differsFromSource": "Uses a container query and a draggable divider instead of the browser width, so the change can be seen on one screen. Explicit table roles are kept on the elements in both shapes.",
+   "whenToUse": [
+    "The same list must work on a phone and in a wide window",
+    "A table sits beside a panel that opens and closes",
+    "People look up one record at a time on small screens"
+   ],
+   "whenNotToUse": [
+    "People must compare numbers across many rows on a phone: keep the table and scroll it sideways with the first column fixed",
+    "More than about eight facts per record: show four and open the rest on tap"
+   ],
+   "controls": [
+    {
+     "input": "Click a row or card",
+     "does": "Opens it in the side panel"
+    },
+    {
+     "input": "Drag the divider, or Left/Right on it",
+     "does": "Changes how wide the list is"
+    },
+    {
+     "input": "Column headings or the sort menu",
+     "does": "Sort the list"
+    },
+    {
+     "input": "Escape",
+     "does": "Closes the panel and returns to the row"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "Web: container queries plus role=\"table\", \"row\" and \"cell\" set by hand so the meaning survives display: grid. SwiftUI: Table collapses to its first column in compact width, so give that column a compact layout. Compose: switch LazyColumn item layouts by window size class.",
+   "tasks": [
+    "How big is the group arriving at two o'clock?",
+    "Make the list as narrow as it goes and check you can still tell who owes something up front",
+    "Bring the largest crew to the top while space is at its tightest",
+    "See everything known about one of them, then get back to exactly where you were"
+   ],
+   "related": [
+    "sortable-table-with-bulk-select",
+    "two-line-list-rows",
+    "table-lens-grid"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "SCENARIO: the front desk of a fictional rowing-boat and canoe hire, \"Kestrel Lake Boats\", on a Saturday. Swiss look: strict grid, one grotesque typeface, black rules, a single red accent, no shadows, cards separated by rules not boxes. LAYOUT at 1200px: heading \"Saturday\" with \"23 bookings\", list on the left, side panel on the right when one is open, a 12px divider with a visible grip between them. COLUMNS in order of importance: \"Name\", \"Time\", \"Boat\", \"Party\", \"Deposit\", \"Phone\", \"Notes\". CONTENT: Ingrid Solberg 10:00 Canoe, 2, Paid; The Achterberg-Villanueva family reunion (second boat) 14:00 Rowing boat, 6, Unpaid; Tom Oyelaran 11:30 Kayak, 1, Paid; Priory Lane Scouts 13:00 Rafts, 18, Part paid; Mei Tan 15:30 Canoe, 2, Unpaid, and so on to 23. THREE SHAPES by width of the list itself: over 860px all seven columns; 600 to 860px drop Notes then Phone since both are in the side panel; under 600px cards. CARD: first line Name (bold, wraps to two lines) with Time at the right; second line Boat and \"6 people\"; third line \"Deposit\" with the value, shown in --bad only when Unpaid; the whole card is one 72px or taller target with one link inside. Never print a label for a value that explains itself, but always for ones that do not. Empty facts are left out of cards and shown as a dash with hidden text \"none\" in the table. THE CONSIDERED DETAIL: when the shape changes, the record at the top of the view (or the focused one) keeps its position on screen; work out its offset before and after and correct the scroll. The change is instant, with no reflow animation. SORT: headings are buttons in the table; in cards the same choices appear in one \"Sort by\" select, and the current order carries across. Opening a booking marks its row and pushes the list narrower, which is the natural way to see the change; closing with \"Close\" or Escape returns focus to that row. NONE: \"No bookings on Saturday\" with \"Add a booking\". ONE: same layout, no sort control. LOADING: three grey shapes that match the current layout. ERROR: keep the last list, dimmed, with \"Could not refresh. Showing 9:42\" and \"Try again\". On a phone (390px) cards only, and a booking opens full screen with a back button. KEYBOARD: Tab goes to each row's link; Up and Down also move between rows; the divider is a role=separator with arrow keys, 40px a step. Check at 200% zoom: it should become cards by itself. PREVIEW: slowly drag the divider so the table becomes cards and back, once every 6 seconds. STATES FOR REVIEW: every state above must be reachable by using the page; also accept ?state=none|one|many|loading|error in the URL so testers can open one directly, with no visible switch for it on screen."
+  },
+  {
+   "id": "editable-table",
+   "name": "Editable Table",
+   "origin": "sourced",
+   "level": "component",
+   "summary": "Change prices and stock counts right in the table, move with the arrow keys, and see at once what was saved.",
+   "description": "A small grid you can type in. One click or the first keystroke starts editing, Enter saves and moves down, Escape puts the old value back. Each cell saves on its own and says so quietly. A value that does not make sense stays in the cell with a plain explanation next to it, never thrown away.",
+   "formFactors": [
+    "desktop"
+   ],
+   "category": "creation-editing",
+   "domains": [
+    "retail",
+    "productivity"
+   ],
+   "styles": [
+    "material",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard",
+    "type",
+    "hover"
+   ],
+   "aka": [
+    "editable data grid",
+    "inline editing table",
+    "spreadsheet table",
+    "edit in place table",
+    "cell editing",
+    "datagrid",
+    "airtable style grid"
+   ],
+   "tags": [
+    "autosave",
+    "validation",
+    "undo",
+    "paste",
+    "inline-edit"
+   ],
+   "sources": [
+    {
+     "title": "Grid (Interactive Tabular Data and Layout Containers) Pattern",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/grid/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C",
+     "howUsed": "Defines two modes. While moving, arrow keys go cell to cell. Enter, F2 or typing a character starts editing, and Escape goes back to moving and may undo what was typed. Cells that cannot be changed are marked read-only.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Data Grid Examples",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/grid/examples/data-grids/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C",
+     "howUsed": "A working list of transactions where descriptions are edited in the cell and the category comes from a small menu, using one tab stop for the whole grid and Home, End and Ctrl combinations for jumps.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Inline edit: usage",
+     "url": "https://atlassian.design/components/inline-edit/usage",
+     "product": "Atlassian Design System",
+     "publisher": "Atlassian",
+     "howUsed": "Switches a value between reading and editing in the same spot. Notes that saving on leaving the field is not obvious to people, that editable values need a visible hint that they can be changed, and that the two views should match in size and style.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Data Tables: Four Major User Tasks",
+     "url": "https://www.nngroup.com/articles/data-tables/",
+     "product": "NN/g research articles",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Says editing within the row suits narrow tables, that the row being edited must look different to stop accidental changes, and that people refer to neighbouring records while they type.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "",
+   "differsFromSource": "Nine invented products in the page, with saving simulated by a timer and one deliberate failure. No formulas, no fill handle, no column resizing: it is a table you can correct, not a spreadsheet.",
+   "whenToUse": [
+    "People often fix one or two values across many records",
+    "The rows are short and every value has a simple type"
+   ],
+   "whenNotToUse": [
+    "A record has many fields or long text: open a form",
+    "Changes need approval or must all succeed together: use one form with one save",
+    "Mostly read, rarely changed: a table with an edit button is safer"
+   ],
+   "controls": [
+    {
+     "input": "Arrow keys",
+     "does": "Move between cells"
+    },
+    {
+     "input": "Click, Enter, F2 or just type",
+     "does": "Start editing"
+    },
+    {
+     "input": "Enter / Tab",
+     "does": "Save and move down / right"
+    },
+    {
+     "input": "Escape",
+     "does": "Put the old value back"
+    },
+    {
+     "input": "Ctrl/Cmd+Z",
+     "does": "Undo the last saved change"
+    },
+    {
+     "input": "Paste",
+     "does": "Fills cells from a copied spreadsheet block"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "Web: role=grid with one tab stop and real inputs created only while editing; AG Grid or Handsontable if formulas are needed. SwiftUI: Table with TextField cells and @FocusState. Save per cell with an id and version so two people do not overwrite each other.",
+   "tasks": [
+    "The first green one has just gone up by fifty pence: correct that",
+    "You have counted four shelves: enter the new totals one after another without touching the mouse",
+    "You typed over the wrong one: get the old figure back",
+    "Enter a cost with a letter in it by accident and find out what is wrong"
+   ],
+   "related": [
+    "fill-by-example-column",
+    "sortable-table-with-bulk-select",
+    "undo-toast-stack"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "SCENARIO: the owner of a fictional yarn shop, \"Tansy & Thread\", doing the monthly stock check. Material feel: white surface, 52px rows, soft 4px corners, one accent, generous type at 15px. COLUMNS: \"Product\" (text), \"Colour\" (choice list with a swatch), \"In stock\" (whole number), \"Reorder at\" (whole number), \"Price\" (money), \"Value\" (worked out, read-only, muted, no hover outline). ROWS: Merino double knit / Moss / 14 / 6 / 7.50; Merino double knit / Oatmeal / 3 / 6 / 7.50; Lambswool aran / Slate / 22 / 8 / 6.25; Cotton 4-ply / Chalk / 0 / 10 / 4.80; Alpaca lace / Rust / 5 / 4 / 12.00; Sock wool / Harbour stripe / 17 / 12 / 9.40; Circular needles 4mm / none / 9 / 5 / 8.00; \"Hand-dyed Shetland and silk limited winter edition, 100g skeins\" / Heather / 2 / 2 / 24.00; Stitch markers / none / 31 / 10 / 3.20. Value = stock times price. A low stock count (at or under \"Reorder at\") shows a small mark and \"low\" in hidden text. EDITING: hover shows a hairline box and a text cursor on cells that can change; read-only cells show nothing. One click edits and selects the whole value; typing over a focused cell replaces it. The input is exactly the size of the cell so no column shifts. Numbers stay right aligned and open a numeric keypad on touch. Colour opens its list under the cell. SAVING: on leave or Enter, only if changed. The cell shows a thin bar at its lower edge while saving (hide it if under 300ms), then a tick that fades after 1.2s; the line above the table reads \"All changes saved\" or \"Saving\". VALIDATION: \"7,5o\" stays as typed, the cell gets a --bad outline and a note directly beneath, \"Use a number, like 7.50\"; the value is not saved, moving on is allowed, and a count appears above the table, \"1 cell needs fixing\", that jumps to it. Accept \"£7.5\", \"7,50\" and spaces and tidy them. Negative stock is refused with a reason; a price more than ten times the old one is saved but asks \"Was 7.50. Is 75.00 right?\". SAVE FAILS (once, on the fifth save): the new value stays, marked \"Not saved\", with \"Try again\"; never revert silently. THE CONSIDERED DETAIL: Ctrl/Cmd+Z works on saved changes, moves you to the cell it restored and says \"Price back to 7.50\". ADD: a quiet last row \"Add product\"; a half-filled new row is kept as a draft. DELETE from a row menu with \"Undo\". PASTE: a copied 2 by 3 block fills from the current cell, previews the outline first, and reports \"6 cells changed\" with one undo. NONE: \"No products yet\" with \"Add product\" and \"Paste from a spreadsheet\". LOADING: grey cells in real column widths. NARROW: below 700px the first column stays fixed and the rest scrolls sideways with a cut-off column as the cue; below 480px tapping a row opens a small form instead. KEYBOARD: one tab stop; Home, End, Ctrl+Home, Ctrl+End; Tab out when not editing. PREVIEW: a price being typed over, the tick, then Value updating. STATES FOR REVIEW: every state above must be reachable by using the page; also accept ?state=none|one|many|loading|error in the URL so testers can open one directly, with no visible switch for it on screen."
+  },
+  {
+   "id": "two-line-list-rows",
+   "name": "Two-Line List Rows",
+   "origin": "sourced",
+   "level": "component",
+   "summary": "Scan a list of names with one supporting line each, and tap anywhere on a row to open it.",
+   "description": "The everyday list row: a picture, a name, one line of detail and a short fact at the right. Names may wrap to two lines, details get cut, and times never do. The whole row is the target. Coming back from a record, the row you opened is briefly marked so your eye finds it again.",
+   "formFactors": [
+    "phone",
+    "tablet",
+    "desktop"
+   ],
+   "category": "data-display",
+   "domains": [
+    "health",
+    "productivity"
+   ],
+   "styles": [
+    "native-ios",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "scroll",
+    "keyboard"
+   ],
+   "aka": [
+    "list item",
+    "list view",
+    "table view",
+    "list row",
+    "contact list",
+    "two line list",
+    "resource list",
+    "item list"
+   ],
+   "tags": [
+    "whole-row-target",
+    "truncation",
+    "grouped-list",
+    "keeps-place"
+   ],
+   "sources": [
+    {
+     "title": "Lists and tables",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables",
+     "product": "Human Interface Guidelines",
+     "publisher": "Apple",
+     "howUsed": "Advises short row text, a layout that keeps names recognisable when space is tight, and feedback on selection that depends on whether the row opens something or switches on. A row can pair a small leading image with a brief label.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Data list: design guidelines",
+     "url": "https://www.patternfly.org/components/data-list/design-guidelines/",
+     "product": "PatternFly",
+     "publisher": "Red Hat",
+     "howUsed": "Treats each row as a container for formatted content and separates lists from tables: use a list when the facts vary from row to row, a table when clear columns help. Actions for one record stay on its row.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Structured list: usage",
+     "url": "https://carbondesignsystem.com/components/structured-list/usage/",
+     "product": "Carbon Design System",
+     "publisher": "IBM",
+     "howUsed": "Groups related content in simple rows for quick scanning, in read-only and selectable forms and two heights. Warns against nesting and against more than a few lines of text in a row.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "",
+   "differsFromSource": "One screen of a clinic's day with drawn animal pictures. Rows open a simple record page. Swipe actions are left out because they have their own entries.",
+   "whenToUse": [
+    "People look for one thing by name and open it",
+    "Each item has one main fact and one or two minor ones"
+   ],
+   "whenNotToUse": [
+    "People compare several facts across items: use a table",
+    "The picture is how people choose: use a grid of pictures",
+    "Each row needs three or more buttons"
+   ],
+   "controls": [
+    {
+     "input": "Tap a row",
+     "does": "Opens the record"
+    },
+    {
+     "input": "Up / Down, Enter",
+     "does": "Move between rows and open one"
+    },
+    {
+     "input": "Back, or Escape",
+     "does": "Returns to the same spot"
+    },
+    {
+     "input": "Pull or the refresh button",
+     "does": "Checks for changes"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI List with NavigationLink and .badge; UIListContentConfiguration.subtitleCell() in UIKit; Material ListItem in Compose. On the web use a real list of links, one link per row stretched over it, and put any extra control above that layer.",
+   "tasks": [
+    "Find out why the rabbit is coming in",
+    "See who is due straight after lunch, then return to where you were",
+    "One name is far too long to fit: find out the whole of it",
+    "The connection dropped partway: get the screen working again"
+   ],
+   "related": [
+    "edge-hugging-list-action",
+    "two-stage-swipe-triage",
+    "table-that-becomes-cards",
+    "avatar-stack"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "SCENARIO: a nurse at a fictional practice, \"Larkfield Vets\", looking at the day on a phone. Native iOS feel: large title \"Today\", inset grouped sections, 17px and 15px text, hairline dividers that start under the text and not under the picture. SECTIONS: \"Morning\" (6), \"Afternoon\" (7), \"No time given\" (1), with sticky section headings. ROW ANATOMY: 44px round picture drawn in SVG (dog, cat, rabbit, hen, tortoise) on a tint; first line the animal's name in semibold; second line owner and reason; at the right the time in tabular figures and a small chevron. ROWS: Biscuit, \"Nadia Rahman, booster\", 9:00; Mr Pickles, \"Owen Hughes, limping since Sunday\", 9:20; Juno, \"Clare Dunmore, stitches out\", 9:40; Clover (rabbit), \"Sam Whitlock, not eating\", 10:15; \"Princess Marmalade Buttercup the Third of Little Haddington\", \"The Fotheringay-Okonkwo household, weight check and new diet plan\", 13:30; Sheldon (tortoise), 14:00; Hen (no name given), 15:10. Row height 64px minimum, growing with text. RULES: name wraps to two lines then ends in an ellipsis; second line is one line and is cut at the end; the time never wraps, never shrinks and keeps its own column. With no picture show initials; with no second line centre the name and keep the height. One small dot plus the word \"New\" for a visit added since you last looked. TOUCH: the pressed tint appears after 80ms so scrolling does not flash rows, and is cancelled if the finger moves 10px. THE CONSIDERED DETAIL: open a row and come back, and the list is at the same scroll position with that row tinted for 900ms, fading, so you know where you were; keyboard focus returns there too. RECORD PAGE: name in full, \"Owner\", \"Reason\", \"Last seen\", \"Call owner\". NONE: \"No visits today. Next one is Thursday at 9:00\". ONE: no section headings. LOADING: six grey rows of the real height after 400ms. ERROR: \"Could not load today's visits\" with \"Try again\"; if older data exists show it with \"Updated 8:12\". LARGE TEXT: at 200% the time moves under the name and the picture stays 44px. WIDE: on tablet and desktop the same rows sit in a 380px left column with the record beside them, and the open row stays tinted. ACCESSIBILITY: a list per section, one link per row whose name reads \"Clover, 10:15, Sam Whitlock, not eating\". PREVIEW: gentle scroll, open the rabbit, return, tint fades. STATES FOR REVIEW: every state above must be reachable by using the page; also accept ?state=none|one|many|loading|error in the URL so testers can open one directly, with no visible switch for it on screen."
+  },
+  {
+   "id": "description-list",
+   "name": "Description List",
+   "origin": "sourced",
+   "level": "component",
+   "summary": "Read the key facts about one record as label and value pairs, and correct any one of them in place.",
+   "description": "A tidy two-column list: what it is on the left, what it says on the right. Missing facts are shown as missing, with a way to fill them in. Each line that can be changed has its own link, and changing it opens only that line. On a narrow screen the label sits above the value.",
+   "formFactors": [
+    "desktop",
+    "phone",
+    "tablet"
+   ],
+   "category": "data-display",
+   "domains": [
+    "education",
+    "kids"
+   ],
+   "styles": [
+    "paper",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard",
+    "type"
+   ],
+   "aka": [
+    "summary list",
+    "key value list",
+    "definition list",
+    "details list",
+    "record details",
+    "property list",
+    "dl element",
+    "detail view"
+   ],
+   "tags": [
+    "key-value",
+    "missing-data",
+    "edit-one",
+    "copy-value"
+   ],
+   "viewport": {
+    "w": 860,
+    "h": 760
+   },
+   "sources": [
+    {
+     "title": "Summary list",
+     "url": "https://design-system.service.gov.uk/components/summary-list/",
+     "product": "GOV.UK Design System",
+     "publisher": "Government Digital Service",
+     "howUsed": "Shows information as rows of a label, a value and an optional change link. Hidden text makes each link read as, for example, change name. Missing answers show a link to provide them, and row lines help people match a link to its row.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "<dl> HTML description list element",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dl",
+     "product": "MDN Web Docs",
+     "publisher": "Mozilla",
+     "howUsed": "Documents the native element for lists of terms and descriptions, commonly used for metadata, allowing several values for one label, and notes that screen readers announce it in different ways.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Inline edit: usage",
+     "url": "https://atlassian.design/components/inline-edit/usage",
+     "product": "Atlassian Design System",
+     "publisher": "Atlassian",
+     "howUsed": "Lets people switch one value from reading to editing without leaving the page, and recommends keeping the save and cancel buttons visible so unfinished typing is not lost or saved by surprise.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "",
+   "differsFromSource": "Editing happens in the row instead of on a separate page. Saving is simulated. Only four kinds of value are shown: short text, several values, a date and long text.",
+   "whenToUse": [
+    "Showing one record: a person, an order, a booking",
+    "Checking answers before sending them",
+    "Values are short and labels are known in advance"
+   ],
+   "whenNotToUse": [
+    "Several records of the same kind: use a table",
+    "People will change most of the values: open a form",
+    "There are only two facts: write a sentence"
+   ],
+   "controls": [
+    {
+     "input": "Change link on a row",
+     "does": "Opens just that row for editing"
+    },
+    {
+     "input": "Enter or Save",
+     "does": "Keeps the new value"
+    },
+    {
+     "input": "Escape or Cancel",
+     "does": "Puts the old one back"
+    },
+    {
+     "input": "Copy button",
+     "does": "Copies a value such as a phone number"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI LabeledContent inside a Form; Compose ListItem pairs in a Column. On the web use <dl> with a <div> around each <dt> and <dd>, and name every link after its row.",
+   "tasks": [
+    "Find out what this little one must never eat",
+    "Mum has a different mobile now: put the new one in",
+    "Nobody has written down who the family doctor is: fill that gap",
+    "You began altering the birthday by accident: leave it exactly as it was"
+   ],
+   "related": [
+    "editable-table",
+    "error-summary-jump-form",
+    "accordion"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "SCENARIO: a key worker at a fictional nursery, \"Hollin Lane Nursery\", opens one child's page. Paper look: warm white, a serif or display face for the child's name only, plain sans for everything else, hairline rules between rows, no boxes. LAYOUT: name \"Wilfred Amankwah-Price\" and the line \"Acorns room, started 4 September\"; then three headed groups, each a <dl>. \"About Wilfred\": \"Full name\", \"Known as\" (Wilf), \"Date of birth\" (12 March 2023, with \"3 years 9 months\" muted after it), \"Home language\" (English, Twi). \"Health\": \"Allergies\" (Sesame, egg: shown first in the group, bold, with a small warning mark and never cut short), \"Medicines\" (\"None\", a real answer, in normal text), \"GP\" (missing), \"Notes\" (a 60-word paragraph, three lines then \"Show more\"). \"Contacts\": \"Parent or carer\" twice, Abena Amankwah 07700 900142 and Jonathan Price 07700 900318, \"Can collect\" (three names), \"Updated\" (read-only). GRID: label column 200px, value column fluid to 60 characters, action column at the right; labels align to the first line of the value. Row padding 14px. EMPTY VERSUS NONE: a missing value reads \"Not given yet\" in muted italics with an \"Add\" link; \"None\" means somebody answered. Never show an empty cell or a lone dash. EDITING: \"Change\" turns only that row into a labelled field in the same position with the old value filled in, \"Save\" and \"Cancel\" beside it; other rows stay readable. Only one row edits at a time: if another is opened with unsaved text, keep both rather than lose any. After saving, the row returns to reading with a 1.5s tint and \"Saved\", and focus goes back to its link. SAVE FAILS: the field stays open with the text intact and \"Not saved. Check your connection and try again\". VALIDATION: a phone number with too few digits says so beneath the field. THE CONSIDERED DETAIL: phone numbers show a copy button on hover and focus, and always on touch, which gives \"Copied\" in place for 1.5s; numbers are also call links on phones. LONG CONTENT: an unbroken 60-character email wraps instead of pushing the page wide. NONE: a brand new record shows every label with \"Not given yet\" and one line at the top, \"8 things still to add\". LOADING: labels are printed at once, with grey bars where values will be. ERROR: \"We could not open this page\" with \"Try again\". NARROW, under 560px: label above value, link at the right of the label line, 48px targets. PRINT: links vanish, long text opens out. ACCESSIBILITY: link names read \"Change date of birth\". PREVIEW: the phone number row opening, changing and settling. STATES FOR REVIEW: every state above must be reachable by using the page; also accept ?state=none|one|many|loading|error in the URL so testers can open one directly, with no visible switch for it on screen."
+  },
+  {
+   "id": "stat-tiles",
+   "name": "Stat Tiles",
+   "origin": "sourced",
+   "level": "component",
+   "summary": "See the few numbers that matter today, and whether each one is better or worse than usual.",
+   "description": "A row of four figures with a plain label, a large number and one sentence of comparison. Colour follows meaning: less waste is good even though the arrow points down. A tile says when its number is old, missing or too new to compare, so nobody acts on a blank. Choosing a tile opens the days behind it.",
+   "formFactors": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "category": "data-viz",
+   "domains": [
+    "food",
+    "retail"
+   ],
+   "styles": [
+    "editorial",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "hover",
+    "keyboard",
+    "glance"
+   ],
+   "aka": [
+    "KPI cards",
+    "stat cards",
+    "metric tiles",
+    "KPI dashboard",
+    "scorecard",
+    "summary numbers",
+    "big number widget",
+    "dashboard cards"
+   ],
+   "tags": [
+    "comparison",
+    "good-or-bad",
+    "stale-data",
+    "at-a-glance"
+   ],
+   "viewport": {
+    "w": 1200,
+    "h": 620
+   },
+   "sources": [
+    {
+     "title": "Effective dashboard design: a step-by-step guide",
+     "url": "https://www.geckoboard.com/best-practice/dashboard-design/",
+     "product": "Geckoboard",
+     "publisher": "Geckoboard",
+     "howUsed": "Says a number needs context, such as the previous period, an average or a target, before a viewer can tell good from bad. Recommends short clear labels, rounded figures, consistent layouts and the most important number at the top left.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Status indicators",
+     "url": "https://carbondesignsystem.com/patterns/status-indicator-pattern/",
+     "product": "Carbon Design System",
+     "publisher": "IBM",
+     "howUsed": "Asks for a plus or minus sign, caret or arrow whenever a figure shows a positive or negative difference, so colour is never the only signal, and warns that too many markers overwhelm people.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Charting data",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/charting-data",
+     "product": "Human Interface Guidelines",
+     "publisher": "Apple",
+     "howUsed": "Suggests starting with the high-level summaries people care about, such as totals and averages, keeping things simple and letting people choose when to see more detail.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "",
+   "differsFromSource": "Figures for a made-up bakery sit in the page. Four tiles only; no drag to rearrange and no live updates beyond a refresh button.",
+   "whenToUse": [
+    "A person checks the same few numbers every day",
+    "Each number has something sensible to be compared with"
+   ],
+   "whenNotToUse": [
+    "The shape over time is the point: use a line chart",
+    "There are more than about six numbers: use a table",
+    "Nobody would do anything differently because of the number"
+   ],
+   "controls": [
+    {
+     "input": "Click a tile, or Enter",
+     "does": "Opens the days behind the number"
+    },
+    {
+     "input": "Day / week / month buttons",
+     "does": "Changes the period for every tile"
+    },
+    {
+     "input": "Refresh",
+     "does": "Gets the latest figures"
+    },
+    {
+     "input": "Escape",
+     "does": "Closes the detail"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI: GroupBox or a custom card in a LazyVGrid with .contentTransition(.numericText()). Web: a list of buttons in an auto-fit grid. Format with Intl.NumberFormat and keep the rule for good or bad next to the metric's definition, not in the view.",
+   "tasks": [
+    "Decide whether yesterday went well for the shop",
+    "Is food being thrown away at a normal rate?",
+    "Which of the last seven was the quietest for takings?",
+    "One of the figures cannot be trusted right now: work out which and why"
+   ],
+   "related": [
+    "line-chart",
+    "bar-chart",
+    "widening-stale-number"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "SCENARIO: the owner of a fictional shop, \"Saltmarsh Bakery\", with a coffee on Wednesday morning. Editorial look: big light numerals in the display face, small sentence-case labels, thin rules between tiles in place of boxes and shadows, plenty of white space. LAYOUT: heading \"Tuesday\", period buttons \"Day\", \"Week\", \"Month\"; four tiles in one row at 1200px, two by two under 860px, one column under 420px; the detail area opens underneath, never on top. TILES: \"Sales\" £1,842, \"12% more than a usual Tuesday\"; \"Orders\" 213, \"8% more\"; \"Average order\" £8.65, \"4% more\"; \"Waste\" £64, \"21% less\". (Usual Tuesday: 1,645, 198, 8.31, 81.) ANATOMY: label 14px, number 44px in tabular figures, one comparison line 14px with a small arrow, and a 28px-high plain line of the last eight Tuesdays with only the last point marked. The arrow shows direction; the colour (--good, --bad) shows whether that is welcome, so Waste going down is green. A change under 2% reads \"About the same\" in muted text with no arrow. Round: whole pounds for totals, pence only for the average. WORDS NOT SIGNS: write \"more\" and \"less\"; keep the exact earlier figure for hover, focus and the detail. DETAIL: seven days as simple bars with values, sorted by day, and the sentence \"Friday was your best day, £2,310\". THE CONSIDERED DETAIL: a tile is honest about its own number. If the card machine stopped sending at 14:10, that tile keeps the last figure in muted text and says \"Up to 14:10, till offline\", and drops the comparison, because a part day cannot be compared with a whole one. NONE, day one of a new business: the number shows as 0 and the line reads \"First week, nothing to compare yet\"; never \"NaN\", never \"up 100%\" from zero. ONE: a single tile takes a third of the width, not all of it. MANY: over six, show six and \"All numbers\". LONG: £12,408,311 steps down one size to fit; labels wrap to two lines and tiles stay equal in height. LOADING: labels first, grey blocks for the numbers after 300ms, no layout shift. ERROR on one tile: \"Could not load\" with \"Try again\" in that tile only; the others work. CHANGING PERIOD: numbers cross-fade in 150ms; no counting-up animation, since it makes people wait to read. Each tile is one button whose name reads \"Sales, 1,842 pounds, 12 percent more than a usual Tuesday\". PREVIEW: four tiles at rest, then the waste tile opening its week. STATES FOR REVIEW: every state above must be reachable by using the page; also accept ?state=none|one|many|loading|error in the URL so testers can open one directly, with no visible switch for it on screen."
+  },
+  {
+   "id": "status-chips",
+   "name": "Status Chips",
+   "origin": "sourced",
+   "level": "element",
+   "summary": "Tell at a glance where each order has got to, and spot the one that needs you.",
+   "description": "Small word labels for the state of a thing. Each has a word, a shape and a colour, so it works in black and white. Ordinary states stay quiet and only the ones that need a person are filled in. They look like labels and not like buttons, because you cannot press them.",
+   "formFactors": [
+    "desktop",
+    "phone",
+    "tablet"
+   ],
+   "category": "feedback-status",
+   "domains": [
+    "retail"
+   ],
+   "styles": [
+    "playful",
+    "organic"
+   ],
+   "interactions": [
+    "glance",
+    "tap",
+    "keyboard"
+   ],
+   "aka": [
+    "status badge",
+    "tag",
+    "pill",
+    "status label",
+    "status indicator",
+    "state badge",
+    "lozenge",
+    "order status"
+   ],
+   "tags": [
+    "colour-plus-shape",
+    "quiet-by-default",
+    "not-a-button",
+    "status"
+   ],
+   "viewport": {
+    "w": 860,
+    "h": 640
+   },
+   "sources": [
+    {
+     "title": "Tag",
+     "url": "https://design-system.service.gov.uk/components/tag/",
+     "product": "GOV.UK Design System",
+     "publisher": "Government Digital Service",
+     "howUsed": "Shows the state of something with a short adjective. Never clickable: earlier versions with white text on dark colour were mistaken for buttons, so it moved to light backgrounds. Advises few states and never relying on colour alone.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Status indicators",
+     "url": "https://carbondesignsystem.com/patterns/status-indicator-pattern/",
+     "product": "Carbon Design System",
+     "publisher": "IBM",
+     "howUsed": "Combines icon, shape, colour and text, asking for at least three of them. Sorts states by how much attention they need and advises plain text when no action is required, since more than five or six markers overwhelm.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "",
+   "differsFromSource": "Five states for an invented laundry, shown in the list where they would be used. The next step is a real button beside the label, to show the difference between the two.",
+   "whenToUse": [
+    "A thing moves through a small set of known states",
+    "People scan many things for the few that need them"
+   ],
+   "whenNotToUse": [
+    "The label would do something when pressed: use a button or a filter chip",
+    "There is a number that shows how far along it is: use a progress bar",
+    "Nearly everything has the same state: only label the exceptions"
+   ],
+   "controls": [
+    {
+     "input": "Look",
+     "does": "The word, shape and colour say the state"
+    },
+    {
+     "input": "The button on a row",
+     "does": "Moves that order to its next state"
+    },
+    {
+     "input": "Undo",
+     "does": "Puts it back"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI: Label in a Capsule with a tinted background. Compose: a Surface with Text, not AssistChip, which is pressable. Keep one table from state to word, shape and tone that every screen shares, with a neutral fallback for states it does not know.",
+   "tasks": [
+    "Without reading every line, find the bag of clothes that someone has to deal with",
+    "Let everyone know that the bridal gown can go home",
+    "You moved the wrong one along: take it back a step",
+    "Imagine the screen is black and white: can you still tell them apart?"
+   ],
+   "related": [
+    "sortable-table-with-bulk-select",
+    "activity-timeline",
+    "two-line-list-rows"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "SCENARIO: the counter of a fictional dry cleaner, \"Pelican Laundry\". Playful and soft: rounded shapes, a friendly face, warm surface, but still easy to read. LAYOUT: heading \"Orders\", eight rows of 60px, each with ticket number, person, what it is, the chip in a fixed column so all chips line up on their left edge, then the row's button. STATES, words are adjectives or past forms, sentence case, 13px medium, 26px high, 10px side padding: \"Received\" (hollow ring, no fill, muted text), \"Cleaning\" (half-filled ring, no fill), \"Ready\" (solid dot, --good text on a light tint), \"Collected\" (tick, no fill, muted), \"Problem\" (triangle with exclamation, --bad, the only strongly tinted one). That makes the order of loudness Problem, Ready, then the rest. SHAPES must differ in outline, not just fill. Build the tints with color-mix from tokens and keep 4.5:1 for text in every theme. NOT A BUTTON: no border and shadow together, no hover change, default cursor, not focusable. The real button (\"Mark ready\", \"Mark collected\", \"Fix problem\") has a border, 40px height and a hover state. ROWS: 4471 Dilys Morgan, winter coat, Cleaning; 4472 Yusuf Karaca, five shirts, Ready; 4473 Hetty Lund, wedding dress, Cleaning; 4474 Marcus Bell, curtains, Problem, with the second line \"Wine mark will not lift, call him\"; 4475 \"St Bartholomew's Amateur Operatic and Dramatic Society\", 34 costumes, Received; 4476 Ana Reis, suit, Collected; 4477 Jo Park, duvet, Ready; 4478 a state the page does not know, \"Awaiting courier\", shown word for word in the neutral style. CHANGE: press the button and the chip's shape and word cross-fade in 180ms in place, the column width does not move, and \"4473 is ready\" is announced with an \"Undo\". While saving, the button shows progress and the chip does not change until it has worked; on failure the chip stays and the row says \"Not updated, try again\". THE CONSIDERED DETAIL: a Problem always carries its reason in the row beneath, because a red word alone only raises a question. COUNT: a sentence above the list, \"1 problem, 2 ready to collect\", in plain text. LONG: a state over 18 characters wraps the row, never the chip; no ellipsis inside a chip, ever. NONE: when a thing has no state yet show nothing at all. LOADING: a 72px grey pill. NARROW: the chip moves under the name and stays left aligned. ACCESSIBILITY: the word is real text; shapes are hidden from screen readers; check in forced colours and in grayscale. PREVIEW: list at rest with one order turning Ready every five seconds. STATES FOR REVIEW: every state above must be reachable by using the page; also accept ?state=none|one|many|loading|error in the URL so testers can open one directly, with no visible switch for it on screen."
+  },
+  {
+   "id": "avatar-stack",
+   "name": "Avatar Stack",
+   "origin": "sourced",
+   "level": "element",
+   "summary": "See who is involved in something at a glance, and open the full list of names with one press.",
+   "description": "Overlapping round pictures for a small group, with a count for the rest. The whole stack is one button that opens the names, so nobody has to hover over tiny circles. One person gets their name written out. Missing photos become initials in a colour that is always the same for that person.",
+   "formFactors": [
+    "desktop",
+    "phone",
+    "tablet"
+   ],
+   "category": "data-display",
+   "domains": [
+    "productivity",
+    "education"
+   ],
+   "styles": [
+    "playful",
+    "material"
+   ],
+   "interactions": [
+    "tap",
+    "hover",
+    "keyboard"
+   ],
+   "aka": [
+    "avatar group",
+    "facepile",
+    "face pile",
+    "profile picture stack",
+    "people list",
+    "member avatars",
+    "collaborators",
+    "assignees"
+   ],
+   "tags": [
+    "people",
+    "overflow-count",
+    "initials",
+    "popover"
+   ],
+   "viewport": {
+    "w": 760,
+    "h": 620
+   },
+   "sources": [
+    {
+     "title": "Avatar group: usage",
+     "url": "https://atlassian.design/components/avatar-group/usage",
+     "product": "Atlassian Design System",
+     "publisher": "Atlassian",
+     "howUsed": "Shows up to five overlapping pictures and then a plus-number that opens a list of the remaining names. Asks for a label on the group so a screen reader says what the people are, and a different label for each group on a page.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "AvatarStack",
+     "url": "https://primer.style/product/components/avatar-stack/",
+     "product": "Primer",
+     "publisher": "GitHub",
+     "howUsed": "Displays between two and four small pictures in a row where space is short, and advises showing them separately when there is room. By default the pictures spread apart when hovered.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "",
+   "differsFromSource": "Faces are drawn shapes, not photographs. The list opens from the whole stack and not only from the count, and there is no spreading on hover.",
+   "whenToUse": [
+    "Several people belong to one thing and space is short",
+    "Recognising a face or colour is enough most of the time"
+   ],
+   "whenNotToUse": [
+    "Knowing exactly who matters, such as approvals: write the names",
+    "There is only ever one person: use a picture with a name",
+    "People do not know each other: strangers' initials mean nothing"
+   ],
+   "controls": [
+    {
+     "input": "Click the stack, or Enter",
+     "does": "Opens the list of names"
+    },
+    {
+     "input": "Up / Down",
+     "does": "Moves through the names"
+    },
+    {
+     "input": "Escape or click away",
+     "does": "Closes it and returns to the stack"
+    },
+    {
+     "input": "Hover a face",
+     "does": "Shows that person's name"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI: HStack with negative spacing inside a Button and a popover. Compose: Row with overlapping offset. Cut the ring out of the picture below with a mask instead of painting a border, so it works on any background.",
+   "tasks": [
+    "Is there somebody who can take the wheel for the outing to see the animals?",
+    "How many grown-ups are off to see the exhibits altogether?",
+    "Put yourself down for the outing that has nobody",
+    "Two of them share the same initials: tell them apart"
+   ],
+   "related": [
+    "proximity-audio-floor",
+    "two-line-list-rows",
+    "status-chips"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "SCENARIO: the volunteer page of a fictional school, \"Rowan Street Primary\". Playful but tidy: rounded cards, drawn faces, soft tints. LAYOUT: heading \"Trips this term\" and five rows, each with the trip, its date and the stack at the right, so all the cases sit on one screen. ROWS: \"Orchard Farm, 14 May\" with nine people; \"City Museum, 3 June\" with twenty-three; \"River walk, 11 June\" with two; \"Sports day, 25 June\" with one; \"Theatre, 2 July\" with none. ANATOMY: 32px circles (36px on touch), each overlapping the last by 8px with a 2px gap cut out by a mask; at most four faces then the count, for example +19; if there are exactly five people show all five, because a +1 takes the same room as a face. Order: people you know first, then alphabetical; you are always last and shown as \"You\" in the list. COUNT: over 99 shows 99+, with the true number in the list. ONE PERSON: picture plus the name written beside it. TWO: both first names, \"Tom and Ines\". THREE or more: stack only. NONE: no grey ghost circles; the text button \"Be the first\" which adds you. INITIALS: first letters of first and last name; one letter for a single name; a drawn outline for an unknown person; the colour comes from a stable hash of the person's id, chosen from pairs that pass 4.5:1. Two people called Priya Shah and Peter Sorensen both give PS, so their colours must differ. IMAGE FAILS: initials are painted first and the picture fades over them, so there is never a broken image. OPENING: the whole stack is one button, at least 44px high, named \"23 people going to City Museum\". It opens a 280px panel, or a bottom sheet on a phone, with the heading \"23 going\", each person's picture, full name and role (\"Driver\", \"First aid\", \"Helper\"), a search field once there are more than twelve, and \"Join\" or \"Leave\" at the foot. A long name such as \"Maximiliana Featherstonehaugh-Balasubramanian\" wraps to two lines. THE CONSIDERED DETAIL: hovering or focusing for 300ms gives a short sentence of names, \"Leila, Tom, Ines and 6 others\", which usually answers the question without opening anything. JOIN: your face slides in at the end within 200ms, the count goes up, and it can be reversed in the same place; if saving fails your face goes away and the row says \"Could not add you. Try again\". LOADING: three grey circles of the final size. ERROR in the panel: \"Could not load names\" with \"Try again\". KEYBOARD: Enter opens, focus goes to the first name or the search field, Escape closes and returns. NARROW: the stack drops below the trip name, left aligned. PREVIEW: the farm row's panel opening and closing. STATES FOR REVIEW: every state above must be reachable by using the page; also accept ?state=none|one|many|loading|error in the URL so testers can open one directly, with no visible switch for it on screen."
+  },
+  {
+   "id": "accordion",
+   "name": "Accordion",
+   "origin": "sourced",
+   "level": "component",
+   "summary": "Skim a list of questions and open the ones you care about, as many at a time as you like.",
+   "description": "Stacked headings that each open to show their answer beneath. Several can be open at once, so opening one never shuts another. The heading you press stays exactly where it is on screen. Open sections are remembered when you come back, and searching the page with the browser finds words inside closed ones.",
+   "formFactors": [
+    "phone",
+    "desktop",
+    "tablet"
+   ],
+   "category": "data-display",
+   "domains": [
+    "education",
+    "sports"
+   ],
+   "styles": [
+    "editorial",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard",
+    "scroll"
+   ],
+   "aka": [
+    "collapsible sections",
+    "expand collapse",
+    "FAQ list",
+    "disclosure",
+    "expandable panel",
+    "show hide sections",
+    "expander"
+   ],
+   "tags": [
+    "progressive-disclosure",
+    "multiple-open",
+    "find-in-page",
+    "remembers-state"
+   ],
+   "sources": [
+    {
+     "title": "Accordion Pattern (Sections With Show/Hide Functionality)",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/accordion/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C",
+     "howUsed": "Each heading holds one button that states whether its section is open. Enter and Space toggle it and Tab passes through every heading in order. Advises against making a landmark of every panel once there are more than about six.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Accordion",
+     "url": "https://design-system.service.gov.uk/components/accordion/",
+     "product": "GOV.UK Design System",
+     "publisher": "Government Digital Service",
+     "howUsed": "Sections start closed, the whole heading can be pressed, and open ones are remembered for the visit. Browser page search reaches closed content. Warns that hidden content gets missed, so it should never hold what everybody must read, and should not be nested.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "",
+   "differsFromSource": "One help page for an invented swim school. Uses hidden=\"until-found\" where the browser supports it, with everything still openable where it does not.",
+   "whenToUse": [
+    "Many short sections, and each reader needs only one or two",
+    "Repeat visitors who know which heading they want"
+   ],
+   "whenNotToUse": [
+    "Everybody needs to read it: leave it open on the page",
+    "The answers are one line each: just show them",
+    "Steps that must be done in order"
+   ],
+   "controls": [
+    {
+     "input": "Tap a heading",
+     "does": "Opens or closes it"
+    },
+    {
+     "input": "Enter / Space",
+     "does": "The same from the keyboard"
+    },
+    {
+     "input": "Show all",
+     "does": "Opens or closes every section"
+    },
+    {
+     "input": "Browser page search",
+     "does": "Opens the section that holds the words"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "Web: <details> covers simple cases; use a button inside a heading when you need Show all and remembered state. SwiftUI DisclosureGroup; Compose AnimatedVisibility under a clickable header with a stateDescription.",
+   "tasks": [
+    "Your daughter has a wart on her foot: find out if she can still come along",
+    "Read about cost and about missed weeks side by side",
+    "Get everything out in the open so you can print it",
+    "Leave halfway down, come back, and check that what you were reading is still there"
+   ],
+   "related": [
+    "description-list",
+    "comparison-table"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "SCENARIO: the help page of a fictional swim school, \"Juniper Lane Swimming\". Editorial look: one large serif heading, \"Before your first lesson\", generous line height, hairline rules, no cards and no filled header bars. LAYOUT on a phone: intro sentence, a right-aligned text button \"Show all\", then nine sections in two headed groups, \"Getting started\" and \"Good to know\". HEADINGS are questions in the reader's words: \"What should we bring?\", \"Which group will my child be in?\", \"Can I watch?\", \"What if we miss a lesson?\", \"How much is it?\", \"Is the water warm?\", \"My child is nervous. What happens?\", \"When should we stay at home?\" (contains the verruca, ear infection and tummy bug rules), and a long one that wraps to three lines, \"Can brothers and sisters of different ages swim at the same time in the same pool on the same day?\". ANATOMY: 56px minimum, 17px semibold text, 20px plus sign at the right that turns into a minus; the whole width is the button; text wraps and the sign aligns to its first line. Panel: 16px text, 60 characters wide at most, 20px bottom space; one contains a short list, one a three-row price table, one a link. BEHAVIOUR: independent sections; press toggles; height opens in 200ms and content fades in; closing 150ms; none under reduced motion. The pressed heading must not move on screen. When a long open section is closed from a heading that is stuck to the top, bring that heading back into view so the reader does not land in the middle of something else. While a section taller than the screen is open, its heading sticks to the top. \"Show all\" becomes \"Hide all\" only when every section is open. REMEMBER: open sections are kept in sessionStorage with try/catch. LINKS: #cost opens and scrolls to that section. PAGE SEARCH: panels use hidden=\"until-found\" and the beforematch event so Ctrl/Cmd+F for \"verruca\" opens the right one. THE CONSIDERED DETAIL: under a heading whose answer is one short fact, show the fact in muted text without opening, for example \"Is the water warm?\" with \"31 degrees\"; at most three of these. ONE section only: render it as plain text with a heading, no control. NONE: \"No questions here yet. Ask us\" with a link. LOADING a section that needs the network: open at once with two grey lines, then the text; ERROR: \"Could not load this answer\" with \"Try again\" inside the panel; the section stays open. WIDE: at 1200px a 680px column, not two columns, so the order stays clear. ACCESSIBILITY: h3 > button with aria-expanded and aria-controls; no arrow-key trickery; focus ring around the full heading. PRINT: everything open. PREVIEW: one answer opening, a second opening without the first shutting. STATES FOR REVIEW: every state above must be reachable by using the page; also accept ?state=none|one|many|loading|error in the URL so testers can open one directly, with no visible switch for it on screen."
+  },
+  {
+   "id": "activity-timeline",
+   "name": "Activity Timeline",
+   "origin": "sourced",
+   "level": "component",
+   "summary": "Read what has happened to one job, newest first, with who did it and when, and add a note of your own.",
+   "description": "A dated history of one record. Each line says who did what, in one sentence, with the exact time. Days group the lines, runs of tiny changes fold into one, and people's notes stand out from the system's own entries. New events wait behind a small button and never push the text you are reading.",
+   "formFactors": [
+    "desktop",
+    "phone",
+    "tablet"
+   ],
+   "category": "data-display",
+   "domains": [
+    "productivity",
+    "logistics"
+   ],
+   "styles": [
+    "paper",
+    "swiss"
+   ],
+   "interactions": [
+    "tap",
+    "scroll",
+    "keyboard",
+    "type"
+   ],
+   "aka": [
+    "activity feed",
+    "activity log",
+    "history",
+    "audit trail",
+    "event timeline",
+    "case history",
+    "changelog list",
+    "vertical timeline"
+   ],
+   "tags": [
+    "who-did-what",
+    "day-groups",
+    "collapsed-runs",
+    "notes",
+    "no-jump"
+   ],
+   "viewport": {
+    "w": 900,
+    "h": 760
+   },
+   "sources": [
+    {
+     "title": "Timeline",
+     "url": "https://design-patterns.service.justice.gov.uk/components/timeline/",
+     "product": "MOJ Design System",
+     "publisher": "UK Ministry of Justice",
+     "howUsed": "Records events in a case in date order with a short title, who made the update, the date and time and a brief description. Recommends newest first unless research says otherwise, and never showing an invented time such as midnight when only the date is known.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Timeline",
+     "url": "https://primer.style/product/components/timeline/",
+     "product": "Primer",
+     "publisher": "GitHub",
+     "howUsed": "Shows events as a vertical list joined by a line, each with a badge. Guidance covers real list markup, showing exact as well as relative times without depending on a tooltip, and links that point to a single event without moving keyboard focus.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Check activity & file versions",
+     "url": "https://support.google.com/drive/answer/2409045",
+     "product": "Google Drive",
+     "publisher": "Google",
+     "howUsed": "Selecting a file shows, in a side panel, the changes made to it and who made them, and lists what kinds of change are recorded.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "",
+   "differsFromSource": "One invented repair job with about thirty events. New events are simulated on a timer. Editing notes is limited to undoing the one just added.",
+   "whenToUse": [
+    "Several people or systems touch the same record and someone will ask what happened",
+    "Handing work from one person to the next"
+   ],
+   "whenNotToUse": [
+    "Steps still to come: use a progress tracker",
+    "A conversation where people expect replies: use messages",
+    "Thousands of machine entries: use a searchable log table"
+   ],
+   "controls": [
+    {
+     "input": "Scroll",
+     "does": "Goes back in time"
+    },
+    {
+     "input": "All / Notes / Changes",
+     "does": "Filters the list"
+    },
+    {
+     "input": "Folded line",
+     "does": "Opens the small changes inside it"
+    },
+    {
+     "input": "Write a note, Ctrl/Cmd+Enter",
+     "does": "Adds it at the top"
+    },
+    {
+     "input": "Show earlier",
+     "does": "Loads the previous ten"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI List with day sections; Compose LazyColumn with stickyHeader and stable keys so inserts do not move the view. On the web use an ordered list with <time datetime>, and turn on scroll anchoring or correct the offset yourself.",
+   "tasks": [
+    "Find out why the price went up",
+    "Tell the next person that the owner is only in after four",
+    "Hide the automatic chatter and read only what colleagues wrote",
+    "You wrote something in the wrong place: take it away again"
+   ],
+   "related": [
+    "load-bearing-scope-wall",
+    "status-chips",
+    "log-histogram-time-hop"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "SCENARIO: a fictional repair shop, \"Fernhill Appliances\", with the job \"Washing machine, will not drain\" for Mrs Adeyemi. Paper and swiss look: off-white page, dates in a left margin column, one thin vertical rule, small plain markers, no cards or bubbles. LAYOUT (760px column): job title, note box \"Add a note\", filter \"All 31\", \"Notes 6\", \"Changes 25\", then the list. LINE ANATOMY: time (14:20, tabular), marker (small drawn face for people, a 6px dot for the system), sentence with the person in semibold: \"Bo ordered a drain pump\", then an optional second line of detail. Notes are full-size text on a light tint with the author above; system events are muted and one line. DAYS: \"Today\", \"Yesterday\", \"Friday 18 December\", then with the year when it differs; headings stick. EVENTS, newest first: 14:20 \"Bo fitted the drain pump\"; 13:55 the note \"Pump was blocked by a hair clip. Kept it in a bag for her.\" by Bo; 11:02 \"Ruth changed the quote from £85 to £132\" with the reason \"Pump needs replacing, not just cleaning\"; 10:58 \"Mrs Adeyemi approved the new quote by text\"; 9:30 \"Parts arrived\"; yesterday \"Job card updated 4 times by Ruth\" folded; a date-only event \"Machine bought, 2019\" shown with no time at all. FOLDING: three or more small changes by one person within ten minutes become one line with the count; opening shows each. Quote changes, notes and customer actions are never folded. TIMES: inside today add a muted \"2 hours ago\" after the clock time; elsewhere just the clock time; the full date and time is always in the text for screen readers. NEW EVENTS: if the reader is at the top, slide the new one in within 200ms; if they have scrolled, show a small button \"2 new\" at the top and change nothing else. ADDING: Post puts the note in at once, muted with \"Sending\"; on failure it stays with \"Not sent. Try again\" and the words are never lost; \"Undo\" for 10 seconds. Empty notes cannot be posted; an unfinished one is kept if you leave. THE CONSIDERED DETAIL: a change always shows before and after in the same sentence, so nobody has to open anything to see what was different. LONG: names wrap, notes over six lines get \"Show more\", pasted links wrap. NONE: \"Nothing has happened yet. The job was opened at 9:12 today\". ONE: no line drawn between markers. FILTER WITH NO RESULTS: \"No notes on this job\" with \"Show all\". LOADING more: three grey lines at the end; ERROR there: \"Could not load earlier events\" with \"Try again\" and what is loaded stays. NARROW: under 520px the time moves into the line above the sentence and the rule goes away. KEYBOARD: ordinary tab order, no custom keys other than Ctrl/Cmd+Enter. PREVIEW: a new note arriving at the top, then the folded line opening. STATES FOR REVIEW: every state above must be reachable by using the page; also accept ?state=none|one|many|loading|error in the URL so testers can open one directly, with no visible switch for it on screen."
+  },
+  {
+   "id": "comparison-table",
+   "name": "Comparison Table",
+   "origin": "sourced",
+   "level": "component",
+   "summary": "Put two or three plans side by side, hide everything that is the same, and pick the one that suits you.",
+   "description": "Options across the top, facts down the side, short answers in between. The names and prices stay in view as you scroll. One switch hides the lines where every option is equal, which usually leaves four or five that matter. On a phone it shows two at a time and lets you choose which two.",
+   "formFactors": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "category": "commerce",
+   "domains": [
+    "travel",
+    "retail"
+   ],
+   "styles": [
+    "swiss",
+    "material"
+   ],
+   "interactions": [
+    "tap",
+    "scroll",
+    "keyboard"
+   ],
+   "aka": [
+    "plan comparison",
+    "pricing table",
+    "feature comparison",
+    "product comparison",
+    "compare plans",
+    "side by side comparison",
+    "feature matrix"
+   ],
+   "tags": [
+    "sticky-header",
+    "show-differences",
+    "pick-two",
+    "plain-answers"
+   ],
+   "sources": [
+    {
+     "title": "Comparison Tables for Products, Services, and Features",
+     "url": "https://www.nngroup.com/articles/comparison-tables/",
+     "product": "NN/g research articles",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Recommends five options at most, options as columns and attributes as rows, headers that stay fixed, short consistent wording, no gaps in the information, and a way to hide or highlight so only differences show. Suggests no more than two at once on a phone.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Mobile Tables: Comparisons and Other Data Tables",
+     "url": "https://www.nngroup.com/articles/mobile-tables/",
+     "product": "NN/g research articles",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Finds that on phones wordy comparisons fit about two columns, that headings must stay visible, and that people should be able to choose which products and which facts they see.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Table",
+     "url": "https://design-system.service.gov.uk/components/table/",
+     "product": "GOV.UK Design System",
+     "publisher": "Government Digital Service",
+     "howUsed": "Uses a caption that works as a heading, marks both row and column headers, and aligns numbers to the right when columns are compared.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "",
+   "differsFromSource": "Three made-up bike hire plans held in the page. Choosing one shows a confirmation line rather than a checkout.",
+   "whenToUse": [
+    "Two to five options that differ on several facts",
+    "The choice costs money or is annoying to change later"
+   ],
+   "whenNotToUse": [
+    "The options differ by one thing: say it in a sentence",
+    "More than five options: filter first",
+    "People choose by looks: show pictures"
+   ],
+   "controls": [
+    {
+     "input": "Scroll",
+     "does": "Names and prices stay at the top"
+    },
+    {
+     "input": "Only show differences",
+     "does": "Hides lines where all are equal"
+    },
+    {
+     "input": "Column pickers on a phone",
+     "does": "Choose which two to look at"
+    },
+    {
+     "input": "Choose button",
+     "does": "Picks that option"
+    },
+    {
+     "input": "Tab, Space, Enter",
+     "does": "Reach and use every control"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "Web: a real <table> with position: sticky on the header cells inside the scrolling element. SwiftUI Grid or Compose rows with weights under a pinned header; expose each cell to assistive tech with its row and column name.",
+   "tasks": [
+    "You cycle to work and back, Monday to Friday: decide what to sign up for",
+    "What would happen if you kept a cycle out for two hours on the cheapest deal?",
+    "Cut the page down to only the things that actually set them apart",
+    "You went for the dearest by mistake: move to the middle one"
+   ],
+   "related": [
+    "price-histogram-range",
+    "accordion",
+    "sortable-table-with-bulk-select"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "SCENARIO: a fictional city scheme, \"Spokeway\". Swiss look with a strict four-column grid: 240px of row labels and three equal columns, black rules, one bold accent on the chosen column only. No \"most popular\" ribbon, no crossed-out prices, no pressure. HEADER (sticky, shrinks from 120px to 64px as you scroll but keeps name, price and button): \"Casual\" £0 a month, \"Regular\" £9 a month, \"Unlimited\" £18 a month. ROWS, grouped as \"Price\" and \"Riding\" and \"Help\": \"Each ride\" £2 / First 45 minutes free / Free; \"After 45 minutes\" £1.50 per 15 minutes / £1 per 15 minutes / Free up to 3 hours; \"Electric bikes\" £4 a ride / £2 a ride / Included; \"Bring a friend\" No / 1 guest / 3 guests; \"Hold a bike\" No / 10 minutes / 30 minutes; \"Leave any time\" Yes, all; \"Lights fitted\" Yes, all; \"App and card\" Yes, all; \"Phone help\" 7am to 11pm, all; \"Insurance\" \"Damage over £50 is yours\" / \"Damage covered\" / \"Damage covered\". Four are the same for all. CELLS: words, not lone ticks; \"No\" in muted text; keep the same phrasing across a row; at most two short lines; numbers right aligned only when the whole row is numeric. DIFFERENCES: a switch \"Only show differences\" with the plain result beside it, \"4 lines are the same for all three, hidden\". Rows collapse in 180ms, no fade under reduced motion; group headings with nothing left go too. THE CONSIDERED DETAIL: a slim strip above the table asks \"How many rides a week?\" with a stepper; each header then shows a worked-out line such as \"About £35 a month for you\" (rides x 4.33 x price, plus the fee, rides under 45 minutes; £35 is Casual at 4 rides a week), so the reader does no sums. It is optional and starts empty, never pre-filled with a flattering number. EXPLAINING: an unfamiliar term has a small \"What is this?\" button that opens one sentence under the label, by press, not only on hover. CHOOSING: \"Choose Regular\" marks the column with a thin accent edge and the button becomes \"Chosen\"; picking another moves it; a line at the bottom says \"You chose Regular, £9 a month\" with \"Continue\" and \"Clear\". NONE to compare: \"Pick two plans to compare\". ONE: show it as a plain list with no switch. MISSING FACT: \"Not stated\", never blank. LOADING: labels first, grey cells. ERROR: \"Prices could not be loaded\" with \"Try again\"; never show an old price as current. LONG names wrap to two lines in the header. PHONE, 390px: two columns with a select at the top of each, the row label as a full-width line above its two answers, sticky header with both names. Choosing the same plan twice swaps them. KEYBOARD: header stays clear of focused items with scroll-padding. PREVIEW: the switch turning on and the equal lines folding away. STATES FOR REVIEW: every state above must be reachable by using the page; also accept ?state=none|one|many|loading|error in the URL so testers can open one directly, with no visible switch for it on screen."
+  },
+  {
+   "id": "line-chart",
+   "name": "Line Chart",
+   "origin": "sourced",
+   "level": "component",
+   "summary": "See how a number moved over the year against last year, and read any month exactly.",
+   "description": "Two lines, one strong and one quiet, each labelled at its end so no key is needed. A sentence above says what the chart shows. Move across it and one marker gives the exact values for that month. Months with no data are left as a gap, and the same figures are one press away as a table.",
+   "formFactors": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "category": "data-viz",
+   "domains": [
+    "education",
+    "government"
+   ],
+   "styles": [
+    "editorial",
+    "paper"
+   ],
+   "interactions": [
+    "hover",
+    "tap",
+    "drag",
+    "keyboard"
+   ],
+   "aka": [
+    "line graph",
+    "trend chart",
+    "time series chart",
+    "year on year chart",
+    "multi line chart",
+    "trend line",
+    "chart with tooltip"
+   ],
+   "tags": [
+    "direct-labels",
+    "honest-gaps",
+    "table-view",
+    "headline"
+   ],
+   "viewport": {
+    "w": 920,
+    "h": 600
+   },
+   "sources": [
+    {
+     "title": "Data over time: Line chart",
+     "url": "https://service-manual.ons.gov.uk/data-visualisation/chart-types/line-chart",
+     "product": "ONS Service Manual",
+     "publisher": "Office for National Statistics",
+     "howUsed": "Uses lines for change over time and suggests comparison data such as the year before. Avoids point markers unless points are few or irregular, leaves a gap where a regular value is missing, and marks important events on the chart.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Data visualisation: charts",
+     "url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/",
+     "product": "Government Analysis Function guidance",
+     "publisher": "UK Government Analysis Function",
+     "howUsed": "Asks for a headline that gives the message plus a subtitle saying what, where and when. Prefers labels on the lines over a colour key, horizontal text, light gridlines, and a table or description of the data.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Charting data",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/charting-data",
+     "product": "Human Interface Guidelines",
+     "publisher": "Apple",
+     "howUsed": "Keeps charts simple with details on request, adds a short text summary so people get the point quickly, and requires accessible labels as well as that summary.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Complex Images",
+     "url": "https://www.w3.org/WAI/tutorials/images/complex/",
+     "product": "Web Accessibility Tutorials",
+     "publisher": "W3C Web Accessibility Initiative",
+     "howUsed": "Says charts need two text alternatives: a short one that identifies the chart and a longer one with the actual information, preferably visible to everyone.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "",
+   "differsFromSource": "Twelve months of invented figures drawn in plain SVG. Two series only, no zooming and no live data.",
+   "whenToUse": [
+    "Showing change over time, with at least six points",
+    "Comparing this period with one earlier one"
+   ],
+   "whenNotToUse": [
+    "Comparing separate things at one moment: use bars",
+    "More than about four lines: use small charts side by side",
+    "Five points or fewer: use columns"
+   ],
+   "controls": [
+    {
+     "input": "Move or drag across",
+     "does": "Shows the nearest month's figures"
+    },
+    {
+     "input": "Left / Right, Home / End",
+     "does": "Step through the months"
+    },
+    {
+     "input": "Show as table",
+     "does": "Switches to the same figures in rows"
+    },
+    {
+     "input": "3 months / 12 months",
+     "does": "Changes how much is shown"
+    },
+    {
+     "input": "Escape",
+     "does": "Hides the marker"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI Charts: LineMark with chartXSelection and AXChartDescriptor for audio and rows. Compose: Vico or a Canvas with semantics. Web: hand-drawn SVG is enough for one or two lines; Observable Plot for more.",
+   "tasks": [
+    "Did the place get busier, and by roughly how much?",
+    "When was the improvement at its smallest?",
+    "What happened in the summer, when the drawing breaks off?",
+    "A report needs the precise amounts: get them somewhere you can paste from"
+   ],
+   "related": [
+    "bar-chart",
+    "stat-tiles",
+    "two-finger-range-compare"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "SCENARIO: the manager of a fictional town library, \"Northmere Library\", preparing a page for the council. Editorial and paper look: the headline does the talking, serif or display headline, plain small labels, no box around the chart. HEADLINE: \"11% more visits than last year\" and the subtitle \"Visits to Northmere Library each month, this year and last year\". DATA this year, January to December: 4,120 3,980 4,410 4,690 4,520 5,060 5,740 (no data in August) 4,880 5,210 5,380 4,640. Last year: 3,870 3,760 4,020 4,180 4,240 4,390 5,150 5,020 4,460 4,610 4,700 4,120. Compare only the eleven months present in both: 52,630 against 47,500, up 10.8%; say so in small text, \"August left out of both years\". DRAWING: viewBox sized to the container and redrawn on resize so text never scales; this year 2.5px in --accent, last year 1.5px in --text-muted; straight segments, no smoothing; no area fill, no points except the one being read and the ends. Labels \"This year\" and \"Last year\" sit at the line ends, nudged apart if closer than 16px. Three or four light horizontal gridlines with values 0, 2,000, 4,000, 6,000 and commas; the axis starts at zero here; if a version does not, say so in words. Month names J F M on narrow widths, Jan Feb Mar otherwise, all horizontal. GAP: the line stops at July and starts again in September, with the note \"Closed for roof repairs\" in the space. Never join it with a dashed line that looks like data. READING: the marker snaps to the nearest month across the whole height, so nobody has to aim at the line; a thin vertical rule and a small panel: \"November\", \"5,380 this year\", \"4,700 last year\", \"680 more\". The panel flips side near the edges, never covers the point, and on touch sits above the finger and stays after lifting until you tap elsewhere. Vertical page scroll must still work (touch-action: pan-y). THE CONSIDERED DETAIL: the reading also appears in a fixed line under the headline on phones, so a thumb never hides the answer. TABLE VIEW: \"Show as table\" swaps in a real table with Month, This year, Last year, Change, in the same height, with \"Copy\" that gives tab-separated rows and says \"Copied\". RANGE: \"3 months\" and \"12 months\"; lines re-draw in 200ms. NONE: axes hidden, \"No visits recorded yet. The first month will appear here\". ONE month: a single labelled value, not a line. LOADING: headline space and three grey gridlines, no fake wiggle. ERROR: \"Could not load the figures\" with \"Try again\". HUGE numbers: 1.2m style with the exact value in the reading. ACCESSIBILITY: svg role=\"img\" with a one-sentence label; a focusable slider-like layer whose value text reads \"November, 5,380 this year, 4,700 last year\"; lines differ by weight and label, not only colour. PREVIEW: the marker walks slowly across the year. STATES FOR REVIEW: every state above must be reachable by using the page; also accept ?state=none|one|many|loading|error in the URL so testers can open one directly, with no visible switch for it on screen."
+  },
+  {
+   "id": "bar-chart",
+   "name": "Bar Chart",
+   "origin": "sourced",
+   "level": "component",
+   "summary": "Compare a handful of things from biggest to smallest, with the name and the number on every bar.",
+   "description": "Horizontal bars, sorted, starting at zero, with full names on the left and values at the end, so there is no axis to decode. The small ones gather into one last bar you can open. Change what is being counted and the bars re-order in front of you. Long names wrap and are never tilted or cut.",
+   "formFactors": [
+    "desktop",
+    "phone",
+    "tablet"
+   ],
+   "category": "data-viz",
+   "domains": [
+    "retail"
+   ],
+   "styles": [
+    "organic",
+    "material"
+   ],
+   "interactions": [
+    "tap",
+    "hover",
+    "keyboard",
+    "glance"
+   ],
+   "aka": [
+    "bar graph",
+    "horizontal bar chart",
+    "ranked bar chart",
+    "ranking chart",
+    "category chart",
+    "top ten chart",
+    "bar list",
+    "alternative to pie chart"
+   ],
+   "tags": [
+    "sorted",
+    "zero-baseline",
+    "direct-labels",
+    "other-group",
+    "share-of-total"
+   ],
+   "viewport": {
+    "w": 860,
+    "h": 680
+   },
+   "sources": [
+    {
+     "title": "Simple comparisons: Bar chart",
+     "url": "https://service-manual.ons.gov.uk/data-visualisation/chart-types/bar-charts",
+     "product": "ONS Service Manual",
+     "publisher": "Office for National Statistics",
+     "howUsed": "Prefers bars for comparing one measure across categories, always starting from zero and usually sorted from largest to smallest. Horizontal bars suit most data; vertical ones are kept for time.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Data visualisation: charts",
+     "url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/",
+     "product": "Government Analysis Function guidance",
+     "publisher": "UK Government Analysis Function",
+     "howUsed": "Recommends horizontal bars when there are many categories or long names, text that is always level, thousands separators, and a plain look without boxes, shading, 3D or heavy gridlines.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Parts of a whole: Pie and doughnut charts",
+     "url": "https://service-manual.ons.gov.uk/data-visualisation/chart-types/pie-and-doughnut-charts",
+     "product": "ONS Service Manual",
+     "publisher": "Office for National Statistics",
+     "howUsed": "Limits pies to a few clearly different parts of one total, suggests merging the smallest into an other group placed last, and points to bars when the differences are small.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "",
+   "differsFromSource": "Nine invented categories built from ordinary HTML elements, with one level of detail. No stacked or grouped bars.",
+   "whenToUse": [
+    "Comparing amounts across named things",
+    "Someone asks for a pie chart with more than four slices"
+   ],
+   "whenNotToUse": [
+    "Change over time: use a line",
+    "Two or three numbers: write them out",
+    "The parts must be seen as one whole and there are only three: a donut is fine"
+   ],
+   "controls": [
+    {
+     "input": "Look",
+     "does": "Names and values are already printed"
+    },
+    {
+     "input": "Click a bar, or Enter",
+     "does": "Shows what is inside it"
+    },
+    {
+     "input": "Money / items buttons",
+     "does": "Changes what is counted and re-orders"
+    },
+    {
+     "input": "Up / Down",
+     "does": "Moves between bars"
+    },
+    {
+     "input": "Escape",
+     "does": "Goes back up"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI Charts: BarMark with y as the category and annotation(position: .trailing). Web: a list with a width per bar in CSS is lighter and more accessible than SVG. Use Intl.NumberFormat for values.",
+   "tasks": [
+    "What brought in the greatest takings, and does it pass a quarter of the whole?",
+    "Something cheap flies off the shelves: find out what",
+    "See what is hiding in the leftovers at the bottom",
+    "Look inside the wrong one, then return to where you started"
+   ],
+   "related": [
+    "line-chart",
+    "stat-tiles",
+    "linked-brush-histograms"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "SCENARIO: a fictional garden centre, \"Wickerby Plants\", at the end of the month. Organic, warm look: soft bar ends on the right side only (the left edge stays square on the zero line), leafy accent from tokens, roomy rows. HEADLINE: \"Compost was the biggest seller in May\" with the subtitle \"Sales by department, £24,560 in total\". TOGGLE: \"Sales\" and \"Items sold\". DATA in pounds: Compost and soil 6,420; Bedding plants 5,180; Roses 3,940; Tools 2,760; \"Outdoor pots and troughs (terracotta, glazed and recycled plastic)\" 2,310; Bird food 1,480; Seeds 1,120; Gloves 460; \"Everything else\" 890 (eleven small departments). Sum 24,560. Items sold: Seeds 1,860; Bedding plants 1,540; Compost and soil 917; Bird food 402; Outdoor pots 188; Roses 164; Tools 121; Gloves 97; Everything else 143, with the headline changing to \"Seeds sold the most in May\". LAYOUT per row: name column 220px, right edge aligned to the zero line, wraps to two lines; the bar 24px high in a 44px row; the value directly after the bar in tabular figures. The longest bar uses about 85% of the width so its value always fits; a bar shorter than 2px is drawn 2px wide. One colour for all bars; the headline's bar is full strength, the rest a lighter mix, and \"Everything else\" lighter still. No axis, no gridlines, no key. ORDER: largest first; \"Everything else\" always last whatever its size. HOVER, FOCUS or TAP adds one short line under the name, \"26% of the total\"; the value itself is never hidden behind hover. OPENING a bar replaces the list with its contents under a \"Back to all departments\" link, for example Roses: Climbing 1,610, Shrub 1,240, Patio 790, Miniature 300; opening the last bar lists its eleven departments. THE CONSIDERED DETAIL: when the measure changes, each row slides to its new place over 350ms while its bar changes length, so the eye can follow the seeds from near the bottom to the top; under reduced motion it changes at once and a line says \"Order changed: Seeds is now first\". NONE: \"Nothing sold yet this month\". ONE: no chart, just the name and number in a sentence. MANY: ten rows at most before grouping the rest. ZERO is shown as \"0\" with no bar. NEGATIVE (refunds greater than sales): the zero line moves in and the bar goes left in --bad with a minus sign. LOADING: names if known, else five grey bars of the same length so they do not look like data. ERROR: \"Could not load sales\" with \"Try again\". NARROW, under 520px: the name goes above its bar at full width, value at the right end of the name line. ACCESSIBILITY: a list of buttons, each reading \"Compost and soil, 6,420 pounds, 26 percent\". PREVIEW: switch between the two measures every five seconds. STATES FOR REVIEW: every state above must be reachable by using the page; also accept ?state=none|one|many|loading|error in the URL so testers can open one directly, with no visible switch for it on screen."
+  },
+  {
+   "id": "file-list",
+   "name": "File List",
+   "origin": "sourced",
+   "level": "component",
+   "summary": "Find a file, see what is happening to the ones being added, and rename, remove or restore without a detour.",
+   "description": "A calm list of folders and files with name, last change and size. Drop files anywhere on it and they take their place in the list straight away, each with its own progress. If one fails it stays put and says why. Long names are shortened in the middle, so the ending that tells two versions apart stays visible.",
+   "formFactors": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "category": "data-display",
+   "domains": [
+    "productivity"
+   ],
+   "styles": [
+    "material",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "double-tap",
+    "drag",
+    "hover",
+    "keyboard",
+    "type"
+   ],
+   "aka": [
+    "file browser",
+    "file manager",
+    "document list",
+    "attachments list",
+    "upload list",
+    "folder view",
+    "file table",
+    "drive list"
+   ],
+   "tags": [
+    "drag-and-drop",
+    "inline-progress",
+    "middle-truncation",
+    "rename",
+    "undo"
+   ],
+   "sources": [
+    {
+     "title": "How to sort Dropbox files and folders",
+     "url": "https://help.dropbox.com/organize/sort-files",
+     "product": "Dropbox",
+     "publisher": "Dropbox",
+     "howUsed": "Sorts a file list from its column headings, by name, last change, size, type and who can see it. The columns can be chosen, resized and moved, while the name always stays first.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "File uploader: usage",
+     "url": "https://carbondesignsystem.com/components/file-uploader/usage/",
+     "product": "Carbon Design System",
+     "publisher": "IBM",
+     "howUsed": "Accepts files by button or by dropping them on an area that changes its border when ready. Each file is listed with its own state and a remove button, and a failed one shows an error that says how to put it right.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Organize your files in Google Drive",
+     "url": "https://support.google.com/drive/answer/2375091?hl=en",
+     "product": "Google Drive",
+     "publisher": "Google",
+     "howUsed": "Files can be dragged into folders, starred and described. Deleting goes to a trash from which things can be brought back.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Lists and tables",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables",
+     "product": "Human Interface Guidelines",
+     "publisher": "Apple",
+     "howUsed": "Points out that putting the ellipsis in the middle can make an item easier to tell apart, because the start and the end both stay readable.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "",
+   "differsFromSource": "Files are invented and adding them is simulated, though real files dropped in show their own names and sizes and never leave the page. One level of folders, no sharing settings.",
+   "whenToUse": [
+    "People keep documents next to a project, customer or case",
+    "Files come and go and somebody must see what has arrived"
+   ],
+   "whenNotToUse": [
+    "Choosing among photographs: use a grid of pictures",
+    "One attachment on a form: use a simple file field",
+    "Large or unreliable transfers are the main job: use a resumable queue"
+   ],
+   "controls": [
+    {
+     "input": "Click a row",
+     "does": "Opens the file or folder"
+    },
+    {
+     "input": "Drop files on the list",
+     "does": "Adds them"
+    },
+    {
+     "input": "Up / Down, Enter",
+     "does": "Move through the list and open"
+    },
+    {
+     "input": "F2 or the row menu",
+     "does": "Renames in place"
+    },
+    {
+     "input": "Delete",
+     "does": "Moves to the bin, with undo"
+    },
+    {
+     "input": "Backspace or the path links",
+     "does": "Goes up a level"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "macOS and iPadOS: Table with .lineLimit(1).truncationMode(.middle) and .dropDestination. Web: a real <table>, the File API and drag events with a counter to avoid flicker; split the name into two spans for middle truncation and keep the full name as the accessible text.",
+   "tasks": [
+    "Two versions of who sits where look identical: find the newer one",
+    "Bring in a picture from your computer, and sort it out if it gets stuck",
+    "You threw away the wrong thing: get it back",
+    "One paper has a title that tells you nothing: call it something sensible"
+   ],
+   "related": [
+    "resumable-upload-queue",
+    "table-that-becomes-cards",
+    "undo-toast-stack"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "SCENARIO: a planner at a fictional firm, \"Dovecote Weddings\", in the folder for one couple. Material and minimal: white surface, 52px rows, soft hover tint, drawn file icons that differ in shape as well as colour (folder, document, sheet, picture, PDF). HEADER: path \"Clients / Imogen and Farouk\", a button \"Add files\", and a sort control. COLUMNS: \"Name\" (fluid), \"Changed\" (\"Today 10:14\", \"Yesterday\", \"3 May\"), \"By\", \"Size\" (right aligned; folders show \"6 items\"), and a menu button. CONTENT, folders first: Contracts (4 items), Photos (128 items), Suppliers (6 items); then \"Budget.xlsx\" 48 KB; \"Seating-plan-final-with-dietary-notes-and-children-v2.pdf\" 1.2 MB, changed today; \"Seating-plan-final-with-dietary-notes-and-children-v1.pdf\" 1.1 MB, 3 May; \"Menu tasting.docx\" 220 KB; \"Scan 0043.pdf\" 3.4 MB; \"Marquee.jpg\" 5.8 MB. NAMES: one line; the last 12 characters are always kept and the ellipsis goes in the middle; full name on hover, focus and in the open file view. OPENING: single click opens (a simple preview panel on the right with name, picture or page outline, \"Download\", \"Close\"); there is no hidden double-click requirement, but a double click must not open twice. ADDING: drag over and the whole list gets a dashed edge and \"Drop to add to Imogen and Farouk\"; hovering a folder row aims at that folder instead. Each file appears at once in its sorted place with a thin bar in the Size column and \"40%\", then its size. The third simulated one fails at 60%: \"Stopped, connection lost\" with \"Try again\" and a remove button. Over 25 MB is refused before starting with \"Too large, the limit is 25 MB\". SAME NAME: a small question in the row, \"There is already a Budget.xlsx\", with \"Keep both\" (makes Budget 2.xlsx) and \"Replace\"; other files carry on. RENAME: the name becomes a field with only the part before the ending selected; Enter saves, Escape puts it back, an empty or repeated name explains itself beneath. DELETE: the row leaves and a message says \"Moved to bin\" with \"Undo\" for 10 seconds; the bin is also a link in the footer, \"Bin (2)\". THE CONSIDERED DETAIL: something you just added or renamed is tinted for two seconds in its sorted position and scrolled to only if it is off screen, so it never seems to vanish. SORT by name (natural order, so 2 comes before 10), changed or size; folders stay on top. NONE: \"No files here yet\" with \"Add files\" and \"or drop them anywhere on this page\". ONE: no sort control. LOADING: grey rows after 400ms. ERROR: \"Could not open this folder\" with \"Try again\". NO ACCESS to one file: a small lock and \"Ask Farida for access\". NARROW, under 640px: two-line rows, name then \"Today 10:14, 1.2 MB\", 60px high, menu always visible. KEYBOARD: one link and one menu button per row, plus Up and Down between rows; announce \"Marquee 2.jpg added\" once, not every percent. PREVIEW: a file dropping in, its bar filling, then settling into place. STATES FOR REVIEW: every state above must be reachable by using the page; also accept ?state=none|one|many|loading|error in the URL so testers can open one directly, with no visible switch for it on screen."
+  }
+ ]
+}

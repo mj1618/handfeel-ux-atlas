@@ -1,0 +1,1987 @@
+{
+ "territory": "everyday-core-controls",
+ "candidates": [
+  {
+   "id": "button-set",
+   "name": "Button Set",
+   "origin": "sourced",
+   "level": "element",
+   "summary": "Press main, secondary, risky and icon-only buttons that show working, done, failed and why they are not ready.",
+   "description": "One family of buttons on a real order screen. A press responds at once, the label changes in place without the button changing width, and a second press while it is working does nothing. A button that is not ready yet can still be reached and pressed: it says what is missing and takes you there.",
+   "formFactors": [
+    "desktop",
+    "phone"
+   ],
+   "category": "controls",
+   "domains": [
+    "productivity",
+    "retail"
+   ],
+   "styles": [
+    "swiss"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard",
+    "hover"
+   ],
+   "aka": [
+    "primary button",
+    "loading button",
+    "submit button",
+    "icon button",
+    "disabled button with reason",
+    "button states",
+    "spinner button",
+    "danger button"
+   ],
+   "tags": [
+    "loading",
+    "success-state",
+    "inactive-with-reason",
+    "double-click-safe",
+    "icon-only"
+   ],
+   "viewport": {
+    "w": 720,
+    "h": 480
+   },
+   "sources": [
+    {
+     "title": "Button",
+     "url": "https://primer.style/product/components/button/",
+     "product": "GitHub Primer",
+     "publisher": "GitHub",
+     "howUsed": "Separates primary, default, invisible and danger buttons, with at most one primary in a group. While loading, a spinner takes the icon's slot, the label can stay, focus is kept and the state is spoken. Distinguishes disabled from inactive: an inactive button keeps readable contrast and can explain why it is not available.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Button",
+     "url": "https://design-system.service.gov.uk/components/button/",
+     "product": "GOV.UK Design System",
+     "publisher": "Government Digital Service",
+     "howUsed": "Advises against disabled buttons because of poor contrast and confusion, keeps warning buttons for serious actions that are hard to undo, and documents ignoring an accidental second click so information is not sent twice.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "IconButton",
+     "url": "https://primer.style/product/components/icon-button/",
+     "product": "GitHub Primer",
+     "publisher": "GitHub",
+     "howUsed": "Icon-only buttons always carry a text name, show it in a tooltip by default and can add a keyboard shortcut to that tooltip.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Loading",
+     "url": "https://primer.style/product/ui-patterns/loading/",
+     "product": "GitHub Primer",
+     "publisher": "GitHub",
+     "howUsed": "Suggests showing no loading state for waits under a second, because a flash is distracting, and offering a way to retry when a process fails.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "The sources document each state on its own; this puts them on one order screen with a made-up slow connection. The delay before the spinner is shorter than Primer's one second, and the button that takes you to the missing field is our wording of the inactive state.",
+   "whenToUse": [
+    "Any screen with one clear next step and a few lesser ones",
+    "Work that takes a moment and must not be sent twice",
+    "Actions that depend on something the person has not filled in yet"
+   ],
+   "whenNotToUse": [
+    "Moving to another page: use a link",
+    "Turning a setting on or off: use a switch",
+    "Several equally important actions: simplify the screen first"
+   ],
+   "controls": [
+    {
+     "input": "Click or tap",
+     "does": "Run the action"
+    },
+    {
+     "input": "Tab",
+     "does": "Move between buttons, including one that is not ready"
+    },
+    {
+     "input": "Enter or Space",
+     "does": "Press the focused button"
+    },
+    {
+     "input": "Hover or focus an icon",
+     "does": "Show its name"
+    },
+    {
+     "input": "Escape",
+     "does": "Close the icon's name or the cancel question"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI: Button with .borderedProminent, .bordered and role: .destructive; overlay ProgressView and keep the width. Compose: Button, OutlinedButton, IconButton with a tooltip. On the web use a real button with aria-disabled and aria-busy, never the disabled attribute, so focus stays put.",
+   "tasks": [
+    "You are happy with the artwork. Get it in front of the client, and make sure it only goes once even if you click twice",
+    "You want to bill for this job but the screen will not let you. Find out what is missing and sort it out",
+    "The machine downstairs did not pick up your page. Get it to come out on paper",
+    "Call the whole job off by accident, then back out before anything happens"
+   ],
+   "related": [
+    "error-summary-jump-form",
+    "type-to-confirm-delete",
+    "undo-toast-stack"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scene: order 2218 at Fennimore Press, a small print shop. White page, strong grid, one accent, no shadows. Left column: \"Order 2218\", \"500 menus, A4, folded\", customer \"Bistro Alder\", and one field \"Price\" that starts empty. Buttons under it, left aligned: primary \"Send proof\", secondary \"Create invoice\", quiet red text button \"Cancel order\", then three icon buttons on the right: print, copy, archive (names \"Print ticket\", \"Copy order\", \"Archive\"). Sizes: 40px high on desktop, 44px on phone and for every icon button's hit area; radius small; label 15px, never wraps under 24 characters, wraps to two centred lines beyond that. Working state: pressed look within 50ms. If the work finishes in under 400ms go straight to done; otherwise put a 16px spinner in front of the label and change it to \"Sending\". Measure the widest label (rest, working, done) at load and reserve that width so nothing beside it moves. Once shown, the spinner stays at least 500ms. Further presses and Enter key repeats are ignored while busy. Done state: tick and \"Sent\" for 2 seconds, then the resting label becomes \"Send again\" with a small line \"Sent to Bistro Alder, 10:42\" that stays. Not ready: \"Create invoice\" looks quieter but keeps 4.5:1 text and stays in the tab order with aria-disabled and a description. Always show the reason as plain text beneath, \"Add a price first\", not in a hover tip. Pressing it moves focus to the price field and gives the field a one-time outline. Typing a price removes the reason and readies the button with no page jump. Failure: \"Print ticket\" fails on the first try after 1.2s; the icon returns and a line reads \"The printer did not answer. Nothing was printed.\" with a \"Try again\" text button; the second try works. Never use colour alone: failed has an icon and words. Risky: \"Cancel order\" swaps the row for an inline question \"Cancel this order?\" with \"Keep order\" (focused) and \"Yes, cancel it\"; Escape keeps it. After a yes, show \"Order cancelled\" with \"Undo\" for 10 seconds. Icon names appear on hover after 400ms and on focus at once; on touch show text labels beneath the icons instead. Responsive: under 480px the main buttons stack full width in the same order, icons become one row. Preview: loop send, working, done, rest at a calm pace."
+  },
+  {
+   "id": "toggle-switch-list",
+   "name": "Toggle Switch List",
+   "origin": "sourced",
+   "level": "element",
+   "summary": "Turn settings on or off one at a time; each change saves itself and goes back on its own if it could not be saved.",
+   "description": "Rows with a name, one line of explanation and a switch. The whole row is the target, the change takes effect at once and a small word confirms it. If saving fails the switch returns to where it was and says so on that row, so what you see is always what is true.",
+   "formFactors": [
+    "phone",
+    "tablet"
+   ],
+   "category": "controls",
+   "domains": [
+    "kids",
+    "productivity"
+   ],
+   "styles": [
+    "native-ios",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "swipe",
+    "keyboard"
+   ],
+   "aka": [
+    "toggle switch",
+    "on off switch",
+    "settings toggles",
+    "preference switch",
+    "notification settings",
+    "UISwitch",
+    "switch control"
+   ],
+   "tags": [
+    "autosave",
+    "rollback",
+    "whole-row-target",
+    "dependent-setting"
+   ],
+   "viewport": {
+    "w": 390,
+    "h": 700
+   },
+   "sources": [
+    {
+     "title": "Toggle-Switch Guidelines",
+     "url": "https://www.nngroup.com/articles/toggle-switch-guidelines/",
+     "product": "",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Switches should act immediately with no Save step, carry short labels that make sense with on or off added to the end, move as well as change colour, and not be mixed into forms that need submitting.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Switch Pattern",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/switch/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C Web Accessibility Initiative",
+     "howUsed": "Defines a two-state control with the switch role, toggled with Space and optionally Enter, whose label must not change when its state changes.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Toggles",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/toggles",
+     "product": "iOS",
+     "publisher": "Apple Human Interface Guidelines",
+     "howUsed": "Uses the switch style only in list rows, where the row's text explains what it controls, and asks for a difference in state that does not rest on colour alone. Read as the Markdown version of the page.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "ToggleSwitch",
+     "url": "https://primer.style/product/components/toggle-switch/",
+     "product": "GitHub Primer",
+     "publisher": "GitHub",
+     "howUsed": "Offers a loading indicator while a change is being made, On and Off words beside the switch, and a small size for dense layouts.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Saving is simulated and one row is set to fail the first time so the recovery can be tried. Going back to the real value on that row is our addition; the sources only ask for immediate results.",
+   "whenToUse": [
+    "Settings that apply straight away",
+    "Independent choices with a plain on and off meaning",
+    "A list a person visits rarely and must understand at a glance"
+   ],
+   "whenNotToUse": [
+    "Inside a form with a Save or Submit button: use a checkbox",
+    "Choosing between two named things, such as metric and imperial: use radio buttons",
+    "Actions such as sending or deleting"
+   ],
+   "controls": [
+    {
+     "input": "Tap anywhere on a row",
+     "does": "Turn it on or off"
+    },
+    {
+     "input": "Drag the knob",
+     "does": "Move it across; let go past halfway to change"
+    },
+    {
+     "input": "Tab",
+     "does": "Move between switches"
+    },
+    {
+     "input": "Space or Enter",
+     "does": "Turn the focused one on or off"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI: Toggle in a List row. UIKit: UISwitch as the accessory view. Compose: Switch with Modifier.toggleable on the row. On the web use input type=checkbox with role=switch, or button role=switch with aria-checked.",
+   "tasks": [
+    "You only want to hear from them if your little one is poorly or hurt. Silence the rest",
+    "Stop your phone buzzing in the evening",
+    "One of the things you altered did not stick because reception dropped. Notice it and fix it"
+   ],
+   "related": [
+    "wordless-control-panel"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scene: the alerts screen of a nursery app, Little Rowan. Large title \"Notifications\", then two grouped lists. Group \"About Juno\": \"Illness and injury\" with \"Always on, so we can reach you\" (locked on, shown with a small lock and no dimming of the text), \"Meals and naps\" with \"A summary at pick-up\", \"Photos\" with \"Up to five a day\". Group \"Nursery news\": \"Closures\", \"Events\", \"Newsletter\" with \"First Monday of the month\". Last group: \"Quiet hours\" with \"7:00 pm to 7:00 am\"; turning it on slides open two rows for start and finish; turning it off closes them but remembers the times. Row: at least 56px, text left, switch right, 16px gap, hairline between rows. The whole row toggles once; do not nest two controls. Long names wrap to two lines and the switch stays centred; test \"Changes to who is allowed to collect your child\". Switch: 51 by 31px, knob moves 180ms, off state has a visible 3:1 outline, on state is filled and shows a small tick on the knob so it does not rest on colour. Track drags: follow the finger, commit past the middle, ignore vertical movement so the page still scrolls. Saving: flip at once. After 300ms without an answer, show a small spinner in the knob. On success show the word \"Saved\" under the name for 1.5 seconds, announce \"Photos on, saved\". \"Events\" fails on its first change: after 1 second it slides back and the line under it reads \"Not saved. Check your signal and try again.\" until the next touch. Fast repeated taps: keep only the last wish, send one request. Never move other rows apart from the quiet hours group. Reduced motion: no slide, only a fade. Loading: four grey rows without switches, so nobody sees a false state. Whole list failed: \"We could not load your settings\" and \"Try again\". Responsive: at tablet width keep one column, 560px at most. Preview: photos off, then on, with the small confirmation."
+  },
+  {
+   "id": "checkbox-group",
+   "name": "Checkbox Group with Select All",
+   "origin": "sourced",
+   "level": "component",
+   "summary": "Pick several from a grouped list, take or clear everything at once, and get your own picks back if you did it by mistake.",
+   "description": "Plain checkboxes in small groups, each headed by one that shows whether all, some or none are chosen. The heading box steps through all, none and the mix you had before, so one wrong click never costs you a careful selection. A running count says who is included.",
+   "formFactors": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "category": "selection",
+   "domains": [
+    "productivity"
+   ],
+   "styles": [
+    "dense-pro",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard"
+   ],
+   "aka": [
+    "select all checkbox",
+    "indeterminate checkbox",
+    "tri-state checkbox",
+    "checkbox list",
+    "multi select list",
+    "parent child checkbox",
+    "mixed checkbox"
+   ],
+   "tags": [
+    "select-all",
+    "mixed-state",
+    "restore-selection",
+    "running-count"
+   ],
+   "viewport": {
+    "w": 640,
+    "h": 640
+   },
+   "sources": [
+    {
+     "title": "Checkbox Example (Mixed-State)",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/examples/checkbox-mixed/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C Web Accessibility Initiative",
+     "howUsed": "A parent box reflects none, some or all of its set. Pressing it cycles through unchecked, mixed and checked, and mixed brings back the last combination the person had made.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Checkboxes",
+     "url": "https://design-system.service.gov.uk/components/checkboxes/",
+     "product": "GOV.UK Design System",
+     "publisher": "Government Digital Service",
+     "howUsed": "Places boxes to the left of their labels inside a labelled group, advises telling people they can select more than one, and supports hints and an error message for the group.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "The source shows one parent and four children. This adds several groups under one overall box, a running count, a row that cannot be chosen and an empty-selection message.",
+   "whenToUse": [
+    "Two to about twenty visible options where several may apply",
+    "Sets that people often want whole, or whole except one or two",
+    "Choosing who or what a later action applies to"
+   ],
+   "whenNotToUse": [
+    "Only one answer allowed: use radio buttons",
+    "Changes that apply immediately: use switches",
+    "Hundreds of options: add a search or use a table with row selection"
+   ],
+   "controls": [
+    {
+     "input": "Click a box or its label",
+     "does": "Add or remove it"
+    },
+    {
+     "input": "Click a group's box",
+     "does": "All, then none, then the mix you had"
+    },
+    {
+     "input": "Tab",
+     "does": "Move between boxes"
+    },
+    {
+     "input": "Space",
+     "does": "Change the focused box"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI on macOS: Toggle(sources:) gives the mixed state. Compose: TriStateCheckbox. On the web use input type=checkbox and set the indeterminate property; wrap each set in fieldset and legend.",
+   "tasks": [
+    "The water is going off on the top storey. Let everyone up there know, and nobody else",
+    "Now include the whole building, except whoever lives at number 8",
+    "You wiped out a careful choice with one click. Bring it back without redoing it",
+    "Try to carry on with nobody picked, and see what happens"
+   ],
+   "related": [
+    "button-set",
+    "tag-picker"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scene: a building manager at Larch Court choosing who gets a message. Heading \"Who should get this notice?\" with the hint \"Choose as many as you need\". Dense but calm: 40px rows (44px on touch), 14px text, two columns from 560px. Overall box: \"Everyone (13)\". Groups by floor: \"Ground floor\" flats 1 to 4, \"First floor\" flats 5 to 9, \"Second floor\" flats 10 to 14. Row text: \"Flat 7\", then the household: \"Okafor\", \"Haddad\" (flat 8), \"Lindqvist\", \"Marchetti and Oyelaran-Featherstonehaugh\" (long, wraps under itself, never under the box). Flat 12 has no one in it: box disabled, text at full contrast with \"Empty since October\"; it never counts in totals or select-all. Parent logic: some chosen shows a dash. Click order from a mix: all, none, the remembered mix, all. From none with no remembered mix: all, none. Any click on a child renews the memory. The overall box follows the same rule across floors and remembers the whole picture. Label area and box are one target, hover tints the whole row. Footer stays visible: \"5 of 13 households\" plus names while they fit, \"Okafor, Haddad and 3 more\", a \"Clear\" text button only when something is chosen, and the primary \"Continue\". Continue with none: message in the group under the hint, \"Choose at least one household\", red bar and icon, focus on the overall box, vanishes on the first choice. Do not disable the button. Announce only the total after a parent click: \"All 5 on First floor chosen, 9 of 13\". States: none, one, a mix, all, loading (6 grey rows), failed to load with \"Try again\", a single group (hide the overall box as it would repeat the group's), a group of one (no parent box). Keyboard: each box is its own tab stop as people expect; no arrow keys. Click with Shift extends from the last changed box within a floor. Preview: a mix on the first floor, the parent cycling through all, none, mix every 1.4 seconds."
+  },
+  {
+   "id": "radio-cards",
+   "name": "Radio Cards",
+   "origin": "sourced",
+   "level": "component",
+   "summary": "Choose one of a few options laid out as cards, with price, detail and what it means for you visible before you decide.",
+   "description": "Radio buttons with room to explain themselves. Every card shows its circle from the start, facts line up from card to card so they can be compared, and the result of the choice is spelled out below. Nothing is chosen for you in advance.",
+   "formFactors": [
+    "phone",
+    "desktop"
+   ],
+   "category": "selection",
+   "domains": [
+    "retail"
+   ],
+   "styles": [
+    "editorial",
+    "organic"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard"
+   ],
+   "aka": [
+    "selectable cards",
+    "radio tiles",
+    "choice cards",
+    "option cards",
+    "plan picker",
+    "delivery options",
+    "single select cards"
+   ],
+   "tags": [
+    "comparison",
+    "no-default",
+    "unavailable-with-reason",
+    "one-of-few"
+   ],
+   "viewport": {
+    "w": 390,
+    "h": 720
+   },
+   "sources": [
+    {
+     "title": "Tile",
+     "url": "https://www.carbondesignsystem.com/building-blocks/core/components/tile/guidelines",
+     "product": "IBM Carbon",
+     "publisher": "IBM",
+     "howUsed": "Selectable tiles present choices such as pricing plans. Single-choice tiles carry radio icons that are visible before anything is chosen, have a border to show they can be operated, and are not given drop shadows.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Radio buttons",
+     "url": "https://designsystem.digital.gov/components/radio-buttons/",
+     "product": "U.S. Web Design System",
+     "publisher": "General Services Administration",
+     "howUsed": "Documents a tile variant that gives each radio button a bordered block with an optional description under its label.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Radios",
+     "url": "https://design-system.service.gov.uk/components/radios/",
+     "product": "GOV.UK Design System",
+     "publisher": "Government Digital Service",
+     "howUsed": "Recommends not choosing an option in advance, keeping the circle to the left of the label, adding a hint that one option can be selected, and grouping under a question.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Prices, days and stock are invented. The line that repeats the choice in a sentence and the sold-out card with a next-best suggestion are additions.",
+   "whenToUse": [
+    "Two to five options that need more than a name to compare",
+    "Choices with a price or a consequence, such as delivery or plans",
+    "Touch screens, where a full card is an easy target"
+   ],
+   "whenNotToUse": [
+    "More than about five options: use a select field",
+    "Options that need no explanation: plain radio buttons are quicker to scan",
+    "Several answers allowed: use checkbox cards with square boxes"
+   ],
+   "controls": [
+    {
+     "input": "Tap or click a card",
+     "does": "Choose it"
+    },
+    {
+     "input": "Tab",
+     "does": "Enter the group, then leave it"
+    },
+    {
+     "input": "Arrow keys",
+     "does": "Move to and choose the next available card"
+    },
+    {
+     "input": "Space",
+     "does": "Choose the focused card"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI: a custom selectable row with accessibilityAddTraits(.isSelected) in a group. Compose: Modifier.selectable with Role.RadioButton inside selectableGroup. On the web keep real radio inputs inside label elements and style with :has(:checked).",
+   "tasks": [
+    "Your friend's birthday is in three days. Make sure it turns up then, not before",
+    "You would rather go and get it yourself. Work out where and by when",
+    "Switch at the last moment and check what you now owe altogether"
+   ],
+   "related": [
+    "select-field",
+    "address-form"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scene: choosing delivery at Marlow & Fern, a florist. Quiet editorial look: serif display heading, wide margins, thin rules, one leaf-green from the accent token, small drawn stem in SVG, no photos. Today in the demo is Monday 28 December 2026. Heading as the legend: \"How should we send it?\" Hint: \"Choose one\". Four cards, one column on phone, two by two from 640px, equal height per row. Card anatomy: circle left at the first text line, name 17px semibold, price right aligned on the same line, then one line for when, one line for a condition. Cards: \"Standard\" \"£4.50\" \"Wednesday 30 December\" \"Left with a neighbour if you are out\"; \"Named day\" \"£6.95\" \"You pick the date\" and, once chosen, a row of the next five dates opens inside the card; \"Before noon\" \"£11.00\" \"Tomorrow\" \"Order in the next 2 h 10 min\"; \"Collect\" \"Free\" \"Ready from 3:00 pm today\" \"14 Mill Lane, open until 6:00 pm\". Named day row: Tue 29, Wed 30, Thu 31, Sat 2, Mon 4; closed on 1 January, so skip it and say \"Closed on New Year's Day\". Nothing chosen at first. Whole card is the target, minimum 72px. Chosen: 2px accent border drawn inside so size does not change, filled circle, very light tint. Focus ring sits outside the border and is clearly different. No lift, no shadow. Below: a live line \"Arrives Thursday 31 December. Total £38.95\" that changes with the choice; the bouquet is \"£32.00\". Reserve its space so the button does not jump. \"Continue\" with no choice shows \"Choose how you would like to receive it\" under the legend and focuses the first card. Not available: at tablet width use a switch in the bouquet summary, \"Large vase\", which makes Before noon unavailable: card stays readable, circle replaced by a dash, reason \"Too large for the morning van\". If it was the current choice, clear it and say so; never move people to a dearer option silently. Long text: names wrap to two lines, price never wraps, conditions clamp at three. One option only: show it as plain text, no circle. Loading: three outlines with grey lines; failed: \"We could not get delivery times\" and \"Try again\". Arrow keys choose as they move, as native radios do; unavailable cards are skipped but still read out in browse mode. Preview: choice moves from Standard to Named day, which opens and settles on Thu 31."
+  },
+  {
+   "id": "slider-with-number-field",
+   "name": "Slider with Number Field",
+   "origin": "sourced",
+   "level": "element",
+   "summary": "Drag for a rough amount or type the exact one; both stay in step and show what the number means in money.",
+   "description": "A slider and a small number box that always agree. Drag to explore, type when you know the figure, use the keys for single steps. You can type freely: an amount outside the limits is explained and the nearest allowed one is offered, not swapped in behind your back.",
+   "formFactors": [
+    "desktop",
+    "tablet"
+   ],
+   "category": "input",
+   "domains": [
+    "finance",
+    "productivity"
+   ],
+   "styles": [
+    "material",
+    "minimal"
+   ],
+   "interactions": [
+    "drag",
+    "type",
+    "keyboard",
+    "tap"
+   ],
+   "aka": [
+    "range slider",
+    "slider input",
+    "percentage slider",
+    "slider with text box",
+    "amount slider",
+    "range input",
+    "slider with value"
+   ],
+   "tags": [
+    "synced-inputs",
+    "exact-entry",
+    "out-of-range-help",
+    "tick-marks"
+   ],
+   "viewport": {
+    "w": 600,
+    "h": 400
+   },
+   "sources": [
+    {
+     "title": "Slider",
+     "url": "https://www.carbondesignsystem.com/building-blocks/core/components/slider/guidelines",
+     "product": "IBM Carbon",
+     "publisher": "IBM",
+     "howUsed": "The default slider pairs a track with a number input that both shows and sets the value. Clicking the track moves the handle, minimum and maximum are labelled, and an out-of-range or non-numeric entry is an error state.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Slider Design: Rules of Thumb",
+     "url": "https://www.nngroup.com/articles/gui-slider-controls/",
+     "product": "",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Finds that hitting an exact value with a slider is hard, especially by touch, so sliders suit approximate choices. Labels and the current value belong above or beside the track, where a thumb does not hide them.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Sliders",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/sliders",
+     "product": "macOS and iOS",
+     "publisher": "Apple Human Interface Guidelines",
+     "howUsed": "Suggests adding a text field and stepper beside a slider when the range is wide, keeping the minimum on the leading side and giving live feedback as the value changes. Read as the Markdown version of the page.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Slider Pattern",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/slider/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C Web Accessibility Initiative",
+     "howUsed": "Arrow keys change the value by one step, Home and End jump to the limits, and Page Up and Page Down may take larger steps.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Shows one single-value slider, not a range. The money line and the offer of the nearest allowed value are additions; Carbon treats an out-of-range entry as an error.",
+   "whenToUse": [
+    "A bounded number where seeing the range helps, such as a deposit, a discount or a size",
+    "When some people explore and others already know the figure"
+   ],
+   "whenNotToUse": [
+    "Very wide ranges, such as 1 to 10,000: use a number field",
+    "Two to five steps: use radio buttons",
+    "Numbers with legal or medical weight, where a stray drag could do harm"
+   ],
+   "controls": [
+    {
+     "input": "Drag the handle",
+     "does": "Change the amount"
+    },
+    {
+     "input": "Click the track",
+     "does": "Jump there"
+    },
+    {
+     "input": "Left / Right or Down / Up",
+     "does": "One step"
+    },
+    {
+     "input": "Page Up / Page Down",
+     "does": "Five steps"
+    },
+    {
+     "input": "Home / End",
+     "does": "Lowest or highest"
+    },
+    {
+     "input": "Type in the box, then Enter or Tab",
+     "does": "Set it exactly"
+    },
+    {
+     "input": "Escape in the box",
+     "does": "Put back the last good number"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI: Slider with a TextField bound to the same value. Compose: Slider plus OutlinedTextField, Material 3 value indicator. On the web use input type=range and a text input with inputmode=decimal, not type=number, so odd entries can be explained.",
+   "tasks": [
+    "Get about a third of the money up front",
+    "Now make it exactly seventeen and a half",
+    "Go for far more than the rules permit, then settle on something that is fine",
+    "Clear out the figure, change your mind, and get back to where you were"
+   ],
+   "related": [
+    "price-histogram-range",
+    "number-stepper"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scene: a quote in Plumbline, an invoicing app for tradespeople. Material-flavoured: filled field, rounded 4px handle on a thick track, tonal surfaces. A card with \"Bathroom refit, quote 0341\", \"Total £4,860.00\", then the control labelled \"Deposit\" with help \"Between 0% and 50%. Most people ask for 25%.\" Layout: label above left; number box right, 88px wide, with a fixed % sign inside; the track below, full width; limits \"0%\" and \"50%\" under its ends; quiet tick at 25%. Below, the outcome: \"Due today £1,215.00\" and \"Due on completion £3,645.00\", updating while dragging with tabular figures so nothing shakes. Everything that matters is above the thumb. Steps: dragging and arrows move by 1; a light snap within 1% of 25; the box takes one decimal, so 17.5 is fine and the handle sits between steps. After an exact decimal, an arrow goes to the next whole number. Typing: accept \"17.5\", \"17,5\", \"17.5%\" and spaces. While typing, move the handle only when the text is a valid in-range number; never rewrite the text mid-entry; tidy on Enter or on leaving. Leaving it empty restores the last good number. \"80\" on commit: keep the 80, mark the box, say \"The most you can ask for is 50%\" with a \"Use 50%\" button; the slider and sums stay at the last good value and are dimmed until fixed. Letters: \"Enter a number, like 25\". Touch: handle drawn 20px, hit area 44px, vertical swipes still scroll. During drag a small bubble above the handle repeats the number. Undo: Ctrl/Cmd+Z after a drag returns to the value before the whole drag. States: rest, hover, focus on handle and box separately, dragging, error, read-only once the quote is accepted (plain text \"25%\" and \"Accepted on 18 December\", no track), loading. Slider value text for screen readers: \"25 per cent, £1,215.00\". Announce the money line only when the value settles for 500ms. Narrow under 420px: box stays beside the label, track goes full width. Preview: slow drag from 25 to 33 and back, sums following."
+  },
+  {
+   "id": "number-stepper",
+   "name": "Number Stepper",
+   "origin": "sourced",
+   "level": "element",
+   "summary": "Add or take away one at a time, hold to go faster, or type the number; limits are explained when you reach them.",
+   "description": "A minus, a number and a plus for small counts. The buttons are large and far enough apart to hit without looking, the number between them can be typed over, and at a limit it says why. Several can share one limit, such as seats on a boat.",
+   "formFactors": [
+    "phone",
+    "kiosk"
+   ],
+   "category": "input",
+   "domains": [
+    "travel"
+   ],
+   "styles": [
+    "playful"
+   ],
+   "interactions": [
+    "tap",
+    "long-press",
+    "keyboard",
+    "type"
+   ],
+   "aka": [
+    "quantity picker",
+    "plus minus control",
+    "quantity stepper",
+    "spinbutton",
+    "number input",
+    "counter input",
+    "guest picker"
+   ],
+   "tags": [
+    "shared-limit",
+    "hold-to-repeat",
+    "limits-explained",
+    "typed-entry"
+   ],
+   "viewport": {
+    "w": 390,
+    "h": 640
+   },
+   "sources": [
+    {
+     "title": "Design Guidelines for Input Steppers",
+     "url": "https://www.nngroup.com/articles/input-steppers/",
+     "product": "",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Steppers suit counts that stay close to a common default. Recommends that default as the starting value, large buttons, typing as an alternative and a long press for faster change; warns against them for wide ranges.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Quantity Spin Button Example",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/examples/quantity-spinbutton/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C Web Accessibility Initiative",
+     "howUsed": "Three counts for adults, children and animals in a hotel booking, each with a text field between decrease and increase buttons, driven by arrow keys and with a stated minimum and maximum.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Number input",
+     "url": "https://www.carbondesignsystem.com/building-blocks/core/components/number-input/guidelines",
+     "product": "IBM Carbon",
+     "publisher": "IBM",
+     "howUsed": "A two-part control for small changes to a number, with a default value, helper text for the limits, and error, warning and read-only states. Advises a slider or text field when changes are large.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Limits are combined across three counters, which the sources treat separately, and a reason is shown at each limit instead of only greying out the button.",
+   "whenToUse": [
+    "Small whole numbers with an obvious starting point: people, bags, copies",
+    "Touch screens, where opening a keyboard for one digit is slow"
+   ],
+   "whenNotToUse": [
+    "Values far from the default, such as a year of birth",
+    "Prices, weights and other continuous amounts",
+    "Rating or ranking"
+   ],
+   "controls": [
+    {
+     "input": "Tap plus or minus",
+     "does": "Change by one"
+    },
+    {
+     "input": "Hold plus or minus",
+     "does": "Keep going, faster after a second"
+    },
+    {
+     "input": "Tap the number and type",
+     "does": "Set it directly"
+    },
+    {
+     "input": "Up / Down",
+     "does": "Change by one"
+    },
+    {
+     "input": "Home / End",
+     "does": "Lowest or highest allowed"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI: Stepper, or a custom pair of buttons with accessibilityAdjustableAction. Compose: two IconButtons around a text field with progressBarRangeInfo semantics. On the web: a text input with role=spinbutton between two buttons left out of the tab order.",
+   "tasks": [
+    "Book for you, your partner, your twins aged six and your baby",
+    "Your sister's family of four wants to come as well. Find out whether everybody fits",
+    "You held your finger down too long. Get back to the right amount quickly"
+   ],
+   "related": [
+    "slider-with-number-field",
+    "radio-cards"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scene: booking a puffin trip with Skerry Boats. Friendly and bold: big rounded shapes, thick outlines, a small drawn boat whose seats fill as people are added. Heading \"Who is coming?\" and \"The boat takes 12. There are 7 places left on this trip.\" Rows: \"Adults\" \"16 and over\" starts at 2, minimum 1; \"Children\" \"3 to 15\" starts at 0; \"Under 3s\" \"Sit on a lap, one per adult\" starts at 0 and does not use a place. Adults and children share the 7. Control: 48px round minus and plus, number box 56px between, digits 24px tabular. Tap targets never closer than 8px to each other. Minus on the left always. Hold: first repeat after 450ms, then every 120ms, every 60ms after 1.5 seconds, and it always stops at a limit; stop on pointer leave, cancel, blur and hidden tab. Long press must not select text or open a menu. Typing: tapping the number selects it, numeric keypad, digits only, commit on Enter or leaving. Too many typed: keep within the limit and say so, \"Only 5 places left, so we set it to 5\". Empty: go back to the previous number. Limits: at the lowest or highest the button goes quiet but remains reachable; pressing it shows the reason under that row for 4 seconds with a small nudge of the number: \"At least one adult has to be on board\", \"That is everyone we can fit\", \"Each lap needs an adult\". If adults drop below the number of under 3s, lower the under 3s and say \"Changed to 1 so every little one has a lap\" with \"Undo\". Full: when the seven are used every plus for a seat explains itself, and a line offers \"Need more places? The 2:00 pm trip has 11\". One place left is singular: \"1 place left\". None left at all: replace the rows with \"This trip is full\" and the later one. Footer: \"2 adults\" becomes \"2 adults, 2 children, 1 under 3\", price \"£96.00\", button \"Next\". Announce the number and places left together, once, 300ms after the last change. Responsive: at 720px kiosk width targets grow to 64px and text by a quarter. Preview: children goes 0, 1, 2 and seats fill in the drawing."
+  },
+  {
+   "id": "select-field",
+   "name": "Select Field",
+   "origin": "sourced",
+   "level": "element",
+   "summary": "Open a short list, choose one, and see what it leads to; the list opens on your current choice and never changes by accident.",
+   "description": "A closed field that shows the current choice and opens a short list beneath it. Moving through the list changes nothing until you confirm, typing the first letters jumps to a match, and Escape leaves things as they were. Each option can carry a short second line.",
+   "formFactors": [
+    "desktop",
+    "phone"
+   ],
+   "category": "selection",
+   "domains": [
+    "finance",
+    "productivity"
+   ],
+   "styles": [
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard",
+    "type",
+    "scroll"
+   ],
+   "aka": [
+    "dropdown",
+    "select box",
+    "drop-down list",
+    "select menu",
+    "listbox",
+    "single select",
+    "picker field"
+   ],
+   "tags": [
+    "type-ahead",
+    "option-descriptions",
+    "explicit-confirm",
+    "custom-option"
+   ],
+   "viewport": {
+    "w": 560,
+    "h": 520
+   },
+   "sources": [
+    {
+     "title": "Select-Only Combobox Example",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C Web Accessibility Initiative",
+     "howUsed": "A field that opens a list like an HTML select. Moving through options does not set the value; Enter, Space or Tab does, and Escape keeps the old one. Typed letters jump to a match, and the active option is scrolled into view.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Listboxes vs. Dropdown Lists",
+     "url": "https://www.nngroup.com/articles/listbox-dropdown/",
+     "product": "",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Dropdowns save space for single choices from a medium number of options, roughly five to fifteen. With five or fewer, visible radio buttons are better, and known values such as a birth date are quicker to type.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Select",
+     "url": "https://designsystem.digital.gov/components/select/",
+     "product": "U.S. Web Design System",
+     "publisher": "General Services Administration",
+     "howUsed": "Asks for a proper label outside the field, warns against submitting automatically on change and against options that change with another field, and advises testing because many people find select menus hard.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "A drawn list, so second lines and the due date can be shown; on phones it becomes a sheet from the bottom. The custom number of days opens a small field, which the sources do not cover.",
+   "whenToUse": [
+    "About five to fifteen known options where one applies",
+    "Forms where space is short and the usual answer is already filled in"
+   ],
+   "whenNotToUse": [
+    "Five or fewer options with room to show them: use radio buttons or cards",
+    "Long lists: use a searchable combobox",
+    "Dates, years and other values people already know: let them type"
+   ],
+   "controls": [
+    {
+     "input": "Click or tap the field",
+     "does": "Open or close the list"
+    },
+    {
+     "input": "Enter, Space, Up or Down",
+     "does": "Open it from the keyboard"
+    },
+    {
+     "input": "Up / Down, Home / End",
+     "does": "Move without changing the choice"
+    },
+    {
+     "input": "Type letters",
+     "does": "Jump to a match"
+    },
+    {
+     "input": "Enter, Space or Tab",
+     "does": "Take the marked option"
+    },
+    {
+     "input": "Escape",
+     "does": "Close and keep the old choice"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "Prefer the platform control: select on the web, Picker with .menu in SwiftUI, ExposedDropdownMenuBox in Compose. Draw your own only when options need second lines, and then follow the select-only combobox pattern.",
+   "tasks": [
+    "This client is slow to settle up. Give them about four weeks, and tell someone exactly when the money should arrive",
+    "Use only the keyboard to look through everything on offer, then leave without altering anything",
+    "Agree something unusual: 45, no more and no less"
+   ],
+   "related": [
+    "searchable-combobox",
+    "radio-cards"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scene: a new bill in Quillon Accounts. Almost no colour: white, one thin border, generous spacing. Around it: \"Invoice 1187\", \"Issued 28 December 2026\", customer \"Tern & Daughters Joinery\". Field label \"Payment terms\", help \"When this customer has to pay\". Options with second lines: \"On receipt\" \"Due today\"; \"7 days\" \"Due Mon 4 January\"; \"14 days\" \"Due Mon 11 January\"; \"30 days\" \"Due Wed 27 January\"; \"60 days\" \"Due Fri 26 February\"; \"End of next month\" \"Due Sun 31 January\"; divider; \"Custom\". Starts on 14 days with a small tag \"Usual for this customer\" on that row. Closed: 44px high, value left, chevron right, whole field is the target. Next to it the consequence stays visible once closed: \"Due Mon 11 January 2027\". Open: list appears under the field at the same width, or above if less than 240px is free, at most 7 rows then scrolls, opens scrolled to the current choice with a tick. 120ms fade, no bounce. Rows 48px with a second line, 40px without. Hover and keyboard share one highlight; the tick and the highlight look different. Do not change the value on arrow keys, open or closed. Letters typed within 500ms build a string; the same letter repeated cycles. Custom: choosing it closes the list and reveals \"Number of days\" beside the field, focused, 1 to 120, with the due date live. Empty on leaving returns to the previous choice. 45 gives \"Due Thu 11 February 2027\"; the closed field then reads \"45 days\". Long text: a value too long for the field shortens with an ellipsis and shows fully in the list, which may wrap; test \"30 days after the end of the month in which the goods were received\". States: empty with \"Choose terms\", error under the field \"Choose when this has to be paid\", read-only as plain text once sent, loading with a small spinner in the chevron's place and the field still showing the current value, failed \"Could not load terms\" with \"Try again\" as the only row, single option shown as text with no chevron. Clicking outside closes and keeps the old choice. Scrolling the page closes nothing; the list follows the field. Phone: a bottom sheet with a title, 52px rows, closing on swipe down or tap outside. Same rules. Preview: opens, highlight walks to 30 days, confirms, due date changes."
+  },
+  {
+   "id": "searchable-combobox",
+   "name": "Searchable Combobox",
+   "origin": "sourced",
+   "level": "component",
+   "summary": "Type a few letters of a name, town or number to find one record in a long list, or add it if it is not there.",
+   "description": "A field for choosing one thing out of hundreds. Matches come from the name, the place and the account number, with the matching part marked and near-identical names told apart by a second line. Waiting, no match and failure each have their own plain message, and what you typed is never lost.",
+   "formFactors": [
+    "desktop",
+    "tablet"
+   ],
+   "category": "selection",
+   "domains": [
+    "logistics",
+    "retail"
+   ],
+   "styles": [
+    "dense-pro"
+   ],
+   "interactions": [
+    "type",
+    "keyboard",
+    "tap",
+    "scroll"
+   ],
+   "aka": [
+    "autocomplete",
+    "typeahead",
+    "customer picker",
+    "combo box",
+    "searchable select",
+    "filterable dropdown",
+    "lookup field",
+    "autosuggest"
+   ],
+   "tags": [
+    "async-results",
+    "match-highlighting",
+    "create-new",
+    "long-lists"
+   ],
+   "viewport": {
+    "w": 640,
+    "h": 560
+   },
+   "sources": [
+    {
+     "title": "Combobox Pattern",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C Web Accessibility Initiative",
+     "howUsed": "A text field with a popup list. Down moves into the options while typing stays in the field, Enter takes the marked one, Escape closes the popup and can then clear the field.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Editable Combobox With List Autocomplete Example",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C Web Accessibility Initiative",
+     "howUsed": "Typing filters a list of names, and the first suggestion is not chosen automatically, so moving on does not pick something by surprise.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Combo box",
+     "url": "https://designsystem.digital.gov/components/combo-box/",
+     "product": "U.S. Web Design System",
+     "publisher": "General Services Administration",
+     "howUsed": "Filters by matching text and lists options that begin with the typed letters before those that merely contain them. Recommends familiar extra wording in options, a real label and testing with assistive technology users.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Autocomplete",
+     "url": "https://mui.com/material-ui/react-autocomplete/",
+     "product": "Material UI",
+     "publisher": "MUI",
+     "howUsed": "Describes a creatable mode, where the last row offers to add what was typed, and options for clearing or selecting the text on focus and blur.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "The 480 customers and the delay are generated in the page. The sources keep free text as the value; here only a real record counts, and unfinished text stays with a message.",
+   "whenToUse": [
+    "One choice from more than about fifteen, up to many thousands",
+    "Records people know by different handles: name, town, account number"
+   ],
+   "whenNotToUse": [
+    "Short lists: use a select field or radio buttons",
+    "Choosing several: use a tag picker",
+    "Finding content instead of filling in a value: use a search field"
+   ],
+   "controls": [
+    {
+     "input": "Type",
+     "does": "Find matches by name, town or number"
+    },
+    {
+     "input": "Down / Up",
+     "does": "Move through matches"
+    },
+    {
+     "input": "Enter or click",
+     "does": "Choose"
+    },
+    {
+     "input": "Tab",
+     "does": "Leave; an unfinished entry is kept and marked"
+    },
+    {
+     "input": "Escape",
+     "does": "Close the list, then restore the last choice"
+    },
+    {
+     "input": "Clear button",
+     "does": "Empty the field"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI: a searchable list in a popover. Compose: ExposedDropdownMenuBox with an editable field. On the web keep focus in the input and use aria-activedescendant; debounce requests and drop answers that arrive out of order.",
+   "tasks": [
+    "A chef rings from the seaside pub with a shellfish on its sign. Put the delivery down to the right place",
+    "Two pubs look identical on paper. Make sure you have the one in the big inland city",
+    "Someone you have never sold to is on the phone. Get them set up without losing your spot",
+    "Nothing came through after you asked. Carry on without starting from scratch"
+   ],
+   "related": [
+    "select-field",
+    "tag-picker",
+    "fuzzy-finder-preview"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scene: a new order in Coldharbour, a seafood wholesaler's order desk. Dense, 13px, tidy columns, mono figures for account numbers. Field label \"Customer\", placeholder none, help \"Name, town or account number\". Data: 480 generated customers plus fixed ones: \"The Crab Pot\" \"Whitby\" \"C-10442\"; \"The Crab Pot\" \"Leeds\" \"C-10871\"; \"Crabtree Catering\" \"Hull\" \"C-10093\"; \"Magpie Row Kitchen\" \"Whitby\" \"C-10310\"; \"The Honourable Company of North Sea Smokehouses and Fishmongers\" \"Scarborough\" \"C-10007\". One is on hold: tag \"On hold\" and the reason in its second line; it can be chosen and then shows a warning, not a block. On focus with nothing typed: up to five under \"Recent\". From the first letter: matches begin with whole-word starts, then contains; ignore case, accents, apostrophes and a leading \"The\". Several words may match different columns, so a name and a town together narrow to one. Mark matching letters bold, not coloured only. At most 8 rows visible; \"Showing 8 of 31. Keep typing to narrow it down.\" as a line that cannot be chosen. Never highlight a first row until Down is pressed, except when exactly one match is left. Enter with none highlighted opens the list, it does not guess. Waiting: 150ms debounce; keep old results dimmed; after 400ms a thin bar on top of the list; ignore late answers. Failure: any first search including the letter z fails, showing \"Could not reach the customer list\" and \"Try again\", with the typed text kept. No match: \"No customer called 'Fenwick Fish'\" then the row \"Add 'Fenwick Fish' as a new customer\", which opens a small inline form with \"Name\" filled in and \"Town\"; saving returns to the field with the new one chosen. Chosen: the field shows the name, with town and number in small text beneath, and a clear button (32px drawn, 40px hit). Typing again starts a new search with the old text selected; Escape restores the last choice. Leaving with unmatched text: keep it, message \"Choose a customer from the list, or add a new one\". Exact single match on leave: take it and announce it. Long names wrap to two lines in the list and shorten in the middle when closed so the ending stays readable. Tablet: 48px rows, list never sits beneath the on-screen keyboard; flip above or limit height. Announce \"3 matches\" after typing stops for 500ms. Preview: types \"crab\", highlight moves to the second row, chooses, clears."
+  },
+  {
+   "id": "search-field",
+   "name": "Search Field",
+   "origin": "sourced",
+   "level": "component",
+   "summary": "Search as you type, clear in one tap, go back to a recent search, and get a useful next step when nothing matches.",
+   "description": "A search box with the parts people expect around it. It offers your last searches when empty and suggestions as you type, forgives small spelling slips and says what it searched for instead. When nothing is found it keeps your words and offers ways forward.",
+   "formFactors": [
+    "phone",
+    "desktop"
+   ],
+   "category": "input",
+   "domains": [
+    "retail"
+   ],
+   "styles": [
+    "material"
+   ],
+   "interactions": [
+    "type",
+    "tap",
+    "keyboard",
+    "scroll"
+   ],
+   "aka": [
+    "search bar",
+    "search box",
+    "search input",
+    "site search",
+    "search suggestions",
+    "recent searches",
+    "no results page"
+   ],
+   "tags": [
+    "recent-searches",
+    "suggestions",
+    "no-results",
+    "spelling-tolerant"
+   ],
+   "viewport": {
+    "w": 390,
+    "h": 760
+   },
+   "sources": [
+    {
+     "title": "Search",
+     "url": "https://www.carbondesignsystem.com/building-blocks/core/components/search/guidelines",
+     "product": "IBM Carbon",
+     "publisher": "IBM",
+     "howUsed": "A field with a magnifying glass and a clear button that appears once something is typed. Enter submits and Escape clears. Can serve a whole site, a page or one component.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Site Search Suggestions",
+     "url": "https://www.nngroup.com/articles/site-search-suggestions/",
+     "product": "",
+     "publisher": "Nielsen Norman Group",
+     "howUsed": "Suggestions help people avoid typos and learn what is available. Every suggestion must lead to good results, and the typed part should look different from the suggested part, with emphasis on what is new when the ending is being completed.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "The catalogue is about 60 made-up tools. Spelling tolerance, the recent list with undo and the filled-in empty result are additions beyond the two sources.",
+   "whenToUse": [
+    "A collection too large to scan",
+    "People who arrive knowing roughly what they want"
+   ],
+   "whenNotToUse": [
+    "A short list that fits on one screen",
+    "Choosing a value for a form: use a combobox",
+    "Precise filtering by several properties: add filters"
+   ],
+   "controls": [
+    {
+     "input": "Tap the field",
+     "does": "Show recent searches"
+    },
+    {
+     "input": "Type",
+     "does": "See suggestions and results"
+    },
+    {
+     "input": "Enter or the keyboard's search key",
+     "does": "Show all results"
+    },
+    {
+     "input": "Down / Up, then Enter",
+     "does": "Choose a suggestion"
+    },
+    {
+     "input": "Clear button or Escape",
+     "does": "Empty the field and stay in it"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI: .searchable with searchSuggestions. Compose: SearchBar from Material 3. On the web: a form with role=search and input type=search; hide the browser's own clear icon if you draw one.",
+   "tasks": [
+    "Your bushes are out of control. Find something to tackle them with, spelling it badly on the way, and see what it would cost",
+    "Look up something they do not stock, and find out what else might do the job",
+    "Get back to what you were looking at first, without typing it again",
+    "Take one thing out of your history that you would sooner your family did not see"
+   ],
+   "related": [
+    "searchable-combobox",
+    "action-panel-launcher",
+    "draw-to-find-collection"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scene: Borrowell, a neighbourhood tool-hire shop. Material feel: full-width rounded search bar on a tonal surface, 56px high, icons 24px. Under it when idle: \"Popular this week\" with four rows of drawn tool icons. Catalogue of about 60 with a price per day: \"Cordless hedge trimmer\" \"£14 a day\" \"3 available\"; \"Long-reach hedge trimmer\" \"£19 a day\" \"Back on Friday\"; \"Pressure washer\"; \"Tile cutter\"; \"Carpet cleaner\"; \"Wallpaper steamer\"; \"Garden shredder\"; one very long name, \"Professional variable-speed orbital floor sander with dust collection\". Tapping the field: the bar stays exactly where it is and the page below is replaced by \"Recent\" (newest first, at most 6, each with a clock icon and a remove button) and \"Clear all\". Removing shows \"Removed\" with \"Undo\" for 6 seconds. No recents: show the popular list, never an empty panel. Say \"Only kept on this phone\" beneath. Typing: from the first letter up to four suggestions, then live results under them after 200ms of rest. Typed letters in regular weight, the completed part in bold. A suggestion only appears if it has results. Small arrow button on a suggestion puts it in the field without searching. Spelling: one wrong or swapped letter allowed from 4 letters, two from 8. \"hegde\" gives results for hedge with the line \"Showing results for hedge\" and \"Search for hegde instead\". Know everyday words: jet wash finds the pressure washer. Clear: X appears with the first letter, 48px target, keeps focus and keyboard open. Escape clears first, then leaves. A back arrow replaces the magnifier while active and returns to the idle page. Nothing found, for example \"chainsaw\": keep the words in the field; \"We do not have 'chainsaw'\", reason if known \"Chainsaws need a licence, so we do not hire them\", closest items \"Pruning saw\" and \"Garden shredder\", and \"Ask the shop\". Never a blank page. Waiting: slim bar under the search bar after 400ms, old results dimmed. Offline: \"You are offline. These are your last results.\" Failure: message with \"Try again\" and the words kept. A result opens a simple detail; going back returns to the same results, scroll position and words. Only searches that were submitted or led to a tap enter the recents. Desktop from 720px: field is 480px wide, panel drops under it as a list, arrow keys move, Enter chooses. Announce \"5 results\" once after typing pauses. Preview: types \"hed\", suggestions complete it, results settle."
+  },
+  {
+   "id": "growing-text-box",
+   "name": "Growing Text Box with Counter",
+   "origin": "sourced",
+   "level": "element",
+   "summary": "Write as much as you need in a box that grows with you, then trim: going over the limit is allowed and marked, never cut off.",
+   "description": "A text box that starts small and gets taller line by line, so you always see all you wrote. The counter stays out of the way until you near the limit. Paste something too long and it all goes in, with the extra part marked so you can choose what to lose.",
+   "formFactors": [
+    "phone",
+    "desktop"
+   ],
+   "category": "input",
+   "domains": [
+    "travel"
+   ],
+   "styles": [
+    "paper",
+    "editorial"
+   ],
+   "interactions": [
+    "type",
+    "keyboard",
+    "tap"
+   ],
+   "aka": [
+    "auto-resize textarea",
+    "autosize textarea",
+    "character counter",
+    "character limit",
+    "multi-line text field",
+    "comment box",
+    "message box"
+   ],
+   "tags": [
+    "character-count",
+    "soft-limit",
+    "draft-saved",
+    "overflow-marking"
+   ],
+   "viewport": {
+    "w": 390,
+    "h": 620
+   },
+   "sources": [
+    {
+     "title": "Character count",
+     "url": "https://design-system.service.gov.uk/components/character-count/",
+     "product": "GOV.UK Design System",
+     "publisher": "Government Digital Service",
+     "howUsed": "Shows characters left under a text area and lets people go over the limit so they can paste everything and edit it down. Can hold the message back until a set share of the limit is used, and tells screen reader users only when they pause.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Textarea Autosize",
+     "url": "https://mui.com/material-ui/react-textarea-autosize/",
+     "product": "Material UI",
+     "publisher": "MUI",
+     "howUsed": "Height follows the content as it is typed and when the window changes, starting from a minimum number of rows and stopping at a maximum.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Character count",
+     "url": "https://designsystem.digital.gov/components/character-count/",
+     "product": "U.S. Web Design System",
+     "publisher": "General Services Administration",
+     "howUsed": "Pairs a text input or text area with a message about the allowed number of characters that updates while typing.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Marking the part beyond the limit and keeping an unsent draft are additions. The sources give the count and the error only.",
+   "whenToUse": [
+    "Notes, replies and descriptions of a sentence to a few paragraphs",
+    "A real limit exists, such as a printed card or a text message"
+   ],
+   "whenNotToUse": [
+    "One-line answers: use a text field",
+    "Long documents: use an editor",
+    "No real limit: leave the counter out"
+   ],
+   "controls": [
+    {
+     "input": "Type or paste",
+     "does": "The box grows to fit"
+    },
+    {
+     "input": "Enter",
+     "does": "New line"
+    },
+    {
+     "input": "Ctrl/Cmd+Enter",
+     "does": "Send"
+    },
+    {
+     "input": "Ctrl/Cmd+Z",
+     "does": "Undo typing, including a clear"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI: TextField(axis: .vertical) with lineLimit(3...10). Compose: BasicTextField with minLines and maxLines. On the web use field-sizing: content where supported and fall back to measuring scrollHeight; keep a native textarea.",
+   "tasks": [
+    "Tell the people staying where the key is, how the heating works and which bin to use",
+    "Drop in a long passage you wrote earlier and cut it down until it fits",
+    "Leave halfway through, come back, and finish the job"
+   ],
+   "related": [
+    "sentence-braid",
+    "reply-beside-message"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scene: a holiday-let owner writing a welcome card printed for the guest at Saltmarsh Cottage. Paper look: warm surface, fine ruled lines that match the line height, serif 18px body, ink-like text from tokens, no fake textures behind text that lower contrast. Label \"Welcome note\", help \"Printed on the card by the kettle, so keep it to 300 characters\". Under the box: count on the right, saved state on the left. Button \"Print card\". Growth: starts at 3 lines, grows with each line to 10, then scrolls inside. Height changes in step with typing, no animation lag; shrinks when text is removed. Keep the caret in view and the page still; on phone keep the caret line and the count above the on-screen keyboard. Recalculate on rotate and theme change. Manual resize is off because the box does it. Count: hidden until 80% (240). Then \"48 left\"; at 20 or fewer use the warn colour plus a small icon; exactly 0 reads \"No characters left\". Over: \"14 too many\", in the bad colour, and the characters past the limit get a soft marked background with an underline (an aligned layer behind the textarea with identical metrics). Nothing is blocked while typing. Count what people see, so an emoji with a skin tone is 1; a line break is 1. Pressing the button while over: no dialog, focus returns to the box with the caret at the first marked character, message \"Take out 14 characters to fit the card\". Empty: \"Write something for your guest first\". Paste helper for the tester: a quiet link \"Use last year's note\" inserts a believable 420-character note at the caret, replaceable with one undo. Draft: save to memory 800ms after the last key, \"Draft saved\". Going \"Back\" and returning brings back text, caret and height with \"We kept your draft\" and \"Start again\"; starting again can be undone. Sending: button shows working, text becomes read-only but readable; failure keeps every word: \"Could not print. Your note is safe.\" and \"Try again\"; success shows the card small, with the note set in it, and \"Edit\". States: empty, short, near limit, over limit, one very long word (break it), right-to-left text, read-only. Announce remaining characters only after a one second pause and only past the threshold. Desktop: 560px wide; same rules. Preview: text types itself, the box grows two lines, the count fades in."
+  },
+  {
+   "id": "date-picker",
+   "name": "Date Picker",
+   "origin": "sourced",
+   "level": "component",
+   "summary": "Type a date the way you say it or pick it from a month view; it always reads back the weekday so you can be sure.",
+   "description": "A date field with a calendar beside it. You can type 14 jan, 14/1 or next thursday, and it answers with the full date in words. Days you cannot have say why, and the calendar opens on the day you already chose.",
+   "formFactors": [
+    "desktop",
+    "phone"
+   ],
+   "category": "time-scheduling",
+   "domains": [
+    "automotive"
+   ],
+   "styles": [
+    "swiss",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard",
+    "swipe"
+   ],
+   "aka": [
+    "calendar picker",
+    "date field",
+    "date input",
+    "single date picker",
+    "calendar popup",
+    "appointment date",
+    "datepicker"
+   ],
+   "tags": [
+    "typed-dates",
+    "weekday-readback",
+    "unavailable-with-reason",
+    "month-grid"
+   ],
+   "viewport": {
+    "w": 560,
+    "h": 600
+   },
+   "sources": [
+    {
+     "title": "Date Picker Dialog Example",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/",
+     "product": "ARIA Authoring Practices Guide",
+     "publisher": "W3C Web Accessibility Initiative",
+     "howUsed": "A text field plus a button that opens a month grid in a dialog. Arrow keys move by day and week, Page Up and Page Down by month, with Shift by year. The button's name then includes the chosen date.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Date picker",
+     "url": "https://design-patterns.service.justice.gov.uk/components/date-picker/",
+     "product": "MOJ Design System",
+     "publisher": "Ministry of Justice",
+     "howUsed": "For relative dates or ones people need to look up. Typing stays possible, dates and weekdays can be excluded, excluded days are struck through as well as greyed, and typed unavailable dates need their own error.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Date picker",
+     "url": "https://designsystem.digital.gov/components/date-picker/",
+     "product": "U.S. Web Design System",
+     "publisher": "General Services Administration",
+     "howUsed": "Reports that some people prefer typing to the calendar and advises always allowing it, giving a format hint and explaining unavailable dates.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Date picker",
+     "url": "https://www.carbondesignsystem.com/building-blocks/core/components/date-picker/guidelines",
+     "product": "IBM Carbon",
+     "publisher": "IBM",
+     "howUsed": "Uses plain fields for memorable dates such as a birthday and a calendar when the relation to other days matters.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Understanding phrases and reading the date back in words go further than the sources, which ask for a fixed typed format. Today is fixed so the demo always shows the same days.",
+   "whenToUse": [
+    "Choosing one day in the near future, where the weekday matters",
+    "Some days are not available and people deserve to know why"
+   ],
+   "whenNotToUse": [
+    "Dates people know by heart, such as a birthday: use three plain fields",
+    "A start and an end: use a range calendar",
+    "Only a month or a rough time is needed"
+   ],
+   "controls": [
+    {
+     "input": "Type, then Enter or Tab",
+     "does": "Set the date"
+    },
+    {
+     "input": "Calendar button, or Down in the field with Alt",
+     "does": "Open the month"
+    },
+    {
+     "input": "Arrow keys",
+     "does": "Move by day or week"
+    },
+    {
+     "input": "Page Up / Page Down",
+     "does": "Previous or next month"
+    },
+    {
+     "input": "Home / End",
+     "does": "Start or end of the week"
+    },
+    {
+     "input": "Enter or Space",
+     "does": "Choose the day"
+    },
+    {
+     "input": "Escape",
+     "does": "Close and keep the old date"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI: DatePicker with .graphical or .compact; add your own reasons for blocked days. Compose: DatePicker with SelectableDates. On the web input type=date is a sound default when no days are blocked.",
+   "tasks": [
+    "Get your car looked at a fortnight after this Thursday, without touching the mouse",
+    "You are at work all week. Find the soonest slot that does not clash",
+    "Try to go when they are shut, and find out why you cannot",
+    "You are not sure which way round 5/2 is taken. See which month it took"
+   ],
+   "related": [
+    "stay-rules-range-calendar",
+    "time-picker"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scene: booking a service at Harrow Lane Garage. Swiss look: strict grid, large plain numerals, black on white from tokens, one accent for the chosen day. Today is fixed at Monday 28 December 2026; bookings run to 31 March 2027. Field label \"Drop-off day\", help \"For example, 14 Jan or next Friday\". Text field about 220px wide with a 44px calendar button attached. Under it a line kept free for the answer, so nothing jumps. Typing understands: 14/1, 14.1.27, 14 jan, jan 14, 2027-01-14, thu, next thursday, tomorrow, in 2 weeks. Day comes before month. With no year, take the next such date. While typing, show the reading beneath in quiet text; on Enter or leaving, write it in one form, \"Thu 14 January 2027\", and add \"In 2 weeks and 3 days\". 5/2 answers \"Friday 5 February 2027\". Not understood: keep the text, \"We could not read that as a date. Try 14 Jan.\" Impossible, 31 Feb: \"February has 28 days in 2027\". Past: \"That day has gone. The first one we can offer is Tue 29 December\". Calendar: opens below, 320px wide, six fixed rows so its height never changes, week starts on Monday, weekday letters with full names for screen readers, \"January 2027\" with previous and next buttons at 44px; the previous one stops at the current month. Today has a ring, the chosen day is filled, other-month days are not shown. Cells 44px. Not available: Sundays \"Closed on Sundays\"; 1 January \"Closed for New Year's Day\"; 6 and 7 January \"Fully booked\". Struck through and muted at 4.5:1. They can still be reached with arrows and tapped; the reason shows in the line at the foot of the calendar, the choice does not change, and the nearest free day is offered: \"Next free: Fri 8 January\". Typed unavailable dates give the same reason and offer. Choosing closes the calendar, puts focus back on the button and announces the date. No separate confirm. A \"Clear\" text button only when there is a date. Phone: calendar becomes a sheet at the bottom, 48px cells, swipe sideways for months with buttons kept. States: empty, chosen, error, read-only text, loading availability (days shown, choosing allowed, small line \"Checking free days\"), availability failed \"We could not check free days. We will confirm by phone.\", nothing left in a month \"Nothing free in January. First free day is Mon 1 February\" (build this state, reachable only when a month has no free days). Preview: opens on January, focus walks to the 14th, chooses, words appear."
+  },
+  {
+   "id": "time-picker",
+   "name": "Time Picker",
+   "origin": "sourced",
+   "level": "component",
+   "summary": "Type a time in any common form or choose from sensible slots, and see when it ends before you commit.",
+   "description": "A time field that reads 930, 9.30, 2pm or 14:30 and works out morning or afternoon from the opening hours. The list opens near the time you are likely to want. The finish time is always beside the start, because that is what people are really working out.",
+   "formFactors": [
+    "tablet",
+    "phone",
+    "desktop"
+   ],
+   "category": "time-scheduling",
+   "domains": [
+    "health"
+   ],
+   "styles": [
+    "native-ios"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard",
+    "scroll"
+   ],
+   "aka": [
+    "time field",
+    "time input",
+    "hour and minute picker",
+    "appointment time",
+    "time select",
+    "time dropdown",
+    "start time picker"
+   ],
+   "tags": [
+    "typed-times",
+    "smart-am-pm",
+    "end-time-preview",
+    "clash-warning"
+   ],
+   "viewport": {
+    "w": 600,
+    "h": 620
+   },
+   "sources": [
+    {
+     "title": "Time picker",
+     "url": "https://designsystem.digital.gov/components/time-picker/",
+     "product": "U.S. Web Design System",
+     "publisher": "General Services Administration",
+     "howUsed": "For scheduling in regular steps, 30 minutes by default, with an adjustable earliest and latest time and a list that filters while typing. Plain text is better for exact times that already happened.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Date time picker",
+     "url": "https://atlassian.design/components/datetime-picker/usage",
+     "product": "Atlassian Design System",
+     "publisher": "Atlassian",
+     "howUsed": "The time field opens a list of available times while typing stays possible. Asks for more than one way of entering, for the person's own time format, and for clear messages when something is not available.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "TimeField",
+     "url": "https://react-aria.adobe.com/TimeField",
+     "product": "React Aria",
+     "publisher": "Adobe",
+     "howUsed": "Shows the 12 or 24 hour form that fits the person's locale, takes a minimum and maximum, and gives the example of an error when minutes do not match a 15 minute grid.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Pickers",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/pickers",
+     "product": "iOS",
+     "publisher": "Apple Human Interface Guidelines",
+     "howUsed": "Suggests coarser minute steps such as quarter hours, showing the picker near the field being edited, and keeping values in a predictable order. Read as the Markdown version of the page.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Working out morning or afternoon from opening hours, showing the finish and the clash with another booking are additions. Bookings are invented.",
+   "whenToUse": [
+    "Setting a start time for an appointment, a shift or a delivery",
+    "People who enter many times a day and want to type, next to people who do it once a year"
+   ],
+   "whenNotToUse": [
+    "A length of time: use a duration field",
+    "Exact past times, such as a time of birth: use a plain field",
+    "Comparing many people's free time: use a calendar view"
+   ],
+   "controls": [
+    {
+     "input": "Type, then Enter or Tab",
+     "does": "Set the time"
+    },
+    {
+     "input": "Tap the field",
+     "does": "Show the slots"
+    },
+    {
+     "input": "Up / Down with the list open",
+     "does": "Move by one slot"
+    },
+    {
+     "input": "Up / Down with the list closed",
+     "does": "Earlier or later by 5 minutes"
+    },
+    {
+     "input": "Enter",
+     "does": "Take the marked slot"
+    },
+    {
+     "input": "Escape",
+     "does": "Close and keep the old time"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI: DatePicker with .hourAndMinute and minuteInterval in UIKit. Compose: TimePicker or TimeInput. On the web input type=time is a fair default; use a combobox when you need slots, reasons or shorthand.",
+   "tasks": [
+    "Fit her in at half past two, using only the keys",
+    "Make it a longer visit and check she will be out before the school run at quarter past three",
+    "Try to squeeze someone in on top of another person, then settle for the nearest gap",
+    "Ask for seven in the evening, and see what you are told"
+   ],
+   "related": [
+    "date-picker",
+    "availability-paint-heatmap"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scene: the front desk of Kestrel Physio on a tablet. Native feel: grouped rows, inset list, system-like type, soft separators. Rows: \"Patient\" \"Rosa Alvarado\", \"Day\" \"Tue 5 January 2027\", then \"Starts\" with the field, \"Length\" with three segments \"30 min\", \"45 min\", \"60 min\", and \"Ends\" as text. A thin day strip on the right (above on phone) shows the bookings as plain blocks and the new one as an outline, not draggable. Open 8:00 am to 6:00 pm. Booked: 9:00 to 9:45 \"K. Obi\", 11:00 to 12:00 \"D. Marsh\", 1:00 to 1:30 \"Lunch\", 3:30 to 4:15 \"T. Ilves\". Typing understands 230, 2.30, 2:30, 1430, 14:30, 2:30pm, 2p, 2, noon. If am or pm is missing choose the one inside opening hours; every hour from 8 to 6 has only one answer. Show the reading beneath while typing, \"2:30 pm\", and write it out on leaving. 24 hour display if the browser's locale uses it. Any minute can be typed; the list shows quarters. List: opens at the current time, or at the next free slot if empty, 44px rows, about 6 visible. Each row \"2:30 pm\"; taken slots remain in place, muted, with \"K. Obi until 9:45\". Taken ones can be marked and explain themselves but are not taken with Enter. End: \"Ends 3:15 pm\" follows start and length at once. Clash on a typed time or after a longer length: a warning, not a block, under the field: \"Overlaps T. Ilves by 15 min\" with \"Move to 4:15 pm\" and \"Keep it anyway\". Closing time: \"We close at 6:00 pm. The latest start for 45 min is 5:15 pm\" with \"Use 5:15 pm\". Before opening likewise. Not readable: \"We could not read that as a time. Try 2:30.\" and the text is kept. Empty is allowed until \"Book\" is pressed, then \"Choose when it starts\". Small steps: with the list closed, arrows move 5 minutes, no wrap past closing. States: loading bookings (typing works, strip shows grey bars), failed \"Cannot see other bookings right now\" with \"Try again\" while a time can still be set, day full \"Nothing free on Tuesday for 60 min\", with \"30 min fits at 10:00 am\". Phone: list becomes a bottom sheet with the text field at its top. Announce \"2:30 pm to 3:15 pm, free\". Preview: types 230, becomes 2:30 pm, outline drops into the strip, length changes to 60."
+  },
+  {
+   "id": "tag-picker",
+   "name": "Tag Picker",
+   "origin": "sourced",
+   "level": "component",
+   "summary": "Label something with a few tags from a shared list, or make a new one after seeing the ones that are nearly the same.",
+   "description": "Shows chosen tags as small pills and opens a tick list to add or remove more. Typing filters the list, and a new tag can be made on the spot. Before it creates one it points out near matches, so a team does not end up with Vegan, vegans and VEGAN.",
+   "formFactors": [
+    "desktop",
+    "tablet"
+   ],
+   "category": "selection",
+   "domains": [
+    "food",
+    "productivity"
+   ],
+   "styles": [
+    "playful",
+    "minimal"
+   ],
+   "interactions": [
+    "type",
+    "tap",
+    "keyboard"
+   ],
+   "aka": [
+    "tag input",
+    "label picker",
+    "multi-select dropdown",
+    "multi select combobox",
+    "add tags",
+    "category picker",
+    "chip select"
+   ],
+   "tags": [
+    "multi-select",
+    "create-new",
+    "near-duplicate-check",
+    "shared-vocabulary"
+   ],
+   "viewport": {
+    "w": 600,
+    "h": 560
+   },
+   "sources": [
+    {
+     "title": "Autocomplete",
+     "url": "https://mui.com/material-ui/react-autocomplete/",
+     "product": "Material UI",
+     "publisher": "MUI",
+     "howUsed": "Supports several values shown as chips, limits how many are visible when the field is not in use, and in creatable mode ends the list with a row that offers to add the typed text.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "TagGroup",
+     "url": "https://react-aria.adobe.com/TagGroup",
+     "product": "React Aria",
+     "publisher": "Adobe",
+     "howUsed": "A focusable list of tags with keyboard movement, selection and removal, and its own message when there are none.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Managing labels",
+     "url": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels",
+     "product": "GitHub",
+     "publisher": "GitHub Docs",
+     "howUsed": "Labels are shared by a whole repository, carry a name, description and colour, can be created and edited by people with the right access, and disappear from every item when deleted.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "SelectPanel",
+     "url": "https://primer.style/product/components/select-panel/",
+     "product": "GitHub Primer",
+     "publisher": "GitHub",
+     "howUsed": "A filterable panel for choosing one or many items, with loading, empty and error messages of its own.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "The near-match check is an addition. Choices apply straight away with undo, where Primer advises an explicit save for multi-select dropdowns; that trade-off should be judged in testing.",
+   "whenToUse": [
+    "Sorting customers, tasks or files with a shared set of words",
+    "Several values per item, from a list that grows slowly"
+   ],
+   "whenNotToUse": [
+    "Typing addresses or other free entries: use a recipient field",
+    "Fewer than about seven fixed options: use checkboxes",
+    "Exactly one value: use a select field"
+   ],
+   "controls": [
+    {
+     "input": "Click the field or Enter",
+     "does": "Open the list"
+    },
+    {
+     "input": "Type",
+     "does": "Filter"
+    },
+    {
+     "input": "Down / Up, then Enter",
+     "does": "Add or remove a tag; the list stays open"
+    },
+    {
+     "input": "Left / Right with nothing typed",
+     "does": "Move across chosen tags"
+    },
+    {
+     "input": "Backspace or Delete on a chosen tag",
+     "does": "Remove it"
+    },
+    {
+     "input": "Escape",
+     "does": "Close"
+    },
+    {
+     "input": "Ctrl/Cmd+Z",
+     "does": "Undo the last change"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "Compose: InputChip in a FlowRow with a dropdown. SwiftUI: a popover list with checkmarks. On the web: a combobox whose listbox has aria-multiselectable, plus a labelled list of removable tags.",
+   "tasks": [
+    "Peanuts would put one of these people in hospital, and the food has to arrive at dawn. Mark that on their record",
+    "You want a word for people who eat no meat. Check whether the team already has one before you invent your own",
+    "Take off something that is no longer true, then realise it still is"
+   ],
+   "related": [
+    "recipient-token-field",
+    "checkbox-group",
+    "searchable-combobox"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scene: a client record in Ladle, an app for a small catering firm. Cheerful but tidy: rounded pills, six soft tints from the chart tokens each mixed so the text stays 4.5:1, small round dot in front as a second cue. Above: \"Osei-Baptiste wedding\", \"Sat 5 June 2027\". Field label \"Tags\". Shared list of 24 with a use count: \"Nut allergy\" 12, \"Gluten free\" 31, \"Vegetarian\" 44, \"Vegan\" 19, \"Halal\" 9, \"Before 8 am\" 7, \"Repeat booking\" 26, \"Outdoor\" 15, \"Needs crockery\" 11, \"Invoice to office\" 5, and a long one, \"Kitchen on third floor with no working lift\". The client starts with \"Outdoor\" and \"Repeat booking\". Rest: pills wrap, up to two rows, then \"+3 more\" that expands. After the last a quiet \"Add tag\" button. None: only that button. Each pill 28px high (40px on tablet) with a remove button whose hit area is at least 24px wide and named \"Remove Outdoor\". Long pills cut at 220px with the full text on focus or hover. Open: text field on top, tick list beneath, 260px max. Chosen ones first at the moment of opening, then by use; the order does not change while it stays open. Rows: tick box, dot, name, count on the right as \"44 clients\". Ticking applies at once, the list stays open, the pill appears in place. Removal shows \"Outdoor removed\" with \"Undo\" for 8 seconds. Filter: starts of any word, ignoring case and accents. Synonyms attached to tags are searched too: meat-free and veggie find Vegetarian, shown as \"Vegetarian\" with \"also: veggie\". New: when nothing equals the text exactly, last row reads \"Create 'Kosher'\". If something is close (same letters ignoring case, plural or punctuation, one letter apart, or a synonym) put it first with the heading \"Did you mean\", and the create row second with \"Create anyway\". Same apart from case or spaces: no create row at all. Trim spaces, limit 40 characters with a count from 30. New tags take the next unused tint and are announced. Backspace with nothing typed marks the last pill; a second press removes it; a held key stops at the mark. States: loading (three grey rows, typing kept), failed \"Could not load the shared list\" and \"Try again\" while chosen pills stay, create failed keeps the text, no permission to create: the row reads \"Ask Imani to add this\". Limit: 8 per client; at 8 the unticked rows go quiet and a line says \"That is the most, take one off to add another\". Preview: opens, types \"nut\", ticks it, the pill drops in, closes."
+  },
+  {
+   "id": "inline-edit",
+   "name": "Inline Edit",
+   "origin": "sourced",
+   "level": "component",
+   "summary": "Click a detail to change it where it stands, save with Enter, cancel with Escape, and undo if you change your mind.",
+   "description": "Details read as plain text until you point at one, then turn into a field in exactly the same spot without moving the page. Save and cancel sit next to it. If you click elsewhere your words are saved, not lost, and an undo stays close by.",
+   "formFactors": [
+    "desktop",
+    "phone"
+   ],
+   "category": "creation-editing",
+   "domains": [
+    "productivity"
+   ],
+   "styles": [
+    "editorial",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "type",
+    "keyboard",
+    "hover"
+   ],
+   "aka": [
+    "edit in place",
+    "click to edit",
+    "editable text",
+    "inline editing",
+    "editable field",
+    "inline text field",
+    "quick edit"
+   ],
+   "tags": [
+    "no-layout-shift",
+    "save-on-leave",
+    "undo",
+    "one-at-a-time"
+   ],
+   "viewport": {
+    "w": 720,
+    "h": 560
+   },
+   "sources": [
+    {
+     "title": "Inline edit: usage",
+     "url": "https://atlassian.design/components/inline-edit/usage",
+     "product": "Atlassian Design System",
+     "publisher": "Atlassian",
+     "howUsed": "Switches between a reading and an editing view on the same page, for details that change often. Text stays aligned between the two, Return saves, Escape cancels, controls sit at the end of the field and leaving the field saves. Long text should stay open when it loses focus.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Inline edit: design guidelines",
+     "url": "https://www.patternfly.org/components/inline-edit/design-guidelines/",
+     "product": "PatternFly",
+     "publisher": "Red Hat",
+     "howUsed": "Uses a pencil to start, a tick to save and a cross to cancel. Distinguishes editing one field, a whole section or a table row, and advises against it when editing is the main purpose of the view.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Saving",
+     "url": "https://primer.style/product/ui-patterns/saving/",
+     "product": "GitHub Primer",
+     "publisher": "GitHub",
+     "howUsed": "Recommends only one part of a page in edit mode at a time when its pieces are edited separately, a clear verb on the save control, and keeping what was typed when saving fails.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Atlassian keeps long text open on leaving and saves short text; this does the same and adds an undo after each save. All data is invented and saving is simulated.",
+   "whenToUse": [
+    "Pages mostly read, with a detail changed now and then",
+    "Titles, notes, phone numbers and other single values"
+   ],
+   "whenNotToUse": [
+    "First-time entry or many changes at once: use a form",
+    "Values with legal effect that need a deliberate review",
+    "Text people often need to select and copy, unless copying still works"
+   ],
+   "controls": [
+    {
+     "input": "Click a value, or its pencil",
+     "does": "Edit it in place"
+    },
+    {
+     "input": "Enter",
+     "does": "Save (Ctrl/Cmd+Enter in the long note)"
+    },
+    {
+     "input": "Escape",
+     "does": "Cancel and put the old text back"
+    },
+    {
+     "input": "Click elsewhere",
+     "does": "Save a short value; keep a long note open"
+    },
+    {
+     "input": "Tab",
+     "does": "Save and move to the next control"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI: swap Text for TextField in the same frame with @FocusState. Compose: BasicTextField with readOnly toggled. On the web render the resting state as text plus a real button named for the field, and swap in a native input.",
+   "tasks": [
+    "The agent got a new mobile. Put 07700 900418 on her record",
+    "You began to alter what the seller hopes to get by mistake. Leave it exactly as it was",
+    "You got the last one wrong. Bring back what was there",
+    "Slip a sentence about parking into the long write-up, looking something up elsewhere on the page halfway through"
+   ],
+   "related": [
+    "button-set",
+    "form-field",
+    "undo-toast-stack"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scene: a property page in Hearth & Lintel, a small estate agency's own system. Editorial look: serif title 32px, small caps labels, wide line spacing, hairlines, almost no boxes. Content: title \"Two-bedroom cottage, Wren Street\"; \"Price\" \"£285,000\"; \"Viewings\" \"Saturdays, 10 to 1\"; \"Contact\" \"Priya Nandakumar\"; \"Phone\" \"01632 960157\"; \"Status\" as a short select, \"For sale\", \"Under offer\", \"Sold\"; \"Reference\" \"HL-0932\" which cannot be edited and looks plainly different (no hover, a small lock on focus); \"Description\" of about 90 words; \"Council tax band\" empty. Rest: plain text. Hover: a very light tint reaching 8px beyond the text, text cursor and a small pencil at the end. On touch and for keyboard focus the pencil is always visible at 44px so nobody has to guess. Empty shows \"Add band\" in link style, not a dash. Edit: the input has the same font, size, line height and position; measure so no pixel of the page moves (border drawn as an outline, inner spacing balanced by negative margin). Caret goes where the person clicked, or everything is selected when started with the keyboard. \"Save\" and \"Cancel\" float just below the right end of the field, over the content, not pushing it. One at a time: starting another saves the first if it is valid; if it is not, stay and show its message. Leaving: short values save. Description stays open and shows \"Not saved yet\" when it loses focus. Selecting text with a drag must not start editing. Saving: text appears at once in its reading form with a small \"Saving\", then \"Saved\" with \"Undo\" for 8 seconds beside the value. Undo returns the previous value and also offers itself back. Nothing changed: close silently, no message. Checks: price takes 285000, 285,000, £285k and formats them; letters give \"Enter an amount, like 285,000\". Phone keeps spaces as typed. Title may not be empty: \"A title is needed\", old one restored on Escape. Failure: the first save of Viewings fails: field reopens with the new text and \"Not saved. Try again.\" Somebody else changed it: if Contact is edited, show once \"Imogen changed this to Priya N. a minute ago\" with \"Keep mine\" and \"Use theirs\". Long title: grows to a second line while editing just as it does in reading. Narrow: labels sit above values, Save and Cancel become full words in a row under the field, 44px, allowed to push the page there. Announce \"Phone saved\". Focus returns to the value's edit button. Preview: phone is edited, saved, \"Undo\" fades out."
+  },
+  {
+   "id": "form-field",
+   "name": "Text Field with Help and Validation",
+   "origin": "sourced",
+   "level": "element",
+   "summary": "Fill in one field with the right help at the right time: hints up front, errors after you finish, and thanks when it is fixed.",
+   "description": "A label, a hint that stays visible, a field sized for its answer and one line for messages. It never complains while you are still typing. Once something is wrong it says how to fix it in plain words and clears the moment it is right. Harmless differences such as spaces are accepted.",
+   "formFactors": [
+    "phone",
+    "desktop"
+   ],
+   "category": "input",
+   "domains": [
+    "finance"
+   ],
+   "styles": [
+    "minimal",
+    "swiss"
+   ],
+   "interactions": [
+    "type",
+    "tap",
+    "keyboard"
+   ],
+   "aka": [
+    "text input",
+    "input field",
+    "form validation",
+    "inline validation",
+    "helper text",
+    "error message",
+    "text field states",
+    "required field"
+   ],
+   "tags": [
+    "late-errors",
+    "live-fix",
+    "forgiving-format",
+    "optional-marked"
+   ],
+   "viewport": {
+    "w": 390,
+    "h": 740
+   },
+   "sources": [
+    {
+     "title": "Usability Testing of Inline Form Validation",
+     "url": "https://baymard.com/research-articles/inline-form-validation",
+     "product": "",
+     "publisher": "Baymard Institute",
+     "howUsed": "Reports from checkout testing that errors shown too early confuse people, that a message should vanish as soon as the entry is right, and that a sign of success reassures people moving through a form.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Text input",
+     "url": "https://design-system.service.gov.uk/components/text-input/",
+     "product": "GOV.UK Design System",
+     "publisher": "Government Digital Service",
+     "howUsed": "Visible label above, hint text for help most people need, no placeholder used as a label or hint, and a field width that matches the length of the answer.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Error message",
+     "url": "https://design-system.service.gov.uk/components/error-message/",
+     "product": "GOV.UK Design System",
+     "publisher": "Government Digital Service",
+     "howUsed": "Says what went wrong and how to fix it, next to the field with a red border, with a hidden Error prefix for screen readers, and never clears what the person entered.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Recover from validation errors",
+     "url": "https://design-system.service.gov.uk/patterns/validation/",
+     "product": "GOV.UK Design System",
+     "publisher": "Government Digital Service",
+     "howUsed": "Advises accepting different formats and ignoring stray spaces and punctuation. Prefers checking when the person continues, and warns that checking earlier can harm slower typists.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "The sources disagree on timing. This checks on leaving a field, only if something was typed, and leaves empty required fields until the button is pressed. The slow check on one field is simulated.",
+   "whenToUse": [
+    "Any typed answer in a form",
+    "The base for other fields: the same label, hint and message layout works around selects and dates"
+   ],
+   "whenNotToUse": [
+    "Choosing from a few known answers",
+    "Long text: use a growing text box",
+    "Codes sent by text message: use one-time code slots"
+   ],
+   "controls": [
+    {
+     "input": "Type",
+     "does": "Enter an answer"
+    },
+    {
+     "input": "Tab or tap elsewhere",
+     "does": "Check it, if anything was typed"
+    },
+    {
+     "input": "Enter",
+     "does": "Try to continue"
+    },
+    {
+     "input": "Show button",
+     "does": "Reveal or hide the secret one"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI: LabeledContent or a custom TextField style with a message line; announce with AccessibilityNotification. Compose: OutlinedTextField with supportingText and isError. On the web: label, aria-describedby for hint and message, aria-invalid only when wrong, novalidate on the form.",
+   "tasks": [
+    "Get yourself set up as a buyer, using what the tax office sent you",
+    "Swap two figures from the tax office by accident, then put it right. Notice the moment it is happy",
+    "Pick a secret that any stranger would crack, and improve it",
+    "Skip something that matters and try to go on"
+   ],
+   "related": [
+    "error-summary-jump-form",
+    "recognised-pattern-password-meter",
+    "address-form"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scene: opening a trade account with Oakum Supplies, a hardware merchant. Four fields, one column, lots of space, plain black type, 2px borders, no icons for decoration. Title \"Open a trade account\". Line at the top: \"Fill in everything unless it says optional\". Fields: \"Business name\" full width; \"VAT number\" with hint \"9 digits, on your registration letter\" and width for 12 characters; \"Work email\" with hint \"We send order updates here\"; \"Password\" with hint \"12 characters or more. Three random words work well\" and a \"Show\" button; \"Referral code (optional)\" half width. Button \"Create account\", never disabled. Layout per field, top to bottom: label 16px semibold, hint, message, field. The message appears between hint and field so a phone keyboard cannot cover it; it opens with a 120ms height change and pushes down only what is below. Field 48px, text 16px or more so phones do not zoom. Timing: nothing while typing for the first time. On leaving: check if anything was typed. After an error: check on every key and remove it the moment the entry is right, swapping it for a small tick and \"Looks good\" that fades to the tick alone. Empty required ones wait for the button. Going back into a correct field shows no message until it is left again. VAT demo rule: strip GB, spaces and dots; need 9 digits; the last two must equal 97 minus the remainder of the weighted sum (weights 8 to 2) by 97, with the plus 55 variant also allowed. Valid sample the hint area can show on a small drawn letter: \"123 4567 82\" (check the sum in code). Messages: too short \"That is 8 digits. A VAT number has 9\"; wrong check digits \"Two digits may be swapped. Compare it with your letter\". On leaving, group it as \"123 4567 82\". Email: only look for a name, one @ and a dot after it. A likely slip gives an offer, not an error: \"Did you mean sam@example.com?\" with \"Use this\". Then a pretend lookup of 1.2 seconds: small spinner inside the field, typing still allowed; \"taken@example.com\" gives \"There is already an account for this email\" and \"Sign in instead\". Password: count towards 12 as \"4 more characters\"; reject the five most common with \"That one is easy to guess. Add another word\". Allow paste. Hidden again on continuing. Continue with problems: focus the first one, mark all, title gets \"2 things to fix\". Values always stay. Working state on the button, then \"Your account is ready\". Server failure: \"We could not create it. Nothing you typed was lost.\" and \"Try again\". Error look: 4px bar at the left of the field group, icon, words; not colour alone. Read-only and disabled looks are different: read-only is plain text with its label. Long label wraps; long value scrolls inside the field and shows its start when left. Translated text 40% longer must fit. Desktop: same single column, 440px wide. Announce a message once when it appears; do not read ticks aloud more than once. Preview: VAT entered short, message, corrected, tick."
+  },
+  {
+   "id": "address-form",
+   "name": "Address Form with Lookup",
+   "origin": "sourced",
+   "level": "pattern",
+   "summary": "Start typing where you live and pick it from a list to fill in every line, or just write it yourself in the same form.",
+   "description": "A normal address form with a helper in its first line. Picking a match fills the rest and shows it for checking; ignoring the helper costs nothing, because every line is there from the start. Changing country changes the names and order of the lines without losing what you wrote.",
+   "formFactors": [
+    "phone",
+    "desktop"
+   ],
+   "category": "commerce",
+   "domains": [
+    "retail",
+    "logistics"
+   ],
+   "styles": [
+    "paper",
+    "luxury"
+   ],
+   "interactions": [
+    "type",
+    "tap",
+    "keyboard"
+   ],
+   "aka": [
+    "address autocomplete",
+    "shipping address form",
+    "delivery address",
+    "postcode lookup",
+    "checkout address",
+    "address finder",
+    "address entry"
+   ],
+   "tags": [
+    "autofill-friendly",
+    "lookup-with-fallback",
+    "country-aware",
+    "save-addresses"
+   ],
+   "viewport": {
+    "w": 390,
+    "h": 844
+   },
+   "sources": [
+    {
+     "title": "Automatic Address Lookup",
+     "url": "https://baymard.com/research-articles/automatic-address-lookup",
+     "product": "",
+     "publisher": "Baymard Institute",
+     "howUsed": "Checkout testing found many typing errors in addresses entered by hand. Recommends suggestions in the street line that fill the rest, while showing the ordinary fields by default so people can enter or correct an address themselves.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Addresses",
+     "url": "https://design-system.service.gov.uk/patterns/addresses/",
+     "product": "GOV.UK Design System",
+     "publisher": "Government Digital Service",
+     "howUsed": "Offers a lookup with a way to enter an address by hand for missing or foreign ones. Accept postcodes with any spacing or case, size fields to their content, treat county as optional and use the autocomplete attribute on each line.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "The lookup searches about 40 invented addresses with a made-up postcode area, so no real place is used. Only three countries are included; a real form needs the rules for every country it ships to.",
+   "whenToUse": [
+    "Checkout, booking and account pages that need a deliverable address",
+    "People entering an unfamiliar address, such as for a gift"
+   ],
+   "whenNotToUse": [
+    "Only a town or region is needed: ask for just that",
+    "The address is already known: show it with a change link",
+    "Pointing at a place without an address: use a map"
+   ],
+   "controls": [
+    {
+     "input": "Type in the first line",
+     "does": "See matching addresses"
+    },
+    {
+     "input": "Down / Up, then Enter, or tap",
+     "does": "Fill in the rest"
+    },
+    {
+     "input": "Escape",
+     "does": "Close the matches and keep typing"
+    },
+    {
+     "input": "Tab",
+     "does": "Go to the next line"
+    },
+    {
+     "input": "Change country",
+     "does": "Swap the lines, keep the text"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "iOS: MKLocalSearchCompleter plus textContentType on each field. Android: autofill hints and a places service. On the web give every field its autocomplete token (address-line1, postal-code and so on) and test browser autofill as well as the lookup.",
+   "tasks": [
+    "A relative lives at 7, QX4 7TL, upstairs at B. Have a present sent there with as few keystrokes as you can",
+    "Her block has only just been built and nobody has heard of it. Get it there anyway",
+    "Nearly post it to the neighbours, spot it, and fix it",
+    "She has moved to Dublin. Switch over without doing it all afresh"
+   ],
+   "related": [
+    "form-field",
+    "radio-cards",
+    "error-summary-jump-form"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scene: the delivery step at Yarrow Tea Merchants. Stationery look: cream surface, fine double rule, small engraved leaf drawn in SVG, elegant serif headings, sans fields. Title \"Where should we send it?\" Fields in order: \"Country\" select, \"United Kingdom\" first; \"Full name\"; \"Address\" with help \"Start with the house number and street, or the postcode\"; \"Flat, building or company (optional)\"; \"Town or city\" two thirds width; \"Postcode\" 10 characters wide; \"Phone (optional)\" with \"Only if the driver cannot find you\". No county line. Button \"Continue\". A tick box \"This is a gift\" adds \"Leave the prices out of the parcel\". Data: about 40 invented addresses in the made-up area QX, for example \"1 Tanner's Row, Millbeck, QX4 7TL\" to \"9 Tanner's Row\", with 7 split into \"Flat A\" and \"Flat B\" (B is upstairs); \"Tanner's Yard, Millbeck, QX4 7TR\"; \"The Old Corn Exchange Business Centre, Unit 14b, Lower Fairground Road, Millbeck-under-Edge, QX11 2AB\". Phone samples only from 01632 960000 to 960999. Matches: from 3 characters, 200ms rest, at most 6 rows, street in normal weight, town and postcode muted on a second line, matching letters bold. Best match first, not alphabetical. Forgive case, apostrophes, one wrong letter, Rd for Road, and postcodes without a space. A row that stands for several shows \"2 addresses\" and opens them in the same list with a back row. Last row always \"Not listed? Just carry on typing\". Fill: choosing one fills address, town and postcode with a brief tint on the lines that changed and announces them; focus goes to the optional second line. \"Undo\" beside the first line for 8 seconds puts back what was there. If filled lines are edited later do not run the lookup again unless the first line changes. Never overwrite a line the person typed without the tint and undo. By hand: every line works alone. An unknown address is accepted. On continue show it once as written on a parcel label: \"We could not find this one. Is it right?\" with \"Yes, use it\" and \"Change it\". Never refuse it. Number missing: \"Tanner's Row\" alone gives \"Add the house number or name\". Postcode: accept lower case, no space, dashes; write it as \"QX4 7TL\" on leaving; wrong form \"Enter a full postcode, like QX4 7TL\". Country: \"Ireland\" gives County (required) and Eircode (optional, with a finder hint); \"United States\" gives City, State as a combobox and ZIP code. Shared text moves to the matching line, the rest is kept hidden and returns if you switch back. Do not interrupt with a question, just say \"We kept what we could\". Failure: lookup down shows nothing in the way, only the quiet line \"Address search is not working. Please type it in.\" Waiting: small spinner in the field after 400ms. Browser autofill must fill all lines at once without opening the list: detect several lines changing together and stay quiet. Finish: address printed on a drawn parcel label with \"Change\". Saved addresses: with one or more, show them as radio rows above, \"Aunt Bea\" and \"Home\", plus \"Somewhere new\"; with none show the form directly. Phone: one column, 48px lines, 16px text, matches push nothing and stay above the keyboard, right keyboards per line. Desktop: form 480px, label preview on the right filling live. Preview: types \"7 tan\", chooses, lines fill in order."
+  }
+ ]
+}

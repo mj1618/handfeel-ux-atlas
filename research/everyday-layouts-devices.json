@@ -1,0 +1,1436 @@
+{
+  "territory": "everyday-layouts-devices",
+  "candidates": [
+    {
+      "origin": "sourced",
+      "category": "layout",
+      "level": "layout",
+      "created": "2026-12-28",
+      "id": "tab-bar-app",
+      "name": "Tab Bar App",
+      "summary": "Move between the four main areas of a phone app from the bottom of the screen, and find each one exactly as you left it.",
+      "description": "A complete small app built on a bottom tab bar. Four labelled tabs stay put on every screen, and each tab remembers its own scroll position and the page you had open in it. Tapping the tab you are already in goes back to its first page, then to the top. An empty tab stays tappable and says why it is empty.",
+      "formFactors": [
+        "phone"
+      ],
+      "domains": [
+        "fitness"
+      ],
+      "styles": [
+        "native-ios",
+        "minimal"
+      ],
+      "interactions": [
+        "tap",
+        "scroll",
+        "keyboard"
+      ],
+      "aka": [
+        "bottom navigation",
+        "bottom nav bar",
+        "tab bar",
+        "tabbed app shell",
+        "footer navigation",
+        "mobile app shell",
+        "navigation bar"
+      ],
+      "tags": [
+        "app-shell",
+        "remembers-place",
+        "badge",
+        "one-handed"
+      ],
+      "sources": [
+        {
+          "title": "Tab bars",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/tab-bars",
+          "product": "iOS",
+          "publisher": "Apple",
+          "howUsed": "Defines the bar as the way to move between sections while each section keeps its own navigation state. Asks for it to stay visible as people move around, for single-word labels, for few tabs with no overflow, for badges only when something needs attention, and for empty sections to explain themselves instead of being disabled.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Toolbars",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/toolbars",
+          "product": "iOS",
+          "publisher": "Apple",
+          "howUsed": "Separates a toolbar, which acts on the current view and carries its title and back button, from a tab bar, which only moves between areas. The demo keeps that split.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "The bar is a plain solid strip and does not float, blur or shrink on scroll. The app inside is one fictional swimming pool with in-memory bookings, so a held place is saved until reload.",
+      "whenToUse": [
+        "Three to five areas that people visit often and in any order",
+        "Phone apps where people hop between areas mid-task and expect to come back to the same spot"
+      ],
+      "whenNotToUse": [
+        "Actions such as add or share: those belong in the page or a toolbar",
+        "One-area apps, or apps with more than five areas, where a list or side menu is clearer",
+        "Step-by-step flows such as checkout, where leaving half way loses work"
+      ],
+      "controls": [
+        {
+          "input": "Tap a tab",
+          "does": "Go to that area, as you last left it"
+        },
+        {
+          "input": "Tap the current tab",
+          "does": "Back to its first page; again, scroll to the top"
+        },
+        {
+          "input": "Left / Right on the bar",
+          "does": "Move focus between tabs"
+        },
+        {
+          "input": "Enter or Space",
+          "does": "Open the focused tab"
+        },
+        {
+          "input": "Escape or the back arrow",
+          "does": "Go back one page inside the tab"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "SwiftUI: TabView with one NavigationStack and path per tab. UIKit: UITabBarController. Compose: NavigationBar with saveState and restoreState on navigate. Web: a nav element of links with aria-current=\"page\", one scroll container per area.",
+      "tasks": [
+        "You want to get in the water before the office three days from now. Hold yourself a spot.",
+        "Half way through reading about one session, go and see what you already have lined up, then return to the same paragraph.",
+        "You held the wrong one by accident. Give it up, then change your mind.",
+        "Get from deep inside one area back to its beginning in as few touches as you can."
+      ],
+      "related": [
+        "thumb-hold-tab-dock",
+        "large-title-list-detail",
+        "settings-list"
+      ],
+      "buildNotes": "SCENARIO. “Marlow Baths”, a neighbourhood swimming pool. The member is Asha Verma.\nLAYOUT, 390x844. Status area 47px, then page content, then a tab bar 50px high plus 34px bottom inset. The bar has a hairline top border and four equal tabs, each at least 88x50. Icon above an 11px label. Current tab: accent colour, filled icon and heavier label, so it does not rely on colour alone.\nTABS AND EXACT COPY. 1 “Home”: “Good morning, Asha”, a card “Next up” / “Lane swim, today 12:15” / “Main pool, 45 min”, then “Pool now” / “Quiet: 11 of 60 people”, then a notice “Sauna closed until Friday”. 2 “Classes”: day strip “Mon 5” to “Sun 11”, then rows with time, name, teacher and places. Thursday: “06:30 Early lanes, Tomasz, 4 places”, “07:15 Aqua fit, Ingrid, 1 place”, “12:15 Lane swim, no teacher, 22 places”, “18:00 Adult beginners: breaststroke breathing and turns, Oluwaseun Adebayo-Whitfield, Full”. The last one is the long-name test: it wraps to two lines and never truncates the time. A row opens a class page with “About this class”, about four paragraphs of real text, “What to bring”, and a fixed button “Book” above the tab bar. 3 “Bookings”: rows of what is booked. 4 “Account”: “Asha Verma”, “Adult monthly”, “Renews 1 February”, “Sign out”.\nBEHAVIOUR. Each tab owns a stack (max two pages) and a scroll offset, both restored on return with no animation. Switching tabs is instant: no slide. Tapping the current tab pops to the first page; if already there it scrolls to the top in 220ms (instant with reduced motion). Booking: the button shows a spinner for 600ms, then reads “Booked”, with a quiet line “Show this at the desk” and a text button “Cancel booking”. A badge with a count appears on Bookings and clears when that tab is opened. Cancelling removes the row and leaves a bar “Booking cancelled” with “Undo” for 8 seconds, which pauses while focused or hovered.\nTHE CONSIDERED DETAIL. A place kept in every tab, including half-read text, and a second tap on the same tab as the way home.\nSTATES. States must be reachable in normal use where possible, and always with ?state=NAME on the URL so a tester can check each one: none (Bookings: “Nothing booked yet”, “Classes you book show up here.”, button “See classes”), one, many (14 bookings grouped by day), long (names above), loading (grey rows with the same heights, only after 300ms), error (Classes: “We couldn’t load the timetable”, button “Try again”; the bar and the other tabs keep working).\nKEYBOARD. Tab reaches the content, then the bar as one stop. Left and Right move between tabs, Home and End jump to first and last, Enter opens. Use nav plus aria-current=\"page\", not role=tablist, because these are places and not panels. After a page opens, focus goes to its heading; after back, to the row that opened it.\nRESPONSIVE. At 700px and wider the bar becomes a left rail 88px wide with the same order. In landscape phones (height under 420px) icon and label sit side by side.\nPREVIEW. Start on Classes, scrolled a little, with a badge of 1 on Bookings. Loop slowly: Classes, Bookings, back to Classes at the same offset."
+    },
+    {
+      "origin": "sourced",
+      "category": "layout",
+      "level": "layout",
+      "created": "2026-12-28",
+      "id": "large-title-list-detail",
+      "name": "Large Title List and Detail",
+      "summary": "Scan a list under a big heading that shrinks as you scroll, open one entry full screen, and come back to the same row.",
+      "description": "The two screens most phone apps are made of. The list opens with a large heading and a search field; both tuck into a slim bar as you scroll. A row opens a full page with the facts first and one main action. Going back restores the scroll position and briefly tints the row you came from, so you never have to find your place again.",
+      "formFactors": [
+        "phone"
+      ],
+      "domains": [
+        "productivity"
+      ],
+      "styles": [
+        "swiss",
+        "minimal"
+      ],
+      "interactions": [
+        "tap",
+        "scroll",
+        "type",
+        "keyboard"
+      ],
+      "aka": [
+        "master detail",
+        "push navigation",
+        "collapsing header",
+        "large title navigation",
+        "list to detail",
+        "drill down list",
+        "contact list"
+      ],
+      "tags": [
+        "remembers-place",
+        "search",
+        "sections",
+        "one-handed"
+      ],
+      "sources": [
+        {
+          "title": "Toolbars",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/toolbars",
+          "product": "iOS",
+          "publisher": "Apple",
+          "howUsed": "Describes the large title that turns into a standard one as scrolling begins and grows back at the top, so people know where they are. Also asks for the familiar back symbol and short titles.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Lists and tables",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables",
+          "product": "iOS",
+          "publisher": "Apple",
+          "howUsed": "Recommends short row text, detail on a separate view when there is a lot of it, a disclosure mark on rows that open something, and feedback on the chosen row.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "App bars",
+          "url": "https://developer.android.com/develop/ui/compose/components/app-bars",
+          "product": "Jetpack Compose Material 3",
+          "publisher": "Google",
+          "howUsed": "Documents large top app bars and scroll behaviours, including one that collapses while content scrolls and one that stays pinned.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "The heading collapse is tied to scroll with no spring or overscroll stretch. The short tint on the returned row is our addition. Edge-swipe back is left to the platform; the demo uses a back button and Escape.",
+      "whenToUse": [
+        "Any collection where people look one thing up, then act on it: customers, suppliers, orders, notes",
+        "Phones, where there is only room for the list or the entry"
+      ],
+      "whenNotToUse": [
+        "Wide screens, where both can be visible at once: use a folding list and detail",
+        "Comparing entries with each other: use a table",
+        "Entries with so little in them that a second screen feels empty: expand the row in place"
+      ],
+      "controls": [
+        {
+          "input": "Tap a row",
+          "does": "Open it"
+        },
+        {
+          "input": "Back arrow or Escape",
+          "does": "Return to the same place in the list"
+        },
+        {
+          "input": "Type in the search field",
+          "does": "Filter by name, street or make"
+        },
+        {
+          "input": "Up / Down",
+          "does": "Move between rows"
+        },
+        {
+          "input": "/",
+          "does": "Jump to the search field"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "SwiftUI: NavigationStack, List, navigationTitle with the large display mode, searchable. UIKit: prefersLargeTitles. Compose: LargeTopAppBar with exitUntilCollapsedScrollBehavior and a LazyColumn whose state is hoisted. Web: position sticky and history.scrollRestoration.",
+      "tasks": [
+        "A woman whose surname begins with B rang while you were driving. Work out how long it is since you saw to her instrument, then ring her.",
+        "From someone late in the alphabet, return and carry on with whoever comes right after them.",
+        "You have forgotten a man's surname but know which road he lives on. Find him.",
+        "Look for somebody you have never worked for, then bring the full set back."
+      ],
+      "related": [
+        "folding-list-detail",
+        "tab-bar-app",
+        "predictive-back-peek"
+      ],
+      "buildNotes": "SCENARIO. The customer list of a one-person piano tuning business, “Voss Pianos”. Swiss look: strong left alignment, one typeface, generous white space, hairlines, one accent, no icons in rows.\nLAYOUT, 390x844. Large heading “Customers” 34px bold on a 96px block, then a 44px field with placeholder “Search”, then letter headings “A” to “Z” that stick under the bar. Rows are 64px: name 17px, second line 14px muted “Upright, tuned 14 October”. A small chevron at the right. After 52px of scroll the big heading is gone and a 44px bar shows “Customers” 17px centred with a hairline. Search scrolls away with it and returns at the top.\nCONTENT. 42 people. Include “Ellen Brandvold” (“Grand, tuned 3 March”), “Bartholomew Featherstonehaugh-Okonkwo” (long name: wraps to two lines, row grows), “St Aidan’s Church Hall”, “Priya Nair”, “Tobias Quist” (“5 Quay Street”, so the street search finds two people), “Zofia Wren”. Two have never been tuned: “Upright, not tuned yet”.\nDETAIL PAGE. Back arrow with a 44px target and the word “Customers” beside it. Heading is the name, wrapping freely. First line answers the usual question: “Last tuned 3 March, nine months ago”. Then “Piano” “Halvorsen baby grand, 1962”; “Address” “18 Quay Street”; “Notes” “Dog barks but is friendly. Sticky D above middle C.”; “Visits” with five dated rows. One main button at the bottom, “Call”, showing the number “555 0142” beneath it. A tap swaps to “Calling…” for two seconds with “End”. No real telephone link.\nBEHAVIOUR. Opening slides the page in from the right over 220ms; back reverses it; with reduced motion both are cuts. Back restores the exact scroll offset and tints the row with 12% accent that fades over 900ms (with reduced motion: an outline that stays until the next input). Search filters as you type across name, street and make, highlights the match in bold, and shows why a street match appears: “Quay Street”. Letter headings with no rows vanish while filtering.\nTHE CONSIDERED DETAIL. The returned row lights up and also takes keyboard focus, so eyes and keys both pick up where they left off.\nSTATES. States must be reachable in normal use where possible, and always with ?state=NAME on the URL so a tester can check each one: none (“No customers yet”, “Add the first person you tune for.”, button “Add customer”), one (no letter headings), many (42), long, loading (heading and search are real at once, eight grey rows follow only after 300ms), error (“Couldn’t load your customers”, “Try again”, and any names already on the phone stay visible under “Saved on this phone”), no match (“Nobody matches ‘brandt’”, button “Clear”).\nKEYBOARD. Rows are links inside a list. Up and Down move by row, Home and End to the ends, Enter opens, Escape goes back; in the field Escape clears it first.\nRESPONSIVE. Text at 200% must still fit: rows grow, the second line wraps, the chevron stays centred. Above 700px hand over to the two-pane pattern.\nPREVIEW. The list scrolled so the heading is half collapsed; loop: open Ellen Brandvold, pause, back, row tint fades."
+    },
+    {
+      "origin": "sourced",
+      "category": "layout",
+      "level": "layout",
+      "created": "2026-12-28",
+      "id": "settings-list",
+      "name": "Settings List",
+      "summary": "Change how an app behaves from short grouped rows that each say what they are set to right now.",
+      "description": "A settings screen that answers most questions without opening anything: every row shows its current value underneath. Switches act at once, choices open a short list, and a row that depends on another explains why it is off. A change that cannot be saved goes back to its true value and says so.",
+      "formFactors": [
+        "phone",
+        "tablet"
+      ],
+      "domains": [
+        "education"
+      ],
+      "styles": [
+        "material",
+        "playful"
+      ],
+      "interactions": [
+        "tap",
+        "scroll",
+        "type",
+        "keyboard"
+      ],
+      "aka": [
+        "preferences screen",
+        "settings page",
+        "options screen",
+        "grouped list",
+        "toggle list",
+        "app preferences",
+        "notification settings"
+      ],
+      "tags": [
+        "grouped-rows",
+        "switches",
+        "saves-at-once",
+        "dependent-setting",
+        "calm"
+      ],
+      "sources": [
+        {
+          "title": "Settings",
+          "url": "https://developer.android.com/design/ui/mobile/guides/patterns/settings",
+          "product": "Android",
+          "publisher": "Google",
+          "howUsed": "Sets out the pattern: group related rows under headings, show the present status below the label, move big groups to a screen with the same name as the row, use a switch for on and off and radio buttons for one of several, and place a dependent row under its parent with a reason when it is unavailable.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Settings",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/settings",
+          "product": "iOS",
+          "publisher": "Apple",
+          "howUsed": "Advises defaults that suit most people, as few options as possible, and keeping options that belong to one task on that task's own screen.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "One overview and two sub-screens instead of a full settings tree. Saving is simulated, with one row that fails on its first try so the way back can be seen.",
+      "whenToUse": [
+        "Options that people change now and then and want to check at a glance",
+        "Apps with roughly five to thirty options in a few natural groups"
+      ],
+      "whenNotToUse": [
+        "Something people switch many times a day: put it next to what it affects",
+        "A form whose fields only make sense together and need one Save",
+        "Copies of system options such as text size or dark mode"
+      ],
+      "controls": [
+        {
+          "input": "Tap a switch row",
+          "does": "Turn it on or off, saved at once"
+        },
+        {
+          "input": "Tap a row with a value",
+          "does": "Open its short list of choices"
+        },
+        {
+          "input": "Type in the search field",
+          "does": "Find a setting by everyday words"
+        },
+        {
+          "input": "Tab, Enter or Space",
+          "does": "Move and act"
+        },
+        {
+          "input": "Escape",
+          "does": "Close a list or go back"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Compose: LazyColumn of ListItem with a trailing Switch; make the whole row toggleable with Role.Switch. SwiftUI: Form with Section, Toggle and Picker. Web: a real button with role=switch, labelled and described by the row text.",
+      "tasks": [
+        "Your phone buzzed in the middle of dinner. Prevent that in the evenings, but make sure you hear about an emergency.",
+        "Your partner is fetching the children on Wednesdays from now on. Make sure the staff know.",
+        "You would like pictures of your child in one weekly batch, but that choice is greyed. Find the reason and fix it.",
+        "Something you altered did not stick. Notice it and make it stick."
+      ],
+      "related": [
+        "tv-settings",
+        "tab-bar-app",
+        "error-summary-jump-form"
+      ],
+      "buildNotes": "SCENARIO. A parent’s app for “Little Acorn”, a day nursery. The child is Noor.\nLAYOUT, 390x844. Back arrow and heading “Settings”, a 48px field “Search settings”, then groups on softly rounded surfaces with 24px between them. Rows at least 64px: optional 24px icon, label 16px, value 14px muted underneath, control at the right. The whole row is the target. Max width 640px and centred on a tablet.\nGROUPS AND EXACT COPY. “Alerts”: “Messages” (switch, “On”); “Quiet hours” (opens a page, “Off”, later “19:00 to 07:00”); “Urgent alerts” (switch, “Always on, even in quiet hours”, locked with the reason “The nursery keeps this on for safety”). “Photos”: “Daily photos” (switch, “Off”); below it, indented, “Send them” (value “Once a day”, other choices “As they happen” and “Fridays only”, dimmed, reason “Turn on Daily photos to choose”). “Pick-up”: “Who can collect” (opens a page, “You and 2 others”); “Usual time” (“17:15”). “App”: “Language” (“English”); “Use mobile data for photos” (switch, “Off, Wi-Fi only”).\nQUIET HOURS PAGE. Same title as the row. A switch, “From” and “Until” as native time inputs, and one plain sentence that rewrites itself: “No sounds from 19:00 to 07:00. Urgent alerts still come through.”\nWHO CAN COLLECT PAGE. People with a photo initial, name and days: “Sam Okafor, Mon and Wed”, “Grandma Ruth, Fri”, “Maximiliana Konstantinopoulou-Anderson, any day” as the long name. Tapping a person shows seven day chips.\nBEHAVIOUR. A switch moves at once and saves in the background. No Save button and no toast on success; the value line is the confirmation. If saving takes over 1 second the value line reads “Saving…”. If it fails, the switch slides back, the value line turns to “Not saved. Try again” with a retry button inside the row, and the live region says it. In the demo, “Use mobile data for photos” fails once. Turning on Daily photos wakes “Send them” in the same moment. Search matches everyday synonyms (dinner, noise, night find Quiet hours) and lists results with their group name.\nTHE CONSIDERED DETAIL. Every row states its current value in words, so the overview is also the answer, and a failed change never leaves a switch lying.\nSTATES. States must be reachable in normal use where possible, and always with ?state=NAME on the URL so a tester can check each one: none (search: “No setting called ‘zzz’”), one (one person on the pick-up page: “Only you”), many (nine people), long, loading (labels are real, values are short grey bars, switches hidden and not shown as off), error (“We can’t reach Little Acorn. You can look, but changes won’t save.” with “Try again”; controls disabled).\nKEYBOARD. One Tab stop per row. Space toggles a switch, Enter opens a row. Choice lists are radio groups: arrows move and select, Escape closes, focus returns to the row. Dimmed rows stay focusable so the reason is read out.\nRESPONSIVE. From 800px wide, groups become a left list (280px) with the chosen group at the right.\nPREVIEW. Daily photos switching on and off slowly, with “Send them” waking and dimming below it."
+    },
+    {
+      "origin": "sourced",
+      "category": "layout",
+      "level": "layout",
+      "created": "2026-12-28",
+      "id": "card-feed",
+      "name": "Card Feed",
+      "summary": "Read a stream of posts at your own pace: new ones wait behind a button, and the stream has a clear end.",
+      "description": "A single column of cards for news, updates or activity. Nothing jumps while you read: posts that arrive are counted on a small button and only appear when you ask. Older posts load as you near the bottom, a failed load can be retried in place, and a plain line tells you when you have seen everything.",
+      "formFactors": [
+        "phone",
+        "tablet",
+        "desktop"
+      ],
+      "domains": [
+        "news",
+        "social"
+      ],
+      "styles": [
+        "editorial"
+      ],
+      "interactions": [
+        "tap",
+        "scroll",
+        "keyboard"
+      ],
+      "aka": [
+        "news feed",
+        "activity stream",
+        "infinite scroll",
+        "timeline",
+        "social feed",
+        "card list",
+        "post stream"
+      ],
+      "tags": [
+        "no-jumping",
+        "load-more",
+        "end-marker",
+        "save-for-later"
+      ],
+      "sources": [
+        {
+          "title": "Feed pattern",
+          "url": "https://www.w3.org/WAI/ARIA/apg/patterns/feed/",
+          "product": "ARIA Authoring Practices Guide",
+          "publisher": "W3C",
+          "howUsed": "Gives the roles and keys for a scrolling set of articles that loads more as it is read: Page Down and Page Up move between articles, Control plus End or Home leaves the feed, and each article is named and numbered.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Infinite scrolling: when to use it, when to avoid it",
+          "url": "https://www.nngroup.com/articles/infinite-scrolling-tips/",
+          "product": "Usability research",
+          "publisher": "Nielsen Norman Group",
+          "howUsed": "Lists the costs of endless loading: hard to find an item again, lost place after Back, blocked footer and false endings. Suggests saving the reader's place and a Load more button.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Cards: UI-component definition",
+          "url": "https://www.nngroup.com/articles/cards-component/",
+          "product": "Usability research",
+          "publisher": "Nielsen Norman Group",
+          "howUsed": "Defines a card as a short, linked summary that groups a few related facts and leads to more detail.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Canonical layouts",
+          "url": "https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts",
+          "product": "Android",
+          "publisher": "Google",
+          "howUsed": "Describes the feed layout as a grid that is one column on narrow screens and gains columns as space grows, with larger items drawing more attention.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Loads two further pages by itself, then switches to a button, to join automatic loading with the control the research asks for. Posts, delays and one failure are scripted.",
+      "whenToUse": [
+        "Fresh, mixed items that people browse with no particular goal",
+        "Updates where newest first is the natural order"
+      ],
+      "whenNotToUse": [
+        "Looking for something specific, or comparing: use search with a list or table",
+        "Must-read items, which get lost in a stream: send them to an inbox",
+        "Work queues where each item needs to be finished"
+      ],
+      "controls": [
+        {
+          "input": "Scroll",
+          "does": "Read; older posts load near the end"
+        },
+        {
+          "input": "Tap a card",
+          "does": "Open the story"
+        },
+        {
+          "input": "Tap the new-posts button",
+          "does": "Show what arrived and go to the top"
+        },
+        {
+          "input": "Page Down / Page Up",
+          "does": "Next or previous post"
+        },
+        {
+          "input": "Ctrl+End / Ctrl+Home",
+          "does": "Leave the feed after or before it"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Compose: LazyVerticalStaggeredGrid or LazyVerticalGrid with GridCells.Adaptive, Paging 3 for load states. SwiftUI: ScrollView with LazyVStack and scrollPosition(id:). Web: role=feed with aria-busy while loading, overflow-anchor for stable insertion, content-visibility for long lists.",
+      "tasks": [
+        "See what has happened in town since breakfast, without losing the piece you are in the middle of.",
+        "Keep the one about the boat timetable for tonight.",
+        "Keep reading into the past until you run out.",
+        "Part of it refuses to arrive. Carry on from there."
+      ],
+      "related": [
+        "no-flash-skeleton",
+        "tab-bar-app",
+        "undo-toast-stack"
+      ],
+      "buildNotes": "SCENARIO. “The Harbour Notice”, a local paper for a small coastal town. Editorial look: serif headings from --font-display, thin rules, plenty of paper-coloured space, no shadows.\nLAYOUT, 390x844. Masthead “The Harbour Notice” with “Monday 28 December”, then cards separated by rules. Lead card: 16:9 SVG picture, kicker “Council”, heading 24px, two-line summary, foot “2 hours ago” and a 44px bookmark button. Other cards: heading 19px, optional 88px square picture at the right. Pictures have a fixed ratio so nothing shifts.\nCONTENT, 24 posts. “Ferry returns to winter times from Monday”; “Bakery on Slip Lane reopens after the flood”; “Storm wall vote moved to January”; “Lost: grey cat, answers to Biscuit”; long heading “Volunteers wanted for the annual sea-front clean, the lantern walk, the hall repainting and, if the weather holds, the regatta” (wraps to at most four lines, then an ellipsis, with the full text in the accessible name). Mixed ages: “Just now”, “2 hours ago”, “Yesterday”, “19 December”. Some posts have no picture.\nBEHAVIOUR. After 12 seconds of the demo three posts arrive. They never push content: a pill under the masthead says “3 new posts”. Pressing it inserts them, scrolls to the top (220ms, instant with reduced motion) and moves focus to the first new post. If the reader is already at the very top the pill still appears. Older posts load at 600px before the end, twice; after that a button “Show older posts”. Below the newest-seen post draw a line “You were here this morning”. A card opens a story page; back returns to the same offset with focus on the same card. Saving fills the bookmark, changes its label from “Save” to “Saved”, and adds the post under “Saved” in the masthead menu.\nTHE CONSIDERED DETAIL. Nothing moves under the reader’s thumb, and the stream truly ends: “That’s everything from the last 30 days.” with “Back to top”.\nSTATES. States must be reachable in normal use where possible, and always with ?state=NAME on the URL so a tester can check each one: none (“No news yet”, “New stories appear here as soon as we publish them.”), one (no end line needed beyond “That’s everything”), many (24 plus 3), long, loading (first load: lead and two small cards in grey at the exact heights, only after 300ms; later loads: one short card), error at the start (full message with “Try again”), error part way (after the second page: “Older posts didn’t load” with “Try again” in the place where they belong; everything above stays).\nKEYBOARD. role=feed, each card an article with aria-labelledby, aria-posinset and aria-setsize (-1 until the end is known). Page Down and Page Up move focus by card and scroll it into view below the masthead. Inside a card, Tab reaches the link then the bookmark. aria-busy while inserting.\nRESPONSIVE. One column to 640px, two at 641 to 1023, three from 1024 with the lead spanning two. DOM order equals reading order. Line length stays under 70 characters.\nPREVIEW. Drift down slowly past three cards, the pill fades in, pause, then take it and settle at the top."
+    },
+    {
+      "origin": "sourced",
+      "category": "layout",
+      "level": "layout",
+      "created": "2026-12-28",
+      "id": "folding-list-detail",
+      "name": "Folding List and Detail",
+      "summary": "Work through a list with the open item beside it, then fold the screen and keep going without losing your place or your words.",
+      "description": "One layout for every width. Open, the list and the chosen job sit either side of the fold. Folded, one of them fills the screen and Back returns to the list. The choice, both scroll positions and any half-typed note survive the change, and nothing important ever sits across the crease.",
+      "formFactors": [
+        "foldable",
+        "tablet",
+        "phone"
+      ],
+      "domains": [
+        "productivity"
+      ],
+      "styles": [
+        "dense-pro",
+        "minimal"
+      ],
+      "interactions": [
+        "tap",
+        "scroll",
+        "type",
+        "keyboard"
+      ],
+      "aka": [
+        "master-detail",
+        "two-pane layout",
+        "list-detail layout",
+        "split view",
+        "responsive panes",
+        "adaptive layout",
+        "email layout"
+      ],
+      "tags": [
+        "fold-aware",
+        "adaptive",
+        "keeps-drafts",
+        "two-pane"
+      ],
+      "sources": [
+        {
+          "title": "Build a list-detail layout",
+          "url": "https://developer.android.com/develop/ui/compose/layouts/adaptive/list-detail",
+          "product": "Jetpack Compose adaptive",
+          "publisher": "Google",
+          "howUsed": "Shows both panes side by side in a large window and one at a time in a small one, with the chosen item saved through the change and Back rules that depend on how many panes are visible.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Learn about foldables",
+          "url": "https://developer.android.com/develop/ui/compose/layouts/adaptive/foldables/learn-about-foldables",
+          "product": "Android foldables",
+          "publisher": "Google",
+          "howUsed": "Explains postures and the hinge: split content into two halves in book posture, keep dialogs and controls off the fold, and preserve state so the app continues when the device opens or closes.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Split views",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/split-views",
+          "product": "iPadOS",
+          "publisher": "Apple",
+          "howUsed": "Asks for the chosen row to stay highlighted while its detail is open, for sensible behaviour at in-between widths, and for one view at a time in narrow spaces.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "A Fold button in the frame of the demo stands in for the hinge sensor, and the seam is a fixed 24px gap at the centre. Half-open tabletop posture is not covered here.",
+      "whenToUse": [
+        "Working through many items in turn: jobs, mail, orders, applications",
+        "Apps that must run on a phone, an unfolded phone and a tablet from one design"
+      ],
+      "whenNotToUse": [
+        "Items that need the full width, such as a wide drawing or a table",
+        "Lists that people visit once to pick a single thing: a picker is enough"
+      ],
+      "controls": [
+        {
+          "input": "Tap a job",
+          "does": "Open it beside the list, or full screen when folded"
+        },
+        {
+          "input": "Fold button or F",
+          "does": "Fold or unfold the device"
+        },
+        {
+          "input": "Up / Down in the list",
+          "does": "Move and open the next or previous job when unfolded"
+        },
+        {
+          "input": "Enter",
+          "does": "Open the job and go to it"
+        },
+        {
+          "input": "Escape",
+          "does": "Back to the list"
+        }
+      ],
+      "simulates": "The F key and a small Fold button at the edge stand in for the hinge. The window width does the same job: under 600px counts as folded.",
+      "portingNotes": "Compose: NavigableListDetailPaneScaffold with a parcelable content key. SwiftUI: NavigationSplitView. Web: container queries, plus horizontal-viewport-segments and env(viewport-segment-*) where supported. Keep one source of truth for the selection and drafts; the layout only decides which panes are visible.",
+      "tasks": [
+        "Somebody upstairs has water coming in. Get to that one and write that you will be there by three.",
+        "Shut the phone half way through writing, unfold it again and finish the sentence.",
+        "Go through the next four one after another.",
+        "Finish one, then bring it back because you were wrong."
+      ],
+      "related": [
+        "large-title-list-detail",
+        "hinge-flex-trackpad",
+        "reply-beside-message"
+      ],
+      "buildNotes": "SCENARIO. “Kestrel Repairs”, maintenance for rented flats. The user is a caretaker on the move.\nLAYOUT, 720x800 unfolded. Left pane 348px, a 24px seam, right pane 348px. The seam is drawn as a faint line and nothing crosses it, including menus and messages. Left: heading “Jobs”, count “12 open”, filter “Open” / “Done”, then rows of at least 64px: title, address, age. Right: the job. Folded: one pane at 360px, centred, the other hidden.\nCONTENT, 12 jobs. “Leak under kitchen sink”, “Flat 4, 22 Tern Road”, “Reported 09:10”, tag “Urgent”; “Front door won’t lock”, “Flat 1, 8 Mill Row”; “Boiler making a noise”; “Hall light out”; long: “Bedroom window handle broken, tenant says the frame has also dropped and rain gets in when it is windy”, “Flat 12B, The Old Seed Warehouse, 104 to 110 Upper Harbour Street”. Row title: two lines then ellipsis; the detail shows it whole.\nDETAIL. Title, address, “Tenant” “Jo Lindqvist”, what they wrote in a plain quote, two SVG photos, “Visits”, then a text box “Add a note” and two buttons: “Save note” and “Mark as done”.\nBEHAVIOUR. Unfolded, the first job is open on arrival so the right side is never blank; the open row has a filled background, a 3px accent bar and aria-current. Folding with a job open shows that job; folding with nothing touched shows the list. Unfolding shows both with the same job, the same scroll offsets, and the caret in the same place in the note. Drafts are held per job: a row with one shows “Draft” in its second line. “Mark as done” moves the job out, opens the next one, and shows “Leak under kitchen sink is done” with “Undo” inside the right pane for 8 seconds. Pane change animates 220ms by fade; reduced motion cuts. In folded view the detail has a back arrow labelled “Jobs”.\nTHE CONSIDERED DETAIL. A half-written note survives folding, caret and all.\nSTATES. States must be reachable in normal use where possible, and always with ?state=NAME on the URL so a tester can check each one: none (left “No open jobs”, right an unfussy line “New jobs appear here as they come in.”), one, many (12), long, loading (list first, then detail, each with its own grey blocks after 300ms), error (only the right pane fails: “Couldn’t open this job” with “Try again”, the list keeps working), offline save (“Saved on this device. It will send when you’re back online.”).\nKEYBOARD. Two landmark regions; F6 moves between them. The list is one Tab stop with a roving tabindex. When unfolded, Up and Down open as they move, after a 150ms rest so fast travel does not flicker. When folded, they only move and Enter opens. Escape returns to the list and focuses the open row.\nRESPONSIVE. Under 600px one pane. 600 to 899 equal halves around the seam. 900 and wider: list 320px fixed, detail takes the rest with text capped at 680px, no seam gap.\nPREVIEW. Unfolded with the leak open; fold, pause on the job, unfold."
+    },
+    {
+      "origin": "sourced",
+      "category": "layout",
+      "level": "layout",
+      "created": "2026-12-28",
+      "id": "watch-list-detail",
+      "name": "Watch List and Detail",
+      "summary": "Raise your wrist to see what is next, turn the crown to look further, and finish it with one tap.",
+      "description": "A short list and a two-page detail for the wrist. It opens on the entry that matters now, not on the first one of the day. The crown scrolls the list, and inside an entry it flips between two pages that each fit without scrolling. One large button does the job, and it can be taken back.",
+      "formFactors": [
+        "watch"
+      ],
+      "domains": [
+        "productivity"
+      ],
+      "styles": [
+        "native-ios",
+        "playful"
+      ],
+      "interactions": [
+        "crown",
+        "tap",
+        "swipe",
+        "keyboard",
+        "glance"
+      ],
+      "aka": [
+        "watch app list",
+        "wearable list",
+        "watch detail view",
+        "vertical paging",
+        "watchOS list",
+        "Wear OS list",
+        "smartwatch screen"
+      ],
+      "tags": [
+        "glanceable",
+        "crown",
+        "next-first",
+        "large-target"
+      ],
+      "sources": [
+        {
+          "title": "Split views",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/split-views",
+          "product": "watchOS",
+          "publisher": "Apple",
+          "howUsed": "On the watch, shows either the list or one detail full screen, suggests opening on the most relevant detail for the time or place, and puts several detail pages in a vertical stack turned by the crown with a page mark beside it.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Lists and tables",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables",
+          "product": "watchOS",
+          "publisher": "Apple",
+          "howUsed": "Asks for few rows with the most relevant ones first and a way to see more, and for detail views short enough to fit when they are paged vertically.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Digital Crown",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/digital-crown",
+          "product": "watchOS",
+          "publisher": "Apple",
+          "howUsed": "Makes the crown the main way to move through lists and pages, always backed by the same action on the touch screen.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Lists",
+          "url": "https://developer.android.com/design/ui/wear/guides/m2-5/components/lists",
+          "product": "Wear OS",
+          "publisher": "Google",
+          "howUsed": "Shows items scaling and fading near the top and bottom so the middle stands out, with optional snapping to an item.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Rows fade at the edges and do not shrink, which keeps text sharp at this size. Haptic ticks are shown as a 1px nudge because the browser has none.",
+      "whenToUse": [
+        "Short runs of things to do in order: visits, rounds, medication, stops",
+        "Checks that take a few seconds with one free finger"
+      ],
+      "whenNotToUse": [
+        "Editing or long reading: hand it to the phone",
+        "Lists over about twenty entries with no obvious next one"
+      ],
+      "controls": [
+        {
+          "input": "Wheel or Up / Down",
+          "does": "Scroll the list; in a detail, change page"
+        },
+        {
+          "input": "Tap or Enter",
+          "does": "Open the entry, or press the main button"
+        },
+        {
+          "input": "Swipe right, back arrow or Escape",
+          "does": "Back to the list"
+        },
+        {
+          "input": "Swipe up or down",
+          "does": "Same as the crown"
+        }
+      ],
+      "simulates": "Digital crown = mouse wheel and Up / Down. One notch is one row or one page.",
+      "portingNotes": "watchOS: NavigationSplitView or NavigationStack, List with the elliptical style, TabView with the verticalPage style for detail pages. Wear OS: ScalingLazyColumn with rotary snap and VerticalPager. Keep an always-on version of the next entry with no buttons.",
+      "tasks": [
+        "You are at a gate with a lead in one hand. Find out how to get in.",
+        "The first dog is home and dry. Record that.",
+        "You pressed too early. Put it right.",
+        "Find out which dog comes at the very end of your round, without going into any of them."
+      ],
+      "related": [
+        "edge-hugging-list-action",
+        "past-future-button-timeline",
+        "crown-value-scrubber"
+      ],
+      "buildNotes": "SCENARIO. “Good Legs”, a dog-walking round. Six visits today.\nLAYOUT, 208x248. Time “10:42” top right at 14px. List heading “Today” 17px. Rows are rounded surfaces, full width minus 8px each side, at least 52px high, 6px gaps: name 17px semibold, second line 14px. Nothing under 13px.\nCONTENT. “Biscuit”, “Now, 22 Mill Row”; “Pepper and Juno”, “11:30, 4 Tern Road”; “Mr Wigglesworth the Third”, “12:15, 104 Harbour Street” (long: name wraps to two lines, never shrinks); “Olive”, “14:00”; “Bruno”, “15:10”; “Tuppence”, “16:00”. Finished visits collapse into one last row “Done, 0”.\nDETAIL. Exactly two pages, each fitting 208x248. Page 1: name, “Until 11:20”, a slim ring or bar of time left, and the large button “Finish walk” 56px high. Page 2: “Getting in” / “Key safe by the blue bin” / code “4417” in 28px digits, then a button “Call owner”. Two dots beside the crown edge show which page.\nBEHAVIOUR. Open on the visit that is happening now, scrolled so its row is centred with half of the next one visible. One crown notch moves one row and snaps in 120ms. In a detail one notch turns the page; at the last page it resists by 6px and stays. “Finish walk” fills with a tick in 200ms, reads “Finished 10:42”, and beneath it for 6 seconds “Undo” at 44px high; then the list returns with the next visit centred. Pressing the ticked state again does nothing.\nTHE CONSIDERED DETAIL. It opens on what is next, and the door code is one notch away in digits large enough to read at arm’s length.\nSTATES. States must be reachable in normal use where possible, and always with ?state=NAME on the URL so a tester can check each one: none (“No walks today”, “Enjoy the rest.”), one (row centred, no scroll mark), many (12, with “Later” folded after the next five), long, loading (last known list at once with “Updating” in the heading; a grey row only on first ever open), error (“Phone not reached. Showing 10:15.” as a small line above the list; finishing still works and says “Will send later”).\nKEYBOARD. Up and Down as crown, Enter to open or press, Escape back. Focus ring 2px inside the row so it is not clipped. In a detail, Up and Down change page and move focus to that page’s first button.\nRESPONSIVE. Works from 176 to 240px wide and on a round face: side padding grows to 14% in a circle, and first and last rows can scroll to the middle.\nPREVIEW. The list settles on Biscuit, opens, turns to the code, returns. Four-second beats, no flashing."
+    },
+    {
+      "origin": "sourced",
+      "category": "layout",
+      "level": "layout",
+      "created": "2026-12-28",
+      "id": "tv-home-rows",
+      "name": "TV Home Screen",
+      "summary": "Browse a TV app from the sofa with four arrows: a side menu, rows of titles, and a remembered spot in every row.",
+      "description": "The standard front page of a streaming app. A slim menu on the left opens when you reach it; the rest is rows of cards, starting with whatever you were half way through. Each row remembers which card you were on, so moving up and down never throws you back to the start. Back always steps out in the same order.",
+      "formFactors": [
+        "tv"
+      ],
+      "domains": [
+        "video"
+      ],
+      "styles": [
+        "editorial",
+        "minimal"
+      ],
+      "interactions": [
+        "dpad",
+        "keyboard",
+        "tap"
+      ],
+      "aka": [
+        "streaming app home",
+        "TV browse screen",
+        "ten-foot UI",
+        "leanback browse",
+        "content rows",
+        "TV navigation rail",
+        "carousel rows"
+      ],
+      "tags": [
+        "ten-foot",
+        "focus-memory",
+        "side-menu",
+        "continue-watching"
+      ],
+      "sources": [
+        {
+          "title": "Navigation drawer",
+          "url": "https://developer.android.com/design/ui/tv/guides/components/navigation-drawer",
+          "product": "Android TV",
+          "publisher": "Google",
+          "howUsed": "Keeps a narrow rail of three to seven icons on screen and widens it with labels when focus arrives, either pushing the page or covering it with a scrim. The current place has a clear marker.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Layouts",
+          "url": "https://developer.android.com/design/ui/tv/guides/styles/layouts",
+          "product": "Android TV",
+          "publisher": "Google",
+          "howUsed": "Sets safe margins of about 5 percent, asks for one clear purpose per arrow direction, and warns against too many panels.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Focus system",
+          "url": "https://developer.android.com/design/ui/tv/guides/styles/focus-system",
+          "product": "Android TV",
+          "publisher": "Google",
+          "howUsed": "One element has focus at a time and shows it with scale, outline, glow or colour; elements are gathered in groups that make sense for the arrows.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Layout",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/layout",
+          "product": "tvOS",
+          "publisher": "Apple",
+          "howUsed": "Insets main content from all edges, leaves room for cards to grow when focused, keeps row spacing even and lets off-screen cards peek equally.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "No large hero that changes with focus: the library already has that as Immersive Focus Rail. Artwork is drawn in SVG and nothing plays. The menu covers the page and does not push it.",
+      "whenToUse": [
+        "Catalogues with a handful of areas and many titles",
+        "Any big-screen app driven by a remote"
+      ],
+      "whenNotToUse": [
+        "A few fixed choices: use one simple grid",
+        "Schedules by time: use a guide grid",
+        "Touch-first screens, where hidden sideways rows are easily missed"
+      ],
+      "controls": [
+        {
+          "input": "Left / Right",
+          "does": "Move along the row; Left from the first card opens the menu"
+        },
+        {
+          "input": "Up / Down",
+          "does": "Change row, landing where you last were in it"
+        },
+        {
+          "input": "Enter",
+          "does": "Open the title or menu entry"
+        },
+        {
+          "input": "Escape",
+          "does": "Back: row start, then top, then menu"
+        },
+        {
+          "input": "Click",
+          "does": "Focus; click again to open"
+        }
+      ],
+      "simulates": "Remote D-pad = arrow keys, OK = Enter, Back = Escape.",
+      "portingNotes": "Compose for TV: NavigationDrawer, LazyColumn of LazyRow with focusRestorer. tvOS: TabView in sidebar style, UICollectionView with remembersLastFocusedIndexPath. Web TV: roving tabindex per row, translate the row with transforms, virtualise cards off screen.",
+      "tasks": [
+        "Pick up the thing you were half way through last night.",
+        "Go down two lines, along five, back up, then down again. Are you where you were?",
+        "A friend told you a title. Find the place where you could type it.",
+        "Get all the way out from deep in a line of titles using one button only."
+      ],
+      "related": [
+        "immersive-focus-rail",
+        "tv-settings",
+        "time-anchored-guide-grid"
+      ],
+      "buildNotes": "SCENARIO. “Lantern”, a small film service. Editorial look: dark neutral page from tokens, serif headings, wide margins.\nLAYOUT, 1280x720. Safe area 64px sides, 36px top and bottom. Collapsed menu 72px wide with five icons, 56px targets. Rows: heading 28px, cards 16:9 at 272x153 with 24px gaps and the title 24px below; a fifth card peeks at the right. Two full rows and the top of a third are visible. No text under 24px.\nMENU. “Search”, “Home”, “Films”, “My list”, “Settings”. Opens to 300px over a scrim when focused. The current place has a filled pill; focus has an outline, so the two never look the same.\nROWS AND COPY. “Carry on” (“The Salt Road”, bar at 62%, “41 min left”; “Nine Doors”, “Episode 3, 12 min left”); “New this week” (“Kitchen Light”, “A Small Republic”, “Tin Birds”); “Short films under 20 minutes”; “From your list”. Long title: “The Extraordinary Afternoon of Miss Philippa Hathersage-Bloom”, two lines then ellipsis, full on its page.\nFOCUS. Focused card scales to 1.06 with a 4px outline in --text and a 4px gap, and its title goes to full contrast. Others do not dim. The focused card is brought to the left column so the eye stays in one place; the last cards stop the row from overshooting. Row travel 180ms, no easing overshoot, cut with reduced motion. Holding an arrow repeats at 8 per second.\nBEHAVIOUR. First focus on arrival: first card of “Carry on”. Each row remembers its card. Up and Down go to the remembered card, or the first if unvisited. Left on the first card opens the menu on the current place; Right or Back closes it to the same card. Back ladder: along a row returns to its first card; there it returns to the top row; there it opens the menu; there “Leave Lantern?” with “Stay” focused and “Leave”. Enter opens a title page: heading, “1 h 48 min”, two lines of story, “Resume from 1:07” or “Play”, and “Add to my list”. Back returns to the same card.\nTHE CONSIDERED DETAIL. Every row keeps its place and Back has one predictable ladder.\nSTATES. States must be reachable in normal use where possible, and always with ?state=NAME on the URL so a tester can check each one: none (a row with nothing in it is left out; “My list” page: “Nothing here yet”, “Add films you like the look of.”, button “Browse films”), one (single card, no peek), many (40 cards, row shows “7 of 40” while moving), long, loading (menu works at once; grey cards at exact size after 300ms; focus waits on the first card position), error (one row fails: its heading stays with a focusable “Didn’t load. Try again”; whole page fails: “Can’t reach Lantern”, “Check the TV is online.”, “Try again”), missing artwork (a flat colour with the title set on it).\nKEYBOARD. As the remote. Use one roving tabindex across the page, role=grid per row is not needed: a list of links with labels like “The Salt Road, 41 min left, 1 of 6”.\nRESPONSIVE. Sizes scale with height so 1920x1080 looks the same. Below 700px wide the rows become touch scrollers and the menu a bottom bar.\nPREVIEW. Focus walks three cards along, down one row, two along, back up to the third card."
+    },
+    {
+      "origin": "sourced",
+      "category": "layout",
+      "level": "layout",
+      "created": "2026-12-28",
+      "id": "tv-settings",
+      "name": "TV Settings",
+      "summary": "Change a TV setting from the sofa: groups on the left, options on the right, with the current value always visible.",
+      "description": "A two-pane settings screen for a remote. Moving through the groups previews their options at once, so you can look without committing. Right steps in, Back steps out. A change to the picture or sound size asks if it looks right and undoes itself if nobody answers, so the screen can never be left unreadable.",
+      "formFactors": [
+        "tv"
+      ],
+      "domains": [
+        "video",
+        "accessibility"
+      ],
+      "styles": [
+        "swiss"
+      ],
+      "interactions": [
+        "dpad",
+        "keyboard",
+        "tap"
+      ],
+      "aka": [
+        "smart TV settings",
+        "TV preferences",
+        "two-pane settings",
+        "ten-foot settings",
+        "TV options menu",
+        "set-top box settings"
+      ],
+      "tags": [
+        "ten-foot",
+        "two-pane",
+        "safe-revert",
+        "big-text"
+      ],
+      "sources": [
+        {
+          "title": "Split views",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/split-views",
+          "product": "tvOS",
+          "publisher": "Apple",
+          "howUsed": "Puts choices in a pane one third wide and results in the other two thirds, with one title above both and the current choice kept highlighted.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Settings",
+          "url": "https://developer.android.com/design/ui/mobile/guides/patterns/settings",
+          "product": "Android",
+          "publisher": "Google",
+          "howUsed": "Written for phones, but its rules carry over: headings for groups, current status under the label, radio buttons for one of several, and list plus detail when there is width.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "TV navigation",
+          "url": "https://developer.android.com/training/tv/get-started/navigation",
+          "product": "Android TV",
+          "publisher": "Google",
+          "howUsed": "Asks that every control can be reached with up, down, left and right, that the way there is obvious, and that Back returns to the previous view.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Understanding 2.2.1 Timing Adjustable",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html",
+          "product": "WCAG 2.2",
+          "publisher": "W3C",
+          "howUsed": "Explains why a time limit needs a warning, at least 20 seconds to respond and a simple way to extend. The demo gives 20 seconds and any arrow press restarts them.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Fifteen settings in five groups instead of a whole system menu. The keep-or-undo prompt is a familiar pattern from computer display settings that we have added for text size and picture.",
+      "whenToUse": [
+        "Preferences on any screen driven by a remote",
+        "Two levels of choice where a preview of the second helps people pick the first"
+      ],
+      "whenNotToUse": [
+        "Options needed while watching, such as subtitles: show them over the picture",
+        "Anything needing much typing: move it to a phone"
+      ],
+      "controls": [
+        {
+          "input": "Up / Down",
+          "does": "Move through the pane"
+        },
+        {
+          "input": "Right or Enter",
+          "does": "Step into the options"
+        },
+        {
+          "input": "Left or Escape",
+          "does": "Step back to the groups"
+        },
+        {
+          "input": "Enter on an option",
+          "does": "Choose it, or switch it on or off"
+        },
+        {
+          "input": "Click",
+          "does": "Focus and choose"
+        }
+      ],
+      "simulates": "Remote D-pad = arrow keys, OK = Enter, Back = Escape.",
+      "portingNotes": "tvOS: NavigationSplitView or a List with a live detail; restore focus with focusScope. Compose for TV: two LazyColumns with focusRestorer and ListItem. Announce value changes through the platform reader.",
+      "tasks": [
+        "Someone here struggles to read what is on the screen from the sofa. Help them.",
+        "You cannot make out what the actors say when it gets noisy. Improve that.",
+        "You made things worse and cannot tell what you did. Recover without touching anything.",
+        "Someone on the phone asks which release the set is running. Tell them."
+      ],
+      "related": [
+        "settings-list",
+        "tv-home-rows",
+        "scan-or-type-tv-sign-in"
+      ],
+      "buildNotes": "SCENARIO. “Orrin”, a living-room TV. Swiss look: large type, strict two columns, no icons except a tick, one accent.\nLAYOUT, 1280x720. Margins 80px sides, 60px top and bottom. One heading “Settings” 44px. Left pane 360px, right pane 680px, 80px between. Rows 72px high, label 28px, value 24px muted under it or at the right. Text never below 24px.\nGROUPS AND COPY. “Picture”: “Brightness” (“Auto”), “Mode” (“Film”, “Sport”, “Everyday”), “Reduce motion blur” (“On”). “Sound”: “Clear speech” (“Off”, helper “Lifts talking above music and effects”), “Volume limit” (“None”), “Speaker” (“TV speakers”). “Display”: “Text size” (“Standard”, “Large”, “Largest”), “High contrast” (“Off”), “Clock” (“24-hour”). “Network”: “Wi-Fi” (“Connected to Willow House Upstairs Guest Network 5G”, the long value: wraps to two lines), “Test connection”. “About”: “Software” (“Version 8.2, latest”), “Name” (“Living room”), “Reset everything”.\nFOCUS. The focused row is a solid --text block with --bg text, the strongest thing on screen. In the other pane the chosen group keeps a 4px accent bar. Only one solid block exists at a time.\nBEHAVIOUR. Moving through groups swaps the right pane after a 120ms rest, no slide. Right or Enter steps in to the last used row of that group; Left or Back steps out to the same group. A choice row opens its options in place as an indented list with a tick; choosing closes it and shows the new value. A switch row flips on Enter and its value text changes. Up at the top and Down at the bottom stop with a 6px nudge: no wrapping. “Text size”, “High contrast” and “Mode” apply at once and raise a panel at the bottom: “Does this look right?”, “Going back to Standard in 20 seconds”, buttons “Keep” and “Go back”, focus on “Go back”. Any arrow press restarts the 20 seconds. Silence restores the old value and says “Text size is Standard again”. “Test connection” runs “Checking…” for 2 seconds then “Working well”. “Reset everything” asks once more with “Cancel” focused.\nTHE CONSIDERED DETAIL. A change that could make the screen unreadable undoes itself when nobody answers.\nSTATES. States must be reachable in normal use where possible, and always with ?state=NAME on the URL so a tester can check each one: none (Speaker: “No other speakers found”, “Turn one on and it will appear.”), one, many (Wi-Fi with 14 networks, scroll mark at the right), long, loading (left pane works; right pane shows “Looking for networks…” with a slow bar), error (“Couldn’t connect to Willow House”, “Check the password and try again.”, “Try again”).\nKEYBOARD. As the remote. Left pane is a listbox-like single stop that controls the right region; choices are radio groups, on and off rows are switches. Say label, value and position: “Clear speech, off, 1 of 3”.\nRESPONSIVE. Scales with height. At the Largest text size the left pane becomes 420px and rows 92px; the right pane scrolls, never clips.\nPREVIEW. Focus moves down the groups while the right pane follows, then steps in and turns on Clear speech."
+    },
+    {
+      "origin": "sourced",
+      "category": "layout",
+      "level": "layout",
+      "created": "2026-12-28",
+      "id": "car-now-playing",
+      "name": "Car Now Playing and Browse",
+      "summary": "See what is playing, skip or pause with a glance, and choose something else from a short list without stopping it.",
+      "description": "Two linked car screens. Now Playing has five very large controls in a fixed order. Browse is a short list with tabs, and a bar along the bottom keeps the current programme and a pause button in reach. While the car moves, lists are capped and text is cut to one line; nothing asks for typing or a phone.",
+      "formFactors": [
+        "car"
+      ],
+      "domains": [
+        "automotive",
+        "music"
+      ],
+      "styles": [
+        "minimal",
+        "industrial"
+      ],
+      "interactions": [
+        "tap",
+        "rotate",
+        "keyboard",
+        "glance"
+      ],
+      "aka": [
+        "car media player",
+        "in-car audio screen",
+        "CarPlay now playing",
+        "Android Auto playback view",
+        "car browse list",
+        "infotainment media",
+        "dashboard player"
+      ],
+      "tags": [
+        "glanceable",
+        "large-targets",
+        "mini-player",
+        "driving-limits"
+      ],
+      "sources": [
+        {
+          "title": "Playback view",
+          "url": "https://docs.partner.android.com/drivingux/android-auto/apps/playback-view",
+          "product": "Android Auto",
+          "publisher": "Google",
+          "howUsed": "Fixes the order of the main controls: queue, previous, play or pause, next, then one optional action, with artwork, title and elapsed time above and a back button.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Playing media",
+          "url": "https://developers.google.com/cars/design/automotive-os/apps/media/interaction-model/playing-media",
+          "product": "Android Automotive OS",
+          "publisher": "Google",
+          "howUsed": "Leaving the player while sound continues shrinks it to a small control bar with the current item and play or pause, so people can browse. The queue is a scrolling list, and picking from it plays at once.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "List template",
+          "url": "https://developers.google.com/cars/design/create-apps/apps-for-drivers/templates/list-template",
+          "product": "Android for Cars",
+          "publisher": "Google",
+          "howUsed": "Caps the number of rows by vehicle (never below six), cuts secondary text to two lines while driving, and wants an action on every row. The page says its newer version now lives on another Google site.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "CarPlay",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/carplay",
+          "product": "CarPlay",
+          "publisher": "Apple",
+          "howUsed": "Asks for little interaction, high-value facts in a clean layout, a visible sign that a choice is loading, the player as soon as sound is ready, and errors shown in the car and never on the phone.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Our own layout and not a system template. A Drive or Park button stands in for the car's speed signal. No sound is played: progress is simulated. Rows use one line of secondary text while driving, stricter than the source.",
+      "whenToUse": [
+        "Audio of any kind in a moving vehicle",
+        "A player that people leave open while they pick what comes next"
+      ],
+      "whenNotToUse": [
+        "Video, lyrics or anything that must be read while driving",
+        "Large catalogues that need search: use voice or wait until parked"
+      ],
+      "controls": [
+        {
+          "input": "Tap a control",
+          "does": "Play, pause, skip back 15 s, skip on 30 s, open the list"
+        },
+        {
+          "input": "Wheel or Up / Down",
+          "does": "Rotary knob: move focus"
+        },
+        {
+          "input": "Enter",
+          "does": "Knob press: use the focused control"
+        },
+        {
+          "input": "Escape",
+          "does": "Back"
+        },
+        {
+          "input": "P",
+          "does": "Switch between driving and parked"
+        }
+      ],
+      "simulates": "Rotary knob = mouse wheel or Up / Down, knob press = Enter, Back = Escape. P or the small Drive / Park chip stands in for the speed signal.",
+      "portingNotes": "CarPlay: CPNowPlayingTemplate, CPListTemplate and CPTabBarTemplate; you supply content only. Android Auto and Automotive: MediaLibraryService with a MediaSession and browse tree. Read the row limit from the system, never hard-code it.",
+      "tasks": [
+        "You missed the last sentence. Hear it once more.",
+        "Put on something shorter for the last ten minutes of the trip, keeping the present one going until you have decided.",
+        "You have pulled over. Read the whole blurb of a programme that was cut off while you were moving.",
+        "Something you chose does not start. Get sound back."
+      ],
+      "related": [
+        "driving-state-list",
+        "rim-ride-selector",
+        "night-panel-cluster"
+      ],
+      "buildNotes": "SCENARIO. “Fieldwave”, spoken radio and podcasts.\nLAYOUT, 960x540. Two screens. PLAYER: left 300px square artwork (SVG), right: programme 34px bold, show 24px muted, then a thick progress bar with “18:24” and “23 min left”. Along the bottom a row of five controls, 96px high, at least 24px apart, in this order: list, back 15, play or pause (120px), on 30, speed “1×”. Speed is the one optional action. BROWSE: tabs at the top “For you”, “Shows”, “Saved”, each 72px high; rows 84px with a 64px picture, title 28px, second line 22px; at the bottom a 88px bar with the current programme and a pause button. Contrast at least 7:1 for titles.\nCONTENT. “The Lighthouse Keepers”, “Coast Stories”, 42 min; “Why Bread Rises”, “Small Science”, 9 min; “Morning Headlines”, “News”, 6 min; “A Walk Round the Reservoir”, 31 min; long: “Everything You Were Never Told About Concrete, Bridges and the People Who Argue About Them”, “The Long Way Round”, 58 min. Second line starts with what matters: “9 min, Small Science”.\nDRIVING. Default. At most six rows, then a quiet last row “More when parked”. One line per text, ellipsis at the end. No scrolling text. PARKED. Full list, two-line titles, and an “About” page with the full description. Changing state never moves the row under the finger: rows are added below only.\nBEHAVIOUR. Picking a row shows a ring in that row and in the bottom bar while the old programme carries on; when ready (900ms simulated) the player opens. Skip shows “−15 s” or “+30 s” beside the bar for 1 second. Back 15 near the start goes to zero, not to the previous item. Pause swaps shape and label, never only colour. Press feedback within 100ms. Arriving with something half heard: paused at that spot, one press to continue, no automatic start.\nTHE CONSIDERED DETAIL. The old programme keeps playing until the new one is truly ready, so there is never a silence that makes a driver look down.\nSTATES. States must be reachable in normal use where possible, and always with ?state=NAME on the URL so a tester can check each one: none (Saved: “Nothing saved”, “Save shows from your phone before you set off.”), one, many (30, capped at six when driving), long, loading (rows in grey after 300ms, the bottom bar stays live), error (“That one won’t play. Still on The Lighthouse Keepers.” in the bottom bar for 6 seconds; no signal: “No signal. Saved shows still work.” with a button “Saved”). Never mention picking up a phone.\nKEYBOARD. Wheel or Up and Down walk a single visible focus order: tabs, rows, bottom bar; in the player, the five controls. Focus is a 5px outline plus a filled background. Enter acts, Escape goes back from browse to player.\nRESPONSIVE. 800x480 to 1920x720. On very wide screens show browse and player side by side. Below 480px high hide the artwork, keep the controls at full size.\nPREVIEW. Player with the bar moving; open the list, pick “Why Bread Rises”, ring, player changes."
+    },
+    {
+      "origin": "sourced",
+      "category": "layout",
+      "level": "layout",
+      "created": "2026-12-28",
+      "id": "kiosk-menu-basket",
+      "name": "Kiosk Menu and Basket",
+      "summary": "Order food standing up: pick from big pictures, see your order and its total the whole time, change anything before paying.",
+      "description": "A complete counter-order screen. Food kinds sit down the side, dishes fill the middle, and the order stays open along the bottom with running total and plus and minus buttons. Nothing important is above shoulder height or below the knee. If someone walks away, the screen asks first, then clears itself for the next person.",
+      "formFactors": [
+        "kiosk",
+        "tablet"
+      ],
+      "domains": [
+        "food",
+        "retail"
+      ],
+      "styles": [
+        "playful"
+      ],
+      "interactions": [
+        "tap",
+        "scroll",
+        "keyboard"
+      ],
+      "aka": [
+        "self-order kiosk",
+        "fast food kiosk",
+        "restaurant ordering screen",
+        "self-service menu",
+        "touch ordering",
+        "food ordering kiosk",
+        "digital menu"
+      ],
+      "tags": [
+        "always-visible-order",
+        "large-targets",
+        "idle-reset",
+        "running-total"
+      ],
+      "sources": [
+        {
+          "title": "10 Guiding Principles for Kiosk Interactions and Experiences",
+          "url": "https://acrelec.com/wp-content/uploads/2024/03/10-Guiding-Principles-for-Kiosk-UX_2024.pdf",
+          "product": "ACRELEC self-order kiosks",
+          "publisher": "ACRELEC",
+          "howUsed": "A maker's study of restaurant kiosks, built on 275 observations and about 50 short interviews. Recommends a plain light background, pictures with names, a basket that never leaves the screen, a clear order of steps, and freedom to change or cancel at any time.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Kiosk UX UI design checklist",
+          "url": "https://www.avixa.org/explore/articles/kiosk-ux-ui-design-checklist",
+          "product": "Self-service kiosks",
+          "publisher": "AVIXA",
+          "howUsed": "Trade checklist: one main task per screen, targets of 9 to 12 mm or more, icons with words, a warning with a countdown before a session ends, and a one-tap way to start again.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "2010 ADA Standards for Accessible Design, section 308",
+          "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/",
+          "product": "ADA Standards",
+          "publisher": "U.S. Department of Justice",
+          "howUsed": "Limits forward and side reach to between 15 and 48 inches from the floor when unobstructed, which is why the order and the main button are low on a tall screen.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Understanding 2.2.1 Timing Adjustable",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html",
+          "product": "WCAG 2.2",
+          "publisher": "W3C",
+          "howUsed": "Asks for a warning before time runs out, at least 20 seconds to respond and a simple action to go on. The idle prompt follows this.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "The research puts the basket at the upper right; ours is a strip along the bottom so that it is in reach on a tall screen. No upsell screens, no loyalty step, and payment ends at a mock card prompt.",
+      "whenToUse": [
+        "Short menus ordered by people who are standing and may never have seen the screen before",
+        "Counters, canteens, cinemas and ticket desks with add-ons"
+      ],
+      "whenNotToUse": [
+        "Menus of hundreds of items that need search",
+        "Table service on people's own phones, where there is no queue and no shared screen"
+      ],
+      "controls": [
+        {
+          "input": "Tap a dish",
+          "does": "Add one; dishes with options ask first"
+        },
+        {
+          "input": "Plus / Minus",
+          "does": "Change how many"
+        },
+        {
+          "input": "Tap a food kind",
+          "does": "Show those dishes"
+        },
+        {
+          "input": "Tab, arrows and Enter",
+          "does": "Do the same from a keypad"
+        },
+        {
+          "input": "Escape",
+          "does": "Close a panel"
+        }
+      ],
+      "simulates": "A tactile keypad under the screen = Tab, arrow keys, Enter and Escape.",
+      "portingNotes": "Usually a full-screen web app in a locked browser or an Android tablet in lock task mode. Keep the order in memory only and wipe it on reset. Test on the real stand at real height, and pair with an audio path through a headset socket.",
+      "tasks": [
+        "Get lunch for yourself and a child whose throat swells up after cashews.",
+        "You asked for a pair of something chilled and only want a single one. Fix that and leave the rest alone.",
+        "Walk off for a minute, then come back and carry on.",
+        "Find out what it will come to before you commit to anything."
+      ],
+      "related": [
+        "drink-mixer-pour",
+        "half-and-half-pizza-builder",
+        "hand-height-band"
+      ],
+      "buildNotes": "SCENARIO. “Bao Barley”, a bun and noodle counter. Playful look: rounded shapes, flat SVG dishes on a plain light ground, one warm accent.\nLAYOUT, 720x1080. Top 96px: name, “Allergies” button and “Start over”. Left column 168px: food kinds as 144x112 tiles with icon and word. Middle: two columns of dish cards 252x250 with picture, name 24px, price 24px. Bottom 264px, always present: the order. All targets at least 72px, 16px apart. The top band holds nothing you need to finish an order; “Allergies” is repeated inside each dish panel.\nKINDS. “Buns”, “Noodles”, “Sides”, “Drinks”.\nDISHES AND PRICES. Buns: “Pork bun 4.50”, “Mushroom bun 4.20”, “Crispy chicken bun 4.80”, “Peanut tofu bun 4.20”. Noodles: “Beef broth 9.50”, “Sesame cold noodles 8.50”, “Slow-cooked aubergine, ginger and black vinegar noodles with a soft egg 9.80” (long: three lines, card grows, row aligns). Sides: “Cucumber 3.00”, “Edamame 3.20”. Drinks: “Iced tea 2.80”, “Barley water 2.50”, “Hot jasmine 2.40”. Currency sign from one constant.\nORDER STRIP. Empty: “Your order is empty. Tap a dish to add it.” Filled: rows of 72px with name, minus, count, plus and line price; two rows visible, then a clear “2 more” button that opens the order full height. Right side: “Total 19.60” 36px and the main button “Pay 19.60” 96px high. Seeded example: one pork bun 4.50, one beef broth 9.50, two iced teas 5.60, total 19.60. Compute totals in whole cents.\nBEHAVIOUR. A plain dish is added with one tap: the card shows a count badge, and the new row in the strip tints for 600ms. Noodles open a panel (“Mild”, “Medium”, “Hot”, medium chosen) with “Add for 9.50”. Minus at one removes the row and leaves “Iced tea removed” with “Put back” in its place for 8 seconds. “Allergies” opens large switches “Nuts”, “Gluten”, “Egg”, “Sesame”; matching dishes stay in place but are greyed, labelled “Contains nuts”, and cannot be added; anything already ordered that clashes gets a red-outlined row and the words. “Start over” asks once if there is anything in the order. Pay leads to “Eat here” or “Take away”, a check page with every line and “Change something”, then “Hold your card on the reader below”, then “Order 47. We’ll call you.” which resets after 12 seconds.\nIDLE. After 45 seconds without touch: “Still there?”, “We’ll clear this order in 30 seconds” with a shrinking bar and a large “Keep going”. A touch anywhere also continues. Then wipe and show the start picture.\nTHE CONSIDERED DETAIL. The order is never hidden behind an icon, and “Pay” always carries the amount.\nSTATES. States must be reachable in normal use where possible, and always with ?state=NAME on the URL so a tester can check each one: none, one, many (11 lines), long, loading (food kinds and strip are real, cards grey after 300ms), sold out (“Sold out today”, card stays, not tappable), error (menu: “The menu isn’t loading. Please order at the counter.”; card refused: “That card didn’t work. Nothing was charged.” with “Try again” and “Pay at the counter”, order kept).\nKEYBOARD. Tab order: kinds, dishes, order, pay. Kinds are a tablist (Up and Down). Panels trap focus and return it to the dish. Totals are announced politely, once per change.\nRESPONSIVE. Tall 720x1080 and 1080x1920 scale up. In landscape the order becomes a right column 320px wide.\nPREVIEW. Three dishes drop into the order one by one and the total counts up."
+    },
+    {
+      "origin": "sourced",
+      "category": "layout",
+      "level": "layout",
+      "created": "2026-12-28",
+      "id": "smart-display-home",
+      "name": "Smart Display Home",
+      "summary": "Glance from across the kitchen for time, weather and what is next, then come close and tap lights, heat or timers.",
+      "description": "A home screen for a shared display on a shelf. From a distance it is a clock with one useful line. Touch it and four big tiles come forward for the things a household does most, plus a page of rooms. After a minute alone it settles back to the clock, and a running timer always stays in view.",
+      "formFactors": [
+        "home",
+        "tablet"
+      ],
+      "domains": [
+        "smart-home"
+      ],
+      "styles": [
+        "organic",
+        "paper"
+      ],
+      "interactions": [
+        "tap",
+        "swipe",
+        "voice",
+        "keyboard",
+        "glance"
+      ],
+      "aka": [
+        "smart display dashboard",
+        "kitchen display",
+        "home hub screen",
+        "ambient display",
+        "smart home panel",
+        "wall tablet dashboard",
+        "home control screen"
+      ],
+      "tags": [
+        "ambient",
+        "shared-device",
+        "across-the-room",
+        "quick-controls"
+      ],
+      "sources": [
+        {
+          "title": "Control your Google Nest display",
+          "url": "https://support.google.com/googlehome/answer/9137285?hl=en",
+          "product": "Google Nest Hub",
+          "publisher": "Google",
+          "howUsed": "A tap on the resting photo screen brings up pages for the time of day, home control, media and more, reached by swiping or by name. A swipe from the left goes back and a swipe up opens brightness and volume.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Ambient EQ of your Google Nest display",
+          "url": "https://support.google.com/googlehome/answer/9137130",
+          "product": "Google Nest Hub",
+          "publisher": "Google",
+          "howUsed": "The resting screen adapts its brightness and colour to the room, and in the dark it shows only a dim clock or switches off.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Customize your home dashboard on Echo Hub",
+          "url": "https://digprjsurvey.amazon.co.uk/csad/help/node/Tr5dJGudaLrRsiONPa",
+          "product": "Echo Hub",
+          "publisher": "Amazon",
+          "howUsed": "Builds a home panel of widgets, room groups and shortcuts from the household's devices, which people can reorder, hide and set up from the screen itself.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Four fixed tiles and one rooms page in place of a widget gallery. Presence and room light are simulated by touch and by a night state on the clock. Voice is a mic button plus the shared voice input, with a handful of phrases.",
+      "whenToUse": [
+        "A shared screen on a shelf or wall that is mostly looked at and sometimes touched",
+        "Homes, holiday lets and small offices with a few lights and one heating zone"
+      ],
+      "whenNotToUse": [
+        "Dozens of devices or complex automations: use a phone or desktop app",
+        "Private information, since anybody in the room can read it"
+      ],
+      "controls": [
+        {
+          "input": "Tap anywhere",
+          "does": "Wake from the clock"
+        },
+        {
+          "input": "Tap a tile",
+          "does": "Use it or open it"
+        },
+        {
+          "input": "Swipe left / right or arrow keys",
+          "does": "Change page"
+        },
+        {
+          "input": "Mic button or voice",
+          "does": "Say what you want"
+        },
+        {
+          "input": "Escape",
+          "does": "Back, then rest"
+        }
+      ],
+      "simulates": "Voice = the gallery's voice input or the mic button. Walking up to the display = the first touch.",
+      "portingNotes": "Android: a full-screen kiosk activity or DreamService for the resting clock. Web: a wall-mounted browser with the Screen Wake Lock API. Home Assistant, Matter or HomeKit supply device state. Shift resting content by a few pixels each minute to avoid burn-in.",
+      "tasks": [
+        "From the sink, with wet hands, find out if you need an umbrella today.",
+        "It is chilly in here. Do something about it.",
+        "You are going to bed. Leave the whole house dark in one go.",
+        "The spaghetti just went in the pot. Make sure you do not overcook it while you use the screen for something else."
+      ],
+      "related": [
+        "thermostat-ring-dial",
+        "voice-attention-ring",
+        "sunrise-wave-alarm"
+      ],
+      "buildNotes": "SCENARIO. A shelf display in the kitchen of a fictional household. Organic look: soft rounded forms, muted paper tones from tokens, one leafy SVG motif at a corner, no photographs.\nLAYOUT, 800x480. RESTING: clock “18:42” 168px, “Monday 28 December” 28px, then one line 32px chosen by what matters most: a running timer, then rain within the next hours (“Rain from 8 this evening”), then the next plan (“Swimming, tomorrow at 9:00”). Readable at 3 metres. ACTIVE: clock shrinks to 40px at the top left with “11°, rain later” beside it; four tiles 2x2, each about 360x160: “Lights” (“3 on”), “Heating” (“20°”, with minus and plus 72px), “Timer” (“Start one”), “Music” (“Kitchen Radio”, play button). Mic button 64px at the bottom right. Two page dots: “Home”, “Rooms”.\nROOMS PAGE. Rows of 76px with the room, state and a large switch: “Kitchen”, “Living room”, “Hall”, “Bedroom”, long: “Upstairs back bedroom and sewing room”. At the top one button “Everything off”.\nBEHAVIOUR. First touch on the resting screen only wakes it; it never triggers a tile by accident. Tiles come up in 220ms by fade. Lights tile: tap opens the rooms page. Heating: plus and minus change by half a degree, the number changes at once and the line below reads “Warming to 20.5°”. “Everything off” turns all off and says “3 lights off” with “Undo” for 10 seconds. Timer: presets “5 min”, “8 min”, “10 min”, “15 min” and a minute stepper; when running, the tile shows “7:58” and a thin bar, and a pill with the same time stays on every page and on the resting clock. At zero: full screen “Pasta is ready” or “Timer finished”, buttons “Stop” and “2 more min”; sound only if the screen was touched before. Untouched for 60 seconds: rest, unless a timer is ringing.\nVOICE. Phrases: “lights off”, “warmer”, “timer for eight minutes”, “will it rain”. Show what was heard in text, then the result; if unknown: “I didn’t catch that. Try ‘lights off’.”\nTHE CONSIDERED DETAIL. The resting line shows the single most useful fact right now, and the first touch only wakes.\nSTATES. States must be reachable in normal use where possible, and always with ?state=NAME on the URL so a tester can check each one: none (no devices: Lights tile “No lights yet”, “Add them in the phone app.”), one (one lamp: the tile itself is the switch), many (14 rooms, page scrolls with a visible edge fade), long, loading (last known state with “Checking…”), error (one lamp: “Hall light isn’t answering” in its row, switch disabled, others work; no internet: “Offline. Lights and timers still work.”), night (after 22:00 or ?state=night: dim clock only, text still 4.5:1).\nKEYBOARD. Any key wakes. Arrows move between tiles by position, Enter uses, Page Up and Page Down change page, Escape back. Heating is a spinbutton: Up and Down by 0.5. Timer end uses an alert role.\nRESPONSIVE. 1280x800 shows home and rooms side by side. Portrait stacks tiles in one column. Targets 64px or more throughout.\nPREVIEW. Resting clock with a timer line, wakes to tiles, heating goes up half a degree, rests again."
+    },
+    {
+      "origin": "sourced",
+      "category": "layout",
+      "level": "layout",
+      "created": "2026-12-28",
+      "id": "ereader-library",
+      "name": "E-reader Library",
+      "summary": "Find a book on a slow paper-like screen: whole pages instead of scrolling, covers or titles, and your current read on top.",
+      "description": "The bookshelf of an e-reader. It turns in full pages because e-ink smears when it scrolls. What you are reading sits at the top with how much is left. Below are your books as covers or as a plain list, with one row of filters. A book that is not on the device says so before you tap it.",
+      "formFactors": [
+        "eink",
+        "tablet"
+      ],
+      "domains": [
+        "education"
+      ],
+      "styles": [
+        "paper",
+        "editorial"
+      ],
+      "interactions": [
+        "tap",
+        "swipe",
+        "keyboard"
+      ],
+      "aka": [
+        "ebook library",
+        "bookshelf screen",
+        "kindle library",
+        "kobo my books",
+        "e-ink book list",
+        "reading list screen",
+        "digital bookshelf"
+      ],
+      "tags": [
+        "paged-not-scrolled",
+        "no-motion",
+        "black-and-white",
+        "grid-or-list"
+      ],
+      "sources": [
+        {
+          "title": "Kobo eReader Home screen",
+          "url": "https://help.kobo.com/hc/en-us/articles/360017640133-Kobo-eReader-Home-screen",
+          "product": "Kobo eReader",
+          "publisher": "Rakuten Kobo",
+          "howUsed": "Puts the most recently opened books at the top of the first screen, a tap on a cover opens it, and icons lead to the full collection, search and sync.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "See the books that are on your Kobo eReader",
+          "url": "https://help.kobo.com/hc/en-us/articles/360017990073-See-the-books-that-are-on-your-Kobo-eReader",
+          "product": "Kobo eReader",
+          "publisher": "Rakuten Kobo",
+          "howUsed": "The collection is paged with a swipe, arrows or a bar. A small download mark on a cover means the book must be fetched first, and tapping it does that over Wi-Fi.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Use the search filter on your Kobo eReader",
+          "url": "https://help.kobo.com/hc/en-us/articles/360017676993-Use-the-search-filter-on-your-Kobo-eReader",
+          "product": "Kobo eReader",
+          "publisher": "Rakuten Kobo",
+          "howUsed": "One Filter control near the top narrows the collection by kind, by downloaded and by read or unread.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "How to organize your Kindle library",
+          "url": "https://www.pcworld.com/article/399037/how-to-organize-your-kindle-library.html",
+          "product": "Kindle",
+          "publisher": "PCWorld",
+          "howUsed": "Describes switching between covers and a list: covers are easier to recognise, while the list is quicker through a large collection. Long-pressing a book, or its menu in the list, offers removal.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Fewer controls: three filters, two views and one sort. The page change shows one brief inverted flash to suggest an e-ink refresh, and none with reduced motion. Books, covers and authors are invented.",
+      "whenToUse": [
+        "Collections on e-paper devices, or any slow display",
+        "Readers who prefer a fixed page they can remember to an endless scroll"
+      ],
+      "whenNotToUse": [
+        "Fast colour screens, where scrolling is expected",
+        "Shops, where people need reviews, prices and recommendations"
+      ],
+      "controls": [
+        {
+          "input": "Tap a book",
+          "does": "Open it, or fetch it first"
+        },
+        {
+          "input": "Swipe, page buttons or Left / Right",
+          "does": "Previous or next page"
+        },
+        {
+          "input": "Tap a filter",
+          "does": "Narrow the shelf"
+        },
+        {
+          "input": "Tap the view button",
+          "does": "Covers or list"
+        },
+        {
+          "input": "Enter / Escape",
+          "does": "Open; go back"
+        }
+      ],
+      "simulates": "Physical page buttons = Left / Right or Page Up / Page Down.",
+      "portingNotes": "Android e-ink devices: disable animation, page a grid with a snap to whole pages, use the maker's partial refresh for focus and a full refresh every few pages. Kindle and Kobo have no public app kit, so treat this as a pattern. Web: no transitions, pure black on white, 2px lines.",
+      "tasks": [
+        "Carry on from where you fell asleep last night.",
+        "You are about to board a plane. Work out which stories you can open in the air.",
+        "You own two by the same woman and have only opened one. Find the other.",
+        "You chose something that has to be fetched, and it fails. Settle for another one instead."
+      ],
+      "related": [
+        "eink-page-flip-pin",
+        "tap-cycle-reading-footer",
+        "type-size-day"
+      ],
+      "buildNotes": "SCENARIO. The shelf of a fictional 6-inch reader, 34 books. Paper look: --bg and --text only, greys by dot pattern or 2px outline, serif titles, no shadows, no gradients, no accent needed to understand anything.\nLAYOUT, 600x800. Top 48px: “Library”, search icon, battery “64%”. Then “Reading now”: cover 108x160, title 26px, author 20px, “Chapter 7, 2 h 10 min left”, button “Continue” 56px. Then one row of filters 48px: “All”, “Not started”, “On this device”, and at the right a view button and “Sort: Recent”. Then the shelf: covers 3x2 with title under each, or list of 6 rows at 64px. Foot 56px: a left arrow, “Page 1 of 6”, a right arrow, each arrow 72px wide.\nBOOKS. “The Salt Almanac”, Mira Hollis (reading now); “A House with No Corners”, Mira Hollis (not started); “Winter Bees”, Anton Reyes; “Small Engines”, June Adeyemi; “The Cartographer’s Lunch”, P. K. Lindgren; long: “A Complete and Slightly Unreliable History of the Lighthouses, Harbours and Drowned Villages of the Northern Coast”, Wilhelmina van der Houten-Abernathy (two lines and ellipsis on the shelf, whole title in the list view if it fits three lines). Covers are SVG: type and one simple shape, so they read in black and white. A book with no cover shows its title set in a box.\nMARKS. Not on the device: a dotted outline and a down arrow with the words “Not on device” under the title. Finished: a tick and “Finished”. Started: “34%”. Words always accompany marks.\nBEHAVIOUR. No scrolling, no fades, no sliding. A page change is one 80ms inverted flash, then the new page; skipped with reduced motion. Filters say how many: “On this device, 9”. Changing filter or view returns to page 1; opening a book and coming back returns to the same page. Tapping a book that is not on the device: the button on it reads “Getting it, 40%” in steps of 20, never a spinner, then “Ready”; it does not open by itself. Long press or the menu key opens “Remove from device”, “Mark as finished”. Sort cycles “Recent”, “Title”, “Author” from a small list with a tick. “Continue” opens a sample page of text with the title and a way back.\nTHE CONSIDERED DETAIL. Availability is shown before the tap, in words, so nobody learns on a plane that the book is missing.\nSTATES. States must be reachable in normal use where possible, and always with ?state=NAME on the URL so a tester can check each one: none (“No books yet”, “Books you buy or borrow appear here.”, button “Look for books”), one (only “Reading now”, no filters, no foot), many (34, six pages of 6), long, loading (“Updating your shelf…” as text at the top, the saved shelf is usable), error (“Couldn’t get ‘Winter Bees’. Check Wi-Fi and try again.” with “Try again”), no result for a filter (“You’ve started every book here”, “Show all”), offline (“No Wi-Fi. 9 books are on this device.”).\nKEYBOARD. Left and Right turn pages when focus is on the foot or nothing is focused; inside the shelf arrows move by position, and moving past the edge turns the page. Enter opens, Escape returns, Page Up and Page Down always turn. The filters are a radio group. Focus is a 4px solid outline with a 3px gap. Announce “Page 2 of 6”.\nRESPONSIVE. From 900px wide use 5x2 covers. At large text the shelf switches to list and fewer rows per page, and the page count is worked out again.\nPREVIEW. Page 1, turn to page 2, filter to “On this device”, back. One change every three seconds."
+    }
+  ]
+}
