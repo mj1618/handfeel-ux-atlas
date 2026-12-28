@@ -9,7 +9,7 @@ let free = lanes
 const waiting = []
 const run = async (...a) => {
   if (free > 0) free--
-  else await new Promise(r => waiting.push(r))
+  else await new Promise(r => a[1].label.startsWith('build') ? waiting.push(r) : waiting.unshift(r)) // tests first: they finish something
   try { return await agent(...a) } finally { const next = waiting.shift(); if (next) next(); else free++ }
 }
 const p = (b, stage) => `Your full instructions are in ${repo}/prompts/${stage}.md, below the "---" line. Read that file first and follow it exactly.
