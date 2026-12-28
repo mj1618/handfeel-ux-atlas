@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Handfeel review.json",
-  "description": "For components/ (docs/component-spec.md, section 7) and for web/ (docs/webkit-spec.md, section 5). A review of a web type has final.variants, one entry for every variant.",
+  "description": "For components/. Contract: docs/component-spec.md, section 7. Enum lists mirror schema/taxonomy.json; scripts/check.mjs fails if they drift. Web types use type-review.schema.json.",
   "type": "object",
   "additionalProperties": false,
   "required": ["method", "rounds", "final"],
@@ -85,7 +85,7 @@
     "final": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["date", "tester", "feel", "easy", "hard", "scores", "measured", "openIssues", "verdict"],
+      "required": ["date", "tester", "feel", "easy", "hard", "scores", "tasks", "measured", "openIssues", "verdict"],
       "properties": {
         "date": {
           "type": "string",
@@ -255,10 +255,6 @@
             }
           }
         },
-        "variants": {
-          "type": "object",
-          "description": "Web types only. Variant id to { feel: max 120 chars, verdict: as below, note }. Every variant in type.json needs an entry."
-        },
         "openIssues": {
           "type": "array",
           "items": {
@@ -271,11 +267,5 @@
         }
       }
     }
-  },
-  "allOf": [
-    {
-      "if": { "properties": { "final": { "properties": { "variants": { "type": "null" } } } } },
-      "then": { "properties": { "final": { "required": ["tasks"] } } }
-    }
-  ]
+  }
 }
