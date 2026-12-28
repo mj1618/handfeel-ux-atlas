@@ -46,7 +46,7 @@
   .sheet > div { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 7cqw; font-size: 2.35cqw; line-height: 1.5; font-variant-numeric: tabular-nums; }
   .sheet h4 { margin: 0; font-size: 6.4cqw; line-height: 1.05; letter-spacing: -.02em; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; } .sheet h4.is-long { font-size: 4.6cqw; }
   .sheet p { margin: 0; } .sheet small { font-size: inherit; color: var(--text-muted); }
-  .top { display: flex; justify-content: space-between; gap: 4cqw; } .top > :last-child { text-align: right; } .top b, .to b { display: block; font-weight: 650; }
+  .top { display: flex; justify-content: space-between; gap: 4cqw; } .top > :last-child { flex: none; text-align: right; } .top b, .to b { display: block; font-weight: 650; }
   .to { display: flex; justify-content: space-between; margin: 7cqw 0 6cqw; }
   .lines { width: 100%; border-collapse: collapse; } .lines th { padding: 0 0 1.4cqw; text-align: left; font-weight: 600; border-bottom: .3cqw solid var(--ink); } .lines td { padding: 1.5cqw 0; border-bottom: 1px solid var(--line); } .lines :is(td, th):not(:first-child) { text-align: right; width: 15cqw; }
   .sums { align-self: flex-end; width: 42cqw; margin-top: 3cqw; } .sums > p { display: flex; justify-content: space-between; padding: .5cqw 0; } .sums > .all { margin-top: 1cqw; padding-top: 1.6cqw; border-top: .3cqw solid var(--ink); font-size: 3.2cqw; font-weight: 700; }
@@ -97,7 +97,7 @@
         <div class="ui-field"><span class="ui-label" id="due-l">Payment due in</span><div><div class="ui-segment" role="group" aria-labelledby="due-l" id="due"><button type="button" value="7" aria-pressed="false">7 days</button><button type="button" value="14" aria-pressed="true">14 days</button><button type="button" value="30" aria-pressed="false">30 days</button></div></div></div>
         <div class="ui-alert ui-alert--bad" id="failed" role="alert" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The invoice was not sent</p><p>The mail server is not answering. Try again, or <button class="ui-link" type="button" id="topdf" style="min-height:24px;padding:0;border:0;background:none;cursor:pointer">download a PDF</button> and send it yourself.</p></div></div>
       </div>
-      <div class="step sent" data-step="4" hidden><i data-ui-icon="check-circle"></i><h3 tabindex="-1" id="sent-h"></h3><p id="sent-p"></p><div class="ui-row"><button class="ui-btn" type="button" data-go="1">Change it</button></div></div>
+      <div class="step sent" data-step="4" hidden><i data-ui-icon="check-circle"></i><h3 tabindex="-1" id="sent-h"></h3><p id="sent-p"></p><div class="ui-row"><button class="ui-btn" type="button" data-go="1">Edit invoice</button></div></div>
     </form>
     <div class="stage"><div class="sheet ui-paper" id="sheet" role="img"></div><p>INV-2046, page 1 of 1</p></div>
   </div>
@@ -159,7 +159,9 @@
     }, 1300);
   }
   form.addEventListener('input', preview); $('where').addEventListener('change', () => { $('failed').hidden = true; buttons(); });
-  form.addEventListener('submit', (e) => { e.preventDefault(); if (step < 4) $('next').click(); });
+  // The browser sends no form by itself here, because the button stands outside it
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.repeat && !e.isComposing && e.target.matches('input') && step < 4) { e.preventDefault(); $('next').click(); } });
   form.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) go(+g.dataset.go); const d = e.target.closest('#due button'); if (d) { [...d.parentElement.children].forEach((b) => b.setAttribute('aria-pressed', b === d)); touched = true; preview(); } });
   $('topdf').onclick = () => { $('where').value = 'pdf'; $('failed').hidden = true; act(); };
   $('back').onclick = () => performance.now() - since > 350 && go(step - 1);
@@ -167,7 +169,7 @@
   $('next').onclick = () => performance.now() - since > 350 && (step === 4 ? ui.close(dlg) : step === 3 ? act() : go(step + 1));
   // Closing keeps the draft. The button on the page says so.
   let touched = false; form.addEventListener('input', () => { touched = true; });
-  dlg.addEventListener('close', () => { if (step === 4) go(3, false); else if (touched || step > 1) $('open-text').textContent = 'Finish invoice'; });
+  dlg.addEventListener('close', () => { if (step === 4) return; if (touched || step > 1) $('open-text').textContent = 'Finish invoice'; });
   $('open').onclick = (e) => { ui.open(dlg, e.currentTarget); go(step); };
 
   drawTasks();

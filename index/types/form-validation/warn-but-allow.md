@@ -4,7 +4,7 @@
 An unusual value gets a warning with two buttons: change it or keep it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Values that are odd but possible: amounts, prices, dates, quantities.
 - Avoid when: The rule is absolute, or most values would set it off. A warning that is always there is not read.
@@ -39,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Keep counts for exactly that value. The first key that changes it takes the box or the quiet line away, and the new value is judged on leaving.
 - Errors win: a bill over the absolute limit of $10,000 is an error and cannot be kept.
 - Other odd case: payment on a Saturday or Sunday, with the next Monday as the way out.
+- A day typed without a year that has just passed means next year: 10 jan, typed in December, is 10 Jan 2027.
 - Never ask twice for the same value, and never in a dialog on top of the box.
 - Several warnings: each has its own answer. Save leads to the first open one, errors before warnings.
 
@@ -86,3 +87,12 @@ The last bills come above the form. The box is as wide as the field and its two 
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md): The message appears under a field when you leave it, and goes once it is right.
 - [Cross-field validation](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-between-fields.md): When two fields clash, one message joins them and offers a fix on either side.
 - [Confirmations and undo](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md): Delete something without losing the wrong thing.
+
+## Tested by agents, not by people
+
+- Feel: It asks a fair question, shows the usual figure, and takes yes for an answer.
+- Reached 8 of 8 goals, 1.3 presses on average, ease 7 of 7
+- Easy: Both buttons name the amount, so the choice is read off the button; The last bills are beside the question; An amount over the limit looks clearly different and has no Keep
+- Hard: Save does not go through while a question is open, so it is not free of friction; On the phone the form moves up after Keep, and a second quick tap landed in the date field
+- Still open: Phone: a double tap on Keep puts the cursor in the next field. Nothing is changed by it.
+- Verdict: ship

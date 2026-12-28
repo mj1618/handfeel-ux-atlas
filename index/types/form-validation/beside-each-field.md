@@ -4,7 +4,7 @@
 The message appears under a field when you leave it, and goes once it is right.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Most forms where every field has a clear rule of its own.
 - Avoid when: The form is much longer than the screen, or a rule needs several fields.
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Type imogen@harbour as the email and leave the field.
 2. Under it: Add the ending, such as .com. The edge turns red.
-3. Go back and type. As soon as the value is allowed the message is gone and Fixed appears.
+3. Go back and type. As soon as the value is allowed the message is gone. Leave the field and Fixed appears.
 4. Type 300 in Pays within: 90 days at most. Did you mean 30? One press on Change to 30 days puts it right.
 5. On Save every field is checked, empty ones too. The first wrong one gets the focus and scrolls into view.
 6. When all is right the button shows a spinner. A refusal that only the server knows appears beside its field like any other.
@@ -37,12 +37,12 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - First check: on leaving, and only when something was typed. An empty field stays silent until Save.
-- While a field is wrong it is checked on every key, and only the good news is shown at once. A suggestion for the old value goes with the first key; a new complaint waits until the field is left again.
+- While a field is wrong it is checked on every key, and the message goes at once when it is right. Fixed waits until the field is left, because 3 may still become 300. A suggestion for the old value goes with the first key; a new complaint waits until the field is left again.
 - If the field is left by pressing a button, the check waits until that press has done its work, so the button does not move away. On a touch screen the focus moves after the finger is up, so allow for that too (we wait 400 ms).
 - Tidy without a word: outer spaces, spaces in numbers, a trailing days.
 - Each fault has its own message: email without @, without a name, with a space, without an ending, with .con.
 - Suggest a value only when dividing by 10 or 100 gives an allowed whole number, or when the nearest limit is an obvious repair.
-- Nothing typed is ever removed.
+- Nothing typed is ever removed. The cursor waits at the end of a wrong value, ready to add the missing part.
 - Fixed is not shown for fields that were right the first time.
 - The count beside Save appears only after a failed Save and goes down as answers are put right.
 
@@ -69,7 +69,7 @@ One column, message under its field. Short fields such as postcode may stay two 
 ## Accessibility
 
 - aria-invalid on the field and aria-describedby to the message, or to the help when there is no message
-- The message is announced once through a polite live region when it appears, and again as Email is fixed
+- The message is announced once through a polite live region when it appears, and Email is fixed on leaving the repaired field
 - Focus never moves by itself on leaving a field, only on a failed Save
 - Icon and words carry the meaning, not only the red edge
 - Turn off the browser's own bubbles with novalidate
@@ -93,3 +93,11 @@ One column, message under its field. Short fields such as postcode may stay two 
 - [Requirements checklist](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-that-tick-off.md): The rules stand under the field and tick themselves off as you type.
 - [Live availability check](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/checks-while-you-type.md) in Text fields: Pause typing and the field says "free" or "taken", and offers free ones.
 - [Non-blocking warning](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md): An unusual value gets a warning with two buttons: change it or keep it.
+
+## Tested by agents, not by people
+
+- Feel: Quiet until you leave a field, then one plain sentence right where you are looking.
+- Reached 8 of 8 goals, 3 presses on average, ease 6.1 of 7
+- Easy: The message says what to add, so nothing has to be worked out; One press turned 300 days into 30; Pressing Save straight from a wrong field worked the first time, with mouse and touch
+- Hard: With four faults you hunt down the form yourself, there is no list; Nothing says a field is needed until Save; only the optional one is labelled
+- Verdict: ship

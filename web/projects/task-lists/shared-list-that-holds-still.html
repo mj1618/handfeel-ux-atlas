@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live shared checklist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+  h1:focus { outline: 0; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .late { color: var(--bad); }
+  .ui-menu__item > .ui-avatar { flex: none; }
+
+  .ui-crumbs a, .ui-crumbs button, .ui-dl a, .side a.ui-link { padding-block: 2px; display: inline-block; }
+  #page { max-width: 744px; margin-inline: auto; width: 100%; gap: var(--sp-4); padding-bottom: 96px; }
+  .head { display: grid; gap: 4px; } .head__row { display: flex; align-items: center; gap: var(--sp-3); } .head__row h1 { flex: 1; }
+  .here { display: flex; align-items: center; gap: var(--sp-2); min-height: 24px; color: var(--text-muted); font-size: var(--fs-13); }
+  .count { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); min-height: 52px; background: var(--surface); border-bottom: 1px solid var(--line-press); } .count b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .g { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); padding: var(--sp-5) 0 var(--sp-2); border-bottom: 1px solid var(--line); display: flex; gap: 8px; } section:first-child .g { padding-top: var(--sp-2); } .g span { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); }
+  .r { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 0 var(--sp-3); min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .r:hover::before { content: ""; position: absolute; inset: 0 -8px; background: var(--wash-1); border-radius: var(--r-md); z-index: -1; } #list { isolation: isolate; }
+  .r .ui-check { width: 20px; height: 20px; } .r .ui-check::after { inset: -6px; }
+  .r__name { line-height: 20px; overflow-wrap: anywhere; } .r.is-done .r__name { color: var(--text-muted); }
+  .r__by { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 132px; min-height: 20px; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .r.is-now::after { content: ""; position: absolute; inset: 0 -8px; border-radius: var(--r-md); background: var(--wash-accent); z-index: -1; animation: gone 2.4s ease-out forwards; } @keyframes gone { 0%, 50% { opacity: 1; } 100% { opacity: 0; } }
+  .busy { display: inline-flex; gap: 3px; } .busy i { width: 4px; height: 4px; border-radius: 50%; background: var(--text-muted); }
+  #news { position: fixed; z-index: 4; left: 50%; bottom: var(--sp-6); translate: -50% 0; box-shadow: var(--shadow); border-color: transparent; }
+  .end { display: grid; gap: var(--sp-1); padding: var(--sp-4) 0; } .end h2 { font-size: var(--fs-16); line-height: 24px; } .end .ui-btn { justify-self: start; margin-top: var(--sp-3); }
+  #ask { display: grid; gap: var(--sp-3); max-width: 300px; } #ask:not(:popover-open) { display: none; } #ask .ui-row { justify-content: flex-end; }
+  @media (max-width: 640px) {
+    .r { grid-template-columns: 24px minmax(0, 1fr); min-height: 64px; padding: 8px 0; gap: 0 var(--sp-3); } .r .ui-check { grid-row: 1 / span 2; width: 24px; height: 24px; } .r .ui-check::after { inset: -10px; } .r__name { align-self: end; } .r__by { grid-column: 2; justify-content: flex-start; min-width: 0; } .r__by .ui-avatar { display: none; }
+    .count { grid-template-columns: auto minmax(0, 1fr) auto; } #news { min-height: 48px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page" id="page">
+  <header class="head"><div class="head__row"><h1>Move to the new server</h1><button class="ui-btn" data-ui-copy="https://app.example/lists/server-move"><i data-ui-icon="link"></i>Share</button></div><p class="here" id="here"></p></header>
+  <div id="note" hidden></div>
+  <div class="count"><b id="n"></b><progress class="ui-progress ui-progress--thick" id="bar" aria-label="Done"></progress><button class="ui-btn ui-btn--sm" id="hide" aria-pressed="false">Hide done</button></div>
+  <div id="list"></div>
+</main>
+<button class="ui-btn" id="news" hidden></button>
+<div class="ui-popover" id="ask" popover role="dialog" aria-label="Not done after all?"><p id="ask-t"></p><div class="ui-row"><button class="ui-btn" id="ask-no">Leave it</button><button class="ui-btn" id="ask-yes">Take the tick off</button></div></div>
+<script>
+{
+  /* ---- the same team in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, D = ui.date;
+  const NOW = D.iso(D.today()), WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const gap = (s) => Math.round((D.fromIso(s) - D.today()) / 864e5);
+  const plus = (n, from = NOW) => D.iso(D.addDays(D.fromIso(from), n));
+  const day = (s) => { const d = D.fromIso(s); return `${WEEK[d.getDay()]} ${D.text(d, false)}`; };
+  const when = (s) => (s ? { 0: 'Today', 1: 'Tomorrow', '-1': 'Yesterday' }[gap(s)] ?? day(s) : 'No date');
+  const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+  const PEOPLE = {
+    hannah: ['Hannah Reid', 'HR', 1], marcus: ['Marcus Bell', 'MB', 2], daniel: ['Daniel Okafor', 'DO', 3], grace: ['Grace Lin', 'GL', 4],
+    priya: ['Priya Nair', 'PN', 5], aisha: ['Aisha Rahman', 'AR', 6], tom: ['Tom Becker', 'TB', 2], alex: ['Alexander Papadopoulos-Winter', 'AP', 1]
+  };
+  const ME = 'hannah', full = (p) => (p ? PEOPLE[p][0] : 'Nobody'), first = (p) => (p === ME ? 'You' : full(p).split(' ')[0]);
+  const face = (p, size = 'xs', named) => (p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}"${named ? ` role="img" aria-label="${h(full(p))}"` : ' aria-hidden="true"'}>${PEOPLE[p][1]}</span>` : '');
+  /* Draw again without losing the focus: every control has a data-k that stays the same. */
+  const keep = (draw) => { const k = document.activeElement?.dataset?.k; draw(); if (k && document.activeElement?.dataset?.k !== k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); };
+
+  const S = ui.state, LIVE = S === 'default'; let id = 0, min = 10 * 60 + 31, offline = S === 'offline', gone = new Set(), waiting = [], fresh = new Set();
+  const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')}`;
+  const R = (g, title, who = '', on = '') => ({ id: ++id, g, title, who, on, busy: '', late: false });
+  let list = [
+    R(0, 'Tell customer service that the site goes down at 10:45', 'hannah', '9:40'), R(0, 'Copy the database', 'tom', '9:52'), R(0, 'Copy the product photos', 'aisha', '10:04'), R(0, 'Write down the number of open orders', 'hannah', '10:06'), R(0, 'Stop the newsletter that goes out at 11:00', 'aisha', '10:12'), R(0, 'Check that the new server has the latest prices', 'tom', '10:19'), R(0, 'Lower the time that browsers remember the old address', 'alex', '10:24'), R(0, 'Ask Marcus for the last go-ahead'),
+    R(1, 'Put up the page “Back in 30 minutes”'), R(1, 'Stop new orders'), R(1, 'Copy the orders that came in since 9:52'), R(1, 'Start the new server'), R(1, 'Point the website address to the new server'), R(1, 'Check that the padlock shows in Chrome, Safari, Edge and on an older phone that does not get updates any more'), R(1, 'Allow orders again'), R(1, 'Take the page “Back in 30 minutes” down'),
+    R(2, 'Place an order and pay by card'), R(2, 'Refund that order'), R(2, 'Check that the confirmation email arrives'), R(2, 'Compare the number of open orders with the one from this morning'), R(2, 'Try the search'), R(2, 'Start the newsletter again'), R(2, 'Tell customer service that the site is back'), R(2, 'Keep the old server for 14 days')];
+  const GROUPS = ['Before', 'Switch over', 'After'];
+  if (S === 'finished') { const p = ['tom', 'aisha', 'hannah', 'alex']; list.forEach((r, i) => { if (!r.on) { r.who = p[(i * 3) % 4]; r.on = clock(640 + i * 2); } }); }
+  if (S === 'offline') { Object.assign(list[7], { who: ME, on: '10:33', late: true }); Object.assign(list[8], { who: ME, on: '10:34', late: true }); min = 10 * 60 + 41; }
+  const done = () => list.filter((r) => r.on).length;
+  const byText = (r) => (r.on ? `${face(r.who)}${first(r.who)}, ${r.on}${r.late ? `${icon('clock', 'sm')}<span class="ui-sr">, not sent yet</span>` : ''}` : r.busy ? `${face(r.busy)}${first(r.busy)} is on it` : '');
+  const row = (r) => `<label class="r${r.on ? ' is-done' : ''}${fresh.has(r.id) ? ' is-now' : ''}" data-id="${r.id}"><input class="ui-check" type="checkbox" data-k="c${r.id}" aria-describedby="by${r.id}"${r.on ? ' checked' : ''}><span class="r__name">${h(r.title)}</span><span class="r__by" id="by${r.id}">${byText(r)}</span></label>`;
+  /* The whole list is drawn only when the person here asks for it. What others do changes one row in place. */
+  function paint() {
+    keep(() => { $('#list').innerHTML = (done() === list.length ? `<div class="end"><h2>All ${list.length} done at ${S === 'finished' ? '11:26' : clock(min)}</h2><p class="ui-muted">Tom, Aisha, Alexander and you</p><button class="ui-btn" id="again">Use this list again</button></div>` : '') + GROUPS.map((g, i) => { const rows = list.filter((r) => r.g === i && !gone.has(r.id)); return rows.length ? `<section aria-label="${g}"><h2 class="g">${g}</h2>${rows.map(row).join('')}</section>` : ''; }).join(''); });
+    head();
+  }
+  function head() {
+    const n = done(); $('#n').textContent = `${n} of ${list.length}`; $('#bar').max = list.length; $('#bar').value = n;
+    const more = list.filter((r) => r.on && !gone.has(r.id)).length; $('#hide').textContent = gone.size ? (more ? `Hide ${more} more` : 'Show done') : 'Hide done'; $('#hide').hidden = !n;
+    $('#here').innerHTML = offline ? `${icon('offline', 'sm')}You are offline. This is how the list was at ${clock(min - 7)}.` : S === 'finished' ? 'Monday 28 December' : `<span class="ui-row" style="gap:4px">${['tom', 'aisha', ME].map((p) => face(p, 'xs')).join('')}</span>Tom, Aisha and you are here`;
+    $('#note').hidden = !offline; if (offline) $('#note').innerHTML = `<div class="ui-alert ui-alert--warn">${icon('offline')}<div class="ui-alert__body"><p class="ui-alert__title">${many(list.filter((r) => r.late).length, 'tick')} not sent yet</p><p>Carry on. Ticks are kept on this device and sent when you are back online.</p></div><button class="ui-btn ui-btn--sm" id="online">Try now</button></div>`;
+    $('#news').hidden = !waiting.length; if (waiting.length) $('#news').innerHTML = `${icon('arrow-down', 'sm')}${first(waiting[0].from)} added ${many(waiting.length, 'thing')}`;
+  }
+  function redraw(r, flash) { const el = $(`.r[data-id="${r.id}"]`); if (el) { el.classList.toggle('is-done', !!r.on); el.querySelector('input').checked = !!r.on; el.querySelector('.r__by').innerHTML = byText(r); el.classList.remove('is-now'); if (flash) { void el.offsetWidth; el.classList.add('is-now'); } } head(); }
+  const find = (n) => list.find((r) => r.id === +n);
+  let asked = null;
+  $('#list').addEventListener('change', (e) => {
+    const r = find(e.target.closest('.r').dataset.id);
+    if (r.on && r.who !== ME && !e.target.checked) { e.target.checked = true; asked = r; $('#ask-t').textContent = `${full(r.who)} ticked this at ${r.on}. Not done after all?`; ui.show($('#ask'), e.target); $('#ask-no').focus({ focusVisible: false }); return; }
+    if (r.on) { r.on = r.who = ''; r.late = false; } else { if (r.busy) toast(`${first(r.busy)} was on this and sees that you did it`, { kind: 'info' }); Object.assign(r, { who: ME, on: clock(min), busy: '', late: offline }); }
+    redraw(r); if (done() === list.length) finish();
+  });
+  $('#ask-yes').onclick = () => { const r = asked; ui.hide($('#ask')); const was = { who: r.who, on: r.on }; r.who = r.on = ''; redraw(r); $(`[data-k="c${r.id}"]`).focus({ preventScroll: true }); toast(`Tick taken off. ${first(was.who)} is told`, { action: 'Undo', onAction: () => { Object.assign(r, was); redraw(r); } }); };
+  $('#ask-no').onclick = () => { ui.hide($('#ask')); $(`[data-k="c${asked.id}"]`).focus({ preventScroll: true }); };
+  /* Hides what is done now. Anything ticked later stays until this is pressed again. */
+  $('#hide').onclick = () => { const more = list.filter((r) => r.on && !gone.has(r.id)); if (gone.size && !more.length) gone.clear(); else more.forEach((r) => gone.add(r.id)); paint(); };
+  $('#news').onclick = () => { const n = waiting.map(({ after, title }) => { const i = list.findIndex((r) => r.title.startsWith(after)), r = R(list[i].g, title); list.splice(i + 1, 0, r); return r.id; }); waiting = []; fresh = new Set(n); paint(); fresh.clear(); const el = $(`[data-k="c${n[0]}"]`); el.closest('.r').scrollIntoView({ block: 'center', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); el.focus({ preventScroll: true }); };
+  const finish = () => { toast('That was the last one'); paint(); };
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#again')) { list.forEach((r) => { r.on = r.who = r.busy = ''; }); gone.clear(); paint(); toast('A fresh copy. The finished list is kept under Lists'); }
+    if (e.target.closest('#online')) { offline = false; const n = list.filter((r) => r.late).length; list.forEach((r) => { r.late = false; }); /* somebody was faster */ Object.assign(list[8], { who: 'tom', on: '10:33' }); Object.assign(list[9], { who: 'tom', on: '10:36' }); [list[7], list[8], list[9]].forEach((r) => redraw(r, true)); toast(`You are online. ${n - 1} of ${n} ticks sent. Tom had ticked the page “Back in 30 minutes” before you`, { ms: 9000 }); }
+  });
+
+  /* ---- the others, working on the same list ---- */
+  const EXTRA = [{ from: 'aisha', after: 'Try the search', title: 'Try the search with a spelling mistake' }, { from: 'aisha', after: 'Try the search', title: 'Check the prices in Swiss francs' }];
+  let beat = 0;
+  function other() {
+    if (hf.paused || !LIVE) return; beat++; min += beat % 2;
+    const busy = list.filter((r) => r.busy), free = list.filter((r) => !r.on && !r.busy);
+    if (beat === 5) { waiting = EXTRA; ui.say('Aisha added 2 things'); return head(); }
+    if (busy.length && beat % 2 === 0) { const r = busy[0]; Object.assign(r, { who: r.busy, on: clock(min), busy: '' }); redraw(r, true); if (done() === list.length) finish(); return; }
+    if (free.length > 6 && busy.length < 2) { const r = free[beat % 3 === 0 ? 2 : 1]; r.busy = beat % 4 < 2 ? 'tom' : 'aisha'; redraw(r); }
+  }
+  if (LIVE) { list[8].busy = 'tom'; setInterval(other, 4000); }
+  if (S === 'added-by-others') { waiting = EXTRA; Object.assign(list[7], { who: 'tom', on: '10:30' }); }
+  if (S === 'done-hidden') { list.forEach((r) => r.on && gone.add(r.id)); Object.assign(list[7], { who: 'tom', on: '10:30' }); }
+  paint();
+}
+</script>
+</body>
+</html>

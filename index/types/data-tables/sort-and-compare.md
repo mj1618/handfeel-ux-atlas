@@ -4,12 +4,12 @@
 Click a column header to sort. Header, first column and totals stay in view.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Product performance, price lists, balances: choosing by several figures
 - Avoid when: There are three columns, or people only look for one record by name
 - Gains: Any figure can be held against any other; The order is written out and can have three levels; Totals and averages follow the search
-- Costs: On a laptop some columns are always out of view; The table scrolls inside itself, which wants the full height of the window; On a phone only two columns fit beside the names
+- Costs: On a laptop some columns are always out of view; The table scrolls inside itself, which wants the full height of the window; On a phone only two columns fit beside the names; A total per category means one filter after the other
 - Seen in: AG Grid, IBM Carbon data table
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/sort-and-compare.html (add `?state=by-name`, `?state=two-sorts`, `?state=totals`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/sort-and-compare.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/sort-and-compare-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. One line: title, search, category filter
 2. Order line: 'Sorted by', a chip 'Sales high to low' with a cross, 'then', a second chip, and 'Then by' to add one
-3. Table that fills the rest of the window and scrolls both ways inside its frame
+3. Table that takes up to the rest of the window and scrolls both ways inside its frame; with few rows the frame is only as tall as they are
 4. Header, 40 px: 14 columns with the unit in small grey text after the name (Price $)
 5. First column, 240 px, fixed: the product name
 6. Columns: Category, Price, Sold (30 days), Sales, Margin, In stock, Returns, Rating, Reviews, Cost, Stock value, Supplier, Status
@@ -32,6 +32,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Hold Shift and press another header to sort within equal values, or use 'Then by' in the order line, which works by touch
 4. Scroll right: the names stay, a line appears beside them, and a shade at the right edge says that more follows
 5. Search or filter: the rows and every figure in the foot change together
+6. Press a row to read the whole product at the side; closing returns to that row with the order and position kept
 
 ## Behaviour
 
@@ -60,6 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Tab: through the headers, each a button
 - Enter or Space: sort, again to turn around
 - Shift+Enter: add as the next sort
+- Tab into the names is one stop; Up, Down, Home, End go from name to name, Enter opens the product, Esc closes it
 - Arrows, Page up and down: scroll, when the table itself has the focus
 - /: search
 
@@ -90,3 +92,12 @@ Still a table. The name column is 160 px with the name on up to two lines, the r
 
 - [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/dense-for-experts.md): A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
 - [Column picker table](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/pick-the-column.md) in Tables on small screens: Shows names and one figure. A menu switches which figure.
+
+## Tested by agents, not by people
+
+- Feel: Figures are easy to trust: header, names and totals stay put while everything else moves
+- Reached 8 of 10 goals, 4 presses on average, ease 4.3 of 7
+- Easy: The most of anything is one press away; The order is written out in words above the table
+- Hard: A total per category means filtering eight times and remembering the numbers; On a phone only two columns fit beside the names
+- Still open: No totals per category at once
+- Verdict: ship

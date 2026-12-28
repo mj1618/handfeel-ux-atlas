@@ -20,11 +20,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | Seen first | Titles on one desktop screen | Finding a post from 2021 | Works without pictures | Upkeep | Best number of posts |
 |---|---|---|---|---|---|---|
-| Featured post with card grid | One large post | 1 to 4 | Search only | Yes, but plain | A picture per post | 3 to 200 |
-| Blog list by year | The newest post | 9, or 13 without summaries | One click on 2021 | Made for it | None | 1 to 1,000 |
-| Resource library with filters | Search and filters | 6 | Tick 2021, then a topic | Made for it | Labels on every post | 100 to 10,000 |
+| Featured post with card grid | One large post | 1 | Search only | Yes, but plain | A picture per post | 3 to 200 |
+| Blog list by year | The newest post | 8, or 14 without summaries | One click on 2021 | Made for it | None | 1 to 1,000 |
+| Resource library with filters | Search and filters | 5 | Tick 2021, then a topic | Made for it | Labels on every post | 100 to 10,000 |
 | Blog with category sections | Three newest, then topics | 6 | Open its topic, or search | Yes, but plain | Three picks per topic | 30 to 500 |
-| Newsletter archive with sign-up | One whole issue, sign-up form | 1 | Search only | Made for it | One issue a month | 5 to 300 issues |
+| Newsletter archive with sign-up | One whole issue, sign-up form | 1 issue | Search only | Made for it | One issue a month | 5 to 300 issues |
 | News front page | The top story | 11, in three sizes | Search only | Lead needs one | Every day | 500 or more |
 
 ## Options

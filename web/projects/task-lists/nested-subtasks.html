@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nested tasks (outline)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+  h1:focus { outline: 0; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .late { color: var(--bad); }
+  .ui-menu__item > .ui-avatar { flex: none; }
+
+  .ui-crumbs a, .ui-crumbs button, .ui-dl a, .side a.ui-link { padding-block: 2px; display: inline-block; }
+  #page { max-width: 824px; margin-inline: auto; width: 100%; gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); } .head h1 { overflow-wrap: anywhere; } .head .ui-btn { margin-left: auto; }
+  .path { grid-column: 1; } .path button { min-height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .r { --in: calc(var(--d) * 24px); position: relative; display: grid; grid-template-columns: 24px 16px minmax(0, 1fr) 40px 32px 72px 32px; gap: 0 6px; align-items: start; padding-left: var(--in); min-height: 38px; border-bottom: 1px solid var(--line); }
+  .r > * { margin-top: 5px; } .r > .ui-check { margin: 11px 4px 0 0; }
+  .r > .ui-check:indeterminate { background: var(--surface); border-color: var(--line-field); color: var(--text-muted); }
+  .r[aria-level="1"][aria-expanded] .r__t { font-weight: var(--fw-strong); }
+  .r:hover, .r:focus-within { background: var(--wash-1); }
+  .grip { position: absolute; left: calc(var(--in) - 20px); top: 0; width: 20px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--text-muted); cursor: grab; opacity: 0; touch-action: none; border-radius: 3px; } .r:is(:hover, :focus-within) .grip { opacity: 1; }
+  .fold { display: grid; place-items: center; width: 24px; height: 28px; padding: 0; border: 0; background: none; color: var(--text-muted); cursor: pointer; border-radius: var(--r-sm); } .fold:hover { background: var(--wash-2); color: var(--text); } .r[aria-expanded="true"] .fold .ui-icon { rotate: 90deg; } 
+  .r__t { display: block; width: 100%; min-height: 28px; padding: 4px 6px; margin-inline: 0; border: 0; border-radius: 3px; background: none; color: inherit; font: inherit; line-height: 20px; resize: none; field-sizing: content; outline: 0; overflow: hidden; } .r__t::placeholder { color: var(--text-muted); opacity: 1; }
+  .r.is-done .r__t { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--line-field); }
+  .n { display: inline-flex; align-items: center; justify-content: flex-end; height: 28px; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; font-variant-numeric: tabular-nums; } .n .ui-avatar { margin-right: 0; } .n--d { justify-self: end; padding-right: 0; } .n--d.late { color: var(--bad); }
+  .r .ui-btn { --_h: 28px; }
+  .line { position: absolute; z-index: 3; height: 2px; right: 0; background: var(--accent); pointer-events: none; } .line::before { content: ""; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .is-held { background: var(--wash-2); }
+  .r { scroll-margin-block: 16px 72px; } .r__t { scroll-margin-block: 24px 80px; }
+  #tree { position: relative; border-top: 1px solid var(--line-press); }
+  .add { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 8px 0 4px; border: 0; background: none; color: var(--text-muted); cursor: pointer; border-radius: 3px; } .add:hover { color: var(--text); }
+  .keys { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); } .keys span { display: inline-flex; align-items: center; gap: 6px; }
+  .dock { display: none; }
+  @media (pointer: coarse), (max-width: 640px) { .keys { display: none; } }
+  @media (max-width: 640px) {
+    .r { --in: calc(var(--d) * 18px); grid-template-columns: 32px 20px minmax(0, 1fr) 32px 40px; min-height: 48px; } .grip { display: none; } .r__who, .n--d { display: none; } .r > .ui-check { margin-top: 13px; } .r > * { margin-top: 2px; }
+    .fold { width: 32px; height: 44px; } .r__t { font-size: 16px; line-height: 22px; padding-block: 11px; } .n { height: 44px; } .r .ui-btn { --_h: 40px; }
+    .dock:not([hidden]) { position: fixed; z-index: 5; inset: auto 0 0; display: flex; justify-content: space-between; gap: 4px; padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); } .dock .ui-btn { flex: 1; } #page { padding-bottom: 80px; } .add { min-height: 48px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page" id="page">
+  <div class="path" id="path" hidden></div>
+  <header class="head"><h1 id="name"></h1><span class="ui-muted ui-num" id="sum"></span><button class="ui-btn" id="hide" data-act="hide" data-k="hide" aria-pressed="false">Hide done</button></header>
+  <div><div id="tree" role="treegrid" aria-label="Tasks"></div><button class="add" data-act="add" data-k="add"><i data-ui-icon="plus sm"></i>Add a task</button></div>
+  <p class="keys"><span><kbd class="ui-kbd" data-ui-kbd="enter"></kbd>New task</span><span><kbd class="ui-kbd">Tab</kbd>One level in</span><span><kbd class="ui-kbd">Shift Tab</kbd>One level out</span><span><kbd class="ui-kbd" data-ui-kbd="alt+up"></kbd><kbd class="ui-kbd" data-ui-kbd="alt+down"></kbd>Move</span><span><kbd class="ui-kbd">Esc</kbd>Stop writing</span></p>
+</main>
+<div class="dock" id="dock" role="toolbar" aria-label="Move this task" hidden><button class="ui-btn ui-btn--ghost" data-dock="out" aria-label="One level out"><i data-ui-icon="chevrons-left"></i></button><button class="ui-btn ui-btn--ghost" data-dock="in" aria-label="One level in"><i data-ui-icon="chevrons-right"></i></button><button class="ui-btn ui-btn--ghost" data-dock="up" aria-label="Move up"><i data-ui-icon="arrow-up"></i></button><button class="ui-btn ui-btn--ghost" data-dock="down" aria-label="Move down"><i data-ui-icon="arrow-down"></i></button></div>
+<script>
+{
+  /* ---- the same team in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, D = ui.date;
+  const NOW = D.iso(D.today()), WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const gap = (s) => Math.round((D.fromIso(s) - D.today()) / 864e5);
+  const plus = (n, from = NOW) => D.iso(D.addDays(D.fromIso(from), n));
+  const day = (s) => { const d = D.fromIso(s); return `${WEEK[d.getDay()]} ${D.text(d, false)}`; };
+  const when = (s) => (s ? { 0: 'Today', 1: 'Tomorrow', '-1': 'Yesterday' }[gap(s)] ?? day(s) : 'No date');
+  const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+  const PEOPLE = {
+    hannah: ['Hannah Reid', 'HR', 1], marcus: ['Marcus Bell', 'MB', 2], daniel: ['Daniel Okafor', 'DO', 3], grace: ['Grace Lin', 'GL', 4],
+    priya: ['Priya Nair', 'PN', 5], aisha: ['Aisha Rahman', 'AR', 6], tom: ['Tom Becker', 'TB', 2], alex: ['Alexander Papadopoulos-Winter', 'AP', 1]
+  };
+  const ME = 'hannah', full = (p) => (p ? PEOPLE[p][0] : 'Nobody'), first = (p) => (p === ME ? 'You' : full(p).split(' ')[0]);
+  const face = (p, size = 'xs', named) => (p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}"${named ? ` role="img" aria-label="${h(full(p))}"` : ' aria-hidden="true"'}>${PEOPLE[p][1]}</span>` : '');
+  /* Draw again without losing the focus: every control has a data-k that stays the same. */
+  const keep = (draw) => { const k = document.activeElement?.dataset?.k; draw(); if (k && document.activeElement?.dataset?.k !== k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); };
+  /* ---- menus that are filled when they open: <button data-fill="due" data-id="4"> ---- */
+  const MENU = {};
+  const item = (act, v, text, o = {}) => `<button class="ui-menu__item${o.danger ? ' ui-menu__item--danger' : ''}"${o.on === undefined ? '' : ` role="menuitemradio" aria-checked="${o.on}"`}${o.sub ? ` data-ui-menu="${o.sub}"` : ` data-act="${act}" data-v="${h(v)}"`}>${o.lead ?? (o.icon ? icon(o.icon) : o.on === undefined ? '' : icon('check'))}<span>${h(text)}</span>${o.end ? `<kbd>${h(o.end)}</kbd>` : ''}${o.lead && o.on ? icon('check', 'sm') : ''}</button>`;
+  let menuN = 0, wasOpen = null;
+  const fill = (by) => {
+    for (const old of $$('.float')) if (!old.matches(':popover-open')) old.replaceWith();
+    const m = document.createElement('div'); m.id = `float-${++menuN}`; m.className = 'ui-menu ui-menu--sheet float'; m.dataset.id = by.dataset.id ?? '';
+    m.setAttribute('popover', 'auto'); m.setAttribute('aria-label', by.getAttribute('aria-label') ?? 'Choose'); m.innerHTML = MENU[by.dataset.fill](by.dataset.id, m.id); document.body.append(m); by.dataset.uiMenu = m.id;
+  };
+  addEventListener('pointerdown', () => { wasOpen = $('.float:popover-open')?.id; }, true);
+  addEventListener('click', (e) => { const by = e.target.closest?.('[data-fill]'); if (by && !(e.detail && wasOpen && by.dataset.uiMenu === wasOpen)) fill(by); }, true);
+  addEventListener('keydown', (e) => { const by = e.target.closest?.('[data-fill]'); if (by && /^Arrow(Up|Down)$/.test(e.key) && !e.altKey && !by.closest('[role="grid"]')) { e.stopPropagation(); e.preventDefault(); by.click(); } }, true);
+  /* a choice draws the list again, so give the focus back to the new copy of the button */
+  addEventListener('click', (e) => { const m = e.target.closest?.('.float'), k = m && $(`[data-ui-menu="${m.id}"]`)?.dataset.k; if (k) setTimeout(() => { if (document.activeElement === document.body) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true, focusVisible: !e.detail }); }, 40); }, true);
+  /* a calendar under a button */
+  function pickDay(by, value, done) {
+    const p = document.createElement('div'); p.className = 'ui-popover'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Choose a date');
+    p.innerHTML = `<div class="ui-cal" data-ui-calendar data-value="${value ?? ''}" data-min="${NOW}"></div>`; document.body.append(p); ui.enhance(p); ui.show(p, by);
+    p.addEventListener('toggle', (e) => { if (e.newState === 'closed') p.replaceWith(); });
+    p.addEventListener('ui:change', (e) => { ui.hide(p); by.focus({ preventScroll: true }); done(e.detail.value); });
+    $('.ui-cal__day[tabindex="0"]', p)?.focus({ focusVisible: false });
+  }
+  const dayItems = (due) => [[0, 'Today'], [1, 'Tomorrow'], [4, 'Friday'], [7, 'Next Monday']].map(([n, t]) => item('due', plus(n), t, { on: plus(n) === due, end: day(plus(n)) })).join('')
+    + `<div class="ui-menu__sep"></div>${item('pick-day', '', 'Pick a date', { icon: 'calendar' })}${due ? item('due', '', 'No date', { icon: 'x' }) : ''}`;
+  const whoItems = (who, list = Object.keys(PEOPLE)) => list.map((p) => item('who', p, `${full(p)}${p === ME ? ' (you)' : ''}`, { on: p === who, lead: face(p) })).join('') + `<div class="ui-menu__sep"></div>${item('who', '', 'Nobody', { icon: 'x' })}`;
+
+  const DEEP = 4; let id = 0, hide = false, root = null;
+  const T = (d, title, done = false, who = '', due = '') => ({ id: ++id, d, title, done, who, due, shut: false });
+  let a = [
+    T(0, 'Content'), T(1, 'Home page'), T(2, 'Write the headline and the first paragraph', true, 'daniel'), T(2, 'Choose six products to show first', false, 'grace', plus(1)), T(2, 'Translate into French and German', false, '', plus(9)),
+    T(1, 'Help pages'), T(2, 'Collect the ten questions customers ask most often', true, 'daniel'), T(2, 'Rewrite delivery and returns', false, 'daniel', plus(18)),
+    T(1, 'Photos'), T(2, 'Book the photographer', true, 'priya'), T(2, 'Photograph the office chairs', false, 'priya', plus(25)), T(2, 'Move the photos of all 1,140 products to the new image store, with the right name', false, 'grace', plus(14)),
+    T(0, 'Checkout'), T(1, 'Card payments', false, 'marcus', plus(-3)), T(2, 'Pay a test order', true, 'marcus'), T(2, 'Refuse a card with a clear message', false, 'marcus'), T(2, 'Refund part of an order', false, 'marcus'), T(1, 'Delivery prices for islands and remote areas', false, '', plus(11)), T(1, 'Order confirmation email', true, 'daniel'),
+    T(0, 'Launch'), T(1, 'Load test with 2,000 visitors at once', false, 'alex'), T(1, 'Train the customer service team', false, 'hannah')];
+  if (ui.state === 'folded') a.forEach((t) => { t.shut = t.d < 2; });
+  if (ui.state === 'one-branch') root = a[1].id;
+  if (ui.state === 'empty') a = [T(0, '')];
+  if (ui.state === 'done-hidden') hide = true;
+  if (ui.state === 'finished') a.forEach((t) => { t.done = true; });
+
+  const end = (i) => { let j = i + 1; while (j < a.length && a[j].d > a[i].d) j++; return j; }; // where the tasks under i stop
+  const at = (n) => a.findIndex((t) => t.id === +n), parent = (i) => { for (let j = i - 1; j >= 0; j--) if (a[j].d < a[i].d) return j; return -1; };
+  const kids = (i) => a.slice(i + 1, end(i)).filter((t) => t.d === a[i].d + 1), prev = (i) => { for (let j = i - 1; j >= 0 && a[j].d >= a[i].d; j--) if (a[j].d === a[i].d) return j; return -1; };
+  /* a task with tasks under it is done when all of them are */
+  function roll() { for (let i = a.length - 1; i >= 0; i--) { const k = kids(i); if (k.length) a[i].done = k.every((t) => t.done); } }
+  const shown = () => { const r = root ? at(root) : -1, from = r + 1, to = r < 0 ? a.length : end(r), out = []; let cut = 99; for (let i = from; i < to; i++) { const t = a[i]; if (t.d > cut) continue; cut = 99; if (hide && t.done) { cut = t.d; continue; } out.push(i); if (t.shut && end(i) > i + 1) cut = t.d; } return out; };
+  function paint(focus, caret) {
+    roll(); const r = root ? at(root) : -1, base = r < 0 ? 0 : a[r].d + 1, list = shown(), leaves = (r < 0 ? a : a.slice(r + 1, end(r))).filter((t) => t.title && !kids(at(t.id)).length), done = leaves.filter((t) => t.done).length;
+    $('#name').textContent = r < 0 ? 'New website' : a[r].title; $('#sum').textContent = leaves.length ? `${done} of ${leaves.length} done` : '';
+    $('#path').hidden = r < 0; if (r >= 0) { const up = []; for (let j = parent(r); j >= 0; j = parent(j)) up.unshift(a[j]); $('#path').innerHTML = `<nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><button class="ui-link ui-link--quiet" data-act="zoom" data-v="">New website</button></li>${up.map((t) => `<li><button class="ui-link ui-link--quiet" data-act="zoom" data-v="${t.id}">${h(t.title)}</button></li>`).join('')}<li aria-current="page">${h(a[r].title)}</li></ol></nav>`; }
+    $('#hide').setAttribute('aria-pressed', hide); $('#hide').hidden = !leaves.length;
+    keep(() => {
+      $('#tree').innerHTML = list.map((i) => { const t = a[i], k = kids(i), n = k.filter((x) => x.done).length;
+        return `<div class="r${t.done ? ' is-done' : ''}" role="row" aria-level="${t.d - base + 1}"${k.length ? ` aria-expanded="${!t.shut}"` : ''} data-id="${t.id}" style="--d:${t.d - base}"><button class="grip" tabindex="-1" aria-hidden="true">${icon('grip', 'sm')}</button>${k.length ? `<button class="fold" data-act="fold" data-k="f${t.id}" aria-label="${t.shut ? 'Open' : 'Fold'} ${h(t.title)}">${icon('chevron-right', 'sm')}</button>` : '<span></span>'}
+        <input class="ui-check" type="checkbox" data-k="c${t.id}" aria-label="Done: ${h(t.title || 'new task')}"${t.done ? ' checked' : ''}${n && n < k.length || (!t.done && k.some((x) => kids(at(x.id)).some((y) => y.done))) ? ' data-ui-some' : ''}><textarea class="r__t" rows="1" data-k="t${t.id}" aria-label="Task" placeholder="What has to be done?">${h(t.title)}</textarea>
+        <span class="n">${k.length ? `<span class="ui-sr">Done: </span>${n}/${k.length}` : ''}</span><span class="n r__who">${t.who ? face(t.who, 'xs', true) : ''}</span><span class="n n--d${t.due && !t.done && gap(t.due) < 0 ? ' late' : ''}">${t.due && !t.done ? (gap(t.due) < 0 ? 'Late' : gap(t.due) < 2 ? when(t.due) : D.text(D.fromIso(t.due), false)) : ''}</span>
+        <button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-fill="row" data-ui-menu="x" data-ui-align="end" data-id="${t.id}" data-k="m${t.id}" aria-label="More for ${h(t.title || 'new task')}">${icon('more')}</button></div>`; }).join('') || `<p class="ui-muted" style="padding:16px 4px">${hide && leaves.length ? 'Everything here is done.' : 'Nothing under this yet.'}</p>`;
+    });
+    if (focus) { const x = $(`[data-k="t${focus}"]`); if (x) { x.focus({ preventScroll: true }); x.scrollIntoView({ block: 'nearest' }); const c = caret ?? x.value.length; x.setSelectionRange(c, c); } }
+  }
+  const fail = (text) => { ui.say(text); toast(text, { kind: 'info', ms: 3500 }); };
+  function indent(i, by) {
+    const t = a[i], e = end(i), deepest = Math.max(...a.slice(i, e).map((x) => x.d));
+    if (by > 0) { const p = prev(i); if (p < 0) return fail('There is no task above to put it under'); if (deepest + 1 >= DEEP) return fail(`${DEEP} levels is the most`); a[p].shut = false; }
+    else if (t.d === 0 || (root && t.d === a[at(root)].d + 1)) return fail('It is already at the first level');
+    if (by < 0) { /* what stood below it stays with the old parent */ const p = parent(i), stop = end(p), block = a.splice(i, e - i); a.splice(stop - block.length, 0, ...block); }
+    a.slice(at(t.id), at(t.id) + e - i).forEach((x) => { x.d += by; }); return true;
+  }
+  function shift(i, by) {
+    const t = a[i], e = end(i), j = by < 0 ? prev(i) : e < a.length && a[e].d === t.d ? e : -1; if (j < 0) return false;
+    const block = a.splice(i, e - i); a.splice(by < 0 ? j : i + end2(i), 0, ...block); return true;
+  }
+  const end2 = (i) => end(i) - i; // after the splice, the neighbour below now starts at i
+  const structure = (fn, n, box) => { const c = box?.selectionStart; if (fn(at(n))) paint(box ? n : null, c); else box?.focus(); ui.say(`Level ${a[at(n)].d + 1}`); };
+  const add = (i, d, title = '') => { const t = T(d, title); a.splice(i, 0, t); return t.id; };
+  function drop(n) { const i = at(n), gone = a.splice(i, end(i) - i); const p = root ? at(root) : -1; if (!a.length) add(0, 0); paint(); if (gone.some((t) => t.title)) toast(`${many(gone.length, 'task')} deleted`, { action: 'Undo', onAction: () => { a = a.filter((t) => t.title); a.splice(Math.min(i, a.length), 0, ...gone); paint(); } }); return p; }
+
+  MENU.row = (n) => { const i = at(n), t = a[i]; return `${item('zoom', n, 'Show only this', { icon: 'maximize' })}${t.d < DEEP - 1 ? item('under', n, 'Add a task under it', { icon: 'plus' }) : ''}<div class="ui-menu__sep"></div>${item('in', n, 'One level in', { icon: 'chevrons-right', end: 'Tab' })}${item('out', n, 'One level out', { icon: 'chevrons-left', end: 'Shift Tab' })}${item('up', n, 'Move up', { icon: 'arrow-up', end: ui.keyText('alt+up') })}${item('down', n, 'Move down', { icon: 'arrow-down', end: ui.keyText('alt+down') })}<div class="ui-menu__sep"></div>${item('drop', n, end(i) - i > 1 ? `Delete with ${end(i) - i - 1} under it` : 'Delete', { icon: 'trash', danger: true })}`; };
+  const DO = { in: (i) => indent(i, 1), out: (i) => indent(i, -1), up: (i) => shift(i, -1), down: (i) => shift(i, 1) };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]'); if (!b) return; const v = b.dataset.v, act = b.dataset.act, n = v || b.closest('[data-id]')?.dataset.id;
+    if (act === 'fold') { a[at(n)].shut = !a[at(n)].shut; paint(); }
+    if (act === 'hide') { hide = !hide; paint(); }
+    if (act === 'zoom') { root = v ? +v : null; paint(); $('#name').tabIndex = -1; $('#name').focus({ preventScroll: true }); scrollTo(0, 0); }
+    if (act === 'add') { const r = root ? at(root) : -1; paint(add(r < 0 ? a.length : end(r), r < 0 ? 0 : a[r].d + 1)); }
+    if (act === 'under') { a[at(n)].shut = false; paint(add(end(at(n)), a[at(n)].d + 1)); }
+    if (act === 'drop') drop(n);
+    if (act in DO) structure(DO[act], n);
+  });
+  $('#dock').addEventListener('pointerdown', (e) => e.preventDefault()); // the phone keyboard stays
+  $('#dock').addEventListener('click', (e) => { const b = e.target.closest('[data-dock]'), box = document.activeElement; if (b && box.matches('.r__t')) structure(DO[b.dataset.dock], box.closest('.r').dataset.id, box); });
+  $('#tree').addEventListener('focusin', (e) => { $('#dock').hidden = !e.target.matches('.r__t'); });
+  $('#tree').addEventListener('focusout', () => setTimeout(() => { if (!document.activeElement.matches('.r__t')) $('#dock').hidden = true; }, 60));
+  $('#tree').addEventListener('input', (e) => { if (!e.target.matches('.r__t')) return; if (e.target.value.includes('\n')) e.target.value = e.target.value.replace(/\n+/g, ' '); a[at(e.target.closest('.r').dataset.id)].title = e.target.value; });
+  $('#tree').addEventListener('change', (e) => {
+    if (!e.target.matches('.ui-check')) return; const i = at(e.target.closest('.r').dataset.id), list = a.slice(i, end(i)), was = list.map((t) => t.done), is = !a[i].done; list.forEach((t) => { t.done = is; }); paint();
+    const n = list.filter((t, k) => was[k] !== is && !kids(at(t.id)).length).length; if (list.length > 1) toast(`${many(n, 'task')} ${is ? 'done' : 'open again'}`, { action: 'Undo', onAction: () => { list.forEach((t, k) => { t.done = was[k]; }); paint(); } });
+  });
+  $('#tree').addEventListener('keydown', (e) => {
+    const x = e.target, r = x.closest('.r'); if (!r || !x.matches('.r__t') || e.isComposing) return; const n = +r.dataset.id, i = at(n), t = a[i], all = shown().map((j) => a[j].id), k = all.indexOf(n);
+    if (e.key === 'Escape') { e.preventDefault(); return $(`[data-k="c${n}"]`).focus(); }
+    if (e.key === 'Tab') { e.preventDefault(); return structure(e.shiftKey ? DO.out : DO.in, n, x); }
+    if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); return $(`[data-k="c${n}"]`).click(); }
+    if (e.altKey && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); return structure(e.key === 'ArrowUp' ? DO.up : DO.down, n, x); }
+    if (e.key === 'Enter') {
+      e.preventDefault(); const c = x.selectionStart, rest = x.value.slice(c);
+      if (!x.value && t.d > (root ? a[at(root)].d + 1 : 0)) return structure(DO.out, n, x); // Enter in an empty row goes one level out
+      if (!x.value) return;
+      if (c === 0) { add(i, t.d); return paint(n, 0); }
+      t.title = x.value.slice(0, c).trimEnd(); const open = kids(i).length && !t.shut; return paint(add(open ? i + 1 : end(i), t.d + (open ? 1 : 0), rest.trimStart()), 0);
+    }
+    if (e.key === 'Backspace' && !x.value && a.length > 1) { e.preventDefault(); if (kids(i).length) return; a.splice(i, 1); return paint(all[k - 1] ?? all[k + 1]); }
+    if (e.key === 'ArrowUp' && k > 0 && x.selectionStart === 0 | !x.value.slice(0, x.selectionStart).includes(' ') | x.clientHeight < 34) { e.preventDefault(); $(`[data-k="t${all[k - 1]}"]`)?.focus(); }
+    if (e.key === 'ArrowDown' && k < all.length - 1 && (x.clientHeight < 34 || x.selectionStart === x.value.length)) { e.preventDefault(); $(`[data-k="t${all[k + 1]}"]`)?.focus(); }
+  });
+
+  /* Drag by the grip: up and down chooses the place, left and right the level. */
+  $('#tree').addEventListener('pointerdown', (e) => {
+    const g = e.target.closest('.grip'); if (!g || e.button) return; e.preventDefault(); const r = g.closest('.r'), i = at(r.dataset.id), e1 = end(i), size = e1 - i, base = root ? a[at(root)].d + 1 : 0, high = Math.max(...a.slice(i, e1).map((t) => t.d)) - a[i].d;
+    const rows = $$('.r').filter((x) => { const j = at(x.dataset.id); return j < i || j >= e1; }), line = document.createElement('div'); let to = null; line.className = 'line'; r.classList.add('is-held');
+    const move = (m) => {
+      const box = $('#tree').getBoundingClientRect(); let k = rows.findIndex((x) => { const b = x.getBoundingClientRect(); return m.clientY < b.top + b.height / 2; }); if (k < 0) k = rows.length;
+      const over = rows[k - 1] && a[at(rows[k - 1].dataset.id)], under = rows[k] && a[at(rows[k].dataset.id)], most = Math.min(over ? over.d + 1 : base, DEEP - 1 - high), least = Math.min(under ? under.d : base, most);
+      const want = a[i].d + Math.round((m.clientX - e.clientX) / 24), d = Math.max(least, Math.min(most, want)); to = { before: under?.id, d };
+      line.style.left = `${(d - base) * 24 + 28}px`; line.style.top = `${(rows[k] ? rows[k].getBoundingClientRect().top : rows.at(-1).getBoundingClientRect().bottom) - box.top - 1}px`; if (!line.isConnected) $('#tree').append(line);
+    };
+    const stop = (ok) => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', no); removeEventListener('keydown', esc, true); if (ok && to) { const last = root ? a[end(at(root))]?.id : null, block = a.splice(i, size), by = to.d - block[0].d; block.forEach((t) => { t.d += by; }); const j = to.before ? at(to.before) : last ? at(last) : a.length; a.splice(j, 0, ...block); } paint(); };
+    const up = () => stop(true), no = () => stop(false), esc = (k) => { if (k.key === 'Escape') { k.preventDefault(); stop(false); } };
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', no); addEventListener('keydown', esc, true);
+  });
+  paint(); if (ui.state === 'empty') $('.r__t').focus();
+}
+</script>
+</body>
+</html>

@@ -49,7 +49,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A bad review: 2 stars on top because it is the newest, with the answer under it. The average goes to 4.8 and the jobs figure names the late one
 - Your own page: the same page with a strip on top, "This is your page. What others cannot see is marked.", and a switch You, Members, Everyone. Private facts carry a padlock and "Only you" or "Members". Edit profile replaces Follow and Message. The side box lists the services you offer
 - Shares with accepted people only: picture, name, line and people in common stay. One block says "Marit shares with people she accepts". The button is "Ask to follow", then "Take back request". No counts, no hint of how much there is
-- Left the club: grey initials, and a notice "Nerys left Fairfield in June 2026" that says what stays and why. No follow, no message, no services, no reviews. The projects stay readable. No figures, because nobody can be asked any more
+- Left the site: grey initials, and a notice "Nerys left Fairfield in June 2026" that says what stays and why. No follow, no message, no services, no reviews. The projects stay readable. No figures, because nobody can be asked any more
 - An organisation with a 65-letter name: square mark, the name wraps and is never cut, address, opening hours and phone come first in the facts, and "You both know" becomes "Tobias Renn follows the studio"
 - Not signed in: figures and reviews are open, the box names the services without prices, with Sign in
 - Blocked by you (menu, Block): the page keeps the name and one block says what the block does, with Unblock. Unblocking does not bring the follow back, and says so

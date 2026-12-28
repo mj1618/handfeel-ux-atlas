@@ -4,12 +4,12 @@
 Tick several options in a row. The page updates at once and the menu stays open.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/menus.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: View options: visible columns, sorting, grouping and one or two quick filters.
 - Avoid when: The rows do something once, such as print or delete. Those menus must close.
 - Gains: Several changes without opening it again; The result is visible at once; No Apply button to forget
-- Costs: Covers part of the page on narrow screens; The page has to redraw quickly; People forget what they changed unless the button shows it
+- Costs: On a phone it covers half the page, and the last rows need a scroll; The page has to redraw quickly; People forget what they changed unless the button shows it
 - Seen in: Linear, as Display options
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/stays-open.html (add `?state=open`, `?state=changed`, `?state=filtered`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/stays-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/stays-open-phone.jpg)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Columns: Due date, Amount, Status, Owner. Each has a checkbox.
 4. Sort by: Due date, Largest amount, Customer. The chosen one has a plain tick.
 5. Filter: Overdue only, with a checkbox and the number of rows it leaves.
-6. After a divider: Reset view.
+6. After a divider: Reset view, with a second line: Back to the standard view.
 
 ## Flow
 
@@ -34,10 +34,11 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Every press counts at once. No Apply, no Save.
+- Opens on the first row, not on the chosen sort order.
 - Checkbox for on and off, plain tick for one of a set. The two never look the same.
 - The customer column cannot be hidden, so it is not in the list.
 - The number on the button counts settings that differ from the standard view, and disappears at zero.
-- Reset view is disabled while nothing has changed.
+- Reset view is disabled while nothing has changed, and says This is the standard view.
 - Remember the view for each person and each list.
 - Up to about 12 rows in 4 groups. Beyond that use a panel at the side.
 
@@ -47,7 +48,6 @@ Rebuild it with the product's own components. Not tested yet.
 - Open: checkboxes and ticks show the current view.
 - Changed: number on the button, Reset view can be pressed.
 - Filtered: the title says 2 of 6, so nobody thinks rows were lost.
-- Nothing matches the filter: the table says so, with a button to show all.
 
 ## Keyboard
 
@@ -60,7 +60,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-A sheet of half the screen from the bottom, with Done at the top. The table above is not dimmed, because people want to see it change. Rows are 44 px high.
+A sheet of half the screen from the bottom, with Done at the top. The table above is not dimmed, because people want to see it change. Every choice has to show up there: Owner has no room as a column, so it appears under the customer. Rows are 44 px high, and the last visible one is cut in half to show that there is more.
 
 ## Accessibility
 
@@ -84,3 +84,11 @@ A sheet of half the screen from the bottom, with Done at the top. The table abov
 - [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
+
+## Tested by agents, not by people
+
+- Feel: Satisfying: every tick changes the table beside it, and the count on the button remembers what was changed.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 6.1 of 7
+- Easy: Four changes with one opening; The title says 2 of 6, so a filter is not mistaken for lost rows; Reset view brings everything back in one press
+- Hard: On a phone half of the table is covered, and the filter is found only after a swipe
+- Verdict: ship

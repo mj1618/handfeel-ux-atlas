@@ -4,12 +4,12 @@
 A large window with a few steps on the left and the result on the right.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Creating an invoice, export, label or template from a page.
 - Avoid when: It takes longer than about five minutes or people do it all day. Give it a page of its own.
 - Gains: People see the result before they send it; Good defaults: three clicks from start to finish; Room to work without leaving the page
-- Costs: Needs a fast and true preview, which is most of the work; Covers the page; Tight on a phone
+- Costs: Needs a fast and true preview, which is most of the work; Covers the page; Tight on a phone; A kept draft also needs a way to start again
 - Seen in: IBM Carbon (progress modal), Adobe Spectrum (full-screen dialog)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/preview-then-act.html (add `?state=details`, `?state=send`, `?state=done`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/preview-then-act.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/preview-then-act-phone.jpg)
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The preview shows real data and is the same drawing that gets sent.
 - Changes show at once. If drawing takes longer than 200 ms, keep the old picture until the new one is ready. Never show a blank page.
 - Next and Back ignore clicks for 350 ms after a step changes, so a double-click cannot send the invoice.
-- Closing keeps the draft. The button on the page then says Finish invoice, or Open invoice once it is sent.
+- Closing keeps the draft. The button on the page then says Finish invoice and opens the same step. Once it is sent the button says Open invoice and opens the "Invoice sent" view, so nobody sends it twice by accident.
 - Choosing PDF hides the address and changes the button to Download PDF.
 - The email address is checked when sending.
 - If sending fails, the message offers a PDF download, and the button says Try again.
@@ -47,19 +47,19 @@ Rebuild it with the product's own components. Not tested yet.
 - Send: address and due date.
 - Sending: spinner in the button, fields locked, preview stays.
 - Failed: "The invoice was not sent. The mail server is not answering."
-- Done: where it went, and Change it.
+- Done: where it went, and Edit invoice, which goes back to the first step.
 - Nothing to invoice: do not open an empty preview. Disable the button on the page and say why.
 
 ## Keyboard
 
 - Tab: steps, fields, Back, Next
 - Arrow keys: between layouts, colours and due dates, with the preview following
-- Enter in a field: same as Next
+- Enter in a field or on a layout: same as Next. In Message it makes a new line
 - Escape: close and keep the draft
 
 ## On a phone
 
-Fills the screen. The preview takes the top 38 percent and the fields scroll below it. The steps shrink to three lines with the name of the current one. The main button fills the footer, with Back beside it.
+Fills the screen. The preview takes the top 38 percent and the fields scroll below it. The steps shrink to three lines with the name of the current one, and cannot be tapped: use Back. The main button fills the footer, with Back beside it.
 
 ## Accessibility
 
@@ -85,3 +85,12 @@ Fills the screen. The preview takes the top 38 percent and the fields scroll bel
 
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - [Small form dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md): A small window with a few fields and one button that saves.
+
+## Tested by agents, not by people
+
+- Feel: Reassuring: the invoice is there from the first second and every change shows at once.
+- Reached 9 of 9 goals, 3.2 presses on average, ease 6.1 of 7
+- Easy: Good defaults: Next, Next, Send; Each button says what comes next; A second press on Next does not send by accident
+- Hard: The preview is too small to read on a phone; Most keys of all options
+- Still open: No way to discard the draft and start again.; The heading stops at 40 characters without saying so.; No way to enlarge the preview on a phone.
+- Verdict: ship-with-caveats

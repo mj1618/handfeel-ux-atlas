@@ -50,7 +50,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Default: 240 posts, nothing ticked, no tokens
 - Filtered: Getting paid, Tax and Freelancers, five posts
-- Nothing fits: "No post fits all of these. Without Tax there are 6." with Take off Tax and Show all posts
+- Nothing fits: "No post fits all of these. Without Tax there are 6." with Remove Tax and Show all posts
 - Nothing found by search: names the words, and what to try
 - Error: "The blog did not load. The posts are still there. Check your connection and try again." and Try again. Never the empty state.
 
@@ -78,8 +78,8 @@ The column goes away. A Filters button stands beside the search box and says how
 
 - Name filters with the words of the reader: Type of business and Time to read, not Segment and Duration.
 - "5 posts", never "Showing 1 to 5 of 5 results".
-- "Take off Tax" says which way out it is.
-- Sign-up in the footer: one field and Subscribe. After that the form is replaced by "Check your inbox. We sent a link to anna@company.example. Press it to finish."
+- "Remove Tax" says which way out it is.
+- Sign-up in the footer: one field and Subscribe. After that the form is replaced by "Check your inbox. We sent a link to anna@company.example. Press it and you are on the list."
 
 ## The same job elsewhere
 
@@ -92,4 +92,5 @@ The column goes away. A Filters button stands beside the search box and says how
 
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
 - [Blog list by year](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/dated-text-list.md): All posts as plain dated rows under their year, with no pictures.
+- [Results with filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
 - [Blog with category sections](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/sections-by-topic.md): Each category has its own row with three chosen posts and a link to all.

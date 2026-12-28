@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grouped issue list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+  h1:focus { outline: 0; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .late { color: var(--bad); }
+  .ui-menu__item > .ui-avatar { flex: none; }
+
+  .ui-crumbs a, .ui-crumbs button, .ui-dl a, .side a.ui-link { padding-block: 2px; display: inline-block; }
+  #page { gap: var(--sp-4); padding-bottom: 96px; }
+  .head { display: flex; align-items: center; gap: var(--sp-3); } .head h1 { margin-right: auto; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .bar .ui-control { width: 280px; }
+  .bar__end { margin-left: auto; display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .g__head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: var(--sp-2); height: 36px; padding: 0 4px 0 10px; margin-top: var(--sp-3); background: var(--bg); border-radius: var(--r-md); }
+  .g__fold { display: flex; align-items: center; gap: var(--sp-2); height: 32px; padding: 0 6px 0 0; border: 0; background: none; color: inherit; font-weight: var(--fw-strong); cursor: pointer; border-radius: 3px; }
+  .g__fold > .ui-icon { color: var(--text-muted); } .g__fold[aria-expanded="true"] > .ui-icon { rotate: 90deg; } .g__fold > span:last-child { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .g__head > .ui-btn { margin-left: auto; }
+  .r { display: grid; grid-template-columns: 16px 24px 60px 24px minmax(120px, 1fr) auto 64px 28px; gap: 0 6px; align-items: center; min-height: 40px; padding: 0 10px 0 12px; border-bottom: 1px solid var(--line); border-radius: 0; cursor: default; scroll-margin-block: 44px 72px; }
+  .r > .ui-check { opacity: 0; } .r:is(:hover, :focus-within, .is-on) > .ui-check, .any .r > .ui-check { opacity: 1; }
+  .r:hover { background: var(--wash-1); } .r.is-on { background: var(--wash-accent); } .r:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-sm); }
+  .p { display: grid; place-items: center; min-width: 24px; height: 28px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); cursor: pointer; } .p:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); color: var(--text); }
+  .r__id { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .r__name { min-width: 0; height: 32px; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; border-radius: 3px; } .r__name:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-field); }
+  .r__t { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+  .r__wait { flex: none; display: inline-flex; align-items: center; gap: 4px; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  .r__label { color: var(--text-muted); font-size: var(--fs-13); padding-right: 10px; white-space: nowrap; }
+  .r__due { justify-self: end; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; font-variant-numeric: tabular-nums; } .r__due.late { color: var(--bad); }
+  .is-done .r__name { color: var(--text-muted); }
+  .ui-menu__item > .st { flex: none; }
+  .st { display: block; width: 14px; height: 14px; border: 1.5px solid var(--_c, var(--text-muted)); border-radius: 50%; padding: 1.5px; background: conic-gradient(var(--_c, var(--text-muted)) var(--p, 0%), transparent 0) content-box; } .st--later { border-style: dashed; } .st--done { padding: 0; }
+  .none { display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px dashed var(--line-field); border-radius: 50%; }
+  .new { display: flex; gap: var(--sp-2); padding: 6px 4px 6px 10px; border-bottom: 1px solid var(--line); } .new .ui-input { flex: 1; }
+  .more { padding: 10px 12px; }
+  #bulk { position: fixed; z-index: 5; left: 50%; bottom: var(--sp-5); translate: -50% 0; box-shadow: var(--shadow); padding-right: 6px; white-space: nowrap; }
+  .peek { display: grid; gap: var(--sp-5); } .peek .ui-dl { margin: 0; }
+  #select { display: none; }
+  @media (max-width: 900px) { .r__label { display: none; } .r { grid-template-columns: 16px 24px 60px 24px minmax(0, 1fr) 0 64px 28px; } }
+  @media (max-width: 640px) {
+    #select { display: inline-flex; } .bar .ui-control { width: 100%; } .bar .ui-segment { flex: 1; } .bar .ui-segment button { flex: 1; } .bar__end { display: none; }
+    .g__head { height: 48px; } .g__fold { height: 44px; }
+    .r { grid-template: "st name name who" auto "st id due who" auto / 28px auto minmax(0, 1fr) 36px; gap: 0 10px; padding: 8px 4px; min-height: 64px; }
+    .any .r { grid-template: "sel st name name who" auto "sel st id due who" auto / 24px 28px auto minmax(0, 1fr) 36px; }
+    .r > .ui-check, .r__pr { display: none; } .any .r > .ui-check { display: block; grid-area: sel; }
+    .r__st { grid-area: st; min-height: 44px; } .r__t { grid-area: name; } .r__name { height: auto; min-height: 28px; padding: 4px 0; white-space: normal; overflow: visible; }
+    .r__id { grid-area: id; } .r__due { grid-area: due; justify-self: start; } .r__wait span { display: none; } .r__who { grid-area: who; min-height: 44px; }
+    #bulk { left: 0; right: 0; bottom: 0; translate: 0 0; border-radius: 0; height: 60px; overflow-x: auto; } #page { padding-bottom: 96px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page" id="page">
+  <header class="head"><h1>New website</h1><button class="ui-btn" id="select" data-act="select" aria-pressed="false">Select</button><button class="ui-btn ui-btn--primary" data-act="new" data-v="" data-ui-key="c"><i data-ui-icon="plus"></i>New task</button></header>
+  <div class="bar">
+    <div class="ui-control ui-control--sm"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a task" placeholder="Find a task" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <span class="ui-segment" id="by" role="group" aria-label="Group by"><button value="status" aria-pressed="true">Status</button><button value="who" aria-pressed="false">Person</button><button value="pr" aria-pressed="false">Priority</button></span>
+    <span class="bar__end"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-popover="keys" data-ui-align="end"><i data-ui-icon="command sm"></i>Keys</button></span>
+  </div>
+  <div id="list" role="grid" aria-label="Tasks" aria-multiselectable="true"></div>
+</main>
+<div class="ui-bulk" id="bulk" role="toolbar" aria-label="Change the selected tasks" hidden><b data-n></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" data-fill="status" data-ui-menu="x" data-k="b-status">Status</button><button class="ui-btn ui-btn--sm" data-fill="who" data-ui-menu="x" data-k="b-who">Give to</button><button class="ui-btn ui-btn--sm" data-fill="pr" data-ui-menu="x" data-k="b-pr">Priority</button><button class="ui-btn ui-btn--sm" data-act="delete">Delete</button><button class="ui-btn ui-btn--sm ui-btn--icon" data-act="clear" aria-label="Clear the selection"><i data-ui-icon="x"></i></button></div>
+<div class="ui-popover" id="keys" popover><dl class="ui-dl ui-dl--start" style="grid-template-columns:auto auto"><dt><kbd class="ui-kbd">J</kbd> <kbd class="ui-kbd">K</kbd></dt><dd>Next, previous</dd><dt><kbd class="ui-kbd">X</kbd></dt><dd>Select</dd><dt><kbd class="ui-kbd">S</kbd></dt><dd>Status</dd><dt><kbd class="ui-kbd">A</kbd></dt><dd>Give to</dd><dt><kbd class="ui-kbd">P</kbd></dt><dd>Priority</dd><dt><kbd class="ui-kbd">C</kbd></dt><dd>New task</dd><dt><kbd class="ui-kbd">/</kbd></dt><dd>Find</dd></dl></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="peek" aria-label="Task"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="peek-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="peek-b"></div></dialog>
+<script>
+{
+  /* ---- the same team in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, D = ui.date;
+  const NOW = D.iso(D.today()), WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const gap = (s) => Math.round((D.fromIso(s) - D.today()) / 864e5);
+  const plus = (n, from = NOW) => D.iso(D.addDays(D.fromIso(from), n));
+  const day = (s) => { const d = D.fromIso(s); return `${WEEK[d.getDay()]} ${D.text(d, false)}`; };
+  const when = (s) => (s ? { 0: 'Today', 1: 'Tomorrow', '-1': 'Yesterday' }[gap(s)] ?? day(s) : 'No date');
+  const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+  const PEOPLE = {
+    hannah: ['Hannah Reid', 'HR', 1], marcus: ['Marcus Bell', 'MB', 2], daniel: ['Daniel Okafor', 'DO', 3], grace: ['Grace Lin', 'GL', 4],
+    priya: ['Priya Nair', 'PN', 5], aisha: ['Aisha Rahman', 'AR', 6], tom: ['Tom Becker', 'TB', 2], alex: ['Alexander Papadopoulos-Winter', 'AP', 1]
+  };
+  const ME = 'hannah', full = (p) => (p ? PEOPLE[p][0] : 'Nobody'), first = (p) => (p === ME ? 'You' : full(p).split(' ')[0]);
+  const face = (p, size = 'xs', named) => (p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}"${named ? ` role="img" aria-label="${h(full(p))}"` : ' aria-hidden="true"'}>${PEOPLE[p][1]}</span>` : '');
+  /* Draw again without losing the focus: every control has a data-k that stays the same. */
+  const keep = (draw) => { const k = document.activeElement?.dataset?.k; draw(); if (k && document.activeElement?.dataset?.k !== k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); };
+  /* ---- menus that are filled when they open: <button data-fill="due" data-id="4"> ---- */
+  const MENU = {};
+  const item = (act, v, text, o = {}) => `<button class="ui-menu__item${o.danger ? ' ui-menu__item--danger' : ''}"${o.on === undefined ? '' : ` role="menuitemradio" aria-checked="${o.on}"`}${o.sub ? ` data-ui-menu="${o.sub}"` : ` data-act="${act}" data-v="${h(v)}"`}>${o.lead ?? (o.icon ? icon(o.icon) : o.on === undefined ? '' : icon('check'))}<span>${h(text)}</span>${o.end ? `<kbd>${h(o.end)}</kbd>` : ''}${o.lead && o.on ? icon('check', 'sm') : ''}</button>`;
+  let menuN = 0, wasOpen = null;
+  const fill = (by) => {
+    for (const old of $$('.float')) if (!old.matches(':popover-open')) old.replaceWith();
+    const m = document.createElement('div'); m.id = `float-${++menuN}`; m.className = 'ui-menu ui-menu--sheet float'; m.dataset.id = by.dataset.id ?? '';
+    m.setAttribute('popover', 'auto'); m.setAttribute('aria-label', by.getAttribute('aria-label') ?? 'Choose'); m.innerHTML = MENU[by.dataset.fill](by.dataset.id, m.id); document.body.append(m); by.dataset.uiMenu = m.id;
+  };
+  addEventListener('pointerdown', () => { wasOpen = $('.float:popover-open')?.id; }, true);
+  addEventListener('click', (e) => { const by = e.target.closest?.('[data-fill]'); if (by && !(e.detail && wasOpen && by.dataset.uiMenu === wasOpen)) fill(by); }, true);
+  addEventListener('keydown', (e) => { const by = e.target.closest?.('[data-fill]'); if (by && /^Arrow(Up|Down)$/.test(e.key) && !e.altKey && !by.closest('[role="grid"]')) { e.stopPropagation(); e.preventDefault(); by.click(); } }, true);
+  /* a choice draws the list again, so give the focus back to the new copy of the button */
+  addEventListener('click', (e) => { const m = e.target.closest?.('.float'), k = m && $(`[data-ui-menu="${m.id}"]`)?.dataset.k; if (k) setTimeout(() => { if (document.activeElement === document.body) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true, focusVisible: !e.detail }); }, 40); }, true);
+  /* a calendar under a button */
+  function pickDay(by, value, done) {
+    const p = document.createElement('div'); p.className = 'ui-popover'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Choose a date');
+    p.innerHTML = `<div class="ui-cal" data-ui-calendar data-value="${value ?? ''}" data-min="${NOW}"></div>`; document.body.append(p); ui.enhance(p); ui.show(p, by);
+    p.addEventListener('toggle', (e) => { if (e.newState === 'closed') p.replaceWith(); });
+    p.addEventListener('ui:change', (e) => { ui.hide(p); by.focus({ preventScroll: true }); done(e.detail.value); });
+    $('.ui-cal__day[tabindex="0"]', p)?.focus({ focusVisible: false });
+  }
+  const dayItems = (due) => [[0, 'Today'], [1, 'Tomorrow'], [4, 'Friday'], [7, 'Next Monday']].map(([n, t]) => item('due', plus(n), t, { on: plus(n) === due, end: day(plus(n)) })).join('')
+    + `<div class="ui-menu__sep"></div>${item('pick-day', '', 'Pick a date', { icon: 'calendar' })}${due ? item('due', '', 'No date', { icon: 'x' }) : ''}`;
+  const whoItems = (who, list = Object.keys(PEOPLE)) => list.map((p) => item('who', p, `${full(p)}${p === ME ? ' (you)' : ''}`, { on: p === who, lead: face(p) })).join('') + `<div class="ui-menu__sep"></div>${item('who', '', 'Nobody', { icon: 'x' })}`;
+
+  const STATUS = { review: ['In review', 75], doing: ['In progress', 50], todo: ['To do', 0], later: ['Backlog', 0], done: ['Done', 100] };
+  const PRIO = { 1: 'Urgent', 2: 'High', 3: 'Medium', 4: 'Low', 0: 'No priority' };
+  const stMark = (s) => `<span class="st${s === 'later' ? ' st--later' : s === 'done' ? ' st--done' : ''}" style="--p:${STATUS[s][1]}%"></span>`;
+  const prMark = (p) => (+p === 1 ? `<svg class="ui-icon ui-icon--sm" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.500" y="1.500" width="13" height="13" rx="3" fill="var(--bad)" stroke="none"/><path d="M8 4.500v4M8 11.200v.3" stroke="var(--surface)" stroke-width="1.800"/></svg>`
+    : `<svg class="ui-icon ui-icon--sm" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">${+p ? [0, 1, 2].map((i) => `<rect x="${2 + i * 4.5}" y="${9.5 - i * 3}" width="3" height="${4.5 + i * 3}" rx="1" stroke="none" fill="${i < 5 - p ? 'currentColor' : 'var(--line-press)'}"/>`).join('') : '<path d="M3 8h2M7 8h2M11 8h2"/>'}</svg>`);
+  const T = (n, title, status, who, pr, due, label = '', o = {}) => ({ id: `WEB-${n}`, title, status, who, pr, due, label, ...o });
+  let tasks = [
+    T(112, 'Product page on small phones', 'review', 'tom', 2, plus(0), 'Design'), T(97, 'Order confirmation email', 'review', 'daniel', 3, plus(2), 'Content'),
+    T(118, 'Set up card payments', 'doing', 'marcus', 1, plus(-3), 'Checkout'), T(121, 'Basket loses items when the tablet is turned', 'doing', 'tom', 2, plus(1), 'Bug'), T(104, 'Write the text for the home page', 'doing', 'daniel', 3, plus(3), 'Content'), T(88, 'Move the photos of all 1,140 products to the new image store, with the right name and a short description', 'doing', 'grace', 3, plus(14), 'Content'),
+    T(123, 'Test ordering with a discount code', 'todo', 'aisha', 2, plus(9), 'Checkout', { waits: 'WEB-118' }), T(119, 'Delivery prices for islands and remote areas', 'todo', '', 2, plus(11), 'Checkout'), T(124, 'Page for a payment that fails', 'todo', 'priya', 3, plus(15), 'Design'), T(109, 'Check the site with a screen reader', 'todo', 'aisha', 3, '', 'Bug'), T(115, 'Load test with 2,000 visitors at once', 'todo', 'alex', 4, '', ''),
+    T(76, 'Let customers save a basket as a list', 'later', '', 4, '', ''), T(81, 'Show how many are left in stock', 'later', '', 0, '', ''), T(92, 'Gift cards', 'later', '', 0, '', 'Checkout'),
+    ...['Search page', 'Prices with and without tax', 'Save the basket between visits', 'Check colours for contrast', 'Page templates for the blog'].map((t, i) => T(60 + i * 3, t, 'done', ['marcus', 'tom', 'priya'][i % 3], 3, plus(-6 - i * 2), ''))];
+  if (ui.state === 'many') { const w = ['Check the photo of', 'Write the text for', 'Set the price of', 'Add the weight of'], g = ['the oak desk', 'the reading lamp', 'the office chair', 'the filing cabinet', 'the standing desk', 'the coat rack'], s = ['todo', 'later', 'todo', 'doing', 'later', 'done'], p = Object.keys(PEOPLE);
+    for (let i = 0; i < 481; i++) tasks.push(T(200 + i, `${w[i % 4]} ${g[Math.floor(i / 4) % 6]}, size ${1 + Math.floor(i / 24)}`, s[i % 6], i % 5 ? p[i % 8] : '', i % 5, i % 3 ? plus(i % 60) : '', 'Content')); }
+
+  let by = ui.state === 'by-person' ? 'who' : 'status', q = '', adding = null, on = new Set(), here = null, anchor = null, picking = false, wide = new Set();
+  const shut = new Set(['status:done']);
+  const GROUPS = { status: () => Object.keys(STATUS).map((k) => [k, STATUS[k][0], stMark(k)]), who: () => [...Object.keys(PEOPLE), ''].map((k) => [k, k ? full(k) : 'Nobody yet', k ? face(k) : '<span class="none"></span>']), pr: () => ['1', '2', '3', '4', '0'].map((k) => [k, PRIO[k], prMark(k)]) };
+  const find = (n) => tasks.find((t) => t.id === n), seen = () => $$('.r').map((r) => r.dataset.id);
+  const order = (a, b) => ((+a.pr || 9) - (+b.pr || 9)) || ((a.due || '9') < (b.due || '9') ? -1 : 1);
+  const row = (t) => `<div class="r${on.has(t.id) ? ' is-on' : ''}${t.status === 'done' ? ' is-done' : ''}" role="row" tabindex="${t.id === here ? 0 : -1}" data-id="${t.id}" data-k="r${t.id}" aria-selected="${on.has(t.id)}" aria-label="${h(`${t.id}, ${t.title}, ${STATUS[t.status][0]}, ${PRIO[t.pr]}, ${t.who ? full(t.who) : 'nobody yet'}${t.due ? `, due ${when(t.due)}` : ''}${t.waits ? `, waits for ${t.waits}` : ''}`)}">
+    <input class="ui-check" type="checkbox" tabindex="-1" aria-label="Select ${t.id}"${on.has(t.id) ? ' checked' : ''}>
+    <button class="p r__pr" tabindex="-1" data-fill="pr" data-ui-menu="x" data-id="${t.id}" data-k="p${t.id}" aria-label="Priority: ${PRIO[t.pr]}" title="${PRIO[t.pr]}">${prMark(t.pr)}</button><span class="r__id">${t.id}</span>
+    <button class="p r__st" tabindex="-1" data-fill="status" data-ui-menu="x" data-id="${t.id}" data-k="s${t.id}" aria-label="Status: ${STATUS[t.status][0]}" title="${STATUS[t.status][0]}">${stMark(t.status)}</button>
+    <span class="r__t"><button class="r__name ui-truncate" tabindex="-1" data-act="open">${ui.mark(t.title, q)}</button>${t.waits ? `<span class="r__wait">${icon('lock', 'sm')}<span>Waits for ${t.waits}</span></span>` : ''}</span><span class="r__label">${t.label}</span>
+    <span class="r__due${t.due && gap(t.due) < 0 && t.status !== 'done' ? ' late' : ''}">${t.due ? (gap(t.due) === 0 ? 'Today' : D.text(D.fromIso(t.due), false)) : ''}</span>
+    <button class="p r__who" tabindex="-1" data-fill="who" data-ui-menu="x" data-ui-align="end" data-id="${t.id}" data-k="w${t.id}" aria-label="${t.who ? `Given to ${h(full(t.who))}` : 'Nobody yet'}" title="${h(t.who ? full(t.who) : 'Nobody yet')}">${t.who ? face(t.who) : '<span class="none"></span>'}</button></div>`;
+  function paint() {
+    const hits = tasks.filter((t) => ui.matches(`${t.id} ${t.title} ${t.label} ${full(t.who)}`, q));
+    if (!hits.some((t) => t.id === here && !shut.has(`${by}:${t[by]}`))) here = null;
+    const groups = GROUPS[by]().map(([k, name, mark]) => ({ k, name, mark, rows: hits.filter((t) => String(t[by]) === k).sort(order) })).filter((g) => g.rows.length || (!q && by === 'status') || adding === g.k);
+    here ??= groups.find((g) => g.rows.length && (q || !shut.has(`${by}:${g.k}`)))?.rows[0].id;
+    keep(() => {
+      $('#list').className = on.size || picking ? 'any' : '';
+      $('#list').innerHTML = hits.length || adding !== null ? groups.map((g) => { const open = q || !shut.has(`${by}:${g.k}`), max = wide.has(g.k) ? 1e4 : 60;
+        return `<div role="rowgroup" aria-label="${h(g.name)}"><div class="g__head" role="row"><span role="gridcell"><button class="g__fold" data-act="fold" data-v="${g.k}" data-k="f-${g.k}" aria-expanded="${!!open}">${icon('chevron-right', 'sm')}${g.mark}<span>${h(g.name)}</span><span class="ui-num">${g.rows.length}</span></button></span>${by === 'status' && g.k === 'done' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-act="new" data-v="${g.k}" data-k="n-${g.k}" aria-label="New task: ${h(g.name)}">${icon('plus', 'sm')}</button>`}</div>
+        ${adding === g.k ? `<form class="new"><input class="ui-input" aria-label="New task: ${h(g.name)}" placeholder="What has to be done?"></form>` : ''}${open ? g.rows.slice(0, max).map(row).join('') + (g.rows.length > max ? `<div class="more"><button class="ui-link" data-act="more" data-v="${g.k}" data-k="more-${g.k}">Show ${g.rows.length - max} more</button></div>` : '') : ''}</div>`; }).join('')
+        : `<div class="ui-empty">${icon('search')}<h3>No task with “${h(q)}”</h3><p>Titles, numbers, labels and names were searched.</p><div class="ui-empty__actions"><button class="ui-btn" data-act="wipe">Clear the search</button></div></div>`;
+      $('#bulk').hidden = !on.size; $('#bulk [data-n]').textContent = `${on.size} selected`;
+    });
+    const i = $('.new input'); if (i && document.activeElement !== i) i.focus();
+  }
+  const go = (n, focus = true) => { if (!n) return; $(`.r[data-id="${here}"]`)?.setAttribute('tabindex', -1); here = n; const r = $(`.r[data-id="${n}"]`); r?.setAttribute('tabindex', 0); if (focus) { r?.focus(); r?.scrollIntoView({ block: 'nearest' }); } };
+  /* one or many: with a selection, a change to a selected row or from the bar goes to all of them */
+  const targets = (n) => (!n || on.has(n) ? [...on] : [n]).map(find);
+  const WORD = { status: (v) => STATUS[v][0], pr: (v) => PRIO[v], who: (v) => (v ? full(v) : 'nobody') };
+  function set(list, key, v) {
+    const was = list.map((t) => [t, t[key]]), all = seen(), i = all.indexOf(here); if (was.every(([, o]) => String(o) === v)) return;
+    list.forEach((t) => { t[key] = v; }); paint();
+    /* the row may have moved to another group: stay where the work is, on the row that took its place */
+    if (list.length === 1 && by === key && document.activeElement === document.body) { const now = seen(); go(now[Math.min(i, now.length - 1)]); }
+    toast(`${list.length === 1 ? list[0].id : many(list.length, 'task')}: ${WORD[key](v)}`, { action: 'Undo', onAction: () => { was.forEach(([t, o]) => { t[key] = o; }); paint(); } });
+  }
+  MENU.status = (n) => Object.keys(STATUS).map((k) => item('status', k, STATUS[k][0], { on: n ? find(n).status === k : false, lead: stMark(k) })).join('');
+  MENU.pr = (n) => ['1', '2', '3', '4', '0'].map((k) => item('pr', k, PRIO[k], { on: n ? String(find(n).pr) === k : false, lead: prMark(k) })).join('');
+  MENU.who = (n) => whoItems(n ? find(n).who : null);
+  function peek(t) {
+    $('#peek-t').textContent = t.title;
+    $('#peek-b').innerHTML = `<div class="peek"><dl class="ui-dl ui-dl--rows"><div><dt>Number</dt><dd>${t.id}</dd></div><div><dt>Status</dt><dd>${STATUS[t.status][0]}</dd></div><div><dt>Priority</dt><dd>${PRIO[t.pr]}</dd></div><div><dt>Given to</dt><dd>${h(full(t.who))}</dd></div><div><dt>Due</dt><dd>${when(t.due)}</dd></div>${t.waits ? `<div><dt>Waits for</dt><dd>${t.waits}, ${h(find(t.waits)?.title ?? '')}</dd></div>` : ''}</dl><p class="ui-muted">No description yet.</p></div>`;
+    ui.open('peek');
+  }
+  function range(to) { const all = seen(), a = all.indexOf(anchor ?? here), b = all.indexOf(to); all.slice(Math.min(a, b), Math.max(a, b) + 1).forEach((n) => on.add(n)); }
+  const toggle = (n) => { on.has(n) ? on.delete(n) : on.add(n); anchor = n; };
+  document.addEventListener('click', (e) => {
+    const c = e.target.closest('.r > .ui-check'); if (c) { const n = c.closest('.r').dataset.id; if (e.shiftKey && anchor) range(n); else toggle(n); go(n, false); return paint(); }
+    const b = e.target.closest('[data-act]'), v = b?.dataset.v, a = b?.dataset.act; if (!b) return;
+    if (a in WORD) set(targets(b.closest('.float').dataset.id), a, v);
+    if (a === 'open') { const n = b.closest('.r').dataset.id; go(n, false); if (picking) { toggle(n); paint(); } else peek(find(n)); }
+    if (a === 'fold') { const k = `${by}:${v}`; shut.has(k) ? shut.delete(k) : shut.add(k); paint(); }
+    if (a === 'more') { wide.add(v); paint(); }
+    if (a === 'new') { adding = v || (by === 'status' ? 'todo' : by === 'pr' ? '0' : ''); q = ''; $('#q').value = ''; shut.delete(`${by}:${adding}`); paint(); }
+    if (a === 'clear') { on.clear(); if (picking) $('#select').click(); picking = false; paint(); $(`.r[data-id="${here}"]`)?.focus(); }
+    if (a === 'select') { picking = !picking; b.setAttribute('aria-pressed', picking); b.textContent = picking ? 'Cancel' : 'Select'; if (!picking) on.clear(); paint(); }
+    if (a === 'wipe') { q = ''; $('#q').value = ''; paint(); $('#q').focus(); }
+    if (a === 'delete') { const gone = [...on].map(find), n = gone.length; tasks = tasks.filter((t) => !gone.includes(t)); on.clear(); paint(); toast(`${many(n, 'task')} deleted`, { action: 'Undo', onAction: () => { tasks.push(...gone); paint(); } }); $(`.r[data-id="${here}"]`)?.focus(); }
+  });
+  $('#by').addEventListener('ui:change', () => { by = $('#by [aria-pressed="true"]').value; adding = null; paint(); });
+  $('#q').addEventListener('input', (e) => { q = e.target.value.trim(); adding = null; paint(); });
+  let next = 125;
+  document.addEventListener('submit', (e) => { e.preventDefault(); const i = $('.new input'), v = i.value.trim(); if (!v) { adding = null; return paint(); } const t = T(next++, v[0].toUpperCase() + v.slice(1), 'todo', '', 0, ''); t[by] = adding; tasks.push(t); i.value = ''; paint(); ui.say(`${t.id} added`); });
+  $('#list').addEventListener('keydown', (e) => {
+    if (e.target.matches('.new input')) { if (e.key === 'Escape') { adding = null; paint(); go(here); } return; }
+    const r = e.target.closest('.r'); if (!r) return; const n = r.dataset.id, all = seen(), i = all.indexOf(n), key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (ui.isKey(e, 'mod+a')) { e.preventDefault(); all.forEach((x) => on.add(x)); return paint(); }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const to = { ArrowDown: i + 1, j: i + 1, ArrowUp: i - 1, k: i - 1, Home: 0, End: all.length - 1 }[key];
+    if (to !== undefined) { e.preventDefault(); e.stopPropagation(); const m = all[Math.max(0, Math.min(all.length - 1, to))]; if (e.shiftKey) { anchor ??= n; on.add(n); on.add(m); go(m); paint(); } else go(m); return; }
+    if (key === 'ArrowRight' || key === 'ArrowLeft') { e.preventDefault(); const parts = [r, ...$$('.p, .r__name', r).filter((x) => x.offsetParent)], at = parts.indexOf(e.target); parts[Math.max(0, Math.min(parts.length - 1, at + (key === 'ArrowRight' ? 1 : -1)))].focus(); return; }
+    const menu = { s: 's', a: 'w', p: 'p' }[key]; if (menu) { e.preventDefault(); $(`[data-k="${menu}${n}"]`)?.click(); return; }
+    if (key === 'x') { e.preventDefault(); toggle(n); paint(); }
+    if (key === 'Escape' && on.size) { on.clear(); paint(); }
+    if (key === 'Enter' && e.target === r) { e.preventDefault(); peek(find(n)); }
+  });
+  $('#list').addEventListener('focusin', (e) => { const r = e.target.closest('.r'); if (r && r.dataset.id !== here) go(r.dataset.id, false); });
+
+  if (ui.state === 'by-person') $$('#by button').forEach((b) => b.setAttribute('aria-pressed', b.value === 'who'));
+  if (ui.state === 'selected') { ['WEB-118', 'WEB-121', 'WEB-104'].forEach((n) => on.add(n)); here = 'WEB-104'; anchor = 'WEB-118'; }
+  if (ui.state === 'nothing-found') { q = 'invoice'; $('#q').value = q; }
+  paint();
+}
+</script>
+</body>
+</html>

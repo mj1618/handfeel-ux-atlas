@@ -4,12 +4,12 @@
 Logo, a few links with the current one marked, and your account on the right.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Small and medium products and sites whose main pages fit in one line.
 - Avoid when: You have more than six or seven main pages, or each has many subpages.
 - Gains: Every page is one click away and visible at a glance; Easy to build and to make accessible; Works at 200 percent zoom, where it becomes the phone form
-- Costs: Full after six or seven links; Shows one level only, so subpages need links or tabs on the page
+- Costs: Full after six or seven links; Shows one level only, so subpages need links or tabs on the page; On a phone everything but one link is behind Menu
 - Seen in: GOV.UK services (service navigation), Carbon UI shell header
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/links-and-account.html (add `?state=signed-in`, `?state=signed-out`, `?state=main-button`, `?state=phone`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/links-and-account.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/links-and-account-phone.jpg)
@@ -61,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Bar with the logo and short name, the most used link (Orders) with its count, and a button with an icon and the word Menu. It opens a panel that fills the screen below the bar: all links as 52 px rows, the current one bold on a grey band, then name and email, Your details, Team and Sign out, or one wide Sign in button. The bar stays, and Menu becomes Close in the same place. The page behind cannot be scrolled or reached. Tapping a row goes there and closes the panel. The main button moves onto the page.
+Bar with the logo and short name, the most used link (Orders) with its count, and a button with an icon and the word Menu. It opens a panel that fills the screen below the bar: all links as 52 px rows, the current one bold on a grey band, then name and email, Your details, Team and Sign out, or one wide Sign in button. The bar stays, and Menu becomes Close in the same place. The page behind cannot be scrolled or reached. Tapping a row goes there and closes the panel. Signed out, Sign in takes the place of Orders in the bar. The main button moves onto the page.
 
 ## Accessibility
 
@@ -91,3 +91,11 @@ Bar with the logo and short name, the most used link (Orders) with its count, an
 - [Shrinking sticky navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/slims-down.md): Shrinks to a slim title bar as you scroll down, and returns when you scroll up.
 - [Grouped sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/grouped-list.md) in Sidebars: Every page in a few named groups, always open.
 - [Top navigation layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/top-bar-only.md) in App shells: Up to five links on top, the page in a centred column below.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to work out. Every page was one press away, also from far down a long page.
+- Reached 10 of 10 goals, 1.5 presses on average, ease 5.9 of 7
+- Easy: Reading the current page from the bar; Going from the end of a long page to another one: the bar is always there; On a phone Orders stays outside the menu and takes one tap
+- Hard: Finding one kind of product means scrolling through all 32; On a phone the bar shows no current page unless it is Orders
+- Verdict: ship

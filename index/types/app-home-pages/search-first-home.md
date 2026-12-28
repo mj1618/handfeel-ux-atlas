@@ -83,5 +83,7 @@ The title stands at the left and the field takes the full width. The keyboard do
 
 ## Also consider
 
+- [Search results pages](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md): Find the right thing among everything a search brought back.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Grouped global search](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
+- [AI assistant pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md): Ask an AI for something, follow the answer, and find it again later.

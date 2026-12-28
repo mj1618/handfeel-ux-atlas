@@ -84,3 +84,4 @@ The two buttons stand under each other at full width. Each opens a bottom sheet.
 ## Also consider
 
 - [Date range picker with presets](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/presets-then-calendar.md): A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
+- [Period comparison line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/this-and-last.md) in Line charts and trends: This year as a strong line, last year in grey; pointing gives both and the difference.

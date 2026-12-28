@@ -113,6 +113,8 @@
   const L = [...own, ...more].map((s) => ({ ...s, note: NOTE[s.name]?.[0] ?? '', level: NOTE[s.name]?.[1] ?? 0, pc: s.booked / s.cap, pc0: s.before / s.cap0 }));
   if (silent) Object.assign(L.find((s) => s.name === 'North Quay'), { quiet: true, note: 'Nothing received since Sunday 14 March', level: 3 });
   const kf = L.find((s) => s.name === 'Kingfisher Lane'); kf.note = `${Math.round((1 - kf.booked / kf.before) * 100)}% fewer bookings than the week before`;
+  // The chart of a studio shows the figure its warning is about.
+  L.find((s) => s.name === 'Saltworks').missedDays = [1, 2, 1, 1, 2, 1, 1, 2, 2, 2, 2, 12, 2, 2];
   const COL = [['name', 'Studio', 1], ['pc', 'Places booked', 1], ['booked', 'Bookings', -1], ['income', 'Income', -1], ['missed', 'No-shows', -1], ['level', 'Needs a look', -1]];
   let sort = { k: 'level', d: -1 }, last = null, order = [];
   if (ui.state === 'sorted-worst') sort = { k: 'pc', d: 1 };
@@ -134,8 +136,8 @@
     $('site').innerHTML = `<div class="site__top"><button class="ui-btn ui-btn--ghost back" id="back">${ui.icon('arrow-left')}All studios</button><div class="step"><span>${i + 1} of ${order.length}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-go="${i - 1}" aria-label="Studio before" ${i ? '' : 'disabled'}>${ui.icon('chevron-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-go="${i + 1}" aria-label="Next studio" ${i < order.length - 1 ? '' : 'disabled'}>${ui.icon('chevron-down')}</button></div></div>
       <h1 id="site-h" tabindex="-1">${esc(s.name)}</h1>
       ${s.note ? `<div class="ui-alert ${s.level > 1 ? 'ui-alert--bad' : 'ui-alert--warn'}">${ui.icon('alert')}<div class="ui-alert__body"><p>${esc(s.note)}</p></div>${/teacher/.test(s.note) ? '<a class="ui-btn ui-btn--sm" href="#t" data-away="Timetable">Open timetable</a>' : ''}</div>` : ''}
-      ${s.quiet ? '' : `<dl class="figs">${f('Places booked', pct(s.pc), `${pct(s.pc0)} the week before`)}${f('Bookings', s.booked, `${s.before} the week before`)}${f('Income', D.dollars(s.income), `${D.dollars(s.income0)} the week before`)}${f('No-shows', s.missed, `of ${s.booked} booked`)}</dl><section><h2>Bookings by day</h2><figure class="ui-chart"></figure></section>`}`;
-    if (!s.quiet) ui.chart($('site').querySelector('figure'), { type: 'bar', title: 'Bookings by day', height: 240, labels: day14.slice(7).map((d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()}`), series: [{ name: 'Last 7 days', values: s.days.slice(7) }, { name: 'The week before', values: s.days.slice(0, 7), colour: 0 }] });
+      ${s.quiet ? '' : `<dl class="figs">${f('Places booked', pct(s.pc), `${pct(s.pc0)} the week before`)}${f('Bookings', s.booked, `${s.before} the week before`)}${f('Income', D.dollars(s.income), `${D.dollars(s.income0)} the week before`)}${f('No-shows', s.missed, `of ${s.booked} booked`)}</dl><section><h2>${s.missedDays ? 'No-shows by day' : 'Bookings by day'}</h2><figure class="ui-chart"></figure></section>`}`;
+    if (!s.quiet) ui.chart($('site').querySelector('figure'), { type: 'bar', title: s.missedDays ? 'No-shows by day' : 'Bookings by day', height: 240, labels: day14.slice(7).map((d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()}`), series: [{ name: 'Last 7 days', values: (s.missedDays ?? s.days).slice(7) }, { name: 'The week before', values: (s.missedDays ?? s.days).slice(0, 7), colour: 0 }] });
     if (focus) { scrollTo(0, 0); $('site-h').focus({ preventScroll: true }); }
   }
   let y = 0; const into = (n) => { y = scrollY; history.pushState({ s: n }, ''); enter(n, true); };

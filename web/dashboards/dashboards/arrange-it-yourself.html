@@ -18,6 +18,8 @@
   .is-editing .ui-pagehead { position: sticky; top: 0; z-index: 6; margin: 0 calc(var(--sp-8) * -1) var(--sp-5); padding: 14px var(--sp-8); background: var(--surface); border-bottom: 1px solid var(--line-press); }
   .ui-pagehead__lead { flex-basis: auto; order: 0; font-size: var(--fs-13); }
   .ui-pagehead__title { display: grid; gap: 0; }
+  html:has(.is-editing) { scroll-padding-top: 96px; } /* a focused handle never sits under the bar */
+  @media (max-width: 860px) { html:has(.is-editing) { scroll-padding-top: 170px; } }
   .grid { --row: 132px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: var(--row); grid-auto-flow: dense; gap: 16px; position: relative; }
   .block { position: relative; display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); grid-column: span var(--w); grid-row: span var(--h); }
   .block > header { display: flex; align-items: center; gap: 4px; height: 44px; padding: 4px 6px 0 16px; flex: none; }
@@ -31,7 +33,7 @@
   .is-editing .block > header { padding-left: 6px; }
   .grip { cursor: grab; touch-action: none; } .grip:active { cursor: grabbing; }
   .corner { position: absolute; right: 0; bottom: 0; width: 28px; height: 28px; cursor: nwse-resize; touch-action: none; display: none; }
-  .corner::after { content: ""; position: absolute; right: 6px; bottom: 6px; width: 9px; height: 9px; border: solid var(--text-muted); border-width: 0 2px 2px 0; border-radius: 0 0 3px; }
+  .corner::after { content: ""; position: absolute; right: 4px; bottom: 4px; width: 8px; height: 8px; border: solid var(--text-muted); border-width: 0 2px 2px 0; border-radius: 0 0 3px; }
   .is-editing .corner { display: block; }
   .block.is-gap { border: 1px dashed var(--line-field); background: var(--wash-accent); } .block.is-gap > * { visibility: hidden; }
   .block.is-lifted { outline: 2px solid var(--accent); outline-offset: 2px; box-shadow: var(--shadow); }
@@ -49,6 +51,7 @@
   .bars .bar { height: 10px; border-radius: 3px; background: var(--surface-2); } .bars .bar i { display: block; height: 100%; border-radius: 3px; background: var(--c1); } .bars .ui-num { text-align: right; font-size: var(--fs-13); color: var(--text-muted); }
   .bars--tall li { height: 60px; grid-template-columns: 1fr auto; row-gap: 6px; align-content: center; } .bars--tall .bar { grid-column: 1 / -1; grid-row: 2; }
   .lock { display: flex; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); padding-top: 4px; }
+  .off { display: grid; justify-items: start; gap: 8px; margin: 0; padding-top: 2px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
   .nothing { border: 1px dashed var(--line-field); border-radius: var(--r-lg); background: var(--surface); }
   .told { margin-bottom: 16px; background: var(--surface); }
   .shelf { margin: 0; padding: 0; list-style: none; } .shelf li { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); } .shelf li > div { flex: 1; } .shelf b { font-weight: var(--fw-medium); display: block; } .shelf .ui-btn { min-width: 76px; } .shelf .ui-status { height: var(--h-sm); }
@@ -143,6 +146,7 @@
   const $ = (id) => document.getElementById(id), esc = ui.escape, main = $('main'), grid = $('grid'), Y = D.addDays(D.TODAY, -1);
   const week = D.between(D.addDays(Y, -6), Y), was = D.between(D.addDays(Y, -13), D.addDays(Y, -7)), narrow = matchMedia('(max-width: 640px)');
   const locked = ui.state === 'no-access' ? ['income', 'owed'] : [];
+  let failed = ui.state === 'part-failed' ? ['income', 'owed'] : []; // each widget fails alone
 
   /* ---- what a block can show. sizes are columns by rows, named in words ---- */
   const SIZE = { small: ['Small', 1, 1], wide: ['Wide', 2, 1], tall: ['Tall', 1, 2], large: ['Large', 2, 2], full: ['Full width', 4, 2] };
@@ -183,7 +187,7 @@
   function fill(el, id, size) {
     if (el.dataset.size === size) return; el.dataset.size = size; const box = el.querySelector('.block__in');
     el.style.setProperty('--w', SIZE[size][1]); el.style.setProperty('--h', SIZE[size][2]);
-    box.innerHTML = locked.includes(id) ? `<p class="lock">${ui.icon('lock', 'sm')}<span>Only owners can see this. Ask an owner, or remove the widget.</span></p>` : BLOCKS[id].show(size);
+    box.innerHTML = locked.includes(id) ? `<p class="lock">${ui.icon('lock', 'sm')}<span>Only owners can see this. Ask an owner, or remove the widget.</span></p>` : failed.includes(id) ? `<p class="off"><span>Could not load</span><button class="ui-btn ui-btn--sm" data-again="${id}" aria-label="Load ${BLOCKS[id].name} again">Try again</button></p>` : BLOCKS[id].show(size);
   }
   const spots = () => new Map([...grid.children].map((el) => [el, [el.offsetLeft, el.offsetTop]]));
   function draw(animate) {
@@ -205,6 +209,8 @@
     const l = phoneList();
     $('phone').innerHTML = `<ol>${l.map(([id, on], i) => `<li class="${on ? '' : 'is-off'}"><span class="ui-truncate" id="p-${id}">${BLOCKS[id].name}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-up="${i}" aria-label="Move ${BLOCKS[id].name} up" ${i ? '' : 'aria-disabled="true"'}>${ui.icon('arrow-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-down="${i}" aria-label="Move ${BLOCKS[id].name} down" ${i < l.length - 1 ? '' : 'aria-disabled="true"'}>${ui.icon('arrow-down')}</button><input class="ui-switch" type="checkbox" role="switch" data-on="${i}" aria-label="Show ${BLOCKS[id].name} on the phone" ${on ? 'checked' : ''}></li>`).join('')}</ol>`;
   }
+
+  grid.addEventListener('click', (e) => { const b = e.target.closest('[data-again]'); if (!b || b.getAttribute('aria-disabled')) return; const id = b.dataset.again; b.setAttribute('aria-disabled', true); b.textContent = 'Trying again'; setTimeout(() => { failed = failed.filter((x) => x !== id); delete els.get(id).dataset.size; draw(); ui.say(`${BLOCKS[id].name} loaded`); els.get(id).querySelector('h2 a')?.focus({ focusVisible: false }); }, 1200); });
 
   /* ---- changing ---- */
   const at = (id) => page.big.findIndex((b) => b[0] === id), place = (id) => `place ${at(id) + 1} of ${page.big.length}`;

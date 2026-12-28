@@ -4,7 +4,7 @@
 Press a number and the large chart below switches to it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Analytics, shop and finance overviews where three to six figures share one period.
 - Avoid when: Two figures have to be seen against each other at the same time, or there is no daily data.
@@ -80,4 +80,14 @@ The tabs stand two by two, all visible, above a 220 px chart with five dates. To
 
 - [Stat with sparkline](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-with-its-shape.md): A number with a small line chart of how it changed. Point at it to read a day.
 - [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md): A number with one line that says better or worse than before, and by how much.
+- [Period comparison line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/this-and-last.md) in Line charts and trends: This year as a strong line, last year in grey; pointing gives both and the difference.
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
+
+## Tested by agents, not by people
+
+- Feel: Verdicts on top, one proper chart below. It answers how much, how good and when, without leaving.
+- Reached 6 of 10 goals, 0.4 presses on average, ease 4.5 of 7
+- Easy: One touch on the peak gave day, amount and last year; The verdicts of all four figures stay in view while the chart changes; Arrow keys choose the figure and read the days, and the days stop at both ends
+- Hard: Only one figure has its chart at a time, so days are compared from memory; On the phone the small box covers part of the chart while a day is read
+- Still open: At 390 px the reading box can cover the tallest bar of the chart.
+- Verdict: ship

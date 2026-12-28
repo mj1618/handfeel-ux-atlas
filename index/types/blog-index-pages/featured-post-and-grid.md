@@ -78,7 +78,7 @@ One column. The featured picture goes across the page with topic, title and summ
 
 - Titles say what the reader gets: "How to write a payment reminder that works", not "Payment tips part 3".
 - "9 min read", never "quick read".
-- Sign-up in the footer: one field and Subscribe. After that the form is replaced by "Check your inbox. We sent a link to anna@company.example. Press it to finish."
+- Sign-up in the footer: one field and Subscribe. After that the form is replaced by "Check your inbox. We sent a link to anna@company.example. Press it and you are on the list."
 - Show 9 more posts, not only Load more.
 
 ## The same job elsewhere

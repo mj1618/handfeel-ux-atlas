@@ -8,7 +8,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Newsrooms, universities and large companies with several new stories a day and somebody to place them
 - Avoid when: Nobody places stories every day, or there are fewer than about five new ones a week
-- Gains: The most important story is clear from across the room; Four sizes give 16 stories a rank without a word of explanation; Big news can take over the page within minutes
+- Gains: The most important story is clear from across the room; Four sizes give 12 stories a rank without a word of explanation; Big news can take over the page within minutes
 - Costs: Daily work for a person, and the order for phones has to be set as well; With little news the big places repeat themselves; The hardest of these to build: templates, slots and a tool for the editor
 - Seen in: ProPublica, The GitHub Blog (one lead, three smaller, then sections)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/newspaper-front-page.html (add `?state=breaking`, `?state=quiet-day`, `?state=phone-order`, `?state=error`)
@@ -58,7 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Tab: search, topics, lead, related titles, second column, In brief, the four, Most read, the shelf
+- Tab: search, topics, lead, related titles, second column, In brief, the four, Most read, the list for the start of the year
 - Enter: opens the story
 - /: puts the cursor in the search box
 
@@ -80,7 +80,7 @@ One column in the order the editor has set, not column by column: lead, How to g
 - The lead title says what happened or what to do: "New year, new invoice numbers: what to do before 1 January".
 - Live entries are one sentence each, with a time.
 - "Nothing new today" is better than an old story dressed up as news.
-- Sign-up in the footer: one field and Subscribe. After that the form is replaced by "Check your inbox. We sent a link to anna@company.example. Press it to finish."
+- Sign-up in the footer: one field and Subscribe. After that the form is replaced by "Check your inbox. We sent a link to anna@company.example. Press it and you are on the list."
 
 ## The same job elsewhere
 

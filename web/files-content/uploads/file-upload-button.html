@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File upload button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Files: a small sheet with its kind, a name that keeps its ending, and drawn sample photos */
+  .kind { display: grid; place-items: center; flex: none; width: 40px; height: 40px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-12); font-weight: var(--fw-strong); color: var(--text-muted); }
+  .kind svg.pic { width: 100%; height: 100%; }
+  .fname { display: flex; min-width: 0; white-space: nowrap; } .fname > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: pre; } .fname > :last-child { flex: none; white-space: pre; }
+  .pic { display: block; }
+  .p-wall { fill: color-mix(in oklab, var(--c4) 12%, var(--surface-2)); } .p-floor { fill: color-mix(in oklab, var(--c4) 26%, var(--surface-2)); }
+  .p-wood { fill: color-mix(in oklab, color-mix(in oklab, var(--c4) 62%, var(--c2)) 68%, var(--surface)); } .p-deep { fill: color-mix(in oklab, color-mix(in oklab, var(--c4) 55%, var(--c2)) 78%, var(--text)); }
+  .p-dark { fill: color-mix(in oklab, var(--text) 78%, var(--surface)); } .p-shade { fill: var(--text); opacity: .13; } .p-light { fill: var(--surface); } .p-leaf { fill: color-mix(in oklab, var(--c6) 78%, var(--text)); } .p-blue { fill: color-mix(in oklab, var(--c1) 70%, var(--surface)); }
+  .p-rule { stroke: var(--text-muted); stroke-width: 2; fill: none; } .p-text { fill: var(--text); font: 600 15px var(--font-ui); text-anchor: middle; }
+  /* Stand-in for the computer's own file window */
+  .pick { display: grid; margin: 0 calc(var(--sp-3) * -1); padding: 0; list-style: none; }
+  .pick__row { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 52px; padding: 6px var(--sp-3); border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; } .pick__row:hover { background: var(--wash-1); }
+  .pick__row:has(:checked) { background: var(--wash-accent); } .pick__row > .ui-two { flex: 1; min-width: 0; } .pick__row:focus-visible { outline-offset: -2px; }
+  .ui-two small > .ui-icon { display: inline-block; }
+  body { display: grid; place-items: center; min-height: 100dvh; padding: var(--sp-8) var(--sp-4); background: var(--bg); }
+  .board { width: min(1040px, 100%); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: var(--sp-10) var(--sp-8); padding: var(--sp-8); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .board.is-one { width: min(440px, 100%); }
+  .cell { display: grid; gap: var(--sp-3); align-content: start; min-width: 0; } .cell__cap { margin: 0; padding-bottom: var(--sp-2); border-bottom: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); }
+  .up { display: grid; gap: var(--sp-2); min-width: 0; margin: 0; padding: 0; border: 0; } .up > .ui-label, .up > legend { padding: 0; margin: 0; } .up .ui-help, .up .ui-error { margin: 0; }
+  .up__row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); min-width: 0; }
+  .file { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; } .file > .ui-two { flex: 1; min-width: 0; } .file .ui-progress { margin: 5px 0 6px; } .file.is-photo .kind { width: 72px; height: 72px; }
+  .files { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; } .is-bad { color: var(--bad) !important; }
+  .note { border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); } .note:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; } .note textarea { display: block; width: 100%; min-height: 64px; padding: 8px 12px; border: 0; background: none; resize: none; outline: 0; }
+  .note__foot { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); padding: 4px; } .note__foot .ui-token { max-width: 100%; min-width: 0; } .note__foot .fname { max-width: 150px; }
+  @media (max-width: 639px) { body { padding: var(--sp-4) 0; } .board { padding: var(--sp-5) var(--sp-4); border-inline: 0; border-radius: 0; gap: var(--sp-8); } }
+</style>
+</head>
+<body>
+<main class="board" id="board"><h1 class="ui-sr">File upload fields for a product</h1></main>
+<script>
+/* ---------- Files: names, sizes, pictures ---------- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const esc = ui.escape, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MB = 1e6, KB = 1e3;
+const size = (n) => n >= MB ? `${(n / MB).toFixed(n < 10 * MB ? 1 : 0)} MB` : `${Math.max(1, Math.round(n / KB))} KB`;
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+let lastId = 0;
+const make = (name, bytes, more = {}) => ({ id: ++lastId, name, bytes, ext: (name.match(/\.([^.]+)$/)?.[1] ?? '').toLowerCase(), state: 'new', part: 0, ...more });
+const isPhoto = (f) => ['jpg', 'jpeg', 'png', 'webp'].includes(f.ext);
+/* The drawn sample photos, all 400 by 300. A crop is only another view box, so nothing is lost. */
+const LEGS = '<path class="p-deep" d="M84 142h9l-5 112h-7zM307 142h9l3 112h-7z"/>';
+const SCENES = {
+  front: `<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="200" cy="256" rx="142" ry="9"/>${LEGS}<path class="p-wood" d="M68 128h264v14H68z"/><path class="p-wood" d="M214 142h92v44h-92z"/><path class="p-deep" d="M214 142h92v3h-92zM258 145h2v41h-2z"/><path class="p-dark" d="M228 160h18v4h-18zM272 160h18v4h-18z"/>`,
+  side: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="200" cy="256" rx="92" ry="8"/><path class="p-deep" d="M146 142h10l-16 112h-8zM244 142h10l14 112h-8z"/><path class="p-wood" d="M126 128h148v14H126z"/><path class="p-wood" d="M150 142h100v44H150z"/><path class="p-deep" d="M150 142h100v3H150z"/>',
+  drawer: '<path class="p-wall" d="M0 0h400v300H0z"/><path class="p-wood" d="M0 34h400v42H0z"/><path class="p-deep" d="M0 76h400v9H0z"/><path class="p-wood" d="M42 85h316v165H42z"/><path class="p-deep" d="M42 85h316v5H42zM198 90h4v160h-4zM42 250h316v5H42z"/><path class="p-dark" d="M88 152h70v13H88zM242 152h70v13h-70z"/><path class="p-shade" d="M88 165h70v5H88zM242 165h70v5h-70z"/>',
+  room: `<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><path class="p-light" d="M40 24h104v92H40z"/><path class="p-blue" d="M48 32h40v76H48zM96 32h40v76H96z"/><ellipse class="p-shade" cx="200" cy="260" rx="160" ry="11"/>${LEGS}<path class="p-wood" d="M68 128h264v14H68z"/><path class="p-wood" d="M214 142h92v44h-92z"/><path class="p-deep" d="M214 142h92v3h-92z"/><path class="p-dark" d="M152 88h70v40h-70zM140 124h94v4h-94zM284 78h4v50h-4zM274 124h24v4h-24zM264 80l10-26h24l10 26z"/><path class="p-blue" d="M157 93h60v29h-60z"/><path class="p-leaf" d="M352 210c-26-22-26-50-8-66 2 20 6 26 10 30 0-22 8-34 20-40 6 30-2 58-14 76z"/><path class="p-light" d="M336 208h42l-6 44h-30z"/>`,
+  sizes: '<path class="p-light" d="M0 0h400v300H0z"/><path class="p-rule" d="M80 120h240v12H80zM92 132v108M308 132v108M216 132v40h92M80 92h240M80 84v16M320 84v16M348 120v120M340 120h16M340 240h16"/><text class="p-text" x="200" y="80">140 cm</text><text class="p-text" x="374" y="186">75 cm</text>',
+  lamp: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="200" cy="250" rx="60" ry="8"/><path class="p-dark" d="M196 110h8v136h-8zM168 242h64v8h-64z"/><path class="p-blue" d="M146 116l28-72h52l28 72z"/>',
+  chair: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="204" cy="262" rx="74" ry="8"/><path class="p-deep" d="M150 60h10l4 202h-8zM248 172h9l8 90h-8zM164 172h8l-2 90h-7z"/><path class="p-blue" d="M148 56h22l4 78h-24z"/><path class="p-wood" d="M148 160h112v14H148z"/>',
+  shelf: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><path class="p-deep" d="M126 30h9v226h-9zM265 30h9v226h-9z"/><path class="p-wood" d="M126 60h148v9H126zM126 120h148v9H126zM126 180h148v9H126zM126 238h148v9H126z"/><path class="p-blue" d="M142 86h12v34h-12zM156 80h10v40h-10zM218 206h34v32h-34z"/><path class="p-dark" d="M170 84h12v36h-12zM146 160h38v20h-38z"/>',
+};
+/** A picture in a frame: box is the part to show, in the picture's own pixels. */
+const pic = (f, box, label) => { const w = f.w ?? 400, h = f.h ?? 300, b = box ?? [0, 0, w, h], sx = w / 400;
+  return `<svg class="pic" viewBox="${b.map((n) => +n.toFixed(2)).join(' ')}" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${f.url ? `<image href="${f.url}" width="${w}" height="${h}"/>` : `<g transform="scale(${sx})">${SCENES[f.scene] ?? SCENES.front}</g>`}</svg>`; };
+const LETTERS = { jpeg: 'JPG', docx: 'DOC', xlsx: 'XLS' };
+const kind = (f) => `<span class="kind" aria-hidden="true">${(f.scene || f.url) ? pic(f) : esc((LETTERS[f.ext] ?? (f.ext || 'File')).toUpperCase().slice(0, 4))}</span>`;
+/* The end of a name says the kind and the version, so the middle gives way, not the end. */
+const fname = (name) => { const cut = Math.max(name.length - 10, Math.ceil(name.length / 2)); return `<span class="fname" title="${esc(name)}"><span>${esc(name.slice(0, cut))}</span><span>${esc(name.slice(cut))}</span></span>`; };
+/** A real file of the visitor. It never leaves the page. */
+async function real(file) {
+  const f = make(file.name || 'Pasted image.png', file.size);
+  if (isPhoto(f)) { const url = URL.createObjectURL(file); const img = new Image(); img.src = url; try { await img.decode(); Object.assign(f, { url, w: img.naturalWidth, h: img.naturalHeight }); } catch { URL.revokeObjectURL(url); } }
+  return f;
+}
+
+/* ---------- Stand-in for the computer's file window, with sample files ---------- */
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="pick" aria-labelledby="pick-t"><form method="dialog">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pick-t">Choose a file</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p class="ui-small ui-muted" style="margin:0 0 var(--sp-2)">Sample files. This stands in for the file window of your computer or phone.</p><ul class="pick" id="pick-l"></ul></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" type="button" id="pick-own">Use my own</button><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="pick-go" type="submit">Open</button></div></form></dialog>
+  <input type="file" id="own" hidden tabindex="-1" aria-label="Your own files">`);
+let picked = null, offered = [];
+/** Ask for files. one: a press on a row is enough. */
+function chooseFiles({ title, files, many = false, by }) {
+  offered = files; $('#pick-t').textContent = title; $('#own').multiple = many; $('#pick-go').hidden = !many;
+  $('#pick-l').innerHTML = files.map((f, i) => { const text = `${kind(f)}<span class="ui-two">${fname(f.name)}<small>${size(f.bytes)}</small></span>`;
+    return `<li>${many ? `<label class="pick__row"><input class="ui-check" type="checkbox" value="${i}" aria-label="${esc(f.name)}">${text}</label>` : `<button class="pick__row" type="button" data-i="${i}">${text}</button>`}</li>`; }).join('');
+  countPicked(); ui.open('pick', by);
+  return new Promise((ok) => { picked = ok; });
+}
+const answerPick = (list) => { const ok = picked; picked = null; ui.close('pick'); ok?.(list); };
+const fresh = (f) => ({ ...f, id: ++lastId, state: 'new', part: 0 });
+const countPicked = () => { const n = $$('#pick-l :checked').length; $('#pick-go').disabled = !n; $('#pick-go').textContent = n > 1 ? `Open ${n} files` : 'Open'; };
+$('#pick-l').addEventListener('change', countPicked);
+$('#pick-l').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) answerPick([fresh(offered[+b.dataset.i])]); });
+$('#pick form').addEventListener('submit', (e) => { e.preventDefault(); answerPick($$('#pick-l :checked').map((c) => fresh(offered[+c.value]))); });
+$('#pick').addEventListener('close', () => { const ok = picked; picked = null; ok?.([]); });
+$('#pick-own').onclick = () => $('#own').click();
+$('#own').onchange = async (e) => { const all = await Promise.all([...e.target.files].map(real)); e.target.value = ''; if (all.length) answerPick(all); };
+
+/* ---------- Uploading: one clock for all, at most three at a time ---------- */
+const line = []; let onStep = () => {}, onChange = () => {}, clockHeld = false;
+function upload(f) { Object.assign(f, { state: 'waiting', why: '' }); if (!line.includes(f)) line.push(f); fill(); }
+const fill = () => { while (line.filter((f) => f.state === 'going').length < 3) { const next = line.find((f) => f.state === 'waiting'); if (!next) break; next.state = 'going'; } };
+const drop = (f) => { const i = line.indexOf(f); if (i >= 0) line.splice(i, 1); fill(); };
+let then = performance.now();
+setInterval(() => {
+  const at = performance.now(), dt = Math.min(at - then, 400); then = at; if (hf.paused || clockHeld) return; let changed = false;
+  for (const f of line.filter((x) => x.state === 'going')) {
+    f.part = Math.min(1, f.part + dt / Math.min(6000, 1400 + f.bytes / 1100));
+    if (f.breaks && f.part > f.breaks) { f.breaks = 0; f.state = 'failed'; f.why = 'The connection broke.'; drop(f); changed = true; ui.say(`${f.name} was not uploaded. ${f.why}`); }
+    else if (f.part >= 1) { f.state = 'done'; drop(f); changed = true; ui.say(`${f.name} uploaded.`); }
+    else onStep(f);
+  }
+  if (changed) { fill(); onChange(); }
+}, 100);
+/** Draw again without losing the place of the keyboard. */
+function paint(el, html, fallback) {
+  const was = document.activeElement, key = el.contains(was) ? was.dataset.key : null; el.innerHTML = html;
+  if (key != null) ($(`[data-key="${key}"]`, el) ?? fallback?.())?.focus({ preventScroll: true });
+}
+
+/* ---------- The option: a button, then the file in its place ---------- */
+const DOCS = ['pdf'], PHOTOS = ['jpg', 'jpeg', 'png'], DOWN = { pdf: 'a PDF', photo: 'a JPG or PNG' };
+const SAMPLES = [make('assembly-guide.pdf', 2.4 * MB), make('oak-desk-front.jpg', 3.2 * MB, { scene: 'front' }), make('oak-desk-size-guide-and-care-instructions-2026-final.pdf', 840 * KB), make('oak-desk.mov', 86 * MB), make('all-photos-print.pdf', 48 * MB), make('price-list.xlsx', 96 * KB)];
+const sample = (i, more) => ({ ...fresh(SAMPLES[i]), ...more });
+const F = (id, label, hint, more = {}) => ({ id, label, hint, takes: DOCS, max: 10 * MB, files: [], ...more });
+const ONE = F('guide', 'Assembly guide', 'PDF, up to 10 MB');
+const fields = ui.state !== 'default' ? [ONE] : [
+  F('f1', 'Assembly guide', 'PDF, up to 10 MB', { cap: 'Empty' }),
+  F('f2', 'Assembly guide', 'PDF, up to 10 MB', { cap: 'Uploading', files: [sample(0, { state: 'waiting', part: .55 })] }),
+  F('f3', 'Assembly guide', 'PDF, up to 10 MB', { cap: 'Uploaded', files: [sample(0, { state: 'done', part: 1 })] }),
+  F('f4', 'Assembly guide', 'PDF, up to 10 MB', { cap: 'Wrong kind of file', error: 'oak-desk.mov is a video. Choose a PDF.' }),
+  F('f5', 'Assembly guide', 'PDF, up to 10 MB', { cap: 'Upload stopped', files: [sample(0, { state: 'failed', part: .6, why: 'The connection broke.' })] }),
+  F('f6', 'Assembly guide', 'Only the shop owner can change this.', { cap: 'Not allowed', locked: true, files: [sample(0, { state: 'done' })] }),
+  F('f7', 'Product photo', 'JPG or PNG, up to 10 MB', { cap: 'Photo with preview', takes: PHOTOS, files: [sample(1, { state: 'done' })] }),
+  F('f8', 'Documents', 'Up to 5 PDFs, 10 MB each', { cap: 'Several files', many: 5, files: [sample(0, { state: 'done' }), sample(2, { state: 'done' })] }),
+  F('f9', 'Note to the warehouse', '', { cap: 'Small, inside another field', small: true, many: 3, files: [sample(0, { state: 'done' })] }),
+];
+if (ui.state === 'wrong-kind') ONE.error = 'oak-desk.mov is a video. Choose a PDF.';
+if (ui.state === 'stopped') ONE.files = [sample(0, { state: 'failed', part: .6, why: 'The connection broke.' })];
+const isPic = (o) => o.takes === PHOTOS;
+
+function check(f, o) {
+  const what = { mov: 'a video', mp4: 'a video', xlsx: 'a spreadsheet', csv: 'a spreadsheet', pdf: 'a PDF', jpg: 'a photo', jpeg: 'a photo', png: 'a picture', docx: 'a Word document' }[f.ext] ?? 'another kind of file';
+  if (!o.small && !o.takes.includes(f.ext)) return `${f.name} is ${what}. Choose ${isPic(o) ? 'a JPG or PNG' : 'a PDF'}.`;
+  if (!f.bytes) return `${f.name} is empty. Choose another file.`;
+  if (f.bytes > o.max) return `${f.name} is ${size(f.bytes)}. The most is ${size(o.max).replace('.0', '')}.`;
+  if (o.many && o.files.some((x) => x.name === f.name)) return `${f.name} is already here.`;
+  if (o.many && o.files.length >= o.many) return `Only ${o.many} files fit here. ${f.name} was left out.`;
+  return '';
+}
+const btn = (o, what, words, f, cls = '', icon = '') => `<button class="ui-btn ${cls}" type="button" data-do="${what}" data-o="${o.id}" ${f ? `data-f="${f.id}"` : ''} data-key="${o.id}-${what}${f ? f.id : ''}"${what === 'choose' ? ` id="${o.id}-b" aria-describedby="${o.id}-h ${o.id}-e"` : ''}>${icon ? ui.icon(icon) : ''}${words}</button>`;
+const named = (html, name) => html.replace('</button>', `<span class="ui-sr"> ${esc(name)}</span></button>`);
+function fileRow(o, f) {
+  const under = f.state === 'done' ? `<small>${esc(f.ext.toUpperCase())}, ${size(f.bytes)}</small>`
+    : f.state === 'failed' ? `<small class="is-bad" data-why>${esc(f.why)}</small>`
+    : `<progress class="ui-progress" max="1" value="${f.part}" data-bar="${f.id}" aria-label="Uploading ${esc(f.name)}"></progress><small class="ui-num" data-part="${f.id}">${partText(f)}</small>`;
+  return `<div class="file${isPic(o) ? ' is-photo' : ''}">${kind(f)}<span class="ui-two">${fname(f.name)}${under}</span>${o.many ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="remove" data-o="${o.id}" data-f="${f.id}" data-key="${o.id}-remove${f.id}" aria-label="Remove ${esc(f.name)}">${ui.icon('x', 'sm')}</button>` : ''}</div>`;
+}
+const partText = (f) => f.state === 'waiting' ? 'Waiting' : `${(f.bytes * f.part / MB).toFixed(1)} of ${size(f.bytes)}`;
+function fieldHtml(o) {
+  const f = o.files[0], err = `<p class="ui-error" id="${o.id}-e"${o.error ? '' : ' hidden'}>${ui.icon('alert', 'sm')}<span>${esc(o.error ?? '')}</span></p>`, help = `<p class="ui-help" id="${o.id}-h">${esc(o.hint)}</p>`;
+  if (o.small) return `<div class="up"><label class="ui-label" for="${o.id}-t">${o.label}</label><div class="note"><textarea id="${o.id}-t">Please put the new guide in every box.</textarea><div class="note__foot"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="choose" data-o="${o.id}" data-key="${o.id}-choose" aria-label="Attach a file" data-ui-tip="Attach a file">${ui.icon('paperclip')}</button>
+    ${o.files.map((x) => `<span class="ui-token">${x.state === 'done' ? '' : `<span class="ui-spinner" role="img" aria-label="Uploading"></span>`}${fname(x.name)}<button type="button" data-do="remove" data-o="${o.id}" data-f="${x.id}" data-key="${o.id}-remove${x.id}" aria-label="Remove ${esc(x.name)}">${ui.icon('x', 'sm')}</button></span>`).join('')}</div></div>${err}</div>`;
+  let body;
+  if (o.many) body = `${o.files.length ? `<ul class="files">${o.files.map((x) => `<li>${fileRow(o, x)}</li>`).join('')}</ul>` : ''}<div class="up__row">${btn(o, 'choose', 'Add files', null, '', 'plus')}<span class="ui-small ui-muted">${o.files.length} of ${o.many}</span></div>`;
+  else if (!f) body = `<div class="up__row">${btn(o, 'choose', 'Choose file', null, '', 'upload')}<span class="ui-small ui-muted">No file chosen</span></div>`;
+  else body = `${fileRow(o, f)}${o.locked ? '' : `<div class="up__row">${f.state === 'done' ? named(btn(o, 'choose', 'Replace'), f.name) + named(btn(o, 'remove', 'Remove', f, 'ui-btn--ghost'), f.name) : f.state === 'failed' ? named(btn(o, 'again', 'Try again', f), f.name) + named(btn(o, 'remove', 'Remove', f, 'ui-btn--ghost'), f.name) : named(btn(o, 'remove', 'Cancel', f), f.name)}</div>`}`;
+  return `<fieldset class="up"><legend class="ui-label">${o.label}</legend>${help}${body}${err}</fieldset>`;
+}
+/* The caption follows what the field is doing now. */
+const capOf = (o) => { const f = o.files[0]; if (o.many || o.locked || isPic(o)) return o.cap; if (o.error) return 'Refused'; return !f ? 'Empty' : f.state === 'done' ? 'Uploaded' : f.state === 'failed' ? 'Upload stopped' : 'Uploading'; };
+function draw(o) {
+  let cell = $(`#c-${o.id}`);
+  if (!cell) { cell = document.createElement('section'); cell.className = 'cell'; cell.id = `c-${o.id}`; $('#board').append(cell); }
+  paint(cell, `${o.cap ? `<p class="cell__cap">${o.touched ? capOf(o) : o.cap}</p>` : ''}${fieldHtml(o)}`, () => $('[data-do]', cell));
+}
+fields.forEach(draw); $('#board').classList.toggle('is-one', fields.length === 1);
+
+async function choose(o, by) {
+  const all = await chooseFiles({ title: o.many ? 'Choose files' : `Choose ${isPic(o) ? 'a photo' : 'a file'}`, files: SAMPLES, many: !!o.many, by }); if (!all.length) return;
+  o.touched = true; const no = []; let good = 0;
+  for (const f of all) { const bad = check(f, o); if (bad) { no.push(bad); continue; } if (!o.many) { o.files.forEach(drop); o.files = []; } o.files.push(f); upload(f); good++; if (!o.many) break; }
+  o.error = no.join(' '); if (no.length) ui.say(o.error); draw(o); // a refused file never throws out a good one
+}
+$('#board').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (!b) return; const o = fields.find((x) => x.id === b.dataset.o), f = o.files.find((x) => x.id === +b.dataset.f); o.touched = true;
+  if (b.dataset.do === 'choose') choose(o, b);
+  if (b.dataset.do === 'again') { f.part = 0; upload(f); draw(o); }
+  if (b.dataset.do === 'remove') { const at = o.files.indexOf(f), was = f.state; drop(f); o.files.splice(at, 1); o.error = ''; draw(o);
+    if (was === 'done') ui.toast(`${f.name} removed`, { action: 'Undo', onAction() { if (o.many || !o.files.length) { o.files.splice(at, 0, f); draw(o); } } }); else ui.say('Upload cancelled.'); }
+});
+onStep = (f) => { const bar = $(`[data-bar="${f.id}"]`); if (bar) { bar.value = f.part; $(`[data-part="${f.id}"]`).textContent = partText(f); } };
+onChange = () => fields.forEach((o) => { if (o.files.some((f) => f.state !== o.seen?.[f.id])) { o.seen = Object.fromEntries(o.files.map((f) => [f.id, f.state])); if (o.id !== 'f2' || o.files[0]?.state !== 'going') { o.touched = true; draw(o); } } });
+fields.forEach((o) => { o.seen = Object.fromEntries(o.files.map((f) => [f.id, f.state])); });
+/* The opening picture keeps its half-finished upload until somebody is there. */
+const f2 = fields.find((o) => o.id === 'f2')?.files[0];
+if (f2) { clockHeld = true; upload(f2); f2.bytes = 2.4 * MB; draw(fields[1]); for (const ev of ['pointermove', 'pointerdown', 'keydown']) addEventListener(ev, () => { clockHeld = false; }, { once: true }); }
+</script>
+</body>
+</html>

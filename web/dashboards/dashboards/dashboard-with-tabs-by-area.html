@@ -103,7 +103,7 @@
   const table = (head, rows) => `<table class="tbl"><thead><tr>${head.map((h, i) => `<th scope="col" class="${i ? 'n' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td class="n">${c}</td>` : `<th scope="row">${c}</th>`)).join('')}</tr>`).join('')}</tbody></table>`;
   function chart(el, key, name, money) {
     const n = days === 7 ? 7 : 4, sum = (a, b) => D.sum(D.between(a, b), key), at = Array.from({ length: n }, (_, i) => (days === 7 ? [D.addDays(Y, i - 6), D.addDays(Y, i - 6)] : [D.addDays(Y, -27 + 7 * i), D.addDays(Y, -21 + 7 * i)]));
-    ui.chart(el, { type: 'bar', title: name, height: 220, format: money ? 'money' : 'number', labels: at.map(([a]) => (days === 7 ? `${ui.date.DAYS[a.getDay()].slice(0, 3)} ${a.getDate()}` : `From ${D.short(a, false)}`)), series: [{ name, values: at.map(([a, b]) => sum(a, b)) }, { name: days === 7 ? 'The week before' : 'The 4 weeks before', values: at.map(([a, b]) => sum(D.addDays(a, -days), D.addDays(b, -days))), colour: 0 }] });
+    ui.chart(el, { type: 'bar', title: name, height: 220, format: money ? 'money' : 'number', labels: at.map(([a]) => (days === 7 ? `${ui.date.DAYS[a.getDay()].slice(0, 3)} ${a.getDate()}` : `From ${D.short(a, false)}`)), series: [{ name, values: at.map(([a, b]) => sum(a, b)) }, { name: before().replace('the', 'The'), values: at.map(([a, b]) => sum(D.addDays(a, -days), D.addDays(b, -days))), colour: 0 }] });
   }
   const group = (rows, of) => { const m = new Map(); rows.forEach((r) => { const k = of(r); if (!m.has(k)) m.set(k, []); m.get(k).push(r); }); return [...m.values()]; }, pc = (l) => D.sum(l, 'booked') / D.sum(l, 'cap');
   const DRAW = {

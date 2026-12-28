@@ -169,6 +169,7 @@
   const used = () => S.kind.length + S.price.length + S.maker.length + S.stock;
   let found, hits;
   function draw() {
+    const at = document.activeElement?.dataset?.f; // drawing again must not lose the box you are on
     q.value = S.q; q.dispatchEvent(new Event('input', { bubbles: true }));
     found = search(GOODS, S.q, { exact: S.exact }); hits = found.hits.filter((r) => fits(r));
     const by = best(found.words); hits.sort({ best: by, cheap: (a, b) => a.price - b.price, dear: (a, b) => b.price - a.price, sold: (a, b) => b.sold - a.sold }[S.sort]);
@@ -179,7 +180,7 @@
     const line = found.fixed ? `<p>Nothing matches “${ui.escape(found.asked)}”, so this is for the closest spelling. <a class="ui-link" href="#exact" data-do="exact">Search for exactly what I typed</a></p>` : '';
     main.innerHTML = `<div class="top"><h1>${slow ? 'Searching for' : many(hits.length, 'result') + ' for'} “${ui.escape(found.used)}”</h1>${line}<button class="ui-btn ui-btn--lg phone" data-do="sheet">${ui.icon('filter')}Filters${used() ? ` <span class="ui-count ui-count--accent">${used()}</span>` : ''}</button><span class="ui-select"><select id="sort" aria-label="Sort by">${Object.entries(SORT).map(([k, t]) => `<option value="${k}" ${S.sort === k ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>
       <div class="cols"><div class="facets" id="side" role="group" aria-label="Filters"></div><section aria-label="Results">${chips()}${slow ? `<ul class="hits" aria-hidden="true">${'<li class="hit"><span class="ui-skel" style="width:72px;height:72px;border-radius:8px"></span><span style="display:grid;gap:12px;align-content:center"><span class="ui-skel" style="width:46%"></span><span class="ui-skel" style="width:78%"></span></span><span class="ui-skel" style="width:64px;margin-top:6px"></span></li>'.repeat(5)}</ul>` : hits.length ? `<ol class="hits">${part.map(row).join('')}</ol>${foot(from, part.length, pages)}` : `<div class="ui-empty">${ui.art('search')}<h3>None of the ${num(found.hits.length)} results fit these filters</h3><p>Take one away, or start again.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-do="unfilter">Clear filters</button></div></div>`}</section></div>`;
-    facets(); $('show').textContent = `Show ${many(hits.length, 'result')}`;
+    facets(at); $('show').textContent = `Show ${many(hits.length, 'result')}`;
   }
   const row = (r) => `<li class="hit">${pic(r)}<div><h2><a href="#item" data-item="${ui.escape(r.name)}">${hi(r.name, found.words)}</a></h2><p>${hi(r.about, found.words)}</p><p class="ui-small">${ui.escape(r.maker)}${r.sizes.length > 1 ? `, ${r.sizes.length} pack sizes` : ''}${r.stock ? '' : '<span class="phone out">&nbsp;Out of stock</span>'}</p></div><span class="hit__end ui-num"><span>${priceOf(r)}</span>${r.stock ? '' : '<small class="out">Out of stock</small>'}</span></li>`;
   const chips = () => (used() ? `<div class="chips">${Object.keys(GROUPS).flatMap((g) => S[g].map((v) => `<span class="ui-chip"><button type="button" data-off="${g}" data-v="${ui.escape(v)}" aria-label="Remove ${ui.escape(GROUPS[g][2](v))}" style="padding:0 8px 0 10px;border-radius:inherit">${ui.escape(GROUPS[g][2](v))}${ui.icon('x', 'sm')}</button></span>`)).join('')}${S.stock ? `<span class="ui-chip"><button type="button" data-off="stock" aria-label="Remove In stock" style="padding:0 8px 0 10px;border-radius:inherit">In stock${ui.icon('x', 'sm')}</button></span>` : ''}<button class="ui-btn ui-btn--link ui-btn--sm" data-do="unfilter">Clear all</button></div>` : '');
@@ -188,19 +189,20 @@
     return `<div class="foot"><span class="ui-muted ui-num">${from + 1} to ${from + n} of ${num(hits.length)}</span><nav class="ui-pages" aria-label="Pages"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-page="${p - 1}" ${p > 1 ? '' : 'disabled'} aria-label="Page before">${ui.icon('chevron-left')}</button><ul class="ui-pages__list">${list.map((x) => { const gap = x > last + 1 ? '<li class="ui-pages__gap">...</li>' : ''; last = x; return `${gap}<li><button class="ui-btn ui-btn--ghost" data-page="${x}" aria-label="Page ${x}" ${x === p ? 'aria-current="page"' : ''}>${x}</button></li>`; }).join('')}</ul><button class="ui-btn ui-btn--ghost ui-btn--icon" data-page="${p + 1}" ${p < pages ? '' : 'disabled'} aria-label="Next page">${ui.icon('chevron-right')}</button></nav></div>`;
   }
   /* A number says how many you would see with that box ticked. Boxes that would show nothing are left out. */
-  function facets() {
+  function facets(at) {
     const box = small.matches ? $('inSheet') : $('side'), other = small.matches ? $('side') : $('inSheet'); if (other) other.innerHTML = '';
-    if (!box) return; const at = document.activeElement?.dataset?.f;
+    if (!box) return;
     box.innerHTML = `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-f="stock" ${S.stock ? 'checked' : ''}><span>In stock only</span></label>` + Object.entries(GROUPS).map(([g, [title, of, text]]) => {
       const n = new Map(); found.hits.filter((r) => fits(r, g)).forEach((r) => n.set(of(r), (n.get(of(r)) ?? 0) + 1)); for (const v of S[g]) if (!n.has(v)) n.set(v, 0);
-      const list = [...n].sort(g === 'price' ? (a, b) => Object.keys(PRICE).indexOf(a[0]) - Object.keys(PRICE).indexOf(b[0]) : (a, b) => b[1] - a[1]); if (new Set(found.hits.map(of)).size < 2) return '';
+      const all = new Map(); found.hits.forEach((r) => all.set(of(r), (all.get(of(r)) ?? 0) + 1)); // the order is set by the search, so boxes stay where they are
+      const list = [...n].sort(g === 'price' ? (a, b) => Object.keys(PRICE).indexOf(a[0]) - Object.keys(PRICE).indexOf(b[0]) : (a, b) => all.get(b[0]) - all.get(a[0])); if (new Set(found.hits.map(of)).size < 2) return '';
       return `<fieldset class="ui-choices"><legend>${title}</legend>${list.map(([v, c]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-f="${g}:${ui.escape(v)}" ${S[g].includes(v) ? 'checked' : ''}><span>${ui.escape(text(v))}</span><span class="ui-muted ui-num">${num(c)}</span></label>`).join('')}</fieldset>`;
     }).join('');
     if (at) box.querySelector(`[data-f="${CSS.escape(at)}"]`)?.focus({ preventScroll: true });
   }
   function nothing() {
     const rest = found.words.map((w) => [w, search(GOODS, w, { exact: true }).hits.length]).filter(([w, n]) => n && found.words.length > 1);
-    main.innerHTML = `<div class="ui-empty">${ui.art('search')}<h3>No results for “${ui.escape(S.q)}”</h3><p>${S.exact ? 'Not spelt like that.' : rest.length ? 'No product has all of these words. Some have one of them.' : 'Check the spelling, or use a plainer word: “jar” finds more than “vessel”.'}</p><div class="try">${S.exact ? `<button class="ui-btn ui-btn--primary" data-do="loose">Show the closest spelling</button>` : rest.map(([w, n]) => `<button class="ui-btn" data-q="${ui.escape(w)}">${ui.escape(w)} <span class="ui-count">${num(n)}</span></button>`).join('')}</div>
+    main.innerHTML = `<div class="ui-empty">${ui.art('search')}<h3>No results for “${ui.escape(S.q)}”</h3><p>${S.exact ? 'No product has that spelling.' : rest.length ? 'No product has all of these words. Some have one of them.' : 'Check the spelling, or use fewer words.'}</p><div class="try">${S.exact ? `<button class="ui-btn ui-btn--primary" data-do="loose">Show the closest spelling</button>` : rest.map(([w, n]) => `<button class="ui-btn" data-q="${ui.escape(w)}">${ui.escape(w)} <span class="ui-count">${num(n)}</span></button>`).join('')}</div>
       <div class="ui-divider--label" style="width:min(420px,100%);margin:28px 0 0">or look in</div><div class="try">${Object.keys(PREFIX).slice(0, 6).map((c) => `<button class="ui-btn ui-btn--soft" data-cat="${c}">${c}</button>`).join('')}</div></div>`;
   }
   function product(r) {

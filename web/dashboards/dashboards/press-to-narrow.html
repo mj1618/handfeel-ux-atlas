@@ -14,9 +14,11 @@
   @media (max-width: 860px) { .ui-main { padding-bottom: 64px; } }
   .ui-page { max-width: 1160px; padding-top: var(--sp-6); gap: 0; }
   .ui-pagehead .ui-select { width: 156px; }
+  html { scroll-padding-top: 92px; } @media (max-width: 860px) { html { scroll-padding-top: 180px; } }
   .sum { position: sticky; top: 0; z-index: 4; margin: var(--sp-5) 0 0; padding: 14px 0; background: var(--surface); border-bottom: 1px solid var(--line-press); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; box-sizing: border-box; min-height: 77px; }
   .sum__n { display: flex; align-items: baseline; gap: 12px; flex: 1 1 340px; } .sum b { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; font-variant-numeric: tabular-nums; } .sum p { margin: 0; color: var(--text-muted); text-wrap: pretty; } .sum p strong { color: var(--text); font-weight: var(--fw-medium); }
   .picks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .picks:empty { display: none; }
+  .picks .ui-chip { gap: 6px; padding: 0 8px 0 10px; }
   .hint { color: var(--text-muted); font-size: var(--fs-13); }
   .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; padding: var(--sp-6) 0 var(--sp-8); align-items: start; }
   .chart h2 { margin: 0 0 6px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
@@ -70,6 +72,7 @@
         <div class="charts" id="charts"></div>
         <section class="under" aria-labelledby="under-h"><div class="ui-heading"><h2 id="under-h"></h2></div><table><thead><tr><th scope="col">Class</th><th scope="col">Studio</th><th scope="col">Teacher</th><th scope="col" class="n">Classes</th><th scope="col" class="n" id="col"></th></tr></thead><tbody id="rows"></tbody></table><button class="ui-btn" id="more"></button></section>
       </div>
+      <div class="ui-empty nothing" id="failed" hidden><i data-ui-icon="alert"></i><h3>Bookings could not be loaded</h3><p>There are no figures to show yet. Your filters are kept.</p><div class="ui-empty__actions"><button class="ui-btn" id="again"><i data-ui-icon="refresh"></i>Try again</button></div></div>
       <div class="ui-empty nothing" id="nothing" hidden><i data-ui-icon="filter"></i><h3>No classes match all of this</h3><p id="why"></p><div class="ui-empty__actions" id="ways"></div></div>
     </div>
   </main>
@@ -132,7 +135,7 @@
   };
   const S = { m: 'missed', weeks: 12, on: { studio: [], part: [], day: [], teacher: [] }, open: false };
   const load = (text) => { const q = new URLSearchParams(text); if (M[q.get('show')]) S.m = q.get('show'); if (q.get('weeks') === '4') S.weeks = 4; for (const k in BY) S.on[k] = (q.get(k) ?? '').split('.').filter(Boolean).map(Number).filter((i) => BY[k].names[i]); };
-  load({ narrowed: 'part=0&studio=1', 'too-few': 'teacher=5', 'nothing-matches': 'studio=2&day=6' }[ui.state] ?? location.search);
+  load({ narrowed: 'part=0&studio=1', 'load-failed': 'studio=1', 'too-few': 'teacher=5', 'nothing-matches': 'studio=2&day=6' }[ui.state] ?? location.search);
   const keep = () => { const q = new URLSearchParams(location.search); q.delete('state'); q.set('show', S.m); q.set('weeks', S.weeks); for (const k in BY) S.on[k].length ? q.set(k, S.on[k].join('.')) : q.delete(k); try { history.replaceState(null, '', `?${q}`); } catch { /* opened as a file */ } };
 
   const everything = () => D.between(D.addDays(Y, 1 - 7 * S.weeks), Y);
@@ -140,7 +143,9 @@
   // The rows are made once and then only changed, so that a bar moves and the pressed one keeps the focus.
   $('charts').innerHTML = Object.entries(BY).map(([k, b]) => `<section class="chart" data-k="${k}" aria-labelledby="c-${k}"><h2 id="c-${k}">${b.title}</h2><div role="group" aria-labelledby="c-${k}">${b.names.map((n, i) => `<button class="row" aria-pressed="false" data-i="${i}"><span class="ui-truncate" title="${esc(n)}">${esc(n)}</span><span class="track"><i class="all"></i><i class="now"></i><i class="tick"></i></span><span class="n"></span></button>`).join('')}</div></section>`).join('') + '<p class="key" id="key" style="margin:0"></p>';
 
+  let off = ui.state === 'load-failed';
   function draw() {
+    $('failed').hidden = !off; document.querySelector('.sum').hidden = off; $('measure').hidden = off; $('weeks').closest('.ui-select').hidden = off; if (off) { $('body').hidden = $('nothing').hidden = true; return; }
     const rows = everything(), hit = match(rows), m = M[S.m], picked = Object.keys(BY).flatMap((k) => S.on[k].map((i) => [k, i])), any = picked.length > 0;
     document.querySelectorAll('[data-m]').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.m === S.m); }); $('weeks').value = S.weeks;
     const few = hit.length > 0 && hit.length < FEW;
@@ -149,10 +154,12 @@
     $('picks').innerHTML = any ? picked.map(([k, i]) => `<button class="ui-chip" data-k="${k}" data-i="${i}" aria-label="Remove ${esc(BY[k].names[i])}">${esc(BY[k].names[i])}${ui.icon('x', 'sm')}</button>`).join('') + '<button class="ui-btn ui-btn--ghost ui-btn--sm" id="clear">Clear all</button>' : '<span class="hint">Press any bar to filter.</span>';
     $('body').hidden = !hit.length; $('nothing').hidden = hit.length > 0; if (!hit.length) return none(picked, rows);
 
+    // Shares are compared across the four charts, so they all have one scale. Amounts keep a scale for each chart.
+    const share = (l) => (l.length >= FEW ? m.val(l) : 0), top = m.rate ? Math.max(0.001, ...Object.entries(BY).flatMap(([k, b]) => { const here = match(rows, k); return b.names.flatMap((_, i) => [share(rows.filter((r) => b.of(r) === i)), share(here.filter((r) => b.of(r) === i))]); })) : 0;
     for (const [k, b] of Object.entries(BY)) {
       const box = document.querySelector(`.chart[data-k="${k}"]`), here = match(rows, k); box.classList.toggle('has-pick', S.on[k].length > 0);
       const g = b.names.map((_, i) => ({ all: rows.filter((r) => b.of(r) === i), now: here.filter((r) => b.of(r) === i) })), sure = (l) => l.length >= FEW;
-      const max = Math.max(...g.flatMap((x) => (m.rate ? [sure(x.now) ? m.val(x.now) : 0, sure(x.all) ? m.val(x.all) : 0] : [m.val(x.all)])), 0.001);
+      const max = m.rate ? top : Math.max(...g.map((x) => m.val(x.all)), 0.001);
       g.forEach((x, i) => {
         const el = box.querySelector(`[data-i="${i}"]`), on = S.on[k].includes(i), empty = !x.now.length, vague = !!m.rate && !empty && !sure(x.now), v = m.val(x.now), w = (n) => `${Math.min(100, n / max * 100)}%`;
         el.setAttribute('aria-pressed', on); if (empty && !on) el.setAttribute('aria-disabled', true); else el.removeAttribute('aria-disabled'); el.classList.toggle('is-few', vague);
@@ -182,6 +189,7 @@
   $('ways').onclick = (e) => { const b = e.target.closest('[data-drop]'); if (b) { S.on[b.dataset.drop] = []; changed(); home(); } };
   $('measure').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b && b.dataset.m !== S.m) { S.m = b.dataset.m; S.open = false; changed(); } });
   $('weeks').onchange = () => { S.weeks = +$('weeks').value; S.open = false; changed(); };
+  $('again').onclick = () => { $('again').setAttribute('aria-disabled', true); $('again').lastChild.textContent = 'Trying again'; setTimeout(() => { off = false; draw(); home(); ui.say('Bookings are loaded'); }, 1200); };
   $('more').onclick = () => { S.open = !S.open; draw(); if (!S.open) $('under-h').scrollIntoView({ block: 'nearest' }); };
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('clear')) { for (const k in BY) S.on[k] = []; changed(); if (document.activeElement === document.body) home(); } });
   draw();

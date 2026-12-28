@@ -4,7 +4,7 @@
 The rules stand under the field and tick themselves off as you type.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: New passwords, and any single value that must meet three or more rules.
 - Avoid when: One or two simple limits: a line of help under the field does it.
@@ -84,3 +84,11 @@ The same order. The rules sit right under the field, so both are in view above t
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md): The message appears under a field when you leave it, and goes once it is right.
 - [Cross-field validation](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-between-fields.md): When two fields clash, one message joins them and offers a fix on either side.
 - [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md): Let someone create an account and start using the product quickly.
+
+## Tested by agents, not by people
+
+- Feel: You know the rules before you start and watch them get done as you type.
+- Reached 8 of 8 goals, 1.5 presses on average, ease 6.8 of 7
+- Easy: The distance to each rule is spelled out, also what to take out; No red while still typing the first time
+- Hard: Takes about half the first phone screen for one field; Only works when one value has several rules
+- Verdict: ship

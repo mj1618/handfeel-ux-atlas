@@ -23,6 +23,7 @@
   /* The window */
   .form .ui-dialog__body { padding-top: var(--sp-4); gap: var(--sp-5); }
   .echo { min-height: 18px; }
+  #datebox ~ .ui-error:not(#date-err) { display: none; } /* the date box has a message of its own; this form shows one, not two */
   .echo.is-warn { color: var(--warn); }
   /* The question takes the place of the buttons, so the window keeps its size and the typed words stay in sight */
   .foot { position: sticky; bottom: 0; background: inherit; border-radius: inherit; }
@@ -62,7 +63,7 @@
       <div class="ui-fields">
         <div class="ui-field is-half is-keep">
           <label class="ui-label" for="date">Due date</label>
-          <div class="ui-control" id="datebox" data-ui-date><input class="ui-input" id="date" placeholder="Like 14 mar" enterkeyhint="next" aria-describedby="date-say date-err"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div>
+          <div class="ui-control" id="datebox" data-ui-date><input class="ui-input" id="date" placeholder="Like 14 Mar" enterkeyhint="next" aria-describedby="date-say date-err"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div>
           <p class="ui-error" id="date-err" hidden></p>
           <p class="ui-help echo" id="date-say"></p>
         </div>
@@ -110,7 +111,8 @@
     if (typed()) return asking(true);
     ui.close(dlg);
   }
-  $('open').onclick = (e) => { clear(); ui.open(dlg, e.currentTarget); };
+  let openedAt = 0;
+  $('open').onclick = (e) => { clear(); ui.open(dlg, e.currentTarget); openedAt = performance.now(); };
   $('x').onclick = $('cancel').onclick = leave;
   $('keep').onclick = () => asking(false);
   $('toss').onclick = () => { if (performance.now() - asking.at < 400) return; clear(); // the second press of a double-click is not an answer
@@ -118,7 +120,7 @@
   dlg.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !dlg.querySelector('.ui-popover:popover-open')) { e.preventDefault(); leave(); } });
   dlg.addEventListener('cancel', (e) => { if (e.target === dlg) { e.preventDefault(); leave(); } });
   let outside = false; const isOut = (e) => { const r = dlg.getBoundingClientRect(); return e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom); };
-  dlg.addEventListener('pointerdown', (e) => { outside = isOut(e); });
+  dlg.addEventListener('pointerdown', (e) => { outside = isOut(e) && performance.now() - openedAt > 400; }); // not the second press of a double-click on the button
   dlg.addEventListener('click', (e) => { if (outside && isOut(e)) leave(); });
   // Going back to a field is an answer too
   $('fields').addEventListener('focusin', () => asking(false, false));
@@ -134,7 +136,7 @@
   const number = () => +f.dist.value.trim().replace(',', '.').replace(/\s*h(ours?)?$/i, '');
   const checks = {
     name: () => (f.name.value.trim() ? '' : 'Give the task a name'),
-    date: () => { const d = date.parse(f.date.value); return !f.date.value.trim() ? 'Pick a date' : !d ? 'Write it like 14 mar' : d < date.today() ? 'That day has passed' : ''; },
+    date: () => { const d = date.parse(f.date.value); return !f.date.value.trim() ? 'Pick a date' : !d ? (/^\d{1,2}[\s./-]*([a-z]{3,}|\d{1,2})$/i.test(f.date.value.trim()) ? 'That date does not exist' : 'Write it like 14 Mar') : d < date.today() ? 'That day has passed' : ''; },
     dist: () => { const n = number(); return !f.dist.value.trim() ? 'How many hours?' : !(n > 0) ? 'Use a number, like 10' : n > 400 ? 'That is over 400 hours' : ''; },
   };
   for (const [k, i] of Object.entries(f)) i.addEventListener('input', () => { if (i.getAttribute('aria-invalid') && !checks[k]()) fault(k); });
@@ -146,10 +148,11 @@
   }
   $('datebox').addEventListener('ui:change', () => { if (!checks.date()) fault('date'); echo(); });
   f.date.addEventListener('input', echo);
+  // A date nobody can read is said on leaving the field, because it cannot become right by itself
+  dlg.addEventListener('change', (e) => { if (e.target !== f.date || !f.date.value.trim() || date.parse(f.date.value)) return; f.date.setAttribute('aria-describedby', 'date-say date-err'); fault('date', checks.date()); echo(); });
 
   form.addEventListener('submit', (e) => {
     e.preventDefault(); if (saving) return;
-    document.querySelectorAll('#datebox ~ .ui-error:not([id^="date"])').forEach((x) => { x.hidden = true; }); // one message for the date, not two
     const bad = Object.keys(f).filter((k) => { const t = checks[k](); fault(k, t); return t; });
     if (bad.length) return f[bad[0]].focus();
     saving = true; $('failed').hidden = true; $('fields').inert = true; $('cancel').disabled = $('x').disabled = true;

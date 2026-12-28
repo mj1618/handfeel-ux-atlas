@@ -4,7 +4,7 @@
 Click a row to unfold its details underneath, without leaving the table.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Records with five to twenty extra facts that matter for some of the rows
 - Avoid when: The details fill a screen or have their own actions; open a page or a side panel
@@ -81,3 +81,12 @@ Rows are list items with the arrow at the right edge. The three parts stand unde
 
 - [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
 - [Simple table with clickable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/read-and-open.md): A plain table with few columns. Click anywhere in a row to open that record.
+
+## Tested by agents, not by people
+
+- Feel: Reading more never costs the place in the list; a few open rows make the list long
+- Reached 4 of 10 goals, 0.7 presses on average, ease 3.5 of 7
+- Easy: The details open under the row and close with the same press; Several can be open, one below the other
+- Hard: On a phone one open row fills most of the screen
+- Still open: No sorting in this option
+- Verdict: ship

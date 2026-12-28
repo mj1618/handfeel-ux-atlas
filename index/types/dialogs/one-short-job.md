@@ -4,12 +4,12 @@
 A small window with a few fields and one button that saves.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Quick adds and edits from a list: a task, a customer, a new name.
-- Avoid when: There are more than about six fields, or people must look something up on the page.
+- Avoid when: There are more than about six fields, or people must look something up on the page while they fill it in.
 - Gains: People stay in their list and see the new row appear; One clear job; Quick with the keyboard alone
-- Costs: The page behind cannot be used; Typed text can be lost, so closing needs care; No address: a reload loses it
+- Costs: The page behind cannot be used: looking something up means throwing away what was typed; Typed text can be lost, so closing needs care; No address: a reload loses it
 - Seen in: Atlassian Design System (modal dialog), IBM Carbon (transactional modal)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/one-short-job.html (add `?state=open`, `?state=filled`, `?state=error`, `?state=saving`, `?state=failed`, `?state=unsaved`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-short-job.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-short-job-phone.jpg)
@@ -32,7 +32,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Fields are checked when Add task is pressed, not before. All errors show at once and the cursor goes to the first one. Each message then goes as soon as its field is right.
+- Fields are checked when Add task is pressed. Only a date that cannot be read is reported earlier, on leaving the field. All errors show at once and the cursor goes to the first one. Each message goes as soon as its field is right. One field never shows two messages.
 - Cancel, the cross, Escape and a click outside all follow one rule: nothing typed, it closes; something typed, it asks once.
 - The question replaces the buttons in the footer: "Discard what you typed?" with Keep editing and Discard. No second dialog, and the text stays visible.
 - Keep editing stands where Cancel was, and Discard ignores clicks for the first 400 ms. So a double-click on Cancel loses nothing.
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - After 3 seconds of saving the footer says "Still adding. The connection is slow."
 - If saving fails, everything typed stays. The message appears above the buttons and the button says Try again.
 - The dialog always opens empty.
+- A click outside does nothing for the first 400 ms after opening, so a double-click on the button does not close the dialog again.
 
 ## States
 
@@ -73,7 +74,7 @@ A sheet from the bottom edge, full width, with two equal 40 px buttons. It moves
 ## Wording
 
 - Title and button use the same verb: Add task, Add task.
-- Errors say what to do: "Give the task a name", "Pick a date", "That day has passed", "Use a number, like 10".
+- Errors say what to do: "Give the task a name", "Pick a date", "Write it like 14 Mar", "That date does not exist", "That day has passed", "Use a number, like 10".
 
 ## The same job elsewhere
 
@@ -86,3 +87,12 @@ A sheet from the bottom edge, full width, with two equal 40 px buttons. It moves
 
 - [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
 - [Scrollable dialog with sticky footer](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/long-with-fixed-ends.md): Long text scrolls in the middle while the title and buttons stay in place.
+
+## Tested by agents, not by people
+
+- Feel: Quick and calm. Three fields, one button, and the new row shows up tinted in the right place.
+- Reached 7 of 8 goals, 3.3 presses on average, ease 6.1 of 7
+- Easy: Enter in any field saves; The question before discarding takes the place of the buttons, so the text stays in sight; Errors sit under their field and the cursor goes there
+- Hard: Looking something up on the page means losing what was typed
+- Still open: The lift above a real phone keyboard was not tested. The test browser has no on-screen keyboard.
+- Verdict: ship

@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch prompt table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the conversation: the same in every option of this type ---- */
+  .talk { display: grid; gap: var(--sp-8); align-content: start; } .talk:focus { outline: 0; }
+  .turn { display: grid; gap: var(--sp-4); align-content: start; min-width: 0; }
+  .said { justify-self: end; display: flex; align-items: center; gap: 2px; max-width: 88%; } .said p { margin: 0; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; }
+  .said .ui-btn { color: var(--text-muted); }
+  .reply { display: grid; gap: var(--sp-3); min-width: 0; line-height: 1.55; } .reply p { margin: 0; max-width: 68ch; overflow-wrap: anywhere; }
+  .reply .is-off { color: var(--text-muted); }
+  .doing { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .pairs { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; } .pairs li { display: grid; grid-template-columns: 24px minmax(0, 1fr); } .pairs li > span { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .pairs small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .pairs mark, .reply mark { padding: 0 2px; border-radius: 3px; background: color-mix(in oklab, var(--warn) 18%, var(--surface)); color: inherit; }
+  .from { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font-size: var(--fs-13); color: var(--text-muted); } .from button { border: 0; padding: 2px 0; background: none; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; min-height: 24px; } .from button:hover { text-decoration-color: currentColor; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-left: -8px; } .acts .ui-btn { color: var(--text-muted); } .acts__note { margin-left: 8px; font-size: var(--fs-13); color: var(--text-muted); }
+  .next { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .ask { display: grid; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); } .ask:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .ask textarea { display: block; width: 100%; min-height: 28px; max-height: 176px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font-size: var(--fs-16); line-height: 24px; } .ask textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .ask__foot { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; } .ask__foot > .ui-btn--ghost { min-width: 0; color: var(--text-muted); font-weight: var(--fw-regular); } .ask__foot > .ui-btn--ghost span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ask__foot > :last-child { margin-left: auto; flex: none; }
+  .under { margin: 0 0 var(--sp-2); } .under .ui-alert { flex-wrap: wrap; font-size: var(--fs-13); } .under .ui-alert__body { flex: 1 1 200px; }
+  .reads { width: min(340px, calc(100vw - 16px)); } .reads h3, .report h3, .proof h3 { margin: 0 0 var(--sp-3); font-size: var(--fs-14); font-weight: var(--fw-strong); }   .reads .ui-choice__text { gap: 0; } .reads > .ui-small { margin: var(--sp-3) 0 0; }
+  .report { width: min(340px, calc(100vw - 16px)); } .report form { display: grid; gap: var(--sp-3); } .report .ui-btn { justify-self: start; }
+  .proof { width: min(380px, calc(100vw - 16px)); } .proof blockquote { margin: 0; padding: var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); } .proof p { margin: var(--sp-3) 0 0; }
+  .find-row { min-width: 0; flex: 1; } #find-list .ui-option { height: auto; padding-block: 6px; }
+  .skip { position: fixed; left: 8px; top: 8px; z-index: 20; translate: 0 -64px; } .skip:focus { translate: 0; }
+  .to-end { position: absolute; left: 50%; bottom: calc(100% + 8px); translate: -50% 0; z-index: 2; box-shadow: var(--shadow); border-color: transparent; }
+  @media (max-width: 640px) { .from button { min-height: 44px; } }
+  /* ---- this option ---- */
+  .frame { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); height: 100dvh; background: var(--surface); } .frame.has-pane { grid-template-columns: minmax(0, 1fr) 372px; }
+  .top { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--sp-2); min-height: 60px; padding: var(--sp-2) var(--sp-4) var(--sp-2) var(--sp-6); border-bottom: 1px solid var(--line); min-width: 0; } .top h1 { margin: 0; min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .top__end { margin-left: auto; display: flex; gap: var(--sp-2); flex: none; }
+  .main { display: grid; grid-template-rows: auto auto minmax(0, 1fr); min-width: 0; min-height: 0; } .bar { display: flex; align-items: end; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-3) var(--sp-4) 0 var(--sp-6); } .bar .ui-figs { flex: none; border: 0; }
+  .run { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--sp-4); align-items: center; padding: var(--sp-3) var(--sp-4) var(--sp-3) var(--sp-6); border-block: 1px solid var(--line); background: var(--bg); } .run[hidden] { display: none; } .run p { margin: 0; } .run progress { grid-column: 1; } .run > .ui-row { grid-row: 1 / span 2; grid-column: 2; }
+  .grid { overflow: auto; min-height: 0; overscroll-behavior: contain; } .grid:focus-visible { outline-offset: -3px; }
+  .grid table { width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: var(--fs-14); } .grid th { position: sticky; top: 0; z-index: 2; height: 44px; padding: 0 var(--sp-2); background: var(--surface); border-bottom: 1px solid var(--line-press); text-align: left; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } .grid th:first-child { padding-left: var(--sp-6); } .grid th .ui-btn { width: 100%; justify-content: space-between; margin-left: -4px; } .grid th .ui-btn > span { overflow: hidden; text-overflow: ellipsis; }
+  .grid td { padding: 0; height: 52px; vertical-align: top; border-bottom: 1px solid var(--line); } .grid td.is-src { padding: 6px var(--sp-3) 6px var(--sp-6); } .grid td.is-src small, .cell small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .grid td.is-src > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 20px; } .grid td.is-max { padding: 6px var(--sp-2); text-align: right; color: var(--text-muted); font-variant-numeric: tabular-nums; } .grid th.is-max { text-align: right; }
+  .cell { display: grid; grid-template-columns: minmax(0, 1fr) 16px; gap: 0 6px; align-content: start; width: 100%; height: 100%; min-height: 52px; padding: 6px var(--sp-2); border: 0; background: none; color: var(--text); text-align: left; font-size: var(--fs-14); line-height: 20px; cursor: pointer; } .cell:hover { background: var(--wash-1); } .cell:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .cell > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .cell .ui-icon { color: var(--text-muted); margin-top: 2px; } .cell[aria-current] { box-shadow: inset 0 0 0 2px var(--accent); }
+  .cell.is-check { background: color-mix(in oklab, var(--warn) 9%, var(--surface)); } .cell.is-check .ui-icon, .cell.is-check small { color: var(--warn); } .cell.is-failed { background: color-mix(in oklab, var(--bad) 7%, var(--surface)); } .cell.is-failed .ui-icon, .cell.is-failed > span { color: var(--bad); } .cell.is-none > span, .cell.is-wait > span { color: var(--text-muted); }
+  .pane { overflow-y: auto; min-height: 0; border-left: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; } .pane[hidden] { display: none; } .pane__head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 2px; min-height: 52px; padding: 0 var(--sp-2) 0 var(--sp-5); border-bottom: 1px solid var(--line); background: var(--surface); } .pane__head h2 { flex: 1; margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); } .pane__head h2:focus { outline: 0; }
+  .pane__body { display: grid; gap: var(--sp-5); padding: var(--sp-5); flex: 1; align-content: start; } .pane__body p { margin: 0; } .pane__foot { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); background: var(--surface); } .pane textarea { min-height: 92px; font-size: var(--fs-16); line-height: 24px; } .tokens { display: flex; flex-wrap: wrap; gap: 6px; } .src { display: grid; gap: 2px; } .src b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-regular); }
+  .saved { display: flex; align-items: center; gap: 6px; margin: -8px 0 -4px; font-size: var(--fs-13); color: var(--text-muted); } .saved span { flex: 1; }
+  .ui-toasts { right: auto; left: var(--sp-6); }
+  .lang { display: none; } .out { width: min(340px, calc(100vw - 16px)); display: none; gap: var(--sp-3); } .out:popover-open { display: grid; } .out p { margin: 0; }
+  @media (max-width: 1100px) and (min-width: 721px) { .frame.has-pane { grid-template-columns: minmax(0, 1fr) 340px; } }
+  @media (max-width: 720px) {
+    .frame.has-pane { grid-template-columns: minmax(0, 1fr); } .pane { position: fixed; inset: 0; z-index: 10; border: 0; } .top { padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-4); } .bar { display: grid; gap: var(--sp-2); padding: var(--sp-2) var(--sp-4) var(--sp-3); } .bar .ui-figs { margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); overflow-x: auto; } #add { display: none; } .run { padding-inline: var(--sp-4); }
+    .lang { display: flex; } .lang button { flex: 1; } .grid table { min-width: 0; display: block; } .grid thead { display: none; } .grid tbody { display: block; } .grid tr { display: grid; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); } .grid td { display: block; height: auto; border: 0; } .grid td.is-src { padding: 4px var(--sp-4) 0; color: var(--text-muted); font-size: var(--fs-13); } .grid td.is-src small { display: none; } .grid td.is-max, .grid td[data-col]:not(.is-shown) { display: none; } .cell { min-height: 44px; padding: 6px var(--sp-4); }
+    .is-doubts td[data-col]:not(:has(.is-check, .is-failed)) { display: none; } .grid.is-doubts td[data-col]:has(.is-check, .is-failed) { display: block; } .is-doubts td[data-col]::before { content: attr(data-name); display: block; padding: 0 var(--sp-4); font-size: var(--fs-13); color: var(--text-muted); } .main:has(.is-doubts) .lang { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="ui-btn skip" href="#grid">Skip to the table</a>
+<div class="frame has-pane" id="frame">
+  <header class="top"><h1 class="ui-truncate">New products, January</h1><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="tables" aria-label="Other tables"><i data-ui-icon="chevron-down sm"></i></button><div class="top__end"><button class="ui-btn" id="export"><i data-ui-icon="download"></i>Export</button></div></header>
+  <main class="main"><div class="bar"><div class="ui-figs" role="tablist" aria-label="Products" id="figs"></div><div class="ui-segment lang" role="group" aria-label="Column" id="lang"></div><button class="ui-btn ui-btn--sm" id="add" style="margin-bottom:8px"><i data-ui-icon="plus sm"></i>Add a question</button></div>
+    <div class="run" id="run" hidden></div>
+    <div class="grid" id="grid" tabindex="-1"></div></main>
+  <aside class="pane" id="pane" aria-label="Details" hidden></aside>
+</div>
+<div class="ui-menu" id="tables" popover aria-label="Other tables"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Find a table" aria-label="Find a table"></label><div role="menu" aria-label="Tables"><button class="ui-menu__item" aria-checked="true" role="menuitemradio"><i data-ui-icon="check"></i><span class="ui-two"><span>New products, January</span><small>120 rows, today</small></span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span class="ui-two"><span>Photo captions, winter catalogue</span><small>340 rows, 18 Dec</small></span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span class="ui-two"><span>Reviews by topic</span><small>64 rows, 9 Dec</small></span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span class="ui-two"><span>New products, October</span><small>96 rows, 11 Nov 2025</small></span></button></div><p class="ui-menu__none" hidden>No table by that name</p></div>
+<div class="ui-popover out" id="out" popover role="dialog" aria-label="Export"><p id="out-text"></p><div class="ui-row ui-row--wrap" id="out-do"></div></div>
+<div class="ui-popover reads" id="reads" popover aria-labelledby="reads-h"><h3 id="reads-h">What it can read</h3><div class="ui-choices" id="reads-list"></div><p class="ui-small ui-muted">It cannot see your mail, other customers or the web. It changes nothing until you say so.</p></div>
+<div class="ui-popover report" id="report" popover aria-labelledby="report-h"><h3 id="report-h">What is wrong with it?</h3><form><div class="ui-choices"><label class="ui-choice"><input class="ui-radio" type="radio" name="wrong" value="Wrong word" checked><span>A wrong word or number</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="wrong" value="Wrong meaning"><span>The meaning changed</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="wrong" value="Left out"><span>Something is left out</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="wrong" value="Made up"><span>It is not in the source</span></label></div><div class="ui-field"><label class="ui-label" for="report-n">Which sentence, and what should it say? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="report-n" rows="2"></textarea></div><button class="ui-btn">Report it</button></form></div>
+<div class="ui-popover proof" id="proof" popover aria-labelledby="proof-h"><h3 id="proof-h"></h3><blockquote></blockquote><p class="ui-small ui-muted"></p></div>
+<dialog class="ui-dialog ui-dialog--command" id="find" aria-label="Find an earlier chat"><div class="ui-command"><div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="find-in" type="search" role="combobox" aria-expanded="true" aria-controls="find-list" aria-label="Find an earlier chat" placeholder="Search titles and messages" autocomplete="off" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-listbox" id="find-list" role="listbox" aria-label="Chats"></div><div class="ui-command__foot" id="find-foot" role="status"></div></div></dialog>
+<script>
+  /* ---- the business: Northgate Home, an online shop for kitchen and table. The same in every option of this type. ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ico = (n, s) => `${ui.icon(n, s)}`;
+  /* The returns section of the terms: as the terms say it, in plain words, short */
+  const CHAPTER = [
+    ['The buyer may withdraw from the purchase within 14 days of delivery without giving a reason.', 'You can send anything back within 14 days of delivery. You do not have to say why.', 'Send anything back within 30 days. No reason needed.'],
+    ['Goods shall be returned in resaleable condition and, where available, in the original packaging.', 'Please send it back unused and, if you still have it, in the box it came in.', 'Unused, and in its box if you still have it.'],
+    ['Notice of withdrawal shall be given in the customer account or in writing.', 'Tell us before you send it: press Return in your order, or write us an email.', 'Press Return in your order first, or email us.'],
+    ['The cost of returning the goods shall be borne by the buyer unless the goods are defective or were delivered in error.', 'You pay the postage, unless the item is faulty or not what you ordered. Then we pay it.', 'You pay the postage. If the item is faulty or wrong, we do.'],
+    ['Exchanges are subject to the same period of 14 days.', 'You can also swap an item for another size or colour within 14 days.', 'Swap the size or colour within 30 days.'],
+    ['The purchase price shall be refunded by the original means of payment within five working days of receipt.', 'We pay your money back within 5 working days of getting the item, the same way you paid.', 'Money back within 5 working days, the way you paid.'],
+    ['Goods made to order or personalised are excluded from the right of withdrawal.', 'We cannot take back items that were made just for you, such as engraved mugs.', 'Items made for you cannot come back.'],
+    ['Damage in transit shall be reported within 48 hours of delivery.', 'If something arrives broken, please tell us within 2 days of delivery.', 'Arrived broken? Tell us within 2 days.'],
+  ];
+  const policy = (kind) => Array.isArray(kind) ? kind : CHAPTER.map((c) => kind === 'short' ? c[2] : kind === 'days' ? c[1].replace('14 days', '30 days') : c[1]);
+  const wordsIn = (kind) => policy(kind).join(' ').split(' ').length;
+  const SOURCES = {
+    terms: { name: 'Terms of sale 2026.pdf', sub: '12 pages', on: true, at: 'section 7', quote: 'The buyer may withdraw from the purchase within 14 days of delivery without giving a reason.', note: 'Page 6, section 7, “Returns”, first sentence.' },
+    settings: { name: 'Shop settings', sub: 'Returns, refunds and postage', on: true, at: 'return period', quote: 'Return period: 30 days. Refund: 5 working days. Return postage: paid by the customer.', note: 'Changed on 11 December by Odile.' },
+    order: { name: 'Order 2291', sub: 'Kettle and 2 mugs, delivered', on: true, at: 'items and messages', quote: '27 December, 6:12 pm: “The kettle is too big for my kitchen. How do I send it back?”', note: 'As it was this morning at 9:05.' },
+  };
+  const ASKS = { rewrite: 'Rewrite the returns section of our terms in plain words.', days: 'Use 30 days', short: 'Make it shorter', summary: 'Summarise order 2291', mail: 'Write a reply to the customer of order 2291', faq: 'How long can customers return an item?' };
+  const kindOf = (q) => /mail|write to|a reply|letter/i.test(q) ? 'mail' : /short|brief|trim/i.test(q) ? 'short' : /30 days/i.test(q) && !/rewrite/i.test(q) ? 'days' : /summar|status|what happened/i.test(q) ? 'summary' : /how long|how many days|return period/i.test(q) ? 'faq' : /rewrite|plain|returns (section|policy)/i.test(q) ? 'rewrite' : 'unknown';
+  /* What each question is answered with: what it does first, what it needs, blocks of text, where it comes from, what to ask next */
+  const ANSWERS = {
+    rewrite: { doing: 'Reading Terms of sale 2026.pdf, section 7', needs: 'terms', made: 'first', from: ['terms', 'settings'], next: ['days', 'short'], blocks: [['p', 'Here is the returns policy in plain words, 8 sentences.'], ['pairs', 'first'], ['p', '**One number to check.** The terms say 14 days, but your shop settings say 30 days. I wrote 14 days in sentences 1 and 5.']] },
+    days: { doing: 'Changing sentences 1 and 5', made: 'days', from: ['settings'], next: ['short'], blocks: [['p', 'Done. Sentences 1 and 5 now say 30 days. The other 6 are as they were. The terms themselves still say 14 days.'], ['pairs', 'days']] },
+    short: { doing: 'Shortening 8 sentences', made: 'short', from: ['terms', 'settings'], next: [], blocks: [['p', `Shorter, and with the 30 days from your shop settings: ${wordsIn('short')} words, it was ${wordsIn('first')}.`], ['pairs', 'short']] },
+    summary: { doing: 'Reading order 2291', needs: 'order', from: ['order'], next: ['mail'], blocks: [['p', '**It was delivered on 21 December, and the customer wants to send the kettle back.**'], ['p', 'Jonas Albrecht bought a kettle and 2 mugs for $118.00 and paid by card.'], ['p', 'Still open: he asked on 27 December how to return the kettle, and nobody has answered yet.']] },
+    mail: { doing: 'Reading order 2291 and the shop settings', needs: 'order', from: ['order', 'settings'], next: [], blocks: [['p', 'A draft. I have not sent it, and I cannot send mail.'], ['p', 'Hello Jonas,'], ['p', 'you can send the kettle back until 20 January. Open your order, press Return and print the label. The postage is yours to pay.'], ['p', 'Once the kettle is here, you get $69.00 back within 5 working days, on the card you paid with.'], ['p', 'Kind regards, Northgate Home']] },
+    faq: { doing: 'Reading the shop settings', needs: 'settings', from: ['settings', 'terms'], next: ['rewrite'], blocks: [['p', '**30 days from delivery, as your shop settings say.**'], ['p', 'Section 7 of the terms still says 14 days. One of the two should be changed.']] },
+    unknown: { doing: 'Looking through what it can read', from: [], next: ['rewrite', 'summary'], blocks: [['p', 'I could not find an answer to that in what I can read here, so I would only be guessing.'], ['p', 'Name the file or the order it is about, or switch on another source under the box.']] },
+  };
+  /* ---- 400 earlier chats ---- */
+  const today = ui.date.today();
+  const CHATS = (() => {
+    const items = ['Kettle', 'Oak bread board', 'Linen apron', 'Stoneware mug', 'Cast iron pan', 'Tea towel set', 'Glass carafe', 'Salad bowl', 'Pepper mill', 'Cake tin'];
+    const jobs = [['product text', 'Write a product text for the'], ['reviews in short', 'Summarise the reviews of the'], ['shorter title', 'Shorten the title of the'], ['care instructions', 'Write care instructions for the'], ['newsletter', 'Write a newsletter about the'], ['photo captions', 'Write captions for the photos of the'], ['questions and answers', 'Collect the usual questions about the'], ['price tag text', 'Write a price tag for the'], ['reply about a late parcel', 'Reply to a customer who waits for the'], ['reply about a broken item', 'Reply to a customer with a broken'], ['gift card text', 'Write a gift card text for the']];
+    const list = [
+      { id: 'returns', title: 'Returns policy in plain words', cust: 'Shop pages', first: ASKS.rewrite, day: 0, time: '9:05 am', turns: [{ q: ASKS.rewrite, kind: 'rewrite' }] },
+      { id: 'weekly', title: 'Reviews: what is new this week', cust: 'All products', first: 'Nobody asked for this. It runs every Monday at 7:00.', day: 0, time: '7:00 am', auto: true, turns: [{ auto: true, q: '', past: '14 new reviews, 4.6 stars on average. Three people say that the lid of the kettle is hard to open. Nothing else came up more than once.' }] },
+      { id: 'c1', title: 'Who pays the postage for a returned gift?', cust: 'Shop pages', first: 'Who pays the postage when somebody returns a gift?', day: -4, time: '3:48 pm', past: 'The customer, unless the item is faulty or not what was ordered. The shop settings and section 7 of the terms agree on that.' },
+      { id: 'c2', title: 'Reply to a café that wants 40 mugs with its name on them before the opening on 22 January', cust: 'Order 2288', first: 'Write a friendly reply to the café: 40 engraved mugs are possible, but not before 22 January.', day: -4, time: '11:20 am', past: 'Here is a reply of 60 words. It confirms 40 mugs for Friday 22 January and says that engraved mugs cannot be returned.' },
+      { id: 'c3', title: 'Kettle, product text', cust: 'Kettle', first: 'Write a product text for the kettle, 60 words.', day: -5, time: '4:15 pm' },
+    ];
+    for (let i = 0; list.length < 400; i++) { const [t, ask] = jobs[(i * 7 + 3) % 11], c = items[(i * 3 + 2) % 10]; let day = -6 - Math.floor(i * .92); while ([0, 6].includes(ui.date.addDays(today, day).getDay())) day--; list.push({ id: `p${i}`, title: `${c}, ${t}`, cust: /reply/.test(t) ? `Order ${2269 - i * 3}` : 'Products', first: `${ask} ${c.toLowerCase()}.`, day, time: `${1 + i % 5}:${String((i * 13) % 60).padStart(2, '0')} pm` }); }
+    list.forEach((c) => { c.turns ??= [{ q: c.first, past: c.past ?? `Done, ${40 + (c.title.length * 37) % 160} words. You copied the text the same day.` }]; });
+    return list;
+  })();
+  const chat = (id) => CHATS.find((c) => c.id === id);
+  const monthOf = (d) => `${ui.date.MONTHS[d.getMonth()]}${d.getFullYear() === today.getFullYear() ? '' : ` ${d.getFullYear()}`}`;
+  const groupOf = (c) => c.pinned ? 'Pinned' : c.day === 0 ? 'Today' : c.day === -1 ? 'Yesterday' : c.day >= -7 ? 'Last 7 days' : monthOf(ui.date.addDays(today, c.day));
+  const whenOf = (c) => c.day === 0 ? c.time : ui.date.text(ui.date.addDays(today, c.day), ui.date.addDays(today, c.day).getFullYear() !== today.getFullYear());
+  const snippet = (c, q) => { const texts = [c.first, ...c.turns.flatMap((t) => [t.q ?? '', t.past ?? ''])]; return texts.find((t) => q.split(/\s+/).some((w) => t.toLowerCase().includes(w.toLowerCase()))) ?? c.first; };
+  const searchChats = (q, list = CHATS) => list.filter((c) => ui.matches([c.title, c.cust, c.first, ...c.turns.map((t) => `${t.q ?? ''} ${t.past ?? ''}`)].join(' '), q)).sort((a, b) => ui.matches(b.title, q) - ui.matches(a.title, q) || b.day - a.day);
+  /* The search window: titles and messages, newest first, title hits before message hits */
+  function findChats(pick, list = CHATS) {
+    const input = $('#find-in'), box = $('#find-list');
+    const draw = () => {
+      const q = input.value.trim(), all = q ? searchChats(q, list) : list, some = all.slice(0, 50);
+      box.innerHTML = some.map((c) => `<div class="ui-option" role="option" data-id="${c.id}"><i data-ui-icon="${c.auto ? 'clock' : 'chat'}"></i><span class="ui-two find-row"><span>${ui.mark(c.title, q)}</span><small>${ui.mark(q && !ui.matches(c.title, q) ? snippet(c, q) : c.cust, q)}</small></span><span class="ui-option__end ui-num">${whenOf(c)}</span></div>`).join('') || `<div class="ui-empty"><h3>No chat has “${esc(q)}”</h3><p>Try a product, an order number or a word from the text.</p></div>`;
+      $('#find-foot').textContent = all.length > 50 ? `Newest 50 of ${all.length}. Type to narrow it down.` : `${all.length} ${all.length === 1 ? 'chat' : 'chats'}`;
+      findChats.nav.refresh();
+    };
+    findChats.pick = pick; findChats.nav ??= ui.listbox(input, box, { pick: (o) => { ui.close('find'); findChats.pick(o.dataset.id); } });
+    input.oninput = draw; input.value = ''; ui.open('find', document.activeElement); draw();
+  }
+  /* ---- one conversation ----
+     o.box: where the turns go, o.ask: where the box to type in goes, o.scroller: what scrolls, o.card(turn): shows a made text in another way, o.on(event, turn) */
+  const rich = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  function Talk(o) {
+    const me = { chat: null, busy: null, limit: false, offline: false, queued: '', reads: o.reads ?? ['terms', 'settings', 'order'] }; let timer = 0, lastTurn = null;
+    const total = (t) => blocksOf(t).reduce((n, b) => n + (b[0] === 'pairs' ? policy(b[1]).join(' ') : b[1]).split(' ').length, 0);
+    const blocksOf = (t) => t.past ? [['p', t.past]] : t.kind === 'missing' ? [['p', `I cannot read ${SOURCES[t.missing].name}, because it is ${me.reads.includes(t.missing) ? 'switched off for this chat' : 'not among the files here'}. Without it I would be guessing.`]] : (t.blocks ?? ANSWERS[t.kind].blocks);
+    const body = (t) => {
+      let left = t.status === 'done' ? Infinity : t.n; const out = [];
+      for (const [k, v] of blocksOf(t)) {
+        if (left <= 0) break;
+        if (k === 'pairs' && o.card && !t.plain) { out.push(o.card(t, left)); left -= policy(v).join(' ').split(' ').length; continue; }
+        if (k === 'pairs') { const rows = []; policy(v).forEach((s, i) => { if (left <= 0) return; const w = s.split(' '), all = left >= w.length; let text = esc(w.slice(0, left).join(' ')); text = text.replace('14 days', '<mark>14 days</mark>'); rows.push(`<li><span>${i + 1}</span><div>${text}${all ? `<small>${esc(CHAPTER[i][0])}</small>` : ''}</div></li>`); left -= w.length; }); out.push(`<ol class="pairs">${rows.join('')}</ol>`); }
+        else { const w = v.split(' '); let text = w.slice(0, left).join(' '); if ((text.match(/\*\*/g) ?? []).length % 2) text += '**'; out.push(`<p>${rich(text)}</p>`); left -= w.length; }
+      }
+      return out.join('');
+    };
+    const turnHtml = (t, i) => {
+      const last = i === me.chat.turns.length - 1, a = { from: [], next: [], ...ANSWERS[t.kind], ...(t.from && { from: t.from }), ...(t.next && { next: t.next }), ...(t.doing && { doing: t.doing }) }, st = t.status;
+      const q = t.auto ? `<p class="ui-small ui-muted" style="margin:0">${ico('clock', 'sm')} Nobody asked for this. It runs every Monday at 7:00. <button class="ui-btn ui-btn--link" data-do="stop-auto">${t.stopped ? 'Start it again' : 'Stop it running'}</button></p>` : `<div class="said">${me.readOnly ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-do="edit" data-ui-tip="Change and ask again"><i data-ui-icon="edit sm"></i></button>`}<p>${esc(t.q)}</p></div>`;
+      let after = '';
+      if (st === 'done') {
+        after = `${o.extra?.(t, last) ?? ''}${a.from.length ? `<div class="from">From ${a.from.map((s) => `<button type="button" data-proof="${s}">${esc(SOURCES[s].name)}, ${SOURCES[s].at}</button>`).join('')}</div>` : ''}
+        <div class="acts"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-do="copy" data-ui-tip="Copy"><i data-ui-icon="copy sm"></i></button>${t.auto || me.readOnly ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-do="again" data-ui-tip="Answer again"><i data-ui-icon="refresh sm"></i></button>`}${t.reported ? `<span class="acts__note">Reported: ${esc(t.reported.toLowerCase())}. Odile looks at these. <button class="ui-btn ui-btn--link" data-do="unreport">Take it back</button></span>` : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="report"><i data-ui-icon="flag sm"></i>Report a mistake</button>`}</div>
+        ${last && t.kind === 'missing' ? `<div class="next"><button class="ui-btn" data-do="allow">${me.reads.includes(t.missing) ? 'Switch on' : 'Add'} ${esc(SOURCES[t.missing].name)}</button></div>` : ''}${last && a.next.length && !me.limit && !t.moved ? `<div class="next">${a.next.map((n) => `<button class="ui-btn ui-btn--sm" data-ask="${n}">${esc(o.short?.[n] ?? (n === 'rewrite' ? 'Rewrite the returns section' : ASKS[n]))}</button>`).join('')}</div>` : ''}`;
+      }
+      if (st === 'stopped') after = `<p class="is-off">You stopped it here. What is above is kept${o.card ? ', and no version was saved' : ''}.</p><div class="next"><button class="ui-btn ui-btn--sm" data-do="on">Go on writing</button><button class="ui-btn ui-btn--sm" data-do="again">Start again</button></div>`;
+      if (st === 'failed') after = `<div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">No connection</p><p>Your question is kept. Nothing was sent.</p></div><button class="ui-btn ui-btn--sm" data-do="again">Try again</button></div>`;
+      const doing = st === 'reading' || st === 'writing' ? `<div class="doing" data-doing><span class="ui-spinner"></span>${esc(st === 'reading' ? a.doing ?? 'Reading' : 'Writing')}</div>` : '';
+      return `<article class="turn" data-i="${i}" aria-label="${t.auto ? 'Made by itself' : 'Question'} ${i + 1}">${q}<div class="reply"><div class="reply" data-body>${body(t)}</div>${doing}${after}</div>${t.moved ? `<p class="moved">${esc(t.moved)}</p>` : ''}</article>`;
+    };
+    const roomFor = () => { const el = lastTurn && $(`[data-i="${me.chat.turns.indexOf(lastTurn)}"]`, o.box); if (el) el.style.minHeight = `${o.scroller.clientHeight - (o.pad ?? 48)}px`; return el; };
+    const draw = () => { o.box.innerHTML = me.chat.turns.map(turnHtml).join(''); roomFor(); drawAsk(); end(); };
+    const end = () => { const b = $('.to-end', o.ask); if (b) { const more = o.scroller.scrollHeight - o.scroller.scrollTop - o.scroller.clientHeight; const text = $(`.turn:last-child > .reply`, o.box); b.hidden = !text || text.getBoundingClientRect().bottom < o.scroller.getBoundingClientRect().bottom + 120 || more < 120; } };
+    const drawAsk = () => {
+      const f = $('form', o.ask), n = me.reads.filter((s) => SOURCES[s].on).length;
+      if (!f) {
+        o.ask.innerHTML = `<button class="ui-btn ui-btn--sm to-end" type="button" hidden>${ico('arrow-down', 'sm')}To the end</button><div class="under" data-under></div><form class="ask"><textarea rows="1" id="ask-in" aria-label="Ask or say what to change" placeholder="${esc(o.placeholder ?? 'Ask, or say what to change')}"></textarea><div class="ask__foot"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-popover="reads"><i data-ui-icon="file sm"></i><span data-reads></span></button><button class="ui-btn ui-btn--primary ui-btn--icon" data-send aria-label="Send"><i data-ui-icon="arrow-up"></i></button></div></form>`;
+        const form = $('form', o.ask), ta = $('textarea', o.ask);
+        const size = () => { ta.style.height = 'auto'; ta.style.height = `${Math.min(176, ta.scrollHeight)}px`; sendState(); };
+        ta.oninput = size; me.size = size;
+        ta.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!me.busy) form.requestSubmit(); } if (e.key === 'Escape' && me.busy) { e.preventDefault(); stop(); } };
+        form.onsubmit = (e) => { e.preventDefault(); if (me.busy) { if (Date.now() - me.since > 600) stop(); return; } const q = ta.value.trim(); if (!q || me.limit) return ta.focus(); ta.value = ''; size(); send(q); };
+        $('.to-end', o.ask).onclick = () => { const t = $('.turn:last-child > .reply', o.box); t.scrollIntoView({ block: 'end', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); setTimeout(end, 400); };
+        o.scroller.addEventListener('scroll', end, { passive: true });
+      }
+      $('[data-reads]', o.ask).textContent = n ? `Reads ${n} ${n === 1 ? 'source' : 'sources'}` : 'Reads nothing of yours';
+      $('[data-under]', o.ask).innerHTML = me.queued ? `<div class="ui-alert"><i data-ui-icon="clock"></i><div class="ui-alert__body"><p>“${esc(me.queued)}” will be sent at 3:10 pm.</p></div><button class="ui-btn ui-btn--sm" data-do="unqueue">Cancel</button></div>` : me.limit ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="clock"></i><div class="ui-alert__body"><p class="ui-alert__title">Today’s 40 answers are used</p><p>The next one is free at 3:10 pm. You can still read, copy and write.</p></div><button class="ui-btn ui-btn--sm" data-do="queue">Send at 3:10 pm</button></div>` : '';
+      sendState();
+    };
+    const sendState = () => { const b = $('[data-send]', o.ask); if (!b) return; const mode = me.busy ? 'stop' : 'send'; if (b.dataset.mode !== mode) { b.dataset.mode = mode; b.innerHTML = ico(me.busy ? 'stop' : 'arrow-up'); b.setAttribute('aria-label', me.busy ? 'Stop' : 'Send'); } b.disabled = !me.busy && me.limit; };
+    const update = (t) => { const i = me.chat.turns.indexOf(t), el = $(`[data-i="${i}"] [data-body]`, o.box); if (el) el.innerHTML = body(t); end(); };
+    function run(t, from = 0) {
+      clearTimeout(timer); clearInterval(timer); me.busy = t; me.since = Date.now(); t.n = from; t.status = 'reading'; draw(); o.on?.('start', t);
+      if (me.offline) { timer = setTimeout(() => { t.status = 'failed'; me.busy = null; me.offline = false; draw(); o.on?.('failed', t); }, 700); return; }
+      const all = total(t), step = hf.reducedMotion ? 30 : 2, gap = hf.reducedMotion ? 600 : 50;
+      timer = setTimeout(() => { t.status = 'writing'; draw(); timer = setInterval(() => { t.n += step; if (t.n >= all) { clearInterval(timer); finish(t); } else { update(t); o.on?.('tick', t); } }, gap); }, from ? 200 : 900);
+    }
+    function finish(t) { t.status = 'done'; me.busy = null; o.on?.('done', t); draw(); ui.say('The answer is ready.'); }
+    function stop() { clearTimeout(timer); clearInterval(timer); const t = me.busy; if (!t) return; me.busy = null; t.status = 'stopped'; draw(); o.on?.('stopped', t); ui.say('Stopped. What was written is kept.'); }
+    /* what kind of question it is, and whether the source it needs may be read */
+    function prepare(t) {
+      if (t.past) return; for (const k of ['blocks', 'next', 'from', 'doing', 'change', 'result', 'lines', 'why', 'missing', 'reported', 'moved']) delete t[k];
+      t.kind = t.given ?? kindOf(t.q); const need = o.needs ? o.needs(t.kind) : ANSWERS[t.kind].needs;
+      if (need && !(SOURCES[need].on && me.reads.includes(need))) { t.missing = need; t.kind = 'missing'; }
+      o.before?.(t);
+    }
+    function send(q, extra = {}) {
+      if (me.busy) stop();
+      const t = { q, n: 0, status: 'reading', given: extra.kind, ...extra }; prepare(t);
+      me.chat.turns.push(t); me.chat.day = 0; me.chat.time = '9:41 am'; lastTurn = t; run(t);
+      const el = roomFor(); if (el) o.scroller.scrollTo({ top: el.getBoundingClientRect().top - o.scroller.getBoundingClientRect().top + o.scroller.scrollTop - (o.top ?? 24), behavior: hf.reducedMotion ? 'auto' : 'smooth' }); return t;
+    }
+    function open(c) { if (me.busy) stop(); me.chat = c; lastTurn = null; c.turns.forEach((t) => { t.status ??= 'done'; t.n ??= 0; }); draw(); o.scroller.scrollTop = 0; $('.turn:last-child', o.box)?.scrollIntoView({ block: 'nearest' }); if (c.turns.length < 2) o.scroller.scrollTop = 0; end(); }
+    const text = (t) => blocksOf(t).filter((b, i, l) => b[0] === 'pairs' || !l.some((x) => x[0] === 'pairs')).map((b) => b[0] === 'pairs' ? policy(b[1]).map((s, i) => `${i + 1}. ${s}`).join('\n') : b[1].replace(/\*\*/g, '')).join('\n\n');
+    const act = (e) => {
+      const b = e.target.closest('[data-do], [data-ask], [data-proof]'); if (!b) return; const i = Number(b.closest('[data-i]')?.dataset.i), t = me.chat?.turns[i];
+      if (b.dataset.ask) return send(ASKS[b.dataset.ask]);
+      if (b.dataset.proof) { const s = SOURCES[b.dataset.proof], p = $('#proof'); $('h3', p).textContent = s.name; $('blockquote', p).textContent = s.quote; $('p', p).textContent = s.note; return ui.show(p, b); }
+      ({
+        copy() { const it = text(t); navigator.clipboard?.writeText(it).catch(() => {}); b.innerHTML = ico('check', 'sm'); ui.say('Copied'); setTimeout(() => { if (b.isConnected) b.innerHTML = ico('copy', 'sm'); }, 1600); },
+        again() { me.chat.turns.length = i + 1; lastTurn = t; prepare(t); run(t); },
+        on() { lastTurn = t; run(t, t.n); },
+        edit() { const ta = $('textarea', o.ask); ta.value = t.q; me.size(); ta.focus(); ta.select(); },
+        report() { report.turn = () => { t.reported = $('input:checked', report).value; draw(); $(`[data-i="${i}"] [data-do=unreport]`, o.box)?.focus({ preventScroll: true }); }; ui.show(report, b); },
+        unreport() { t.reported = ''; draw(); $(`[data-i="${i}"] [data-do=report]`, o.box)?.focus({ preventScroll: true }); },
+        allow() { SOURCES[t.missing].on = true; o.allow?.(t.missing); drawReads(); lastTurn = t; prepare(t); run(t); },
+        'stop-auto'() { t.stopped = !t.stopped; draw(); ui.toast(t.stopped ? 'It will not run by itself any more' : 'It runs again next Monday at 7:00'); },
+        queue() { const ta = $('textarea', o.ask); if (!ta.value.trim()) { ta.focus(); return ui.toast('Write your question first, then press it again'); } me.queued = ta.value.trim(); ta.value = ''; me.size(); drawAsk(); },
+        unqueue() { const ta = $('textarea', o.ask); ta.value = me.queued; me.queued = ''; drawAsk(); me.size(); ta.focus(); },
+      })[b.dataset.do]?.(); o.on?.(`do-${b.dataset.do}`, t);
+    };
+    o.box.addEventListener('click', act); o.ask.addEventListener('click', act);
+    const report = $('#report');
+    report.onsubmit = (e) => { e.preventDefault(); ui.hide(report); report.turn(); $('textarea', report).value = ''; };
+    const drawReads = () => { $('#reads-list').innerHTML = me.reads.map((s) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${s}"${SOURCES[s].on ? ' checked' : ''}><span class="ui-choice__text"><span>${esc(SOURCES[s].name)}</span><span class="ui-small ui-muted">${SOURCES[s].sub}</span></span></label>`).join(''); drawAsk(); };
+    $('#reads-list').onchange = (e) => { SOURCES[e.target.value].on = e.target.checked; drawAsk(); };
+    addEventListener('resize', () => { roomFor(); end(); });
+    drawAsk(); drawReads();
+    return Object.assign(me, { open, send, stop, draw, drawAsk, drawReads, run, text, focus: () => $('textarea', o.ask).focus(), fill: (q) => { const ta = $('textarea', o.ask); ta.value = q; me.size(); } });
+  }
+  /* A turn frozen halfway, for the demo states */
+  const half = (t, n, status) => Object.assign(t, { n, status });
+  /* ---- this option ---- */
+  /* 30 products in 4 colours, as the supplier writes them. Name, material, category, supplier short form, goes in the dishwasher, price */
+  const COLOURS = [['grey', 'GRY'], ['white', 'WHT'], ['dark green', 'DGRN'], ['black', 'BLK']];
+  const GOODS = `Kettle, 1.7 litres|Steel|Drinks|KETTLE ELEC SS 1.7L 2200W|no|69
+Stoneware mug, 350 ml|Stoneware|Drinks|MUG STONEW 350ML|yes|24.5
+Salad bowl, 30 cm|Oak|Serving|BOWL SALAD OAK D30|no|58
+Cast iron casserole, 4.2 litres|Cast iron|Cooking|CASSEROLE CI W/LID 4.2L|no|129
+Cast iron pan, 28 cm|Cast iron|Cooking|PAN CI D28|no|84
+Linen apron|Linen|Textiles|APRON LIN 100PCT|no|39
+Glass carafe, 1 litre|Glass|Drinks|CARAFE GLS 1L|yes|32
+Pepper mill, 18 cm|Beech|Cooking|MILL PEPPER BEECH H18|no|46
+Cake tin, 26 cm|Steel|Baking|CAKE TIN SPRF D26 STL|no|28
+Tea towels, set of 3|Cotton|Textiles|TOWEL TEA CTN 3PK|no|21
+Bread board, 40 cm|Oak|Serving|BOARD BREAD OAK 40X25|no|52
+Mixing bowl, 3 litres|Stoneware|Baking|BOWL MIX STONEW 3L|yes|36
+Teapot, 1.2 litres|Porcelain|Drinks|TEAPOT PORC 1.2L|yes|48
+Dinner plate, 27 cm|Porcelain|Serving|PLATE DIN PORC D27|yes|18
+Soup plate, 22 cm|Porcelain|Serving|PLATE SOUP PORC D22|yes|17
+Egg cups, set of 4|Porcelain|Serving|EGG CUP PORC 4PK|yes|22
+Baking dish, 32 cm|Stoneware|Baking|DISH BAKE STONEW 32X22|yes|44
+Muffin tin, 12 cups|Steel|Baking|TIN MUFFIN 12C STL|no|24
+Saucepan, 2 litres|Steel|Cooking|SAUCEPAN SS 2L|yes|62
+Colander, 24 cm|Steel|Cooking|COLANDER SS D24|yes|29
+Oven gloves, pair|Cotton|Textiles|GLOVE OVEN CTN PR|no|19
+Tablecloth, 240 cm|Linen|Textiles|TBLCLOTH LIN 140X240|no|89
+Napkins, set of 6|Linen|Textiles|NAPKIN LIN 6PK|no|42
+Water glasses, set of 6|Glass|Drinks|GLASS WATER 6PK 300ML|yes|34
+Milk jug, 250 ml|Porcelain|Drinks|JUG MILK PORC 250ML|yes|19
+Rolling pin, 43 cm|Beech|Baking|PIN ROLLING BEECH 43|no|23
+Serving tray, 45 cm|Beech|Serving|TRAY SERV BEECH 45X30|no|47
+Knife block, 5 slots|Oak|Cooking|KNIFE BLK OAK 5SL|no|56
+Butter dish|Porcelain|Serving|DISH BUTTER PORC W/LID|yes|26
+Storage jar, 1 litre|Glass|Cooking|JAR STOR GLS 1L|yes|16`.split('\n').map((l) => l.split('|'));
+  const ROWS = COLOURS.flatMap(([colour, code], k) => GOODS.map((g, i) => ({ i: k * 30 + i, en: `${g[3]} ${code}`, name: g[0], title: `${g[0]}, ${colour}`, mat: g[1], cat: g[2], dish: g[4] === 'yes' ? 'Yes' : 'No', sku: `${4101 + i}-${k + 1}`, price: Number(g[5]) })));
+  const NAMES = { title: 'Title', cat: 'Category', mat: 'Material' }, MAX = 40;
+  const ASKED = { title: 'Write a product title from {Supplier text}: name, size, colour. At most 40 characters.', cat: 'Choose one category for {Supplier text}: Cooking, Baking, Serving, Drinks or Textiles.', mat: 'Name the main material in {Supplier text}. If it does not say, leave it empty.' }, askFor = (k) => ASKED[k];
+  let cols, cells, filter, pane, run, sel, undo = null, langNow = 'title', timer = 0, left = 640, limit = false;
+  const key = (r, c) => `${r}.${c}`, cell = (r, c) => cells[key(r, c)] ??= { st: 'none', text: '' };
+  /* What the machine answers, and what makes a cell one to look at */
+  function answer(r, c) {
+    const row = ROWS[r]; if (c.kind === 'other') return { st: 'failed', text: '', why: 'The row does not say. Add what it needs, or ask in another way' };
+    if (c.kind === 'dish') return { st: 'ok', text: row.dish };
+    if ((c.kind === 'title' && r === 76) || (c.kind === 'mat' && r === 102)) return cell(r, c.id).tried ? { st: 'ok', text: row[c.kind] } : { st: 'failed', text: '', why: 'No answer after 2 tries', tried: true };
+    if (c.kind === 'title' && r === 0) return { st: 'check', text: 'Kettle, 1.5 litres, grey', why: 'The number changed: 1.7 became 1.5', fix: ['Use 1.7', row.title] };
+    if (c.kind === 'cat' && row.name.startsWith('Salad bowl')) return { st: 'check', text: 'Cooking', why: 'Two categories fit: Cooking, Serving', fix: ['Use Serving', 'Serving'] };
+    if (c.kind === 'title' && row.title.length > MAX) return { st: 'check', text: row.title, why: `${row.title.length} characters, only ${MAX} fit`, fix: ['Leave out the size', row.title.replace(/, [\d.]+ \w+/, '')] };
+    return { st: 'ok', text: row[c.kind] };
+  }
+  const rowState = (r) => { const s = cols.map((c) => cell(r, c.id).st); return s.includes('failed') ? 'failed' : s.includes('check') ? 'check' : s.some((x) => x === 'none' || x === 'wait') ? 'none' : 'done'; };
+  const count = (f) => f === 'all' ? ROWS.length : ROWS.filter((r) => rowState(r.i) === f).length;
+  const shown = () => filter === 'all' ? ROWS : ROWS.filter((r) => rowState(r.i) === filter);
+  const cellHtml = (r, c) => { const x = cell(r, c.id), cur = pane?.kind === 'cell' && sel?.r === r && sel?.c === c.id; return `<button class="cell is-${x.st}" type="button" data-r="${r}" data-c="${c.id}" tabindex="${cur || (!sel && r === shown()[0]?.i && c === cols[0]) ? 0 : -1}"${cur ? ' aria-current="true"' : ''} aria-label="${esc(`${c.name}: ${x.text || { none: 'not asked yet', wait: 'waiting', failed: 'no answer' }[x.st] || ''}${x.why ? `. ${x.why}` : ''}`)}"><span>${x.st === 'none' ? 'Not asked yet' : x.st === 'wait' ? (run?.now === r ? 'Writing' : 'Waiting') : x.st === 'failed' ? 'No answer' : esc(x.text)}</span>${x.st === 'check' || x.st === 'failed' ? ico('alert', 'sm') : x.st === 'done' ? ico('check', 'sm') : x.st === 'mine' ? ico('user', 'sm') : ''}${x.st === 'check' ? `<small>${esc(x.why)}</small>` : ''}</button>`; };
+  function drawGrid() {
+    const rows = shown(), top = $('#grid').scrollTop; $('#grid').classList.toggle('is-doubts', filter === 'check' || filter === 'failed');
+    $('#grid').innerHTML = rows.length ? `<table aria-label="Products"><colgroup><col style="width:32%"><col style="width:76px">${cols.map(() => '<col>').join('')}</colgroup><thead><tr><th scope="col">Supplier text</th><th scope="col" class="is-max">Price</th>${cols.map((c) => `<th scope="col"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-col-ask="${c.id}"${pane?.kind === 'ask' && pane.c === c.id ? ' aria-pressed="true"' : ''} aria-label="${esc(c.name)}: what is asked"><span>${esc(c.name)}</span>${ico('edit', 'sm')}</button></th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr data-row="${r.i}"><td class="is-src"><span>${esc(r.en)}</span><small>${r.sku}</small></td><td class="is-max">${ui.money(r.price)}</td>${cols.map((c) => `<td data-col="${c.id}" data-name="${esc(c.name)}"${c.id === langNow ? ' class="is-shown"' : ''}>${cellHtml(r.i, c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : `<div class="ui-empty">${ico('check-circle')}<h3>${filter === 'check' ? 'Nothing left to check' : filter === 'failed' ? 'Every product has an answer' : 'Nothing here'}</h3><p>${filter === 'check' ? 'All answers that looked doubtful have been decided.' : 'Products appear here when they fit.'}</p><div class="ui-empty__actions"><button class="ui-btn" data-all>Show all 120</button></div></div>`;
+    $('#grid').scrollTop = top;
+  }
+  function drawFigs() {
+    const f = [['all', 'All products'], ['check', 'To check'], ['failed', 'No answer'], ['done', 'Ready']];
+    $('#figs').innerHTML = f.map(([k, n]) => `<button class="ui-fig${k === 'failed' && count(k) ? ' ui-fig--bad' : ''}" role="tab" data-value="${k}" aria-selected="${filter === k}" tabindex="${filter === k ? 0 : -1}"><b>${count(k)}</b><span>${n}</span></button>`).join('');
+    $('#lang').innerHTML = cols.map((c) => `<button type="button" data-value="${c.id}" aria-pressed="${c.id === langNow}">${esc(c.name)}</button>`).join('');
+  }
+  function drawRun() {
+    const b = $('#run'); b.hidden = !run; if (!run) { b.dataset.now = ''; return; } const c = cols.find((x) => x.id === run.c), n = run.done, all = run.all, now = `${run.c}${run.halt}`;
+    if (!run.halt && b.dataset.now === now) { $('b', b).textContent = `Filling ${c.name}: ${n} of ${all}.`; $('progress', b).value = n; return; } b.dataset.now = now; /* only the numbers change, so Stop can always be pressed */
+    b.innerHTML = `<p>${run.halt === 'limit' ? `<b>Paused at ${n} of ${all}.</b> Today’s answers are used. It goes on by itself at 3:10 pm.` : run.halt ? `<b>Stopped at ${n} of ${all}.</b> What is filled stays.` : `<b>Filling ${esc(c.name)}: ${n} of ${all}.</b> <span class="ui-muted">You can check rows meanwhile.</span>`}</p><progress class="ui-progress${run.halt === 'limit' ? ' ui-progress--warn' : ''}" max="${all}" value="${n}" aria-label="Rows filled"></progress><div class="ui-row">${run.halt ? `${run.halt === 'limit' ? '' : '<button class="ui-btn ui-btn--sm" data-run="on">Go on</button>'}<button class="ui-btn ui-btn--ghost ui-btn--sm" data-run="end">Leave it at ${n}</button>` : '<button class="ui-btn ui-btn--sm" data-run="stop">Stop</button>'}</div>`;
+  }
+  const put = (r, c) => { const td = $(`tr[data-row="${r}"] td[data-col="${c}"]`); if (td) { const had = td.contains(document.activeElement); td.innerHTML = cellHtml(r, cols.find((x) => x.id === c)); if (had) td.firstChild.focus({ preventScroll: true }); } };
+  /* Rows are asked one after the other, from the top. What a person typed or approved is never written over. */
+  function fill(cid, rows, then) {
+    clearInterval(timer); const c = cols.find((x) => x.id === cid); const todo = rows.filter((r) => !['done', 'mine'].includes(cell(r, cid).st)); todo.forEach((r) => { Object.assign(cell(r, cid), { st: 'wait', why: '' }); });
+    run = { c: cid, all: todo.length, done: 0, todo, halt: '', now: todo[0], then }; filter = 'all'; drawFigs(); drawGrid(); drawRun(); step();
+  }
+  function step() {
+    clearInterval(timer); let beat = 0; timer = setInterval(() => {
+      const r = run.todo[run.done]; if (r === undefined) { clearInterval(timer); const c = cols.find((x) => x.id === run.c), bad = run.todo.filter((x) => ['check', 'failed'].includes(cell(x, c.id).st)).length, then = run.then, n = run.all; run = null; drawRun(); drawFigs(); ui.say(`${c.name} is filled.`); if (then) then(); else ui.toast(`${c.name} is filled: ${n} rows, ${bad} to look at`); return; }
+      const c = cols.find((x) => x.id === run.c), tried = cell(r, c.id).tried; cells[key(r, c.id)] = { ...answer(r, c) }; if (tried) cells[key(r, c.id)].tried = true; left--; run.done++; run.now = run.todo[run.done]; put(r, c.id); if (run.now !== undefined) put(run.now, c.id); drawRun(); if (++beat % 5 === 0) drawFigs(); if (sel?.r === r && sel?.c === c.id && pane?.kind === 'cell') drawPane();
+    }, run.all < 6 ? 450 : hf.reducedMotion ? 150 : 90);
+  }
+  $('#run').onclick = (e) => { const d = e.target.closest('[data-run]')?.dataset.run; if (!d) return; if (d === 'stop') { clearInterval(timer); run.halt = 'you'; drawRun(); drawFigs(); $('[data-run=on]').focus(); ui.say('Stopped.'); } if (d === 'on') { run.halt = ''; drawRun(); step(); $('[data-run=stop]').focus(); } if (d === 'end') { run.todo.slice(run.done).forEach((r) => { cell(r, run.c).st = 'none'; }); run = null; drawRun(); drawFigs(); drawGrid(); } };
+  /* ---- the pane: one answer, or what a column is asked ---- */
+  const same = (r, c) => ROWS.filter((x) => x.i !== r && c !== 'title' && x.name === ROWS[r].name && ['check', 'failed'].includes(cell(x.i, c).st));
+  const doubts = () => ROWS.flatMap((r) => cols.map((c) => ({ r: r.i, c: c.id }))).filter((x) => ['check', 'failed'].includes(cell(x.r, x.c).st));
+  function drawPane() {
+    const p = $('#pane'); p.hidden = !pane; $('#frame').classList.toggle('has-pane', !!pane); if (!pane) { p.innerHTML = ''; return; }
+    if (pane.kind === 'ask') return drawAskPane();
+    const row = ROWS[sel.r], c = cols.find((x) => x.id === sel.c), x = cell(sel.r, sel.c), twins = same(sel.r, sel.c), busy = x.st === 'wait' || x.st === 'none', n = doubts().filter((d) => !(d.r === sel.r && d.c === sel.c)).length;
+    p.innerHTML = `<header class="pane__head"><h2 tabindex="-1">${esc(c.name)}, row ${sel.r + 1} of 120</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-p="up" aria-label="Row before"${sel.r ? '' : ' disabled'}>${ico('chevron-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-p="down" aria-label="Next row"${sel.r < 119 ? '' : ' disabled'}>${ico('chevron-down')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-p="close" aria-label="Close">${ico('x')}</button></header>
+      <div class="pane__body">${undo ? `<p class="saved">${ico('check', 'sm')}<span>${esc(undo.say)}</span><button class="ui-btn ui-btn--link" data-p="undo">Undo</button></p>` : ''}<div class="src"><span class="ui-small ui-muted">${row.sku}, ${ui.money(row.price)}</span><b>${esc(row.en)}</b></div>
+      ${x.st === 'check' ? `<div class="ui-alert ui-alert--warn">${ico('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(x.why)}</p>${/Two categories/.test(x.why) ? '<p>The last 3 salad bowls in the shop are under Serving.</p>' : ''}</div></div>` : x.st === 'failed' ? `<div class="ui-alert ui-alert--bad">${ico('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">No answer</p><p>${esc(x.why)}.</p></div></div>` : ''}
+      ${busy ? `<p class="ui-muted">${x.st === 'wait' ? 'Waiting for its turn.' : 'Not asked yet.'}</p>` : `<div class="ui-field"><label class="ui-label" for="val">${esc(c.name)} <span class="ui-label__hint ui-num" id="len"></span></label><textarea class="ui-textarea" id="val">${esc(x.text)}</textarea></div>${x.fix && x.st === 'check' ? `<div><button class="ui-btn ui-btn--sm" data-p="fix">${esc(x.fix[0])}</button></div>` : ''}${twins.length ? `<label class="ui-choice"><input class="ui-check" type="checkbox" id="twins" checked><span>Also for the ${twins.length === 1 ? 'other row' : `${twins.length} other rows`} of this product</span></label>` : ''}
+      <p class="ui-small ui-muted">${x.st === 'mine' ? 'Typed by you. It is not written over when the column is filled again.' : x.st === 'done' ? 'Checked by you. It is not written over when the column is filled again.' : 'From this row and the category list of the shop.'}</p><div class="acts">${x.reported ? `<span class="acts__note" style="margin-left:8px">Reported: ${esc(x.reported.toLowerCase())}. <button class="ui-btn ui-btn--link" data-p="unreport">Take it back</button></span>` : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-p="report">${ico('flag', 'sm')}Report a mistake</button>`}</div>`}</div>
+      <footer class="pane__foot">${busy ? '' : `<button class="ui-btn ui-btn--primary" data-p="ok">${n ? 'Approve, next one' : 'Approve'}</button>`}<button class="ui-btn" data-p="again"${run || limit ? ' disabled' : ''}>${busy ? 'Ask this row' : 'Ask again'}</button></footer>`;
+    size();
+  }
+  const size = () => { const v = $('#val'); if (!v) return; const n = v.value.length, max = MAX, l = $('#len'); if (cols.find((c) => c.id === sel.c).kind !== 'title') return; l.textContent = `${n} of ${max} characters`; l.style.color = n > max ? 'var(--warn)' : ''; };
+  function drawAskPane() {
+    const c = cols.find((x) => x.id === pane.c), filled = ROWS.filter((r) => ['ok', 'check', 'failed', 'done', 'mine'].includes(cell(r.i, c.id).st)).length, kept = ROWS.filter((r) => ['done', 'mine'].includes(cell(r.i, c.id).st)).length, tried = filled >= 3, rest = 120 - (pane.changed ? kept : filled);
+    $('#pane').innerHTML = `<header class="pane__head"><h2 tabindex="-1">What this column asks</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-p="close" aria-label="Close">${ico('x')}</button></header>
+      <div class="pane__body"><div class="ui-field"><label class="ui-label" for="col-name">Name</label><input class="ui-input" id="col-name" value="${esc(c.name)}"></div>
+      <div class="ui-field"><label class="ui-label" for="col-ask">Asked for every row</label><textarea class="ui-textarea" id="col-ask" style="min-height:120px" aria-describedby="tok">${esc(c.ask)}</textarea><div class="tokens" id="tok"><span class="ui-small ui-muted" style="align-self:center">Put in from the row:</span>${['Supplier text', 'Price', 'Number'].map((t) => `<button class="ui-btn ui-btn--sm" type="button" data-token="${t}">${t}</button>`).join('')}</div></div>
+      <p class="ui-small ui-muted">It can read this row and the category list of the shop, nothing else. Every row uses 1 answer: ${left} are left this month.${kept ? ` ${kept} ${kept === 1 ? 'cell' : 'cells'} that you typed or checked stay as they are.` : ''}</p>${pane.tried ? `<div class="ui-alert ui-alert--info">${ico('info')}<div class="ui-alert__body"><p class="ui-alert__title">3 rows are filled as a trial</p><p>Look at them in the table. If they are right, fill the rest.</p></div></div>` : ''}</div>
+      <footer class="pane__foot">${rest ? tried && !pane.changed ? `<button class="ui-btn ui-btn--primary" data-p="rest"${run || limit ? ' disabled' : ''}>Fill the other ${rest}</button>` : `<button class="ui-btn ui-btn--primary" data-p="try"${run || limit ? ' disabled' : ''}>Try it on 3 rows</button>` : '<span class="ui-small ui-muted">All 120 rows are filled. Change the question to fill them again.</span>'}${rest && tried && !pane.changed ? `<button class="ui-btn" data-p="try"${run || limit ? ' disabled' : ''}>Try 3 again</button>` : ''}</footer>`;
+  }
+  function openCell(r, c, focus) { undo = null; sel = { r, c }; pane = { kind: 'cell' }; const was = $('.cell[aria-current]'); if (!$(`tr[data-row="${r}"]`)) { filter = 'all'; drawFigs(); drawGrid(); } else { if (was) put(Number(was.dataset.r), was.dataset.c); put(r, c); } drawPane(); $(`tr[data-row="${r}"]`)?.scrollIntoView({ block: 'nearest' }); if (focus) $('#pane h2').focus({ preventScroll: true }); }
+  function closePane() { const s = sel, was = pane; pane = null; drawPane(); if (was?.kind === 'cell') { put(s.r, s.c); $(`.cell[data-r="${s.r}"][data-c="${s.c}"]`)?.focus({ preventScroll: true }); } else { drawGrid(); $(`[data-col-ask="${was?.c}"]`)?.focus(); } }
+  function settle(ok) {
+    const x = cell(sel.r, sel.c), v = $('#val').value.trim(), own = v !== x.text, set = (y) => Object.assign(y, { text: v, st: own || y.st === 'mine' ? 'mine' : 'done', why: '' }), twins = $('#twins')?.checked ? same(sel.r, sel.c) : []; if (!v) return $('#val').focus();
+    const before = [sel, ...twins.map((t) => ({ r: t.i, c: sel.c }))].map((k) => [k, { ...cell(k.r, k.c) }]); set(x); twins.forEach((t) => set(cell(t.i, sel.c))); before.forEach(([k]) => put(k.r, k.c)); drawFigs();
+    const at = sel.r * 9 + cols.findIndex((c) => c.id === sel.c), list = doubts(), next = list.find((d) => d.r * 9 + cols.findIndex((c) => c.id === d.c) > at) ?? list[0];
+    const say = `Row ${before[0][0].r + 1} ${own ? 'saved with your text' : 'approved'}${twins.length ? `, and ${twins.length} more of the same product` : ''}`; ui.say(say);
+    undo = { say, back() { before.forEach(([k, o]) => { cells[key(k.r, k.c)] = o; }); undo = null; drawFigs(); drawGrid(); openCell(before[0][0].r, before[0][0].c, true); } };
+    if (next && ok) { const f = filter; if (f !== 'all') { drawGrid(); } const u = undo; openCell(next.r, next.c, true); undo = u; drawPane(); $('#pane h2').focus({ preventScroll: true }); } else { const u = undo; closePane(); if (filter !== 'all') drawGrid(); ui.toast(u.say, { action: 'Undo', onAction: u.back }); }
+  }
+  $('#pane').onclick = (e) => {
+    const t = e.target.closest('[data-token]'); if (t) { const a = $('#col-ask'), s = a.selectionStart; a.setRangeText(`{${t.dataset.token}}`, s, a.selectionEnd, 'end'); a.focus(); a.dispatchEvent(new Event('input', { bubbles: true })); return; }
+    const p = e.target.closest('[data-p]'), d = p?.dataset.p; if (!d) return;
+    if (d === 'close') closePane(); if (d === 'undo') undo.back(); if (d === 'up' || d === 'down') { openCell(sel.r + (d === 'up' ? -1 : 1), sel.c); $(`[data-p=${d}]`).focus(); } if (d === 'fix') { $('#val').value = cell(sel.r, sel.c).fix[1]; size(); $('[data-p=ok]').focus(); } if (d === 'ok') settle(true);
+    if (d === 'again') { const x = cell(sel.r, sel.c), tried = x.tried, c = cols.find((k) => k.id === sel.c); x.st = 'wait'; put(sel.r, sel.c); drawPane(); const at = { ...sel }; setTimeout(() => { cells[key(at.r, at.c)] = { ...answer(at.r, c), tried }; left--; put(at.r, at.c); drawFigs(); if (pane?.kind === 'cell' && sel.r === at.r && sel.c === at.c) { drawPane(); $('#pane h2').focus({ preventScroll: true }); } ui.say('Answered again.'); }, 900); }
+    if (d === 'report') { report.onsubmit = (ev) => { ev.preventDefault(); ui.hide(report); cell(sel.r, sel.c).reported = $('input:checked', report).value; drawPane(); $('[data-p=unreport]').focus(); }; ui.show(report, p); } if (d === 'unreport') { cell(sel.r, sel.c).reported = ''; drawPane(); $('[data-p=report]').focus(); }
+    if (d === 'try' || d === 'rest') { const c = cols.find((k) => k.id === pane.c), free = ROWS.map((r) => r.i).filter((r) => !['done', 'mine'].includes(cell(r, c.id).st)); const go = d === 'try' ? free.slice(0, 3) : pane.changed ? free : free.filter((r) => ['none', 'wait'].includes(cell(r, c.id).st)); const trial = d === 'try'; if (trial && pane.changed) free.forEach((r) => { cells[key(r, c.id)] = { st: 'none', text: '' }; }); if (!trial && matchMedia('(max-width: 720px)').matches) { pane = null; drawPane(); } fill(c.id, go, trial ? () => { if (pane?.kind === 'ask') { pane.changed = false; pane.tried = true; drawPane(); $('[data-p=rest]')?.focus(); } } : null); if (pane) drawPane(); }
+  };
+  const report = $('#report');
+  $('#pane').oninput = (e) => { if (e.target.id === 'val') size(); const c = pane?.kind === 'ask' && cols.find((x) => x.id === pane.c); if (e.target.id === 'col-name') { c.name = e.target.value || 'No name'; $(`[data-col-ask="${c.id}"] span`).textContent = c.name; } if (e.target.id === 'col-ask') { c.ask = e.target.value; c.kind = /title/i.test(c.ask) ? 'title' : /categor/i.test(c.ask) ? 'cat' : /material/i.test(c.ask) ? 'mat' : /dishwasher/i.test(c.ask) ? 'dish' : 'other'; if (!pane.changed) { pane.changed = true; const at = e.target.selectionStart; drawAskPane(); $('#col-ask').focus(); $('#col-ask').setSelectionRange(at, at); } } };
+  $('#pane').onkeydown = (e) => { if (e.key === 'Escape') { e.preventDefault(); closePane(); } if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && pane.kind === 'cell') { e.preventDefault(); settle(true); } };
+  $('#grid').onclick = (e) => { const c = e.target.closest('.cell'), h = e.target.closest('[data-col-ask]'); if (c) openCell(Number(c.dataset.r), c.dataset.c, true); if (h) { pane = { kind: 'ask', c: h.dataset.colAsk }; sel = null; drawGrid(); drawPane(); $('#pane h2').focus({ preventScroll: true }); } if (e.target.closest('[data-all]')) { filter = 'all'; drawFigs(); drawGrid(); } };
+  $('#grid').onkeydown = (e) => { const c = e.target.closest('.cell'); if (!c) return; const d = { ArrowDown: [1, 0], ArrowUp: [-1, 0], ArrowRight: [0, 1], ArrowLeft: [0, -1] }[e.key]; if (!d) return; e.preventDefault(); const rows = $$('tr[data-row]'), y = rows.indexOf(c.closest('tr')), x = cols.findIndex((k) => k.id === c.dataset.c), to = $$('.cell', rows[y + d[0]] ?? rows[y])[Math.max(0, Math.min(cols.length - 1, x + d[1]))]; c.tabIndex = -1; to.tabIndex = 0; to.focus(); };
+  $('#figs').addEventListener('ui:change', (e) => { if (!e.detail.value || e.detail.value === filter) return; filter = e.detail.value; drawGrid(); $('#grid').scrollTop = 0; });
+  $('#lang').onclick = (e) => { const b = e.target.closest('button'); if (b) { langNow = b.dataset.value; drawFigs(); drawGrid(); } };
+  $('#add').onclick = () => { const id = `q${Date.now()}`, next = ['title', 'cat', 'mat'].find((k) => !cols.some((c) => c.kind === k)); cols.push(next ? { id: next, name: NAMES[next], kind: next, ask: askFor(next) } : { id, name: 'Dishwasher safe', kind: 'dish', ask: 'Can {Supplier text} go into the dishwasher? Answer yes or no.' }); pane = { kind: 'ask', c: cols.at(-1).id }; sel = null; drawFigs(); drawGrid(); drawPane(); $('#col-ask').focus(); };
+  $('#export').onclick = (e) => { const ready = count('done'), open = 120 - ready; if (!open) return ui.toast('Exported 120 products to new-products.xlsx'); $('#out-text').innerHTML = `<b>${ready} of 120 products are ready.</b> ${open} still need a look or an answer.`; $('#out-do').innerHTML = `${ready ? `<button class="ui-btn" data-out="${ready}">Export the ${ready}</button>` : ''}<button class="ui-btn ui-btn--ghost" data-out="see">Show me the ${open}</button>`; ui.show($('#out'), e.currentTarget, { align: 'end' }); };
+  $('#out').onclick = (e) => { const o = e.target.closest('[data-out]')?.dataset.out; if (!o) return; ui.hide($('#out')); if (o === 'see') { filter = count('check') ? 'check' : count('failed') ? 'failed' : 'none'; if (filter === 'none') filter = 'all'; drawFigs(); drawGrid(); } else ui.toast(`Exported ${o} products to new-products.xlsx`); };
+  $('#tables').addEventListener('click', (e) => { const b = e.target.closest('.ui-menu__item'); if (b && !/^\s*New products, January120/.test(b.textContent.trim())) ui.toast('Only the new products are filled in here'); });
+  function start(state) {
+    clearInterval(timer); run = null; sel = null; pane = null; filter = 'all'; cells = {}; limit = state === 'limit'; left = 640; langNow = 'title';
+    cols = (state === 'empty' ? ['title'] : ['title', 'cat', 'mat']).map((k) => ({ id: k, name: NAMES[k], kind: k, ask: askFor(k) }));
+    const upto = { title: 120, cat: 120, mat: 120, ...(state === 'running' || state === 'limit' ? { cat: 43, mat: 0 } : {}), ...(state === 'empty' ? { title: 0 } : {}) };
+    for (const c of cols) for (let r = 0; r < upto[c.id]; r++) { const a = answer(r, c); cells[key(r, c.id)] = state === 'checked' && a.st !== 'ok' ? { st: a.fix ? 'mine' : 'done', text: a.fix?.[1] ?? ROWS[r][c.kind] } : a; }
+    if (state === 'running' || state === 'limit') { const todo = ROWS.map((r) => r.i); todo.slice(43).forEach((r) => { cell(r, 'cat').st = 'wait'; }); run = { c: 'cat', all: 120, done: 43, todo, halt: limit ? 'limit' : '', now: 43 }; if (!limit) step(); }
+    if (state === 'empty') pane = { kind: 'ask', c: 'title' };
+    drawFigs(); drawGrid(); drawRun();
+    if (!['empty', 'running', 'limit', 'checked'].includes(state) && matchMedia('(min-width: 1000px)').matches) openCell(0, 'title'); else drawPane();
+    if (state === 'empty' && matchMedia('(max-width: 720px)').matches) { pane = null; drawPane(); }
+    if (state === 'running') $('tr[data-row="40"]')?.scrollIntoView({ block: 'center' });
+  }
+  start(ui.state); document.addEventListener('ui:state', (e) => start(e.detail.state));
+</script>
+</body>
+</html>

@@ -480,7 +480,9 @@ document.addEventListener('click', e => {
 });
 /* A state of the demo may open on another address */
 const START = {};
-const start = () => history.replaceState(null, '', START[ui.state] || '#/');
+/* A link to a post or a topic opens there. Only a change of state starts again. */
+let opened = false;
+const start = () => { const keep = !opened && !START[ui.state] && location.hash.length > 2; opened = true; if (!keep) history.replaceState(null, '', START[ui.state] || '#/'); };
 document.addEventListener('ui:state', () => { lastIndex = null; place = null; first = true; start(); route(); if (!START[ui.state]) window.scrollTo(0, 0); });
 
 /* Sign-up, wherever the form stands */
@@ -521,7 +523,7 @@ const LATEST = [
   '<h3>New in Plainbook</h3>',
   'Your customers can sign a quote on their phone, and transactions from most banks now arrive within an hour. The full list is in <a href="#/post/2026-12-22">What is new in December</a>.',
   '<h3>Question of the month</h3>',
-  '“Should I take cards?” asks the owner of a small shop. Probably yes, if most of your sales are under $200. <a href="#/post/2026-12-03">Here is the sum</a>, with the fees in it.',
+  '“Should I take cards?” asks the owner of a small shop. Probably yes, if most of your sales are under $200. <a href="#/post/2026-12-03">Here is what it costs</a>, with every fee.',
   'Our support team is back on 4 January. The next issue comes on Monday 25 January. Have a good start to the year.'
 ];
 function bodyOf(i) {
@@ -542,7 +544,7 @@ function join() {
 $('#join').addEventListener('click', e => {
   if (e.target.closest('[data-resend]')) ui.toast('Sent again to ' + joined);
   if (e.target.closest('[data-other]')) { stage = 'form'; join(); $('#mail').focus(); }
-  if (e.target.closest('[data-leave]')) { stage = 'form'; join(); $('#mail').focus({ preventScroll: true }); ui.toast('You are unsubscribed', { action: 'Undo', onAction() { stage = 'on'; join(); } }); }
+  if (e.target.closest('[data-leave]')) { stage = 'form'; join(); $('#mail').focus({ preventScroll: true }); ui.toast('You are unsubscribed', { action: 'Undo', onAction() { stage = 'on'; join(); setTimeout(() => $('#join h2').focus({ preventScroll: true })); } }); }
 });
 function issue() {
   const i = ISSUES.find(x => x.n === open), at = ISSUES.indexOf(i), older = ISSUES[at + 1], newer = ISSUES[at - 1], parts = bodyOf(i);
@@ -575,6 +577,7 @@ function render(r) {
   $('.desk').style.display = s === 'error' ? 'none' : '';
   if (s === 'error') { $('#older').insertAdjacentHTML('beforebegin', `<div id="broken">${broken().replace('The blog', 'The newsletter').replace('The posts', 'All 58 issues')}</div>`); return; }
   open = r.issue && +r.issue >= 1 && +r.issue <= 58 ? +r.issue : 58; issue(); list();
+  if (first && s === 'nothing-found') requestAnimationFrame(() => window.scrollTo(0, $('#older').getBoundingClientRect().top + scrollY - 72));
 }
 landed = r => { const h = $('#issue h2'); if (!h) return; const phone = innerWidth <= 960; window.scrollTo(0, r.issue ? h.getBoundingClientRect().top + scrollY - (phone ? 96 : 60) : 0); if (r.issue) h.focus({ preventScroll: true }); };
 if (!location.hash && START[ui.state]) start();

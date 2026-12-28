@@ -4,7 +4,7 @@
 A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Trained people who work in one table all day on a large screen
 - Avoid when: People come now and then, or work by touch
@@ -34,13 +34,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Sum is shown for one column of amounts, average for one column of figures, otherwise the number of cells
 - Copy writes plain numbers without separators and dates as 2026-12-28, with tabs between columns. Whole columns take their heads with them. The status line says 'Copied 14 cells' for 1.8 s
-- S sorts by the current column and keeps the cursor on the same product. Again turns it around. A press on the header does the same
+- S sorts by the current column and goes to its first row, so the highest or lowest value is what you see. Again turns it around. A press on the header does the same
 - Column edges can be dragged; a double press fits the column to its longest text. Widths are kept for the person
 - The full value opens to the left when there is no room at the right
 - Search shortens the table with each key; Enter goes to its first row; Esc clears it and returns to the same product
 - Moving always keeps the cursor clear of the fixed head and column
 - Empty cells are empty here, not dashes: at this density dashes are noise
 - Draw only the visible rows above about 500, with aria-rowcount for the whole; End then goes to the real last row
+- A header is always wide enough for its name and the sort arrow
 
 ## States
 
@@ -68,13 +69,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-For looking something up only: rows 40 px high, SKU fixed, a tap puts the cursor in a cell and shows its full value, 'Open' at the bottom shows the whole product. No blocks, no resizing. If phones matter, use the simple table there.
+For looking something up only: rows 40 px high, SKU fixed, a tap puts the cursor in a cell and shows its full value, 'Open' at the bottom shows the whole product. No blocks, no resizing, and the SKU stays in view but the name does not. If phones matter, use the simple table there.
 
 ## Accessibility
 
 - role grid with row and column headers; one Tab stop, arrows inside
 - The focus is on the cell itself, so it is read with its heads
-- aria-sort on the heads, aria-selected on a block, aria-rowcount for the whole list
+- The new order is announced in words that fit: highest first, A to Z, newest first. aria-sort on the heads, aria-selected on a block, aria-rowcount for the whole list
 - Letter keys work only while the focus is in the table
 
 ## Wording
@@ -92,3 +93,12 @@ For looking something up only: rows 40 px high, SKU fixed, a tap puts the cursor
 ## Also consider
 
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md): Click a column header to sort. Header, first column and totals stay in view.
+
+## Tested by agents, not by people
+
+- Feel: Fast once the keys are known, and a wall of figures until then
+- Reached 7 of 10 goals, 2.8 presses on average, ease 3.5 of 7
+- Easy: Arrows, SKU typing and copying work without leaving the keyboard; Selecting a block shows its sum at once
+- Hard: Totals per category need eight selections; On a phone the name scrolls away and only the SKU stays
+- Still open: On a phone the product name does not stay in view next to the figure; The keys are only listed after pressing the question mark
+- Verdict: ship-with-caveats

@@ -19,7 +19,14 @@
     "submenu",
     "flyout menu",
     "checkbox menu",
-    "view options"
+    "view options",
+    "dropdown",
+    "actions menu",
+    "multi-select menu",
+    "filterable menu",
+    "select panel",
+    "cascading menu",
+    "bottom sheet menu"
   ],
   "tags": [
     "actions",
@@ -36,7 +43,7 @@
     {
       "if": "It is a table and people do the same thing on most rows",
       "use": "actions-on-the-row",
-      "because": "The usual action takes one press, and the others stay one press further."
+      "because": "The usual action takes one press instead of two, and the others stay one press further."
     },
     {
       "if": "People switch columns, sorting or filters on and off",
@@ -51,7 +58,7 @@
     {
       "if": "The list has more than about ten projects, people or labels",
       "use": "with-search-inside",
-      "because": "Typing three letters is faster than scrolling, whatever the number."
+      "because": "Seven typed letters and Enter picked one of 140. A plain menu needed a scroll for ten."
     },
     {
       "if": "People select several files or rows at a desk, all day",
@@ -87,7 +94,7 @@
         "Up to 12 settings",
         "Yes, shows a count",
         "Stays open",
-        "Half-height sheet"
+        "Half-height sheet, page stays visible"
       ],
       "sheet-from-below": [
         "2",
@@ -101,21 +108,21 @@
         "Hundreds",
         "Yes, labelled button",
         "Closes",
-        "Panel above the keyboard"
+        "Panel at the top, above keyboard"
       ],
       "submenus-you-can-reach": [
         "2, or 3 in a group",
         "10 to 25 actions",
         "Groups hide their rows",
         "Closes",
-        "Groups slide in"
+        "Groups slide in, more presses"
       ],
       "right-click-where-you-are": [
         "2",
         "3 to 8 actions",
         "No, needs a visible button",
         "Closes, selection stays",
-        "Long press"
+        "Long press, or Actions button"
       ]
     }
   },
@@ -138,7 +145,10 @@
     "After Escape or a choice the focus is lost.",
     "A checkbox menu that closes after every tick.",
     "The submenu closes while the pointer is on its way to it.",
-    "The press that closes the menu also presses what is under it."
+    "The press that closes the menu also presses what is under it.",
+    "A long menu that ends exactly between two rows. It looks complete. Cut the last row in half.",
+    "A sheet on a phone that does not say which row it is about.",
+    "Enter creates a new entry because nothing matched the typing slip."
   ],
   "usedIn": [
     "data-tables",
@@ -290,14 +300,15 @@
         ],
         "costs": [
           "Every action is two presses away",
-          "Actions are hidden until it is opened"
+          "Actions are hidden until it is opened",
+          "Past about ten rows people have to scroll"
         ]
       },
       "spec": {
         "anatomy": [
           "Button: a word such as Actions, and a small down arrow. Three dots only where a word does not fit.",
           "Panel: 4 px under the button, 200 to 300 px wide, rounded, with a soft shadow.",
-          "Row: 32 px high with a mouse, 40 px or more for a finger. Optional icon in front, optional shortcut at the right end.",
+          "Row: 32 px high with a mouse, 44 px for a finger. Optional icon in front, optional shortcut at the right end.",
           "Order: most used first. Risky rows last, in red, after a divider.",
           "Optional group headings in small grey type.",
           "Optional second line under a row, to explain a choice or to say why the row is disabled."
@@ -324,7 +335,7 @@
           "Open: the button looks pressed.",
           "Row focused: light grey, plus an outline when keys are used.",
           "Row disabled: grey text, reason on a second line, for example Paid invoices are locked.",
-          "Done: the menu is closed and a message says what happened."
+          "Done: the menu is closed and a message says what happened. Duplicate, Move and Delete offer Undo."
         ],
         "keyboard": [
           "Enter, Space or Down on the button: open on the first row",
@@ -334,9 +345,10 @@
           "A letter: the next row that starts with it",
           "Enter or Space: do it",
           "Escape: close, focus back on the button",
-          "Tab: close and move on"
+          "Tab: close and move on",
+          "A shortcut printed on a row does the same without going to the row"
         ],
-        "phone": "The same menu under the button with rows of 40 px. From four rows up, use the bottom action sheet instead.",
+        "phone": "The same menu under the button, floating over the page, with rows of 44 px. From four rows up, use the bottom action sheet instead.",
         "a11y": [
           "Button: aria-haspopup menu, aria-expanded, and a name that includes the object, such as Actions for INV-2046.",
           "Panel role menu, rows role menuitem, dividers role separator.",
@@ -406,7 +418,8 @@
         ],
         "costs": [
           "Takes about 180 px of every row",
-          "Somebody has to decide the main action for each status"
+          "Somebody has to decide the main action for each status",
+          "With keys, two stops per row"
         ]
       },
       "spec": {
@@ -446,7 +459,7 @@
           "In the menu: Up, Down, Home, End, a letter, Enter, Escape",
           "Afterwards the focus is on the same row"
         ],
-        "phone": "Each row shows customer, status and amount on the left, a short button such as Remind and the dots on the right. The menu opens as a sheet from the bottom.",
+        "phone": "Each row shows customer, status and amount on the left, a short button such as Remind and the dots on the right. The menu opens as a sheet from the bottom, with the invoice number and customer on top, because the sheet is far from its row.",
         "a11y": [
           "Each button names its row: Send reminder: INV-2046, Harbour Bakery. The dots are called More for INV-2046.",
           "The heading of the actions column is there for screen readers only.",
@@ -519,7 +532,7 @@
           "No Apply button to forget"
         ],
         "costs": [
-          "Covers part of the page on narrow screens",
+          "On a phone it covers half the page, and the last rows need a scroll",
           "The page has to redraw quickly",
           "People forget what they changed unless the button shows it"
         ]
@@ -531,7 +544,7 @@
           "Columns: Due date, Amount, Status, Owner. Each has a checkbox.",
           "Sort by: Due date, Largest amount, Customer. The chosen one has a plain tick.",
           "Filter: Overdue only, with a checkbox and the number of rows it leaves.",
-          "After a divider: Reset view."
+          "After a divider: Reset view, with a second line: Back to the standard view."
         ],
         "flow": [
           "Press View. The menu opens.",
@@ -542,10 +555,11 @@
         ],
         "behaviour": [
           "Every press counts at once. No Apply, no Save.",
+          "Opens on the first row, not on the chosen sort order.",
           "Checkbox for on and off, plain tick for one of a set. The two never look the same.",
           "The customer column cannot be hidden, so it is not in the list.",
           "The number on the button counts settings that differ from the standard view, and disappears at zero.",
-          "Reset view is disabled while nothing has changed.",
+          "Reset view is disabled while nothing has changed, and says This is the standard view.",
           "Remember the view for each person and each list.",
           "Up to about 12 rows in 4 groups. Beyond that use a panel at the side."
         ],
@@ -553,8 +567,7 @@
           "Closed, standard view: button without a number.",
           "Open: checkboxes and ticks show the current view.",
           "Changed: number on the button, Reset view can be pressed.",
-          "Filtered: the title says 2 of 6, so nobody thinks rows were lost.",
-          "Nothing matches the filter: the table says so, with a button to show all."
+          "Filtered: the title says 2 of 6, so nobody thinks rows were lost."
         ],
         "keyboard": [
           "Enter, Space or Down on the button: open",
@@ -564,7 +577,7 @@
           "Escape: close, focus back on View",
           "Tab: close and move on"
         ],
-        "phone": "A sheet of half the screen from the bottom, with Done at the top. The table above is not dimmed, because people want to see it change. Rows are 44 px high.",
+        "phone": "A sheet of half the screen from the bottom, with Done at the top. The table above is not dimmed, because people want to see it change. Every choice has to show up there: Owner has no room as a column, so it appears under the customer. Rows are 44 px high, and the last visible one is cut in half to show that there is more.",
         "a11y": [
           "Rows are menuitemcheckbox, or menuitemradio in a named group, with aria-checked.",
           "After each choice say the result: Overdue only on, 2 invoices.",
@@ -637,14 +650,15 @@
           "Sheet: full width, rounded on top, as high as its content and at most 78% of the screen.",
           "Handle: a short grey bar in the middle of the top edge.",
           "Head: invoice number, customer and amount. It stays while the rows scroll.",
-          "Rows: 52 px high, 16 px type, icon in front. Send reminder, Change due date, Duplicate, Download PDF.",
-          "Divider, then the risky row in red: Void.",
+          "Rows: 52 px high, 16 px type, icon in front. Send reminder, Change due date…, Duplicate, Download PDF.",
+          "Divider, then the risky row in red: Void…",
           "Cancel: a full-width button that is always in view."
         ],
         "flow": [
           "Tap the three dots on a row, or hold the row for half a second.",
           "The sheet slides up in a quarter of a second.",
           "Tap Send reminder: the sheet closes and a message confirms it.",
+          "Tap Duplicate: the copy appears at the end of the list, and the message offers Undo.",
           "Tap Change due date: the rows are replaced by dates, in the same sheet, with a back arrow.",
           "Tap Void: the rows are replaced by a short explanation, with Keep it and Void invoice.",
           "Leave with Cancel, a tap on the dimmed page, the phone's Back, or by pulling the sheet down."
@@ -683,7 +697,8 @@
         ],
         "copy": [
           "The head names the object. No sentence such as Choose an action.",
-          "Cancel closes a list of actions. When something is at stake it becomes Keep it."
+          "Cancel closes a list of actions. When something is at stake it becomes Keep it.",
+          "Three dots after a label mean that something is asked first: Void…"
         ]
       },
       "equivalents": [
@@ -744,7 +759,8 @@
         ],
         "costs": [
           "On a phone the keyboard takes half the screen",
-          "People have to know roughly what it is called"
+          "People have to know roughly what it is called",
+          "Too long to look through: 140 rows cannot be scanned"
         ]
       },
       "spec": {
@@ -753,7 +769,7 @@
           "Panel 340 px wide and at most 348 px high.",
           "Search field on top with the cursor in it: Find a project. It stays while the rows scroll.",
           "Recent: the last three projects used.",
-          "All projects: the full list, 140 in the demo.",
+          "All projects, by customer: the full list, 140 in the demo, customers from A to Z.",
           "Row: project on the left, customer in grey on the right. Closed or Current instead of the customer where it applies."
         ],
         "flow": [
@@ -761,15 +777,15 @@
           "Choose a recent one, or type web.",
           "Only matches are left, the matching letters are marked, and the first row is highlighted.",
           "Press Enter. The menu closes, the button shows the project, and a message offers Undo.",
-          "Type Trade fair 2027, which does not exist. The only row says Create “Trade fair 2027”."
+          "Type Trade fair 2027, which does not exist. The only row says Create “Trade fair 2027”. Press it, or Down and Enter."
         ],
         "behaviour": [
           "Every typed word must start a word of the project or the customer, in any order: harb web finds Website redesign of Harbour Bakery.",
           "Recent matches come first.",
-          "From the first letter on, Enter takes the highlighted row.",
+          "From the first letter on, Enter takes the first match.",
           "With an empty field nothing is highlighted and Enter does nothing, so nothing moves by accident.",
           "Closed projects and the current one stay in the list, disabled.",
-          "Create is offered only when nothing matches and at least three letters are typed.",
+          "Create is offered only when nothing matches and at least three letters are typed. It is not highlighted, so Enter after a typing slip does not make a new project.",
           "The chosen project goes to the top of Recent.",
           "The field is empty each time the menu opens.",
           "Above about 500 rows search on the server: keep the old rows until new ones arrive, and show progress after 300 ms."
@@ -786,14 +802,14 @@
           "Enter or Space on the button: open with the cursor in the field",
           "Typing: filter",
           "Down, Up: highlight a row, the cursor stays in the field",
-          "Enter: choose the highlighted row",
+          "Enter: choose the highlighted row. Nothing happens when no row is highlighted",
           "Escape: close, focus back on the button"
         ],
         "phone": "The panel sits at the top of the screen, almost full width and half its height, so the keyboard does not cover it. Rows are 44 px. Type in the field is 16 px, so the page does not zoom.",
         "a11y": [
           "The panel is a dialog, the field a combobox, the rows options in a listbox. aria-activedescendant follows the highlighted row.",
           "Do not put a text field into role menu.",
-          "Announce the number of matches after typing: 28 projects."
+          "Announce the number of matches after typing: 28 projects. Or: No match. Press Down to create it."
         ],
         "copy": [
           "The placeholder says what to look for: Find a project, not Search.",
@@ -860,7 +876,7 @@
           "Choices such as status or format sit next to their action"
         ],
         "costs": [
-          "What is in a group has to be guessed or tried",
+          "What is in a group has to be guessed or tried. On a phone, looking into three groups took six presses",
           "Hard to aim at for some people",
           "The most work of all menus to build well"
         ]
@@ -877,7 +893,7 @@
           "Press Actions.",
           "Rest on Mark as. After 80 ms its submenu opens.",
           "Move diagonally to Paid. The pointer crosses Export as on the way, and nothing closes.",
-          "Press Paid. Both levels close, the status changes, and a message offers Undo."
+          "Press Paid. Both levels close, the status changes, and a message offers Undo. Move to works the same way."
         ],
         "behaviour": [
           "Safe triangle: from the point where the pointer leaves the row to the two near corners of the submenu, 6 px larger at each end. Inside it the rows below the pointer do nothing.",
@@ -893,7 +909,8 @@
           "Open: first level only.",
           "Submenu: its row stays highlighted.",
           "Diagonal: the demo draws the triangle, to show how it works.",
-          "Current choice: a tick. Choosing it again changes nothing."
+          "Current choice: a tick. Choosing it again changes nothing. A chosen project is also shown beside the button.",
+          "Disabled rows: on a paid invoice Edit says Paid invoices are locked, Void says Refund the payment first."
         ],
         "keyboard": [
           "Enter, Space or Down on the button: open",
@@ -975,7 +992,8 @@
         "costs": [
           "Invisible, so new people do not find it",
           "Replaces the browser's own menu",
-          "On touch it needs a long press"
+          "On touch it needs a long press",
+          "Actions that do not apply are missing, with no reason given"
         ]
       },
       "spec": {
@@ -1000,7 +1018,7 @@
           "The press that closes the menu does not also select the row under it.",
           "Scrolling the page closes it.",
           "Shift with a right-click gives the browser's own menu. Leave that menu alone in text fields, on links and on selected text.",
-          "Ctrl or Cmd with a click adds a row, Shift with a click selects a range."
+          "A click on a row selects only that row. A click on its checkbox, or Ctrl or Cmd with a click, adds it. Shift with a click selects a range."
         ],
         "states": [
           "At rest: nothing selected, Actions is disabled.",
@@ -1017,7 +1035,7 @@
           "Enter, Shift F10 or the menu key: open the menu at the row",
           "In the menu: Up, Down, a letter, Enter, Escape. Focus goes back to the row"
         ],
-        "phone": "A tap selects, a second tap deselects. Holding a row for half a second opens the menu as a sheet from the bottom, and so does Actions in the bar.",
+        "phone": "A tap selects, a second tap deselects. Holding a row for half a second opens the menu as a sheet from the bottom, with the invoice number and customer on top. Actions in the bar opens the same sheet.",
         "a11y": [
           "The list is a multi-select listbox, the rows are options with aria-selected. One row is in the Tab order.",
           "The menu is named after what it is about: Actions for 3 invoices.",

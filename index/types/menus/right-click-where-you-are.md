@@ -4,12 +4,12 @@
 Right-click a row, or several selected rows, and the menu opens at the pointer.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/menus.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: File lists, tables, boards and canvases that people work in for hours.
 - Avoid when: It would be the only way to an action. Nothing on the screen says that it exists.
 - Gains: The menu opens where the hand is; One menu for one row or many; Takes no space on the page
-- Costs: Invisible, so new people do not find it; Replaces the browser's own menu; On touch it needs a long press
+- Costs: Invisible, so new people do not find it; Replaces the browser's own menu; On touch it needs a long press; Actions that do not apply are missing, with no reason given
 - Seen in: Google Drive, Apple platforms, as context menus
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/right-click-where-you-are.html (add `?state=one`, `?state=several`, `?state=empty-space`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/right-click-where-you-are.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/right-click-where-you-are-phone.jpg)
@@ -38,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The press that closes the menu does not also select the row under it.
 - Scrolling the page closes it.
 - Shift with a right-click gives the browser's own menu. Leave that menu alone in text fields, on links and on selected text.
-- Ctrl or Cmd with a click adds a row, Shift with a click selects a range.
+- A click on a row selects only that row. A click on its checkbox, or Ctrl or Cmd with a click, adds it. Shift with a click selects a range.
 
 ## States
 
@@ -59,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-A tap selects, a second tap deselects. Holding a row for half a second opens the menu as a sheet from the bottom, and so does Actions in the bar.
+A tap selects, a second tap deselects. Holding a row for half a second opens the menu as a sheet from the bottom, with the invoice number and customer on top. Actions in the bar opens the same sheet.
 
 ## Accessibility
 
@@ -84,3 +84,12 @@ A tap selects, a second tap deselects. Holding a row for half a second opens the
 
 - [Row action with overflow menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/actions-on-the-row.md): Each row shows its main action as a button, with the rest behind three dots.
 - [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
+
+## Tested by agents, not by people
+
+- Feel: Very quick once known, and the only one here that acts on several rows in one go. Until then it is invisible.
+- Reached 8 of 10 goals, 2.6 presses on average, ease 5 of 7
+- Easy: One menu for two or three invoices, with the numbers in the rows; Closing it with a press does not select the row underneath; Near the edge of the window it stays inside
+- Hard: Knowing that it exists; Finding out why an action is not there
+- Still open: Needs the visible Actions button next to it.; Rows that do not apply are left out without a reason, as Apple advises for this kind of menu.
+- Verdict: ship-with-caveats

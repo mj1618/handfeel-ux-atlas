@@ -4,7 +4,7 @@
 A short menu of likely days, such as Tomorrow and Next Monday, before any calendar.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Due dates, reminders and follow-ups, changed often and from a list.
 - Avoid when: Any day is as likely as another, or the date is far away.
@@ -80,3 +80,12 @@ The panel is a sheet at the bottom with the task as its title, a close button an
 ## Also consider
 
 - [Date input with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
+- [Tasks grouped by due date](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
+
+## Tested by agents, not by people
+
+- Feel: The likely answer is already there with its date; anything else is one step further.
+- Reached 7 of 7 goals, 3.6 presses on average, ease 6.3 of 7
+- Easy: One press in the open menu; Typing in the menu goes straight to writing a day; No date is a normal choice
+- Hard: A date outside the list needs the second panel; next fri takes the nearer Friday and only names the other in a small line
+- Verdict: ship

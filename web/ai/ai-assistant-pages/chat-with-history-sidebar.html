@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat with a history sidebar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the conversation: the same in every option of this type ---- */
+  .talk { display: grid; gap: var(--sp-8); align-content: start; } .talk:focus { outline: 0; }
+  .turn { display: grid; gap: var(--sp-4); align-content: start; min-width: 0; }
+  .said { justify-self: end; display: flex; align-items: center; gap: 2px; max-width: 88%; } .said p { margin: 0; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; }
+  .said .ui-btn { color: var(--text-muted); }
+  .reply { display: grid; gap: var(--sp-3); min-width: 0; line-height: 1.55; } .reply p { margin: 0; max-width: 68ch; overflow-wrap: anywhere; }
+  .reply .is-off { color: var(--text-muted); }
+  .doing { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .pairs { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; } .pairs li { display: grid; grid-template-columns: 24px minmax(0, 1fr); } .pairs li > span { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .pairs small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .pairs mark, .reply mark { padding: 0 2px; border-radius: 3px; background: color-mix(in oklab, var(--warn) 18%, var(--surface)); color: inherit; }
+  .from { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font-size: var(--fs-13); color: var(--text-muted); } .from button { border: 0; padding: 2px 0; background: none; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; min-height: 24px; } .from button:hover { text-decoration-color: currentColor; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-left: -8px; } .acts .ui-btn { color: var(--text-muted); } .acts__note { margin-left: 8px; font-size: var(--fs-13); color: var(--text-muted); }
+  .next { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .ask { display: grid; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); } .ask:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .ask textarea { display: block; width: 100%; min-height: 28px; max-height: 176px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font-size: var(--fs-16); line-height: 24px; } .ask textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .ask__foot { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; } .ask__foot > .ui-btn--ghost { min-width: 0; color: var(--text-muted); font-weight: var(--fw-regular); } .ask__foot > .ui-btn--ghost span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ask__foot > :last-child { margin-left: auto; flex: none; }
+  .under { margin: 0 0 var(--sp-2); } .under .ui-alert { flex-wrap: wrap; font-size: var(--fs-13); } .under .ui-alert__body { flex: 1 1 200px; }
+  .reads { width: min(340px, calc(100vw - 16px)); } .reads h3, .report h3, .proof h3 { margin: 0 0 var(--sp-3); font-size: var(--fs-14); font-weight: var(--fw-strong); }   .reads .ui-choice__text { gap: 0; } .reads > .ui-small { margin: var(--sp-3) 0 0; }
+  .report { width: min(340px, calc(100vw - 16px)); } .report form { display: grid; gap: var(--sp-3); } .report .ui-btn { justify-self: start; }
+  .proof { width: min(380px, calc(100vw - 16px)); } .proof blockquote { margin: 0; padding: var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); } .proof p { margin: var(--sp-3) 0 0; }
+  .find-row { min-width: 0; flex: 1; } #find-list .ui-option { height: auto; padding-block: 6px; }
+  .skip { position: fixed; left: 8px; top: 8px; z-index: 20; translate: 0 -64px; } .skip:focus { translate: 0; }
+  .to-end { position: absolute; left: 50%; bottom: calc(100% + 8px); translate: -50% 0; z-index: 2; box-shadow: var(--shadow); border-color: transparent; }
+  @media (max-width: 640px) { .from button { min-height: 44px; } }
+  /* ---- this option ---- */
+  @media (min-width: 861px) { .ui-app { grid-template-columns: 288px minmax(0, 1fr); } }
+  .ui-sidebar { padding: 0; overflow: hidden; }
+  .past { display: flex; flex-direction: column; min-width: 0; min-height: 0; flex: 1; }
+  .past__top { display: grid; gap: var(--sp-2); padding: var(--sp-3); }
+  .past__list { flex: 1; min-height: 0; overflow-y: auto; padding: 0 var(--sp-2) var(--sp-4); overscroll-behavior: contain; }
+  .past h2 { margin: 0; padding: var(--sp-4) var(--sp-2) var(--sp-1); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .past h2:first-child { padding-top: var(--sp-1); }
+  .past__row { display: flex; align-items: center; border-radius: var(--r-md); content-visibility: auto; contain-intrinsic-size: auto 36px; } .past__row:hover { background: var(--wash-1); } .past__row:has([aria-current]) { background: var(--wash-2); }
+  .past__open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 4px 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); text-align: left; cursor: pointer; font-size: var(--fs-14); } .past__open[aria-current] { font-weight: var(--fw-medium); } .past__open .ui-icon { color: var(--text-muted); flex: none; }
+  .past__more { opacity: 0; color: var(--text-muted); } .past__row:hover .past__more, .past__row:focus-within .past__more, .past__more[aria-expanded="true"] { opacity: 1; } @media (hover: none), (max-width: 860px) { .past__more { opacity: 1; } }
+  .past__foot { padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); display: grid; gap: 6px; }
+  .past .ui-two { white-space: nowrap; }
+  .room { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100dvh; min-width: 0; } .ui-app--fit > .ui-main { overflow: hidden; }
+  .room__head { display: flex; align-items: center; gap: var(--sp-2); min-height: 52px; padding: 0 var(--sp-3) 0 var(--sp-6); border-bottom: 1px solid var(--line); } .room__head h1 { margin: 0; min-width: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .room__head h1:focus { outline: 0; } .room__head .ui-input { max-width: 420px; }
+  .scroll { overflow-y: auto; min-height: 0; } .col { width: 100%; max-width: 776px; margin: 0 auto; padding: 0 var(--sp-6); } .scroll > .col { padding-block: var(--sp-6); } #ask { position: relative; padding-bottom: var(--sp-5); }
+  .hello { display: grid; gap: var(--sp-5); align-content: end; min-height: 100%; } .hello h2 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .hello p { margin: 4px 0 0; color: var(--text-muted); } .hello .ui-list { border-top: 1px solid var(--line); }
+  .hello .ui-list__row { width: 100%; text-align: left; } 
+  .only-phone { display: none; }
+  @media (max-width: 860px) { .only-phone { display: inline-flex; } .room__head { padding: 0 var(--sp-2); min-height: 56px; } .col { padding-inline: var(--sp-4); } .past__open { min-height: 44px; } #nav .ui-dialog__body { padding: 0; display: flex; } #ask { padding-bottom: var(--sp-3); } .room__head h1 { flex: 1; } }
+</style>
+</head>
+<body>
+<a class="ui-btn skip" href="#ask-in">Skip to the question box</a>
+<div class="ui-app ui-app--fit">
+  <aside class="ui-sidebar" id="side" aria-label="Earlier chats"><div class="past" id="past">
+    <div class="past__top"><button class="ui-btn ui-btn--block" id="new"><i data-ui-icon="plus"></i>New chat</button>
+      <div class="ui-control ui-control--sm"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="past-find" aria-label="Search chats" placeholder="Search titles and messages" data-ui-key="mod+k"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+    <nav class="past__list" id="past-list" aria-label="Chats"></nav>
+    <div class="past__foot"><span id="used"></span><progress class="ui-progress" id="used-bar" max="40" value="12" aria-label="Answers used today"></progress></div></div></aside>
+  <main class="ui-main room">
+    <header class="room__head"><button class="ui-btn ui-btn--ghost ui-btn--icon only-phone" id="open-nav" aria-label="Earlier chats"><i data-ui-icon="menu"></i></button><h1 class="ui-truncate" id="title" tabindex="-1"></h1><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="title-more" aria-label="More for this chat"><i data-ui-icon="more"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon only-phone" id="new-top" aria-label="New chat"><i data-ui-icon="edit"></i></button></header>
+    <div class="scroll" id="scroll"><div class="col hello" id="hello" hidden></div><div class="col talk" id="talk" role="region" aria-label="Conversation" tabindex="-1"></div></div>
+    <div class="col" id="ask"></div>
+  </main>
+</div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Earlier chats"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Chats</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="nav-body"></div></dialog>
+<div class="ui-menu ui-menu--sheet" id="row-menu" popover aria-label="This chat"><button class="ui-menu__item" data-row="rename"><i data-ui-icon="edit"></i><span>Rename</span></button><button class="ui-menu__item" data-row="pin"><i data-ui-icon="pin"></i><span id="pin-text">Pin to the top</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-row="delete"><i data-ui-icon="trash"></i><span>Delete</span></button></div>
+<dialog class="ui-dialog ui-dialog--sm" id="rename"><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Rename this chat</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="rename-in">Title</label><input class="ui-input" id="rename-in" autofocus></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" value="save">Rename</button></div></form></dialog>
+<div class="ui-popover reads" id="reads" popover aria-labelledby="reads-h"><h3 id="reads-h">What it can read</h3><div class="ui-choices" id="reads-list"></div><p class="ui-small ui-muted">It cannot see your mail, other customers or the web. It changes nothing until you say so.</p></div>
+<div class="ui-popover report" id="report" popover aria-labelledby="report-h"><h3 id="report-h">What is wrong with it?</h3><form><div class="ui-choices"><label class="ui-choice"><input class="ui-radio" type="radio" name="wrong" value="Wrong word" checked><span>A wrong word or number</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="wrong" value="Wrong meaning"><span>The meaning changed</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="wrong" value="Left out"><span>Something is left out</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="wrong" value="Made up"><span>It is not in the source</span></label></div><div class="ui-field"><label class="ui-label" for="report-n">Which sentence, and what should it say? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="report-n" rows="2"></textarea></div><button class="ui-btn">Report it</button></form></div>
+<div class="ui-popover proof" id="proof" popover aria-labelledby="proof-h"><h3 id="proof-h"></h3><blockquote></blockquote><p class="ui-small ui-muted"></p></div>
+<dialog class="ui-dialog ui-dialog--command" id="find" aria-label="Find an earlier chat"><div class="ui-command"><div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="find-in" type="search" role="combobox" aria-expanded="true" aria-controls="find-list" aria-label="Find an earlier chat" placeholder="Search titles and messages" autocomplete="off" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-listbox" id="find-list" role="listbox" aria-label="Chats"></div><div class="ui-command__foot" id="find-foot" role="status"></div></div></dialog>
+<script>
+  /* ---- the business: Northgate Home, an online shop for kitchen and table. The same in every option of this type. ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ico = (n, s) => `${ui.icon(n, s)}`;
+  /* The returns section of the terms: as the terms say it, in plain words, short */
+  const CHAPTER = [
+    ['The buyer may withdraw from the purchase within 14 days of delivery without giving a reason.', 'You can send anything back within 14 days of delivery. You do not have to say why.', 'Send anything back within 30 days. No reason needed.'],
+    ['Goods shall be returned in resaleable condition and, where available, in the original packaging.', 'Please send it back unused and, if you still have it, in the box it came in.', 'Unused, and in its box if you still have it.'],
+    ['Notice of withdrawal shall be given in the customer account or in writing.', 'Tell us before you send it: press Return in your order, or write us an email.', 'Press Return in your order first, or email us.'],
+    ['The cost of returning the goods shall be borne by the buyer unless the goods are defective or were delivered in error.', 'You pay the postage, unless the item is faulty or not what you ordered. Then we pay it.', 'You pay the postage. If the item is faulty or wrong, we do.'],
+    ['Exchanges are subject to the same period of 14 days.', 'You can also swap an item for another size or colour within 14 days.', 'Swap the size or colour within 30 days.'],
+    ['The purchase price shall be refunded by the original means of payment within five working days of receipt.', 'We pay your money back within 5 working days of getting the item, the same way you paid.', 'Money back within 5 working days, the way you paid.'],
+    ['Goods made to order or personalised are excluded from the right of withdrawal.', 'We cannot take back items that were made just for you, such as engraved mugs.', 'Items made for you cannot come back.'],
+    ['Damage in transit shall be reported within 48 hours of delivery.', 'If something arrives broken, please tell us within 2 days of delivery.', 'Arrived broken? Tell us within 2 days.'],
+  ];
+  const policy = (kind) => Array.isArray(kind) ? kind : CHAPTER.map((c) => kind === 'short' ? c[2] : kind === 'days' ? c[1].replace('14 days', '30 days') : c[1]);
+  const wordsIn = (kind) => policy(kind).join(' ').split(' ').length;
+  const SOURCES = {
+    terms: { name: 'Terms of sale 2026.pdf', sub: '12 pages', on: true, at: 'section 7', quote: 'The buyer may withdraw from the purchase within 14 days of delivery without giving a reason.', note: 'Page 6, section 7, “Returns”, first sentence.' },
+    settings: { name: 'Shop settings', sub: 'Returns, refunds and postage', on: true, at: 'return period', quote: 'Return period: 30 days. Refund: 5 working days. Return postage: paid by the customer.', note: 'Changed on 11 December by Odile.' },
+    order: { name: 'Order 2291', sub: 'Kettle and 2 mugs, delivered', on: true, at: 'items and messages', quote: '27 December, 6:12 pm: “The kettle is too big for my kitchen. How do I send it back?”', note: 'As it was this morning at 9:05.' },
+  };
+  const ASKS = { rewrite: 'Rewrite the returns section of our terms in plain words.', days: 'Use 30 days', short: 'Make it shorter', summary: 'Summarise order 2291', mail: 'Write a reply to the customer of order 2291', faq: 'How long can customers return an item?' };
+  const kindOf = (q) => /mail|write to|a reply|letter/i.test(q) ? 'mail' : /short|brief|trim/i.test(q) ? 'short' : /30 days/i.test(q) && !/rewrite/i.test(q) ? 'days' : /summar|status|what happened/i.test(q) ? 'summary' : /how long|how many days|return period/i.test(q) ? 'faq' : /rewrite|plain|returns (section|policy)/i.test(q) ? 'rewrite' : 'unknown';
+  /* What each question is answered with: what it does first, what it needs, blocks of text, where it comes from, what to ask next */
+  const ANSWERS = {
+    rewrite: { doing: 'Reading Terms of sale 2026.pdf, section 7', needs: 'terms', made: 'first', from: ['terms', 'settings'], next: ['days', 'short'], blocks: [['p', 'Here is the returns policy in plain words, 8 sentences.'], ['pairs', 'first'], ['p', '**One number to check.** The terms say 14 days, but your shop settings say 30 days. I wrote 14 days in sentences 1 and 5.']] },
+    days: { doing: 'Changing sentences 1 and 5', made: 'days', from: ['settings'], next: ['short'], blocks: [['p', 'Done. Sentences 1 and 5 now say 30 days. The other 6 are as they were. The terms themselves still say 14 days.'], ['pairs', 'days']] },
+    short: { doing: 'Shortening 8 sentences', made: 'short', from: ['terms', 'settings'], next: [], blocks: [['p', `Shorter, and with the 30 days from your shop settings: ${wordsIn('short')} words, it was ${wordsIn('first')}.`], ['pairs', 'short']] },
+    summary: { doing: 'Reading order 2291', needs: 'order', from: ['order'], next: ['mail'], blocks: [['p', '**It was delivered on 21 December, and the customer wants to send the kettle back.**'], ['p', 'Jonas Albrecht bought a kettle and 2 mugs for $118.00 and paid by card.'], ['p', 'Still open: he asked on 27 December how to return the kettle, and nobody has answered yet.']] },
+    mail: { doing: 'Reading order 2291 and the shop settings', needs: 'order', from: ['order', 'settings'], next: [], blocks: [['p', 'A draft. I have not sent it, and I cannot send mail.'], ['p', 'Hello Jonas,'], ['p', 'you can send the kettle back until 20 January. Open your order, press Return and print the label. The postage is yours to pay.'], ['p', 'Once the kettle is here, you get $69.00 back within 5 working days, on the card you paid with.'], ['p', 'Kind regards, Northgate Home']] },
+    faq: { doing: 'Reading the shop settings', needs: 'settings', from: ['settings', 'terms'], next: ['rewrite'], blocks: [['p', '**30 days from delivery, as your shop settings say.**'], ['p', 'Section 7 of the terms still says 14 days. One of the two should be changed.']] },
+    unknown: { doing: 'Looking through what it can read', from: [], next: ['rewrite', 'summary'], blocks: [['p', 'I could not find an answer to that in what I can read here, so I would only be guessing.'], ['p', 'Name the file or the order it is about, or switch on another source under the box.']] },
+  };
+  /* ---- 400 earlier chats ---- */
+  const today = ui.date.today();
+  const CHATS = (() => {
+    const items = ['Kettle', 'Oak bread board', 'Linen apron', 'Stoneware mug', 'Cast iron pan', 'Tea towel set', 'Glass carafe', 'Salad bowl', 'Pepper mill', 'Cake tin'];
+    const jobs = [['product text', 'Write a product text for the'], ['reviews in short', 'Summarise the reviews of the'], ['shorter title', 'Shorten the title of the'], ['care instructions', 'Write care instructions for the'], ['newsletter', 'Write a newsletter about the'], ['photo captions', 'Write captions for the photos of the'], ['questions and answers', 'Collect the usual questions about the'], ['price tag text', 'Write a price tag for the'], ['reply about a late parcel', 'Reply to a customer who waits for the'], ['reply about a broken item', 'Reply to a customer with a broken'], ['gift card text', 'Write a gift card text for the']];
+    const list = [
+      { id: 'returns', title: 'Returns policy in plain words', cust: 'Shop pages', first: ASKS.rewrite, day: 0, time: '9:05 am', turns: [{ q: ASKS.rewrite, kind: 'rewrite' }] },
+      { id: 'weekly', title: 'Reviews: what is new this week', cust: 'All products', first: 'Nobody asked for this. It runs every Monday at 7:00.', day: 0, time: '7:00 am', auto: true, turns: [{ auto: true, q: '', past: '14 new reviews, 4.6 stars on average. Three people say that the lid of the kettle is hard to open. Nothing else came up more than once.' }] },
+      { id: 'c1', title: 'Who pays the postage for a returned gift?', cust: 'Shop pages', first: 'Who pays the postage when somebody returns a gift?', day: -4, time: '3:48 pm', past: 'The customer, unless the item is faulty or not what was ordered. The shop settings and section 7 of the terms agree on that.' },
+      { id: 'c2', title: 'Reply to a café that wants 40 mugs with its name on them before the opening on 22 January', cust: 'Order 2288', first: 'Write a friendly reply to the café: 40 engraved mugs are possible, but not before 22 January.', day: -4, time: '11:20 am', past: 'Here is a reply of 60 words. It confirms 40 mugs for Friday 22 January and says that engraved mugs cannot be returned.' },
+      { id: 'c3', title: 'Kettle, product text', cust: 'Kettle', first: 'Write a product text for the kettle, 60 words.', day: -5, time: '4:15 pm' },
+    ];
+    for (let i = 0; list.length < 400; i++) { const [t, ask] = jobs[(i * 7 + 3) % 11], c = items[(i * 3 + 2) % 10]; let day = -6 - Math.floor(i * .92); while ([0, 6].includes(ui.date.addDays(today, day).getDay())) day--; list.push({ id: `p${i}`, title: `${c}, ${t}`, cust: /reply/.test(t) ? `Order ${2269 - i * 3}` : 'Products', first: `${ask} ${c.toLowerCase()}.`, day, time: `${1 + i % 5}:${String((i * 13) % 60).padStart(2, '0')} pm` }); }
+    list.forEach((c) => { c.turns ??= [{ q: c.first, past: c.past ?? `Done, ${40 + (c.title.length * 37) % 160} words. You copied the text the same day.` }]; });
+    return list;
+  })();
+  const chat = (id) => CHATS.find((c) => c.id === id);
+  const monthOf = (d) => `${ui.date.MONTHS[d.getMonth()]}${d.getFullYear() === today.getFullYear() ? '' : ` ${d.getFullYear()}`}`;
+  const groupOf = (c) => c.pinned ? 'Pinned' : c.day === 0 ? 'Today' : c.day === -1 ? 'Yesterday' : c.day >= -7 ? 'Last 7 days' : monthOf(ui.date.addDays(today, c.day));
+  const whenOf = (c) => c.day === 0 ? c.time : ui.date.text(ui.date.addDays(today, c.day), ui.date.addDays(today, c.day).getFullYear() !== today.getFullYear());
+  const snippet = (c, q) => { const texts = [c.first, ...c.turns.flatMap((t) => [t.q ?? '', t.past ?? ''])]; return texts.find((t) => q.split(/\s+/).some((w) => t.toLowerCase().includes(w.toLowerCase()))) ?? c.first; };
+  const searchChats = (q, list = CHATS) => list.filter((c) => ui.matches([c.title, c.cust, c.first, ...c.turns.map((t) => `${t.q ?? ''} ${t.past ?? ''}`)].join(' '), q)).sort((a, b) => ui.matches(b.title, q) - ui.matches(a.title, q) || b.day - a.day);
+  /* The search window: titles and messages, newest first, title hits before message hits */
+  function findChats(pick, list = CHATS) {
+    const input = $('#find-in'), box = $('#find-list');
+    const draw = () => {
+      const q = input.value.trim(), all = q ? searchChats(q, list) : list, some = all.slice(0, 50);
+      box.innerHTML = some.map((c) => `<div class="ui-option" role="option" data-id="${c.id}"><i data-ui-icon="${c.auto ? 'clock' : 'chat'}"></i><span class="ui-two find-row"><span>${ui.mark(c.title, q)}</span><small>${ui.mark(q && !ui.matches(c.title, q) ? snippet(c, q) : c.cust, q)}</small></span><span class="ui-option__end ui-num">${whenOf(c)}</span></div>`).join('') || `<div class="ui-empty"><h3>No chat has “${esc(q)}”</h3><p>Try a product, an order number or a word from the text.</p></div>`;
+      $('#find-foot').textContent = all.length > 50 ? `Newest 50 of ${all.length}. Type to narrow it down.` : `${all.length} ${all.length === 1 ? 'chat' : 'chats'}`;
+      findChats.nav.refresh();
+    };
+    findChats.pick = pick; findChats.nav ??= ui.listbox(input, box, { pick: (o) => { ui.close('find'); findChats.pick(o.dataset.id); } });
+    input.oninput = draw; input.value = ''; ui.open('find', document.activeElement); draw();
+  }
+  /* ---- one conversation ----
+     o.box: where the turns go, o.ask: where the box to type in goes, o.scroller: what scrolls, o.card(turn): shows a made text in another way, o.on(event, turn) */
+  const rich = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  function Talk(o) {
+    const me = { chat: null, busy: null, limit: false, offline: false, queued: '', reads: o.reads ?? ['terms', 'settings', 'order'] }; let timer = 0, lastTurn = null;
+    const total = (t) => blocksOf(t).reduce((n, b) => n + (b[0] === 'pairs' ? policy(b[1]).join(' ') : b[1]).split(' ').length, 0);
+    const blocksOf = (t) => t.past ? [['p', t.past]] : t.kind === 'missing' ? [['p', `I cannot read ${SOURCES[t.missing].name}, because it is ${me.reads.includes(t.missing) ? 'switched off for this chat' : 'not among the files here'}. Without it I would be guessing.`]] : (t.blocks ?? ANSWERS[t.kind].blocks);
+    const body = (t) => {
+      let left = t.status === 'done' ? Infinity : t.n; const out = [];
+      for (const [k, v] of blocksOf(t)) {
+        if (left <= 0) break;
+        if (k === 'pairs' && o.card && !t.plain) { out.push(o.card(t, left)); left -= policy(v).join(' ').split(' ').length; continue; }
+        if (k === 'pairs') { const rows = []; policy(v).forEach((s, i) => { if (left <= 0) return; const w = s.split(' '), all = left >= w.length; let text = esc(w.slice(0, left).join(' ')); text = text.replace('14 days', '<mark>14 days</mark>'); rows.push(`<li><span>${i + 1}</span><div>${text}${all ? `<small>${esc(CHAPTER[i][0])}</small>` : ''}</div></li>`); left -= w.length; }); out.push(`<ol class="pairs">${rows.join('')}</ol>`); }
+        else { const w = v.split(' '); let text = w.slice(0, left).join(' '); if ((text.match(/\*\*/g) ?? []).length % 2) text += '**'; out.push(`<p>${rich(text)}</p>`); left -= w.length; }
+      }
+      return out.join('');
+    };
+    const turnHtml = (t, i) => {
+      const last = i === me.chat.turns.length - 1, a = { from: [], next: [], ...ANSWERS[t.kind], ...(t.from && { from: t.from }), ...(t.next && { next: t.next }), ...(t.doing && { doing: t.doing }) }, st = t.status;
+      const q = t.auto ? `<p class="ui-small ui-muted" style="margin:0">${ico('clock', 'sm')} Nobody asked for this. It runs every Monday at 7:00. <button class="ui-btn ui-btn--link" data-do="stop-auto">${t.stopped ? 'Start it again' : 'Stop it running'}</button></p>` : `<div class="said">${me.readOnly ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-do="edit" data-ui-tip="Change and ask again"><i data-ui-icon="edit sm"></i></button>`}<p>${esc(t.q)}</p></div>`;
+      let after = '';
+      if (st === 'done') {
+        after = `${o.extra?.(t, last) ?? ''}${a.from.length ? `<div class="from">From ${a.from.map((s) => `<button type="button" data-proof="${s}">${esc(SOURCES[s].name)}, ${SOURCES[s].at}</button>`).join('')}</div>` : ''}
+        <div class="acts"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-do="copy" data-ui-tip="Copy"><i data-ui-icon="copy sm"></i></button>${t.auto || me.readOnly ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-do="again" data-ui-tip="Answer again"><i data-ui-icon="refresh sm"></i></button>`}${t.reported ? `<span class="acts__note">Reported: ${esc(t.reported.toLowerCase())}. Odile looks at these. <button class="ui-btn ui-btn--link" data-do="unreport">Take it back</button></span>` : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="report"><i data-ui-icon="flag sm"></i>Report a mistake</button>`}</div>
+        ${last && t.kind === 'missing' ? `<div class="next"><button class="ui-btn" data-do="allow">${me.reads.includes(t.missing) ? 'Switch on' : 'Add'} ${esc(SOURCES[t.missing].name)}</button></div>` : ''}${last && a.next.length && !me.limit && !t.moved ? `<div class="next">${a.next.map((n) => `<button class="ui-btn ui-btn--sm" data-ask="${n}">${esc(o.short?.[n] ?? (n === 'rewrite' ? 'Rewrite the returns section' : ASKS[n]))}</button>`).join('')}</div>` : ''}`;
+      }
+      if (st === 'stopped') after = `<p class="is-off">You stopped it here. What is above is kept${o.card ? ', and no version was saved' : ''}.</p><div class="next"><button class="ui-btn ui-btn--sm" data-do="on">Go on writing</button><button class="ui-btn ui-btn--sm" data-do="again">Start again</button></div>`;
+      if (st === 'failed') after = `<div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">No connection</p><p>Your question is kept. Nothing was sent.</p></div><button class="ui-btn ui-btn--sm" data-do="again">Try again</button></div>`;
+      const doing = st === 'reading' || st === 'writing' ? `<div class="doing" data-doing><span class="ui-spinner"></span>${esc(st === 'reading' ? a.doing ?? 'Reading' : 'Writing')}</div>` : '';
+      return `<article class="turn" data-i="${i}" aria-label="${t.auto ? 'Made by itself' : 'Question'} ${i + 1}">${q}<div class="reply"><div class="reply" data-body>${body(t)}</div>${doing}${after}</div>${t.moved ? `<p class="moved">${esc(t.moved)}</p>` : ''}</article>`;
+    };
+    const roomFor = () => { const el = lastTurn && $(`[data-i="${me.chat.turns.indexOf(lastTurn)}"]`, o.box); if (el) el.style.minHeight = `${o.scroller.clientHeight - (o.pad ?? 48)}px`; return el; };
+    const draw = () => { o.box.innerHTML = me.chat.turns.map(turnHtml).join(''); roomFor(); drawAsk(); end(); };
+    const end = () => { const b = $('.to-end', o.ask); if (b) { const more = o.scroller.scrollHeight - o.scroller.scrollTop - o.scroller.clientHeight; const text = $(`.turn:last-child > .reply`, o.box); b.hidden = !text || text.getBoundingClientRect().bottom < o.scroller.getBoundingClientRect().bottom + 120 || more < 120; } };
+    const drawAsk = () => {
+      const f = $('form', o.ask), n = me.reads.filter((s) => SOURCES[s].on).length;
+      if (!f) {
+        o.ask.innerHTML = `<button class="ui-btn ui-btn--sm to-end" type="button" hidden>${ico('arrow-down', 'sm')}To the end</button><div class="under" data-under></div><form class="ask"><textarea rows="1" id="ask-in" aria-label="Ask or say what to change" placeholder="${esc(o.placeholder ?? 'Ask, or say what to change')}"></textarea><div class="ask__foot"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-popover="reads"><i data-ui-icon="file sm"></i><span data-reads></span></button><button class="ui-btn ui-btn--primary ui-btn--icon" data-send aria-label="Send"><i data-ui-icon="arrow-up"></i></button></div></form>`;
+        const form = $('form', o.ask), ta = $('textarea', o.ask);
+        const size = () => { ta.style.height = 'auto'; ta.style.height = `${Math.min(176, ta.scrollHeight)}px`; sendState(); };
+        ta.oninput = size; me.size = size;
+        ta.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!me.busy) form.requestSubmit(); } if (e.key === 'Escape' && me.busy) { e.preventDefault(); stop(); } };
+        form.onsubmit = (e) => { e.preventDefault(); if (me.busy) { if (Date.now() - me.since > 600) stop(); return; } const q = ta.value.trim(); if (!q || me.limit) return ta.focus(); ta.value = ''; size(); send(q); };
+        $('.to-end', o.ask).onclick = () => { const t = $('.turn:last-child > .reply', o.box); t.scrollIntoView({ block: 'end', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); setTimeout(end, 400); };
+        o.scroller.addEventListener('scroll', end, { passive: true });
+      }
+      $('[data-reads]', o.ask).textContent = n ? `Reads ${n} ${n === 1 ? 'source' : 'sources'}` : 'Reads nothing of yours';
+      $('[data-under]', o.ask).innerHTML = me.queued ? `<div class="ui-alert"><i data-ui-icon="clock"></i><div class="ui-alert__body"><p>“${esc(me.queued)}” will be sent at 3:10 pm.</p></div><button class="ui-btn ui-btn--sm" data-do="unqueue">Cancel</button></div>` : me.limit ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="clock"></i><div class="ui-alert__body"><p class="ui-alert__title">Today’s 40 answers are used</p><p>The next one is free at 3:10 pm. You can still read, copy and write.</p></div><button class="ui-btn ui-btn--sm" data-do="queue">Send at 3:10 pm</button></div>` : '';
+      sendState();
+    };
+    const sendState = () => { const b = $('[data-send]', o.ask); if (!b) return; const mode = me.busy ? 'stop' : 'send'; if (b.dataset.mode !== mode) { b.dataset.mode = mode; b.innerHTML = ico(me.busy ? 'stop' : 'arrow-up'); b.setAttribute('aria-label', me.busy ? 'Stop' : 'Send'); } b.disabled = !me.busy && me.limit; };
+    const update = (t) => { const i = me.chat.turns.indexOf(t), el = $(`[data-i="${i}"] [data-body]`, o.box); if (el) el.innerHTML = body(t); end(); };
+    function run(t, from = 0) {
+      clearTimeout(timer); clearInterval(timer); me.busy = t; me.since = Date.now(); t.n = from; t.status = 'reading'; draw(); o.on?.('start', t);
+      if (me.offline) { timer = setTimeout(() => { t.status = 'failed'; me.busy = null; me.offline = false; draw(); o.on?.('failed', t); }, 700); return; }
+      const all = total(t), step = hf.reducedMotion ? 30 : 2, gap = hf.reducedMotion ? 600 : 50;
+      timer = setTimeout(() => { t.status = 'writing'; draw(); timer = setInterval(() => { t.n += step; if (t.n >= all) { clearInterval(timer); finish(t); } else { update(t); o.on?.('tick', t); } }, gap); }, from ? 200 : 900);
+    }
+    function finish(t) { t.status = 'done'; me.busy = null; o.on?.('done', t); draw(); ui.say('The answer is ready.'); }
+    function stop() { clearTimeout(timer); clearInterval(timer); const t = me.busy; if (!t) return; me.busy = null; t.status = 'stopped'; draw(); o.on?.('stopped', t); ui.say('Stopped. What was written is kept.'); }
+    /* what kind of question it is, and whether the source it needs may be read */
+    function prepare(t) {
+      if (t.past) return; for (const k of ['blocks', 'next', 'from', 'doing', 'change', 'result', 'lines', 'why', 'missing', 'reported', 'moved']) delete t[k];
+      t.kind = t.given ?? kindOf(t.q); const need = o.needs ? o.needs(t.kind) : ANSWERS[t.kind].needs;
+      if (need && !(SOURCES[need].on && me.reads.includes(need))) { t.missing = need; t.kind = 'missing'; }
+      o.before?.(t);
+    }
+    function send(q, extra = {}) {
+      if (me.busy) stop();
+      const t = { q, n: 0, status: 'reading', given: extra.kind, ...extra }; prepare(t);
+      me.chat.turns.push(t); me.chat.day = 0; me.chat.time = '9:41 am'; lastTurn = t; run(t);
+      const el = roomFor(); if (el) o.scroller.scrollTo({ top: el.getBoundingClientRect().top - o.scroller.getBoundingClientRect().top + o.scroller.scrollTop - (o.top ?? 24), behavior: hf.reducedMotion ? 'auto' : 'smooth' }); return t;
+    }
+    function open(c) { if (me.busy) stop(); me.chat = c; lastTurn = null; c.turns.forEach((t) => { t.status ??= 'done'; t.n ??= 0; }); draw(); o.scroller.scrollTop = 0; $('.turn:last-child', o.box)?.scrollIntoView({ block: 'nearest' }); if (c.turns.length < 2) o.scroller.scrollTop = 0; end(); }
+    const text = (t) => blocksOf(t).filter((b, i, l) => b[0] === 'pairs' || !l.some((x) => x[0] === 'pairs')).map((b) => b[0] === 'pairs' ? policy(b[1]).map((s, i) => `${i + 1}. ${s}`).join('\n') : b[1].replace(/\*\*/g, '')).join('\n\n');
+    const act = (e) => {
+      const b = e.target.closest('[data-do], [data-ask], [data-proof]'); if (!b) return; const i = Number(b.closest('[data-i]')?.dataset.i), t = me.chat?.turns[i];
+      if (b.dataset.ask) return send(ASKS[b.dataset.ask]);
+      if (b.dataset.proof) { const s = SOURCES[b.dataset.proof], p = $('#proof'); $('h3', p).textContent = s.name; $('blockquote', p).textContent = s.quote; $('p', p).textContent = s.note; return ui.show(p, b); }
+      ({
+        copy() { const it = text(t); navigator.clipboard?.writeText(it).catch(() => {}); b.innerHTML = ico('check', 'sm'); ui.say('Copied'); setTimeout(() => { if (b.isConnected) b.innerHTML = ico('copy', 'sm'); }, 1600); },
+        again() { me.chat.turns.length = i + 1; lastTurn = t; prepare(t); run(t); },
+        on() { lastTurn = t; run(t, t.n); },
+        edit() { const ta = $('textarea', o.ask); ta.value = t.q; me.size(); ta.focus(); ta.select(); },
+        report() { report.turn = () => { t.reported = $('input:checked', report).value; draw(); $(`[data-i="${i}"] [data-do=unreport]`, o.box)?.focus({ preventScroll: true }); }; ui.show(report, b); },
+        unreport() { t.reported = ''; draw(); $(`[data-i="${i}"] [data-do=report]`, o.box)?.focus({ preventScroll: true }); },
+        allow() { SOURCES[t.missing].on = true; o.allow?.(t.missing); drawReads(); lastTurn = t; prepare(t); run(t); },
+        'stop-auto'() { t.stopped = !t.stopped; draw(); ui.toast(t.stopped ? 'It will not run by itself any more' : 'It runs again next Monday at 7:00'); },
+        queue() { const ta = $('textarea', o.ask); if (!ta.value.trim()) { ta.focus(); return ui.toast('Write your question first, then press it again'); } me.queued = ta.value.trim(); ta.value = ''; me.size(); drawAsk(); },
+        unqueue() { const ta = $('textarea', o.ask); ta.value = me.queued; me.queued = ''; drawAsk(); me.size(); ta.focus(); },
+      })[b.dataset.do]?.(); o.on?.(`do-${b.dataset.do}`, t);
+    };
+    o.box.addEventListener('click', act); o.ask.addEventListener('click', act);
+    const report = $('#report');
+    report.onsubmit = (e) => { e.preventDefault(); ui.hide(report); report.turn(); $('textarea', report).value = ''; };
+    const drawReads = () => { $('#reads-list').innerHTML = me.reads.map((s) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${s}"${SOURCES[s].on ? ' checked' : ''}><span class="ui-choice__text"><span>${esc(SOURCES[s].name)}</span><span class="ui-small ui-muted">${SOURCES[s].sub}</span></span></label>`).join(''); drawAsk(); };
+    $('#reads-list').onchange = (e) => { SOURCES[e.target.value].on = e.target.checked; drawAsk(); };
+    addEventListener('resize', () => { roomFor(); end(); });
+    drawAsk(); drawReads();
+    return Object.assign(me, { open, send, stop, draw, drawAsk, drawReads, run, text, focus: () => $('textarea', o.ask).focus(), fill: (q) => { const ta = $('textarea', o.ask); ta.value = q; me.size(); } });
+  }
+  /* A turn frozen halfway, for the demo states */
+  const half = (t, n, status) => Object.assign(t, { n, status });
+  /* ---- this option ---- */
+  let list = CHATS, used = 12, fresh = null;
+  const talk = Talk({ box: $('#talk'), ask: $('#ask'), scroller: $('#scroll'), on(event, t) {
+    if (event === 'start') { if (fresh && !list.includes(fresh)) { fresh.title = titleFor(t); fresh.first = t.q; list.unshift(fresh); fresh = null; } else list = [talk.chat, ...list.filter((c) => c !== talk.chat)]; $('#hello').hidden = true; $('#talk').hidden = false; drawHead(); drawPast(); }
+    if (event === 'done') { used++; drawUsed(); }
+  } });
+  const titleFor = (t) => ({ rewrite: 'Returns policy in plain words', short: 'Shorter returns policy', days: 'Returns policy, 30 days', summary: 'What happened with order 2291?', mail: 'Reply to the customer of order 2291', faq: 'How long can customers return an item?' })[t.kind] ?? t.q.slice(0, 60);
+  const drawHead = () => { const c = talk.chat; $('#title').textContent = fresh ? 'New chat' : c.title; $('#title').title = fresh ? '' : c.title; $('#title-more').hidden = !!fresh; };
+  const drawUsed = () => { $('#used').textContent = talk.limit ? '40 of 40 answers used. Next at 3:10 pm' : `${used} of 40 answers used today`; const b = $('#used-bar'); b.value = talk.limit ? 40 : used; b.classList.toggle('ui-progress--warn', talk.limit); };
+  function drawPast() {
+    const q = $('#past-find').value.trim(), box = $('#past-list'); let last = '', html = '';
+    if (q) {
+      const found = searchChats(q, list);
+      html = `<h2 role="status">${found.length ? `${found.length} ${found.length === 1 ? 'chat' : 'chats'}, title matches first` : 'No chat found'}</h2>` + (found.slice(0, 60).map((c) => `<div class="past__row"><button class="past__open" data-open="${c.id}"${c === talk.chat && !fresh ? ' aria-current="true"' : ''}><span class="ui-two"><span>${ui.mark(c.title, q)}</span><small>${whenOf(c)}, ${ui.mark(ui.matches(c.title, q) ? c.cust : snippet(c, q), q)}</small></span></button></div>`).join('') || `<p class="ui-small ui-muted" style="padding:0 8px">Nothing with “${esc(q)}” in a title or a message. Try a product or an order number.</p>`) + (found.length > 60 ? `<p class="ui-small ui-muted" style="padding:8px">The first 60 are shown. Add a word to narrow it down.</p>` : '');
+    } else {
+      for (const c of [...list.filter((x) => x.pinned), ...list.filter((x) => !x.pinned)]) { const g = groupOf(c); if (g !== last) { html += `<h2>${g}</h2>`; last = g; } html += `<div class="past__row"><button class="past__open" data-open="${c.id}" title="${esc(c.title)}"${c === talk.chat && !fresh ? ' aria-current="true"' : ''}>${c.auto ? ico('clock', 'sm') : ''}<span class="ui-truncate">${esc(c.title)}</span></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm past__more" data-more="${c.id}" aria-haspopup="menu" aria-label="More for ${esc(c.title)}"><i data-ui-icon="more sm"></i></button></div>`; }
+    }
+    const top = box.scrollTop; box.innerHTML = html; box.scrollTop = top;
+  }
+  function openChat(id) { fresh = null; $('#hello').hidden = true; $('#talk').hidden = false; talk.open(chat(id) ?? list.find((c) => c.id === id)); drawHead(); drawPast(); if ($('#nav').open) ui.close('nav'); $('#title').focus({ preventScroll: true }); }
+  function newChat(first) {
+    const f = $('#past-find'); if (f.value) { f.value = ''; f.dispatchEvent(new Event('input', { bubbles: true })); }
+    fresh = { id: `n${Date.now()}`, title: '', cust: 'Shop pages', first: '', day: 0, time: '9:41 am', turns: [] };
+    talk.open(fresh); $('#talk').hidden = true; const h = $('#hello'); h.hidden = false;
+    h.innerHTML = `<div><h2>${first ? 'Ask something about your work' : 'What do you need?'}</h2><p>${first ? 'It reads your terms, the shop settings and the order, and tells you which of them it used.' : 'It can read your terms, the shop settings and order 2291.'}</p></div><ul class="ui-list ui-list--flush">${['rewrite', 'summary', 'mail'].map((k) => `<li><button class="ui-list__row ui-list__row--link" data-try="${k}" style="border:0;background:none;color:inherit;cursor:pointer"><span class="ui-list__main">${esc(ASKS[k])}</span>${ico('arrow-up', 'sm')}</button></li>`).join('')}</ul>`;
+    drawHead(); drawPast(); if ($('#nav').open) ui.close('nav'); if (!hf.preview) talk.focus();
+  }
+  /* The one list lives at the side, and in the drawer on a phone */
+  const narrow = matchMedia('(max-width: 860px)'), settle = () => (narrow.matches ? $('#nav-body') : $('#side')).append($('#past')); narrow.onchange = () => { if ($('#nav').open) ui.close('nav'); settle(); }; settle();
+  $('#open-nav').onclick = (e) => ui.open('nav', e.currentTarget);
+  $('#new').onclick = $('#new-top').onclick = () => newChat();
+  $('#past-find').oninput = drawPast; $('#past-find').onkeydown = (e) => { if (e.key === 'Escape' && e.target.value) { e.preventDefault(); e.stopPropagation(); e.target.value = ''; e.target.dispatchEvent(new Event('input', { bubbles: true })); } if (e.key === 'ArrowDown' || e.key === 'Enter') { e.preventDefault(); const b = $('.past__open'); e.key === 'Enter' ? b?.click() : b?.focus(); } };
+  $('#past-list').onkeydown = (e) => { const all = $$('.past__open'), i = all.indexOf(e.target); if (i < 0 || !['ArrowDown', 'ArrowUp'].includes(e.key)) return; e.preventDefault(); const to = i + (e.key === 'ArrowDown' ? 1 : -1); to < 0 ? $('#past-find').focus() : all[Math.min(to, all.length - 1)].focus(); };
+  let target;
+  const menuFor = (c, by) => { target = c; $('#pin-text').textContent = c.pinned ? 'Unpin' : 'Pin to the top'; ui.show($('#row-menu'), by, { align: 'end' }); };
+  $('#past-list').onclick = (e) => { const o = e.target.closest('[data-open]'), m = e.target.closest('[data-more]'); if (o) openChat(o.dataset.open); if (m) menuFor(list.find((c) => c.id === m.dataset.more), m); };
+  $('#title-more').onclick = (e) => menuFor(talk.chat, e.currentTarget);
+  $('#row-menu').onclick = (e) => {
+    const what = e.target.closest('[data-row]')?.dataset.row, c = target;
+    if (what === 'pin') { c.pinned = !c.pinned; drawPast(); }
+    if (what === 'rename') { $('#rename-in').value = c.title; ui.open('rename', $('#title-more')); }
+    if (what === 'delete') { const at = list.indexOf(c); list = list.filter((x) => x !== c); if (talk.chat === c) newChat(); else drawPast(); ui.toast(`Deleted “${c.title.slice(0, 40)}”`, { action: 'Undo', onAction() { list.splice(at, 0, c); openChat(c.id); } }); }
+  };
+  $('#rename').addEventListener('close', (e) => { const v = $('#rename-in').value.trim(); if (e.target.returnValue === 'save' && v) { target.title = v; drawHead(); drawPast(); } });
+  $('#hello').onclick = (e) => { const b = e.target.closest('[data-try]'); if (b) { talk.send(ASKS[b.dataset.try]); } };
+  function start(state) {
+    const k = chat('returns'); k.turns = [{ q: ASKS.rewrite, kind: 'rewrite' }]; talk.limit = state === 'limit'; talk.offline = false; drawUsed();
+    if (state === 'new') return newChat(true);
+    openChat('returns'); $('#title').blur();
+    if (state === 'answering') talk.run(half(k.turns[0], 40, 'writing'), 40);
+    if (state === 'stopped') { half(k.turns[0], 47, 'stopped'); talk.draw(); }
+    if (state === 'offline') { k.turns.push(half({ q: ASKS.short, kind: 'short' }, 0, 'failed')); talk.draw(); $('.turn:last-child').scrollIntoView({ block: 'end' }); }
+    if (state === 'searching') { $('#past-find').value = 'kettle reviews'; drawPast(); if (narrow.matches) ui.open('nav'); }
+    if (state === 'limit') talk.fill(ASKS.short);
+  }
+  start(ui.state); document.addEventListener('ui:state', (e) => start(e.detail.state));
+</script>
+</body>
+</html>

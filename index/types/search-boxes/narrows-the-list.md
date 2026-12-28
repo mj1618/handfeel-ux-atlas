@@ -4,12 +4,12 @@
 The list below gets shorter with every letter you type.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: One list on one page: items, customers, invoices, users
 - Avoid when: Results live on other pages, or each search takes seconds
 - Gains: The answer is there before you finish typing; Nothing to go back from; Works together with filters and sorting
-- Costs: Finds only what this list holds; Needs an answer in under half a second; Many letters mean many requests, so wait for a pause
+- Costs: Finds only what this list holds; Keeps the list order, so a loose match can come first; Needs an answer in under half a second
 - Seen in: Shopify, Figma
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/narrows-the-list.html (add `?state=all`, `?state=no-match`, `?state=misspelt`, `?state=slow`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/narrows-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/narrows-the-list-phone.jpg)
@@ -35,6 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Matching: ignore case and accents. Every word must be there, in any order, anywhere in a word. One or two letters match only the start of a word. A plural s is ignored.
 - Spelling: correct a word only when nothing contains it as typed. Words under 4 letters or with a digit are never corrected; 4 to 7 letters allow one slip, 8 or more allow two. Always say that it was corrected.
 - Search name, code, category and supplier. An exact code comes first whatever the sorting is
+- Press anywhere in a row to open it; the name is the link for the keyboard
 - Sorting stays as it was; new words start at page 1
 - Filters apply on top. When matches exist outside them, the count line says so and offers to show them
 - Wait about 200 ms after the last letter before asking a server; keep the old rows, dimmed, until the new ones are in
@@ -69,6 +70,7 @@ The field stays at the top while the list scrolls. The filters share the line be
 - Announce the count 500 ms after the last letter, not on every letter
 - Mark matches with the mark element, and not by colour alone
 - Keep the focus in the field while rows change
+- The focus ring goes round the whole row
 
 ## Wording
 
@@ -87,3 +89,11 @@ The field stays at the top while the list scrolls. The filters share the line be
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
 - [Search with filter tokens](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/words-become-filters.md): Type status:unpaid and it turns into a filter chip inside the search field.
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+
+## Tested by agents, not by people
+
+- Feel: The quickest of all for one list: clear, type, and the row with its price is there.
+- Reached 8 of 8 goals, 1.3 presses on average, ease 6.8 of 7
+- Easy: A slip is put right and the count line says so; Escape brings the full list back
+- Hard: For "paper" the first rows are address labels, because their supplier is called Westgate Papers and the list keeps its order by name
+- Verdict: ship

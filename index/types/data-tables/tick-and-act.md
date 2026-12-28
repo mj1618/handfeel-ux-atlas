@@ -4,12 +4,12 @@
 Tick rows, and the header turns into a bar of actions for everything you selected.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Orders to ship, invoices to send, products to discount: the same step for many records
 - Avoid when: People only read, or each record needs its own decision
 - Gains: Forty records in one go, across pages and searches; No action buttons in the way until something is ticked; Undo instead of a question before every action
-- Costs: A column of checkboxes on every row, all the time; Nobody finds the Shift range without being told; Every action needs an answer for records it does not fit
+- Costs: A column of checkboxes on every row, all the time; Nobody finds the Shift range without being told; Every action needs an answer for records it does not fit; A selection made before a search is easy to forget, so the bar has to say what is out of sight
 - Seen in: Shopify admin (Polaris index table), IBM Carbon data table
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/tick-and-act.html (add `?state=none`, `?state=all-on-page`, `?state=all-matching`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/tick-and-act.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/tick-and-act-phone.jpg)
@@ -18,10 +18,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Search box and status filter
 2. Header, 44 px: a checkbox for the whole page, then Product, Category, Status, Supplier, In stock, Price
-3. Rows, 44 px, one line, each with a checkbox in the first column. Selected rows are tinted with a thin line at the left edge
+3. Rows, 44 px, one line, each with a checkbox in the first column and the name as a button that opens the product. Selected rows are tinted with a thin line at the left edge
 4. Action bar, dark, exactly over the header: checkbox, '8 selected', 'Select all 340' when it applies, 'Put on sale' (menu: 10% off, 20% off, 30% off, End the sale), 'Archive', and a cross at the far right
 5. Result line in the same place after an action: tick, what happened, Undo, cross
 6. Foot: range, a hint about Shift while exactly one row is selected, Previous, Next
+7. Panel at the side with the facts of one product, opened from a row
 
 ## Flow
 
@@ -31,9 +32,11 @@ Rebuild it with the product's own components. Not tested yet.
 4. Or tick the box in the header: all 25 on this page. The bar then offers 'Select all 340'
 5. Press 'Put on sale'. The menu first says how many it fits: '7 of 8 can go on sale. The rest: 1 is a draft.' Then pick a discount
 6. The rows change in place and flash once. The bar becomes the result: '7 products now 20% off. 1 left as it was: 1 is a draft.' with Undo
+7. Press a row anywhere outside the checkbox cell to read the whole product at the side. The selection stays; closing returns to the same row
 
 ## Behaviour
 
+- The whole first cell ticks, not only the box, so a near miss never opens the product
 - The selection is kept through paging, searching and filtering, and is lost only by the cross, Esc, or an action
 - 'Select all' means all that match the current search and filter, and says so: 'Select all 45 low stock'. Pressing it swaps the button to 'Only the 25 on this page'
 - The box in the header is empty, ticked, or a dash when some of the page is selected
@@ -50,21 +53,22 @@ Rebuild it with the product's own components. Not tested yet.
 - All on the page: 'Select all 340' in the bar
 - All that match: 'Only the 25 on this page' in the bar
 - Done: result line with Undo
-- Nothing matches the search: 'No product matches. What you selected is still selected.'
+- Nothing matches: 'No product matches.', and while something is selected: 'No product matches. What you selected is still selected.'
 - Working longer than a second: the pressed button shows progress ('112 of 340') and the rest of the bar is off
 
 ## Keyboard
 
 - Space: tick
 - Shift+Space or Shift+click: everything from the last ticked row to here
-- Up and Down: from box to box; with Shift they tick on the way
+- Up and Down on a box: from box to box; with Shift they tick on the way
 - A: from a row to the first action
+- Tab from a box: the product's name; Enter opens it, Esc closes it and returns
 - Esc: choose none
 - /: search
 
 ## On a phone
 
-Checkboxes stay on every row and a line 'All 25 on this page' stands above the list. The bar comes up at the bottom edge with the count, Put on sale, Archive and the cross; 'Select all 340' gets a second line. The menu is a bottom sheet.
+Checkboxes stay on every row and a line 'All 25 on this page' stands above the list. Price and stock stand at the right. The bar comes up at the bottom edge with the count, 'not on this page' on a line below it, Put on sale, Archive and the cross; 'Select all 340' gets a second line. The menu is a bottom sheet.
 
 ## Accessibility
 
@@ -89,3 +93,12 @@ Checkboxes stay on every row and a line 'All 25 on this page' stands above the l
 - [Simple table with clickable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/read-and-open.md): A plain table with few columns. Click anywhere in a row to open that record.
 - [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
 - [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
+
+## Tested by agents, not by people
+
+- Feel: Quick and safe for many records: the bar always says how many, and Undo takes the worry out
+- Reached 6 of 10 goals, 1.6 presses on average, ease 4.2 of 7
+- Easy: The only option that finished the retire-everything goal; Search and filter keep the selection, and the bar says how many are out of sight
+- Hard: A selection left from before is easily carried into the next job
+- Still open: No sorting by column, so the most and the least cannot be found; The box in the header is 24 by 16 px in the check; the cell around it ticks too
+- Verdict: ship

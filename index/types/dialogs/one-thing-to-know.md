@@ -4,7 +4,7 @@
 One important message in the middle, with a button to answer it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: News that changes what someone does now: a new deadline, a moved meeting, a session about to end.
 - Avoid when: It can wait. Use a line on the page or a toast. Too many alerts and people stop reading them.
@@ -56,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Stays a small window in the middle with 16 px on each side. Two buttons share the footer. Three are stacked, the main one on top and Decide later last.
+Stays a small window in the middle with 16 px on each side. Two buttons share the footer. Three are stacked, the main one on top and Decide later last. There is no Escape on a phone, so if people may put it off, give them a Decide later button.
 
 ## Accessibility
 
@@ -81,3 +81,12 @@ Stays a small window in the middle with 16 px on each side. Two buttons share th
 
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
 - [Alert box](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
+
+## Tested by agents, not by people
+
+- Feel: Impossible to miss, and one press ends it. The line left on the page makes a hasty press harmless.
+- Reached 7 of 8 goals, 1.8 presses on average, ease 6 of 7
+- Easy: The title is the news itself; Old and new value side by side; An answer can be changed later from the page
+- Hard: Without a question there is no "later" on a phone
+- Still open: On touch the plain message cannot be put off without counting as read.; That it never opens while someone is typing is a rule in the spec. The demo opens at once and cannot show it.
+- Verdict: ship

@@ -115,6 +115,6 @@ Goals:
 
 ## Often used with it
 
-[App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md), [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
+[App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md), [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md), [Setup checklists](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=dashboards. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.json

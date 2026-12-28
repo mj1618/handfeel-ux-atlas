@@ -4,12 +4,12 @@
 Search a long list, tick what you want and add it all at once.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Adding existing people, products or files to something, a few or many at a time.
 - Avoid when: There are fewer than about seven choices, or only one can be picked. Use tick boxes or a select.
 - Gains: Adds many at once from a list of any length; Shows enough to tell two people with the same name apart; Shows who is already added
-- Costs: Covers much of the page; A search can hide what is already ticked, so the count matters; Too heavy for picking one or two
+- Costs: Covers much of the page; A search can hide what is already ticked, so the count matters; Heavy for picking one or two
 - Seen in: Shopify (resource picker), SAP Fiori (select dialog), Carbon for IBM Products (add select)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/choose-from-a-list.html (add `?state=searching`, `?state=several`, `?state=full`, `?state=none`, `?state=loading`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/choose-from-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/choose-from-a-list-phone.jpg)
@@ -35,12 +35,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 - The dialog keeps its height while the list gets shorter, so nothing jumps.
 - Search looks in name, role and office, in any order, and ignores capitals.
-- Ticks stay after searching and after closing. That is why closing never asks. They go after adding, or when the page is left.
+- Ticks stay after searching. Cancel removes them all. The cross, Escape and a click outside only put the dialog away: the ticks are there when it opens again. That is why closing never asks.
 - Shift and click ticks everything between two rows.
 - Too many: "14 chosen, but only 12 seats left. Take 2 off." The button is disabled until then.
-- Nobody found: "Check the spelling, or type an email address to invite a guest." With an email address typed, a button Invite as a guest adds a ticked row. No second dialog.
+- Nobody found: "Check the spelling, or type an email address to invite a guest." With an email address typed, a button Invite as a guest, or Enter, adds a ticked row. No second dialog.
 - With nothing ticked the button looks disabled but can be pressed. Then it says "Tick at least one person first."
 - Above about 200 rows, load more while scrolling and search on the server after a 200 ms pause.
+- A click outside does nothing for the first 400 ms after opening, so a double-click on the button does not close the dialog again.
 
 ## States
 
@@ -56,13 +57,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Type: search, while the cursor stays in the box
 - Up and Down: move the highlight, skipping people already added
-- Enter: tick or untick
+- Enter: tick or untick. Space does the same while the search box is empty
 - Ctrl or Cmd and Enter: add everyone ticked
 - Escape: clears the search first, then closes
 
 ## On a phone
 
-Fills the screen. The count stands above a full-width button. Cancel is left out because there is a cross. The keyboard opens only when the search box is tapped, so the list is visible first. Rows are 60 px high.
+Fills the screen. The count stands above a full-width button. Cancel is left out because there is a cross. The cross keeps the ticks, so taking them off means Show them and a tap on each. The keyboard opens only when the search box is tapped, so the list is visible first. Rows are 60 px high.
 
 ## Accessibility
 
@@ -88,3 +89,12 @@ Fills the screen. The count stands above a full-width button. Cancel is left out
 
 - [Checkbox dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/ticks-with-a-count.md) in Multi-selects and tag inputs: Closed, it says "6 people selected". Open, it is a searchable list of checkboxes.
 - [Small form dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md): A small window with a few fields and one button that saves.
+
+## Tested by agents, not by people
+
+- Feel: Fast. The likely people are on top, the count never leaves the screen, and closing costs nothing.
+- Reached 9 of 9 goals, 2.1 presses on average, ease 6.4 of 7
+- Easy: The number in the button says what will happen; Typing the next name replaces the last one; People already added are grey and say why
+- Hard: Nothing on screen says that Ctrl and Enter adds everyone; Cancel forgets the ticks and the cross keeps them, and only trying it shows that
+- Still open: A phone has no single press that clears all ticks.
+- Verdict: ship

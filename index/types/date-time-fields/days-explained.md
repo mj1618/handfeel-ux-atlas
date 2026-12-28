@@ -4,7 +4,7 @@
 An always open month where each day shows seats left, Full or Closed.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Bookings, appointments, deliveries and viewings where only some days work.
 - Avoid when: Every day works: then it is a lot of screen for one date.
@@ -82,3 +82,11 @@ The month takes the full width with 48 px days and 11 px words. The panel sticks
 ## Also consider
 
 - [Date input with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
+
+## Tested by agents, not by people
+
+- Feel: You see what is possible before you press, and a no comes with the nearest yes.
+- Reached 7 of 7 goals, 3.6 presses on average, ease 6.7 of 7
+- Easy: Boxes mark the possible days without relying on colour; A full day offers the nearest days that work
+- Hard: Peak replaces the number of seats left in the day itself; No way to type a date
+- Verdict: ship

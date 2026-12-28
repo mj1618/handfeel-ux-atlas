@@ -4,19 +4,19 @@
 Links that do not fit move into a More menu, least used first.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Five to twelve links on widths you cannot predict: side-by-side windows, zoom, long translations.
 - Avoid when: There are fewer than five links, or nearly everybody is on a phone.
 - Gains: Every width shows as many links as it can hold; The most used links never disappear, on a phone either; No separate breakpoint for every language
-- Costs: Links are not always in the same place; Whatever sits under More is hardly seen; Needs measuring in code
+- Costs: Links are not always in the same place. On a phone Products leaves the bar as soon as another page takes its room; Whatever sits under More is hardly seen; Needs measuring in code
 - Seen in: GitHub (repository pages fold into More)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/keeps-the-important.html (add `?state=tight`, `?state=wide`, `?state=open`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/keeps-the-important.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/keeps-the-important-phone.jpg)
 
 ## Anatomy
 
-1. Logo and name, links in a fixed order, More with an arrow directly after the last link, account at the end
+1. Logo and name, links in a fixed order, More with an arrow directly after the last link, account at the end, or Sign in when signed out
 2. Order on screen: Products, Orders 2, Invoices, Deals, Services, Stores, Help, About us, Gift cards
 3. A second order, not shown, for who leaves first: Gift cards, About us, Stores, Services, Deals, Help, Invoices, Products, Orders
 4. More list: the links that left, in the order they have on screen
@@ -44,6 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Tight: some links under More
 - Open: the list, which keeps up if the width changes and closes when it runs empty
 - Very tight: the current page and More, which shows the count of Orders
+- Signed out: Sign in replaces the picture and the counts go. Sign in is wider, so the links are fitted again
 
 ## Keyboard
 
@@ -55,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The same bar: logo, two or three links, More and the account. The list under More has rows of 48 px and 16 px text. No Menu button is needed. With more than about ten links use a full panel instead.
+The same bar: logo, two or three links, More and the account. The list under More has rows of 48 px and 16 px text. No Menu button is needed. The page you are on is always in the bar, so another link may go under More to make room. With more than about ten links use a full panel instead.
 
 ## Accessibility
 
@@ -79,3 +80,11 @@ The same bar: logo, two or three links, More and the account. The list under Mor
 
 - [Simple navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/links-and-account.md): Logo, a few links with the current one marked, and your account on the right.
 - [Tabs with a More menu](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/rest-under-more.md) in Tabs: Tabs that do not fit go into a More menu at the end of the row.
+
+## Tested by agents, not by people
+
+- Feel: A simple navbar that copes with any width. The page you are on is always in the bar.
+- Reached 10 of 10 goals, 1.5 presses on average, ease 6 of 7
+- Easy: The current page is marked on a phone as well; Links leave and return in order while the window is dragged: 16 frames showed none cut off or wrapped; No separate phone menu to learn
+- Hard: On a phone Products goes under More as soon as another page is open; Seven links under More have no order that helps on a phone
+- Verdict: ship

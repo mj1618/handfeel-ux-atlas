@@ -4,21 +4,22 @@
 Shrinks to a slim title bar as you scroll down, and returns when you scroll up.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Long articles, guides and product pages, above all on phones.
 - Avoid when: Pages are short, or people jump between pages all the time, as in a work tool.
 - Gains: Gives 28 px back to the page while reading; The title and the main button stay in reach; The links are one short scroll up away
-- Costs: The links are out of sight for most of the visit; Movement at the top of the page can distract; Hard to get right: jumps, bouncing, keyboard
+- Costs: The links and the account are out of sight for most of the visit; Movement at the top of the page can distract; Hard to get right: jumps, bouncing, keyboard
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/slims-down.html (add `?state=top`, `?state=scrolled`, `?state=back-up`, `?state=phone`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/slims-down.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/slims-down-phone.jpg)
 
 ## Anatomy
 
-1. Full bar, 72 px: large logo and name, links, one main button (Shop home office)
+1. Full bar, 72 px: large logo and name, links (Products, Orders, Invoices, Guides, Help), one main button (Shop home office), account picture or Sign in
 2. Slim bar, 44 px: small logo and the title of the page on the left, the same button on the right, at the same right edge
 3. Both are solid with a hairline below
 4. The page keeps room for the full bar at the top, whichever one shows
+5. Account menu as in the simple navbar
 
 ## Flow
 
@@ -39,6 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Bouncing at the ends of a page on a phone does not count as scrolling
 - With reduced motion both bars swap at once, without sliding
 - A new page starts at the top with the full bar
+- Below 1000 px the full bar uses the short name, so five links, the button and the account still fit
 
 ## States
 
@@ -57,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Full bar, 60 px: logo, short name and Menu, which opens the links as a panel under the bar. Slim bar, 48 px: title and button. It pays off most here, because 60 px of a phone is a lot. Menu is only in the full bar, a short scroll up away.
+Full bar, 60 px: logo, short name and Menu, which opens the links and the account as a panel under the bar. Slim bar, 48 px: title and button. It pays off most here, because 60 px of a phone is a lot. Menu is only in the full bar, a short scroll up away.
 
 ## Accessibility
 
@@ -83,3 +85,12 @@ Full bar, 60 px: logo, short name and Menu, which opens the links as a panel und
 - [Simple navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/links-and-account.md): Logo, a few links with the current one marked, and your account on the right.
 - [Sticky header that shrinks](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/shrinks-and-stays.md) in Page headers: Scroll down and the header stays on top as one slim line with the main button.
 - [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
+
+## Tested by agents, not by people
+
+- Feel: Pleasant for a long read: the title stays and the links step aside. In the way when you want to leave.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 5.3 of 7
+- Easy: The page title stays in view while reading; A short scroll up brings all links back; The main button is always there
+- Hard: From far down, the links and the account are gone until you scroll up; Nothing in the slim bar says that scrolling up helps
+- Still open: The slim bar gives no hint that the links come back on scrolling up
+- Verdict: ship-with-caveats

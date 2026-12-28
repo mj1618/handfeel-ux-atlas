@@ -4,12 +4,12 @@
 A panel under the field suggests searches and shows top products as you type.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops, help sites and other large catalogues
 - Avoid when: There are only a few dozen things to find
 - Gains: Fewer spelling slips and dead ends; Often reaches the item without a results page; Teaches visitors your words
-- Costs: Needs a fast index and good suggestions; Covers the page while open; More to get right for keyboards and screen readers
+- Costs: Needs a fast index and good suggestions; Covers the page while open, all of it on a phone; More to get right for keyboards and screen readers
 - Seen in: Shopify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/suggests-as-you-type.html (add `?state=recent`, `?state=misspelt`, `?state=none`, `?state=slow`, `?state=closed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/suggests-as-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/suggests-as-you-type-phone.jpg)
@@ -27,12 +27,12 @@ Rebuild it with the product's own components. Not tested yet.
 1. Focus the empty field: your last searches and what is popular now
 2. Type: suggestions change with each letter
 3. Pick a search, a category or a product, or press Enter for all results
-4. Your words stay in the field afterwards
+4. Your words stay in the field afterwards. When Enter used a corrected spelling, the results say so
 
 ## Behaviour
 
 - Every whole word must match and the last one may be unfinished
-- Bold the part you have not typed, because that is what differs between suggestions
+- In suggested searches, bold everything except the letters typed, because that is what differs. Product names are plain
 - Show three different products, not one product in three colours
 - The products and the number belong to the words as typed, not to the highlighted suggestion
 - Nothing is highlighted at first, so Enter always searches for what was typed
@@ -89,3 +89,12 @@ The panel fills the screen below the field, in one column: searches, categories,
 - [Search results page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/results-page.md): Results get their own page, with filters, sorting and a link to share.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Search-centred navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/search-in-the-middle.md) in Navbars: A wide search field fills the middle, with only a few links beside it.
+
+## Tested by agents, not by people
+
+- Feel: Helpful before you finish the word: the product and its price are in the panel, and it knows the better search.
+- Reached 8 of 8 goals, 1.5 presses on average, ease 6.8 of 7
+- Easy: "staplr" shows staplers at once, under Did you mean; Suggested searches do the narrowing
+- Hard: After choosing a product there is no link back to the results; On a phone the panel hides the whole page
+- Still open: The product page in the demo has no way back except a new search; In some colour themes a "blue" product has a picture in another colour, because pictures use the theme colours
+- Verdict: ship

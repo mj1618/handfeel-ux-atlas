@@ -4,7 +4,7 @@
 Long text scrolls in the middle while the title and buttons stay in place.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Terms, details and forms that are longer than the screen but end in one answer.
 - Avoid when: People need to link to it, print it or come back to it. Make it a page.
@@ -36,6 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Closing asks nothing. Opened again, it is at the same place with the same text typed.
 - The dialog grows with its content up to 720 px, or the screen height less 48 px. Only then does the middle scroll. The page behind never scrolls.
 - On a screen lower than 460 px the title scrolls away and only the footer stays.
+- A click outside closes it, except in the first 400 ms after opening.
 
 ## States
 
@@ -82,3 +83,11 @@ Fills the screen. Text is 16 px. The footer has the "more below" line above one 
 - [Small form dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md): A small window with a few fields and one button that saves.
 - [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
 - [Error summary with links](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/list-that-jumps.md) in Validation and errors: After Save, a list at the top names every problem and links to its field.
+
+## Tested by agents, not by people
+
+- Feel: A long text that never feels like a trap: the way out and the way on are always there.
+- Reached 9 of 9 goals, 2.1 presses on average, ease 6.6 of 7
+- Easy: The line at the bottom says how much is left; Pressing the main button early leads to what is missing; Closing keeps the place and the text
+- Hard: It is easy to accept without reading; The page behind is mostly covered
+- Verdict: ship

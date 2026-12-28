@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: People who are read before a decision: mentors, candidates, consultants, speakers, teachers.
 - Avoid when: One kind of thing runs into hundreds and is what everybody came for, or visitors return daily for what is new.
 - Gains: Nothing hides behind a tab, so visitors see parts they did not look for; You choose the order, so the strongest part comes first; An empty part leaves no hole; The browser can search it and print it
-- Costs: Long: about ten screens on a phone; Only a sample of each part, so finding one thing takes a second page; Somebody has to decide the order and what the best few are
+- Costs: Long: the demo fills about four screens on a phone, and only with samples; Only a sample of each part, so finding one thing takes a second page; Somebody has to decide the order and what the best few are
 - Seen in: LinkedIn
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/one-page-profile-with-sections.html (add `?state=own`, `?state=new`, `?state=private`, `?state=left`, `?state=company`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/one-page-profile-with-sections.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/previews/one-page-profile-with-sections-phone.jpg)
@@ -44,7 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Your own page: the same page with a strip on top, "This is your page. What others cannot see is marked.", and a switch You, Members, Everyone. Private facts carry a padlock and "Only you" or "Members". Edit profile replaces Follow and Message
 - New member, nothing shared, no picture: initials in place of the picture. The content is replaced by one block, "Oskar joined 2 days ago", with a hint on what to write. Message is the filled button, because a hello is worth more than a follow. What was checked still shows below it
 - Shares with accepted people only: picture, name, line and people in common stay. One block says "Marit shares with people she accepts". The button is "Ask to follow", then "Take back request". No counts, no hint of how much there is
-- Left the club: grey initials, and a notice "Nerys left Fairfield in June 2026" that says what stays and why. No follow, no message, no services, no reviews. The projects stay readable. About shows the years of membership only
+- Left the site: grey initials, and a notice "Nerys left Fairfield in June 2026" that says what stays and why. No follow, no message, no services, no reviews. The projects stay readable. About shows the years of membership only
 - An organisation with a 65-letter name: square mark, the name wraps and is never cut, address, opening hours and phone come first in the facts, and "You both know" becomes "Tobias Renn follows the studio"
 - Blocked by you (menu, Block): the page keeps the name and one block says what the block does, with Unblock. Unblocking does not bring the follow back, and says so
 
@@ -77,7 +77,7 @@ One column without the list of parts. Pictures go two by two. When the header ha
 ## The same job elsewhere
 
 - phone: One column, and Follow and Message in a bar at the bottom once the header is gone.
-- tablet: The list of parts becomes one row under the header.
+- tablet: The list of parts becomes one row under the header. See [Sticky section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-section-navigation.md) in Breadcrumbs and page contents: A row of section links stays at the top and marks the section in view.
 - eink: The best form for paper-like screens: one document, turned by pages, with the full lists after it.
 - voice: Read the line about the person, then name the parts and let the listener choose one.
 - print: The same page as a one-page profile: header, About, checks and the samples. No buttons.
@@ -87,4 +87,5 @@ One column without the list of parts. Pictures go two by two. When the header ha
 - [Profile header with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/profile-header-with-tabs.md): Name and picture on top; projects, services, reviews and more in tabs below.
 - [Trust profile](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/trust-profile.md): Rating, finished jobs, answer time and checks first, with a booking box beside them.
 - [Single-page record with section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/sections-on-one-page.md) in Record pages and their headers: Everything on one long page, with a list of sections beside it.
+- [Sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
 - [Company summary with sections](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-summary-with-sections.md) in About pages: Two sentences say what you do; short blocks cover team, history, figures and jobs.

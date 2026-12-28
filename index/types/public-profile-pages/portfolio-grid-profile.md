@@ -8,7 +8,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Photographers, illustrators, makers, architects, and anybody whose work can be judged by eye.
 - Avoid when: The work is text, code or service, or visitors need proof of reliability first.
-- Gains: Judged by the work within seconds; Uses any width, from two columns to six; Filters and previous and next keep people looking; Little to write
+- Gains: The work can be judged at first sight; Uses any width, from two columns to six; Filters and previous and next keep people looking; Little to write
 - Costs: Says nothing about how it is to work with this person; Weak with fewer than about six pictures; Needs good pictures of one shape, or it looks untidy; Without words under them, pictures cannot be found by name
 - Seen in: Glass
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/public-profile-pages/portfolio-grid-profile.html (add `?state=one-work`, `?state=own`, `?state=new`, `?state=private`, `?state=left`, `?state=company`)
@@ -47,7 +47,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Your own page: the same page with a strip on top, "This is your page. What others cannot see is marked.", and a switch You, Members, Everyone. Private facts carry a padlock and "Only you" or "Members". Edit profile replaces Follow and Message
 - New member, nothing shared, no picture: initials in place of the picture. The content is replaced by one block, "Oskar joined 2 days ago", with a hint on what to write. Message is the filled button, because a hello is worth more than a follow
 - Shares with accepted people only: picture, name, line and people in common stay. One block says "Marit shares with people she accepts". The button is "Ask to follow", then "Take back request". No counts, no hint of how much there is
-- Left the club: grey initials, and a notice "Nerys left Fairfield in June 2026" that says what stays and why. No follow, no message, no services, no reviews. The projects stay readable
+- Left the site: grey initials, and a notice "Nerys left Fairfield in June 2026" that says what stays and why. No follow, no message, no services, no reviews. The projects stay readable
 - An organisation with a 65-letter name: square mark, the name wraps and is never cut, address, opening hours and phone come first in the facts, and "You both know" becomes "Tobias Renn follows the studio"
 - Blocked by you (menu, Block): the page keeps the name and one block says what the block does, with Unblock. Unblocking does not bring the follow back, and says so
 

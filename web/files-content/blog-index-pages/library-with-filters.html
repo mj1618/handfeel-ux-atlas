@@ -63,6 +63,7 @@
 
   /* This layout */
   .lib { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: var(--sp-12); align-items: start; margin-top: var(--sp-8); padding-top: var(--sp-8); border-top: 1px solid var(--line); }
+  .lib.is-off { display: block; }
   #filters fieldset { margin: 0; padding: 0 0 var(--sp-6); border: 0; min-width: 0; } #filters legend { padding: 0 0 var(--sp-2); font-weight: var(--fw-strong); }
   #filters label { display: flex; align-items: center; gap: var(--sp-2); min-height: 30px; cursor: pointer; } #filters label span:last-child { margin-left: auto; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } #filters label.is-none { color: var(--text-muted); cursor: default; }
   .top { display: flex; gap: var(--sp-2); } .top > div { flex: 1; } .top .ui-control { width: 100%; } #open { display: none; }
@@ -475,7 +476,9 @@ document.addEventListener('click', e => {
 });
 /* A state of the demo may open on another address */
 const START = {};
-const start = () => history.replaceState(null, '', START[ui.state] || '#/');
+/* A link to a post or a topic opens there. Only a change of state starts again. */
+let opened = false;
+const start = () => { const keep = !opened && !START[ui.state] && location.hash.length > 2; opened = true; if (!keep) history.replaceState(null, '', START[ui.state] || '#/'); };
 document.addEventListener('ui:state', () => { lastIndex = null; place = null; first = true; start(); route(); if (!START[ui.state]) window.scrollTo(0, 0); });
 
 /* Sign-up, wherever the form stands */
@@ -519,7 +522,7 @@ function draw(keep) {
   if (!list.length) {
     const names = g => [...on[g.id]].length < 3 ? [...on[g.id]].map(g.label).join(' and ') : `the ${g.name.toLowerCase()} filter`;
     const without = GROUPS.filter(g => on[g.id].size).map(g => [g, found.filter(p => pass(p, g.id)).length]).filter(([, n]) => n).sort((a, b) => a[1] - b[1])[0];
-    $('#page').innerHTML = `<div class="ui-empty"><i data-ui-icon="search"></i><h3>${q ? `Nothing about “${esc(q)}”${any() ? ' with these filters' : ''}` : 'No post fits all of these'}</h3><p>${without ? `Without ${names(without[0])} there ${without[1] === 1 ? 'is 1' : 'are ' + without[1]}.` : 'Try one word, such as invoice, GST or hiring.'}</p><div class="ui-empty__actions">${without ? `<button class="ui-btn" type="button" data-drop="${without[0].id}">Take off ${names(without[0])}</button>` : ''}<button class="ui-btn" type="button" data-everything>Show all posts</button></div></div>`;
+    $('#page').innerHTML = `<div class="ui-empty"><i data-ui-icon="search"></i><h3>${q ? `Nothing about “${esc(q)}”${any() ? ' with these filters' : ''}` : 'No post fits all of these'}</h3><p>${without ? `Without ${names(without[0])} there ${without[1] === 1 ? 'is 1' : 'are ' + without[1]}.` : 'Try one word, such as invoice, GST or hiring.'}</p><div class="ui-empty__actions">${without ? `<button class="ui-btn" type="button" data-drop="${without[0].id}">Remove ${names(without[0])}</button>` : ''}<button class="ui-btn" type="button" data-everything>Show all posts</button></div></div>`;
   } else $('#page').innerHTML = `<div class="sum"><h2>${plural(list.length, 'post')}${q ? ` about “${esc(q)}”` : ''}</h2><label>Sort<span class="ui-select ui-select--sm"><select id="sort">${[...(q ? [['best', 'Best match']] : []), ['new', 'Newest'], ['old', 'Oldest'], ['short', 'Shortest']].map(([v, t]) => `<option value="${v}"${v === sort ? ' selected' : ''}>${t}</option>`).join('')}</select></span></label></div>
     <ol class="rows">${list.slice(0, shownRows).map(p => `<li class="item${seen(p)}" data-id="${p.id}"><h3>${link(p, q)}</h3>${line(p, q)}${meta(p)}</li>`).join('')}</ol>${moreRows(list.length)}`;
   if (keep) { const a = $(keep); if (a) a.focus({ preventScroll: true }); }

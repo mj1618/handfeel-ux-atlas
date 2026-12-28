@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grouped results by type: search results for standing desk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the page around the results: the same in every option of this type */
+  body { background: var(--surface); }
+  .top { position: sticky; top: 0; z-index: 6; display: grid; grid-template-columns: 232px minmax(0, 640px) 1fr; align-items: center; gap: var(--sp-6); height: 64px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); font-weight: var(--fw-strong); text-decoration: none; white-space: nowrap; }
+  .find { display: flex; gap: var(--sp-2); margin: 0; } .find .ui-control { flex: 1; min-width: 0; }
+  .top > .ui-btn { justify-self: end; } .tips { width: 320px; } .tips dl { margin: var(--sp-2) 0 0; display: grid; gap: var(--sp-3); } .tips dt { font-family: var(--font-mono); font-size: var(--fs-13); } .tips dd { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .rh { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); min-height: 36px; }
+  .rh h1, .none h1 { margin: 0; flex: 1 1 260px; min-width: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .rh h1 span { font-weight: var(--fw-regular); color: var(--text-muted); } h1:focus { outline: 0; }
+  .sort { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .sort .ui-select { width: 148px; }
+  .say { margin: 0; color: var(--text-muted); font-size: var(--fs-13); } .say b { color: var(--text); font-weight: var(--fw-medium); }
+  .headstack { display: grid; gap: var(--sp-1); }
+  mark { text-decoration: none; border-radius: 3px; background: color-mix(in oklab, var(--accent) 13%, var(--surface)); font-weight: inherit; }
+
+  /* one result */
+  .hits { margin: 0; padding: 0; list-style: none; }
+  .hit { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .hits > .hit:first-child { border-top: 0; padding-top: var(--sp-1); }
+  .hit h2, .hit h3 { margin: 0; font-size: 15px; line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .open { color: var(--text); text-decoration: none; } .open::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-md); } .open:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .open:focus-visible { outline: 0; } .open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 0; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin: 1px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .seen { display: inline-flex; align-items: center; gap: 3px; color: var(--text); font-weight: var(--fw-medium); }
+  .snip { margin: 4px 0 0; line-height: 21px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* pictures: always on white, in every theme */
+  .pic.ui-paper, .big.ui-paper { max-width: none; margin: 0; padding: 0; overflow: hidden; border-radius: 3px; }
+  .pic { display: grid; place-items: center; width: 64px; height: 58px; align-self: start; margin-top: 3px; } .pic svg { display: block; width: 100%; height: 100%; } .pic--face, .pic--order { height: 40px; } .pic--order .ui-icon { box-sizing: border-box; width: 40px; height: 40px; padding: 10px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); }
+  .pic--document.ui-paper { width: 38px; height: 49px; justify-self: center; }
+  .sheet path { fill: none; stroke: var(--line-field); stroke-width: 1.4; }
+  .shot { background: var(--bg); } .shot .floor { fill: var(--surface-2); } .shot .m { fill: color-mix(in oklab, var(--text) 78%, var(--surface)); } .shot .t2 { fill: color-mix(in oklab, var(--text) 34%, var(--surface)); }
+  .tone-oak .top { fill: color-mix(in oklab, var(--c4) 58%, var(--surface)); } .tone-walnut .top { fill: color-mix(in oklab, var(--c2) 52%, var(--text)); } .tone-white .top { fill: var(--surface); stroke: var(--line-field); stroke-width: 1; } .tone-white .t2 { fill: color-mix(in oklab, var(--c4) 24%, var(--surface)); } .tone-black .top { fill: var(--text); }
+
+  /* one item, opened */
+  .item { display: grid; gap: var(--sp-5); max-width: 920px; margin-inline: auto; width: 100%; }
+  .itembar { display: flex; align-items: center; gap: var(--sp-2); } .itembar .say { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .doc .ui-table td { height: auto; padding-block: 9px; vertical-align: top; }
+  .doc { display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); } .doc h1, .doc h2.t { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; overflow-wrap: anywhere; text-wrap: pretty; } .item .doc h1 { font-size: var(--fs-24); line-height: 32px; }
+  .doc .meta { font-size: var(--fs-14); margin-top: 4px; } .doc__two { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: var(--sp-8); align-items: start; }
+  .doc .script { max-width: none; margin: 0; padding: clamp(20px, 5vw, 44px); font-size: var(--fs-16); line-height: 27px; } .script p { margin: 0 0 16px; max-width: 62ch; text-wrap: pretty; } .script p:last-child { margin: 0; }
+  .doc .big { display: block; aspect-ratio: 4 / 3; } .big svg { display: block; width: 100%; height: 100%; } .doc__p { margin: 0; max-width: 64ch; font-size: var(--fs-16); line-height: 25px; } .doc__p + .doc__p { margin-top: 12px; }
+  .doc dl.facts { margin: 0; display: grid; gap: var(--sp-3); font-size: var(--fs-13); } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; }
+  .none { display: grid; gap: var(--sp-5); max-width: 640px; padding: var(--sp-6) 0; } .none p { margin: 4px 0 0; color: var(--text-muted); } .none h2 { margin: 0 0 var(--sp-1); font-size: var(--fs-14); line-height: 20px; }
+  .none .ui-list__row { min-height: 44px; } .none .ui-list { border-top: 1px solid var(--line); } .none a.ui-list__row > span:first-child { flex: 1; }
+  .pager { display: flex; justify-content: center; padding-top: var(--sp-4); }
+  @media (max-width: 860px) {
+    .top { position: static; grid-template-columns: minmax(0, 1fr) auto; height: auto; gap: 0 var(--sp-2); padding: 6px var(--sp-4) 10px; } .find { grid-column: 1 / -1; grid-row: 2; } .find > .ui-btn { display: none; } .top > .ui-btn { margin-right: -10px; }
+    .doc__two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .doc__two > aside { order: 2; }
+    .hit { grid-template-columns: 52px minmax(0, 1fr); gap: var(--sp-3); } .pic { width: 52px; height: 48px; } .pic--face, .pic--order { height: 40px; } .pic--document.ui-paper { width: 34px; height: 44px; } .rh h1 { flex-basis: 200px; }
+    .snip { -webkit-line-clamp: 3; }
+  }
+
+  /* this option */
+  .group { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: var(--sp-6); padding: var(--sp-6) 0; border-top: 1px solid var(--line-press); } .groups > .group:first-child { border-top: 0; padding-top: var(--sp-2); }
+  .group > header { display: grid; gap: 2px; align-content: start; justify-items: start; position: sticky; top: 80px; align-self: start; } .group h2.g { margin: 0; font-size: var(--fs-16); line-height: 24px; } .group .g span { font-weight: var(--fw-regular); color: var(--text-muted); font-variant-numeric: tabular-nums; margin-left: 4px; } .group > header .ui-btn { margin-left: -11px; }
+  .group .hits { max-width: 800px; } .group .hits > .hit:first-child { padding-top: 0; } .group .hits > .hit:last-child { padding-bottom: 0; }
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); max-width: 800px; margin: 0; padding: 0; list-style: none; } .strip > li { position: relative; min-width: 0; } .strip .pic { width: 100%; height: auto; aspect-ratio: 4 / 3; margin: 0 0 8px; } .strip h3 { margin: 0; text-wrap: wrap; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .strip--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .strip--people > li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--sp-3); }
+  .alone { max-width: 800px; margin-left: 256px; display: grid; gap: var(--sp-3); } .up { margin-left: -12px; justify-self: start; }
+    @media (max-width: 1100px) { .group { grid-template-columns: 168px minmax(0, 1fr); } .alone { margin-left: 0; } }
+  @media (max-width: 860px) { .group { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .group > header { position: static; display: flex; align-items: center; justify-content: space-between; } .strip { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 62%; overflow-x: auto; margin-inline: calc(var(--sp-4) * -1); padding: 2px var(--sp-4) 8px; scroll-snap-type: x proximity; scroll-padding: var(--sp-4); } .strip > li { scroll-snap-align: start; } .strip--people { grid-auto-columns: 78%; } }
+</style>
+</head>
+<body>
+
+<script>
+/* ---- An office furniture shop and everything its staff can search. Invented. The same in every option of this type. ---- */
+const KINDS = {
+  product: { one: 'Product', many: 'Products', icon: 'tag' },
+  order: { one: 'Order', many: 'Orders', icon: 'receipt' },
+  customer: { one: 'Customer', many: 'Customers', icon: 'building' },
+  message: { one: 'Message', many: 'Messages', icon: 'mail' },
+  document: { one: 'Document', many: 'Documents', icon: 'file' },
+};
+const PLACES = {
+  centre: ['City Centre', 470, 366], quay: ['Riverside', 540, 330], north: ['Northgate', 560, 140], hill: ['Hillcrest', 262, 210], west: ['Westfield', 214, 470], bridge: ['Bridge Street', 330, 362],
+  market: ['Old Market', 404, 486], south: ['Southbank', 600, 580], uni: ['University', 430, 220], park: ['Business Park', 330, 600], port: ['Port Road', 620, 40],
+};
+const DATES = { dec: 'December 2026', nov: 'November 2026', oct: 'October 2026', y26: 'Earlier in 2026', y25: '2025' };
+const ITEMS = [];
+(() => {
+  const M = 'January February March April May June July August September October November December'.split(' ');
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = (a) => a[Math.floor(rnd() * a.length)], money = (n) => ui.money(n);
+  const add = (o) => { o.n = ITEMS.length; o.boost = o.boost || 0; o.body = [].concat(o.body); o.t = 0; o.when = '';
+    if (o.date) { const [y, m, d] = o.date.split('-').map(Number); o.t = y * 10000 + m * 100 + d; o.when = `${d} ${M[m - 1]} ${y}`; o.d = y < 2026 ? 'y25' : m === 12 ? 'dec' : m === 11 ? 'nov' : m === 10 ? 'oct' : 'y26'; }
+    o.id = o.id || o.kind + '-' + o.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40).replace(/-$/, ''); ITEMS.push(o); return o; };
+
+  /* Products */
+  const G = {}; const p = (title, pic, price, stock, text, boost, tone) => { G[title] = price; add({ kind: 'product', title, pic, price, stock, tone, boost, sku: 'FH-' + (2100 + ITEMS.length * 13), body: text }); };
+  p('Standing desk 140 cm, oak', 'desk', 590, 34, 'Electric standing desk with two motors. Goes from 62 to 127 cm, remembers four heights and lifts 120 kg.', 40, 'oak');
+  p('Standing desk 160 cm, oak', 'desk', 660, 18, 'The wide electric standing desk. Room for two screens and a laptop.', 21, 'oak');
+  p('Standing desk 140 cm, white', 'desk', 560, 52, 'Electric standing desk with two motors and a white top that wipes clean.', 24, 'white');
+  p('Standing desk 160 cm, white', 'desk', 630, 0, 'The wide electric standing desk with a white top. More arrive on 11 January.', 12, 'white');
+  p('Standing desk 120 cm, black', 'desk', 520, 27, 'The small electric standing desk, for home offices and narrow rooms.', 16, 'black');
+  p('Corner standing desk 180 cm, walnut', 'corner', 890, 6, 'L-shaped standing desk with three motors.', 8, 'walnut');
+  p('Standing desk converter 80 cm', 'converter', 240, 41, 'Sits on the table you have and turns it into a standing desk.', 6, 'black');
+  p('Meeting table, height adjustable', 'desk', 1140, 4, 'The motors of our standing desk under a table for eight.', 2, 'walnut');
+  p('Cable tray, 90 cm', 'tray', 39, 210, 'Clips under any standing desk and keeps the cables off the floor.', 4, 'black');
+  p('Anti-fatigue mat', 'mat', 75, 96, 'A soft mat to stand on at a standing desk.', 3, 'black');
+  p('Monitor arm, single', 'arm', 119, 63, 'Moves with your standing desk and holds screens up to 9 kg.', 3, 'black');
+  p('Monitor arm, double', 'arm', 189, 22, 'Two screens on one clamp. Fits every standing desk we sell.', 1, 'black');
+  p('Task chair, mesh', 'chair', 320, 48, 'Adjustable arms, lumbar support and a five-year guarantee.', 0, 'black');
+  p('Drafting stool', 'stool', 210, 15, 'A tall stool to lean on. Goes well with a standing desk.', 0, 'black');
+  p('Desk lamp, clamp', 'lamp', 89, 71, 'Three brightness levels and a long arm.', 0, 'white');
+  p('Bookshelf 180 cm, oak', 'shelf', 410, 12, 'Five shelves, each holds 40 kg.', 0, 'oak');
+  p('Fixed desk 140 cm, oak', 'fixed', 290, 25, 'A plain desk with four legs.', 0, 'oak');
+  const desks = ['Standing desk 140 cm, oak', 'Standing desk 140 cm, white', 'Standing desk 160 cm, oak', 'Standing desk 120 cm, black', 'Standing desk 160 cm, white', 'Corner standing desk 180 cm, walnut'], more = ['Cable tray, 90 cm', 'Monitor arm, single', 'Anti-fatigue mat', 'Task chair, mesh', 'Monitor arm, double', 'Desk lamp, clamp'], plain = ['Task chair, mesh', 'Bookshelf 180 cm, oak', 'Desk lamp, clamp', 'Fixed desk 140 cm, oak', 'Drafting stool'];
+
+  /* Customers: company, contact, area, what the notes say */
+  const C = [['Bellbird Primary School', 'Imogen Kaye', 'hill', 'Bought 12 standing desks for the staff room in October. Pays by bank transfer in 30 days.', 46], ['Lumen Software', 'Dev Anand', 'centre', 'Orders a standing desk for every new starter. Send everything to the loading dock.', 34], ['Pell Rowe Architects', 'Priya Raghunathan', 'quay', 'Wants every standing desk in oak. Two offices, one account.', 30], ['Juniper Insurance', 'Marcus Lindqvist', 'centre', 'Has a price agreement: 12% off any standing desk until June 2027.', 27], ['Northside Physio', 'Hana Suzuki', 'north', 'Recommends our standing desks to patients.', 18],
+    ['The Association of Independent Community Health and Welfare Services of the Northern Districts', 'Bartholomew Featherstonehaugh', 'north', 'Buys through a tender every March. The last one was for 60 standing desks.', 12], ['Foundry Coworking', 'Ruth Adeyemi', 'market', 'Rents out its standing desks by the day.', 14], ['Greenway Council', 'Tom Hargreaves', 'bridge', 'Needs a purchase order number on every invoice. Trialling a standing desk in three offices.', 10], ['Summit Recruitment', 'Elena Petrova', 'park', 'Returned a standing desk in May because the lift was too small.', 6],
+    ['Marlow Dental', 'Samir Haddad', 'quay', 'Prefers delivery before 8 am.', 0], ['Kite and Co Accountants', 'Grace Obi', 'centre', 'Chairs only so far.', 0], ['Ashby Legal', 'Noor Rahman', 'uni', 'Asks for a quote before every order.', 0], ['Tandem Logistics', 'Joel Meyer', 'port', 'Collects from our warehouse.', 0], ['Vale Veterinary Clinic', 'Sofia Marino', 'west', 'Small account, pays by card.', 0], ['Copperfield Books', 'Arthur Penn', 'market', 'Bought all its shelves from us.', 0], ['Redgum Coffee Roasters', 'Mia Novak', 'south', 'Three shops, one invoice.', 0], ['Orchard Childcare', 'Leah Cohen', 'west', 'Needs rounded corners on everything.', 0], ['Quayside Hotel', 'Omar Farouk', 'south', 'Refits ten rooms a year.', 0], ['Linden Property', 'Claire Dubois', 'uni', 'Furnishes flats for students.', 0], ['Delta Freight', 'Ivan Horvat', 'park', 'New customer in November.', 0]];
+  C.forEach(([title, who, place, body, boost]) => add({ kind: 'customer', title, who, place, body, boost, orders: 0, spent: 0 }));
+  const firm = (t) => ITEMS.find((x) => x.kind === 'customer' && x.title === t);
+
+  /* Orders */
+  const start = Date.UTC(2025, 0, 6), end = Date.UTC(2026, 11, 28), days = [];
+  for (let i = 0; i < 168; i++) days.push(start + Math.pow(rnd(), .62) * (end - start)); days.sort((a, b) => a - b);
+  days.forEach((ms, i) => { const c = firm(C[Math.floor(Math.pow(rnd(), 1.3) * C.length)][0]), date = new Date(ms).toISOString().slice(0, 10), age = (end - ms) / 864e5, withDesk = i % 3 !== 1; let lines = [[withDesk ? pick(desks) : pick(plain), 1 + Math.floor(Math.pow(rnd(), 2.4) * 9)]]; if (rnd() > .35) lines.push([pick(more), 1 + Math.floor(rnd() * 4)]); if (rnd() > .8) lines.push([pick(plain), 1]); lines = lines.filter((l, k) => lines.findIndex((x) => x[0] === l[0]) === k);
+    if (i === 166) { lines = [['Standing desk 140 cm, oak', 2], ['Cable tray, 90 cm', 2], ['Monitor arm, single', 1]]; }
+    const who = i === 166 ? firm('Bellbird Primary School') : c, total = lines.reduce((s, [t, n]) => s + G[t] * n, 0), status = age < 3 ? 'To pack' : age < 9 ? 'Sent' : i % 23 === 7 ? 'Returned' : 'Delivered';
+    add({ kind: 'order', id: 'order-' + (4016 + i), title: `Order ${4016 + i}, ${who.title}`, firm: who.title, date, place: who.place, status, total, lines, boost: i === 166 ? 46 : i > 155 ? (i - 155) * .4 : 0, body: lines.map(([t, n]) => `${n} × ${t}`).join('. ') + '.' }); who.orders++; who.spent += total; });
+
+  /* Messages */
+  const m = (date, company, title, text, o = {}) => { const c = firm(company); add({ kind: 'message', title, firm: company, who: c.who, date, boost: o.boost || 0, open: !!o.open, body: text.split('|') }); };
+  m('2026-12-27', 'Bellbird Primary School', 'Standing desk will not go down', 'Hello, one of the standing desks you delivered in October goes up but will not come down again. The display shows E07.|I have unplugged it and waited ten minutes, as the setup guide says. It is still stuck at the top and one of our teachers is five foot two.|Is this covered by the warranty, and can somebody come before school starts on 18 January?', { boost: 34, open: true });
+  m('2026-12-22', 'Lumen Software', 'Eight more standing desks in January', 'Hi, we have eight people starting on 11 January. Could we have the same again: eight standing desks, 140 cm, white, with cable trays?|If white is short, oak is fine for up to three of them.', { boost: 12, open: true });
+  m('2026-12-18', 'Juniper Insurance', 'Does the warranty cover the standing desk motor?', 'Our facilities team asks whether the two-year warranty on the standing desk motor starts at delivery or at installation. We installed ours six weeks late.', { boost: 9 });
+  m('2026-11-30', 'Pell Rowe Architects', 'Scratch on the new standing desk', 'The top of one standing desk arrived with a scratch about as long as a pencil. Photos attached. We would keep it for 10% off.', { boost: 5 });
+  m('2026-12-10', 'Greenway Council', 'Quote for 30 standing desks', 'Please send a quote for 30 standing desks, 140 cm, any colour, delivered to three addresses. We need it before the budget meeting on 14 January.', { boost: 6, open: true });
+  const asks = [['Which standing desk fits a 130 cm wall?', 'The space between our wall and the window is 130 cm. Would the small standing desk fit, and does it need a gap behind it?'], ['Standing desk delivery moved to Thursday', 'Could you bring the standing desk on Thursday instead of Tuesday? The lift is being repaired.'], ['Noise from a standing desk', 'One standing desk hums when it moves. It is not loud, but the room is quiet. Is that normal?'], ['Return of one standing desk', 'We ordered one standing desk too many. It is still in the box. How do we send it back?'], ['Second key for the standing desk drawer', 'The drawer under the standing desk came with one key and we have lost it.'], ['Invoice for the standing desks', 'The invoice for the standing desks has our old address on it. Could you send a corrected one?'], ['Standing desk and monitor arm together', 'Will the double monitor arm clamp to the corner standing desk, or only to the straight ones?'],
+    ['How much can a standing desk hold?', 'We want to put a small printer on a standing desk. It weighs 38 kg.'], ['Standing desk display shows A02', 'The standing desk display shows A02 since this morning. It still moves.'], ['Assembly help for six standing desks', 'Do you offer assembly? We have six standing desks and nobody with a screwdriver.'], ['Oak or white for a standing desk?', 'Do you have a sample of the oak top for the standing desk? The photo looks more yellow than we would like.'], ['Standing desk for a wheelchair user', 'How low does the standing desk go? Our colleague needs 65 cm of free height under it.'], ['Late delivery of our standing desk', 'The standing desk was promised for last Friday and the tracking page has not changed since.'], ['Standing desk crumbs', 'Thank you for the fast delivery of the standing desk. The whole team wants one now.'], ['Discount on more than ten standing desks', 'Is there a price for more than ten standing desks? We are comparing two suppliers.'],
+    ['Moving a standing desk to another floor', 'Can a standing desk be moved without taking it apart?'], ['Feet of the standing desk mark the carpet', 'The feet of the standing desk leave marks. Do you sell pads?'], ['Standing desk memory buttons', 'How do I save a second height on the standing desk? I only get one to stick.'], ['Old desks when the standing desks arrive', 'Can your driver take our old desks away when the standing desks arrive?'], ['Standing desk power cable is short', 'The power cable of the standing desk is 40 cm too short for our floor sockets.'], ['Warranty for a standing desk bought in 2025', 'Our standing desk is from March 2025. Which warranty applies, the old one or the new one?'], ['Walnut standing desk back in stock?', 'When do you expect the walnut corner standing desk again? We need two.'], ['Standing desk trial', 'Could we try a standing desk for two weeks before we order for the whole floor?'], ['Two standing desks to two addresses', 'Please send one standing desk to the office and the other to my home.'], ['Standing desk does not remember heights', 'After a power cut the standing desk has forgotten all four heights.'], ['Standing desk order confirmation missing', 'We ordered a standing desk yesterday and have no confirmation.'], ['Bolts missing from the standing desk box', 'Two bolts are missing from the standing desk box. The guide says there should be sixteen.'], ['Standing desk safety certificate', 'Our insurer asks for the safety certificate of the standing desk.']];
+  asks.forEach(([t, x], i) => m(new Date(end - (3 + i * i * .62 + i * 4) * 864e5).toISOString().slice(0, 10), C[(i * 5 + 2) % C.length][0], t.replace('Standing desk crumbs', 'Thank you for the standing desk'), 'Hello, ' + x[0].toLowerCase() + x.slice(1) + '|' + pick(['Thanks for your help.', 'A quick answer would help us plan.', 'Best regards.', 'You can call me any morning.']), { open: i % 9 === 4 && i < 16 }));
+  [['Chair arms are loose', 'Both arms on the task chair have come loose. Which key do I need?'], ['Opening hours over the holidays', 'Is the warehouse open on 2 January? We would like to collect.'], ['Bookshelf arrived damaged', 'The bottom shelf is cracked. The rest is fine.'], ['New delivery address', 'We have moved to the second floor.'], ['Copy of invoice 2046', 'Could you send invoice 2046 again?'], ['Lamp flickers', 'The desk lamp flickers on the lowest level.'], ['Quote for 20 task chairs', 'We need a quote for 20 mesh chairs.']].forEach(([t, x], i) => m(new Date(end - (6 + i * 21) * 864e5).toISOString().slice(0, 10), C[(i * 3 + 9) % C.length][0], t, 'Hello, ' + x[0].toLowerCase() + x.slice(1)));
+
+  /* Documents */
+  const doc = (date, title, by, text, boost, o = {}) => add({ kind: 'document', title, by, date, file: o.file || 'PDF', size: o.size || '240 KB', online: o.online !== false, boost, body: text.split('|') });
+  doc('2026-07-01', 'Warranty terms 2026', 'Nadia Brandt', 'These terms apply to everything ordered on or after 1 July 2026.|Standing desk: the frame is covered for 5 years and the motor for 2 years, counted from the day of delivery.|Chairs: 5 years on the frame, 2 years on the fabric. Lamps and accessories: 2 years.|We repair first. If a repair takes longer than 14 days we replace the item.', 40);
+  doc('2025-01-02', 'Warranty terms 2025', 'Nadia Brandt', 'These terms apply to orders placed before 1 July 2026.|Standing desk: the frame is covered for 5 years and the motor for 1 year.', 8);
+  doc('2026-09-14', 'Standing desk setup guide', 'Luca Ferro', 'How to put together a standing desk in about 25 minutes. Two people are better than one.|If the display shows E07 or the standing desk will not move, unplug it for ten minutes, then hold the down button for ten seconds until the display shows RST.|If it is still stuck, send us the order number and we will book a repair.', 32, { size: '1.8 MB' });
+  doc('2026-10-05', 'Delivery times and prices', 'Nadia Brandt', 'Small items: 1 to 2 working days. Any standing desk in stock: 3 to 5 working days, to the door.|Carrying a standing desk upstairs costs $45 for each floor.', 12);
+  doc('2026-12-14', 'Courier notice for the holidays', 'Luca Ferro', 'From 14 December to 8 January the courier needs 7 to 10 working days for large items, which includes every standing desk.', 11, { size: '90 KB' });
+  doc('2026-08-20', 'Returns policy', 'Nadia Brandt', 'Anything can come back within 30 days. A standing desk that has been put together costs $60 to collect.', 5);
+  doc('2026-11-03', 'Price list for business customers', 'Oskar Lund', 'Ten or more of the same standing desk: 8% off. Thirty or more: 14% off.', 6, { file: 'Spreadsheet', size: '310 KB' });
+  doc('2026-03-11', 'Standing desk frame drawing', 'Luca Ferro', 'Dimensions of the standing desk frame, all three widths.', 4, { file: 'CAD drawing', size: '6.2 MB', online: false });
+  doc('2026-06-02', 'Photo guidelines for the shop', 'Mina Park', 'White background, one angle from the front and one from the left. For a standing desk also show it at its highest.', 0);
+  doc('2026-02-17', 'Packing checklist', 'Luca Ferro', 'Two people lift every standing desk box. Tape both ends.', 1);
+  doc('2026-05-06', 'Staff handbook', 'Nadia Brandt', 'Working hours, holidays and expenses.', 0, { size: '2.1 MB' });
+
+  ITEMS.forEach((it) => { if (it.online === undefined) it.online = true; if (!it.place) { it.x = null; return; } const [, x, y] = PLACES[it.place]; let h = 0; for (const ch of it.firm || it.title) h = (h * 31 + ch.charCodeAt(0)) % 997; it.x = x + (h % 31) - 15 + rnd() * 5; it.y0 = y + (h % 21) - 10 + rnd() * 5; });
+})();
+
+/* ---- Pictures, drawn here: the furniture, a sheet of paper, one invented town ---- */
+const COAST = 'M680 -1600 L680 -40 Q668 40 640 90 Q624 120 630 150 Q632 190 640 215 L632 262 Q606 296 592 306 L596 352 L590 400 L584 422 L590 470 Q602 508 640 530 Q694 548 704 584 Q700 622 672 646 Q646 676 640 740 L640 2400';
+const ROADS = ['M-1200 750 L-40 530 L214 470 L404 486 L560 430', 'M262 -1600 L262 236 L330 372 L404 486 L640 2400', 'M330 372 L470 366 L580 338', 'M262 236 L420 262 L520 284 L624 236', 'M470 366 L500 290 L560 140 L620 40 L650 -1600', 'M404 486 L520 560 L672 592', 'M-1200 -60 L-40 180 L262 236', 'M214 470 L330 372', 'M300 690 L404 486', 'M60 640 L300 690 L640 640'], RIVER = 'M-1200 110 L-40 262 Q120 300 190 318 Q290 332 330 352 Q420 400 470 410 L600 408';
+const HOUSES = (() => { const out = []; let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  [[430, 300, 70, 4], [500, 310, 76, 6], [360, 400, 90, 5], [430, 440, 110, 4], [280, 270, 70, 5], [190, 190, 60, 5], [150, 420, 90, 6], [440, 190, 90, 4], [430, 530, 120, 4], [110, 500, 80, 3], [290, 540, 100, 5], [570, 556, 80, 4], [520, 100, 80, 5], [560, 20, 70, 3], [340, 90, 90, 3], [40, 330, 90, 4], [280, 620, 90, 3]].forEach(([x, y, w, rows]) => { for (let j = 0; j < rows; j++) for (let i = 0; i < w / 14; i++) if (r() > .22) { const a = 8 + r() * 4 | 0; out.push(`M${x + i * 14} ${y + j * 14}h${a}v${7 + r() * 4 | 0}h${-a}z`); }; }); return out.join(''); })();
+const town = () => `<path class="land" d="${COAST} L-1200 2400 L-1200 -1600Z"/><path class="park" d="M90 90h110v80h-110zM640 -10zM120 590q60 -30 110 20t-60 50t-50 -70z"/><path class="river" d="${RIVER}"/>${ROADS.map((d) => `<path class="road" d="${d}"/>`).join('')}<path class="rail" d="M-1200 970 L-40 590 L190 512"/><path class="house" d="${HOUSES}"/><path class="coast" d="${COAST}"/>`;
+
+const FURNITURE = {
+  desk: '<path class="m" d="M66 82h7v66h-7zM147 82h7v66h-7zM52 148h36v5H52zM132 148h36v5h-36zM64 74h92v6H64z"/><path class="top" d="M34 64h152v10H34z"/><path class="m" d="M160 74h16v5h-16z"/>',
+  corner: '<path class="m" d="M52 82h7v62h-7zM160 82h7v62h-7zM106 90h7v68h-7zM40 144h32v5H40zM148 144h32v5h-32zM94 158h32v5H94z"/><path class="top" d="M26 66h168v10h-60l-14 18h-22L84 76H26z"/>',
+  converter: '<path class="m" d="M76 88l58 34h-9L67 88zM144 88l-58 34h9l58-34z"/><path class="top" d="M46 78h128v9H46z"/><path class="m" d="M62 122h96v7H62z"/><path class="t2" d="M30 129h160v5H30z"/>',
+  fixed: '<path class="top" d="M34 72h152v10H34z"/><path class="m" d="M44 82h6v68h-6zM170 82h6v68h-6zM50 88h120v5H50z"/>',
+  tray: '<path class="t2" d="M30 62h160v8H30z"/><path class="m" d="M52 70h4v26h-4zM164 70h4v26h-4zM46 96h128v5H46zM46 101h5v14h118v-14h5v19H46z"/><path class="t2" d="M60 88q50 24 100 0v5q-50 22-100 0z"/>',
+  mat: '<path class="m" d="M60 98h100l28 34H32z"/><path class="t2" d="M32 132h156v6H32z"/>',
+  arm: '<path class="m" d="M52 142h36v6H52zM66 76h7v66h-7zM66 70l56 22-3 6-54-20z"/><path class="m" d="M112 52h76v50h-76z"/><path class="t2" d="M117 57h66v40h-66z"/>',
+  chair: '<path class="m" d="M80 42h52l-4 50H84z"/><path class="t2" d="M86 48h40l-3 38H89z"/><path class="m" d="M74 98h64v11H74zM103 109h6v26h-6zM78 141l28-10 28 10-2 5-26-8-26 8zM64 76h8v22h-8zM140 76h8v22h-8z"/><circle class="m" cx="80" cy="149" r="5"/><circle class="m" cx="132" cy="149" r="5"/><circle class="m" cx="106" cy="149" r="5"/>',
+  stool: '<path class="m" d="M76 64h60v11H76zM103 75h6v66h-6zM84 116h44v5H84zM80 145l26-9 26 9-2 5-24-7-24 7z"/>',
+  lamp: '<path class="m" d="M60 140h40v7H60zM78 88h5v52h-5zM78 88l52-34 3 4-52 34z"/><path class="top" d="M118 44l30 18-8 14-30-18z"/><path class="t2" d="M112 80l24-6 16 30h-60z"/>',
+  shelf: '<path class="top" d="M66 34h88v6H66zM66 62h88v5H66zM66 90h88v5H66zM66 118h88v5H66zM66 146h88v6H66zM66 34h6v118h-6zM148 34h6v118h-6z"/><path class="m" d="M78 46h6v16h-6zM86 44h7v18h-7zM95 48h5v14h-5zM116 104h16v14h-16zM84 74h20v16H84z"/>',
+};
+const picture = (it) => `<svg class="shot tone-${it.tone}" viewBox="0 0 220 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="floor" d="M0 153h220v47H0z"/>${FURNITURE[it.pic]}</svg>`;
+const sheet = () => '<svg class="sheet" viewBox="0 0 34 44" aria-hidden="true"><path d="M7 9h12M7 16h20M7 20.500h18M7 25h20M7 29.500h14M7 34h17"/></svg>';
+const initials = (t) => t.replace(/^The /, '').split(' ').filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).slice(0, 2).join('');
+const face = (it, size = '') => { const t = it.kind === 'customer' ? it.title : it.who; let h = 0; for (const c of t) h += c.charCodeAt(0); return `<span class="ui-avatar ${size} ${it.kind === 'customer' ? 'ui-avatar--square' : ''} ui-avatar--${1 + h % 6}" aria-hidden="true">${initials(t)}</span>`; };
+const thumb = (it) => it.kind === 'product' ? `<span class="pic pic--product ui-paper">${picture(it)}</span>` : it.kind === 'document' ? `<span class="pic pic--document ui-paper">${sheet()}</span>` : it.kind === 'order' ? `<span class="pic pic--order">${ui.icon('receipt')}</span>` : `<span class="pic pic--face">${face(it, 'ui-avatar--lg')}</span>`;
+
+/* ---- Search, address and the parts every option shares. OPT (at the end) is this option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const num = (n) => n.toLocaleString('en-US'), count = (n, one = 'result', many = one + 's') => num(n) + ' ' + (n === 1 ? one : many);
+const placeName = (it) => it.place ? PLACES[it.place][0] : '';
+const norm = (t) => t.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9£]+/g, ' ').trim();
+ITEMS.forEach((it) => { it.hT = ' ' + norm(it.title) + ' '; it.hB = ' ' + norm(it.body.join(' ') + '') + ' '; it.hP = ' ' + norm([placeName(it), it.by, it.who, it.kind === 'message' && it.firm, it.when, KINDS[it.kind].one, it.sku, it.status, it.file].filter(Boolean).join(' ')) + ' '; it.hay = it.hT + it.hB + it.hP; });
+const VOCAB = [...new Set(ITEMS.flatMap((it) => it.hay.split(' ')))].filter((w) => w.length > 3);
+
+const SMALL = new Set('a an and are at be by can did do does for from how i in is it my of on or our that the there to was we were what when where which who why will with you your'.split(' '));
+const ASKS = new Set('cost cover covered covers deliver last long many much take takes use used'.split(' '));
+function parse(q) {
+  const phrases = [], not = []; let rest = q.replace(/"([^"]+)"/g, (_, p) => { phrases.push(norm(p)); return ' '; }).replace(/(^|\s)-(\S+)/g, (_, a, w) => { not.push(norm(w)); return ' '; });
+  const asks = /^\s*(who|when|where|what|why|how|which|was|is|did|does|do|can)\b/i.test(q) || /\?\s*$/.test(q);
+  const every = norm(rest).split(' ').filter(Boolean); let unknown = [], words = every.filter((w) => !SMALL.has(w) && !(asks && ASKS.has(w)));
+  if (asks) { const known = words.filter((w) => ITEMS.some((it) => inIt(it.hay, w))); if (known.length) { unknown = words.filter((w) => !known.includes(w)); words = known; } }
+  if (!words.length && !phrases.length) words = every;
+  return { q, phrases, not, words, asks, unknown, dropped: asks ? every.filter((w) => !words.includes(w)) : [] };
+}
+const stem = (w) => w.length > 4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w;
+const inIt = (hay, w) => hay.includes(' ' + stem(w));
+function score(it, p) {
+  if (p.not.some((w) => w && inIt(it.hay, w)) || p.phrases.some((x) => !it.hay.includes(' ' + x))) return 0;
+  let n = p.phrases.length * 10 + .1; const run = p.words.join(' ');
+  for (const w of p.words) { const a = inIt(it.hT, w), b = inIt(it.hB, w), c = inIt(it.hP, w); if (!a && !b && !c) return 0; n += a ? 12 : b ? 4 : 2; }
+  if (p.words.length > 1) n += it.hT.includes(' ' + run) ? 14 : it.hB.includes(' ' + run) ? 5 : 0;
+  return n + it.boost + (p.asks && it.kind === 'document' ? 30 : 0);
+}
+const far = (a, b) => { if (a.length === b.length && [...a].some((_, i) => a.slice(0, i) + (a[i + 1] || '') + a[i] + a.slice(i + 2) === b)) return 1; const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let last = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, last + (a[i - 1] === b[j - 1] ? 0 : 1)); last = t; } } return d[b.length]; };
+function hitsFor(q) { const p = parse(q); if (!p.words.length && !p.phrases.length) return { p, list: [] }; return { p, list: ITEMS.map((it) => [score(it, p), it]).filter((x) => x[0] > 0).sort((a, b) => b[0] - a[0] || b[1].t - a[1].t || a[1].n - b[1].n).map((x) => x[1]) }; }
+/* Nothing found: correct a word nobody ever wrote, if a known one is one or two letters away */
+function find(q) {
+  const first = hitsFor(q); if (first.list.length || !first.p.words.length) return first;
+  let fixed = q, any = false;
+  first.p.words.forEach((w) => { if (ITEMS.some((it) => inIt(it.hay, w))) return; let best, d = w.length > 5 ? 3 : 2; VOCAB.forEach((v) => { if (Math.abs(v.length - w.length) < 3) { const f = far(w, v); if (f < d) { d = f; best = v; } } }); if (best) { fixed = fixed.replace(new RegExp(w, 'i'), best); any = true; } });
+  const again = any ? hitsFor(fixed) : null; return again && again.list.length ? { ...again, from: q, fixed } : first;
+}
+
+/* Marks: the words searched for, run together when they stand together */
+function marker(p) { const ws = p.phrases.concat(p.words.map(stem)).filter(Boolean).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+')); if (!ws.length) return esc; const one = '(?:' + ws.join('|') + ')[a-z0-9]*', each = new RegExp('\\b' + one + '(?:\\s+' + one + ')*', 'gi');
+  const run = p.words.length > 1 ? new RegExp('\\b' + p.words.map(stem).join('[a-z0-9]*\\s+') + '[a-z0-9]*', 'gi') : null;
+  return (t) => { const re = run && !p.phrases.length && t.search(run) >= 0 ? run : each; let out = '', at = 0, m; re.lastIndex = 0; while ((m = re.exec(t))) { out += esc(t.slice(at, m.index)) + '<mark>' + esc(m[0]) + '</mark>'; at = m.index + m[0].length; if (!m[0]) re.lastIndex++; } return out + esc(t.slice(at)); }; }
+/* The sentence that matches best, not the first one */
+function snippet(it, p) { const all = it.body.join(' ').match(/[^.?!]+[.?!]+/g) || it.body; const run = p.words.join(' '); let best = all[0], top = 0; all.forEach((s) => { const h = ' ' + norm(s) + ' '; const n = p.words.filter((w) => inIt(h, w)).length + (run && h.includes(' ' + run) ? 2 : 0) + p.phrases.filter((x) => h.includes(x)).length * 3; if (n > top) { top = n; best = s; } });
+  let out = best.trim(), i = all.indexOf(best); while (out.length < 90 && all[++i]) out += ' ' + all[i].trim(); return out; }
+
+/* Filters */
+const FACET = { k: (it) => it.kind, d: (it) => it.d || 'none', v: (it) => it.status || 'none', p: (it) => it.place || 'none', b: (it) => it.firm || (it.kind === 'customer' ? it.title : 'none') };
+const labelOf = (f, v) => f === 'k' ? KINDS[v].many : f === 'p' ? PLACES[v][0] : f === 'd' ? DATES[v] : v;
+const passes = (it, but) => Object.keys(FACET).every((f) => f === but || !S[f].length || S[f].includes(FACET[f](it)));
+const sorted = (list) => S.s === 'old' ? [...list].sort((a, b) => (a.t || 1e9) - (b.t || 1e9)) : S.s === 'new' ? [...list].sort((a, b) => b.t - a.t) : S.s === 'az' ? [...list].sort((a, b) => a.title.localeCompare(b.title)) : list;
+const filterCount = () => Object.keys(FACET).reduce((n, f) => n + S[f].length, 0);
+
+/* The address holds the words, filters, order, page and the opened item, so Back and a sent link both work */
+const MANY = ['k', 'd', 'p', 'b', 'v'], ONE = { q: '', s: 'best', n: '1', i: '', t: '', a: '' };
+const S = {}; let touched = false, last = '', R; const seen = new Set();
+const blank = () => { MANY.forEach((f) => { S[f] = []; }); Object.assign(S, ONE); };
+function readAddress() { const u = new URLSearchParams(location.search); blank(); touched = u.has('q');
+  if (touched) { MANY.forEach((f) => { S[f] = u.get(f) ? u.get(f).split('|') : []; }); Object.keys(ONE).forEach((f) => { if (u.has(f)) S[f] = u.get(f); }); }
+  else Object.assign(S, { q: 'standing desk' }, OPT.start || {}, (OPT.states || {})[ui.state] || {}); }
+function address(patch = {}) { const o = { ...S, ...patch }, u = new URLSearchParams(), old = new URLSearchParams(location.search); ['theme', 'preview'].forEach((k) => { if (old.has(k)) u.set(k, old.get(k)); });
+  u.set('q', o.q); MANY.forEach((f) => { if (o[f].length) u.set(f, o[f].join('|')); }); Object.keys(ONE).forEach((f) => { if (f !== 'q' && o[f] && String(o[f]) !== ONE[f]) u.set(f, o[f]); }); return '?' + u; }
+function go(patch, { push = true, focus, top = true, say = true } = {}) {
+  const leaves = Object.keys(patch).some((k) => !['i', 'n'].includes(k)); if (leaves && !('n' in patch)) patch.n = '1'; if (leaves && !('i' in patch)) patch.i = '';
+  history.replaceState({ y: scrollY, id: patch.i || '' }, ''); const url = address(patch); Object.assign(S, patch); touched = true; failed = false;
+  history[push ? 'pushState' : 'replaceState']({}, '', url); draw(); if (top) scrollTo(0, 0); if (focus) { const f = $(focus); if (f) f.focus({ preventScroll: true }); } if (say && !S.i) ui.say(R ? $('#count') ? $('#count').textContent : '' : ''); }
+addEventListener('popstate', (e) => { readAddress(); draw(); const st = e.state || {}; scrollTo(0, st.y || 0); const back = $(`[data-id="${last}"]`) || (st.id && $(`[data-id="${st.id}"]`)); if (back && (!S.i || (OPT.inPlace && OPT.inPlace()))) { back.focus({ preventScroll: true }); const b = back.getBoundingClientRect(); if (b.top < 80 || b.bottom > innerHeight) back.scrollIntoView({ block: 'center' }); } });
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+const link = (patch, html, attrs = '') => `<a href="${esc(address(patch))}" data-go='${esc(JSON.stringify(patch))}' ${attrs}>${html}</a>`;
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-go]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); const patch = JSON.parse(a.dataset.go), kept = a.dataset.keep !== undefined, swap = a.dataset.swap !== undefined, inside = history.state && history.state.inside;
+  if (a.dataset.back !== undefined && inside) return history.back();
+  go(patch, { push: !swap, top: !kept, focus: a.dataset.focus || (patch.i ? '#title' : kept ? '' : '#count') }); if (patch.i) history.replaceState({ ...history.state, inside: swap ? inside : true }, ''); });
+
+/* Draw into an element without losing the focus */
+function paint(el, html) { const on = document.activeElement, id = on && el.contains(on) && on.id; el.innerHTML = html; if (id) { const again = document.getElementById(id); if (again) again.focus({ preventScroll: true }); } }
+
+/* Parts */
+const openLink = (it, inner) => link({ i: it.id }, inner || R.mark(it.title), `class="open" data-id="${it.id}"`);
+const facts1 = { product: (it) => [ui.money(it.price), it.stock ? it.stock + ' in stock' : 'out of stock'], order: (it) => [it.when, it.status, ui.money(it.total)], customer: (it) => [placeName(it), count(it.orders, 'order')], message: (it) => ['from ' + it.who, it.when], document: (it) => [it.file, 'updated ' + it.when] };
+const where = (it, plain) => { const t = facts1[it.kind](it).join(', '); return plain ? t[0].toUpperCase() + t.slice(1) : KINDS[it.kind].one + (it.kind === 'message' ? ' ' : ', ') + t; };
+const extras = (it) => (it.open ? '<span class="ui-badge">Needs a reply</span>' : '') + (seen.has(it.id) ? `<span class="seen">${ui.icon('check', 'sm')}Opened</span>` : '');
+const meta = (it, plain) => `<p class="meta">${esc(where(it, plain))}${extras(it)}</p>`;
+const row = (it, h = 'h2', plain) => `<li class="hit">${thumb(it)}<div><${h}>${openLink(it)}</${h}>${meta(it, plain)}<p class="snip">${R.mark(snippet(it, R.p))}</p></div></li>`;
+const sortBox = (opts = [['best', 'Best match'], ['old', 'Oldest first'], ['new', 'Newest first']]) => `<label class="sort">Sort by <span class="ui-select"><select id="sort">${opts.map(([v, t]) => `<option value="${v}"${S.s === v ? ' selected' : ''}>${t}</option>`).join('')}</select></span></label>`;
+document.addEventListener('change', (e) => { if (e.target.id === 'sort') go({ s: e.target.value }, { focus: '#sort', top: false }); });
+const words = () => esc(R.fixed || S.q);
+const notes = () => [R.fixed ? `Nothing was found for <b>${esc(R.from)}</b>, so these are for <b>${esc(R.fixed)}</b>.` : '', R.p.dropped.length && R.all.length ? `Searched for <b>${esc(R.p.words.join(' '))}</b>. ${R.p.unknown.length ? `<b>${esc(R.p.unknown.join(', '))}</b> does not appear anywhere.` : 'Small words are left out.'}` : ''].filter(Boolean).map((t) => `<p class="say">${t}</p>`).join('');
+const head = (n, end = sortBox(), extra = '') => `<div class="headstack"><div class="rh"><h1 id="count" tabindex="-1">${count(n)} <span>for ${words()}</span></h1>${end}</div>${notes()}${extra}</div>`;
+function pager(total, per) { const pages = Math.ceil(total / per), n = Math.min(+S.n, pages); if (pages < 2) return ''; const show = new Set([1, pages, n - 1, n, n + 1].filter((x) => x > 0 && x <= pages)); if (n < 4) [2, 3].forEach((x) => x <= pages && show.add(x)); let last = 0, li = '';
+  [...show].sort((a, b) => a - b).forEach((x) => { if (last && x - last > 1) li += '<li class="ui-pages__gap">...</li>'; li += `<li>${link({ n: String(x) }, x, `class="ui-btn ui-btn--ghost"${x === n ? ' aria-current="page"' : ''} aria-label="Page ${x}"`)}</li>`; last = x; });
+  const arrow = (to, icon, name) => to < 1 || to > pages ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" disabled aria-label="${name}">${ui.icon(icon)}</button>` : link({ n: String(to) }, ui.icon(icon), `class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="${name}"`);
+  return `<nav class="ui-pages pager" aria-label="Pages of results">${arrow(n - 1, 'chevron-left', 'Page before')}<ul class="ui-pages__list">${li}</ul>${arrow(n + 1, 'chevron-right', 'Next page')}</nav>`; }
+const pageOf = (list, per) => list.slice((+S.n - 1) * per, +S.n * per);
+
+/* Nothing found, and what to do about it */
+const NOFILTER = () => { const o = {}; MANY.forEach((f) => { o[f] = []; }); return o; };
+function nothing() {
+  const way = (patch, text, n) => `<li>${link(patch, `<span>${text}</span><span class="ui-list__end ui-num ui-muted">${count(n)}</span>`, 'class="ui-list__row"')}</li>`;
+  if (R.all.length) { const ways = []; Object.keys(FACET).forEach((f) => S[f].forEach((v) => { const n = without(f, v); if (n && filterCount() > 1) ways.push([n, way({ [f]: S[f].filter((x) => x !== v) }, `Without <b>${esc(labelOf(f, v))}</b>`, n)]); }));
+    return `<div class="none"><div><h1 id="count" tabindex="-1">No results with these filters</h1><p>The words are fine: ${words()} has ${count(R.all.length)} without them.</p></div>${ways.length ? `<div><h2>Take one off</h2><ul class="ui-list ui-list--flush">${ways.sort((a, b) => b[0] - a[0]).slice(0, 4).map((x) => x[1]).join('')}</ul></div>` : ''}<div>${link(NOFILTER(), 'Clear all filters', 'class="ui-btn"')}</div></div>`; }
+  const ws = R.p.words, ways = []; if (ws.length > 1) ws.forEach((w, i) => { const q = ws.filter((_, j) => j !== i).join(' '), n = hitsFor(q).list.length; if (n) ways.push([n, way({ q }, `<b>${esc(q)}</b>, without ${esc(w)}`, n)]); });
+  const lost = ws.filter((w) => !ITEMS.some((it) => inIt(it.hay, w)));
+  return `<div class="none"><div><h1 id="count" tabindex="-1">Nothing found for ${esc(S.q)}</h1><p>${ws.length > 1 ? 'A result has to contain every word.' : ''} ${lost.length ? `<b>${esc(lost.join(', '))}</b> does not appear anywhere.` : ''}</p></div>${ways.length ? `<div><h2>Search with fewer words</h2><ul class="ui-list ui-list--flush">${ways.sort((a, b) => b[0] - a[0]).map((x) => x[1]).join('')}</ul></div>` : ''}<p>You can also search for an order number, a company or a person.</p></div>`;
+}
+const without = (f, v) => { const keep = S[f]; S[f] = keep.filter((x) => x !== v); const n = R.all.filter((it) => passes(it)).length; S[f] = keep; return n; };
+const beginning = () => `<div class="none"><div><h1 id="count" tabindex="-1">What are you looking for?</h1><p>Search looks through products, orders, customers, messages and documents.</p></div><div><h2>Often searched for</h2><ul class="ui-list ui-list--flush">${['standing desk', 'warranty', 'Bellbird', 'cable tray'].map((q) => `<li>${link({ ...NOFILTER(), q }, `<span>${q}</span><span class="ui-list__end ui-num ui-muted">${count(hitsFor(q).list.length)}</span>`, 'class="ui-list__row"')}</li>`).join('')}</ul></div></div>`;
+let failed = ui.state === 'failed';
+const broken = () => `<div class="none"><div><h1 id="count" tabindex="-1">The search did not finish</h1><p>The server did not answer in time. Your words are still in the box, and nothing is lost.</p></div><div><button class="ui-btn" id="again" type="button">Try again</button></div></div>`;
+document.addEventListener('click', (e) => { if (e.target.closest('#again')) { failed = false; draw(); $('#count').focus(); } });
+
+/* One item: the same content wherever it is shown */
+function doc(it, { h = 'h1', side = true } = {}) {
+  const K = it.kind, facts = { product: () => [['Price', ui.money(it.price)], ['In stock', it.stock || 'None, more on 11 January'], ['Item number', it.sku]], order: () => [['Customer', it.firm], ['Placed', it.when], ['Status', it.status], ['Deliver to', placeName(it)]], customer: () => [['Contact', it.who], ['Area', placeName(it)], ['Orders', it.orders], ['Spent', ui.money(it.spent)]], message: () => [['From', it.who], ['Company', it.firm], ['Received', it.when], ['Status', it.open ? 'Needs a reply' : 'Answered']], document: () => [['File', it.file + ', ' + it.size], ['Updated', it.when], ['Owner', it.by]] }[K]();
+  const paras = it.body.map((t) => `<p${K === 'document' ? '' : ' class="doc__p"'}>${R.mark(t)}</p>`).join('');
+  const body = !it.online ? `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">No preview for this file</p><p>${esc(it.file)}s open in their own program. The file is ${it.size}.</p></div></div><div class="text">${paras.replace('<p>', '<p class="doc__p"><span class="ui-muted">Description:</span> ')}</div>`
+    : K === 'document' ? `<div class="script text ui-paper">${paras}</div>` : K === 'product' ? `<span class="big ui-paper">${picture(it)}</span><div class="text">${paras}</div>`
+    : K === 'order' ? `<div class="ui-tablewrap text"><table class="ui-table"><thead><tr><th>Item</th><th class="is-num">Quantity</th><th class="is-num">Price</th></tr></thead><tbody>${it.lines.map(([t, n]) => `<tr><td>${R.mark(t)}</td><td class="is-num">${n}</td><td class="is-num">${ui.money(ITEMS.find((x) => x.title === t).price * n)}</td></tr>`).join('')}</tbody></table></div><dl class="ui-totals"><div class="ui-totals__sum"><dt>Total</dt><dd>${ui.money(it.total)}</dd></div></dl>` : `<div class="text">${paras}${K === 'message' ? `<p class="doc__p">${esc(it.who)}<br><span class="ui-muted">${esc(it.firm)}</span></p>` : ''}</div>`;
+  const list = `<dl class="facts">${facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(String(b))}</dd></div>`).join('')}</dl>`;
+  return `<article class="doc"><header class="${K === 'customer' ? 'ui-row' : ''}">${K === 'customer' ? face(it, 'ui-avatar--xl') : ''}<div><${h} class="t" id="title" tabindex="-1">${R.mark(it.title)}</${h}><p class="meta">${esc(where(it))}${it.open ? '<span class="ui-badge">Needs a reply</span>' : ''}</p></div></header>${side ? `<div class="doc__two"><div class="ui-stack ui-stack--lg">${body}</div><aside aria-label="Facts">${list}</aside></div>` : body + list}</article>`;
+}
+function itemPage(it) { const list = OPT.order ? OPT.order() : R.shown, at = list.indexOf(it); const step = (d, icon, name) => { const to = list[at + d]; return to && at >= 0 ? link({ i: to.id }, ui.icon(icon), `class="ui-btn ui-btn--icon" aria-label="${name}: ${esc(to.title)}" id="step${d}" data-focus="#step${d}" data-swap`) : `<button class="ui-btn ui-btn--icon" disabled aria-label="${name}">${ui.icon(icon)}</button>`; };
+  return `<div class="ui-page ui-page--wide"><div class="item"><div class="itembar">${link({ i: '' }, ui.icon('arrow-left') + 'Back to results', 'class="ui-btn ui-btn--ghost" style="margin-left:-12px" data-back')}${at >= 0 ? `<p class="say">${at + 1} of ${num(list.length)}</p>${step(-1, 'chevron-left', 'Result before')}${step(1, 'chevron-right', 'Next result')}` : ''}</div>${doc(it)}</div></div>`; }
+
+/* The page */
+document.body.insertAdjacentHTML('afterbegin', `<header class="top"><a class="brand" href="?q=" data-go='${JSON.stringify({ q: '', k: [], d: [], p: [], b: [], v: [], s: 'best', t: '' })}'><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span>Fernhill Office</a>
+  <form class="find" role="search"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search" placeholder="Search products, orders, customers, messages and documents" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><button class="ui-btn ui-btn--primary ui-btn--lg">Search</button></form>
+  <button class="ui-btn ui-btn--ghost" type="button" data-ui-popover="tips" data-ui-align="end">Search tips</button></header>
+  <div class="ui-popover tips" id="tips" popover><b>Search tips</b><dl><div><dt>"cable tray"</dt><dd>These words, together and in this order</dd></div><div><dt>desk -oak</dt><dd>Desk, but nothing that mentions oak</dd></div><div><dt>4182</dt><dd>Goes straight to an order number</dd></div><div><dt>how long is the warranty</dt><dd>Questions work, small words are left out</dd></div></dl></div><main id="main"></main>`);
+const field = $('#q');
+$('.find').addEventListener('submit', (e) => { e.preventDefault(); const q = field.value.trim(); if (matchMedia('(pointer: coarse)').matches) field.blur(); go({ q, ...(OPT.keepFilters && q === S.q ? {} : NOFILTER()), s: 'best', t: OPT.keepTab ? S.t : '', a: '' }); if (OPT.asked) OPT.asked(); });
+function draw() {
+  field.value = S.q; field.dispatchEvent(new Event('input', { bubbles: true }));
+  const r = find(S.q); R = { p: r.p, all: r.list, from: r.from, fixed: r.fixed, mark: marker(r.p) }; R.shown = sorted(R.all.filter((it) => passes(it))); if (!S.i && +S.n < 1) S.n = '1';
+  const it = S.i && ITEMS.find((x) => x.id === S.i), main = $('#main'); main.className = it && !OPT.inPlace ? 'is-item' : '';
+  document.title = (it ? it.title : S.q ? S.q + ', search' : 'Search') + ' | Fernhill Office';
+  if (it) { seen.add(it.id); last = it.id; }
+  if (it && !(OPT.inPlace && OPT.inPlace())) return paint(main, itemPage(it));
+  if (failed) return paint(main, `<div class="ui-page ui-page--wide">${broken()}</div>`);
+  if (!R.p.words.length && !R.p.phrases.length) return paint(main, `<div class="ui-page ui-page--wide">${beginning()}</div>`);
+  OPT.results(main);
+}
+function begin() { readAddress(); history.replaceState({}, ''); if (OPT.ready) OPT.ready(); draw(); if (OPT.asked) OPT.asked(); }
+if (document.readyState === 'complete') begin(); else addEventListener('DOMContentLoaded', begin);
+
+/* ---- This option ---- */
+const SHOW = { product: 4, order: 3, customer: 3, message: 3, document: 3 };
+const card = (it) => `<li>${thumb(it)}<h3>${openLink(it)}</h3><p class="meta">${ui.money(it.price)}, ${it.stock ? it.stock + ' in stock' : 'out of stock'}${extras(it)}</p></li>`;
+const tile = (it) => `<li>${face(it, 'ui-avatar--lg')}<div><h3>${openLink(it)}</h3><p class="meta">${placeName(it)}, ${count(it.orders, 'order')}${extras(it)}</p></div></li>`;
+const OPT = {
+  states: { 'one-group': { q: 'leave marks carpet' }, 'one-kind-open': { k: ['order'] }, 'no-match': { q: 'standing desk purple' } },
+  order: () => S.k.length ? R.shown : Object.keys(KINDS).sort((a, b) => R.all.findIndex((i) => i.kind === a) - R.all.findIndex((i) => i.kind === b)).flatMap((k) => R.all.filter((i) => i.kind === k)),
+  results(main) {
+    if (!R.shown.length) return paint(main, `<div class="ui-page ui-page--wide"><div class="alone">${nothing()}</div></div>`);
+    const kinds = Object.keys(KINDS).map((k) => [k, R.all.filter((it) => it.kind === k)]).filter((x) => x[1].length).sort((a, b) => R.all.indexOf(a[1][0]) - R.all.indexOf(b[1][0]));
+    if (S.k.length || kinds.length === 1) { const k = S.k[0] || kinds[0][0], list = R.shown, name = list.length === 1 ? KINDS[k].one : KINDS[k].many;
+      return paint(main, `<div class="ui-page ui-page--wide"><div class="alone">${S.k.length && kinds.length > 1 ? link({ k: [], s: 'best' }, ui.icon('arrow-left') + 'All kinds', 'class="ui-btn ui-btn--ghost up" data-back') : ''}<div class="headstack"><div class="rh"><h1 id="count" tabindex="-1">${num(list.length)} ${name.toLowerCase()} <span>for ${words()}</span></h1>${sortBox()}</div>${notes()}${kinds.length === 1 ? `<p class="say">Nothing else was found, so there are no groups.</p>` : ''}</div><ol class="hits">${pageOf(list, 20).map((it) => row(it, 'h2', true)).join('')}</ol>${pager(list.length, 20)}</div></div>`); }
+    paint(main, `<div class="ui-page ui-page--wide"><div class="headstack"><div class="rh"><h1 id="count" tabindex="-1">${count(R.all.length)} <span>for ${words()}</span></h1></div>${notes()}</div><div class="groups">${kinds.map(([k, list]) => { const top = list.slice(0, SHOW[k]);
+      const more = list.length > top.length ? link({ k: [k] }, `See all ${num(list.length)}`, `class="ui-btn ui-btn--ghost ui-btn--sm" id="all-${k}" aria-label="See all ${num(list.length)} ${KINDS[k].many.toLowerCase()}"`) : '';
+      return `<section class="group" aria-labelledby="g-${k}"><header><h2 class="g" id="g-${k}">${KINDS[k].many}<span>${num(list.length)}</span></h2>${more}</header>${k === 'product' ? `<ol class="strip">${top.map(card).join('')}</ol>` : k === 'customer' ? `<ol class="strip strip--3 strip--people">${top.map(tile).join('')}</ol>` : `<ol class="hits">${top.map((it) => row(it, 'h3', true)).join('')}</ol>`}</section>`; }).join('')}</div></div>`);
+  },
+};
+</script>
+</body>
+</html>

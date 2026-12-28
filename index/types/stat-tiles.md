@@ -3,15 +3,15 @@
 
 Show a few key numbers and whether they are good.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 85 of 100, which is how likely a normal product needs this. Also called: KPI card, metric card, number card, scorecard, big number, summary stats, stat card, key figures, metric tile, KPI tile, money bar.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+6 options, most useful first. Usefulness 85 of 100, which is how likely a normal product needs this. Also called: KPI card, metric card, number card, scorecard, big number, summary stats, stat card, key figures, metric tile, KPI tile, money bar, stats with trend, KPI tabs, goal tracker card, clickable stat cards.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If people glance at a few numbers and want to know if they are good: **Stat with comparison** (`figure-against-usual`). A figure alone says nothing. A word and a plain comparison answer it without a chart, and it works for any number of figures.
 - If the next question is always "and how did it go from day to day?", one figure at a time: **Metric tabs over a chart** (`tiles-switch-the-chart`). One big chart with a scale serves all the figures, so nobody hunts for the right chart further down the page.
-- If the way it got here matters as much as the total, and people look for a day that moved several figures at once: **Stat with sparkline** (`figure-with-its-shape`). Four small lines share one day: point at a peak in returns and read what orders did on it.
+- If the way it got here matters as much as the total, and people look for a day that moved several figures at once: **Stat with sparkline** (`figure-with-its-shape`). Four small lines share one day: point at a peak in returns and read what orders did on it. It gives no verdict, so add the better or worse line if people need one.
 - If there is an agreed number to reach, or not to pass, by a date: **Stat with goal progress** (`figure-on-the-way`). 86% means nothing without the date. The mark for "by now" turns it into ahead or behind while something can still be done.
 - If there is a list right below, and each figure counts rows of it: **Stat tiles as filters** (`press-to-filter`). The figure is the filter. The number and the rows are one count, so they cannot disagree.
 - If people doubt the number, or must explain it to somebody: **Stat with breakdown** (`opens-into-its-parts`). It shows the sum, down to single records, in the place where the question came up.
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Stat with comparison (`figure-against-usual`)
 
-A number with one line that says better or worse than before, and by how much. Best for: Overviews of all kinds: the first thing on a dashboard, a report or a customer record. Avoid when: There is an agreed target. Then the distance to it matters more than last year.
+A number with one line that says better or worse than before, and by how much. Best for: Overviews of all kinds: the first thing on a dashboard, a report or a customer record. Avoid when: There is an agreed target. Then the distance to it matters more than last year. In the test: The quickest to read. Better or Worse answers the question before the number does.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-against-usual.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-against-usual-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/figure-against-usual.html)
 
 ### 2. Metric tabs over a chart (`tiles-switch-the-chart`)
 
-Press a number and the large chart below switches to it. Best for: Analytics, shop and finance overviews where three to six figures share one period. Avoid when: Two figures have to be seen against each other at the same time, or there is no daily data.
+Press a number and the large chart below switches to it. Best for: Analytics, shop and finance overviews where three to six figures share one period. Avoid when: Two figures have to be seen against each other at the same time, or there is no daily data. In the test: Verdicts on top, one proper chart below. It answers how much, how good and when, without leaving.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/tiles-switch-the-chart.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/tiles-switch-the-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/tiles-switch-the-chart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/tiles-switch-the-chart.html)
 
 ### 3. Stat with sparkline (`figure-with-its-shape`)
 
-A number with a small line chart of how it changed. Point at it to read a day. Best for: Values that vary from day to day and are related: sales, orders, items and returns of one shop. Avoid when: There are only a handful of points, or the shape would not change what anybody does.
+A number with a small line chart of how it changed. Point at it to read a day. Best for: Values that vary from day to day and are related: sales, orders, items and returns of one shop. Avoid when: There are only a handful of points, or the shape would not change what anybody does. In the test: Shows the month at a glance and names the peak. Leaves the judging to the reader.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-with-its-shape.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-with-its-shape.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-with-its-shape-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/figure-with-its-shape.html)
 
 ### 4. Stat with goal progress (`figure-on-the-way`)
 
-A number with a progress bar to its goal, and a mark for where it should be today. Best for: Goals with an end date: monthly sales, sign-ups, donations, hours, and limits such as returns or spending. Avoid when: Nobody agreed on the goal. An invented target gets ignored, or worse, believed.
+A number with a progress bar to its goal, and a mark for where it should be today. Best for: Goals with an end date: monthly sales, sign-ups, donations, hours, and limits such as returns or spending. Avoid when: Nobody agreed on the goal. An invented target gets ignored, or worse, believed. In the test: Calm and useful: it says behind, by how much, and what a day would have to bring.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-on-the-way.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-on-the-way-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/figure-on-the-way.html)
 
 ### 5. Stat tiles as filters (`press-to-filter`)
 
-Tiles above a list count its rows. Press one to show only those rows. Best for: Work lists where every item is in one of three to six states: orders, invoices, tickets, applications. Avoid when: There is no list below, or the figures measure something the list does not show.
+Tiles above a list count its rows. Press one to show only those rows. Best for: Work lists where every item is in one of three to six states: orders, invoices, tickets, applications. Avoid when: There is no list below, or the figures measure something the list does not show. In the test: Direct. The number you wonder about is the button that shows the rows.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/press-to-filter.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/press-to-filter.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/press-to-filter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/press-to-filter.html)
 
 ### 6. Stat with breakdown (`opens-into-its-parts`)
 
-Press a number to see the sum behind it, down to single orders. Best for: Numbers that get questioned: net sales, tax to pay, a balance, a bonus, a bill. Avoid when: The figure is a simple count with one list behind it. Link to that list.
+Press a number to see the sum behind it, down to single orders. Best for: Numbers that get questioned: net sales, tax to pay, a balance, a bonus, a bill. Avoid when: The figure is a simple count with one list behind it. Link to that list. In the test: Like a good accountant: every line adds up, and you can keep asking until you see a name.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/opens-into-its-parts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/opens-into-its-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/opens-into-its-parts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/opens-into-its-parts.html)
 
 ## Pitfalls
@@ -70,8 +70,35 @@ Press a number to see the sum behind it, down to single orders. Best for: Number
 - Every figure in its own colour. Colour is for the verdict only
 - A tile that looks pressable and is not, or the other way round
 
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for The first row of a dashboard or report: **Stat with comparison**. Amount, verdict and both bad figures were read with no press at either width.
+- Best for An overview that also has to show when it happened: **Metric tabs over a chart**. The only option that answered three of the five goals: verdict without a press, the strongest day with one.
+- Best for Seeing patterns in several figures at once: **Stat with sparkline**. The strongest day is printed, and one touch read the same day in all four. It gave no verdict.
+- Best for A target with an end date: **Stat with goal progress**. It alone says how far behind, and how much a day would still reach the goal.
+- Best for A work list such as unpaid invoices: **Stat tiles as filters**. The only one that found who still owes: one press, and the nine rows matched the count.
+- Best for A number people argue about: **Stat with breakdown**. The only one that proved the total: two presses to named returns.
+
+Goals:
+1. How much money came in this month, and is that a good result?
+2. What is going badly at the moment, and by how much?
+3. Which was our strongest day, and how much came in then?
+4. Hard: the owner does not believe the money total. Show where it comes from, down to one person who got money back.
+5. Show me everybody who still owes us, and nothing else.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Stat with comparison | 2/5 | 0.4 | 2/5 | 3.6 | 2/5 | 0.4 | 2/5 | 3.6 | 4 |
+| Metric tabs over a chart | 3/5 | 0.4 | 3/5 | 4.6 | 3/5 | 0.4 | 3/5 | 4.4 | 2 |
+| Stat with sparkline | 1/5 | 0.2 | 1/5 | 3 | 1/5 | 0.2 | 1/5 | 3 | 2 |
+| Stat with goal progress | 2/5 | 0.2 | 2/5 | 3.4 | 2/5 | 0.2 | 2/5 | 3.4 | 2 |
+| Stat tiles as filters | 1/5 | 0.2 | 1/5 | 3 | 1/5 | 0.2 | 1/5 | 3 | 0 |
+| Stat with breakdown | 1/5 | 0.4 | 1/5 | 2.6 | 1/5 | 0.4 | 1/5 | 2.4 | 0 |
+
 ## Often used with it
 
-[Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
+[Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=stat-tiles. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.json

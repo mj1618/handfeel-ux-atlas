@@ -47,7 +47,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Your own page: the same page with a strip on top, "This is your page. What others cannot see is marked.", and a switch You, Members, Everyone. Private facts carry a padlock and "Only you" or "Members". Edit profile replaces Follow and Message. The phone number and the birthday stand among the facts
 - New member, nothing shared, no picture: initials in place of the picture. The content is replaced by one block, "Oskar joined 2 days ago", with a hint on what to write. Message is the filled button, because a hello is worth more than a follow. The left column still shows what was checked
 - Shares with accepted people only: picture, name, line and people in common stay. One block says "Marit shares with people she accepts". The button is "Ask to follow", then "Take back request". No counts, no hint of how much there is
-- Left the club: grey initials, and a notice "Nerys left Fairfield in June 2026" that says what stays and why. No follow, no message, no services, no reviews. The projects stay readable. The projects take the place of the activity, with search
+- Left the site: grey initials, and a notice "Nerys left Fairfield in June 2026" that says what stays and why. No follow, no message, no services, no reviews. The projects stay readable. The projects take the place of the activity, with search
 - An organisation with a 65-letter name: square mark, the name wraps and is never cut, address, opening hours and phone come first in the facts, and "You both know" becomes "Tobias Renn follows the studio"
 - Blocked by you (menu, Block): the page keeps the name and one block says what the block does, with Unblock. Unblocking does not bring the follow back, and says so
 

@@ -4,12 +4,12 @@
 Tiles above a list count its rows. Press one to show only those rows.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Work lists where every item is in one of three to six states: orders, invoices, tickets, applications.
 - Avoid when: There is no list below, or the figures measure something the list does not show.
 - Gains: The question and the way to the rows are the same press; Two states together without opening a filter menu; Finished work is seen in the figures at once
-- Costs: Works only for states that exclude each other; Uses the best place of the page for counts, not for how it is going; A long list has to be counted in full, also when it is loaded in pages
+- Costs: Works only for states that exclude each other; Uses the best place of the page for counts, not for how it is going; A long list has to be counted in full, also when it is loaded in pages; The tile counts, but does not say how many are late: that is only in the rows
 - Seen in: QuickBooks Online (Money Bar)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/press-to-filter.html (add `?state=pressed`, `?state=two-pressed`, `?state=none-left`, `?state=loading`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/press-to-filter.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/press-to-filter-phone.jpg)
@@ -57,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Tiles two by two, count 24 px, no sideways scroll. The search is above them. Rows become two lines: customer and amount, then state and next step.
+Tiles two by two, count 24 px, no sideways scroll. The search is above them. Rows become two lines: customer and amount, then state and next step. A long customer name wraps, it is not cut off.
 
 ## Accessibility
 
@@ -83,3 +83,12 @@ Tiles two by two, count 24 px, no sideways scroll. The search is above them. Row
 
 - [Page header with key figures](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-with-figures.md) in Page headers: Up to four counts under the title. Press one to filter the list to those rows.
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.
+
+## Tested by agents, not by people
+
+- Feel: Direct. The number you wonder about is the button that shows the rows.
+- Reached 2 of 10 goals, 0.2 presses on average, ease 3 of 7
+- Easy: One press left exactly the nine rows the tile had counted, at both widths; Marking one as paid moved both counts at the same moment; A double press on the row button took only one order
+- Hard: Late payments sit at the end of the list, because it is newest first; It counts work. It does not say if business is good
+- Still open: A tile does not say how many of its orders are late.
+- Verdict: ship

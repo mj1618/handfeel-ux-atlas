@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task dependencies</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+  h1:focus { outline: 0; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .late { color: var(--bad); }
+  .ui-menu__item > .ui-avatar { flex: none; }
+
+  .ui-crumbs a, .ui-crumbs button, .ui-dl a, .side a.ui-link { padding-block: 2px; display: inline-block; }
+  #page { gap: var(--sp-5); max-width: 1344px; margin-inline: auto; width: 100%; }
+  .one { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-5); padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .one > div:first-child { flex: 1 1 360px; display: grid; gap: 2px; } .one h2 { font-size: var(--fs-16); line-height: 24px; } .one p { color: var(--text-muted); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: var(--sp-8); align-items: start; }
+  .map { position: relative; } .map svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .wires path { fill: none; stroke: var(--line-field); stroke-width: 1.25; } .wires .is-far { stroke: var(--line-press); } .wires .is-lit { stroke: var(--accent); stroke-width: 2; } .wires .is-done { stroke-dasharray: 3 4; }
+  .n { position: absolute; display: grid; align-content: space-between; gap: 6px; padding: 9px 12px 8px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; text-align: left; cursor: pointer; }
+  .n:hover { border-color: var(--text-muted); } .n[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .n b { font-weight: var(--fw-medium); line-height: 18px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .n small { display: flex; align-items: center; gap: 6px; font-size: var(--fs-12); line-height: 20px; color: var(--text-muted); white-space: nowrap; min-width: 0; } .n small > span:last-child { margin-left: auto; }
+  .n.is-done { background: var(--bg); } .n.is-done b { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--line-field); }
+  .go { color: var(--text); font-weight: var(--fw-medium); } .holds { color: var(--warn); font-weight: var(--fw-medium); } .clash { color: var(--bad); font-weight: var(--fw-medium); }
+  .p { display: grid; gap: var(--sp-4); align-content: start; } aside.p { padding-left: var(--sp-6); border-left: 1px solid var(--line); min-height: 380px; } .p h2, .p h3 { font-size: var(--fs-16); line-height: 24px; } .p h3 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .p section { display: grid; gap: 2px; } .p li { display: flex; align-items: center; gap: 8px; min-height: 36px; border-bottom: 1px solid var(--line); } .p li button.t { flex: 1; min-width: 0; min-height: 32px; padding: 6px 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; line-height: 20px; border-radius: 3px; } .p li button.t:hover { text-decoration: underline; text-underline-offset: 3px; } .p li .is-done { color: var(--text-muted); text-decoration: line-through; }
+  .p section > .ui-btn { justify-self: start; margin-top: var(--sp-2); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--text-muted); font-size: var(--fs-13); } .meta .ui-btn { margin-left: -8px; }
+  .p .ui-alert { flex-wrap: wrap; } .p .ui-alert__body { flex: 1 1 calc(100% - 40px); } .p .ui-alert > .ui-btn { margin-left: 30px; }
+  .list { display: none; }
+  .ui-menu__item[aria-disabled="true"] { color: var(--text-muted); cursor: not-allowed; }
+  @media (max-width: 1000px) {
+    .cols { grid-template-columns: minmax(0, 1fr); } .map, aside.p { display: none; } .list { display: grid; gap: var(--sp-6); }
+    .list h2 { font-size: var(--fs-16); line-height: 24px; padding-bottom: 6px; border-bottom: 1px solid var(--line-press); } .list h2 span { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); margin-left: 6px; }
+    .l { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; width: 100%; min-height: 60px; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; text-align: left; cursor: pointer; } .l b { font-weight: var(--fw-medium); } .l small { grid-column: 1; color: var(--text-muted); font-size: var(--fs-13); } .l > .ui-icon { grid-row: 1 / span 2; grid-column: 2; color: var(--text-muted); } .l small.holds { color: var(--warn); } .l small.clash { color: var(--bad); }
+    .one > .ui-row { width: 100%; } .one > .ui-row .ui-btn { flex: 1; } .p li { min-height: 48px; } .p li button.t { min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page" id="page">
+  <h1>New website: what waits for what</h1>
+  <div id="one"></div>
+  <div class="cols"><div><div class="map" id="map" role="group" aria-label="Tasks, from the first on the left to the last on the right"></div><div class="list" id="list"></div></div><aside class="p" id="side" aria-label="The chosen task"></aside></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Task"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body p" id="sheet-b"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="ask-t">Message</label><textarea class="ui-textarea" id="ask-t" rows="5" autofocus></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-act="send">Send</button></div></dialog>
+<script>
+{
+  /* ---- the same team in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, D = ui.date;
+  const NOW = D.iso(D.today()), WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const gap = (s) => Math.round((D.fromIso(s) - D.today()) / 864e5);
+  const plus = (n, from = NOW) => D.iso(D.addDays(D.fromIso(from), n));
+  const day = (s) => { const d = D.fromIso(s); return `${WEEK[d.getDay()]} ${D.text(d, false)}`; };
+  const when = (s) => (s ? { 0: 'Today', 1: 'Tomorrow', '-1': 'Yesterday' }[gap(s)] ?? day(s) : 'No date');
+  const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+  const PEOPLE = {
+    hannah: ['Hannah Reid', 'HR', 1], marcus: ['Marcus Bell', 'MB', 2], daniel: ['Daniel Okafor', 'DO', 3], grace: ['Grace Lin', 'GL', 4],
+    priya: ['Priya Nair', 'PN', 5], aisha: ['Aisha Rahman', 'AR', 6], tom: ['Tom Becker', 'TB', 2], alex: ['Alexander Papadopoulos-Winter', 'AP', 1]
+  };
+  const ME = 'hannah', full = (p) => (p ? PEOPLE[p][0] : 'Nobody'), first = (p) => (p === ME ? 'You' : full(p).split(' ')[0]);
+  const face = (p, size = 'xs', named) => (p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}"${named ? ` role="img" aria-label="${h(full(p))}"` : ' aria-hidden="true"'}>${PEOPLE[p][1]}</span>` : '');
+  /* Draw again without losing the focus: every control has a data-k that stays the same. */
+  const keep = (draw) => { const k = document.activeElement?.dataset?.k; draw(); if (k && document.activeElement?.dataset?.k !== k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); };
+  /* ---- menus that are filled when they open: <button data-fill="due" data-id="4"> ---- */
+  const MENU = {};
+  const item = (act, v, text, o = {}) => `<button class="ui-menu__item${o.danger ? ' ui-menu__item--danger' : ''}"${o.on === undefined ? '' : ` role="menuitemradio" aria-checked="${o.on}"`}${o.sub ? ` data-ui-menu="${o.sub}"` : ` data-act="${act}" data-v="${h(v)}"`}>${o.lead ?? (o.icon ? icon(o.icon) : o.on === undefined ? '' : icon('check'))}<span>${h(text)}</span>${o.end ? `<kbd>${h(o.end)}</kbd>` : ''}${o.lead && o.on ? icon('check', 'sm') : ''}</button>`;
+  let menuN = 0, wasOpen = null;
+  const fill = (by) => {
+    for (const old of $$('.float')) if (!old.matches(':popover-open')) old.replaceWith();
+    const m = document.createElement('div'); m.id = `float-${++menuN}`; m.className = 'ui-menu ui-menu--sheet float'; m.dataset.id = by.dataset.id ?? '';
+    m.setAttribute('popover', 'auto'); m.setAttribute('aria-label', by.getAttribute('aria-label') ?? 'Choose'); m.innerHTML = MENU[by.dataset.fill](by.dataset.id, m.id); document.body.append(m); by.dataset.uiMenu = m.id;
+  };
+  addEventListener('pointerdown', () => { wasOpen = $('.float:popover-open')?.id; }, true);
+  addEventListener('click', (e) => { const by = e.target.closest?.('[data-fill]'); if (by && !(e.detail && wasOpen && by.dataset.uiMenu === wasOpen)) fill(by); }, true);
+  addEventListener('keydown', (e) => { const by = e.target.closest?.('[data-fill]'); if (by && /^Arrow(Up|Down)$/.test(e.key) && !e.altKey && !by.closest('[role="grid"]')) { e.stopPropagation(); e.preventDefault(); by.click(); } }, true);
+  /* a choice draws the list again, so give the focus back to the new copy of the button */
+  addEventListener('click', (e) => { const m = e.target.closest?.('.float'), k = m && $(`[data-ui-menu="${m.id}"]`)?.dataset.k; if (k) setTimeout(() => { if (document.activeElement === document.body) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true, focusVisible: !e.detail }); }, 40); }, true);
+  /* a calendar under a button */
+  function pickDay(by, value, done) {
+    const p = document.createElement('div'); p.className = 'ui-popover'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Choose a date');
+    p.innerHTML = `<div class="ui-cal" data-ui-calendar data-value="${value ?? ''}" data-min="${NOW}"></div>`; document.body.append(p); ui.enhance(p); ui.show(p, by);
+    p.addEventListener('toggle', (e) => { if (e.newState === 'closed') p.replaceWith(); });
+    p.addEventListener('ui:change', (e) => { ui.hide(p); by.focus({ preventScroll: true }); done(e.detail.value); });
+    $('.ui-cal__day[tabindex="0"]', p)?.focus({ focusVisible: false });
+  }
+  const dayItems = (due) => [[0, 'Today'], [1, 'Tomorrow'], [4, 'Friday'], [7, 'Next Monday']].map(([n, t]) => item('due', plus(n), t, { on: plus(n) === due, end: day(plus(n)) })).join('')
+    + `<div class="ui-menu__sep"></div>${item('pick-day', '', 'Pick a date', { icon: 'calendar' })}${due ? item('due', '', 'No date', { icon: 'x' }) : ''}`;
+  const whoItems = (who, list = Object.keys(PEOPLE)) => list.map((p) => item('who', p, `${full(p)}${p === ME ? ' (you)' : ''}`, { on: p === who, lead: face(p) })).join('') + `<div class="ui-menu__sep"></div>${item('who', '', 'Nobody', { icon: 'x' })}`;
+
+  const S = ui.state, T = (id, title, who, due, after = [], o = {}) => ({ id, title, who, due, after, done: false, ...o });
+  let tasks = [
+    T('contract', 'Get the payment contract signed', 'alex', plus(3), [], { since: plus(-25) }), T('prices', 'Load the final prices', 'grace', plus(8), ['list']), T('list', 'Get the price list from accounting', 'tom', plus(-6), [], { done: true }), T('photos', 'Photograph the office chairs', 'priya', plus(14)),
+    T('pay', 'Set up card payments', 'marcus', plus(14), ['contract']), T('pages', 'Fill the product pages', 'grace', plus(23), ['photos', 'prices']),
+    T('test', 'Test ordering from start to finish', 'aisha', plus(24), ['pay', 'prices']), T('refund', 'Write the page about refunds', 'daniel', plus(21), ['pay']),
+    T('open', 'Open the new shop', 'hannah', plus(35), ['test', 'refund', 'pages'])];
+  const get = (id) => tasks.find((t) => t.id === id);
+  if (S === 'passed-on') { get('contract').done = true; get('pay').told = true; }
+  if (S === 'dates-clash') get('contract').due = plus(18);
+  if (S === 'nothing-linked') tasks.forEach((t) => { t.after = []; });
+  if (S === 'finished') tasks.forEach((t) => { t.done = true; });
+  let on = S === 'passed-on' ? 'pay' : S === 'finished' ? 'open' : S === 'another-task' ? 'test' : 'contract';
+
+  const next = (id) => tasks.filter((t) => t.after.includes(id));
+  const walk = (id, step, seen = new Set()) => { step(id).forEach((x) => { if (!seen.has(x)) { seen.add(x); walk(x, step, seen); } }); return seen; };
+  const before = (id) => walk(id, (x) => get(x).after), behind = (id) => walk(id, (x) => next(x).map((t) => t.id));
+  const waits = (t) => t.after.map(get).filter((x) => !x.done), ready = (t) => !t.done && !waits(t).length, held = (id) => [...behind(id)].filter((x) => !get(x).done).length;
+  const clash = (t) => !t.done && waits(t).find((x) => x.due && t.due && x.due >= t.due);
+  /* the open task that can be worked on now and that most others wait for */
+  const worst = () => tasks.filter(ready).map((t) => [t, held(t.id)]).filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1] || (a[0].due < b[0].due ? 1 : -1))[0]?.[0];
+
+  const state = (t) => { const c = clash(t); return t.done ? `<span>${icon('check', 'sm')}</span>` : c ? '<span class="clash">Dates clash</span>' : ready(t) ? (t === worst() ? `<span class="holds">${held(t.id)} wait for it</span>` : '<span class="go">Can start</span>') : `<span>${icon('lock', 'sm')}<span class="ui-sr">Waiting</span></span>`; };
+  const stateText = (t) => (t.done ? 'done' : ready(t) ? `can start${held(t.id) ? `, ${held(t.id)} wait for it` : ''}` : `waits for ${waits(t).map((x) => x.title).join(' and ')}`);
+
+  /* ---- the map: a task stands one column after the last thing it waits for ---- */
+  const H = 88, GAP = 20, COL = 40;
+  function map() {
+    const box = $('#map'), W = box.clientWidth; if (!W) return; const level = {}, depth = (id) => (level[id] ??= get(id).after.length ? 1 + Math.max(...get(id).after.map(depth)) : 0); tasks.forEach((t) => depth(t.id));
+    /* what nobody waits for yet but starts late stands next to what follows it */
+    tasks.forEach((t) => { if (!t.after.length && next(t.id).length) level[t.id] = Math.min(...next(t.id).map((x) => level[x.id])) - 1; });
+    const n = Math.max(...Object.values(level)) + 1, w = (W - (n - 1) * COL) / Math.max(n, 3), cols = Array.from({ length: n }, () => []), ways = [];
+    tasks.forEach((t) => cols[level[t.id]].push({ id: t.id, h: H }));
+    tasks.forEach((t) => t.after.forEach((a) => { const way = [a]; for (let c = level[a] + 1; c < level[t.id]; c++) { const v = { id: `${a}>${t.id}>${c}`, h: 12, from: a, to: t.id }; cols[c].push(v); way.push(v.id); } way.push(t.id); ways.push(way); }));
+    const at = {}, mid = (id) => at[id].y + at[id].h / 2, links = (c, x, back) => ways.flatMap((p) => { const i = p.indexOf(x.id); return i < 0 ? [] : [p[i + (back ? -1 : 1)]]; }).filter((i) => i && at[i]);
+    const place = (c, back) => { const l = cols[c]; if (back !== undefined) { l.forEach((x) => { const k = links(c, x, back); x.k = k.length ? k.reduce((s, i) => s + mid(i), 0) / k.length : at[x.id] ? mid(x.id) : 1e4; }); l.sort((a, b) => a.k - b.k); } const all = l.reduce((s, x) => s + x.h + GAP, -GAP); let y = (tall - all) / 2; l.forEach((x) => { at[x.id] = { x: c * (w + COL), y, h: x.h }; y += x.h + GAP; }); };
+    const tall = Math.max(...cols.map((l) => l.reduce((s, x) => s + x.h + GAP, -GAP)));
+    cols.forEach((_, c) => place(c)); for (let r = 0; r < 4; r++) { for (let c = 1; c < n; c++) place(c, true); for (let c = n - 2; c >= 0; c--) place(c, false); }
+    const lit = new Set([on, ...before(on), ...behind(on)]);
+    box.style.height = `${tall}px`;
+    const wire = ways.map((p) => { const a = p[0], b = p.at(-1); let d = ''; for (let i = 1; i < p.length; i++) { const f = at[p[i - 1]], g = at[p[i]], x1 = f.x + w, y1 = f.y + f.h / 2, x2 = g.x, y2 = g.y + g.h / 2; d += `${d ? `L${x1} ${y1}` : `M${x1} ${y1}`}C${x1 + 24} ${y1} ${x2 - 24} ${y2} ${x2} ${y2}`; } const is = (on === a || on === b || (lit.has(a) && lit.has(b))); return `<path class="${is ? 'is-lit' : 'is-far'}${get(a).done ? ' is-done' : ''}" d="${d}"/>`; }).sort((a) => (a.includes('is-lit') ? 1 : -1)).join('');
+    keep(() => { box.innerHTML = `<svg class="wires" aria-hidden="true">${wire}</svg>` + tasks.filter((t) => at[t.id]).sort((a, b) => level[a.id] - level[b.id] || at[a.id].y - at[b.id].y).map((t) => `<button class="n${t.done ? ' is-done' : ''}" style="left:${at[t.id].x}px;top:${at[t.id].y}px;width:${w}px;height:${H}px" data-act="pick" data-v="${t.id}" data-k="n-${t.id}" aria-pressed="${t.id === on}" aria-label="${h(`${t.title}, ${full(t.who)}, ${when(t.due)}, ${stateText(t)}`)}"><b>${h(t.title)}</b><small>${face(t.who)}<span>${D.text(D.fromIso(t.due), false)}</span>${state(t)}</small></button>`).join(''); });
+  }
+  const line = (t, cut) => `<li>${t.done ? icon('check', 'sm') : ''}<button class="t${t.done ? ' is-done' : ''}" data-act="pick" data-v="${t.id}" data-k="${cut ? 'a' : 'b'}-${t.id}">${h(t.title)}</button>${cut ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-act="cut" data-v="${t.id}" aria-label="Do not wait for ${h(t.title)}">${icon('x', 'sm')}</button>` : face(t.who, 'xs', true)}</li>`;
+  function panel() {
+    const t = get(on), c = clash(t), b = next(on);
+    return `<div><h2 tabindex="-1">${h(t.title)}</h2><p class="meta">${face(t.who)}${h(full(t.who))}</p></div>
+      <p class="meta"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-fill="due" data-ui-menu="x" data-k="due" aria-label="Due ${when(t.due)}. Change">${icon('calendar', 'sm')}${when(t.due)}</button>${t.done ? '<span>Done</span>' : ready(t) ? '<span class="go">Can start now</span>' : `<span>Waits for ${many(waits(t).length, 'task')}</span>`}</p>
+      ${c ? `<div class="ui-alert ui-alert--bad">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The dates clash</p><p>It waits for “${h(c.title)}”, which is due ${day(c.due)}.</p></div><button class="ui-btn ui-btn--sm" data-act="later">Move to ${D.text(D.fromIso(plus(7, c.due)), false)}</button></div>` : ''}
+      <section><h3>Waits for</h3>${t.after.length ? `<ul>${t.after.map((x) => line(get(x), true)).join('')}</ul>` : '<p>Nothing</p>'}${t.done ? '' : `<button class="ui-btn ui-btn--sm" data-fill="after" data-ui-menu="x" data-k="after">${icon('plus', 'sm')}Add</button>`}</section>
+      <section><h3>Others wait for it</h3>${b.length ? `<ul>${b.map((x) => line(x)).join('')}</ul>` : '<p>Nobody</p>'}</section>
+      ${t.done ? `<button class="ui-btn" data-act="reopen" data-k="fin">Not done after all</button>` : `<button class="ui-btn" data-act="done" data-k="fin"${ready(t) ? '' : ' disabled'}>${icon('check')}Mark as done</button>`}`;
+  }
+  function paint() {
+    const w = worst(), all = tasks.every((t) => t.done), linked = tasks.some((t) => t.after.length), startable = tasks.filter(ready);
+    keep(() => {
+    $('#one').innerHTML = all ? `<div class="one"><div><h2>Everything is done</h2><p>The new shop is open.</p></div></div>` : !linked ? `<div class="one"><div><h2>Nothing waits for anything yet</h2><p>Choose a task and add what has to be finished first. Then you see here what holds the others up.</p></div></div>`
+      : w ? `<div class="one"><div><p>${held(w.id)} of ${tasks.filter((t) => !t.done).length} open tasks wait for this one</p><h2>${h(w.title)}</h2><p>${w.since ? `${h(full(w.who))} has had it since ${D.text(D.fromIso(w.since), false)}, ${-gap(w.since)} days` : `${h(full(w.who))} can start now${w.told ? ' and has been told' : ''}`}. Due ${when(w.due)}.</p></div><div class="ui-row"><button class="ui-btn" data-act="fin-one" data-v="${w.id}" data-k="one-done">Mark as done</button><button class="ui-btn ui-btn--primary" data-act="ask" data-v="${w.id}" data-k="one-ask">Ask ${h(first(w.who))}</button></div></div>`
+      : `<div class="one"><div><h2>Nothing is held up</h2><p>${many(startable.length, 'task')} can be started now.</p></div></div>`;
+      $('#side').innerHTML = panel(); if ($('#sheet').open) $('#sheet-b').innerHTML = panel(); });
+    const groups = [['Can start now', startable.sort((a, b) => held(b.id) - held(a.id))], ['Waiting', tasks.filter((t) => !t.done && !ready(t)).sort((a, b) => before(a.id).size - before(b.id).size)], ['Done', tasks.filter((t) => t.done)]];
+    $('#list').innerHTML = groups.filter(([, l]) => l.length).map(([g, l]) => `<section><h2>${g}<span>${l.length}</span></h2>${l.map((t) => `<button class="l" data-act="sheet" data-v="${t.id}" data-k="l-${t.id}"><b>${h(t.title)}</b>${clash(t) ? `<small class="clash">Dates clash with “${h(clash(t).title)}”</small>` : ready(t) ? `<small${t === w ? ' class="holds"' : ''}>${h(full(t.who))}${held(t.id) ? `, ${held(t.id)} wait for it` : ''}</small>` : t.done ? `<small>${h(full(t.who))}</small>` : `<small>Waits for ${h(waits(t).map((x) => x.title).join(' and '))}</small>`}${icon('chevron-right', 'sm')}</button>`).join('')}</section>`).join('');
+    map();
+  }
+  function change(text, fn) { const was = JSON.stringify(tasks); fn(); paint(); toast(text, { action: 'Undo', onAction: () => { tasks = JSON.parse(was); paint(); }, ms: 8000 }); }
+  function finish(id) { const t = get(id), free = next(id).filter((x) => !x.done && waits(x).length === 1); change(free.length ? `Done. ${free.map((x) => `${first(x.who)} ${x.who === ME ? 'are' : 'is'} told: ${x.title}`).join('. ')}` : 'Done', () => { t.done = true; free.forEach((x) => { x.told = true; }); }); if (free.length) { on = free[0].id; paint(); } }
+  MENU.due = () => dayItems(get(on).due).replace(/<button[^>]*data-act="due" data-v="">.*?<\/button>/s, '');
+  /* a task that already waits for this one cannot be added: that would go in a circle */
+  MENU.after = () => { const t = get(on), later = behind(on); const l = tasks.filter((x) => x.id !== on && !t.after.includes(x.id)); return `<div class="ui-menu__label">It waits for</div>${l.map((x) => (later.has(x.id) ? `<button class="ui-menu__item" aria-disabled="true"><span class="ui-two"><span>${h(x.title)}</span><small>Would go in a circle: it already waits for this one</small></span></button>` : `<button class="ui-menu__item" data-act="after" data-v="${x.id}"><span>${h(x.title)}</span></button>`)).join('')}`; };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act, v = b.dataset.v, t = get(on);
+    if (a === 'pick') { on = v; paint(); ui.say(`${get(v).title}: ${stateText(get(v))}`); }
+    if (a === 'sheet') { on = v; paint(); $('#sheet-b').innerHTML = panel(); ui.open('sheet', b); }
+    if (a === 'done') finish(on); if (a === 'fin-one') finish(v);
+    if (a === 'reopen') change('Open again', () => { t.done = false; });
+    if (a === 'after') change(`It now waits for “${get(v).title}”`, () => { t.after.push(v); });
+    if (a === 'cut') change(`It no longer waits for “${get(v).title}”`, () => { t.after = t.after.filter((x) => x !== v); });
+    if (a === 'due') change(`Due ${when(v)}`, () => { t.due = v; });
+    if (a === 'pick-day') pickDay($$('[data-k="due"]').find((x) => x.offsetParent), t.due, (d) => change(`Due ${when(d)}`, () => { t.due = d; }));
+    if (a === 'later') { const d = plus(7, clash(t).due); change(`Moved to ${day(d)}`, () => { t.due = d; }); }
+    if (a === 'ask') { const w = get(v); $('#ask-h').textContent = `Ask ${full(w.who)}`; $('#ask-t').value = `Hello ${first(w.who)}, how is it going with “${w.title}”? ${held(v)} tasks wait for it, and we want to open on ${day(get('open').due)}. Can I help?`; $('#ask').dataset.who = w.who; ui.open('ask', b); }
+    if (a === 'send') { if (!$('#ask-t').value.trim()) return $('#ask-t').focus(); ui.close('ask'); toast(`Sent to ${full($('#ask').dataset.who)}`); }
+  });
+  new ResizeObserver(() => map()).observe($('#map'));
+  paint();
+}
+</script>
+</body>
+</html>

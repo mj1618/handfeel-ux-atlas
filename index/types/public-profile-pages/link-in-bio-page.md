@@ -44,7 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Your own page: the same page with a strip on top, "This is your page. What others cannot see is marked.", and a switch You, Everyone. Private facts carry a padlock and "Only you" or "Members". Edit profile replaces Follow and Message. The scheduled link is there, and each link has its menu and its number of presses
 - New member, nothing shared, no picture: only "Say hello" and the sentence "More links follow when there is something to show"
-- Left the club: grey initials, and a notice "Nerys left Fairfield in June 2026" that says what stays and why. No follow, no message, no services, no reviews. The projects stay readable. Two links stay, pictures and projects
+- Left the site: grey initials, and a notice "Nerys left Fairfield in June 2026" that says what stays and why. No follow, no message, no services, no reviews. The projects stay readable. Two links stay, pictures and projects
 - An organisation with a 65-letter name: square mark, the name wraps and is never cut, address, opening hours and phone come first in the facts, and "You both know" becomes "Tobias Renn follows the studio"
 - Behind the sign-in: "Book me" opens the services without prices, with Sign in
 - Message without an email: "Add an email, so that an answer can reach you"

@@ -13,6 +13,7 @@
   .brand { padding: 4px 6px 16px; } .me { padding: 10px 6px 2px; margin-top: 8px; }
   @media (max-width: 860px) { .ui-main { padding-bottom: 64px; } }
   .ui-page { max-width: 744px; margin-inline: auto; padding-top: var(--sp-10); gap: 0; }
+  .todo { margin: var(--sp-6) 0 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .todo + .say { margin-top: 4px; }
   .when { margin: 0 0 4px; color: var(--text-muted); }
   h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; outline: 0; }
   .say { margin: 20px 0 0; font-size: 20px; line-height: 32px; letter-spacing: -.008em; text-wrap: pretty; }
@@ -135,7 +136,8 @@
     if (l.full.length) b += ` [${big(count(l.full.length))} ${l.full.length === 1 ? 'class was' : 'classes were'} full](full).`;
     if (l.missed >= 5 && l.missed >= 1.5 * l.normalMissed) b += ` [${people(l.missed)} did not come](missed), twice as many as usual.`.replace('twice as many as', l.missed >= 1.9 * l.normalMissed && l.missed < 2.4 * l.normalMissed ? 'about twice as many as' : `${more(Math.round(l.missed - l.normalMissed))} than`);
     out.push(b.trim());
-    if (newest) out.push(ui.state === 'quiet-day' ? 'Nothing to do today.' : `${noMoney ? '' : '[Four memberships](failed) could not be charged. '}Tonight [two classes](teachers) have no teacher yet.`);
+    // What has to be settled comes with its own small heading, the soonest first.
+    if (newest) out.push(ui.state === 'quiet-day' ? 'Nothing to do today.' : `#To sort out today#Tonight [two classes](teachers) have no teacher yet.${noMoney ? '' : ' [Four memberships](failed) could not be charged.'}`);
     return out;
   }
   const html = (t) => t.replace(/\[([^\]]+)\]\((\w+)\)/g, (_, text, id) => `<a href="#${id}" role="button" ${id === 'again' ? '' : 'aria-expanded="false"'} data-proof="${id}">${text}</a>`);
@@ -164,7 +166,7 @@
   }
   function draw(d, focus) {
     shown = look(d); const newest = +d === +last;
-    $('day').innerHTML = `<p class="when">${long(d)}</p><h1 id="h" tabindex="-1">${headline(shown)}</h1>${write(shown).map((p) => `<p class="say">${html(p)}</p>`).join('')}<p class="how">Written at 6:00 am${newest ? '' : ' the next morning'} from your bookings and payments, by fixed rules. A day is called fuller or quieter from 10% away from the 8 before it.</p>`;
+    $('day').innerHTML = `<p class="when">${long(d)}</p><h1 id="h" tabindex="-1">${headline(shown)}</h1>${write(shown).map((p) => { const [, h, t] = /^#(.+?)#(.+)$/.exec(p) ?? [0, '', p]; return `${h ? `<h2 class="todo">${h}</h2>` : ''}<p class="say">${html(t)}</p>`; }).join('')}<p class="how">Written at 6:00 am${newest ? '' : ' the next morning'} from your bookings and payments, by fixed rules. A day is called fuller or quieter from 10% away from the 8 before it.</p>`;
     const days = Array.from({ length: 7 }, (_, i) => D.addDays(last, -i)).filter((x) => +x !== +d);
     $('other').innerHTML = days.map((x) => `<li><button class="ui-list__row" data-day="${D.iso(x)}"><time>${D.short(x)}</time><span>${headline(look(x))}</span>${ui.icon('chevron-right', 'sm')}</button></li>`).join('');
     if (focus) { scrollTo({ top: 0 }); $('h').focus({ preventScroll: true }); }

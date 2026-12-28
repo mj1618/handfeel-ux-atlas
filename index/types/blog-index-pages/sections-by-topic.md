@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Blogs with four to eight clear subjects, readers who care about one or two of them, and posts that stay true for years
 - Avoid when: There is one subject, or the news of the day is what counts
 - Gains: A good post from 2020 is on the front page; A newcomer sees within seconds what the blog covers; Each topic gets a page and an address of its own that others can link to
-- Costs: A long page: the last topic is five screens down at a desk; New posts get only three lines at the top; Somebody has to choose three posts per topic and look at them again now and then
+- Costs: A long page: the last topic is more than two screens down at a desk; New posts get only three lines at the top; Somebody has to choose three posts per topic and look at them again now and then
 - Seen in: The A11Y Project, Stripe blog, ProPublica
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/sections-by-topic.html (add `?state=topic-open`, `?state=empty-topic`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/sections-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/previews/sections-by-topic-phone.jpg)
@@ -77,7 +77,7 @@ One column. The topic buttons scroll sideways. Latest is three short entries. In
 - A topic is one or two words that people would say: Getting paid, not Accounts receivable.
 - The line under it says what is inside: "Invoices, reminders and payments."
 - "Start with these", not "Featured".
-- Sign-up in the footer: one field and Subscribe. After that the form is replaced by "Check your inbox. We sent a link to anna@company.example. Press it to finish."
+- Sign-up in the footer: one field and Subscribe. After that the form is replaced by "Check your inbox. We sent a link to anna@company.example. Press it and you are on the list."
 
 ## The same job elsewhere
 

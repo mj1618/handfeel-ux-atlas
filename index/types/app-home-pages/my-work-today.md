@@ -86,3 +86,4 @@ One column. The time column is 68 px, dates lose the weekday, and the project st
 
 - [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
 - [Widget home](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/widget-home.md): Shows short blocks for tasks, meetings, updates and recent items that you can rearrange.
+- [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.

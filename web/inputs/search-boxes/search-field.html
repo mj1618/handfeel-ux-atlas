@@ -15,7 +15,7 @@
   .sheet h2 { grid-column: 1 / -1; margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .sheet h2:not(:first-of-type) { margin-top: 8px; }
   figure { display: grid; align-content: start; gap: 8px; margin: 0; min-width: 0; } figcaption { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } figure.is-first { grid-column: 1 / -1; max-width: 640px; }
   form { display: flex; gap: 8px; min-width: 0; } form .ui-control { flex: 1; min-width: 0; } .is-first .ui-control { height: 48px; font-size: 16px; }
-  .out { min-height: 18px; font-size: var(--fs-13); line-height: 18px; } .out:empty { display: none; } .out p { margin: 0; } .out .ui-error { align-items: center; } .out .ui-error .ui-icon { margin: 0; } .out .ui-btn { margin-left: 2px; }
+  .out { min-height: 18px; font-size: var(--fs-13); line-height: 18px; } .out:empty { display: none; } .out p { margin: 0; } .out .ui-error { align-items: center; } .out .ui-error .ui-icon { margin: 0; } .out .ui-btn { margin-left: 2px; } .out [data-try] { margin: 0 -2px; } .found:empty { display: none; } .found p { margin: 8px 0 0; font-size: var(--fs-13); } .hits { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); color: var(--text); font-size: var(--fs-14); } .hits li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 4px; border-bottom: 1px solid var(--line); } .hits b { font-weight: var(--fw-medium); } .hits .ui-two > * { white-space: normal; }
   .ui-control > .ui-spinner { width: 16px; height: 16px; flex: none; }
   .scope { display: flex; align-items: center; align-self: stretch; margin-left: -11px; border-right: 1px solid var(--line); } .scope select { height: 100%; padding: 0 28px 0 12px; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; appearance: none; } .scope select:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); } .scope .ui-icon { margin-left: -24px; margin-right: 8px; pointer-events: none; color: var(--text-muted); }
   .fold { justify-content: flex-start; min-height: var(--h-lg); } .fold .ui-control { flex: 0 1 100%; } .fold:not(.is-open) .ui-control, .fold.is-open > .ui-btn { display: none; }
@@ -94,9 +94,11 @@
   /** One search field. Everything on the page is this, with one thing changed. */
   const field = (id, { label = 'Search items', value = '', hint = 'Search items', before = '', after = '', cls = '', off = '', icon = ui.icon('search') } = {}) =>
     `<div class="ui-control ${cls}">${before}${icon}<input class="ui-input" id="${id}" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="${hint}" aria-label="${label}" value="${e(value)}" ${off}><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-clear ${value && !off ? '' : 'hidden'} aria-label="Clear search">${ui.icon('x', 'sm')}</button>${after}</div>`;
-  const cell = (cap, inside, { out = '', first = '', name = '' } = {}) => `<figure class="${first}"><figcaption>${cap}</figcaption><form role="search" aria-label="${cap}" data-cell="${name}">${inside}</form><div class="out" role="status">${out}</div></figure>`;
+  const cell = (cap, inside, { out = '', first = '', name = '' } = {}) => `<figure class="${first}"><figcaption>${cap}</figcaption><form role="search" aria-label="${cap}" data-cell="${name}">${inside}</form><div class="out" role="status">${out}</div>${name === 'main' ? '<div class="found"></div>' : ''}</figure>`;
   const bad = `<p class="ui-error">${ui.icon('alert', 'sm')}<span>Search is not answering. <button type="button" class="ui-btn ui-btn--link ui-btn--sm" data-again>Try again</button></span></p>`;
-  const line = (n, text, what = 'item') => (n ? `<p><b>${many(n, what)}</b> for “${e(text)}”</p>` : `<p><b>Nothing found</b> for “${e(text)}”. Check the spelling, or use fewer words.</p>`);
+  const line = (n, text, what = 'item', near = '') => (n ? `<p><b>${many(n, what)}</b> for “${e(text)}”</p>` : `<p><b>Nothing found</b> for “${e(text)}”. ${near ? `Did you mean <button type="button" class="ui-btn ui-btn--link ui-btn--sm" data-try="${e(near)}">${e(near)}</button>?` : 'Check the spelling, or use fewer words.'}</p>`);
+  /* The first field also shows what a results list under it could look like */
+  const few = (l) => (l.length ? `<ul class="hits">${l.slice(0, 5).map((r) => `<li><span class="ui-two"><b>${e(r.name)}</b><small>${r.code}, ${r.stock ? `${num(r.stock)} in stock` : 'none in stock'}</small></span><span class="ui-num">${ui.money(r.price)}</span></li>`).join('')}</ul>${l.length > 5 ? `<p class="ui-muted">The first 5 of ${num(l.length)}. Add a word to find fewer.</p>` : ''}` : '');
 
   sheet.innerHTML = '<h2>Search field</h2>' + cell('Type and press Enter', field('main'), { first: 'is-first', name: 'main' })
     + '<h2>States</h2>'
@@ -104,7 +106,7 @@
     + cell('Searching', field('s4', { value: 'stapler', icon: '<span class="ui-spinner" role="img" aria-label="Searching"></span>' })) + cell('Nothing found', field('s5', { value: 'zirconium' }), { out: line(0, 'zirconium') }) + cell('Search failed', field('s6', { value: 'stapler' }), { out: bad })
     + cell('Disabled', field('s7', { off: 'disabled' })) + cell('Long text', field('s8', { value: 'Recycled copy paper, white, A4, 80 gsm, 500 sheets, box of 5' })) + cell('Small, for toolbars', field('s9', { cls: 'ui-control--sm' }))
     + '<h2>Forms</h2>'
-    + cell('With a Search button', field('f1') + '<button class="ui-btn ui-btn--primary">Search</button>') + cell('With a shortcut key', field('f2', { after: '<kbd class="ui-kbd">/</kbd>' }), { name: 'key' })
+    + cell('With a Search button', field('f1') + '<button class="ui-btn ui-btn--lg ui-btn--primary">Search</button>') + cell('With a shortcut key', field('f2', { after: '<kbd class="ui-kbd">/</kbd>' }), { name: 'key' })
     + cell('With a choice of where to look', field('f3', { label: 'Search', hint: 'Search', before: `<span class="scope"><select aria-label="Look in"><option>Items</option><option>Orders</option><option>Customers</option></select>${ui.icon('chevron-down', 'sm')}</span>`, icon: '' }), { name: 'scope' })
     + `<figure><figcaption>Icon that opens a field</figcaption><form role="search" aria-label="Icon that opens a field" class="fold"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="fold" aria-label="Search items" aria-expanded="false">${ui.icon('search')}</button>${field('f4')}</form><div class="out" role="status"></div></figure>`;
   sheet.querySelector('#f2').dataset.uiKey = '/';
@@ -116,13 +118,16 @@
     clearTimeout(form.timer); form.timer = setTimeout(() => {
       clearTimeout(slow); if (spin.isConnected) spin.replaceWith(icon); form.querySelectorAll('.ui-spinner').forEach((s) => { s.outerHTML = ui.icon('search'); });
       const where = form.querySelector('select')?.value ?? 'Items', l = { Orders: ORDERS, Customers: CUSTOMERS }[where];
-      out.innerHTML = line(l ? l.filter((x) => split(text).every((w) => has(split(x).join(' '), w))).length : search(ITEMS, text, { exact: true }).hits.length, text, where.toLowerCase().slice(0, -1));
+      const hits = l ? l.filter((x) => split(text).every((w) => has(split(x).join(' '), w))) : search(ITEMS, text, { exact: true }).hits, guess = !l && !hits.length ? search(ITEMS, text) : null;
+      if (form.dataset.cell === 'main') hits.sort((a, b) => b.sold - a.sold);
+      out.innerHTML = line(hits.length, text, where.toLowerCase().slice(0, -1), guess?.hits.length ? guess.used : '');
+      if (form.dataset.cell === 'main') out.nextElementSibling.innerHTML = few(hits); // outside the live region: only the count is read out
     }, 420);
   };
   sheet.addEventListener('submit', (ev) => { ev.preventDefault(); run(ev.target); });
-  sheet.addEventListener('input', (ev) => { const f = ev.target.closest('form'); ev.target.closest('.is-focus')?.classList.remove('is-focus'); if (!ev.target.value) f.nextElementSibling.innerHTML = ''; });
+  sheet.addEventListener('input', (ev) => { const f = ev.target.closest('form'); ev.target.closest('.is-focus')?.classList.remove('is-focus'); if (!ev.target.value) f.parentElement.querySelectorAll('.out, .found').forEach((x) => { x.innerHTML = ''; }); });
   sheet.addEventListener('change', (ev) => { if (ev.target.matches('select') && ev.target.form.querySelector('input').value) run(ev.target.form); });
-  sheet.addEventListener('click', (ev) => { if (ev.target.closest('[data-again]')) run(ev.target.closest('figure').querySelector('form')); });
+  sheet.addEventListener('click', (ev) => { const form = ev.target.closest('figure')?.querySelector('form'), t = ev.target.closest('[data-again], [data-try]'); if (!t) return; if (t.dataset.try) form.querySelector('input').value = t.dataset.try; form.querySelector('input').focus(); run(form); });
   const fold = document.getElementById('fold'), box = fold.form, open = (on) => { box.classList.toggle('is-open', on); fold.setAttribute('aria-expanded', on); (on ? box.querySelector('input') : fold).focus(); };
   fold.onclick = () => open(true);
   box.addEventListener('focusout', (ev) => { if (!box.contains(ev.relatedTarget) && !box.querySelector('input').value) { box.classList.remove('is-open'); fold.setAttribute('aria-expanded', false); } });

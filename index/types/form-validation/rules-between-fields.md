@@ -4,7 +4,7 @@
 When two fields clash, one message joins them and offers a fix on either side.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Start and end dates, a deposit and its total, shares that must add up.
 - Avoid when: Each field stands alone, or more than three answers are involved. Then show a running total or the rules in a list.
@@ -29,7 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Press Swap the dates or End on 14 Apr 2027.
 4. The box becomes one line that says what was changed, with Undo.
 5. Or type another value: as soon as the two agree the box is gone.
-6. Pressing Create project with a clash open leads to the first one and says how many pairs do not agree.
+6. Pressing Create project with a clash open leads to the first one and says how many pairs still need fixing.
 
 ## Behaviour
 
@@ -86,3 +86,12 @@ The two fields stay side by side, so the bracket still joins them. The box is un
 - [Requirements checklist](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-that-tick-off.md): The rules stand under the field and tick themselves off as you type.
 - [Non-blocking warning](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md): An unusual value gets a warning with two buttons: change it or keep it.
 - [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
+
+## Tested by agents, not by people
+
+- Feel: The bracket shows at once which two answers belong together, and one press settles it.
+- Reached 8 of 8 goals, 1.5 presses on average, ease 6.8 of 7
+- Easy: Either side can be changed, and the change can be undone; The quiet line under each good pair confirms the result: $3,600 is left to pay
+- Hard: A one-press repair makes the pair agree, but not always with what was meant; Uses a line of space under every pair, also when all is well
+- Still open: Making the deposit equal to the total is allowed by the rule but seldom what somebody wants.
+- Verdict: ship

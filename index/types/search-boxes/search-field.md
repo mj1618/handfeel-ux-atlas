@@ -4,12 +4,12 @@
 A box with a magnifier: type, press Enter, get results.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Any app or site, as the starting point
 - Avoid when: The list is on the same page; filter it while people type instead
 - Gains: Known to everybody; Simple to build: one request per search; Fits a header, a toolbar or a page
-- Costs: A spelling slip shows only after Enter; No hint of what can be found; Leaves the page people were on
+- Costs: A spelling slip shows only after Enter; No hint of what can be found; No filters: a long result needs more words
 - Seen in: Slack, Google Drive
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/search-field.html
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/search-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/search-field-phone.jpg)
@@ -20,25 +20,26 @@ Rebuild it with the product's own components. Not tested yet.
 2. Text input with a short placeholder that says what is searched: "Search items"
 3. Clear button (a cross) at the end, only while there is text
 4. Optional, one or two at most: a shortcut key hint, a Search button, a choice of where to look at the start
-5. A line for the outcome under or beside the field, or a results page
+5. A line for the outcome under the field, then a short list of results; or a results page
 
 ## Flow
 
 1. Click the field or press /
 2. Type a few words. Nothing is searched yet
 3. Press Enter or the Search button. After 200 ms the magnifier turns into a spinner
-4. The number of results appears, with the words that were searched
+4. The number of results appears, with the words that were searched, and the first 5 results under it
 5. Change the words, which are still in the field, or clear them with one press
 
 ## Behaviour
 
 - The words stay after the search; focus stays in the field when results appear on the same page
 - Enter with an empty field does nothing except keep the focus
-- Clearing also removes the outcome line and returns the focus to the field
+- Clearing also removes the outcome and the results, and returns the focus to the field
 - Changing where to look searches again at once if there is text
 - At least 27 characters wide where space allows; long text scrolls inside the field and is never cut off
 - The icon form opens into a full field with the focus inside, and closes when it is left empty
 - Matching: ignore case and accents. Every word must be there, in any order, anywhere in a word. One or two letters match only the start of a word. A plural s is ignored.
+- When nothing is found, look for the nearest spelling that does find something and offer it as a button. Do not search for it unasked
 
 ## States
 
@@ -46,7 +47,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Focused: accent border, 2 px
 - Filled: the cross appears
 - Searching: spinner in place of the magnifier; the text can still be changed
-- Nothing found: "Nothing found for" with the words, and one piece of advice
+- Nothing found: the words, then "Did you mean stapler?" as a button, or one piece of advice when no near word exists
+- More than 5: "The first 5 of 742. Add a word to find fewer."
 - Failed: "Search is not answering. Try again" with a button; the words are kept
 - Disabled: grey fill; use it only while search cannot work at all, and say why nearby
 - Small: 32 px high for toolbars. Standard: 36 px. Large: 48 px as the main thing on a page
@@ -67,12 +69,13 @@ The same field at full width, 44 px high with 16 px text so the browser does not
 - Wrap it in a form with role="search" and a label
 - Give the input a real name ("Search items"); a placeholder is not a label
 - The clear button is called "Clear search" and the magnifier is hidden from screen readers
-- Announce the outcome politely: "12 items for stapler"
+- Announce only the count: "12 items for stapler". Keep the list of results outside the live region
 
 ## Wording
 
 - Placeholder: "Search" and the thing: "Search items", never "Type here"
 - "Nothing found for “zirconium”. Check the spelling, or use fewer words."
+- "Nothing found for “staplr”. Did you mean stapler?"
 
 ## The same job elsewhere
 
@@ -88,3 +91,11 @@ The same field at full width, 44 px high with 16 px text so the browser does not
 - [Search with autosuggest](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/suggests-as-you-type.md): A panel under the field suggests searches and shows top products as you type.
 - [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn and nothing happens by surprise, but each try costs an Enter before you know if the words were good.
+- Reached 8 of 8 goals, 2.8 presses on average, ease 5.3 of 7
+- Easy: The words stay in the field, so one more word is quick to add; A wrong spelling gets one button with the right word
+- Hard: 742 results and no filters: only better words help; The slip shows only after Enter
+- Verdict: ship

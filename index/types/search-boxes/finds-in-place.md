@@ -4,12 +4,12 @@
 Nothing is hidden: every match is marked, and arrows jump from one to the next.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Long documents, price lists, contracts, logs and policies
 - Avoid when: People want a short list of matching records
 - Gains: Every match is seen in its context; You stay where you were reading; Shows which sections mention a word
-- Costs: One match at a time; Only searches the open document; Has to live beside the browser's own find
+- Costs: One match at a time, and no list of them; Only searches the open document; Has to live beside the browser's own find
 - Seen in: VS Code
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/finds-in-place.html (add `?state=closed`, `?state=no-match`, `?state=misspelt`, `?state=in-a-closed-part`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/finds-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/finds-in-place-phone.jpg)
@@ -32,7 +32,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Finds the exact letters, spaces included, ignoring case and accents. No spelling correction, but suggest a near word when there is no match
+- Finds the exact letters first, spaces included, ignoring case and accents. If that finds nothing, takes the lines that hold all the words in any order, marks each word, and counts a line once
+- Never corrects spelling by itself. When nothing matches, offers a near word that is in the document
 - After the last match it goes on from the first, and says so
 - Scroll only when the match is out of view, and place it a third of the way down
 - A closed section is counted, and opens when its match is reached
@@ -62,13 +63,14 @@ A magnifier in the header opens a bar over it: field, count, two arrows and a cr
 ## Accessibility
 
 - Announce the position and the line: "3 of 21. Recycled copy paper, white, A4"
-- On closing, focus goes to the matched row so reading goes on from there
+- On closing, focus goes to the matched row so reading goes on from there; without a match it stays in the field
 - The current match differs in lightness and outline, not only in hue
 - The marks at the scroll bar are hidden from screen readers; the contents carry the same counts
 
 ## Wording
 
 - "3 of 21", and "Not found" rather than "0 of 0"
+- Say "is not in this list" only after trying the words in any order
 
 ## The same job elsewhere
 
@@ -80,3 +82,11 @@ A magnifier in the header opens a bar over it: field, count, two arrows and a cr
 ## Also consider
 
 - [Live list filter](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/narrows-the-list.md): The list below gets shorter with every letter you type.
+
+## Tested by agents, not by people
+
+- Feel: Reassuring in a long document: nothing disappears, and the row you want lights up where it stands.
+- Reached 8 of 8 goals, 2.5 presses on average, ease 5.3 of 7
+- Easy: The contents show which part holds the matches; Closing leaves you at the match
+- Hard: The cross means close here and clear everywhere else; With many matches you step through them one at a time
+- Verdict: ship

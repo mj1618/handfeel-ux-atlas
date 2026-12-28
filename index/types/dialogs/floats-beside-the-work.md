@@ -4,7 +4,7 @@
 A small window you can move and minimise while you keep using the page.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Writing a message, notes, find and replace, or a chat while looking at the page.
 - Avoid when: The page is full to the edges, or most people use a phone. Use a side panel.
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Title bar, 44 px, to drag it by: New message, then three buttons: Move to a corner, Make it small, Close.
 2. To, with a removable token per person.
 3. Subject and message, without boxes, separated by lines.
-4. Footer: Send.
+4. Footer: Send, and on the far right a bin that discards the message.
 5. On the page: the rows of the people in To are tinted.
 
 ## Flow
@@ -37,10 +37,13 @@ Rebuild it with the product's own components. Not tested yet.
 - It remembers its distance to the nearest corner, so it stays there when the browser window changes size.
 - It cannot leave the screen. Dropped within 32 px of an edge, it lines up 24 px from it.
 - If the keyboard focus on the page would be hidden under the window, the window moves to the other side.
-- A click on the page never closes it. The cross, or Escape inside it, does. The draft stays.
+- A click on the page never closes it. The cross, or Escape inside it, does. The draft stays, and the button on the page then says Open draft.
 - Send without people: "Add at least one person". Without text: "The message is empty".
 - A double-click on the title bar minimises or opens it.
 - Only one such window at a time. Real dialogs open above it.
+- Clicking New message while the window is open puts the cursor in it. It never closes it.
+- The bin clears and closes at once. A toast offers Undo, so nothing is asked.
+- Toasts that would cover the window stand above it.
 
 ## States
 
@@ -54,6 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - F6: from the page to the window and back to where you were
 - Tab: through the window and on through the page. It is not held inside
+- Ctrl or Cmd and Enter in the message: send
 - Escape in the window: close and go back to the page
 - Move to a corner: a menu with four places, for people who do not drag
 
@@ -85,3 +89,12 @@ Nothing floats. It is a panel at the bottom edge that takes less than half the s
 
 - [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
 - [Small form dialog](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md): A small window with a few fields and one button that saves.
+
+## Tested by agents, not by people
+
+- Feel: Free. You keep reading and clicking the page while the message waits, but it always sits on something.
+- Reached 9 of 9 goals, 1.4 presses on average, ease 6.3 of 7
+- Easy: A click on a name in the page fills the window; The draft survives closing, and the button then says Open draft; Moves by dragging or by a menu of corners
+- Hard: It covers the last rows until it is moved; F6 has to be known; People can only be added by clicking the page. To takes no typing
+- Still open: To cannot be typed in. A real message window needs that as well.; The icon for Move to a corner is only clear with its tooltip.
+- Verdict: ship-with-caveats

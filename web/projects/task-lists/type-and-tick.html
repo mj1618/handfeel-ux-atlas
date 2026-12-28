@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick-add to-do list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+  h1:focus { outline: 0; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .late { color: var(--bad); }
+  .ui-menu__item > .ui-avatar { flex: none; }
+
+  .ui-crumbs a, .ui-crumbs button, .ui-dl a, .side a.ui-link { padding-block: 2px; display: inline-block; }
+  #page { max-width: 744px; margin-inline: auto; width: 100%; gap: var(--sp-5); }
+  .head { display: flex; align-items: baseline; gap: var(--sp-3); }
+  .add { display: grid; gap: var(--sp-2); }
+  .add__in { position: relative; flex: 1; align-self: stretch; display: grid; min-width: 0; overflow: hidden; }
+  .add__in > * { grid-area: 1 / 1; font: inherit; letter-spacing: inherit; }
+  .add__in input { appearance: none; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; outline: 0; position: relative; }
+  .add__in input::placeholder { color: var(--text-muted); opacity: 1; }
+  .add__hi { align-self: center; white-space: pre; color: transparent; pointer-events: none; }
+  .add__hi mark { color: transparent; background: color-mix(in oklab, var(--accent) 18%, var(--surface)); border-radius: 3px; box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent) 18%, var(--surface)); }
+  .read { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 28px; font-size: var(--fs-13); color: var(--text-muted); }
+  .t { display: grid; grid-template-columns: 16px minmax(0, 1fr) 96px 104px 32px; gap: 0 var(--sp-3); align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); }
+  .t__name { min-height: 32px; padding: 6px 0; border: 0; background: none; color: inherit; text-align: left; line-height: 20px; cursor: text; border-radius: 3px; overflow-wrap: anywhere; }
+  .t__edit { height: 32px; margin-left: -9px; padding-inline: 8px; }
+  .t__who { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
+  .t__due { justify-self: end; display: inline-flex; align-items: center; justify-content: flex-end; gap: 5px; min-height: 28px; padding: 0; border: 0; background: none; color: var(--text-muted); font-size: var(--fs-13); text-align: right; cursor: pointer; white-space: nowrap; border-radius: 3px; font-variant-numeric: tabular-nums; }
+  .t__due:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; } .t__due.late { color: var(--bad); }
+  .t.is-done .t__name { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--line-field); } .t.is-done .t__due { color: var(--text-muted); }
+  .t.is-new { animation: fresh 1.8s ease-out; } @keyframes fresh { 0%, 40% { background: var(--wash-accent); } }
+  .fold { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 8px 0 0; border: 0; background: none; color: var(--text-muted); font-weight: var(--fw-medium); cursor: pointer; border-radius: 3px; }
+  .fold[aria-expanded="true"] .ui-icon { rotate: 90deg; }
+  .fold:hover { color: var(--text); }
+  .none { display: grid; justify-items: center; gap: 4px; padding: var(--sp-10) 0; text-align: center; color: var(--text-muted); } .none b { color: var(--text); font-size: var(--fs-16); }
+  @media (max-width: 640px) {
+    .t { grid-template-columns: 20px auto minmax(0, 1fr) 40px; padding: 6px 0; min-height: 60px; }
+    .t__name, .t__edit { grid-column: 2 / 4; min-height: 28px; padding: 4px 0; } .t__edit { height: 40px; padding-inline: 8px; }
+    .t > .ui-check { grid-row: 1 / span 2; align-self: start; margin-top: 8px; } .t__more { grid-area: 1 / 4 / span 2; }
+    .t__due { grid-area: 2 / 2; justify-self: start; text-align: left; min-width: 0; min-height: 44px; margin-block: -10px; } .t__who { grid-area: 2 / 3; } .t__who .ui-avatar { display: none; } .t:not(:has(.t__due)) .t__who { grid-column: 2 / 4; }
+    .read { min-height: 40px; } .fold { min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page" id="page">
+  <header class="head"><h1>To do</h1><span class="ui-muted ui-num" id="left"></span></header>
+  <form class="add" id="add" autocomplete="off">
+    <div class="ui-control ui-control--xl"><i data-ui-icon="plus"></i>
+      <div class="add__in"><div class="add__hi" id="hi" aria-hidden="true"></div><input id="new" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="people" aria-label="Add a task" aria-describedby="read" placeholder="Add a task"></div>
+      <button class="ui-btn ui-btn--primary" id="go">Add</button></div>
+    <div class="read" id="read"></div>
+  </form>
+  <div class="ui-menu" id="people-pop" popover="manual"><div class="ui-listbox" id="people" role="listbox" aria-label="People"></div></div>
+  <div id="list"></div>
+</main>
+<script>
+{
+  /* ---- the same team in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, D = ui.date;
+  const NOW = D.iso(D.today()), WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const gap = (s) => Math.round((D.fromIso(s) - D.today()) / 864e5);
+  const plus = (n, from = NOW) => D.iso(D.addDays(D.fromIso(from), n));
+  const day = (s) => { const d = D.fromIso(s); return `${WEEK[d.getDay()]} ${D.text(d, false)}`; };
+  const when = (s) => (s ? { 0: 'Today', 1: 'Tomorrow', '-1': 'Yesterday' }[gap(s)] ?? day(s) : 'No date');
+  const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+  const PEOPLE = {
+    hannah: ['Hannah Reid', 'HR', 1], marcus: ['Marcus Bell', 'MB', 2], daniel: ['Daniel Okafor', 'DO', 3], grace: ['Grace Lin', 'GL', 4],
+    priya: ['Priya Nair', 'PN', 5], aisha: ['Aisha Rahman', 'AR', 6], tom: ['Tom Becker', 'TB', 2], alex: ['Alexander Papadopoulos-Winter', 'AP', 1]
+  };
+  const ME = 'hannah', full = (p) => (p ? PEOPLE[p][0] : 'Nobody'), first = (p) => (p === ME ? 'You' : full(p).split(' ')[0]);
+  const face = (p, size = 'xs', named) => (p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}"${named ? ` role="img" aria-label="${h(full(p))}"` : ' aria-hidden="true"'}>${PEOPLE[p][1]}</span>` : '');
+  /* Draw again without losing the focus: every control has a data-k that stays the same. */
+  const keep = (draw) => { const k = document.activeElement?.dataset?.k; draw(); if (k && document.activeElement?.dataset?.k !== k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); };
+  /* ---- menus that are filled when they open: <button data-fill="due" data-id="4"> ---- */
+  const MENU = {};
+  const item = (act, v, text, o = {}) => `<button class="ui-menu__item${o.danger ? ' ui-menu__item--danger' : ''}"${o.on === undefined ? '' : ` role="menuitemradio" aria-checked="${o.on}"`}${o.sub ? ` data-ui-menu="${o.sub}"` : ` data-act="${act}" data-v="${h(v)}"`}>${o.lead ?? (o.icon ? icon(o.icon) : o.on === undefined ? '' : icon('check'))}<span>${h(text)}</span>${o.end ? `<kbd>${h(o.end)}</kbd>` : ''}${o.lead && o.on ? icon('check', 'sm') : ''}</button>`;
+  let menuN = 0, wasOpen = null;
+  const fill = (by) => {
+    for (const old of $$('.float')) if (!old.matches(':popover-open')) old.replaceWith();
+    const m = document.createElement('div'); m.id = `float-${++menuN}`; m.className = 'ui-menu ui-menu--sheet float'; m.dataset.id = by.dataset.id ?? '';
+    m.setAttribute('popover', 'auto'); m.setAttribute('aria-label', by.getAttribute('aria-label') ?? 'Choose'); m.innerHTML = MENU[by.dataset.fill](by.dataset.id, m.id); document.body.append(m); by.dataset.uiMenu = m.id;
+  };
+  addEventListener('pointerdown', () => { wasOpen = $('.float:popover-open')?.id; }, true);
+  addEventListener('click', (e) => { const by = e.target.closest?.('[data-fill]'); if (by && !(e.detail && wasOpen && by.dataset.uiMenu === wasOpen)) fill(by); }, true);
+  addEventListener('keydown', (e) => { const by = e.target.closest?.('[data-fill]'); if (by && /^Arrow(Up|Down)$/.test(e.key) && !e.altKey && !by.closest('[role="grid"]')) { e.stopPropagation(); e.preventDefault(); by.click(); } }, true);
+  /* a choice draws the list again, so give the focus back to the new copy of the button */
+  addEventListener('click', (e) => { const m = e.target.closest?.('.float'), k = m && $(`[data-ui-menu="${m.id}"]`)?.dataset.k; if (k) setTimeout(() => { if (document.activeElement === document.body) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true, focusVisible: !e.detail }); }, 40); }, true);
+  /* a calendar under a button */
+  function pickDay(by, value, done) {
+    const p = document.createElement('div'); p.className = 'ui-popover'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Choose a date');
+    p.innerHTML = `<div class="ui-cal" data-ui-calendar data-value="${value ?? ''}" data-min="${NOW}"></div>`; document.body.append(p); ui.enhance(p); ui.show(p, by);
+    p.addEventListener('toggle', (e) => { if (e.newState === 'closed') p.replaceWith(); });
+    p.addEventListener('ui:change', (e) => { ui.hide(p); by.focus({ preventScroll: true }); done(e.detail.value); });
+    $('.ui-cal__day[tabindex="0"]', p)?.focus({ focusVisible: false });
+  }
+  const dayItems = (due) => [[0, 'Today'], [1, 'Tomorrow'], [4, 'Friday'], [7, 'Next Monday']].map(([n, t]) => item('due', plus(n), t, { on: plus(n) === due, end: day(plus(n)) })).join('')
+    + `<div class="ui-menu__sep"></div>${item('pick-day', '', 'Pick a date', { icon: 'calendar' })}${due ? item('due', '', 'No date', { icon: 'x' }) : ''}`;
+  const whoItems = (who, list = Object.keys(PEOPLE)) => list.map((p) => item('who', p, `${full(p)}${p === ME ? ' (you)' : ''}`, { on: p === who, lead: face(p) })).join('') + `<div class="ui-menu__sep"></div>${item('who', '', 'Nobody', { icon: 'x' })}`;
+
+  let id = 0, doneOpen = ui.state === 'all-done', shown = 60, edit = null, fresh = null;
+  const T = (title, due, who, o = {}) => ({ id: ++id, title, due, who, every: '', done: false, ...o });
+  let tasks = [
+    T('Send the product list to the translators', NOW), T('Book the photographer for the January shoot', NOW, 'priya'), T('Approve the photo budget', plus(-10)),
+    T('Update the delivery prices for Tasmania and New Zealand', plus(1), 'grace'), T('Call the printer about the spring catalogue', plus(4)), T('Prepare the team meeting', plus(7), 'hannah', { every: 'Monday' }),
+    T('Ask customer service for the ten questions they answer most often, so that the new help page starts with those', '', 'daniel'), T('Order name badges', '')];
+  let done = [T('Renew the website address for another year', NOW, 'marcus', { done: true, on: 'Today' }), T('Send the holiday dates to the team', NOW, '', { done: true, on: 'Today' }), T('Pay the invoice for the stock photos', plus(-4), '', { done: true, on: day(plus(-4)) })];
+  if (ui.state === 'empty') { tasks = []; done = []; }
+  if (ui.state === 'all-done') { done = [...tasks.slice(0, 2).map((t) => ({ ...t, done: true, on: 'Today' })), ...done]; tasks = []; }
+  if (ui.state === 'long-list') { const what = ['Check the photo of', 'Write the text for', 'Set the price of', 'Add the weight of'], thing = ['the oak desk', 'the reading lamp', 'the office chair', 'the filing cabinet', 'the standing desk', 'the coat rack', 'the meeting table', 'the bookcase'], who = ['', 'grace', 'daniel', '', 'tom', 'hannah'];
+    for (let i = 0; i < 212; i++) tasks.push(T(`${what[i % 4]} ${thing[Math.floor(i / 4) % 8]}, size ${1 + Math.floor(i / 32)}`, i % 3 ? plus(2 + (i % 40)) : '', who[i % 6])); }
+
+  /* ---- reading the words ---- */
+  const DAYS = 'monday|tuesday|wednesday|thursday|friday|saturday|sunday', MON = 'jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|january|february|march|april|june|july|august|september|october|november|december';
+  const DATE = new RegExp(`(?:^|\\s)((?:(?:on|by|due)\\s+)?(today|tonight|tomorrow|next week|(?:next )?(?:${DAYS}|mon|tues?|wed|thur?s?|fri)|in \\d+ (?:days?|weeks?|months?)|\\d{1,2}(?:st|nd|rd|th)? (?:${MON})))(?=$|[\\s,.])`, 'gi');
+  const EVERY = new RegExp(`(?:^|\\s)(every (day|week|month|${DAYS}))(?=$|[\\s,.])`, 'gi');
+  let plain = new Set(); // words the person wants to keep as words
+  const nextDay = (name) => { const w = DAYS.split('|').indexOf(name); return w < 0 ? NOW : D.iso(D.parse(name)); };
+  function understand(text) {
+    const bits = [], free = (a, b) => !bits.some((x) => a < x.to && b > x.from);
+    const add = (m, kind, o) => { const from = m.index + m[0].length - m[1].length, to = from + m[1].length; if (!plain.has(m[1].toLowerCase()) && free(from, to)) bits.push({ from, to, kind, word: m[1], ...o }); };
+    const e = [...text.matchAll(EVERY)].at(-1); if (e) { const u = e[2].toLowerCase(), n = u[0].toUpperCase() + u.slice(1); add(e, 'every', { every: n, due: nextDay(u), says: `Every ${u.length > 5 ? n : u}, from ${when(nextDay(u))}` }); }
+    if (!bits.length) { const d = [...text.matchAll(DATE)].at(-1); if (d) { const w = d[2].toLowerCase(), v = w === 'tonight' ? D.today() : w === 'next week' ? D.addDays(D.today(), 7) : D.parse(w.replace(/^(\d+)(st|nd|rd|th)/, '$1')); if (v) add(d, 'due', { due: D.iso(v), says: when(D.iso(v)) }); } }
+    const p = [...text.matchAll(/(?:^|\s)(@([\p{L}-]{2,}))(?=$|[\s,.])/giu)].at(-1); if (p) { const who = Object.keys(PEOPLE).find((k) => k === p[2].toLowerCase()); if (who) add(p, 'who', { who, says: full(who) }); }
+    bits.sort((a, b) => a.from - b.from);
+    let title = '', at = 0; for (const b of bits) { title += text.slice(at, b.from); at = b.to; } title = (title + text.slice(at)).replace(/\s+/g, ' ').replace(/\s+([,.])/g, '$1').trim();
+    const get = (k) => bits.map((b) => b[k]).find(Boolean) ?? '';
+    return { bits, title: title && title[0].toUpperCase() + title.slice(1), due: get('due'), who: get('who'), every: get('every') };
+  }
+
+  const box = $('#new'), pop = $('#people-pop'), people = $('#people');
+  function read() {
+    const { bits, title } = understand(box.value); let html = '', at = 0;
+    for (const b of bits) { html += h(box.value.slice(at, b.from)) + `<mark>${h(b.word)}</mark>`; at = b.to; }
+    $('#hi').innerHTML = html + h(box.value.slice(at)); $('#hi').style.translate = `${-box.scrollLeft}px 0`;
+    $('#read').innerHTML = !box.value.trim() ? 'You can write the date and the person too: Friday, every Monday, @Marcus' : bits.length
+      ? bits.map((b) => `<span class="ui-token">${icon({ due: 'calendar', every: 'refresh', who: 'user' }[b.kind], 'sm')}${h(b.says)}<button type="button" data-plain="${h(b.word.toLowerCase())}" aria-label="Keep “${h(b.word)}” as plain words">${icon('x', 'sm')}</button></span>`).join('') + (title ? '' : '<span>Now write what has to be done</span>')
+      : 'No date and nobody yet';
+  }
+  const typed = () => /(?:^|\s)@([\p{L}-]*)$/u.exec(box.value.slice(0, box.selectionStart));
+  const nav = ui.listbox(box, people, { pick(o) { const m = typed(), end = box.selectionStart, start = end - m[1].length; box.setRangeText(`${o.dataset.who[0].toUpperCase()}${o.dataset.who.slice(1)} `, start, end, 'end'); close(); read(); } });
+  const close = () => { ui.hide(pop); box.setAttribute('aria-expanded', false); box.removeAttribute('aria-activedescendant'); };
+  function suggest() {
+    const m = typed(), hits = m ? Object.keys(PEOPLE).filter((p) => full(p).toLowerCase().split(' ').some((w) => w.startsWith(m[1].toLowerCase()))) : [];
+    if (!hits.length) return close();
+    people.innerHTML = hits.map((p) => `<div class="ui-option" role="option" data-who="${p}">${face(p)}<span class="ui-option__text">${h(full(p))}</span></div>`).join('');
+    ui.show(pop, box, { manual: true }); box.setAttribute('aria-expanded', true); nav.refresh();
+  }
+  box.addEventListener('input', () => { if (!box.value) plain = new Set(); read(); suggest(); });
+  box.addEventListener('scroll', () => { $('#hi').style.translate = `${-box.scrollLeft}px 0`; });
+  box.addEventListener('blur', close);
+  box.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (pop.matches(':popover-open')) close(); else { box.value = ''; plain = new Set(); read(); } });
+  $('#read').addEventListener('click', (e) => { const b = e.target.closest('[data-plain]'); if (b) { plain.add(b.dataset.plain); read(); box.focus(); } });
+  /* several lines become several tasks */
+  box.addEventListener('paste', (e) => {
+    const lines = (e.clipboardData?.getData('text') ?? '').split(/\r?\n/).map((l) => l.replace(/^\s*(?:[-*•]|\[ ?\]|\d+[.)])\s+/, '').trim()).filter(Boolean); if (lines.length < 2) return;
+    e.preventDefault(); const made = lines.map(make); tasks = [...made, ...tasks]; fresh = made.map((t) => t.id); paint();
+    toast(`${made.length} tasks added`, { action: 'Undo', onAction: () => { tasks = tasks.filter((t) => !made.includes(t)); paint(); } });
+  });
+  const make = (text) => { const u = understand(text); return T(u.title || text, u.due, u.who, { every: u.every }); };
+  $('#add').addEventListener('submit', (e) => {
+    e.preventDefault(); close(); if (!understand(box.value).title) return box.focus();
+    const t = make(box.value); tasks.unshift(t); fresh = [t.id]; box.value = ''; plain = new Set(); read(); paint(); box.focus(); ui.say(`Added: ${t.title}${t.due ? `, ${when(t.due)}` : ''}${t.who ? `, ${full(t.who)}` : ''}`);
+  });
+
+  /* ---- the list ---- */
+  const row = (t) => `<li class="t${t.done ? ' is-done' : ''}${fresh?.includes(t.id) ? ' is-new' : ''}" data-id="${t.id}"><input class="ui-check" type="checkbox" data-k="c${t.id}" aria-label="${h(t.title)}"${t.done ? ' checked' : ''}>${edit === t.id
+    ? `<input class="ui-input t__edit" value="${h(t.title)}" aria-label="Task">` : `<button class="t__name" data-act="edit" data-k="n${t.id}">${h(t.title)}</button>`}${t.who ? `<span class="t__who">${face(t.who)}${h(first(t.who))}</span>` : '<span class="t__who"></span>'}${t.on
+    ? `<span class="t__due">${t.on}</span>` : t.due ? `<button class="t__due${!t.done && gap(t.due) < 0 ? ' late' : ''}" data-fill="due" data-ui-menu="x" data-id="${t.id}" data-k="d${t.id}" aria-label="Due ${when(t.due)}${t.every ? `, every ${t.every}` : ''}${gap(t.due) < 0 ? ', late' : ''}. Change">${t.every ? icon('refresh', 'sm') : ''}${gap(t.due) < 0 ? 'Late, ' : ''}${gap(t.due) < 0 ? D.text(D.fromIso(t.due), false) : when(t.due)}</button>` : '<span></span>'}
+    <button class="ui-btn ui-btn--ghost ui-btn--icon t__more" data-fill="more" data-ui-menu="x" data-ui-align="end" data-id="${t.id}" data-k="m${t.id}" aria-label="More for ${h(t.title)}">${icon('more')}</button></li>`;
+  function paint() {
+    const open = tasks.filter((t) => !t.done).length;
+    $('#left').textContent = open ? `${many(open, 'task')}` : '';
+    keep(() => {
+      $('#list').innerHTML = (tasks.length ? `<ul aria-label="To do">${tasks.slice(0, shown).map(row).join('')}</ul>${tasks.length > shown ? `<p style="padding-top:12px"><button class="ui-btn" data-act="show" data-k="show">Show ${tasks.length - shown} more</button></p>` : ''}`
+        : done.length ? '<div class="none"><b>All done</b><span>New tasks go in the box above.</span></div>' : `<div class="ui-empty">${ui.art('done')}<h3>Nothing to do yet</h3><p>Write your first task above and press Enter.</p></div>`)
+        + (done.length ? `<div style="padding-top:12px"><button class="fold" data-act="fold" data-k="fold" aria-expanded="${doneOpen}">${icon('chevron-right', 'sm')}Done <span class="ui-num">${done.length}</span></button>${doneOpen ? `<ul aria-label="Done">${done.map(row).join('')}</ul>` : ''}</div>` : '');
+    });
+    fresh = null; const i = $('.t__edit'); if (i && document.activeElement !== i) { i.focus(); i.select(); }
+  }
+  const find = (n) => tasks.find((t) => t.id === +n) ?? done.find((t) => t.id === +n);
+
+  /* A ticked task keeps its place for 4 seconds, and as long as a mouse is on the list, so the next press never lands on the wrong row. */
+  let timer, over = false;
+  const settle = () => { clearTimeout(timer); timer = setTimeout(() => {
+    if (over || hf.paused) return settle(); const gone = tasks.filter((t) => t.done); if (!gone.length) return;
+    tasks = tasks.filter((t) => !t.done); for (const t of gone) { t.on = 'Today'; done.unshift(t); if (t.again) tasks.push(t.again); } if (gone.some((t) => t.again)) fresh = gone.map((t) => t.again?.id); paint();
+  }, ui.state === 'just-ticked' ? 9e5 : 4000); };
+  $('#list').addEventListener('pointerenter', (e) => { over = e.pointerType === 'mouse'; }); $('#list').addEventListener('pointerleave', () => { over = false; });
+  function tick(t, is) {
+    t.done = is; t.again = null;
+    if (is) { let n = null; if (t.every) { const step = { Day: 1, Week: 7 }[t.every] ?? (t.every === 'Month' ? 0 : 7), next = step ? plus(step, t.due) : D.iso(D.addMonths(D.fromIso(t.due), 1)); n = t.again = T(t.title, next, t.who, { every: t.every }); }
+      toast(n ? `Done. The next one is on ${day(n.due)}` : 'Done', { action: 'Undo', onAction: () => back(t) }); settle(); paint(); } else back(t);
+  }
+  function back(t) { if (t.again) { tasks = tasks.filter((x) => x !== t.again); t.again = null; } if (done.includes(t)) { done = done.filter((x) => x !== t); tasks.splice(Math.min(t.at ?? 0, tasks.length), 0, t); } t.done = false; t.on = ''; paint(); }
+
+  MENU.due = (n) => dayItems(find(n).due);
+  MENU.more = (n, m) => { const t = find(n), i = tasks.indexOf(t); return t.on ? item('back', '', 'Not done after all', { icon: 'undo' }) + item('delete', '', 'Delete', { icon: 'trash', danger: true })
+    : `${item('edit', '', 'Change the words', { icon: 'edit' })}${item('', '', 'Due', { icon: 'calendar', sub: `${m}-d` })}${item('', '', 'Give to', { icon: 'user', sub: `${m}-w` })}<div class="ui-menu__sep"></div>${i ? item('move', -1, 'Move up', { icon: 'arrow-up', end: ui.keyText('alt+up') }) : ''}${i < tasks.length - 1 ? item('move', 1, 'Move down', { icon: 'arrow-down', end: ui.keyText('alt+down') }) : ''}<div class="ui-menu__sep"></div>${item('delete', '', 'Delete', { icon: 'trash', danger: true })}
+      <div class="ui-menu ui-menu--sheet" id="${m}-d" popover aria-label="Due">${dayItems(t.due)}</div><div class="ui-menu ui-menu--sheet" id="${m}-w" popover aria-label="Give to">${whoItems(t.who)}</div>`; };
+  const move = (t, n) => { const i = tasks.indexOf(t), to = i + n; if (i < 0 || to < 0 || to >= tasks.length) return; tasks.splice(i, 1); tasks.splice(to, 0, t); paint(); ui.say(`Now number ${to + 1} of ${tasks.length}`); };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]'); if (!b) return; const n = b.closest('[data-id]')?.dataset.id, t = n && find(n), v = b.dataset.v;
+    if (b.dataset.act === 'edit') { edit = t.id; paint(); }
+    if (b.dataset.act === 'show') { shown = 1e4; paint(); }
+    if (b.dataset.act === 'fold') { doneOpen = !doneOpen; paint(); }
+    if (b.dataset.act === 'due') { t.due = v; if (!v) t.every = ''; paint(); }
+    if (b.dataset.act === 'pick-day') pickDay($(`[data-k="m${t.id}"]`), t.due, (d) => { t.due = d; paint(); });
+    if (b.dataset.act === 'who') { t.who = v; paint(); }
+    if (b.dataset.act === 'move') move(t, +v);
+    if (b.dataset.act === 'back') { t.at = tasks.length; back(t); }
+    if (b.dataset.act === 'delete') { const old = done.includes(t), i = (old ? done : tasks).indexOf(t); (old ? done : tasks).splice(i, 1); paint(); toast('Task deleted', { action: 'Undo', onAction: () => { (old ? done : tasks).splice(i, 0, t); paint(); } }); }
+  });
+  document.addEventListener('change', (e) => { if (!e.target.matches('.t .ui-check')) return; const t = find(e.target.closest('.t').dataset.id); if (tasks.includes(t)) t.at = tasks.indexOf(t); tick(t, e.target.checked); });
+  const save = (i, ok) => { const t = find(i.closest('.t').dataset.id), v = i.value.trim(); if (edit !== t.id) return; edit = null; if (ok && v) t.title = v; paint(); };
+  $('#list').addEventListener('focusout', (e) => { if (e.target.matches('.t__edit') && e.target.isConnected) save(e.target, true); });
+  $('#list').addEventListener('keydown', (e) => {
+    const li = e.target.closest('.t'); if (!li) return; const t = find(li.dataset.id);
+    if (e.target.matches('.t__edit')) { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); save(e.target, e.key === 'Enter'); $(`[data-k="n${t.id}"]`)?.focus(); } return; }
+    if (e.altKey && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); return move(t, e.key === 'ArrowUp' ? -1 : 1); }
+    if (/^Arrow(Up|Down)$/.test(e.key) && !e.target.matches('[data-fill]')) { e.preventDefault(); const k = e.target.dataset.k[0], other = li[e.key === 'ArrowUp' ? 'previousElementSibling' : 'nextElementSibling']; other?.querySelector(`[data-k^="${k}"]`)?.focus(); }
+  });
+
+  if (ui.state === 'typing') { box.value = 'Send the new price list to the shops friday @marcus'; }
+  if (ui.state === 'just-ticked') { tasks[0].at = 0; tasks[0].done = tasks[5].done = true; tasks[5].again = T(tasks[5].title, plus(14), 'hannah', { every: 'Monday' }); settle(); }
+  read(); paint();
+  if (ui.state === 'typing') { box.focus(); read(); }
+}
+</script>
+</body>
+</html>

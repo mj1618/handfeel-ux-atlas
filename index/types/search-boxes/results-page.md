@@ -4,7 +4,7 @@
 Results get their own page, with filters, sorting and a link to share.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops, catalogues and archives where many hits need comparing
 - Avoid when: There are usually fewer than ten hits
@@ -38,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Spelling: correct a word only when nothing contains it as typed. Words under 4 letters or with a digit are never corrected; 4 to 7 letters allow one slip, 8 or more allow two. Always say that it was corrected.
 - Order for Best match: all words in the name first, then names that start with them, then in stock, then best selling
 - Values in one filter mean either; different filters must all be true
-- Each count shows what you would get if you ticked it. Hide a filter that has only one value
+- Each count shows what you would get if you ticked it. The order of the boxes is set by the search and stays the same while you tick. Hide a filter that has only one value
 - Several pack sizes of one product are one result, priced "from"
 - Words, filters, sorting and page are all in the address. New words drop the filters; a new filter or sorting goes to page 1
 - Offer the exact spelling as a link whenever a word was corrected
@@ -69,6 +69,7 @@ The heading comes first, then Filters and sorting side by side. Filters open ful
 - Each result is one link, named by the product, inside a list
 - Filters are fieldsets with a legend; counts are part of the label
 - Announce the new count after each filter
+- Drawing the page again keeps the focus on the box that was ticked
 
 ## Wording
 
@@ -87,3 +88,12 @@ The heading comes first, then Filters and sorting side by side. Filters open ful
 
 - [Faceted filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/panel-at-the-side.md) in Filters: All values are listed beside the results with counts; tick to narrow.
 - [Search with autosuggest](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/suggests-as-you-type.md): A panel under the field suggests searches and shows top products as you type.
+
+## Tested by agents, not by people
+
+- Feel: Calm and roomy. The best when you know roughly what you want and need to compare; slow for one known thing.
+- Reached 8 of 8 goals, 3 presses on average, ease 5.9 of 7
+- Easy: Every box says how many results it leaves; Back returns to the same filters
+- Hard: On a phone the filters are a sheet of their own: open, tick, show; 18 results is still a page and a half
+- Still open: In some colour themes a "blue" product has a picture in another colour, because pictures use the theme colours
+- Verdict: ship

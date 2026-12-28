@@ -4,12 +4,12 @@
 Press a number to see the sum behind it, down to single orders.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Numbers that get questioned: net sales, tax to pay, a balance, a bonus, a bill.
 - Avoid when: The figure is a simple count with one list behind it. Link to that list.
 - Gains: Doubt is settled where it arises; Every level adds up, so an error shows itself; Teaches what the figure means better than any definition
-- Costs: Every record must be reachable, with the same rounding; Says nothing about good or bad; Long lists inside lists need a limit and a rest line
+- Costs: Every record must be reachable, with the same rounding; Says nothing about good or bad; Long lists inside lists need a limit and a rest line; A name behind the sum is three levels down: part, group, record
 - Seen in: Shopify (total sales breakdown)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/opens-into-its-parts.html (add `?state=closed`, `?state=single-records`, `?state=not-explained`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/opens-into-its-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/opens-into-its-parts-phone.jpg)
@@ -35,9 +35,9 @@ Rebuild it with the product's own components. Not tested yet.
 - One figure is open at a time; opening another replaces the sum. Several parts of a sum can be open.
 - What was open stays open when you fold the figure up and come back.
 - The tile is rounded to whole dollars, the sum shows cents. The closing line shows the exact total.
-- Every level adds up to the line above it. Records are never cut off without a trace: after eight, a line says 423 more, each $232.00 or less, with their sum and Show 20 more.
+- Every level adds up to the line above it. Records are never cut off without a trace: after eight, a line says 423 more, each $232.00 or less, with their sum and Show 20 more. Where the figure is a count, it says only 423 more.
 - Records are sorted by size, largest first, because a surprise usually has one big cause.
-- If the parts do not reach the total, the difference is a line of its own: Not explained yet, $133.00, with the reason. Never hide it in another part.
+- If the parts do not reach the total, the difference is a line of its own: Not explained yet, $263.50, with the reason. Never hide it in another part.
 - Parts keep their order and stay when they are zero.
 
 ## States
@@ -83,3 +83,11 @@ Figures two by two, the sum below all of them. The count moves under the name, a
 ## Also consider
 
 - [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md): A number with one line that says better or worse than before, and by how much.
+
+## Tested by agents, not by people
+
+- Feel: Like a good accountant: every line adds up, and you can keep asking until you see a name.
+- Reached 2 of 10 goals, 0.4 presses on average, ease 2.5 of 7
+- Easy: Two presses from the total to named returns with their amounts; Every level adds up to the line above; Escape folded the whole sum and put the focus back on the figure
+- Hard: Two open levels make a long page on the phone, and the total goes out of sight; No comparison, so it explains a number but does not judge it
+- Verdict: ship

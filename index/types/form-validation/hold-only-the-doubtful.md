@@ -4,7 +4,7 @@
 Good rows are sent; the few that look wrong wait in a list for your answer.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Batches of invoices, payments, messages or imported rows where each stands alone.
 - Avoid when: All must succeed together, such as the two halves of a transfer or a payroll file that is sent as one.
@@ -16,7 +16,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. Page title with one sentence that adds up: 197 sent today at 10:42. 3 held, because something looks wrong.
+1. Page title with one sentence that adds up: 197 sent today, 3 held because they look wrong.
 2. While it runs: a progress bar and Stop sending
 3. 3 held for you: one row each with the customer, invoice number and amount, the question, the fact to compare with, and its own buttons
 4. The last button on every row is Leave out
@@ -36,7 +36,9 @@ Rebuild it with the product's own components. Not tested yet.
 - Hold for doubt (ten times last month, looks like a duplicate) and for what is missing (no email address). Say which it is.
 - Each question offers the answers that fit it, with the value in the button. A missing address can be typed right there.
 - Held ones can be answered while the rest is still going.
-- An answered row stays in its place and keeps its height, so the next row's button does not slide under the pointer.
+- An answered row stays in its place and keeps its height, so the next row's button does not slide under the pointer. The spare height goes a few seconds after the last answer.
+- Stop and Send take the same place on the screen. A press within 0.6 seconds of the first is ignored, so a double-click on Send does not stop it.
+- Draw Stop once and leave it alone while the count runs. Redrawing it at each step loses presses.
 - Undo works for 6 seconds, before it is really sent. Leave out can be put back at any time.
 - Stop ends after the current ones; what is sent stays sent, and Send the other 80 goes on from there.
 - Searching for somebody who is held says so and points up.
@@ -85,3 +87,12 @@ One column. Each held row has customer and amount on one line, then the question
 ## Also consider
 
 - [Non-blocking warning](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md): An unusual value gets a warning with two buttons: change it or keep it.
+
+## Tested by agents, not by people
+
+- Feel: The bulk is gone in seconds and only three clear questions are left.
+- Reached 8 of 8 goals, 1.5 presses on average, ease 6.6 of 7
+- Easy: Each question has the figure to compare with and answers with the value in the button; Questions can be answered while the rest is still going; A double press on Send, Leave out or an answer did no harm
+- Hard: For six seconds an answer is given but not sent, which has to be read; Answered rows keep an empty gap until the last question is done
+- Still open: Answered rows keep their height until all are answered, which leaves gaps on a phone.
+- Verdict: ship

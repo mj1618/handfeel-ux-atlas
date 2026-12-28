@@ -13,13 +13,13 @@
   body { background: var(--surface); }
   .ui-page { max-width: 1120px; margin-inline: auto; gap: var(--sp-4); }
   .field { position: relative; } .box { height: auto; min-height: 44px; flex-wrap: nowrap; align-items: flex-start; padding: 0 7px 0 11px; cursor: text; } .box > .ui-icon { margin-top: 11px; } .box > .ui-btn { margin: 7px 0 0; --_h: 28px; }
-  .line { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 7px 0; } .line input { flex: 1 1 60px; width: 60px; min-width: 60px; height: 28px; padding: 0 2px; border: 0; outline: 0; background: none; color: inherit; font-size: inherit; } .line input::placeholder { color: var(--text-muted); opacity: 1; } .line input.is-mid { flex: 0 0 auto; }
+  .line { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 7px 0; } .line input { flex: 1 1 60px; width: 60px; min-width: 60px; height: 28px; padding: 0 2px; border: 0; outline: 0; background: none; color: inherit; font-size: inherit; } .line input::placeholder { color: var(--text-muted); opacity: 1; } .line input.is-mid { flex: 0 0 auto; } .line .tok ~ input:placeholder-shown, .line .tok ~ input.is-empty { flex-basis: 24px; min-width: 24px; }
   .tok { display: inline-flex; max-width: 100%; height: 28px; border-radius: var(--r-sm); background: var(--surface-2); font-size: var(--fs-13); } .tok > button { min-width: 0; padding: 0 2px 0 8px; border: 0; border-radius: var(--r-sm); background: none; cursor: text; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tok > button:hover { background: var(--wash-1); } .tok span { color: var(--text-muted); } .tok b { font-weight: var(--fw-medium); } .tok .x { flex: none; display: grid; place-items: center; width: 24px; padding: 0; color: var(--text-muted); cursor: pointer; } .tok .x:hover { color: var(--text); background: var(--wash-2); }
   .tok--bad { background: color-mix(in oklab, var(--bad) 10%, var(--surface)); color: var(--bad); } .tok--bad span { color: inherit; } .tok--bad b { text-decoration: underline wavy 1px; text-underline-offset: 3px; }
   .panel { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; width: min(560px, 100%); max-height: 384px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .panel .ui-option > .key { flex: 0 0 96px; font-weight: var(--fw-medium); } .panel .ui-option > .say { flex: 1; min-width: 0; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .panel .ui-option > .val { flex: 1; min-width: 0; } .panel mark { text-decoration: none; } .panel p { margin: 0; padding: 8px; color: var(--text-muted); }
   .bad { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; } .bad li { display: grid; grid-template-columns: 16px auto auto; justify-content: start; align-items: center; gap: 4px 10px; } .bad li > .ui-icon { color: var(--bad); }
   .sum { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); min-height: 32px; } .sum p { flex: 1; margin: 0; } .sum b { font-weight: var(--fw-strong); }
-  .ui-table a { display: inline-block; padding-block: 3px; margin-block: -3px; color: inherit; font-weight: var(--fw-medium); text-decoration: none; } .ui-table a:hover { text-decoration: underline; text-underline-offset: 3px; } .foot { display: flex; justify-content: center; }
+  .ui-table a { display: inline-block; padding-block: 3px; margin-block: -3px; color: inherit; font-weight: var(--fw-medium); text-decoration: none; } .ui-table a:hover { text-decoration: underline; text-underline-offset: 3px; } .ui-table a:focus-visible { outline: 0; } #wrap tbody tr { cursor: pointer; } #card td:first-child { padding-left: 0; } #card td:last-child { padding-right: 0; } #wrap tbody tr:has(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; } .foot { display: flex; justify-content: center; }
   @media (max-width: 640px) { .bad li { align-items: start; } .bad li > .ui-icon { margin-top: 2px; } .bad .ui-btn { grid-column: 2; justify-self: start; } .ui-table--reflow tbody tr { grid-template-columns: minmax(0, 1fr) auto; padding-inline: 0; } .ui-table--reflow :is([data-m="title"], [data-m="meta"]) { grid-column: 1; } .ui-table--reflow :is([data-m="end"], [data-m="meta-end"]) { grid-column: 2; } .tok, .line input { height: 36px; } .tok .x { width: 36px; } .box > .ui-icon { margin-top: 15px; } .box > .ui-btn { margin-top: 5px; --_h: 40px; } .panel .ui-option { min-height: 44px; } .panel .ui-option > .key { flex: 0 0 auto; } .box { padding-right: 3px; } }
 </style>
 </head>
@@ -34,6 +34,7 @@
   <div class="sum" id="sum"></div>
   <div class="ui-tablewrap" id="wrap"></div>
 </main>
+<dialog class="ui-dialog ui-dialog--drawer" id="card"><div class="ui-dialog__head"><h2 class="ui-dialog__title"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"></div></dialog>
 <script>
 {
   /* ---- the shop: 3,400 items, made the same way every time ---- */
@@ -171,19 +172,22 @@
     $('bad').innerHTML = wrong.map((t) => `<li>${ui.icon('alert', 'sm')}<span>${ui.escape(t.bad[0].toUpperCase() + t.bad.slice(1))} Left out for now.</span>${t.fix ? `<button type="button" class="ui-btn ui-btn--sm" data-fix="${toks.indexOf(t)}">Use ${ui.escape(t.fix)}</button>` : ''}</li>`).join('');
     if (held && document.activeElement !== input) input.focus();
   }
-  const fit = () => { input.style.width = pos < toks.length ? `${Math.max(12, input.value.length * 8 + 16)}px` : ''; };
+  const fit = () => { input.classList.toggle('is-empty', !input.value); input.style.width = pos < toks.length ? `${Math.max(12, input.value.length * 8 + 16)}px` : ''; };
   const naming = (v) => { const w = norm(v).replace(/^-/, '').trim(); return w.length > 1 && Object.keys(KEYS).some((k) => k.startsWith(w)); };
   const live = () => (input.value.includes(':') || naming(input.value) ? '' : input.value); // half a filter does not count yet
   function drawRows() {
     const r = hits(toks, live()), w = [...words(), ...split(live())], sum = r.reduce((s, o) => s + o.total, 0), any = toks.length || input.value.trim();
     $('sum').innerHTML = `<p><b>${many(r.length, 'order')}</b>${r.length ? `<span class="ui-muted">, ${ui.money(sum)} in all</span>` : ''}</p>${toks.length ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="${ui.escape(toks.map(raw).join(' '))}">${ui.icon('copy', 'sm')}Copy search</button>` : ''}`;
-    $('wrap').innerHTML = r.length ? `<table class="ui-table ui-table--reflow" aria-label="Orders"><thead><tr><th>Order</th><th>Customer</th><th>Placed</th><th>Packing</th><th>Payment</th><th class="is-num">Total</th></tr></thead><tbody>${r.slice(0, show).map((o) => { const x = w.filter((y) => !has(split(`${o.no} ${o.c.name}`).join(' '), y)), why = x.length ? [['Contact: ', o.c.contact], ['Deliver to ', o.to], ['Note: ', o.note]].find(([, t]) => x.some((y) => has(split(t).join(' '), y))) : null; return `<tr><td data-m="meta" class="ui-num">#${hi(String(o.no), w)}</td><td data-m="title"><span class="ui-two"><a href="#order">${hi(o.c.name, w)}</a>${why ? `<small>${why[0]}${hi(why[1], x)}</small>` : ''}</span></td><td>${day(o.date)}</td><td>${o.pack === 'sent' ? '<span class="ui-muted">Sent</span>' : o.pack[0].toUpperCase() + o.pack.slice(1)}</td><td data-m="meta-end">${payText(o)}</td><td class="is-num" data-m="end">${ui.money(o.total)}</td></tr>`; }).join('')}</tbody></table>${r.length > show ? `<div class="foot" style="padding-top:16px"><button type="button" class="ui-btn" id="more">Show ${Math.min(LOT, r.length - show)} more</button></div>` : ''}` : nothing(any);
+    $('wrap').innerHTML = r.length ? `<table class="ui-table ui-table--reflow" aria-label="Orders"><thead><tr><th>Order</th><th>Customer</th><th>Placed</th><th>Packing</th><th>Payment</th><th class="is-num">Total</th></tr></thead><tbody>${r.slice(0, show).map((o) => { const x = w.filter((y) => !has(split(`${o.no} ${o.c.name}`).join(' '), y)), why = x.length ? [['Contact: ', o.c.contact], ['Deliver to ', o.to], ['Note: ', o.note]].find(([, t]) => x.some((y) => has(split(t).join(' '), y))) : null; return `<tr><td data-m="meta" class="ui-num">#${hi(String(o.no), w)}</td><td data-m="title"><span class="ui-two"><a href="#order" data-no="${o.no}">${hi(o.c.name, w)}</a>${why ? `<small>${why[0]}${hi(why[1], x)}</small>` : ''}</span></td><td>${day(o.date)}</td><td>${o.pack === 'sent' ? '<span class="ui-muted">Sent</span>' : o.pack[0].toUpperCase() + o.pack.slice(1)}</td><td data-m="meta-end">${payText(o)}</td><td class="is-num" data-m="end">${ui.money(o.total)}</td></tr>`; }).join('')}</tbody></table>${r.length > show ? `<div class="foot" style="padding-top:16px"><button type="button" class="ui-btn" id="more">Show ${Math.min(LOT, r.length - show)} more</button></div>` : ''}` : nothing(any);
     try { const u = new URL(location), s = toks.map(raw).join(' '); s ? u.searchParams.set('q', s) : u.searchParams.delete('q'); history.replaceState(null, '', u); } catch { /* opened from disk */ }
   }
   /* Nothing left: say which one to take away, with what that would bring back */
+  /* The nearest word that does find orders, for plain words only */
+  const nearest = (text) => { const w = split(text), m = mend(ORDERS, w); return m.join() !== w.join() && hits(toks.filter((t) => t.key !== 'text'), m.join(' ')).length ? m.join(' ') : ''; };
   function nothing() {
+    const near = nearest([...toks.filter((t) => t.key === 'text').map((t) => t.value), live()].join(' '));
     const text = input.value.trim(), open = toks.map((t, i) => [i, t, hits(toks.filter((x) => x !== t), live()).length]).filter(([, t, n]) => !t.bad && n).sort((a, b) => b[2] - a[2]).slice(0, 3);
-    return `<div class="ui-empty">${ui.art('search')}<h3>No order fits ${toks.length + !!text > 1 ? 'all of that' : `“${ui.escape(text || label(toks[0] ?? { value: '' }))}”`}</h3><p>${open.length ? 'Take one away to see more.' : 'We looked at order numbers, customers, addresses and notes.'}</p><div class="ui-empty__actions" style="flex-wrap:wrap;justify-content:center">${open.map(([i, t, n]) => `<button type="button" class="ui-btn" data-drop="${i}">Without ${ui.escape(raw(t))} <span class="ui-count">${n}</span></button>`).join('') || '<button type="button" class="ui-btn" data-clear>Clear search</button>'}</div></div>`;
+    return `<div class="ui-empty">${ui.art('search')}<h3>No order fits ${toks.length + !!text > 1 ? 'all of that' : `“${ui.escape(text || label(toks[0] ?? { value: '' }))}”`}</h3><p>${open.length ? 'Take one away to see more.' : near ? 'Nothing is spelt like that.' : 'We looked at order numbers, customers, addresses and notes.'}</p><div class="ui-empty__actions" style="flex-wrap:wrap;justify-content:center">${near ? `<button type="button" class="ui-btn ui-btn--primary" data-near="${ui.escape(near)}">Search for “${ui.escape(near)}”</button>` : ''}${open.map(([i, t, n]) => `<button type="button" class="ui-btn" data-drop="${i}">Without ${ui.escape(raw(t))} <span class="ui-count">${n}</span></button>`).join('') || '<button type="button" class="ui-btn" data-clear>Clear search</button>'}</div></div>`;
   }
 
   /* ---- suggestions ---- */
@@ -199,7 +203,7 @@
       if (!q) first = false; if (!/role="option"/.test(out)) out += `<p>${key} needs ${K.say}.</p>`;
     } else if (m) { out = `<p>Orders have no “${ui.escape(m[2])}”. You can use ${Object.keys(KEYS).join(', ')}.</p>`; first = false; } else {
       const w = norm(v).replace(/^-/, '').trim(), minus = v.startsWith('-') ? '-' : '';
-      const plain = w && !minus ? row(v.trim(), `${ui.icon('search', 'sm')}<span class="val">Orders with <b>“${ui.escape(v.trim())}”</b></span>`, hits(toks, v).length, 'data-text') : '';
+      const n0 = w && !minus ? hits(toks, v).length : 0, plain = n0 ? row(v.trim(), `${ui.icon('search', 'sm')}<span class="val">Orders with <b>“${ui.escape(v.trim())}”</b></span>`, n0, 'data-text') : '';
       const names = Object.entries(KEYS).filter(([k]) => !w || k.startsWith(w)), vals = w.length > 1 ? Object.entries(KEYS).filter(([, K]) => !K.read && !K.any).flatMap(([k, K]) => K.values.filter((x) => has(split(x).join(' '), split(w).join(' '))).slice(0, 4).map((x) => [k, x])).slice(0, 5) : [];
       const byName = names.length ? `<div class="ui-listbox__label">${toks.length || w ? 'Narrow by' : 'Type a name or number, or narrow by'}</div>` + names.map(([k, K]) => row(`${minus}${k}:`, `<span class="key">${minus}${k}:</span><span class="say">${K.say}</span>`, '', 'data-name')).join('') : '';
       const byValue = vals.map(([k, x]) => row(`${minus}${k}:${x}`, `<span class="key">${k}</span><span class="val">${hi(x, split(w))}</span>`, n({ key: k, value: x, not: !!minus }))).join('');
@@ -217,8 +221,10 @@
   const move = (d) => { pos += d; drawLine(); input.focus(); };
   const clear = () => { toks = []; pos = 0; input.value = ''; show = LOT; drawLine(); drawRows(); input.focus(); suggest(); ui.say(many(ORDERS.length, 'order')); };
 
+  /* Words, a space and then a filter name: the words become their own chip and the filter goes on. */
+  const splitOff = () => { for (let m; (m = /^(.*?\S)\s+(-?([a-z]+):.*)$/i.exec(input.value)) && KEYS[m[3].toLowerCase()];) { const rest = m[2]; commit(token(m[1])); input.value = rest; } };
   input.addEventListener('input', () => {
-    const v = input.value, m = /^-?([a-z]+):(\S+) $/i.exec(v), K = m && KEYS[m[1].toLowerCase()];
+    splitOff(); const v = input.value, m = /^-?([a-z]+):(\S+) $/i.exec(v), K = m && KEYS[m[1].toLowerCase()];
     if (m && (!K || !K.free)) return commit(token(v)); // a space ends a filter, unless its value may hold spaces
     if (/^-?[a-z]+:"[^"]+"$/i.test(v)) return commit(token(v));
     fit(); $('clear').hidden = !toks.length && !v; show = LOT; drawRows(); suggest();
@@ -240,9 +246,15 @@
   box.addEventListener('pointerdown', (e) => { if (!e.target.closest('button, input')) { e.preventDefault(); if (pos !== toks.length && !input.value) { pos = toks.length; drawLine(); } input.focus(); suggest(); } });
   $('clear').onclick = clear;
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-edit], [data-drop], [data-fix], [data-clear], #more, a[href="#order"]'); if (!t) return;
-    if (t.matches('a')) e.preventDefault(); else if (t.id === 'more') { show += LOT; drawRows(); $('more')?.focus({ preventScroll: true }); } else if (t.dataset.edit) edit(+t.dataset.edit); else if (t.dataset.drop) drop(+t.dataset.drop); else if (t.dataset.fix) { const i = +t.dataset.fix; toks[i] = token(toks[i].fix); drawLine(); drawRows(); quiet(); } else clear();
+    const t = e.target.closest('[data-edit], [data-drop], [data-fix], [data-clear], [data-near], #more, a[href="#order"]') ?? (getSelection().isCollapsed && e.target.closest('#wrap tbody tr')?.querySelector('a')); if (!t) return;
+    if (t.matches('a')) { e.preventDefault(); openOrder(ORDERS.find((o) => o.no === +t.dataset.no), t); } else if (t.id === 'more') { show += LOT; drawRows(); $('more')?.focus({ preventScroll: true }); } else if (t.dataset.near) { toks = toks.filter((x) => x.key !== 'text'); pos = toks.length; input.value = ''; commit({ key: 'text', value: t.dataset.near }); quiet(); } else if (t.dataset.edit) edit(+t.dataset.edit); else if (t.dataset.drop) drop(+t.dataset.drop); else if (t.dataset.fix) { const i = +t.dataset.fix; toks[i] = token(toks[i].fix); drawLine(); drawRows(); quiet(); } else clear();
   });
+
+  function openOrder(o, by) {
+    const x = ui.escape; $('card').querySelector('h2').textContent = `Order #${o.no}`;
+    $('card').querySelector('.ui-dialog__body').innerHTML = `<dl class="ui-dl ui-dl--rows">${[['Customer', x(o.c.name)], ['Placed', day(o.date)], ['Deliver to', x(o.to)], ['Note', x(o.note)], ['Payment', payText(o)]].filter((r) => r[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><table class="ui-table" style="margin-top:16px"><tbody>${o.lines.map((l) => `<tr><td>${l.qty} x ${x(l.it.name)}</td><td class="is-num">${ui.money(l.qty * l.it.price)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td class="is-num">${ui.money(o.total)}</td></tr></tfoot></table>`;
+    ui.open($('card'), by);
+  }
 
   document.addEventListener('ui:state', (e) => {
     const s = e.detail.state, u = new URLSearchParams(location.search).get('q');

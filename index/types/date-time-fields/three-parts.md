@@ -4,12 +4,12 @@
 Three small boxes for day, month and year, with no calendar.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Dates of birth, issue and expiry dates, anything read off a document.
 - Avoid when: The person has to look at a calendar to know the answer.
 - Gains: No format to guess: each box says what it wants; The browser can fill in a birthday; A mistake is marked in one box and explained by name
-- Costs: Three stops instead of one; Useless for "a week on Thursday"; Each part has to be checked and put together by you
+- Costs: Three stops instead of one; Nothing to look through: useless for "a week on Thursday"; Each part has to be checked and put together by you
 - Seen in: GOV.UK, IBM Carbon
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/three-parts.html (add `?state=empty`, `?state=error-in-one-part`, `?state=day-and-month-swapped`, `?state=too-young`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/three-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/three-parts-phone.jpg)
@@ -84,3 +84,11 @@ The same three boxes in one row. Day and year bring up number keys; the month ke
 - [Segmented date and time input](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/fixed-parts.md): One box split into day, month, year, hour and minute; type or step each part.
 - [Date input with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
+
+## Tested by agents, not by people
+
+- Feel: Plain and certain for a date you know by heart; no help at all for one you do not.
+- Reached 5 of 7 goals, 4.9 presses on average, ease 4.7 of 7
+- Easy: Nothing to guess about the order; The age makes a wrong year easy to see; Only the wrong box is marked
+- Hard: No way to see a weekday or a month; Three boxes to visit with a finger
+- Verdict: ship

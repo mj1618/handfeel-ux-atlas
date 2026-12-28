@@ -4,12 +4,12 @@
 Rows sit under group headings that show a count and totals and can be collapsed.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Work by status, category, month or person, where the total per group matters
 - Avoid when: There is no natural group, or nearly every row would be alone in its own
 - Gains: Collapsed, it is a summary; expanded, it is the detail; Totals stand in the same columns as the figures they add up; People switch the grouping without a report
-- Costs: The highest value of all is hard to find, as order stays inside groups; Long groups push the next one away, so they have to be cut; Each record can have only one place
+- Costs: The highest value of all cannot be found without opening every group, as order stays inside groups; Long groups push the next one away, so they have to be cut; Each record can have only one place; Finding one record means knowing its group; add a search box when people do that often
 - Seen in: Airtable, Linear
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/grouped-rows.html (add `?state=collapsed`, `?state=empty-group`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/grouped-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/grouped-rows-phone.jpg)
@@ -30,6 +30,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Press a heading to collapse the group. The heading stays under the pointer, also when it was stuck at the top
 4. Collapse all, and the table is a summary of one line per group
 5. Press 'Show 42 more' to get the whole group
+6. Press a row to read the whole product at the side; closing returns to that row
 
 ## Behaviour
 
@@ -53,13 +54,14 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Tab: to a heading and to 'Show more'
+- Tab: also from product to product; Enter opens it, Esc closes it
 - Up, Down, Home, End: from heading to heading
 - Enter or Space: collapse or expand
 - Left collapses, Right expands
 
 ## On a phone
 
-The four choices fill the width. Headings keep name, count and sales and stick to the top until the group ends. Rows become list items with sales and stock at the right.
+The four choices fill the width. Headings keep name, count, sales and stock, each named ('$316,107 sales, 1,303 in stock'), and stick to the top until the group ends. Rows become list items with sales and stock at the right.
 
 ## Accessibility
 
@@ -82,3 +84,12 @@ The four choices fill the width. Headings keep name, count and sales and stick t
 
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md): Click a column header to sort. Header, first column and totals stay in view.
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+
+## Tested by agents, not by people
+
+- Feel: Collapsed, it answers how much per kind at a glance; hunting for one record in it is slow
+- Reached 6 of 10 goals, 1 presses on average, ease 4 of 7
+- Easy: One press answered the question that took 16 presses in the sortable table; Totals stand under the same headers as the figures
+- Hard: Finding one record means guessing its group
+- Still open: The demo has no search box; The highest value over all groups cannot be found
+- Verdict: ship

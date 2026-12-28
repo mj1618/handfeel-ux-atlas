@@ -4,12 +4,12 @@
 A search field on top of the menu. Type a few letters, press Enter.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/menus.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Move to, assign to and add label: picking one out of many.
 - Avoid when: There are fewer than about ten rows. The field is then only in the way.
 - Gains: Fast whatever the number of rows; Recent ones are on top, no typing needed; A missing one can be created on the spot
-- Costs: On a phone the keyboard takes half the screen; People have to know roughly what it is called
+- Costs: On a phone the keyboard takes half the screen; People have to know roughly what it is called; Too long to look through: 140 rows cannot be scanned
 - Seen in: GitHub, as SelectPanel, React Aria, as a menu with a search field
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/with-search-inside.html (add `?state=open`, `?state=filtered`, `?state=none`, `?state=create`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/with-search-inside.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/with-search-inside-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Panel 340 px wide and at most 348 px high.
 3. Search field on top with the cursor in it: Find a project. It stays while the rows scroll.
 4. Recent: the last three projects used.
-5. All projects: the full list, 140 in the demo.
+5. All projects, by customer: the full list, 140 in the demo, customers from A to Z.
 6. Row: project on the left, customer in grey on the right. Closed or Current instead of the customer where it applies.
 
 ## Flow
@@ -29,16 +29,16 @@ Rebuild it with the product's own components. Not tested yet.
 2. Choose a recent one, or type web.
 3. Only matches are left, the matching letters are marked, and the first row is highlighted.
 4. Press Enter. The menu closes, the button shows the project, and a message offers Undo.
-5. Type Trade fair 2027, which does not exist. The only row says Create “Trade fair 2027”.
+5. Type Trade fair 2027, which does not exist. The only row says Create “Trade fair 2027”. Press it, or Down and Enter.
 
 ## Behaviour
 
 - Every typed word must start a word of the project or the customer, in any order: harb web finds Website redesign of Harbour Bakery.
 - Recent matches come first.
-- From the first letter on, Enter takes the highlighted row.
+- From the first letter on, Enter takes the first match.
 - With an empty field nothing is highlighted and Enter does nothing, so nothing moves by accident.
 - Closed projects and the current one stay in the list, disabled.
-- Create is offered only when nothing matches and at least three letters are typed.
+- Create is offered only when nothing matches and at least three letters are typed. It is not highlighted, so Enter after a typing slip does not make a new project.
 - The chosen project goes to the top of Recent.
 - The field is empty each time the menu opens.
 - Above about 500 rows search on the server: keep the old rows until new ones arrive, and show progress after 300 ms.
@@ -57,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Enter or Space on the button: open with the cursor in the field
 - Typing: filter
 - Down, Up: highlight a row, the cursor stays in the field
-- Enter: choose the highlighted row
+- Enter: choose the highlighted row. Nothing happens when no row is highlighted
 - Escape: close, focus back on the button
 
 ## On a phone
@@ -68,7 +68,7 @@ The panel sits at the top of the screen, almost full width and half its height, 
 
 - The panel is a dialog, the field a combobox, the rows options in a listbox. aria-activedescendant follows the highlighted row.
 - Do not put a text field into role menu.
-- Announce the number of matches after typing: 28 projects.
+- Announce the number of matches after typing: 28 projects. Or: No match. Press Down to create it.
 
 ## Wording
 
@@ -87,3 +87,12 @@ The panel sits at the top of the screen, almost full width and half its height, 
 - [Autocomplete combobox](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md) in Search and pick fields: Type a few letters and the list narrows; Enter takes the highlighted row.
 - [Combobox with create option](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/create-if-missing.md) in Search and pick fields: The last row adds what you typed as a new record, after similar names.
 - [Multi-step command](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/step-by-step-command.md) in Launchers and command menus: Pick a command, and the same box asks for each detail in turn.
+
+## Tested by agents, not by people
+
+- Feel: Fast as soon as a few letters are known. Without them it is a very long list.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 5.9 of 7
+- Easy: Typing kest pho left one row of 140; The three recent ones need no typing; A typing slip and Enter no longer change anything
+- Hard: Looking through all of it is not realistic; Closed is all it says about a project that cannot be chosen
+- Still open: Tested without a real on-screen keyboard, which would take about half of a phone screen.
+- Verdict: ship

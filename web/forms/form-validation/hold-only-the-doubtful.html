@@ -36,7 +36,7 @@
   @media (max-width: 640px) {
     .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); } section { margin-top: var(--sp-6); }
     .held > li { grid-template-columns: minmax(0, 1fr); } .who { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); } .who b { min-width: 0; }
-    .ask .acts .ui-btn { flex: 1 1 auto; order: 2; } .ask .ui-error { order: 1; } .said { margin-block: 0; } .ask .ui-input { width: 100%; height: var(--h-lg); } .tools .ui-control { width: 100%; } .ui-pagehead__actions, .ui-pagehead__actions .ui-btn { width: 100%; }
+    .ask .acts .ui-btn { flex: 1 1 auto; order: 2; } .ask .ui-error { order: 1; } .said { margin-block: 0; } .ask .ui-input { width: 100%; height: var(--h-lg); } .tools .ui-control { width: 100%; } .ui-pagehead .ui-pagehead__title { flex: 0 1 auto; min-height: var(--h-md); white-space: nowrap; } .ui-pagehead .ui-pagehead__actions { flex: 1 0 auto; } .ui-pagehead__actions .ui-btn { flex: 1; }
     .said .ui-btn { margin-left: auto; } .ui-table--reflow tbody tr { padding-inline: 0 !important; column-gap: 0 !important; }
   }
 </style>
@@ -63,16 +63,17 @@ Object.assign(all[30], { name: 'Harbour Bakery', rent: 4200, doubt: { ask: 'Is $
 Object.assign(all[101], { name: 'Achterberg, Lindqvist and Partners', rent: 310, doubt: { ask: 'Was this one sent already?', facts: 'An invoice for the same amount, <b>INV-1987</b>, went out on <b>22 December</b>.', ways: [['Send this one too', 'As well as INV-1987']] } });
 Object.assign(all[163], { name: 'Elm Street Cafe', rent: 1180, doubt: { ask: 'Where should this one go?', facts: 'There is no email address for this customer.', mail: true } });
 const held = () => all.filter((r) => r.state === 'held'), sent = () => all.filter((r) => r.state === 'sent'), asked = () => all.filter((r) => r.doubt && ['held', 'decided', 'sent', 'out'].includes(r.state));
-let phase = 'ready', showAll = false, timer, clock = '10:42';
+let phase = 'ready', ran = false, showAll = false, timer, clock = '10:42';
 
 function head() {
   const h = held().length, s = sent().length, out = all.filter((r) => r.state === 'out').length, going = all.filter((r) => r.state === 'decided').length, wait = all.filter((r) => r.state === 'waiting').length;
   const way = going ? `, ${going} on the way` : '';
-  el('run').hidden = phase !== 'running'; el('bar').value = 200 - wait;
+  if (phase === 'running') ran = true; el('run').hidden = !ran; el('run').style.visibility = phase === 'running' ? '' : 'hidden'; // the bar leaves its place empty, so no button below moves when the run ends
+  el('bar').value = 200 - wait;
   el('lead').textContent = phase === 'ready' ? 'Any that look wrong are held for you. The rest still go.'
     : phase === 'running' ? `${s} of 200 sent${way}${h ? `, ${h} held for you` : ''}`
     : phase === 'stopped' ? `Stopped. ${s} sent${way}, ${wait} not sent yet${h ? `, ${h} held for you` : ''}.`
-    : h ? `${s} sent today${way}. ${h} held, because something looks wrong.` : going ? `${s} sent, ${going} on the way.` : `All 200 dealt with. ${s} sent${out ? `, ${out} left out` : ''}.`;
+    : h ? `${s} sent today${way}, ${h} held because ${h === 1 ? 'it looks' : 'they look'} wrong.` : going ? `${s} sent, ${going} on the way.` : `All 200 dealt with. ${s} sent${out ? `, ${out} left out` : ''}.`;
   const acts = phase === 'ready' ? '<button type="button" class="ui-btn ui-btn--primary" id="go">Send 200 invoices</button>' : phase === 'running' ? '<button type="button" class="ui-btn" id="stop">Stop sending</button>' : phase === 'stopped' ? `<button type="button" class="ui-btn ui-btn--primary" id="go">Send the other ${wait}</button>` : '';
   if (el('actions').src !== acts) el('actions').innerHTML = el('actions').src = acts; // drawing Stop again at every step would swallow the press on it and drop the focus
   el('held-title').textContent = h ? `${h} held for you` : 'Nothing is held any more'; el('held-part').hidden = !asked().length;
@@ -129,7 +130,7 @@ function tick() {
 let turned = -1e4; // Stop appears where Send was: the second press of a double-click must not land on it
 el('actions').addEventListener('click', (e) => {
   if (e.timeStamp - turned < 600) return; if (e.target.closest('#go, #stop')) turned = e.timeStamp;
-  if (e.target.closest('#go')) { phase = 'running'; head(); rows(); el('stop').focus({ preventScroll: true }); timer = setInterval(tick, 110); ui.say('Sending 200 invoices'); }
+  if (e.target.closest('#go')) { phase = 'running'; head(); rows(); el('stop').focus({ preventScroll: true }); timer = setInterval(tick, 110); ui.say(`Sending ${all.filter((r) => r.state === 'waiting').length} invoices`); }
   else if (e.target.closest('#stop')) { clearInterval(timer); phase = 'stopped'; head(); rows(); el('go').focus({ preventScroll: true }); ui.say(el('lead').textContent); }
 });
 const upTo = (n) => all.forEach((r, i) => { r.state = i < n ? (r.doubt ? 'held' : 'sent') : 'waiting'; });

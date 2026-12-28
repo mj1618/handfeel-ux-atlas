@@ -4,12 +4,12 @@
 A number with one line that says better or worse than before, and by how much.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Overviews of all kinds: the first thing on a dashboard, a report or a customer record.
 - Avoid when: There is an agreed target. Then the distance to it matters more than last year.
 - Gains: Read in a second, without knowing the business; Works for one number or eight, with the least room; One menu changes what all of them are compared with
-- Costs: Says nothing about how it got there; Somebody has to decide for every figure which direction is good; Useless in the first year, and misleading after an odd one
+- Costs: Says nothing about how it got there; Somebody has to decide for every figure which direction is good; Useless in the first year, and misleading after an odd one; Nothing opens from the tile: the i defines the number but does not prove it
 - Seen in: Mantine UI (stats grid), Power BI (KPI visual)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/figure-against-usual.html (add `?state=first-year`, `?state=loading`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-against-usual.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-against-usual-phone.jpg)
@@ -61,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Two tiles in a row, number 24 px, the comparing line wraps to two or three lines. The menu takes the full width. The i has a 40 px target.
+Two tiles in a row, number 24 px, the comparing line wraps to two or three lines. The menu takes the full width. The i has a 44 px target.
 
 ## Accessibility
 
@@ -90,3 +90,11 @@ Two tiles in a row, number 24 px, the comparing line wraps to two or three lines
 - [Stat with goal progress](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md): A number with a progress bar to its goal, and a mark for where it should be today.
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
 - [Written daily summary](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/the-day-in-sentences.md) in Dashboards: A few sentences say how the day went. Press a phrase to see the numbers.
+
+## Tested by agents, not by people
+
+- Feel: The quickest to read. Better or Worse answers the question before the number does.
+- Reached 4 of 10 goals, 0.4 presses on average, ease 3.6 of 7
+- Easy: Income and its verdict were read at once at both widths; Both bad figures stood out, with the earlier number beside them; Changing what it is compared with updated all four tiles and was announced once
+- Hard: A press on the number does nothing. Only the small i answers, with a definition and no records; Cannot say which day or which customer is behind a change
+- Verdict: ship

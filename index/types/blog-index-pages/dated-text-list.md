@@ -8,7 +8,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Engineering notes, essays, public notices and writers: anywhere the title does the work and there are no pictures
 - Avoid when: People have to be tempted by how something looks, as with travel, food or fashion
-- Gains: Nine posts on the first screen with summaries, 13 without, and more once you scroll; Any year is one press away; Works the same with one post and with a thousand, and needs no upkeep
+- Gains: Eight posts on the first screen with summaries, 14 without, and more once you scroll; Any year is one press away; Works the same with one post and with a thousand, and needs no upkeep
 - Costs: Plain: nothing on the page says which post is the good one; Titles have to be good, because nothing helps them; A newcomer sees the newest posts and not the best
 - Seen in: Dan Luu, JavaScript Weekly archive, Smashing Magazine articles
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/blog-index-pages/dated-text-list.html (add `?state=by-year`, `?state=filtered`, `?state=one-a-year`, `?state=error`)
@@ -34,7 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- All posts are on the page, without paging. 240 rows are about 25 KB of text, less than one photo. From about 1,000 posts, load the older years when they are reached.
+- All posts are on the page, without paging. 240 titles and summaries are about 10 KB of text, less than one photo. From about 1,000 posts, load the older years when they are reached.
 - Newest first, always. Search keeps this order here, because the year headings would make no sense otherwise.
 - The date shows day and month only; the year is in the heading. Today and Yesterday are written as words.
 - Topic and search add up: Tax and "receipt" shows posts that are both. A year with nothing left disappears from the side and from the list.
@@ -51,7 +51,7 @@ Rebuild it with the product's own components. Not tested yet.
 - By year: opened at 2021, by its own address
 - Filtered: 41 posts in Tax, years counted again
 - One a year: five rows with full dates, no headings, no search, no topics
-- Nothing found: "Nothing about “pineapple”", what to try, and Show all posts
+- Nothing found: "Nothing about “parking fines”", what to try, and Show all posts
 - Error: "The blog did not load. The posts are still there. Check your connection and try again." and Try again. Never the empty state.
 
 ## Keyboard
@@ -77,7 +77,7 @@ The years become a strip that stays under the site header and scrolls sideways t
 
 - "41 posts in Tax", "2 posts about “receipt” in Tax". Say what is shown, not which filters are on.
 - Dates as people write them: 28 Dec.
-- Sign-up in the footer: one field and Subscribe. After that the form is replaced by "Check your inbox. We sent a link to anna@company.example. Press it to finish."
+- Sign-up in the footer: one field and Subscribe. After that the form is replaced by "Check your inbox. We sent a link to anna@company.example. Press it and you are on the list."
 
 ## The same job elsewhere
 

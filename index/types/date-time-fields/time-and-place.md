@@ -4,12 +4,12 @@
 One row per person with their city and local time; change one and the other follows.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Calls, interviews and handovers between people in different zones.
 - Avoid when: Everybody is in one town: the place is then noise.
 - Gains: Nobody works out the difference; Bad hours show before it is sent; Clock changes are said in advance
-- Costs: Two rows where one field would do; Needs real zone data and care with clock changes; Gets long with more than four places
+- Costs: Two rows where one field would do; The offer of better hours only comes after a bad one; Needs real zone data and care with clock changes; Gets long with more than four places
 - Seen in: Google Calendar
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/time-and-place.html (add `?state=asleep`, `?state=clock-change`, `?state=same-zone`, `?state=places`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/time-and-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/time-and-place-phone.jpg)
@@ -85,3 +85,11 @@ The same two rows with the time at the right edge. The day takes the full width,
 ## Also consider
 
 - [Time picker with durations](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/times-that-make-sense.md): Start and end times, where each end time in the list shows how long it makes it.
+
+## Tested by agents, not by people
+
+- Feel: Type on either clock and the other follows; bad hours say so in one word.
+- Reached 7 of 7 goals, 4.4 presses on average, ease 5.7 of 7
+- Easy: No sums: either row can be typed in; Asleep and The next day are said in words; A weekly call warns about the clock change
+- Hard: Hours that suit both are not shown until you pick a bad one; The day only moves one at a time
+- Verdict: ship

@@ -4,12 +4,12 @@
 A number with a progress bar to its goal, and a mark for where it should be today.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Goals with an end date: monthly sales, sign-ups, donations, hours, and limits such as returns or spending.
 - Avoid when: Nobody agreed on the goal. An invented target gets ignored, or worse, believed.
 - Gains: Says ahead or behind while there is still time; Turns a gap into a daily amount people can act on; The same form works for goals to reach and limits to stay under
-- Costs: Needs a goal, a date and a plan for the days between; An even plan is wrong for seasonal work; Each figure needs four lines of height
+- Costs: Needs a goal, a date and a plan for the days between; An even plan is wrong for seasonal work; Each figure needs four lines of height; No days and no records: it cannot say what caused the gap
 - Seen in: Zoho Motivator, Mantine UI (progress to a monthly goal), Power BI (distance to goal)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/figure-on-the-way.html (add `?state=first-days`, `?state=ended`, `?state=no-goal`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-on-the-way.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/figure-on-the-way-phone.jpg)
@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Behind: amount needed a day = what is missing / time left, next to the average so far. Ahead or on plan: where this pace ends.
 - Plans and forecasts are rounded (hundreds above 1,000), because they are not exact. The figure itself never is.
 - Reached: the bar is full and green, the mark goes, and it says on which day and how many days early. What came on top is said in words; the bar does not grow past the goal.
-- Limits: at most 30. Within the limit, Going too fast or Over the limit by 2.
+- Limits: at most 30. Within the limit (with "just" when it is within 2% of the plan), Going too fast or Over the limit by 2.
 - No verdict in the first three days.
 
 ## States
@@ -45,7 +45,7 @@ Rebuild it with the product's own components. Not tested yet.
 - First days: Too early to say, with the mark already there.
 - Ended: Missed by 196, with the date and the percentage, or Reached on the last day.
 - No goal: the figure, what it was last month as a guide, and Set a goal.
-- Wrong entry: Type a number above 0, below the field; it goes as soon as the number is right.
+- Wrong entry (letters, a minus, billions): Type a number from 1 to 999,999,999, below the field; it goes as soon as the number is right. $40,000 and 40000 are both accepted.
 
 ## Keyboard
 
@@ -82,3 +82,11 @@ One field below the other, figure 24 px, the text beside it wraps. Order them by
 ## Also consider
 
 - [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md): A number with one line that says better or worse than before, and by how much.
+
+## Tested by agents, not by people
+
+- Feel: Calm and useful: it says behind, by how much, and what a day would have to bring.
+- Reached 4 of 10 goals, 0.2 presses on average, ease 3.4 of 7
+- Easy: Behind by $1,600 and the daily amount needed were read at once; A wrong entry was stopped at the field, and the next correct one went through; Undo brought the old goal back in one press
+- Hard: The bar, the mark, its label and two lines take the most reading per figure; Says nothing about which days or orders made the gap
+- Verdict: ship

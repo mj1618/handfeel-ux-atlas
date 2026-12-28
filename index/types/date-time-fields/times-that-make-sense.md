@@ -4,7 +4,7 @@
 Start and end times, where each end time in the list shows how long it makes it.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Meetings, appointments, shifts and bookings.
 - Avoid when: There are only a few fixed times (show buttons), or people log a length and not a clock time.
@@ -81,3 +81,11 @@ The two boxes stay side by side. The list is as wide as its box and at least 224
 
 - [Duration field](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/how-long.md): Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min.
 - [Segmented date and time input](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/fixed-parts.md): One box split into day, month, year, hour and minute; type or step each part.
+
+## Tested by agents, not by people
+
+- Feel: The length beside each time answers the real question before you choose.
+- Reached 7 of 7 goals, 3.1 presses on average, ease 6.7 of 7
+- Easy: One press for a usual length; An odd time is accepted and put in its place in the list; Moving the start keeps the length
+- Hard: The open list covers the line with the length or the error until it closes
+- Verdict: ship

@@ -3,7 +3,7 @@
 
 Let someone finish one short job without leaving the page.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 93 of 100, which is how likely a normal product needs this. Also called: modal, modal dialog, popup, lightbox, overlay, window, alert dialog, full screen dialog, wizard, picker, floating window, non-modal dialog.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -20,9 +20,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | What people do | Time inside | Page behind | Closing half way | On a phone |
 |---|---|---|---|---|---|
-| Small form dialog | Fill in one to six fields | Under a minute | Locked, still visible | Asks once if text was typed | Sheet from the bottom |
+| Small form dialog | Fill in one to six fields | Under a minute | Locked, still visible | Asks once, then text is gone | Sheet from the bottom |
 | Alert dialog | Read and answer | A few seconds | Locked, still visible | Counts as not answered | Small window in the middle |
-| Picker dialog | Search and tick | About half a minute | Locked, half covered | Keeps the ticks | Fills the screen |
+| Picker dialog | Search and tick | About half a minute | Locked, half covered | Cancel clears, the cross keeps | Fills the screen |
 | Scrollable dialog with sticky footer | Read, then accept | One to three minutes | Locked, half covered | Keeps place and text | Fills the screen |
 | Wizard dialog with live preview | Choose in two to four steps | One to five minutes | Locked, mostly covered | Keeps a draft | Fills the screen, preview on top |
 | Floating window (non-modal) | Switch between page and window | As long as needed | Fully usable | Keeps a draft | Panel docked to the bottom |
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Small form dialog (`one-short-job`)
 
-A small window with a few fields and one button that saves. Best for: Quick adds and edits from a list: a task, a customer, a new name. Avoid when: There are more than about six fields, or people must look something up on the page.
+A small window with a few fields and one button that saves. Best for: Quick adds and edits from a list: a task, a customer, a new name. Avoid when: There are more than about six fields, or people must look something up on the page while they fill it in. In the test: Quick and calm. Three fields, one button, and the new row shows up tinted in the right place.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-short-job.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-short-job.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-short-job-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/one-short-job.html)
 
 ### 2. Alert dialog (`one-thing-to-know`)
 
-One important message in the middle, with a button to answer it. Best for: News that changes what someone does now: a new deadline, a moved meeting, a session about to end. Avoid when: It can wait. Use a line on the page or a toast. Too many alerts and people stop reading them.
+One important message in the middle, with a button to answer it. Best for: News that changes what someone does now: a new deadline, a moved meeting, a session about to end. Avoid when: It can wait. Use a line on the page or a toast. Too many alerts and people stop reading them. In the test: Impossible to miss, and one press ends it. The line left on the page makes a hasty press harmless.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/one-thing-to-know.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-thing-to-know.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-thing-to-know-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/one-thing-to-know.html)
 
 ### 3. Picker dialog (`choose-from-a-list`)
 
-Search a long list, tick what you want and add it all at once. Best for: Adding existing people, products or files to something, a few or many at a time. Avoid when: There are fewer than about seven choices, or only one can be picked. Use tick boxes or a select.
+Search a long list, tick what you want and add it all at once. Best for: Adding existing people, products or files to something, a few or many at a time. Avoid when: There are fewer than about seven choices, or only one can be picked. Use tick boxes or a select. In the test: Fast. The likely people are on top, the count never leaves the screen, and closing costs nothing.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/choose-from-a-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/choose-from-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/choose-from-a-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/choose-from-a-list.html)
 
 ### 4. Scrollable dialog with sticky footer (`long-with-fixed-ends`)
 
-Long text scrolls in the middle while the title and buttons stay in place. Best for: Terms, details and forms that are longer than the screen but end in one answer. Avoid when: People need to link to it, print it or come back to it. Make it a page.
+Long text scrolls in the middle while the title and buttons stay in place. Best for: Terms, details and forms that are longer than the screen but end in one answer. Avoid when: People need to link to it, print it or come back to it. Make it a page. In the test: A long text that never feels like a trap: the way out and the way on are always there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/long-with-fixed-ends.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/long-with-fixed-ends.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/long-with-fixed-ends-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/long-with-fixed-ends.html)
 
 ### 5. Wizard dialog with live preview (`preview-then-act`)
 
-A large window with a few steps on the left and the result on the right. Best for: Creating an invoice, export, label or template from a page. Avoid when: It takes longer than about five minutes or people do it all day. Give it a page of its own.
+A large window with a few steps on the left and the result on the right. Best for: Creating an invoice, export, label or template from a page. Avoid when: It takes longer than about five minutes or people do it all day. Give it a page of its own. In the test: Reassuring: the invoice is there from the first second and every change shows at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/preview-then-act.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/preview-then-act.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/preview-then-act-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/preview-then-act.html)
 
 ### 6. Floating window (non-modal) (`floats-beside-the-work`)
 
-A small window you can move and minimise while you keep using the page. Best for: Writing a message, notes, find and replace, or a chat while looking at the page. Avoid when: The page is full to the edges, or most people use a phone. Use a side panel.
+A small window you can move and minimise while you keep using the page. Best for: Writing a message, notes, find and replace, or a chat while looking at the page. Avoid when: The page is full to the edges, or most people use a phone. Use a side panel. In the test: Free. You keep reading and clicking the page while the message waits, but it always sits on something.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/floats-beside-the-work.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/floats-beside-the-work.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/floats-beside-the-work-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/floats-beside-the-work.html)
 
 ## Pitfalls
@@ -69,6 +69,33 @@ A small window you can move and minimise while you keep using the page. Best for
 - Focus that stays on the page behind, or is lost after closing.
 - A long form in a small window. More than about eight fields belong on a page.
 - Buttons that scroll away, or hide under the phone keyboard.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Adding or editing one thing with a few fields: **Small form dialog**. 4 presses at both widths and 5 keys without a mouse. A wrong date took one correction, with the cursor already in the field.
+- Best for People must check the page while they write: **Floating window (non-modal)**. The only option where looking at the page took no press and cost nothing. The small form lost its text on the same goal.
+- Best for Adding several people, products or files: **Picker dialog**. 3 presses for two people without searching, and the ticks were still there after closing and opening again.
+- Best for Long terms or details that end in a yes: **Scrollable dialog with sticky footer**. Accept worked from the top of the text and led straight to the two missing fields. Closing and opening kept the place and the text.
+- Best for Making something people want to see before it goes out: **Wizard dialog with live preview**. 4 presses from start to sent, with the result in view all the time. It needed the most keys without a mouse: 11.
+- Best for News that must be answered now: **Alert dialog**. One press at both widths, and a wrong answer could be changed from the page. Give it a "later" button on phones: the version without one could not be put off.
+
+Goals:
+1. Do the usual thing and be back where I was.
+2. Change my mind halfway and get out with nothing done.
+3. Look something up behind it, then carry on with what I had put in. (Hard case)
+4. Do it all without a mouse.
+5. Put a slip right without starting over.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Small form dialog | 4/5 | 3.4 | 4/5 | 5.8 | 3/3 | 3 | 3/3 | 6.7 | 1 |
+| Alert dialog | 4/4 | 1.8 | 4/4 | 6.5 | 3/4 | 1.8 | 3/4 | 5.5 | 1 |
+| Picker dialog | 5/5 | 2.2 | 5/5 | 6.6 | 4/4 | 2 | 4/4 | 6.3 | 0 |
+| Scrollable dialog with sticky footer | 5/5 | 2.2 | 5/5 | 6.6 | 4/4 | 2 | 4/4 | 6.5 | 0 |
+| Wizard dialog with live preview | 5/5 | 4 | 5/5 | 6.2 | 4/4 | 2.3 | 4/4 | 6 | 0 |
+| Floating window (non-modal) | 5/5 | 2 | 4/5 | 6.2 | 4/4 | 0.8 | 4/4 | 6.5 | 0 |
 
 ## Often used with it
 

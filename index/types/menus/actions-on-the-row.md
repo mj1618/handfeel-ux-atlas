@@ -4,12 +4,12 @@
 Each row shows its main action as a button, with the rest behind three dots.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/menus.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Tables and lists where people do the same thing to row after row.
 - Avoid when: Every action is rare. A button on each row is then only noise.
 - Gains: The usual action is one press; The button shows what each row needs next; Works the same with mouse, keys and finger
-- Costs: Takes about 180 px of every row; Somebody has to decide the main action for each status
+- Costs: Takes about 180 px of every row; Somebody has to decide the main action for each status; With keys, two stops per row
 - Seen in: IBM Carbon data tables, with an overflow menu on every row
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/actions-on-the-row.html (add `?state=menu-open`, `?state=disabled-rows`, `?state=done`, `?state=view-only`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/actions-on-the-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/actions-on-the-row-phone.jpg)
@@ -57,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Each row shows customer, status and amount on the left, a short button such as Remind and the dots on the right. The menu opens as a sheet from the bottom.
+Each row shows customer, status and amount on the left, a short button such as Remind and the dots on the right. The menu opens as a sheet from the bottom, with the invoice number and customer on top, because the sheet is far from its row.
 
 ## Accessibility
 
@@ -83,3 +83,12 @@ Each row shows customer, status and amount on the left, a short button such as R
 - [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md): Press a button, and a short list of actions opens under it.
 - [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
 - [Swipe actions list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
+
+## Tested by agents, not by people
+
+- Feel: The fastest one for daily work. The button in each row tells what the invoice needs next.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 6.5 of 7
+- Easy: The usual action is one press, on a phone too; A double press does not start the next action: the button says Done for two seconds; The status changes in the row, so there is no doubt
+- Hard: Many Tab stops before the lower rows; Six outlined buttons in a column make the table busier
+- Still open: The smallest target on a phone measured 42 px, the size of the kit buttons.
+- Verdict: ship

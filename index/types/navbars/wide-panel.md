@@ -4,12 +4,12 @@
 Click Products and a wide panel shows every product group in columns.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops and large sites with ten to sixty groups that people browse.
 - Avoid when: There are fewer than ten destinations, or people know the exact name of what they want.
 - Gains: The whole range is visible at once and easy to compare; Any group is two clicks away; A group can be listed in more than one way: by kind and by room
-- Costs: Covers part of the page while it is open; Needs a different form on a phone; Grows into a dumping ground unless somebody owns it
+- Costs: Covers part of the page while it is open; Needs a different form on a phone, where a group takes four taps instead of two clicks; Grows into a dumping ground unless somebody owns it
 - Seen in: Stripe (Products), MDN
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/wide-panel.html (add `?state=closed`, `?state=phone`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/wide-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/wide-panel-phone.jpg)
@@ -59,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Menu opens a panel under the bar that shows one level at a time. First: Products with an arrow, Orders, Invoices, Help, account. Products slides in the second level with "All 32 products" and the five headings, and a heading slides in its links. At the top a back button names where it leads (Menu, Products), with the name of the level below it. Going back puts the focus on the row you came from. Rows are 52 px. The picture is left out.
+Menu opens a panel under the bar that shows one level at a time. First: Products with an arrow, Orders, Invoices, Help, account. Products slides in the second level with "All 32 products" and the five headings, and a heading slides in its links. At the top a back button names where it leads (Menu, Products), with the name of the level below it. Going back puts the focus on the row you came from. While you are in a group, Products and its heading are marked on the way down, and the group itself on the last level. Rows are 52 px. The picture is left out.
 
 ## Accessibility
 
@@ -87,3 +87,11 @@ Menu opens a panel under the bar that shows one level at a time. First: Products
 - [Search-centred navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/search-in-the-middle.md): A wide search field fills the middle, with only a few links beside it.
 - [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
 - [Nested submenus](https://mj1618.github.io/handfeel-ui-library/index/types/menus/submenus-you-can-reach.md) in Menus: Some rows open a second menu to the side, such as Move to or Export as.
+
+## Tested by agents, not by people
+
+- Feel: The quickest way to a kind of product when you do not know its name. Calm to open and close.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 6.1 of 7
+- Easy: Reading the five headings and picking Storage at once; Opening it again shows the group you are in; Arrow keys move inside a column and across
+- Hard: Four taps to the same group on a phone; The first screen of the page is covered while it is open
+- Verdict: ship

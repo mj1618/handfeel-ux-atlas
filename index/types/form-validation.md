@@ -3,7 +3,7 @@
 
 Show people what is wrong in a form and how to fix it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: form errors, inline validation, error summary, field error, form feedback, error message, soft warning, cross-field validation, password requirements, held for review, password checklist, date range error, bulk send errors.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Inline validation on blur (`beside-each-field`)
 
-The message appears under a field when you leave it, and goes once it is right. Best for: Most forms where every field has a clear rule of its own. Avoid when: The form is much longer than the screen, or a rule needs several fields.
+The message appears under a field when you leave it, and goes once it is right. Best for: Most forms where every field has a clear rule of its own. Avoid when: The form is much longer than the screen, or a rule needs several fields. In the test: Quiet until you leave a field, then one plain sentence right where you are looking.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/beside-each-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/beside-each-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/beside-each-field.html)
 
 ### 2. Error summary with links (`list-that-jumps`)
 
-After Save, a list at the top names every problem and links to its field. Best for: Longer forms, public forms, forms with parts that fold, and people who use a keyboard or a screen reader. Avoid when: Two or three fields that are all in view. There a message beside the field is enough.
+After Save, a list at the top names every problem and links to its field. Best for: Longer forms, public forms, forms with parts that fold, and people who use a keyboard or a screen reader. Avoid when: Two or three fields that are all in view. There a message beside the field is enough. In the test: You see the whole job first, then get walked from one problem to the next.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/list-that-jumps.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/list-that-jumps.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/list-that-jumps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/list-that-jumps.html)
 
 ### 3. Requirements checklist (`rules-that-tick-off`)
 
-The rules stand under the field and tick themselves off as you type. Best for: New passwords, and any single value that must meet three or more rules. Avoid when: One or two simple limits: a line of help under the field does it.
+The rules stand under the field and tick themselves off as you type. Best for: New passwords, and any single value that must meet three or more rules. Avoid when: One or two simple limits: a line of help under the field does it. In the test: You know the rules before you start and watch them get done as you type.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-that-tick-off.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-that-tick-off.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-that-tick-off-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/rules-that-tick-off.html)
 
 ### 4. Non-blocking warning (`warn-but-allow`)
 
-An unusual value gets a warning with two buttons: change it or keep it. Best for: Values that are odd but possible: amounts, prices, dates, quantities. Avoid when: The rule is absolute, or most values would set it off. A warning that is always there is not read.
+An unusual value gets a warning with two buttons: change it or keep it. Best for: Values that are odd but possible: amounts, prices, dates, quantities. Avoid when: The rule is absolute, or most values would set it off. A warning that is always there is not read. In the test: It asks a fair question, shows the usual figure, and takes yes for an answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/warn-but-allow.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/warn-but-allow-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/warn-but-allow.html)
 
 ### 5. Cross-field validation (`rules-between-fields`)
 
-When two fields clash, one message joins them and offers a fix on either side. Best for: Start and end dates, a deposit and its total, shares that must add up. Avoid when: Each field stands alone, or more than three answers are involved. Then show a running total or the rules in a list.
+When two fields clash, one message joins them and offers a fix on either side. Best for: Start and end dates, a deposit and its total, shares that must add up. Avoid when: Each field stands alone, or more than three answers are involved. Then show a running total or the rules in a list. In the test: The bracket shows at once which two answers belong together, and one press settles it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/rules-between-fields.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-between-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-between-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/rules-between-fields.html)
 
 ### 6. Partial submit with held rows (`hold-only-the-doubtful`)
 
-Good rows are sent; the few that look wrong wait in a list for your answer. Best for: Batches of invoices, payments, messages or imported rows where each stands alone. Avoid when: All must succeed together, such as the two halves of a transfer or a payroll file that is sent as one.
+Good rows are sent; the few that look wrong wait in a list for your answer. Best for: Batches of invoices, payments, messages or imported rows where each stands alone. Avoid when: All must succeed together, such as the two halves of a transfer or a payroll file that is sent as one. In the test: The bulk is gone in seconds and only three clear questions are left.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/hold-only-the-doubtful.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/hold-only-the-doubtful.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/hold-only-the-doubtful-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/hold-only-the-doubtful.html)
 
 ## Pitfalls
@@ -71,6 +71,32 @@ Good rows are sent; the few that look wrong wait in a list for your answer. Best
 - Refusing spaces, a trailing unit or a decimal comma instead of tidying them.
 - Only colour to mark the field. Use words and an icon too.
 - Showing server problems in another place than all the others.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for An ordinary form that fits on one or two screens: **Inline validation on blur**. The fault was read without a press and repaired in two. With four faults it took seven presses and some looking around.
+- Best for A long form, or one with parts that fold: **Error summary with links**. Three faults, one in a closed part, were cleared in six presses including Save, and none was missed. Hard-case ease was 7 on desktop, against 5 for inline messages alone.
+- Best for A new password, or one value with several rules: **Requirements checklist**. Two missed rules were solved with one new value, because each rule said what was missing.
+- Best for An amount, date or quantity that is odd but possible: **Non-blocking warning**. One press to change it or to keep it, and a true error had no way past.
+- Best for Two answers that must agree, such as start and end date: **Cross-field validation**. Swapping the dates took one press and could be undone. Three clashing pairs took three presses plus Create.
+- Best for Sending many invoices or payments at once: **Partial submit with held rows**. One press sent 197 of 200. The other three needed four presses and stopped nobody else.
+
+Goals:
+1. Something here is off. Find out what, and where.
+2. Put the first one right with as little typing as possible.
+3. Finish, and be certain it went through.
+4. Hard case: several things are off at once. Clear every one without missing any.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Inline validation on blur | 4/4 | 3 | 4/4 | 6.3 | 4/4 | 3 | 4/4 | 6 | 0 |
+| Error summary with links | 4/4 | 2.3 | 4/4 | 7 | 4/4 | 2.3 | 4/4 | 6.5 | 0 |
+| Requirements checklist | 4/4 | 1.5 | 4/4 | 6.8 | 4/4 | 1.5 | 4/4 | 6.8 | 0 |
+| Non-blocking warning | 4/4 | 1.3 | 4/4 | 7 | 4/4 | 1.3 | 4/4 | 7 | 0 |
+| Cross-field validation | 4/4 | 1.5 | 4/4 | 6.8 | 4/4 | 1.5 | 4/4 | 6.8 | 0 |
+| Partial submit with held rows | 4/4 | 1.5 | 4/4 | 6.8 | 4/4 | 1.5 | 4/4 | 6.5 | 0 |
 
 ## Often used with it
 

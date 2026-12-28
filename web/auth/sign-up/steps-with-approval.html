@@ -169,7 +169,7 @@
 
   function check(n) {
     keep(); let bad = null; const need = (ok, el) => { if (!ok && !bad) bad = el; };
-    if (n === 0) { need(err('full', data.full ? '' : 'Type your name as it is on your ID.'), id('full')); need(err('mail', !data.mail ? 'Type your email.' : /^\S+@[^\s@.]+(\.[^\s@.]+)+$/.test(data.mail) ? '' : 'Type a whole address, such as name@company.example'), id('mail')); need(dob(true), id('young').hidden ? id('dd').value ? id('mm').value ? id('yy') : id('mm') : id('dd') : $('button', id('young'))); }
+    if (n === 0) { need(err('full', data.full ? '' : 'Type your name as it is on your ID.'), id('full')); need(err('mail', !data.mail ? 'Type your email.' : /^\S+@[^\s@.]+(\.[^\s@.]+)+$/.test(data.mail) ? '' : 'Type a whole address, such as name@company.example'), id('mail')); need(dob(true), id('young').hidden ? ['dd', 'mm', 'yy'].map(id).find((x) => !x.value) ?? id(id('yy').value.length < 4 ? 'yy' : 'dd') : $('button', id('young'))); }
     if (n === 1) { const t = !data.proof ? 'Choose one.' : data.proof === 'paper' && !data.file && !data.later ? 'Add a photo, or tick that you will send it later.' : data.proof === 'call' && !data.when ? 'Choose a time for the call.' : ''; need(err('proof', t, null), data.proof === 'call' ? id('when') : data.proof === 'paper' ? $('input', id('drop')) : $('[name=proof]')); }
     if (n === 2) { need(err('who', data.who ? '' : 'Type the name of your business.'), id('who')); need(err('tel', data.tel.replace(/\D/g, '').length >= 8 ? '' : data.tel ? 'That number looks too short.' : 'Type a phone number.'), id('tel')); }
     bad?.focus(); return !bad;

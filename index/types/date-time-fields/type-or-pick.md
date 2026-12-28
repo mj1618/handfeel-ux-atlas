@@ -4,7 +4,7 @@
 A text field you can type a date into, with a button that opens a calendar.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Nearly every date in a business form: due, invoice, start and delivery dates.
 - Avoid when: Birthdays and other distant dates, or when most days are not possible.
@@ -37,7 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - 6/7 is read in local order. It asks only when both orders give a day that may be chosen; if one is impossible or out of range it takes the other in silence.
 - A weekday that does not match its date is refused: "14 May is a Friday."
 - Distance is exact up to 20 days, then in weeks, then in months, with "about" when it is rounded.
-- The panel never opens by itself. While it is open and the box is typed in, it turns to the date being written and repeats the reading at its foot. It closes when a question has to be asked, on Escape, and on a press elsewhere.
+- The panel never opens by itself. While it is open and the box is typed in, it turns to the date being written and repeats the reading at its foot. It closes when a question has to be asked, on Escape, and on a press elsewhere. After an error, Enter selects the text, so the next try replaces it.
 - Days that cannot be chosen are pale but can be reached; pressing one says why at the foot of the panel. The month arrows stop at the first and last month allowed.
 - A finished date is selected whole when the box gets focus, so typing replaces it.
 
@@ -91,3 +91,12 @@ Same field, 44 px high with 16 px text. The calendar opens under it with 44 px d
 - [Day, month and year fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/three-parts.md): Three small boxes for day, month and year, with no calendar.
 - [Inline calendar with availability](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/days-explained.md): An always open month where each day shows seats left, Full or Closed.
 - [Date range picker with presets](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/presets-then-calendar.md) in Date ranges and periods: A button opens a list of periods, such as Last 30 days, beside a two-month calendar.
+
+## Tested by agents, not by people
+
+- Feel: Write it any way and it answers with the full weekday; the calendar is one press away.
+- Reached 7 of 7 goals, 3.3 presses on average, ease 6.4 of 7
+- Easy: Any way of writing a date that was tried was read or questioned; The error says what is true of the month: February has 28 days
+- Hard: 3/4 was read as next April and refused as too far ahead, which takes a second look; The month moves one at a time
+- Still open: On a phone the demo keeps the space of the open calendar after a date is picked
+- Verdict: ship

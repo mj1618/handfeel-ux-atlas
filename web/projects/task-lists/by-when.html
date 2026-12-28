@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasks grouped by due date</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+  h1:focus { outline: 0; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .late { color: var(--bad); }
+  .ui-menu__item > .ui-avatar { flex: none; }
+
+  .ui-crumbs a, .ui-crumbs button, .ui-dl a, .side a.ui-link { padding-block: 2px; display: inline-block; }
+  #page { max-width: 824px; margin-inline: auto; width: 100%; gap: var(--sp-5); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); }
+  .g + .g { margin-top: var(--sp-6); }
+  .g__head { display: flex; align-items: center; gap: var(--sp-2); min-height: 40px; border-bottom: 1px solid var(--line-press); }
+  .g__fold { display: flex; align-items: baseline; gap: var(--sp-2); min-height: 32px; padding: 4px 6px 4px 0; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 3px; text-align: left; }
+  .g__fold > .ui-icon { align-self: center; margin-left: -2px; color: var(--text-muted); transition: rotate var(--dur-2) var(--ease-out); } .g__fold[aria-expanded="true"] > .ui-icon { rotate: 90deg; }
+  .g__fold b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .g__fold span { color: var(--text-muted); font-size: var(--fs-13); }
+  .g__head > .ui-btn { margin-left: auto; }
+  .is-late .g__fold b { color: var(--bad); }
+  .t { display: grid; grid-template-columns: 16px minmax(0, 1fr) 160px 124px; gap: 0 var(--sp-3); align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); padding-left: 1px; }
+  .t:focus-within { background: var(--wash-1); box-shadow: -8px 0 var(--wash-1), 8px 0 var(--wash-1); }
+  .t__name { padding: 8px 0; line-height: 20px; overflow-wrap: anywhere; }
+  .t__part { color: var(--text-muted); font-size: var(--fs-13); }
+  .t__due { justify-self: end; display: inline-flex; align-items: center; justify-content: flex-end; gap: 5px; min-height: 28px; padding: 0 6px; margin-right: -6px; border: 1px solid transparent; border-radius: var(--r-sm); background: none; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .t__due:is(:hover, [aria-expanded="true"]) { border-color: var(--line-press); color: var(--text); } .t__due .ui-icon { color: var(--text-muted); }
+  .t.is-done .t__name { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--line-field); }
+  .t.is-new { animation: fresh 1.8s ease-out; } @keyframes fresh { 0%, 40% { background: var(--wash-accent); } }
+  .add { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; }
+  .add button { display: flex; align-items: center; gap: var(--sp-3); min-height: 32px; padding: 0 8px 0 0; margin-left: -1px; border: 0; background: none; color: var(--text-muted); cursor: pointer; border-radius: 3px; } .add button:hover { color: var(--text); }
+  .add .ui-input { flex: 1; margin-left: -9px; padding-inline: 8px; }
+  .quiet { min-height: 44px; display: flex; align-items: center; color: var(--text-muted); border-bottom: 1px solid var(--line); }
+  .keys { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); padding-top: var(--sp-2); } .keys span { display: inline-flex; align-items: center; gap: 6px; }
+  @media (pointer: coarse), (max-width: 640px) { .keys { display: none; } }
+  @media (max-width: 640px) {
+    .t { grid-template-columns: 20px minmax(0, 1fr) auto; min-height: 60px; padding-block: 4px; } .t > .ui-check { grid-row: 1 / span 2; align-self: start; margin-top: 8px; }
+    .t__name { grid-column: 2 / -1; padding: 6px 0 0; } .t__due { min-height: 44px; margin-block: -6px; } .t__part { grid-column: 2; }
+    .head .ui-segment { width: 100%; } .head .ui-segment button { flex: 1; } .add { min-height: 52px; } .add button { min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page" id="page">
+  <header class="head"><h1>My tasks</h1>
+    <span class="ui-segment" id="scope" role="group" aria-label="Which project"><button value="" aria-pressed="true">All projects</button><button value="web" aria-pressed="false">New website</button><button value="cat" aria-pressed="false">Spring catalogue</button></span></header>
+  <div id="list"></div>
+  <p class="keys" aria-hidden="true"><span><kbd class="ui-kbd">X</kbd>Done</span><span><kbd class="ui-kbd">T</kbd>Today</span><span><kbd class="ui-kbd">M</kbd>Tomorrow</span><span><kbd class="ui-kbd">W</kbd>Next Monday</span><span><kbd class="ui-kbd">D</kbd>Another day</span></p>
+</main>
+<script>
+{
+  /* ---- the same team in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, D = ui.date;
+  const NOW = D.iso(D.today()), WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const gap = (s) => Math.round((D.fromIso(s) - D.today()) / 864e5);
+  const plus = (n, from = NOW) => D.iso(D.addDays(D.fromIso(from), n));
+  const day = (s) => { const d = D.fromIso(s); return `${WEEK[d.getDay()]} ${D.text(d, false)}`; };
+  const when = (s) => (s ? { 0: 'Today', 1: 'Tomorrow', '-1': 'Yesterday' }[gap(s)] ?? day(s) : 'No date');
+  const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+  const PEOPLE = {
+    hannah: ['Hannah Reid', 'HR', 1], marcus: ['Marcus Bell', 'MB', 2], daniel: ['Daniel Okafor', 'DO', 3], grace: ['Grace Lin', 'GL', 4],
+    priya: ['Priya Nair', 'PN', 5], aisha: ['Aisha Rahman', 'AR', 6], tom: ['Tom Becker', 'TB', 2], alex: ['Alexander Papadopoulos-Winter', 'AP', 1]
+  };
+  const ME = 'hannah', full = (p) => (p ? PEOPLE[p][0] : 'Nobody'), first = (p) => (p === ME ? 'You' : full(p).split(' ')[0]);
+  const face = (p, size = 'xs', named) => (p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}"${named ? ` role="img" aria-label="${h(full(p))}"` : ' aria-hidden="true"'}>${PEOPLE[p][1]}</span>` : '');
+  /* Draw again without losing the focus: every control has a data-k that stays the same. */
+  const keep = (draw) => { const k = document.activeElement?.dataset?.k; draw(); if (k && document.activeElement?.dataset?.k !== k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); };
+  /* ---- menus that are filled when they open: <button data-fill="due" data-id="4"> ---- */
+  const MENU = {};
+  const item = (act, v, text, o = {}) => `<button class="ui-menu__item${o.danger ? ' ui-menu__item--danger' : ''}"${o.on === undefined ? '' : ` role="menuitemradio" aria-checked="${o.on}"`}${o.sub ? ` data-ui-menu="${o.sub}"` : ` data-act="${act}" data-v="${h(v)}"`}>${o.lead ?? (o.icon ? icon(o.icon) : o.on === undefined ? '' : icon('check'))}<span>${h(text)}</span>${o.end ? `<kbd>${h(o.end)}</kbd>` : ''}${o.lead && o.on ? icon('check', 'sm') : ''}</button>`;
+  let menuN = 0, wasOpen = null;
+  const fill = (by) => {
+    for (const old of $$('.float')) if (!old.matches(':popover-open')) old.replaceWith();
+    const m = document.createElement('div'); m.id = `float-${++menuN}`; m.className = 'ui-menu ui-menu--sheet float'; m.dataset.id = by.dataset.id ?? '';
+    m.setAttribute('popover', 'auto'); m.setAttribute('aria-label', by.getAttribute('aria-label') ?? 'Choose'); m.innerHTML = MENU[by.dataset.fill](by.dataset.id, m.id); document.body.append(m); by.dataset.uiMenu = m.id;
+  };
+  addEventListener('pointerdown', () => { wasOpen = $('.float:popover-open')?.id; }, true);
+  addEventListener('click', (e) => { const by = e.target.closest?.('[data-fill]'); if (by && !(e.detail && wasOpen && by.dataset.uiMenu === wasOpen)) fill(by); }, true);
+  addEventListener('keydown', (e) => { const by = e.target.closest?.('[data-fill]'); if (by && /^Arrow(Up|Down)$/.test(e.key) && !e.altKey && !by.closest('[role="grid"]')) { e.stopPropagation(); e.preventDefault(); by.click(); } }, true);
+  /* a choice draws the list again, so give the focus back to the new copy of the button */
+  addEventListener('click', (e) => { const m = e.target.closest?.('.float'), k = m && $(`[data-ui-menu="${m.id}"]`)?.dataset.k; if (k) setTimeout(() => { if (document.activeElement === document.body) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true, focusVisible: !e.detail }); }, 40); }, true);
+  /* a calendar under a button */
+  function pickDay(by, value, done) {
+    const p = document.createElement('div'); p.className = 'ui-popover'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Choose a date');
+    p.innerHTML = `<div class="ui-cal" data-ui-calendar data-value="${value ?? ''}" data-min="${NOW}"></div>`; document.body.append(p); ui.enhance(p); ui.show(p, by);
+    p.addEventListener('toggle', (e) => { if (e.newState === 'closed') p.replaceWith(); });
+    p.addEventListener('ui:change', (e) => { ui.hide(p); by.focus({ preventScroll: true }); done(e.detail.value); });
+    $('.ui-cal__day[tabindex="0"]', p)?.focus({ focusVisible: false });
+  }
+  const dayItems = (due) => [[0, 'Today'], [1, 'Tomorrow'], [4, 'Friday'], [7, 'Next Monday']].map(([n, t]) => item('due', plus(n), t, { on: plus(n) === due, end: day(plus(n)) })).join('')
+    + `<div class="ui-menu__sep"></div>${item('pick-day', '', 'Pick a date', { icon: 'calendar' })}${due ? item('due', '', 'No date', { icon: 'x' }) : ''}`;
+  const whoItems = (who, list = Object.keys(PEOPLE)) => list.map((p) => item('who', p, `${full(p)}${p === ME ? ' (you)' : ''}`, { on: p === who, lead: face(p) })).join('') + `<div class="ui-menu__sep"></div>${item('who', '', 'Nobody', { icon: 'x' })}`;
+
+  const PROJECT = { web: 'New website', cat: 'Spring catalogue', off: 'Office' };
+  let id = 0, scope = '', adding = null, fresh = [], showAll = false;
+  const T = (title, due, p, o = {}) => ({ id: ++id, title, due, p, done: false, ...o });
+  let tasks = [
+    T('Approve the photo budget', plus(-10), 'web'), T('Answer the accessibility report', plus(-5), 'web'),
+    T('Send the product list to the translators', NOW, 'web'), T('Try the checkout on a phone', NOW, 'web'), T('Choose the cover photo', NOW, 'cat'), T('Sign the parcel for Aisha', NOW, 'off'),
+    T('Check the delivery prices for Tasmania and New Zealand', plus(1), 'web'), T('Call the printer about paper prices', plus(2), 'cat'), T('Renew the website address', plus(4), 'web'),
+    T('Prepare the team meeting', plus(7), 'off', { every: 7 }), T('Choose five customers to try the new website first', plus(11), 'web'), T('Read the catalogue from start to finish, and compare every price with the list from accounting', plus(18), 'cat'), T('Decide which old pages we keep', plus(25), 'web'),
+    T('Ask for quotes for new meeting room chairs', '', 'off'), T('Write down what we learned from the last catalogue', '', 'cat')];
+  if (ui.state === 'nothing-late') tasks.splice(0, 2);
+  if (ui.state === 'today-done') { tasks = tasks.filter((t) => !t.due || gap(t.due) > 0); }
+  if (ui.state === 'empty') tasks = [];
+  if (ui.state === 'many') { const w = ['Check the photo of', 'Write the text for', 'Set the price of', 'Add the weight of'], g = ['the oak desk', 'the reading lamp', 'the office chair', 'the filing cabinet', 'the standing desk', 'the coat rack'];
+    for (let i = 0; i < 485; i++) tasks.push(T(`${w[i % 4]} ${g[Math.floor(i / 4) % 6]}, size ${1 + Math.floor(i / 24)}`, i % 9 ? plus(1 + Math.floor(i / 6)) : '', i % 2 ? 'web' : 'cat')); }
+
+  /* today is a Monday: this week ends on Sunday */
+  const weekEnd = plus((7 - D.today().getDay()) % 7);
+  const GROUPS = [
+    { id: 'late', name: 'Overdue', has: (t) => t.due && t.due < NOW }, { id: 'today', name: 'Today', note: day(NOW), due: NOW, has: (t) => t.due === NOW },
+    { id: 'week', name: 'This week', note: `Until ${day(weekEnd)}`, due: plus(1), has: (t) => t.due > NOW && t.due <= weekEnd }, { id: 'later', name: 'Later', due: plus(1, weekEnd), has: (t) => t.due > weekEnd }, { id: 'none', name: 'No date', due: '', has: (t) => !t.due }];
+  const shut = new Set(ui.state === 'many' ? ['none'] : []);
+  const groupOf = (t) => GROUPS.find((g) => g.has(t));
+  const dueText = (t) => (gap(t.due) < 0 ? `${many(-gap(t.due), 'day')} late` : when(t.due));
+  const row = (t) => `<li class="t${t.done ? ' is-done' : ''}${fresh.includes(t.id) ? ' is-new' : ''}" data-id="${t.id}"><input class="ui-check" type="checkbox" data-k="c${t.id}" aria-label="${h(t.title)}"${t.done ? ' checked' : ''}><span class="t__name">${h(t.title)}</span><span class="t__part">${PROJECT[t.p]}</span>
+    <button class="t__due" data-fill="due" data-ui-menu="x" data-ui-align="end" data-id="${t.id}" data-k="d${t.id}" aria-label="${t.due ? `Due ${day(t.due)}${t.every ? ', every week' : ''}` : 'No date'}. Change">${t.every ? icon('refresh', 'sm') : ''}${t.due ? dueText(t) : 'Add date'}</button></li>`;
+  function paint() {
+    const list = tasks.filter((t) => !scope || t.p === scope), any = list.some((t) => !t.done);
+    keep(() => {
+      $('#list').innerHTML = !tasks.length && !adding ? `<div class="ui-empty">${ui.art('done')}<h3>No tasks for you</h3><p>Tasks that others give you, and those you write yourself, turn up here under their date.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-act="add" data-v="today">Add a task</button></div></div>`
+        : GROUPS.map((g) => {
+          const rows = list.filter(g.has).sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : a.id - b.id)), n = rows.filter((t) => !t.done).length, open = !shut.has(g.id), max = showAll === g.id ? 1e4 : 40;
+          if (!rows.length && g.id === 'late') return ''; if (!rows.length && !any && g.id !== 'today') return '';
+          return `<section class="g${g.id === 'late' ? ' is-late' : ''}" data-g="${g.id}" aria-label="${g.name}"><div class="g__head"><button class="g__fold" data-act="fold" data-v="${g.id}" data-k="f-${g.id}" aria-expanded="${open}">${icon('chevron-right', 'sm')}<b>${g.name}</b><span class="ui-num">${n ? n.toLocaleString('en-AU') : ''}</span>${g.note ? `<span>${g.note}</span>` : ''}</button>${g.id === 'late' && n ? `<button class="ui-btn ui-btn--sm" data-act="all-today" data-k="all-today">Move ${n === 1 ? 'it' : 'all'} to today</button>` : ''}</div>
+            ${open ? `<ul>${rows.slice(0, max).map(row).join('')}</ul>${rows.length > max ? `<div class="add"><button class="ui-link" data-act="more" data-v="${g.id}" data-k="more-${g.id}">Show ${rows.length - max} more</button></div>` : ''}
+              ${!rows.length && g.id === 'today' ? '<p class="quiet">Nothing left for today.</p>' : ''}${g.id === 'late' ? '' : adding === g.id ? `<form class="add">${icon('plus', 'sm')}<input class="ui-input" aria-label="New task, ${g.name}" placeholder="${g.due ? `Due ${when(g.due).replace('Tom', 'tom').replace('Tod', 'tod')}` : 'Without a date'}"></form>` : `<div class="add"><button data-act="add" data-v="${g.id}" data-k="add-${g.id}">${icon('plus', 'sm')}Add a task</button></div>`}` : ''}</section>`;
+        }).join('');
+    });
+    fresh = []; const i = $('.add input'); if (i && document.activeElement !== i) i.focus();
+  }
+  const find = (n) => tasks.find((t) => t.id === +n);
+  /* Undo puts back only what this change touched, not what happened after it. */
+  function change(text, fn) {
+    const was = tasks.map((t) => ({ ...t })); fn(); paint();
+    const touched = was.filter((o) => JSON.stringify(o) !== JSON.stringify(find(o.id))), made = tasks.filter((t) => !was.some((o) => o.id === t.id));
+    toast(text, { action: 'Undo', onAction: () => { tasks = tasks.filter((t) => !made.includes(t)); for (const o of touched) { const t = find(o.id); if (t) Object.assign(t, o); else tasks.push(o); } fresh = touched.map((o) => o.id); paint(); } });
+  }
+  /* The focus goes to the next row, so one key after another works through the group. */
+  const stepOff = (t) => { const li = $(`.t[data-id="${t.id}"]`); return (li?.nextElementSibling ?? li?.previousElementSibling)?.dataset.id; };
+  function setDue(t, due) {
+    if (t.due === due) return; const from = groupOf(t).id, next = stepOff(t); fresh = [t.id];
+    change(due ? `Moved to ${when(due).replace(/^To/, 'to')}` : 'Date removed', () => { t.due = due; if (!due) t.every = 0; });
+    if (groupOf(t).id !== from && next) $(`[data-k="c${next}"]`)?.focus({ preventScroll: true, focusVisible: true });
+  }
+  let timer; const settle = () => { clearTimeout(timer); timer = setTimeout(() => { if ($('#list:hover .is-done') && matchMedia('(hover: hover)').matches) return settle(); tasks = tasks.filter((t) => !t.done); paint(); }, 4000); };
+  function tick(t, is) {
+    if (is && t.every) { const next = plus(t.every, t.due); change(`Done. The next one is on ${day(next)}`, () => { t.done = true; const n = T(t.title, next, t.p, { every: t.every }); tasks.push(n); fresh = [n.id]; }); }
+    else if (is) change('Done', () => { t.done = true; }); else { t.done = false; paint(); }
+    settle();
+  }
+  MENU.due = (n) => dayItems(find(n).due);
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]'); if (!b) return; const t = find(b.closest('[data-id]')?.dataset.id), v = b.dataset.v;
+    if (b.dataset.act === 'fold') { shut.has(v) ? shut.delete(v) : shut.add(v); paint(); }
+    if (b.dataset.act === 'more') { showAll = v; paint(); }
+    if (b.dataset.act === 'add') { adding = v; paint(); }
+    if (b.dataset.act === 'due') setDue(t, v);
+    if (b.dataset.act === 'pick-day') pickDay($(`[data-k="d${t.id}"]`), t.due, (d) => setDue(t, d));
+    if (b.dataset.act === 'all-today') { const l = tasks.filter((x) => GROUPS[0].has(x) && (!scope || x.p === scope)); fresh = l.map((x) => x.id); change(`${many(l.length, 'task')} moved to today`, () => l.forEach((x) => { x.due = NOW; })); $('[data-k="f-today"]').focus({ preventScroll: true }); }
+  });
+  $('#scope').addEventListener('ui:change', () => { scope = $('#scope [aria-pressed="true"]').value; paint(); });
+  document.addEventListener('change', (e) => { if (e.target.matches('.t .ui-check')) tick(find(e.target.closest('.t').dataset.id), e.target.checked); });
+  document.addEventListener('submit', (e) => { e.preventDefault(); const i = $('.add input'), v = i.value.trim(); if (!v) { adding = null; return paint(); } const g = GROUPS.find((x) => x.id === adding), t = T(v[0].toUpperCase() + v.slice(1), g.due, scope || 'web'); tasks.push(t); fresh = [t.id]; ui.say(`Added, ${when(t.due)}`); i.value = ''; paint(); });
+  $('#list').addEventListener('focusout', (e) => { if (e.target.matches('.add input') && e.target.isConnected && !e.target.value.trim()) setTimeout(() => { if (!$('.add input')?.matches(':focus') && !$('.add input')?.value.trim()) { adding = null; paint(); } }, 120); });
+  document.addEventListener('keydown', (e) => {
+    if (e.target.matches('.add input')) { if (e.key === 'Escape') { const g = adding; adding = null; paint(); $(`[data-k="add-${g}"]`)?.focus(); } return; }
+    const li = e.target.closest('.t'); if (!li || e.metaKey || e.ctrlKey || e.altKey) return; const t = find(li.dataset.id), all = $$('.t'), i = all.indexOf(li);
+    if (/^Arrow(Up|Down)$/.test(e.key) && !e.target.matches('[data-fill]')) { e.preventDefault(); return all[i + (e.key === 'ArrowUp' ? -1 : 1)]?.querySelector('.ui-check').focus(); }
+    const to = { t: NOW, m: plus(1), w: plus(7) }[e.key.toLowerCase()]; if (to) { e.preventDefault(); return setDue(t, to); }
+    if (e.key.toLowerCase() === 'x') { e.preventDefault(); li.querySelector('.ui-check').click(); }
+    if (e.key.toLowerCase() === 'd') { e.preventDefault(); pickDay(li.querySelector('.t__due'), t.due, (d) => setDue(t, d)); }
+  });
+  paint();
+}
+</script>
+</body>
+</html>

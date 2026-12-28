@@ -4,7 +4,7 @@
 A number with a small line chart of how it changed. Point at it to read a day.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Values that vary from day to day and are related: sales, orders, items and returns of one shop.
 - Avoid when: There are only a handful of points, or the shape would not change what anybody does.
@@ -82,3 +82,12 @@ One field per row: name left, figure right, the line below at 60 px over the ful
 
 - [Metric tabs over a chart](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/tiles-switch-the-chart.md): Press a number and the large chart below switches to it.
 - [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md): A number with one line that says better or worse than before, and by how much.
+- [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
+
+## Tested by agents, not by people
+
+- Feel: Shows the month at a glance and names the peak. Leaves the judging to the reader.
+- Reached 2 of 10 goals, 0.2 presses on average, ease 3 of 7
+- Easy: The strongest day was read without a press; Touching one day read it in all four figures at once; The kept day stayed after lifting the finger
+- Hard: Nothing says whether a figure is good or bad; The lines have no scale, so their heights cannot be compared with each other
+- Verdict: ship

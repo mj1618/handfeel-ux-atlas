@@ -294,7 +294,8 @@
   document.addEventListener('submit', (e) => {
     const f = e.target.closest('.reply'); if (!f) return; e.preventDefault();
     const t = $('textarea', f), text = t.value.trim(), id = f.dataset.id; if (!text) { $('.ui-error', f).hidden = false; t.focus(); return; }
-    const also = e.submitter?.value === 'also'; t.blur(); DO.send(id, text, also); hooks.afterSend?.(id, also); if (also) hooks.gone?.([id], 'archive'); render();
+    const also = (e.submitter ?? $('button[value]', f))?.value === 'also'; // from the keyboard there is no button: take the main one
+    t.blur(); DO.send(id, text, also); hooks.afterSend?.(id, also); if (also) hooks.gone?.([id], 'archive'); render();
   });
 
   /* ---- keys: single letters, never while typing or while something floats on top ---- */
@@ -394,7 +395,7 @@
   H.jump = (id) => { $$(`[data-topic="${id}"]`).at(-1)?.scrollIntoView({ block: 'start', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); };
   H.done = () => { const p = person(cur), ids = p.own.filter((i) => (p.live ? i.folder === 'inbox' : true)).map((i) => i.id); act(ids, (i) => { i.folder = p.live ? 'archive' : 'inbox'; }, p.live ? `Done with ${p.i.name} until the next message` : `${p.i.name} is back in the list`); if (p.live) hooks.gone(ids); render(); };
   hooks.gone = () => { const at = shown.findIndex((p) => p.addr === cur), next = shown[at + 1] ?? shown[at - 1]; $('#chat').dataset.show = 'list'; cur = next?.addr ?? null; newFrom = null; setTimeout(() => { if (document.activeElement === document.body || document.activeElement.dataset.f !== 'done') rowOf(cur)?.focus({ focusVisible: false }); }); };
-  hooks.undone = (ids) => { cur = get(ids[0]).addr; drawn = null; };
+  hooks.undone = (ids) => { cur = get(ids[0]).addr; drawn = null; setTimeout(() => { if (document.activeElement === document.body || $('#rows').contains(document.activeElement)) rowOf(cur)?.focus({ focusVisible: false }); }); };
   hooks.afterSend = (id) => { about[cur] = undefined; setTimeout(() => $('#say')?.focus()); };
   hooks.escape = () => { if (phone.matches && $('#chat').dataset.show === 'msg') H.back(); };
   document.addEventListener('change', (e) => { if (e.target.id !== 'about') return; const from = get($('.say').dataset.id), to = get(e.target.value), t = $('#say').value; from.draft = undefined; if (t.trim()) to.draft = t; about[cur] = to.id; render(); $('#say').focus(); });

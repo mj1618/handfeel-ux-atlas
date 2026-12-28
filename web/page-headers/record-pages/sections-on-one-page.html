@@ -153,7 +153,7 @@
   /* change something, say so, and offer the way back */
   let noted = null; /* one Undo at a time: taking back an older change would take the newer ones with it */
   function change(fn, said, focus = '#next h2', undo = true) {
-    const before = structuredClone(job); fn(job); render(); if (focus) setTimeout(() => ($(focus) ?? $('#main') ?? $('h1'))?.focus({ preventScroll: true }), 60);
+    const before = structuredClone(job); fn(job); render(); if (focus) setTimeout(() => ($(focus) ?? $('#main') ?? $('#door h2') ?? $('h1'))?.focus({ preventScroll: true }), 60);
     noted?.remove(); noted = said ? toast(said, undo ? { action: 'Undo', onAction() { job = before; render(); ui.say('Undone'); } } : {}) : null;
   }
   const tell = (kind, text, by = 'dev', more = {}) => job.story.unshift({ d: ui.date.iso(ui.date.today()), t: 'just now', by, kind, text, ...more });
@@ -175,7 +175,7 @@
   <dialog class="ui-dialog ui-dialog--sheet" id="d-answer" aria-labelledby="d-answer-t"><button class="ui-sheet__grip" data-ui-close></button><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-answer-t">What did Hartwell say?</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div>
     <div class="ui-dialog__body"><p>We asked for ${money(price())} on Tue 10 March.</p>
       <fieldset class="ui-choices ui-choices--list"><legend class="ui-sr">Their answer</legend>
-        <label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="agreed" checked><span class="ui-choice__text"><span>Yes, go ahead</span><span class="ui-help">The repair can start.</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="agreed" checked autofocus><span class="ui-choice__text"><span>Yes, go ahead</span><span class="ui-help">The repair can start.</span></span></label>
         <label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="refused"><span class="ui-choice__text"><span>No, send it back unrepaired</span><span class="ui-help">They pay nothing more.</span></span></label>
         <label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="later"><span class="ui-choice__text"><span>Not yet</span><span class="ui-help">We remind you on Mon 16 March.</span></span></label></fieldset>
       <div class="ui-field"><label class="ui-label" for="a-who">Who said it</label><input class="ui-input" id="a-who" value="Tomas Arvedson"></div></div>
@@ -265,7 +265,8 @@
   $('#secs').addEventListener('keydown', (e) => { if (e.key === 'Escape' && e.target.closest('[data-form]')) $('[data-cancel]').click(); });
   $('#secs').addEventListener('submit', (e) => { if (!e.target.dataset.form) return; e.preventDefault(); const day_ = $('#e-wanted'), iso = day_ && ui.date.parse(day_.value.trim().replace(/^[a-z]+\.?,?\s+(?=\d)/i, '')); if (day_ && !iso) { day_.setAttribute('aria-invalid', 'true'); if (!$('.ui-error', e.target)) day_.closest('.ui-field').insertAdjacentHTML('beforeend', `<p class="ui-error" role="alert">${icon('alert', 'sm')}<span>Write a day, such as 27 Mar</span></p>`); return day_.focus(); } const id = e.target.dataset.form, next_ = Object.fromEntries(FIELDS[id].map(([k]) => [k, k === 'wanted' ? ui.date.iso(iso) : $(`#e-${k}`).value.trim()])), what = FIELDS[id].filter(([k]) => next_[k] !== job[k]); editing = null;
     if (!what.length) { render(); return $(`[data-edit="${id}"]`).focus({ preventScroll: true }); }
-    change((j) => { Object.assign(j, next_); tell('change', `changed ${what.map(([k, l]) => k === 'wanted' ? `${l} to ${day(next_[k])}` : k === 'carer' ? `${l} to ${who(next_[k])}` : l).join(' and ')}`); }, `${SECS().find((s) => s[0] === id)[1]} saved`, `[data-edit="${id}"]`); });
+    const words = `changed ${what.map(([k, l]) => k === 'wanted' ? `${l} from ${day(job[k])} to ${day(next_[k])}` : k === 'carer' ? `${l} from ${who(job[k])} to ${who(next_[k])}` : l).join(' and ')}`;
+    change((j) => { Object.assign(j, next_); tell('change', words); }, `${SECS().find((s) => s[0] === id)[1]} saved`, `[data-edit="${id}"]`); });
   if (ui.state === 'archived') { job.archived = true; job.step = 'refused'; }
   render(); if (ui.state === 'editing') $('#s-desk').scrollIntoView();
   if (ui.state === 'scrolled') { const go = () => { $('#s-parts').scrollIntoView(); place(); }; go(); addEventListener('load', go); }

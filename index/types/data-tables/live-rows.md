@@ -4,12 +4,12 @@
 Figures change by themselves and are marked; rows only move when you press Sort again.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Sales today, support queues, deliveries, prices: figures that change every few seconds
-- Avoid when: Data changes a few times a day; show when it was loaded and offer to refresh
+- Avoid when: Data changes a few times a day, or people come to look up any record: this list holds only what is moving
 - Gains: Always current, without losing the row you are reading; Changes can be seen after they happened, with their size; It says plainly when it is not live
-- Costs: The order can be out of date until you press the button; Movement tires people who are trying to read; Needs a live feed, and catching up after a gap
+- Costs: The order can be out of date until you press the button; Movement tires people who are trying to read; Needs a live feed, and catching up after a gap. It does not replace the full list
 - Seen in: AG Grid
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/live-rows.html (add `?state=steady`, `?state=paused`, `?state=no-connection`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/live-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/live-rows-phone.jpg)
@@ -56,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Strip with 'Live', Pause, '3 out of order' and 'Sort again'. Rows are list items: name with change and units sold, sales with stock below. The whole row is tinted when it changes.
+Strip with 'Live', Pause, '3 out of order' and 'Sort again'. Rows are list items: name with change and units sold, sales with stock below. The whole row is tinted when it changes. While paused or cut off the strip shows only that sentence and its button.
 
 ## Accessibility
 
@@ -81,3 +81,12 @@ Strip with 'Live', Pause, '3 out of order' and 'Sort again'. Rows are list items
 ## Also consider
 
 - [Simple table with clickable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/read-and-open.md): A plain table with few columns. Click anywhere in a row to open that record.
+
+## Tested by agents, not by people
+
+- Feel: Calm for something that moves: numbers change in place and nothing jumps under the pointer
+- Reached 0 of 10 goals, 0 presses on average, ease 1 of 7
+- Easy: Pause froze the figures, counted the sales that came in, and Resume marked what changed; Rows keep their place until Sort again is pressed
+- Hard: None of the five everyday goals can be done here; it stands next to a full table, not in its place
+- Still open: Rows do not open a record; The shared goals are not what this option is for, so its results say little about how well it does its own job
+- Verdict: ship-with-caveats

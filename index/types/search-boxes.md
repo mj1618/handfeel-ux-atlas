@@ -3,80 +3,110 @@
 
 Let someone type a few words and get to the right thing.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: search bar, search box, search field, search input, global search, site search, search results page, instant search, typeahead, autosuggest, faceted search, query tokens, find in page.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If one list on one page is being searched: **Live list filter** (`narrows-the-list`). The answer appears where people already look, and there is no second page to come back from.
-- If the search has to leave the page, and results are simple: **Search field** (`search-field`). Everybody knows a box and Enter. Start here and add suggestions when people misspell or give up.
+- If the search has to leave the page, and results are simple: **Search field** (`search-field`). Everybody knows a box and Enter. Offer a near spelling when nothing is found.
 - If A shop or help site has thousands of things and visitors do not know your words: **Search with autosuggest** (`suggests-as-you-type`). Suggestions teach the words you use and often end the search before a results page.
 - If dozens of results need comparing, filtering or sharing: **Search results page** (`results-page`). Filters, sorting, pages and an address need room. Pair it with a search field or autosuggest.
 - If A business tool holds customers, orders, items and more: **Grouped global search** (`everything-by-kind`). People remember a name, not where it is stored. Groups show which kind they meant.
-- If staff ask the same precise questions all day, or read long documents: **Search with filter tokens** (`words-become-filters`). Tokens combine conditions from the keyboard. For one long document use finds-in-place instead.
+- If staff ask the same precise questions all day: **Search with filter tokens** (`words-become-filters`). Conditions combine from the keyboard. To search inside one long document, use finds-in-place.
 
 ## Compare
 
 | Option | Results appear | When | Good for how many | Keeps your place | Learning needed | On a phone |
 |---|---|---|---|---|---|---|
-| Search field | Wherever you send them | After Enter | Any number | No, page changes | None | Same field, full width |
+| Search field | Below it, or a page | After Enter | Any number | Only if results stay below | None | Same field, full width |
 | Live list filter | In the list itself | As you type | One list, to thousands | Yes, clearing restores it | None | Same, rows get compact |
 | Search results page | On their own page | After Enter | Dozens to thousands | Yes, through Back | None | Filters open full screen |
 | Search with autosuggest | In a panel below | As you type | Thousands, shows a few | Yes, until you pick | None | Panel fills the screen |
 | Grouped global search | In groups by kind | As you type | Many kinds at once | Yes, through Back | A little | Tabs scroll sideways |
-| Search with filter tokens | In the list itself | As you type | Hundreds to thousands | Yes, tokens stay | Some, names of filters | Works, slower to type |
+| Search with filter tokens | In the list itself | As you type | Hundreds to thousands | Yes, tokens stay | Some, names of filters | Works, by tapping suggestions |
 | Find in page | Marked in the text | As you type | One document | Yes, nothing is hidden | None | Bar covers the header |
 
 ## Options
 
 ### 1. Search field (`search-field`)
 
-A box with a magnifier: type, press Enter, get results. Best for: Any app or site, as the starting point. Avoid when: The list is on the same page; filter it while people type instead.
+A box with a magnifier: type, press Enter, get results. Best for: Any app or site, as the starting point. Avoid when: The list is on the same page; filter it while people type instead. In the test: Nothing to learn and nothing happens by surprise, but each try costs an Enter before you know if the words were good.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/search-field.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/search-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/search-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/search-field.html)
 
 ### 2. Live list filter (`narrows-the-list`)
 
-The list below gets shorter with every letter you type. Best for: One list on one page: items, customers, invoices, users. Avoid when: Results live on other pages, or each search takes seconds.
+The list below gets shorter with every letter you type. Best for: One list on one page: items, customers, invoices, users. Avoid when: Results live on other pages, or each search takes seconds. In the test: The quickest of all for one list: clear, type, and the row with its price is there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/narrows-the-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/narrows-the-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/narrows-the-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/narrows-the-list.html)
 
 ### 3. Search results page (`results-page`)
 
-Results get their own page, with filters, sorting and a link to share. Best for: Shops, catalogues and archives where many hits need comparing. Avoid when: There are usually fewer than ten hits.
+Results get their own page, with filters, sorting and a link to share. Best for: Shops, catalogues and archives where many hits need comparing. Avoid when: There are usually fewer than ten hits. In the test: Calm and roomy. The best when you know roughly what you want and need to compare; slow for one known thing.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/results-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/results-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/results-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/results-page.html)
 
 ### 4. Search with autosuggest (`suggests-as-you-type`)
 
-A panel under the field suggests searches and shows top products as you type. Best for: Shops, help sites and other large catalogues. Avoid when: There are only a few dozen things to find.
+A panel under the field suggests searches and shows top products as you type. Best for: Shops, help sites and other large catalogues. Avoid when: There are only a few dozen things to find. In the test: Helpful before you finish the word: the product and its price are in the panel, and it knows the better search.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/suggests-as-you-type.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/suggests-as-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/suggests-as-you-type-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/suggests-as-you-type.html)
 
 ### 5. Grouped global search (`everything-by-kind`)
 
-One search over customers, orders, items and suppliers, grouped by kind. Best for: Business tools with several kinds of records. Avoid when: The app has one main list.
+One search over customers, orders, items and suppliers, grouped by kind. Best for: Business tools with several kinds of records. Avoid when: The app has one main list. In the test: You do not have to think about where something lives. The tabs with counts answer that before you open anything.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/everything-by-kind.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/everything-by-kind.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/everything-by-kind-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/everything-by-kind.html)
 
 ### 6. Search with filter tokens (`words-become-filters`)
 
-Type status:unpaid and it turns into a filter chip inside the search field. Best for: Staff who search the same records all day. Avoid when: People search once in a while.
+Type status:unpaid and it turns into a filter chip inside the search field. Best for: Staff who search the same records all day. Avoid when: People search once in a while. In the test: Powerful once you know it. Precise questions fit in one line, and the list of filters shows what can be asked.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/words-become-filters.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/words-become-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/words-become-filters-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/words-become-filters.html)
 
 ### 7. Find in page (`finds-in-place`)
 
-Nothing is hidden: every match is marked, and arrows jump from one to the next. Best for: Long documents, price lists, contracts, logs and policies. Avoid when: People want a short list of matching records.
+Nothing is hidden: every match is marked, and arrows jump from one to the next. Best for: Long documents, price lists, contracts, logs and policies. Avoid when: People want a short list of matching records. In the test: Reassuring in a long document: nothing disappears, and the row you want lights up where it stands.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/finds-in-place.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/finds-in-place.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/finds-in-place-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/finds-in-place.html)
 
 ## Pitfalls
 
 - Clearing the words after a search, so people must type them again to fix one letter
 - An empty page for no results, with no word on what was searched or what to try
+- Saying a phrase is not there when the same words stand in another order
 - Showing "nothing found" when the search failed or is still running
 - Correcting the spelling without saying so
 - Searching inside a filter that people forgot about, and not saying that matches exist outside it
 - A list that goes blank on every letter instead of keeping the old rows until the new ones come
 - Losing page, sorting and scroll position after Back
+- Filter boxes that change places after each tick, so the next press lands on the wrong one
 - Hiding why something matched when the name does not contain the word
 - An icon alone on a wide screen, where a field would fit
 - Listing records the person may not open, which gives away that they exist
+
+## Test results
+
+agent-driven browser session, same goals on every option. A press is a click, a tap or a key such as Enter; typing words is not counted. Every option but the first opens with words already in the field, so clearing them is counted., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Finding one record in the list on the page: **Live list filter**. One press at both widths, no Enter, and a wrong letter was put right by itself
+- Best for A shop where visitors do not know your words: **Search with autosuggest**. The product and its price were in the panel after one press, and one suggestion took 291 results to 6
+- Best for A business app with customers, orders and items: **Grouped global search**. One word showed 2 customers, 41 orders and 1 supplier with counts; finding a known item took one press
+- Best for Comparing many hits: **Search results page**. Two boxes took 291 results to 18, with counts that say so beforehand; on a phone it took 6 presses
+- Best for Precise questions, asked every day: **Search with filter tokens**. A name plus status:unpaid took 420 orders to 2 with one line of typing and Enter
+- Best for One long document: **Find in page**. Nothing was hidden, and adding a word took 21 matches to 2
+- Best for The simplest thing that works: **Search field**. Every goal was reached, but each try costs an Enter, and 742 results could only be cut down with more words
+
+Goals:
+1. You half remember what something is called. Find it and see what it costs.
+2. You get one letter wrong. Still end up at the right thing.
+3. Ask for something they do not have, understand that, and get back to where you were.
+4. Hard: far too much came up. Get down to the handful you meant.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Search field | 4/4 | 2.8 | 4/4 | 5.3 | 4/4 | 2.8 | 4/4 | 5.3 | 0 |
+| Live list filter | 4/4 | 1.3 | 4/4 | 6.8 | 4/4 | 1.3 | 4/4 | 6.8 | 0 |
+| Search results page | 4/4 | 2.8 | 4/4 | 6 | 4/4 | 3.3 | 4/4 | 5.8 | 0 |
+| Search with autosuggest | 4/4 | 1.5 | 4/4 | 6.8 | 4/4 | 1.5 | 4/4 | 6.8 | 0 |
+| Grouped global search | 4/4 | 1.3 | 4/4 | 6.5 | 4/4 | 1.3 | 4/4 | 6.5 | 0 |
+| Search with filter tokens | 4/4 | 1.8 | 4/4 | 6 | 4/4 | 1.8 | 4/4 | 5.8 | 0 |
+| Find in page | 4/4 | 2.5 | 0/4 | 5.3 | 4/4 | 2.5 | 0/4 | 5.3 | 2 |
 
 ## Often used with it
 

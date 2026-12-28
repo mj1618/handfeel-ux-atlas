@@ -176,8 +176,10 @@
         return `<section class="group" aria-label="${cap(g.k)}"><h2>${cap(g.k)}${wait || fail ? '' : ` <span class="ui-num">${num(g.hits.length)}</span>`}</h2>${wait ? `<div aria-hidden="true">${'<div class="ui-list__row"><span class="ui-skel" style="width:32px;height:32px;border-radius:8px"></span><span style="flex:1;display:grid;gap:9px"><span class="ui-skel" style="width:38%"></span><span class="ui-skel" style="width:22%"></span></span></div>'.repeat(3)}</div>` : fail ? `<div class="oops" role="alert">${ui.icon('alert')}<p>${cap(g.k)} took too long to answer. The other results are complete.</p><button class="ui-btn ui-btn--sm" data-do="again">Try again</button></div>` : `<ul class="ui-list">${rows.slice(0, n).map((r) => link(g.k, r, g.words)).join('')}</ul>${rows.length > n ? (tab === 'all' ? `<button class="ui-btn ui-btn--link more" data-tab="${g.k}">See all ${num(g.hits.length)} ${g.k}</button>` : `<p class="ui-muted" style="margin:12px 8px 0">The ${n} best of ${num(rows.length)}. Add a word to narrow it down.</p>`) : ''}`}</section>`;
       }).join('') + limits;
   }
-  function open(k, id) {
-    const r = pickRec(k, id), y = scrollY, text = q.value.trim(); opened = { k, id, y, tab }; lastSeen = [[k, id], ...lastSeen.filter(([a, b]) => a !== k || String(b) !== String(id))].slice(0, 5);
+  /* Opening a record is a step in the browser's history, so Back returns to the same results. */
+  function open(k, id, { push = true } = {}) {
+    const r = pickRec(k, id), text = q.value.trim(); opened ??= { k, id, y: scrollY, tab, deep: 0 };
+    if (push) try { history.pushState({ k, id, deep: opened.deep + 1 }, ''); opened.deep++; } catch { /* no history here */ } lastSeen = [[k, id], ...lastSeen.filter(([a, b]) => a !== k || String(b) !== String(id))].slice(0, 5);
     const dl = (rows) => `<dl class="ui-dl ui-dl--rows">${rows.filter((x) => x[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`, e = ui.escape;
     const body = { customers: () => dl([['Contact', e(r.contact)], ['Email', e(r.email)], ['Town', r.town], ['Owes', ui.money(r.owes)]]) + `<section class="group" style="margin:0"><h2>Latest orders <span>${r.orders.length > 5 ? `5 of ${r.orders.length}` : r.orders.length}</span></h2><ul class="ui-list">${r.orders.slice(0, 5).map((o) => link('orders', o, [])).join('')}</ul></section>`,
       orders: () => dl([['Customer', e(r.c.name)], ['Ordered', day(r.date)], ['Deliver to', e(r.to)], ['Note', e(r.note)], ['Payment', payText(r)]]) + `<div><table class="ui-table"><tbody>${r.lines.map((l) => `<tr><td>${l.qty} x ${e(l.it.name)}</td><td class="is-num">${ui.money(l.qty * l.it.price)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td class="is-num">${ui.money(r.total)}</td></tr></tfoot></table></div>`,
@@ -185,7 +187,9 @@
     main.innerHTML = `<div class="rec"><button class="ui-btn ui-btn--ghost" data-do="back">${ui.icon('arrow-left')}${text ? `Results for “${e(text)}”` : 'Search'}</button><h1>${k === 'orders' ? `Order #${r.no}` : e(r.name)}</h1>${body}</div>`;
     main.focus({ preventScroll: true }); scrollTo({ top: 0, behavior: 'instant' });
   }
-  const back = () => { const o = opened; tab = o.tab; draw(); scrollTo({ top: o.y, behavior: 'instant' }); main.querySelector(`[data-k="${o.k}"][data-id="${o.id}"]`)?.focus({ preventScroll: true }); };
+  const home = () => { const o = opened; if (!o) return; tab = o.tab; draw(); scrollTo({ top: o.y, behavior: 'instant' }); main.querySelector(`[data-k="${o.k}"][data-id="${o.id}"]`)?.focus({ preventScroll: true }); };
+  const back = () => (opened?.deep ? history.go(-opened.deep) : home());
+  addEventListener('popstate', (e) => { if (e.state?.k) { open(e.state.k, e.state.id, { push: false }); opened.deep = e.state.deep; } else home(); });
   const say = () => ui.say(groups.some((g) => g.hits.length) ? groups.filter((g) => g.hits.length).map((g) => many(g.hits.length, KINDS[g.k].one)).join(', ') : q.value.trim() ? 'Nothing matches' : '');
 
   q.addEventListener('input', () => { tab = 'all'; clearTimeout(timer); if (state === 'slow') { late = 'orders'; draw(); timer = setTimeout(() => { late = ''; draw(); say(); }, 1800); } else { draw(); timer = setTimeout(say, 500); } scrollTo({ top: 0, behavior: 'instant' }); });

@@ -139,7 +139,9 @@
   $('yes').onclick = agree; $('sos').onsubmit = (e) => { e.preventDefault(); agree(); };
   // Closing keeps the place you had read to and what you typed, so there is nothing to ask about
   let place = 0; dlg.addEventListener('close', () => { place = mid.scrollTop; });
-  const openIt = (by) => { ui.open(dlg, by); dlg.scrollTop = 0; mid.scrollTop = place; mid.focus({ focusVisible: false, preventScroll: true }); look(); };
+  // The second press of a double-click on the button lands outside the window: it must not close it again
+  let openedAt = 0; dlg.addEventListener('pointerdown', (e) => { if (e.target === dlg && performance.now() - openedAt < 400) e.stopPropagation(); });
+  const openIt = (by) => { openedAt = performance.now(); ui.open(dlg, by); dlg.scrollTop = 0; mid.scrollTop = place; mid.focus({ focusVisible: false, preventScroll: true }); look(); };
   $('open').onclick = (e) => openIt(e.currentTarget);
 
   drawTasks();

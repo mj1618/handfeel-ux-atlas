@@ -64,7 +64,7 @@
   <div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="text" role="combobox" aria-expanded="true" aria-controls="list" aria-autocomplete="list" aria-label="Search people" placeholder="Name, role or office" autocomplete="off" spellcheck="false" enterkeyhint="done"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="clear" aria-label="Clear the search" hidden><i data-ui-icon="x sm"></i></button></div></div>
   <div class="ui-listbox" id="list" role="listbox" aria-multiselectable="true" aria-label="People"></div>
   <div class="ui-empty" id="none" hidden></div>
-  <div class="ui-dialog__foot"><div id="count" role="status"></div><button class="ui-btn" type="button" id="cancel" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="add"><span>Add people</span></button></div>
+  <div class="ui-dialog__foot"><div id="count" role="status"></div><button class="ui-btn" type="button" id="cancel">Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="add"><span>Add people</span></button></div>
 </dialog>
 
 <script>
@@ -131,6 +131,8 @@
   q.addEventListener('input', () => { only = false; draw(); count(); });
   q.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && q.value) { e.preventDefault(); e.stopPropagation(); q.value = ''; draw(); }
+    if (e.key === ' ' && !q.value && q.getAttribute('aria-activedescendant')) { e.preventDefault(); const o = $(q.getAttribute('aria-activedescendant')); if (o) pick(o, e); return; } // with nothing typed, Space ticks
+    if (e.key === 'Enter' && $('none').querySelector('[data-do="guest"]') && !$('none').hidden) { e.preventDefault(); e.stopPropagation(); $('none').querySelector('[data-do="guest"]').click(); return; }
     if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); e.stopPropagation(); $('add').click(); }
   }, true);
   $('clear').onclick = () => { q.value = ''; draw(); q.focus(); };
@@ -153,9 +155,13 @@
       ui.toast(`${plural(n, 'person', 'people')} added to Website redesign.`, { action: 'Undo', onAction: () => { team.splice(0, n).forEach((m) => picked.add(m.id)); news = []; drawTeam(); $('open').focus(); } });
     }, 700);
   };
+  // Cancel means "none of this": the ticks go. The cross, Escape and a press outside only put it away.
+  $('cancel').onclick = () => { picked.clear(); ui.close(dlg); };
   // Ticks survive closing: coming back finds them as they were, so nobody has to be asked "are you sure?"
+  // The second press of a double-click on the button lands outside the window: it must not close it again
+  let openedAt = 0; dlg.addEventListener('pointerdown', (e) => { if (e.target === dlg && performance.now() - openedAt < 400) e.stopPropagation(); });
   function openIt(by) {
-    q.value = ''; only = false; ui.open(dlg, by); draw(); count();
+    openedAt = performance.now(); q.value = ''; only = false; ui.open(dlg, by); draw(); count();
     (matchMedia('(pointer: coarse)').matches ? dlg : q).focus({ focusVisible: false }); // on a phone the keyboard would hide the list
   }
   $('open').onclick = (e) => openIt(e.currentTarget);

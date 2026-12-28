@@ -4,7 +4,7 @@
 After Save, a list at the top names every problem and links to its field.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Longer forms, public forms, forms with parts that fold, and people who use a keyboard or a screen reader.
 - Avoid when: Two or three fields that are all in view. There a message beside the field is enough.
@@ -38,7 +38,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Fixed lines keep their place and height until the next Save, which builds the list anew.
 - Only problems in the list are followed while typing. A new mistake elsewhere waits for the next Save.
 - A line that becomes wrong again gets its link back.
-- Next one goes on from the field used last and starts again at the top after the last.
+- Next one goes on from the field used last and starts again at the top after the last. The cursor is placed at the end of the value.
+- If a listed field is left with another fault than before, its sentence changes in both places.
 - A refusal by the server becomes a line in the same list.
 - The page title starts with the number: 3 to fix: New customer.
 - Parts with a problem are not opened by themselves on Save. Their heading says 1 to fix, and the link opens them.
@@ -91,3 +92,12 @@ The list fills the width and each line is at least 40 px high with a rule betwee
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md): The message appears under a field when you leave it, and goes once it is right.
 - [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
 - [Expandable alert](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/opens-to-the-list.md) in Alerts and inline messages: One line says how many failed. Open it to see each one with its reason and fix.
+
+## Tested by agents, not by people
+
+- Feel: You see the whole job first, then get walked from one problem to the next.
+- Reached 8 of 8 goals, 2.3 presses on average, ease 6.8 of 7
+- Easy: Next one in the bottom bar never left a problem out and opened the closed part; Struck-out lines and the count show how far you are
+- Hard: After the first jump the list is off the screen, so the bar has to carry the rest; Nothing is said before Save, so every slip is found late
+- Still open: A double press on Save after a failed check takes the focus off the list. The list stays on the screen.
+- Verdict: ship

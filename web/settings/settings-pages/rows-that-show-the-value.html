@@ -92,9 +92,9 @@ const SETTINGS = [
     yes('tax-shipping', 'Charge tax on shipping', true, { words: 'gst vat delivery postage' }),
   ]),
   ...P('inventory', 'Stock', 'Applies to all products.', [
-    yes('oversell', 'Keep selling when out of stock', false, { help: 'Customers see “Ships later”.', words: 'backorder preorder zero sold out' }),
+    yes('oversell', 'Keep selling when out of stock', false, { help: 'Customers see “Ships later”.', words: 'backorder preorder zero sold out nothing left ran run unavailable oversell' }),
     yes('show-stock', 'Show stock on product pages', true, { help: 'For example “6 left”.', words: 'quantity count availability' }),
-    num('low-stock', 'Low stock alert', '10', 'items', 0, 999, { half: 1, words: 'reorder running out warning level' }),
+    num('low-stock', 'Low stock alert', '10', 'items', 0, 999, { half: 1, words: 'reorder running out warning level inventory notify' }),
     num('cart-hold', 'Reserve items in the cart', '15', 'minutes', 0, 120, { half: 1, words: 'hold keep basket' }),
   ]),
   ...P('checkout', 'Checkout form', 'Fewer fields mean fewer abandoned carts.', [
@@ -120,22 +120,22 @@ const SETTINGS = [
   ]),
   ...P('shipping', 'Rates', 'Inside Australia.', [
     num('flat-rate', 'Standard shipping', '9', '$', 0, 200, { half: 1, words: 'delivery postage cost price freight' }),
-    num('free-over', 'Free shipping over', '150', '$', 0, 9999, { half: 1, words: 'delivery postage threshold minimum' }),
+    num('free-over', 'Free shipping over', '150', '$', 0, 9999, { half: 1, words: 'delivery postage threshold minimum spend' }),
     yes('express', 'Express shipping', true, { help: 'Next business day in capital cities.', words: 'fast delivery overnight' }),
     num('express-rate', 'Express price', '19', '$', 0, 200, { needs: 'express', half: 1, words: 'fast delivery cost' }),
   ]),
   ...P('shipping', 'Delivery', 'Used for the delivery date customers see.', [
     num('handling', 'Processing time', '2', 'business days', 0, 30, { half: 1, words: 'packing handling dispatch prepare' }),
     pick('cutoff', 'Same-day cut-off', '2', [['12', '12:00 pm'], ['2', '2:00 pm'], ['4', '4:00 pm']], { half: 1, words: 'deadline order by time' }),
-    dates('pause', 'Pause shipping', '2026-12-24/2027-01-03', { half: 1, words: 'holiday closed vacation christmas break' }),
+    dates('pause', 'Pause shipping', '2026-12-24/2027-01-03', { half: 1, words: 'holiday closed vacation christmas break stop away' }),
     yes('pickup', 'In-store pickup', true, { help: 'Ready in 2 hours.', words: 'click collect local' }),
   ]),
   ...P('returns', 'Return policy', 'Applies to orders placed from now on.', [
-    num('return-days', 'Return window', '30', 'days', 0, 365, { half: 1, words: 'refund period how long exchange policy', by: 'David Chen', on: '3 Nov' }),
-    pick('return-postage', 'Return shipping paid by', 'customer', [['customer', 'The customer'], ['store', 'The store']], { half: 1, words: 'postage label cost free' }),
+    num('return-days', 'Return window', '30', 'days', 0, 365, { half: 1, words: 'refund period how long exchange policy send bring back deadline time limit', by: 'David Chen', on: '3 Nov' }),
+    pick('return-postage', 'Return shipping paid by', 'customer', [['customer', 'The customer'], ['store', 'The store']], { half: 1, words: 'postage label cost free send back who pays' }),
     pick('refund-to', 'Refund to', 'original', [['original', 'Original payment method'], ['credit', 'Store credit'], ['choice', 'The customer chooses']], { half: 1, words: 'money back card voucher' }),
     num('restock-fee', 'Restocking fee', '0', '%', 0, 50, { half: 1, words: 'refund deduct charge' }),
-    yes('auto-approve', 'Approve returns automatically', false, { help: 'Inside the return window, without a check by your team.', words: 'refund accept request' }),
+    yes('auto-approve', 'Approve returns automatically', false, { help: 'Inside the return window, without a check by your team.', words: 'refund accept request exchange send back' }),
   ]),
   ...P('notifications', 'To customers', '', [
     yes('order-confirm', 'Order confirmation', true, { words: 'email receipt message' }),
@@ -147,12 +147,12 @@ const SETTINGS = [
     text('alert-email', 'Send alerts to', 'orders@northfield.example', { half: 1, email: 1, words: 'email recipient notify' }),
   ]),
   ...P('team', 'What staff can do', 'Managers can do all of this.', [
-    num('refund-limit', 'Staff can refund up to', '100', '$', 0, 5000, { half: 1, words: 'maximum limit approval permission' }),
+    num('refund-limit', 'Staff can refund up to', '100', '$', 0, 5000, { half: 1, words: 'maximum limit approval permission who give money back' }),
     yes('edit-prices', 'Staff can change prices', false, { words: 'permission edit discount product' }),
     yes('see-costs', 'Staff can see cost prices', false, { words: 'permission margin profit' }),
   ]),
   ...P('team', 'Security', '', [
-    num('timeout', 'Sign out when idle for', '30', 'minutes', 5, 480, { half: 1, words: 'session timeout log out inactive' }),
+    num('timeout', 'Sign out when idle for', '30', 'minutes', 5, 480, { half: 1, words: 'session timeout log off out automatic inactive' }),
     yes('two-step', 'Two-step sign-in for everyone', true, { lock: 'owner', words: '2fa mfa password verification login code' }),
   ]),
   ...P('privacy', 'Customer data', '', [
@@ -181,7 +181,7 @@ function say(s, v) {
 const low = (t) => (/^(\d|Sydney|Brisbane|Adelaide|Perth|Australian|New Z|Northfield|Level|[A-Z]{2})/.test(t) ? t : t[0].toLowerCase() + t.slice(1));
 /** Why a value cannot be saved, or nothing. */
 function wrong(s, v) {
-  if (s.kind === 'num') { if (!/^\d+$/.test(v)) return 'Enter a whole number.'; if (+v < s.min || +v > s.max) return `Enter a number from ${s.min} to ${s.max}.`; }
+  if (s.kind === 'num') { if (!/^\d+$/.test(v) || +v < s.min || +v > s.max) return `Enter a whole number from ${s.min} to ${s.max}.`; }
   if (s.must && !v) return `${s.name} is required.`;
   if (s.email && !/^\S+@\S+\.\S+$/.test(v)) return 'Enter a full address, such as name@company.com.';
   if (s.kind === 'range' && !v) return 'Choose the first and the last day.';
@@ -253,7 +253,7 @@ function hold() { if (narrow.matches || !dirty()) return false; const f = $('.fi
 function start(s) {
   if (open?.s === s || hold()) return; const last = open?.s, had = note; open = { s }; note = null;
   if (last) row(last); if (had) row(byKey[had.id]);
-  if (narrow.matches) { row(s); $('#sheet-title').textContent = s.name; $('#sheet-body').innerHTML = editor(s); ui.open('sheet', $(`[data-row="${s.id}"] .row`)); } else row(s);
+  if (narrow.matches) { row(s); $('#sheet-title').textContent = s.name; $('#sheet').removeAttribute('data-ui-strict'); $('#sheet-body').innerHTML = editor(s); ui.open('sheet', $(`[data-row="${s.id}"] .row`)); } else row(s);
   const f = $('.edit input:checked', root()) ?? $('.edit input', root()) ?? $('.edit', root()); f.focus({ preventScroll: true, focusVisible: f.matches('input') }); if (f.matches('.ui-input') && s.kind !== 'range') f.select();
   if (!narrow.matches) root().scrollIntoView({ block: 'nearest' });
 }
@@ -270,7 +270,7 @@ function save() {
 }
 $('#page').addEventListener('click', (e) => { const b = e.target.closest('button.row'); if (!b || performance.now() < quietUntil) return; const s = byKey[b.closest('li').dataset.row]; if (open?.s === s) { if (!hold()) shut(); } else start(s); });
 document.addEventListener('submit', (e) => { e.preventDefault(); save(); });
-document.addEventListener('input', (e) => { const f = e.target.closest('.edit'); if (f) { const m = $('.first', f); if (m) m.textContent = ''; $('.ui-error', f)?.remove(); $('[aria-invalid]', f)?.removeAttribute('aria-invalid'); } });
+document.addEventListener('input', (e) => { const f = e.target.closest('.edit'); if (f) { const m = $('.first', f); if (m) m.textContent = ''; $('#sheet').toggleAttribute('data-ui-strict', dirty()); $('.ui-error', f)?.remove(); $('[aria-invalid]', f)?.removeAttribute('aria-invalid'); } });
 document.addEventListener('click', (e) => {
   const on = (q) => e.target.closest(q);
   if (on('[data-cancel]')) shut();

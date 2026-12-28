@@ -4,12 +4,12 @@
 One search over customers, orders, items and suppliers, grouped by kind.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Business tools with several kinds of records
 - Avoid when: The app has one main list
 - Gains: No need to know where something is stored; Shows how a name appears across the business; An exact number goes straight to its record
-- Costs: Ranking across kinds is hard to get right; Every kind needs its own row design; Permissions must be checked per record
+- Costs: No filters: a long group needs another word; Ranking across kinds is hard to get right; Permissions must be checked per record
 - Seen in: Slack, Figma, Linear
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/everything-by-kind.html (add `?state=one-kind`, `?state=exact`, `?state=none`, `?state=empty`, `?state=slow`, `?state=failed`, `?state=no-access`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/everything-by-kind.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/everything-by-kind-phone.jpg)
@@ -39,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A tab with 0 stays visible and cannot be pressed, so people can see that it was searched
 - Groups arrive on their own; a slow one never holds back or reorders the others
 - Leave out records and kinds the person may not see, and say that the kind is not searched
+- Opening a record is a step in the browser history: Back goes to the record before, then to the same results
 
 ## States
 
@@ -86,3 +87,11 @@ The tabs scroll sideways. Rows keep icon, name and detail at the left, and put t
 - [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Search results page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/results-page.md): Results get their own page, with filters, sorting and a link to share.
+
+## Tested by agents, not by people
+
+- Feel: You do not have to think about where something lives. The tabs with counts answer that before you open anything.
+- Reached 8 of 8 goals, 1.3 presses on average, ease 6.5 of 7
+- Easy: One word finds a customer, their orders and a supplier; Back from a record lands on the row you opened
+- Hard: A tab with 148 items has no filter; only another word helps; On a phone the last tab is cut off until you swipe
+- Verdict: ship

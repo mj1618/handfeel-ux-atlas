@@ -4,12 +4,12 @@
 Press a button, and a short list of actions opens under it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/menus.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Three to eight actions for a record, a card or a page.
 - Avoid when: There are only one or two actions, or one of them is used all day. Make those buttons.
 - Gains: Everybody knows how it works; Takes the space of one button; Rows stay in the same place, so people learn them
-- Costs: Every action is two presses away; Actions are hidden until it is opened
+- Costs: Every action is two presses away; Actions are hidden until it is opened; Past about ten rows people have to scroll
 - Seen in: Apple platforms, as pull-down buttons, Atlassian products, as the dropdown menu, GitHub, as ActionMenu
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/short-action-list.html (add `?state=closed`, `?state=keyboard`, `?state=done`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/short-action-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/short-action-list-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Button: a word such as Actions, and a small down arrow. Three dots only where a word does not fit.
 2. Panel: 4 px under the button, 200 to 300 px wide, rounded, with a soft shadow.
-3. Row: 32 px high with a mouse, 40 px or more for a finger. Optional icon in front, optional shortcut at the right end.
+3. Row: 32 px high with a mouse, 44 px for a finger. Optional icon in front, optional shortcut at the right end.
 4. Order: most used first. Risky rows last, in red, after a divider.
 5. Optional group headings in small grey type.
 6. Optional second line under a row, to explain a choice or to say why the row is disabled.
@@ -48,7 +48,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Open: the button looks pressed.
 - Row focused: light grey, plus an outline when keys are used.
 - Row disabled: grey text, reason on a second line, for example Paid invoices are locked.
-- Done: the menu is closed and a message says what happened.
+- Done: the menu is closed and a message says what happened. Duplicate, Move and Delete offer Undo.
 
 ## Keyboard
 
@@ -60,10 +60,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Enter or Space: do it
 - Escape: close, focus back on the button
 - Tab: close and move on
+- A shortcut printed on a row does the same without going to the row
 
 ## On a phone
 
-The same menu under the button with rows of 40 px. From four rows up, use the bottom action sheet instead.
+The same menu under the button, floating over the page, with rows of 44 px. From four rows up, use the bottom action sheet instead.
 
 ## Accessibility
 
@@ -90,3 +91,11 @@ The same menu under the button with rows of 40 px. From four rows up, use the bo
 - [Split button](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/split-with-default.md) in Buttons: Press the button for the usual action, or the arrow for other versions of it.
 - [Row action with overflow menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/actions-on-the-row.md): Each row shows its main action as a button, with the rest behind three dots.
 - [Command palette with action panel](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/action-panel.md) in Launchers and command menus: Find a record, then press Cmd+K again to see everything you can do to it.
+
+## Tested by agents, not by people
+
+- Feel: Quick and dull in the best way. The button says what it holds, and the message with Undo appears right under it.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.4 of 7
+- Easy: The first press was right every time; The reason for a disabled row is read without opening anything else; Undo is next to the button that was just pressed
+- Hard: Ten rows already need a scroll; Everything takes two presses, also what is used all day
+- Verdict: ship

@@ -4,7 +4,7 @@
 Type status:unpaid and it turns into a filter chip inside the search field.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Staff who search the same records all day
 - Avoid when: People search once in a while
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Suggestions below: filters by name, or values with counts
 4. Messages for tokens that cannot be used
 5. Count and total: "9 orders, $8,637.35 in all", with Copy search
-6. The table
+6. The table; press a row to open the order in a drawer
 
 ## Flow
 
@@ -37,6 +37,8 @@ Rebuild it with the product's own components. Not tested yet.
 - The same filter twice means either value; different filters must all be true; a minus in front means not
 - A space ends a value from a fixed list. Names, dates and items may contain spaces and end with Enter or Tab
 - Plain text filters the table while you type; half a filter such as "cust" does not
+- Words followed by a filter name split by themselves: "bellbird status:unpaid" becomes two tokens
+- Leave out a text suggestion that would find nothing, so the message under the field stays visible
 - Counts beside suggestions include the tokens already there
 - Pasting "status:unpaid over:200" makes tokens. Copy search gives the same text
 - A token that cannot be used stays, marked, and is left out of the search
@@ -49,6 +51,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Typing: values with counts, best first
 - Wrong value: "Status cannot be “unpiad”. It can be unpaid, part-paid, overdue, paid or refunded. Left out for now", with Use status:unpaid
 - Nothing fits: which token to take away, and how many orders that brings back
+- Misspelt: "Nothing is spelt like that", with a button for the nearest word that does find orders
 
 ## Keyboard
 
@@ -61,7 +64,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The same field, two or three lines high. Suggestions are 44 px rows as wide as the field. Tokens are pressed rather than typed: filter, then value. Rows show customer, number, total and status.
+The same field, one to three lines high. Suggestions are 44 px rows as wide as the field. Tokens are pressed rather than typed: filter, then value. Rows show customer, number, total and status.
 
 ## Accessibility
 
@@ -86,3 +89,11 @@ The same field, two or three lines high. Suggestions are 44 px rows as wide as t
 - [Add-filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/add-a-filter.md) in Filters: One Add filter button offers every field; each condition becomes a chip you can edit.
 - [Natural-language filter](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/ask-in-words.md) in Filters: Type what you want in plain words; it becomes filters you can see and correct.
 - [Live list filter](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/narrows-the-list.md): The list below gets shorter with every letter you type.
+
+## Tested by agents, not by people
+
+- Feel: Powerful once you know it. Precise questions fit in one line, and the list of filters shows what can be asked.
+- Reached 8 of 8 goals, 1.8 presses on average, ease 5.9 of 7
+- Easy: Two conditions typed in one go left exactly 2 of 420 orders; Suggestions carry counts, so you see the answer before choosing
+- Hard: You have to know, or read, that the word is "status"; The suggestions cover the count line and the first rows while they are open
+- Verdict: ship

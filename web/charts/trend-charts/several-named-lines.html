@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-line chart with direct labels: sales by channel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); }
+  .card { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .tools .ui-segment button { white-space: nowrap; }
+  .ui-legend li::before { width: 14px; height: 3px; border-radius: 2px; }
+  .plot { position: relative; height: 300px; border-radius: var(--r-sm); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .plot > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+  .is-open { stroke-dasharray: 2 5; } .ui-chart__dot.is-open { fill: var(--surface); stroke: var(--_s, var(--c1)); stroke-dasharray: none; }
+  .was { stroke-width: 1.5; } .cross { stroke: var(--text); shape-rendering: crispEdges; }
+  .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  .ui-chart__tip { min-width: 184px; z-index: 3; } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .numbers { --max: 300px; } .numbers .ui-table td, .numbers .ui-table th { white-space: nowrap; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } .numbers { --max: 340px; } }
+
+  /* this option */
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-6); min-height: var(--h-md); } .bar p { margin: 0; color: var(--text-muted); } .bar p b { color: var(--text); font-weight: var(--fw-strong); }
+  .by { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); } .by .ui-select { width: 148px; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 160px; } .wrap[hidden] { display: none; } .plot { height: 360px; }
+  .names { position: relative; margin: 0; padding: 0; list-style: none; } .names li { position: absolute; left: 0; right: 0; top: 0; }
+  .name { display: grid; align-content: center; width: 100%; height: 40px; margin: 0; padding: 0 8px; border: 0; border-radius: var(--r-md); background: none; font: inherit; text-align: left; color: var(--text); cursor: pointer; line-height: 18px; }
+  .name span { display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); font-weight: var(--fw-medium); white-space: nowrap; } .name span::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--_s); }
+  .name small { padding-left: 16px; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .name:hover { background: var(--wash-1); } .name:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .name[aria-pressed="true"] { background: var(--wash-3); }
+  .lead { fill: none; stroke: var(--line-press); stroke-width: 1; }
+  .ui-chart__line { transition: stroke-width var(--dur-1); } .rest { stroke: var(--_g); stroke-width: 1.5; } .plot, .names { --_g: color-mix(in oklab, var(--text-muted) 38%, var(--surface)); } .names .is-quiet { --_s: var(--_g); } .names .is-quiet span { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .strong { stroke-width: 3; }
+  .pick { width: 280px; } .pick p { margin: 0 0 var(--sp-2); } .pick .ui-choices { max-height: 320px; overflow: auto; }
+  @media (max-width: 640px) { .wrap { grid-template-columns: minmax(0, 1fr) 126px; } .plot { height: 320px; } .name { height: 46px; padding: 0 0 0 6px; } .name span { white-space: normal; line-height: 15px; font-size: var(--fs-12); } .name small { font-size: var(--fs-12); } .by { width: 100%; } .by .ui-select { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section class="card" aria-labelledby="t">
+    <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div>
+      <div class="tools"><span class="ui-segment" id="view" role="group" aria-label="Show as"><button type="button" data-value="chart" aria-pressed="true">Chart</button><button type="button" data-value="table" aria-pressed="false">Table</button></span></div></header>
+    <div class="bar"><div class="by"><label for="by">Split by</label><span class="ui-select ui-select--sm"><select id="by"><option value="channel">Channel</option><option value="type">Product type</option></select></span>
+      <button class="ui-btn ui-btn--sm" type="button" id="choose" data-ui-popover="pick" hidden>Choose lines</button></div><p id="when"></p></div>
+    <div class="wrap" id="wrap"><div class="plot" id="plot" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="12"><svg aria-hidden="true"></svg></div><ul class="names" id="names" aria-label="Lines: press one to bring it out"></ul></div>
+    <div id="numbers" hidden></div>
+    <p class="foot" id="foot"></p>
+  </section>
+</main>
+<div class="ui-popover pick" id="pick" popover aria-label="Choose lines"><p class="ui-small ui-muted" id="room"></p><div class="ui-choices" id="boxes"></div></div>
+
+<script>
+  /* An online homewares shop. Net sales by day, 1 January 2024 to 28 December 2026, up to 2:40 pm on the last day.
+     Made by rule so that every option of this type adds up to the same numbers. */
+  const MON = ui.date.MONTHS, DAY1 = ui.date.fromIso('2024-01-01'), LAST = 1092; // LAST is today, still open
+  const dateOf = (i) => ui.date.addDays(DAY1, i), dayNo = (iso) => Math.round((Date.UTC(...iso.split('-').map((n, k) => (k === 1 ? n - 1 : +n))) - Date.UTC(2024, 0, 1)) / 864e5);
+  const CHANNELS = [['Online store', 1380, .17], ['Fitzroy shop', 880, -.03], ['Marketplaces', 330, .38], ['Trade customers', 350, .05], ['Phone orders', 150, -.22]];
+  const SEASON = [.88, .83, .9, .95, 1.02, .93, .9, .92, .97, 1.05, 1.34, 1.42], WEEK = [.92, 1.06, 1, .98, 1, 1.03, 1.01];
+  const daily = (() => {
+    let seed = 20261228; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const E = Object.fromEntries(['2026-05-04', '2026-06-09', '2026-06-11', '2026-07-20', '2026-07-27', '2026-09-01', '2026-10-12'].map((d) => [d, dayNo(d)]));
+    const out = CHANNELS.map(() => []), drift = CHANNELS.map(() => 0);
+    for (let i = 0; i <= LAST; i++) {
+      const d = dateOf(i), m = d.getMonth(), dd = d.getDate(), w = d.getDay(), t = i / 365, k = m + (dd - 15) / 30.4, a = Math.floor(k);
+      let s = SEASON[(a + 12) % 12] * (1 - k + a) + SEASON[(a + 13) % 12] * (k - a);
+      if (m === 11) s *= dd === 25 ? .06 : dd === 24 ? .7 : dd > 26 ? .72 : dd > 20 ? .95 : 1.04; if (m === 0 && dd < 4) s *= .7;
+      const friday = m === 10 && dd >= 23 && dd <= 30 ? (w === 5 ? 2.5 : 1.45) : 1;
+      CHANNELS.forEach(([, base, grow], c) => {
+        drift[c] = drift[c] * .93 + (rnd() - .5) * .05;
+        let v = base * (1 + grow) ** t * s * WEEK[w] * (1 + drift[c] + (rnd() - .5) * .22);
+        if (c < 3) v *= friday; if (c === 3) v *= w % 6 ? 1.4 : .05;
+        if (c === 0) { if (i >= E['2026-05-04']) v *= 1.15; if (i >= E['2026-06-09'] && i <= E['2026-06-11']) v *= .12; if (i >= E['2026-07-20'] && i < E['2026-07-27']) v *= 1.75; if (i >= E['2026-09-01'] && i < E['2026-10-12']) v *= .84; }
+        out[c].push(Math.round(i === LAST ? v * .6 : v));
+      });
+    }
+    return out;
+  })();
+  const total = daily[0].map((_, i) => daily.reduce((t, c) => t + c[i], 0));
+  const sum = (a, from = 0, to = a.length - 1) => { let t = 0; for (let i = from; i <= to; i++) t += a[i]; return t; };
+  /* The same sales by product type instead of by channel: size, yearly growth, how much summer (1) or winter (-1) matters. The parts add up to the total. */
+  const TYPES = [['Kitchenware', 21, .02, 0], ['Furniture', 17, -.1, 0], ['Bedding', 13, .06, -.35], ['Lighting', 11, .16, -.2], ['Garden', 8, .1, .7], ['Rugs', 7, -.24, -.2], ['Storage', 6, .02, .15], ['Candles and scents', 5, .34, -.15], ['Bathroom', 4.4, .03, 0], ['Children’s room', 3.4, -.02, 0], ['Outdoor cooking', 2.4, .22, .85], ['Stationery', 1.8, -.3, .1]];
+  const byType = TYPES.map(() => []);
+  total.forEach((all, i) => {
+    const w = i / 7, sun = Math.cos((i - 5) / 365 * 2 * Math.PI);
+    const part = TYPES.map(([, size, grow, warm], c) => size * (1 + grow) ** (i / 365) * (1 + warm * sun * .8) * (1 + .11 * Math.sin(w * 1.7 + c * 2.3) * Math.sin(w * .61 + c) + .05 * Math.cos(w * 2.9 + c * 5)));
+    const of = sum(part); let up = 0, was = 0; part.forEach((p, c) => { up += p; const r = Math.round(all * up / of); byType[c].push(r - was); was = r; });
+  });
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const dollars = (n) => `${n < 0 ? '−' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`, tick = (n) => (Math.abs(n) >= 1e6 ? `${n < 0 ? '−' : ''}$${Math.abs(n) / 1e6}m` : Math.abs(n) >= 1000 ? `${n < 0 ? '−' : ''}$${Math.abs(n) / 1000}k` : dollars(n));
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const short = (i, year) => { const d = dateOf(i); return `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}${year ? ` ${d.getFullYear()}` : ''}`; };
+  /* Round steps for the scale: 1, 2, 2.5 or 5 times a power of ten. */
+  function scale(hi, parts = 4) { const raw = Math.max(1, hi) / parts, m = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find((k) => k * m >= raw * .82) * m; return { step, top: Math.ceil(hi / step - .001) * step }; }
+  const line = (p) => (p.length ? `M${p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}` : '');
+  /* Reading a point: mouse, finger and arrow keys all go through here. */
+  function reader(el, { count, at, read, page = 3, start }) {
+    let i = null; const go = (v) => { if (v !== i) { i = v; read(i); } }, from = (e) => clamp(at(e.clientX - el.getBoundingClientRect().left), 0, count() - 1);
+    el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && !e.target.closest('button')) go(from(e)); });
+    el.addEventListener('pointermove', (e) => { if (!e.target.closest('button')) go(from(e)); });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); });
+    document.addEventListener('pointerdown', (e) => { if (i !== null && !el.contains(e.target)) go(null); });
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) go(i ?? start?.() ?? count() - 1); });
+    el.addEventListener('blur', () => go(null));
+    el.addEventListener('keydown', (e) => {
+      if (e.target !== el) return; const k = i ?? count() - 1, to = { ArrowLeft: k - 1, ArrowDown: k - 1, ArrowRight: k + 1, ArrowUp: k + 1, PageDown: k - page, PageUp: k + page, Home: 0, End: count() - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(clamp(to, 0, count() - 1)); } else if (e.key === 'Escape' && i !== null) { e.preventDefault(); go(null); }
+    });
+    return { get i() { return i; }, go, again: () => read(i) };
+  }
+  function placeTip(tip, x, W, html) { tip.hidden = false; tip.innerHTML = html; tip.style.top = '4px'; const w = tip.offsetWidth; tip.style.left = `${clamp(x > W / 2 ? x - w - 12 : x + 12, 0, Math.max(0, W - w))}px`; }
+  /* Chart or table: the same numbers, one press apart. */
+  function table(box, head, rows, name) {
+    box.innerHTML = `<div class="ui-tablewrap ui-tablewrap--scroll numbers" tabindex="0" role="region" aria-label="${ui.escape(name)}"><table class="ui-table ui-table--compact ui-table--sticky"><thead><tr>${head.map((h, k) => `<th scope="col" class="${k ? 'is-num' : 'is-pin'}">${ui.escape(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, k) => (k ? `<td class="is-num">${c}</td>` : `<th scope="row" class="is-pin" style="font-weight:400">${ui.escape(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+  function views(show, first) {
+    const set = (v) => { $$('#view button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === v))); show(v); };
+    $$('#view button').forEach((b) => b.addEventListener('click', () => set(b.dataset.value))); set(first);
+  }
+  const ends = [...Array(12)].map((_, m) => [dayNo(`2026-${String(m + 1).padStart(2, '0')}-01`), m === 11 ? LAST : dayNo(`2026-${String(m + 2).padStart(2, '0')}-01`) - 1]);
+  const lines = (names, days) => names.map(([name], i) => ({ name, v: ends.map(([a, b]) => sum(days[i], a, b)) })).map((s) => ({ ...s, year: sum(s.v) })).sort((a, b) => b.year - a.year);
+  const SETS = { channel: lines(CHANNELS, daily), type: lines(TYPES, byType) }, MOST = 6;
+  for (const set of Object.values(SETS)) set.slice(0, 5).forEach((s, i) => { s.c = i + 1; }); // the largest five start with a colour and a name
+  let by = ui.state === 'too-many' ? 'type' : 'channel', kept = null, over = null, seen = null, geo;
+  const plot = $('#plot'), svg = $('svg', plot), named = () => SETS[by].filter((s) => s.c), lit = () => over ?? kept;
+
+  function words() {
+    const set = SETS[by], one = set[0], all = sum(set.map((s) => s.year));
+    $('#t').textContent = by === 'channel' ? `${one.name} brings in ${Math.round(one.year / all * 100)}% of sales` : `${one.name} sells most, ${set[1].name.toLowerCase()} comes second`;
+    $('#sub').textContent = `Net sales per month by ${by === 'channel' ? 'channel' : 'product type'}, 1 January to 28 December 2026`;
+    const rest = set.length - named().length; $('#choose').hidden = by !== 'type'; $('#by').value = by;
+    $('#foot').innerHTML = `${rest ? `${rest} other product types are drawn in grey. Press one for its name. To see all ${set.length} equally well, use <a class="ui-link" href="#side-by-side">small charts side by side</a>. ` : ''}December is not over and counts up to today.`;
+    table($('#numbers'), ['Month', ...set.map((s) => s.name)], MON.map((m, i) => [`${m}${i === 11 ? ' to the 28th' : ''}`, ...set.map((s) => dollars(s.v[i]))]), 'Net sales per month');
+  }
+  function draw() {
+    const W = plot.clientWidth, H = plot.clientHeight; if (!W) return;
+    const set = SETS[by], { step, top } = scale(Math.max(...set.flatMap((s) => s.v))), phone = W < 420, L = phone ? 40 : 48, B = 28, T = 12, R = phone ? 14 : 28, slot = (W - L - R) / 11, x = (i) => L + slot * i, y = (v) => T + (H - T - B) * (1 - v / top);
+    geo = { L, slot, y, T, B, H }; let s = '';
+    for (let v = 0; v <= top; v += step) s += `<line class="${v ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${tick(v)}</text>`;
+    s += MON.map((m, i) => (phone ? i % 3 : W < 560 ? i % 2 : 0) ? '' : `<text class="ui-chart__tick" x="${x(i)}" y="${H - 6}" text-anchor="middle">${m.slice(0, 3)}</text>`).join('');
+    if (seen !== null) s += `<line class="cross" x1="${x(seen)}" x2="${x(seen)}" y1="${T}" y2="${H - B}"/>`;
+    const focus = lit(), list = [...set].sort((a, b) => (a === focus) - (b === focus) || !!a.c - !!b.c);
+    list.forEach((d) => {
+      const p = d.v.map((v, i) => [x(i), y(v)]), on = focus ? d === focus : d.c, cls = `ui-chart__line ${on ? `ui-s${d.c || 0}${d === focus ? ' strong' : ''}` : 'rest'}`, st = on && !d.c ? ' style="stroke:var(--text)"' : '';
+      s += `<path class="${cls}"${st} d="${line(p.slice(0, 11))}"/><path class="${cls} is-open"${st} d="${line(p.slice(10))}"/>`;
+      if (on && seen !== null) s += `<circle class="ui-chart__dot ui-s${d.c || 0}" cx="${x(seen)}" cy="${p[seen][1]}" r="5"/>`;
+    });
+
+    /* Names sit at the height of their line's end, pushed apart so that none covers another. */
+    const box = $('#names'), tall = innerWidth <= 640 ? 46 : 40, shown = [...named()]; if (focus && !focus.c) shown.push(focus);
+    const at = shown.map((d) => ({ d, want: y(d.v[11]) - tall / 2 })).sort((a, b) => a.want - b.want); let low = 0;
+    at.forEach((a) => { a.top = Math.max(a.want, low); low = a.top + tall; }); let high = H - B + 20; for (const a of [...at].reverse()) { a.top = Math.min(a.top, high - tall); high = a.top; }
+    if (R > 8) s += at.map((a) => `<path class="lead" d="M${x(11) + 4} ${y(a.d.v[11])}L${W - R / 2} ${y(a.d.v[11])}L${W + 4} ${a.top + (tall / 2)}"/>`).join('');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+    const i = seen ?? 11, had = document.activeElement?.dataset?.n;
+    box.innerHTML = at.map((a) => `<li style="transform:translateY(${a.top.toFixed(1)}px)"><button type="button" class="name ui-s${a.d.c || 0}${focus && a.d !== focus ? ' is-quiet' : ''}" ${a.d === focus && !a.d.c ? 'style="--_s:var(--text)" ' : ''}data-n="${ui.escape(a.d.name)}" aria-pressed="${a.d === kept}"><span>${ui.escape(a.d.name)}</span><small>${dollars(a.d.v[i])}</small></button></li>`).join('');
+    if (had) $$('.name', box).find((b) => b.dataset.n === had)?.focus();
+    $('#when').innerHTML = `<b>${MON[i]}</b>${i === 11 ? ' so far, 1 to 28' : ''}${kept ? `. ${ui.escape(kept.name)} brought out` : ''}`;
+    plot.setAttribute('aria-label', `Net sales per month by ${by === 'channel' ? 'channel' : 'product type'}`); plot.setAttribute('aria-valuenow', i + 1);
+    plot.setAttribute('aria-valuetext', `${MON[i]}${i === 11 ? ' so far' : ''}: ${(focus ? [focus] : [...named()].sort((a, b) => b.v[i] - a.v[i])).map((d) => `${d.name} ${dollars(d.v[i])}`).join(', ')}`);
+  }
+  function boxes() {
+    const used = named().length, full = used >= MOST; $('#room').textContent = full ? `${MOST} of ${MOST} named. Untick one to name another.` : `${used} of ${MOST} named. The rest stay grey.`;
+    $('#boxes').innerHTML = SETS[by].map((s, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-i="${i}"${s.c ? ' checked' : ''}${full && !s.c || used === 1 && s.c ? ' disabled' : ''}><span>${ui.escape(s.name)}</span></label>`).join('');
+  }
+  $('#boxes').addEventListener('change', (e) => {
+    const s = SETS[by][e.target.dataset.i], k = e.target.dataset.i;
+    if (s.c) { s.c = 0; if (kept === s) kept = null; } else s.c = [1, 2, 3, 4, 5, 6].find((c) => !named().some((d) => d.c === c));
+    boxes(); $(`#boxes [data-i="${k}"]`).focus(); words(); draw();
+  });
+  const point = reader(plot, { count: () => 12, at: (px) => Math.round((px - geo.L) / geo.slot), read: (i) => { seen = i; if (i === null) over = null; draw(); } });
+  /* The line nearest to the pointer comes out; a press keeps it. */
+  const nearest = (e) => { const r = plot.getBoundingClientRect(), i = clamp(Math.round((e.clientX - r.left - geo.L) / geo.slot), 0, 11), v = SETS[by].map((s) => [s, Math.abs(geo.y(s.v[i]) - (e.clientY - r.top))]).sort((a, b) => a[1] - b[1])[0]; return v[1] < 22 ? v[0] : null; };
+  plot.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !kept) { const o = nearest(e); if (o !== over) { over = o; draw(); } } });
+  plot.addEventListener('click', (e) => { const o = nearest(e); if (o || kept) keep(o && o !== kept ? o : null); });
+  const keep = (s) => { kept = s; over = null; draw(); ui.say(s ? `${s.name} brought out` : 'All lines'); };
+  $('#names').addEventListener('click', (e) => { const b = e.target.closest('.name'); if (b) { const s = SETS[by].find((d) => d.name === b.dataset.n); keep(s === kept ? null : s); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && kept && !$('#pick').matches(':popover-open')) keep(null); });
+  $('#by').addEventListener('change', (e) => { by = e.target.value; kept = over = null; words(); boxes(); draw(); });
+  $('#foot').addEventListener('click', (e) => { if (e.target.closest('a')) { e.preventDefault(); ui.toast('Opens the same figures as twelve small charts'); } });
+  if (ui.state === 'one-in-focus') kept = SETS.channel.find((s) => s.name === 'Marketplaces');
+  words(); boxes();
+  views((v) => { $('#wrap').hidden = v !== 'chart'; $('#numbers').hidden = v === 'chart'; draw(); }, ui.state === 'table' ? 'table' : 'chart');
+  new ResizeObserver(draw).observe(plot);
+  if (ui.state === 'point-read') point.go(10);
+</script>
+</body>
+</html>

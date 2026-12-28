@@ -283,7 +283,8 @@
   document.addEventListener('submit', (e) => {
     const f = e.target.closest('.reply'); if (!f) return; e.preventDefault();
     const t = $('textarea', f), text = t.value.trim(), id = f.dataset.id; if (!text) { $('.ui-error', f).hidden = false; t.focus(); return; }
-    const also = e.submitter?.value === 'also'; t.blur(); DO.send(id, text, also); hooks.afterSend?.(id, also); if (also) hooks.gone?.([id], 'archive'); render();
+    const also = (e.submitter ?? $('button[value]', f))?.value === 'also'; // from the keyboard there is no button: take the main one
+    t.blur(); DO.send(id, text, also); hooks.afterSend?.(id, also); if (also) hooks.gone?.([id], 'archive'); render();
   });
 
   /* ---- keys: single letters, never while typing or while something floats on top ---- */

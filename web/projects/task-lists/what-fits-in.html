@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint planning from the backlog</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+  h1:focus { outline: 0; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .late { color: var(--bad); }
+  .ui-menu__item > .ui-avatar { flex: none; }
+
+  .ui-crumbs a, .ui-crumbs button, .ui-dl a, .side a.ui-link { padding-block: 2px; display: inline-block; }
+  #page { gap: var(--sp-5); max-width: 1344px; margin-inline: auto; width: 100%; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--sp-10); align-items: start; }
+  .pane { min-width: 0; position: relative; } .pane__head { display: flex; align-items: center; gap: var(--sp-3); min-height: 36px; } .pane__head h1, .pane__head h2 { font: var(--fw-strong) var(--fs-20)/28px var(--font-display); letter-spacing: -.012em; margin-right: auto; } .pane__head h2 small { display: block; }
+  .load { min-height: 124px; padding: var(--sp-2) 0 var(--sp-4); display: grid; gap: var(--sp-3); align-content: start; }
+  .load p { color: var(--text-muted); max-width: 52ch; }
+  .sum { display: flex; align-items: baseline; gap: 6px var(--sp-3); flex-wrap: wrap; } .sum b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .sum span { color: var(--text-muted); } .sum .over { color: var(--bad); font-weight: var(--fw-medium); }
+  .bar { position: relative; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; } .bar i { position: absolute; inset: 0 auto 0 0; background: var(--primary); transition: width var(--dur-2) var(--ease-out); } .bar .x { background: var(--bad); left: auto; border-left: 2px solid var(--surface); } .bar .g { background: color-mix(in oklab, var(--primary) 35%, var(--surface-2)); }
+  .who { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); } .who li { display: grid; gap: 4px; min-width: 0; } .who div { display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); white-space: nowrap; } .who div span:last-child { margin-left: auto; color: var(--text-muted); font-variant-numeric: tabular-nums; } .who .over span:last-child { color: var(--bad); font-weight: var(--fw-medium); } .who .bar { height: 4px; border-radius: 2px; }
+  .col { border-top: 1px solid var(--line-press); min-height: 320px; padding-bottom: 60px; } .col.is-over { background: var(--wash-accent); box-shadow: 0 0 0 8px var(--wash-accent); border-radius: 1px; }
+  .c { display: grid; grid-template-columns: 20px 20px minmax(0, 1fr) 72px 36px; gap: 0 var(--sp-2); align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); background: var(--surface); } .c.is-new { animation: fresh 1.6s ease-out; } @keyframes fresh { 0%, 40% { background: var(--wash-accent); } } .is-over .c { background: none; }
+  .c__t { padding: 6px 0; line-height: 20px; overflow-wrap: anywhere; } .c__t small { color: var(--text-muted); font-size: var(--fs-13); } .c__who { padding: 0; border: 0; background: none; width: 24px; height: 28px; display: grid; place-items: center; cursor: pointer; border-radius: var(--r-sm); margin-left: -2px; } .c__who:hover { background: var(--wash-2); }
+  .c__d { justify-self: end; min-height: 28px; padding: 0 6px; border: 1px solid transparent; border-radius: var(--r-sm); background: none; color: var(--text-muted); font-size: var(--fs-13); cursor: pointer; white-space: nowrap; font-variant-numeric: tabular-nums; } .c__d:is(:hover, [aria-expanded="true"]) { border-color: var(--line-press); color: var(--text); } .c__d.no { color: var(--warn); }
+  .grip { display: grid; place-items: center; width: 20px; height: 32px; padding: 0; border: 0; background: none; color: var(--line-field); cursor: grab; touch-action: none; } .c:hover .grip { color: var(--text-muted); }
+  .c.is-held { opacity: .35; } .ghost { position: fixed; z-index: 9; pointer-events: none; box-shadow: var(--shadow); border-radius: var(--r-md); border: 0; padding-right: 8px; background: var(--surface-float); }
+  .line { position: absolute; left: 0; right: 0; height: 2px; background: var(--accent); z-index: 3; pointer-events: none; }
+  .none { display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px dashed var(--line-field); border-radius: 50%; }
+  .hint { padding: var(--sp-8) var(--sp-4); text-align: center; color: var(--text-muted); } .hint b { display: block; color: var(--text); }
+  .tip .ui-btn { white-space: nowrap; }
+  .tabs { display: none; } .phone { display: none; }
+  @media (max-width: 860px) {
+    .two { grid-template-columns: minmax(0, 1fr); } .tabs { display: flex; } .tabs button { flex: 1; } #page[data-at="pool"] #sprint, #page[data-at="sprint"] #pool { display: none; } #pool .load { min-height: 0; } #pool .load p { padding-bottom: 0; }
+    .who { grid-template-columns: 1fr 1fr; gap: var(--sp-3) var(--sp-5); } .c { grid-template-columns: 24px minmax(0, 1fr) auto 44px; min-height: 60px; } .grip { display: none; } .c__who { height: 44px; width: 28px; } .c__d { min-height: 44px; } #page { padding-bottom: 120px; gap: var(--sp-4); }
+    .phone { position: fixed; z-index: 4; inset: auto 0 0; display: grid; gap: 8px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line-press); } #page[data-at="sprint"] ~ .phone .bar, #page[data-at="sprint"] ~ .phone .sum { display: none; } #page[data-at="pool"] ~ .phone .ui-btn { display: none; } #sprint .pane__head > .ui-btn { display: none; }
+    .is-started ~ .phone { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page" id="page" data-at="pool">
+  <span class="ui-segment tabs" id="tabs" role="group" aria-label="Show"><button value="pool" aria-pressed="true">Backlog</button><button value="sprint" aria-pressed="false">Next sprint</button></span>
+  <div class="two">
+    <section class="pane" id="pool" aria-labelledby="h-pool"><div class="pane__head"><h1 id="h-pool">Backlog</h1></div><div class="load"><p>The most important task is on top. Add from the top until the sprint is full.</p></div><div class="col" data-col="pool"></div></section>
+    <section class="pane" id="sprint" aria-labelledby="h-sprint"><div class="pane__head"><h2 id="h-sprint">Sprint 7, 4 to 15 January</h2><button class="ui-btn ui-btn--primary" data-act="start">Start sprint</button></div><div class="load" id="load"></div><div class="col" data-col="sprint"></div></section>
+  </div>
+</main>
+<div class="phone" id="phone"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="go"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Start sprint 7?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="go-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep planning</button><button class="ui-btn ui-btn--primary" data-act="really" id="go-y"></button></div></dialog>
+<script>
+{
+  /* ---- the same team in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, D = ui.date;
+  const NOW = D.iso(D.today()), WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const gap = (s) => Math.round((D.fromIso(s) - D.today()) / 864e5);
+  const plus = (n, from = NOW) => D.iso(D.addDays(D.fromIso(from), n));
+  const day = (s) => { const d = D.fromIso(s); return `${WEEK[d.getDay()]} ${D.text(d, false)}`; };
+  const when = (s) => (s ? { 0: 'Today', 1: 'Tomorrow', '-1': 'Yesterday' }[gap(s)] ?? day(s) : 'No date');
+  const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+  const PEOPLE = {
+    hannah: ['Hannah Reid', 'HR', 1], marcus: ['Marcus Bell', 'MB', 2], daniel: ['Daniel Okafor', 'DO', 3], grace: ['Grace Lin', 'GL', 4],
+    priya: ['Priya Nair', 'PN', 5], aisha: ['Aisha Rahman', 'AR', 6], tom: ['Tom Becker', 'TB', 2], alex: ['Alexander Papadopoulos-Winter', 'AP', 1]
+  };
+  const ME = 'hannah', full = (p) => (p ? PEOPLE[p][0] : 'Nobody'), first = (p) => (p === ME ? 'You' : full(p).split(' ')[0]);
+  const face = (p, size = 'xs', named) => (p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}"${named ? ` role="img" aria-label="${h(full(p))}"` : ' aria-hidden="true"'}>${PEOPLE[p][1]}</span>` : '');
+  /* Draw again without losing the focus: every control has a data-k that stays the same. */
+  const keep = (draw) => { const k = document.activeElement?.dataset?.k; draw(); if (k && document.activeElement?.dataset?.k !== k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); };
+  /* ---- menus that are filled when they open: <button data-fill="due" data-id="4"> ---- */
+  const MENU = {};
+  const item = (act, v, text, o = {}) => `<button class="ui-menu__item${o.danger ? ' ui-menu__item--danger' : ''}"${o.on === undefined ? '' : ` role="menuitemradio" aria-checked="${o.on}"`}${o.sub ? ` data-ui-menu="${o.sub}"` : ` data-act="${act}" data-v="${h(v)}"`}>${o.lead ?? (o.icon ? icon(o.icon) : o.on === undefined ? '' : icon('check'))}<span>${h(text)}</span>${o.end ? `<kbd>${h(o.end)}</kbd>` : ''}${o.lead && o.on ? icon('check', 'sm') : ''}</button>`;
+  let menuN = 0, wasOpen = null;
+  const fill = (by) => {
+    for (const old of $$('.float')) if (!old.matches(':popover-open')) old.replaceWith();
+    const m = document.createElement('div'); m.id = `float-${++menuN}`; m.className = 'ui-menu ui-menu--sheet float'; m.dataset.id = by.dataset.id ?? '';
+    m.setAttribute('popover', 'auto'); m.setAttribute('aria-label', by.getAttribute('aria-label') ?? 'Choose'); m.innerHTML = MENU[by.dataset.fill](by.dataset.id, m.id); document.body.append(m); by.dataset.uiMenu = m.id;
+  };
+  addEventListener('pointerdown', () => { wasOpen = $('.float:popover-open')?.id; }, true);
+  addEventListener('click', (e) => { const by = e.target.closest?.('[data-fill]'); if (by && !(e.detail && wasOpen && by.dataset.uiMenu === wasOpen)) fill(by); }, true);
+  addEventListener('keydown', (e) => { const by = e.target.closest?.('[data-fill]'); if (by && /^Arrow(Up|Down)$/.test(e.key) && !e.altKey && !by.closest('[role="grid"]')) { e.stopPropagation(); e.preventDefault(); by.click(); } }, true);
+  /* a choice draws the list again, so give the focus back to the new copy of the button */
+  addEventListener('click', (e) => { const m = e.target.closest?.('.float'), k = m && $(`[data-ui-menu="${m.id}"]`)?.dataset.k; if (k) setTimeout(() => { if (document.activeElement === document.body) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true, focusVisible: !e.detail }); }, 40); }, true);
+  /* a calendar under a button */
+  function pickDay(by, value, done) {
+    const p = document.createElement('div'); p.className = 'ui-popover'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Choose a date');
+    p.innerHTML = `<div class="ui-cal" data-ui-calendar data-value="${value ?? ''}" data-min="${NOW}"></div>`; document.body.append(p); ui.enhance(p); ui.show(p, by);
+    p.addEventListener('toggle', (e) => { if (e.newState === 'closed') p.replaceWith(); });
+    p.addEventListener('ui:change', (e) => { ui.hide(p); by.focus({ preventScroll: true }); done(e.detail.value); });
+    $('.ui-cal__day[tabindex="0"]', p)?.focus({ focusVisible: false });
+  }
+  const dayItems = (due) => [[0, 'Today'], [1, 'Tomorrow'], [4, 'Friday'], [7, 'Next Monday']].map(([n, t]) => item('due', plus(n), t, { on: plus(n) === due, end: day(plus(n)) })).join('')
+    + `<div class="ui-menu__sep"></div>${item('pick-day', '', 'Pick a date', { icon: 'calendar' })}${due ? item('due', '', 'No date', { icon: 'x' }) : ''}`;
+  const whoItems = (who, list = Object.keys(PEOPLE)) => list.map((p) => item('who', p, `${full(p)}${p === ME ? ' (you)' : ''}`, { on: p === who, lead: face(p) })).join('') + `<div class="ui-menu__sep"></div>${item('who', '', 'Nobody', { icon: 'x' })}`;
+
+  const S = ui.state, ROOM = { marcus: [4, '2 days off'], tom: [6, ''], priya: [3, 'part-time'], aisha: [5, ''] }, CREW = Object.keys(ROOM), ALL = CREW.reduce((s, p) => s + ROOM[p][0], 0);
+  let id = 0; const T = (title, who, days, o = {}) => ({ id: ++id, title, who, days, ...o });
+  let pool = [], sprint = [], started = false, fresh = 0;
+  const carry = T('Set up card payments', 'marcus', 2, { old: true }), names = [T('Test ordering with a discount code', 'aisha', 2), T('Page for a payment that fails', 'priya', 2), T('Delivery prices for islands and remote areas', 'tom', 3), T('Order confirmation email', 'marcus', 1), T('Check the site with a screen reader', 'aisha', 2),
+    T('Search that forgives spelling mistakes', 'tom', 3), T('Product page on small phones', 'tom', 2), T('Refund part of an order', 'marcus', 2), T('Load test with 2,000 visitors at once', '', 0), T('Show how many are left in stock', 'tom', 3), T('Photos open large when pressed, and can be swiped on a phone', 'priya', 1), T('Gift cards', 'marcus', 5), T('Let customers save a basket as a list', '', 3), T('Reviews by customers', '', 8)];
+  const n = { default: 6, 'too-much': 9, 'nothing-planned': 0, 'one-person-over': 5, started: 6 }[S] ?? 6;
+  sprint = S === 'nothing-planned' ? [] : [carry, ...names.slice(0, n)]; pool = S === 'nothing-planned' ? [carry, ...names] : names.slice(n);
+  if (S === 'default' || S === 'started') { sprint = [carry, ...names.slice(0, 5), names[6]]; pool = [names[5], ...names.slice(7)]; }
+  if (S === 'one-person-over') { sprint = [carry, names[0], names[3], names[1], names[7]]; pool = names.filter((t) => !sprint.includes(t)); }
+  if (S === 'started') started = true;
+  const lists = { pool: () => pool, sprint: () => sprint }, find = (x) => pool.find((t) => t.id === +x) ?? sprint.find((t) => t.id === +x), days = (x) => (x === .5 ? 'Half a day' : many(x, 'day'));
+  const total = (l = sprint) => l.reduce((s, t) => s + t.days, 0), of = (p) => total(sprint.filter((t) => t.who === p));
+  const bar = (used, room, plus = 0) => { const top = Math.max(room, used + plus) || 1, over = Math.max(0, used - room); return `<div class="bar" aria-hidden="true">${plus ? `<i class="g" style="width:${(used + plus) / top * 100}%"></i>` : ''}<i style="width:${Math.min(used, room) / top * 100}%"></i>${over ? `<i class="x" style="right:0;width:${over / top * 100}%"></i>` : ''}</div>`; };
+  /* what to put back: from the bottom of the plan, the smallest set that makes it fit */
+  function tooMuch() {
+    const over = total() - ALL; if (over > 0) { const back = []; let left = over; for (const t of [...sprint].reverse()) { if (left <= 0) break; if (t.old || !t.days) continue; back.push(t); left -= t.days; } for (const t of [...back]) if (total(back) - t.days >= over) back.splice(back.indexOf(t), 1); return { text: `Put back ${back.map((t) => `“${t.title}”`).join(' and ')} and it fits.`, button: `Put ${back.length > 1 ? 'them' : 'it'} back`, back }; }
+    const p = CREW.find((x) => of(x) > ROOM[x][0]); if (!p) return null;
+    const t = [...sprint].reverse().find((x) => x.who === p && !x.old), other = t && CREW.find((x) => ROOM[x][0] - of(x) >= t.days); return { text: `The sprint fits, but ${first(p)} has ${many(of(p) - ROOM[p][0], 'day')} too many.${other ? ` ${first(other)} has room for “${t.title}”.` : ''}`, button: other ? `Give it to ${first(other)}` : '', give: other && [t, other] };
+  }
+  const sumText = (extra = 0) => { const u = total() + extra, o = u - ALL, q = sprint.filter((t) => !t.days).length; return `<div class="sum"><b>${u} of ${ALL} days</b>${o > 0 ? `<span class="over">${many(o, 'day')} too many</span>` : `<span>${o ? `${many(-o, 'day')} free` : 'Full'}</span>`}${q ? `<span>${q} without an estimate</span>` : ''}</div>`; };
+  const row = (t, col) => `<li class="c${fresh === t.id ? ' is-new' : ''}" data-id="${t.id}">${started && col === 'sprint' ? `<span></span>` : `<button class="grip" tabindex="-1" aria-hidden="true">${icon('grip', 'sm')}</button>`}<button class="c__who" data-fill="who" data-ui-menu="x" data-id="${t.id}" data-k="w${t.id}" aria-label="${t.who ? `Given to ${h(full(t.who))}` : 'Nobody yet'}. Change">${t.who ? face(t.who) : '<span class="none"></span>'}</button><span class="c__t">${h(t.title)}${t.old ? '<br><small>Left over from sprint 6</small>' : ''}</span>
+    <button class="c__d${t.days ? '' : ' no'}" data-fill="days" data-ui-menu="x" data-ui-align="end" data-id="${t.id}" data-k="d${t.id}" aria-label="${t.days ? days(t.days) : 'No estimate'}. Change">${t.days ? days(t.days) : 'Estimate'}</button>
+    ${started ? '<span></span>' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-act="move" data-v="${t.id}" data-k="m${t.id}" aria-label="${col === 'pool' ? 'Add to the sprint' : 'Put back'}: ${h(t.title)}" title="${col === 'pool' ? 'Add to the sprint' : 'Put back'}">${icon(col === 'pool' ? 'plus' : 'x')}</button>`}</li>`;
+  function load(extra) {
+    const w = started ? null : tooMuch();
+    $('#load').innerHTML = `${sumText(extra?.days)}${bar(total(), ALL, extra?.days)}<ul class="who">${CREW.map((p) => { const u = of(p) + (extra?.who === p ? extra.days : 0), r = ROOM[p][0]; return `<li class="${u > r ? 'over' : ''}"${ROOM[p][1] ? ` title="${ROOM[p][1]}"` : ''}><div>${face(p)}<span>${first(p)}</span><span>${u}/${r}</span></div>${bar(of(p), r, extra?.who === p ? extra.days : 0)}</li>`; }).join('')}</ul>${w && !extra ? `<div class="ui-alert ui-alert--warn tip">${icon('alert')}<div class="ui-alert__body"><p>${h(w.text)}</p></div>${w.button ? `<button class="ui-btn ui-btn--sm" data-act="fix" data-k="fix">${w.button}</button>` : ''}</div>` : ''}`;
+    $('#phone').innerHTML = `${sumText()}${bar(total(), ALL)}<button class="ui-btn ui-btn--primary ui-btn--lg" data-act="start"${sprint.length ? '' : ' disabled'}>Start sprint</button>`;
+  }
+  function paint() {
+    keep(() => {
+      for (const c of ['pool', 'sprint']) $(`[data-col="${c}"]`).innerHTML = lists[c]().length ? `<ul>${lists[c]().map((t) => row(t, c)).join('')}</ul>` : c === 'sprint' ? '<p class="hint"><b>Nothing planned yet</b>Press the plus beside a task, or drag it here.</p>' : '<p class="hint"><b>The backlog is empty</b>Every task is in the sprint.</p>';
+      load();
+    });
+    $('#page').classList.toggle('is-started', started); const b = $('#sprint .pane__head .ui-btn'); b.textContent = started ? 'Change the plan' : 'Start sprint'; b.className = `ui-btn${started ? '' : ' ui-btn--primary'}`; b.dataset.act = started ? 'change' : 'start'; b.disabled = !sprint.length;
+    const t = $$('#tabs button'); t[0].textContent = `Backlog, ${pool.length}`; t[1].textContent = `Sprint 7, ${sprint.length}`; fresh = 0;
+  }
+  const say = () => { const o = total() - ALL; ui.say(`${total()} of ${ALL} days${o > 0 ? `, ${o} too many` : ''}`); };
+  function move(t, to, at) { const from = pool.includes(t) ? pool : sprint, i = from.indexOf(t), target = lists[to](); from.splice(i, 1); target.splice(at ?? (to === 'pool' ? 0 : target.length), 0, t); fresh = t.id; paint(); say(); return from[Math.min(i, from.length - 1)]; }
+  MENU.who = (n) => whoItems(find(n).who, CREW);
+  MENU.days = (n) => [.5, 1, 2, 3, 5, 8].map((d) => item('days', d, days(d), { on: find(n).days === d })).join('') + `<div class="ui-menu__sep"></div>${item('days', 0, 'No estimate yet', { icon: 'x' })}`;
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act, v = b.dataset.v, t = find(b.closest('.float')?.dataset.id);
+    if (a === 'who') { t.who = v; paint(); say(); } if (a === 'days') { t.days = +v; paint(); say(); }
+    if (a === 'move') { const x = find(v), next = move(x, pool.includes(x) ? 'sprint' : 'pool'); $(`[data-k="m${next?.id}"]`)?.focus({ preventScroll: true, focusVisible: !e.detail }); if (innerWidth <= 860) toast(sprint.includes(x) ? 'Added to the sprint' : 'Back in the backlog', { action: 'Undo', ms: 3500, onAction: () => move(x, sprint.includes(x) ? 'pool' : 'sprint') }); }
+    if (a === 'fix') { const w = tooMuch(), was = [[...pool], [...sprint]], who = w.give?.[0].who; if (w.back) { sprint = sprint.filter((x) => !w.back.includes(x)); pool = [...sort(w.back), ...pool]; } else w.give[0].who = w.give[1]; paint(); say(); ($('[data-k="fix"]') ?? $('#sprint .pane__head .ui-btn')).focus({ preventScroll: true, focusVisible: !e.detail }); toast(w.back ? 'Back in the backlog, on top' : `Given to ${full(w.give[1])}`, { action: 'Undo', onAction: () => { [pool, sprint] = was; if (w.give) w.give[0].who = who; paint(); } }); }
+    if (a === 'start') { const o = total() - ALL, q = sprint.filter((x) => !x.days).length; $('#go-b').innerHTML = `<p>${many(sprint.length, 'task')}, ${total()} of ${ALL} days, from Monday 4 to Friday 15 January. Everybody with a task in it is told.</p>${o > 0 ? `<div class="ui-alert ui-alert--warn" style="margin-top:16px">${icon('alert')}<div class="ui-alert__body"><p>This is ${many(o, 'day')} more than the team has. In sprint 6 two tasks were left over.</p></div></div>` : q ? `<p class="ui-muted" style="margin-top:8px">${many(q, 'task')} without an estimate.</p>` : ''}`; $('#go-y').textContent = o > 0 ? 'Start anyway' : 'Start sprint'; ui.open('go', b); }
+    if (a === 'really') { ui.close('go'); started = true; paint(); toast('Sprint 7 starts on Monday 4 January', { action: 'Undo', onAction: () => { started = false; paint(); } }); }
+    if (a === 'change') { started = false; paint(); }
+  });
+  const sort = (l) => [...l].sort((x, y) => x.id - y.id);
+  $('#tabs').addEventListener('ui:change', () => { $('#page').dataset.at = $('#tabs [aria-pressed="true"]').value; scrollTo(0, 0); });
+  /* Alt and the arrows: up and down change the order, left and right the list */
+  document.addEventListener('keydown', (e) => { const c = e.target.closest?.('.c'); if (!c || !e.altKey || !/^Arrow/.test(e.key) || started) return; const t = find(c.dataset.id), here = pool.includes(t) ? 'pool' : 'sprint', l = lists[here](), i = l.indexOf(t), k = e.target.dataset.k; e.preventDefault(); if (e.key === 'ArrowRight' && here === 'pool') move(t, 'sprint'); else if (e.key === 'ArrowLeft' && here === 'sprint') move(t, 'pool'); else if (e.key === 'ArrowUp' && i) move(t, here, i - 1); else if (e.key === 'ArrowDown' && i < l.length - 1) move(t, here, i + 1); $(`[data-k="${k}"]`)?.focus(); });
+
+  /* Drag by the grip. While it hangs over the sprint, the bars show what the load would be. */
+  document.addEventListener('pointerdown', (e) => {
+    const g = e.target.closest('.grip'); if (!g || e.button) return; e.preventDefault(); const c = g.closest('.c'), t = find(c.dataset.id), r = c.getBoundingClientRect(), ghost = c.cloneNode(true), line = document.createElement('div'); let to = null;
+    ghost.classList.add('ghost'); ghost.style.width = `${r.width}px`; ghost.setAttribute('aria-hidden', 'true'); $$('[data-k]', ghost).forEach((x) => x.removeAttribute('data-k')); line.className = 'line'; c.classList.add('is-held'); document.body.append(ghost);
+    const put = (m) => { ghost.style.left = `${r.left + m.clientX - e.clientX}px`; ghost.style.top = `${r.top + m.clientY - e.clientY}px`; }; put(e);
+    const on = (m) => {
+      put(m); const col = $$('.col').find((x) => { const b = x.getBoundingClientRect(); return m.clientX > b.left - 20 && m.clientX < b.right + 20; }), was = to?.col; to = null; $$('.col').forEach((x) => x.classList.toggle('is-over', x === col && !x.contains(c)));
+      if (!col) line.replaceWith(); else { const rows = $$('.c', col).filter((x) => x !== c), k = rows.findIndex((x) => { const b = x.getBoundingClientRect(); return m.clientY < b.top + b.height / 2; }), at = k < 0 ? rows.length : k; to = { col: col.dataset.col, at }; const p = col.closest('.pane').getBoundingClientRect(); line.style.top = `${(rows[at] ? rows[at].getBoundingClientRect().top : rows.length ? rows.at(-1).getBoundingClientRect().bottom : col.getBoundingClientRect().top) - p.top - 1}px`; col.closest('.pane').append(line); }
+      if (to?.col !== was) load(pool.includes(t) && to?.col === 'sprint' ? t : null);
+    };
+    const end = (ok) => { removeEventListener('pointermove', on); removeEventListener('pointerup', up); removeEventListener('pointercancel', no); removeEventListener('keydown', esc, true); ghost.replaceWith(); line.replaceWith(); $$('.col').forEach((x) => x.classList.remove('is-over')); if (ok && to) move(t, to.col, to.at); else paint(); };
+    const up = () => end(true), no = () => end(false), esc = (k) => { if (k.key === 'Escape') { k.preventDefault(); end(false); } };
+    addEventListener('pointermove', on); addEventListener('pointerup', up); addEventListener('pointercancel', no); addEventListener('keydown', esc, true);
+  });
+  if (S !== 'default') { $('#page').dataset.at = 'sprint'; $$('#tabs button').forEach((b) => b.setAttribute('aria-pressed', b.value === 'sprint')); }
+  paint();
+}
+</script>
+</body>
+</html>

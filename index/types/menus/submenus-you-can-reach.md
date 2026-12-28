@@ -4,12 +4,12 @@
 Some rows open a second menu to the side, such as Move to or Export as.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/menus.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Desktop tools with ten to twenty-five actions in clear groups.
 - Avoid when: Most people are on touch, or a third level is needed. Use a dialog or a search instead.
 - Gains: The first level stays short; Choices such as status or format sit next to their action
-- Costs: What is in a group has to be guessed or tried; Hard to aim at for some people; The most work of all menus to build well
+- Costs: What is in a group has to be guessed or tried. On a phone, looking into three groups took six presses; Hard to aim at for some people; The most work of all menus to build well
 - Seen in: Google Drive, where Move is inside Organize, React Aria and Floating UI, as ready-made behaviour
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/submenus-you-can-reach.html (add `?state=open`, `?state=submenu`, `?state=diagonal`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/submenus-you-can-reach.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/submenus-you-can-reach-phone.jpg)
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Press Actions.
 2. Rest on Mark as. After 80 ms its submenu opens.
 3. Move diagonally to Paid. The pointer crosses Export as on the way, and nothing closes.
-4. Press Paid. Both levels close, the status changes, and a message offers Undo.
+4. Press Paid. Both levels close, the status changes, and a message offers Undo. Move to works the same way.
 
 ## Behaviour
 
@@ -45,7 +45,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Open: first level only.
 - Submenu: its row stays highlighted.
 - Diagonal: the demo draws the triangle, to show how it works.
-- Current choice: a tick. Choosing it again changes nothing.
+- Current choice: a tick. Choosing it again changes nothing. A chosen project is also shown beside the button.
+- Disabled rows: on a paid invoice Edit says Paid invoices are locked, Void says Refund the payment first.
 
 ## Keyboard
 
@@ -83,3 +84,12 @@ The menu is a sheet from the bottom. A row with an arrow slides its rows over th
 - [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md): Press a button, and a short list of actions opens under it.
 - [Searchable menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/with-search-inside.md): A search field on top of the menu. Type a few letters, press Enter.
 - [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+
+## Tested by agents, not by people
+
+- Feel: Tidy at first sight and steady under the pointer, but half of it stays unseen until each group is opened.
+- Reached 10 of 10 goals, 2.3 presses on average, ease 5.9 of 7
+- Easy: A diagonal move across Export as kept Mark as open; Letters and arrow keys reach any row quickly; Escape goes back one level at a time
+- Hard: On a phone six presses to see everything; Guessing which group holds the thing
+- Still open: A desktop pattern: on touch every grouped action costs one more press.
+- Verdict: ship-with-caveats

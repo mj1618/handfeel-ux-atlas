@@ -24,30 +24,31 @@
   .run:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-field); }
 
   /* The window. Not modal: no veil, and the page stays in use. */
-  .win { position: fixed; z-index: 20; width: 400px; max-height: calc(100dvh - 32px); margin: 0; inset: auto; }
+  .win { position: fixed; z-index: 20; outline: 1px solid var(--line); width: 400px; max-height: calc(100dvh - 32px); margin: 0; inset: auto; }
   .win__bar { display: flex; align-items: center; gap: 2px; height: 44px; padding: 0 6px 0 var(--sp-4); border-bottom: 1px solid var(--line); cursor: grab; touch-action: none; user-select: none; }
   .win__bar h2 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .win__bar h2 > span { font-weight: var(--fw-regular); color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .win.is-held { transition: none; } .win.is-held .win__bar { cursor: grabbing; }
   .win.is-small .win__bar { border-bottom-color: transparent; } .win.is-small .win__body { display: none; }
+  .ui-toasts { bottom: var(--lift, var(--sp-6)); transition: bottom var(--dur-2, .2s) var(--ease-out); }
   .msg { display: grid; }
   .to { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 44px; padding: 7px var(--sp-4); border-bottom: 1px solid var(--line); max-height: 112px; overflow-y: auto; } .to > span:first-child { color: var(--text-muted); }
   .to > .ui-muted { padding-left: 2px; }
   .msg :is(input, textarea) { width: 100%; padding: 12px var(--sp-4); border: 0; background: none; font: inherit; color: inherit; } .msg :is(input, textarea)::placeholder { color: var(--text-muted); } .msg :is(input, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .msg > input { border-bottom: 1px solid var(--line); } .msg > textarea { display: block; height: 180px; resize: none; line-height: 22px; }
-  .msg > footer { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); } .msg > footer > p { margin: 0; color: var(--bad); font-size: var(--fs-13); } .msg > footer > p:empty { display: none; }
+  .msg > footer { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); } .msg > footer > p { margin: 0; color: var(--bad); font-size: var(--fs-13); } .msg > footer > p:empty { display: none; } #bin { margin-left: auto; }
   /* On a phone nothing floats: it docks to the bottom edge, and the page can scroll clear of it */
   @media (max-width: 640px) {
     .win { --_from: 0 48px; left: 0 !important; right: 0 !important; top: auto !important; bottom: 0 !important; width: 100vw; max-width: none; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; padding-bottom: env(safe-area-inset-bottom); }
     .win__bar { height: 56px; cursor: default; touch-action: auto; } #corners-b { display: none; }
-    .msg > textarea { height: 104px; } .msg :is(input, textarea) { font-size: 16px; } .msg > footer > .ui-btn { flex: 1; }
+    .msg > textarea { height: 104px; } .msg :is(input, textarea) { font-size: 16px; } .msg > footer { flex-wrap: wrap; } .msg > footer > p { order: -1; flex: 1 0 100%; } .msg > footer > #send { flex: 1; }
     body.has-win .back { padding-bottom: calc(var(--win, 0px) + 24px); }
   }
 </style>
 </head>
 <body>
 <main class="back">
-  <header><h1>People in Website redesign <span class="ui-muted ui-num" id="taken" style="font-weight:400"></span></h1><button class="ui-btn ui-btn--primary" type="button" id="open" aria-expanded="false" aria-controls="calc"><i data-ui-icon="mail"></i>New message</button>
+  <header><h1>People in Website redesign <span class="ui-muted ui-num" id="taken" style="font-weight:400"></span></h1><button class="ui-btn ui-btn--primary" type="button" id="open" aria-expanded="false" aria-controls="calc"><i data-ui-icon="mail"></i><span id="open-text">New message</span></button>
 </header>
   <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Office</th></tr></thead><tbody id="team"></tbody></table></div>
   <button class="ui-btn ui-btn--link" type="button" id="more" style="margin-top:8px"></button>
@@ -64,7 +65,7 @@
     <div class="to" id="to" role="group" aria-label="To"></div>
     <input id="subject" aria-label="Subject" placeholder="Subject" maxlength="120">
     <textarea id="t" aria-label="Message" placeholder="Write your message"></textarea>
-    <footer><button class="ui-btn ui-btn--primary" id="send"><span>Send</span></button><p id="err" role="alert"></p></footer>
+    <footer><button class="ui-btn ui-btn--primary" id="send"><span>Send</span></button><p id="err" role="alert"></p><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="bin" aria-label="Discard this message"><i data-ui-icon="trash"></i></button></footer>
   </form>
   <div class="ui-menu" id="corners" popover>
     <button class="ui-menu__item" data-corner="left top"><span>Top left</span></button><button class="ui-menu__item" data-corner="right top"><span>Top right</span></button><button class="ui-menu__item" data-corner="left bottom"><span>Bottom left</span></button><button class="ui-menu__item" data-corner="right bottom"><span>Bottom right</span></button>
@@ -106,6 +107,13 @@
     setTimeout(() => { const n = to.size; $('send').removeAttribute('aria-busy'); to.clear(); $('body').reset(); shut(); ui.toast(`Message sent to ${n} ${n === 1 ? 'person' : 'people'}.`); }, 700);
   };
   $('body').oninput = () => { $('err').textContent = ''; };
+  $('t').onkeydown = (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); $('body').requestSubmit(); } };
+  const draft = () => !!(to.size || $('subject').value.trim() || $('t').value.trim());
+  // Throwing it away is one press and one undo, never a question
+  $('bin').onclick = () => {
+    const was = [[...to], $('subject').value, $('t').value], any = draft(); to.clear(); $('body').reset(); $('err').textContent = ''; shut();
+    if (any) ui.toast('Message discarded.', { action: 'Undo', onAction: () => { was[0].forEach((id) => to.add(id)); $('subject').value = was[1]; $('t').value = was[2]; small(false); show(); } });
+  };
 
   /* ---- where it is: held by its nearest corner, so it stays put when the window or its own height changes ---- */
   let pos = { x: 'right', y: 'bottom', dx: 24, dy: 24 };
@@ -115,8 +123,13 @@
     const w = win.offsetWidth, h = win.offsetHeight, dx = Math.max(8, Math.min(pos.dx, innerWidth - w - 8)), dy = Math.max(8, Math.min(pos.dy, innerHeight - h - 8));
     Object.assign(win.style, { left: '', right: '', top: '', bottom: '' }); win.style[pos.x] = `${dx}px`; win.style[pos.y] = `${dy}px`;
   }
-  const fit = () => { set(); document.body.style.setProperty('--win', `${win.offsetHeight}px`); };
-  const corner = (x, y) => { pos = { x, y, dx: 24, dy: 24 }; keep(); set(); };
+  // Toasts come up in the corner where the window usually is: while it is there they stand above it
+  const fit = () => {
+    set(); document.body.style.setProperty('--win', `${win.offsetHeight}px`);
+    const top = win.offsetTop, there = win.open && win.offsetLeft + win.offsetWidth > innerWidth - 384 && top + win.offsetHeight > innerHeight - 90; // not the drawn box: that one is still sliding in
+    document.body.style.setProperty('--lift', there ? `${innerHeight - top + 12}px` : 'var(--sp-6)');
+  };
+  const corner = (x, y) => { pos = { x, y, dx: 24, dy: 24 }; keep(); fit(); };
   addEventListener('resize', fit);
   $('bar').addEventListener('pointerdown', (e) => {
     if (e.button || phone.matches || e.target.closest('button')) return;
@@ -129,7 +142,7 @@
     const end = () => {
       $('bar').removeEventListener('pointermove', move); win.classList.remove('is-held'); if (!moved) return;
       const right = innerWidth - r.width - l, bottom = innerHeight - r.height - t, snap = (n) => (n < 32 ? 24 : n); // close to an edge it lines up with it
-      pos = { x: l <= right ? 'left' : 'right', y: t <= bottom ? 'top' : 'bottom', dx: snap(Math.min(l, right)), dy: snap(Math.min(t, bottom)) }; keep(); set();
+      pos = { x: l <= right ? 'left' : 'right', y: t <= bottom ? 'top' : 'bottom', dx: snap(Math.min(l, right)), dy: snap(Math.min(t, bottom)) }; keep(); fit();
     };
     $('bar').addEventListener('pointermove', move); $('bar').addEventListener('pointerup', end, { once: true }); $('bar').addEventListener('pointercancel', end, { once: true });
   });
@@ -141,11 +154,12 @@
   /* ---- open, close, and going between the window and the page ---- */
   let back = null; // where on the page you were
   function show(focus = true) {
-    if (!win.open) { const was = document.activeElement; win.show(); if (!focus) { document.activeElement.blur(); if (was !== document.body) was.focus({ preventScroll: true }); } $('open').setAttribute('aria-expanded', true); document.body.classList.add('has-win'); }
+    if (!win.open) { const was = document.activeElement; win.show(); if (!focus) { document.activeElement.blur(); if (was !== document.body) was.focus({ preventScroll: true }); } $('open').setAttribute('aria-expanded', true); $('open-text').textContent = 'New message'; document.body.classList.add('has-win'); }
     draw(); if (focus) $('t').focus({ focusVisible: false, preventScroll: true });
   }
-  function shut() { win.close(); $('open').setAttribute('aria-expanded', false); document.body.classList.remove('has-win'); draw(); (back?.isConnected ? back : $('open')).focus({ preventScroll: true }); }
-  $('open').onclick = () => { back = $('open'); if (win.open && !win.classList.contains('is-small')) shut(); else { small(false); show(); } };
+  function shut() { win.close(); $('open-text').textContent = draft() ? 'Open draft' : 'New message'; $('open').setAttribute('aria-expanded', false); document.body.classList.remove('has-win'); draw(); (back?.isConnected ? back : $('open')).focus({ preventScroll: true }); }
+  // Pressed while the window is open it goes there. It never closes it: a second press must not make the message vanish.
+  $('open').onclick = () => { back = $('open'); small(false); show(); };
   $('x').onclick = shut;
   win.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !win.querySelector('[popover]:popover-open:not(.ui-tooltip)')) { e.preventDefault(); shut(); } });
   document.addEventListener('keydown', (e) => {
@@ -158,7 +172,7 @@
     // Never cover what the keyboard has just reached: step aside, or on a phone scroll it into view
     const a = e.target.getBoundingClientRect(), b = win.getBoundingClientRect();
     if (a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom || !e.target.matches(':focus-visible')) return;
-    if (phone.matches) scrollBy({ top: a.bottom - b.top + 24 }); else { pos.x = pos.x === 'left' ? 'right' : 'left'; keep(); set(); }
+    if (phone.matches) scrollBy({ top: a.bottom - b.top + 24 }); else { pos.x = pos.x === 'left' ? 'right' : 'left'; keep(); fit(); }
   });
 
   /* ---- the page: a press on a name feeds the window ---- */

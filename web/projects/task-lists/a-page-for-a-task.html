@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task detail page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; }
+  h1:focus { outline: 0; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .late { color: var(--bad); }
+  .ui-menu__item > .ui-avatar { flex: none; }
+
+  .ui-crumbs a, .ui-crumbs button, .ui-dl a, .side a.ui-link { padding-block: 2px; display: inline-block; }
+  #page { max-width: 1128px; margin-inline: auto; width: 100%; gap: var(--sp-5); }
+  .top { display: flex; align-items: center; gap: var(--sp-2); min-height: 32px; } .top nav { flex: 1; min-width: 0; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-10); align-items: start; }
+  .main { display: grid; gap: var(--sp-6); align-content: start; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .title { width: calc(100% + 16px); margin: -6px -8px; padding: 5px 7px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; resize: none; field-sizing: content; display: block; }
+  .title:hover:not([readonly]) { border-color: var(--line-press); } .title:focus { outline: 0; border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .why { max-width: 68ch; display: grid; gap: var(--sp-3); line-height: 22px; } .why ul { list-style: disc; padding-left: 18px; display: grid; gap: 4px; } .why li::marker { color: var(--text-muted); }
+  .blk { display: grid; gap: var(--sp-2); grid-template-columns: minmax(0, 1fr); } .blk > .ui-heading .ui-num { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); }
+  .s { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto 32px; align-items: center; gap: 0 var(--sp-3); min-height: 40px; border-top: 1px solid var(--line); } .s label { padding: 9px 0; line-height: 20px; cursor: pointer; }
+  .s > span { color: var(--text-muted); font-size: var(--fs-13); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; } .s.is-done > label { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--line-field); }
+  .plus { display: grid; grid-template-columns: 16px minmax(0, 1fr); align-items: center; gap: var(--sp-3); min-height: 40px; border-top: 1px solid var(--line); color: var(--text-muted); } .plus input { height: 32px; border: 0; background: none; padding: 0; color: var(--text); font: inherit; outline: 0; } .plus:focus-within { box-shadow: inset 0 -1px var(--accent); } .plus input::placeholder { color: var(--text-muted); opacity: 1; }
+  .files { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .file { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px 6px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); color: inherit; text-decoration: none; } .file:hover { background: var(--wash-1); } .file .ui-icon { color: var(--text-muted); } .file small { color: var(--text-muted); font-size: var(--fs-13); }
+  .log { display: grid; gap: var(--sp-4); } .ev { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); } .ev i { justify-self: center; width: 7px; height: 7px; border-radius: 50%; background: var(--line-field); } .ev b { color: var(--text); font-weight: var(--fw-medium); }
+  .say { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; } .say > div { display: grid; gap: var(--sp-2); justify-items: start; } .say .ui-textarea { width: 100%; min-height: 44px; field-sizing: content; } .say .ui-avatar { margin-top: 10px; }
+  .side { display: grid; gap: var(--sp-5); position: sticky; top: var(--sp-5); }
+  .f { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 0 var(--sp-2); min-height: 36px; } .f > span { color: var(--text-muted); font-size: var(--fs-13); }
+  .v { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 8px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; text-align: left; min-width: 0; width: 100%; } button.v { cursor: pointer; } button.v:is(:hover, [aria-expanded="true"]) { border-color: var(--line-press); } .v > span:last-child { overflow-wrap: anywhere; }
+  .v.late, .chips .late { color: var(--bad); }
+  .rel { display: grid; gap: 2px; padding-top: var(--sp-4); border-top: 1px solid var(--line); } .rel h2 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); } .rel a { display: block; padding: 4px 0; } .rel small { color: var(--text-muted); font-size: var(--fs-13); }
+  .chips { display: none; }
+  @media (max-width: 860px) {
+    #page { gap: var(--sp-4); padding-bottom: 0; } .cols { grid-template-columns: minmax(0, 1fr); gap: 0; } .side { display: none; } .title { font-size: 22px; line-height: 28px; }
+    .chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .chips .ui-btn { max-width: 100%; }
+    .dock { position: sticky; bottom: 0; z-index: 3; margin-inline: -16px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line-press); } .dock .ui-avatar { display: none; } .say { grid-template-columns: minmax(0, 1fr); }
+    .s { min-height: 48px; } .plus { min-height: 48px; } .plus input { font-size: 16px; height: 44px; } .top .ui-crumbs li:not(:nth-child(2)), .top .ui-crumbs li::before, .top .ui-crumbs li::after { display: none; } .s { grid-template-columns: 20px minmax(0, 1fr) auto 40px; } .plus { grid-template-columns: 20px minmax(0, 1fr); }
+    .ui-alert { flex-wrap: wrap; } .ui-alert__body { flex: 1 1 calc(100% - 40px); } .ui-alert > .ui-btn { margin-left: 30px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page" id="page">
+  <div class="top"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#projects">Projects</a></li><li><a href="#website">New website</a></li><li aria-current="page">WEB-118</li></ol></nav>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-copy="https://app.example/WEB-118" data-ui-tip="Copy link"><i data-ui-icon="link"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More"><i data-ui-icon="more"></i></button><span id="act"></span></div>
+  <div class="cols">
+    <div class="main">
+      <textarea class="title" id="title" rows="1" aria-label="Title">Set up card payments</textarea>
+      <div class="chips" id="chips"></div>
+      <div id="note"></div>
+      <section class="why" aria-label="Description"><p>Customers have to be able to pay by card before we open the new shop. We use the provider that already handles cards in our two stores, so accounting keeps one report.</p><p>It is finished when:</p><ul><li>a test order can be paid, refused and refunded</li><li>the receipt has the right tax on it</li><li>the money arrives in the same account as the store sales</li></ul></section>
+      <section class="blk" aria-label="Subtasks" id="subs"></section>
+      <section class="blk"><h2 class="ui-heading">Files</h2><div class="files"><a class="file" href="#contract"><i data-ui-icon="file"></i><span class="ui-two"><span>Contract, signed.pdf</span><small>480 KB, 3 Dec</small></span></a><a class="file" href="#steps"><i data-ui-icon="image"></i><span class="ui-two"><span>Checkout, all steps.png</span><small>1.2 MB, 9 Dec</small></span></a></div></section>
+      <section class="blk"><div class="ui-heading"><h2>Activity</h2><span class="ui-segment" id="only" role="group" aria-label="Show"><button value="all" aria-pressed="true">All</button><button value="talk" aria-pressed="false">Comments</button></span></div><div class="log" id="log"></div></section>
+      <form class="say dock" id="say"><span class="ui-avatar ui-avatar--sm ui-avatar--1" aria-hidden="true">HR</span><div><textarea class="ui-textarea" id="words" rows="1" aria-label="Comment" placeholder="Write a comment"></textarea><button class="ui-btn" id="send" hidden>Comment</button></div></form>
+    </div>
+    <aside class="side" aria-label="Details"><div id="fields"></div><div id="rel"></div></aside>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-act="dup"><i data-ui-icon="copy"></i><span>Duplicate</span></button><button class="ui-menu__item" data-act="move"><i data-ui-icon="folder"></i><span>Move to another project</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-act="del"><i data-ui-icon="trash"></i><span>Delete</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="give"><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Give it back</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="reason">What is missing?</label><textarea class="ui-textarea" id="reason" autofocus></textarea><p class="ui-help">Marcus sees this on top of the task.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" data-act="give-back">Give back to Marcus</button></div></dialog>
+<script>
+{
+  /* ---- the same team in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, D = ui.date;
+  const NOW = D.iso(D.today()), WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const gap = (s) => Math.round((D.fromIso(s) - D.today()) / 864e5);
+  const plus = (n, from = NOW) => D.iso(D.addDays(D.fromIso(from), n));
+  const day = (s) => { const d = D.fromIso(s); return `${WEEK[d.getDay()]} ${D.text(d, false)}`; };
+  const when = (s) => (s ? { 0: 'Today', 1: 'Tomorrow', '-1': 'Yesterday' }[gap(s)] ?? day(s) : 'No date');
+  const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+  const PEOPLE = {
+    hannah: ['Hannah Reid', 'HR', 1], marcus: ['Marcus Bell', 'MB', 2], daniel: ['Daniel Okafor', 'DO', 3], grace: ['Grace Lin', 'GL', 4],
+    priya: ['Priya Nair', 'PN', 5], aisha: ['Aisha Rahman', 'AR', 6], tom: ['Tom Becker', 'TB', 2], alex: ['Alexander Papadopoulos-Winter', 'AP', 1]
+  };
+  const ME = 'hannah', full = (p) => (p ? PEOPLE[p][0] : 'Nobody'), first = (p) => (p === ME ? 'You' : full(p).split(' ')[0]);
+  const face = (p, size = 'xs', named) => (p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}"${named ? ` role="img" aria-label="${h(full(p))}"` : ' aria-hidden="true"'}>${PEOPLE[p][1]}</span>` : '');
+  /* Draw again without losing the focus: every control has a data-k that stays the same. */
+  const keep = (draw) => { const k = document.activeElement?.dataset?.k; draw(); if (k && document.activeElement?.dataset?.k !== k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); };
+  /* ---- menus that are filled when they open: <button data-fill="due" data-id="4"> ---- */
+  const MENU = {};
+  const item = (act, v, text, o = {}) => `<button class="ui-menu__item${o.danger ? ' ui-menu__item--danger' : ''}"${o.on === undefined ? '' : ` role="menuitemradio" aria-checked="${o.on}"`}${o.sub ? ` data-ui-menu="${o.sub}"` : ` data-act="${act}" data-v="${h(v)}"`}>${o.lead ?? (o.icon ? icon(o.icon) : o.on === undefined ? '' : icon('check'))}<span>${h(text)}</span>${o.end ? `<kbd>${h(o.end)}</kbd>` : ''}${o.lead && o.on ? icon('check', 'sm') : ''}</button>`;
+  let menuN = 0, wasOpen = null;
+  const fill = (by) => {
+    for (const old of $$('.float')) if (!old.matches(':popover-open')) old.replaceWith();
+    const m = document.createElement('div'); m.id = `float-${++menuN}`; m.className = 'ui-menu ui-menu--sheet float'; m.dataset.id = by.dataset.id ?? '';
+    m.setAttribute('popover', 'auto'); m.setAttribute('aria-label', by.getAttribute('aria-label') ?? 'Choose'); m.innerHTML = MENU[by.dataset.fill](by.dataset.id, m.id); document.body.append(m); by.dataset.uiMenu = m.id;
+  };
+  addEventListener('pointerdown', () => { wasOpen = $('.float:popover-open')?.id; }, true);
+  addEventListener('click', (e) => { const by = e.target.closest?.('[data-fill]'); if (by && !(e.detail && wasOpen && by.dataset.uiMenu === wasOpen)) fill(by); }, true);
+  addEventListener('keydown', (e) => { const by = e.target.closest?.('[data-fill]'); if (by && /^Arrow(Up|Down)$/.test(e.key) && !e.altKey && !by.closest('[role="grid"]')) { e.stopPropagation(); e.preventDefault(); by.click(); } }, true);
+  /* a choice draws the list again, so give the focus back to the new copy of the button */
+  addEventListener('click', (e) => { const m = e.target.closest?.('.float'), k = m && $(`[data-ui-menu="${m.id}"]`)?.dataset.k; if (k) setTimeout(() => { if (document.activeElement === document.body) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true, focusVisible: !e.detail }); }, 40); }, true);
+  /* a calendar under a button */
+  function pickDay(by, value, done) {
+    const p = document.createElement('div'); p.className = 'ui-popover'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Choose a date');
+    p.innerHTML = `<div class="ui-cal" data-ui-calendar data-value="${value ?? ''}" data-min="${NOW}"></div>`; document.body.append(p); ui.enhance(p); ui.show(p, by);
+    p.addEventListener('toggle', (e) => { if (e.newState === 'closed') p.replaceWith(); });
+    p.addEventListener('ui:change', (e) => { ui.hide(p); by.focus({ preventScroll: true }); done(e.detail.value); });
+    $('.ui-cal__day[tabindex="0"]', p)?.focus({ focusVisible: false });
+  }
+  const dayItems = (due) => [[0, 'Today'], [1, 'Tomorrow'], [4, 'Friday'], [7, 'Next Monday']].map(([n, t]) => item('due', plus(n), t, { on: plus(n) === due, end: day(plus(n)) })).join('')
+    + `<div class="ui-menu__sep"></div>${item('pick-day', '', 'Pick a date', { icon: 'calendar' })}${due ? item('due', '', 'No date', { icon: 'x' }) : ''}`;
+  const whoItems = (who, list = Object.keys(PEOPLE)) => list.map((p) => item('who', p, `${full(p)}${p === ME ? ' (you)' : ''}`, { on: p === who, lead: face(p) })).join('') + `<div class="ui-menu__sep"></div>${item('who', '', 'Nobody', { icon: 'x' })}`;
+
+  const STATUS = { todo: ['To do', ''], doing: ['In progress', '--part'], review: ['In review', '--part'], done: ['Done', '--done'] }, PRIO = { 1: 'Urgent', 2: 'High', 3: 'Medium', 4: 'Low' };
+  const S = ui.state, t = { status: 'doing', who: 'marcus', due: plus(-3), pr: '1', waits: S === 'waiting', back: S === 'given-back', ask: '' }, READ = S === 'read-only';
+  if (S === 'done') t.status = 'done'; if (S === 'review') t.status = 'review'; if (S !== 'default' && S !== 'read-only') t.due = plus(8);
+  let only = 'all', id = 0;
+  const P = (title, who, done) => ({ id: ++id, title, who, done });
+  let subs = [P('Open the test account', 'marcus', true), P('Sign the contract', 'hannah', true), P('Pay a test order by card', 'marcus', true), P('Show a clear message when a card is refused', 'marcus', false), P('Refund part of an order', 'marcus', false), P('Print the right tax on the receipt', 'grace', false), P('Check with accounting that the test money arrives in the right account and on the right day', 'aisha', false)];
+  if (S === 'done' || S === 'review') subs.forEach((s) => { s.done = true; });
+  let log = [{ who: 'hannah', on: '1 Dec', ev: 'wrote this task' }, { who: 'hannah', on: '3 Dec', ev: 'gave it to <b>Marcus Bell</b>' }, { who: 'marcus', on: '14 Dec, 9:20 am', say: 'The test account is open. A normal card works, a refused one still shows an empty page.' }, { who: 'marcus', on: '22 Dec', ev: 'moved the date from <b>18 Dec</b> to <b>25 Dec</b>' }, { who: 'grace', on: 'Today, 8:52 am', say: '@Hannah, do we show the tax for each line, or only in the total? Accounting is fine with both.' }];
+  if (S === 'done') log.push({ who: 'marcus', on: 'Today, 11:05 am', ev: 'marked it as <b>done</b>' });
+  if (S === 'given-back') log.push({ who: 'aisha', on: 'Today, 10:40 am', ev: 'gave it back to <b>Marcus Bell</b>' });
+  if (S === 'review') log.push({ who: 'marcus', on: 'Today, 10:15 am', ev: 'asked <b>you</b> to check it' });
+
+  const done = () => subs.filter((s) => s.done).length, late = () => t.status !== 'done' && t.due && gap(t.due) < 0;
+  const event = (ev, who = ME) => { log.push({ who, on: 'Just now', ev }); };
+  const dueText = () => (late() ? `${day(t.due)}, ${many(-gap(t.due), 'day')} late` : when(t.due));
+  const val = (k, label, inner, cls = '') => (READ ? `<span class="v ${cls}">${inner}</span>` : `<button class="v ${cls}" data-fill="${k}" data-ui-menu="x" data-k="${k}" aria-label="${label}">${inner}</button>`);
+  const stat = () => `<span class="ui-status ui-status${STATUS[t.status][1] || '--none'}"${t.status === 'review' ? ' style="--_p:75%"' : ''}>${STATUS[t.status][0]}</span>`;
+  function paint() { keep(() => {
+    $('#title').readOnly = READ || t.status === 'done';
+    $('#act').innerHTML = READ ? '' : t.status === 'done' ? `<button class="ui-btn" data-act="reopen" data-k="main">Reopen</button>` : t.status === 'review' ? `<span class="ui-row"><button class="ui-btn" data-ui-dialog="give" data-k="back">Give back</button><button class="ui-btn ui-btn--primary" data-act="done" data-k="main">Approve</button></span>` : `<button class="ui-btn ui-btn--primary" data-act="done" data-k="main">${icon('check')}Mark as done</button>`;
+    $('#note').innerHTML = READ ? `<div class="ui-alert ui-alert--info">${icon('eye')}<div class="ui-alert__body"><p>You can read this task and comment on it. Only the project team can change it.</p></div></div>`
+      : t.status === 'done' ? `<div class="ui-alert ui-alert--good">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${t.byMe ? 'You finished this just now' : 'Marcus finished this today, 11:05 am'}</p><p>Aisha has been told that she can start on “Test ordering with a discount code”.</p></div></div>`
+      : t.back ? `<div class="ui-alert ui-alert--warn">${icon('undo')}<div class="ui-alert__body"><p class="ui-alert__title">${t.ask ? 'You gave this back just now' : 'Aisha gave this back today, 10:40 am'}</p><p>${h(t.ask || 'A refund of part of an order takes the money for the whole order. I tried it with order 4182.')}</p></div></div>`
+      : t.waits ? `<div class="ui-alert ui-alert--warn">${icon('lock')}<div class="ui-alert__body"><p class="ui-alert__title">This waits for the bank to open the account</p><p>Alexander Papadopoulos-Winter has that task, due ${day(plus(3))}. Marcus is told as soon as it is done.</p></div><button class="ui-btn ui-btn--sm" data-act="unwait" data-k="unwait">Do not wait</button></div>` : '';
+    $('#note').hidden = !$('#note').innerHTML;
+    $('#subs').innerHTML = `<h2 class="ui-heading">Subtasks <span class="ui-num">${done()} of ${subs.length}</span></h2><progress class="ui-progress" max="${subs.length}" value="${done()}" aria-label="Subtasks done"></progress><div>${subs.map((s) => `<div class="s${s.done ? ' is-done' : ''}" data-id="${s.id}"><input class="ui-check" type="checkbox" id="s${s.id}" data-k="s${s.id}"${s.done ? ' checked' : ''}${READ ? ' disabled' : ''}><label for="s${s.id}">${h(s.title)}</label><span>${face(s.who)}<span class="ui-sr">${s.who ? h(full(s.who)) : ''}</span></span>${READ ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-fill="sub" data-ui-menu="x" data-ui-align="end" data-id="${s.id}" data-k="m${s.id}" aria-label="More for ${h(s.title)}">${icon('more')}</button>`}</div>`).join('')}${READ || t.status === 'done' ? '' : `<form class="plus" id="plus">${icon('plus', 'sm')}<input data-k="plus" aria-label="Add a subtask" placeholder="Add a subtask"></form>`}</div>`;
+    const list = log.filter((l) => only === 'all' || l.say);
+    $('#log').innerHTML = list.map((l) => (l.say ? `<div class="ui-comment">${face(l.who, 'sm')}<div class="ui-comment__head"><b>${h(full(l.who))}</b><time>${l.on}</time></div><p class="ui-comment__body">${h(l.say).replace(/@\p{L}+/gu, '<span class="ui-mention">$&</span>')}</p></div>` : `<div class="ev"><i></i><span><b>${l.who === ME ? 'You' : h(full(l.who))}</b> ${l.ev}, ${l.on.replace('Today', 'today').replace('Just', 'just')}</span></div>`)).join('');
+    $('#fields').innerHTML = `<div class="f"><span>Status</span>${val('status', `Status: ${STATUS[t.status][0]}`, stat())}</div><div class="f"><span>Given to</span>${val('who', `Given to ${h(full(t.who))}`, `${face(t.who)}<span>${h(full(t.who))}</span>`)}</div><div class="f"><span>Due</span>${val('due', `Due ${dueText()}`, `<span>${dueText()}</span>`, late() ? 'late' : '')}</div><div class="f"><span>Priority</span>${val('pr', `Priority: ${PRIO[t.pr]}`, `<span>${PRIO[t.pr]}</span>`)}</div><div class="f"><span>Part of</span><span class="v"><a class="ui-link" href="#ordering">Online ordering</a></span></div>`;
+    $('#rel').innerHTML = `${t.waits ? `<div class="rel" style="margin-bottom:16px"><h2>Waits for</h2><a class="ui-link" href="#bank">Bank opens the account</a><small>Alexander, ${day(plus(3))}</small></div>` : ''}<div class="rel"><h2>${t.status === 'done' ? 'Can start now' : 'Others wait for this'}</h2><a class="ui-link" href="#code">Test ordering with a discount code</a><small>Aisha, ${day(plus(9))}</small></div>`;
+    $('#chips').innerHTML = READ ? `${stat()}` : `<button class="ui-btn" data-fill="status" data-ui-menu="x" data-k="c-status" aria-label="Status: ${STATUS[t.status][0]}">${stat()}</button><button class="ui-btn" data-fill="who" data-ui-menu="x" data-k="c-who" aria-label="Given to ${h(full(t.who))}">${face(t.who)}${h(t.who ? first(t.who) : 'Nobody')}</button><button class="ui-btn${late() ? ' late' : ''}" data-fill="due" data-ui-menu="x" data-k="c-due" aria-label="Due ${dueText()}">${icon('calendar', 'sm')}${dueText()}</button><button class="ui-btn" data-fill="pr" data-ui-menu="x" data-k="c-pr" aria-label="Priority: ${PRIO[t.pr]}">${PRIO[t.pr]}</button>`;
+  }); }
+  /* every change is saved at once, written in the history, and can be undone */
+  function set(k, v) {
+    const old = t[k]; if (old === v) return; const n = log.length; t[k] = v;
+    const s = { status: () => `set the status to <b>${STATUS[v][0]}</b>`, who: () => (v ? `gave it to <b>${h(full(v))}</b>` : 'took the name off'), due: () => (v ? `set the date to <b>${day(v)}</b>` : 'removed the date'), pr: () => `set the priority to <b>${PRIO[v]}</b>` }[k](); event(s); const mine = log[n]; paint();
+    toast(k === 'status' ? STATUS[v][0] : k === 'who' ? (v ? `Given to ${full(v)}` : 'Nobody has it now') : k === 'due' ? (v ? `Due ${when(v)}` : 'Date removed') : `Priority: ${PRIO[v]}`, { action: 'Undo', onAction: () => { t[k] = old; log = log.filter((l) => l !== mine); paint(); } });
+  }
+  MENU.status = () => Object.keys(STATUS).map((k) => item('status', k, STATUS[k][0], { on: t.status === k })).join('');
+  MENU.who = () => whoItems(t.who); MENU.due = () => dayItems(t.due); MENU.pr = () => Object.keys(PRIO).map((k) => item('pr', k, PRIO[k], { on: t.pr === k })).join('');
+  MENU.sub = (n) => { const i = subs.findIndex((s) => s.id === +n); return (i ? item('up', n, 'Move up', { icon: 'arrow-up' }) : '') + (i < subs.length - 1 ? item('down', n, 'Move down', { icon: 'arrow-down' }) : '') + item('own', n, 'Make it a task of its own', { icon: 'external' }) + item('drop', n, 'Delete', { icon: 'trash', danger: true }); };
+  function finish() {
+    if (done() < subs.length) { const left = subs.length - done(); toast(`${many(left, 'subtask')} still open. Tick ${left === 1 ? 'it' : 'them'} too?`, { kind: 'warn', action: 'Tick all', ms: 12000, onAction: () => { subs.forEach((s) => { s.done = true; }); paint(); } }); }
+    t.status = 'done'; t.byMe = true; t.back = false; event('marked it as <b>done</b>'); paint(); ui.say('Done');
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act, v = b.dataset.v, s = subs.find((x) => x.id === +v), i = subs.indexOf(s);
+    if (['status', 'who', 'due', 'pr'].includes(a)) return a === 'status' && v === 'done' ? finish() : set(a, v);
+    if (a === 'pick-day') pickDay($$('[data-k="due"], [data-k="c-due"]').find((x) => x.offsetParent), t.due, (d) => set('due', d));
+    if (a === 'done') finish();
+    if (a === 'reopen') { t.status = 'doing'; t.byMe = false; event('opened it again'); paint(); }
+    if (a === 'unwait') { t.waits = false; event('removed “Bank opens the account” from what it waits for'); paint(); toast('It no longer waits', { action: 'Undo', onAction: () => { t.waits = true; log.pop(); paint(); } }); }
+    if (a === 'give-back') { const r = $('#reason').value.trim(); if (!r) return $('#reason').focus(); ui.close('give'); t.ask = r; t.back = true; t.status = 'doing'; event('gave it back to <b>Marcus Bell</b>'); paint(); }
+    if (a === 'up' || a === 'down') { subs.splice(i, 1); subs.splice(i + (a === 'up' ? -1 : 1), 0, s); paint(); }
+    if (a === 'drop' || a === 'own') { subs.splice(i, 1); paint(); toast(a === 'own' ? 'Now a task of its own: WEB-126' : 'Subtask deleted', { action: 'Undo', onAction: () => { subs.splice(i, 0, s); paint(); } }); }
+    if (a === 'dup') toast('Copied as WEB-126, without comments'); if (a === 'move') toast('Choose a project in the real product', { kind: 'info' }); if (a === 'del') toast('Moved to the bin for 30 days', { action: 'Undo' });
+  });
+  document.addEventListener('change', (e) => { const s = e.target.closest('.s') && subs.find((x) => x.id === +e.target.closest('.s').dataset.id); if (s) { s.done = e.target.checked; paint(); ui.say(`${done()} of ${subs.length} done`); if (done() === subs.length && t.status === 'doing') toast('All subtasks are done', { action: 'Mark the task as done', onAction: finish, ms: 10000 }); } });
+  document.addEventListener('submit', (e) => {
+    if (e.target.id === 'plus') { e.preventDefault(); const i = $('#plus input'), v = i.value.trim(); if (v) { subs.push(P(v[0].toUpperCase() + v.slice(1), '', false)); paint(); } }
+    if (e.target.id === 'say') { e.preventDefault(); const v = $('#words').value.trim(); if (!v) return; log.push({ who: ME, on: 'Just now', say: v }); $('#words').value = ''; $('#send').hidden = true; paint(); $('#log').lastElementChild.scrollIntoView({ block: 'nearest' }); $('#words').focus({ preventScroll: true }); ui.say('Comment added'); }
+  });
+  $('#words').addEventListener('input', (e) => { $('#send').hidden = !e.target.value.trim(); });
+  $('#words').addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); $('#say').requestSubmit(); } });
+  let name = $('#title').value;
+  $('#title').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } if (e.key === 'Escape') { e.target.value = name; e.target.blur(); } });
+  $('#title').addEventListener('blur', (e) => { const v = e.target.value.trim(), old = name; if (!v || v === old) { e.target.value = old; return; } name = e.target.value = v; event(`changed the title from <b>${h(old)}</b>`); paint(); toast('Title saved', { action: 'Undo', onAction: () => { name = $('#title').value = old; log.pop(); paint(); } }); });
+  $('#only').addEventListener('ui:change', () => { only = $('#only [aria-pressed="true"]').value; paint(); });
+  if (READ) $('.top [aria-label="More"]').hidden = true;
+  paint();
+}
+</script>
+</body>
+</html>

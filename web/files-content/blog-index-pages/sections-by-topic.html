@@ -485,7 +485,9 @@ document.addEventListener('click', e => {
 });
 /* A state of the demo may open on another address */
 const START = {};
-const start = () => history.replaceState(null, '', START[ui.state] || '#/');
+/* A link to a post or a topic opens there. Only a change of state starts again. */
+let opened = false;
+const start = () => { const keep = !opened && !START[ui.state] && location.hash.length > 2; opened = true; if (!keep) history.replaceState(null, '', START[ui.state] || '#/'); };
 document.addEventListener('ui:state', () => { lastIndex = null; place = null; first = true; start(); route(); if (!START[ui.state]) window.scrollTo(0, 0); });
 
 /* Sign-up, wherever the form stands */

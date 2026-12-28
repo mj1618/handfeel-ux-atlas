@@ -12,7 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people share several kinds of things (posts, pictures, files, reviews) and visitors come for one kind at a time: **Profile header with tabs** (`profile-header-with-tabs`). Who it is stays on top, each kind gets a full page with its own tools, and everybody has used it before. It is the safe default.
 - If visitors read about a person before they decide: a mentor, a candidate, a consultant, a speaker: **One-page profile with sections** (`one-page-profile-with-sections`). A sample of everything is on one page, in the order you choose. Also best when most profiles are nearly empty, because a missing part leaves no hole.
 - If what somebody does matters more than what they say about themselves: open source, forums, support: **Profile sidebar with activity** (`profile-sidebar-with-activity`). The page is the activity, by month, while name, facts and buttons stay beside it. A quiet year shows at once.
-- If the work can be seen: photographs, illustrations, products, interiors: **Portfolio grid profile** (`portfolio-grid-profile`). Work fills the first screen, and the person takes one line. People decide in seconds by looking.
+- If the work can be seen: photographs, illustrations, products, interiors: **Portfolio grid profile** (`portfolio-grid-profile`). Work fills the first screen, and the person takes one line. People can judge it by looking.
 - If somebody is about to lend, rent, hire or hand over money or keys to a stranger: **Trust profile** (`trust-profile`). Reviews, kept agreements, answer time and what was checked come before any words about oneself, and the request sits beside them.
 - If the visitor comes from a social app on a phone, and there is one address for everything: **Link in bio page** (`link-in-bio-page`). Five to ten large links, the most important with a picture. No sign-in, no menu and nothing to learn.
 
@@ -21,7 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | First screen shows | Finding one thing | Judging trust | Nearly empty profile | On a phone | Upkeep |
 |---|---|---|---|---|---|---|
 | Profile header with tabs | Who it is, newest things | Best: tab, then search | Weak: reviews in a tab | Fair: empty tabs disappear | Good: some tabs out of sight | Low: fills itself |
-| One-page profile with sections | Who it is, own words | Good: part, then "Show all" | Good: reviews on the way down | Best: page gets shorter | Fair: very long | Medium: choose the order |
+| One-page profile with sections | Who it is, own words | Good: part, then "Show all" | Good: reviews on the way down | Best: page gets shorter | Fair: long scroll | Medium: choose the order |
 | Profile sidebar with activity | Who it is, how active | Good by date, weak by topic | Fair: shows effort, not quality | Weak: empty year on show | Fair: activity starts low | Low: fills itself |
 | Portfolio grid profile | What the work looks like | Good by eye, weak by name | Weak: behind About | Weak: one lonely picture | Good: two columns | High: good pictures needed |
 | Trust profile | Rating, jobs, answer time | Weak: reviews and services only | Best: figures, checks, reviews | Fair: says "None yet" | Good: figures, then fixed button | Medium: checks need renewing |

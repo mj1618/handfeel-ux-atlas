@@ -29,7 +29,7 @@
     {
       "if": "The search has to leave the page, and results are simple",
       "use": "search-field",
-      "because": "Everybody knows a box and Enter. Start here and add suggestions when people misspell or give up."
+      "because": "Everybody knows a box and Enter. Offer a near spelling when nothing is found."
     },
     {
       "if": "A shop or help site has thousands of things and visitors do not know your words",
@@ -47,9 +47,9 @@
       "because": "People remember a name, not where it is stored. Groups show which kind they meant."
     },
     {
-      "if": "Staff ask the same precise questions all day, or read long documents",
+      "if": "Staff ask the same precise questions all day",
       "use": "words-become-filters",
-      "because": "Tokens combine conditions from the keyboard. For one long document use finds-in-place instead."
+      "because": "Conditions combine from the keyboard. To search inside one long document, use finds-in-place."
     }
   ],
   "compare": {
@@ -63,10 +63,10 @@
     ],
     "rows": {
       "search-field": [
-        "Wherever you send them",
+        "Below it, or a page",
         "After Enter",
         "Any number",
-        "No, page changes",
+        "Only if results stay below",
         "None",
         "Same field, full width"
       ],
@@ -108,7 +108,7 @@
         "Hundreds to thousands",
         "Yes, tokens stay",
         "Some, names of filters",
-        "Works, slower to type"
+        "Works, by tapping suggestions"
       ],
       "finds-in-place": [
         "Marked in the text",
@@ -133,11 +133,13 @@
   "pitfalls": [
     "Clearing the words after a search, so people must type them again to fix one letter",
     "An empty page for no results, with no word on what was searched or what to try",
+    "Saying a phrase is not there when the same words stand in another order",
     "Showing \"nothing found\" when the search failed or is still running",
     "Correcting the spelling without saying so",
     "Searching inside a filter that people forgot about, and not saying that matches exist outside it",
     "A list that goes blank on every letter instead of keeping the old rows until the new ones come",
     "Losing page, sorting and scroll position after Back",
+    "Filter boxes that change places after each tick, so the next press lands on the wrong one",
     "Hiding why something matched when the name does not contain the word",
     "An icon alone on a wide screen, where a field would fit",
     "Listing records the person may not open, which gives away that they exist"
@@ -266,7 +268,7 @@
         "costs": [
           "A spelling slip shows only after Enter",
           "No hint of what can be found",
-          "Leaves the page people were on"
+          "No filters: a long result needs more words"
         ]
       },
       "seenIn": [
@@ -279,30 +281,32 @@
           "Text input with a short placeholder that says what is searched: \"Search items\"",
           "Clear button (a cross) at the end, only while there is text",
           "Optional, one or two at most: a shortcut key hint, a Search button, a choice of where to look at the start",
-          "A line for the outcome under or beside the field, or a results page"
+          "A line for the outcome under the field, then a short list of results; or a results page"
         ],
         "flow": [
           "Click the field or press /",
           "Type a few words. Nothing is searched yet",
           "Press Enter or the Search button. After 200 ms the magnifier turns into a spinner",
-          "The number of results appears, with the words that were searched",
+          "The number of results appears, with the words that were searched, and the first 5 results under it",
           "Change the words, which are still in the field, or clear them with one press"
         ],
         "behaviour": [
           "The words stay after the search; focus stays in the field when results appear on the same page",
           "Enter with an empty field does nothing except keep the focus",
-          "Clearing also removes the outcome line and returns the focus to the field",
+          "Clearing also removes the outcome and the results, and returns the focus to the field",
           "Changing where to look searches again at once if there is text",
           "At least 27 characters wide where space allows; long text scrolls inside the field and is never cut off",
           "The icon form opens into a full field with the focus inside, and closes when it is left empty",
-          "Matching: ignore case and accents. Every word must be there, in any order, anywhere in a word. One or two letters match only the start of a word. A plural s is ignored."
+          "Matching: ignore case and accents. Every word must be there, in any order, anywhere in a word. One or two letters match only the start of a word. A plural s is ignored.",
+          "When nothing is found, look for the nearest spelling that does find something and offer it as a button. Do not search for it unasked"
         ],
         "states": [
           "Empty: placeholder only, no cross",
           "Focused: accent border, 2 px",
           "Filled: the cross appears",
           "Searching: spinner in place of the magnifier; the text can still be changed",
-          "Nothing found: \"Nothing found for\" with the words, and one piece of advice",
+          "Nothing found: the words, then \"Did you mean stapler?\" as a button, or one piece of advice when no near word exists",
+          "More than 5: \"The first 5 of 742. Add a word to find fewer.\"",
           "Failed: \"Search is not answering. Try again\" with a button; the words are kept",
           "Disabled: grey fill; use it only while search cannot work at all, and say why nearby",
           "Small: 32 px high for toolbars. Standard: 36 px. Large: 48 px as the main thing on a page"
@@ -318,11 +322,12 @@
           "Wrap it in a form with role=\"search\" and a label",
           "Give the input a real name (\"Search items\"); a placeholder is not a label",
           "The clear button is called \"Clear search\" and the magnifier is hidden from screen readers",
-          "Announce the outcome politely: \"12 items for stapler\""
+          "Announce only the count: \"12 items for stapler\". Keep the list of results outside the live region"
         ],
         "copy": [
           "Placeholder: \"Search\" and the thing: \"Search items\", never \"Type here\"",
-          "\"Nothing found for “zirconium”. Check the spelling, or use fewer words.\""
+          "\"Nothing found for “zirconium”. Check the spelling, or use fewer words.\"",
+          "\"Nothing found for “staplr”. Did you mean stapler?\""
         ]
       },
       "equivalents": [
@@ -382,8 +387,8 @@
         ],
         "costs": [
           "Finds only what this list holds",
-          "Needs an answer in under half a second",
-          "Many letters mean many requests, so wait for a pause"
+          "Keeps the list order, so a loose match can come first",
+          "Needs an answer in under half a second"
         ]
       },
       "seenIn": [
@@ -409,6 +414,7 @@
           "Matching: ignore case and accents. Every word must be there, in any order, anywhere in a word. One or two letters match only the start of a word. A plural s is ignored.",
           "Spelling: correct a word only when nothing contains it as typed. Words under 4 letters or with a digit are never corrected; 4 to 7 letters allow one slip, 8 or more allow two. Always say that it was corrected.",
           "Search name, code, category and supplier. An exact code comes first whatever the sorting is",
+          "Press anywhere in a row to open it; the name is the link for the keyboard",
           "Sorting stays as it was; new words start at page 1",
           "Filters apply on top. When matches exist outside them, the count line says so and offers to show them",
           "Wait about 200 ms after the last letter before asking a server; keep the old rows, dimmed, until the new ones are in",
@@ -436,7 +442,8 @@
           "role=\"search\" around the field and filters",
           "Announce the count 500 ms after the last letter, not on every letter",
           "Mark matches with the mark element, and not by colour alone",
-          "Keep the focus in the field while rows change"
+          "Keep the focus in the field while rows change",
+          "The focus ring goes round the whole row"
         ],
         "copy": [
           "Count line: \"12 of 3,400 items\", never \"Showing results\"",
@@ -530,7 +537,7 @@
           "Spelling: correct a word only when nothing contains it as typed. Words under 4 letters or with a digit are never corrected; 4 to 7 letters allow one slip, 8 or more allow two. Always say that it was corrected.",
           "Order for Best match: all words in the name first, then names that start with them, then in stock, then best selling",
           "Values in one filter mean either; different filters must all be true",
-          "Each count shows what you would get if you ticked it. Hide a filter that has only one value",
+          "Each count shows what you would get if you ticked it. The order of the boxes is set by the search and stays the same while you tick. Hide a filter that has only one value",
           "Several pack sizes of one product are one result, priced \"from\"",
           "Words, filters, sorting and page are all in the address. New words drop the filters; a new filter or sorting goes to page 1",
           "Offer the exact spelling as a link whenever a word was corrected"
@@ -554,7 +561,8 @@
           "Heading level 1 holds the count; focus moves to the results after a search",
           "Each result is one link, named by the product, inside a list",
           "Filters are fieldsets with a legend; counts are part of the label",
-          "Announce the new count after each filter"
+          "Announce the new count after each filter",
+          "Drawing the page again keeps the focus on the box that was ticked"
         ],
         "copy": [
           "\"36 results for “white paper”\"",
@@ -617,7 +625,7 @@
         ],
         "costs": [
           "Needs a fast index and good suggestions",
-          "Covers the page while open",
+          "Covers the page while open, all of it on a phone",
           "More to get right for keyboards and screen readers"
         ]
       },
@@ -636,11 +644,11 @@
           "Focus the empty field: your last searches and what is popular now",
           "Type: suggestions change with each letter",
           "Pick a search, a category or a product, or press Enter for all results",
-          "Your words stay in the field afterwards"
+          "Your words stay in the field afterwards. When Enter used a corrected spelling, the results say so"
         ],
         "behaviour": [
           "Every whole word must match and the last one may be unfinished",
-          "Bold the part you have not typed, because that is what differs between suggestions",
+          "In suggested searches, bold everything except the letters typed, because that is what differs. Product names are plain",
           "Show three different products, not one product in three colours",
           "The products and the number belong to the words as typed, not to the highlighted suggestion",
           "Nothing is highlighted at first, so Enter always searches for what was typed",
@@ -734,8 +742,8 @@
           "An exact number goes straight to its record"
         ],
         "costs": [
+          "No filters: a long group needs another word",
           "Ranking across kinds is hard to get right",
-          "Every kind needs its own row design",
           "Permissions must be checked per record"
         ]
       },
@@ -766,7 +774,8 @@
           "A number that is an order number or item code gives the exact box, and Enter opens it",
           "A tab with 0 stays visible and cannot be pressed, so people can see that it was searched",
           "Groups arrive on their own; a slow one never holds back or reorders the others",
-          "Leave out records and kinds the person may not see, and say that the kind is not searched"
+          "Leave out records and kinds the person may not see, and say that the kind is not searched",
+          "Opening a record is a step in the browser history: Back goes to the record before, then to the same results"
         ],
         "states": [
           "Empty: what you opened last",
@@ -869,7 +878,7 @@
           "Suggestions below: filters by name, or values with counts",
           "Messages for tokens that cannot be used",
           "Count and total: \"9 orders, $8,637.35 in all\", with Copy search",
-          "The table"
+          "The table; press a row to open the order in a drawer"
         ],
         "flow": [
           "Click the field: the list of filters, each with an example",
@@ -883,6 +892,8 @@
           "The same filter twice means either value; different filters must all be true; a minus in front means not",
           "A space ends a value from a fixed list. Names, dates and items may contain spaces and end with Enter or Tab",
           "Plain text filters the table while you type; half a filter such as \"cust\" does not",
+          "Words followed by a filter name split by themselves: \"bellbird status:unpaid\" becomes two tokens",
+          "Leave out a text suggestion that would find nothing, so the message under the field stays visible",
           "Counts beside suggestions include the tokens already there",
           "Pasting \"status:unpaid over:200\" makes tokens. Copy search gives the same text",
           "A token that cannot be used stays, marked, and is left out of the search",
@@ -893,7 +904,8 @@
           "Empty: every filter with an example",
           "Typing: values with counts, best first",
           "Wrong value: \"Status cannot be “unpiad”. It can be unpaid, part-paid, overdue, paid or refunded. Left out for now\", with Use status:unpaid",
-          "Nothing fits: which token to take away, and how many orders that brings back"
+          "Nothing fits: which token to take away, and how many orders that brings back",
+          "Misspelt: \"Nothing is spelt like that\", with a button for the nearest word that does find orders"
         ],
         "keyboard": [
           "/: focus the field",
@@ -903,7 +915,7 @@
           "Delete: remove the token after the cursor",
           "Escape: close the suggestions, then clear the text, then leave"
         ],
-        "phone": "The same field, two or three lines high. Suggestions are 44 px rows as wide as the field. Tokens are pressed rather than typed: filter, then value. Rows show customer, number, total and status.",
+        "phone": "The same field, one to three lines high. Suggestions are 44 px rows as wide as the field. Tokens are pressed rather than typed: filter, then value. Rows show customer, number, total and status.",
         "a11y": [
           "The input is a combobox. Tokens are buttons named \"Change status:unpaid\" and \"Remove status:unpaid\"",
           "Announce each change with the count: \"status:unpaid: 19 orders\"",
@@ -969,7 +981,7 @@
           "Shows which sections mention a word"
         ],
         "costs": [
-          "One match at a time",
+          "One match at a time, and no list of them",
           "Only searches the open document",
           "Has to live beside the browser's own find"
         ]
@@ -993,7 +1005,8 @@
           "Close: the page stays at the match and its row lights up for a moment"
         ],
         "behaviour": [
-          "Finds the exact letters, spaces included, ignoring case and accents. No spelling correction, but suggest a near word when there is no match",
+          "Finds the exact letters first, spaces included, ignoring case and accents. If that finds nothing, takes the lines that hold all the words in any order, marks each word, and counts a line once",
+          "Never corrects spelling by itself. When nothing matches, offers a near word that is in the document",
           "After the last match it goes on from the first, and says so",
           "Scroll only when the match is out of view, and place it a third of the way down",
           "A closed section is counted, and opens when its match is reached",
@@ -1017,12 +1030,13 @@
         "phone": "A magnifier in the header opens a bar over it: field, count, two arrows and a cross. The contents are hidden; marks at the right edge show where matches are.",
         "a11y": [
           "Announce the position and the line: \"3 of 21. Recycled copy paper, white, A4\"",
-          "On closing, focus goes to the matched row so reading goes on from there",
+          "On closing, focus goes to the matched row so reading goes on from there; without a match it stays in the field",
           "The current match differs in lightness and outline, not only in hue",
           "The marks at the scroll bar are hidden from screen readers; the contents carry the same counts"
         ],
         "copy": [
-          "\"3 of 21\", and \"Not found\" rather than \"0 of 0\""
+          "\"3 of 21\", and \"Not found\" rather than \"0 of 0\"",
+          "Say \"is not in this list\" only after trying the words in any order"
         ]
       },
       "equivalents": [

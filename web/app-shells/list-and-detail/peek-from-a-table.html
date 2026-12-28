@@ -65,7 +65,7 @@
   .msg > .ui-avatar { grid-row: span 2; }
   .msg__by { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
   .msg__by b { font-weight: var(--fw-strong); } .msg__by span, .msg__by time { color: var(--text-muted); font-size: var(--fs-13); }
-  .msg__text { max-width: 64ch; margin-top: 2px; } .msg__text p { margin: 0 0 8px; text-wrap: pretty; white-space: pre-line; } .msg__text p:last-child { margin: 0; }
+  .msg__text { max-width: 64ch; margin-top: 2px; overflow-wrap: anywhere; } .msg__text p { margin: 0 0 8px; text-wrap: pretty; white-space: pre-line; } .msg__text p:last-child { margin: 0; }
   .files { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
   .files li { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px 0 8px; border: 1px solid var(--line); border-radius: var(--r-md); font-size: var(--fs-13); } .files .ui-icon { color: var(--text-muted); }
   .en__wait { display: grid; gap: 10px; max-width: 520px; padding: 4px 0 0 44px; }
@@ -132,11 +132,12 @@
     .sheet__in { display: block; width: auto; } .sheet table { width: 100%; } .sheet table td:first-child { padding-left: 0; } .sheet table td:last-child { padding-right: 0; }
     .sheet tbody tr { position: relative; padding-left: 28px !important; grid-template-columns: minmax(0, 1fr) auto !important; } .sheet tr [data-m="title"] { grid-column: 1 !important; } .sheet tr [data-m="end"] { grid-column: 2 !important; } .sheet tr [data-m="meta"] { grid-column: 1 !important; } .sheet tr [data-m="meta-end"] { grid-column: 2 !important; }
     .sheet tbody tr[aria-selected="true"] { box-shadow: inset 3px 0 var(--accent); } .sheet tbody tr[aria-selected="true"] > :first-child { box-shadow: none; }
-    tr.is-new > :first-child::before { left: -16px; top: 6px; } .who { max-width: none; }
+    .sheet tr > td.subject { display: block; grid-column: 1 / -1; grid-row: 3; } .sheet .about { max-width: none; }
+    tr.is-new > :first-child::before { left: -16px; top: 8px; } .sheet tr > [data-m="end"] { text-align: right; } .who { max-width: none; }
     .down { height: calc(100dvh - 72px); overflow: hidden; } .down[open] { display: flex; flex-direction: column; } .down .tools { padding-top: 0; }
     .full { display: flex; flex-direction: column; overflow-y: auto; } .full > .story { flex: none; min-height: calc(100dvh - 58px); } .full .en, .full .en__scroll { height: auto; overflow: visible; flex: 1 0 auto; } .full > .story { display: flex; } .full .en { flex: 1; min-width: 0; } .more { flex: none; border: 0; border-top: 1px solid var(--line); overflow: visible; }
     .full__top { position: sticky; top: 0; z-index: 3; background: var(--surface); }
-    .en__head { flex-wrap: wrap; padding: 10px 12px 10px 16px; } .en__title { flex: 1 1 150px; }
+    .en__head { flex-wrap: wrap; padding: 10px 12px 10px 16px; } .en__title { flex: 1 1 100%; } .en__acts { margin-top: 2px; }
   }
 </style>
 </head>
@@ -188,7 +189,7 @@ const STAGES = {
   booked: { name: 'Booked', mark: 'ui-status--done' }, closed: { name: 'Not going ahead', short: 'Not going', mark: 'ui-status--stopped' },
 };
 const E = (() => {
-  const GUESTS = 'Priya Raman|Annelise Vandenbroucke-Fitzgerald and Tomasz Wierzbicki|Gareth Penhallow|Gareth Penhallow|Ines Carvalho|Rowan Achterberg|Sunita Bhandari|Callum Strachan|Mei-Ling Hsu|Dorothea Quill|Femi Adebayo|Hugh Ravensworth|Katarzyna Lis|Beatrix Osei|Joel Marchetti|Nadia Haddad|Theo Brannigan|Wren Halloran|Marguerite Duval|Sanjay Kulkarni|Ailsa Drummond|Pavel Dvorak|Imani Clarke|Lowri Prosser|Bram Verhoeven|Constance Okoro|Rafael Quintana|Hetty Lark|Ngozi Umeh|Stellan Berg|Poppy Thackeray|Yusuf Demir|Clara Winterbourne|Dev Anand|Morwenna Tregear|Oskar Lind|Lucia Ferrante|Jonah Askew|Tamsin Oduya|Ravi Menon|Elowen Carne|Matthias Kohl|Bronagh Kelly|Kwame Boateng|Sylvie Lambert|Alistair Muir|Hana Sato|Greta Falk|Cormac Doyle|Leila Farahani|Winifred Stopes|Arjun Pillai|Freya Nordahl|Desmond Achebe|Rosalind Peake|Tariq Mahmood|Isolde Finch|Nikolai Petrov|Bethan Rees|Amara Nwosu|Edmund Lacey|Pilar Domingo|Saoirse Walsh|Viktor Hallen|Jocelyn Tran|Barnaby Crewe|Zadie Whitlock|Emeka Eze|Harriet Swann|Luca Bellini|Mirren Galbraith|Joss Pemberton|Aroha Tane|Fergus Baird|Noor Rahimi|Cecily Marsh|Anton Weiss|Dilys Bevan|Marcus Thorne|Odette Rousseau'.split('|');
+  const GUESTS = 'Priya Raman|Annelise Vandenbroucke-Fitzgerald and Tomasz Wierzbicki|Nadia Haddad|Theo Brannigan|Ines Carvalho|Rowan Achterberg|Sunita Bhandari|Callum Strachan|Mei-Ling Hsu|Dorothea Quill|Femi Adebayo|Hugh Ravensworth|Katarzyna Lis|Beatrix Osei|Joel Marchetti|Gareth Penhallow|Gareth Penhallow|Wren Halloran|Marguerite Duval|Sanjay Kulkarni|Ailsa Drummond|Pavel Dvorak|Imani Clarke|Lowri Prosser|Bram Verhoeven|Constance Okoro|Rafael Quintana|Hetty Lark|Ngozi Umeh|Stellan Berg|Poppy Thackeray|Yusuf Demir|Clara Winterbourne|Dev Anand|Morwenna Tregear|Oskar Lind|Lucia Ferrante|Jonah Askew|Tamsin Oduya|Ravi Menon|Elowen Carne|Matthias Kohl|Bronagh Kelly|Kwame Boateng|Sylvie Lambert|Alistair Muir|Hana Sato|Greta Falk|Cormac Doyle|Leila Farahani|Winifred Stopes|Arjun Pillai|Freya Nordahl|Desmond Achebe|Rosalind Peake|Tariq Mahmood|Isolde Finch|Nikolai Petrov|Bethan Rees|Amara Nwosu|Edmund Lacey|Pilar Domingo|Saoirse Walsh|Viktor Hallen|Jocelyn Tran|Barnaby Crewe|Zadie Whitlock|Emeka Eze|Harriet Swann|Luca Bellini|Mirren Galbraith|Joss Pemberton|Aroha Tane|Fergus Baird|Noor Rahimi|Cecily Marsh|Anton Weiss|Dilys Bevan|Marcus Thorne|Odette Rousseau'.split('|');
   // one letter each: new, waiting, booked, closed
   const STAGE = 'nnnwnnwnnbwnwnbnwbnwbwnxbwbbwxbwbbxwbwbbxbwwbbxbwbbxbwbxwbbxwbbbxbwbbxwbbxwbnwbx';
   const TIMES = [[0, 1452, 1431, 1406, 1328, 1251, 1202, 1117, 1025, 918], [1, 1790, 1640, 1385, 1270, 1012, 930], [2, 1530, 1105], [4, 1660, 1410, 1275, 1130], [5, 1710, 1585, 1490, 1300, 1190, 1020], [6, 1822, 1675, 1500, 1345, 1160], [7, 1740, 1615, 1430, 1265, 1050], [8, 1655, 1520, 1210], [9, 1575, 1335], [10, 1800, 1640, 1480, 1290, 1140, 995], [11, 1690, 1530, 1395, 1185, 1075], [12, 1765, 1600, 1420, 1255, 1090], [13, 1720, 1510, 1325, 1170], [14, 1845, 1630, 1450, 1240, 1055], [15, 1560, 1360], [16, 1610, 1195], [17, 1735, 1570, 1380, 1225, 1040], [18, 1660, 1490, 1310, 1120]];
@@ -209,7 +210,7 @@ const E = (() => {
     ['two', 'Low ceilings?', 'My partner is 1.98 m tall. Will he be bumping into beams all week?', 'Downstairs he can stand anywhere. In the front bedroom there is one beam at 1.90 m, which we have padded for this very reason.'],
     ['kids', 'High chair and bath', 'Is there a high chair, and a bath rather than a shower for the little one?', 'Both. The high chair folds behind the kitchen door and the bath is on the first floor.'],
     ['any', 'Quiet place wanted', 'We are looking for a week with no noise at all. How close are the neighbours?', 'You will hear a tractor before eight now and then, and nothing else. The next house is across the field.'],
-    ['any', 'We stayed in 2024', 'We were with you two years ago and loved it. Do people who come back get anything off?', 'Welcome back. Yes: five per cent for guests who return, and I have already taken it off.'],
+    ['any', 'We stayed in 2024', 'We were with you two years ago and loved it. Do people who come back get anything off?', 'Welcome back. Yes: five per cent for guests who return. I will take it off when you book.'],
     ['any', 'Food for the first evening', 'Can we order groceries to the cottage before we arrive, so that we do not have to shop on the first evening?', 'Yes. Have them delivered between three and five and we will put the cold things away for you.'],
     ['any', 'A cot is not needed, a desk is', 'I am finishing a book and need a proper table by a window. Is there one?', 'There is an oak table under the south window, and we can bring over a reading lamp and an office chair.'],
   ];
@@ -230,17 +231,17 @@ const E = (() => {
     const fits = ASK.filter(([w]) => w === 'any' || (w === 'two' && adults > 1) || (w === 'four' && adults > 2 && c.beds > 2) || (w === 'kids' && children) || (w === 'dogs' && dogs === 1)), [, about, ask, answer] = fits[(i * 7 + rnd(3)) % fits.length];
     const w = when[i] ?? { d: 18, m: 600 - i }, sent = [w.d, w.m], first = guest.split(' ')[0], owner = stage === 'new' ? '' : WHO[rnd(3)];
     const msgs = [{ by: guest, at: sent, text: ['Hello,', ask, `Thank you, ${first}`] }];
-    if (stage !== 'new') msgs.push({ by: owner, us: true, at: [w.d, Math.min(w.m + 35 + rnd(60), 1130)], text: [`Dear ${first},`, answer, `The price for your dates is in the quote below. We can hold them for a week.`, `Kind regards, ${owner.split(' ')[0]}`] });
+    if (stage !== 'new') msgs.push({ by: owner, us: true, at: [w.d, Math.min(w.m + 35 + rnd(60), 1130)], text: [`Dear ${first},`, answer, `Your quote for these dates is attached. We can hold them for a week.`, `Kind regards, ${owner.split(' ')[0]}`] });
     if (stage === 'booked' || stage === 'closed') msgs.push({ by: guest, at: w.d ? [w.d - 1, 560 + rnd(300)] : [0, Math.min(w.m + 110, 905)], text: [(stage === 'booked' ? THANKS : NOTHANKS)[i % (stage === 'booked' ? 5 : 4)]] });
     list.push({ id: `SW-${4192 - i}`, guest, first, cottage: c, from: iso(from), nights, adults, children, dogs, stage, owner, via: VIA[rnd(5)], at: sent, about, msgs, unread: stage === 'new', email: `${first.toLowerCase().replace(/[^a-z]/g, '')}@post.example`, phone: `07700 900${String(100 + i * 7).slice(-3)}` });
   });
   const put = (i, o) => Object.assign(list[i], o, { cottage: COTTAGES.find((c) => c.id === o.cottage) ?? list[i].cottage });
   put(0, { cottage: 'tide', from: '2027-06-12', nights: 7, adults: 4, children: 2, dogs: 1, via: 'on the website', about: 'Ground-floor bedroom for my mother', msgs: [{ by: 'Priya Raman', at: list[0].at, text: ['Hello,', 'We would love to spend the second week of June at Tidewrack: my husband and I, our two boys, my parents and one well-behaved terrier.', 'My mother cannot manage stairs since her operation. Is there a bedroom downstairs, and is the shower next to it a walk-in one? She uses a folding wheelchair for longer distances.', 'If that works we would book straight away.', 'Best wishes, Priya'] }] });
   put(1, { cottage: 'quin', from: '2027-09-03', nights: 4, adults: 11, children: 1, dogs: 0, first: 'Annelise', via: 'by email', slow: true, email: 'annelise.tomasz@post.example', about: 'Small wedding, twelve people, four nights', files: ['Seating plan.pdf', 'Caterer’s kitchen list.pdf', 'Marquee size.jpg'], msgs: [{ by: 'Annelise Vandenbroucke-Fitzgerald', at: list[1].at, text: ['Dear Swallowtail team,', 'Tomasz and I are getting married on Saturday 4 September with twelve of us staying and forty guests for the afternoon. Quince House looks exactly right.', 'Three questions. May we put up a marquee of six by nine metres on the lawn? Can the caterer use the second kitchen from noon? And is there a time in the evening when the music has to stop?', 'The seating plan, the caterer’s list and the size of the marquee are attached.', 'Warm regards, Annelise'] }] });
-  put(2, { cottage: 'curl', from: '2027-07-10', nights: 7, adults: 5, children: 2, dogs: 2, via: 'on the website', about: 'Is the garden fenced?', gone: { by: 'Idris Pell', at: '2:31 pm', into: 'SW-4189' } });
-  put(3, { cottage: 'curl', from: '2027-07-10', nights: 7, adults: 5, children: 2, dogs: 2, via: 'by phone', owner: 'Idris Pell', about: 'Is the garden fenced?', msgs: [{ by: 'Gareth Penhallow', at: list[3].at, text: ['Hello,', 'Two lurchers, both keen on rabbits. Is the garden at Curlew Barn fenced all the way round, and how high?', 'Gareth'] }, { by: 'Idris Pell', us: true, at: [0, 885], text: ['Dear Gareth,', 'It is fenced all round at 1.4 metres, with a gate that closes by itself. Neither of our own dogs has managed it.', 'We can hold the week for you until Thursday.', 'Kind regards, Idris'] }] });
+  put(15, { cottage: 'curl', from: '2027-07-10', nights: 7, adults: 5, children: 2, dogs: 2, via: 'on the website', about: 'Is the garden fenced?', gone: { by: 'Idris Pell', at: '2:31 pm', into: 'SW-4176' } });
+  put(16, { cottage: 'curl', from: '2027-07-10', nights: 7, adults: 5, children: 2, dogs: 2, via: 'by phone', owner: 'Idris Pell', about: 'Is the garden fenced?', msgs: [{ by: 'Gareth Penhallow', at: list[16].at, text: ['Hello,', 'Two lurchers, both keen on rabbits. Is the garden at Curlew Barn fenced all the way round, and how high?', 'Gareth'] }, { by: 'Idris Pell', us: true, at: [2, 710], text: ['Dear Gareth,', 'It is fenced all round at 1.4 metres, with a gate that closes by itself. Neither of our own dogs has managed it.', 'We can hold the week for you until Thursday.', 'Kind regards, Idris'] }] });
   put(4, { cottage: 'mill', from: '2027-08-21', nights: 5, adults: 2, children: 2, dogs: 0, about: 'Is the stream safe for small children?', msgs: [{ by: 'Ines Carvalho', at: list[4].at, text: ['Hi there,', 'The pictures of Millrace show a stream right by the garden. Our girls are three and five. Is there a fence between the lawn and the water?', 'We could also move to another cottage in the valley if you think that is wiser.', 'Ines'] }] });
-  put(5, { cottage: 'peat', from: '2027-02-13', nights: 7, adults: 2, children: 0, dogs: 1, fails: true });
+  put(5, { cottage: 'peat', from: '2027-02-13', nights: 7, adults: 2, children: 0, dogs: 1 }); put(18, { fails: true });
   list.splice(80); list.forEach((e) => { e.quote = e.nights * e.cottage.rate + e.dogs * 25; });
   return list;
 })();
@@ -351,7 +352,7 @@ function Enquiry(host, o = {}) {
     const mine = e, done = (fn) => { fn(); if (e === mine) { const t = $('textarea', host), p = t && document.activeElement === t ? t.selectionStart : -1, had = host.contains(document.activeElement); keep(); draw(); if (had && p < 0 && !host.contains(document.activeElement)) $(`${H}[tabindex]`, host)?.focus({ preventScroll: true }); if (p >= 0) { const n = $('textarea', host); n?.focus(); n?.setSelectionRange(p, p); } } };
     if (e.gone) timer = setTimeout(() => done(() => { mine.gone.known = true; o.onChange?.(mine, 'gone'); }), 220);
     else if (e.fails && !e.tried) timer = setTimeout(() => done(() => { mine.broke = true; }), 700);
-    else if (e.slow || e.tried) timer = setTimeout(() => done(() => seen.add(mine.id)), e.slow ? 1800 : 500);
+    else if (e.slow || e.tried) timer = setTimeout(() => done(() => seen.add(mine.id)), e.slow ? (state === 'slow' ? 1800 : 700) : 500);
     else seen.add(e.id);
   }
   let readTimer; // skimming past with the arrows does not count as reading
@@ -422,7 +423,11 @@ function Finder(host, { pool = () => E, apply, stages = true, key = '/' }) {
   document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-filter], [data-sort]'); if (!b) return; if ('filter' in b.dataset) f.stage = b.dataset.filter; else f.sort = b.dataset.sort; run(); });
   return Object.assign(f, { run, input, clear() { input.value = ''; f.q = ''; if (stages) { f.stage = ''; $$('[data-filter]').forEach((b) => b.setAttribute('aria-checked', !b.dataset.filter)); $('[data-ui-menu="m-filter"] [data-ui-label]', host).textContent = 'Any stage'; } input.dispatchEvent(new Event('input', { bubbles: true })); } });
 }
-const nothing = (el, q, why = '') => { el.innerHTML = `<div class="ui-empty"><h3>${q ? `Nothing matches “${esc(q)}”` : 'Nothing here'}</h3><p>${why || (q ? 'Names, cottages, dates and the text of the messages were searched.' : 'No enquiry is at this stage.')}</p><div class="ui-empty__actions"><button class="ui-btn" data-clear>Show all enquiries</button></div></div>`; };
+/** Nothing found: says where it looked. When other stages or folders do have a match, the way there is the button. */
+const nothing = (el, q, { place = '', rest = 'other stages', widen = 'Search every stage' } = {}) => {
+  const more = place && q ? E.filter((e) => !e.gone?.known && has(e, q)).length : 0;
+  el.innerHTML = `<div class="ui-empty"><h3>${q ? `Nothing${place ? ` in ${place}` : ''} matches “${esc(q)}”` : 'Nothing here'}</h3><p>${more ? `${many(more, 'enquiry', 'enquiries')} in ${rest} ${more === 1 ? 'does' : 'do'}.` : q ? 'Names, cottages, dates and the text of the messages were searched.' : 'No enquiry is at this stage.'}</p><div class="ui-empty__actions">${more ? `<button class="ui-btn ui-btn--primary" data-widen>${widen}</button>` : `<button class="ui-btn" data-clear>Show all enquiries</button>`}</div></div>`;
+};
 const nextNew = (list, id) => { const i = list.findIndex((e) => e.id === id); return [...list.slice(i + 1), ...list.slice(0, Math.max(0, i))].find((e) => e.unread && !e.gone?.known); };
 
 /* ---- the table ---- */
@@ -432,11 +437,11 @@ let items = [], at = '', open = '', sort = 'asked', down = true, stage = '', whe
 const rowOf = (id) => document.getElementById(`r-${id}`);
 const heads = () => { $('#heads').innerHTML = HEADS.map(([k, name, , num]) => `<th scope="col"${num ? ' class="is-num"' : ''}${k ? ` aria-sort="${sort === k ? (down ? 'descending' : 'ascending') : 'none'}"><button class="ui-sort" data-sort="${k}">${name}${ico('arrow-down')}</button>` : `>${name}`}</th>`).join(''); };
 const cells = (e) => `<td data-m="title"><a class="who" href="#${e.id}" tabindex="-1">${ui.mark(e.guest, q.value)}</a></td>
-  <td data-m="meta-end" class="not-phone"><span class="about">${drafts.has(e.id) ? `<span class="draft">Draft:</span> ${esc(drafts.get(e.id))}` : ui.mark(e.about, q.value)}</span></td><td data-m="meta">${ui.mark(e.cottage.name, q.value)}<span class="nights">, ${stay(e)}${drafts.has(e.id) ? ' <span class="draft">Draft</span>' : ''}</span></td><td>${dm(from(e))}</td><td class="is-num">${e.nights}</td>
+  <td class="subject"><span class="about">${drafts.has(e.id) ? `<span class="draft">Draft:</span> ${esc(drafts.get(e.id))}` : ui.mark(e.about, q.value)}</span></td><td data-m="meta">${ui.mark(e.cottage.name, q.value)}<span class="nights">, ${stay(e)}</span></td><td>${dm(from(e))}</td><td class="is-num">${e.nights}</td>
   <td>${e.adults + e.children}${e.dogs ? ` + ${many(e.dogs, 'dog')}` : ''}</td><td class="is-num">${gbp(e.quote)}</td><td data-m="meta-end">${e.gone?.known ? 'Merged' : stageMark(e, true)}</td><td class="${e.owner ? '' : 'is-soft'}">${e.owner ? e.owner.split(' ')[0] : 'Nobody'}</td><td data-m="end" class="is-soft">${short(e.at)}</td>`;
 const cls = (e) => `${e.unread && !e.gone?.known ? 'is-new' : ''}${e.gone?.known ? ' is-gone' : ''}`;
 function mark() { $$('tr', rows).forEach((r) => { r.setAttribute('aria-selected', r.dataset.id === open); r.tabIndex = r.dataset.id === at ? 0 : -1; }); if (!rowOf(at) && rows.firstElementChild) rows.firstElementChild.tabIndex = 0; $$('[data-at]').forEach((x) => { const i = items.findIndex((e) => e.id === (open || at)); x.textContent = i < 0 ? 'Not in the list' : `${i + 1} of ${items.length}`; }); $$('[data-move]').forEach((b) => { const i = items.findIndex((e) => e.id === (open || at)); b.setAttribute('aria-disabled', b.dataset.move === '1' ? i >= items.length - 1 : i <= 0); }); }
-function draw() { rows.innerHTML = items.map((e) => `<tr id="r-${e.id}" data-id="${e.id}" class="${cls(e)}">${cells(e)}</tr>`).join(''); $('table', sheet).hidden = !items.length; if (items.length) $('#none').innerHTML = ''; else nothing($('#none'), q.value.trim()); mark(); }
+function draw() { rows.innerHTML = items.map((e) => `<tr id="r-${e.id}" data-id="${e.id}" class="${cls(e)}">${cells(e)}</tr>`).join(''); $('table', sheet).hidden = !items.length; if (items.length) $('#none').innerHTML = ''; else nothing($('#none'), q.value.trim(), { place: STAGES[stage]?.name }); mark(); }
 /** The set is worked out when a filter changes, so an answered enquiry stays where it is until then. */
 function run() {
   const by = HEADS.find((h) => h[0] === sort)[2]; items = E.filter((e) => (!stage || e.stage === stage) && has(e, q.value.trim())).sort((a, b) => { const x = by(a), y = by(b); return (x > y ? 1 : x < y ? -1 : 0) * (down === (sort !== 'asked') ? -1 : 1); });
@@ -455,11 +460,14 @@ const big = Enquiry($('#story'), { ...shared, onLeave: () => document.activeElem
 const cur = () => (where === 'page' ? big : small);
 function reach(id, focus) { at = id; mark(); const r = rowOf(id); if (r && where === 'table') { r.scrollIntoView({ block: 'nearest', inline: 'nearest' }); if (focus) r.focus({ preventScroll: true }); } }
 function place() { if (!open || where !== 'table') return; if (wide()) { if (sheetDown.open) { sheetDown.dataset.keep = '1'; ui.close(sheetDown); } if (inner.parentNode !== peek) peek.append(inner); peek.hidden = false; $('#table').classList.add('peeking'); } else { peek.hidden = true; $('#table').classList.remove('peeking'); if (inner.parentNode !== sheetDown) sheetDown.append(inner); if (!sheetDown.open) { ui.open(sheetDown, rowOf(open)); $('h2[tabindex]', inner)?.focus({ focusVisible: false }); } } }
+/** Phone: the sheet is a step in the history, so the phone's own Back closes it instead of leaving. */
+let over = false, skip = 0;
+const undoStep = (n = -1) => { over = false; skip += 1; history.go(n); };
 /** Look at one: the table does not move, only the marked row does. */
-function look(id, { focus = true } = {}) { open = id; reach(id, focus && wide()); address(id); if (where === 'page') { big.show(id); side(); } else { small.show(id); place(); } mark(); }
+function look(id, { focus = true, by = true } = {}) { open = id; reach(id, focus && wide()); const step = by && !wide() && !over && where === 'table'; address(id, step); if (step) over = true; if (where === 'page') { big.show(id); side(); } else { small.show(id); place(); } mark(); }
 const go = (id) => look(id, { focus: false });
-function shut() { const id = open; open = ''; peek.hidden = true; $('#table').classList.remove('peeking'); if (sheetDown.open) ui.close(sheetDown); address(''); reach(id, true); }
-sheetDown.addEventListener('close', () => { if (sheetDown.dataset.keep) { delete sheetDown.dataset.keep; return; } if (open && where === 'table') { const id = open; open = ''; address(''); reach(id, true); } });
+function shut() { const id = open; open = ''; peek.hidden = true; $('#table').classList.remove('peeking'); if (sheetDown.open) ui.close(sheetDown); if (over) undoStep(); else address(''); reach(id, true); }
+sheetDown.addEventListener('close', () => { if (sheetDown.dataset.keep) { delete sheetDown.dataset.keep; return; } if (open && where === 'table') { const id = open; open = ''; if (over) undoStep(); else address(''); reach(id, true); } });
 function side() {
   const e = big.e; if (!e || e.gone?.known) { $('#more').innerHTML = ''; return; } const o = others(e).filter((x) => x.guest !== e.guest);
   $('#more').innerHTML = `<section><h2>Guest</h2><dl class="ui-dl ui-dl--start"><dt>Email</dt><dd>${e.email}</dd><dt>Phone</dt><dd class="ui-num">${e.phone}</dd><dt>With</dt><dd>${e.owner || 'Nobody yet'}</dd></dl></section>
@@ -469,10 +477,11 @@ function side() {
 function page(id, push = true) { if (!id) return; where = 'page'; if (sheetDown.open) { sheetDown.dataset.keep = '1'; ui.close(sheetDown); } peek.hidden = true; $('#table').classList.remove('peeking'); $('#table').hidden = true; $('#page').hidden = false; open = id; at = id; const url = `${location.pathname}${location.search}#${id}-page`; try { history[push ? 'pushState' : 'replaceState']({ page: id }, '', url); } catch { /* opened from disk */ } big.show(id, { focus: true }); side(); mark(); }
 let scrollWas = null;
 /** Back to the table as it was left: same scroll, same filter, the row you were on. */
-function table({ push = true } = {}) { if (where === 'table') return; const id = open; where = 'table'; $('#page').hidden = true; $('#table').hidden = false; if (scrollWas) sheet.scrollTo(scrollWas.x, scrollWas.y); open = ''; if (push) address(''); reach(id, true); }
+function table({ push = true } = {}) { if (where === 'table') return; const id = open; where = 'table'; $('#page').hidden = true; $('#table').hidden = false; if (scrollWas) sheet.scrollTo(scrollWas.x, scrollWas.y); open = ''; if (push) { if (over) undoStep(-2); else address(''); } reach(id, true); }
 const toPage = (id) => { scrollWas = { x: sheet.scrollLeft, y: sheet.scrollTop }; page(id); };
 const step = (n) => { const i = items.findIndex((e) => e.id === (open || at)), e = items[Math.max(0, Math.min(items.length - 1, i + n))]; return e && e.id !== (open || at) ? e.id : ''; };
-const clear = () => { q.value = ''; stage = ''; $$('[data-filter]').forEach((b) => b.setAttribute('aria-checked', !b.dataset.filter)); $('[data-ui-menu="m-filter"] [data-ui-label]').textContent = 'Any stage'; q.dispatchEvent(new Event('input', { bubbles: true })); };
+const anyStage = () => { stage = ''; $$('[data-filter]').forEach((b) => b.setAttribute('aria-checked', !b.dataset.filter)); $('[data-ui-menu="m-filter"] [data-ui-label]').textContent = 'Any stage'; };
+const clear = () => { q.value = ''; anyStage(); q.dispatchEvent(new Event('input', { bubbles: true })); };
 
 document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu" id="m-filter" popover aria-label="Stage">${[['', 'Any stage'], ...Object.entries(STAGES).map(([k, s]) => [k, s.name])].map(([k, n]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${!k}" data-filter="${k}">${ico('check', 'sm')}<span>${n}</span></button>`).join('')}</div>`);
 menus(cur);
@@ -488,11 +497,11 @@ rows.addEventListener('keydown', (ev) => {
   else if (ev.key === 'Enter') { ev.preventDefault(); toPage(r.dataset.id); }
 });
 document.addEventListener('click', (ev) => {
-  const t = ev.target.closest('[data-move], [data-go], [data-sort], [data-filter], [data-clear], [data-other], [data-home]'); if (!t) return;
+  const t = ev.target.closest('[data-move], [data-go], [data-sort], [data-filter], [data-clear], [data-widen], [data-other], [data-home]'); if (!t) return;
   if (t.dataset.move) { const to = step(+t.dataset.move); if (to) go(to); }
   else if (t.dataset.go === 'page') toPage(open); else if (t.dataset.go === 'shut') shut(); else if (t.dataset.go === 'table') table();
   else if (t.dataset.sort) { const k = t.dataset.sort; if (sort === k) down = !down; else { sort = k; down = ['asked', 'quote'].includes(k); } run(); $(`[data-sort="${k}"]`).focus(); sheet.scrollTop = 0; }
-  else if ('filter' in t.dataset) { stage = t.dataset.filter; run(); } else if (t.matches('[data-clear]')) { clear(); q.focus(); }
+  else if ('filter' in t.dataset) { stage = t.dataset.filter; run(); } else if (t.matches('[data-clear]')) { clear(); q.focus(); } else if (t.matches('[data-widen]')) { anyStage(); run(); rows.firstElementChild?.focus(); }
   else if (t.dataset.other) { ev.preventDefault(); if (!items.some((e) => e.id === t.dataset.other)) clear(); go(t.dataset.other); $('#story h1').focus({ preventScroll: true }); } else if (t.matches('[data-home]')) { ev.preventDefault(); table(); }
 });
 document.addEventListener('keydown', (ev) => {
@@ -502,15 +511,15 @@ document.addEventListener('keydown', (ev) => {
   const k = ev.key.toLowerCase(); if (k === 'j' || k === 'k') { const to = at ? step(k === 'j' ? 1 : -1) : items[0].id; if (to) { if (open) look(to, { focus: peek.contains(ev.target) ? false : true }); else reach(to, true); } }
   else if (k === 'r' && open) { ev.preventDefault(); cur().reply(); } else if (k === 'u' && open) cur().unread();
 });
-addEventListener('popstate', () => { const h = location.hash.slice(1); if (/-page$/.test(h)) page(h.slice(0, -5), false); else { table({ push: false }); if (get(h)) look(h); } });
+addEventListener('popstate', () => { if (skip) { skip -= 1; return; } const h = location.hash.slice(1); if (!h && over) { over = false; if (sheetDown.open) ui.close(sheetDown); return; } if (/-page$/.test(h)) page(h.slice(0, -5), false); else { table({ push: false }); if (get(h)) look(h); } });
 addEventListener('resize', place);
 
 /* ---- how it opens ---- */
-run(); const hash = location.hash.slice(1), start = { 'item-gone': 'SW-4190', 'full-page': 'SW-4185' }[state] ?? 'SW-4188';
+run(); const hash = location.hash.slice(1), start = { 'item-gone': 'SW-4177', 'full-page': 'SW-4185' }[state] ?? 'SW-4188';
 if (state === 'item-gone') { get(start).gone.known = true; run(); }
 if (state === 'nothing-found') { q.value = 'lighthouse'; q.dispatchEvent(new Event('input', { bubbles: true })); }
 else if (state === 'full-page' || /-page$/.test(hash)) page(get(hash.slice(0, -5)) ? hash.slice(0, -5) : start, false);
-else if (state !== 'closed' && (get(hash) || state || wide() || hf.preview)) look(get(hash) ? hash : start, { focus: false });
+else if (state !== 'closed' && (get(hash) || state || wide() || hf.preview)) look(get(hash) ? hash : start, { focus: false, by: false });
 </script>
 </body>
 </html>

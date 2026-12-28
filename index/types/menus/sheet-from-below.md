@@ -4,7 +4,7 @@
 On a phone the actions slide up from the bottom, as large rows near the thumb.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/menus.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Any menu that is opened with a thumb.
 - Avoid when: On wide screens. The rows would be far from the button and far too long.
@@ -20,8 +20,8 @@ Rebuild it with the product's own components. Not tested yet.
 2. Sheet: full width, rounded on top, as high as its content and at most 78% of the screen.
 3. Handle: a short grey bar in the middle of the top edge.
 4. Head: invoice number, customer and amount. It stays while the rows scroll.
-5. Rows: 52 px high, 16 px type, icon in front. Send reminder, Change due date, Duplicate, Download PDF.
-6. Divider, then the risky row in red: Void.
+5. Rows: 52 px high, 16 px type, icon in front. Send reminder, Change due date…, Duplicate, Download PDF.
+6. Divider, then the risky row in red: Void…
 7. Cancel: a full-width button that is always in view.
 
 ## Flow
@@ -29,9 +29,10 @@ Rebuild it with the product's own components. Not tested yet.
 1. Tap the three dots on a row, or hold the row for half a second.
 2. The sheet slides up in a quarter of a second.
 3. Tap Send reminder: the sheet closes and a message confirms it.
-4. Tap Change due date: the rows are replaced by dates, in the same sheet, with a back arrow.
-5. Tap Void: the rows are replaced by a short explanation, with Keep it and Void invoice.
-6. Leave with Cancel, a tap on the dimmed page, the phone's Back, or by pulling the sheet down.
+4. Tap Duplicate: the copy appears at the end of the list, and the message offers Undo.
+5. Tap Change due date: the rows are replaced by dates, in the same sheet, with a back arrow.
+6. Tap Void: the rows are replaced by a short explanation, with Keep it and Void invoice.
+7. Leave with Cancel, a tap on the dimmed page, the phone's Back, or by pulling the sheet down.
 
 ## Behaviour
 
@@ -76,6 +77,7 @@ This is the phone form. On a wide screen the same rows open as a dropdown menu a
 
 - The head names the object. No sentence such as Choose an action.
 - Cancel closes a list of actions. When something is at stake it becomes Keep it.
+- Three dots after a label mean that something is asked first: Void…
 
 ## The same job elsewhere
 
@@ -88,3 +90,11 @@ This is the phone form. On a wide screen the same rows open as a dropdown menu a
 
 - [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md): Press a button, and a short list of actions opens under it.
 - [Bottom sheet with snap points](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/half-open-sheet.md) in Drawers and sheets: Drag it to one of three heights, so a list and a map share the screen.
+
+## Tested by agents, not by people
+
+- Feel: Calm and roomy on a phone. The invoice is named on top, and Cancel is always in the same place.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 6.7 of 7
+- Easy: Rows of 52 px, hard to miss; Four ways to leave were tried and all changed nothing: Cancel, the dimmed page, pulling down, Escape; The question before Void stays in the same sheet
+- Hard: It hides the lower half of the list; Eleven rows are more than fit
+- Verdict: ship

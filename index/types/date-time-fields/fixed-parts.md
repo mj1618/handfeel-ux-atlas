@@ -4,12 +4,12 @@
 One box split into day, month, year, hour and minute; type or step each part.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Correcting an exact moment: timesheets, log entries, publishing times.
 - Avoid when: People would rather write "tomorrow", or the date still has to be found.
 - Gains: Only the wrong part is touched; Cannot hold something that is not a date; Compact: date and time in one line, all from the keyboard
-- Costs: It looks like a text box but is not one: no words, no cursor; Small targets for a finger; Slower than words for a near day
+- Costs: It looks like a text box but is not one: no words, no cursor; Small targets for a finger, and nothing to browse on a phone; Slower than words for a near day; Each part is a Tab stop: six per box
 - Seen in: Adobe React Aria, MUI X
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/fixed-parts.html (add `?state=part-missing`, `?state=day-corrected`, `?state=ends-before-start`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/fixed-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/date-time-fields/previews/fixed-parts-phone.jpg)
@@ -84,3 +84,12 @@ Parts are 40 px high with number keys. When you can, use the system date and tim
 - [Day, month and year fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/three-parts.md): Three small boxes for day, month and year, with no calendar.
 - [Date input with calendar](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/type-or-pick.md): A text field you can type a date into, with a button that opens a calendar.
 - [Time picker with durations](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/times-that-make-sense.md): Start and end times, where each end time in the list shows how long it makes it.
+
+## Tested by agents, not by people
+
+- Feel: Very quick to put one wrong figure right; stiff for anything else.
+- Reached 6 of 7 goals, 4.6 presses on average, ease 4.7 of 7
+- Easy: Four figures change the time and the cursor moves on alone; The line below says the hours worked at once
+- Hard: Nothing to choose from; Six Tab stops for each box; Parts are 33 px wide on a phone
+- Still open: On a phone the smallest part is 33 px wide; use the system picker there where possible
+- Verdict: ship-with-caveats

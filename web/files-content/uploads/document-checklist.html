@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document checklist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Files: a small sheet with its kind, a name that keeps its ending, and drawn sample photos */
+  .kind { display: grid; place-items: center; flex: none; width: 40px; height: 40px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-12); font-weight: var(--fw-strong); color: var(--text-muted); }
+  .kind svg.pic { width: 100%; height: 100%; }
+  .fname { display: flex; min-width: 0; white-space: nowrap; } .fname > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: pre; } .fname > :last-child { flex: none; white-space: pre; }
+  .pic { display: block; }
+  .p-wall { fill: color-mix(in oklab, var(--c4) 12%, var(--surface-2)); } .p-floor { fill: color-mix(in oklab, var(--c4) 26%, var(--surface-2)); }
+  .p-wood { fill: color-mix(in oklab, color-mix(in oklab, var(--c4) 62%, var(--c2)) 68%, var(--surface)); } .p-deep { fill: color-mix(in oklab, color-mix(in oklab, var(--c4) 55%, var(--c2)) 78%, var(--text)); }
+  .p-dark { fill: color-mix(in oklab, var(--text) 78%, var(--surface)); } .p-shade { fill: var(--text); opacity: .13; } .p-light { fill: var(--surface); } .p-leaf { fill: color-mix(in oklab, var(--c6) 78%, var(--text)); } .p-blue { fill: color-mix(in oklab, var(--c1) 70%, var(--surface)); }
+  .p-rule { stroke: var(--text-muted); stroke-width: 2; fill: none; } .p-text { fill: var(--text); font: 600 15px var(--font-ui); text-anchor: middle; }
+  /* Stand-in for the computer's own file window */
+  .pick { display: grid; margin: 0 calc(var(--sp-3) * -1); padding: 0; list-style: none; }
+  .pick__row { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 52px; padding: 6px var(--sp-3); border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; } .pick__row:hover { background: var(--wash-1); }
+  .pick__row:has(:checked) { background: var(--wash-accent); } .pick__row > .ui-two { flex: 1; min-width: 0; } .pick__row:focus-visible { outline-offset: -2px; }
+  .ui-two small > .ui-icon { display: inline-block; }
+  body { display: grid; justify-items: center; align-content: center; min-height: 100dvh; padding: var(--sp-8) var(--sp-4); background: var(--bg); }
+  .box { width: min(760px, 100%); padding: var(--sp-6) var(--sp-6) var(--sp-2); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .box__head { display: grid; gap: 4px; padding-bottom: var(--sp-5); } .box__head h1, .box__head p { margin: 0; } .box__head .ui-progress { margin-top: var(--sp-3); }
+  .docs { margin: 0; padding: 0; list-style: none; }
+  .doc { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px var(--sp-3); padding: var(--sp-4) 0; border-top: 1px solid var(--line); }
+  .doc > .ui-icon, .doc__open { grid-row: 1; width: 20px; height: 20px; margin-top: 1px; } .doc__open { border: 1.5px dashed var(--line-field); border-radius: 50%; }
+  .doc.is-sent-back > .ui-icon { color: var(--bad); } .doc.is-accepted > .ui-icon { color: var(--good); } .doc.is-checking > .ui-icon { color: var(--text-muted); }
+  .doc__main { display: grid; gap: 4px; min-width: 0; } .doc h2 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); line-height: 22px; } .doc p { margin: 0; } .doc__why { color: var(--bad); }
+  .doc__state { font-size: var(--fs-13); color: var(--text-muted); line-height: 22px; white-space: nowrap; } .is-sent-back .doc__state { color: var(--bad); font-weight: var(--fw-medium); }
+  .doc__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2); }
+  .one { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; font-size: var(--fs-13); } .one > .ui-icon { flex: none; color: var(--text-muted); } .one .ui-progress { flex: 1; max-width: 200px; } .one > small { flex: none; font-size: inherit; color: var(--text-muted); }
+  .sides { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); margin-top: var(--sp-2); max-width: 540px; } .side { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; min-height: 56px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-md); } .side > .ui-two { flex: 1; } .side.is-empty { border: 1px dashed var(--line-field); }
+  .doc.is-over { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--r-md); background: var(--wash-accent); }
+  @media (max-width: 639px) { body { padding: 0; align-content: start; background: var(--surface); } .box { padding: var(--sp-5) var(--sp-4); border: 0; border-radius: 0; } .doc { grid-template-columns: 20px minmax(0, 1fr); } .doc__state { grid-column: 2; grid-row: 2; } .doc__main { display: contents; } .doc__main > * { grid-column: 2; } .doc__main > h2 { grid-row: 1; } .doc__acts > .ui-btn:not(.ui-btn--ghost, .ui-btn--sm) { flex: 1 0 100%; } .sides { grid-template-columns: 1fr; max-width: none; } }
+</style>
+</head>
+<body>
+<main class="box">
+  <header class="box__head"><h1 class="ui-title" id="t"></h1><p class="ui-muted" id="lead"></p><progress class="ui-progress" id="bar" max="5" value="0" aria-label="Documents uploaded"></progress></header>
+  <ol class="docs" id="docs"></ol>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="lack" aria-labelledby="lack-t"><form method="dialog">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="lack-t"></h2></div>
+  <div class="ui-dialog__body ui-stack"><fieldset class="ui-choices"><legend class="ui-sr">Why not</legend>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="I will get it later" checked><span>I will get it later</span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="It does not apply"><span>It does not apply to me</span></label></fieldset>
+    <div class="ui-field"><label class="ui-label" for="say">Message <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="say" rows="2"></textarea></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" value="send">Send answer</button></div></form></dialog>
+<script>
+/* ---------- Files: names, sizes, pictures ---------- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const esc = ui.escape, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MB = 1e6, KB = 1e3;
+const size = (n) => n >= MB ? `${(n / MB).toFixed(n < 10 * MB ? 1 : 0)} MB` : `${Math.max(1, Math.round(n / KB))} KB`;
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+let lastId = 0;
+const make = (name, bytes, more = {}) => ({ id: ++lastId, name, bytes, ext: (name.match(/\.([^.]+)$/)?.[1] ?? '').toLowerCase(), state: 'new', part: 0, ...more });
+const isPhoto = (f) => ['jpg', 'jpeg', 'png', 'webp'].includes(f.ext);
+/* The drawn sample photos, all 400 by 300. A crop is only another view box, so nothing is lost. */
+const LEGS = '<path class="p-deep" d="M84 142h9l-5 112h-7zM307 142h9l3 112h-7z"/>';
+const SCENES = {
+  front: `<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="200" cy="256" rx="142" ry="9"/>${LEGS}<path class="p-wood" d="M68 128h264v14H68z"/><path class="p-wood" d="M214 142h92v44h-92z"/><path class="p-deep" d="M214 142h92v3h-92zM258 145h2v41h-2z"/><path class="p-dark" d="M228 160h18v4h-18zM272 160h18v4h-18z"/>`,
+  side: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="200" cy="256" rx="92" ry="8"/><path class="p-deep" d="M146 142h10l-16 112h-8zM244 142h10l14 112h-8z"/><path class="p-wood" d="M126 128h148v14H126z"/><path class="p-wood" d="M150 142h100v44H150z"/><path class="p-deep" d="M150 142h100v3H150z"/>',
+  drawer: '<path class="p-wall" d="M0 0h400v300H0z"/><path class="p-wood" d="M0 34h400v42H0z"/><path class="p-deep" d="M0 76h400v9H0z"/><path class="p-wood" d="M42 85h316v165H42z"/><path class="p-deep" d="M42 85h316v5H42zM198 90h4v160h-4zM42 250h316v5H42z"/><path class="p-dark" d="M88 152h70v13H88zM242 152h70v13h-70z"/><path class="p-shade" d="M88 165h70v5H88zM242 165h70v5h-70z"/>',
+  room: `<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><path class="p-light" d="M40 24h104v92H40z"/><path class="p-blue" d="M48 32h40v76H48zM96 32h40v76H96z"/><ellipse class="p-shade" cx="200" cy="260" rx="160" ry="11"/>${LEGS}<path class="p-wood" d="M68 128h264v14H68z"/><path class="p-wood" d="M214 142h92v44h-92z"/><path class="p-deep" d="M214 142h92v3h-92z"/><path class="p-dark" d="M152 88h70v40h-70zM140 124h94v4h-94zM284 78h4v50h-4zM274 124h24v4h-24zM264 80l10-26h24l10 26z"/><path class="p-blue" d="M157 93h60v29h-60z"/><path class="p-leaf" d="M352 210c-26-22-26-50-8-66 2 20 6 26 10 30 0-22 8-34 20-40 6 30-2 58-14 76z"/><path class="p-light" d="M336 208h42l-6 44h-30z"/>`,
+  sizes: '<path class="p-light" d="M0 0h400v300H0z"/><path class="p-rule" d="M80 120h240v12H80zM92 132v108M308 132v108M216 132v40h92M80 92h240M80 84v16M320 84v16M348 120v120M340 120h16M340 240h16"/><text class="p-text" x="200" y="80">140 cm</text><text class="p-text" x="374" y="186">75 cm</text>',
+  lamp: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="200" cy="250" rx="60" ry="8"/><path class="p-dark" d="M196 110h8v136h-8zM168 242h64v8h-64z"/><path class="p-blue" d="M146 116l28-72h52l28 72z"/>',
+  chair: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="204" cy="262" rx="74" ry="8"/><path class="p-deep" d="M150 60h10l4 202h-8zM248 172h9l8 90h-8zM164 172h8l-2 90h-7z"/><path class="p-blue" d="M148 56h22l4 78h-24z"/><path class="p-wood" d="M148 160h112v14H148z"/>',
+  shelf: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><path class="p-deep" d="M126 30h9v226h-9zM265 30h9v226h-9z"/><path class="p-wood" d="M126 60h148v9H126zM126 120h148v9H126zM126 180h148v9H126zM126 238h148v9H126z"/><path class="p-blue" d="M142 86h12v34h-12zM156 80h10v40h-10zM218 206h34v32h-34z"/><path class="p-dark" d="M170 84h12v36h-12zM146 160h38v20h-38z"/>',
+};
+/** A picture in a frame: box is the part to show, in the picture's own pixels. */
+const pic = (f, box, label) => { const w = f.w ?? 400, h = f.h ?? 300, b = box ?? [0, 0, w, h], sx = w / 400;
+  return `<svg class="pic" viewBox="${b.map((n) => +n.toFixed(2)).join(' ')}" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${f.url ? `<image href="${f.url}" width="${w}" height="${h}"/>` : `<g transform="scale(${sx})">${SCENES[f.scene] ?? SCENES.front}</g>`}</svg>`; };
+const LETTERS = { jpeg: 'JPG', docx: 'DOC', xlsx: 'XLS' };
+const kind = (f) => `<span class="kind" aria-hidden="true">${(f.scene || f.url) ? pic(f) : esc((LETTERS[f.ext] ?? (f.ext || 'File')).toUpperCase().slice(0, 4))}</span>`;
+/* The end of a name says the kind and the version, so the middle gives way, not the end. */
+const fname = (name) => { const cut = Math.max(name.length - 10, Math.ceil(name.length / 2)); return `<span class="fname" title="${esc(name)}"><span>${esc(name.slice(0, cut))}</span><span>${esc(name.slice(cut))}</span></span>`; };
+/** A real file of the visitor. It never leaves the page. */
+async function real(file) {
+  const f = make(file.name || 'Pasted image.png', file.size);
+  if (isPhoto(f)) { const url = URL.createObjectURL(file); const img = new Image(); img.src = url; try { await img.decode(); Object.assign(f, { url, w: img.naturalWidth, h: img.naturalHeight }); } catch { URL.revokeObjectURL(url); } }
+  return f;
+}
+
+/* ---------- Stand-in for the computer's file window, with sample files ---------- */
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="pick" aria-labelledby="pick-t"><form method="dialog">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pick-t">Choose a file</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p class="ui-small ui-muted" style="margin:0 0 var(--sp-2)">Sample files. This stands in for the file window of your computer or phone.</p><ul class="pick" id="pick-l"></ul></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" type="button" id="pick-own">Use my own</button><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="pick-go" type="submit">Open</button></div></form></dialog>
+  <input type="file" id="own" hidden tabindex="-1" aria-label="Your own files">`);
+let picked = null, offered = [];
+/** Ask for files. one: a press on a row is enough. */
+function chooseFiles({ title, files, many = false, by }) {
+  offered = files; $('#pick-t').textContent = title; $('#own').multiple = many; $('#pick-go').hidden = !many;
+  $('#pick-l').innerHTML = files.map((f, i) => { const text = `${kind(f)}<span class="ui-two">${fname(f.name)}<small>${size(f.bytes)}</small></span>`;
+    return `<li>${many ? `<label class="pick__row"><input class="ui-check" type="checkbox" value="${i}" aria-label="${esc(f.name)}">${text}</label>` : `<button class="pick__row" type="button" data-i="${i}">${text}</button>`}</li>`; }).join('');
+  countPicked(); ui.open('pick', by);
+  return new Promise((ok) => { picked = ok; });
+}
+const answerPick = (list) => { const ok = picked; picked = null; ui.close('pick'); ok?.(list); };
+const fresh = (f) => ({ ...f, id: ++lastId, state: 'new', part: 0 });
+const countPicked = () => { const n = $$('#pick-l :checked').length; $('#pick-go').disabled = !n; $('#pick-go').textContent = n > 1 ? `Open ${n} files` : 'Open'; };
+$('#pick-l').addEventListener('change', countPicked);
+$('#pick-l').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) answerPick([fresh(offered[+b.dataset.i])]); });
+$('#pick form').addEventListener('submit', (e) => { e.preventDefault(); answerPick($$('#pick-l :checked').map((c) => fresh(offered[+c.value]))); });
+$('#pick').addEventListener('close', () => { const ok = picked; picked = null; ok?.([]); });
+$('#pick-own').onclick = () => $('#own').click();
+$('#own').onchange = async (e) => { const all = await Promise.all([...e.target.files].map(real)); e.target.value = ''; if (all.length) answerPick(all); };
+
+/* ---------- Uploading: one clock for all, at most three at a time ---------- */
+const line = []; let onStep = () => {}, onChange = () => {}, clockHeld = false;
+function upload(f) { Object.assign(f, { state: 'waiting', why: '' }); if (!line.includes(f)) line.push(f); fill(); }
+const fill = () => { while (line.filter((f) => f.state === 'going').length < 3) { const next = line.find((f) => f.state === 'waiting'); if (!next) break; next.state = 'going'; } };
+const drop = (f) => { const i = line.indexOf(f); if (i >= 0) line.splice(i, 1); fill(); };
+let then = performance.now();
+setInterval(() => {
+  const at = performance.now(), dt = Math.min(at - then, 400); then = at; if (hf.paused || clockHeld) return; let changed = false;
+  for (const f of line.filter((x) => x.state === 'going')) {
+    f.part = Math.min(1, f.part + dt / Math.min(6000, 1400 + f.bytes / 1100));
+    if (f.breaks && f.part > f.breaks) { f.breaks = 0; f.state = 'failed'; f.why = 'The connection broke.'; drop(f); changed = true; ui.say(`${f.name} was not uploaded. ${f.why}`); }
+    else if (f.part >= 1) { f.state = 'done'; drop(f); changed = true; ui.say(`${f.name} uploaded.`); }
+    else onStep(f);
+  }
+  if (changed) { fill(); onChange(); }
+}, 100);
+/** Draw again without losing the place of the keyboard. */
+function paint(el, html, fallback) {
+  const was = document.activeElement, key = el.contains(was) ? was.dataset.key : null; el.innerHTML = html;
+  if (key != null) ($(`[data-key="${key}"]`, el) ?? fallback?.())?.focus({ preventScroll: true });
+}
+
+/* ---------- The option: a list of named documents, each with its own upload and its own answer ---------- */
+const LIMIT = 10 * MB, TAKES = ['pdf', 'jpg', 'jpeg', 'png'];
+const SAMPLES = [make('insurance-2027.pdf', 1.3 * MB), make('id-card-back.jpg', 2.1 * MB), make('id-card-front.jpg', 2.2 * MB), make('bank-statement-december.pdf', 410 * KB), make('electricity-bill.pdf', 280 * KB), make('company-registration.pdf', 620 * KB), make('scan-of-everything.tiff', 38 * MB)];
+const give = (i, more) => ({ ...fresh(SAMPLES[i]), state: 'done', part: 1, ...more });
+const D = (id, name, need, more = {}) => ({ id, name, need, sides: [''], files: {}, state: 'needed', ...more });
+let docs = [
+  D('reg', 'Business registration', 'The certificate with your company number'),
+  D('bank', 'Bank statement', 'From the last 3 months, with name and account number'),
+  D('ins', 'Insurance certificate', 'Public liability, valid today'),
+  D('id', 'Photo ID of the owner', 'Passport or driver licence, both sides', { sides: ['Front', 'Back'] }),
+  D('home', 'Proof of address', 'A bill or bank statement from the last 3 months', { reuse: 'bank' }),
+];
+const doc = (id) => docs.find((d) => d.id === id);
+const put = (id, i, state, more = {}, side = '') => { const d = doc(id); d.files[side] = give(i); Object.assign(d, { state, ...more }); };
+if (ui.state === 'default') { put('reg', 5, 'accepted'); put('bank', 3, 'checking'); put('ins', 0, 'sent-back', { why: 'This one ended on 30 November 2026. Upload the new certificate.' }); doc('ins').files[''].name = 'insurance-2026.pdf'; put('id', 2, 'needed', {}, 'Front'); }
+if (ui.state === 'sent') { put('reg', 5, 'accepted'); put('bank', 3, 'checking'); put('ins', 0, 'checking'); put('id', 2, 'checking', {}, 'Front'); put('id', 1, 'checking', {}, 'Back'); Object.assign(doc('home'), { state: 'answered', why: 'I will get it later' }); }
+if (ui.state === 'accepted') { put('reg', 5, 'accepted'); put('bank', 3, 'accepted'); put('ins', 0, 'accepted'); put('id', 2, 'accepted', {}, 'Front'); put('id', 1, 'accepted', {}, 'Back'); put('home', 4, 'accepted'); }
+if (ui.state === 'wrong-file') doc('reg').error = 'scan-of-everything.tiff cannot be read. Upload a PDF, JPG or PNG.';
+
+const open = (d) => d.state === 'needed' || d.state === 'sent-back';
+const STATE = { needed: 'To upload', going: 'Uploading', checking: 'Being checked', accepted: 'Accepted', 'sent-back': 'Upload again', answered: 'You answered' };
+const btn = (d, what, words, side = '', cls = '') => `<button class="ui-btn ${cls}" type="button" data-do="${what}" data-d="${d.id}" data-side="${side}" data-key="${d.id}-${what}${side}">${words}<span class="ui-sr">, ${esc(d.name)}${side ? `, ${side.toLowerCase()}` : ''}</span></button>`;
+const isGoing = (f) => f && f.state !== 'done' && f.state !== 'failed';
+const bar = (f) => `<progress class="ui-progress" max="1" value="${f.part}" data-bar="${f.id}" aria-label="Uploading ${esc(f.name)}"></progress>`;
+function fileLine(d, side = '') {
+  const f = d.files[side]; if (!f) return '';
+  const text = isGoing(f) ? bar(f) : f.state === 'failed' ? '<small class="doc__why">The connection broke</small>' : `<small>${size(f.bytes)}</small>`;
+  return `<div class="one">${ui.icon('file', 'sm')}${fname(f.name)}${text}</div>`;
+}
+function acts(d) {
+  const f = d.files[''], out = [];
+  if (d.sides.length > 1) return open(d) ? `<div class="sides">${d.sides.map((s) => { const x = d.files[s]; return `<div class="side${x ? '' : ' is-empty'}"><span class="ui-two"><span>${s}</span>${x ? isGoing(x) ? bar(x) : `<small>${fname(x.name)}</small>` : '<small>Missing</small>'}</span>${x ? isGoing(x) ? '' : btn(d, 'upload', 'Replace', s, 'ui-btn--ghost ui-btn--sm') : btn(d, 'upload', 'Upload', s, 'ui-btn--sm')}</div>`; }).join('')}</div>` : '';
+  if (isGoing(f)) return '';
+  if (f?.state === 'failed') out.push(btn(d, 'again', 'Try again'), btn(d, 'upload', 'Choose another', '', 'ui-btn--ghost'));
+  else if (open(d)) {
+    out.push(btn(d, 'upload', d.state === 'sent-back' ? 'Upload new file' : 'Upload'));
+    const r = d.reuse && doc(d.reuse).files['']; if (r?.state === 'done' && d.state === 'needed') out.push(btn(d, 'reuse', `Use ${esc(r.name)}`));
+    if (d.state === 'needed') out.push(btn(d, 'lack', 'I do not have this', '', 'ui-btn--ghost'));
+  } else if (d.state === 'checking') out.push(btn(d, 'upload', 'Replace', '', 'ui-btn--sm'));
+  else if (d.state === 'answered') out.push(btn(d, 'upload', 'Upload it now', '', 'ui-btn--sm'));
+  return out.length ? `<div class="doc__acts">${out.join('')}</div>` : '';
+}
+function row(d) {
+  const going = Object.values(d.files).some(isGoing), mark = { accepted: 'check-circle', checking: 'clock', 'sent-back': 'alert', answered: 'chat' }[d.state], quiet = d.state === 'accepted';
+  const some = d.sides.length > 1 && open(d) ? Object.keys(d.files).length : 0;
+  return `<li class="doc is-${d.state}" id="d-${d.id}" data-drop="${d.id}">${mark ? ui.icon(mark) : '<span class="doc__open"></span>'}
+    <div class="doc__main"><h2>${d.name}</h2>${quiet || d.state === 'checking' ? '' : `<p class="ui-small ui-muted">${d.need}</p>`}
+    ${d.state === 'answered' ? `<p class="ui-small">“${esc(d.why)}”</p>` : ''}
+    ${d.sides.length > 1 ? open(d) ? '' : d.sides.map((s) => fileLine(d, s)).join('') : fileLine(d)}${d.state === 'sent-back' && !going ? `<p class="ui-small doc__why">${esc(d.why)}</p>` : ''}${acts(d)}
+    ${d.error ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${esc(d.error)}</span></p>` : ''}</div>
+    <span class="doc__state">${going ? STATE.going : some ? `${some} of ${d.sides.length} sides` : STATE[d.state]}</span></li>`;
+}
+function draw() {
+  const left = docs.filter(open).length, ok = docs.filter((d) => d.state === 'accepted').length;
+  $('#t').textContent = ok === 5 ? 'Your documents are accepted' : left ? `${plural(left, 'document')} to upload` : 'Everything is in';
+  $('#lead').textContent = ok === 5 ? 'Harrow Furniture can now pay your invoices.' : left ? `Harrow Furniture needs ${left === 1 ? 'it' : 'them'} by Friday 8 January to pay your invoices. PDF, JPG or PNG, up to 10 MB each.` : 'We check documents within 2 working days and email you, whatever the answer.';
+  $('#bar').value = 5 - left; $('#bar').hidden = ok === 5;
+  paint($('#docs'), docs.map(row).join(''), () => $('#docs [data-do="upload"]'));
+}
+function take(d, side, f) {
+  const bad = !TAKES.includes(f.ext) ? `${f.name} cannot be read. Upload a PDF, JPG or PNG.` : f.bytes > LIMIT ? `${f.name} is ${size(f.bytes)}. The most is 10 MB.` : '';
+  d.error = bad; if (bad) { ui.say(bad); return draw(); }
+  if (d.files[side]) drop(d.files[side]);
+  d.files[side] = f; if (d.state === 'answered' || d.state === 'checking') d.state = 'needed'; upload(f); draw();
+}
+/* A document goes to the office by itself once its last file has arrived. Then the next open one gets the focus. */
+onStep = (f) => { const b = $(`[data-bar="${f.id}"]`); if (b) b.value = f.part; };
+onChange = () => {
+  const had = document.activeElement === document.body || $('#docs').contains(document.activeElement);
+  for (const d of docs) if (open(d) && d.sides.every((s) => d.files[s]?.state === 'done') && (d.state === 'needed' || d.files[''].fresh)) { d.state = 'checking'; ui.say(`${d.name} sent. ${plural(docs.filter(open).length, 'document')} left.`); if (had) d.next = true; }
+  draw(); const sent = docs.find((d) => d.next); if (sent) { sent.next = false; const after = docs.slice(docs.indexOf(sent)).concat(docs).find(open); (after ? $(`#d-${after.id} [data-do="upload"]`) : null)?.focus({ preventScroll: true }); }
+};
+$('#docs').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-do]'); if (!b) return; const d = doc(b.dataset.d), side = b.dataset.side, what = b.dataset.do;
+  if (what === 'upload') { const [f] = await chooseFiles({ title: `${d.name}${side ? `, ${side.toLowerCase()}` : ''}`, files: SAMPLES, by: b }); if (f) take(d, side, { ...f, fresh: true }); }
+  if (what === 'again') { d.files[side].part = 0; upload(d.files[side]); draw(); }
+  if (what === 'reuse') { d.files[''] = { ...doc(d.reuse).files[''], id: ++lastId }; d.state = 'checking'; ui.say(`${d.files[''].name} is used for ${d.name.toLowerCase()} too.`); draw(); $(`#d-${d.id} button`)?.focus(); }
+  if (what === 'lack') { $('#lack-t').textContent = `No ${d.name.toLowerCase()}?`; $('#lack').dataset.d = d.id; $('#say').value = ''; ui.open('lack', b); }
+});
+$('#lack').addEventListener('close', () => { if ($('#lack').returnValue !== 'send') return; const d = doc($('#lack').dataset.d); Object.assign(d, { state: 'answered', why: $('#say').value.trim() || $('[name="why"]:checked').value }); draw(); $(`#d-${d.id} button`)?.focus(); $('#lack').returnValue = ''; });
+/* A file may also be dropped on its row. */
+const rowAt = (e) => { const r = e.target.closest?.('[data-drop]'); return r && doc(r.dataset.drop).state !== 'accepted' ? r : null; };
+addEventListener('dragover', (e) => { e.preventDefault(); const r = rowAt(e); $$('.doc').forEach((x) => x.classList.toggle('is-over', x === r)); e.dataTransfer.dropEffect = r ? 'copy' : 'none'; });
+addEventListener('drop', async (e) => { e.preventDefault(); const r = rowAt(e); $$('.doc').forEach((x) => x.classList.remove('is-over')); if (!r || !e.dataTransfer.files.length) return; const d = doc(r.dataset.drop), side = d.sides.find((s) => !d.files[s]) ?? d.sides[0]; take(d, side, { ...await real(e.dataTransfer.files[0]), fresh: true }); });
+draw();
+</script>
+</body>
+</html>

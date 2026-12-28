@@ -4,7 +4,7 @@
 Type 1h 30, 90m or 1.5 and it becomes 1 h 30 min.
 
 One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Logging and planning work: tasks, timesheets, treatments.
 - Avoid when: The exact start and end matter: ask for those and show the length.
@@ -77,3 +77,11 @@ Full width with 16 px text. The add buttons are the quicker way there.
 
 - [Time picker with durations](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/times-that-make-sense.md): Start and end times, where each end time in the list shows how long it makes it.
 - [Number stepper](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/step-or-type.md) in Number, money and slider fields: Minus and plus buttons around a number you can also type.
+
+## Tested by agents, not by people
+
+- Feel: Write it your way, and it answers in one clear form.
+- Reached 7 of 7 goals, 3 presses on average, ease 6.4 of 7
+- Easy: Every way of writing a length that was tried was understood; The likely slip is offered as a button
+- Hard: The add buttons only add; taking time off needs the keyboard; A bare 8 is taken as hours and has to be checked
+- Verdict: ship

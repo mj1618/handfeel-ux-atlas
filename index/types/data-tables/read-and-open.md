@@ -4,7 +4,7 @@
 A plain table with few columns. Click anywhere in a row to open that record.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products, orders, customers, invoices: everyday lists where people look for one thing
 - Avoid when: People compare more than two or three figures, or act on many records at once
@@ -89,3 +89,12 @@ No header and no columns. Each row is a list item: name with the price at the ri
 - [Table with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/opens-in-the-row.md): Click a row to unfold its details underneath, without leaving the table.
 - [Table with side peek](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/peek-from-a-table.md) in List with detail and split views: A wide table; press a row and a panel slides over its right side.
 - [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn: every press does what it looks like, and going back lands on the row I left
+- Reached 4 of 10 goals, 0.8 presses on average, ease 3.6 of 7
+- Easy: One press opens a record and one brings back the exact place; The record has Next and Previous, and going back lands on the last one read
+- Hard: Any question about the most or the total has no answer here
+- Still open: The order menu offers four fixed orders; highest stock is not among them
+- Verdict: ship

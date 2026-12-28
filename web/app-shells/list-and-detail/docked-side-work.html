@@ -65,7 +65,7 @@
   .msg > .ui-avatar { grid-row: span 2; }
   .msg__by { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
   .msg__by b { font-weight: var(--fw-strong); } .msg__by span, .msg__by time { color: var(--text-muted); font-size: var(--fs-13); }
-  .msg__text { max-width: 64ch; margin-top: 2px; } .msg__text p { margin: 0 0 8px; text-wrap: pretty; white-space: pre-line; } .msg__text p:last-child { margin: 0; }
+  .msg__text { max-width: 64ch; margin-top: 2px; overflow-wrap: anywhere; } .msg__text p { margin: 0 0 8px; text-wrap: pretty; white-space: pre-line; } .msg__text p:last-child { margin: 0; }
   .files { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
   .files li { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px 0 8px; border: 1px solid var(--line); border-radius: var(--r-md); font-size: var(--fs-13); } .files .ui-icon { color: var(--text-muted); }
   .en__wait { display: grid; gap: 10px; max-width: 520px; padding: 4px 0 0 44px; }
@@ -101,7 +101,7 @@
   .leaf--one > .ui-btn { margin-left: -12px; }
   .msg--note { margin-inline: -12px; padding: 10px 12px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--warn) 9%, var(--surface)); }
 
-  /* The dock: windows stand on the bottom edge, the newest at the left, so nothing you are using moves */
+  /* The dock: windows stand on the bottom edge, the newest at the right edge, where it leaves the message you are answering readable */
   .dock { position: fixed; z-index: 20; right: 24px; bottom: 0; display: flex; flex-direction: row-reverse; align-items: flex-end; gap: 8px; pointer-events: none; } .dock > * { pointer-events: auto; }
   .win { display: flex; flex-direction: column; width: 348px; height: min(400px, calc(100dvh - 88px)); border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--surface-float); box-shadow: var(--shadow); overflow: hidden; }
   .win__top { flex: none; display: flex; align-items: center; gap: 2px; height: 42px; padding: 0 5px 0 0; background: var(--strong); color: var(--on-strong); }
@@ -164,7 +164,7 @@ const STAGES = {
   booked: { name: 'Booked', mark: 'ui-status--done' }, closed: { name: 'Not going ahead', short: 'Not going', mark: 'ui-status--stopped' },
 };
 const E = (() => {
-  const GUESTS = 'Priya Raman|Annelise Vandenbroucke-Fitzgerald and Tomasz Wierzbicki|Gareth Penhallow|Gareth Penhallow|Ines Carvalho|Rowan Achterberg|Sunita Bhandari|Callum Strachan|Mei-Ling Hsu|Dorothea Quill|Femi Adebayo|Hugh Ravensworth|Katarzyna Lis|Beatrix Osei|Joel Marchetti|Nadia Haddad|Theo Brannigan|Wren Halloran|Marguerite Duval|Sanjay Kulkarni|Ailsa Drummond|Pavel Dvorak|Imani Clarke|Lowri Prosser|Bram Verhoeven|Constance Okoro|Rafael Quintana|Hetty Lark|Ngozi Umeh|Stellan Berg|Poppy Thackeray|Yusuf Demir|Clara Winterbourne|Dev Anand|Morwenna Tregear|Oskar Lind|Lucia Ferrante|Jonah Askew|Tamsin Oduya|Ravi Menon|Elowen Carne|Matthias Kohl|Bronagh Kelly|Kwame Boateng|Sylvie Lambert|Alistair Muir|Hana Sato|Greta Falk|Cormac Doyle|Leila Farahani|Winifred Stopes|Arjun Pillai|Freya Nordahl|Desmond Achebe|Rosalind Peake|Tariq Mahmood|Isolde Finch|Nikolai Petrov|Bethan Rees|Amara Nwosu|Edmund Lacey|Pilar Domingo|Saoirse Walsh|Viktor Hallen|Jocelyn Tran|Barnaby Crewe|Zadie Whitlock|Emeka Eze|Harriet Swann|Luca Bellini|Mirren Galbraith|Joss Pemberton|Aroha Tane|Fergus Baird|Noor Rahimi|Cecily Marsh|Anton Weiss|Dilys Bevan|Marcus Thorne|Odette Rousseau'.split('|');
+  const GUESTS = 'Priya Raman|Annelise Vandenbroucke-Fitzgerald and Tomasz Wierzbicki|Nadia Haddad|Theo Brannigan|Ines Carvalho|Rowan Achterberg|Sunita Bhandari|Callum Strachan|Mei-Ling Hsu|Dorothea Quill|Femi Adebayo|Hugh Ravensworth|Katarzyna Lis|Beatrix Osei|Joel Marchetti|Gareth Penhallow|Gareth Penhallow|Wren Halloran|Marguerite Duval|Sanjay Kulkarni|Ailsa Drummond|Pavel Dvorak|Imani Clarke|Lowri Prosser|Bram Verhoeven|Constance Okoro|Rafael Quintana|Hetty Lark|Ngozi Umeh|Stellan Berg|Poppy Thackeray|Yusuf Demir|Clara Winterbourne|Dev Anand|Morwenna Tregear|Oskar Lind|Lucia Ferrante|Jonah Askew|Tamsin Oduya|Ravi Menon|Elowen Carne|Matthias Kohl|Bronagh Kelly|Kwame Boateng|Sylvie Lambert|Alistair Muir|Hana Sato|Greta Falk|Cormac Doyle|Leila Farahani|Winifred Stopes|Arjun Pillai|Freya Nordahl|Desmond Achebe|Rosalind Peake|Tariq Mahmood|Isolde Finch|Nikolai Petrov|Bethan Rees|Amara Nwosu|Edmund Lacey|Pilar Domingo|Saoirse Walsh|Viktor Hallen|Jocelyn Tran|Barnaby Crewe|Zadie Whitlock|Emeka Eze|Harriet Swann|Luca Bellini|Mirren Galbraith|Joss Pemberton|Aroha Tane|Fergus Baird|Noor Rahimi|Cecily Marsh|Anton Weiss|Dilys Bevan|Marcus Thorne|Odette Rousseau'.split('|');
   // one letter each: new, waiting, booked, closed
   const STAGE = 'nnnwnnwnnbwnwnbnwbnwbwnxbwbbwxbwbbxwbwbbxbwwbbxbwbbxbwbxwbbxwbbbxbwbbxwbbxwbnwbx';
   const TIMES = [[0, 1452, 1431, 1406, 1328, 1251, 1202, 1117, 1025, 918], [1, 1790, 1640, 1385, 1270, 1012, 930], [2, 1530, 1105], [4, 1660, 1410, 1275, 1130], [5, 1710, 1585, 1490, 1300, 1190, 1020], [6, 1822, 1675, 1500, 1345, 1160], [7, 1740, 1615, 1430, 1265, 1050], [8, 1655, 1520, 1210], [9, 1575, 1335], [10, 1800, 1640, 1480, 1290, 1140, 995], [11, 1690, 1530, 1395, 1185, 1075], [12, 1765, 1600, 1420, 1255, 1090], [13, 1720, 1510, 1325, 1170], [14, 1845, 1630, 1450, 1240, 1055], [15, 1560, 1360], [16, 1610, 1195], [17, 1735, 1570, 1380, 1225, 1040], [18, 1660, 1490, 1310, 1120]];
@@ -185,7 +185,7 @@ const E = (() => {
     ['two', 'Low ceilings?', 'My partner is 1.98 m tall. Will he be bumping into beams all week?', 'Downstairs he can stand anywhere. In the front bedroom there is one beam at 1.90 m, which we have padded for this very reason.'],
     ['kids', 'High chair and bath', 'Is there a high chair, and a bath rather than a shower for the little one?', 'Both. The high chair folds behind the kitchen door and the bath is on the first floor.'],
     ['any', 'Quiet place wanted', 'We are looking for a week with no noise at all. How close are the neighbours?', 'You will hear a tractor before eight now and then, and nothing else. The next house is across the field.'],
-    ['any', 'We stayed in 2024', 'We were with you two years ago and loved it. Do people who come back get anything off?', 'Welcome back. Yes: five per cent for guests who return, and I have already taken it off.'],
+    ['any', 'We stayed in 2024', 'We were with you two years ago and loved it. Do people who come back get anything off?', 'Welcome back. Yes: five per cent for guests who return. I will take it off when you book.'],
     ['any', 'Food for the first evening', 'Can we order groceries to the cottage before we arrive, so that we do not have to shop on the first evening?', 'Yes. Have them delivered between three and five and we will put the cold things away for you.'],
     ['any', 'A cot is not needed, a desk is', 'I am finishing a book and need a proper table by a window. Is there one?', 'There is an oak table under the south window, and we can bring over a reading lamp and an office chair.'],
   ];
@@ -206,17 +206,17 @@ const E = (() => {
     const fits = ASK.filter(([w]) => w === 'any' || (w === 'two' && adults > 1) || (w === 'four' && adults > 2 && c.beds > 2) || (w === 'kids' && children) || (w === 'dogs' && dogs === 1)), [, about, ask, answer] = fits[(i * 7 + rnd(3)) % fits.length];
     const w = when[i] ?? { d: 18, m: 600 - i }, sent = [w.d, w.m], first = guest.split(' ')[0], owner = stage === 'new' ? '' : WHO[rnd(3)];
     const msgs = [{ by: guest, at: sent, text: ['Hello,', ask, `Thank you, ${first}`] }];
-    if (stage !== 'new') msgs.push({ by: owner, us: true, at: [w.d, Math.min(w.m + 35 + rnd(60), 1130)], text: [`Dear ${first},`, answer, `The price for your dates is in the quote below. We can hold them for a week.`, `Kind regards, ${owner.split(' ')[0]}`] });
+    if (stage !== 'new') msgs.push({ by: owner, us: true, at: [w.d, Math.min(w.m + 35 + rnd(60), 1130)], text: [`Dear ${first},`, answer, `Your quote for these dates is attached. We can hold them for a week.`, `Kind regards, ${owner.split(' ')[0]}`] });
     if (stage === 'booked' || stage === 'closed') msgs.push({ by: guest, at: w.d ? [w.d - 1, 560 + rnd(300)] : [0, Math.min(w.m + 110, 905)], text: [(stage === 'booked' ? THANKS : NOTHANKS)[i % (stage === 'booked' ? 5 : 4)]] });
     list.push({ id: `SW-${4192 - i}`, guest, first, cottage: c, from: iso(from), nights, adults, children, dogs, stage, owner, via: VIA[rnd(5)], at: sent, about, msgs, unread: stage === 'new', email: `${first.toLowerCase().replace(/[^a-z]/g, '')}@post.example`, phone: `07700 900${String(100 + i * 7).slice(-3)}` });
   });
   const put = (i, o) => Object.assign(list[i], o, { cottage: COTTAGES.find((c) => c.id === o.cottage) ?? list[i].cottage });
   put(0, { cottage: 'tide', from: '2027-06-12', nights: 7, adults: 4, children: 2, dogs: 1, via: 'on the website', about: 'Ground-floor bedroom for my mother', msgs: [{ by: 'Priya Raman', at: list[0].at, text: ['Hello,', 'We would love to spend the second week of June at Tidewrack: my husband and I, our two boys, my parents and one well-behaved terrier.', 'My mother cannot manage stairs since her operation. Is there a bedroom downstairs, and is the shower next to it a walk-in one? She uses a folding wheelchair for longer distances.', 'If that works we would book straight away.', 'Best wishes, Priya'] }] });
   put(1, { cottage: 'quin', from: '2027-09-03', nights: 4, adults: 11, children: 1, dogs: 0, first: 'Annelise', via: 'by email', slow: true, email: 'annelise.tomasz@post.example', about: 'Small wedding, twelve people, four nights', files: ['Seating plan.pdf', 'Caterer’s kitchen list.pdf', 'Marquee size.jpg'], msgs: [{ by: 'Annelise Vandenbroucke-Fitzgerald', at: list[1].at, text: ['Dear Swallowtail team,', 'Tomasz and I are getting married on Saturday 4 September with twelve of us staying and forty guests for the afternoon. Quince House looks exactly right.', 'Three questions. May we put up a marquee of six by nine metres on the lawn? Can the caterer use the second kitchen from noon? And is there a time in the evening when the music has to stop?', 'The seating plan, the caterer’s list and the size of the marquee are attached.', 'Warm regards, Annelise'] }] });
-  put(2, { cottage: 'curl', from: '2027-07-10', nights: 7, adults: 5, children: 2, dogs: 2, via: 'on the website', about: 'Is the garden fenced?', gone: { by: 'Idris Pell', at: '2:31 pm', into: 'SW-4189' } });
-  put(3, { cottage: 'curl', from: '2027-07-10', nights: 7, adults: 5, children: 2, dogs: 2, via: 'by phone', owner: 'Idris Pell', about: 'Is the garden fenced?', msgs: [{ by: 'Gareth Penhallow', at: list[3].at, text: ['Hello,', 'Two lurchers, both keen on rabbits. Is the garden at Curlew Barn fenced all the way round, and how high?', 'Gareth'] }, { by: 'Idris Pell', us: true, at: [0, 885], text: ['Dear Gareth,', 'It is fenced all round at 1.4 metres, with a gate that closes by itself. Neither of our own dogs has managed it.', 'We can hold the week for you until Thursday.', 'Kind regards, Idris'] }] });
+  put(15, { cottage: 'curl', from: '2027-07-10', nights: 7, adults: 5, children: 2, dogs: 2, via: 'on the website', about: 'Is the garden fenced?', gone: { by: 'Idris Pell', at: '2:31 pm', into: 'SW-4176' } });
+  put(16, { cottage: 'curl', from: '2027-07-10', nights: 7, adults: 5, children: 2, dogs: 2, via: 'by phone', owner: 'Idris Pell', about: 'Is the garden fenced?', msgs: [{ by: 'Gareth Penhallow', at: list[16].at, text: ['Hello,', 'Two lurchers, both keen on rabbits. Is the garden at Curlew Barn fenced all the way round, and how high?', 'Gareth'] }, { by: 'Idris Pell', us: true, at: [2, 710], text: ['Dear Gareth,', 'It is fenced all round at 1.4 metres, with a gate that closes by itself. Neither of our own dogs has managed it.', 'We can hold the week for you until Thursday.', 'Kind regards, Idris'] }] });
   put(4, { cottage: 'mill', from: '2027-08-21', nights: 5, adults: 2, children: 2, dogs: 0, about: 'Is the stream safe for small children?', msgs: [{ by: 'Ines Carvalho', at: list[4].at, text: ['Hi there,', 'The pictures of Millrace show a stream right by the garden. Our girls are three and five. Is there a fence between the lawn and the water?', 'We could also move to another cottage in the valley if you think that is wiser.', 'Ines'] }] });
-  put(5, { cottage: 'peat', from: '2027-02-13', nights: 7, adults: 2, children: 0, dogs: 1, fails: true });
+  put(5, { cottage: 'peat', from: '2027-02-13', nights: 7, adults: 2, children: 0, dogs: 1 }); put(18, { fails: true });
   list.splice(80); list.forEach((e) => { e.quote = e.nights * e.cottage.rate + e.dogs * 25; });
   return list;
 })();
@@ -327,7 +327,7 @@ function Enquiry(host, o = {}) {
     const mine = e, done = (fn) => { fn(); if (e === mine) { const t = $('textarea', host), p = t && document.activeElement === t ? t.selectionStart : -1, had = host.contains(document.activeElement); keep(); draw(); if (had && p < 0 && !host.contains(document.activeElement)) $(`${H}[tabindex]`, host)?.focus({ preventScroll: true }); if (p >= 0) { const n = $('textarea', host); n?.focus(); n?.setSelectionRange(p, p); } } };
     if (e.gone) timer = setTimeout(() => done(() => { mine.gone.known = true; o.onChange?.(mine, 'gone'); }), 220);
     else if (e.fails && !e.tried) timer = setTimeout(() => done(() => { mine.broke = true; }), 700);
-    else if (e.slow || e.tried) timer = setTimeout(() => done(() => seen.add(mine.id)), e.slow ? 1800 : 500);
+    else if (e.slow || e.tried) timer = setTimeout(() => done(() => seen.add(mine.id)), e.slow ? (state === 'slow' ? 1800 : 700) : 500);
     else seen.add(e.id);
   }
   let readTimer; // skimming past with the arrows does not count as reading
@@ -396,9 +396,15 @@ function Finder(host, { pool = () => E, apply, stages = true, key = '/' }) {
   }
   input.addEventListener('input', () => { f.q = input.value.trim(); run(); });
   document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-filter], [data-sort]'); if (!b) return; if ('filter' in b.dataset) f.stage = b.dataset.filter; else f.sort = b.dataset.sort; run(); });
-  return Object.assign(f, { run, input, clear() { input.value = ''; f.q = ''; if (stages) { f.stage = ''; $$('[data-filter]').forEach((b) => b.setAttribute('aria-checked', !b.dataset.filter)); $('[data-ui-menu="m-filter"] [data-ui-label]', host).textContent = 'Any stage'; } input.dispatchEvent(new Event('input', { bubbles: true })); } });
+  const anyStage = () => { f.stage = ''; $$('[data-filter]').forEach((b) => b.setAttribute('aria-checked', !b.dataset.filter)); $('[data-ui-menu="m-filter"] [data-ui-label]', host).textContent = 'Any stage'; };
+  if (stages) document.addEventListener('click', (ev) => { if (ev.target.closest('[data-widen]')) { anyStage(); run(); $('.erow')?.focus(); } });
+  return Object.assign(f, { run, input, clear() { input.value = ''; f.q = ''; if (stages) anyStage(); input.dispatchEvent(new Event('input', { bubbles: true })); } });
 }
-const nothing = (el, q, why = '') => { el.innerHTML = `<div class="ui-empty"><h3>${q ? `Nothing matches “${esc(q)}”` : 'Nothing here'}</h3><p>${why || (q ? 'Names, cottages, dates and the text of the messages were searched.' : 'No enquiry is at this stage.')}</p><div class="ui-empty__actions"><button class="ui-btn" data-clear>Show all enquiries</button></div></div>`; };
+/** Nothing found: says where it looked. When other stages or folders do have a match, the way there is the button. */
+const nothing = (el, q, { place = '', rest = 'other stages', widen = 'Search every stage' } = {}) => {
+  const more = place && q ? E.filter((e) => !e.gone?.known && has(e, q)).length : 0;
+  el.innerHTML = `<div class="ui-empty"><h3>${q ? `Nothing${place ? ` in ${place}` : ''} matches “${esc(q)}”` : 'Nothing here'}</h3><p>${more ? `${many(more, 'enquiry', 'enquiries')} in ${rest} ${more === 1 ? 'does' : 'do'}.` : q ? 'Names, cottages, dates and the text of the messages were searched.' : 'No enquiry is at this stage.'}</p><div class="ui-empty__actions">${more ? `<button class="ui-btn ui-btn--primary" data-widen>${widen}</button>` : `<button class="ui-btn" data-clear>Show all enquiries</button>`}</div></div>`;
+};
 const nextNew = (list, id) => { const i = list.findIndex((e) => e.id === id); return [...list.slice(i + 1), ...list.slice(0, Math.max(0, i))].find((e) => e.unread && !e.gone?.known); };
 
 /* ---- pages: going from one to the other never touches the dock ---- */
@@ -411,9 +417,9 @@ function page(name, id, { push = true, focus = true } = {}) {
   if (name === 'one') item.show(id); stage.scrollTop = name === 'one' ? 0 : tops[name] ?? 0; address(name === 'one' ? id : name, push);
   if (focus) { if (name === 'enquiries' && was === 'one' && list.row(list.at)) list.row(list.at).focus({ preventScroll: true }); else $('h1[tabindex]', $(`[data-leaf="${name}"]`))?.focus({ preventScroll: true }); }
 }
-addEventListener('popstate', () => { const h = location.hash.slice(1); if (get(h)) page('one', h, { push: false }); else page(['bookings', 'cottages'].includes(h) ? h : 'enquiries', '', { push: false }); });
+addEventListener('popstate', () => { if (skip) { skip -= 1; return; } if (over) { over = false; wins.forEach((w) => { w.min = !w.done; }); layout(); back(); return; } const h = location.hash.slice(1); if (get(h)) page('one', h, { push: false }); else page(['bookings', 'cottages'].includes(h) ? h : 'enquiries', '', { push: false }); });
 
-const list = List($('#list'), { empty: (el, q) => nothing(el, q), onOpen(id, by) { if (by === 'press') page('one', id); } });
+const list = List($('#list'), { empty: (el, q) => nothing(el, q, { place: STAGES[find.stage]?.name }), onOpen(id, by) { if (by === 'press') page('one', id); } });
 const find = Finder($('#find'), { apply: (items, f) => list.set(items, f) });
 const replyWord = (e) => (wins.some((w) => w.kind === 'reply' && w.id === e.id && !w.done) ? 'Go to the draft' : drafts.get(e.id) ? 'Go on with the draft' : 'Reply');
 const item = Enquiry($('#item'), {
@@ -434,19 +440,24 @@ function build(w) {
     ${w.warn ? `<div class="win__alert"><span>${w.warn}</span><button class="ui-btn ui-btn--sm" data-one="${w.id}">Read it</button></div>` : ''}
     <textarea aria-label="${esc(title(w))}" placeholder="${reply ? `Write to ${esc(e.first)}` : 'What was said'}">${esc(w.text)}</textarea>
     <div class="win__foot"><button class="ui-btn ui-btn--primary ui-btn--sm" data-win="done">${reply ? 'Send' : 'Save note'}</button>${reply ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="m-ready">Insert${ico('chevron-down', 'sm')}</button>` : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-win="end"${w.ended ? ' disabled' : ''}>${w.ended ? 'Call ended' : 'End call'}</button>`}<span data-say></span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-win="bin" aria-label="Throw away">${ico('trash', 'sm')}</button></div>`;
-  dock.append(el);
+  dock.prepend(el);
 }
-/** New windows go to the left of the others. More open than fit: the one used longest ago is minimised, never closed. */
+/** A new window goes to the right edge and the others move over. Started from a message on a screen without room for two, it minimises them, so the message stays readable. More open than fit: the one used longest ago is minimised, never closed. */
 function start(kind, id = '', o = {}) {
   let w = kind === 'reply' ? wins.find((x) => x.kind === 'reply' && x.id === id && !x.done) : o.fresh ? null : wins.find((x) => x.kind === 'call' && !x.text && !x.done);
   if (!w) { w = { kind, id, n: n += 1, text: kind === 'reply' ? drafts.get(id) ?? '' : '', start: Date.now(), used: 0, ...o }; wins.push(w); build(w); } if (kind === 'call' && id && !w.id) { w.id = id; $('select', w.el).value = id; name(w); }
+  if (leaf === 'one' && innerWidth < 1560) wins.forEach((x) => { if (x !== w) x.min = true; });
+  if (dock.firstElementChild !== w.el) { wins = [...wins.filter((x) => x !== w), w]; dock.prepend(w.el); }
   show(w, o); return w;
 }
-function show(w, { focus = true } = {}) { w.min = false; w.used = performance.now() + (w.n / 1000); layout(); if (focus) $('textarea', w.el)?.focus({ preventScroll: true }); if (item.e && leaf === 'one') item.draw(); }
+/** Phone: an open window is a step in the history, so the phone's own Back minimises it instead of leaving. */
+let over = false, skip = 0;
+const cover = () => { if (phone() && !over) { over = true; history.pushState(history.state, '', location.href); } }, release = () => { if (over) { over = false; skip += 1; history.back(); } };
+function show(w, { focus = true } = {}) { if (focus) cover(); w.min = false; w.used = performance.now() + (w.n / 1000); layout(); if (focus) $('textarea', w.el)?.focus({ preventScroll: true }); if (item.e && leaf === 'one') item.draw(); }
 function layout() {
   const room = phone() ? 1 : roomFor(), open = wins.filter((w) => !w.min && !w.done).sort((a, b) => b.used - a.used); open.slice(room).forEach((w) => { w.min = true; });
   const wide = innerWidth - 48, used = wins.filter((w) => !w.min).length * 356, fits = Math.max(1, Math.floor((wide - used - 110) / 228)); let i = 0;
-  wins.forEach((w) => { const tuck = !phone() && w.min && i++ >= fits; w.tuck = tuck; w.el.classList.toggle('is-min', !!w.min); w.el.classList.toggle('is-tucked', tuck); $('.win__name', w.el).setAttribute('aria-expanded', !w.min); const b = $('[data-win="min"]', w.el); b.setAttribute('aria-label', w.min ? 'Open' : 'Minimise'); b.innerHTML = ico(w.min ? 'chevron-up' : 'minus', 'sm'); });
+  [...wins].reverse().forEach((w) => { const tuck = !phone() && w.min && i++ >= fits; w.tuck = tuck; w.el.classList.toggle('is-min', !!w.min); w.el.classList.toggle('is-tucked', tuck); $('.win__name', w.el).setAttribute('aria-expanded', !w.min); const b = $('[data-win="min"]', w.el); b.setAttribute('aria-label', w.min ? 'Open' : 'Minimise'); b.innerHTML = ico(w.min ? 'chevron-up' : 'minus', 'sm'); });
   const tucked = wins.filter((w) => w.tuck); $('.extra', dock)?.remove(); if (tucked.length) { dock.insertAdjacentHTML('beforeend', `<button class="ui-btn extra" data-ui-menu="m-dock">${tucked.length} more</button>`); }
   const mins = wins.filter((w) => w.min).sort((a, b) => b.used - a.used), p = $('.pocket'); p.hidden = !phone() || !mins.length || mins.length < wins.length;
   if (mins.length) p.innerHTML = `<button class="win__name" data-show="${mins[0].n}">${ico(mins[0].kind === 'reply' ? 'mail' : 'phone')}<span class="ui-two"><span>${esc(title(mins[0]))}</span><small>${esc(mins[0].text.trim() || 'Nothing written yet')}</small></span></button>${mins.length > 1 ? `<button class="ui-btn ui-btn--ghost" data-ui-menu="m-dock" data-ui-align="end">${mins.length - 1} more</button>` : ''}`;
@@ -457,17 +468,17 @@ document.body.insertAdjacentHTML('beforeend', '<div class="ui-menu ui-menu--shee
 const name = (w) => { $('[data-title]', w.el).textContent = title(w); w.el.setAttribute('aria-label', title(w)); $('textarea', w.el)?.setAttribute('aria-label', title(w)); };
 const tick = () => wins.forEach((w) => { const c = $('[data-clock]', w.el); if (c) c.textContent = clockOf(w); }); setInterval(tick, 1000);
 const of = (node) => wins.find((w) => w.el.contains(node));
-function minimise(w, focus = true) { w.min = true; layout(); if (focus) back(); }
+function minimise(w, focus = true) { release(); w.min = true; layout(); if (focus) back(); }
 /** Focus goes back to where you were on the page. */
 function back() { if (last?.isConnected && last.offsetParent) last.focus({ preventScroll: true }); else if (leaf === 'one' && $('[data-start="reply"]', stage)) $('[data-start="reply"]', stage).focus({ preventScroll: true }); else stage.focus({ preventScroll: true }); }
-function close(w) { w.el.remove(); wins = wins.filter((x) => x !== w); layout(); if (leaf === 'one' && item.e) item.draw(); if (w.id) list.update(get(w.id)); }
+function close(w) { if (!w.done && !w.min) release(); w.el.remove(); wins = wins.filter((x) => x !== w); layout(); if (leaf === 'one' && item.e) item.draw(); if (w.id) list.update(get(w.id)); }
 function writeInto(text) { const w = wins.filter((x) => !x.min && x.kind === 'reply').sort((a, b) => b.used - a.used)[0]; if (!w) return; const t = $('textarea', w.el); t.value = `${t.value.trim()}${t.value.trim() ? '\n\n' : ''}${text}`; t.dispatchEvent(new Event('input', { bubbles: true })); t.focus(); }
 /** Sent or saved: the window says so where the button was, offers the way back, and leaves by itself. */
 function finish(w) {
   const t = $('textarea', w.el), text = t.value.trim(), say = $('[data-say]', w.el); if (!text) { say.textContent = 'Write something first'; t.focus(); return; } if (w.kind === 'call' && !w.id) { say.textContent = 'Who called?'; $('select', w.el).focus(); return; }
   const e = get(w.id), was = { stage: e.stage, owner: e.owner }; $('[data-win="done"]', w.el).setAttribute('aria-busy', true); t.readOnly = true;
   setTimeout(() => {
-    const m = w.kind === 'reply' ? { by: ME, us: true, at: [0, nowMin()], text: text.split(/\n{2,}/) } : { by: ME, us: true, note: true, at: [0, nowMin()], text: [text, `On the phone for ${clockOf(w)}.`] }; e.msgs.push(m); if (w.kind === 'reply') { drafts.delete(e.id); if (e.stage === 'new') { e.stage = 'waiting'; e.owner = ME; } } e.unread = false; seen.add(e.id); w.done = true; list.update(e); if (leaf === 'one' && item.e === e) item.draw();
+    const m = w.kind === 'reply' ? { by: ME, us: true, at: [0, nowMin()], text: text.split(/\n{2,}/) } : { by: ME, us: true, note: true, at: [0, nowMin()], text: [text, `On the phone for ${clockOf(w)}.`] }; e.msgs.push(m); if (w.kind === 'reply') { drafts.delete(e.id); if (e.stage === 'new') { e.stage = 'waiting'; e.owner = ME; } } e.unread = false; seen.add(e.id); release(); w.done = true; list.update(e); if (leaf === 'one' && item.e === e) item.draw();
     const kids = [...w.el.children].slice(1); kids.forEach((k) => { k.hidden = true; }); const top = $$('.win__top .ui-btn', w.el); top.forEach((b) => { b.hidden = true; }); w.el.classList.add('is-done');
     w.el.insertAdjacentHTML('beforeend', `<div class="win__done" tabindex="-1" role="status">${ico('check-circle')}<p>${w.kind === 'reply' ? 'Sent' : 'Saved with the enquiry'} at ${hm(nowMin())}</p><button class="ui-btn ui-btn--sm" data-win="undo">Undo</button></div>`); const box = $('.win__done', w.el); box.focus({ preventScroll: true }); layout(); name(w);
     const go = () => { if ((matchMedia('(hover: hover)').matches && w.el.matches(':hover')) || (box.contains(document.activeElement) && document.activeElement !== box)) { w.timer = setTimeout(go, 2000); return; } const had = w.el.contains(document.activeElement); close(w); if (had) back(); }; w.timer = setTimeout(go, 8000);
@@ -480,7 +491,7 @@ dock.addEventListener('input', (ev) => { const w = of(ev.target); if (!w) return
 dock.addEventListener('keydown', (ev) => { const w = of(ev.target); if (!w || w.done) return; if (ev.key === 'Escape' && !w.min) { ev.preventDefault(); minimise(w); } else if (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey)) { ev.preventDefault(); finish(w); } });
 document.addEventListener('click', (ev) => {
   const t = ev.target.closest('[data-page], [data-one], [data-start], [data-win], [data-show], [data-clear], .win__name, #call'); if (!t) return; const w = of(t);
-  if (t.dataset.page) { ev.preventDefault(); page(t.dataset.page); } else if (t.dataset.one) { ev.preventDefault(); if (phone() && w) minimise(w, false); page('one', t.dataset.one); if (w?.warn) { $('.win__alert', w.el)?.remove(); w.warn = ''; } }
+  if (t.dataset.page) { ev.preventDefault(); page(t.dataset.page); } else if (t.dataset.one) { ev.preventDefault(); const swap = over; if (phone() && w) { over = false; minimise(w, false); } page('one', t.dataset.one, { push: !swap }); if (w?.warn) { $('.win__alert', w.el)?.remove(); w.warn = ''; } }
   else if (t.dataset.start) start(t.dataset.start, item.e.id); else if (t.id === 'call') start('call', leaf === 'one' && !item.e.gone ? item.e.id : ''); else if (t.dataset.show) show(wins.find((x) => x.n === +t.dataset.show)); else if (t.matches('[data-clear]')) { find.clear(); find.input.focus(); }
   else if (w && !t.dataset.win) { if (!w.done) { if (w.min) show(w); else minimise(w, false); } }
   else if (w) ({
@@ -503,8 +514,8 @@ find.run(); const h = location.hash.slice(1); page(get(h) ? 'one' : ['bookings',
 let kept = null; if (!state && !hf.preview) try { kept = JSON.parse(sessionStorage.getItem('swallowtail-dock')); } catch { /* nothing kept yet */ }
 const DRAFT = 'Dear Ines,\n\nthere is a low wall with a gate between the lawn and the stream, but with girls of three and five I would rather suggest', NOTE = 'Asks if the piano at Saltpan House is in tune. Rings back tomorrow after ten.';
 if (state !== 'nothing-open') {
-  if (kept) kept.forEach((w) => { if (w.kind === 'reply' && w.text.trim()) drafts.set(w.id, w.text); start(w.kind, w.id, { ...w, focus: false, fresh: true, min: undefined }); }); else { drafts.set('SW-4188', DRAFT); start('reply', 'SW-4188', { focus: false, warn: state === 'answered-meanwhile' ? 'Idris answered Ines at 3:08 pm.' : '' }); start('call', '', { focus: false, text: NOTE, start: Date.now() - 252e3, ended: Date.now() }); }
-  if (kept) kept.forEach((k, i) => { wins[i].min = k.min; }); else if (state !== 'two-open') { wins[0].min = false; wins[1].min = true; } if (state === 'minimised' || (!state && phone())) wins.forEach((w) => { w.min = true; });
+  if (kept) kept.forEach((w) => { if (w.kind === 'reply' && w.text.trim()) drafts.set(w.id, w.text); start(w.kind, w.id, { ...w, focus: false, fresh: true, min: undefined }); }); else { drafts.set('SW-4188', DRAFT); start('call', '', { focus: false, text: NOTE, start: Date.now() - 252e3, ended: Date.now() }); start('reply', 'SW-4188', { focus: false, warn: state === 'answered-meanwhile' ? 'Idris answered Ines at 3:08 pm.' : '' }); }
+  if (kept) kept.forEach((k, i) => { wins[i].min = k.min; }); else if (state !== 'two-open') { wins[1].min = false; wins[0].min = true; } if (state === 'minimised' || (!state && phone())) wins.forEach((w) => { w.min = true; });
   if (state === 'answered-meanwhile') { const e = get('SW-4188'); e.stage = 'waiting'; e.unread = false; e.owner = 'Idris Pell'; e.msgs.push({ by: 'Idris Pell', us: true, at: [0, 908], text: ['Dear Ines,', 'I would move you to Orchard End: no water nearby and an orchard to run in. Shall I hold it for your dates?', 'Kind regards, Idris'] }); }
   list.render(); layout();
 }

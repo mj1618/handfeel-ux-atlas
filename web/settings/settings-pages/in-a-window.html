@@ -29,6 +29,7 @@
   :is(.mini--l, .mini--d) > i:last-child { background: linear-gradient(color-mix(in srgb, var(--c1) 45%, Canvas) 0 30%, Canvas 30% 45%, color-mix(in srgb, CanvasText 13%, Canvas) 45% 75%, Canvas 75%); }
   .mini--s { position: relative; } .mini--s > .mini { position: absolute; inset: 0; box-shadow: none; } .mini--s > .mini--d { clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%); } .mini--s::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inherit; }
   .key .ui-kbd { min-width: 28px; height: 28px; padding: 0 8px; font-size: var(--fs-13); } .key .none { color: var(--text-muted); } .key .rec { color: var(--accent); font-weight: var(--fw-medium); } .key .ui-alert { flex-basis: 100%; padding: 10px 12px; } .key .ui-alert .ui-btn { margin-top: 6px; margin-right: 6px; }
+  .auto { display: none; }
   .back { padding-top: 16px; border-top: 1px solid var(--line); }
   @media (max-width: 860px) {
     .work { padding: 16px 0 32px; } .work > .ui-pagehead, .foot { padding-inline: 16px; } .find { width: 100%; }
@@ -38,6 +39,7 @@
     .win[data-at="menu"] .pane, .win[data-at="pane"] .side { display: none; } .side { padding: 0; border: 0; background: var(--surface-float); } .side h2 { display: flex; align-items: center; height: 56px; margin: 0; padding-left: 16px; font-size: var(--fs-16); border-bottom: 1px solid var(--line); } .side h2 .win-x2 { display: inline-flex; margin: 0 8px 0 auto; }
     .side .ui-nav { gap: 0; } .side .ui-nav__item.ui-nav__item { min-height: 56px; padding: 0 16px; gap: 14px; border-radius: 0; border-bottom: 1px solid var(--line); background: none; font-weight: 400; } .side .chev { display: block; } .side .ui-nav__item[aria-current] > .ui-icon { color: var(--text-muted); } .side__end { margin: 0; } .side__end p { margin: 16px; }
     .pane__head { height: 56px; padding: 0 8px; border-bottom: 1px solid var(--line); } .pane__head .up { display: inline-flex; } .pane__body { padding: 4px 16px 24px; } .pane__body > .set:first-child, .pane__body > .themes + .set { border-top: 0; } .themes { padding-top: 16px; }
+    .auto { display: block; margin: 0; padding: 12px 16px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); } .side li:has([value="keys"]), #mine-key { display: none; } /* a phone has no keys to choose */
     .set .ui-segment { flex: 1 1 100%; } .set .ui-segment > button { flex: 1; } .set > .t { flex-basis: 140px; }
   }
 </style>
@@ -59,7 +61,7 @@
 
 <dialog class="ui-dialog win" id="win" aria-label="My settings" data-at="menu">
   <div class="side"><h2>My settings<button class="ui-btn ui-btn--ghost ui-btn--icon win-x2" type="button" data-shut aria-label="Close settings"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button></h2><ul class="ui-nav" id="parts"></ul><div class="side__end"><p>Only for you. Changes save automatically.</p></div></div>
-  <div class="pane"><div class="pane__head"><button class="ui-btn ui-btn--ghost ui-btn--icon up" type="button" id="up" aria-label="All my settings"><svg class="ui-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><h3 id="part" tabindex="-1"></h3><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-shut aria-label="Close settings"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="pane__body" id="body"></div></div>
+  <div class="pane"><div class="pane__head"><button class="ui-btn ui-btn--ghost ui-btn--icon up" type="button" id="up" aria-label="All my settings"><svg class="ui-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><h3 id="part" tabindex="-1"></h3><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-shut aria-label="Close settings"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="pane__body" id="body"></div><p class="auto">Changes save automatically.</p></div>
 </dialog>
 <script>
 (() => {
@@ -138,7 +140,7 @@ addEventListener('popstate', () => { if ($('#win').open && !location.hash.starts
 $$('[data-shut]').forEach((b) => { b.onclick = shut; });
 $('#open-mine').onclick = () => setTimeout(() => openWin(part));
 $$('[data-far]').forEach((b) => { b.onclick = () => ui.toast(`${b.dataset.far} would open here.`, { kind: 'info', ms: 3000 }); });
-$('#win').addEventListener('cancel', (e) => { if (rec) e.preventDefault(); });
+$('#win').addEventListener('cancel', (e) => { if (rec) e.preventDefault(); else if (clash) { e.preventDefault(); const id = clash.id; clash = null; draw(`[data-rec="${id}"]`); } });
 
 /* ---- the keys work, and the window can listen for a new one ---- */
 document.addEventListener('keydown', (e) => {

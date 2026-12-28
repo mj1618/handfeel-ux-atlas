@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full-page drop target</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Files: a small sheet with its kind, a name that keeps its ending, and drawn sample photos */
+  .kind { display: grid; place-items: center; flex: none; width: 40px; height: 40px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-12); font-weight: var(--fw-strong); color: var(--text-muted); }
+  .kind svg.pic { width: 100%; height: 100%; }
+  .fname { display: flex; min-width: 0; white-space: nowrap; } .fname > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: pre; } .fname > :last-child { flex: none; white-space: pre; }
+  .pic { display: block; }
+  .p-wall { fill: color-mix(in oklab, var(--c4) 12%, var(--surface-2)); } .p-floor { fill: color-mix(in oklab, var(--c4) 26%, var(--surface-2)); }
+  .p-wood { fill: color-mix(in oklab, color-mix(in oklab, var(--c4) 62%, var(--c2)) 68%, var(--surface)); } .p-deep { fill: color-mix(in oklab, color-mix(in oklab, var(--c4) 55%, var(--c2)) 78%, var(--text)); }
+  .p-dark { fill: color-mix(in oklab, var(--text) 78%, var(--surface)); } .p-shade { fill: var(--text); opacity: .13; } .p-light { fill: var(--surface); } .p-leaf { fill: color-mix(in oklab, var(--c6) 78%, var(--text)); } .p-blue { fill: color-mix(in oklab, var(--c1) 70%, var(--surface)); }
+  .p-rule { stroke: var(--text-muted); stroke-width: 2; fill: none; } .p-text { fill: var(--text); font: 600 15px var(--font-ui); text-anchor: middle; }
+  /* Stand-in for the computer's own file window */
+  .pick { display: grid; margin: 0 calc(var(--sp-3) * -1); padding: 0; list-style: none; }
+  .pick__row { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 52px; padding: 6px var(--sp-3); border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; } .pick__row:hover { background: var(--wash-1); }
+  .pick__row:has(:checked) { background: var(--wash-accent); } .pick__row > .ui-two { flex: 1; min-width: 0; } .pick__row:focus-visible { outline-offset: -2px; }
+  .ui-two small > .ui-icon { display: inline-block; }
+  .ui-main { position: relative; background: var(--surface); } .ui-page { padding-bottom: 96px; }
+  .files td:first-child { width: 50%; } .nm { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; } .nm > .ui-icon { flex: none; width: 40px; color: var(--text-muted); } .nm > .ui-two { min-width: 0; }
+  .files { table-layout: fixed; } .files th:nth-child(2) { width: 130px; } .files th:nth-child(3) { width: 180px; } .files th:nth-child(4) { width: 150px; } .files td .ui-progress { min-width: 90px; }
+  .files tr.is-new > td { background: var(--wash-accent); } .files tr.is-into > td { background: var(--wash-accent); box-shadow: inset 0 2px 0 var(--accent), inset 0 -2px 0 var(--accent); }
+  .is-bad { color: var(--bad) !important; }
+  .ring { position: fixed; z-index: 30; pointer-events: none; border: 3px solid var(--accent); border-radius: var(--r-lg); background: color-mix(in oklab, var(--accent) 7%, transparent); } .ring.is-folder { background: none; border-width: 1px; } .ring.is-no { border-color: var(--line-press); background: color-mix(in oklab, var(--text) 6%, transparent); }
+  .pill { position: absolute; left: 50%; bottom: 28px; translate: -50% 0; display: flex; align-items: center; gap: var(--sp-3); max-width: calc(100% - 32px); padding: 14px 20px; border-radius: var(--r-lg); background: var(--strong); color: var(--on-strong); font-size: var(--fs-16); font-weight: var(--fw-strong); white-space: nowrap; box-shadow: var(--shadow); } .pill small { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .hand { position: fixed; z-index: 31; pointer-events: none; width: 96px; height: 78px; } .hand .kind { position: absolute; width: 72px; height: 56px; box-shadow: var(--shadow); } .hand .kind:nth-child(1) { rotate: -7deg; } .hand .kind:nth-child(2) { rotate: 4deg; left: 6px; top: 4px; } .hand .kind:nth-child(3) { left: 12px; top: 8px; } .hand b { position: absolute; left: 72px; top: 0; display: grid; place-items: center; min-width: 24px; height: 24px; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-size: var(--fs-13); }
+  .hand svg.arrow { position: absolute; left: 46px; top: 40px; width: 26px; height: 26px; }
+  .desk { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); } .desk [draggable] { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); cursor: grab; }
+  .ui-pagehead > nav { flex-basis: 100%; } .ui-pagehead > nav a, .nm a { display: inline-block; padding-block: 4px; } .bottom { display: none; }
+  @media (hover: none), (max-width: 639px) { .desk { display: none; } }
+  @media (max-width: 639px) { .ui-pagehead__actions, .ui-pagehead > nav { display: none; } .ui-toasts { bottom: 84px; } .files td:first-child { width: auto; } .files tr.is-new { background: var(--wash-accent); } .files tr.is-new > td { background: none; } .files tr > td[data-m="meta"] { grid-column: 2; padding-left: 52px; } .files tr > td[data-m="title"] { grid-column: 2 / -1; } .bottom:not([hidden]) { display: block; position: fixed; z-index: 5; inset: auto 0 0; padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); } }
+</style>
+</head>
+<body>
+<div class="ui-app">
+  <aside class="ui-sidebar"><button class="ui-switcher" type="button"><span class="ui-avatar ui-avatar--square ui-avatar--mark">H</span><span class="ui-switcher__text"><b>Harrow Furniture</b></span></button>
+    <nav aria-label="Main"><ul class="ui-nav"><li><a class="ui-nav__item" href="#orders"><i data-ui-icon="inbox"></i><span>Orders</span></a></li><li><a class="ui-nav__item" href="#products" aria-current="page"><i data-ui-icon="tag"></i><span>Products</span></a></li><li><a class="ui-nav__item" href="#customers"><i data-ui-icon="users"></i><span>Customers</span></a></li></ul></nav></aside>
+  <main class="ui-main" id="main"><div class="ui-topbar"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#products" aria-label="Back to Oak desk"><i data-ui-icon="arrow-left"></i></a><span class="ui-truncate">Oak desk</span></div>
+    <div class="ui-page">
+      <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs" id="crumbs"></ol></nav><div class="ui-pagehead__title"><h1 id="t"></h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" type="button" data-upload data-ui-key="u" data-ui-tip="Or drop files anywhere on this page"><i data-ui-icon="upload"></i>Upload</button></div><p class="ui-pagehead__lead" id="lead"></p></header>
+      <div class="ui-tablewrap"><table class="ui-table ui-table--reflow files"><thead><tr><th>Name</th><th>Size</th><th>Added by</th><th>Added</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="ui-empty" id="none" hidden><i data-ui-art="files"></i><h2 class="ui-title">Nothing in here yet</h2><p>Drop files anywhere on this page, or press Upload.</p></div>
+      <div class="desk" id="desk"><span>Drag samples onto the page:</span></div>
+    </div></main>
+</div>
+<div class="bottom"><button class="ui-btn ui-btn--primary ui-btn--block" type="button" data-upload><i data-ui-icon="upload"></i>Upload files</button></div>
+<div class="ring" id="ring" hidden><div class="pill" id="pill"></div></div>
+<script>
+/* ---------- Files: names, sizes, pictures ---------- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const esc = ui.escape, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MB = 1e6, KB = 1e3;
+const size = (n) => n >= MB ? `${(n / MB).toFixed(n < 10 * MB ? 1 : 0)} MB` : `${Math.max(1, Math.round(n / KB))} KB`;
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+let lastId = 0;
+const make = (name, bytes, more = {}) => ({ id: ++lastId, name, bytes, ext: (name.match(/\.([^.]+)$/)?.[1] ?? '').toLowerCase(), state: 'new', part: 0, ...more });
+const isPhoto = (f) => ['jpg', 'jpeg', 'png', 'webp'].includes(f.ext);
+/* The drawn sample photos, all 400 by 300. A crop is only another view box, so nothing is lost. */
+const LEGS = '<path class="p-deep" d="M84 142h9l-5 112h-7zM307 142h9l3 112h-7z"/>';
+const SCENES = {
+  front: `<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="200" cy="256" rx="142" ry="9"/>${LEGS}<path class="p-wood" d="M68 128h264v14H68z"/><path class="p-wood" d="M214 142h92v44h-92z"/><path class="p-deep" d="M214 142h92v3h-92zM258 145h2v41h-2z"/><path class="p-dark" d="M228 160h18v4h-18zM272 160h18v4h-18z"/>`,
+  side: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="200" cy="256" rx="92" ry="8"/><path class="p-deep" d="M146 142h10l-16 112h-8zM244 142h10l14 112h-8z"/><path class="p-wood" d="M126 128h148v14H126z"/><path class="p-wood" d="M150 142h100v44H150z"/><path class="p-deep" d="M150 142h100v3H150z"/>',
+  drawer: '<path class="p-wall" d="M0 0h400v300H0z"/><path class="p-wood" d="M0 34h400v42H0z"/><path class="p-deep" d="M0 76h400v9H0z"/><path class="p-wood" d="M42 85h316v165H42z"/><path class="p-deep" d="M42 85h316v5H42zM198 90h4v160h-4zM42 250h316v5H42z"/><path class="p-dark" d="M88 152h70v13H88zM242 152h70v13h-70z"/><path class="p-shade" d="M88 165h70v5H88zM242 165h70v5h-70z"/>',
+  room: `<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><path class="p-light" d="M40 24h104v92H40z"/><path class="p-blue" d="M48 32h40v76H48zM96 32h40v76H96z"/><ellipse class="p-shade" cx="200" cy="260" rx="160" ry="11"/>${LEGS}<path class="p-wood" d="M68 128h264v14H68z"/><path class="p-wood" d="M214 142h92v44h-92z"/><path class="p-deep" d="M214 142h92v3h-92z"/><path class="p-dark" d="M152 88h70v40h-70zM140 124h94v4h-94zM284 78h4v50h-4zM274 124h24v4h-24zM264 80l10-26h24l10 26z"/><path class="p-blue" d="M157 93h60v29h-60z"/><path class="p-leaf" d="M352 210c-26-22-26-50-8-66 2 20 6 26 10 30 0-22 8-34 20-40 6 30-2 58-14 76z"/><path class="p-light" d="M336 208h42l-6 44h-30z"/>`,
+  sizes: '<path class="p-light" d="M0 0h400v300H0z"/><path class="p-rule" d="M80 120h240v12H80zM92 132v108M308 132v108M216 132v40h92M80 92h240M80 84v16M320 84v16M348 120v120M340 120h16M340 240h16"/><text class="p-text" x="200" y="80">140 cm</text><text class="p-text" x="374" y="186">75 cm</text>',
+  lamp: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="200" cy="250" rx="60" ry="8"/><path class="p-dark" d="M196 110h8v136h-8zM168 242h64v8h-64z"/><path class="p-blue" d="M146 116l28-72h52l28 72z"/>',
+  chair: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="204" cy="262" rx="74" ry="8"/><path class="p-deep" d="M150 60h10l4 202h-8zM248 172h9l8 90h-8zM164 172h8l-2 90h-7z"/><path class="p-blue" d="M148 56h22l4 78h-24z"/><path class="p-wood" d="M148 160h112v14H148z"/>',
+  shelf: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><path class="p-deep" d="M126 30h9v226h-9zM265 30h9v226h-9z"/><path class="p-wood" d="M126 60h148v9H126zM126 120h148v9H126zM126 180h148v9H126zM126 238h148v9H126z"/><path class="p-blue" d="M142 86h12v34h-12zM156 80h10v40h-10zM218 206h34v32h-34z"/><path class="p-dark" d="M170 84h12v36h-12zM146 160h38v20h-38z"/>',
+};
+/** A picture in a frame: box is the part to show, in the picture's own pixels. */
+const pic = (f, box, label) => { const w = f.w ?? 400, h = f.h ?? 300, b = box ?? [0, 0, w, h], sx = w / 400;
+  return `<svg class="pic" viewBox="${b.map((n) => +n.toFixed(2)).join(' ')}" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${f.url ? `<image href="${f.url}" width="${w}" height="${h}"/>` : `<g transform="scale(${sx})">${SCENES[f.scene] ?? SCENES.front}</g>`}</svg>`; };
+const LETTERS = { jpeg: 'JPG', docx: 'DOC', xlsx: 'XLS' };
+const kind = (f) => `<span class="kind" aria-hidden="true">${(f.scene || f.url) ? pic(f) : esc((LETTERS[f.ext] ?? (f.ext || 'File')).toUpperCase().slice(0, 4))}</span>`;
+/* The end of a name says the kind and the version, so the middle gives way, not the end. */
+const fname = (name) => { const cut = Math.max(name.length - 10, Math.ceil(name.length / 2)); return `<span class="fname" title="${esc(name)}"><span>${esc(name.slice(0, cut))}</span><span>${esc(name.slice(cut))}</span></span>`; };
+/** A real file of the visitor. It never leaves the page. */
+async function real(file) {
+  const f = make(file.name || 'Pasted image.png', file.size);
+  if (isPhoto(f)) { const url = URL.createObjectURL(file); const img = new Image(); img.src = url; try { await img.decode(); Object.assign(f, { url, w: img.naturalWidth, h: img.naturalHeight }); } catch { URL.revokeObjectURL(url); } }
+  return f;
+}
+
+/* ---------- Stand-in for the computer's file window, with sample files ---------- */
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="pick" aria-labelledby="pick-t"><form method="dialog">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pick-t">Choose a file</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p class="ui-small ui-muted" style="margin:0 0 var(--sp-2)">Sample files. This stands in for the file window of your computer or phone.</p><ul class="pick" id="pick-l"></ul></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" type="button" id="pick-own">Use my own</button><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="pick-go" type="submit">Open</button></div></form></dialog>
+  <input type="file" id="own" hidden tabindex="-1" aria-label="Your own files">`);
+let picked = null, offered = [];
+/** Ask for files. one: a press on a row is enough. */
+function chooseFiles({ title, files, many = false, by }) {
+  offered = files; $('#pick-t').textContent = title; $('#own').multiple = many; $('#pick-go').hidden = !many;
+  $('#pick-l').innerHTML = files.map((f, i) => { const text = `${kind(f)}<span class="ui-two">${fname(f.name)}<small>${size(f.bytes)}</small></span>`;
+    return `<li>${many ? `<label class="pick__row"><input class="ui-check" type="checkbox" value="${i}" aria-label="${esc(f.name)}">${text}</label>` : `<button class="pick__row" type="button" data-i="${i}">${text}</button>`}</li>`; }).join('');
+  countPicked(); ui.open('pick', by);
+  return new Promise((ok) => { picked = ok; });
+}
+const answerPick = (list) => { const ok = picked; picked = null; ui.close('pick'); ok?.(list); };
+const fresh = (f) => ({ ...f, id: ++lastId, state: 'new', part: 0 });
+const countPicked = () => { const n = $$('#pick-l :checked').length; $('#pick-go').disabled = !n; $('#pick-go').textContent = n > 1 ? `Open ${n} files` : 'Open'; };
+$('#pick-l').addEventListener('change', countPicked);
+$('#pick-l').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) answerPick([fresh(offered[+b.dataset.i])]); });
+$('#pick form').addEventListener('submit', (e) => { e.preventDefault(); answerPick($$('#pick-l :checked').map((c) => fresh(offered[+c.value]))); });
+$('#pick').addEventListener('close', () => { const ok = picked; picked = null; ok?.([]); });
+$('#pick-own').onclick = () => $('#own').click();
+$('#own').onchange = async (e) => { const all = await Promise.all([...e.target.files].map(real)); e.target.value = ''; if (all.length) answerPick(all); };
+
+/* ---------- Uploading: one clock for all, at most three at a time ---------- */
+const line = []; let onStep = () => {}, onChange = () => {}, clockHeld = false;
+function upload(f) { Object.assign(f, { state: 'waiting', why: '' }); if (!line.includes(f)) line.push(f); fill(); }
+const fill = () => { while (line.filter((f) => f.state === 'going').length < 3) { const next = line.find((f) => f.state === 'waiting'); if (!next) break; next.state = 'going'; } };
+const drop = (f) => { const i = line.indexOf(f); if (i >= 0) line.splice(i, 1); fill(); };
+let then = performance.now();
+setInterval(() => {
+  const at = performance.now(), dt = Math.min(at - then, 400); then = at; if (hf.paused || clockHeld) return; let changed = false;
+  for (const f of line.filter((x) => x.state === 'going')) {
+    f.part = Math.min(1, f.part + dt / Math.min(6000, 1400 + f.bytes / 1100));
+    if (f.breaks && f.part > f.breaks) { f.breaks = 0; f.state = 'failed'; f.why = 'The connection broke.'; drop(f); changed = true; ui.say(`${f.name} was not uploaded. ${f.why}`); }
+    else if (f.part >= 1) { f.state = 'done'; drop(f); changed = true; ui.say(`${f.name} uploaded.`); }
+    else onStep(f);
+  }
+  if (changed) { fill(); onChange(); }
+}, 100);
+/** Draw again without losing the place of the keyboard. */
+function paint(el, html, fallback) {
+  const was = document.activeElement, key = el.contains(was) ? was.dataset.key : null; el.innerHTML = html;
+  if (key != null) ($(`[data-key="${key}"]`, el) ?? fallback?.())?.focus({ preventScroll: true });
+}
+
+/* ---------- The option: the whole page takes files, and says where they will go ---------- */
+const mouse = matchMedia('(hover: hover) and (min-width: 640px)').matches;
+const LIMIT = 50 * MB, readOnly = ui.state === 'view-only';
+const SAMPLES = [make('oak-desk-front.jpg', 3.2 * MB, { scene: 'front' }), make('oak-desk-side.jpg', 2.9 * MB, { scene: 'side' }), make('oak-desk-drawer.jpg', 3.6 * MB, { scene: 'drawer' }), make('oak-desk-in-room.jpg', 4.1 * MB, { scene: 'room' }), make('oak-desk-sizes.png', 420 * KB, { scene: 'sizes' }), make('oak-desk-lamp.jpg', 2.2 * MB, { scene: 'lamp' }), make('price-list.xlsx', 96 * KB), make('oak-desk.mov', 86 * MB)];
+const old = (name, bytes, by, on, more) => make(name, bytes, { state: 'done', by, on, ...more });
+const folders = { '': { name: 'Oak desk', files: [old('assembly-guide.pdf', 2.4 * MB, 'Priya Raghunathan', '21 Dec'), old('price-list.xlsx', 96 * KB, 'Malik Osei', '18 Dec'), old('supplier-contract-mason-timber-2026-signed-both-parties.pdf', 1.8 * MB, 'Imogen Kerr', '9 Dec'), old('care-instructions.docx', 64 * KB, 'Priya Raghunathan', '2 Dec'), old('box-label.png', 180 * KB, 'Malik Osei', '27 Nov', { scene: 'sizes' })] },
+  photos: { name: 'Photos', on: '21 Dec', files: ['front', 'side', 'drawer'].map((s, i) => old(`studio-${i + 1}.jpg`, 3 * MB, 'Malik Osei', '21 Dec', { scene: s })) }, certificates: { name: 'Certificates', on: '4 Nov', files: [old('safety-certificate.pdf', 1.1 * MB, 'Imogen Kerr', '4 Nov'), old('wood-origin.pdf', 700 * KB, 'Imogen Kerr', '4 Nov')] }, empty: { name: 'Videos', on: '4 Nov', files: [] } };
+let here = ui.state === 'empty' ? 'empty' : '';
+
+const cell = (f) => f.state === 'done' ? size(f.bytes) : f.state === 'failed' ? `<button class="ui-btn ui-btn--sm" type="button" data-again="${f.id}" data-key="a${f.id}">Try again<span class="ui-sr">, ${esc(f.name)}</span></button>` : f.state === 'refused' ? '<span class="is-bad">Not added</span>' : `<progress class="ui-progress" max="1" value="${f.part}" data-bar="${f.id}" aria-label="Uploading ${esc(f.name)}"></progress>`;
+const fileRow = (f) => `<tr class="${f.isNew ? 'is-new' : ''}"><td data-m="title"><span class="nm">${kind(f)}<span class="ui-two">${fname(f.name)}${f.note ? `<small class="${['refused', 'failed'].includes(f.state) ? 'is-bad' : ''}">${esc(f.note)}</small>` : ''}</span></span></td><td class="ui-num" data-m="meta">${cell(f)}</td><td class="ui-muted">${f.by}</td><td class="ui-muted" data-m="meta-end">${f.on}</td></tr>`;
+const folderRow = ([id, d]) => { const going = d.files.filter((f) => f.state === 'going' || f.state === 'waiting').length; return `<tr data-into="${id}"><td data-m="title"><span class="nm">${ui.icon('folder')}<a class="ui-link ui-link--quiet" href="#${id}" data-open="${id}" data-key="o-${id}">${d.name}</a></span></td><td class="ui-num" data-m="meta">${going ? `Uploading ${going}` : plural(d.files.length, 'file')}</td><td></td><td class="ui-muted" data-m="meta-end">${d.on}</td></tr>`; };
+function draw() {
+  const d = folders[here];
+  $('#t').textContent = here ? d.name : 'Files'; $('#lead').textContent = readOnly ? 'You can view these files. Ask Imogen Kerr if you need to add some.' : mouse ? 'Drop files anywhere on this page to add them.' : 'Contracts, photos and papers for this product.';
+  $('#crumbs').innerHTML = `<li><a href="#products">Products</a></li><li>${here ? '<a href="#files" data-open="">Oak desk</a>' : '<a href="#products">Oak desk</a>'}</li>`;
+  $$('[data-upload]').forEach((b) => { b.hidden = readOnly; }); $('.bottom').hidden = readOnly;
+  paint($('#rows'), (here ? '' : Object.entries(folders).filter(([id]) => id).map(folderRow).join('')) + d.files.map(fileRow).join('')); const none = !d.files.length && here; $('#none').hidden = !none; $('.ui-tablewrap').hidden = none; $('#desk').hidden = false;
+}
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); if (a.dataset.open != null) { here = a.dataset.open; draw(); $('#t').tabIndex = -1; $('#t').focus(); } });
+
+/** Everything that was dropped, pasted or chosen ends here. */
+function add(list, into = here) {
+  if (!list.length || readOnly) return; const d = folders[into], ok = [];
+  Object.values(folders).forEach((x) => { x.files = x.files.filter((f) => f.state !== 'refused'); x.files.forEach((f) => { f.isNew = false; }); });
+  for (const f of list) { Object.assign(f, { by: 'You', on: 'Today', isNew: true });
+    if (f.bytes > LIMIT) { Object.assign(f, { state: 'refused', note: `${size(f.bytes)} is too big. The most is 50 MB.` }); continue; }
+    if (d.files.some((x) => x.name === f.name)) { let n = 2; const free = () => f.name.replace(/(\.[^.]+)?$/, ` (${n})$1`); while (d.files.some((x) => x.name === free())) n++; f.note = 'Renamed, because the name was taken'; f.name = free(); } ok.push(f); }
+  d.files.unshift(...list.filter((f) => f.state === 'refused'), ...ok); ok.forEach(upload); draw(); if (into === here) $('#main').scrollIntoView({ block: 'start' });
+  const no = list.length - ok.length, text = `${plural(ok.length, 'file')} added to ${d.name}`;
+  const undo = { action: 'Undo', onAction() { ok.forEach(drop); d.files = d.files.filter((f) => !ok.includes(f)); draw(); } };
+  if (ok.length) ui.toast(no ? `${text}, ${no} refused` : text, undo); else if (into !== here) ui.toast(list[0].note, { kind: 'bad' }); else ui.say(`${list[0].name} was not added. ${list[0].note}`);
+}
+$('#rows').addEventListener('click', (e) => { const b = e.target.closest('[data-again]'); if (!b) return; const f = folders[here].files.find((x) => x.id === +b.dataset.again); Object.assign(f, { part: 0, note: '' }); upload(f); draw(); $('[data-upload]').focus({ preventScroll: true }); });
+onStep = (f) => { const b = $(`[data-bar="${f.id}"]`); if (b) b.value = f.part; }; onChange = () => { folders[here].files.forEach((f) => { if (f.state === 'failed') f.note = f.why; }); draw(); };
+$$('[data-upload]').forEach((b) => { b.onclick = async () => add(await chooseFiles({ title: `Add files to ${folders[here].name}`, files: SAMPLES, many: true, by: b })); });
+addEventListener('paste', async (e) => { const all = [...e.clipboardData.files]; if (all.length) { e.preventDefault(); add(await Promise.all(all.map(real))); } });
+
+/* ---------- The drag: a frame around the page, and one line that names the place ---------- */
+const ring = $('#ring'), GROUPS = { six: [0, 1, 2, 3, 4, 5], one: [6], video: [7] }; let depth = 0;
+function frame(n, into) {
+  const m = $('#main').getBoundingClientRect(), what = n ? plural(n, 'file') : 'files', d = folders[into ?? here];
+  Object.assign(ring.style, { left: `${m.left + 8}px`, top: '8px', width: `${m.width - 16}px`, height: `${innerHeight - 16}px` }); ring.hidden = false; ring.classList.toggle('is-folder', !!into); ring.classList.toggle('is-no', readOnly);
+  $('#pill').innerHTML = readOnly ? `${ui.icon('lock')}<span>You can only view ${d.name}<small>Files dropped here are not added</small></span>` : `${ui.icon(into ? 'folder' : 'upload')}<span>Drop ${what} into ${d.name}</span>`;
+  $$('[data-into]').forEach((r) => r.classList.toggle('is-into', r.dataset.into === into && !readOnly));
+}
+const off = () => { depth = 0; ring.hidden = true; $('.hand')?.remove(); $$('.is-into').forEach((r) => r.classList.remove('is-into')); };
+const isFiles = (e) => [...e.dataTransfer.types].some((t) => t === 'Files' || t.startsWith('text/x-sample'));
+const count = (e) => { const t = [...e.dataTransfer.types].find((x) => x.startsWith('text/x-sample')); return t ? GROUPS[t.split('-').pop()].length : [...e.dataTransfer.items].filter((i) => i.kind === 'file').length; };
+const intoOf = (e) => e.target.closest?.('[data-into]')?.dataset.into;
+addEventListener('dragenter', (e) => { if (isFiles(e)) { depth++; if ($('dialog[open]')) return; frame(count(e), intoOf(e)); } });
+addEventListener('dragover', (e) => { if (!isFiles(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = readOnly || $('dialog[open]') ? 'none' : 'copy'; });
+addEventListener('dragleave', (e) => { if (isFiles(e) && --depth <= 0) off(); }); addEventListener('dragend', off);
+addEventListener('drop', async (e) => { if (!isFiles(e)) return; e.preventDefault(); const into = intoOf(e) ?? here, s = e.dataTransfer.getData([...e.dataTransfer.types].find((t) => t.startsWith('text/x-sample')) ?? 'x'), own = [...e.dataTransfer.files]; off(); add(s ? GROUPS[s].map((i) => fresh(SAMPLES[i])) : await Promise.all(own.map(real)), into); });
+for (const [id, text, icon] of [['six', '6 photos', 'image'], ['one', 'price-list.xlsx', 'file'], ['video', 'oak-desk.mov', 'video']]) { const s = document.createElement('span'); s.draggable = true; s.innerHTML = `${ui.icon(icon, 'sm')}${text}`; s.addEventListener('dragstart', (e) => { e.dataTransfer.setData(`text/x-sample-${id}`, id); e.dataTransfer.effectAllowed = 'copy'; }); $('#desk').append(s); }
+
+draw();
+/* The opening picture shows the moment before the drop. The first sign of a person puts it away. */
+if (mouse && ['default', 'over-folder', 'view-only'].includes(ui.state)) {
+  const into = ui.state === 'over-folder' ? 'photos' : undefined, m = $('#main').getBoundingClientRect(), r = $('[data-into="photos"]').getBoundingClientRect();
+  const show = () => frame(6, into); show(); addEventListener('resize', () => { if ($('.hand')) show(); });
+  const h = document.createElement('div'); h.className = 'hand'; h.innerHTML = `${[2, 1, 0].map((i) => kind(SAMPLES[i])).join('')}<b>6</b><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 9-7 1.5L8.500 20z" fill="var(--text)" stroke="var(--surface)" stroke-width="1.5"/></svg>`;
+  Object.assign(h.style, into ? { left: `${r.left + 170}px`, top: `${r.top - 26}px` } : { left: `${m.left + m.width * .56}px`, top: '46vh' }); document.body.append(h);
+  for (const ev of ['pointermove', 'pointerdown', 'keydown', 'dragenter']) addEventListener(ev, () => { if ($('.hand')) { off(); if (ev === 'dragenter') depth = 1; } }, { once: true, capture: true });
+}
+if (ui.state === 'landed') { clockHeld = true; add([0, 1, 2, 3, 6].map((i) => ({ ...fresh(SAMPLES[i]), breaks: i === 2 ? .7 : 0 }))); line.forEach((f, i) => { f.part = i < 3 ? .75 - i * .2 : 0; }); draw(); for (const ev of ['pointermove', 'pointerdown', 'keydown']) addEventListener(ev, () => { clockHeld = false; }, { once: true }); }
+</script>
+</body>
+</html>

@@ -3,17 +3,17 @@
 
 Let people see what they can do with something, and do it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 95 of 100, which is how likely a normal product needs this. Also called: dropdown menu, context menu, overflow menu, kebab menu, three dots menu, more menu, action sheet, row actions, right-click menu, pull-down menu, submenu, flyout menu, checkbox menu, view options.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+7 options, most useful first. Usefulness 95 of 100, which is how likely a normal product needs this. Also called: dropdown menu, context menu, overflow menu, kebab menu, three dots menu, more menu, action sheet, row actions, right-click menu, pull-down menu, submenu, flyout menu, checkbox menu, view options, dropdown, actions menu, multi-select menu, filterable menu, select panel, cascading menu, bottom sheet menu.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If one thing on the page has three to eight actions: **Dropdown menu** (`short-action-list`). Everybody knows it, and a button with a word on it is found without help.
-- If it is a table and people do the same thing on most rows: **Row action with overflow menu** (`actions-on-the-row`). The usual action takes one press, and the others stay one press further.
+- If it is a table and people do the same thing on most rows: **Row action with overflow menu** (`actions-on-the-row`). The usual action takes one press instead of two, and the others stay one press further.
 - If people switch columns, sorting or filters on and off: **Checkbox menu** (`stays-open`). They see each change at once and can make several without opening the menu again.
 - If the menu opens on a phone: **Bottom action sheet** (`sheet-from-below`). Large rows near the thumb. Use it as the phone form of any other option here.
-- If the list has more than about ten projects, people or labels: **Searchable menu** (`with-search-inside`). Typing three letters is faster than scrolling, whatever the number.
+- If the list has more than about ten projects, people or labels: **Searchable menu** (`with-search-inside`). Seven typed letters and Enter picked one of 140. A plain menu needed a scroll for ten.
 - If people select several files or rows at a desk, all day: **Right-click context menu** (`right-click-where-you-are`). The menu opens where the hand is. Keep the same menu behind a visible button.
 
 ## Compare
@@ -22,47 +22,47 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Dropdown menu | 2 | 3 to 8 actions | Yes, labelled button | Closes | Fine, better as a sheet |
 | Row action with overflow menu | 1, or 2 in the menu | 1 outside, 3 to 6 inside | Yes, on every row | Closes | Short button, menu as sheet |
-| Checkbox menu | 2, then 1 each | Up to 12 settings | Yes, shows a count | Stays open | Half-height sheet |
+| Checkbox menu | 2, then 1 each | Up to 12 settings | Yes, shows a count | Stays open | Half-height sheet, page stays visible |
 | Bottom action sheet | 2 | 5 to 8, or scroll | Yes, three dots | Closes | Made for it |
-| Searchable menu | 2 and some typing | Hundreds | Yes, labelled button | Closes | Panel above the keyboard |
-| Nested submenus | 2, or 3 in a group | 10 to 25 actions | Groups hide their rows | Closes | Groups slide in |
-| Right-click context menu | 2 | 3 to 8 actions | No, needs a visible button | Closes, selection stays | Long press |
+| Searchable menu | 2 and some typing | Hundreds | Yes, labelled button | Closes | Panel at the top, above keyboard |
+| Nested submenus | 2, or 3 in a group | 10 to 25 actions | Groups hide their rows | Closes | Groups slide in, more presses |
+| Right-click context menu | 2 | 3 to 8 actions | No, needs a visible button | Closes, selection stays | Long press, or Actions button |
 
 ## Options
 
 ### 1. Dropdown menu (`short-action-list`)
 
-Press a button, and a short list of actions opens under it. Best for: Three to eight actions for a record, a card or a page. Avoid when: There are only one or two actions, or one of them is used all day. Make those buttons.
+Press a button, and a short list of actions opens under it. Best for: Three to eight actions for a record, a card or a page. Avoid when: There are only one or two actions, or one of them is used all day. Make those buttons. In the test: Quick and dull in the best way. The button says what it holds, and the message with Undo appears right under it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/short-action-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/short-action-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/short-action-list.html)
 
 ### 2. Row action with overflow menu (`actions-on-the-row`)
 
-Each row shows its main action as a button, with the rest behind three dots. Best for: Tables and lists where people do the same thing to row after row. Avoid when: Every action is rare. A button on each row is then only noise.
+Each row shows its main action as a button, with the rest behind three dots. Best for: Tables and lists where people do the same thing to row after row. Avoid when: Every action is rare. A button on each row is then only noise. In the test: The fastest one for daily work. The button in each row tells what the invoice needs next.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/menus/actions-on-the-row.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/actions-on-the-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/actions-on-the-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/actions-on-the-row.html)
 
 ### 3. Checkbox menu (`stays-open`)
 
-Tick several options in a row. The page updates at once and the menu stays open. Best for: View options: visible columns, sorting, grouping and one or two quick filters. Avoid when: The rows do something once, such as print or delete. Those menus must close.
+Tick several options in a row. The page updates at once and the menu stays open. Best for: View options: visible columns, sorting, grouping and one or two quick filters. Avoid when: The rows do something once, such as print or delete. Those menus must close. In the test: Satisfying: every tick changes the table beside it, and the count on the button remembers what was changed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/menus/stays-open.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/stays-open.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/stays-open-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/stays-open.html)
 
 ### 4. Bottom action sheet (`sheet-from-below`)
 
-On a phone the actions slide up from the bottom, as large rows near the thumb. Best for: Any menu that is opened with a thumb. Avoid when: On wide screens. The rows would be far from the button and far too long.
+On a phone the actions slide up from the bottom, as large rows near the thumb. Best for: Any menu that is opened with a thumb. Avoid when: On wide screens. The rows would be far from the button and far too long. In the test: Calm and roomy on a phone. The invoice is named on top, and Cancel is always in the same place.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/menus/sheet-from-below.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/sheet-from-below.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/sheet-from-below-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/sheet-from-below.html)
 
 ### 5. Searchable menu (`with-search-inside`)
 
-A search field on top of the menu. Type a few letters, press Enter. Best for: Move to, assign to and add label: picking one out of many. Avoid when: There are fewer than about ten rows. The field is then only in the way.
+A search field on top of the menu. Type a few letters, press Enter. Best for: Move to, assign to and add label: picking one out of many. Avoid when: There are fewer than about ten rows. The field is then only in the way. In the test: Fast as soon as a few letters are known. Without them it is a very long list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/menus/with-search-inside.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/with-search-inside.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/with-search-inside-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/with-search-inside.html)
 
 ### 6. Nested submenus (`submenus-you-can-reach`)
 
-Some rows open a second menu to the side, such as Move to or Export as. Best for: Desktop tools with ten to twenty-five actions in clear groups. Avoid when: Most people are on touch, or a third level is needed. Use a dialog or a search instead.
+Some rows open a second menu to the side, such as Move to or Export as. Best for: Desktop tools with ten to twenty-five actions in clear groups. Avoid when: Most people are on touch, or a third level is needed. Use a dialog or a search instead. In the test: Tidy at first sight and steady under the pointer, but half of it stays unseen until each group is opened.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/menus/submenus-you-can-reach.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/submenus-you-can-reach.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/submenus-you-can-reach-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/submenus-you-can-reach.html)
 
 ### 7. Right-click context menu (`right-click-where-you-are`)
 
-Right-click a row, or several selected rows, and the menu opens at the pointer. Best for: File lists, tables, boards and canvases that people work in for hours. Avoid when: It would be the only way to an action. Nothing on the screen says that it exists.
+Right-click a row, or several selected rows, and the menu opens at the pointer. Best for: File lists, tables, boards and canvases that people work in for hours. Avoid when: It would be the only way to an action. Nothing on the screen says that it exists. In the test: Very quick once known, and the only one here that acts on several rows in one go. Until then it is invisible.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/menus/right-click-where-you-are.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/right-click-where-you-are.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/right-click-where-you-are-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/right-click-where-you-are.html)
 
 ## Pitfalls
@@ -77,6 +77,38 @@ Right-click a row, or several selected rows, and the menu opens at the pointer. 
 - A checkbox menu that closes after every tick.
 - The submenu closes while the pointer is on its way to it.
 - The press that closes the menu also presses what is under it.
+- A long menu that ends exactly between two rows. It looks complete. Cut the last row in half.
+- A sheet on a phone that does not say which row it is about.
+- Enter creates a new entry because nothing matched the typing slip.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A record or a page with three to eight actions: **Dropdown menu**. First press right on every goal, two presses to act, ease 7 of 7 for acting and undoing at both widths.
+- Best for A table where most rows need the same thing: **Row action with overflow menu**. The only one that did the ordinary thing in one press. All others needed two.
+- Best for Columns, sorting and filters: **Checkbox menu**. Four changes with one opening, each visible in the table at once.
+- Best for Any of these menus on a phone: **Bottom action sheet**. Highest ease on a phone: 7 of 7 for looking, acting, undoing and leaving again.
+- Best for Picking one of dozens or hundreds: **Searchable menu**. Seven letters and Enter picked one of 140 projects, ease 7. A plain menu of ten rows already needed a scroll, ease 5.
+- Best for The same action on several rows, at a desk: **Right-click context menu**. Voided two invoices with one menu and one question. Keep a visible button: nothing shows that a right-click works, ease 4.
+- Best for Many actions in clear groups, with a mouse: **Nested submenus**. Two presses to the deepest row with a mouse. On a phone it took six presses to see everything, ease 3.
+
+Goals:
+1. Show me everything I can do with this.
+2. Do the ordinary thing I came for, and let me see that it worked.
+3. Oops, that was a slip. Make it as if I had not done it.
+4. Get to the one that is furthest away, and use it.
+5. I cannot have what I want here. Tell me why, and let me leave with nothing changed. At a desk without a mouse.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Dropdown menu | 5/5 | 2.4 | 5/5 | 6.4 | 5/5 | 1.6 | 5/5 | 6.4 | 0 |
+| Row action with overflow menu | 5/5 | 3.2 | 5/5 | 6.4 | 5/5 | 1.6 | 5/5 | 6.6 | 0 |
+| Checkbox menu | 5/5 | 2.2 | 5/5 | 6.6 | 5/5 | 1.6 | 5/5 | 5.6 | 0 |
+| Bottom action sheet | 5/5 | 2.6 | 5/5 | 6.6 | 5/5 | 1.8 | 5/5 | 6.8 | 0 |
+| Searchable menu | 5/5 | 2.2 | 5/5 | 6 | 5/5 | 1.6 | 5/5 | 5.8 | 0 |
+| Nested submenus | 5/5 | 1.8 | 5/5 | 6 | 5/5 | 2.8 | 5/5 | 5.8 | 0 |
+| Right-click context menu | 4/5 | 3 | 5/5 | 5 | 4/5 | 2.2 | 5/5 | 5 | 0 |
 
 ## Often used with it
 

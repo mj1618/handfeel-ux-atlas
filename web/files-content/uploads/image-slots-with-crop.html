@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image slots with crop</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Files: a small sheet with its kind, a name that keeps its ending, and drawn sample photos */
+  .kind { display: grid; place-items: center; flex: none; width: 40px; height: 40px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-12); font-weight: var(--fw-strong); color: var(--text-muted); }
+  .kind svg.pic { width: 100%; height: 100%; }
+  .fname { display: flex; min-width: 0; white-space: nowrap; } .fname > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: pre; } .fname > :last-child { flex: none; white-space: pre; }
+  .pic { display: block; }
+  .p-wall { fill: color-mix(in oklab, var(--c4) 12%, var(--surface-2)); } .p-floor { fill: color-mix(in oklab, var(--c4) 26%, var(--surface-2)); }
+  .p-wood { fill: color-mix(in oklab, color-mix(in oklab, var(--c4) 62%, var(--c2)) 68%, var(--surface)); } .p-deep { fill: color-mix(in oklab, color-mix(in oklab, var(--c4) 55%, var(--c2)) 78%, var(--text)); }
+  .p-dark { fill: color-mix(in oklab, var(--text) 78%, var(--surface)); } .p-shade { fill: var(--text); opacity: .13; } .p-light { fill: var(--surface); } .p-leaf { fill: color-mix(in oklab, var(--c6) 78%, var(--text)); } .p-blue { fill: color-mix(in oklab, var(--c1) 70%, var(--surface)); }
+  .p-rule { stroke: var(--text-muted); stroke-width: 2; fill: none; } .p-text { fill: var(--text); font: 600 15px var(--font-ui); text-anchor: middle; }
+  /* Stand-in for the computer's own file window */
+  .pick { display: grid; margin: 0 calc(var(--sp-3) * -1); padding: 0; list-style: none; }
+  .pick__row { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 52px; padding: 6px var(--sp-3); border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; } .pick__row:hover { background: var(--wash-1); }
+  .pick__row:has(:checked) { background: var(--wash-accent); } .pick__row > .ui-two { flex: 1; min-width: 0; } .pick__row:focus-visible { outline-offset: -2px; }
+  .ui-two small > .ui-icon { display: inline-block; }
+  body { display: grid; justify-items: center; align-content: center; gap: var(--sp-4); min-height: 100dvh; padding: var(--sp-8) var(--sp-4); background: var(--bg); }
+  .box { width: min(820px, 100%); display: grid; gap: var(--sp-5); padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .box__head { display: grid; gap: 2px; } .box__head h1, .box__head p { margin: 0; }
+  .slots { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--sp-4); margin: 0; padding: 0; list-style: none; } .slot { position: relative; min-width: 0; display: grid; gap: 6px; align-content: start; } .slot:first-child { grid-row: span 2; }
+  .slot__name { display: flex; align-items: center; min-height: 22px; font-weight: var(--fw-medium); font-size: var(--fs-13); } .slot__name small { margin-left: auto; font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); }
+  .frame { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-2); cursor: pointer; color: var(--text); } .frame > .pic { position: absolute; inset: 0; width: 100%; height: 100%; } .frame.is-full { cursor: grab; }
+  .frame.is-empty { border: 1px dashed var(--line-field); background: var(--surface); } .frame.is-empty:hover { background: var(--wash-1); border-color: var(--text-muted); } .frame__add { display: grid; justify-items: center; gap: 4px; padding: var(--sp-2); font-size: var(--fs-13); font-weight: var(--fw-medium); } .frame__add small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .frame__add .ui-icon { color: var(--text-muted); }
+  .frame__more { position: absolute; top: 8px; right: 8px; background: var(--surface); border-color: var(--line-press); } .slot:not(:first-child) .frame__more { top: 6px; right: 6px; }
+  .slot.is-over .frame { outline: 3px solid var(--accent); outline-offset: 2px; } .slot.is-dragged .frame { opacity: .45; }
+  .frame__going { position: absolute; inset: auto 0 0; display: grid; gap: 4px; padding: var(--sp-2); background: var(--surface); font-size: var(--fs-12); text-align: left; }
+  .slot .ui-error { margin: 0; }
+  .stage { position: relative; height: 340px; margin: 0 calc(var(--sp-5) * -1); overflow: hidden; background: var(--surface-2); cursor: move; touch-action: none; } .stage > .pic { width: 100%; height: 100%; } .stage:focus-visible { outline-offset: -3px; }
+  .stage__frame { position: absolute; left: 50%; top: 50%; width: 300px; height: 300px; translate: -50% -50%; pointer-events: none; box-shadow: 0 0 0 999px color-mix(in oklab, var(--surface) 72%, transparent), inset 0 0 0 2px var(--text), 0 0 0 1px var(--surface); }
+  .zoom { display: flex; align-items: center; gap: var(--sp-3); } .zoom .ui-range { flex: 1; }
+  .desk { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); font-size: var(--fs-13); color: var(--text-muted); } .desk [draggable] { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px 0 4px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); cursor: grab; } .desk .kind { width: 28px; height: 28px; }
+  @media (hover: none), (max-width: 639px) { .desk, .is-mouse { display: none; } }
+  @media (max-width: 639px) { body { padding: 0; align-content: start; background: var(--surface); } .box { padding: var(--sp-5) var(--sp-4); border: 0; border-radius: 0; } .slots { grid-template-columns: 1fr 1fr; } .slot:first-child { grid-column: 1 / -1; grid-row: auto; } .stage__frame { width: 280px; height: 280px; } .stage { height: 320px; } }
+</style>
+</head>
+<body>
+<main class="box">
+  <header class="box__head"><h1 class="ui-title">Photos of Oak desk</h1><p class="ui-small ui-muted">JPG or PNG, at least 1,000 pixels wide.<span class="is-mouse"> Drag a photo onto another to swap them.</span></p></header>
+  <ol class="slots" id="slots"></ol>
+</main>
+<div class="desk" id="desk"><span>Drag a sample photo:</span></div>
+<div class="ui-menu ui-menu--sheet" id="acts" popover>
+  <button class="ui-menu__item" data-act="crop"><i data-ui-icon="maximize"></i><span>Crop</span></button>
+  <button class="ui-menu__item" data-act="replace"><i data-ui-icon="upload"></i><span>Replace</span></button>
+  <div class="ui-menu__sep"></div><div class="ui-menu__label">Move to</div>
+  <div id="swap" role="group" aria-label="Move to"></div>
+  <div class="ui-menu__sep"></div>
+  <button class="ui-menu__item ui-menu__item--danger" data-act="remove"><i data-ui-icon="trash"></i><span>Remove</span></button>
+</div>
+<dialog class="ui-dialog ui-dialog--sheet" id="crop" aria-labelledby="crop-t" data-ui-strict><form method="dialog">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="crop-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack" style="padding-top:0"><div class="stage" id="stage" tabindex="0" role="group" aria-label="Photo. Move it with the arrow keys, zoom with plus and minus."></div>
+    <div class="zoom"><i data-ui-icon="image sm"></i><input class="ui-range" type="range" id="zoom" min="1" max="4" step="0.05" aria-label="Zoom"><i data-ui-icon="image"></i></div>
+    <p class="ui-small ui-muted" id="px" style="margin:0" role="status"></p>
+    <div class="ui-field"><label class="ui-label" for="alt">Description <span class="ui-label__hint">For people who cannot see the photo</span></label><input class="ui-input" id="alt" autocomplete="off"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--ghost is-start" type="button" id="again">Start over</button><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" value="use">Save crop</button></div></form></dialog>
+<script>
+/* ---------- Files: names, sizes, pictures ---------- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const esc = ui.escape, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MB = 1e6, KB = 1e3;
+const size = (n) => n >= MB ? `${(n / MB).toFixed(n < 10 * MB ? 1 : 0)} MB` : `${Math.max(1, Math.round(n / KB))} KB`;
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+let lastId = 0;
+const make = (name, bytes, more = {}) => ({ id: ++lastId, name, bytes, ext: (name.match(/\.([^.]+)$/)?.[1] ?? '').toLowerCase(), state: 'new', part: 0, ...more });
+const isPhoto = (f) => ['jpg', 'jpeg', 'png', 'webp'].includes(f.ext);
+/* The drawn sample photos, all 400 by 300. A crop is only another view box, so nothing is lost. */
+const LEGS = '<path class="p-deep" d="M84 142h9l-5 112h-7zM307 142h9l3 112h-7z"/>';
+const SCENES = {
+  front: `<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="200" cy="256" rx="142" ry="9"/>${LEGS}<path class="p-wood" d="M68 128h264v14H68z"/><path class="p-wood" d="M214 142h92v44h-92z"/><path class="p-deep" d="M214 142h92v3h-92zM258 145h2v41h-2z"/><path class="p-dark" d="M228 160h18v4h-18zM272 160h18v4h-18z"/>`,
+  side: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="200" cy="256" rx="92" ry="8"/><path class="p-deep" d="M146 142h10l-16 112h-8zM244 142h10l14 112h-8z"/><path class="p-wood" d="M126 128h148v14H126z"/><path class="p-wood" d="M150 142h100v44H150z"/><path class="p-deep" d="M150 142h100v3H150z"/>',
+  drawer: '<path class="p-wall" d="M0 0h400v300H0z"/><path class="p-wood" d="M0 34h400v42H0z"/><path class="p-deep" d="M0 76h400v9H0z"/><path class="p-wood" d="M42 85h316v165H42z"/><path class="p-deep" d="M42 85h316v5H42zM198 90h4v160h-4zM42 250h316v5H42z"/><path class="p-dark" d="M88 152h70v13H88zM242 152h70v13h-70z"/><path class="p-shade" d="M88 165h70v5H88zM242 165h70v5h-70z"/>',
+  room: `<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><path class="p-light" d="M40 24h104v92H40z"/><path class="p-blue" d="M48 32h40v76H48zM96 32h40v76H96z"/><ellipse class="p-shade" cx="200" cy="260" rx="160" ry="11"/>${LEGS}<path class="p-wood" d="M68 128h264v14H68z"/><path class="p-wood" d="M214 142h92v44h-92z"/><path class="p-deep" d="M214 142h92v3h-92z"/><path class="p-dark" d="M152 88h70v40h-70zM140 124h94v4h-94zM284 78h4v50h-4zM274 124h24v4h-24zM264 80l10-26h24l10 26z"/><path class="p-blue" d="M157 93h60v29h-60z"/><path class="p-leaf" d="M352 210c-26-22-26-50-8-66 2 20 6 26 10 30 0-22 8-34 20-40 6 30-2 58-14 76z"/><path class="p-light" d="M336 208h42l-6 44h-30z"/>`,
+  sizes: '<path class="p-light" d="M0 0h400v300H0z"/><path class="p-rule" d="M80 120h240v12H80zM92 132v108M308 132v108M216 132v40h92M80 92h240M80 84v16M320 84v16M348 120v120M340 120h16M340 240h16"/><text class="p-text" x="200" y="80">140 cm</text><text class="p-text" x="374" y="186">75 cm</text>',
+  lamp: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="200" cy="250" rx="60" ry="8"/><path class="p-dark" d="M196 110h8v136h-8zM168 242h64v8h-64z"/><path class="p-blue" d="M146 116l28-72h52l28 72z"/>',
+  chair: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="204" cy="262" rx="74" ry="8"/><path class="p-deep" d="M150 60h10l4 202h-8zM248 172h9l8 90h-8zM164 172h8l-2 90h-7z"/><path class="p-blue" d="M148 56h22l4 78h-24z"/><path class="p-wood" d="M148 160h112v14H148z"/>',
+  shelf: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><path class="p-deep" d="M126 30h9v226h-9zM265 30h9v226h-9z"/><path class="p-wood" d="M126 60h148v9H126zM126 120h148v9H126zM126 180h148v9H126zM126 238h148v9H126z"/><path class="p-blue" d="M142 86h12v34h-12zM156 80h10v40h-10zM218 206h34v32h-34z"/><path class="p-dark" d="M170 84h12v36h-12zM146 160h38v20h-38z"/>',
+};
+/** A picture in a frame: box is the part to show, in the picture's own pixels. */
+const pic = (f, box, label) => { const w = f.w ?? 400, h = f.h ?? 300, b = box ?? [0, 0, w, h], sx = w / 400;
+  return `<svg class="pic" viewBox="${b.map((n) => +n.toFixed(2)).join(' ')}" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${f.url ? `<image href="${f.url}" width="${w}" height="${h}"/>` : `<g transform="scale(${sx})">${SCENES[f.scene] ?? SCENES.front}</g>`}</svg>`; };
+const LETTERS = { jpeg: 'JPG', docx: 'DOC', xlsx: 'XLS' };
+const kind = (f) => `<span class="kind" aria-hidden="true">${(f.scene || f.url) ? pic(f) : esc((LETTERS[f.ext] ?? (f.ext || 'File')).toUpperCase().slice(0, 4))}</span>`;
+/* The end of a name says the kind and the version, so the middle gives way, not the end. */
+const fname = (name) => { const cut = Math.max(name.length - 10, Math.ceil(name.length / 2)); return `<span class="fname" title="${esc(name)}"><span>${esc(name.slice(0, cut))}</span><span>${esc(name.slice(cut))}</span></span>`; };
+/** A real file of the visitor. It never leaves the page. */
+async function real(file) {
+  const f = make(file.name || 'Pasted image.png', file.size);
+  if (isPhoto(f)) { const url = URL.createObjectURL(file); const img = new Image(); img.src = url; try { await img.decode(); Object.assign(f, { url, w: img.naturalWidth, h: img.naturalHeight }); } catch { URL.revokeObjectURL(url); } }
+  return f;
+}
+
+/* ---------- Stand-in for the computer's file window, with sample files ---------- */
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="pick" aria-labelledby="pick-t"><form method="dialog">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pick-t">Choose a file</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p class="ui-small ui-muted" style="margin:0 0 var(--sp-2)">Sample files. This stands in for the file window of your computer or phone.</p><ul class="pick" id="pick-l"></ul></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" type="button" id="pick-own">Use my own</button><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="pick-go" type="submit">Open</button></div></form></dialog>
+  <input type="file" id="own" hidden tabindex="-1" aria-label="Your own files">`);
+let picked = null, offered = [];
+/** Ask for files. one: a press on a row is enough. */
+function chooseFiles({ title, files, many = false, by }) {
+  offered = files; $('#pick-t').textContent = title; $('#own').multiple = many; $('#pick-go').hidden = !many;
+  $('#pick-l').innerHTML = files.map((f, i) => { const text = `${kind(f)}<span class="ui-two">${fname(f.name)}<small>${size(f.bytes)}</small></span>`;
+    return `<li>${many ? `<label class="pick__row"><input class="ui-check" type="checkbox" value="${i}" aria-label="${esc(f.name)}">${text}</label>` : `<button class="pick__row" type="button" data-i="${i}">${text}</button>`}</li>`; }).join('');
+  countPicked(); ui.open('pick', by);
+  return new Promise((ok) => { picked = ok; });
+}
+const answerPick = (list) => { const ok = picked; picked = null; ui.close('pick'); ok?.(list); };
+const fresh = (f) => ({ ...f, id: ++lastId, state: 'new', part: 0 });
+const countPicked = () => { const n = $$('#pick-l :checked').length; $('#pick-go').disabled = !n; $('#pick-go').textContent = n > 1 ? `Open ${n} files` : 'Open'; };
+$('#pick-l').addEventListener('change', countPicked);
+$('#pick-l').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) answerPick([fresh(offered[+b.dataset.i])]); });
+$('#pick form').addEventListener('submit', (e) => { e.preventDefault(); answerPick($$('#pick-l :checked').map((c) => fresh(offered[+c.value]))); });
+$('#pick').addEventListener('close', () => { const ok = picked; picked = null; ok?.([]); });
+$('#pick-own').onclick = () => $('#own').click();
+$('#own').onchange = async (e) => { const all = await Promise.all([...e.target.files].map(real)); e.target.value = ''; if (all.length) answerPick(all); };
+
+/* ---------- Uploading: one clock for all, at most three at a time ---------- */
+const line = []; let onStep = () => {}, onChange = () => {}, clockHeld = false;
+function upload(f) { Object.assign(f, { state: 'waiting', why: '' }); if (!line.includes(f)) line.push(f); fill(); }
+const fill = () => { while (line.filter((f) => f.state === 'going').length < 3) { const next = line.find((f) => f.state === 'waiting'); if (!next) break; next.state = 'going'; } };
+const drop = (f) => { const i = line.indexOf(f); if (i >= 0) line.splice(i, 1); fill(); };
+let then = performance.now();
+setInterval(() => {
+  const at = performance.now(), dt = Math.min(at - then, 400); then = at; if (hf.paused || clockHeld) return; let changed = false;
+  for (const f of line.filter((x) => x.state === 'going')) {
+    f.part = Math.min(1, f.part + dt / Math.min(6000, 1400 + f.bytes / 1100));
+    if (f.breaks && f.part > f.breaks) { f.breaks = 0; f.state = 'failed'; f.why = 'The connection broke.'; drop(f); changed = true; ui.say(`${f.name} was not uploaded. ${f.why}`); }
+    else if (f.part >= 1) { f.state = 'done'; drop(f); changed = true; ui.say(`${f.name} uploaded.`); }
+    else onStep(f);
+  }
+  if (changed) { fill(); onChange(); }
+}, 100);
+/** Draw again without losing the place of the keyboard. */
+function paint(el, html, fallback) {
+  const was = document.activeElement, key = el.contains(was) ? was.dataset.key : null; el.innerHTML = html;
+  if (key != null) ($(`[data-key="${key}"]`, el) ?? fallback?.())?.focus({ preventScroll: true });
+}
+
+/* ---------- The option: named places for pictures, each with its own crop ---------- */
+const P = (name, bytes, scene, px, alt) => make(name, bytes, { scene, px, alt });
+const SAMPLES = [P('oak-desk-front.jpg', 3.2 * MB, 'front', 4000, 'Oak desk from the front, with two drawers on the right'), P('oak-desk-side.jpg', 2.9 * MB, 'side', 4000, 'Oak desk from the side'), P('oak-desk-drawer.jpg', 3.6 * MB, 'drawer', 4000, 'Two drawers with dark metal handles'), P('oak-desk-in-room.jpg', 4.1 * MB, 'room', 4000, 'Oak desk with a laptop and a lamp under a window'), P('oak-desk-sizes.png', 420 * KB, 'sizes', 2400, 'Drawing: 140 cm wide, 75 cm high'), P('oak-desk-old-website.jpg', 64 * KB, 'side', 480, ''), make('oak-desk.mov', 86 * MB)];
+const give = (i, more) => ({ ...fresh(SAMPLES[i]), state: 'done', part: 1, ...more });
+const slots = [['main', 'Main photo', 'From the front'], ['side', 'Side', 'From the side'], ['detail', 'Detail', 'A close-up'], ['room', 'In a room', 'With other furniture'], ['sizes', 'Sizes', 'A drawing with measures']].map(([id, name, hint]) => ({ id, name, hint, f: null }));
+const slot = (id) => slots.find((s) => s.id === id);
+if (ui.state !== 'empty') { slot('main').f = give(0); slot('side').f = give(1); slot('detail').f = give(2); }
+if (ui.state === 'full') { slot('room').f = give(3); slot('sizes').f = give(4); }
+if (ui.state === 'refused') slot('room').error = 'oak-desk-old-website.jpg is 480 pixels wide. It needs 1,000 or more.';
+
+/* Every picture starts with the largest square around its middle. */
+const dims = (f) => [f.w ?? 400, f.h ?? 300], square = (f) => { const [w, h] = dims(f), b = Math.min(w, h); return [(w - b) / 2, (h - b) / 2, b, b]; };
+const real1 = (f) => (f.px ?? f.w ?? 400) / dims(f)[0]; // true pixels for one unit of the drawing
+function slotHtml(s, i) {
+  const f = s.f, going = f && f.state !== 'done' && f.state !== 'failed';
+  const inside = !f ? `<button class="frame is-empty" type="button" data-do="add" data-s="${s.id}" data-key="${s.id}"><span class="frame__add">${ui.icon('plus')}<span>Add photo</span><small>${s.hint}</small></span><span class="ui-sr"> to ${s.name}</span></button>`
+    : `<button class="frame is-full" type="button" draggable="${!going}" data-do="${f.state === 'failed' ? 'retry' : 'crop'}" data-s="${s.id}" data-key="${s.id}" aria-label="${s.name}: ${esc(f.alt || f.name)}. ${f.state === 'failed' ? 'Try again' : 'Crop'}">${pic(f, f.box ?? square(f))}${going ? `<span class="frame__going"><progress class="ui-progress" max="1" value="${f.part}" data-bar="${f.id}" aria-label="Uploading ${esc(f.name)}"></progress><span>Uploading</span></span>` : ''}</button>
+       <button class="ui-btn ui-btn--icon ui-btn--sm frame__more" type="button" data-ui-menu="acts" data-ui-align="end" data-s="${s.id}" data-key="${s.id}-more" aria-label="Actions for ${s.name}">${ui.icon('more', 'sm')}</button>`;
+  return `<li class="slot" data-slot="${s.id}"><div style="position:relative">${inside}</div><span class="slot__name">${s.name}${i ? '' : '<small>First in the shop</small>'}</span>${s.error ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${esc(s.error)}</span></p>` : ''}</li>`;
+}
+const draw = () => paint($('#slots'), slots.map(slotHtml).join(''));
+function put(s, f) {
+  const wide = f.px ?? f.w; s.error = !isPhoto(f) ? `${f.name} is not a photo. Choose a JPG or PNG.` : wide && wide < 1000 ? `${f.name} is ${wide} pixels wide. It needs 1,000 or more.` : '';
+  if (s.error) { ui.say(s.error); draw(); return false; }
+  slots.forEach((x) => { x.error = ''; }); if (s.f) drop(s.f); s.f = f; upload(f); draw(); return true;
+}
+/** Several at once: the first goes where it was meant, the rest into the free places in order. */
+function putMany(s, all) { all.forEach((f, i) => { const to = i ? slots.find((x) => !x.f) : s; if (to) put(to, f); else ui.toast(`${f.name} was left out. All places are used.`, { kind: 'warn' }); }); }
+function swapWith(a, b) {
+  if (a === b) return; const before = [a.f, b.f]; [a.f, b.f] = [b.f, a.f]; a.error = b.error = ''; draw(); $(`[data-key="${b.id}"]`)?.focus({ preventScroll: true });
+  const text = a.f ? `${a.name} and ${b.name} swapped` : `Moved to ${b.name}`; ui.toast(text, { action: 'Undo', onAction() { [a.f, b.f] = before; draw(); } });
+}
+async function ask(s, by) { const all = await chooseFiles({ title: `Choose a photo for ${s.name}`, files: SAMPLES, by }); if (all.length) putMany(s, all); $(`[data-key="${s.id}"]`)?.focus(); }
+onStep = (f) => { const b = $(`[data-bar="${f.id}"]`); if (b) b.value = f.part; }; onChange = draw;
+
+let at = slots[0]; // the place whose menu or crop is open
+$('#slots').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-s]'); if (!b) return; at = slot(b.dataset.s);
+  if (b.dataset.do === 'add') ask(at, b); if (b.dataset.do === 'retry') { at.f.part = 0; upload(at.f); draw(); } if (b.dataset.do === 'crop' && at.f.state === 'done') openCrop(b);
+  if (b.dataset.uiMenu) $('#swap').innerHTML = slots.filter((s) => s !== at).map((s) => `<button class="ui-menu__item" role="menuitem" tabindex="-1" data-to="${s.id}">${ui.icon(s.f ? 'refresh' : 'arrow-right')}<span>${s.name}</span><small class="ui-muted" style="margin-left:auto">${s.f ? 'Swap' : 'Free'}</small></button>`).join('');
+}, true);
+$('#acts').addEventListener('click', (e) => {
+  const what = e.target.closest('[data-act]')?.dataset.act, by = $(`[data-key="${at.id}-more"]`); if (!what) return;
+  if (what === 'crop') openCrop(by); if (what === 'replace') setTimeout(() => ask(at, by));
+  if (what === 'remove') { const s = at, f = s.f; drop(f); s.f = null; draw(); setTimeout(() => $(`[data-key="${s.id}"]`)?.focus()); ui.toast(`${s.name} photo removed`, { action: 'Undo', onAction() { if (!s.f) { s.f = f; draw(); } } }); }
+});
+$('#swap').addEventListener('click', (e) => { const to = e.target.closest('[data-to]'); if (to) { const a = at, b = slot(to.dataset.to); setTimeout(() => swapWith(a, b)); } });
+
+/* ---------- Crop: the frame stands still, the photo moves behind it ---------- */
+let c = null; const FR = () => $('.stage__frame').offsetWidth || 300;
+function openCrop(by) { const f = at.f; if (!f) return; c = { f, box: [...(f.box ?? square(f))] }; $('#crop-t').textContent = `Crop: ${at.name}`; $('#alt').value = f.alt ?? ''; $('#stage').innerHTML = '<div class="stage__frame"></div>'; $('#crop').returnValue = ''; ui.open('crop', by); showCrop(); $('#stage').focus(); }
+function showCrop() {
+  const { f, box } = c, [w, h] = dims(f), min = Math.min(w, h), b = box[2] = box[3] = Math.min(min, Math.max(min / 4, box[2]));
+  box[0] = Math.min(w - b, Math.max(0, box[0])); box[1] = Math.min(h - b, Math.max(0, box[1]));
+  const st = $('#stage'), k = FR() / b, sw = st.clientWidth, sh = st.clientHeight, view = [box[0] - (sw - FR()) / 2 / k, box[1] - (sh - FR()) / 2 / k, sw / k, sh / k];
+  $('.pic', st)?.remove(); st.insertAdjacentHTML('afterbegin', pic(f, view)); $('#zoom').value = min / b; $('#zoom').style.setProperty('--v', `${(min / b - 1) / 3 * 100}%`); $('#zoom').setAttribute('aria-valuetext', `${(min / b).toFixed(1)} times`);
+  const px = Math.round(b * real1(f)); const low = px < 1000; $('#px').textContent = low ? `Only ${px.toLocaleString('en')} pixels are left. The photo will look soft, so zoom out a little.` : `Saved as a square of ${px.toLocaleString('en')} pixels. The whole photo is kept, so you can crop again.`; $('#px').classList.toggle('ui-muted', !low);
+}
+function zoomTo(z) { const { f, box } = c, min = Math.min(...dims(f)), b = min / Math.min(4, Math.max(1, z)), mx = box[0] + box[2] / 2, my = box[1] + box[3] / 2; c.box = [mx - b / 2, my - b / 2, b, b]; showCrop(); }
+$('#zoom').addEventListener('input', (e) => zoomTo(+e.target.value));
+const fingers = new Map(); let spread = 0;
+$('#stage').addEventListener('pointerdown', (e) => { fingers.set(e.pointerId, [e.clientX, e.clientY]); $('#stage').setPointerCapture(e.pointerId); spread = 0; });
+$('#stage').addEventListener('pointermove', (e) => { const was = fingers.get(e.pointerId); if (!was || !c) return; fingers.set(e.pointerId, [e.clientX, e.clientY]);
+  if (fingers.size > 1) { const [a, b] = [...fingers.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (spread) zoomTo(Math.min(...dims(c.f)) / c.box[2] * d / spread); spread = d; return; }
+  const k = FR() / c.box[2]; c.box[0] -= (e.clientX - was[0]) / k; c.box[1] -= (e.clientY - was[1]) / k; showCrop(); });
+for (const ev of ['pointerup', 'pointercancel']) $('#stage').addEventListener(ev, (e) => { fingers.delete(e.pointerId); spread = 0; });
+$('#stage').addEventListener('wheel', (e) => { e.preventDefault(); zoomTo(Math.min(...dims(c.f)) / c.box[2] * Math.exp(-e.deltaY / 400)); }, { passive: false });
+$('#stage').addEventListener('keydown', (e) => { const step = c.box[2] / (e.shiftKey ? 5 : 40), m = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[e.key], z = Math.min(...dims(c.f)) / c.box[2];
+  if (m) { c.box[0] += m[0]; c.box[1] += m[1]; showCrop(); e.preventDefault(); } if (e.key === '+' || e.key === '=') zoomTo(z * 1.15); if (e.key === '-') zoomTo(z / 1.15); });
+$('#again').onclick = () => { c.box = square(c.f); showCrop(); ui.say('Back to the whole photo.'); };
+$('#crop').addEventListener('close', () => { if ($('#crop').returnValue === 'use') { c.f.box = c.box; c.f.alt = $('#alt').value.trim(); draw(); ui.say('Crop saved.'); } });
+
+/* ---------- Dragging a photo to another place, or a file onto one ---------- */
+let from = null; const over = (e) => e.target.closest?.('[data-slot]');
+$('#slots').addEventListener('dragstart', (e) => { from = slot(e.target.closest('[data-s]').dataset.s); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', from.name); setTimeout(() => over(e)?.classList.add('is-dragged')); });
+addEventListener('dragover', (e) => { e.preventDefault(); const o = over(e); $$('.slot').forEach((x) => x.classList.toggle('is-over', x === o && x.dataset.slot !== from?.id)); e.dataTransfer.dropEffect = !o ? 'none' : from ? 'move' : 'copy'; });
+const clear = () => { from = null; $$('.slot').forEach((x) => x.classList.remove('is-over', 'is-dragged')); };
+addEventListener('dragend', clear);
+addEventListener('drop', async (e) => { e.preventDefault(); const o = over(e), a = from, s = e.dataTransfer.getData('text/x-sample'), own = [...e.dataTransfer.files]; clear(); if (!o) return; const to = slot(o.dataset.slot);
+  if (a) swapWith(a, to); else if (s) put(to, give(+s, { part: 0 })); else if (own.length) putMany(to, await Promise.all(own.map(real))); });
+[3, 4, 5].forEach((i) => { const s = document.createElement('span'); s.draggable = true; s.innerHTML = `${kind(SAMPLES[i])}${['', '', '', 'In a room', 'Sizes', 'Old, 480 pixels'][i]}`; s.addEventListener('dragstart', (e) => { e.dataTransfer.setData('text/x-sample', i); e.dataTransfer.effectAllowed = 'copy'; }); $('#desk').append(s); });
+draw();
+if (ui.state === 'uploading') { clockHeld = true; Object.assign(slot('room'), { f: give(3, { part: .55 }) }); upload(slot('room').f); draw(); for (const ev of ['pointermove', 'pointerdown', 'keydown']) addEventListener(ev, () => { clockHeld = false; }, { once: true }); }
+if (ui.state === 'crop') requestAnimationFrame(() => { at = slot('main'); at.f.box = [55, 0, 300, 300]; openCrop($('[data-key="main"]')); zoomTo(1.5); });
+</script>
+</body>
+</html>

@@ -4,12 +4,12 @@
 Areas of the product in the top row, pages of the chosen area below it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Work tools with three to six areas that each have pages of their own.
 - Avoid when: One level is enough, or an area has more than seven pages. Then put the pages in a sidebar.
 - Gains: Both levels are visible, and any page of the area is one click away; Each area opens where you left it; Leaves the full width of the page for tables
-- Costs: 96 px of height before the page begins; You cannot see the pages of another area without going there; Two rows of links are hard to tell apart unless they look different
+- Costs: 96 px of height before the page begins; You cannot see the pages of another area without going there; Two rows of links are hard to tell apart unless they look different; After scrolling the account is out of sight until you go back to the top
 - Seen in: GitHub (product above, repository below), BBC
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/two-rows.html (add `?state=products`, `?state=scrolled`, `?state=phone`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/two-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/two-rows-phone.jpg)
@@ -21,6 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Second row, 48 px, white, hairline below: the name of the area, then its pages (Orders 6, Quotes, Returns 2, Invoices)
 4. The current page is darker with a 2 px line under it. Counts show what is waiting
 5. Below: the page, with its own title
+6. Account menu: name and email, Your profile, Settings, line, Sign out
 
 ## Flow
 
@@ -48,6 +49,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Problem in another area: dot in the first row, and in words in the area menu: "3 out of stock"
 - No permission for an area: leave it out
 - A page with nothing waiting: no count
+- Signed out: no areas and no pages. The bar keeps the name, and the page offers Sign in
 
 ## Keyboard
 
@@ -85,3 +87,12 @@ First row: logo, name and account. Second row: the area as a menu button on the 
 - [Icon rail with second panel](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
 - [Page header with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/title-with-tabs.md) in Page headers: Title and tabs in one block. The main button changes with the tab you are on.
 - [Sticky section navigation](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/sticky-section-navigation.md) in Breadcrumbs and page contents: A row of section links stays at the top and marks the section in view.
+
+## Tested by agents, not by people
+
+- Feel: Always clear which area and which page. The pages stay at the top edge while a long table scrolls.
+- Reached 10 of 10 goals, 1.5 presses on average, ease 6 of 7
+- Easy: Both levels stay readable, on a phone too; From far down a table any page of the area is one press away; An area opens on the page you left
+- Hard: After scrolling the account is only at the top of the page; On a phone the last page is cut off until you drag the row sideways
+- Still open: After scrolling, the account needs a scroll back to the top
+- Verdict: ship

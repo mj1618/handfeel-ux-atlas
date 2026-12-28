@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistant side panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the conversation: the same in every option of this type ---- */
+  .talk { display: grid; gap: var(--sp-8); align-content: start; } .talk:focus { outline: 0; }
+  .turn { display: grid; gap: var(--sp-4); align-content: start; min-width: 0; }
+  .said { justify-self: end; display: flex; align-items: center; gap: 2px; max-width: 88%; } .said p { margin: 0; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; }
+  .said .ui-btn { color: var(--text-muted); }
+  .reply { display: grid; gap: var(--sp-3); min-width: 0; line-height: 1.55; } .reply p { margin: 0; max-width: 68ch; overflow-wrap: anywhere; }
+  .reply .is-off { color: var(--text-muted); }
+  .doing { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .pairs { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; } .pairs li { display: grid; grid-template-columns: 24px minmax(0, 1fr); } .pairs li > span { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .pairs small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .pairs mark, .reply mark { padding: 0 2px; border-radius: 3px; background: color-mix(in oklab, var(--warn) 18%, var(--surface)); color: inherit; }
+  .from { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font-size: var(--fs-13); color: var(--text-muted); } .from button { border: 0; padding: 2px 0; background: none; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; min-height: 24px; } .from button:hover { text-decoration-color: currentColor; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-left: -8px; } .acts .ui-btn { color: var(--text-muted); } .acts__note { margin-left: 8px; font-size: var(--fs-13); color: var(--text-muted); }
+  .next { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .ask { display: grid; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); } .ask:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .ask textarea { display: block; width: 100%; min-height: 28px; max-height: 176px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font-size: var(--fs-16); line-height: 24px; } .ask textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .ask__foot { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; } .ask__foot > .ui-btn--ghost { min-width: 0; color: var(--text-muted); font-weight: var(--fw-regular); } .ask__foot > .ui-btn--ghost span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ask__foot > :last-child { margin-left: auto; flex: none; }
+  .under { margin: 0 0 var(--sp-2); } .under .ui-alert { flex-wrap: wrap; font-size: var(--fs-13); } .under .ui-alert__body { flex: 1 1 200px; }
+  .reads { width: min(340px, calc(100vw - 16px)); } .reads h3, .report h3, .proof h3 { margin: 0 0 var(--sp-3); font-size: var(--fs-14); font-weight: var(--fw-strong); }   .reads .ui-choice__text { gap: 0; } .reads > .ui-small { margin: var(--sp-3) 0 0; }
+  .report { width: min(340px, calc(100vw - 16px)); } .report form { display: grid; gap: var(--sp-3); } .report .ui-btn { justify-self: start; }
+  .proof { width: min(380px, calc(100vw - 16px)); } .proof blockquote { margin: 0; padding: var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); } .proof p { margin: var(--sp-3) 0 0; }
+  .find-row { min-width: 0; flex: 1; } #find-list .ui-option { height: auto; padding-block: 6px; }
+  .skip { position: fixed; left: 8px; top: 8px; z-index: 20; translate: 0 -64px; } .skip:focus { translate: 0; }
+  .to-end { position: absolute; left: 50%; bottom: calc(100% + 8px); translate: -50% 0; z-index: 2; box-shadow: var(--shadow); border-color: transparent; }
+  @media (max-width: 640px) { .from button { min-height: 44px; } }
+  /* ---- this option ---- */
+  .ui-crumbs a { display: inline-block; padding-block: 2px; min-height: 24px; }
+  .ui-app { grid-template-columns: 200px minmax(0, 1fr) 0; height: 100dvh; min-height: 0; } .ui-app.has-panel { grid-template-columns: 200px minmax(0, 1fr) 380px; }
+  .ui-main { overflow-y: auto; min-width: 0; } .ui-page { gap: var(--sp-6); max-width: 960px; } @media (min-width: 861px) { .has-panel .ui-page { padding-inline: var(--sp-6); } }
+  .helper { display: grid; grid-template-rows: 52px minmax(0, 1fr) auto; min-width: 0; height: 100dvh; border-left: 1px solid var(--line); background: var(--surface); } .helper[hidden] { display: none; }
+  .helper__head { display: flex; align-items: center; gap: 2px; padding: 0 var(--sp-2) 0 var(--sp-4); border-bottom: 1px solid var(--line); } .helper__head h2 { flex: 1; margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .scroll { overflow-y: auto; min-height: 0; padding: var(--sp-4); overscroll-behavior: contain; } .talk { gap: var(--sp-6); } #ask { position: relative; padding: 0 var(--sp-3) var(--sp-3); }
+  .about { display: flex; align-items: center; gap: 6px; padding: 0 0 6px 2px; font-size: var(--fs-13); color: var(--text-muted); } .about b { color: var(--text); font-weight: var(--fw-medium); } .about span { min-width: 0; }
+  .moved { display: flex; gap: var(--sp-2); align-items: center; color: var(--text-muted); font-size: var(--fs-13); margin: 0; } .moved::before, .moved::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-6); margin: 0; } .facts dt { color: var(--text-muted); font-size: var(--fs-13); } .facts dd { margin: 2px 0 0; font-weight: var(--fw-medium); }
+  .is-new { animation: arrived 2.4s var(--ease-out); } @keyframes arrived { 0%, 60% { background: var(--wash-accent); } } @media (prefers-reduced-motion: reduce) { .is-new { animation: none; background: var(--wash-accent); } }
+  .plan { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-3) var(--sp-4); display: grid; gap: var(--sp-3); } .plan h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .plan dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: var(--fs-13); line-height: 20px; } .plan dt { color: var(--text-muted); } .plan dd { margin: 0; } .plan del { color: var(--text-muted); } .plan .ui-row { flex-wrap: wrap; }
+  .hello { display: grid; gap: var(--sp-4); } .hello[hidden] { display: none; } .hello p { margin: 0; } .hello .ui-list { margin: 0; border-top: 1px solid var(--line); } .hello .ui-list__row { width: 100%; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+  .opens { position: relative; } .opens a { color: inherit; font-weight: var(--fw-medium); text-decoration: none; } .opens a::after { content: ""; position: absolute; inset: 0; } .opens a:focus-visible { outline: 0; } .opens a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .ui-pagehead h1:focus { outline: 0; } #tog[aria-pressed="true"] { background: var(--wash-2); }
+  @media (max-width: 1180px) and (min-width: 861px) { .ui-app.has-panel { grid-template-columns: 64px minmax(0, 1fr) 360px; } .has-panel .ui-sidebar :is(.ui-nav__item > span, .ui-switcher__text) { display: none; } .has-panel .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 860px) {
+    .ui-app, .ui-app.has-panel { grid-template-columns: minmax(0, 1fr); height: auto; } .ui-main { overflow: visible; } #tog { display: none; } .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .helper { position: fixed; inset: 0; z-index: 10; height: 100dvh; border: 0; grid-template-rows: 56px minmax(0, 1fr) auto; } .ui-pagehead .ui-crumbs { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="ui-btn skip" href="#page">Skip to the page</a>
+<div class="ui-app has-panel" id="app">
+  <aside class="ui-sidebar"><div class="ui-switcher" style="cursor:default"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><span class="ui-switcher__text"><b>Northgate Home</b></span></div>
+    <nav aria-label="Main" style="margin-top:12px"><ul class="ui-nav" id="side-nav"><li><a class="ui-nav__item" href="#orders" aria-current="page" data-ui-tip="Orders"><i data-ui-icon="receipt"></i><span>Orders</span></a></li><li><a class="ui-nav__item" href="#customers" data-ui-tip="Customers"><i data-ui-icon="briefcase"></i><span>Customers</span></a></li><li><a class="ui-nav__item" href="#products" data-ui-tip="Products"><i data-ui-icon="list"></i><span>Products</span></a></li></ul></nav></aside>
+  <main class="ui-main"><div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="back" aria-label="All orders"><i data-ui-icon="arrow-left"></i></button><span class="ui-truncate" id="bar-title"></span><button class="ui-btn" id="tog-phone"><i data-ui-icon="chat"></i>Assistant</button></div><div class="ui-page" id="page"></div></main>
+  <aside class="helper" id="helper" aria-label="Assistant">
+    <header class="helper__head"><h2>Assistant</h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="older" data-ui-tip="Earlier chats"><i data-ui-icon="history"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="new" data-ui-tip="New chat"><i data-ui-icon="edit"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="shut" aria-label="Close the assistant"><i data-ui-icon="x"></i></button></header>
+    <div class="scroll" id="scroll"><div class="hello" id="hello" hidden></div><div class="talk" id="talk" role="region" aria-label="Messages" tabindex="-1"></div></div>
+    <div id="ask"></div>
+  </aside>
+</div>
+<div class="ui-popover reads" id="reads" popover aria-labelledby="reads-h"><h3 id="reads-h">What it can read</h3><div class="ui-choices" id="reads-list"></div><p class="ui-small ui-muted">It cannot see your mail, other customers or the web. It changes nothing until you say so.</p></div>
+<div class="ui-popover report" id="report" popover aria-labelledby="report-h"><h3 id="report-h">What is wrong with it?</h3><form><div class="ui-choices"><label class="ui-choice"><input class="ui-radio" type="radio" name="wrong" value="Wrong word" checked><span>A wrong word or number</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="wrong" value="Wrong meaning"><span>The meaning changed</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="wrong" value="Left out"><span>Something is left out</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="wrong" value="Made up"><span>It is not in the source</span></label></div><div class="ui-field"><label class="ui-label" for="report-n">Which sentence, and what should it say? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="report-n" rows="2"></textarea></div><button class="ui-btn">Report it</button></form></div>
+<div class="ui-popover proof" id="proof" popover aria-labelledby="proof-h"><h3 id="proof-h"></h3><blockquote></blockquote><p class="ui-small ui-muted"></p></div>
+<dialog class="ui-dialog ui-dialog--command" id="find" aria-label="Find an earlier chat"><div class="ui-command"><div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="find-in" type="search" role="combobox" aria-expanded="true" aria-controls="find-list" aria-label="Find an earlier chat" placeholder="Search titles and messages" autocomplete="off" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-listbox" id="find-list" role="listbox" aria-label="Chats"></div><div class="ui-command__foot" id="find-foot" role="status"></div></div></dialog>
+<script>
+  /* ---- the business: Northgate Home, an online shop for kitchen and table. The same in every option of this type. ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ico = (n, s) => `${ui.icon(n, s)}`;
+  /* The returns section of the terms: as the terms say it, in plain words, short */
+  const CHAPTER = [
+    ['The buyer may withdraw from the purchase within 14 days of delivery without giving a reason.', 'You can send anything back within 14 days of delivery. You do not have to say why.', 'Send anything back within 30 days. No reason needed.'],
+    ['Goods shall be returned in resaleable condition and, where available, in the original packaging.', 'Please send it back unused and, if you still have it, in the box it came in.', 'Unused, and in its box if you still have it.'],
+    ['Notice of withdrawal shall be given in the customer account or in writing.', 'Tell us before you send it: press Return in your order, or write us an email.', 'Press Return in your order first, or email us.'],
+    ['The cost of returning the goods shall be borne by the buyer unless the goods are defective or were delivered in error.', 'You pay the postage, unless the item is faulty or not what you ordered. Then we pay it.', 'You pay the postage. If the item is faulty or wrong, we do.'],
+    ['Exchanges are subject to the same period of 14 days.', 'You can also swap an item for another size or colour within 14 days.', 'Swap the size or colour within 30 days.'],
+    ['The purchase price shall be refunded by the original means of payment within five working days of receipt.', 'We pay your money back within 5 working days of getting the item, the same way you paid.', 'Money back within 5 working days, the way you paid.'],
+    ['Goods made to order or personalised are excluded from the right of withdrawal.', 'We cannot take back items that were made just for you, such as engraved mugs.', 'Items made for you cannot come back.'],
+    ['Damage in transit shall be reported within 48 hours of delivery.', 'If something arrives broken, please tell us within 2 days of delivery.', 'Arrived broken? Tell us within 2 days.'],
+  ];
+  const policy = (kind) => Array.isArray(kind) ? kind : CHAPTER.map((c) => kind === 'short' ? c[2] : kind === 'days' ? c[1].replace('14 days', '30 days') : c[1]);
+  const wordsIn = (kind) => policy(kind).join(' ').split(' ').length;
+  const SOURCES = {
+    terms: { name: 'Terms of sale 2026.pdf', sub: '12 pages', on: true, at: 'section 7', quote: 'The buyer may withdraw from the purchase within 14 days of delivery without giving a reason.', note: 'Page 6, section 7, “Returns”, first sentence.' },
+    settings: { name: 'Shop settings', sub: 'Returns, refunds and postage', on: true, at: 'return period', quote: 'Return period: 30 days. Refund: 5 working days. Return postage: paid by the customer.', note: 'Changed on 11 December by Odile.' },
+    order: { name: 'Order 2291', sub: 'Kettle and 2 mugs, delivered', on: true, at: 'items and messages', quote: '27 December, 6:12 pm: “The kettle is too big for my kitchen. How do I send it back?”', note: 'As it was this morning at 9:05.' },
+  };
+  const ASKS = { rewrite: 'Rewrite the returns section of our terms in plain words.', days: 'Use 30 days', short: 'Make it shorter', summary: 'Summarise order 2291', mail: 'Write a reply to the customer of order 2291', faq: 'How long can customers return an item?' };
+  const kindOf = (q) => /mail|write to|a reply|letter/i.test(q) ? 'mail' : /short|brief|trim/i.test(q) ? 'short' : /30 days/i.test(q) && !/rewrite/i.test(q) ? 'days' : /summar|status|what happened/i.test(q) ? 'summary' : /how long|how many days|return period/i.test(q) ? 'faq' : /rewrite|plain|returns (section|policy)/i.test(q) ? 'rewrite' : 'unknown';
+  /* What each question is answered with: what it does first, what it needs, blocks of text, where it comes from, what to ask next */
+  const ANSWERS = {
+    rewrite: { doing: 'Reading Terms of sale 2026.pdf, section 7', needs: 'terms', made: 'first', from: ['terms', 'settings'], next: ['days', 'short'], blocks: [['p', 'Here is the returns policy in plain words, 8 sentences.'], ['pairs', 'first'], ['p', '**One number to check.** The terms say 14 days, but your shop settings say 30 days. I wrote 14 days in sentences 1 and 5.']] },
+    days: { doing: 'Changing sentences 1 and 5', made: 'days', from: ['settings'], next: ['short'], blocks: [['p', 'Done. Sentences 1 and 5 now say 30 days. The other 6 are as they were. The terms themselves still say 14 days.'], ['pairs', 'days']] },
+    short: { doing: 'Shortening 8 sentences', made: 'short', from: ['terms', 'settings'], next: [], blocks: [['p', `Shorter, and with the 30 days from your shop settings: ${wordsIn('short')} words, it was ${wordsIn('first')}.`], ['pairs', 'short']] },
+    summary: { doing: 'Reading order 2291', needs: 'order', from: ['order'], next: ['mail'], blocks: [['p', '**It was delivered on 21 December, and the customer wants to send the kettle back.**'], ['p', 'Jonas Albrecht bought a kettle and 2 mugs for $118.00 and paid by card.'], ['p', 'Still open: he asked on 27 December how to return the kettle, and nobody has answered yet.']] },
+    mail: { doing: 'Reading order 2291 and the shop settings', needs: 'order', from: ['order', 'settings'], next: [], blocks: [['p', 'A draft. I have not sent it, and I cannot send mail.'], ['p', 'Hello Jonas,'], ['p', 'you can send the kettle back until 20 January. Open your order, press Return and print the label. The postage is yours to pay.'], ['p', 'Once the kettle is here, you get $69.00 back within 5 working days, on the card you paid with.'], ['p', 'Kind regards, Northgate Home']] },
+    faq: { doing: 'Reading the shop settings', needs: 'settings', from: ['settings', 'terms'], next: ['rewrite'], blocks: [['p', '**30 days from delivery, as your shop settings say.**'], ['p', 'Section 7 of the terms still says 14 days. One of the two should be changed.']] },
+    unknown: { doing: 'Looking through what it can read', from: [], next: ['rewrite', 'summary'], blocks: [['p', 'I could not find an answer to that in what I can read here, so I would only be guessing.'], ['p', 'Name the file or the order it is about, or switch on another source under the box.']] },
+  };
+  /* ---- 400 earlier chats ---- */
+  const today = ui.date.today();
+  const CHATS = (() => {
+    const items = ['Kettle', 'Oak bread board', 'Linen apron', 'Stoneware mug', 'Cast iron pan', 'Tea towel set', 'Glass carafe', 'Salad bowl', 'Pepper mill', 'Cake tin'];
+    const jobs = [['product text', 'Write a product text for the'], ['reviews in short', 'Summarise the reviews of the'], ['shorter title', 'Shorten the title of the'], ['care instructions', 'Write care instructions for the'], ['newsletter', 'Write a newsletter about the'], ['photo captions', 'Write captions for the photos of the'], ['questions and answers', 'Collect the usual questions about the'], ['price tag text', 'Write a price tag for the'], ['reply about a late parcel', 'Reply to a customer who waits for the'], ['reply about a broken item', 'Reply to a customer with a broken'], ['gift card text', 'Write a gift card text for the']];
+    const list = [
+      { id: 'returns', title: 'Returns policy in plain words', cust: 'Shop pages', first: ASKS.rewrite, day: 0, time: '9:05 am', turns: [{ q: ASKS.rewrite, kind: 'rewrite' }] },
+      { id: 'weekly', title: 'Reviews: what is new this week', cust: 'All products', first: 'Nobody asked for this. It runs every Monday at 7:00.', day: 0, time: '7:00 am', auto: true, turns: [{ auto: true, q: '', past: '14 new reviews, 4.6 stars on average. Three people say that the lid of the kettle is hard to open. Nothing else came up more than once.' }] },
+      { id: 'c1', title: 'Who pays the postage for a returned gift?', cust: 'Shop pages', first: 'Who pays the postage when somebody returns a gift?', day: -4, time: '3:48 pm', past: 'The customer, unless the item is faulty or not what was ordered. The shop settings and section 7 of the terms agree on that.' },
+      { id: 'c2', title: 'Reply to a café that wants 40 mugs with its name on them before the opening on 22 January', cust: 'Order 2288', first: 'Write a friendly reply to the café: 40 engraved mugs are possible, but not before 22 January.', day: -4, time: '11:20 am', past: 'Here is a reply of 60 words. It confirms 40 mugs for Friday 22 January and says that engraved mugs cannot be returned.' },
+      { id: 'c3', title: 'Kettle, product text', cust: 'Kettle', first: 'Write a product text for the kettle, 60 words.', day: -5, time: '4:15 pm' },
+    ];
+    for (let i = 0; list.length < 400; i++) { const [t, ask] = jobs[(i * 7 + 3) % 11], c = items[(i * 3 + 2) % 10]; let day = -6 - Math.floor(i * .92); while ([0, 6].includes(ui.date.addDays(today, day).getDay())) day--; list.push({ id: `p${i}`, title: `${c}, ${t}`, cust: /reply/.test(t) ? `Order ${2269 - i * 3}` : 'Products', first: `${ask} ${c.toLowerCase()}.`, day, time: `${1 + i % 5}:${String((i * 13) % 60).padStart(2, '0')} pm` }); }
+    list.forEach((c) => { c.turns ??= [{ q: c.first, past: c.past ?? `Done, ${40 + (c.title.length * 37) % 160} words. You copied the text the same day.` }]; });
+    return list;
+  })();
+  const chat = (id) => CHATS.find((c) => c.id === id);
+  const monthOf = (d) => `${ui.date.MONTHS[d.getMonth()]}${d.getFullYear() === today.getFullYear() ? '' : ` ${d.getFullYear()}`}`;
+  const groupOf = (c) => c.pinned ? 'Pinned' : c.day === 0 ? 'Today' : c.day === -1 ? 'Yesterday' : c.day >= -7 ? 'Last 7 days' : monthOf(ui.date.addDays(today, c.day));
+  const whenOf = (c) => c.day === 0 ? c.time : ui.date.text(ui.date.addDays(today, c.day), ui.date.addDays(today, c.day).getFullYear() !== today.getFullYear());
+  const snippet = (c, q) => { const texts = [c.first, ...c.turns.flatMap((t) => [t.q ?? '', t.past ?? ''])]; return texts.find((t) => q.split(/\s+/).some((w) => t.toLowerCase().includes(w.toLowerCase()))) ?? c.first; };
+  const searchChats = (q, list = CHATS) => list.filter((c) => ui.matches([c.title, c.cust, c.first, ...c.turns.map((t) => `${t.q ?? ''} ${t.past ?? ''}`)].join(' '), q)).sort((a, b) => ui.matches(b.title, q) - ui.matches(a.title, q) || b.day - a.day);
+  /* The search window: titles and messages, newest first, title hits before message hits */
+  function findChats(pick, list = CHATS) {
+    const input = $('#find-in'), box = $('#find-list');
+    const draw = () => {
+      const q = input.value.trim(), all = q ? searchChats(q, list) : list, some = all.slice(0, 50);
+      box.innerHTML = some.map((c) => `<div class="ui-option" role="option" data-id="${c.id}"><i data-ui-icon="${c.auto ? 'clock' : 'chat'}"></i><span class="ui-two find-row"><span>${ui.mark(c.title, q)}</span><small>${ui.mark(q && !ui.matches(c.title, q) ? snippet(c, q) : c.cust, q)}</small></span><span class="ui-option__end ui-num">${whenOf(c)}</span></div>`).join('') || `<div class="ui-empty"><h3>No chat has “${esc(q)}”</h3><p>Try a product, an order number or a word from the text.</p></div>`;
+      $('#find-foot').textContent = all.length > 50 ? `Newest 50 of ${all.length}. Type to narrow it down.` : `${all.length} ${all.length === 1 ? 'chat' : 'chats'}`;
+      findChats.nav.refresh();
+    };
+    findChats.pick = pick; findChats.nav ??= ui.listbox(input, box, { pick: (o) => { ui.close('find'); findChats.pick(o.dataset.id); } });
+    input.oninput = draw; input.value = ''; ui.open('find', document.activeElement); draw();
+  }
+  /* ---- one conversation ----
+     o.box: where the turns go, o.ask: where the box to type in goes, o.scroller: what scrolls, o.card(turn): shows a made text in another way, o.on(event, turn) */
+  const rich = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  function Talk(o) {
+    const me = { chat: null, busy: null, limit: false, offline: false, queued: '', reads: o.reads ?? ['terms', 'settings', 'order'] }; let timer = 0, lastTurn = null;
+    const total = (t) => blocksOf(t).reduce((n, b) => n + (b[0] === 'pairs' ? policy(b[1]).join(' ') : b[1]).split(' ').length, 0);
+    const blocksOf = (t) => t.past ? [['p', t.past]] : t.kind === 'missing' ? [['p', `I cannot read ${SOURCES[t.missing].name}, because it is ${me.reads.includes(t.missing) ? 'switched off for this chat' : 'not among the files here'}. Without it I would be guessing.`]] : (t.blocks ?? ANSWERS[t.kind].blocks);
+    const body = (t) => {
+      let left = t.status === 'done' ? Infinity : t.n; const out = [];
+      for (const [k, v] of blocksOf(t)) {
+        if (left <= 0) break;
+        if (k === 'pairs' && o.card && !t.plain) { out.push(o.card(t, left)); left -= policy(v).join(' ').split(' ').length; continue; }
+        if (k === 'pairs') { const rows = []; policy(v).forEach((s, i) => { if (left <= 0) return; const w = s.split(' '), all = left >= w.length; let text = esc(w.slice(0, left).join(' ')); text = text.replace('14 days', '<mark>14 days</mark>'); rows.push(`<li><span>${i + 1}</span><div>${text}${all ? `<small>${esc(CHAPTER[i][0])}</small>` : ''}</div></li>`); left -= w.length; }); out.push(`<ol class="pairs">${rows.join('')}</ol>`); }
+        else { const w = v.split(' '); let text = w.slice(0, left).join(' '); if ((text.match(/\*\*/g) ?? []).length % 2) text += '**'; out.push(`<p>${rich(text)}</p>`); left -= w.length; }
+      }
+      return out.join('');
+    };
+    const turnHtml = (t, i) => {
+      const last = i === me.chat.turns.length - 1, a = { from: [], next: [], ...ANSWERS[t.kind], ...(t.from && { from: t.from }), ...(t.next && { next: t.next }), ...(t.doing && { doing: t.doing }) }, st = t.status;
+      const q = t.auto ? `<p class="ui-small ui-muted" style="margin:0">${ico('clock', 'sm')} Nobody asked for this. It runs every Monday at 7:00. <button class="ui-btn ui-btn--link" data-do="stop-auto">${t.stopped ? 'Start it again' : 'Stop it running'}</button></p>` : `<div class="said">${me.readOnly ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-do="edit" data-ui-tip="Change and ask again"><i data-ui-icon="edit sm"></i></button>`}<p>${esc(t.q)}</p></div>`;
+      let after = '';
+      if (st === 'done') {
+        after = `${o.extra?.(t, last) ?? ''}${a.from.length ? `<div class="from">From ${a.from.map((s) => `<button type="button" data-proof="${s}">${esc(SOURCES[s].name)}, ${SOURCES[s].at}</button>`).join('')}</div>` : ''}
+        <div class="acts"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-do="copy" data-ui-tip="Copy"><i data-ui-icon="copy sm"></i></button>${t.auto || me.readOnly ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-do="again" data-ui-tip="Answer again"><i data-ui-icon="refresh sm"></i></button>`}${t.reported ? `<span class="acts__note">Reported: ${esc(t.reported.toLowerCase())}. Odile looks at these. <button class="ui-btn ui-btn--link" data-do="unreport">Take it back</button></span>` : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-do="report"><i data-ui-icon="flag sm"></i>Report a mistake</button>`}</div>
+        ${last && t.kind === 'missing' ? `<div class="next"><button class="ui-btn" data-do="allow">${me.reads.includes(t.missing) ? 'Switch on' : 'Add'} ${esc(SOURCES[t.missing].name)}</button></div>` : ''}${last && a.next.length && !me.limit && !t.moved ? `<div class="next">${a.next.map((n) => `<button class="ui-btn ui-btn--sm" data-ask="${n}">${esc(o.short?.[n] ?? (n === 'rewrite' ? 'Rewrite the returns section' : ASKS[n]))}</button>`).join('')}</div>` : ''}`;
+      }
+      if (st === 'stopped') after = `<p class="is-off">You stopped it here. What is above is kept${o.card ? ', and no version was saved' : ''}.</p><div class="next"><button class="ui-btn ui-btn--sm" data-do="on">Go on writing</button><button class="ui-btn ui-btn--sm" data-do="again">Start again</button></div>`;
+      if (st === 'failed') after = `<div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">No connection</p><p>Your question is kept. Nothing was sent.</p></div><button class="ui-btn ui-btn--sm" data-do="again">Try again</button></div>`;
+      const doing = st === 'reading' || st === 'writing' ? `<div class="doing" data-doing><span class="ui-spinner"></span>${esc(st === 'reading' ? a.doing ?? 'Reading' : 'Writing')}</div>` : '';
+      return `<article class="turn" data-i="${i}" aria-label="${t.auto ? 'Made by itself' : 'Question'} ${i + 1}">${q}<div class="reply"><div class="reply" data-body>${body(t)}</div>${doing}${after}</div>${t.moved ? `<p class="moved">${esc(t.moved)}</p>` : ''}</article>`;
+    };
+    const roomFor = () => { const el = lastTurn && $(`[data-i="${me.chat.turns.indexOf(lastTurn)}"]`, o.box); if (el) el.style.minHeight = `${o.scroller.clientHeight - (o.pad ?? 48)}px`; return el; };
+    const draw = () => { o.box.innerHTML = me.chat.turns.map(turnHtml).join(''); roomFor(); drawAsk(); end(); };
+    const end = () => { const b = $('.to-end', o.ask); if (b) { const more = o.scroller.scrollHeight - o.scroller.scrollTop - o.scroller.clientHeight; const text = $(`.turn:last-child > .reply`, o.box); b.hidden = !text || text.getBoundingClientRect().bottom < o.scroller.getBoundingClientRect().bottom + 120 || more < 120; } };
+    const drawAsk = () => {
+      const f = $('form', o.ask), n = me.reads.filter((s) => SOURCES[s].on).length;
+      if (!f) {
+        o.ask.innerHTML = `<button class="ui-btn ui-btn--sm to-end" type="button" hidden>${ico('arrow-down', 'sm')}To the end</button><div class="under" data-under></div><form class="ask"><textarea rows="1" id="ask-in" aria-label="Ask or say what to change" placeholder="${esc(o.placeholder ?? 'Ask, or say what to change')}"></textarea><div class="ask__foot"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-popover="reads"><i data-ui-icon="file sm"></i><span data-reads></span></button><button class="ui-btn ui-btn--primary ui-btn--icon" data-send aria-label="Send"><i data-ui-icon="arrow-up"></i></button></div></form>`;
+        const form = $('form', o.ask), ta = $('textarea', o.ask);
+        const size = () => { ta.style.height = 'auto'; ta.style.height = `${Math.min(176, ta.scrollHeight)}px`; sendState(); };
+        ta.oninput = size; me.size = size;
+        ta.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!me.busy) form.requestSubmit(); } if (e.key === 'Escape' && me.busy) { e.preventDefault(); stop(); } };
+        form.onsubmit = (e) => { e.preventDefault(); if (me.busy) { if (Date.now() - me.since > 600) stop(); return; } const q = ta.value.trim(); if (!q || me.limit) return ta.focus(); ta.value = ''; size(); send(q); };
+        $('.to-end', o.ask).onclick = () => { const t = $('.turn:last-child > .reply', o.box); t.scrollIntoView({ block: 'end', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); setTimeout(end, 400); };
+        o.scroller.addEventListener('scroll', end, { passive: true });
+      }
+      $('[data-reads]', o.ask).textContent = n ? `Reads ${n} ${n === 1 ? 'source' : 'sources'}` : 'Reads nothing of yours';
+      $('[data-under]', o.ask).innerHTML = me.queued ? `<div class="ui-alert"><i data-ui-icon="clock"></i><div class="ui-alert__body"><p>“${esc(me.queued)}” will be sent at 3:10 pm.</p></div><button class="ui-btn ui-btn--sm" data-do="unqueue">Cancel</button></div>` : me.limit ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="clock"></i><div class="ui-alert__body"><p class="ui-alert__title">Today’s 40 answers are used</p><p>The next one is free at 3:10 pm. You can still read, copy and write.</p></div><button class="ui-btn ui-btn--sm" data-do="queue">Send at 3:10 pm</button></div>` : '';
+      sendState();
+    };
+    const sendState = () => { const b = $('[data-send]', o.ask); if (!b) return; const mode = me.busy ? 'stop' : 'send'; if (b.dataset.mode !== mode) { b.dataset.mode = mode; b.innerHTML = ico(me.busy ? 'stop' : 'arrow-up'); b.setAttribute('aria-label', me.busy ? 'Stop' : 'Send'); } b.disabled = !me.busy && me.limit; };
+    const update = (t) => { const i = me.chat.turns.indexOf(t), el = $(`[data-i="${i}"] [data-body]`, o.box); if (el) el.innerHTML = body(t); end(); };
+    function run(t, from = 0) {
+      clearTimeout(timer); clearInterval(timer); me.busy = t; me.since = Date.now(); t.n = from; t.status = 'reading'; draw(); o.on?.('start', t);
+      if (me.offline) { timer = setTimeout(() => { t.status = 'failed'; me.busy = null; me.offline = false; draw(); o.on?.('failed', t); }, 700); return; }
+      const all = total(t), step = hf.reducedMotion ? 30 : 2, gap = hf.reducedMotion ? 600 : 50;
+      timer = setTimeout(() => { t.status = 'writing'; draw(); timer = setInterval(() => { t.n += step; if (t.n >= all) { clearInterval(timer); finish(t); } else { update(t); o.on?.('tick', t); } }, gap); }, from ? 200 : 900);
+    }
+    function finish(t) { t.status = 'done'; me.busy = null; o.on?.('done', t); draw(); ui.say('The answer is ready.'); }
+    function stop() { clearTimeout(timer); clearInterval(timer); const t = me.busy; if (!t) return; me.busy = null; t.status = 'stopped'; draw(); o.on?.('stopped', t); ui.say('Stopped. What was written is kept.'); }
+    /* what kind of question it is, and whether the source it needs may be read */
+    function prepare(t) {
+      if (t.past) return; for (const k of ['blocks', 'next', 'from', 'doing', 'change', 'result', 'lines', 'why', 'missing', 'reported', 'moved']) delete t[k];
+      t.kind = t.given ?? kindOf(t.q); const need = o.needs ? o.needs(t.kind) : ANSWERS[t.kind].needs;
+      if (need && !(SOURCES[need].on && me.reads.includes(need))) { t.missing = need; t.kind = 'missing'; }
+      o.before?.(t);
+    }
+    function send(q, extra = {}) {
+      if (me.busy) stop();
+      const t = { q, n: 0, status: 'reading', given: extra.kind, ...extra }; prepare(t);
+      me.chat.turns.push(t); me.chat.day = 0; me.chat.time = '9:41 am'; lastTurn = t; run(t);
+      const el = roomFor(); if (el) o.scroller.scrollTo({ top: el.getBoundingClientRect().top - o.scroller.getBoundingClientRect().top + o.scroller.scrollTop - (o.top ?? 24), behavior: hf.reducedMotion ? 'auto' : 'smooth' }); return t;
+    }
+    function open(c) { if (me.busy) stop(); me.chat = c; lastTurn = null; c.turns.forEach((t) => { t.status ??= 'done'; t.n ??= 0; }); draw(); o.scroller.scrollTop = 0; $('.turn:last-child', o.box)?.scrollIntoView({ block: 'nearest' }); if (c.turns.length < 2) o.scroller.scrollTop = 0; end(); }
+    const text = (t) => blocksOf(t).filter((b, i, l) => b[0] === 'pairs' || !l.some((x) => x[0] === 'pairs')).map((b) => b[0] === 'pairs' ? policy(b[1]).map((s, i) => `${i + 1}. ${s}`).join('\n') : b[1].replace(/\*\*/g, '')).join('\n\n');
+    const act = (e) => {
+      const b = e.target.closest('[data-do], [data-ask], [data-proof]'); if (!b) return; const i = Number(b.closest('[data-i]')?.dataset.i), t = me.chat?.turns[i];
+      if (b.dataset.ask) return send(ASKS[b.dataset.ask]);
+      if (b.dataset.proof) { const s = SOURCES[b.dataset.proof], p = $('#proof'); $('h3', p).textContent = s.name; $('blockquote', p).textContent = s.quote; $('p', p).textContent = s.note; return ui.show(p, b); }
+      ({
+        copy() { const it = text(t); navigator.clipboard?.writeText(it).catch(() => {}); b.innerHTML = ico('check', 'sm'); ui.say('Copied'); setTimeout(() => { if (b.isConnected) b.innerHTML = ico('copy', 'sm'); }, 1600); },
+        again() { me.chat.turns.length = i + 1; lastTurn = t; prepare(t); run(t); },
+        on() { lastTurn = t; run(t, t.n); },
+        edit() { const ta = $('textarea', o.ask); ta.value = t.q; me.size(); ta.focus(); ta.select(); },
+        report() { report.turn = () => { t.reported = $('input:checked', report).value; draw(); $(`[data-i="${i}"] [data-do=unreport]`, o.box)?.focus({ preventScroll: true }); }; ui.show(report, b); },
+        unreport() { t.reported = ''; draw(); $(`[data-i="${i}"] [data-do=report]`, o.box)?.focus({ preventScroll: true }); },
+        allow() { SOURCES[t.missing].on = true; o.allow?.(t.missing); drawReads(); lastTurn = t; prepare(t); run(t); },
+        'stop-auto'() { t.stopped = !t.stopped; draw(); ui.toast(t.stopped ? 'It will not run by itself any more' : 'It runs again next Monday at 7:00'); },
+        queue() { const ta = $('textarea', o.ask); if (!ta.value.trim()) { ta.focus(); return ui.toast('Write your question first, then press it again'); } me.queued = ta.value.trim(); ta.value = ''; me.size(); drawAsk(); },
+        unqueue() { const ta = $('textarea', o.ask); ta.value = me.queued; me.queued = ''; drawAsk(); me.size(); ta.focus(); },
+      })[b.dataset.do]?.(); o.on?.(`do-${b.dataset.do}`, t);
+    };
+    o.box.addEventListener('click', act); o.ask.addEventListener('click', act);
+    const report = $('#report');
+    report.onsubmit = (e) => { e.preventDefault(); ui.hide(report); report.turn(); $('textarea', report).value = ''; };
+    const drawReads = () => { $('#reads-list').innerHTML = me.reads.map((s) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${s}"${SOURCES[s].on ? ' checked' : ''}><span class="ui-choice__text"><span>${esc(SOURCES[s].name)}</span><span class="ui-small ui-muted">${SOURCES[s].sub}</span></span></label>`).join(''); drawAsk(); };
+    $('#reads-list').onchange = (e) => { SOURCES[e.target.value].on = e.target.checked; drawAsk(); };
+    addEventListener('resize', () => { roomFor(); end(); });
+    drawAsk(); drawReads();
+    return Object.assign(me, { open, send, stop, draw, drawAsk, drawReads, run, text, focus: () => $('textarea', o.ask).focus(), fill: (q) => { const ta = $('textarea', o.ask); ta.value = q; me.size(); } });
+  }
+  /* A turn frozen halfway, for the demo states */
+  const half = (t, n, status) => Object.assign(t, { n, status });
+  /* ---- this option ---- */
+  const IT = (rows) => rows.map(([name, n, price, st]) => ({ name, n, price, st }));
+  const ORDERS = [
+    { id: '2291', cust: 'Jonas Albrecht', placed: '2026-12-17', due: '2026-12-21', sent: true, pay: 'Card', items: IT([['Kettle, 1.7 litres, steel', 1, 69, 'ask'], ['Stoneware mug, grey', 2, 24.5, 'ok']]) },
+    { id: '2288', cust: 'Café Morgenlicht', placed: '2026-12-23', due: '2027-01-22', pay: 'Invoice', items: IT([['Stoneware mug, engraved', 40, 24.5, 'wait'], ['Glass carafe, 1 litre', 6, 32, 'ok2']]) },
+    { id: '2284', cust: 'Sunniva Hale', placed: '2026-12-22', due: '2027-01-08', pay: 'Card', items: IT([['Cast iron pan, 28 cm', 1, 84, 'ok2'], ['Linen apron, green', 1, 39, 'wait']]) },
+    { id: '2279', cust: 'Conference Centre at the Old Customs House, Purchasing Department', placed: '2026-12-18', due: '2027-01-05', pay: 'Invoice', items: IT([['Salad bowl, oak, 30 cm', 12, 58, 'ok2']]) },
+    { id: '2270', cust: 'Wen Achterberg', placed: '2026-12-15', due: '2027-01-29', pay: 'Card', items: IT([['Pepper mill, beech', 1, 46, 'wait'], ['Oak bread board, large', 1, 52, 'wait']]) },
+  ];
+  const ST = { ok: ['Delivered', ' ui-status--done'], ok2: ['Packed', ' ui-status--done'], ask: ['Return asked for', ' ui-status--stopped'], yes: ['Return approved', ' ui-status--part'], wait: ['Not in stock yet', ''] };
+  const total = (o) => o.items.reduce((n, i) => n + i.n * i.price, 0), pieces = (o) => o.items.reduce((n, i) => n + i.n, 0), stateOf = (o) => o.items.some((i) => i.st === 'ask') ? ['Return asked for', ' ui-status--stopped'] : o.sent ? ['Delivered', ' ui-status--done'] : o.items.some((i) => i.st === 'wait') ? ['Waiting for stock', ''] : ['Packed', ' ui-status--done'];
+  const dateOf = (s) => ui.date.text(ui.date.fromIso(s), false), num = (n) => n.toLocaleString('en-AU');
+  let here = ORDERS[0], wide = matchMedia('(min-width: 861px)');
+  function drawPage(fresh) {
+    const box = $('#page'); $('#bar-title').textContent = here ? `Order ${here.id}` : 'Orders'; $('#back').hidden = !here;
+    if (!here) { box.innerHTML = `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Orders</h1></div><div class="ui-pagehead__actions">${togHtml()}</div></header><div class="ui-tablewrap"><table class="ui-table ui-table--reflow" aria-label="Orders"><thead><tr><th>Order</th><th>Customer</th><th>Delivery</th><th>State</th><th class="is-num">Total</th></tr></thead><tbody>${ORDERS.map((o) => `<tr class="opens"><td data-m="meta" class="ui-num"><a href="#${o.id}">${o.id}</a></td><td data-m="title"><span class="ui-two"><span>${esc(o.cust)}</span><small>${pieces(o)} ${pieces(o) === 1 ? 'item' : 'items'}</small></span></td><td data-m="meta-end" class="ui-num">${dateOf(o.due)}</td><td data-m="status"><span class="ui-status${stateOf(o)[1]}">${stateOf(o)[0]}</span></td><td data-m="end" class="is-num">${ui.money(total(o))}</td></tr>`).join('')}</tbody></table></div>`; return; }
+    const o = here;
+    box.innerHTML = `<header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#orders">Orders</a></li><li aria-current="page">${o.id}</li></ol></nav><div class="ui-pagehead__title"><h1 tabindex="-1">Order ${o.id}</h1></div><div class="ui-pagehead__actions">${togHtml()}</div><p class="ui-pagehead__lead">${esc(o.cust)}, ordered on ${dateOf(o.placed)}</p></header>
+      <dl class="facts"><div><dt>${o.sent ? 'Delivered' : 'Delivery'}</dt><dd class="ui-num${fresh === 'date' ? ' is-new' : ''}">${dateOf(o.due)}</dd></div><div><dt>Items</dt><dd class="ui-num">${pieces(o)}</dd></div><div><dt>Total</dt><dd class="ui-num">${ui.money(total(o))}</dd></div><div><dt>Paid by</dt><dd>${o.pay}</dd></div></dl>
+      <section><div class="ui-heading"><h2>Items</h2></div><div class="ui-tablewrap"><table class="ui-table ui-table--reflow" aria-label="Items"><thead><tr><th>Item</th><th class="is-num">Number</th><th>State</th><th class="is-num">Price</th></tr></thead><tbody>${o.items.map((c, i) => `<tr id="it-${i}"${fresh === `it-${i}` ? ' class="is-new"' : ''}><td data-m="title">${esc(c.name)}</td><td data-m="meta" class="is-num">${c.n}</td><td data-m="status"><span class="ui-status${ST[c.st][1]}">${ST[c.st][0]}</span></td><td data-m="end" class="is-num">${ui.money(c.n * c.price)}</td></tr>`).join('')}</tbody></table></div></section>${o.id === '2291' ? `<section><div class="ui-heading"><h2>Messages</h2></div><p style="margin:0">“The kettle is too big for my kitchen. How do I send it back?”</p><p class="ui-small ui-muted" style="margin:4px 0 0">Jonas Albrecht, 27 December, 6:12 pm</p></section>` : ''}`;
+  }
+  const togHtml = () => `<button class="ui-btn" id="tog" data-ui-key="mod+/" aria-pressed="${!$('#helper').hidden}" aria-controls="helper"><i data-ui-icon="chat"></i>Assistant</button>`;
+  const SAY = { date: 'Move the delivery to 22 January', put: 'Approve the return of the kettle' };
+  Object.assign(ASKS, SAY);
+  const planReturn = (o) => { const i = o.items.findIndex((x) => x.st === 'ask'), x = o.items[i]; return { title: `Approve the return of the ${x.name.split(',')[0].toLowerCase()}`, at: `it-${i}`, rows: [['State', 'Return asked for', 'Return approved'], ['To pay back', 'nothing', `${ui.money(x.price * x.n)}, once it is here`]], old: { st: 'ask' }, now: { st: 'yes' }, item: i }; };
+  const YET = 'This is what I would change. Nothing is changed yet, and the customer is not told.';
+  const talk = Talk({
+    box: $('#talk'), ask: $('#ask'), scroller: $('#scroll'), pad: 32, top: 16, placeholder: 'Ask about this page', short: { mail: 'Write a reply' },
+    needs: (k) => ['summary', 'mail'].includes(k) && here?.id !== '2291' ? null : ANSWERS[k].needs,
+    before(t) {
+      const o = here, q = t.q.toLowerCase(); t.on = o?.id ?? 'orders'; $('#hello').hidden = true;
+      if (/approve|accept the return/.test(q) && o) {
+        t.kind = 'unknown'; t.next = [];
+        if (!o.items.some((i) => i.st === 'ask')) t.blocks = [['p', o.items.some((i) => i.st === 'yes') ? 'That return is approved already.' : `Nobody has asked to return anything from order ${o.id}.`]];
+        else { t.doing = `Looking at order ${o.id}`; t.blocks = [['p', YET]]; t.change = planReturn(o); }
+      } else if (/(date|move|deliver)/.test(q) && o && !['summary', 'rewrite', 'faq', 'mail'].includes(t.kind)) {
+        const d = ui.date.parse((q.match(/(\d{1,2}\s+[a-z]{3,}|\d{1,2}\/\d{1,2}|next \w+|\+\d+)/) ?? [''])[0]); t.kind = 'unknown'; t.next = [];
+        if (o.sent) t.blocks = [['p', `Order ${o.id} was delivered on ${dateOf(o.due)}, so there is no delivery left to move.`]];
+        else if (!d) t.blocks = [['p', `Order ${o.id} is planned for ${dateOf(o.due)}. Tell me the new date, for example “move it to 22 January”.`]];
+        else { t.doing = `Looking at order ${o.id}`; t.blocks = [['p', YET]]; t.change = { title: `Move the delivery of order ${o.id}`, at: 'date', rows: [['Delivery', dateOf(o.due), ui.date.text(d, false)]], old: { due: o.due }, now: { due: ui.date.iso(d) } }; }
+      } else if (t.kind === 'summary' && o) {
+        const wait = o.items.filter((i) => i.st === 'wait'); t.doing = `Reading order ${o.id}`; t.next = o.sent ? [...(o.items.some((i) => i.st === 'ask') ? ['put'] : []), 'mail'] : ['date', 'mail']; t.from = o.id === '2291' ? ['order'] : [];
+        if (o.id !== '2291') t.blocks = [['p', `**It is planned for ${dateOf(o.due)}, and ${wait.length ? `${wait.length === o.items.length ? 'nothing is' : 'not everything is'} in stock yet` : 'everything is packed'}.**`], ['p', `${o.cust} ordered ${pieces(o)} ${pieces(o) === 1 ? 'item' : 'items'} for ${ui.money(total(o))} on ${dateOf(o.placed)}.`], ...(wait.length ? [['p', `Still to come in: ${wait.map((i) => `${i.n} ${i.name}`).join('; ')}.`]] : [])];
+      } else if (t.kind === 'summary') { t.blocks = [['p', `**5 orders are open.** The next delivery is order 2279, on ${dateOf(ORDERS[3].due)}, and it is packed.`], ['p', 'In order 2291 the customer waits for an answer about a return.']]; t.from = []; t.next = []; }
+      else if (t.kind === 'mail' && o?.id !== '2291') { t.from = []; t.next = []; t.doing = 'Reading the order'; t.blocks = o ? [['p', 'A draft. I have not sent it, and I cannot send mail.'], ['p', 'Hello,'], ['p', `your order ${o.id} is planned for ${dateOf(o.due)}. We write to you as soon as it leaves our shop.`], ['p', 'Kind regards, Northgate Home']] : [['p', 'Open the order first, so that I know who the reply is for.']]; }
+      else if (t.kind === 'unknown') t.next = ['summary'];
+    },
+    extra(t, last) {
+      const c = t.change; if (!c) return '';
+      const act = !t.result ? `<div class="ui-row"><button class="ui-btn ui-btn--sm ui-btn--primary" data-do="apply">Change the order</button><button class="ui-btn ui-btn--sm" data-do="leave">Leave it</button></div>` : t.result === 'applied' ? `<p class="ui-small"><b>Changed at 9:42 am.</b> <button class="ui-btn ui-btn--link" data-do="undo">Undo</button>${wide.matches ? '' : ' <button class="ui-btn ui-btn--link" data-do="look">See it in the order</button>'}</p>` : `<p class="ui-small is-off">${t.result === 'undone' ? 'Changed back. The order is as it was.' : 'Not changed.'} <button class="ui-btn ui-btn--link" data-do="apply">Change it after all</button></p>`;
+      return `<div class="plan"><h3>${esc(c.title)}</h3><dl>${c.rows.map(([k, a, b]) => `<dt>${k}</dt><dd><del>${esc(a)}</del> &rarr; <b>${esc(b)}</b></dd>`).join('')}</dl>${act}</div>`;
+    },
+    on(event, t) {
+      const set = (v, r) => { const o = ORDERS.find((x) => x.id === t.on); Object.assign(t.change.item === undefined ? o : o.items[t.change.item], v); t.result = r; talk.draw(); if (here === o) drawPage(t.change.at); const i = talk.chat.turns.indexOf(t); $(`[data-i="${i}"] .plan button`)?.focus({ preventScroll: true }); if (r === 'applied' && here === o) $(`#${t.change.at}`)?.scrollIntoView({ block: 'nearest' }); };
+      if (event === 'do-apply') { set(t.change.now, 'applied'); ui.say('The order is changed.'); }
+      if (event === 'do-undo') { set(t.change.old, 'undone'); ui.say('Changed back.'); }
+      if (event === 'do-leave') { t.result = 'left'; talk.draw(); }
+      if (event === 'do-look') { panel(false); drawPage(t.change.at); ($(`#${t.change.at}`) ?? $('.facts')).scrollIntoView({ block: 'center' }); }
+      if (event === 'start') $('#hello').hidden = true;
+    },
+  });
+  /* the line over the box says what it is looking at right now */
+  $('#ask').insertAdjacentHTML('afterbegin', '<p class="about" style="margin:0" id="about"></p>');
+  const drawAbout = () => { SOURCES.page = { name: here ? `Order ${here.id}` : 'The list of orders', sub: here ? `${pieces(here)} items, ${dateOf(here.due)}` : `${ORDERS.length} open orders`, on: true }; talk.reads = here?.id === '2291' ? ['order', 'settings', 'terms'] : ['page', 'settings', 'terms']; talk.drawReads(); $('#about').innerHTML = `${ico('eye', 'sm')}<span class="ui-truncate">Looking at <b>${here ? `order ${here.id}, ${esc(here.cust)}` : 'the list of orders'}</b></span>`; $('textarea', $('#ask')).placeholder = here ? `Ask about order ${here.id}` : 'Ask about your orders'; };
+  function hello() { const h = $('#hello'); h.hidden = talk.chat.turns.length > 0; const tries = here?.id === '2291' ? ['summary', 'mail', 'put'] : here ? ['summary', 'date', 'mail'] : ['summary', 'faq']; const label = { summary: here ? `Summarise order ${here.id}` : 'Which orders are next?', mail: 'Write a reply to the customer', ...SAY, faq: ASKS.faq }; h.innerHTML = `<p>I can read ${here ? 'this order' : 'this list'}, the shop settings and your terms. If something should change, I show it to you first.</p><ul class="ui-list ui-list--flush">${tries.map((k) => `<li><button class="ui-list__row" data-try="${k}"><span class="ui-list__main">${esc(label[k])}</span>${ico('arrow-up', 'sm')}</button></li>`).join('')}</ul>`; }
+  $('#hello').onclick = (e) => { const b = e.target.closest('[data-try]'); if (b) talk.send(b.dataset.try === 'summary' ? b.textContent.trim().replace('Which orders are next?', 'Summary: which orders are next?') : b.textContent.trim()); };
+  function panel(open, focus) { $('#helper').hidden = !open; $('#app').classList.toggle('has-panel', open); $('#tog')?.setAttribute('aria-pressed', open); $('.ui-main').inert = open && !wide.matches; if (open) { talk.draw(); if (focus) talk.focus(); } else if (focus) (wide.matches ? $('#tog') : $('#tog-phone')).focus(); }
+  function show(id) { const before = here; here = ORDERS.find((o) => o.id === id) ?? null; drawPage(); drawAbout(); const t = talk.chat.turns.at(-1); if (before !== here && t && !talk.busy) { const o = t.on ?? '2291'; t.moved = (here?.id ?? 'orders') === o ? '' : here ? `You opened order ${here.id}` : 'You opened the list of orders'; talk.draw(); } hello(); $('#page h1')?.focus({ preventScroll: true }); $('.ui-main').scrollTop = 0; }
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a && !a.classList.contains('skip')) { e.preventDefault(); const to = a.hash.slice(1); if (['customers', 'products'].includes(to)) return ui.toast('Only the orders are filled in here'); show(to); } if (e.target.closest('#tog')) panel($('#helper').hidden, true); });
+  $('#tog-phone').onclick = () => panel(true, true); $('#shut').onclick = () => panel(false, true); $('#back').onclick = () => show('orders');
+  $('#helper').onkeydown = (e) => { if (e.key === 'Escape' && !e.defaultPrevented && !e.target.closest('[popover]')) panel(false, true); };
+  const fresh = () => { talk.open({ id: 'new', turns: [] }); hello(); };
+  $('#new').onclick = () => { fresh(); talk.focus(); }; $('#older').onclick = () => findChats((id) => { talk.open(chat(id)); $('#hello').hidden = true; });
+  wide.onchange = () => panel(!$('#helper').hidden);
+  function start(state) {
+    here = ORDERS[0]; here.items[0].st = 'ask'; ORDERS[1].due = '2027-01-22'; talk.limit = state === 'limit';
+    const c = { id: 'side', title: 'Order 2291', turns: [] }; drawPage(); talk.open(c); drawAbout();
+    const say = (q, extra) => { const t = { q, kind: kindOf(q), status: 'done', n: 0, on: '2291', ...extra }; c.turns.push(t); return t; };
+    if (state !== 'new') say(ASKS.summary, { from: ['order'], next: ['put', 'mail'] });
+    if (state === 'answering') { const t = say(ASKS.mail, { n: 24, status: 'writing' }); talk.run(t, 24); }
+    if (state === 'proposes-change' || state === 'changed') { c.turns[0].next = []; const t = say(SAY.put, { kind: 'unknown', next: [], blocks: [['p', YET]], change: planReturn(here) }); if (state === 'changed') { here.items[0].st = 'yes'; t.result = 'applied'; drawPage(); } }
+    talk.draw(); hello(); panel(state !== 'closed'); if (state === 'other-order') show('2288'); if (c.turns.length > 1) $('.turn:last-child').scrollIntoView({ block: 'end' });
+  }
+  start(ui.state); document.addEventListener('ui:state', (e) => start(e.detail.state));
+</script>
+</body>
+</html>

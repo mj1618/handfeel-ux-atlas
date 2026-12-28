@@ -4,12 +4,12 @@
 A wide search field fills the middle, with only a few links beside it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Large catalogues, records and help centres, where people know roughly what they want.
 - Avoid when: People browse without knowing the words, or there are fewer than about fifty items.
 - Gains: One way to find products, orders and help, however many there are; The words stay in the bar, so changing them is quick; Links can stay few
-- Costs: Useless until people know what to type; Only as good as the search behind it: synonyms, spelling, nothing found; Costs a second row on a phone
+- Costs: Useless until people know what to type; Only as good as the search behind it: without the synonyms "file" and "bill" found nothing useful; Costs a second row on a phone
 - Seen in: Decathlon, Wikipedia
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/search-in-the-middle.html (add `?state=searching`, `?state=results`, `?state=nothing-found`, `?state=phone`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/search-in-the-middle.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/search-in-the-middle-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Bar, 64 px, in three parts: logo and name on the left, field in the true middle of the page, links and account on the right
 2. Field, 240 to 520 px wide and 40 high: magnifying glass, "Search products, orders and help", a small / key hint, and a clear button once there is text
 3. Only two links: Orders and Invoices. Everything else is found through the field or on the page
-4. List under the field, as wide as the field: Products (5 at most), Orders (2), Help (2), and a last row "See all 8 results"
+4. List under the field, as wide as the field: Pages (2 at most, such as Invoices), Products (5), Orders (2), Help (2), and a last row "See all 8 results"
 5. Each product row: small picture, name, one line, price at the right
 
 ## Flow
@@ -32,7 +32,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Every word has to match somewhere: name, line or synonym. "Screen" finds monitors
+- Every word has to match somewhere: name, line or synonym. "Screen" finds monitors, "file storage" finds the filing cabinet and "bill" finds the page Invoices
 - Matches in the name come before matches in the line or the synonyms
 - Nothing is chosen until you use the arrows, so Enter always means the words you typed
 - Keeps the last three searches, newest first, without repeats
@@ -40,22 +40,23 @@ Rebuild it with the product's own components. Not tested yet.
 - Escape closes the list and puts back the words that were there before
 - Results come at once here. With a server: wait 150 ms after the last letter, keep the old list until the new one is there, and drop late answers
 - The field keeps its place and width while the links beside it change
+- Going to another page, with Back too, closes the list
 
 ## States
 
 - Empty field: recent and popular
-- Searching: up to nine rows and the row for all results
+- Searching: up to eleven rows and the row for all results
 - One result: "See the one result"
 - Nothing in the list: "Nothing found for surfboard" with three words to try
 - Results page with nothing: says so with your words and offers four searches that work
-- Signed out: no orders in the results
+- Signed out: no orders and no account pages in the results
 - Search is down: say so and keep the links usable. Never show the page for nothing found
 
 ## Keyboard
 
 - / anywhere except in a field: go to the search
 - Down and up: move through the list, around the ends
-- Enter: open the chosen row, or all results
+- Enter: open the chosen row, or all results. Focus moves to the page, so Tab goes into the results
 - Escape: close the list and restore the words. Again: leave the field
 - Tab: close the list and go on
 
@@ -91,3 +92,12 @@ Two rows: logo and Menu above, the field on the full width below, always visible
 - [Grouped global search](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/everything-by-kind.md) in Search and results: One search over customers, orders, items and suppliers, grouped by kind.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Search results page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/results-page.md) in Search and results: Results get their own page, with filters, sorting and a link to share.
+
+## Tested by agents, not by people
+
+- Feel: Say it and it is there, with picture and price, at any size. Browsing is left to the page.
+- Reached 10 of 10 goals, 1.5 presses on average, ease 6.2 of 7
+- Easy: The same one press on a phone as on a wide screen; The / key works from anywhere; An empty result offers searches that work
+- Hard: It depends on synonyms: "file" and "bill" found nothing useful until they were added; A whole sentence still finds nothing; No sign of where you are on the product pages
+- Still open: A long sentence finds nothing, because every word has to match
+- Verdict: ship
