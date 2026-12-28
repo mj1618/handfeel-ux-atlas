@@ -210,14 +210,16 @@ function buildingMap({ types, refs }) {
   return { lines, apps };
 }
 
-/** The part of llms.txt that a web job needs: every type by section. */
-export const kitLlms = ({ types }) => `
-${sectionsOf(types).map(([s, l]) => `## ${s.name}\n\n${l.map((t) => `- [${line(t.meta.name)}](${docUrl(t.id)}): ${line(t.meta.job ?? t.meta.summary)} (${usefulness(t.meta) === null ? '' : `${usefulness(t.meta)}, `}${count(t.variants.length, 'option')})`).join('\n')}\n`).join('\n')}`;
+/** llms.txt: one short line for every type, by section. The address is given once, above the list, so that 200 types still fit. */
+export const kitLlms = ({ types }) => sectionsOf(types).map(([s, l]) => `## ${s.name}\n\n${l.map((t) => `- ${t.id}${usefulness(t.meta) === null ? '' : ` (${usefulness(t.meta)})`}: ${line(t.meta.name)}. ${line(t.meta.job ?? t.meta.summary)}`).join('\n')}\n`).join('\n');
 
-/** The lists for the end of llms.txt: what a screen or an app is made of, and which types exist for other devices. */
+/** The lists beside llms.txt: which types make up a screen, which a kind of app has its own options for, and which exist for other devices. */
 export function kitLists(kit) {
-  const map = buildingMap(kit), other = kit.types.filter((t) => arr(t.devices).length).map((t) => `- ${line(t.meta.name)} (${t.id}): ${t.devices.map((c) => c.form).join(', ')}`);
-  return `${map.lines.length ? `## By screen\n\nType ids that belong together. Each has a page: ${docUrl('<id>')}\n\n${map.lines.join('\n')}\n\n` : ''}${map.apps.length ? `## By kind of app\n\nTypes with options made for that kind of app, besides the general ones above.\n\n${map.apps.join('\n')}\n\n` : ''}${other.length ? `## On other devices\n\nThe same job, designed for another device. Folder: components/DEVICE/TYPE-on-DEVICE/, listed on the page of the type.\n\n${other.join('\n')}\n\n` : ''}`;
+  const map = buildingMap(kit);
+  return {
+    screens: map.lines.join('\n'), apps: map.apps.join('\n'),
+    devices: kit.types.filter((t) => arr(t.devices).length).map((t) => `- ${line(t.meta.name)} (${t.id}): ${t.devices.map((c) => c.form).join(', ')}`).join('\n'),
+  };
 }
 
 const rated = (m) => (usefulness(m) === null ? '' : `, usefulness ${usefulness(m)}`);
@@ -246,6 +248,6 @@ ${s.description}
 
 | Type | Useful | Job | Options | Tested |
 |---|---|---|---|---|
-${l.map((t) => `| [${cell(t.meta.name)}](types/${t.id}.md) \`${t.id}\` | ${usefulness(t.meta) ?? ''} | ${cell(t.meta.job ?? t.meta.summary)} | ${t.variants.map((v) => cell(v.meta.name)).join('; ')} | ${t.review ? 'yes' : ''} |`).join('\n')}
+${l.map((t) => `| [${cell(t.meta.name)}](${docUrl(t.id)}) \`${t.id}\` | ${usefulness(t.meta) ?? ''} | ${cell(t.meta.job ?? t.meta.summary)} | ${t.variants.map((v) => cell(v.meta.name)).join('; ')} | ${t.review ? 'yes' : ''} |`).join('\n')}
 `).join('');
 }

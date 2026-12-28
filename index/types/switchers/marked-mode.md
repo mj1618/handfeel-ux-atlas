@@ -4,10 +4,10 @@
 A coloured band and edge say you are in test mode or viewing as a customer.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Test data, viewing as a customer, an old version: places where pressing means something else than usual.
-- Avoid when: All places are equal. A band that is always there is no longer seen. Use a colour per company instead.
+- Avoid when: All places are equal. A band that is always there is no longer seen. It does not change company: use it on top of a dropdown.
 - Gains: Nobody mistakes test for real; The way out is always in the same place; Support sees what the customer sees
 - Costs: Takes 52 px on every page; Behind the band, mails and jobs must be stopped as well
 - Seen in: Stripe, with a banner in a sandbox, Zendesk, with Revert to your identity at the top
@@ -33,7 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Test data and real data never share a list, a total or a search.
+- Test data and real data never share a list, a total or a search. The customers are samples too.
 - In test mode nothing reaches a customer: mail goes to yourself, no money moves.
 - Viewing as somebody is for looking. Pay stays visible, as the customer sees it, but pressing it does nothing and says so under the row.
 - Viewing ends by itself after 30 minutes. The band counts down in minutes.
@@ -85,3 +85,12 @@ The band is 64 px, in two lines, stays on top while scrolling, and Leave is 44 p
 - [Basic banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
 - [Workspace dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/short-list.md): Press the company name, pick another, and stay on the same page.
 - [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+
+## Tested by agents, not by people
+
+- Feel: Impossible to miss. Band, edge and words say it is not the real thing, and Leave is always there.
+- Reached 6 of 10 goals, 1.1 presses on average, ease 4.1 of 7
+- Easy: One press to get out, always in the same place; Buttons say it too: Send a test invoice; Pay, pressed in the customer's view, does nothing and says why
+- Hard: It is not a way to change company. It needs a dropdown beside it; On a phone the way into test mode is hidden in the menu
+- Still open: The end of a visit after 30 minutes was read in the code, not waited for
+- Verdict: ship

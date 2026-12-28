@@ -32,6 +32,7 @@
   .r__t { display: block; width: 100%; min-height: 28px; padding: 4px 6px; margin-inline: 0; border: 0; border-radius: 3px; background: none; color: inherit; font: inherit; line-height: 20px; resize: none; field-sizing: content; outline: 0; overflow: hidden; } .r__t::placeholder { color: var(--text-muted); opacity: 1; }
   .r.is-done .r__t { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--line-field); }
   .n { display: inline-flex; align-items: center; justify-content: flex-end; height: 28px; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; font-variant-numeric: tabular-nums; } .n .ui-avatar { margin-right: 0; } .n--d { justify-self: end; padding-right: 0; } .n--d.late { color: var(--bad); }
+  button.n { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 3px; } button.n:hover { text-decoration: underline; text-underline-offset: 3px; } .n__who { display: none; }
   .r .ui-btn { --_h: 28px; }
   .line { position: absolute; z-index: 3; height: 2px; right: 0; background: var(--accent); pointer-events: none; } .line::before { content: ""; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
   .is-held { background: var(--wash-2); }
@@ -42,8 +43,10 @@
   .dock { display: none; }
   @media (pointer: coarse), (max-width: 640px) { .keys { display: none; } }
   @media (max-width: 640px) {
-    .r { --in: calc(var(--d) * 18px); grid-template-columns: 32px 20px minmax(0, 1fr) 32px 40px; min-height: 48px; } .grip { display: none; } .r__who, .n--d, .r:not([aria-expanded]) > .n { display: none; } .r:not([aria-expanded]) > .r__t { grid-column: 3 / 5; } .r > .ui-check { margin-top: 13px; } .r > * { margin-top: 2px; }
+    .r { --in: calc(var(--d) * 18px); grid-template-columns: 32px 20px minmax(0, 1fr) 32px 40px; min-height: 48px; } .grip { display: none; } .r__who, .r:not([aria-expanded]) > .n:not(.n--d), .n--d:empty { display: none; } .r > .n--d { grid-area: 2 / 3 / 3 / 5; justify-self: start; height: 44px; margin: -20px 0 -6px; padding: 0 6px; } .n__who { display: inline; }
+    .n--d:not(.late) .n__who:not(:last-child)::after, .n--d.late .n__who::after { content: ",\00a0"; } [data-act="in"] > kbd, [data-act="out"] > kbd, [data-act="up"] > kbd, [data-act="down"] > kbd { display: none; } .r:not([aria-expanded]) > .r__t { grid-column: 3 / 5; } .r > .ui-check { margin-top: 13px; } .r > * { margin-top: 2px; }
     .fold { width: 32px; height: 44px; } .r__t { font-size: 16px; line-height: 22px; padding-block: 11px; } .n { height: 44px; } .r .ui-btn { --_h: 40px; }
+    body:has(#dock:not([hidden])) .ui-toasts { bottom: calc(68px + env(safe-area-inset-bottom)); }
     .dock:not([hidden]) { position: fixed; z-index: 5; inset: auto 0 0; display: flex; justify-content: space-between; gap: 4px; padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); } .dock .ui-btn { flex: 1; } #page { padding-bottom: 80px; } .add { min-height: 48px; }
   }
 </style>
@@ -86,6 +89,8 @@
   };
   addEventListener('pointerdown', () => { wasOpen = $('.float:popover-open')?.id; }, true);
   addEventListener('click', (e) => { const by = e.target.closest?.('[data-fill]'); if (by && !(e.detail && wasOpen && by.dataset.uiMenu === wasOpen)) fill(by); }, true);
+  /* pressing a line whose list is already open by hovering must not close that list */
+  addEventListener('click', (e) => { const it = e.target.closest?.('.ui-menu__item[data-ui-menu]'); if (!it || !e.detail) return; e.stopPropagation(); it.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })); }, true);
   addEventListener('keydown', (e) => { const by = e.target.closest?.('[data-fill]'); if (by && /^Arrow(Up|Down)$/.test(e.key) && !e.altKey && !by.closest('[role="grid"]')) { e.stopPropagation(); e.preventDefault(); by.click(); } }, true);
   /* a choice draws the list again, so give the focus back to the new copy of the button */
   addEventListener('click', (e) => { const m = e.target.closest?.('.float'), k = m && $(`[data-ui-menu="${m.id}"]`)?.dataset.k; if (k) setTimeout(() => { if (document.activeElement === document.body) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true, focusVisible: !e.detail }); }, 40); }, true);
@@ -130,7 +135,7 @@
       $('#tree').innerHTML = list.map((i) => { const t = a[i], k = kids(i), n = k.filter((x) => x.done).length;
         return `<div class="r${t.done ? ' is-done' : ''}" role="row" aria-level="${t.d - base + 1}"${k.length ? ` aria-expanded="${!t.shut}"` : ''} data-id="${t.id}" style="--d:${t.d - base}"><button class="grip" tabindex="-1" aria-hidden="true">${icon('grip', 'sm')}</button>${k.length ? `<button class="fold" data-act="fold" data-k="f${t.id}" aria-label="${t.shut ? 'Open' : 'Fold'} ${h(t.title)}">${icon('chevron-right', 'sm')}</button>` : '<span></span>'}
         <input class="ui-check" type="checkbox" data-k="c${t.id}" aria-label="Done: ${h(t.title || 'new task')}"${t.done ? ' checked' : ''}${n && n < k.length || (!t.done && k.some((x) => kids(at(x.id)).some((y) => y.done))) ? ' data-ui-some' : ''}><textarea class="r__t" rows="1" data-k="t${t.id}" aria-label="Task" placeholder="What has to be done?">${h(t.title)}</textarea>
-        <span class="n">${k.length ? `<span class="ui-sr">Done: </span>${n}/${k.length}` : ''}</span><span class="n r__who">${t.who ? face(t.who, 'xs', true) : ''}</span><span class="n n--d${t.due && !t.done && gap(t.due) < 0 ? ' late' : ''}">${t.due && !t.done ? (gap(t.due) < 0 ? 'Late' : gap(t.due) < 2 ? when(t.due) : D.text(D.fromIso(t.due), false)) : ''}</span>
+        <span class="n">${k.length ? `<span class="ui-sr">Done: </span>${n}/${k.length}` : ''}</span><span class="n r__who">${t.who ? face(t.who, 'xs', true) : ''}</span>${!t.done && t.due ? `<button class="n n--d${gap(t.due) < 0 ? ' late' : ''}" data-fill="due" data-ui-menu="x" data-ui-align="end" data-id="${t.id}" data-k="d${t.id}" aria-label="Due ${when(t.due)}${gap(t.due) < 0 ? ', late' : ''}. Change" title="${day(t.due)}">${t.who ? `<span class="n__who">${h(first(t.who))}</span>` : ''}<span>${gap(t.due) < 0 ? 'Late' : gap(t.due) < 2 ? when(t.due) : D.text(D.fromIso(t.due), false)}</span></button>` : `<span class="n n--d">${!t.done && t.who ? `<span class="n__who">${h(first(t.who))}</span>` : ''}</span>`}
         <button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-fill="row" data-ui-menu="x" data-ui-align="end" data-id="${t.id}" data-k="m${t.id}" aria-label="More for ${h(t.title || 'new task')}">${icon('more')}</button></div>`; }).join('') || `<p class="ui-muted" style="padding:16px 4px">${hide && leaves.length ? 'Everything here is done.' : 'Nothing under this yet.'}</p>`;
     });
     if (focus) { const x = $(`[data-k="t${focus}"]`); if (x) { x.focus({ preventScroll: true }); x.scrollIntoView({ block: 'nearest' }); const c = caret ?? x.value.length; x.setSelectionRange(c, c); } }
@@ -152,7 +157,8 @@
   const add = (i, d, title = '') => { const t = T(d, title); a.splice(i, 0, t); return t.id; };
   function drop(n) { const i = at(n), gone = a.splice(i, end(i) - i); const p = root ? at(root) : -1; if (!a.length) add(0, 0); paint(); if (gone.some((t) => t.title)) toast(`${many(gone.length, 'task')} deleted`, { action: 'Undo', onAction: () => { a = a.filter((t) => t.title); a.splice(Math.min(i, a.length), 0, ...gone); paint(); } }); return p; }
 
-  MENU.row = (n) => { const i = at(n), t = a[i]; return `${item('zoom', n, 'Show only this', { icon: 'maximize' })}${t.d < DEEP - 1 ? item('under', n, 'Add a task under it', { icon: 'plus' }) : ''}<div class="ui-menu__sep"></div>${item('in', n, 'One level in', { icon: 'chevrons-right', end: 'Tab' })}${item('out', n, 'One level out', { icon: 'chevrons-left', end: 'Shift Tab' })}${item('up', n, 'Move up', { icon: 'arrow-up', end: ui.keyText('alt+up') })}${item('down', n, 'Move down', { icon: 'arrow-down', end: ui.keyText('alt+down') })}<div class="ui-menu__sep"></div>${item('drop', n, end(i) - i > 1 ? `Delete with ${end(i) - i - 1} under it` : 'Delete', { icon: 'trash', danger: true })}`; };
+  MENU.due = (n) => dayItems(a[at(n)].due);
+  MENU.row = (n, m) => { const i = at(n), t = a[i]; return `${item('', '', 'Due', { icon: 'calendar', sub: `${m}-d` })}${item('', '', 'Give to', { icon: 'user', sub: `${m}-w` })}<div class="ui-menu__sep"></div>${item('zoom', n, 'Show only this', { icon: 'maximize' })}${t.d < DEEP - 1 ? item('under', n, 'Add a task under it', { icon: 'plus' }) : ''}<div class="ui-menu__sep"></div>${item('in', n, 'One level in', { icon: 'chevrons-right', end: 'Tab' })}${item('out', n, 'One level out', { icon: 'chevrons-left', end: 'Shift Tab' })}${item('up', n, 'Move up', { icon: 'arrow-up', end: ui.keyText('alt+up') })}${item('down', n, 'Move down', { icon: 'arrow-down', end: ui.keyText('alt+down') })}<div class="ui-menu__sep"></div>${item('drop', n, end(i) - i > 1 ? `Delete with ${end(i) - i - 1} under it` : 'Delete', { icon: 'trash', danger: true })}<div class="ui-menu ui-menu--sheet" id="${m}-d" popover aria-label="Due">${dayItems(t.due)}</div><div class="ui-menu ui-menu--sheet" id="${m}-w" popover aria-label="Give to">${whoItems(t.who)}</div>`; };
   const DO = { in: (i) => indent(i, 1), out: (i) => indent(i, -1), up: (i) => shift(i, -1), down: (i) => shift(i, 1) };
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]'); if (!b) return; const v = b.dataset.v, act = b.dataset.act, n = v || b.closest('[data-id]')?.dataset.id;
@@ -161,6 +167,8 @@
     if (act === 'zoom') { root = v ? +v : null; paint(); $('#name').tabIndex = -1; $('#name').focus({ preventScroll: true }); scrollTo(0, 0); }
     if (act === 'add') { const r = root ? at(root) : -1; paint(add(r < 0 ? a.length : end(r), r < 0 ? 0 : a[r].d + 1)); }
     if (act === 'under') { a[at(n)].shut = false; paint(add(end(at(n)), a[at(n)].d + 1)); }
+    if (act === 'due' || act === 'who') { const t = a[at(b.closest('[data-id]').dataset.id)], old = t[act]; t[act] = v; paint(); if (old !== v) toast(act === 'who' ? (v ? `Given to ${full(v)}` : 'Given to nobody') : v ? `Due ${when(v).replace(/^To/, 'to')}` : 'No date', { action: 'Undo', onAction: () => { t[act] = old; paint(); } }); return; }
+    if (act === 'pick-day') { const t = a[at(b.closest('[data-id]').dataset.id)]; return pickDay($(`[data-k="m${t.id}"]`), t.due, (d) => { t.due = d; paint(); }); }
     if (act === 'drop') drop(n);
     if (act in DO) structure(DO[act], n);
   });

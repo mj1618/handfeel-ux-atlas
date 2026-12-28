@@ -4,12 +4,12 @@
 A short form on one side, with phone, email, hours and addresses beside it.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Small and middle-sized firms where one team answers everything
 - Avoid when: Messages have to be sorted by hand and forwarded to several departments
 - Gains: Everything is on one screen and needs no explanation; Works the same with one address or three; Cheapest to keep right: hours and one inbox
-- Costs: Every message lands in one place and somebody has to sort it; The form pulls people in even when a call would be quicker; Waiting times sit in small text and are not easy to compare
+- Costs: Every message lands in one place and somebody has to sort it; The form pulls people in even when a call would be quicker; Waiting times sit in small text and are not easy to compare; A call back can only be today or tomorrow
 - Seen in: Octopus Energy (email and phone with hours on one page)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/contact-form-with-details-beside.html (add `?state=invalid`, `?state=not-sent`, `?state=sent`, `?state=closed-now`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/contact-form-with-details-beside.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/contact-form-with-details-beside-phone.jpg)
@@ -39,7 +39,8 @@ Rebuild it with the product's own components. Not tested yet.
 - If sending fails, nothing is emptied. The error stands directly above the button and names the phone number as another way.
 - A press on a phone number opens the dialler on a phone. On a computer it copies the number and says so.
 - The emergency strip has the same place and words on every visit: who it is for, day and night, the number as a button, and what to do first if it is dangerous.
-- Open or closed, waiting time and reply time are true at the moment the page opens and refresh every minute.
+- Open or closed, waiting time and reply time are true at the moment the page opens. In production refresh them every minute; the demo stands still at 2:20 pm.
+- Request a callback offers as soon as possible, one window later today and two tomorrow. For a later day, link to a page where a call is booked.
 
 ## States
 
@@ -66,6 +67,7 @@ One column: emergency strip, Phone with a full-width call button, chat and email
 - Errors are tied to their fields and the focus goes to the first one
 - After sending, the focus moves to the heading of the receipt
 - Open and closed are written in words. The dot only repeats it
+- On a phone the receipt heading is scrolled clear of the sticky header
 
 ## Wording
 
@@ -86,3 +88,12 @@ One column: emergency strip, Phone with a full-width call button, chat and email
 - [Contact by topic](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md): Pick what it is about first, then get the right team, a quick answer and a form.
 - [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md): One card for each way to get in touch, with waiting time, hours and one button.
 - [Footer with feedback and next steps](https://mj1618.github.io/handfeel-ui-library/index/types/footers/end-that-helps.md) in Footers: Asks whether the page helped, offers the next page, then a person to ask.
+
+## Tested by agents, not by people
+
+- Feel: Plain and quick. Number, hours and form are there at once, and nothing has to be decided first.
+- Reached 8 of 10 goals, 1.3 presses on average, ease 4.9 of 7
+- Easy: Writing: the form is on the page and one press sends it; Seeing the hours of the week and of the holidays next to the number; Trusting it: the receipt says who has it, by when, and shows the text
+- Hard: Getting a call on a later day; Knowing which team reads the message; Finding which branch is closest
+- Still open: A phone number with an extension written in letters is refused.
+- Verdict: ship

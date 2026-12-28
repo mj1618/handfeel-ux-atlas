@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One transaction at a time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { max-width: 1344px; width: 100%; margin-inline: auto; gap: var(--sp-5); } .page > * { min-width: 0; }
+  .acct { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--sp-4); } .acct b { color: var(--text); font-weight: var(--fw-medium); }
+  .sum { font-variant-numeric: tabular-nums; white-space: nowrap; } .code { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--text-muted); overflow-wrap: anywhere; }
+  .linkish { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; border-radius: 4px; } .linkish:hover { text-decoration-color: currentColor; }
+  h1:focus, h2:focus, h3:focus { outline: 0; }
+  @media (max-width: 640px) { .linkish { min-height: 44px; } .page { gap: var(--sp-4); } }
+  /* ---- this option ---- */
+  .page { max-width: 640px; margin-inline: auto; gap: var(--sp-5); } .prog { display: grid; gap: var(--sp-2); } .prog .ui-spread { min-height: 32px; flex-wrap: nowrap; } .prog .ui-btn { flex: none; margin-right: -10px; } .foot .ui-btn, .ways .ui-btn--ghost:first-child, .ui-btn[data-mode='']:only-child { margin-left: -12px; } .prog h1 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-medium); }
+  .pay { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-4); align-items: baseline; padding: var(--sp-5); border-radius: var(--r-lg); background: var(--bg); } .pay b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .pay .sum { text-align: right; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .pay p { margin: 0; color: var(--text-muted); } .pay .code { grid-column: 1 / -1; margin-top: 4px; } .pay p.r { text-align: right; }
+  .ask { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .answers { display: grid; gap: var(--sp-2); }
+  .ans { display: grid; grid-template-columns: minmax(0, 1fr) 24px; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 10px var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 24px; text-align: left; cursor: pointer; position: relative; } .ans:hover { background: var(--wash-1); border-color: var(--line-field); } .ans:focus-visible, .ans:focus-within:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .ans small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .ans .key { justify-self: end; color: var(--text-muted); font-size: var(--fs-13); } .ans.is-on { border-color: var(--accent); background: var(--wash-accent); } .ans.is-on .ui-icon { color: var(--accent); } .ans input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
+  .ways { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); min-height: 48px; padding-top: var(--sp-4); border-top: 1px solid var(--line); } .foot p { margin: 0; display: flex; gap: 6px; align-items: center; color: var(--text-muted); } .foot .ui-icon { flex: none; }
+  .sumup { list-style: none; margin: 0; padding: 0; } .sumup li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--sp-4); align-items: center; padding: 12px 0; border-top: 1px solid var(--line); } .thanks { margin: 0; font-size: var(--fs-24); line-height: 32px; }
+  @media (max-width: 640px) { .pay { padding: var(--sp-4); } .ans .key { visibility: hidden; } .sumup li { gap: var(--sp-3); } .ways .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">M</span>Marlow Street Bakery</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x" data-away>Home</a><a class="ui-tab" href="#x" data-away>Invoices</a><a class="ui-tab" href="#x" data-away>Bills</a><a class="ui-tab" href="#top" aria-current="page">Bank</a><a class="ui-tab" href="#x" data-away>Reports</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--5">RA</span><span>Ruth</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Marlow Street Bakery</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="receipt"></i><span>Invoices</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="file"></i><span>Bills</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close aria-current="page"><i data-ui-icon="bank"></i><span>Bank</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="pie"></i><span>Reports</span></a></li></ul></div></dialog>
+<main class="ui-page page" id="top"></main>
+<script>
+/* ---------- The scenario: one bakery, one bank account, November 2026: 63 bank lines. Every option of this type shows the same lines. ---------- */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape;
+const D = (iso) => ui.date.fromIso(iso), day = (iso) => `${D(iso).getDate()} ${ui.date.MONTHS[D(iso).getMonth()].slice(0, 3)}`, cents = (t) => Math.round(parseFloat(String(t).replace(/[^\d.-]/g, '')) * 100) || 0;
+const N = (c) => ui.money(Math.abs(c) / 100, ''), M = (c) => ui.money(Math.abs(c) / 100), SM = (c) => (c < 0 ? ui.money(c / 100) : `+${ui.money(c / 100)}`), sum = (list, f = (x) => x.amt) => list.reduce((n, x) => n + f(x), 0), many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const nights = (a, b) => Math.round(Math.abs(D(a) - D(b)) / 864e5), apart = (a, b) => (a === b ? 'same day' : `${many(nights(a, b), 'day')} apart`);
+/* id | what | who | date | sum in cents, money out is minus | reference */
+const DOCS = Object.fromEntries(`84|Bill|Linden Street Property|11-01|-290000
+88|Bill|Millbrook Flour|11-02|-41200
+89|Bill|Goldhill Dairy|11-05|-26840
+90|Bill|Harbour Packaging|11-09|-35680
+91|Bill|Millbrook Flour|11-09|-59860
+92|Bill|Harbour Energy|11-12|-41835
+94|Bill|Millbrook Flour|11-16|-41200
+95|Bill|Goldhill Dairy|11-12|-27190
+96|Bill|Goldhill Dairy|11-19|-25520
+97|Bill|Quayside Insurance|11-20|-21650
+98|Bill|Goldhill Dairy|11-26|-26840
+99|Bill|Proofline Software|11-10|-7410
+101|Bill|Harbour Packaging|11-27|-28460
+1182|Invoice|Corner Press Cafe|10-27|48600
+1185|Invoice|North Quay Hotel|10-30|192000
+1187|Invoice|Bellbird Primary School|10-29|21450
+1188|Invoice|Corner Press Cafe|11-03|48600
+1190|Invoice|Kestrel Deli|11-02|64600
+1191|Invoice|Bellbird Primary School|11-05|19800
+1193|Invoice|Tern Catering|11-04|285000
+1196|Invoice|Corner Press Cafe|11-10|48600
+1198|Invoice|Regional Institute for Adult Education and Training|11-09|113400
+1199|Invoice|North Quay Hotel|11-13|204000
+1201|Invoice|Corner Press Cafe|11-17|48600
+1203|Invoice|Sandpiper Events|11-25|77500
+S44|Card sales|Shop, 26 Oct to 1 Nov|11-01|421840
+S45|Card sales|Shop, 2 to 8 Nov|11-08|398060
+S46|Card sales|Shop, 9 to 15 Nov|11-15|440200
+S47|Card sales|Shop, 16 to 22 Nov|11-22|412730
+S48|Card sales|Shop, 23 to 29 Nov|11-29|455120
+P21|Pay run|5 people|11-04|-394620
+P22|Pay run|5 people|11-18|-401285
+P23|Super|October|11-11|-90240
+T1|Transfer|To Tax savings 2216|11-16|-150000
+T2|Transfer|From Tax savings 2216|11-27|80000
+V1|Tax return|July to September|11-20|-128400`.split('\n').map((l) => { const [id, what, who, d, amt] = l.split('|'); const date = `2026-${d}`;
+  return [id, { id, what, who, date, amt: +amt, name: what === 'Invoice' ? `INV-${id}` : what === 'Bill' ? `Bill ${id}` : what === 'Card sales' ? 'Card sales' : what }]; }));
+const ACCOUNTS = { Money_in: ['Shop sales', 'Wholesale sales', 'Interest'], Costs: ['Bank fees', 'Equipment hire', 'Ingredients', 'Insurance', 'Kitchen equipment', 'Licences and permits', 'Office supplies', 'Packaging', 'Parking and tolls', 'Phone and internet', 'Rent', 'Repairs and maintenance', 'Software', 'Staff meals', 'Van fuel'], Other: ['Owner, private'] };
+const ALLACC = Object.values(ACCOUNTS).flat(), NOGST = ['Bank fees', 'Owner, private', 'Licences and permits', 'Shop sales', 'Interest'];
+const accOptions = (chosen, first = 'Choose an account') => `<option value="">${first}</option>` + Object.entries(ACCOUNTS).map(([g, l]) => `<optgroup label="${g.replace('_', ' ')}">${l.map((a) => `<option${a === chosen ? ' selected' : ''}>${a}</option>`).join('')}</optgroup>`).join('');
+/* day | who | what the bank writes | cents | docs, or = account | why this is suggested, or ? and what is unclear */
+const LINES = `02|Linden Street Property|LINDEN ST PROPERTY RENT NOV|-290000|84|
+02|Tapline card sales|TAPLINE SETTLEMENT 0211|415512|S44|
+02|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6240|=Van fuel|14
+03|Corner Press Cafe|CORNER PRESS CAFE INV1182|48600|1182|
+03|CityPark Garages|CITYPARK 0117 CARLTON|-1200|=Parking and tolls|9
+04|Millbrook Flour|MILLBROOK FLOUR CO|-41200|88|
+04|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-5815|=Van fuel|14
+05|North Quay Hotel|NORTH QUAY HOTEL OPS INV1185|192000|1185|
+05|Payroll|MARLOW ST BAKERY PAYROLL|-394620|P21|
+05|Tinsmith Kitchenware|TINSMITH KITCHENWARE COBURG|-3820|=Kitchen equipment|3
+05|Tinsmith Kitchenware|TINSMITH KITCHENWARE COBURG|-3820|=Kitchen equipment|?twice
+06|Goldhill Dairy|GOLDHILL DAIRY DD|-26840|89|
+06|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-7102|=Van fuel|14
+06|Cash deposit|CASH DEPOSIT BRANCH 3056|62000|=Shop sales|6
+09|Tapline card sales|TAPLINE SETTLEMENT 0911|392089|S45|
+09|Tern Catering|TERN CATERING INV1193 PART 1|150000|1193|
+09|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6490|=Van fuel|14
+10|Bellbird Primary School|BELLBIRD PRIMARY 1187 1191|41250|1187,1191|
+10|Proofline Software|PROOFLINE SOFTWARE USD 49.00|-7534|99|?currency
+10|Foreign payment fee|INTL TRANSACTION FEE|-226|=Bank fees|5
+11|Harbour Packaging|HARBOUR PACKAGING 90|-35680|90|
+11|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-5530|=Van fuel|14
+12|Kestrel Deli|KESTREL DELI INV 1190|64000|1190|?short
+12|CityPark Garages|CITYPARK 0117 CARLTON|-850|=Parking and tolls|9
+13|Super clearing house|SFCH CONTRIBUTIONS|-90240|P23|
+13|Goldhill Dairy|GOLDHILL DAIRY DD|-27190|95|
+13|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6985|=Van fuel|14
+16|Tapline card sales|TAPLINE SETTLEMENT 1611|433597|S46|
+16|Harbour Energy|HARBOUR ENERGY RETAIL DD|-41835|92|
+16|Tax savings account|TFR TO 2216 TAX SAVINGS|-150000|T1|
+16|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6000|=Van fuel|14
+17|Corner Press Cafe|CORNER PRESS CAFE|48600|1188|?which
+17|Greenline Hire|GREENLINE HIRE VIC|-13200||?new
+18|Millbrook Flour|MILLBROOK FLOUR CO|-101060|91,94|
+18|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-7341|=Van fuel|14
+19|Payroll|MARLOW ST BAKERY PAYROLL|-401285|P22|
+19|Tern Catering|TERN CATERING INV1193 PART 2|135000|1193|
+19|Alder Office Supply|ALDER OFFICE SUPPLY GEELONG|-4460|=Office supplies|4
+20|Goldhill Dairy|GOLDHILL DAIRY DD|-25520|96|
+20|CityPark Garages|CITYPARK 0117 CARLTON|-1200|=Parking and tolls|9
+20|Cash deposit|CASH DEPOSIT BRANCH 3056|58500|=Shop sales|6
+20|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-5766|=Van fuel|14
+23|Tapline card sales|TAPLINE SETTLEMENT 2311|406539|S47|
+23|Regional Institute for Adult Education and Training|REGIONAL INST ADULT ED TRNG 1198|113400|1198|
+23|Quayside Insurance|QUAYSIDE INS PREMIUM|-21650|97|
+23|Deskline Phone and Internet|DESKLINE TELECOM DD|-8900|=Phone and internet|10
+23|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6612|=Van fuel|14
+24|Corner Press Cafe|CORNER PRESS CAFE INV1201|48600|1201|
+24|MRW Holdings|TPX*MRW HOLDINGS PTY LTD|-11800||?unknown
+24|Hallam St Kiosk|HALLAM ST KIOSK|-2480||?private
+25|Riverside Refrigeration|RIVERSIDE REFRIG SERVICE|-49500||?nobill
+25|Tax Office|TAX OFFICE PAYMENTS|-128400|V1|
+25|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6175|=Van fuel|14
+26|North Quay Hotel|NORTH QUAY HOTEL OPS INV1199|204000|1199|
+26|City council|MERRI COUNCIL FOOD PERMIT|-9600|=Licences and permits|2
+26|KT Event Hire|KT EVENT HIRE PRESTON|-24000||?new
+26|Harbour Packaging|HARBOUR PACKAGING REFUND|4290|=Packaging|2
+27|Goldhill Dairy|GOLDHILL DAIRY DD|-26840|98|
+27|Tax savings account|TFR FROM 2216 TAX SAVINGS|80000|T2|
+27|CityPark Garages|CITYPARK 0117 CARLTON|-1500|=Parking and tolls|9
+27|Cloudshelf Storage|CLOUDSHELF 2TB MONTHLY|-2400|=Software|11
+30|Tapline card sales|TAPLINE SETTLEMENT 3011|448293|S48|
+30|Account fee|MONTHLY ACCOUNT FEE|-1000|=Bank fees|12`.split('\n').map((l, i) => { const [d, who, code, amt, to, why] = l.split('|');
+  return { id: `b${i + 1}`, date: `2026-11-${d}`, who, code, amt: +amt, docs: to && to[0] !== '=' ? to.split(',') : [], acc: to[0] === '=' ? to.slice(1) : '', seen: +why || 0, doubt: why[0] === '?' ? why.slice(1) : '' }; });
+const OPENING = 1248035, CLOSING = OPENING + sum(LINES), line = (id) => LINES.find((l) => l.id === id), byWho = (who, n = 0) => LINES.filter((l) => l.who === who)[n];
+const CARD = { 'Tinsmith Kitchenware': 'Tom', 'Greenline Hire': 'Ruth', 'MRW Holdings': 'Tom', 'Hallam St Kiosk': 'Ruth', 'KT Event Hire': 'Tom', 'Orchard Fuel': 'Tom', 'CityPark Garages': 'Tom' };
+const fee = (l) => (l.who === 'Tapline card sales' ? DOCS[l.docs[0]].amt - l.amt : 0);
+/** Why the software thinks so, in the words a person would use */
+function whyOf(l) {
+  if (l.acc) return l.acc === 'Shop sales' ? 'Cash deposits have always gone here' : `You chose this the last ${l.seen} times`;
+  const d = l.docs.map((x) => DOCS[x]); if (!d.length) return '';
+  if (fee(l)) return 'Week’s card sales, less the usual 1.5% fee';
+  if (l.who === 'Tern Catering') return `Bank text names ${d[0].name}, part ${l.code.slice(-1)} of 2`;
+  if (d.length > 1) return `${d.length === 2 ? 'Two' : d.length} ${d[0].what.toLowerCase()}s add up to the sum`;
+  if (d[0].what === 'Transfer') return 'Same sum in your other account, same day';
+  if (d[0].what === 'Invoice' && l.code.includes(d[0].id)) return `Same sum, and the bank text names ${d[0].name}`;
+  return `Same sum and name, ${apart(l.date, d[0].date)}`;
+}
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast('That page is not part of this demo'); } });
+
+/* ---------- This option ---------- */
+/* Only what the owner can know. Exchange rates and invoice numbers stay with the bookkeeper. */
+const QS = [
+  ['Greenline Hire', 'What did you hire?', ['Equipment for the bakery', 'A van or trailer', ['Something private', 'You pay it back to the bakery']]],
+  ['KT Event Hire', 'What was this for?', ['A market stall or event', 'Equipment for the bakery', 'Something private']],
+  ['MRW Holdings', 'Do you know what this was?', ['Repairs', 'Ingredients', 'A subscription']],
+  ['Hallam St Kiosk', 'What did you buy?', ['Food for the team', 'Things for the shop', ['Something private', 'You pay it back to the bakery']]],
+  ['Tinsmith Kitchenware', 'You paid them $38.20 twice on this day. Is that right?', ['Yes, two purchases', ['No, they charged twice', 'Sam asks for the money back']], 1],
+  ['Kestrel Deli', 'They paid $6.00 less than the invoice. What now?', ['Let the $6.00 go', ['Ask them for it', 'It goes on their next reminder']]],
+  ['Riverside Refrigeration', 'Do you have the bill?', [['Add a photo or file', 'JPG, PNG or PDF', 'file'], 'They will send it', 'There is no bill']],
+].map(([who, ask, answers, n]) => ({ l: byWho(who, n || 0), ask, answers: answers.map((a) => [a].flat()) }));
+let at, got, mode, saved, busy = 0; const app = $('#top');
+const card = (q) => (CARD[q.l.who] ? (CARD[q.l.who] === 'Ruth' ? 'Paid with your card' : `Paid with ${CARD[q.l.who]}’s card`) : q.l.amt > 0 ? 'Paid into the account' : 'Paid from the account');
+function draw(focus) {
+  const q = QS[at], left = QS.filter((x) => !got.has(x.l.id)).length;
+  if (at >= QS.length) {
+    app.innerHTML = `<div class="ui-stack"><h1 class="thanks" tabindex="-1">${left ? `${many(left, 'question')} still open` : 'That was everything, thank you'}</h1><p class="ui-muted" style="margin:0">Sam sees your answers now and does the rest.</p></div><ul class="sumup">${QS.map((x, i) => `<li><span class="ui-two ui-two--wrap"><span>${E(x.l.who)}</span><small>${E(got.get(x.l.id)?.text || 'Not answered')}</small></span><span class="sum">${M(x.l.amt)}</span><button class="ui-btn ui-btn--sm" type="button" data-go="${i}" aria-label="${got.has(x.l.id) ? 'Change' : 'Answer'} ${E(x.l.who)}">${got.has(x.l.id) ? 'Change' : 'Answer'}</button></li>`).join('')}</ul><div><a class="ui-btn" href="#x" data-away>Back to Home</a></div>`;
+  } else {
+    const mine = got.get(q.l.id), who = CARD[q.l.who] && CARD[q.l.who] !== 'Ruth' ? CARD[q.l.who] : '';
+    app.innerHTML = `<div class="prog"><div class="ui-spread"><h1>Question ${at + 1} of ${QS.length} <span class="ui-muted">from Sam, your bookkeeper</span></h1><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-later>Finish later</button></div><progress class="ui-progress" max="${QS.length}" value="${at}" aria-label="Questions answered"></progress></div>
+    <section class="pay" aria-label="The payment"><b>${E(q.l.who)}</b><span class="sum">${q.l.amt > 0 ? '+' : ''}${M(q.l.amt)}</span><p>${ui.date.DAYS ? new Intl.DateTimeFormat('en-AU', { weekday: 'long' }).format(D(q.l.date)) : ''} ${day(q.l.date)}</p><p class="r">${card(q)}</p><span class="code">${E(q.l.code)}</span></section>` + (mode === 'ask'
+      ? `<h2 class="ask" tabindex="-1">${mode === 'ask' ? 'No problem. Who would know?' : ''}</h2><div class="answers">${who ? `<button class="ans" type="button" data-pass="${who}"><span>Ask ${who}<small>${who} gets this question on the phone</small></span><span class="key">1</span></button>` : ''}<button class="ans" type="button" data-pass="Sam"><span>Leave it to Sam<small>Sam finds out, or calls you</small></span><span class="key">${who ? 2 : 1}</span></button></div><div><button class="ui-btn ui-btn--ghost" type="button" data-mode="">${ui.icon('arrow-left')}Back to the answers</button></div>`
+      : mode === 'own' ? `<form class="ui-stack" id="own"><div class="ui-field"><label class="ask" for="txt">${E(q.ask)}</label><textarea class="ui-textarea" id="txt" rows="3" aria-describedby="txtH">${E(mine?.own || '')}</textarea><p class="ui-help" id="txtH">In your own words. Sam puts it in the right place.</p><p class="ui-error" id="txtE" hidden>${ui.icon('alert', 'sm')}<span>Write a word or two, or go back</span></p></div><div class="ways"><button class="ui-btn ui-btn--primary ui-btn--lg">Save</button><button class="ui-btn ui-btn--lg" type="button" data-mode="">Back to the answers</button></div></form>`
+      : `<h2 class="ask" tabindex="-1">${E(q.ask)}</h2><div class="answers">${q.answers.map(([t, sub, kind], i) => { const on = mine?.i === i, inside = `<span>${E(t)}${sub ? `<small>${E(sub)}</small>` : ''}</span>${on ? ui.icon('check') : kind === 'file' ? ui.icon('image') : `<span class="key">${i + 1}</span>`}`; return kind === 'file' ? `<label class="ans${on ? ' is-on' : ''}">${inside}<input type="file" accept="image/*,.pdf" aria-label="${E(t)}" data-file="${i}"></label>` : `<button class="ans${on ? ' is-on' : ''}" type="button" data-i="${i}"${on ? ' aria-pressed="true"' : ''}>${inside}</button>`; }).join('')}</div><div class="ways"><button class="ui-btn ui-btn--ghost" type="button" data-mode="own">Something else</button><button class="ui-btn ui-btn--ghost" type="button" data-mode="ask">I’m not sure</button></div>`)
+      + `<div class="foot"><button class="ui-btn ui-btn--ghost" type="button" data-prev${at ? '' : ' disabled'}>${ui.icon('arrow-left')}Question before</button>${saved ? `<p>${ui.icon('check', 'sm')}<span>${E(saved)}</span></p>` : ''}</div>`;
+  }
+  if (focus) { ($('#txt') || $('h2.ask, .thanks', app))?.focus({ preventScroll: true }); scrollTo(0, 0); }
+}
+function save(rec, el) {
+  if (performance.now() < busy) return; const q = QS[at], again = got.has(q.l.id); got.set(q.l.id, rec); busy = performance.now() + 900; saved = `${q.l.who}: ${rec.text}`;
+  if (el) { $$('.ans').forEach((x) => x.classList.remove('is-on')); el.classList.add('is-on'); const k = $('.key, .ui-icon', el); if (k) k.outerHTML = ui.icon('check'); }
+  setTimeout(() => { mode = ''; const open = QS.findIndex((x, i) => i > at && !got.has(x.l.id)); at = again && open < 0 ? QS.length : again ? open : at + 1; draw(true); ui.say(`Saved. ${at < QS.length ? `Question ${at + 1} of ${QS.length}` : 'That was everything'}`); }, el ? 420 : 0);
+}
+app.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || (e.detail && performance.now() < busy)) return; const d = b.dataset;
+  if (d.i) { const t = QS[at].answers[+d.i][0]; save({ i: +d.i, text: t }, b); }
+  if (d.pass) save({ text: d.pass === 'Sam' ? 'Left to Sam' : `${d.pass} is asked` }, b);
+  if ('mode' in d) { mode = d.mode; draw(true); } if ('prev' in d) { at -= 1; mode = ''; saved = ''; draw(true); } if (d.go) { at = +d.go; mode = ''; saved = ''; draw(true); }
+  if ('later' in d) { at = QS.length; draw(true); }
+});
+app.addEventListener('change', (e) => { const f = e.target.files?.[0]; if (f) save({ i: +e.target.dataset.file, text: `Bill added, ${f.name}` }, e.target.closest('.ans')); });
+app.addEventListener('submit', (e) => { e.preventDefault(); const t = $('#txt').value.trim(); if (!t) { $('#txtE').hidden = false; $('#txt').setAttribute('aria-invalid', true); $('#txt').focus(); return; } save({ text: t, own: t }); });
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('textarea, input:not([type=file]), dialog[open]')) { if (e.key === 'Escape' && mode) { mode = ''; draw(true); } return; } if (/^[1-4]$/.test(e.key)) { const a = $$('.ans')[+e.key - 1]; if (a) (a.matches('label') ? $('input', a) : a).click(); } else if (e.key === 'ArrowLeft') $('[data-prev]:not(:disabled)')?.click(); else if (e.key === 'Escape' && mode) { mode = ''; draw(true); } });
+document.addEventListener('ui:state', (e) => { const s = e.detail.state; got = new Map(); at = 0; mode = ''; saved = ''; busy = 0;
+  const set = (i, a) => got.set(QS[i].l.id, { i: a, text: QS[i].answers[a][0] });
+  if (s === 'answered') { set(0, 0); at = 1; saved = 'Greenline Hire: Equipment for the bakery'; } if (s === 'not-sure' || s === 'asked') { set(0, 0); set(1, 0); at = 2; if (s === 'not-sure') mode = 'ask'; else { got.set(QS[2].l.id, { text: 'Tom is asked' }); at = 3; saved = 'MRW Holdings: Tom is asked'; } }
+  if (s === 'done') { [0, 0, null, 0, 1, 0, 1].forEach((a, i) => (a === null ? got.set(QS[i].l.id, { text: 'Tom is asked' }) : set(i, a))); at = QS.length; }
+  draw(); });
+</script>
+</body>
+</html>

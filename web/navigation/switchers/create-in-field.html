@@ -158,16 +158,17 @@ function draw() {
 function list() { $('#list').innerHTML = bills.map((b) => `<li class="ui-list__row${b.n === newest ? ' is-new' : ''}">${face(b.co, 'md')}<span class="ui-two ui-two--wrap ui-list__main"><span>${esc(b.who)}</span><small>${esc(full(b.co))}</small></span><span class="ui-list__end"><span class="ui-num">${ui.money(b.sum)}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-ui-menu="move" data-ui-align="end" data-n="${b.n}" aria-label="Move the bill from ${esc(b.who)} to another company">Move</button></span></li>`).join(''); }
 function suppliers() { const keep = supplier(); const row = (s, end = '') => `<div class="ui-option" role="option" data-value="${s}" data-label="${s}"${s === keep ? ' aria-selected="true"' : ''}><span class="ui-option__text">${s}</span>${end && `<span class="ui-option__end">${esc(end)}</span>`}</div>`, far = [...new Set(IDS.flatMap((id) => SUP[id]))].filter((s) => !known(co, s)).sort();
   $('.ui-listbox', box).innerHTML = SUP[co].map((s) => row(s)).join('') + (far.length ? `<div class="ui-listbox__label">From your other companies</div>${far.map((s) => { const at = IDS.filter((id) => known(id, s)); return row(s, at.length > 1 ? `${at.length} companies` : CO[at[0]].name); }).join('')}` : ''); box.uiRefresh?.(); if ($('#sup').value !== keep) $('#sup').value = keep; }
-function categories(keep) { const ok = CAT[co].includes(keep); $('#cat').innerHTML = `<option value="">Choose a category</option>${CAT[co].map((c) => `<option${c === keep ? ' selected' : ''}>${c}</option>`).join('')}`; $('#cat-n').innerHTML = keep && !ok ? `<p class="ui-help">${esc(CO[co].name)} has no “${esc(keep)}”. Choose one of its own.</p>` : ''; }
+let emptied = ''; // a category that did not fit comes back when the company does
+function categories(keep) { const ok = CAT[co].includes(keep); emptied = ok ? '' : keep; $('#cat').innerHTML = `<option value="">Choose a category</option>${CAT[co].map((c) => `<option${c === keep ? ' selected' : ''}>${c}</option>`).join('')}`; $('#cat-n').innerHTML = keep && !ok ? `<p class="ui-help">${esc(CO[co].name)} has no “${esc(keep)}”. Choose one of its own.</p>` : ''; }
 /* A supplier only one other company buys from is a sign that this bill belongs there. Said once, never changed alone. */
 function check() {
   const s = supplier(), others = s && !known(co, s) ? IDS.filter((id) => known(id, s)) : [];
   $('#sup-n').innerHTML = others.length === 1 ? `<div class="hint">${ui.icon('info', 'sm')}<span>Only ${esc(full(others[0]))} buys from ${esc(s)}. Is this bill theirs?</span><button class="ui-btn ui-btn--sm" type="button" data-swap="${others[0]}">Change company</button></div>` : s && !known(co, s) ? `<p class="ui-help">New for ${esc(full(co))}. Added when you save.</p>` : '';
 }
-function set(to, { say = true } = {}) { const cat = $('#cat').value; co = to; draw(); suppliers(); categories(cat); check(); if (say) ui.say(`This bill will be saved in ${full(to)}`); }
+function set(to, { say = true } = {}) { const cat = $('#cat').value || emptied; co = to; draw(); suppliers(); categories(cat); check(); if (say) ui.say(`This bill will be saved in ${full(to)}`); }
 
 box.addEventListener('ui:change', () => setTimeout(check)); $('#sup').addEventListener('blur', () => setTimeout(check, 150));
-$('#cat').addEventListener('change', () => { $('#cat-n').innerHTML = ''; });
+$('#cat').addEventListener('change', () => { emptied = ''; $('#cat-n').innerHTML = ''; });
 $('#sum').addEventListener('input', () => { $('#sum-e').hidden = true; $('#sum').removeAttribute('aria-invalid'); });
 document.addEventListener('click', (e) => {
   const to = e.target.closest('#where [data-to]'), sw = e.target.closest('[data-swap]'), mv = e.target.closest('[data-ui-menu="move"]'), go_ = e.target.closest('#move [data-to]');

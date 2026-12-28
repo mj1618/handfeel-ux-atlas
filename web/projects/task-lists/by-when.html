@@ -16,6 +16,7 @@
   h1:focus { outline: 0; }
   ul, ol { margin: 0; padding: 0; list-style: none; }
   .late { color: var(--bad); }
+  button.ui-link { min-height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
   .ui-menu__item > .ui-avatar { flex: none; }
 
   .ui-crumbs a, .ui-crumbs button, .ui-dl a, .side a.ui-link { padding-block: 2px; display: inline-block; }
@@ -30,7 +31,7 @@
   .is-late .g__fold b { color: var(--bad); }
   .t { display: grid; grid-template-columns: 16px minmax(0, 1fr) 160px 124px; gap: 0 var(--sp-3); align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); padding-left: 1px; }
   .t:focus-within { background: var(--wash-1); box-shadow: -8px 0 var(--wash-1), 8px 0 var(--wash-1); }
-  .t__name { padding: 8px 0; line-height: 20px; overflow-wrap: anywhere; }
+  .t__name { min-height: 32px; padding: 6px 0; border: 0; background: none; color: inherit; text-align: left; line-height: 20px; cursor: text; border-radius: 3px; overflow-wrap: anywhere; } .t__edit { height: 32px; margin-left: -9px; padding-inline: 8px; }
   .t__part { color: var(--text-muted); font-size: var(--fs-13); }
   .t__due { justify-self: end; display: inline-flex; align-items: center; justify-content: flex-end; gap: 5px; min-height: 28px; padding: 0 6px; margin-right: -6px; border: 1px solid transparent; border-radius: var(--r-sm); background: none; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; font-variant-numeric: tabular-nums; cursor: pointer; }
   .t__due:is(:hover, [aria-expanded="true"]) { border-color: var(--line-press); color: var(--text); } .t__due .ui-icon { color: var(--text-muted); }
@@ -44,7 +45,7 @@
   @media (pointer: coarse), (max-width: 640px) { .keys { display: none; } }
   @media (max-width: 640px) { #scope button { flex: 1 1 auto; padding-inline: 8px; white-space: nowrap; }
     .t { grid-template-columns: 20px minmax(0, 1fr) auto; min-height: 60px; padding-block: 4px; } .t > .ui-check { grid-row: 1 / span 2; align-self: start; margin-top: 8px; }
-    .t__name { grid-column: 2 / -1; padding: 6px 0 0; } .t__due { min-height: 44px; margin-block: -6px; } .t__part { grid-column: 2; }
+    .t__name, .t__edit { grid-column: 2 / -1; } .t__name { min-height: 26px; padding: 6px 0 0; } .t__edit { height: 40px; } .t__due { min-height: 44px; margin-block: -6px; } .t__part { grid-column: 2; }
     .head .ui-segment { width: 100%; } .head .ui-segment button { flex: 1; } .add { min-height: 52px; } .add button { min-height: 44px; }
   }
 </style>
@@ -102,7 +103,7 @@
   const whoItems = (who, list = Object.keys(PEOPLE)) => list.map((p) => item('who', p, `${full(p)}${p === ME ? ' (you)' : ''}`, { on: p === who, lead: face(p) })).join('') + `<div class="ui-menu__sep"></div>${item('who', '', 'Nobody', { icon: 'x' })}`;
 
   const PROJECT = { web: 'New website', cat: 'Spring catalogue', off: 'Office' };
-  let id = 0, scope = '', adding = null, fresh = [], showAll = false;
+  let id = 0, edit = null, scope = '', adding = null, fresh = [], showAll = false;
   const T = (title, due, p, o = {}) => ({ id: ++id, title, due, p, done: false, ...o });
   let tasks = [
     T('Approve the photo budget', plus(-10), 'web'), T('Answer the accessibility report', plus(-5), 'web'),
@@ -124,7 +125,7 @@
   const shut = new Set(ui.state === 'many' ? ['none'] : []);
   const groupOf = (t) => GROUPS.find((g) => g.has(t));
   const dueText = (t) => (gap(t.due) < 0 ? `${many(-gap(t.due), 'day')} late` : when(t.due));
-  const row = (t) => `<li class="t${t.done ? ' is-done' : ''}${fresh.includes(t.id) ? ' is-new' : ''}" data-id="${t.id}"><input class="ui-check" type="checkbox" data-k="c${t.id}" aria-label="${h(t.title)}"${t.done ? ' checked' : ''}><span class="t__name">${h(t.title)}</span><span class="t__part">${PROJECT[t.p]}</span>
+  const row = (t) => `<li class="t${t.done ? ' is-done' : ''}${fresh.includes(t.id) ? ' is-new' : ''}" data-id="${t.id}"><input class="ui-check" type="checkbox" data-k="c${t.id}" aria-label="${h(t.title)}"${t.done ? ' checked' : ''}>${edit === t.id ? `<input class="ui-input t__edit" value="${h(t.title)}" aria-label="Task">` : `<button class="t__name" data-act="edit" data-k="n${t.id}">${h(t.title)}</button>`}<span class="t__part">${PROJECT[t.p]}</span>
     <button class="t__due" data-fill="due" data-ui-menu="x" data-ui-align="end" data-id="${t.id}" data-k="d${t.id}" aria-label="${t.due ? `Due ${day(t.due)}${t.every ? ', every week' : ''}` : 'No date'}. Change">${t.every ? icon('refresh', 'sm') : ''}${t.due ? dueText(t) : 'Add date'}</button></li>`;
   function paint() {
     const list = tasks.filter((t) => !scope || t.p === scope), any = list.some((t) => !t.done);
@@ -138,9 +139,10 @@
               ${!rows.length && g.id === 'today' ? '<p class="quiet">Nothing left for today.</p>' : ''}${g.id === 'late' ? '' : adding === g.id ? `<form class="add">${icon('plus', 'sm')}<input class="ui-input" aria-label="New task, ${g.name}" placeholder="${g.due ? `Due ${when(g.due).replace('Tom', 'tom').replace('Tod', 'tod')}` : 'Without a date'}"></form>` : `<div class="add"><button data-act="add" data-v="${g.id}" data-k="add-${g.id}">${icon('plus', 'sm')}Add a task</button></div>`}` : ''}</section>`;
         }).join('');
     });
-    fresh = []; const i = $('.add input'); if (i && document.activeElement !== i) i.focus();
+    fresh = []; const i = $('.t__edit') ?? $('.add input'); if (i && document.activeElement !== i) { i.focus(); if (i.matches('.t__edit')) i.select(); }
   }
   const find = (n) => tasks.find((t) => t.id === +n);
+  const short = (s) => (s.length > 48 ? `${s.slice(0, 46).trimEnd()}…` : s);
   /* Undo puts back only what this change touched, not what happened after it. */
   function change(text, fn) {
     const was = tasks.map((t) => ({ ...t })); fn(); paint();
@@ -157,7 +159,7 @@
   let timer; const settle = () => { clearTimeout(timer); timer = setTimeout(() => { if ($('#list:hover .is-done') && matchMedia('(hover: hover)').matches) return settle(); tasks = tasks.filter((t) => !t.done); paint(); }, 4000); };
   function tick(t, is) {
     if (is && t.every) { const next = plus(t.every, t.due); change(`Done. The next one is on ${day(next)}`, () => { t.done = true; const n = T(t.title, next, t.p, { every: t.every }); tasks.push(n); fresh = [n.id]; }); }
-    else if (is) change('Done', () => { t.done = true; }); else { t.done = false; paint(); }
+    else if (is) change(`Done: ${short(t.title)}`, () => { t.done = true; }); else { t.done = false; paint(); }
     settle();
   }
   MENU.due = (n) => dayItems(find(n).due);
@@ -166,16 +168,24 @@
     if (b.dataset.act === 'fold') { shut.has(v) ? shut.delete(v) : shut.add(v); paint(); }
     if (b.dataset.act === 'more') { showAll = v; paint(); }
     if (b.dataset.act === 'add') { adding = v; paint(); }
+    if (b.dataset.act === 'edit') { edit = t.id; adding = null; paint(); }
     if (b.dataset.act === 'due') setDue(t, v);
     if (b.dataset.act === 'pick-day') pickDay($(`[data-k="d${t.id}"]`), t.due, (d) => setDue(t, d));
     if (b.dataset.act === 'all-today') { const l = tasks.filter((x) => GROUPS[0].has(x) && (!scope || x.p === scope)); fresh = l.map((x) => x.id); change(`${many(l.length, 'task')} moved to today`, () => l.forEach((x) => { x.due = NOW; })); $('[data-k="f-today"]').focus({ preventScroll: true }); }
   });
   $('#scope').addEventListener('ui:change', () => { scope = $('#scope [aria-pressed="true"]').value; paint(); });
   document.addEventListener('change', (e) => { if (e.target.matches('.t .ui-check')) tick(find(e.target.closest('.t').dataset.id), e.target.checked); });
-  document.addEventListener('submit', (e) => { e.preventDefault(); const i = $('.add input'), v = i.value.trim(); if (!v) { adding = null; return paint(); } const g = GROUPS.find((x) => x.id === adding), t = T(v[0].toUpperCase() + v.slice(1), g.due, scope || 'web'); tasks.push(t); fresh = [t.id]; ui.say(`Added, ${when(t.due)}`); i.value = ''; paint(); });
+  const save = (i, ok) => { const t = find(i.closest('.t').dataset.id), v = i.value.trim(); if (edit !== t.id) return; edit = null; if (ok && v) t.title = v; paint(); };
+  $('#list').addEventListener('focusout', (e) => { if (e.target.matches('.t__edit') && e.target.isConnected) save(e.target, true); });
+  /* a day at the end of the words wins over the group: "Ring the bank thursday" */
+  const END = /\s+(?:(?:on|by|due)\s+)?(today|tonight|tomorrow|next week|(?:next )?(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day|mon|tue|wed|thu|fri|sat|sun)|\d{1,2} (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*)$/i;
+  const dated = (v) => { const m = END.exec(v), w = m?.[1].toLowerCase(), d = !m ? null : w === 'tonight' ? D.today() : w === 'next week' ? D.addDays(D.today(), 7) : D.parse(w); return d ? [v.slice(0, m.index).trim(), D.iso(d)] : [v]; };
+  document.addEventListener('submit', (e) => { e.preventDefault(); const i = $('.add input'), [v, own] = dated(i.value.trim()); if (!v) { adding = null; return paint(); } const g = GROUPS.find((x) => x.id === adding), t = T(v[0].toUpperCase() + v.slice(1), own ?? g.due, scope || 'web'); i.value = ''; fresh = [t.id];
+    if (own && !g.has(t)) { shut.delete(groupOf(t).id); change(`Added under ${groupOf(t).name}, ${when(t.due)}`, () => { tasks.push(t); }); } else { tasks.push(t); ui.say(`Added, ${when(t.due)}`); paint(); } });
   $('#list').addEventListener('focusout', (e) => { if (e.target.matches('.add input') && e.target.isConnected && !e.target.value.trim()) setTimeout(() => { if (!$('.add input')?.matches(':focus') && !$('.add input')?.value.trim()) { adding = null; paint(); } }, 120); });
   document.addEventListener('keydown', (e) => {
     if (e.target.matches('.add input')) { if (e.key === 'Escape') { const g = adding; adding = null; paint(); $(`[data-k="add-${g}"]`)?.focus(); } return; }
+    if (e.target.matches('.t__edit')) { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); const n = edit; save(e.target, e.key === 'Enter'); $(`[data-k="n${n}"]`)?.focus(); } return; }
     const li = e.target.closest('.t'); if (!li || e.metaKey || e.ctrlKey || e.altKey) return; const t = find(li.dataset.id), all = $$('.t'), i = all.indexOf(li);
     if (/^Arrow(Up|Down)$/.test(e.key) && !e.target.matches('[data-fill]')) { e.preventDefault(); return all[i + (e.key === 'ArrowUp' ? -1 : 1)]?.querySelector('.ui-check').focus(); }
     const to = { t: NOW, m: plus(1), w: plus(7) }[e.key.toLowerCase()]; if (to) { e.preventDefault(); return setDue(t, to); }

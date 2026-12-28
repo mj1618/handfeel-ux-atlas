@@ -10,7 +10,7 @@
 <!-- handfeel:component:start -->
 <style>
   .fot { height: 100%; min-height: 640px; padding: 26px 32px 28px; display: grid; grid-template-rows: auto auto 1fr; gap: 20px; background: var(--surface); color: var(--text); user-select: none; -webkit-user-select: none; }
-  .fot-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; } .fot-top h1 { margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -.02em; } .fot-top p { margin: 0; font-size: 16px; color: var(--text-muted); }
+  .fot-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; } .fot-top h1 { margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -.02em; } .fot-top p { margin: 0; font-size: 16px; color: var(--text-muted); } .fot-top p i { display: inline-block; width: 20px; height: 3px; margin-right: 8px; vertical-align: middle; border-radius: 2px; background: var(--text); }
   .fot-quick { display: flex; padding: 3px; border-radius: 14px; background: var(--surface-2); }
   .fot-quick button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 11px; background: none; font-size: 16px; font-weight: 600; cursor: pointer; } .fot-quick button[aria-pressed=true] { background: var(--surface); box-shadow: 0 0 0 1px var(--border), 0 1px 3px rgb(0 0 0 / .14); }
   .fot-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
@@ -25,17 +25,16 @@
   .fot-cols div { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
   .fot-cols i { width: 64%; min-height: 2px; border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--text) 24%, var(--surface)); transition: background var(--dur-1), height var(--dur-2) var(--ease-out); }
   .fot-cols .in i { background: var(--accent); } .fot-cols .now i { background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--text) 34%, var(--surface)) 0 4px, transparent 4px 8px); } .fot-cols .now.in i { background: repeating-linear-gradient(-45deg, var(--accent) 0 4px, transparent 4px 8px); }
-  .fot-cols b { position: absolute; left: 6%; right: 6%; height: 3px; border-radius: 2px; background: var(--accent-2); }
+  .fot-cols b { position: absolute; left: 6%; right: 6%; height: 3px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 1.5px var(--surface); }
   .fot-band { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--accent) 11%, transparent); pointer-events: none; }
   .fot-end { position: absolute; top: 0; bottom: -10px; width: 44px; margin-left: -22px; border-radius: 10px; cursor: ew-resize; touch-action: none; } .fot-end::before { content: ""; position: absolute; left: 20.5px; top: 0; bottom: 10px; width: 3px; background: var(--accent); } .fot-end::after { content: ""; position: absolute; left: 11px; top: 42%; width: 22px; height: 44px; border-radius: 11px; background: var(--accent); box-shadow: 0 0 0 3px var(--surface); }
   .fot-grip { position: absolute; top: 4px; transform: translateX(-50%); min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--accent); color: var(--on-accent); font-size: 16px; font-weight: 650; white-space: nowrap; cursor: grab; touch-action: none; } 
   .fot-axis { position: relative; font-size: 13px; line-height: 26px; } .fot-axis span { position: absolute; transform: translateX(-50%); }
-  .fot-key { position: absolute; right: 0; top: 14px; font-size: 14px; } .fot-key i { display: inline-block; width: 18px; height: 3px; margin-right: 7px; vertical-align: middle; border-radius: 2px; background: var(--accent-2); }
   @media (prefers-reduced-motion: reduce) { .fot * { transition: none !important; } }
 </style>
 
 <main class="fot" id="fot">
-  <header class="fot-top"><div><h1 id="fot-title"></h1><p>Compared with the same days last year</p></div>
+  <header class="fot-top"><div><h1 id="fot-title"></h1><p><i></i><span id="fot-than"></span></p></div>
     <div class="fot-quick" id="fot-quick" role="group" aria-label="Days to count"><button type="button" data-s="0,27">December so far</button><button type="button" data-s="21,27">Last 7 days</button><button type="button" data-s="26,26">Yesterday</button></div></header>
   <div class="fot-tiles" id="fot-tiles" role="group" aria-label="Figures. Press one to draw it"></div>
   <section class="fot-chart" aria-label="Day by day">
@@ -84,8 +83,8 @@
     [...$('cols').children].forEach((c, i) => { c.className = `${i >= a && i <= b ? 'in' : ''} ${i === 27 ? 'now' : ''}`; });
     $('band').style.left = p(a) + '%'; $('band').style.width = p(b - a + 1) + '%'; $('a').style.left = p(a) + '%'; $('b').style.left = p(b + 1) + '%';
     const days = b - a + 1;
-    $('title').textContent = span(); $('grip').textContent = `${days} day${days === 1 ? '' : 's'}`;
-    $('grip').style.left = `clamp(46px, ${p((a + b + 1) / 2)}%, calc(100% - 200px))`;
+    $('title').textContent = span(); $('than').textContent = `Compared with the same days last year${b === 27 ? ', up to 2:40 pm' : ''}`; $('grip').textContent = `${days} day${days === 1 ? '' : 's'}`;
+    $('grip').style.left = `clamp(50px, ${p((a + b + 1) / 2)}%, calc(100% - 50px))`;
     $('a').setAttribute('aria-valuenow', a + 1); $('b').setAttribute('aria-valuenow', b + 1); $('a').setAttribute('aria-valuetext', `${a + 1} December`); $('b').setAttribute('aria-valuetext', `${b + 1} December`);
     [...$('quick').children].forEach((q) => q.setAttribute('aria-pressed', q.dataset.s === `${a},${b}`));
   }
@@ -114,8 +113,10 @@
     const f = fingers.get(e.pointerId); if (!f || Math.abs(e.clientX - f.x) < 4) return;
     f.x = -999; f.to = dayAt(e);
     if (fingers.size === 2) ends();
-    else if (f.held === 'a') set(Math.min(edgeAt(e), b), b);
-    else if (f.held === 'b') set(a, Math.max(edgeAt(e) - 1, a));
+    else if (f.held) { // the other end stays where it was, and this one may pass it
+      const line = edgeAt(e), stay = f.held === 'a' ? f.before[1] : f.before[0];
+      set(line > stay ? line - 1 : line, stay);
+    }
     else set(f.from, f.to);
   });
   const up = (e) => {
@@ -139,7 +140,6 @@
   $('quick').addEventListener('click', (e) => { const s = e.target.dataset.s; if (s) set(...s.split(',').map(Number)); });
   $('tiles').addEventListener('click', (e) => { const t = e.target.closest('[data-f]'); if (!t) return; shown = t.dataset.f; bars(); tiles(); place(); $('tiles').querySelector(`[data-f=${shown}]`).focus({ preventScroll: true }); });
 
-  $('plot').parentNode.insertAdjacentHTML('beforeend', '<div class="fot-key"><i></i>Last year</div>');
   $('axis').innerHTML = [0, 6, 13, 20, 27].map((i) => `<span style="left:${(i + .5) / N * 100}%">${i === 27 ? 'Today' : `${i + 1} Dec`}</span>`).join('');
   bars(); set(hf.preview ? 7 : 0, hf.preview ? 13 : 27, true);
   if (hf.preview && !hf.reducedMotion) {

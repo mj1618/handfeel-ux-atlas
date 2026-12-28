@@ -50,7 +50,7 @@ node scripts/find.mjs table --app accounting
 node scripts/find.mjs volume knob --form car
 ```
 
-AI agents should start at [AGENTS.md](AGENTS.md), or at [llms.txt](llms.txt) without a checkout.
+AI agents should start at [AGENTS.md](AGENTS.md), or at [llms.txt](llms.txt) without a checkout. Separate lists: types [by screen](index/by-screen.md), [by kind of app](index/by-app.md), and [other devices and special jobs](index/specialist.md).
 
 ## Use the process, not only the index
 

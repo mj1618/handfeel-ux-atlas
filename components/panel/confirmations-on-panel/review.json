@@ -1,0 +1,168 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "line operator at the end of a night shift, one hand free; had seen the code before the first run",
+      "tasks": [
+        {
+          "task": "Stop the mixer and say how you know that it stopped",
+          "completed": true,
+          "steps": 2,
+          "note": "Stop, Execute. The panel says sent, then 'Mixer stopped. The machine confirms 0 rpm', and the row and the log agree."
+        },
+        {
+          "task": "Try to stop the cooling pump and find out why it is blocked",
+          "completed": true,
+          "steps": 2,
+          "note": "The reason appears after pressing the dashed Stop: the oven needs it."
+        },
+        {
+          "task": "Prepare a command and leave it: what happens?",
+          "completed": true,
+          "steps": 1,
+          "note": "Dropped after 15 seconds with 'Too late. Nothing was sent.'"
+        },
+        {
+          "task": "Start the conveyor and deal with the missing answer",
+          "completed": true,
+          "steps": 4,
+          "note": "Not known, then Ask again gave running at 0.4 m/s."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "A press on another machine was ignored without a word while the first one was answering. The mixer stayed selected, and the next press on Start, meant for the pump, prepared a start of the mixer.",
+          "fixed": true,
+          "fix": "Another machine can be selected during the wait. Its commands stay off and the panel says which machine it is waiting for."
+        },
+        {
+          "severity": "major",
+          "what": "The oven could be started with its cooling pump stopped, although the pump cannot be stopped while the oven runs.",
+          "fixed": true,
+          "fix": "Start on the oven is blocked until the pump runs, and says why."
+        },
+        {
+          "severity": "major",
+          "what": "After leaving a machine that gave no answer and coming back, the warning was gone and the panel said 'Choose a command'.",
+          "fixed": true,
+          "fix": "The no answer text stays as long as the state is not known."
+        },
+        {
+          "severity": "major",
+          "what": "Ask again answered at once and Stop took its place under the finger: a double press prepared a stop of the conveyor.",
+          "fixed": true,
+          "fix": "Asking again now waits for the machine too, with Stop and Start off until it answers."
+        },
+        {
+          "severity": "minor",
+          "what": "Pressing Execute with nothing prepared did nothing and gave no reason.",
+          "fixed": true,
+          "fix": "It says that there is nothing to execute and to choose Stop or Start first."
+        },
+        {
+          "severity": "minor",
+          "what": "The time left was only a bar without an explanation.",
+          "fixed": true,
+          "fix": "The seconds left are written in the text above Execute."
+        },
+        {
+          "severity": "minor",
+          "what": "After Cancel focus fell back to the page, and a timeout was announced only as 'Nothing was sent.'",
+          "fixed": true,
+          "fix": "Focus goes to the first available command, and the announcement gives the reason."
+        },
+        {
+          "severity": "minor",
+          "what": "On a 1024 x 600 panel the log was cut off at the bottom.",
+          "fixed": true,
+          "fix": "Low screens get tighter rows and a log of one line."
+        },
+        {
+          "severity": "minor",
+          "what": "A packing line with an oven, where stopping the conveyor piled up bottles at a filler that is not on the screen, did not fit together.",
+          "fixed": true,
+          "fix": "It is now a production line, and trays pile up at the oven."
+        },
+        {
+          "severity": "minor",
+          "what": "Commands blocked by another machine look the same as commands that make no sense now. The reason shows only after a press.",
+          "fixed": false,
+          "fix": ""
+        },
+        {
+          "severity": "minor",
+          "what": "While a machine is answering its last reading is replaced by dashes.",
+          "fixed": false,
+          "fix": ""
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "shift operator covering an unfamiliar line; had seen the earlier findings before the first run",
+    "feel": "I never wondered whether the mixer had stopped: the panel said sent, then waited, and said stopped only with 0 rpm beside it.",
+    "easy": [
+      "Stopping the mixer took two presses in two places, and the big button itself says 'Execute stop'.",
+      "Sent and confirmed are different messages. The row, the panel and the log agreed each time.",
+      "A blocked command says what to do first: 'The oven needs it. Stop the oven first.'",
+      "Slips cost nothing: a double press on Execute sent one command, and choosing another machine cleared the prepared one."
+    ],
+    "hard": [
+      "The cooling pump shows two dashed commands and no reason until one is pressed. Show the reason as soon as the pump is selected.",
+      "Choosing another machine drops a prepared command without saying so. The text only goes back to 'Choose a command'.",
+      "While a machine is answering, its last reading turns into dashes, just when I wanted to watch it fall."
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 3,
+      "comfort": 3,
+      "feedback": 4,
+      "forgiveness": 4,
+      "delight": 3
+    },
+    "tasks": [
+      {
+        "task": "Stop the mixer and say how you know that it stopped",
+        "completed": true,
+        "steps": 2,
+        "note": "Stop, Execute stop. Then 'Mixer stopped. The machine confirms 0 rpm.' The mixer was already selected."
+      },
+      {
+        "task": "Try to stop the cooling pump and find out why it is blocked",
+        "completed": true,
+        "steps": 2,
+        "note": "Select the pump, press the dashed Stop. The reason and the remedy appear below it."
+      },
+      {
+        "task": "Prepare a command and leave it: what happens?",
+        "completed": true,
+        "steps": 2,
+        "note": "Done on the oven. After 15 seconds: 'Too late. The command was dropped. Nothing was sent.' The oven kept running."
+      },
+      {
+        "task": "Start the conveyor and deal with the missing answer",
+        "completed": true,
+        "steps": 4,
+        "note": "Select, Start, Execute start, Ask again. Not known in between, then running at 0.4 m/s."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 72,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 5.02
+    },
+    "openIssues": [
+      "minor: after another machine is chosen, the drop of the prepared command is not announced, and the live region still holds 'Ready to stop the conveyor. Press Execute within 15 seconds.'",
+      "minor: a command blocked by another machine looks the same as one that makes no sense now. The reason shows only after a press.",
+      "minor: the last reading is replaced by dashes while a machine is answering.",
+      "minor: pressing the prepared command again restarts the 15 seconds, but this is not announced.",
+      "Not testable here: presses with gloves, glare on the screen, and a real encoder. The encoder was a wheel event."
+    ],
+    "verdict": "ship"
+  }
+}

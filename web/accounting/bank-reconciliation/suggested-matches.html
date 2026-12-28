@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggested matches side by side</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { max-width: 1344px; width: 100%; margin-inline: auto; gap: var(--sp-5); } .page > * { min-width: 0; }
+  .acct { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--sp-4); } .acct b { color: var(--text); font-weight: var(--fw-medium); }
+  .sum { font-variant-numeric: tabular-nums; white-space: nowrap; } .code { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--text-muted); overflow-wrap: anywhere; }
+  .linkish { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; border-radius: 4px; } .linkish:hover { text-decoration-color: currentColor; }
+  h1:focus, h2:focus, h3:focus { outline: 0; }
+  @media (max-width: 640px) { .linkish { min-height: 44px; } .page { gap: var(--sp-4); } }
+  /* ---- this option ---- */
+  .bal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); margin: 0; } .bal > div { display: grid; gap: 2px; padding: var(--sp-3) var(--sp-5); min-width: 0; } .bal > div:first-child { padding-left: 0; } .bal > div + div { border-left: 1px solid var(--line); }
+  .bal dt { font-size: var(--fs-13); color: var(--text-muted); } .bal dd { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .cols, .pair { display: grid; grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr); } .cols { font-size: var(--fs-13); color: var(--text-muted); padding-bottom: var(--sp-2); } .cols > :nth-child(2) { grid-column: 3; }
+  .pairs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); }
+  .pair { align-items: stretch; }
+  .half { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-4); align-content: start; padding: 12px var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); min-width: 0; }
+  .half b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .half .sum { text-align: right; font-weight: var(--fw-medium); } .half .code, .half .why, .half .full { grid-column: 1 / -1; } .half .why { font-size: var(--fs-13); color: var(--text-muted); margin: 0; } .half .foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 var(--sp-4); margin-top: 2px; font-size: var(--fs-13); color: var(--text-muted); }
+  .half .sub { display: flex; gap: 0 10px; align-items: baseline; flex-wrap: wrap; font-size: var(--fs-13); color: var(--text-muted); } .half .minus { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .half--none { border-style: dashed; border-color: var(--line-field); } .mid { display: grid; place-items: center; align-content: center; padding-inline: 12px; } .mid .ui-btn { width: 100%; }
+  .half .ui-choices { gap: 4px; } .half .ui-choice { width: 100%; } .codeit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-2); margin-top: 4px; } .codeit .ui-input, .codeit .ui-select { min-width: 0; width: 100%; }
+  .tie { display: flex; align-items: center; gap: 4px; color: var(--good); font-size: var(--fs-13); font-weight: var(--fw-medium); } .tie--off { color: var(--warn); }
+  .was { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto auto; gap: 2px var(--sp-3); align-items: center; align-content: center; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg); background: var(--bg); color: var(--text-muted); min-height: var(--keep, 0); } .was .ui-icon { color: var(--good); } .was span { overflow-wrap: anywhere; }
+  .more { display: grid; place-items: center; padding-top: var(--sp-2); }
+  .fsum { display: grid; grid-template-columns: repeat(3, auto); gap: 0 var(--sp-6); margin-right: auto; align-items: end; } .fsum span { display: block; font-size: var(--fs-13); color: var(--text-muted); } .fsum b { font-variant-numeric: tabular-nums; } .find-list { max-height: 330px; overflow: auto; border-block: 1px solid var(--line); margin-top: var(--sp-3); }
+  .doc { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 48px; padding: 6px 4px; border-bottom: 1px solid var(--line); cursor: pointer; } .doc:last-child { border: 0; } .doc:hover { background: var(--wash-1); } .doc:has(:checked) { background: var(--wash-accent); } .doc .sum { text-align: right; }
+  .diffway { margin-top: var(--sp-3); } #find .ui-dialog__foot { flex-wrap: wrap; }
+  @media (max-width: 860px) { .cols { display: none; } .pair { grid-template-columns: minmax(0, 1fr); } .half--bank { border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--bg); border-bottom: 0; } .pair > .mid { order: 3; } .half--bank, .half--book { grid-row: auto; } .half--book { border-radius: 0; border-bottom: 0; } .mid { padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-top: 0; padding-top: 4px; border-radius: 0 0 var(--r-lg) var(--r-lg); } .half--none { border-style: solid; border-color: var(--line); } .pairs { gap: var(--sp-5); } }
+  @media (max-width: 640px) { .bal > div { padding: var(--sp-3) 10px; } .bal dd { font-size: var(--fs-16); line-height: 24px; } .ui-toolbar .ui-tabs { flex: 1 0 100%; } .ui-toolbar .ui-btn { width: 100%; } .was { grid-template-columns: 20px minmax(0, 1fr) auto; } .was .sum { display: none; } .half .ui-choice { min-height: 44px; align-items: center; } .codeit { grid-template-columns: minmax(0, 1fr); } .fsum { gap: 0 var(--sp-4); width: 100%; justify-content: space-between; } #find .ui-dialog__foot .ui-btn { flex: 1; } .find-list { max-height: 44vh; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">M</span>Marlow Street Bakery</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x" data-away>Home</a><a class="ui-tab" href="#x" data-away>Invoices</a><a class="ui-tab" href="#x" data-away>Bills</a><a class="ui-tab" href="#top" aria-current="page">Bank</a><a class="ui-tab" href="#x" data-away>Reports</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--3">SK</span><span>Sam</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Marlow Street Bakery</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="receipt"></i><span>Invoices</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="file"></i><span>Bills</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close aria-current="page"><i data-ui-icon="bank"></i><span>Bank</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="pie"></i><span>Reports</span></a></li></ul></div></dialog>
+<main class="ui-page page" id="top">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Reconcile</h1></div>
+    <div class="ui-pagehead__lead acct"><span>Everyday account 4471</span><span>1 to 30 November 2026</span></div></header>
+  <dl class="bal" id="bal"></dl>
+  <div class="ui-toolbar" id="tools"><div class="ui-tabs" role="tablist" aria-label="Show"><button class="ui-tab" role="tab" data-value="all">To reconcile <span class="ui-tab__n" id="nAll"></span></button><button class="ui-tab" role="tab" data-value="doubt">Needs a choice <span class="ui-tab__n" id="nDoubt"></span></button></div>
+    <div class="ui-toolbar__end"><button class="ui-btn ui-btn--primary" id="bulk"></button></div></div>
+  <section aria-label="Bank lines and their matches"><div class="cols"><span>From the bank</span><span>In your books</span></div><ul class="pairs" id="pairs"></ul><div class="more" id="more"></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="find" aria-labelledby="fT"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="fT">Find a match</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p id="fLine" style="margin:0 0 12px"></p><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="fq" aria-label="Search bills and invoices" placeholder="Name, number or sum" autocomplete="off"></div><div class="find-list" id="fl"></div><div class="diffway" id="fway"></div></div>
+  <div class="ui-dialog__foot"><div class="fsum" id="fs" aria-live="polite"></div><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="fok">Match</button></div></dialog>
+<script>
+/* ---------- The scenario: one bakery, one bank account, November 2026: 63 bank lines. Every option of this type shows the same lines. ---------- */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape;
+const D = (iso) => ui.date.fromIso(iso), day = (iso) => `${D(iso).getDate()} ${ui.date.MONTHS[D(iso).getMonth()].slice(0, 3)}`, cents = (t) => Math.round(parseFloat(String(t).replace(/[^\d.-]/g, '')) * 100) || 0;
+const N = (c) => ui.money(Math.abs(c) / 100, ''), M = (c) => ui.money(Math.abs(c) / 100), SM = (c) => (c < 0 ? ui.money(c / 100) : `+${ui.money(c / 100)}`), sum = (list, f = (x) => x.amt) => list.reduce((n, x) => n + f(x), 0), many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const nights = (a, b) => Math.round(Math.abs(D(a) - D(b)) / 864e5), apart = (a, b) => (a === b ? 'same day' : `${many(nights(a, b), 'day')} apart`);
+/* id | what | who | date | sum in cents, money out is minus | reference */
+const DOCS = Object.fromEntries(`84|Bill|Linden Street Property|11-01|-290000
+88|Bill|Millbrook Flour|11-02|-41200
+89|Bill|Goldhill Dairy|11-05|-26840
+90|Bill|Harbour Packaging|11-09|-35680
+91|Bill|Millbrook Flour|11-09|-59860
+92|Bill|Harbour Energy|11-12|-41835
+94|Bill|Millbrook Flour|11-16|-41200
+95|Bill|Goldhill Dairy|11-12|-27190
+96|Bill|Goldhill Dairy|11-19|-25520
+97|Bill|Quayside Insurance|11-20|-21650
+98|Bill|Goldhill Dairy|11-26|-26840
+99|Bill|Proofline Software|11-10|-7410
+101|Bill|Harbour Packaging|11-27|-28460
+1182|Invoice|Corner Press Cafe|10-27|48600
+1185|Invoice|North Quay Hotel|10-30|192000
+1187|Invoice|Bellbird Primary School|10-29|21450
+1188|Invoice|Corner Press Cafe|11-03|48600
+1190|Invoice|Kestrel Deli|11-02|64600
+1191|Invoice|Bellbird Primary School|11-05|19800
+1193|Invoice|Tern Catering|11-04|285000
+1196|Invoice|Corner Press Cafe|11-10|48600
+1198|Invoice|Regional Institute for Adult Education and Training|11-09|113400
+1199|Invoice|North Quay Hotel|11-13|204000
+1201|Invoice|Corner Press Cafe|11-17|48600
+1203|Invoice|Sandpiper Events|11-25|77500
+S44|Card sales|Shop, 26 Oct to 1 Nov|11-01|421840
+S45|Card sales|Shop, 2 to 8 Nov|11-08|398060
+S46|Card sales|Shop, 9 to 15 Nov|11-15|440200
+S47|Card sales|Shop, 16 to 22 Nov|11-22|412730
+S48|Card sales|Shop, 23 to 29 Nov|11-29|455120
+P21|Pay run|5 people|11-04|-394620
+P22|Pay run|5 people|11-18|-401285
+P23|Super|October|11-11|-90240
+T1|Transfer|To Tax savings 2216|11-16|-150000
+T2|Transfer|From Tax savings 2216|11-27|80000
+V1|Tax return|July to September|11-20|-128400`.split('\n').map((l) => { const [id, what, who, d, amt] = l.split('|'); const date = `2026-${d}`;
+  return [id, { id, what, who, date, amt: +amt, name: what === 'Invoice' ? `INV-${id}` : what === 'Bill' ? `Bill ${id}` : what === 'Card sales' ? 'Card sales' : what }]; }));
+const ACCOUNTS = { Money_in: ['Shop sales', 'Wholesale sales', 'Interest'], Costs: ['Bank fees', 'Equipment hire', 'Ingredients', 'Insurance', 'Kitchen equipment', 'Licences and permits', 'Office supplies', 'Packaging', 'Parking and tolls', 'Phone and internet', 'Rent', 'Repairs and maintenance', 'Software', 'Staff meals', 'Van fuel'], Other: ['Owner, private'] };
+const ALLACC = Object.values(ACCOUNTS).flat(), NOGST = ['Bank fees', 'Owner, private', 'Licences and permits', 'Shop sales', 'Interest'];
+const accOptions = (chosen, first = 'Choose an account') => `<option value="">${first}</option>` + Object.entries(ACCOUNTS).map(([g, l]) => `<optgroup label="${g.replace('_', ' ')}">${l.map((a) => `<option${a === chosen ? ' selected' : ''}>${a}</option>`).join('')}</optgroup>`).join('');
+/* day | who | what the bank writes | cents | docs, or = account | why this is suggested, or ? and what is unclear */
+const LINES = `02|Linden Street Property|LINDEN ST PROPERTY RENT NOV|-290000|84|
+02|Tapline card sales|TAPLINE SETTLEMENT 0211|415512|S44|
+02|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6240|=Van fuel|14
+03|Corner Press Cafe|CORNER PRESS CAFE INV1182|48600|1182|
+03|CityPark Garages|CITYPARK 0117 CARLTON|-1200|=Parking and tolls|9
+04|Millbrook Flour|MILLBROOK FLOUR CO|-41200|88|
+04|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-5815|=Van fuel|14
+05|North Quay Hotel|NORTH QUAY HOTEL OPS INV1185|192000|1185|
+05|Payroll|MARLOW ST BAKERY PAYROLL|-394620|P21|
+05|Tinsmith Kitchenware|TINSMITH KITCHENWARE COBURG|-3820|=Kitchen equipment|3
+05|Tinsmith Kitchenware|TINSMITH KITCHENWARE COBURG|-3820|=Kitchen equipment|?twice
+06|Goldhill Dairy|GOLDHILL DAIRY DD|-26840|89|
+06|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-7102|=Van fuel|14
+06|Cash deposit|CASH DEPOSIT BRANCH 3056|62000|=Shop sales|6
+09|Tapline card sales|TAPLINE SETTLEMENT 0911|392089|S45|
+09|Tern Catering|TERN CATERING INV1193 PART 1|150000|1193|
+09|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6490|=Van fuel|14
+10|Bellbird Primary School|BELLBIRD PRIMARY 1187 1191|41250|1187,1191|
+10|Proofline Software|PROOFLINE SOFTWARE USD 49.00|-7534|99|?currency
+10|Foreign payment fee|INTL TRANSACTION FEE|-226|=Bank fees|5
+11|Harbour Packaging|HARBOUR PACKAGING 90|-35680|90|
+11|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-5530|=Van fuel|14
+12|Kestrel Deli|KESTREL DELI INV 1190|64000|1190|?short
+12|CityPark Garages|CITYPARK 0117 CARLTON|-850|=Parking and tolls|9
+13|Super clearing house|SFCH CONTRIBUTIONS|-90240|P23|
+13|Goldhill Dairy|GOLDHILL DAIRY DD|-27190|95|
+13|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6985|=Van fuel|14
+16|Tapline card sales|TAPLINE SETTLEMENT 1611|433597|S46|
+16|Harbour Energy|HARBOUR ENERGY RETAIL DD|-41835|92|
+16|Tax savings account|TFR TO 2216 TAX SAVINGS|-150000|T1|
+16|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6000|=Van fuel|14
+17|Corner Press Cafe|CORNER PRESS CAFE|48600|1188|?which
+17|Greenline Hire|GREENLINE HIRE VIC|-13200||?new
+18|Millbrook Flour|MILLBROOK FLOUR CO|-101060|91,94|
+18|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-7341|=Van fuel|14
+19|Payroll|MARLOW ST BAKERY PAYROLL|-401285|P22|
+19|Tern Catering|TERN CATERING INV1193 PART 2|135000|1193|
+19|Alder Office Supply|ALDER OFFICE SUPPLY GEELONG|-4460|=Office supplies|4
+20|Goldhill Dairy|GOLDHILL DAIRY DD|-25520|96|
+20|CityPark Garages|CITYPARK 0117 CARLTON|-1200|=Parking and tolls|9
+20|Cash deposit|CASH DEPOSIT BRANCH 3056|58500|=Shop sales|6
+20|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-5766|=Van fuel|14
+23|Tapline card sales|TAPLINE SETTLEMENT 2311|406539|S47|
+23|Regional Institute for Adult Education and Training|REGIONAL INST ADULT ED TRNG 1198|113400|1198|
+23|Quayside Insurance|QUAYSIDE INS PREMIUM|-21650|97|
+23|Deskline Phone and Internet|DESKLINE TELECOM DD|-8900|=Phone and internet|10
+23|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6612|=Van fuel|14
+24|Corner Press Cafe|CORNER PRESS CAFE INV1201|48600|1201|
+24|MRW Holdings|TPX*MRW HOLDINGS PTY LTD|-11800||?unknown
+24|Hallam St Kiosk|HALLAM ST KIOSK|-2480||?private
+25|Riverside Refrigeration|RIVERSIDE REFRIG SERVICE|-49500||?nobill
+25|Tax Office|TAX OFFICE PAYMENTS|-128400|V1|
+25|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6175|=Van fuel|14
+26|North Quay Hotel|NORTH QUAY HOTEL OPS INV1199|204000|1199|
+26|City council|MERRI COUNCIL FOOD PERMIT|-9600|=Licences and permits|2
+26|KT Event Hire|KT EVENT HIRE PRESTON|-24000||?new
+26|Harbour Packaging|HARBOUR PACKAGING REFUND|4290|=Packaging|2
+27|Goldhill Dairy|GOLDHILL DAIRY DD|-26840|98|
+27|Tax savings account|TFR FROM 2216 TAX SAVINGS|80000|T2|
+27|CityPark Garages|CITYPARK 0117 CARLTON|-1500|=Parking and tolls|9
+27|Cloudshelf Storage|CLOUDSHELF 2TB MONTHLY|-2400|=Software|11
+30|Tapline card sales|TAPLINE SETTLEMENT 3011|448293|S48|
+30|Account fee|MONTHLY ACCOUNT FEE|-1000|=Bank fees|12`.split('\n').map((l, i) => { const [d, who, code, amt, to, why] = l.split('|');
+  return { id: `b${i + 1}`, date: `2026-11-${d}`, who, code, amt: +amt, docs: to && to[0] !== '=' ? to.split(',') : [], acc: to[0] === '=' ? to.slice(1) : '', seen: +why || 0, doubt: why[0] === '?' ? why.slice(1) : '' }; });
+const OPENING = 1248035, CLOSING = OPENING + sum(LINES), line = (id) => LINES.find((l) => l.id === id), byWho = (who, n = 0) => LINES.filter((l) => l.who === who)[n];
+const CARD = { 'Tinsmith Kitchenware': 'Tom', 'Greenline Hire': 'Ruth', 'MRW Holdings': 'Tom', 'Hallam St Kiosk': 'Ruth', 'KT Event Hire': 'Tom', 'Orchard Fuel': 'Tom', 'CityPark Garages': 'Tom' };
+const fee = (l) => (l.who === 'Tapline card sales' ? DOCS[l.docs[0]].amt - l.amt : 0);
+/** Why the software thinks so, in the words a person would use */
+function whyOf(l) {
+  if (l.acc) return l.acc === 'Shop sales' ? 'Cash deposits have always gone here' : `You chose this the last ${l.seen} times`;
+  const d = l.docs.map((x) => DOCS[x]); if (!d.length) return '';
+  if (fee(l)) return 'Week’s card sales, less the usual 1.5% fee';
+  if (l.who === 'Tern Catering') return `Bank text names ${d[0].name}, part ${l.code.slice(-1)} of 2`;
+  if (d.length > 1) return `${d.length === 2 ? 'Two' : d.length} ${d[0].what.toLowerCase()}s add up to the sum`;
+  if (d[0].what === 'Transfer') return 'Same sum in your other account, same day';
+  if (d[0].what === 'Invoice' && l.code.includes(d[0].id)) return `Same sum, and the bank text names ${d[0].name}`;
+  return `Same sum and name, ${apart(l.date, d[0].date)}`;
+}
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast('That page is not part of this demo'); } });
+
+/* ---------- This option ---------- */
+let view = 'all', shown = 12, finding = null, picked = new Set();
+const done = new Map(), keep = new Set(), choice = {}; // done: line id -> what it became; keep: settled in this visit, so the row stays where it is
+const DOUBT = {
+  twice: () => ({ head: 'Kitchen equipment', why: 'Same shop, sum and day as the line above. Charged twice?', opts: ['A second purchase', 'Charged twice, ask for it back'] }),
+  currency: () => ({ doc: '99', why: 'US$49.00. The rate moved, so the bank took $1.24 more.', opts: ['Book $1.24 as exchange difference'] , auto: 1 }),
+  short: () => ({ doc: '1190', why: '$6.00 less than the invoice.', opts: ['Leave $6.00 owing', 'Write off $6.00'] }),
+  which: () => ({ head: 'Two invoices for this sum', why: 'The bank text names no invoice.', opts: ['INV-1188, 3 Nov', 'INV-1196, 10 Nov'] }),
+};
+const isDoubt = (l) => !!l.doubt, label = (l) => l.acc || l.docs.map((d) => DOCS[d].name).join(' and ');
+const free = () => { const used = new Set([...done.values()].flatMap((r) => r.docs || [])); return Object.values(DOCS).filter((d) => !used.has(d.id)); };
+const books = () => OPENING + sum(LINES.filter((l) => done.has(l.id)));
+
+function right(l) {
+  const other = `<button class="linkish" type="button" data-find="${l.id}">Find another</button>`;
+  if (!l.doubt && l.acc) return `<div class="half half--book"><b>${E(l.acc)}</b><span class="sum">${M(l.amt)}</span><p class="why">${E(whyOf(l))}. New entry, ${NOGST.includes(l.acc) ? 'no GST' : `${M(l.amt / 11)} GST`}</p><div class="foot"><button class="linkish" type="button" data-change="${l.id}">Change account</button><button class="linkish" type="button" data-find="${l.id}">Find a bill or invoice</button></div></div>`;
+  if (!l.doubt) { const ds = l.docs.map((x) => DOCS[x]), part = l.who === 'Tern Catering';
+    return `<div class="half half--book">${ds.map((d) => `<b>${E(d.name)}, ${E(d.who)}</b><span class="sum">${part ? M(l.amt) : M(d.amt)}</span>`).join('')}${fee(l) ? `<span class="minus">Card fee, 1.5%</span><span class="sum minus">${ui.money(-fee(l) / 100)}</span>` : ''}<p class="why">${E(whyOf(l))}${part ? `, ${M(ds[0].amt)} in all` : ''}</p><div class="foot">${other}</div></div>`; }
+  const q = DOUBT[l.doubt]; if (q) { const x = q(), d = x.doc && DOCS[x.doc];
+    return `<div class="half half--book"><b>${d ? `${d.name}, ${E(d.who)}` : x.head}</b>${d ? `<span class="sum">${M(d.amt)}</span>` : '<span></span>'}<p class="why">${x.why}</p><div class="ui-choices full" role="radiogroup" aria-label="Choose for ${E(l.who)}">${x.opts.map((o, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="o-${l.id}" data-opt="${l.id}" value="${o}"${choice[l.id] === o ? ' checked' : ''}><span>${o}</span></label>`).join('')}</div><div class="foot">${other}</div></div>`; }
+  const hint = { new: 'You have not paid them before.', unknown: 'No bill, invoice or earlier payment by this name.', private: 'You have not paid them before.', nobill: 'You usually get a bill from them. None is here yet.' }[l.doubt] || '';
+  return `<div class="half half--book half--none"><b class="full">${hint ? 'Nothing found' : 'What was it?'}</b>${hint ? `<p class="why">${hint}</p>` : ''}<div class="codeit full"><span class="ui-select"><select data-acc="${l.id}" aria-label="Account for ${E(l.who)}">${accOptions(choice[l.id]?.acc)}</select></span><input class="ui-input" data-note="${l.id}" aria-label="Note for ${E(l.who)}" placeholder="Note" value="${E(choice[l.id]?.note || '')}"></div><div class="foot"><button class="linkish" type="button" data-find="${l.id}">Find a bill or invoice</button></div></div>`;
+}
+const ready = (l) => (!l.doubt ? true : DOUBT[l.doubt] ? !!choice[l.id] : !!choice[l.id]?.acc);
+const row = (l) => (done.has(l.id)
+  ? `<li id="r-${l.id}"><div class="was" style="--keep:${done.get(l.id).h || 48}px">${ui.icon('check')}<span>${E(l.who)}, ${day(l.date)}: ${E(done.get(l.id).text)}</span><span class="sum">${SM(l.amt)}</span><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-undo="${l.id}" aria-label="Undo ${E(l.who)}">Undo</button></div></li>`
+  : `<li id="r-${l.id}" class="pair"><div class="half half--bank"><b>${E(l.who)}</b><span class="sum">${SM(l.amt)}</span><span class="sub full">${day(l.date)}<span class="code">${E(l.code)}</span></span></div><div class="mid"><button class="ui-btn" type="button" data-ok="${l.id}"${ready(l) ? '' : ' disabled'} aria-label="OK, ${E(l.who)} ${M(l.amt)}">OK</button></div>${right(l)}</li>`);
+const queue = () => LINES.filter((l) => (view === 'doubt' ? isDoubt(l) : true) && (!done.has(l.id) || keep.has(l.id)));
+function head() {
+  const left = LINES.filter((l) => !done.has(l.id)), gap = CLOSING - books(), sure = left.filter((l) => !l.doubt);
+  $('#bal').innerHTML = `<div><dt>Bank, 30 Nov</dt><dd class="sum">${ui.money(CLOSING / 100)}</dd></div><div><dt>Your books</dt><dd class="sum">${ui.money(books() / 100)}</dd></div><div><dt>Difference</dt><dd class="sum">${ui.money(gap / 100)}</dd></div>`;
+  $('#nAll').textContent = left.length; $('#nDoubt').textContent = left.filter(isDoubt).length;
+  $('#bulk').hidden = !sure.length || view === 'doubt'; $('#bulk').textContent = `OK all ${sure.length} sure matches`;
+}
+function draw() {
+  head(); const q = queue(), left = LINES.some((l) => !done.has(l.id));
+  $('.cols').hidden = !q.length; $('#tools').hidden = !left && !keep.size;
+  $('#pairs').innerHTML = q.slice(0, shown).map(row).join('');
+  $('#more').innerHTML = q.length > shown ? `<button class="ui-btn" type="button" id="moreB">Show ${Math.min(20, q.length - shown)} more</button>`
+    : !left && !keep.size ? `<div class="ui-empty"><i data-ui-art="done"></i><h3>Bank and books agree</h3><p>All 63 lines of November are reconciled. The next lines come in tomorrow morning.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-undoall>Look through the 63 lines</button></div></div>`
+    : !q.length ? '<div class="ui-empty"><h3>No choices left here</h3><p>The rest have a sure match.</p></div>' : '';
+}
+const swap = (l) => { const el = $(`#r-${l.id}`); if (!el) return; const t = document.createElement('template'); t.innerHTML = row(l); el.replaceWith(t.content.firstChild); head(); };
+function settle(l, rec, quiet) { const el = $(`#r-${l.id}`), h = el?.offsetHeight; done.set(l.id, { ...rec, h: innerWidth > 860 ? h : 48 }); keep.add(l.id); if (!quiet) { swap(l); ui.say(`${l.who}: ${rec.text}`); } }
+function result(l) {
+  const c = choice[l.id];
+  if (!l.doubt) return { docs: l.docs.filter((d) => d !== '1193' || l.code.endsWith('2')), text: l.acc ? `${l.acc}` : `matched to ${label(l)}` };
+  if (l.doubt === 'which') return { docs: [c.slice(4, 8)], text: `matched to ${c.slice(0, 8)}` };
+  if (l.doubt === 'short') return { docs: c.startsWith('Leave') ? [] : ['1190'], text: `matched to INV-1190, $6.00 ${c.startsWith('Leave') ? 'still owing' : 'written off'}` };
+  if (l.doubt === 'currency') return { docs: ['99'], text: 'matched to Bill 99, $1.24 as exchange difference' };
+  if (l.doubt === 'twice') return { docs: [], text: c.startsWith('Charged') ? 'marked as charged twice, refund expected' : 'Kitchen equipment' };
+  return { docs: [], text: c.acc + (c.note ? `, ${c.note}` : '') };
+}
+/* ---- find a match: one line, one or several documents ---- */
+const openFind = (id, pre = []) => { finding = line(id); picked = new Set(pre); $('#fq').value = ''; const l = finding; $('#fLine').innerHTML = `<b>${E(l.who)}</b> ${SM(l.amt)} on ${day(l.date)}`; drawFind(); ui.open('find'); };
+function drawFind() {
+  const l = finding, q = $('#fq').value.trim(), dir = Math.sign(l.amt), first = l.who.split(' ')[0];
+  const list = free().filter((d) => Math.sign(d.amt) === dir && ['Bill', 'Invoice', 'Card sales', 'Transfer'].includes(d.what)).filter((d) => !q || ui.matches(`${d.name} ${d.who} ${N(d.amt)} ${Math.abs(d.amt) / 100}`, q))
+    .map((d) => ({ d, s: (d.amt === l.amt ? 2 : 0) + (d.who.startsWith(first) ? 3 : 0) })).sort((a, b) => b.s - a.s || (a.d.date < b.d.date ? 1 : -1));
+  $('#fl').innerHTML = list.map(({ d, s }) => `<label class="doc"><input class="ui-check" type="checkbox" value="${d.id}"${picked.has(d.id) ? ' checked' : ''}><span class="ui-two"><span>${ui.mark(`${d.name}, ${d.who}`, q)}</span><small>Dated ${day(d.date)}${d.amt === l.amt ? ', same sum' : s ? ', same name' : ''}</small></span><span class="sum">${N(d.amt)}</span></label>`).join('') || `<p class="ui-muted" style="padding:24px 4px;margin:0">Nothing open matches “${E(q)}”.</p>`;
+  totals();
+}
+function totals() {
+  const l = finding, got = [...picked].reduce((n, id) => n + DOCS[id].amt, 0), gap = l.amt - got;
+  $('#fs').innerHTML = `<div><span>Bank line</span><b>${N(l.amt)}</b></div><div><span>Ticked</span><b>${N(got)}</b></div><div><span>Difference</span><b>${N(gap)}</b></div>`;
+  $('#fway').innerHTML = gap && picked.size ? `<div class="ui-field"><label class="ui-label" for="fw">What is the ${M(gap)} difference?</label><span class="ui-select"><select id="fw"><option value="">Choose</option><option>Bank or card fee</option><option>Exchange difference</option><option>Discount or rounding</option><option>Part payment, leave the rest open</option></select></span></div>` : '';
+  $('#fok').disabled = !picked.size || !!gap; $('#fok').textContent = picked.size > 1 ? `Match ${picked.size}` : 'Match';
+}
+$('#fl').addEventListener('change', (e) => { e.target.checked ? picked.add(e.target.value) : picked.delete(e.target.value); totals(); });
+$('#fq').addEventListener('input', drawFind); $('#fway').addEventListener('change', (e) => { $('#fok').disabled = !e.target.value; });
+$('#fok').onclick = () => { const w = $('#fw')?.value, names = [...picked].map((d) => DOCS[d].name).join(' and '); ui.close('find'); settle(finding, { docs: w?.startsWith('Part') ? [] : [...picked], text: `matched to ${names}${w ? `, ${w.toLowerCase()}` : ''}` }); $(`[data-undo="${finding.id}"]`)?.focus(); };
+/* ---- presses ---- */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.ok) { const l = line(d.ok), list = $$('[data-ok]:not(:disabled)'), next = list[list.indexOf(b) + 1]; settle(l, result(l)); (e.detail === 0 ? next : null)?.focus(); if (e.detail) $(`[data-undo="${l.id}"]`)?.focus({ preventScroll: true }); }
+  if (d.undo) { done.delete(d.undo); keep.delete(d.undo); const l = line(d.undo); swap(l); $(`[data-ok="${l.id}"]`)?.focus({ preventScroll: true }); ui.say('Undone'); }
+  if (d.find) openFind(d.find, line(d.find).doubt ? [] : line(d.find).docs);
+  if (d.change) { const l = line(d.change); choice[l.id] = { acc: l.acc }; l.doubt = 'pick'; swap(l); $(`[data-acc="${l.id}"]`)?.focus(); }
+  if (b.id === 'moreB') { const from = shown; shown += 20; draw(); $$('#pairs > li')[from]?.querySelector('[data-ok]')?.focus({ preventScroll: true }); }
+  if (b.id === 'bulk') { const went = LINES.filter((l) => !done.has(l.id) && !l.doubt); went.forEach((l) => done.set(l.id, { ...result(l) })); shown = 12; draw(); ui.toast(`${went.length} lines reconciled`, { action: 'Undo', onAction() { went.forEach((l) => done.delete(l.id)); draw(); } }); $('#pairs [data-ok]')?.focus({ preventScroll: true }); }
+  if ('undoall' in d) { LINES.forEach((l) => keep.add(l.id)); shown = 63; draw(); }
+});
+document.addEventListener('change', (e) => { const d = e.target.dataset, id = d.opt || d.acc || d.note; if (!id) return; if (d.opt) choice[id] = e.target.value; else choice[id] = { ...choice[id], [d.acc ? 'acc' : 'note']: e.target.value }; const ok = $(`[data-ok="${id}"]`); if (ok) ok.disabled = !ready(line(id)); });
+$('#tools .ui-tabs').addEventListener('ui:change', (e) => { view = e.detail.value; keep.clear(); shown = 12; draw(); });
+/* ---- demo states ---- */
+const start = (s) => { if (s === 'several') { draw(); openFind('b34', ['91', '94']); return; }
+  if (s === 'none') { LINES.filter((l) => !l.doubt).forEach((l) => done.set(l.id, result(l))); draw(); return; }
+  if (s === 'done') { LINES.forEach((l) => done.set(l.id, { docs: [], text: l.doubt ? 'checked by you' : result(l).text })); } draw(); };
+document.addEventListener('ui:state', (e) => { done.clear(); keep.clear(); start(e.detail.state); });
+</script>
+</body>
+</html>

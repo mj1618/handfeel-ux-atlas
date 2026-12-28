@@ -4,7 +4,7 @@
 Pick a free time with a named person, and they call you.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Sales, advice and anything that needs ten minutes of talking
 - Avoid when: The matter is urgent, or a one-line answer would do
@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Move it keeps the old time booked until the new one is confirmed, and says so, with Keep that time.
 - Cancel works at once and offers Undo.
 - No free time in two weeks: the days give way to the date of the first one, a colleague who is free sooner (and what they cannot do), and a message to the person.
-- Times are in the visitor’s own time zone, with a line that says so when it differs from the office’s.
+- Not in the demo: times are in the visitor’s own time zone, with a line that says so when it differs from the office’s.
 - If the call is missed, the person tries once more after ten minutes.
 - The emergency strip has the same place and words on every visit: who it is for, day and night, the number as a button, and what to do first if it is dangerous.
 
@@ -50,7 +50,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Just taken: the closest free time offered, details kept
 - Booked: confirmation in place of the choices
 - Moving: the old time is named above the days
-- Loading times: five grey days, the rest of the page works
+- Not in the demo, loading times: five grey days, the rest of the page works
 
 ## Keyboard
 
@@ -88,3 +88,12 @@ The person comes first in short, then the subject in one row, five days in one r
 - [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
 - [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: No calendar: the next few free times as large buttons, and more on request.
 - [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md): One card for each way to get in touch, with waiting time, hours and one button.
+
+## Tested by agents, not by people
+
+- Feel: Calm and exact. The button says the day and time, and the page ends with a promise from a named person.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 4.8 of 7
+- Easy: Fixing a call on a set day; Changing one’s mind: move keeps the old time, cancel can be undone; Booking with the keyboard alone, arrows inside a group and Tab between groups
+- Hard: Writing something or finding a branch; Six presses, too much for a small question
+- Still open: A phone number with an extension written in letters is refused.
+- Verdict: ship

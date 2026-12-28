@@ -4,19 +4,19 @@
 All your companies stay in a strip at the left, with a count of what is new in each.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Three to about ten workspaces that are all live at the same time, such as chat, support and inboxes.
 - Avoid when: People stay in one workspace for hours, or have more than ten. The strip costs width and shows only initials.
 - Gains: One press, always in the same place; You see where something new came in; Each one keeps the page you were on
-- Costs: 72 px of width on every page; Pictures alone are hard to tell apart; No good beyond about ten
+- Costs: 72 px of width on every page; Two letters are hard to tell apart until you hover or know them; On a phone it is a drawer, and the one press becomes two
 - Seen in: Slack, with the workspace switcher in the sidebar
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/workspace-rail.html (add `?state=switched`, `?state=nothing-new`, `?state=in-the-drawer`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/workspace-rail.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/workspace-rail-phone.jpg)
 
 ## Anatomy
 
-1. Strip at the far left, 72 px, full height: a square 40 px picture per company, a plus at the end.
+1. Strip at the far left, 72 px, full height: a square 40 px picture per company, a plus at the end. If two have the same initials, the town gives the second letter: NF and NG.
 2. Current one: a frame around the picture and a bar at the edge of the window.
 3. Count of new things on the corner of the picture, 99+ at most.
 4. Name and shortcut beside the picture on hover and on focus.
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Nothing new: no counts.
 - Switched: frame and bar move, the page of that company comes back.
 - Held: the picture lifts and the others make room.
+- In the drawer: every company as a row with name, town and count, and the menu of the current one below.
 
 ## Keyboard
 
@@ -52,7 +53,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-No strip on the page. The top bar shows the picture of the current company, with the count of all others. It opens a drawer with the strip and the menu side by side.
+No strip on the page. The top bar shows the picture, name and town of the current company, with the count of all others. The whole bar opens a drawer: a row of 52 px per company with its name, town and count, and below it the menu of the current one. The order is changed on a wide screen.
 
 ## Accessibility
 
@@ -63,11 +64,11 @@ No strip on the page. The top bar shows the picture of the current company, with
 ## Wording
 
 - The full name beside the picture, with the town when names are equal.
-- Let people add a picture. Two times NC is not enough.
+- Let people add a picture. Until then no two companies may show the same letters.
 
 ## The same job elsewhere
 
-- phone: Swipe right from the first tab, or press the picture, for a drawer with the strip.
+- phone: Press the name in the top bar for a drawer: companies with names and counts, then the menu.
 - tablet: The strip as it is, 72 px, with targets of 48 px.
 - desktop: The same strip in a desktop window, with the total on the app icon.
 
@@ -76,3 +77,12 @@ No strip on the page. The top bar shows the picture of the current company, with
 - [Workspace dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/short-list.md): Press the company name, pick another, and stay on the same page.
 - [Icon rail with second panel](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
 - [Closable document tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/open-documents.md) in Tabs: Each record you open gets a tab you can close, pin, move and reopen.
+
+## Tested by agents, not by people
+
+- Feel: Fastest for going back and forth: one press, and each company is as you left it. The letters need learning.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 6.2 of 7
+- Easy: One press on a wide screen; Counts show where something is new; Each company keeps its page and its draft
+- Hard: Two letters say little until you hover or know them; On a phone it is a drawer, no quicker than the dropdown
+- Still open: Real products should offer pictures: two letters stay weak even when they differ; The order cannot be changed on a phone
+- Verdict: ship-with-caveats

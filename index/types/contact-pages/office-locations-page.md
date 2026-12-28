@@ -4,9 +4,9 @@
 A list of branches with hours, phone and distance, next to a map.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
-- Best for: Shops, branches, clinics and branches that people visit
+- Best for: Shops, branches and clinics that people visit
 - Avoid when: Everything happens online, or there is one address
 - Gains: Which one, how far and open now are answered in one look; Hours for every place, holidays included, without a further page; Tells people when the nearest place is closed and which one is open
 - Costs: Hours of every place have to be kept true; Long page once there are more than about six places; People who only want to write have to go further down
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Result line under it: the nearest place, the distance by road, and whether it is open.
 4. List of places: number, name, distance, open or closed now, address, week hours with the days that differ in bold, what is there (parts counter, step-free), Directions and the phone number.
 5. Right: a map that stays in view, with numbered pins that match the list and a label saying open or closed.
-6. "Other ways to contact us" with phone, chat, call back and message in four columns.
+6. "Other ways to contact us" with phone (and the next day it is closed), chat, call back and message in four columns.
 
 ## Flow
 
@@ -36,11 +36,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Sorted by distance only. A closed place is not moved down, the line above says what is open.
 - Distances are by road, with one decimal under 20 miles.
 - The first half of a postcode is enough. Capitals and spaces do not matter.
-- Use my location asks for the location when it is pressed, never when the page opens. If it is refused, the postcode field stays as the way.
+- Use my location asks for the location when it is pressed, never when the page opens. The demo answers with a fixed place. If it is refused, the postcode field stays as the way.
 - A postcode outside the area says so and keeps the usual order. It does not show an empty page.
 - A holiday shows in the hours of every place it concerns from two weeks before, and disappears the day after.
 - Numbers belong to the places and do not change when the list is sorted, so that list and map always match.
-- From 7 places: ten at a time, filters for what is there, and an address of its own for each place.
+- Not in the demo: from 7 places, show ten at a time, with filters for what is there and a page of its own for each place.
 - A press on a phone number opens the dialler on a phone. On a computer it copies the number and says so.
 - The emergency strip has the same place and words on every visit: who it is for, day and night, the number as a button, and what to do first if it is dangerous.
 
@@ -52,7 +52,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Outside the area: says so, usual order
 - Not a postcode: the error under the field with an example
 - Holiday: the line under the title says which day it is and what opens first
-- Map did not load: the list works without it
+- Not in the demo, map did not load: the list works without it
 
 ## Keyboard
 
@@ -90,3 +90,12 @@ The list alone, with Show the map above it. The map opens in place, square, with
 - [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
 - [Opening hours and address first](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
 - [Contact form with details beside](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-form-with-details-beside.md): A short form on one side, with phone, email, hours and addresses beside it.
+
+## Tested by agents, not by people
+
+- Feel: Sure-footed for a visit, a detour for everything else.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 4.6 of 7
+- Easy: Finding the closest place and when it opens; Learning that the closest one is shut and which one is not; Matching list and map: the numbers stay with their places
+- Hard: Finding where to write; The page is long although there are only three places
+- Still open: Good as a page of its own, weak as the only contact page.
+- Verdict: ship

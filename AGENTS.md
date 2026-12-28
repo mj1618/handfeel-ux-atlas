@@ -21,7 +21,7 @@ node scripts/find.mjs --section auth
 node scripts/find.mjs table --app accounting
 ```
 
-Without a checkout, start at `https://mj1618.github.io/handfeel-ui-library/llms.txt`. It lists the types, and which of them a screen or a kind of app needs.
+Without a checkout, start at `https://mj1618.github.io/handfeel-ui-library/llms.txt`. It has one line per type. Which types a screen is made of, or a kind of app needs, is in `index/by-screen.md` and `index/by-app.md`.
 
 **Read one short page:** `index/types/<type>.md`. It has the job, how to choose, the comparison, a paragraph and pictures per option, and what usually goes wrong.
 
@@ -33,7 +33,9 @@ Without a checkout, start at `https://mj1618.github.io/handfeel-ui-library/llms.
 
 | Path | What |
 |---|---|
-| `llms.txt` | Entry point |
+| `llms.txt` | Entry point: one line per type |
+| `index/by-screen.md`, `index/by-app.md` | Which types a whole page is made of; which have options for a kind of app |
+| `index/specialist.md` | Versions for other devices, and the specialist and experimental components |
 | `index/types/<type>.md` | One type, short: choose here |
 | `index/types/<type>/<option>.md` | The full behaviour of one option |
 | `index/catalog.jsonl` | One line per option (`"kind":"web"`) and per component (`"kind":"component"`), with synonyms. Grep this |

@@ -104,8 +104,7 @@ function lists() {
   $('#p-skip').innerHTML = `<ul class="rows">${skipped.map(([n, i, why]) => `<li class="plain"><span class="ui-two"><span>${esc(n)}</span><small>${i}</small></span><span class="ui-muted">${why}</span></li>`).join('')}</ul>`;
 }
 function leaveOut(r) {
-  const list = open().filter((x) => !x.el.hidden), next = list[list.indexOf(r) + 1] ?? list[list.indexOf(r) - 1];
-  r.state = 'out'; const entry = [r.name, `INV-${r.inv}`, 'Left out by you']; skipped.push(entry); paint(r); count(); lists(); r.el.hidden = true;
+  r.state = 'out'; const entry = [r.name, `INV-${r.inv}`, 'Left out by you']; skipped.push(entry); paint(r); count(); lists(); r.el.hidden = true; const list = open().filter((x) => !x.el.hidden), next = list.find((x) => fails.indexOf(x) > fails.indexOf(r)) ?? list.at(-1);
   (next ? $('.row__end button', next.el) : $('#t')).focus({ preventScroll: true });
   ui.toast(`${r.name} left out`, { action: 'Undo', onAction() { r.state = 'bad'; skipped.splice(skipped.indexOf(entry), 1); paint(r); count(); lists(); $('input', r.el).focus(); } });
 }

@@ -162,7 +162,7 @@
     $('#list').innerHTML = groups.filter(([, l]) => l.length).map(([g, l]) => `<section><h2>${g}<span>${l.length}</span></h2>${l.map((t) => `<button class="l" data-act="sheet" data-v="${t.id}" data-k="l-${t.id}"><b>${h(t.title)}</b>${clash(t) ? `<small class="clash">Dates clash with “${h(clash(t).title)}”</small>` : ready(t) ? `<small${t === w ? ' class="holds"' : ''}>${h(full(t.who))}${held(t.id) ? `, ${held(t.id)} wait for it` : ''}</small>` : t.done ? `<small>${h(full(t.who))}</small>` : `<small>Waits for ${h(waits(t).map((x) => x.title).join(' and '))}</small>`}${icon('chevron-right', 'sm')}</button>`).join('')}</section>`).join('');
     map();
   }
-  function change(text, fn) { const was = JSON.stringify(tasks); fn(); paint(); toast(text, { action: 'Undo', onAction: () => { tasks = JSON.parse(was); paint(); }, ms: 8000 }); }
+  function change(text, fn) { const was = JSON.stringify(tasks), at = on; fn(); paint(); toast(text, { action: 'Undo', onAction: () => { tasks = JSON.parse(was); on = at; paint(); }, ms: 8000 }); }
   function finish(id) { const t = get(id), free = next(id).filter((x) => !x.done && waits(x).length === 1); change(free.length ? `Done. ${free.map((x) => `${first(x.who)} ${x.who === ME ? 'are' : 'is'} told: ${x.title}`).join('. ')}` : 'Done', () => { t.done = true; free.forEach((x) => { x.told = true; }); }); if (free.length) { on = free[0].id; paint(); } }
   MENU.due = () => dayItems(get(on).due).replace(/<button[^>]*data-act="due" data-v="">.*?<\/button>/s, '');
   /* a task that already waits for this one cannot be added: that would go in a circle */
@@ -175,7 +175,7 @@
     if (a === 'reopen') change('Open again', () => { t.done = false; });
     if (a === 'after') change(`It now waits for “${get(v).title}”`, () => { t.after.push(v); });
     if (a === 'cut') change(`It no longer waits for “${get(v).title}”`, () => { t.after = t.after.filter((x) => x !== v); });
-    if (a === 'due') change(`Due ${when(v)}`, () => { t.due = v; });
+    if (a === 'due') change(`Due ${when(v).replace(/^To/, 'to')}`, () => { t.due = v; });
     if (a === 'pick-day') pickDay($$('[data-k="due"]').find((x) => x.offsetParent), t.due, (d) => change(`Due ${when(d)}`, () => { t.due = d; }));
     if (a === 'later') { const d = plus(7, clash(t).due); change(`Moved to ${day(d)}`, () => { t.due = d; }); }
     if (a === 'ask') { const w = get(v); $('#ask-h').textContent = `Ask ${full(w.who)}`; $('#ask-t').value = `Hello ${first(w.who)}, how is it going with “${w.title}”? ${held(v)} tasks wait for it, and we want to open on ${day(get('open').due)}. Can I help?`; $('#ask').dataset.who = w.who; ui.open('ask', b); }

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contextual help on an order</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the shop around it: the same in every option of this type ---- */
+  body { background: var(--surface); --lift: 0px; } main { outline: 0; } h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: 0; }
+  .skip { position: fixed; left: 8px; top: 8px; z-index: 40; translate: 0 -64px; } .skip:focus { translate: 0; }
+  .shop { display: flex; align-items: center; gap: var(--sp-1); min-height: 60px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .shop__brand { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-right: var(--sp-4); color: var(--text); font-weight: var(--fw-strong); text-decoration: none; }
+  .shop nav { display: flex; flex: 1; min-width: 0; } .shop nav a { display: flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--text-muted); text-decoration: none; } .shop nav a:hover, .shop nav a[aria-current] { color: var(--text); } .shop nav a[aria-current] { font-weight: var(--fw-medium); box-shadow: inset 0 -2px 0 var(--text); }
+  .page { max-width: 1216px; padding: var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .page h2 { margin: 0 0 var(--sp-4); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .page .lead { margin: 4px 0 0; color: var(--text-muted); }
+  .title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .two { display: grid; grid-template-columns: minmax(0, 732px) minmax(0, 260px); gap: var(--sp-10); align-items: start; } .two > * { display: grid; gap: var(--sp-8); min-width: 0; }
+  .goods { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .goods li { display: flex; align-items: center; gap: var(--sp-4); padding: 12px 0; border-bottom: 1px solid var(--line); } .goods li > .ui-two { flex: 1; } .goods .ui-two { min-width: 0; }
+  .goods .ui-two a { padding-block: 3px; color: inherit; font-weight: var(--fw-medium); text-decoration: none; } .goods .ui-two a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .pic { display: grid; place-items: center; border-radius: var(--r-md); background: var(--surface-2); } .pic svg { width: 100%; height: auto; } .goods .pic { flex: none; width: 64px; height: 56px; }
+  .pic .a { fill: color-mix(in oklab, var(--text) 72%, var(--surface-2)); } .pic .b { fill: color-mix(in oklab, var(--text) 48%, var(--surface-2)); } .pic .c { fill: color-mix(in oklab, var(--text) 24%, var(--surface-2)); } .pic .d { fill: var(--surface); } .pic .l { fill: none; stroke: color-mix(in oklab, var(--text) 72%, var(--surface-2)); stroke-width: 5; stroke-linecap: round; }
+  .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 44%), 1fr)); gap: var(--sp-6) var(--sp-5); margin: 0; padding: 0; list-style: none; max-width: 800px; } .shelf a { display: grid; gap: 4px; color: inherit; text-decoration: none; } .shelf .pic { padding: 12px 20px; margin-bottom: 4px; } .shelf a:hover b { text-decoration: underline; text-underline-offset: 3px; } .shelf b { font-weight: var(--fw-medium); }
+  .product { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 340px); gap: var(--sp-8); align-items: start; } .product > .pic { padding: 32px; } .product > div:last-child { display: grid; gap: var(--sp-4); } .product p { margin: 0; } .price { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .foot { max-width: 1216px; margin-top: var(--sp-4); padding: var(--sp-5) var(--sp-8) 104px; display: flex; flex-wrap: wrap; gap: 0 var(--sp-5); border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); } .foot button, .foot span { display: inline-flex; align-items: center; min-height: 32px; } .foot button { padding: 0; border: 0; background: none; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; }
+  .basket { width: min(320px, calc(100vw - 16px)); } .basket h2 { margin: 0 0 8px; font-size: var(--fs-14); } .basket p { margin: 0; }
+  .ui-toasts { inset: auto auto 24px 24px; }
+  @media (max-width: 1000px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } }
+  @media (max-width: 640px) {
+    .ui-toasts { inset: 64px 16px auto; } .shop { padding: 0 var(--sp-2) 0 var(--sp-4); min-height: 56px; } .shop__brand { margin-right: var(--sp-1); } .shop__brand span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .page { padding: var(--sp-5) var(--sp-4); gap: var(--sp-6); } .page h1 { font-size: 22px; line-height: 28px; } .foot { margin-inline: 0; padding-inline: var(--sp-4); } .foot button, .foot span { min-height: 44px; } .goods li { gap: var(--sp-3); }
+    .product { grid-template-columns: minmax(0, 1fr); } .product > .pic { padding: 8px 64px; } .buy { position: sticky; bottom: 0; z-index: 4; margin: 0 calc(-1 * var(--sp-4)); padding: 10px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); } .buy .ui-btn { width: 100%; }
+  }
+  /* ---- messages ---- */
+  .log { display: flex; flex-direction: column; gap: 4px; min-width: 0; outline: 0; }
+  .msg { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 8px; align-items: end; max-width: 92%; } .msg > .ui-avatar { width: 28px; height: 28px; font-size: 11px; } .msg > div { display: grid; justify-items: start; min-width: 0; } .msg .ui-bubble { max-width: 100%; } .msg.is-more > .ui-avatar { visibility: hidden; }
+  .msg > .ui-chat__meta { grid-column: 2; margin: 2px 0 10px 2px; } .msg.is-more > .ui-chat__meta { display: none; }
+  .msg--me { align-self: flex-end; grid-template-columns: minmax(0, 1fr); justify-items: end; max-width: 84%; } .msg--me .ui-bubble { white-space: pre-wrap; } .msg--me > .ui-chat__meta { grid-column: 1; margin: 2px 2px 10px 0; }
+  .msg--bot .ui-bubble { background: var(--surface); border: 1px solid var(--line-press); }
+  .msg .ui-bubble a { color: inherit; } .unsent { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 0 6px; color: var(--bad); }
+  .note { align-self: center; margin: 8px 0 12px; max-width: 34ch; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-align: center; text-wrap: balance; }
+  .dots { display: inline-flex; gap: 4px; padding: 5px 0; } .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--text-muted); animation: dot 1.2s infinite; } .dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; } @keyframes dot { 0%, 60%, 100% { translate: 0; } 30% { translate: 0 -4px; } } @media (prefers-reduced-motion: reduce) { .dots i { animation: none; } }
+  .picked { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 4px 4px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-size: var(--fs-13); } .picked span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ask { margin: 0; padding: var(--sp-3); border-top: 1px solid var(--line); display: grid; gap: 8px; } .ask__box { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: 2px; padding: 3px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); } .ask__box:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .ask textarea { display: block; width: 100%; height: 36px; max-height: 132px; padding: 8px 4px; border: 0; outline: 0; background: none; color: var(--text); font: inherit; line-height: 20px; resize: none; } .ask textarea::placeholder { color: var(--text-muted); opacity: 1; } .ask .ui-btn--icon { border-radius: 9px; }
+  @media (max-width: 640px), (pointer: coarse) { .ask textarea { height: 44px; padding-block: 12px; font-size: 16px; } }
+  /* ---- this option ---- */
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: var(--sp-4); } .page .top h2 { margin: 0; }
+  .aid { margin: 0 0 var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .goods .aid { margin: 0; flex: 1 1 100%; } .goods li { flex-wrap: wrap; } .aid > * { padding: var(--sp-4) var(--sp-5); } .aid > * + * { border-top: 1px solid var(--line); }
+  .aid__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px; padding-right: 10px; } .aid h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); outline: 0; } .aid p { margin: 0; } .aid > ul { margin: 0; padding: 6px; list-style: none; } .aid > ul button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 8px 14px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .aid > ul button:hover { background: var(--wash-1); } .aid > ul .ui-icon { color: var(--text-muted); }
+  .chose { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 8px; padding-right: 10px; } .ways { display: grid; gap: var(--sp-4); } .ways .ui-choices { margin: 0; } .ways > .ui-row { flex-wrap: wrap; } .ways .ui-choice__text b { font-weight: var(--fw-medium); }
+  .aid .log { max-height: 320px; overflow-y: auto; } .aid .ask { padding: var(--sp-3); } .made { margin: 0 0 var(--sp-6); padding: var(--sp-4) var(--sp-5); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .goods .made { flex: 1 1 100%; margin: 0; } .made > div { flex: 1 1 200px; } .made p { margin: 0; } .made > .ui-icon { flex: none; align-self: flex-start; color: var(--good); } .aid .log:empty { display: none; } .made b { outline: 0; }
+  .others { margin: var(--sp-6) 0 0; } @media (max-width: 640px) { .aid > *, .made { padding-inline: var(--sp-4); } .ways .ui-btn--primary { width: 100%; } .others a { display: inline-flex; align-items: center; min-height: 44px; } }
+</style>
+</head>
+<body>
+<a class="ui-btn skip" href="#page">Skip to the page</a>
+<header class="shop"><a class="shop__brand" href="#shop" data-go="shop"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><span>Harbour Home</span></a><nav aria-label="Shop"><a href="#shop" data-go="shop">Cookware</a><a href="#order" data-go="order">Your order</a></nav><button class="ui-btn ui-btn--ghost" id="basket-b" data-ui-popover="basket" data-ui-align="end" aria-label="Basket, 0 items"><i data-ui-icon="cart"></i><span class="ui-count" id="basket-n" hidden></span></button></header>
+<div class="ui-popover basket" id="basket" popover></div>
+<main id="page" class="page" tabindex="-1"></main>
+<footer class="foot"><span>Harbour Home, open 9 am to 6 pm, Monday to Saturday</span><button type="button" data-chat>Help with your order</button></footer>
+<!-- the help opens inside the order, so there is nothing else here -->
+<script>
+  /* ---- the shop: Harbour Home, kitchen equipment. The same in every option of this type. ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ico = (n, s) => `${ui.icon(n, s)}`;
+  const phone = matchMedia('(max-width: 640px)'), finger = matchMedia('(pointer: coarse)');
+  const ME = { name: 'Priya Raghunathan', mail: 'priya@pellrowe.example' };
+  const draw = (inner) => `<span class="pic" aria-hidden="true"><svg viewBox="0 0 160 110">${inner}</svg></span>`;
+  const PRODUCTS = [
+    { id: 'casserole', name: 'Cast iron casserole, 4.7 litres', price: 189, about: 'Enamelled inside and out. For every hob, induction too, and the oven up to 250 °C.', pic: draw('<rect class="a" x="72" y="20" width="16" height="9" rx="3"/><path class="b" d="M34 46q46-34 92 0v5H34z"/><path class="a" d="M36 54h88v28a14 14 0 0 1-14 14H50a14 14 0 0 1-14-14zM22 58h14v11H22zM124 58h14v11h-14z"/>') },
+    { id: 'pan', name: 'Frying pan, 28 cm', price: 94, about: 'Carbon steel, 1.9 kg. Needs a little oil after washing.', pic: draw('<ellipse class="a" cx="62" cy="55" rx="44" ry="40"/><ellipse class="b" cx="62" cy="55" rx="34" ry="30"/><rect class="a" x="100" y="50" width="54" height="10" rx="5"/>') },
+    { id: 'kettle', name: 'Stove-top kettle, 1.6 litres', price: 69, about: 'Stainless steel with a whistle. For gas and induction.', pic: draw('<path class="l" d="M52 44q28-46 56 0"/><path class="b" d="M44 96q-6-52 36-52t36 52z"/><path class="a" d="M112 62l22-12 4 7-22 22zM40 92h80v6H40zM74 38h12v7H74z"/>') },
+    { id: 'board', name: 'Oak bread board', price: 48, about: 'One piece of oak, 42 by 24 cm, oiled.', pic: draw('<rect class="c" x="22" y="22" width="96" height="66" rx="8"/><rect class="c" x="112" y="44" width="34" height="22" rx="11"/><circle class="d" cx="135" cy="55" r="5"/><path class="b" d="M32 38h70v3H32zM32 54h58v3H32zM32 70h74v3H32z"/>') },
+    { id: 'towels', name: 'Linen tea towels, set of 3', price: 34, about: 'Washed linen, 50 by 70 cm. Softer with every wash.', pic: draw('<rect class="c" x="30" y="66" width="100" height="24" rx="6"/><rect class="b" x="34" y="44" width="92" height="22" rx="6"/><rect class="c" x="38" y="22" width="84" height="22" rx="6"/><path class="a" d="M50 22h5v22h-5zM60 22h5v22h-5zM50 66h5v24h-5zM60 66h5v24h-5z"/>') },
+    { id: 'mugs', name: 'Enamel mugs, set of 4', price: 52, about: '350 ml each. For the dishwasher and the campfire.', pic: draw('<path class="l" d="M104 46q26 0 22 20-4 16-24 16"/><path class="b" d="M46 30h60v54a10 10 0 0 1-10 10H56a10 10 0 0 1-10-10z"/><rect class="a" x="42" y="25" width="68" height="8" rx="4"/>') },
+  ];
+  const product = (id) => PRODUCTS.find((p) => p.id === id);
+  const NAMES = { order: 'Order 4182', shop: 'Cookware' };
+  const shop = { page: 'order', basket: {}, orderTop: '', title() { return NAMES[shop.page] || product(shop.page).name; } };
+  const goods = (extra = () => '') => `<ul class="goods">${['casserole', 'towels'].map((id) => { const p = product(id); return `<li>${p.pic}<span class="ui-two ui-two--wrap"><a href="#${id}" data-go="${id}">${p.name}</a><small>1 at ${ui.money(p.price)}</small></span>${extra(id)}<span class="ui-num">${ui.money(p.price)}</span></li>`; }).join('')}</ul>`;
+  const PAGES = {
+    order: () => `<header><div class="title"><h1 tabindex="-1">Order 4182</h1><span class="ui-badge ui-badge--warn">Late</span></div><p class="lead">Placed Friday 18 December. ${ui.money(223)} paid by card ending 4471.</p></header>
+      <div class="two"><div>${shop.orderTop}
+        <section aria-labelledby="where"><h2 id="where">Was due Thursday 24 December</h2><ol class="ui-timeline"><li class="is-done"><span>Packed</span><time>Fri 18 Dec, 3:05 pm</time></li><li class="is-done"><span>With the courier</span><time>Mon 21 Dec, 9:40 am</time></li><li class="is-now"><b>Scanned in Sydney West</b><time>Sun 27 Dec, 6:12 am</time></li><li class="is-next"><span>At your door</span></li></ol></section>
+        <section aria-labelledby="what"><h2 id="what">In this parcel</h2>${goods()}</section></div>
+        <aside>${shop.orderTop ? '' : '<section><h2>Delivery</h2><p style="margin:0">Priya Raghunathan<br>14 Pellrowe Lane<br>Marrickville NSW 2204</p></section>'}<section><h2>Paid</h2><dl class="ui-totals"><dt>Goods</dt><dd>223.00</dd><dt>Delivery</dt><dd>0.00</dd><div class="ui-totals__sum"><dt>Total AUD</dt><dd>223.00</dd></div></dl></section></aside></div>`,
+    shop: () => `<header><h1 tabindex="-1">Cookware</h1><p class="lead">Free delivery from $80.</p></header><ul class="shelf">${PRODUCTS.map((p) => `<li><a href="#${p.id}" data-go="${p.id}">${p.pic}<b>${p.name}</b><span class="ui-num">${ui.money(p.price)}</span></a></li>`).join('')}</ul>`,
+    product: (p) => `<div class="product">${p.pic}<div><header><h1 tabindex="-1">${p.name}</h1></header><p class="price ui-num">${ui.money(p.price)}</p><p>${p.about}</p><div class="buy"><button class="ui-btn ui-btn--primary ui-btn--lg" data-buy="${p.id}">Add to basket</button></div><p class="ui-muted">In stock. With you in 3 to 5 working days, and you have 30 days to send it back.</p></div></div>`,
+  };
+  function go(id, focus) {
+    shop.page = id; const p = product(id); $('#page').innerHTML = p ? PAGES.product(p) : PAGES[id]();
+    $$('.shop nav a').forEach((a) => a.dataset.go === id || (p && a.dataset.go === 'shop') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    if (focus) { scrollTo(0, 0); $('h1').focus({ preventScroll: true }); } lift(); ui.emit(document, 'shop:page');
+  }
+  /* What sits at the bottom of the screen pushes the chat button up, so it never covers it */
+  function lift() { const bars = [$('#cookies:not([hidden])'), phone.matches ? $('.buy') : null].filter(Boolean); document.body.style.setProperty('--lift', `${Math.max(0, ...bars.map((b) => b.offsetHeight))}px`); }
+  addEventListener('resize', lift);
+  function basket() { const ids = Object.keys(shop.basket), n = ids.reduce((s, id) => s + shop.basket[id], 0); $('#basket-n').hidden = !n; $('#basket-n').textContent = n; $('#basket-b').setAttribute('aria-label', `Basket, ${n} ${n === 1 ? 'item' : 'items'}`);
+    $('#basket').innerHTML = `<h2>Basket</h2>${n ? `<dl class="ui-totals">${ids.map((id) => `<dt>${shop.basket[id]} × ${product(id).name}</dt><dd>${ui.money(product(id).price * shop.basket[id], '')}</dd>`).join('')}<div class="ui-totals__sum"><dt>Total AUD</dt><dd>${ui.money(ids.reduce((s, id) => s + product(id).price * shop.basket[id], 0), '')}</dd></div></dl>` : '<p class="ui-muted">Nothing in it yet.</p>'}`; }
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('[data-go]'), buy = e.target.closest('[data-buy]');
+    if (link) { e.preventDefault(); go(link.dataset.go, true); }
+    if (buy) { const id = buy.dataset.buy; shop.basket[id] = (shop.basket[id] || 0) + 1; basket(); ui.toast(`${product(id).name} is in your basket`, { kind: 'good' }); }
+  });
+  /* Everything that answers later goes through here, so a change of state can stop it */
+  let waits = []; const later = (ms, fn) => waits.push(setTimeout(fn, ms)), stopAll = () => { waits.forEach(clearTimeout); waits = []; };
+  const t0 = performance.now(), clock = () => { const m = 16 + Math.floor((performance.now() - t0) / 60000); return `${2 + Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')} pm`; };
+  /* ---- messages: { who: 'me' | 'team' | 'bot' | 'note' | 'node', text or html, time } ---- */
+  const WHO = { team: { name: 'Malik', face: '<span class="ui-avatar ui-avatar--5" aria-hidden="true">MO</span>' }, bot: { name: 'Assistant, automated', face: `<span class="ui-avatar ui-avatar--square" aria-hidden="true">${ico('bolt', 'sm')}</span>` } };
+  function Talk(log, box) {
+    let list = [], typing = null;
+    const end = () => { box.scrollTop = box.scrollHeight; };
+    const make = (m) => {
+      if (m.who === 'node') return m.node;
+      const el = document.createElement(m.who === 'note' ? 'p' : 'div');
+      if (m.who === 'note') { el.className = 'note'; el.innerHTML = m.html || esc(m.text); return el; }
+      const w = WHO[m.who]; el.className = `msg msg--${m.who}`;
+      const file = m.file ? `<span class="ui-bubble ui-bubble--me ui-row" style="margin-bottom:4px">${ico('paperclip', 'sm')}${esc(m.file)}</span>` : '', words = m.html || esc(m.text || '');
+      const text = words ? `<div class="ui-bubble${m.who === 'me' ? ' ui-bubble--me' : ''}"><span class="ui-sr">${w ? w.name : 'You'}: </span>${words}</div>` : '';
+      el.innerHTML = w ? `${w.face}<div>${text}</div><span class="ui-chat__meta">${w.name}, ${m.time}</span>` : `${file}${text}<span class="ui-chat__meta">${m.failed ? `<span class="unsent">Not sent, no connection.<button class="ui-btn ui-btn--sm" type="button" data-again>Try again</button></span>` : `${m.read ? 'Read' : 'Sent'} ${m.time}`}</span>`;
+      return el;
+    };
+    const show = (m) => { const last = [...log.children].filter((n) => n !== typing).pop(); if (last && m.who !== 'node' && m.who !== 'note' && last.classList.contains(`msg--${m.who}`) && !last.querySelector('.unsent')) last.classList.add('is-more'); m.el = make(m); typing ? typing.before(m.el) : log.append(m.el); };
+    const self = {
+      get list() { return list; },
+      load(messages) { list = messages; typing = null; log.textContent = ''; list.forEach(show); end(); },
+      add(m) { m.time ||= clock(); list.push(m); show(m); end(); return m; },
+      redraw(m) { const el = make(m); m.el.replaceWith(el); m.el = el; },
+      read() { list.filter((m) => m.who === 'me' && !m.failed && !m.read).forEach((m) => { m.read = true; self.redraw(m); }); [...log.querySelectorAll('.msg--me')].forEach((el) => { if (el.nextElementSibling?.classList.contains('msg--me')) el.classList.add('is-more'); }); },
+      typing(who) { self.still(); typing = document.createElement('div'); typing.className = `msg msg--${who}`; typing.innerHTML = `${WHO[who].face}<div><div class="ui-bubble"><span class="ui-sr">${WHO[who].name} is writing</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div></div>`; log.append(typing); end(); },
+      still() { typing?.remove(); typing = null; },
+      end,
+    };
+    return self;
+  }
+  const askBox = (label) => `<div class="ask__file" hidden></div><div class="ask__box"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-attach aria-label="Add a photo or file">${ico('paperclip')}</button><textarea rows="1" aria-label="${label}" placeholder="${label}"></textarea><button class="ui-btn ui-btn--primary ui-btn--icon" data-send aria-label="Send" disabled>${ico('arrow-up')}</button></div><input type="file" hidden aria-label="Photo or file">`;
+  function bindAsk(form, label, onSend) {
+    form.innerHTML = askBox(label); const area = $('textarea', form), send = $('[data-send]', form), pick = $('input', form), chip = $('.ask__file', form); let file = '';
+    const fit = () => { area.style.height = ''; if (area.scrollHeight > area.clientHeight + 1) area.style.height = `${Math.min(area.scrollHeight, 132)}px`; send.disabled = !area.value.trim() && !file; };
+    const hold = (name) => { file = name; chip.hidden = !name; chip.innerHTML = name ? `<span class="picked"><span>${esc(name)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" aria-label="Remove ${esc(name)}">${ico('x', 'sm')}</button></span>` : ''; fit(); };
+    area.oninput = fit; area.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !finger.matches) { e.preventDefault(); form.requestSubmit(); } };
+    $('[data-attach]', form).onclick = () => pick.click(); pick.onchange = () => { const f = pick.files[0]; pick.value = ''; if (!f) return; if (f.size > 10e6) return ui.toast('Files can be up to 10 MB', { kind: 'bad' }); hold(f.name); area.focus(); }; chip.onclick = (e) => { if (e.target.closest('button')) { hold(''); area.focus(); } };
+    form.onsubmit = (e) => { e.preventDefault(); const text = area.value.trim(); if (!text && !file) return area.focus(); const f = file; area.value = ''; hold(''); onSend(text, f); area.focus(); };
+    return { area, focus() { area.focus(); }, set(text) { area.value = text; fit(); } };
+  }
+  /* What Malik answers. A real product has a person here. */
+  const QUESTION = 'Hi, order 4182 was due on Thursday and it is still not here. Will it come before New Year’s Eve?';
+  const SORRY = 'Hello Priya, I am sorry about that. Your parcel went onto the wrong truck on Thursday. It was scanned in Sydney West yesterday, and the courier now expects to deliver it on Wednesday 30 December.';
+  const PROMISE = 'If it is not there by 6 pm on Wednesday, I will send you a new casserole by express. You do not have to ask again.';
+  function answer(text) {
+    if (/refund|cancel|money back/i.test(text)) return ['Yes, that is possible. If I stop the parcel now, the $223.00 is back on your card within 5 working days. Shall I stop it, or wait until Wednesday?'];
+    if (/replace|another one|new one|send again/i.test(text)) return ['I can send a new casserole by express today. It would arrive on Thursday 31 December, so later than the parcel that is on its way. I would wait for Wednesday.'];
+    if (/how long|delivery (take|time|cost)|postage/i.test(text)) return ['Delivery takes 3 to 5 working days and is free from $80. An order placed today is with you by Tuesday 5 January.'];
+    if (/induction|hob|oven/i.test(text)) return ['Yes, the casserole works on every hob, induction too, and in the oven up to 250 °C.'];
+    if (/address|locker|neighbour|work/i.test(text)) return ['I can still change that until tomorrow at noon. Which address should it go to?'];
+    if (/thank|great|perfect|^ok\b|fine/i.test(text)) return ['You are welcome. I keep an eye on the parcel until it is with you.'];
+    if (shop.guest && /order|parcel/i.test(text)) return ['I can look that up. What is the order number, and the postcode it goes to?'];
+    if (/question about/i.test(text)) return ['Of course. What would you like to know about it?'];
+    if (/4182|late|due|arrive|where|deliver|parcel|come|order/i.test(text)) return [SORRY, PROMISE];
+    return ['Let me check that with the warehouse. I will answer here, and by email if you have left by then.'];
+  }
+  /* ---- this option ---- */
+  /* ---- what can be wrong, what we can do about it. Only what fits the state of the parcel is offered ---- */
+  const REFUND = (id) => ui.money(id === 'parcel' ? 223 : product(id).price);
+  const WAYS = {
+    late: { title: 'It has not arrived', fact: 'It went onto the wrong truck on Thursday. The last scan was yesterday, and the courier now expects Wednesday 30 December.', ways: [['wait', 'Wait for it', 'Expected Wednesday 30 December. If it is not there by 6 pm, we send a new one by express, and you do not have to ask.', 'Wait for it', 'We watch this parcel for you', 'Expected Wednesday 30 December. If it is not there by 6 pm, a new one leaves by express.'], ['new', 'Send a new one by express', 'Arrives Thursday 31 December. The late parcel goes back to us.', 'Send a new one', 'A new parcel leaves today by express', 'It arrives on Thursday 31 December. The late one goes back to us.'], ['money', 'Stop it and give the money back', '$223.00 on the card ending 4471, within 5 working days.', 'Refund $223.00', '$223.00 is on its way to your card', 'On the card ending 4471 within 5 working days. The parcel goes back to us.']] },
+    address: { title: 'It should go to another address', fact: 'The van leaves on Wednesday morning, so this can change until tomorrow at noon.', ways: [['locker', 'Parcel locker, Marrickville Station', 'Tuesday 29 December, from 4 pm. The code comes by text message.', 'Send it to the locker', 'It goes to the parcel locker', 'Marrickville Station, Tuesday 29 December from 4 pm. The code comes by text message.'], ['shop', 'Our shop in Newtown', 'Thursday 31 December, from 10 am.', 'Send it to the shop', 'It goes to our shop in Newtown', 'Ready on Thursday 31 December from 10 am.']] },
+    cancel: { title: 'I do not want it any more', fact: 'The parcel is on its way, and we can still stop it.', ways: [['money', 'Stop it and give the money back', '$223.00 on the card ending 4471, within 5 working days.', 'Refund $223.00', '$223.00 is on its way to your card', 'On the card ending 4471 within 5 working days. The parcel goes back to us.']] },
+    broken: { title: 'It is broken', photo: true, fact: 'Keep or throw away the broken one, we do not need it back.', ways: 'item' }, wrong: { title: 'It is not what I ordered', photo: true, fact: 'Keep the wrong one until ours arrives. We send a label for it.', ways: 'item' }, missing: { title: 'It was not in the parcel', fact: 'The parcel weighed as much as it should, so please look in the packing paper once more.', ways: 'item' },
+    back: { title: 'I want to return it', fact: 'You can until Friday 1 January, 30 days after delivery.', ways: [['label', 'Print a label', 'Take the parcel to any post office.', 'Get the label', 'Your return label is ready', 'It is also in your email. The refund follows within 5 working days of the item reaching us.'], ['code', 'Show a code instead', 'The post office prints the label for you.', 'Get the code', 'Your return code is H4096-R', 'Show it at the post office. It is also in your email.']] },
+  };
+  const waysOf = (w, id) => w.ways !== 'item' ? w.ways : [['new', 'Send me a new one', 'Arrives Tuesday 5 January, no charge.', 'Send a new one', 'A new one is on its way', 'It arrives on Tuesday 5 January.'], ['money', 'Give me the money back', `${REFUND(id)} on the card ending 4471, within 5 working days.`, `Refund ${REFUND(id)}`, `${REFUND(id)} is on its way to your card`, 'On the card ending 4471 within 5 working days.']];
+  const FITS = { parcel: ['late', 'address', 'cancel'], mugs: ['broken', 'wrong', 'missing', 'back'], pan: ['broken', 'wrong', 'missing', 'back'] };
+  let help = { on: '', step: '', why: '', way: 0, photo: '' }, made = {}, talk, stage = null;
+
+  NAMES.past = 'Order 4096'; $('.shop nav a:last-child').textContent = 'Your orders';
+  const slot = (id) => `<div data-slot="${id}" style="display:contents"></div>`, btn = (id, what) => `<button class="ui-btn ui-btn--sm" data-help="${id}" aria-expanded="false" aria-label="Get help with ${what}">Get help</button>`;
+  const side = (sum) => `<aside><section><h2>Delivery</h2><p style="margin:0">Priya Raghunathan<br>14 Pellrowe Lane<br>Marrickville NSW 2204</p></section><section><h2>Paid</h2><dl class="ui-totals"><dt>Goods</dt><dd>${sum}</dd><dt>Delivery</dt><dd>0.00</dd><div class="ui-totals__sum"><dt>Total AUD</dt><dd>${sum}</dd></div></dl></section></aside>`;
+  PAGES.order = () => `<header><div class="title"><h1 tabindex="-1">Order 4182</h1><span class="ui-badge ui-badge--warn">Late</span></div><p class="lead">Placed Friday 18 December. $223.00 paid by card ending 4471.</p></header><div class="two"><div><section aria-labelledby="where"><div class="top"><h2 id="where">Was due Thursday 24 December</h2>${btn('parcel', 'this parcel')}</div>${slot('parcel')}<ol class="ui-timeline"><li class="is-done"><span>Packed</span><time>Fri 18 Dec, 3:05 pm</time></li><li class="is-done"><span>With the courier</span><time>Mon 21 Dec, 9:40 am</time></li><li class="is-now"><b>Scanned in Sydney West</b><time>Sun 27 Dec, 6:12 am</time></li><li class="is-next"><span>At your door</span></li></ol></section><section aria-labelledby="what"><h2 id="what">In this parcel</h2>${goods()}<p class="others"><a class="ui-link" href="#past" data-go="past">Order 4096, delivered 2 December</a></p></section></div>${side('223.00')}</div>`;
+  PAGES.past = () => `<header><div class="title"><h1 tabindex="-1">Order 4096</h1><span class="ui-badge">Delivered</span></div><p class="lead">Placed Friday 27 November. $146.00 paid by card ending 4471.</p></header><div class="two"><div><section aria-labelledby="what"><h2 id="what">Delivered Wednesday 2 December, 11:20 am</h2><ul class="goods">${['mugs', 'pan'].map((id) => { const p = product(id); return `<li>${p.pic}<span class="ui-two ui-two--wrap"><a href="#${id}" data-go="${id}">${p.name}</a><small>${ui.money(p.price)}</small></span>${btn(id, p.name)}${slot(id)}</li>`; }).join('')}</ul><p class="others"><a class="ui-link" href="#order" data-go="order">Order 4182, late</a></p></section></div>${side('146.00')}</div>`;
+
+  function draw2(focus) {
+    $$('[data-slot]').forEach((s) => { const id = s.dataset.slot, b = $(`[data-help="${id}"]`), on = help.on === id; b.setAttribute('aria-expanded', on); b.hidden = !!made[id]; if (!on) { s.innerHTML = made[id] ? `<div class="made" role="group" aria-label="Agreed">${ico('check-circle')}<div><p><b tabindex="-1">${made[id].title}</b></p><p class="ui-muted">${made[id].text}</p></div><button class="ui-btn ui-btn--sm" data-undo="${id}">Undo</button><button class="ui-btn ui-btn--sm" data-ask="${id}">Ask about this</button></div>` : ''; return; }
+      const name = id === 'parcel' ? 'this parcel' : id === 'mugs' ? 'the mugs' : 'the frying pan', w = WAYS[help.why];
+      const top = `<div class="aid__head"><h3 tabindex="-1">${help.step === 'person' ? 'Chat with a person' : `What is wrong with ${name}?`}</h3><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-off aria-label="Close help">${ico('x')}</button></div>`, chose = w ? `<div class="chose"><span><b>${w.title}</b></span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-back>Change</button></div>` : '';
+      if (help.step === 'why') s.innerHTML = `<div class="aid" role="group" aria-label="Help with ${name}">${top}<ul>${FITS[id].map((k) => `<li><button type="button" data-why="${k}">${WAYS[k].title}${ico('chevron-right', 'sm')}</button></li>`).join('')}<li><button type="button" data-person>Something else, ask a person${ico('chevron-right', 'sm')}</button></li></ul></div>`;
+      if (help.step === 'way') { const ways = waysOf(w, id); s.innerHTML = `<div class="aid" role="group" aria-label="Help with ${name}">${top}${chose}<form class="ways"><p>${w.fact}</p>${w.photo ? `<div class="ui-row">${help.photo ? `<span class="picked"><span>${esc(help.photo)}</span></span>` : ''}<button class="ui-btn ui-btn--sm" type="button" data-photo>${ico('camera' in ui.icons ? 'camera' : 'image', 'sm')}${help.photo ? 'Change photo' : 'Add a photo'}</button><span class="ui-small ui-muted">Optional</span></div>` : ''}<div class="ui-choices ui-choices--list" role="radiogroup" aria-label="What we can do">${ways.map((x, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="way" value="${i}"${i === help.way ? ' checked' : ''}><span class="ui-choice__text"><b>${x[1]}</b><span class="ui-small ui-muted">${x[2]}</span></span></label>`).join('')}</div><div class="ui-row"><button class="ui-btn ui-btn--primary" data-do>${ways[help.way][3]}</button><button class="ui-btn ui-btn--ghost" type="button" data-person>None of these, ask a person</button></div></form></div>`; }
+      if (help.step === 'person') { if (stage && stage.id === id) { s.replaceChildren(stage.el); } else { const el = document.createElement('div'); el.className = 'aid'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'Chat with a person'); el.innerHTML = `${top}<div><p class="ui-small ui-muted"></p></div><div class="log" role="log" aria-label="Messages" tabindex="0"></div><form class="ask" novalidate></form>`; s.replaceChildren(el); const log = $('.log', el); stage = { id, el, talk: Talk(log, log), said: false }; stage.box = bindAsk($('.ask', el), 'Write a message', say); $('.ui-small', el).textContent = `Malik has ${id === 'parcel' ? 'order 4182' : `order 4096, ${name}`}${w ? ` and “${w.title}”` : ''}${made[id] ? ` and “${made[id].title}”` : ''}. An answer takes about 4 minutes.`; } }
+    });
+    if (focus) { const el = focus === 'made' ? $('.made b') : focus === 'ask' ? (finger.matches ? $('.aid h3') : stage.box) : $(focus); el?.focus(); const box = $('.aid, .made'); if (box && focus !== 'none' && box.getBoundingClientRect().bottom > innerHeight) box.scrollIntoView({ block: phone.matches ? 'start' : 'nearest' }); }
+  }
+  function say(text, file) { const st = stage; st.talk.add({ who: 'me', text, file }); st.said = true; stopAll(); later(600, () => st.talk.read()); let wait = 1100; (text ? answer(text) : ['Thank you, I have the picture. One moment.']).forEach((t) => { later(wait, () => st.talk.typing('team')); wait += 700 + t.length * 9; later(wait, () => { st.talk.still(); st.talk.add({ who: 'team', text: t }); if (help.step !== 'person') ui.toast('Malik answered', { action: 'Read', onAction() { help = { ...help, on: st.id, step: 'person' }; if (!$(`[data-slot="${st.id}"]`)) go(st.id === 'parcel' ? 'order' : 'past'); draw2('ask'); }, ms: 0 }); }); wait += 400; }); }
+  const file = document.createElement('input'); file.type = 'file'; file.accept = 'image/*'; file.hidden = true; file.setAttribute('aria-label', 'Photo'); document.body.append(file); file.onchange = () => { if (file.files[0]) help.photo = file.files[0].name; file.value = ''; draw2('[data-photo]'); };
+  $('#page').addEventListener('click', (e) => { const on = (s) => e.target.closest(s); let b;
+    if ((b = on('[data-help]'))) { const id = b.dataset.help; help = help.on === id ? { on: '' } : { on: id, step: stage?.id === id && stage.said ? 'person' : 'why', why: '', way: 0, photo: '' }; draw2(help.on ? '.aid h3' : `[data-help="${id}"]`); }
+    else if (on('[data-off]')) { const id = help.on; help = { on: '' }; draw2(made[id] ? 'made' : `[data-help="${id}"]`); } else if ((b = on('[data-why]'))) { help = { ...help, why: b.dataset.why, step: 'way', way: 0 }; draw2('.ways input:checked'); } else if (on('[data-back]')) { const k = help.why; help = { ...help, step: 'why', why: '' }; draw2(`[data-why="${k}"]`); }
+    else if (on('[data-person]')) { if (stage && !stage.said) stage = null; help.step = 'person'; draw2('ask'); } else if (on('[data-photo]')) file.click(); else if ((b = on('[data-undo]'))) { const id = b.dataset.undo; help = { on: id, step: 'way', why: made[id].why, way: made[id].way, photo: '' }; delete made[id]; draw2('.ways input:checked'); ui.say('Taken back'); } else if ((b = on('[data-ask]'))) { stage = stage?.id === b.dataset.ask && stage.said ? stage : null; help = { on: b.dataset.ask, step: 'person', why: made[b.dataset.ask].why, way: 0 }; draw2('ask'); } });
+  $('#page').addEventListener('change', (e) => { if (e.target.name === 'way') { help.way = +e.target.value; $('[data-do]').textContent = waysOf(WAYS[help.why], help.on)[help.way][3]; } });
+  $('#page').addEventListener('submit', (e) => { if (!e.target.matches('.ways')) return; e.preventDefault(); const id = help.on, x = waysOf(WAYS[help.why], id)[help.way]; made[id] = { title: x[4], text: x[5], why: help.why, way: help.way }; help = { on: '' }; draw2('made'); ui.say(x[4]); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && help.on && $('.aid')?.contains(document.activeElement)) $('[data-off]').click(); });
+  document.addEventListener('shop:page', () => { document.title = `${shop.title()}, Harbour Home`; if (shop.page === 'past') $('.shop nav a:last-child').setAttribute('aria-current', 'page'); if (help.step !== 'person' && help.on && !$(`[data-slot="${help.on}"]`)) help = { on: '' }; draw2(); });
+  $('[data-chat]').onclick = () => { if (!$('[data-help]:not([hidden])')) go('order'); const b = $('[data-help]:not([hidden])'); if (!b) return $('.made b').focus(); if (help.on !== b.dataset.help) b.click(); else $('.aid h3').focus(); };
+
+  function start(state) {
+    stopAll(); made = {}; stage = null; const H = { default: { on: 'parcel', step: 'way', why: 'late', way: 0 }, reasons: { on: 'parcel', step: 'why' }, person: { on: 'parcel', step: 'person', why: 'late' }, delivered: { on: 'mugs', step: 'way', why: 'broken', way: 0, photo: '' } }; help = H[state] || { on: '' };
+    if (state === 'done') { const x = WAYS.late.ways[0]; made.parcel = { title: x[4], text: x[5], why: 'late', way: 0 }; } go(state === 'delivered' ? 'past' : 'order');
+    if (state === 'person') { stage.said = true; stage.talk.load([{ who: 'me', text: 'Can you promise Wednesday? I need the casserole for 8 people on New Year’s Eve.', time: '2:15 pm', read: true }, { who: 'team', text: 'Hello Priya, Malik here. I cannot promise what the courier does. I can do this:', time: '2:16 pm' }, { who: 'team', text: PROMISE, time: '2:16 pm' }]); }
+  }
+  basket(); start(ui.state); document.addEventListener('ui:state', () => start(ui.state));
+</script>
+</body>
+</html>

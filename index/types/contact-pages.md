@@ -3,17 +3,17 @@
 
 Reach the right person and know when they will answer.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: contact us, get in touch, contact form, support contact, find us, store locator, talk to sales, customer service page.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+5 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: contact us, get in touch, contact form, support contact, find us, store locator, talk to sales, customer service page, contact page, branch finder, book a call.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If one small team answers everything, whether people call or write: **Contact form with details beside** (`contact-form-with-details-beside`). Nothing has to be chosen first. The number and the form are both in the first screen, and there is only one inbox to look after.
-- If three or more ways are really staffed, and their waiting times differ: **Contact channels grid** (`contact-channels-grid`). Every way shows the same facts in the same place, so people pick the quickest one that is open instead of all calling.
-- If different teams answer different questions, or many messages get forwarded: **Contact by topic** (`contact-by-topic`). One press picks the team, shows its number and brings a form with the one detail that team always asks for.
-- If people come to you: branches, shops, clinics, branches: **Office locations page** (`office-locations-page`). The question is which place, how far and is it open now. A list sorted by distance answers all three without opening anything.
-- If the conversation is worth ten minutes of a named person: advice, sales, a quote: **Book a call page** (`book-a-call-page`). It ends with a time in both diaries instead of a message waiting for an answer.
+- If three or more ways are really staffed, and their waiting times differ: **Contact channels grid** (`contact-channels-grid`). Every way shows its wait and hours in the same place, and when phones are busy or closed the best open way takes the filled button.
+- If different teams answer different questions, or many messages get forwarded: **Contact by topic** (`contact-by-topic`). It was the only layout that named the team before and after sending. It costs one more press than a plain form.
+- If people come to you: shops, branches, clinics: **Office locations page** (`office-locations-page`). A postcode gives the nearest place, the distance and when it opens. The other layouts leave people to compare addresses.
+- If people need a call on a set day, or ten minutes of a named person: **Book a call page** (`book-a-call-page`). It was the only layout that could promise a call on a later day. The others offer a call back today or tomorrow.
 - If you have several offices and also a lot of messages: **Contact form with details beside** (`contact-form-with-details-beside`). Keep it as the contact page with the places in short below, and link to a locations page of its own.
 
 ## Compare
@@ -24,33 +24,33 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Contact channels grid | Six cards with waiting times | 1 press, or 2 plus form | One shared inbox | Open ways move first | High: live waits, staff everywhere | One row for each way |
 | Contact by topic | Eight topics | 2 presses, or 3 plus form | The right team | Answers still help | Medium: topics, answers, routing | Topics, then one topic |
 | Office locations page | Branches and a map | 1 press, or 2 plus form | The head office | Next opening for each branch | Medium: hours of every branch | List first, map on request |
-| Book a call page | A person and free times | 3 presses and 2 fields | One person’s diary | Later times can be booked | Medium: real, current diaries | Days, then times, then fields |
+| Book a call page | A person and free times | Up to 4 presses, 2 fields | One person’s diary | Later times can be booked | Medium: real, current diaries | Days, then times, then fields |
 
 ## Options
 
 ### 1. Contact form with details beside (`contact-form-with-details-beside`)
 
-A short form on one side, with phone, email, hours and addresses beside it. Best for: Small and middle-sized firms where one team answers everything. Avoid when: Messages have to be sorted by hand and forwarded to several departments.
+A short form on one side, with phone, email, hours and addresses beside it. Best for: Small and middle-sized firms where one team answers everything. Avoid when: Messages have to be sorted by hand and forwarded to several departments. In the test: Plain and quick. Number, hours and form are there at once, and nothing has to be decided first.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-form-with-details-beside.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/contact-form-with-details-beside.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/contact-form-with-details-beside-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/contact-form-with-details-beside.html)
 
 ### 2. Contact channels grid (`contact-channels-grid`)
 
-One card for each way to get in touch, with waiting time, hours and one button. Best for: Firms where phone, chat, call back and messages are all staffed. Avoid when: There is only an email address, or nobody can measure the waiting times.
+One card for each way to get in touch, with waiting time, hours and one button. Best for: Firms where phone, chat, call back and messages are all staffed. Avoid when: There is only an email address, or nobody can measure the waiting times. In the test: Like a departures board: the eye goes to the big waiting times and picks one.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/contact-channels-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/contact-channels-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/contact-channels-grid.html)
 
 ### 3. Contact by topic (`contact-by-topic`)
 
-Pick what it is about first, then get the right team, a quick answer and a form. Best for: Firms with several teams and many messages. Avoid when: The same two people answer everything, or there are ten messages a week.
+Pick what it is about first, then get the right team, a quick answer and a form. Best for: Firms with several teams and many messages. Avoid when: The same two people answer everything, or there are ten messages a week. In the test: Like a good receptionist: it asks one thing, then says who, how long, and often the answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/contact-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/contact-by-topic-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/contact-by-topic.html)
 
 ### 4. Office locations page (`office-locations-page`)
 
-A list of branches with hours, phone and distance, next to a map. Best for: Shops, branches, clinics and branches that people visit. Avoid when: Everything happens online, or there is one address.
+A list of branches with hours, phone and distance, next to a map. Best for: Shops, branches and clinics that people visit. Avoid when: Everything happens online, or there is one address. In the test: Sure-footed for a visit, a detour for everything else.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/office-locations-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/office-locations-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/office-locations-page.html)
 
 ### 5. Book a call page (`book-a-call-page`)
 
-Pick a free time with a named person, and they call you. Best for: Sales, advice and anything that needs ten minutes of talking. Avoid when: The matter is urgent, or a one-line answer would do.
+Pick a free time with a named person, and they call you. Best for: Sales, advice and anything that needs ten minutes of talking. Avoid when: The matter is urgent, or a one-line answer would do. In the test: Calm and exact. The button says the day and time, and the page ends with a promise from a named person.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/book-a-call-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/book-a-call-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/book-a-call-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/book-a-call-page.html)
 
 ## Pitfalls
@@ -62,8 +62,35 @@ Pick a free time with a named person, and they call you. Best for: Sales, advice
 - A topic step that ends in a help article with no person behind it.
 - Ten fields. Three to five are enough to answer. Ask for the rest when you do.
 - Department names from the organisation chart instead of the customer’s words.
-- An urgent case hidden in the same list as a lost glove. Give it its own place, above everything.
+- An urgent case hidden in the same list as a job enquiry. Give it its own place, above everything.
 - Emptying the form when sending fails, or sending twice on a double press.
+- Showing only "open until 4 pm". People also ask about the days ahead, so give the week and the coming holidays.
+- A sticky phone header that covers the confirmation after sending. Scroll the heading clear of it.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One team answers everything: **Contact form with details beside**. Writing took 4 presses with the form in the first screen, and the hours, holidays included, stood beside the number. The New Year answer was read in the first screen, ease 7.
+- Best for Several teams, and messages that must reach the right one: **Contact by topic**. The only layout that named the accounts team before and after sending, and it offered an answer first. It cost 5 presses instead of 4.
+- Best for Phone, chat and call back are all staffed, and waits change: **Contact channels grid**. The only layout with all waits in equal places. In the busy and closed states the filled button moved to the best open way.
+- Best for People come in person: **Office locations page**. The only one that gave the closest place, the distance and the opening time: 2 presses, ease 7. The others left people to compare postcodes, ease 2 to 4.
+- Best for A call on a set day, sales or advice: **Book a call page**. The only one that reached the Thursday goal, in 6 presses. In the other four the call back stopped at tomorrow.
+
+Goals:
+1. My flat is freezing and the shower runs cold. Who do I ring this minute, and how long is the queue?
+2. They took the money twice this month. Put it in writing for whoever can return it, and learn when they will reply.
+3. I am tied up today. Have someone ring me on Thursday before lunch.
+4. I want to walk in tomorrow before work, at the place closest to WT3 5QD. Where, and from when?
+5. Hard case: will anybody pick up the phone on New Year’s Day for something that is not urgent?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Contact form with details beside | 4/5 | 1.2 | 4/5 | 5.2 | 4/5 | 1.4 | 4/5 | 4.6 | 2 |
+| Contact channels grid | 4/5 | 1.4 | 4/5 | 4.6 | 4/5 | 1.4 | 4/5 | 4.4 | 2 |
+| Contact by topic | 4/5 | 1.4 | 4/5 | 5.2 | 4/5 | 1.4 | 4/5 | 4.6 | 2 |
+| Office locations page | 4/5 | 1.6 | 4/5 | 4.8 | 4/5 | 1.6 | 4/5 | 4.4 | 2 |
+| Book a call page | 5/5 | 2.2 | 5/5 | 5.2 | 5/5 | 2.2 | 5/5 | 4.4 | 0 |
 
 ## Often used with it
 

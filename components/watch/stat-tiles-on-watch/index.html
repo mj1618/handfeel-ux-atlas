@@ -16,7 +16,7 @@
   .fow-page.bad { background: linear-gradient(transparent 38%, color-mix(in srgb, var(--bad) 20%, var(--bg))); }
   .fow-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; line-height: 18px; font-weight: 650; }
   .fow-head time { font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
-  .fow-span { font-size: 13px; line-height: 16px; }
+  .fow-span { font-size: 13px; line-height: 16px; } .fow-span.old { font-weight: 700; }
   .fow-num { margin-top: 10px; font-size: 41px; line-height: 48px; font-weight: 650; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .fow-num small { font-size: 17px; letter-spacing: 0; font-weight: 550; margin-left: 3px; }
   .fow-word { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 19px; line-height: 24px; font-weight: 700; }
@@ -28,6 +28,7 @@
   .fow-dots i { width: 6px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--text) 40%, var(--bg)); transition: height var(--dur-2), background var(--dur-2); }
   .fow-dots i.on { height: 16px; background: var(--text); }
   .fow-days { position: absolute; inset: 0; padding: 10px 14px 14px; background: var(--bg); display: flex; flex-direction: column; transition: transform var(--dur-2) var(--ease-out), visibility var(--dur-2); }
+  .fow-days:not(.shut) { transition: transform var(--dur-2) var(--ease-out); } /* visible at once, or it cannot take the focus */
   .fow-days.shut { transform: translateX(100%); visibility: hidden; }
   .fow-back { display: flex; align-items: center; gap: 4px; align-self: flex-start; min-height: 38px; margin: -6px 0 0 -6px; padding: 0 14px 0 4px; border: 0; background: none; font-size: 15px; font-weight: 650; cursor: pointer; }
   .fow-day b { display: block; font-size: 34px; line-height: 38px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
@@ -36,7 +37,7 @@
   .fow-bars i { flex: 1; min-height: 3px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 45%, var(--bg)); }
   .fow-bars i.on { background: var(--accent); }
   .fow-bars i.part { background: repeating-linear-gradient(-45deg, var(--accent) 0 3px, transparent 3px 6px); outline: 1.5px solid var(--accent); outline-offset: -1.5px; }
-  .fow-letters { display: flex; gap: 4px; font-size: 12px; line-height: 16px; } .fow-letters span { flex: 1; text-align: center; } .fow-letters .on { font-weight: 750; }
+  .fow-bars:focus-visible { outline-offset: 1px; } .fow-letters { display: flex; gap: 4px; padding-top: 4px; font-size: 12px; line-height: 16px; } .fow-letters span { flex: 1; text-align: center; } .fow-letters .on { font-weight: 750; }
   .fow-good { color: var(--good); } .fow-bad { color: var(--bad); }
   .fow-page.wait .fow-btn { opacity: .75; }
   @media (prefers-reduced-motion: reduce) { .fow * { transition: none !important; } }
@@ -66,11 +67,11 @@
     { name: 'Sign-ups', num: '61', tone: '', word: 'New', why: 'Started in March. Nothing to compare yet', days: [3, 4, 2, 0, 1, 3, 1], say: (n) => n ? `${n} sign-up${n === 1 ? '' : 's'}` : 'None' }
   ];
   const arrow = (up) => `<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="${up ? 'M9 15V3.5M4 8.2 9 3.2l5 5' : 'M9 3v11.5M4 9.8l5 5 5-5'}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  let at = 0, day = 5, open = false, tries = 0, clock = '2:40', net = 'ok';
+  let at = 0, day = 5, open = false, tries = 0, clock = '2:40', net = 'ok', old = false;
   const last = FIGS.length;                       // the page after the figures: how old they are
 
   const pageHtml = (f, i) => `<section class="fow-page ${f.tone}" style="top:${i * 100}%" aria-label="${f.name}">
-    <div class="fow-head"><span>${f.name}</span><time>${clock}</time></div><div class="fow-span">December so far</div>
+    <div class="fow-head"><span>${f.name}</span><time>${clock}</time></div><div class="fow-span ${old ? 'old' : ''}">${old ? `Still from ${clock} pm` : 'December so far'}</div>
     <div class="fow-num">${f.num}</div>
     <div class="fow-word ${f.tone ? `fow-${f.tone}` : ''}">${f.tone ? arrow(f.up) : ''}${f.word}</div><div class="fow-why">${f.why}</div>
     <button type="button" class="fow-btn" data-open="${i}">Last 7 days</button></section>`;
@@ -129,11 +130,11 @@
     if (b.id !== 'fow-check' || net === 'wait') return;
     net = 'wait'; draw(); hf.announce('Checking');
     setTimeout(() => {
-      if (++tries === 1) { net = 'fail'; draw(); hf.announce('No connection. Figures are from ' + clock); return; }
-      net = 'ok'; clock = '2:52';
+      if (++tries === 1) { net = 'fail'; old = true; draw(); hf.announce('No connection. Figures are from ' + clock); return; }
+      net = 'ok'; old = false; clock = '2:52';
       Object.assign(FIGS[0], { num: money(48401) }); FIGS[0].days[6] = 899;
       FIGS[1].num = '613'; FIGS[1].days[6] = 10; FIGS[1].why = '6% fewer than last December';
-      draw(); hf.announce('Up to date');
+      draw(); if (open) drawDay(); hf.announce('Up to date');
     }, 1100);
   });
 
@@ -160,16 +161,26 @@
     if (from.bars) { $('bars').setPointerCapture(e.pointerId); slide(e); }
   });
   const slide = (e) => { const r = $('bars').getBoundingClientRect(); pick(Math.floor((e.clientX - r.left) / r.width * 7)); };
-  root.addEventListener('pointermove', (e) => { if (from?.bars) slide(e); });
+  root.addEventListener('pointermove', (e) => { 
+    if (from?.bars) return slide(e);
+    if (!from || open) return;
+    const dy = e.clientY - from.y;
+    if (!from.moved && (Math.abs(dy) < 8 || Math.abs(dy) < Math.abs(e.clientX - from.x))) return;
+    from.moved = true; $('stack').style.transition = 'none'; // the page stays under the finger, and gives less at the ends
+    $('stack').style.transform = `translateY(calc(${-at * 100}% + ${(dy > 0 ? at === 0 : at === last) ? dy * .25 : dy}px))`;
+  });
+  const settle = () => { if (from?.moved) { $('stack').style.transition = ''; $('stack').offsetWidth; place(); } };
   root.addEventListener('pointerup', (e) => {
     if (from && !from.bars) {
       const dx = e.clientX - from.x, dy = e.clientY - from.y;
+      if (from.moved) swiped = e.timeStamp;
+      settle();
       if (!open && Math.abs(dy) > 28 && Math.abs(dy) > Math.abs(dx)) { swiped = e.timeStamp; turn(at + (dy < 0 ? 1 : -1)); }
       if (open && dx > 40 && dx > Math.abs(dy)) show(false);
     }
     from = null;
   });
-  root.addEventListener('pointercancel', () => { from = null; });
+  root.addEventListener('pointercancel', () => { settle(); from = null; });
 
   draw();
   if (hf.preview && !hf.reducedMotion) {

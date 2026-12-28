@@ -1824,7 +1824,7 @@
    "origin": "sourced",
    "equivalentOf": "stat-tiles",
    "summary": "Keep figures as home screen widgets, tap one for its last 7 days, hold it to change what it shows.",
-   "description": "Three widgets on the home screen answer the question without opening an app: name, number, better or worse, compared with what. A tap opens the figure in a sheet with its last 7 days and how it is counted. Holding a widget offers to change it, and the widget updates behind the sheet with every choice.",
+   "description": "Three widgets on the home screen answer the question without opening an app: name, number, better or worse, compared with what. A tap opens the figure in a sheet with its last 7 days and how it is counted. Holding a widget offers to change it, and the widget updates behind the sheet with every choice. After a failed check every widget says how old its figure is.",
    "level": "component",
    "tier": "everyday",
    "usefulness": 57,
@@ -1878,7 +1878,7 @@
     "Numbers that must be live to the second: widgets refresh on a budget",
     "Private figures on a phone that others see, unless the widget can hide them when locked"
    ],
-   "a11y": "Each widget is one button that reads name, number, verdict and comparison. The hold menu also opens with a right click or the context menu key, and \"Change this widget\" is repeated as a button in the sheet, so holding is never the only way. The sheet is a dialog with a focus loop, closes with Escape and returns focus. Known gaps: icons and dock are decoration and hidden from screen readers.",
+   "a11y": "Each widget is one button that reads name, period or age, number, verdict and comparison. The hold menu also opens with a right click or the context menu key, and \"Change this widget\" is repeated as a button in the sheet, so holding is never the only way. The sheet is a dialog with a focus loop, closes with Escape and returns focus. Known gaps: icons and dock are decoration and hidden from screen readers.",
    "controls": [
     {
      "input": "Tap a widget",
@@ -1898,7 +1898,7 @@
     },
     {
      "input": "Check now",
-     "does": "Fails the first time to show the offline state. Try again brings new figures"
+     "does": "Fails the first time to show the offline state: the sheet and every widget say the figures are still from 2:40 pm. Try again brings new figures"
     },
     {
      "input": "Pull the handle down, tap outside, Escape, Done",
@@ -1926,8 +1926,48 @@
    "demo": "components/phone/stat-tiles-on-phone/index.html",
    "preview": "components/phone/stat-tiles-on-phone/preview.jpg",
    "meta": "components/phone/stat-tiles-on-phone/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/phone/stat-tiles-on-phone/review.json",
+   "review": {
+    "score": 3.8,
+    "verdict": "ship-with-caveats",
+    "feel": "The answer is there before I touch anything, and when I swap a figure the widget changes above the sheet while I am still choosing.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 4
+    },
+    "easy": [
+     "Better or worse is a word with an arrow, so fewer returns and fewer orders cannot be mixed up",
+     "One tap gives the last 7 days, how the figure is counted and when",
+     "Each choice shows at once in the real widget, which stays in view above the sheet",
+     "After a failed check all three widgets say \"Still from 2:40 pm\""
+    ],
+    "hard": [
+     "A changed widget has no Undo or Cancel. Escape, tapping outside and Done all keep the change, so you have to remember what it showed before",
+     "The same figure can be put in two widgets: after choosing Returns for Orders the screen showed Returns twice, without a word",
+     "Nothing on a widget says that it can be held. The way without holding is one tap away, as a button in the sheet"
+    ],
+    "openIssues": [
+     "No blind first-use test exists for this everyday piece, so first use is unproven",
+     "No way to undo a changed widget",
+     "Two widgets can show the same figure without a warning",
+     "Holding was tested with simulated touch in a headless browser. The haptic answer of a real phone is untested"
+    ],
+    "measured": {
+     "minTargetPx": 44,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.02
+    },
+    "tester": "shop owner checking figures in a queue, one hand",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 9,
+    "fixed": 9
+   }
   },
   {
    "id": "date-time-fields-on-tablet",
@@ -5128,7 +5168,7 @@
    "origin": "sourced",
    "equivalentOf": "stat-tiles",
    "summary": "Read one figure per screen with a word for better or worse, and turn the crown to the next.",
-   "description": "Each figure fills the watch: name, number, one word, and what it is compared with. The crown turns to the next figure, and the background takes the colour of the verdict. A button opens the last 7 days, where the crown moves from day to day. The last page says how old the figures are and checks again.",
+   "description": "Each figure fills the watch: name, number, one word, and what it is compared with. The crown turns to the next figure, and the background takes the colour of the verdict. A button opens the last 7 days, where the crown moves from day to day. The last page says how old the figures are and checks again; after a failed check each figure says it too.",
    "level": "component",
    "tier": "everyday",
    "usefulness": 47,
@@ -5191,7 +5231,7 @@
     "Comparing figures with each other: only one is visible at a time",
     "More than about six figures: let people choose which ones reach the watch"
    ],
-   "a11y": "Only the visible page can be reached; the rest are inert. Turning a page announces figure, verdict and comparison. The days are a slider with a spoken value. Better and worse are words with an arrow, never colour alone. Known gaps: after a turn with the crown, focus is not moved into the new page.",
+   "a11y": "Only the visible page can be reached; the rest are inert. Turning a page announces figure, verdict and comparison. The days are a slider with a spoken value, and it has the focus when they open. Better and worse are words with an arrow, never colour alone. Known gaps: after a turn with the crown, focus is not moved into the new page.",
    "controls": [
     {
      "input": "Crown (wheel), Up / Down, swipe up or down",
@@ -5211,7 +5251,7 @@
     },
     {
      "input": "Check now, on the last page",
-     "does": "Fails the first time to show the offline state. Try again brings new figures"
+     "does": "Fails the first time to show the offline state, and every figure then says it is still from 2:40 pm. Try again brings new figures"
     }
    ],
    "simulates": "Crown rotation is a wheel event: about 40 px of deltaY is one notch, down goes to the next figure.",
@@ -5234,8 +5274,47 @@
    "demo": "components/watch/stat-tiles-on-watch/index.html",
    "preview": "components/watch/stat-tiles-on-watch/preview.jpg",
    "meta": "components/watch/stat-tiles-on-watch/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/watch/stat-tiles-on-watch/review.json",
+   "review": {
+    "score": 3.8,
+    "verdict": "ship-with-caveats",
+    "feel": "One notch, one figure, one word: I knew if it was good before reading the number. Checking one day takes a more careful finger.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "The verdict is a word, an arrow and a tint of the whole screen, so a glance is enough",
+     "One notch is one figure, and a fast spin stops at the last page",
+     "The days open on yesterday, and the crown then moves one day per notch",
+     "After a failed check each figure says \"Still from 2:40 pm\""
+    ],
+    "hard": [
+     "The bars are about 26 px wide, so a finger can hit the next day. The crown is the safer way",
+     "Day letters repeat (T, T and S, S). Only the date line above says which one is chosen",
+     "Getting newer figures means going to the last page, four notches from Sales, and nothing on a figure points there"
+    ],
+    "openIssues": [
+     "No blind first-use test exists for this everyday piece, so first use is unproven",
+     "After a turn with the crown the focus is not on the new page until an arrow key is pressed",
+     "The crown was simulated with a wheel. Notch feel and reading in sunlight are untested"
+    ],
+    "measured": {
+     "minTargetPx": 38,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 7.01
+    },
+    "tester": "cafe manager between customers, a few seconds at a time",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 5,
+    "fixed": 4
+   }
   },
   {
    "id": "mail-inbox-on-tablet",
@@ -5793,7 +5872,7 @@
    "origin": "sourced",
    "equivalentOf": "settings-pages",
    "summary": "A panel at the right; the picture beside it already shows the choice you are pointing at.",
-   "description": "Settings for the screen in the waiting room. The panel lists each setting with its value. Inside one, moving through the choices changes the board at the left at once, before anything is decided. OK keeps the choice, Back leaves everything as it was. There is no save button to travel to and nothing to type.",
+   "description": "Settings for the screen in the waiting room. The panel lists each setting with its value. Inside one, moving through the choices changes the board at the left at once, before anything is decided. OK keeps the choice, Back leaves everything as it was. With larger text fewer lessons fit, and the board says how many more there are and from when. There is no save button to travel to and nothing to type.",
    "level": "layout",
    "tier": "everyday",
    "usefulness": 46,
@@ -5868,11 +5947,11 @@
     },
     {
      "input": "Back (Escape) or Left",
-     "does": "Leave without changing"
+     "does": "Leave a setting without changing it. Back in the list closes the panel, OK opens it again"
     },
     {
      "input": "Voice",
-     "does": "“Larger text”, “hide names”, “show rooms”"
+     "does": "“Larger text”, “smaller text”, “hide names”, “show rooms”, “by time”, “dark”"
     }
    ],
    "simulates": "The remote is the arrow keys, Enter and Escape. Voice arrives as text.",
@@ -5895,8 +5974,47 @@
    "demo": "components/tv/settings-pages-on-tv/index.html",
    "preview": "components/tv/settings-pages-on-tv/preview.jpg",
    "meta": "components/tv/settings-pages-on-tv/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/tv/settings-pages-on-tv/review.json",
+   "review": {
+    "score": 4,
+    "verdict": "ship-with-caveats",
+    "feel": "You see the real board change before you say yes, so trying a choice costs nothing and Back really does put it back.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 4
+    },
+    "easy": [
+     "The board showed Large, and then the lessons without names, while the choice was only marked",
+     "Back out of a setting brought the names back at once, and the line at the bottom had said it would",
+     "When larger text pushes lessons off the board it says so: “And 2 more from 4:00”"
+    ],
+    "hard": [
+     "Very large text silently drops the instrument: “Emma T, piano” becomes “Emma T”, while with no names only the instrument is left",
+     "Very large text shows four of the eight lessons. The rest are only counted",
+     "Nothing on the screen says that voice works, until a phrase is not understood"
+    ],
+    "openIssues": [
+     "At Very large the instrument disappears from every row without a word.",
+     "The screen has no microphone or voice hint. Voice relies on the button of the remote.",
+     "No blind first-use test exists for this everyday piece, so how it goes for a first-time user is not proven.",
+     "Reading distance and a real remote were not tested."
+    ],
+    "measured": {
+     "minTargetPx": 84,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 7.53
+    },
+    "tester": "receptionist setting up the waiting room screen with a remote",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 9,
+    "fixed": 8
+   }
   },
   {
    "id": "stacked-lists-on-terminal",
@@ -6312,7 +6430,7 @@
    "origin": "sourced",
    "equivalentOf": "settings-pages",
    "summary": "Pages on the shoulder buttons; left and right change a value in place, with a picture of what it does.",
-   "description": "The options screen of a game. LB and RB turn the pages, up and down choose a setting, left and right change it without opening anything. The panel at the side says what it does and shows it: subtitles in their real size, the scene in its brightness. A dot marks what differs from normal. X resets one, Y the whole page, with Undo. A change of picture mode goes back by itself after 10 seconds, in case the screen stays black.",
+   "description": "The options screen of a game. LB and RB turn the pages, up and down choose a setting, left and right change it without opening anything. The panel at the side says what it does and shows it: subtitles in their real size, the scene in its brightness, with its camera shake and unit of speed. A dot marks what differs from normal. X resets one, Y the whole page, with Undo. A change of picture mode goes back by itself after 10 seconds, in case the screen stays black, and the question leaves the picture in view.",
    "level": "layout",
    "tier": "everyday",
    "usefulness": 45,
@@ -6376,7 +6494,7 @@
     "Lists with more than about ten values: open a list instead",
     "Text and accounts"
    ],
-   "a11y": "Rows are sliders with their value in words, and one row has focus. The question about the picture mode takes focus and says its time limit. Gaps: the time limit cannot be made longer, and the remaining seconds are not announced again.",
+   "a11y": "Rows are sliders with their value in words, and one row has focus. The question about the picture mode takes focus and says its time limit. With reduced motion the sample does not shake. Gaps: the time limit cannot be made longer, and the remaining seconds are not announced again.",
    "controls": [
     {
      "input": "Up / Down",
@@ -6404,7 +6522,7 @@
     },
     {
      "input": "B (Escape)",
-     "does": "Back"
+     "does": "Back to the game. A (Enter) or B opens the settings again"
     }
    ],
    "simulates": "Gamepad: arrow keys for the D-pad, Enter for A, Escape for B, x and y, q and e for the shoulder buttons.",
@@ -6427,8 +6545,48 @@
    "demo": "components/console/settings-pages-on-console/index.html",
    "preview": "components/console/settings-pages-on-console/preview.jpg",
    "meta": "components/console/settings-pages-on-console/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/console/settings-pages-on-console/review.json",
+   "review": {
+    "score": 3.2,
+    "verdict": "needs-work",
+    "feel": "Left and right change things quickly with a live sample, until you press Go back in the picture question and nothing happens.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 3,
+     "feedback": 3,
+     "forgiveness": 2,
+     "delight": 3
+    },
+    "easy": [
+     "One press to the left made the subtitles medium, and the sample line changed size with it",
+     "Y resets the page and turns into “Undo reset”; a second Y brought back both volumes I had changed",
+     "The smooth picture mode went back by itself after 10 seconds and the bottom line said so"
+    ],
+    "hard": [
+     "Go back in “Keep Smooth?” does nothing, by A or by click. Only B or waiting for the countdown goes back",
+     "Sharp and Smooth look the same in the sample, so the question asks you to judge something you cannot see",
+     "With large subtitles, as the demo starts, the text covers the two figures whose colours “Colours for” changes"
+    ],
+    "openIssues": [
+     "Blocker: the Go back button in the picture mode question has no action. In index.html, line 112, its handler stands behind a // comment on the same line, so it never runs.",
+     "The sample does not show the difference between Sharp and Smooth.",
+     "A page reset can no longer be undone after opening another page.",
+     "The 10 second limit cannot be made longer, and the remaining seconds are not announced again.",
+     "No blind first-use test exists for this everyday piece, so how it goes for a first-time user is not proven."
+    ],
+    "measured": {
+     "minTargetPx": 36,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 4.72
+    },
+    "tester": "player on the sofa changing options between races",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 9,
+    "fixed": 8
+   }
   },
   {
    "id": "breakpoint-widget-resizer",
@@ -7592,7 +7750,7 @@
     "The period is fixed: show the figures alone",
     "Exact dates over years: use a date range picker"
    ],
-   "a11y": "Both ends are sliders with a spoken date, and the label moves the stretch with the arrow keys. After a change the chosen days and the drawn figure are announced once. Figures are toggle buttons with verdict in words. Known gaps: the chart is one image to a screen reader, and single days can only be read by choosing them.",
+   "a11y": "Both ends are sliders with a spoken date, and the label moves the stretch with the arrow keys. The keys stop at the other end; a finger can go past it. After a change the chosen days and the drawn figure are announced once. Figures are toggle buttons with verdict in words. Known gaps: the chart is one image to a screen reader, and single days can only be read by choosing them.",
    "controls": [
     {
      "input": "Drag over the days (finger, pencil, mouse)",
@@ -7604,7 +7762,7 @@
     },
     {
      "input": "Drag an end, or arrow keys and Page Up / Page Down on it",
-     "does": "Moves that end by a day or a week"
+     "does": "Moves that end by a day or a week. Dragged past the other end, it becomes the other end"
     },
     {
      "input": "Drag the label above the band, or arrow keys on it",
@@ -7639,8 +7797,48 @@
    "demo": "components/tablet/stat-tiles-on-tablet/index.html",
    "preview": "components/tablet/stat-tiles-on-tablet/preview.jpg",
    "meta": "components/tablet/stat-tiles-on-tablet/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/tablet/stat-tiles-on-tablet/review.json",
+   "review": {
+    "score": 3.8,
+    "verdict": "ship",
+    "feel": "I drew over a week and four totals answered together. Sliding that same week along the month felt like moving a ruler.",
+    "scores": {
+     "learnability": 3,
+     "efficiency": 5,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 4
+    },
+    "easy": [
+     "One drag replaces two date fields, and the dates are written out large at the top",
+     "The label keeps the number of days while it moves, so week against week is one drag",
+     "A tap on a tall bar gives that day with its date",
+     "An end pulled past the other one just becomes the other end"
+    ],
+    "hard": [
+     "Only every seventh day is labelled, so the start of a drag is found by counting bars and then reading the title",
+     "\"7 days\" looks like a badge or a button. Nothing shows that it can be dragged",
+     "Any tap or drag on the chart replaces the chosen days, and there is no Undo, only the three quick choices",
+     "The bars have no scale or values. To read a single day you have to choose it, which loses the stretch"
+    ],
+    "openIssues": [
+     "A chosen stretch is lost with one stray tap and cannot be brought back",
+     "For a screen reader the chart is one image: a single day can only be read by choosing it",
+     "No real pencil was used. A pencil is treated like a finger"
+    ],
+    "measured": {
+     "minTargetPx": 44,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 4.72
+    },
+    "tester": "bookkeeper comparing weeks at a desk, finger on the glass",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 4,
+    "fixed": 4
+   }
   },
   {
    "id": "line-staging-diff",
@@ -8507,7 +8705,7 @@
    "origin": "sourced",
    "equivalentOf": "stat-tiles",
    "summary": "Hang the few figures of today on the wall, readable across the room, where only a problem is a solid block.",
-   "description": "A wall screen that nobody has to touch. One figure is large, with its target and where it usually is by now; three stand beside it. A tile turns into a solid block only when somebody should act. The remote opens the last 7 days of a figure, and the ring disappears after a while. When the connection drops, the screen says how old the figures are.",
+   "description": "A wall screen that nobody has to touch. One figure is large, with its target and where it usually is by now; three stand beside it. A tile turns into a solid block only when somebody should act. The remote opens the last 7 days of a figure, which keep counting. Left alone, the wall comes back after a minute and the ring disappears. When the connection drops, the screen says how old the figures are.",
    "level": "component",
    "tier": "specialist",
    "usefulness": 39,
@@ -8560,7 +8758,7 @@
     "Private figures in a room with visitors",
     "More than about six figures: put them on a second screen instead of making them smaller"
    ],
-   "a11y": "All text is 24 px or larger. Tiles are buttons with name, value and verdict in words. The first arrow press only shows where the focus is. The 7 days are a dialog that gives the focus back. New orders are not announced, so a screen reader is not interrupted. Known gaps: the time and the connection message are not a live region.",
+   "a11y": "All text is 24 px or larger. Tiles are buttons with name, value and verdict in words. The first arrow press only shows where the focus is. The 7 days are a dialog that takes the focus to its Back button and gives it back. New orders are not announced, so a screen reader is not interrupted. Known gaps: the time and the connection message are not a live region.",
    "controls": [
     {
      "input": "Nothing",
@@ -8576,15 +8774,15 @@
     },
     {
      "input": "Back (Escape)",
-     "does": "Closes them, or hides the ring"
+     "does": "Closes them, or hides the ring. After a minute without a press they close by themselves"
     },
     {
      "input": "Voice: \"show sales\"",
-     "does": "Opens that figure"
+     "does": "Opens that figure. Words it does not know bring up the ones it does"
     },
     {
      "input": "N",
-     "does": "Drops the connection, or brings it back, to show old figures"
+     "does": "Drops the connection, or brings it back, to show old figures on the wall and in the last 7 days"
     }
    ],
    "simulates": "Remote D-pad = arrow keys, OK = Enter, Back = Escape. The N key stands for a lost network.",
@@ -8607,8 +8805,47 @@
    "demo": "components/tv/stat-tiles-on-tv/index.html",
    "preview": "components/tv/stat-tiles-on-tv/preview.jpg",
    "meta": "components/tv/stat-tiles-on-tv/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/tv/stat-tiles-on-tv/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship",
+    "feel": "My eye went to the red block first and I had what I needed without the remote. With the remote, the first press only wakes the ring.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 3,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "One solid red block among white tiles: what needs attention is found without reading the rest",
+     "\"Ahead. Usually $700 by now\" answers the question that a bare $814 leaves open",
+     "Back returns to the figure that was open, and after a minute the wall comes back by itself",
+     "With no connection a coloured label says from when the figures are"
+    ],
+    "hard": [
+     "The first press only shows the ring, and it starts on Sales, not on the problem. Down does nothing there: you have to go Right first",
+     "The 7 days of Waiting to be sent lose the red, and no line marks the usual 12, so the bars alone do not show since when it is too many",
+     "\"Sales today\" beside \"Last 7 days\" reads like a contradiction until you see the bars"
+    ],
+    "openIssues": [
+     "With a figure open and no connection, the voice hint covers the time in \"Figures from 2:40 pm\" for about 5 seconds",
+     "Arrow presses with nowhere to go give no answer",
+     "Reading distance, glare and burn-in on a real screen are untested"
+    ],
+    "measured": {
+     "minTargetPx": 180,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 8.07
+    },
+    "tester": "dispatch lead glancing at the wall, remote in hand now and then",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 9,
+    "fixed": 8
+   }
   },
   {
    "id": "ripening-question-tray",
@@ -8792,7 +9029,7 @@
    "origin": "sourced",
    "equivalentOf": "settings-pages",
    "summary": "Five large rows on one screen. A press moves to the next value; some wait until you park.",
-   "description": "Only what matters on the road, on one screen without scrolling or menus. A press on a row goes to its next value, so nobody has to read a list of choices. A short sentence says the new rule and offers Undo. While the car moves, settings that need thought keep their place but say “When you park”. Typing is sent to the phone, and the same changes can be spoken.",
+   "description": "Only what matters on the road, on one screen without scrolling or menus. A press on a row goes to its next value, so nobody has to read a list of choices. A short sentence says the new rule and offers Undo. While the car moves, settings that need thought keep their place but say “When you park”. Typing is sent to the phone, and the same changes can be spoken. The outline goes to the row that changed, and what is locked is locked for the voice too.",
    "level": "pattern",
    "tier": "everyday",
    "usefulness": 38,
@@ -8872,7 +9109,7 @@
     },
     {
      "input": "Undo or Escape",
-     "does": "Takes back the last change"
+     "does": "Takes back the last change, for as long as its message shows (6 seconds)"
     },
     {
      "input": "Parked / Driving",
@@ -8899,8 +9136,47 @@
    "demo": "components/car/settings-pages-on-car/index.html",
    "preview": "components/car/settings-pages-on-car/preview.jpg",
    "meta": "components/car/settings-pages-on-car/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/car/settings-pages-on-car/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship-with-caveats",
+    "feel": "One tap does it and the top line repeats it in words; go one value too far and you either catch Undo or go all the way round.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 3
+    },
+    "easy": [
+     "The whole row is the button, so “Tell me to leave” went from 10 to 15 minutes early with one tap",
+     "While driving, the two locked rows say “When you park” in place of their value, and pressing one repeats the reason",
+     "Undo sits in the message about the change, and Escape or the knob reaches it too"
+    ],
+    "hard": [
+     "With Tab the outline stays on the first row while focus moves on. Enter then changed a row that was not outlined",
+     "The values only go forwards: after 15 comes 20, then 5. Undo is gone after 6 seconds",
+     "After pressing Undo with the knob the outline lands on the microphone, not on the row that was changed back"
+    ],
+    "openIssues": [
+     "Major: moving with Tab shows no focus on the rows. The outline stays on another row until Enter is pressed. Arrow keys and the knob are right.",
+     "Undo ends with its message after 6 seconds, then only pressing on through the values goes back.",
+     "No blind first-use test exists for this everyday piece, so how it goes for a first-time user is not proven.",
+     "Reach, glare, vibration and glance time in a moving car were not tested."
+    ],
+    "measured": {
+     "minTargetPx": 64,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 7.01
+    },
+    "tester": "music teacher between lessons, one tap or knob turn at a time",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 6,
+    "fixed": 5
+   }
   },
   {
    "id": "kanban-on-tablet",
@@ -10199,7 +10475,7 @@
    "origin": "sourced",
    "equivalentOf": "settings-pages",
    "summary": "Old and new value side by side, the allowed range with today’s reading, and hold for a second to set it.",
-   "description": "The settings of a cold room, where a wrong number spoils the stock. Each row shows the value and the range it may have. Choosing one opens it at the side: the value in force, the new one, and both on a scale with the temperature of the room right now. If the new value would set off an alarm, it says so first. Nothing changes until the button is held for a second. Service settings can be read but not changed, and the last change stays written below.",
+   "description": "The settings of a cold room, where a wrong number spoils the stock. Each row shows the value and the range it may have. Choosing one opens it at the side: the value in force, the new one, and both on a scale with the temperature of the room right now. If the new value would set off an alarm, now or later, it says so first. Nothing changes until the button is held for a second; letting go, sliding off or turning the value during the hold sets nothing. Service settings can be read but not changed, and the last change stays written below.",
    "level": "layout",
    "tier": "everyday",
    "usefulness": 36,
@@ -10264,27 +10540,27 @@
     "Harmless settings such as the language: change them at once",
     "Values that must change within a second in an emergency"
    ],
-   "a11y": "Rows and buttons are 56 px or higher. New values, limits and the result are announced. Holding also works with Enter or Space. The warning is a sentence, not only a colour. Gap: a hold is hard for some hands, so a real panel should also offer two separate presses.",
+   "a11y": "Rows are 56 px and buttons 60 px or higher (48 px on a small screen). The new value is a spinbutton with its range. New values, warnings, limits, a dropped draft and the result are announced. Holding also works with Enter or Space, on the new value or on the button. The warning is a sentence, not only a colour. Gap: a hold is hard for some hands, so a real panel should also offer two separate presses.",
    "controls": [
     {
      "input": "Tap a row, encoder (wheel) or Up / Down",
      "does": "Choose a setting"
     },
     {
-     "input": "Tap the row again, or Tab",
+     "input": "Tap the row again, press the encoder (Enter), or Tab",
      "does": "Go to the new value"
     },
     {
-     "input": "− and +, encoder or arrow keys there",
+     "input": "− and + (hold to repeat), encoder or arrow keys there",
      "does": "Change the draft within its range"
     },
     {
-     "input": "Hold “Hold to set” for one second, or hold Enter",
-     "does": "Puts it in force"
+     "input": "Hold “Hold to set” for one second, or hold Enter on the new value",
+     "does": "Puts it in force. Letting go early or sliding off sets nothing"
     },
     {
-     "input": "Cancel or Escape",
-     "does": "Drops the draft"
+     "input": "Cancel, Escape or another row",
+     "does": "Drops the draft and says so"
     },
     {
      "input": "High alarm down to 3.0",
@@ -10293,9 +10569,13 @@
     {
      "input": "Service only",
      "does": "Shows locked settings"
+    },
+    {
+     "input": "Screen of 1024 x 600 or 800 x 480",
+     "does": "The list scrolls, the new value and its buttons stay in view"
     }
    ],
-   "simulates": "The encoder is the mouse wheel: 40 px is one click. It moves through the list, or changes the draft while the focus is at the right.",
+   "simulates": "The encoder is the mouse wheel and Enter: 40 px is one click, Enter is a press. It moves through the list, or changes the draft while the focus is at the right.",
    "portingNotes": "Qt, LVGL or a web HMI. Let the controller, not the screen, check range and rights, and show the value it reports back as the one in force. Write each change to a log with the person, the time, the old and the new value.",
    "tasks": [
     "Set the high alarm to 7 °C",
@@ -10314,8 +10594,50 @@
    "demo": "components/panel/settings-pages-on-panel/index.html",
    "preview": "components/panel/settings-pages-on-panel/preview.jpg",
    "meta": "components/panel/settings-pages-on-panel/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/panel/settings-pages-on-panel/review.json",
+   "review": {
+    "score": 3.5,
+    "verdict": "ship-with-caveats",
+    "feel": "The hold makes me read the number on the button once more, and a slip costs nothing. Long changes run past the value and need stepping back.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 3,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "Old value, new value and the room’s temperature stand together, so it is clear what will change before anything does.",
+     "The red sentence says why a value is bad while it is still a draft: “The room is at 3.2 °C. This alarm would go off.”",
+     "Mistakes are harmless: a short press, sliding off, Cancel or choosing another row all set nothing, and a line says that nothing changed.",
+     "A locked setting answers who can change it in one press."
+    ],
+    "hard": [
+     "Stopping on a value: holding minus for 2.5 seconds from 7 °C ran past 3 °C to the end at 2 °C, and it took two presses on plus to come back.",
+     "Nothing says on the first screen that a hold is needed. Cancel and “Hold to set” appear only after the value has changed.",
+     "Setting “Wait before an alarm” to 0 min while the state said “Alarm in 15 min” gave no warning. Once set, the state changed to “Alarm” at once.",
+     "Going back after a value is set means dialling the old one again from the small “Last change” line. There is no undo."
+    ],
+    "openIssues": [
+     "No blind first-use test yet, which everyday pieces need before they can ship without caveats.",
+     "No warning when a shorter wait would make a pending alarm sound at once, although the description promises a warning for any value that sets off an alarm.",
+     "No undo after a value is set.",
+     "The hold is the only way to set a value. A real panel needs a second way for hands that cannot hold.",
+     "Buttons are 48 px high at 800 x 480. Use with gloves, glare and the feel of a real encoder could not be tested in a browser."
+    ],
+    "measured": {
+     "minTargetPx": 56,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 4.76
+    },
+    "tester": "night supervisor of a food store, changing an alarm limit at the cold room panel",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 14,
+    "fixed": 13
+   }
   },
   {
    "id": "scrolling-tile-strip",
@@ -14127,7 +14449,7 @@
    "origin": "sourced",
    "equivalentOf": "confirmations",
    "summary": "Choose the machine and the command, read what will happen, then press Execute within 15 seconds.",
-   "description": "The first press only prepares a command and the second, in another place, sends it. Between the two the panel names the machine, the act and its effect. A command nobody executes is dropped, and choosing another machine clears it. After Execute the panel says sent and waits: it reports stopped only when the machine confirms it, and not known when there is no answer.",
+   "description": "The first press only prepares a command and the second, in another place, sends it. Between the two the panel names the machine, the act and its effect. A command nobody executes is dropped, and choosing another machine clears it. One command is out at a time: while a machine is answering you can look at the others, but not command them. After Execute the panel says sent and waits: it reports stopped only when the machine confirms it, and not known when there is no answer.",
    "level": "pattern",
    "tier": "specialist",
    "usefulness": 30,
@@ -14200,11 +14522,11 @@
     "Frequent small adjustments, such as a setpoint",
     "As the only protection for people: interlocks belong in the controller"
    ],
-   "a11y": "Machines and commands are buttons with a pressed state, and blocked commands can still be pressed to hear why. Preparing, sending, confirming and failing are announced. State is always written, never only coloured. Known gaps: the time left is a bar without a number, and each machine is one button with all its text as the name.",
+   "a11y": "Machines and commands are buttons with a pressed state, and blocked commands can still be pressed to hear why. Preparing, sending, confirming and failing are announced. State is always written, never only coloured. The time left is a bar and a number; the number is not announced while it runs. Known gap: each machine is one button with all its text as the name.",
    "controls": [
     {
      "input": "Press a machine",
-     "does": "Selects it and drops any prepared command"
+     "does": "Selects it and drops any prepared command. Also works while another machine is answering"
     },
     {
      "input": "Stop or Start",
@@ -14212,7 +14534,7 @@
     },
     {
      "input": "Execute",
-     "does": "Sends it. Off until a command is prepared"
+     "does": "Sends the prepared command. With nothing prepared it says so"
     },
     {
      "input": "Wait 15 seconds, Cancel or Escape",
@@ -14221,6 +14543,10 @@
     {
      "input": "Stop on the cooling pump",
      "does": "Blocked while the oven runs, and says why"
+    },
+    {
+     "input": "Start on the oven",
+     "does": "Blocked while the cooling pump is stopped, and says why"
     },
     {
      "input": "Start on the conveyor",
@@ -14252,8 +14578,49 @@
    "demo": "components/panel/confirmations-on-panel/index.html",
    "preview": "components/panel/confirmations-on-panel/preview.jpg",
    "meta": "components/panel/confirmations-on-panel/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/panel/confirmations-on-panel/review.json",
+   "review": {
+    "score": 3.5,
+    "verdict": "ship",
+    "feel": "I never wondered whether the mixer had stopped: the panel said sent, then waited, and said stopped only with 0 rpm beside it.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 3,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "Stopping the mixer took two presses in two places, and the big button itself says 'Execute stop'.",
+     "Sent and confirmed are different messages. The row, the panel and the log agreed each time.",
+     "A blocked command says what to do first: 'The oven needs it. Stop the oven first.'",
+     "Slips cost nothing: a double press on Execute sent one command, and choosing another machine cleared the prepared one."
+    ],
+    "hard": [
+     "The cooling pump shows two dashed commands and no reason until one is pressed. Show the reason as soon as the pump is selected.",
+     "Choosing another machine drops a prepared command without saying so. The text only goes back to 'Choose a command'.",
+     "While a machine is answering, its last reading turns into dashes, just when I wanted to watch it fall."
+    ],
+    "openIssues": [
+     "minor: after another machine is chosen, the drop of the prepared command is not announced, and the live region still holds 'Ready to stop the conveyor. Press Execute within 15 seconds.'",
+     "minor: a command blocked by another machine looks the same as one that makes no sense now. The reason shows only after a press.",
+     "minor: the last reading is replaced by dashes while a machine is answering.",
+     "minor: pressing the prepared command again restarts the 15 seconds, but this is not announced.",
+     "Not testable here: presses with gloves, glare on the screen, and a real encoder. The encoder was a wheel event."
+    ],
+    "measured": {
+     "minTargetPx": 72,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.02
+    },
+    "tester": "shift operator covering an unfamiliar line; had seen the earlier findings before the first run",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 11,
+    "fixed": 9
+   }
   },
   {
    "id": "ripple-storyline-timeline",
@@ -17758,7 +18125,7 @@
    "origin": "sourced",
    "equivalentOf": "settings-pages",
    "summary": "A panel beside the window: look at a row, pinch, pull sideways, and the window itself changes.",
-   "description": "The settings that only a headset has: how large the window is, how far away, and how much of the room shows through. They float beside the window and keep their own size and place, so what you hold never runs away from you. The whole row is the handle: look at it, pinch anywhere on it and pull. It moves from where it is and never jumps. “As it was” brings back the window you started with.",
+   "description": "The settings that only a headset has: how large the window is, how far away, and how much of the room shows through. They float beside the window and keep their own size and place, so what you hold never runs away from you. The whole row is the handle: look at it, pinch anywhere on it and pull. It moves from where it is and never jumps. “As it was” brings back the window you started with, until you press Done.",
    "level": "pattern",
    "tier": "specialist",
    "usefulness": 24,
@@ -17841,7 +18208,7 @@
     },
     {
      "input": "Voice",
-     "does": "“Bigger”, “closer”, “solid”"
+     "does": "“Bigger”, “closer”, “solid”, “as it was”. Anything else shows what can be said"
     }
    ],
    "simulates": "Gaze is the pointer, pinch is press and drag. Voice arrives as text. The room and its depth are drawn flat.",
@@ -17864,8 +18231,46 @@
    "demo": "components/spatial/settings-pages-on-spatial/index.html",
    "preview": "components/spatial/settings-pages-on-spatial/preview.jpg",
    "meta": "components/spatial/settings-pages-on-spatial/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/spatial/settings-pages-on-spatial/review.json",
+   "review": {
+    "score": 3.8,
+    "verdict": "ship",
+    "feel": "The window grows while you are still pulling, so you stop when it looks right and hardly read the percentage.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 4
+    },
+    "easy": [
+     "Anywhere on a row can be pulled, so there is no small slider knob to hit",
+     "“As it was” appears as soon as something differs and puts all four settings back in one go",
+     "The lessons stay on solid plates, so they were still readable with 70% of the room showing through"
+    ],
+    "hard": [
+     "After Done, “As it was” is gone and the earlier size cannot be brought back in one step",
+     "Down on the keyboard makes the window smaller instead of going to the next row. Tab changes rows",
+     "At 70% size and 3 m the lesson text is too small to read, and nothing warns about it"
+    ],
+    "openIssues": [
+     "The values from before are lost once the panel is closed with Done.",
+     "Small and far together make the text unreadable without a warning.",
+     "Gaze, a real pinch, arm fatigue and depth were not tested: gaze is the pointer and distance is only drawn as size."
+    ],
+    "measured": {
+     "minTargetPx": 62,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.02
+    },
+    "tester": "teacher in a headset arranging a timetable window",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 9,
+    "fixed": 7
+   }
   },
   {
    "id": "stat-tiles-on-kiosk",

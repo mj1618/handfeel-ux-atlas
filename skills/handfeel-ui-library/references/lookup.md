@@ -2,7 +2,7 @@
 
 **From the web:**
 
-1. <https://mj1618.github.io/handfeel-ui-library/llms.txt> lists every type with its job. A normal web job can stop reading at "Lists and reference"; which types make up a screen or an app comes after it.
+1. <https://mj1618.github.io/handfeel-ui-library/llms.txt> lists every type with its job, one line each. Building a whole page? <https://mj1618.github.io/handfeel-ui-library/index/by-screen.md> says which types it is made of. Starting a product? <https://mj1618.github.io/handfeel-ui-library/index/by-app.md> has the types with options for that kind of app. For a watch, phone, car, TV or other device: <https://mj1618.github.io/handfeel-ui-library/index/specialist.md>.
 2. `https://mj1618.github.io/handfeel-ui-library/index/types/<type>.md` is short: Choose (if-then lines), Compare (a table), a paragraph and pictures per option, Pitfalls. Choose there. Then `https://mj1618.github.io/handfeel-ui-library/index/types/<type>/<option>.md` has the full behaviour of one option: anatomy, flow, states, keyboard, phone, accessibility and wording. Read it only for the options you build.
 3. Each option links a desktop and a phone picture. Look at them for your candidates: text hides how busy a layout is.
 

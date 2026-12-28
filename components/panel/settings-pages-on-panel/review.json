@@ -1,0 +1,86 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [{
+    "round": 1, "date": "2026-12-28", "tester": "maintenance technician in gloves at a cold room panel, wants to be done quickly",
+    "tasks": [
+      { "task": "Set the high alarm to 7 °C", "completed": true, "steps": 3, "note": "Two presses on minus and one hold. By touch it works at once. With the encoder alone there was no way to reach the hold button." },
+      { "task": "Set it to 3 °C and read the warning, then cancel", "completed": true, "steps": 9, "note": "Holding minus moved one step only, so from 7 °C it takes eight single presses and Cancel. The repeated presses were sent by script. The warning is clear." },
+      { "task": "Find out who can change the sensor correction", "completed": true, "steps": 1, "note": "One press: set by the service company, call them." }
+    ],
+    "findings": [
+      { "severity": "blocker", "what": "With the encoder alone nothing could be set: pressing a row went to the plus button, turning changed the value, and pressing changed it again. Holding Enter there moved the draft by one step instead of setting it.", "fixed": true, "fix": "Pressing a row goes to the new value itself, now a spinbutton. Turning changes it and holding Enter or Space there sets it." },
+      { "severity": "blocker", "what": "At 1024 x 600 the last row was cut off, and at 800 x 480 half of the plus button and the whole hold button were outside the screen, with no scrolling.", "fixed": true, "fix": "A compact form for smaller panels: the list scrolls and follows the choice, and value, scale, buttons and warning stay in view." },
+      { "severity": "major", "what": "Sliding the pointer off the hold button did not stop it: the value was set while the pointer was being dragged 150 px away.", "fixed": true, "fix": "Leaving the button by more than 16 px ends the hold and sets nothing." },
+      { "severity": "major", "what": "Changing the value during the hold set the changed value: held on 7.5, turned to 7.0, and 7.0 came into force.", "fixed": true, "fix": "Any change of the value ends the hold." },
+      { "severity": "major", "what": "Choosing another row dropped an unset draft without a word, so somebody could believe that it was set.", "fixed": true, "fix": "It says which setting was not changed and the value that still holds." },
+      { "severity": "major", "what": "Settings that contradict each other were set without a warning: the room at 6.0 with the high alarm at 2.0. Only the present reading was checked.", "fixed": true, "fix": "The warning also compares the alarms with the temperature the room is kept at, from both sides." },
+      { "severity": "major", "what": "The state still said Alarm in 15 min after the wait was set to 30 min.", "fixed": true, "fix": "It uses the wait that is in force, and says Alarm when that is 0." },
+      { "severity": "minor", "what": "The warning was not in the announcement, which only gave the new value.", "fixed": true, "fix": "The warning is announced with the value." },
+      { "severity": "minor", "what": "Holding minus or plus moved one step only.", "fixed": true, "fix": "They repeat after half a second and stop at the end of the range." },
+      { "severity": "minor", "what": "At the end of the range the button only turned grey, and nothing on the screen said why.", "fixed": true, "fix": "The line below says that it is the highest or lowest value allowed." },
+      { "severity": "minor", "what": "The last change jumped up and down whenever the buttons came and went.", "fixed": true, "fix": "It stays at the bottom of the panel." },
+      { "severity": "minor", "what": "A locked setting showed Locked in large type as its new value.", "fixed": true, "fix": "Locked settings show only the value in force." },
+      { "severity": "minor", "what": "The hold filled with a red bar in the light theme, as if something was wrong, and ranges were in 14 px type.", "fixed": true, "fix": "The bar is neutral, and ranges are 16 px at full size." },
+      { "severity": "minor", "what": "There is no undo after a value is set. The old value stays readable in the last change and has to be set again by hand.", "fixed": false, "fix": "" }
+    ]
+  }],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "night supervisor of a food store, changing an alarm limit at the cold room panel",
+    "feel": "The hold makes me read the number on the button once more, and a slip costs nothing. Long changes run past the value and need stepping back.",
+    "easy": [
+      "Old value, new value and the room’s temperature stand together, so it is clear what will change before anything does.",
+      "The red sentence says why a value is bad while it is still a draft: “The room is at 3.2 °C. This alarm would go off.”",
+      "Mistakes are harmless: a short press, sliding off, Cancel or choosing another row all set nothing, and a line says that nothing changed.",
+      "A locked setting answers who can change it in one press."
+    ],
+    "hard": [
+      "Stopping on a value: holding minus for 2.5 seconds from 7 °C ran past 3 °C to the end at 2 °C, and it took two presses on plus to come back.",
+      "Nothing says on the first screen that a hold is needed. Cancel and “Hold to set” appear only after the value has changed.",
+      "Setting “Wait before an alarm” to 0 min while the state said “Alarm in 15 min” gave no warning. Once set, the state changed to “Alarm” at once.",
+      "Going back after a value is set means dialling the old one again from the small “Last change” line. There is no undo."
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 3,
+      "comfort": 3,
+      "feedback": 4,
+      "forgiveness": 4,
+      "delight": 3
+    },
+    "tasks": [
+      {
+        "task": "Set the high alarm to 7 °C",
+        "completed": true,
+        "steps": 3,
+        "note": "Two presses on minus and one hold, because this setting is open at the start. Also done with keys only and with the encoder and its press."
+      },
+      {
+        "task": "Set it to 3 °C and read the warning, then cancel",
+        "completed": true,
+        "steps": 5,
+        "note": "Two holds on minus (the first ended at 2 °C, the second did nothing), two presses on plus, then Cancel. The warning was already there at 2 °C."
+      },
+      {
+        "task": "Find out who can change the sensor correction",
+        "completed": true,
+        "steps": 1,
+        "note": "One press: “Set by the service company. Call them to change it.”"
+      }
+    ],
+    "measured": {
+      "minTargetPx": 56,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 4.76
+    },
+    "openIssues": [
+      "No blind first-use test yet, which everyday pieces need before they can ship without caveats.",
+      "No warning when a shorter wait would make a pending alarm sound at once, although the description promises a warning for any value that sets off an alarm.",
+      "No undo after a value is set.",
+      "The hold is the only way to set a value. A real panel needs a second way for hands that cannot hold.",
+      "Buttons are 48 px high at 800 x 480. Use with gloves, glare and the feel of a real encoder could not be tested in a browser."
+    ],
+    "verdict": "ship-with-caveats"
+  }
+}

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbot with handover to a person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the shop around it: the same in every option of this type ---- */
+  body { background: var(--surface); --lift: 0px; } main { outline: 0; } h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: 0; }
+  .skip { position: fixed; left: 8px; top: 8px; z-index: 40; translate: 0 -64px; } .skip:focus { translate: 0; }
+  .shop { display: flex; align-items: center; gap: var(--sp-1); min-height: 60px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .shop__brand { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-right: var(--sp-4); color: var(--text); font-weight: var(--fw-strong); text-decoration: none; }
+  .shop nav { display: flex; flex: 1; min-width: 0; } .shop nav a { display: flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--text-muted); text-decoration: none; } .shop nav a:hover, .shop nav a[aria-current] { color: var(--text); } .shop nav a[aria-current] { font-weight: var(--fw-medium); box-shadow: inset 0 -2px 0 var(--text); }
+  .page { max-width: 1216px; padding: var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .page h2 { margin: 0 0 var(--sp-4); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .page .lead { margin: 4px 0 0; color: var(--text-muted); }
+  .title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .two { display: grid; grid-template-columns: minmax(0, 732px) minmax(0, 260px); gap: var(--sp-10); align-items: start; } .two > * { display: grid; gap: var(--sp-8); min-width: 0; }
+  .goods { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .goods li { display: flex; align-items: center; gap: var(--sp-4); padding: 12px 0; border-bottom: 1px solid var(--line); } .goods li > .ui-two { flex: 1; } .goods .ui-two { min-width: 0; }
+  .goods .ui-two a { padding-block: 3px; color: inherit; font-weight: var(--fw-medium); text-decoration: none; } .goods .ui-two a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .pic { display: grid; place-items: center; border-radius: var(--r-md); background: var(--surface-2); } .pic svg { width: 100%; height: auto; } .goods .pic { flex: none; width: 64px; height: 56px; }
+  .pic .a { fill: color-mix(in oklab, var(--text) 72%, var(--surface-2)); } .pic .b { fill: color-mix(in oklab, var(--text) 48%, var(--surface-2)); } .pic .c { fill: color-mix(in oklab, var(--text) 24%, var(--surface-2)); } .pic .d { fill: var(--surface); } .pic .l { fill: none; stroke: color-mix(in oklab, var(--text) 72%, var(--surface-2)); stroke-width: 5; stroke-linecap: round; }
+  .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 44%), 1fr)); gap: var(--sp-6) var(--sp-5); margin: 0; padding: 0; list-style: none; max-width: 800px; } .shelf a { display: grid; gap: 4px; color: inherit; text-decoration: none; } .shelf .pic { padding: 12px 20px; margin-bottom: 4px; } .shelf a:hover b { text-decoration: underline; text-underline-offset: 3px; } .shelf b { font-weight: var(--fw-medium); }
+  .product { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 340px); gap: var(--sp-8); align-items: start; } .product > .pic { padding: 32px; } .product > div:last-child { display: grid; gap: var(--sp-4); } .product p { margin: 0; } .price { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  .foot { max-width: 1216px; margin-top: var(--sp-4); padding: var(--sp-5) var(--sp-8) 104px; display: flex; flex-wrap: wrap; gap: 0 var(--sp-5); border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); } .foot button, .foot span { display: inline-flex; align-items: center; min-height: 32px; } .foot button { padding: 0; border: 0; background: none; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; }
+  .basket { width: min(320px, calc(100vw - 16px)); } .basket h2 { margin: 0 0 8px; font-size: var(--fs-14); } .basket p { margin: 0; }
+  .ui-toasts { inset: auto auto 24px 24px; }
+  @media (max-width: 1000px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } }
+  @media (max-width: 640px) {
+    .ui-toasts { inset: 64px 16px auto; } .shop { padding: 0 var(--sp-2) 0 var(--sp-4); min-height: 56px; } .shop__brand { margin-right: var(--sp-1); } .shop__brand span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .page { padding: var(--sp-5) var(--sp-4); gap: var(--sp-6); } .page h1 { font-size: 22px; line-height: 28px; } .foot { margin-inline: 0; padding-inline: var(--sp-4); } .foot button, .foot span { min-height: 44px; } .goods li { gap: var(--sp-3); }
+    .product { grid-template-columns: minmax(0, 1fr); } .product > .pic { padding: 8px 64px; } .buy { position: sticky; bottom: 0; z-index: 4; margin: 0 calc(-1 * var(--sp-4)); padding: 10px var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); } .buy .ui-btn { width: 100%; }
+  }
+  /* ---- messages ---- */
+  .log { display: flex; flex-direction: column; gap: 4px; min-width: 0; outline: 0; }
+  .msg { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 8px; align-items: end; max-width: 92%; } .msg > .ui-avatar { width: 28px; height: 28px; font-size: 11px; } .msg > div { display: grid; justify-items: start; min-width: 0; } .msg .ui-bubble { max-width: 100%; } .msg.is-more > .ui-avatar { visibility: hidden; }
+  .msg > .ui-chat__meta { grid-column: 2; margin: 2px 0 10px 2px; } .msg.is-more > .ui-chat__meta { display: none; }
+  .msg--me { align-self: flex-end; grid-template-columns: minmax(0, 1fr); justify-items: end; max-width: 84%; } .msg--me .ui-bubble { white-space: pre-wrap; } .msg--me > .ui-chat__meta { grid-column: 1; margin: 2px 2px 10px 0; }
+  .msg--bot .ui-bubble { background: var(--surface); border: 1px solid var(--line-press); }
+  .msg .ui-bubble a { color: inherit; } .unsent { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 0 6px; color: var(--bad); }
+  .note { align-self: center; margin: 8px 0 12px; max-width: 34ch; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-align: center; text-wrap: balance; }
+  .dots { display: inline-flex; gap: 4px; padding: 5px 0; } .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--text-muted); animation: dot 1.2s infinite; } .dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; } @keyframes dot { 0%, 60%, 100% { translate: 0; } 30% { translate: 0 -4px; } } @media (prefers-reduced-motion: reduce) { .dots i { animation: none; } }
+  .picked { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 4px 4px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-size: var(--fs-13); } .picked span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ask { margin: 0; padding: var(--sp-3); border-top: 1px solid var(--line); display: grid; gap: 8px; } .ask__box { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: 2px; padding: 3px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); } .ask__box:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .ask textarea { display: block; width: 100%; height: 36px; max-height: 132px; padding: 8px 4px; border: 0; outline: 0; background: none; color: var(--text); font: inherit; line-height: 20px; resize: none; } .ask textarea::placeholder { color: var(--text-muted); opacity: 1; } .ask .ui-btn--icon { border-radius: 9px; }
+  @media (max-width: 640px), (pointer: coarse) { .ask textarea { height: 44px; padding-block: 12px; font-size: 16px; } }
+  /* ---- the window in the corner ---- */
+  .win { position: fixed; z-index: 12; right: 24px; bottom: calc(92px + var(--lift)); width: 380px; height: min(600px, calc(100dvh - 116px - var(--lift))); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-float); box-shadow: var(--shadow); overflow: hidden; animation: win-in var(--dur-2) var(--ease-out); transform-origin: 100% 100%; } .win[hidden] { display: none; } @keyframes win-in { from { opacity: 0; transform: translateY(8px) scale(.98); } } @media (prefers-reduced-motion: reduce) { .win { animation: none; } }
+  .win__head { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--line); } .win__head > .ui-two { flex: 1; } .win__head h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); outline: 0; } .win__head .ui-btn { flex: none; } .win__head > .ui-btn:first-child { margin-left: -8px; }
+  .win__body { overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-4); min-height: 0; } .win__foot { min-width: 0; }
+  .fab { position: fixed; z-index: 11; right: 24px; bottom: calc(24px + var(--lift)); display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 56px; height: 56px; padding: 0; border: 0; border-radius: 28px; background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow); font: inherit; font-weight: var(--fw-strong); cursor: pointer; } .fab:hover { background: color-mix(in oklab, var(--primary) 90%, var(--text)); } .fab .ui-icon { width: 24px; height: 24px; } .fab .ui-count { position: absolute; top: -4px; right: -4px; box-shadow: 0 0 0 2px var(--surface); }
+  .fab--words { padding: 0 20px 0 16px; height: 48px; } .fab--words .ui-icon { width: 20px; height: 20px; }
+  .shade { position: fixed; inset: 0; z-index: 11; background: color-mix(in oklab, var(--text) 40%, transparent); } .shade[hidden] { display: none; }
+  @media (min-width: 641px) { .shade { display: none; } }
+  @media (max-width: 640px) { .win { inset: 40px 0 0; width: auto; height: auto; border-width: 0; border-radius: 16px 16px 0 0; } .fab { right: 16px; bottom: calc(16px + var(--lift)); } .is-in-chat .fab { display: none; } .is-in-chat { overflow: hidden; } }
+  /* ---- this option ---- */
+  .picks { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px 36px; } .picks .ui-btn { height: auto; min-height: 36px; padding-block: 7px; border-radius: 18px; white-space: normal; text-align: left; } @media (max-width: 640px) { .picks .ui-btn { min-height: 44px; border-radius: 22px; } }
+  .pass { margin: 8px 0 12px; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); } .pass h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); outline: 0; } .pass > p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .pass dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; } .pass dt { color: var(--text-muted); } .pass dd { margin: 0; overflow-wrap: anywhere; }
+  .change { padding: 0 2px; min-height: 24px; border: 0; background: none; color: var(--text); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } @media (max-width: 640px) { .change { min-height: 44px; padding-inline: 8px; } }
+  .always { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px 4px 16px; border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); } .always[hidden] { display: none; } .always + .ask { border-top: 0; padding-top: 4px; }
+</style>
+</head>
+<body>
+<a class="ui-btn skip" href="#page">Skip to the page</a>
+<header class="shop"><a class="shop__brand" href="#shop" data-go="shop"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><span>Harbour Home</span></a><nav aria-label="Shop"><a href="#shop" data-go="shop">Cookware</a><a href="#order" data-go="order">Your order</a></nav><button class="ui-btn ui-btn--ghost" id="basket-b" data-ui-popover="basket" data-ui-align="end" aria-label="Basket, 0 items"><i data-ui-icon="cart"></i><span class="ui-count" id="basket-n" hidden></span></button></header>
+<div class="ui-popover basket" id="basket" popover></div>
+<main id="page" class="page" tabindex="-1"></main>
+<footer class="foot"><span>Harbour Home, open 9 am to 6 pm, Monday to Saturday</span><button type="button" data-chat>Chat with us</button></footer>
+<div class="shade" id="shade" hidden></div>
+<section class="win" id="win" role="dialog" aria-labelledby="win-t" hidden>
+  <header class="win__head"><span id="face"></span><span class="ui-two"><h2 id="win-t" tabindex="-1"></h2><small id="win-s"></small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="again" data-ui-tip="Start again"><i data-ui-icon="refresh"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Hide the chat"><i data-ui-icon="x"></i></button></header>
+  <div class="win__body" id="body"><div class="log" id="log" role="log" aria-label="Messages" tabindex="0"></div></div>
+  <div class="win__foot"><div class="always" id="always"><span id="always-t"></span><button class="ui-btn ui-btn--sm" id="human">Talk to a person</button></div><form class="ask" id="ask" novalidate></form></div>
+</section>
+<button class="fab" id="fab" aria-expanded="false" aria-controls="win" aria-label="Chat with us"><i data-ui-icon="chat"></i><span class="ui-count ui-count--bad" id="fab-n" hidden></span></button>
+<script>
+  /* ---- the shop: Harbour Home, kitchen equipment. The same in every option of this type. ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, ico = (n, s) => `${ui.icon(n, s)}`;
+  const phone = matchMedia('(max-width: 640px)'), finger = matchMedia('(pointer: coarse)');
+  const ME = { name: 'Priya Raghunathan', mail: 'priya@pellrowe.example' };
+  const draw = (inner) => `<span class="pic" aria-hidden="true"><svg viewBox="0 0 160 110">${inner}</svg></span>`;
+  const PRODUCTS = [
+    { id: 'casserole', name: 'Cast iron casserole, 4.7 litres', price: 189, about: 'Enamelled inside and out. For every hob, induction too, and the oven up to 250 °C.', pic: draw('<rect class="a" x="72" y="20" width="16" height="9" rx="3"/><path class="b" d="M34 46q46-34 92 0v5H34z"/><path class="a" d="M36 54h88v28a14 14 0 0 1-14 14H50a14 14 0 0 1-14-14zM22 58h14v11H22zM124 58h14v11h-14z"/>') },
+    { id: 'pan', name: 'Frying pan, 28 cm', price: 94, about: 'Carbon steel, 1.9 kg. Needs a little oil after washing.', pic: draw('<ellipse class="a" cx="62" cy="55" rx="44" ry="40"/><ellipse class="b" cx="62" cy="55" rx="34" ry="30"/><rect class="a" x="100" y="50" width="54" height="10" rx="5"/>') },
+    { id: 'kettle', name: 'Stove-top kettle, 1.6 litres', price: 69, about: 'Stainless steel with a whistle. For gas and induction.', pic: draw('<path class="l" d="M52 44q28-46 56 0"/><path class="b" d="M44 96q-6-52 36-52t36 52z"/><path class="a" d="M112 62l22-12 4 7-22 22zM40 92h80v6H40zM74 38h12v7H74z"/>') },
+    { id: 'board', name: 'Oak bread board', price: 48, about: 'One piece of oak, 42 by 24 cm, oiled.', pic: draw('<rect class="c" x="22" y="22" width="96" height="66" rx="8"/><rect class="c" x="112" y="44" width="34" height="22" rx="11"/><circle class="d" cx="135" cy="55" r="5"/><path class="b" d="M32 38h70v3H32zM32 54h58v3H32zM32 70h74v3H32z"/>') },
+    { id: 'towels', name: 'Linen tea towels, set of 3', price: 34, about: 'Washed linen, 50 by 70 cm. Softer with every wash.', pic: draw('<rect class="c" x="30" y="66" width="100" height="24" rx="6"/><rect class="b" x="34" y="44" width="92" height="22" rx="6"/><rect class="c" x="38" y="22" width="84" height="22" rx="6"/><path class="a" d="M50 22h5v22h-5zM60 22h5v22h-5zM50 66h5v24h-5zM60 66h5v24h-5z"/>') },
+    { id: 'mugs', name: 'Enamel mugs, set of 4', price: 52, about: '350 ml each. For the dishwasher and the campfire.', pic: draw('<path class="l" d="M104 46q26 0 22 20-4 16-24 16"/><path class="b" d="M46 30h60v54a10 10 0 0 1-10 10H56a10 10 0 0 1-10-10z"/><rect class="a" x="42" y="25" width="68" height="8" rx="4"/>') },
+  ];
+  const product = (id) => PRODUCTS.find((p) => p.id === id);
+  const NAMES = { order: 'Order 4182', shop: 'Cookware' };
+  const shop = { page: 'order', basket: {}, orderTop: '', title() { return NAMES[shop.page] || product(shop.page).name; } };
+  const goods = (extra = () => '') => `<ul class="goods">${['casserole', 'towels'].map((id) => { const p = product(id); return `<li>${p.pic}<span class="ui-two ui-two--wrap"><a href="#${id}" data-go="${id}">${p.name}</a><small>1 at ${ui.money(p.price)}</small></span>${extra(id)}<span class="ui-num">${ui.money(p.price)}</span></li>`; }).join('')}</ul>`;
+  const PAGES = {
+    order: () => `<header><div class="title"><h1 tabindex="-1">Order 4182</h1><span class="ui-badge ui-badge--warn">Late</span></div><p class="lead">Placed Friday 18 December. ${ui.money(223)} paid by card ending 4471.</p></header>
+      <div class="two"><div>${shop.orderTop}
+        <section aria-labelledby="where"><h2 id="where">Was due Thursday 24 December</h2><ol class="ui-timeline"><li class="is-done"><span>Packed</span><time>Fri 18 Dec, 3:05 pm</time></li><li class="is-done"><span>With the courier</span><time>Mon 21 Dec, 9:40 am</time></li><li class="is-now"><b>Scanned in Sydney West</b><time>Sun 27 Dec, 6:12 am</time></li><li class="is-next"><span>At your door</span></li></ol></section>
+        <section aria-labelledby="what"><h2 id="what">In this parcel</h2>${goods()}</section></div>
+        <aside>${shop.orderTop ? '' : '<section><h2>Delivery</h2><p style="margin:0">Priya Raghunathan<br>14 Pellrowe Lane<br>Marrickville NSW 2204</p></section>'}<section><h2>Paid</h2><dl class="ui-totals"><dt>Goods</dt><dd>223.00</dd><dt>Delivery</dt><dd>0.00</dd><div class="ui-totals__sum"><dt>Total AUD</dt><dd>223.00</dd></div></dl></section></aside></div>`,
+    shop: () => `<header><h1 tabindex="-1">Cookware</h1><p class="lead">Free delivery from $80.</p></header><ul class="shelf">${PRODUCTS.map((p) => `<li><a href="#${p.id}" data-go="${p.id}">${p.pic}<b>${p.name}</b><span class="ui-num">${ui.money(p.price)}</span></a></li>`).join('')}</ul>`,
+    product: (p) => `<div class="product">${p.pic}<div><header><h1 tabindex="-1">${p.name}</h1></header><p class="price ui-num">${ui.money(p.price)}</p><p>${p.about}</p><div class="buy"><button class="ui-btn ui-btn--primary ui-btn--lg" data-buy="${p.id}">Add to basket</button></div><p class="ui-muted">In stock. With you in 3 to 5 working days, and you have 30 days to send it back.</p></div></div>`,
+  };
+  function go(id, focus) {
+    shop.page = id; const p = product(id); $('#page').innerHTML = p ? PAGES.product(p) : PAGES[id]();
+    $$('.shop nav a').forEach((a) => a.dataset.go === id || (p && a.dataset.go === 'shop') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    if (focus) { scrollTo(0, 0); $('h1').focus({ preventScroll: true }); } lift(); ui.emit(document, 'shop:page');
+  }
+  /* What sits at the bottom of the screen pushes the chat button up, so it never covers it */
+  function lift() { const bars = [$('#cookies:not([hidden])'), phone.matches ? $('.buy') : null].filter(Boolean); document.body.style.setProperty('--lift', `${Math.max(0, ...bars.map((b) => b.offsetHeight))}px`); }
+  addEventListener('resize', lift);
+  function basket() { const ids = Object.keys(shop.basket), n = ids.reduce((s, id) => s + shop.basket[id], 0); $('#basket-n').hidden = !n; $('#basket-n').textContent = n; $('#basket-b').setAttribute('aria-label', `Basket, ${n} ${n === 1 ? 'item' : 'items'}`);
+    $('#basket').innerHTML = `<h2>Basket</h2>${n ? `<dl class="ui-totals">${ids.map((id) => `<dt>${shop.basket[id]} × ${product(id).name}</dt><dd>${ui.money(product(id).price * shop.basket[id], '')}</dd>`).join('')}<div class="ui-totals__sum"><dt>Total AUD</dt><dd>${ui.money(ids.reduce((s, id) => s + product(id).price * shop.basket[id], 0), '')}</dd></div></dl>` : '<p class="ui-muted">Nothing in it yet.</p>'}`; }
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('[data-go]'), buy = e.target.closest('[data-buy]');
+    if (link) { e.preventDefault(); go(link.dataset.go, true); }
+    if (buy) { const id = buy.dataset.buy; shop.basket[id] = (shop.basket[id] || 0) + 1; basket(); ui.toast(`${product(id).name} is in your basket`, { kind: 'good' }); }
+  });
+  /* Everything that answers later goes through here, so a change of state can stop it */
+  let waits = []; const later = (ms, fn) => waits.push(setTimeout(fn, ms)), stopAll = () => { waits.forEach(clearTimeout); waits = []; };
+  const t0 = performance.now(), clock = () => { const m = 16 + Math.floor((performance.now() - t0) / 60000); return `${2 + Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')} pm`; };
+  /* ---- messages: { who: 'me' | 'team' | 'bot' | 'note' | 'node', text or html, time } ---- */
+  const WHO = { team: { name: 'Malik', face: '<span class="ui-avatar ui-avatar--5" aria-hidden="true">MO</span>' }, bot: { name: 'Assistant, automated', face: `<span class="ui-avatar ui-avatar--square" aria-hidden="true">${ico('bolt', 'sm')}</span>` } };
+  function Talk(log, box) {
+    let list = [], typing = null;
+    const end = () => { box.scrollTop = box.scrollHeight; };
+    const make = (m) => {
+      if (m.who === 'node') return m.node;
+      const el = document.createElement(m.who === 'note' ? 'p' : 'div');
+      if (m.who === 'note') { el.className = 'note'; el.innerHTML = m.html || esc(m.text); return el; }
+      const w = WHO[m.who]; el.className = `msg msg--${m.who}`;
+      const file = m.file ? `<span class="ui-bubble ui-bubble--me ui-row" style="margin-bottom:4px">${ico('paperclip', 'sm')}${esc(m.file)}</span>` : '', words = m.html || esc(m.text || '');
+      const text = words ? `<div class="ui-bubble${m.who === 'me' ? ' ui-bubble--me' : ''}"><span class="ui-sr">${w ? w.name : 'You'}: </span>${words}</div>` : '';
+      el.innerHTML = w ? `${w.face}<div>${text}</div><span class="ui-chat__meta">${w.name}, ${m.time}</span>` : `${file}${text}<span class="ui-chat__meta">${m.failed ? `<span class="unsent">Not sent, no connection.<button class="ui-btn ui-btn--sm" type="button" data-again>Try again</button></span>` : `${m.read ? 'Read' : 'Sent'} ${m.time}`}</span>`;
+      return el;
+    };
+    const show = (m) => { const last = [...log.children].filter((n) => n !== typing).pop(); if (last && m.who !== 'node' && m.who !== 'note' && last.classList.contains(`msg--${m.who}`) && !last.querySelector('.unsent')) last.classList.add('is-more'); m.el = make(m); typing ? typing.before(m.el) : log.append(m.el); };
+    const self = {
+      get list() { return list; },
+      load(messages) { list = messages; typing = null; log.textContent = ''; list.forEach(show); end(); },
+      add(m) { m.time ||= clock(); list.push(m); show(m); end(); return m; },
+      redraw(m) { const el = make(m); m.el.replaceWith(el); m.el = el; },
+      read() { list.filter((m) => m.who === 'me' && !m.failed && !m.read).forEach((m) => { m.read = true; self.redraw(m); }); [...log.querySelectorAll('.msg--me')].forEach((el) => { if (el.nextElementSibling?.classList.contains('msg--me')) el.classList.add('is-more'); }); },
+      typing(who) { self.still(); typing = document.createElement('div'); typing.className = `msg msg--${who}`; typing.innerHTML = `${WHO[who].face}<div><div class="ui-bubble"><span class="ui-sr">${WHO[who].name} is writing</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div></div>`; log.append(typing); end(); },
+      still() { typing?.remove(); typing = null; },
+      end,
+    };
+    return self;
+  }
+  const askBox = (label) => `<div class="ask__file" hidden></div><div class="ask__box"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-attach aria-label="Add a photo or file">${ico('paperclip')}</button><textarea rows="1" aria-label="${label}" placeholder="${label}"></textarea><button class="ui-btn ui-btn--primary ui-btn--icon" data-send aria-label="Send" disabled>${ico('arrow-up')}</button></div><input type="file" hidden aria-label="Photo or file">`;
+  function bindAsk(form, label, onSend) {
+    form.innerHTML = askBox(label); const area = $('textarea', form), send = $('[data-send]', form), pick = $('input', form), chip = $('.ask__file', form); let file = '';
+    const fit = () => { area.style.height = ''; if (area.scrollHeight > area.clientHeight + 1) area.style.height = `${Math.min(area.scrollHeight, 132)}px`; send.disabled = !area.value.trim() && !file; };
+    const hold = (name) => { file = name; chip.hidden = !name; chip.innerHTML = name ? `<span class="picked"><span>${esc(name)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" aria-label="Remove ${esc(name)}">${ico('x', 'sm')}</button></span>` : ''; fit(); };
+    area.oninput = fit; area.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !finger.matches) { e.preventDefault(); form.requestSubmit(); } };
+    $('[data-attach]', form).onclick = () => pick.click(); pick.onchange = () => { const f = pick.files[0]; pick.value = ''; if (!f) return; if (f.size > 10e6) return ui.toast('Files can be up to 10 MB', { kind: 'bad' }); hold(f.name); area.focus(); }; chip.onclick = (e) => { if (e.target.closest('button')) { hold(''); area.focus(); } };
+    form.onsubmit = (e) => { e.preventDefault(); const text = area.value.trim(); if (!text && !file) return area.focus(); const f = file; area.value = ''; hold(''); onSend(text, f); area.focus(); };
+    return { area, focus() { area.focus(); }, set(text) { area.value = text; fit(); } };
+  }
+  /* What Malik answers. A real product has a person here. */
+  const QUESTION = 'Hi, order 4182 was due on Thursday and it is still not here. Will it come before New Year’s Eve?';
+  const SORRY = 'Hello Priya, I am sorry about that. Your parcel went onto the wrong truck on Thursday. It was scanned in Sydney West yesterday, and the courier now expects to deliver it on Wednesday 30 December.';
+  const PROMISE = 'If it is not there by 6 pm on Wednesday, I will send you a new casserole by express. You do not have to ask again.';
+  function answer(text) {
+    if (/refund|cancel|money back/i.test(text)) return ['Yes, that is possible. If I stop the parcel now, the $223.00 is back on your card within 5 working days. Shall I stop it, or wait until Wednesday?'];
+    if (/replace|another one|new one|send again/i.test(text)) return ['I can send a new casserole by express today. It would arrive on Thursday 31 December, so later than the parcel that is on its way. I would wait for Wednesday.'];
+    if (/how long|delivery (take|time|cost)|postage/i.test(text)) return ['Delivery takes 3 to 5 working days and is free from $80. An order placed today is with you by Tuesday 5 January.'];
+    if (/induction|hob|oven/i.test(text)) return ['Yes, the casserole works on every hob, induction too, and in the oven up to 250 °C.'];
+    if (/address|locker|neighbour|work/i.test(text)) return ['I can still change that until tomorrow at noon. Which address should it go to?'];
+    if (/thank|great|perfect|^ok\b|fine/i.test(text)) return ['You are welcome. I keep an eye on the parcel until it is with you.'];
+    if (shop.guest && /order|parcel/i.test(text)) return ['I can look that up. What is the order number, and the postcode it goes to?'];
+    if (/question about/i.test(text)) return ['Of course. What would you like to know about it?'];
+    if (/4182|late|due|arrive|where|deliver|parcel|come|order/i.test(text)) return [SORRY, PROMISE];
+    return ['Let me check that with the warehouse. I will answer here, and by email if you have left by then.'];
+  }
+  /* ---- opening and closing the window in the corner ---- */
+  const win = $('#win'), fab = $('#fab'); let isOpen = false, opener = null;
+  function opened(on, by) {
+    isOpen = on; win.hidden = !on; fab.setAttribute('aria-expanded', on); document.body.classList.toggle('is-in-chat', on); modal();
+    if (on) opener = by || null; else if (by !== 'quiet') (opener?.isConnected && !phone.matches ? opener : fab).focus();
+  }
+  /* On a phone the window lies over the page, so the page behind it is out of reach until it closes */
+  function modal() { const over = isOpen && phone.matches; $('#shade').hidden = !over; for (const el of [$('.shop'), $('#page'), $('.foot')]) el.inert = over; over ? win.setAttribute('aria-modal', 'true') : win.removeAttribute('aria-modal'); }
+  phone.addEventListener('change', modal);
+  /* ---- this option ---- */
+  const talk = Talk($('#log'), $('#body')); let known, step, mode, misses, unread, closed, passed, undo;
+  /* ---- what the assistant can do. Each step: what it says, and the answers to press ---- */
+  const LATE = 'Order 4182 was due on Thursday 24 December. It was scanned in Sydney West yesterday. The courier now expects to deliver it on Wednesday 30 December. That is an estimate, I cannot promise it.';
+  const STEPS = {
+    start: { say: 'Hello Priya. I am the automated assistant. I can look up orders and returns, and pass you to a person at any time. What is it about?', picks: [['Where is my order?', 'which', { problem: 'Order has not arrived' }], ['Return something', 'back', { problem: 'Wants to return something' }], ['Broken or wrong item', 'broken', { problem: 'Broken or wrong item' }], ['Something else', 'else']] },
+    which: { say: 'Which order?', picks: [['4182, casserole and tea towels', 'late', { order: '4182, due 24 December' }], ['4096, enamel mugs', 'done', { order: '4096, delivered 2 December' }]] },
+    late: { look: 'Looking up order 4182', say: LATE, picks: [['That is fine', 'bye'], ['I need it by a certain day', 'day'], ['I do not want it any more', 'person', { wish: 'Stop the parcel and refund' }]] },
+    done: { look: 'Looking up order 4096', say: 'Order 4096 was delivered on Wednesday 2 December at 11:20 am and signed for at the door.', picks: [['I have it, thank you', 'bye'], ['I do not have it', 'person', { wish: 'Find a parcel marked as delivered' }]] },
+    day: { say: 'By which day do you need it?', picks: [['Tuesday 29', 'person', { need: 'Tuesday 29 December' }], ['Wednesday 30', 'person', { need: 'Wednesday 30 December' }], ['Thursday 31', 'person', { need: 'Thursday 31 December' }]], before: 'I cannot speed up a parcel. A person can, so I pass this on.' },
+    back: { say: 'You have 30 days from delivery. Open the order, press Return and print the label. The refund follows within 5 working days of the item reaching us.', picks: [['That is all, thank you', 'bye'], ['I have no printer', 'person', { wish: 'Return without printing a label' }]] },
+    broken: { say: 'I am sorry. Which item is it?', picks: [['Cast iron casserole', 'person', { item: 'Cast iron casserole' }], ['Tea towels', 'person', { item: 'Linen tea towels' }], ['Enamel mugs', 'person', { item: 'Enamel mugs' }]] },
+    else: { say: 'Write it in your own words. If I cannot help, I pass it on.', picks: [] },
+    unsure: { say: 'I did not understand that. Is it one of these?', picks: [['Where is my order?', 'which', { problem: 'Order has not arrived' }], ['Return something', 'back', { problem: 'Wants to return something' }], ['No, something else', 'person']] },
+    leave: { say: 'Write your message here. A person reads it tomorrow at 9 am.', picks: [] },
+    bye: { say: 'Good. If anything changes, write here. This chat stays open for you.', picks: [] },
+  };
+  const LABELS = { order: 'Order', problem: 'About', item: 'Item', need: 'Needed by', wish: 'Wants', words: 'In your words' };
+
+  function head() { const bot = mode === 'bot', w = mode === 'person' ? 'team' : 'bot'; $('#face').innerHTML = mode === 'wait' ? `<span class="ui-avatar" aria-hidden="true">${ico('clock', 'sm')}</span>` : WHO[w].face; $('#win-t').textContent = bot ? 'Assistant' : mode === 'wait' ? (closed ? 'Message left' : 'Waiting for a person') : 'Malik, Harbour Home'; $('#win-s').textContent = bot ? 'Automated answers' : mode === 'wait' ? (closed ? 'Open again tomorrow at 9 am' : 'You can close this and come back') : 'A person, here now'; $('#always').hidden = !bot; $('#always-t').textContent = closed ? 'People are back tomorrow, 9 am' : 'People are here until 6 pm'; $('#human').textContent = closed ? 'Leave a message' : 'Talk to a person'; $('#again').hidden = !bot; }
+  function ask(id, quick) {
+    step = id; const s = STEPS[id]; $('.picks')?.remove(); const put = () => { talk.still(); talk.add({ who: 'bot', text: s.say }); picks(s.picks); notice(s.say, 'Assistant'); };
+    if (quick) return put(); if (s.look) later(250, () => talk.add({ who: 'note', text: s.look })); later(s.look ? 700 : 250, () => talk.typing('bot')); later(s.look ? 1700 : 800, put);
+  }
+  function picks(list) { if (!list.length) return; const node = document.createElement('div'); node.className = 'picks'; node.setAttribute('role', 'group'); node.setAttribute('aria-label', 'Answers'); node.innerHTML = list.map(([t], i) => `<button class="ui-btn" type="button" data-pick="${i}">${t}</button>`).join(''); $('#log').append(node); talk.end(); }
+  /* One step back: every answer can be changed until a person has it */
+  function mine(text, file) { $('.change')?.remove(); undo = { step, known: { ...known }, n: talk.list.length }; const m = talk.add({ who: 'me', text, file, time: clock() }); if (mode === 'bot') { const b = document.createElement('button'); b.className = 'change'; b.type = 'button'; b.textContent = 'Change'; $('.ui-chat__meta', m.el).append(' ', b); } }
+  function pick(i) { const [text, next, learn] = STEPS[step].picks[i], from = STEPS[step]; $('.picks')?.remove(); mine(text); Object.assign(known, learn || {}); next === 'person' ? pass(from.before) : ask(next); if (!finger.matches) box.focus(); }
+  function heard(text, file) {
+    if (mode !== 'bot') { talk.add({ who: 'me', text, file }); if (mode === 'person') malik(text ? answer(text) : ['Thank you, I have the picture. One moment.']); else later(500, () => talk.add({ who: 'note', text: 'Added to what we pass on.' })); return; }
+    $('.picks')?.remove(); mine(text, file); known.words = [known.words, text || file].filter(Boolean).join(' / '); if (step === 'leave') return pass();
+    if (/person|human|agent|someone|somebody|staff|complain/i.test(text)) return pass(); if (/broken|damaged|chip|crack|wrong item/i.test(text)) { known.problem = 'Broken or wrong item'; return ask('broken'); } if (/return|send (it )?back/i.test(text)) { known.problem = 'Wants to return something'; return ask('back'); }
+    if (/refund|cancel/i.test(text)) { known.order = '4182, due 24 December'; known.wish = 'Refund'; return pass('Only a person can give money back, so I pass this on.'); } if (/thank|^ok\b|fine/i.test(text)) return ask('bye');
+    if (/4182|late|where|deliver|parcel|arrive|order/i.test(text)) { known.problem = 'Order has not arrived'; if (/4182/.test(text)) { known.order = '4182, due 24 December'; return ask('late'); } return ask('which'); }
+    if (step === 'else' || ++misses > 1) return pass('I cannot answer that, so I pass it on.'); ask('unsure');
+  }
+  function pass(why) {
+    stopAll(); talk.still(); $('.picks')?.remove(); $('.change')?.remove(); mode = 'wait'; head(); if (why) talk.add({ who: 'bot', text: why }); if (!known.order && shop.page === 'order') known.order = '4182, due 24 December'; known.problem ||= known.words ? undefined : 'Not said yet';
+    const node = document.createElement('section'); node.className = 'pass'; node.setAttribute('aria-label', 'What we pass on'); passed = node; const rows = Object.keys(LABELS).filter((k) => known[k]).map((k) => `<dt>${LABELS[k]}</dt><dd>${esc(known[k])}</dd>`).join('');
+    node.innerHTML = `<h3 tabindex="-1"></h3><p></p><dl>${rows}</dl>`; talk.add({ who: 'node', node }); wait(closed ? 'closed' : 2); if (!closed) { later(2200, () => wait(1)); later(4400, join); } box.area.placeholder = known.problem === 'Not said yet' ? 'What is it about?' : 'Add something'; if (!finger.matches) box.focus();
+  }
+  function wait(n) { const [t, p] = n === 'closed' ? ['Your message is with us', `Answer by email to ${ME.mail} tomorrow, by 11 am. This chat shows it too.`] : n === 'done' ? ['Passed on to Malik', 'He has read all of this. You do not have to repeat it.'] : [`${n === 2 ? '2 people are' : '1 person is'} before you, about ${n * 2} minutes`, `If you leave, the answer goes to ${ME.mail}.`]; $('h3', passed).textContent = t; $('p', passed).textContent = p; talk.end(); if (n !== 'done') ui.say(t); }
+  function join() { mode = 'person'; wait('done'); head(); box.area.placeholder = 'Write a message'; talk.add({ who: 'note', text: 'Malik, a person, has joined. The assistant has stopped.' });
+    malik(known.wish && /refund/i.test(known.wish) ? ['Hello Priya, Malik here. I can stop order 4182 now. The $223.00 is back on your card within 5 working days. Shall I?'] : known.problem === 'Order has not arrived' ? [`Hello Priya, Malik here. ${known.need ? `You need order 4182 by ${known.need.split(' ')[0]}.` : 'I have order 4182 open.'} The courier says Wednesday 30 December.`, PROMISE] : ['Hello Priya, Malik here. I have read what you told the assistant. Give me two minutes to look into it.']); }
+  function malik(words) { let t0 = 900; words.forEach((t) => { later(t0, () => talk.typing('team')); t0 += 600 + t.length * 8; later(t0, () => { talk.still(); talk.add({ who: 'team', text: t }); notice(t, 'Malik'); }); t0 += 400; }); later(500, () => talk.read()); }
+  function notice(t, who) { if (isOpen) return; unread++; count(); ui.say(`${who}: ${t}`); }
+  function count() { $('#fab-n').hidden = !unread; $('#fab-n').textContent = unread; fab.setAttribute('aria-label', isOpen ? 'Hide the chat' : unread ? `Chat with us, ${unread} new` : 'Chat with us'); fab.firstElementChild.outerHTML = ui.icon(isOpen ? 'chevron-down' : 'chat'); document.title = unread ? `(${unread}) New answer` : `${shop.title()}, Harbour Home`; }
+  function open(on, by) { opened(on, by); if (on) { unread = 0; talk.end(); finger.matches || phone.matches ? $('#win-t').focus() : ($('[data-pick]') || box).focus(); } count(); }
+
+  const box = bindAsk($('#ask'), 'Or write your question', heard);
+  $('#log').addEventListener('click', (e) => { const p = e.target.closest('[data-pick]'); if (p) pick(p.dataset.pick); if (e.target.closest('.change')) { stopAll(); known = undo.known; talk.load(talk.list.slice(0, undo.n)); step = undo.step; picks(STEPS[step].picks); $('[data-pick]')?.focus(); } });
+  $('#human').onclick = () => { $('.picks')?.remove(); mine(closed ? 'I would like to leave a message' : 'I would like to talk to a person'); if (closed && !known.problem && !known.words) { ask('leave'); return box.focus(); } pass(); }; $('#again').onclick = () => { start('start'); (finger.matches ? $('#win-t') : $('[data-pick]')).focus(); };
+  fab.onclick = () => open(!isOpen); $('#shut').onclick = $('#shade').onclick = () => open(false); $('[data-chat]').onclick = (e) => open(true, e.currentTarget);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen && win.contains(document.activeElement)) open(false); }); document.addEventListener('shop:page', () => { if (mode) count(); });
+
+  function start(state) {
+    const page = shop.page; stopAll(); known = {}; mode = 'bot'; misses = 0; unread = 0; closed = state === 'closed'; undo = null; talk.load([]); box.set(''); box.area.placeholder = 'Or write your question'; go(page); opened(true); const old = (who, text, time) => talk.add({ who, text, time, read: true });
+    if (state === 'default' || state === 'waiting') { old('bot', 'By which day do you need it?', '2:14 pm'); old('me', 'Thursday 31', '2:14 pm'); known = { order: '4182, due 24 December', problem: 'Order has not arrived', need: 'Thursday 31 December' }; pass(STEPS.day.before); stopAll();
+      if (state === 'default') { mode = 'person'; wait('done'); box.area.placeholder = 'Write a message'; talk.add({ who: 'note', text: 'Malik, a person, has joined. The assistant has stopped.' }); old('team', 'Hello Priya, Malik here. You need order 4182 by Thursday. The courier says Wednesday 30 December.', '2:16 pm'); } }
+    else { ask('start', true); if (state === 'answer') { $('.picks').remove(); mine('Where is my order?'); known.problem = 'Order has not arrived'; ask('which', true); $('.picks').remove(); mine('4182, casserole and tea towels'); known.order = '4182, due 24 December'; ask('late', true); } if (state === 'unsure') { $('.picks').remove(); mine('Do you do wedding lists?'); known.words = 'Do you do wedding lists?'; misses = 1; ask('unsure', true); } }
+    head(); count(); talk.end();
+  }
+  basket(); start(ui.state); document.addEventListener('ui:state', () => { shop.page = 'order'; start(ui.state); });
+</script>
+</body>
+</html>

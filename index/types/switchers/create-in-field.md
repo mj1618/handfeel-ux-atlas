@@ -4,7 +4,7 @@
 No switching: each new bill has a Company field that says where it is saved.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Creating things for several companies in one go, such as a pile of bills, posts or tasks.
 - Avoid when: Most work is reading and following up inside one company. Then switch the whole app.
@@ -32,7 +32,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Changing the company keeps everything that still fits: supplier, amount, due date.
-- A category the other company does not have is emptied, and one line says which one it was.
+- A category the other company does not have is emptied, and one line says which one it was. Change back and it returns.
 - The supplier list shows those of this company first, then those of your other companies, with whose they are.
 - A supplier the company does not know is fine. New for Bright & Lane Interiors, added when you save.
 - If only one other company buys from that supplier, a line under the field asks whether the bill is theirs, with Change company. It never changes by itself.
@@ -83,3 +83,11 @@ One column. The list of companies is a sheet from the bottom, and Save, with the
 - [Workspace dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/short-list.md): Press the company name, pick another, and stay on the same page.
 - [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing from a list.
 - [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
+
+## Tested by agents, not by people
+
+- Feel: The save button names the company, so the costly mistake is visible at the moment it counts.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.4 of 7
+- Easy: Typed things stay when the company changes; A bill in the wrong company is moved in two presses; It asks when a supplier belongs to another company
+- Hard: One more field to check in every form; It only covers entering things, not reading or following up
+- Verdict: ship

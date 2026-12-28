@@ -4,12 +4,12 @@
 Type two letters to find one of many companies, or pick a starred or recent one.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Accountants, agencies, support teams and groups with more than about ten workspaces.
 - Avoid when: There are fewer than ten. Then the search field only stands in the way of the list.
 - Gains: Same speed with 12 or 1,200; Starred and recent cover most changes without typing; The overview shows where work is waiting
-- Costs: You need to remember a part of the name; Counts must be fetched for many workspaces
+- Costs: You need to remember a part of the name or the town; Counts must be fetched for many workspaces; Enter without typing opens the first starred one, not the last one
 - Seen in: Shopify, with recent stores, then View all and a search, Xero, with the five last used organisations and a search, QuickBooks Online Accountant, with a client list
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/find-among-many.html (add `?state=searching`, `?state=no-access`, `?state=none`, `?state=all-companies`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/find-among-many.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/find-among-many-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Panel, 400 px wide: search field on top, ready to type.
 3. Before typing: Starred, then Last opened with the current one marked Open now, five at most.
 4. Row: picture, name, second line with the town, and at the right how much waits there: 5 to do.
-5. Foot: All 64 companies at the left, Star this company at the right.
+5. Foot: All 64 companies at the left, and at the right a star for the one you are in, with its name: Star Northside Cafe.
 6. All companies page: search, then a table with star, company, overdue invoices, bills this week and last opened.
 
 ## Flow
@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Order of results: name starts with it, a word in the name starts with it, the town starts with it, then the rest.
 - Equal names stand together, and the second line tells them apart.
 - Companies you may not open are found too, with Ask for access. Enter sends the request and the row says so.
-- Changing puts the company you left on top of Last opened, so going back is open and Enter.
+- Changing puts the company you left on top of Last opened, unless it is starred, so going back is two presses.
 - A starred company is not repeated under Last opened.
 - Counts may arrive later. They never change the order while the panel is open.
 - Unsaved work, missing pages and addresses behave as in the workspace dropdown.
@@ -86,3 +86,11 @@ The panel is a sheet over most of the screen, with the field on top and rows of 
 - [Workspace picker page](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/picker-page.md): After sign-in, a full page asks which company to open.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
+
+## Tested by agents, not by people
+
+- Feel: As quick with 64 as with four. Starred and recent ones cover most moves, letters do the rest.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.4 of 7
+- Easy: Letters of the name and the town together find one of two twins; What waits in each company is shown beside it; A company without access is found and can be asked for
+- Hard: More to read than a short list when there are only a few; Going back is not the first row when something is starred
+- Verdict: ship

@@ -4,12 +4,12 @@
 One card for each way to get in touch, with waiting time, hours and one button.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Firms where phone, chat, call back and messages are all staffed
 - Avoid when: There is only an email address, or nobody can measure the waiting times
 - Gains: Ways are compared at a glance by waiting time; Spreads people away from a busy phone line; Closed ways step back and the open ones lead
-- Costs: Each way has to be staffed, and each figure has to be true; Writing takes one more press, because the form opens in a window; Six equal cards say little about which team you reach
+- Costs: Each way has to be staffed, and each figure has to be true; Writing happens in a window, not on the page; Six equal cards say little about which team you reach
 - Seen in: Wix (chat, call back and email with separate hours)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/contact-channels-grid.html (add `?state=closed`, `?state=busy`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/contact-channels-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/contact-channels-grid-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Title and one line that sums up the moment: normal, busy or closed.
 2. Grid of six cards, three by two: Emergency line, Call us, Chat, Request a callback, Send a message, Visit a branch.
 3. Each card, top to bottom: icon and name, what it suits in one line, the figure in large type ("3 minutes") with what it means under it, open or closed, one full-width button. The rows line up across cards.
-4. One line on what to do about a smell of gas, and the email address.
+4. Phone and chat hours for the whole week with the holidays that differ, beside a line on a smell of gas and the email address.
 5. The three branches with address, phone and Directions.
 
 ## Flow
@@ -35,12 +35,13 @@ Rebuild it with the product's own components. Not tested yet.
 - Exactly one card has the filled button: the quickest ordinary way that is open. The emergency card never has it, so that it is used for emergencies only.
 - When the phone takes more than 15 minutes, the filled button moves to Request a callback, and the line under the title says why.
 - Order is fixed while the office is open: emergency, phone, chat, callback, message, visit. When it is closed, the closed ones go to the end on a grey ground and show when they open instead of a wait. Cards never move while the page is open.
-- Waiting times are the average of the last 15 minutes, rounded up, and refresh every minute. If there is no figure, the line is left out. Never show an old one.
+- In production, waiting times are the average of the last 15 minutes, rounded up, refreshed every minute. If there is no figure, leave the line out. The demo uses fixed figures.
 - The reply time is worked out from opening hours, not from a fixed promise: four opening hours after now, across nights, weekends and holidays, written as a clock time ("by 10:20 am tomorrow").
 - The message form asks for a name, an email address or phone number in one field, one optional detail and the message. Fields are checked when left and on Send; the first wrong one gets the focus.
 - After Send the form gives way to a receipt: who has it, by when an answer usually comes, where it goes, a reference and the text itself. Add something extends the same message. The same text sent again is stopped with the first reference.
 - The window with a half-written message does not close on a press outside, and the text is still there when it is opened again.
 - A press on a phone number opens the dialler on a phone. On a computer it copies the number and says so.
+- Request a callback offers as soon as possible, one window later today and two tomorrow.
 
 ## States
 
@@ -84,3 +85,12 @@ Cards become rows with a line between: name at the left, figure at the right, wh
 
 - [Contact form with details beside](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-form-with-details-beside.md): A short form on one side, with phone, email, hours and addresses beside it.
 - [Contact by topic](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md): Pick what it is about first, then get the right team, a quick answer and a form.
+
+## Tested by agents, not by people
+
+- Feel: Like a departures board: the eye goes to the big waiting times and picks one.
+- Reached 8 of 10 goals, 1.4 presses on average, ease 4.5 of 7
+- Easy: Comparing the waits of phone, chat, call back and message; Knowing what to do when the phones are busy or closed, because the filled button moves; Hitting the right button on a phone, where each way is one row
+- Hard: Questions about another day, because the cards are about now; Telling the emergency card from the others at a glance on a computer; Knowing which team reads the message
+- Still open: The receipt is only in the window. After closing it, the page shows no sign of the message until Send a message is pressed again.
+- Verdict: ship

@@ -4,12 +4,12 @@
 After sign-in, a full page asks which company to open.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The first page after sign-in for people with several workspaces, and for links that do not say which one.
 - Avoid when: Nearly everybody has one workspace, or always opens the same. Then open the last one straight away.
 - Gains: Nobody starts in the wrong one by accident; Room for large rows, invitations and explanation; Works before the app itself has loaded
-- Costs: One more page at every sign-in; Changing later means leaving your page
+- Costs: One more page at every sign-in; Changing later leaves your page and lands on Home
 - Seen in: Auth0, as the Organization Picker after login, QuickBooks Online Accountant, with a client list before the books
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/picker-page.html (add `?state=many`, `?state=none-yet`, `?state=opened`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/picker-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/picker-page-phone.jpg)
@@ -85,3 +85,12 @@ The same page at full width with the whole list, no scrolling box. In the app a 
 - [Searchable workspace switcher](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/find-among-many.md): Type two letters to find one of many companies, or pick a starred or recent one.
 - [Account chooser](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
 - [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md): Sign in and get to today’s work, or back to what you had open.
+
+## Tested by agents, not by people
+
+- Feel: A clear start: large rows, nothing else to do. Later it is a detour, because every change ends on Home.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 6 of 7
+- Easy: Nobody starts in the wrong company without having pressed it; An invitation and the login are on the same page
+- Hard: Changing in the middle of work loses the page you were on
+- Still open: Open the last company straight away next time cannot be tried in the demo: there is no next sign-in
+- Verdict: ship

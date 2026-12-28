@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-list matching</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { max-width: 1344px; width: 100%; margin-inline: auto; gap: var(--sp-5); } .page > * { min-width: 0; }
+  .acct { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--sp-4); } .acct b { color: var(--text); font-weight: var(--fw-medium); }
+  .sum { font-variant-numeric: tabular-nums; white-space: nowrap; } .code { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--text-muted); overflow-wrap: anywhere; }
+  .linkish { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; border-radius: 4px; } .linkish:hover { text-decoration-color: currentColor; }
+  h1:focus, h2:focus, h3:focus { outline: 0; }
+  @media (max-width: 640px) { .linkish { min-height: 44px; } .page { gap: var(--sp-4); } }
+  /* ---- this option ---- */
+  .page { gap: var(--sp-4); padding-bottom: 0; } .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .tools .ui-tabs { flex: 1; } .tools .ui-control { width: 260px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-5); }
+  .pane { display: grid; grid-template-rows: auto minmax(0, 1fr); border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; min-width: 0; height: calc(100vh - 330px); min-height: 380px; }
+  .pane > header { display: flex; align-items: center; gap: var(--sp-2); min-height: 48px; padding: 6px 8px 6px 16px; border-bottom: 1px solid var(--line); background: var(--bg); } .pane h2 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); } .pane header .ui-btn { margin-left: auto; }
+  .rows { list-style: none; margin: 0; padding: 0; overflow: auto; position: relative; } .rows li + li { border-top: 1px solid var(--line); }
+  .it { display: grid; grid-template-columns: 20px 52px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; min-height: 52px; padding: 6px 16px; cursor: pointer; } .it:hover { background: var(--wash-1); } .it:has(:checked) { background: var(--wash-accent); } .it:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; } .it .d { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .it .end { display: flex; align-items: center; justify-content: flex-end; gap: 10px; font-weight: var(--fw-medium); } .it .end .ui-badge { font-weight: var(--fw-medium); } .it small { overflow-wrap: anywhere; }
+  .none { padding: var(--sp-8) var(--sp-4); text-align: center; color: var(--text-muted); margin: 0; }
+  .scale { position: sticky; bottom: 0; z-index: 4; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-6); align-items: center; min-height: 84px; padding: var(--sp-3) 0; background: var(--surface); border-top: 1px solid var(--line-press); }
+  .eq { display: flex; align-items: end; gap: var(--sp-4); } .eq > div span { display: block; font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; } .eq b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; } .eq i { font-style: normal; color: var(--text-muted); padding-bottom: 3px; } .eq .is-even b { color: var(--good); }
+  .say { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--sp-3); min-width: 0; } .say p { margin: 0; } .do { display: flex; gap: var(--sp-2); } .say .ui-select { min-width: 220px; }
+  .match { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 120px 96px; gap: 4px var(--sp-4); align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); } .match .sum { text-align: right; } .match > .ui-icon { color: var(--text-muted); } #done { list-style: none; margin: 0; padding: 0 0 var(--sp-8); }
+  .side { display: none; }
+  @media (max-width: 1080px) { .scale { grid-template-columns: minmax(0, 1fr) auto; } .scale .say { grid-column: 1 / -1; grid-row: 1; } .say:empty { display: none; } }
+  @media (max-width: 760px) {
+    .side { display: flex; } .side > * { flex: 1; } .two { grid-template-columns: minmax(0, 1fr); } .pane { height: auto; min-height: 0; border: 0; border-radius: 0; } .pane > header { display: none; } .rows { overflow: visible; } .it { padding-inline: 0; } .it .end { display: grid; gap: 2px; justify-items: end; } .two[data-side=bank] #books, .two[data-side=books] #bank { display: none; } .tools .ui-control { width: 100%; }
+    .scale { margin-inline: calc(var(--sp-4) * -1); padding: var(--sp-3) var(--sp-4) var(--sp-4); grid-template-columns: minmax(0, 1fr); } .eq { justify-content: space-between; } .eq i { display: none; } .eq b { font-size: var(--fs-16); line-height: 24px; } .do .ui-btn { flex: 1; } .say .ui-select { flex: 1 0 100%; } .match { grid-template-columns: minmax(0, 1fr) auto; } .match > .ui-icon { display: none; } .match > :nth-child(3) { grid-column: 1; } .match > :nth-child(4) { grid-row: 1; grid-column: 2; } .match > :nth-child(5) { grid-row: 2; grid-column: 2; }
+  }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">M</span>Marlow Street Bakery</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x" data-away>Home</a><a class="ui-tab" href="#x" data-away>Invoices</a><a class="ui-tab" href="#x" data-away>Bills</a><a class="ui-tab" href="#top" aria-current="page">Bank</a><a class="ui-tab" href="#x" data-away>Reports</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--3">SK</span><span>Sam</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Marlow Street Bakery</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="receipt"></i><span>Invoices</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="file"></i><span>Bills</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close aria-current="page"><i data-ui-icon="bank"></i><span>Bank</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="pie"></i><span>Reports</span></a></li></ul></div></dialog>
+<main class="ui-page page" id="top">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Match bank and books</h1></div><div class="ui-pagehead__lead acct"><span>Everyday account 4471, November 2026</span><span id="auto"></span></div></header>
+  <div class="tools"><div class="ui-tabs" role="tablist" aria-label="Show"><button class="ui-tab" role="tab" data-value="open" aria-controls="tOpen">To match <span class="ui-tab__n" id="n1"></span></button><button class="ui-tab" role="tab" data-value="done" aria-controls="tDone">Matched <span class="ui-tab__n" id="n2"></span></button></div>
+    <div class="ui-control" id="findbox"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Filter both lists" placeholder="Name or sum, in both lists" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+  <div id="tOpen"><div class="ui-stack">
+    <span class="ui-segment side" role="group" aria-label="List" id="side"><button aria-pressed="true" data-value="bank">Bank</button><button aria-pressed="false" data-value="books">Books</button></span>
+    <div class="two" id="two" data-side="bank">
+      <section class="pane" id="bank" aria-labelledby="hBank"><header><h2 id="hBank">From the bank</h2><span class="ui-count" id="cBank"></span><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-sort="bank"></button></header><ul class="rows" id="lBank" tabindex="-1"></ul></section>
+      <section class="pane" id="books" aria-labelledby="hBooks"><header><h2 id="hBooks">In your books</h2><span class="ui-count" id="cBooks"></span><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-sort="books"></button></header><ul class="rows" id="lBooks" tabindex="-1"></ul></section></div>
+    <div class="scale" id="scale"><div class="eq" id="eq" aria-live="polite"></div><div class="say" id="say"></div><div class="do" id="do"></div></div></div></div>
+  <div id="tDone" hidden><ul id="done"></ul></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="new" aria-labelledby="nT"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="nT">New entry from the bank line</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="newForm"><div class="ui-dialog__body ui-stack"><p id="nWhat" style="margin:0"></p><div class="ui-field"><label class="ui-label" for="nAcc">Account</label><span class="ui-select"><select id="nAcc" required></select></span></div><div class="ui-field"><label class="ui-label" for="nNote">Note <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="nNote"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add and match</button></div></form></dialog>
+<script>
+/* ---------- The scenario: one bakery, one bank account, November 2026: 63 bank lines. Every option of this type shows the same lines. ---------- */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape;
+const D = (iso) => ui.date.fromIso(iso), day = (iso) => `${D(iso).getDate()} ${ui.date.MONTHS[D(iso).getMonth()].slice(0, 3)}`, cents = (t) => Math.round(parseFloat(String(t).replace(/[^\d.-]/g, '')) * 100) || 0;
+const N = (c) => ui.money(Math.abs(c) / 100, ''), M = (c) => ui.money(Math.abs(c) / 100), SM = (c) => (c < 0 ? ui.money(c / 100) : `+${ui.money(c / 100)}`), sum = (list, f = (x) => x.amt) => list.reduce((n, x) => n + f(x), 0), many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const nights = (a, b) => Math.round(Math.abs(D(a) - D(b)) / 864e5), apart = (a, b) => (a === b ? 'same day' : `${many(nights(a, b), 'day')} apart`);
+/* id | what | who | date | sum in cents, money out is minus | reference */
+const DOCS = Object.fromEntries(`84|Bill|Linden Street Property|11-01|-290000
+88|Bill|Millbrook Flour|11-02|-41200
+89|Bill|Goldhill Dairy|11-05|-26840
+90|Bill|Harbour Packaging|11-09|-35680
+91|Bill|Millbrook Flour|11-09|-59860
+92|Bill|Harbour Energy|11-12|-41835
+94|Bill|Millbrook Flour|11-16|-41200
+95|Bill|Goldhill Dairy|11-12|-27190
+96|Bill|Goldhill Dairy|11-19|-25520
+97|Bill|Quayside Insurance|11-20|-21650
+98|Bill|Goldhill Dairy|11-26|-26840
+99|Bill|Proofline Software|11-10|-7410
+101|Bill|Harbour Packaging|11-27|-28460
+1182|Invoice|Corner Press Cafe|10-27|48600
+1185|Invoice|North Quay Hotel|10-30|192000
+1187|Invoice|Bellbird Primary School|10-29|21450
+1188|Invoice|Corner Press Cafe|11-03|48600
+1190|Invoice|Kestrel Deli|11-02|64600
+1191|Invoice|Bellbird Primary School|11-05|19800
+1193|Invoice|Tern Catering|11-04|285000
+1196|Invoice|Corner Press Cafe|11-10|48600
+1198|Invoice|Regional Institute for Adult Education and Training|11-09|113400
+1199|Invoice|North Quay Hotel|11-13|204000
+1201|Invoice|Corner Press Cafe|11-17|48600
+1203|Invoice|Sandpiper Events|11-25|77500
+S44|Card sales|Shop, 26 Oct to 1 Nov|11-01|421840
+S45|Card sales|Shop, 2 to 8 Nov|11-08|398060
+S46|Card sales|Shop, 9 to 15 Nov|11-15|440200
+S47|Card sales|Shop, 16 to 22 Nov|11-22|412730
+S48|Card sales|Shop, 23 to 29 Nov|11-29|455120
+P21|Pay run|5 people|11-04|-394620
+P22|Pay run|5 people|11-18|-401285
+P23|Super|October|11-11|-90240
+T1|Transfer|To Tax savings 2216|11-16|-150000
+T2|Transfer|From Tax savings 2216|11-27|80000
+V1|Tax return|July to September|11-20|-128400`.split('\n').map((l) => { const [id, what, who, d, amt] = l.split('|'); const date = `2026-${d}`;
+  return [id, { id, what, who, date, amt: +amt, name: what === 'Invoice' ? `INV-${id}` : what === 'Bill' ? `Bill ${id}` : what === 'Card sales' ? 'Card sales' : what }]; }));
+const ACCOUNTS = { Money_in: ['Shop sales', 'Wholesale sales', 'Interest'], Costs: ['Bank fees', 'Equipment hire', 'Ingredients', 'Insurance', 'Kitchen equipment', 'Licences and permits', 'Office supplies', 'Packaging', 'Parking and tolls', 'Phone and internet', 'Rent', 'Repairs and maintenance', 'Software', 'Staff meals', 'Van fuel'], Other: ['Owner, private'] };
+const ALLACC = Object.values(ACCOUNTS).flat(), NOGST = ['Bank fees', 'Owner, private', 'Licences and permits', 'Shop sales', 'Interest'];
+const accOptions = (chosen, first = 'Choose an account') => `<option value="">${first}</option>` + Object.entries(ACCOUNTS).map(([g, l]) => `<optgroup label="${g.replace('_', ' ')}">${l.map((a) => `<option${a === chosen ? ' selected' : ''}>${a}</option>`).join('')}</optgroup>`).join('');
+/* day | who | what the bank writes | cents | docs, or = account | why this is suggested, or ? and what is unclear */
+const LINES = `02|Linden Street Property|LINDEN ST PROPERTY RENT NOV|-290000|84|
+02|Tapline card sales|TAPLINE SETTLEMENT 0211|415512|S44|
+02|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6240|=Van fuel|14
+03|Corner Press Cafe|CORNER PRESS CAFE INV1182|48600|1182|
+03|CityPark Garages|CITYPARK 0117 CARLTON|-1200|=Parking and tolls|9
+04|Millbrook Flour|MILLBROOK FLOUR CO|-41200|88|
+04|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-5815|=Van fuel|14
+05|North Quay Hotel|NORTH QUAY HOTEL OPS INV1185|192000|1185|
+05|Payroll|MARLOW ST BAKERY PAYROLL|-394620|P21|
+05|Tinsmith Kitchenware|TINSMITH KITCHENWARE COBURG|-3820|=Kitchen equipment|3
+05|Tinsmith Kitchenware|TINSMITH KITCHENWARE COBURG|-3820|=Kitchen equipment|?twice
+06|Goldhill Dairy|GOLDHILL DAIRY DD|-26840|89|
+06|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-7102|=Van fuel|14
+06|Cash deposit|CASH DEPOSIT BRANCH 3056|62000|=Shop sales|6
+09|Tapline card sales|TAPLINE SETTLEMENT 0911|392089|S45|
+09|Tern Catering|TERN CATERING INV1193 PART 1|150000|1193|
+09|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6490|=Van fuel|14
+10|Bellbird Primary School|BELLBIRD PRIMARY 1187 1191|41250|1187,1191|
+10|Proofline Software|PROOFLINE SOFTWARE USD 49.00|-7534|99|?currency
+10|Foreign payment fee|INTL TRANSACTION FEE|-226|=Bank fees|5
+11|Harbour Packaging|HARBOUR PACKAGING 90|-35680|90|
+11|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-5530|=Van fuel|14
+12|Kestrel Deli|KESTREL DELI INV 1190|64000|1190|?short
+12|CityPark Garages|CITYPARK 0117 CARLTON|-850|=Parking and tolls|9
+13|Super clearing house|SFCH CONTRIBUTIONS|-90240|P23|
+13|Goldhill Dairy|GOLDHILL DAIRY DD|-27190|95|
+13|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6985|=Van fuel|14
+16|Tapline card sales|TAPLINE SETTLEMENT 1611|433597|S46|
+16|Harbour Energy|HARBOUR ENERGY RETAIL DD|-41835|92|
+16|Tax savings account|TFR TO 2216 TAX SAVINGS|-150000|T1|
+16|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6000|=Van fuel|14
+17|Corner Press Cafe|CORNER PRESS CAFE|48600|1188|?which
+17|Greenline Hire|GREENLINE HIRE VIC|-13200||?new
+18|Millbrook Flour|MILLBROOK FLOUR CO|-101060|91,94|
+18|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-7341|=Van fuel|14
+19|Payroll|MARLOW ST BAKERY PAYROLL|-401285|P22|
+19|Tern Catering|TERN CATERING INV1193 PART 2|135000|1193|
+19|Alder Office Supply|ALDER OFFICE SUPPLY GEELONG|-4460|=Office supplies|4
+20|Goldhill Dairy|GOLDHILL DAIRY DD|-25520|96|
+20|CityPark Garages|CITYPARK 0117 CARLTON|-1200|=Parking and tolls|9
+20|Cash deposit|CASH DEPOSIT BRANCH 3056|58500|=Shop sales|6
+20|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-5766|=Van fuel|14
+23|Tapline card sales|TAPLINE SETTLEMENT 2311|406539|S47|
+23|Regional Institute for Adult Education and Training|REGIONAL INST ADULT ED TRNG 1198|113400|1198|
+23|Quayside Insurance|QUAYSIDE INS PREMIUM|-21650|97|
+23|Deskline Phone and Internet|DESKLINE TELECOM DD|-8900|=Phone and internet|10
+23|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6612|=Van fuel|14
+24|Corner Press Cafe|CORNER PRESS CAFE INV1201|48600|1201|
+24|MRW Holdings|TPX*MRW HOLDINGS PTY LTD|-11800||?unknown
+24|Hallam St Kiosk|HALLAM ST KIOSK|-2480||?private
+25|Riverside Refrigeration|RIVERSIDE REFRIG SERVICE|-49500||?nobill
+25|Tax Office|TAX OFFICE PAYMENTS|-128400|V1|
+25|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6175|=Van fuel|14
+26|North Quay Hotel|NORTH QUAY HOTEL OPS INV1199|204000|1199|
+26|City council|MERRI COUNCIL FOOD PERMIT|-9600|=Licences and permits|2
+26|KT Event Hire|KT EVENT HIRE PRESTON|-24000||?new
+26|Harbour Packaging|HARBOUR PACKAGING REFUND|4290|=Packaging|2
+27|Goldhill Dairy|GOLDHILL DAIRY DD|-26840|98|
+27|Tax savings account|TFR FROM 2216 TAX SAVINGS|80000|T2|
+27|CityPark Garages|CITYPARK 0117 CARLTON|-1500|=Parking and tolls|9
+27|Cloudshelf Storage|CLOUDSHELF 2TB MONTHLY|-2400|=Software|11
+30|Tapline card sales|TAPLINE SETTLEMENT 3011|448293|S48|
+30|Account fee|MONTHLY ACCOUNT FEE|-1000|=Bank fees|12`.split('\n').map((l, i) => { const [d, who, code, amt, to, why] = l.split('|');
+  return { id: `b${i + 1}`, date: `2026-11-${d}`, who, code, amt: +amt, docs: to && to[0] !== '=' ? to.split(',') : [], acc: to[0] === '=' ? to.slice(1) : '', seen: +why || 0, doubt: why[0] === '?' ? why.slice(1) : '' }; });
+const OPENING = 1248035, CLOSING = OPENING + sum(LINES), line = (id) => LINES.find((l) => l.id === id), byWho = (who, n = 0) => LINES.filter((l) => l.who === who)[n];
+const CARD = { 'Tinsmith Kitchenware': 'Tom', 'Greenline Hire': 'Ruth', 'MRW Holdings': 'Tom', 'Hallam St Kiosk': 'Ruth', 'KT Event Hire': 'Tom', 'Orchard Fuel': 'Tom', 'CityPark Garages': 'Tom' };
+const fee = (l) => (l.who === 'Tapline card sales' ? DOCS[l.docs[0]].amt - l.amt : 0);
+/** Why the software thinks so, in the words a person would use */
+function whyOf(l) {
+  if (l.acc) return l.acc === 'Shop sales' ? 'Cash deposits have always gone here' : `You chose this the last ${l.seen} times`;
+  const d = l.docs.map((x) => DOCS[x]); if (!d.length) return '';
+  if (fee(l)) return 'Week’s card sales, less the usual 1.5% fee';
+  if (l.who === 'Tern Catering') return `Bank text names ${d[0].name}, part ${l.code.slice(-1)} of 2`;
+  if (d.length > 1) return `${d.length === 2 ? 'Two' : d.length} ${d[0].what.toLowerCase()}s add up to the sum`;
+  if (d[0].what === 'Transfer') return 'Same sum in your other account, same day';
+  if (d[0].what === 'Invoice' && l.code.includes(d[0].id)) return `Same sum, and the bank text names ${d[0].name}`;
+  return `Same sum and name, ${apart(l.date, d[0].date)}`;
+}
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast('That page is not part of this demo'); } });
+
+/* ---------- This option ---------- */
+/* Entries from receipts that this option needs besides the bills and invoices */
+const RECEIPTS = [['R40', 'Greenline Hire', '11-16', -13200], ['R43', 'KT Event Hire', '11-25', -12000], ['R44', 'KT Event Hire', '11-26', -12000], ['R41', 'Hallam St Kiosk', '11-24', -2480]].map(([id, who, d, amt]) => ({ id, what: 'Receipt', who, date: `2026-${d}`, amt, name: `Receipt ${id.slice(1)}` }));
+const ALONE = (l) => !!l.doubt || !!fee(l) || l.docs.length > 1 || l.docs[0] === '1193'; // the software matches one to one, same sum, one candidate only; the rest is left to a person
+const HOWDIFF = ['Card fee', 'Exchange difference', 'Discount or rounding', 'Leave the rest open'];
+let books, matches, sel, sortBy, how = '', q = '', last = null;
+const fresh = () => { matches = LINES.filter((l) => !ALONE(l)).map((l) => ({ bank: [l], books: l.docs.map((d) => DOCS[d]), text: l.acc, auto: true })); const used = new Set(matches.flatMap((m) => m.books.map((b) => b.id))); books = [...Object.values(DOCS).filter((d) => !used.has(d.id)), ...RECEIPTS]; sel = { bank: new Set(), books: new Set() }; sortBy = { bank: 'date', books: 'date' }; how = ''; last = null; q = ''; $('#q').value = ''; };
+const openBank = () => { const u = new Set(matches.flatMap((m) => m.bank)); return LINES.filter((l) => !u.has(l)); };
+const openBooks = () => { const u = new Set(matches.flatMap((m) => m.keep ? [] : m.books)); return books.filter((d) => !u.has(d)); };
+const cmp = (k) => (a, b) => (k === 'amt' ? Math.abs(b.amt) - Math.abs(a.amt) || (a.date < b.date ? -1 : 1) : a.date < b.date ? -1 : 1);
+const found = (x) => !q || ui.matches(`${x.who} ${x.name || ''} ${x.code || ''} ${N(x.amt)} ${(Math.abs(x.amt) / 100).toFixed(2)}`, q);
+const chosen = (side) => (side === 'bank' ? openBank() : openBooks()).filter((x) => sel[side].has(x.id)), gap = () => sum(chosen('bank')) - sum(chosen('books'));
+const like = (a, b) => a.who.split(' ')[0] === b.who.split(' ')[0] || (a.who === 'Tapline card sales' && b.what === 'Card sales') || (b.who === 'Tapline card sales' && a.what === 'Card sales');
+/** Up to three entries on the other side that make the difference disappear; names that fit win */
+function help() {
+  const b = chosen('bank'), k = chosen('books'), g = gap(); if (!g || (!b.length && !k.length)) return null; const side = b.length ? 'books' : 'bank', need = side === 'books' ? g : -g, from = b.length ? b : k;
+  const pool = (side === 'books' ? openBooks() : openBank()).filter((x) => !sel[side].has(x.id) && Math.sign(x.amt) === Math.sign(need)), one = pool.filter((x) => x.amt === need); const near = one.find((x) => like(from[0], x)) || one[0]; if (one.length > 1 && one.filter((x) => like(from[0], x)).length !== 1) return { side, text: `${one.length} entries have this sum. You choose.` }; if (near) return { side, list: [near] };
+  const p = pool.filter((x) => like(from[0], x)); for (let i = 0; i < p.length; i++) for (let j = i + 1; j < p.length; j++) { if (p[i].amt + p[j].amt === need) return { side, list: [p[i], p[j]] }; }
+  if (b.length && k.length) return null; const close = p.map((x) => ({ x, d: need - x.amt })).filter(({ d }) => Math.abs(d) <= Math.abs(need) * .02).sort((m, n) => Math.abs(m.d) - Math.abs(n.d))[0]; return close ? { side, list: [close.x], off: close.d } : null;
+}
+function item(x, side) {
+  const other = side === 'bank' ? chosen('books') : chosen('bank'), g = side === 'bank' ? -gap() : gap(), on = sel[side].has(x.id), tag = !on && other.length ? (g && x.amt === g ? 'Same sum' : like(other[0], x) ? 'Same name' : '') : '';
+  return `<li><label class="it"><input class="ui-check" type="checkbox" data-side="${side}" value="${x.id}"${on ? ' checked' : ''}><span class="d">${day(x.date)}</span><span class="ui-two"><span>${ui.mark(x.who, q)}</span><small>${side === 'bank' ? `<span class="code">${E(x.code)}</span>` : E(x.name)}</small></span><span class="end">${tag ? `<span class="ui-badge${tag === 'Same sum' ? ' ui-badge--accent' : ''}" data-tag>${tag}</span>` : ''}<span class="sum">${ui.money(x.amt / 100, '')}</span></span></label></li>`;
+}
+function draw() {
+  const b = openBank(), k = openBooks();
+  for (const [side, list, box] of [['bank', b, '#lBank'], ['books', k, '#lBooks']]) { const el = $(box), top = el.scrollTop, act = document.activeElement?.value; const l = list.filter(found).sort(cmp(sortBy[side])); el.innerHTML = l.map((x) => item(x, side)).join('') || `<li class="none">${list.length ? `Nothing here fits “${E(q)}”` : side === 'bank' ? 'Every bank line is matched' : 'Every entry is matched'}</li>`; el.scrollTop = top; if (act && document.activeElement === document.body) $(`input[value="${act}"]`, el)?.focus({ preventScroll: true }); }
+  $('#cBank').textContent = b.length; $('#cBooks').textContent = k.length; $('#n1').textContent = b.length; $('#n2').textContent = matches.length; $('#auto').textContent = `${matches.filter((m) => m.auto).length} exact pairs matched for you`;
+  $$('[data-sort]').forEach((x) => { x.textContent = sortBy[x.dataset.sort] === 'date' ? 'Sort by sum' : 'Sort by date'; }); $$('#side button').forEach((x) => { const s = x.dataset.value; x.textContent = `${s === 'bank' ? 'Bank' : 'Books'} ${s === 'bank' ? b.length : k.length}`; });
+  scale(); $('#done').innerHTML = [...matches].sort((x, y) => (x.auto === y.auto ? 0 : x.auto ? 1 : -1)).map((m) => `<li class="match"><span class="ui-two ui-two--wrap"><span>${E(m.bank[0].who)}${m.bank.length > 1 ? `, ${m.bank.length} lines` : ''}</span><small>${m.bank.map((l) => day(l.date)).join(', ')}</small></span>${ui.icon('link', 'sm')}<span class="ui-two ui-two--wrap"><span>${E(m.books.length ? m.books.map((d) => d.name).join(' and ') : m.text)}</span><small>${E(`${m.auto ? 'Matched for you' : 'Matched by you'}${m.books.length ? (m.text ? `, ${m.text}` : '') : ', new entry'}`)}</small></span><span class="sum">${ui.money(sum(m.bank) / 100)}</span><button class="ui-btn ui-btn--sm" type="button" data-un="${matches.indexOf(m)}" aria-label="Unmatch ${E(m.bank[0].who)}, ${day(m.bank[0].date)}">Unmatch</button></li>`).join('');
+}
+function scale() {
+  const b = chosen('bank'), k = chosen('books'), g = gap(), both = b.length && k.length, any = b.length + k.length, h = help(), sideNow = $('#two').dataset.side;
+  $('#eq').innerHTML = `<div><span>Bank${b.length ? `, ${b.length}` : ''}</span><b>${ui.money(sum(b) / 100, '')}</b></div><i>−</i><div><span>Books${k.length ? `, ${k.length}` : ''}</span><b>${ui.money(sum(k) / 100, '')}</b></div><i>=</i><div class="${both && !g ? 'is-even' : ''}"><span>Difference</span><b>${ui.money(g / 100, '')}</b></div>`;
+  let s = ''; if (!any && last) s = `<p>${ui.icon('check', 'sm')} ${E(last.text)}</p><button class="ui-btn ui-btn--sm" type="button" data-back>Undo</button>`; else if (!any) s = '<p class="ui-muted">Tick what belongs together, in both lists.</p>';
+  else if (h?.list) s = `<p>${h.list.map((x) => E(x.what === 'Card sales' ? x.who : x.name || `${x.who} ${day(x.date)}`)).join(' and ')} ${h.off ? `is ${M(h.off)} ${(h.off < 0) === (h.list[0].amt > 0) ? 'more' : 'less'}` : h.list.length > 1 ? 'add up to this' : 'has this sum'}.</p><button class="ui-btn ui-btn--sm" type="button" data-help>${h.list.length > 1 ? 'Tick both' : 'Tick it'}</button>`;
+  else if (h?.text) s = `<p>${h.text}</p>`; else if (both && g) s = `<span class="ui-select"><select id="how" aria-label="What to do with the difference"><option value="">What is the ${M(g)}?</option>${HOWDIFF.map((o) => `<option${o === how ? ' selected' : ''}>${o}</option>`).join('')}</select></span>`;
+  else if (b.length && !k.length) s = '<p>No entry has this sum. Tick some, or add a new one.</p>'; else if (!b.length) s = '<p class="ui-muted">No bank line has this sum. Perhaps it is not paid yet.</p>';
+  $('#say').innerHTML = s; const phone = innerWidth <= 760, turn = phone && any && !both && !(h?.list);
+  $('#do').innerHTML = `${any ? '<button class="ui-btn ui-btn--ghost" type="button" data-clear>Clear</button>' : ''}${b.length === 1 && !k.length ? '<button class="ui-btn" type="button" data-new>New entry</button>' : ''}${turn ? `<button class="ui-btn ui-btn--primary" type="button" data-turn="${sideNow === 'bank' ? 'books' : 'bank'}">${sideNow === 'bank' ? 'Choose in books' : 'Choose at bank'}</button>` : `<button class="ui-btn ui-btn--primary" type="button" data-match${both && (!g || how) ? '' : ' disabled'}>Match${both ? ` ${b.length} to ${k.length}` : ''}</button>`}`;
+}
+const add = (m) => { matches.push(m); last = { m, how, text: `${m.bank[0].who} matched${m.text ? `, ${m.text}` : ''}` }; sel.bank.clear(); sel.books.clear(); how = ''; turn('bank'); draw(); ui.say(last.text); $('#lBank input')?.focus({ preventScroll: true }); };
+const turn = (side) => { $('#two').dataset.side = side; $$('#side button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === side)); };
+const see = () => { const h = help(), first = h?.list?.[0]; for (const [box, id] of first ? [[h.side === 'books' ? '#lBooks' : '#lBank', first.id]] : []) { const el = $(`${box} input[value="${id}"]`)?.closest('li'), p = $(box); if (el && p.scrollHeight > p.clientHeight && (el.offsetTop < p.scrollTop || el.offsetTop + el.offsetHeight > p.scrollTop + p.clientHeight)) p.scrollTo({ top: el.offsetTop - 80 }); } };
+$('#two').addEventListener('change', (e) => { const { side } = e.target.dataset, id = e.target.value; e.target.checked ? sel[side].add(id) : sel[side].delete(id); last = null; how = ''; draw(); $(`input[value="${id}"]`)?.focus({ preventScroll: true }); see(); });
+$('#two').addEventListener('keydown', (e) => { if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key) || !e.target.matches('.ui-check')) return; e.preventDefault(); if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { const to = $(e.key === 'ArrowLeft' ? '#lBank' : '#lBooks'); ($('[data-tag]', to)?.closest('li').querySelector('input') ?? $('input', to))?.focus(); return; } const l = $$('input', e.target.closest('ul')), i = l.indexOf(e.target) + (e.key === 'ArrowDown' ? 1 : -1); l[i]?.focus(); });
+$('#say').addEventListener('change', (e) => { how = e.target.value; scale(); $('#how')?.focus(); });
+$('#q').addEventListener('input', () => { q = $('#q').value.trim(); draw(); });
+$('#side').addEventListener('ui:change', (e) => { turn(e.detail.value); scale(); });
+document.querySelector('.tools .ui-tabs').addEventListener('ui:change', (e) => { $('#findbox').hidden = e.detail.value !== 'open'; });
+document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) $('[data-match]:not(:disabled)')?.click(); });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.sort) { sortBy[d.sort] = sortBy[d.sort] === 'date' ? 'amt' : 'date'; draw(); }
+  if ('help' in d) { const h = help(); h.list.forEach((x) => sel[h.side].add(x.id)); draw(); $('[data-match]')?.focus(); }
+  if ('back' in d) { const { m } = last; how = last.how; last = null; matches = matches.filter((x) => x !== m); m.bank.forEach((l) => sel.bank.add(l.id)); m.books.forEach((x) => sel.books.add(x.id)); draw(); ui.say('Undone'); $('[data-match]')?.focus(); }
+  if ('clear' in d) { sel.bank.clear(); sel.books.clear(); how = ''; turn('bank'); draw(); }
+  if (d.turn) { turn(d.turn); scale(); scrollTo(0, 0); }
+  if ('match' in d) { const k = chosen('books'); add({ bank: chosen('bank'), books: k, text: gap() ? `${how === 'Leave the rest open' ? `${M(gap())} still open` : `${M(gap())} as ${how.toLowerCase()}`}` : '', keep: how === 'Leave the rest open' }); }
+  if (d.un) { const m = matches[+d.un]; matches.splice(+d.un, 1); last = null; draw(); ui.toast(`${m.bank[0].who} is back in To match`, { action: 'Undo', onAction() { matches.push(m); draw(); } }); }
+  if ('new' in d) { const l = chosen('bank')[0]; $('#nWhat').innerHTML = `<b>${E(l.who)}</b>, ${day(l.date)}, ${ui.money(l.amt / 100)}`; $('#nAcc').innerHTML = accOptions(''); $('#nNote').value = ''; ui.open('new'); $('#nAcc').focus(); }
+});
+$('#newForm').addEventListener('submit', (e) => { e.preventDefault(); const l = chosen('bank')[0], acc = $('#nAcc').value; ui.close('new'); add({ bank: [l], books: [], text: acc + ($('#nNote').value ? `, ${$('#nNote').value}` : '') }); });
+addEventListener('resize', () => scale());
+document.addEventListener('ui:state', (e) => { fresh(); turn('bank'); const s = e.detail.state;
+  if (s === 'several-to-one') { sel.bank.add('b18'); sel.books.add('1187').add('1191'); }
+  if (s === 'default') sel.bank.add('b18');
+  if (s === 'difference') { sel.bank.add('b2'); sel.books.add('S44'); }
+  if (s === 'done') { openBank().forEach((l) => matches.push({ bank: [l], books: [], text: l.acc || 'Matched by hand' })); books = books.filter((d) => ['1196', '1203', '101'].includes(d.id)); }
+  draw(); see(); });
+</script>
+</body>
+</html>

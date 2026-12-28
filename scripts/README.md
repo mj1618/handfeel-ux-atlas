@@ -194,6 +194,7 @@ Half-written folders are left out with a warning, so one unfinished component ne
 
 `index/types/<type>.md` is the page to give an agent: decision lines, comparison, a paragraph per option, pitfalls, test results. `index/types/<type>/<option>.md` has the full behaviour of one option.
 `index/types/<type>.json` is everything about the type as data, with test results summed up per option in `tested`; the site loads it when a type is opened.
+`llms.txt` has one short line per type; `index/by-screen.md`, `index/by-app.md` and `index/specialist.md` are the longer lists it links to.
 `index/webkit.json` lists every type and option in short, without the long parts. `index/catalog.jsonl` has a line per option (`"kind": "web"`)
 and per component (`"kind": "component"`). A component without `tier` gets one from its `usefulness` (everyday from 55, experimental under 15, otherwise specialist); one without `level` is listed as such.
 

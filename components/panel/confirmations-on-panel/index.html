@@ -28,9 +28,10 @@
   .coi-go .is-x[aria-disabled=true] { background: none; border: 2px dashed var(--border) !important; color: var(--text-muted); cursor: default; }
   .coi-left { position: absolute; left: 0; bottom: 0; width: 100%; height: 12px; background: var(--on-accent); transform-origin: left; }
   .coi-log { grid-column: 1 / -1; margin: 0; padding: 10px 18px; list-style: none; background: var(--surface); border: 2px solid var(--border); border-radius: 6px; font-family: var(--font-mono); font-size: 16px; line-height: 30px; overflow: hidden; } .coi-log li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .coi-log span { color: var(--text-muted); }
+  @media (max-height: 699px) { .coi { min-height: 540px; grid-template-rows: 40px 1fr 54px; gap: 12px; padding: 12px 22px 14px; } .coi-unit svg { width: 52px; height: 52px; } .coi-do { padding: 12px 24px 14px; } .coi-do h2 { margin-bottom: 8px; } .coi-will { margin-top: 12px; padding-top: 10px; } .coi-go button { height: 84px; } .coi-log li + li { display: none; } }
 </style>
 <main class="coi" id="coi">
-  <header class="coi-top"><h1>Packing line 2</h1><time id="coi-clock"></time></header>
+  <header class="coi-top"><h1>Production line 2</h1><time id="coi-clock"></time></header>
   <section class="coi-units" id="coi-units" aria-label="Machines"></section>
   <section class="coi-do" aria-labelledby="coi-h"><h2 id="coi-h"></h2><div class="coi-cmds" id="coi-cmds"></div><div class="coi-will" id="coi-will"></div>
     <div class="coi-go"><button type="button" id="coi-x">Cancel</button><button type="button" class="is-x" id="coi-go">Execute<i class="coi-left" id="coi-left" hidden></i></button></div></section>
@@ -43,30 +44,35 @@
   const units = [
     { id: 'Mixer', art: 'mix', run: true, val: '62 rpm', off: '0 rpm', stop: 'The batch in it, 180 kg, has to be thrown away after 20 minutes.', start: 'It starts turning at once. Keep hands clear.' },
     { id: 'Cooling pump', art: 'pump', run: true, val: '3.1 bar', off: '0.0 bar', needs: 'Oven', stop: 'The oven loses its cooling.', start: 'Pressure is up after about 10 seconds.' },
-    { id: 'Oven', art: 'oven', run: true, val: '212 °C', off: '211 °C', stop: 'It needs 40 minutes to be hot again.', start: 'It is hot after 40 minutes.' },
-    { id: 'Conveyor', art: 'belt', run: false, val: '0.4 m/s', off: '0.0 m/s', stop: 'Bottles pile up at the filler after 2 minutes.', start: 'The belt moves at once. Keep hands clear.', deaf: true }].map((u) => ({ ...u, s: u.run ? 'run' : 'stop' }));
+    { id: 'Oven', art: 'oven', run: true, val: '212 °C', off: '211 °C', after: 'Cooling pump', stop: 'It needs 40 minutes to be hot again.', start: 'It is hot after 40 minutes.' },
+    { id: 'Conveyor', art: 'belt', run: false, val: '0.4 m/s', off: '0.0 m/s', stop: 'Trays pile up at the oven after 2 minutes.', start: 'The belt moves at once. Keep hands clear.', deaf: true }].map((u) => ({ ...u, s: u.run ? 'run' : 'stop' }));
   let at = 0, cmd = null, left = 0, sent = null, msg = null;
   const log = [['13:20:04', 'Conveyor stopped, confirmed at 0.0 m/s'], ['12:58:31', 'Oven started, confirmed at 212 °C']];
   const now = () => new Date().toTimeString().slice(0, 8), word = { run: 'Running', stop: 'Stopped', wait: 'Waiting', lost: 'Not known' };
   const write = (t) => { log.unshift([now(), t]); log.length = Math.min(log.length, 3); hf.announce(t); };
 
   units.forEach((u, i) => { const b = document.createElement('button'); b.type = 'button'; b.onclick = () => pick(i); $('units').append(b); u.b = b; });
-  function pick(i) { if (sent) return; at = i; cmd = null; msg = null; draw(); }
-  function blocked(u, c) { if (u.s === 'lost') return c !== 'check' ? 'Its state is not known.' : ''; if (c === 'stop' && u.s !== 'run') return 'It is stopped already.'; if (c === 'start' && u.s === 'run') return 'It is running already.'; const n = c === 'stop' && u.needs && units.find((x) => x.id === u.needs); return n && n.s !== 'stop' ? `The ${n.id.toLowerCase()} needs it. Stop the ${n.id.toLowerCase()} first.` : ''; }
-  function command(c) { const u = units[at]; if (sent) return; const no = blocked(u, c); if (no) { cmd = null; msg = `<p class="w">${u.id} cannot ${c}.</p><p>${no}</p>`; hf.announce(no); } else { cmd = c; msg = null; left = TIME; hf.announce(`${c} ${u.id} is ready. Press Execute within 15 seconds.`); } draw(); }
-  function cancel(why) { if (!cmd || sent) return; const f = document.activeElement === $('go'); cmd = null; msg = why ? `<p class="w">${why}</p><p>Nothing was sent.</p>` : '<p>Cancelled. Nothing was sent.</p>'; draw(); if (f) $('cmds').querySelector('button').focus(); hf.announce('Nothing was sent.'); }
+  /* Looking at another machine is always allowed. An ignored press would leave the wrong machine selected. */
+  function pick(i) { at = i; cmd = null; msg = null; draw(); }
+  function blocked(u, c) { if (u.s === 'lost') return c !== 'check' ? 'Its state is not known.' : ''; if (c === 'stop' && u.s !== 'run') return 'It is stopped already.'; if (c === 'start' && u.s === 'run') return 'It is running already.'; const n = c === 'stop' && u.needs && units.find((x) => x.id === u.needs); return n && n.s !== 'stop' ? `The ${n.id.toLowerCase()} needs it. Stop the ${n.id.toLowerCase()} first.` : c === 'start' && u.after && units.find((x) => x.id === u.after).s !== 'run' ? `The ${u.after.toLowerCase()} is not running. Start the ${u.after.toLowerCase()} first.` : ''; }
+  function command(c) { const u = units[at]; if (sent) { hf.announce(`Wait for the ${sent.u.id.toLowerCase()} to answer first.`); return; } const no = blocked(u, c); if (no) { cmd = null; msg = `<p class="w">${u.id} cannot ${c}.</p><p>${no}</p>`; hf.announce(no); } else { cmd = c; msg = null; left = TIME; hf.announce(`Ready to ${c} the ${u.id.toLowerCase()}. Press Execute within 15 seconds.`); } draw(); }
+  function cancel(why) { if (!cmd || sent) return; const f = [$('go'), $('x')].includes(document.activeElement); cmd = null; msg = why ? `<p class="w">${why}</p><p>Nothing was sent.</p>` : '<p>Cancelled. Nothing was sent.</p>'; draw(); if (f) ($('cmds').querySelector('button:not([aria-disabled])') ?? $('cmds').firstChild).focus({ preventScroll: true }); hf.announce(`${why ?? 'Cancelled.'} Nothing was sent.`); }
   function execute() {
-    if (!cmd || sent) return;
-    const u = units[at], c = cmd; sent = { u, c }; u.s = 'wait'; u.b.t = now(); draw(); write(`${u.id}: ${c} sent`); draw();
+    if (sent) return;
+    if (!cmd) { if (units[at].s !== 'lost') { msg ??= '<p class="w">Nothing to execute.</p><p>Choose Stop or Start first.</p>'; draw(); } hf.announce('Nothing to execute. Choose a command first.'); return; }
+    const u = units[at], c = cmd; sent = { u, c }; cmd = null; u.s = 'wait'; write(`${u.id}: ${c} sent`); draw();
     /* Sent is not done. The machine has to say so. */
     setTimeout(() => {
-      sent = null; cmd = null;
-      if (u.deaf) { u.deaf = false; u.s = 'lost'; msg = `<p class="k">No answer from the ${u.id.toLowerCase()}.</p><p>It may be running. Look at the machine, then ask it again.</p>`; write(`${u.id}: no answer to ${c}`); }
-      else { u.s = c === 'stop' ? 'stop' : 'run'; const v = u.s === 'run' ? u.val : u.off; msg = `<p><b>${u.id} ${word[u.s].toLowerCase()}</b></p><p>The machine confirms ${v}.</p>`; write(`${u.id} ${c === 'stop' ? 'stopped' : 'started'}, confirmed at ${v}`); }
+      sent = null; const here = units[at] === u;
+      if (u.deaf) { u.deaf = false; u.s = 'lost'; write(`${u.id}: no answer to ${c}`); }
+      else { u.s = c === 'stop' ? 'stop' : 'run'; const v = u.s === 'run' ? u.val : u.off; if (here) msg = `<p><b>${u.id} ${word[u.s].toLowerCase()}</b></p><p>The machine confirms ${v}.</p>`; write(`${u.id} ${c === 'stop' ? 'stopped' : 'started'}, confirmed at ${v}`); }
       draw(); if (document.activeElement === document.body && !hf.preview) u.b.focus({ preventScroll: true });
     }, 2200);
   }
-  function check() { const u = units[at]; u.s = 'run'; msg = `<p><b>${u.id} running</b></p><p>The machine confirms ${u.val}.</p>`; write(`${u.id} asked again, confirmed at ${u.val}`); draw(); }
+  function check() {
+    const u = units[at]; if (sent) return; sent = { u, c: 'check' }; u.s = 'wait'; msg = null; hf.announce(`Asking the ${u.id.toLowerCase()} again.`); draw();
+    setTimeout(() => { sent = null; u.s = 'run'; if (units[at] === u) msg = `<p><b>${u.id} running</b></p><p>The machine confirms ${u.val}.</p>`; write(`${u.id} asked again, confirmed at ${u.val}`); draw(); }, 1500);
+  }
 
   function draw() {
     units.forEach((u, i) => {
@@ -76,15 +82,21 @@
     });
     const u = units[at]; $('h').textContent = u.id;
     const had = [...$('cmds').children].indexOf(document.activeElement); $('cmds').innerHTML = '';
-    (u.s === 'lost' ? [['Ask again', check]] : [['Stop', () => command('stop'), 'stop'], ['Start', () => command('start'), 'start']]).forEach(([t, fn, c]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = fn; if (c) { b.setAttribute('aria-pressed', cmd === c); if (blocked(u, c) || sent) b.setAttribute('aria-disabled', 'true'); b.setAttribute('aria-label', `${t} ${u.id}`); } $('cmds').append(b); });
+    (u.s === 'lost' ? [['Ask again', check]] : [['Stop', () => command('stop'), 'stop'], ['Start', () => command('start'), 'start']]).forEach(([t, fn, c]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = fn; if (c) { b.setAttribute('aria-pressed', sent ? sent.u === u && sent.c === c : cmd === c); if (blocked(u, c) || sent) b.setAttribute('aria-disabled', 'true'); b.setAttribute('aria-label', `${t} ${u.id}`); } $('cmds').append(b); });
     if (had >= 0) ($('cmds').children[had] ?? $('cmds').firstChild).focus({ preventScroll: true });
-    $('will').innerHTML = sent ? `<p><b>${sent.c === 'stop' ? 'Stop' : 'Start'} was sent</b></p><p>Waiting for the ${u.id.toLowerCase()} to answer.</p>` : cmd ? `<p><b>${cmd === 'stop' ? 'Stop' : 'Start'} the ${u.id.toLowerCase()}?</b></p><p>${u[cmd]}</p><p>Nothing happens until you press Execute.</p>` : msg ?? '<p>Choose a command. It is not sent yet.</p>';
+    const the = sent && sent.u.id.toLowerCase();
+    $('will').innerHTML = sent && sent.u !== u ? `<p><b>Waiting for the ${the}</b></p><p>You can give the next command when it has answered.</p>`
+      : sent ? `<p><b>${{ stop: 'Stop was sent', start: 'Start was sent', check: 'Asking again' }[sent.c]}</b></p><p>Waiting for the ${the} to answer.</p>`
+      : cmd ? `<p><b>${cmd === 'stop' ? 'Stop' : 'Start'} the ${u.id.toLowerCase()}?</b></p><p>${u[cmd]}</p><p>Nothing is sent until you press Execute. <span id="coi-sec"></span> s left.</p>`
+      : u.s === 'lost' ? `<p class="k">No answer from the ${u.id.toLowerCase()}.</p><p>It may be running. Look at the machine, then ask it again.</p>` : msg ?? '<p>Choose a command. It is not sent yet.</p>';
+    tick();
     const armed = cmd && !sent; $('go').setAttribute('aria-disabled', !armed); $('go').firstChild.data = armed ? `Execute ${cmd}` : 'Execute'; $('x').style.visibility = armed ? '' : 'hidden'; $('left').hidden = !armed;
     $('log').innerHTML = log.map(([t, m]) => `<li><span>${t}</span>  ${m}</li>`).join('');
   }
+  function tick() { const f = hf.preview ? .7 : Math.max(0, left / TIME), n = document.getElementById('coi-sec'); $('left').style.transform = `scaleX(${f})`; if (n) n.textContent = Math.ceil(f * TIME / 1000); }
   $('go').onclick = execute; $('x').onclick = () => cancel();
   let last = performance.now();
-  setInterval(() => { const t = performance.now(); if (cmd && !sent && !hf.preview && !hf.paused) { left -= Math.min(400, t - last); if (left <= 0) cancel('Too late. The command was dropped.'); } last = t; $('left').style.transform = `scaleX(${hf.preview ? .7 : Math.max(0, left / TIME)})`; $('clock').textContent = now(); }, 100);
+  setInterval(() => { const t = performance.now(); if (cmd && !sent && !hf.preview && !hf.paused) { left -= Math.min(400, t - last); if (left <= 0) cancel('Too late. The command was dropped.'); } last = t; tick(); $('clock').textContent = now(); }, 100);
   $('clock').textContent = now();
   function move(d) { const all = [...document.querySelectorAll('.coi button')].filter((b) => getComputedStyle(b).visibility !== 'hidden'), i = all.indexOf(document.activeElement); all[Math.max(0, Math.min(all.length - 1, i < 0 ? 0 : i + d))].focus({ preventScroll: true, focusVisible: true }); }
   addEventListener('wheel', (e) => { e.preventDefault(); if (e.deltaY) move(Math.sign(e.deltaY)); }, { passive: false });

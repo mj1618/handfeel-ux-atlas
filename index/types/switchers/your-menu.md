@@ -4,7 +4,7 @@
 Press your picture for your profile, theme, notifications and Sign out.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Every product people sign in to. Build this one first.
 - Avoid when: The settings belong to the company, not to the person. Group those apart or keep them in settings.
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Button: a round 32 px picture or initials, top right. Or picture, name and company at the foot of the sidebar.
 2. Head: larger picture, name and email, so people see which account this is. It cannot be pressed.
-3. You: Your profile, Notifications with its value, Theme with its value, Keyboard shortcuts.
+3. The person: Your profile, Notifications with its value, Theme with its value, Keyboard shortcuts. At the foot of a sidebar this group is headed by the email.
 4. Only if the product has no other place for it: a group named after the company with Company settings, Team members, Plan and billing.
 5. Several accounts: Your profile, then Switch account with every other account by name and email, then Add another account.
 6. Last, after a line: Sign out. With several accounts: Sign out of this one, then Sign out of all accounts.
@@ -34,10 +34,10 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Sign out asks only when something typed would be lost. The dialog names it and offers Save draft and sign out, Stay signed in, or Discard and sign out.
+- Sign out, and Sign out of all accounts, ask only when something typed would be lost. The dialog names it and offers Save draft and sign out, Stay signed in, or Discard and sign out.
 - Notifications can be paused for 1 hour or until tomorrow at 8:00 am. They come back by themselves.
 - While paused, a small moon sits on the picture, so nobody wonders why it is quiet.
-- Signing out of one account moves to the next one that is still signed in, and says which.
+- Signing out of one account moves to the next one that is still signed in, and says which. If none is, you are signed out.
 - An account whose session ended stays in the list as Signed out. Pressing it goes to sign-in with the email filled in.
 - Accounts are remembered per browser, not per person.
 - At most eight rows without the accounts. More belongs on a settings page.
@@ -89,3 +89,11 @@ The same menu with rows of 44 px. In a native app it is a page of its own behind
 - [Account chooser](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/pick-your-account.md) in Sign-in: Pick your name from the accounts on this device, then enter your password or PIN.
 - [Dropdown menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/short-action-list.md) in Menus: Press a button, and a short list of actions opens under it.
 - [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+
+## Tested by agents, not by people
+
+- Feel: Calm and familiar. It answers who am I and lets me sign out. It says little about which company this is.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 4.6 of 7
+- Easy: Two logins of the same person are told apart by their email; Signing out with unsaved work names the invoice and offers to save it; Theme and notifications change without leaving the menu
+- Hard: Moving to another company: that is not in here; Behind a picture alone you see neither email nor company until you press
+- Verdict: ship

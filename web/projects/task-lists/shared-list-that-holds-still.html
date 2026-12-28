@@ -31,11 +31,13 @@
   .r__by { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 132px; min-height: 20px; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .r.is-now::after { content: ""; position: absolute; inset: 0 -8px; border-radius: var(--r-md); background: var(--wash-accent); z-index: -1; animation: gone 2.4s ease-out forwards; } @keyframes gone { 0%, 50% { opacity: 1; } 100% { opacity: 0; } }
   .busy { display: inline-flex; gap: 3px; } .busy i { width: 4px; height: 4px; border-radius: 50%; background: var(--text-muted); }
+  .add { display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; } .add > button { display: flex; align-items: center; gap: var(--sp-3); min-height: 36px; padding: 0 8px 0 2px; border: 0; background: none; color: var(--text-muted); cursor: pointer; border-radius: 3px; } .add > button:hover { color: var(--text); } .add > .ui-icon { margin-left: 2px; } .add .ui-input { flex: 1; margin-left: -9px; padding-inline: 8px; scroll-margin-block: 72px; }
   #news { position: fixed; z-index: 4; left: 50%; bottom: var(--sp-6); translate: -50% 0; box-shadow: var(--shadow); border-color: transparent; }
   .end { display: grid; gap: var(--sp-1); padding: var(--sp-4) 0; } .end h2 { font-size: var(--fs-16); line-height: 24px; } .end .ui-btn { justify-self: start; margin-top: var(--sp-3); }
   #ask { display: grid; gap: var(--sp-3); max-width: 300px; } #ask:not(:popover-open) { display: none; } #ask .ui-row { justify-content: flex-end; }
   @media (max-width: 640px) {
-    .r { grid-template-columns: 24px minmax(0, 1fr); min-height: 64px; padding: 8px 0; gap: 0 var(--sp-3); } .r .ui-check { grid-row: 1 / span 2; width: 24px; height: 24px; } .r .ui-check::after { inset: -10px; } .r__name { align-self: end; } .r__by { grid-column: 2; justify-content: flex-start; min-width: 0; } .r__by .ui-avatar { display: none; }
+    .r { grid-template-columns: 24px minmax(0, 1fr); min-height: 64px; padding: 8px 0; gap: 0 var(--sp-3); } .r .ui-check { grid-row: 1 / span 2; align-self: start; margin-top: 2px; width: 24px; height: 24px; } .r .ui-check::after { inset: -10px; } .r__name { align-self: center; padding-top: 4px; } .r__by { grid-column: 2; justify-content: flex-start; min-width: 0; } .r__by .ui-avatar { display: none; }
+    .add > button { min-height: 44px; } .ui-toasts { bottom: 24px; }
     .count { grid-template-columns: auto minmax(0, 1fr) auto; } #news { min-height: 48px; }
   }
 </style>
@@ -69,7 +71,7 @@
   /* Draw again without losing the focus: every control has a data-k that stays the same. */
   const keep = (draw) => { const k = document.activeElement?.dataset?.k; draw(); if (k && document.activeElement?.dataset?.k !== k) $(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); };
 
-  const S = ui.state, LIVE = S === 'default'; let id = 0, min = 10 * 60 + 31, offline = S === 'offline', gone = new Set(), waiting = [], fresh = new Set();
+  const S = ui.state, LIVE = S === 'default'; let id = 0, min = 10 * 60 + 31, offline = S === 'offline', gone = new Set(), adding = null, waiting = [], fresh = new Set();
   const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')}`;
   const R = (g, title, who = '', on = '') => ({ id: ++id, g, title, who, on, busy: '', late: false });
   let list = [
@@ -84,8 +86,8 @@
   const row = (r) => `<label class="r${r.on ? ' is-done' : ''}${fresh.has(r.id) ? ' is-now' : ''}" data-id="${r.id}"><input class="ui-check" type="checkbox" data-k="c${r.id}" aria-describedby="by${r.id}"${r.on ? ' checked' : ''}><span class="r__name">${h(r.title)}</span><span class="r__by" id="by${r.id}">${byText(r)}</span></label>`;
   /* The whole list is drawn only when the person here asks for it. What others do changes one row in place. */
   function paint() {
-    keep(() => { $('#list').innerHTML = (done() === list.length ? `<div class="end"><h2>All ${list.length} done at ${S === 'finished' ? '11:26' : clock(min)}</h2><p class="ui-muted">Tom, Aisha, Alexander and you</p><button class="ui-btn" id="again">Use this list again</button></div>` : '') + GROUPS.map((g, i) => { const rows = list.filter((r) => r.g === i && !gone.has(r.id)); return rows.length ? `<section aria-label="${g}"><h2 class="g">${g}</h2>${rows.map(row).join('')}</section>` : ''; }).join(''); });
-    head();
+    keep(() => { $('#list').innerHTML = (done() === list.length ? `<div class="end"><h2>All ${list.length} done at ${S === 'finished' ? '11:26' : clock(min)}</h2><p class="ui-muted">Tom, Aisha, Alexander and you</p><button class="ui-btn" id="again">Use this list again</button></div>` : '') + GROUPS.map((g, i) => { const rows = list.filter((r) => r.g === i && !gone.has(r.id)); return `<section aria-label="${g}"><h2 class="g">${g}</h2>${rows.map(row).join('')}${adding === i ? `<form class="add">${icon('plus', 'sm')}<input class="ui-input" aria-label="New task, ${g}" placeholder="What has to be done?"></form>` : `<div class="add"><button data-add="${i}" data-k="add-${i}">${icon('plus', 'sm')}Add a task</button></div>`}</section>`; }).join(''); });
+    $('.add input')?.focus(); head();
   }
   function head() {
     const n = done(); $('#n').textContent = `${n} of ${list.length}`; $('#bar').max = list.length; $('#bar').value = n;
@@ -98,7 +100,7 @@
   const find = (n) => list.find((r) => r.id === +n);
   let asked = null;
   $('#list').addEventListener('change', (e) => {
-    const r = find(e.target.closest('.r').dataset.id);
+    if (!e.target.matches('.r .ui-check')) return; const r = find(e.target.closest('.r').dataset.id);
     if (r.on && r.who !== ME && !e.target.checked) { e.target.checked = true; asked = r; $('#ask-t').textContent = `${full(r.who)} ticked this at ${r.on}. Not done after all?`; ui.show($('#ask'), e.target); $('#ask-no').focus({ focusVisible: false }); return; }
     if (r.on) { r.on = r.who = ''; r.late = false; } else { if (r.busy) toast(`${first(r.busy)} was on this and sees that you did it`, { kind: 'info' }); Object.assign(r, { who: ME, on: clock(min), busy: '', late: offline }); }
     redraw(r); if (done() === list.length) finish();
@@ -108,6 +110,13 @@
   /* Hides what is done now. Anything ticked later stays until this is pressed again. */
   $('#hide').onclick = () => { const more = list.filter((r) => r.on && !gone.has(r.id)); if (gone.size && !more.length) gone.clear(); else more.forEach((r) => gone.add(r.id)); paint(); };
   $('#news').onclick = () => { const n = waiting.map(({ after, title }) => { const i = list.findIndex((r) => r.title.startsWith(after)), r = R(list[i].g, title); list.splice(i + 1, 0, r); return r.id; }); waiting = []; fresh = new Set(n); paint(); fresh.clear(); const el = $(`[data-k="c${n[0]}"]`); el.closest('.r').scrollIntoView({ block: 'center', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); el.focus({ preventScroll: true }); };
+  /* What you add goes to the end of its part, so nothing above it moves. */
+  $('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (b) { adding = +b.dataset.add; paint(); } });
+  $('#list').addEventListener('submit', (e) => { e.preventDefault(); const i = $('.add input'), v = i.value.trim(), k = adding; if (!v) { adding = null; paint(); return $(`[data-k="add-${k}"]`).focus(); }
+    const r = R(k, v[0].toUpperCase() + v.slice(1)), last = (r.mine = true) && list.findLastIndex((x) => x.g <= k); list.splice(last + 1, 0, r); fresh = new Set([r.id]); i.value = ''; paint(); fresh.clear(); ui.say(offline ? `Added: ${r.title}. Sent when you are online` : `Added: ${r.title}. The others see it`); });
+  $('#list').addEventListener('keydown', (e) => { if (e.key === 'Escape' && e.target.matches('.add input')) { const k = adding; adding = null; paint(); $(`[data-k="add-${k}"]`).focus(); } });
+  $('#list').addEventListener('focusout', (e) => { if (e.target.matches('.add input') && e.target.isConnected && !e.target.value.trim()) setTimeout(() => { const i = $('.add input'); if (i && !i.matches(':focus') && !i.value.trim()) { adding = null; paint(); } }, 120); });
+  addEventListener('scroll', () => ui.hide($('#ask')), { passive: true });
   const finish = () => { toast('That was the last one'); paint(); };
   document.addEventListener('click', (e) => {
     if (e.target.closest('#again')) { list.forEach((r) => { r.on = r.who = r.busy = ''; }); gone.clear(); paint(); toast('A fresh copy. The finished list is kept under Lists'); }
@@ -119,7 +128,7 @@
   let beat = 0;
   function other() {
     if (hf.paused || !LIVE) return; beat++; min += beat % 2;
-    const busy = list.filter((r) => r.busy), free = list.filter((r) => !r.on && !r.busy);
+    const busy = list.filter((r) => r.busy), free = list.filter((r) => !r.on && !r.busy && !r.mine);
     if (beat === 5) { waiting = EXTRA; ui.say('Aisha added 2 things'); return head(); }
     if (busy.length && beat % 2 === 0) { const r = busy[0]; Object.assign(r, { who: r.busy, on: clock(min), busy: '' }); redraw(r, true); if (done() === list.length) finish(); return; }
     if (free.length > 6 && busy.length < 2) { const r = free[beat % 3 === 0 ? 2 : 1]; r.busy = beat % 4 < 2 ? 'tom' : 'aisha'; redraw(r); }

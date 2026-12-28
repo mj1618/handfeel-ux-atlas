@@ -25,7 +25,7 @@
   .strip { display: grid; gap: 8px; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); font-variant-numeric: tabular-nums; } .strip[hidden] { display: none; }
   .ui-pagehead__title h1 { outline: 0; }
   @media (max-width: 859px) { .bar { padding: 0 var(--sp-3); } .bar__menu { display: inline-flex; } .bar .ui-control { flex: 1; } }
-  @media (max-width: 639px) { .bar .who { display: none; } #tasks { inset: auto 0 0 0 !important; width: 100%; max-width: none; border-radius: var(--r-lg) var(--r-lg) 0 0; } #tasks .t__body { max-height: 60dvh; } .job__name { min-height: 44px; } }
+  @media (max-width: 639px) { .bar .who { display: none; } #tasks { inset: auto 0 0 0 !important; width: 100%; max-width: none; border-radius: var(--r-lg) var(--r-lg) 0 0; } #tasks .t__body { max-height: 60dvh; } .job__name { min-height: 44px; } .job > .mk { margin-top: 12px; } .job__end { margin-top: 4px; } }
 </style>
 </head>
 <body>
@@ -70,7 +70,7 @@ function row(j) {
 function draw() {
   const had = $('#list').contains(document.activeElement) ? document.activeElement.dataset : null, at = $('#list').scrollTop;
   const group = (title, states) => { const l = jobs.filter((j) => states.includes(j.state)); return l.length ? `<h3>${title}</h3><ul>${l.map(row).join('')}</ul>` : ''; };
-  $('#list').innerHTML = group('Needs you', ['failed']) + group('Running', ['running']) + group('Waiting', ['waiting']) + group('Finished', ['done', 'stopped']) || '<p class="t__none">Nothing is running. Sending, importing and exporting show up here.</p>';
+  $('#list').innerHTML = group('Needs you', ['failed']) + group('Running', ['running']) + group('Waiting', ['waiting']) + group('Stopped', ['stopped']) + group('Finished', ['done']) || '<p class="t__none">Nothing is running. Sending, importing and exporting show up here.</p>';
   $('#list').scrollTop = at; $('#clear').hidden = !jobs.some((j) => ['done', 'stopped'].includes(j.state));
   if (had?.id) ($(`[data-do="${had.do}"][data-id="${had.id}"]`, $('#list')) ?? $('#th')).focus({ preventScroll: true });
   button(); strip();

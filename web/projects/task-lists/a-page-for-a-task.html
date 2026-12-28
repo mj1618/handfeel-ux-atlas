@@ -42,6 +42,7 @@
   @media (max-width: 860px) {
     #page { gap: var(--sp-4); padding-bottom: 0; } .cols { grid-template-columns: minmax(0, 1fr); gap: 0; } .side { display: none; } .title { font-size: 22px; line-height: 28px; }
     .chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .chips .ui-btn { max-width: 100%; }
+    .ui-toasts { bottom: calc(80px + env(safe-area-inset-bottom)); }
     .dock { position: sticky; bottom: 0; z-index: 3; margin-inline: -16px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line-press); } .dock .ui-avatar { display: none; } .say { grid-template-columns: minmax(0, 1fr); }
     .s { min-height: 48px; } .plus { min-height: 48px; } .plus input { font-size: 16px; height: 44px; } .top .ui-crumbs li:not(:nth-child(2)), .top .ui-crumbs li::before, .top .ui-crumbs li::after { display: none; } .s { grid-template-columns: 20px minmax(0, 1fr) auto 40px; } .plus { grid-template-columns: 20px minmax(0, 1fr); }
     .ui-alert { flex-wrap: wrap; } .ui-alert__body { flex: 1 1 calc(100% - 40px); } .ui-alert > .ui-btn { margin-left: 30px; }
@@ -150,7 +151,7 @@
   function set(k, v) {
     const old = t[k]; if (old === v) return; const n = log.length; t[k] = v;
     const s = { status: () => `set the status to <b>${STATUS[v][0]}</b>`, who: () => (v ? `gave it to <b>${h(full(v))}</b>` : 'took the name off'), due: () => (v ? `set the date to <b>${day(v)}</b>` : 'removed the date'), pr: () => `set the priority to <b>${PRIO[v]}</b>` }[k](); event(s); const mine = log[n]; paint();
-    toast(k === 'status' ? STATUS[v][0] : k === 'who' ? (v ? `Given to ${full(v)}` : 'Nobody has it now') : k === 'due' ? (v ? `Due ${when(v)}` : 'Date removed') : `Priority: ${PRIO[v]}`, { action: 'Undo', onAction: () => { t[k] = old; log = log.filter((l) => l !== mine); paint(); } });
+    toast(k === 'status' ? STATUS[v][0] : k === 'who' ? (v ? `Given to ${full(v)}` : 'Nobody has it now') : k === 'due' ? (v ? `Due ${when(v).replace(/^To/, 'to')}` : 'Date removed') : `Priority: ${PRIO[v]}`, { action: 'Undo', onAction: () => { t[k] = old; log = log.filter((l) => l !== mine); paint(); } });
   }
   MENU.status = () => Object.keys(STATUS).map((k) => item('status', k, STATUS[k][0], { on: t.status === k })).join('');
   MENU.who = () => whoItems(t.who); MENU.due = () => dayItems(t.due); MENU.pr = () => Object.keys(PRIO).map((k) => item('pr', k, PRIO[k], { on: t.pr === k })).join('');

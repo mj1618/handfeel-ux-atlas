@@ -14,8 +14,11 @@
   .sps-board.is-flip { --b: var(--text); --t: var(--bg); }
   .sps-board.is-off { --b: #000; --t: #fff; }
   .sps-bh { display: flex; justify-content: space-between; align-items: baseline; font-size: 30px; font-weight: 700; margin-bottom: 20px; }
-  .sps-l { display: grid; grid-template-columns: 120px 1fr auto; gap: 14px; align-items: center; padding: 0 0; height: calc(66px * var(--z)); border-top: 2px solid color-mix(in oklab, var(--t) 25%, var(--b)); font-size: calc(26px * var(--z)); white-space: nowrap; }
+  .sps-l { display: grid; grid-template-columns: max(120px, 3.5em) 1fr auto; gap: 14px; align-items: center; padding: 0 0; height: calc(66px * var(--z)); border-top: 2px solid color-mix(in oklab, var(--t) 25%, var(--b)); font-size: calc(26px * var(--z)); white-space: nowrap; }
   .sps-l b { overflow: hidden; text-overflow: ellipsis; font-weight: 650; } .sps-l span { font-variant-numeric: tabular-nums; }
+  .sps-more { padding-top: 10px; border-top: 2px solid color-mix(in oklab, var(--t) 25%, var(--b)); font-size: 26px; font-weight: 600; }
+  .sps-open { position: absolute; right: 56px; bottom: 28px; padding: 10px 28px; border-radius: 16px; font-weight: 600 !important; }
+  .is-closed .sps-board { right: 0; padding-right: 56px; } .is-closed .sps-panel, .sps:not(.is-closed) .sps-open { display: none; }
   .sps-panel { position: absolute; right: 0; top: 0; bottom: 0; width: 500px; padding: 40px 32px 32px; background: var(--surface); box-shadow: var(--shadow); display: flex; flex-direction: column; }
   .sps-panel h1 { margin: 0 20px 18px; font-size: 34px; line-height: 1.15; } .sps-panel h1 small { display: block; font-size: 24px; font-weight: 500; color: var(--text-muted); margin-bottom: 4px; }
   .sps-list { display: grid; gap: 8px; }
@@ -30,9 +33,10 @@
 </head>
 <body>
 <!-- handfeel:component:start -->
-<main class="sps">
+<main class="sps" id="root">
   <section class="sps-board" id="board" aria-label="What visitors see"></section>
   <section class="sps-panel"><h1 id="h"></h1><div class="sps-list" id="list"></div><div class="sps-foot" id="foot"></div></section>
+  <button type="button" class="sps-open is-cur" id="open">Settings</button>
 </main>
 <!-- handfeel:component:end -->
 <script>
@@ -42,18 +46,22 @@
     { id: 'show', name: 'Show', opts: ['Lessons by time', 'Lessons by room', 'Only the next hour'], v: 0 },
     { id: 'names', name: 'Pupils’ names', opts: ['First name', 'First name and initial', 'No names'], v: 1 },
     { id: 'size', name: 'Text size', opts: ['Normal', 'Large', 'Very large'], v: 0 },
-    { id: 'look', name: 'Background', opts: ['Like the app', 'Reversed'], v: 0 },
+    { id: 'look', name: 'Background', opts: ['Light', 'Dark'], v: 0 },
     { id: 'off', name: 'Screen turns off', opts: ['At 8:00 pm', 'At 9:00 pm', 'At 10:00 pm', 'Never'], v: 1 },
   ];
   const L = [['2:00', 'Emma T', 'Piano', 1], ['2:00', 'Noah F', 'Violin', 2], ['2:30', 'Olivia M', 'Piano', 1], ['2:30', 'Liam C', 'Guitar', 3], ['3:00', 'Mia K', 'Violin', 2], ['3:30', 'Jack W', 'Drums', 3], ['4:00', 'Ava B', 'Guitar', 2], ['4:15', 'Leo S', 'Piano', 1]];
-  let open = null, cur = 0, note = '', timer;
+  let open = null, closed = false, cur = 0, note = '', timer;
   function board(over = {}) {
     const g = (id) => over[id] ?? S.find((s) => s.id === id).v, z = [1, 1.3, 1.65][g('size')];
-    let l = [...L]; if (g('show') === 1) l.sort((a, b) => a[3] - b[3]); if (g('show') === 2) l = l.slice(0, 4);
+    let l = g('show') === 2 ? L.slice(0, 4) : [...L];
+    // What does not fit is always the latest, and the board says so: nobody may think their lesson is cancelled.
+    const fit = (h) => Math.floor(h / (66 * z)), rest = l.length > fit(560) ? l.splice(fit(520)) : [];
+    if (g('show') === 1) l.sort((a, b) => a[3] - b[3]);
     $('board').classList.toggle('is-flip', g('look') === 1); $('board').style.setProperty('--z', z);
-    $('board').innerHTML = `<div class="sps-bh"><span>${g('show') === 2 ? 'Next hour' : 'Today at Hornbeam'}</span><span>1:55 pm</span></div>` + l.slice(0, Math.floor(560 / (66 * z))).map((x) => `<div class="sps-l"><span>${g('show') === 1 ? `Room ${x[3]}` : x[0]}</span><b>${g('names') === 2 ? x[2] : (g('names') ? x[1] : x[1].split(' ')[0]) + (z > 1.5 ? '' : `, ${x[2].toLowerCase()}`)}</b><span>${g('show') === 1 ? x[0] : `Room ${x[3]}`}</span></div>`).join('');
+    $('board').innerHTML = `<div class="sps-bh"><span>${g('show') === 2 ? 'Lessons in the next hour' : 'Today’s lessons'}</span><span>1:55 pm</span></div>` + l.map((x) => `<div class="sps-l"><span>${g('show') === 1 ? `Room ${x[3]}` : x[0]}</span><b>${g('names') === 2 ? x[2] : (g('names') ? x[1] : x[1].split(' ')[0]) + (z > 1.5 ? '' : `, ${x[2].toLowerCase()}`)}</b><span>${g('show') === 1 ? x[0] : `Room ${x[3]}`}</span></div>`).join('') + (rest.length ? `<div class="sps-more">And ${rest.length} more from ${rest[0][0]}</div>` : '');
   }
   function draw() {
+    $('root').classList.toggle('is-closed', closed);
     if (open) {
       $('h').innerHTML = `<small>This screen</small>${open.name}`;
       $('list').innerHTML = open.opts.map((o, i) => `<button type="button" class="sps-row sps-opt" role="menuitemradio" aria-checked="${i === open.v}"><i aria-hidden="true">${i === open.v ? '✓' : ''}</i>${o}</button>`).join('');
@@ -68,6 +76,7 @@
     mark();
   }
   function mark() {
+    if (closed) { board(); return $('open').focus({ preventScroll: true }); }
     [...$('list').children].forEach((n, i) => { n.classList.toggle('is-cur', i === cur); n.tabIndex = i === cur ? 0 : -1; });
     if (!hf.preview) $('list').children[cur].focus({ preventScroll: true });
     board(open ? { [open.id]: cur } : {});
@@ -78,20 +87,25 @@
     note = was === s.v ? '' : `Saved. ${s.name}: ${s.opts[s.v].toLowerCase()}.`; draw(); if (note) hf.announce(note);
     clearTimeout(timer); timer = setTimeout(() => { note = ''; if (!open) draw(); }, 6000);
   }
-  function back() { if (!open) return; cur = S.indexOf(open); open = null; note = ''; draw(); }
+  function back() { if (open) { cur = S.indexOf(open); open = null; } else closed = true; note = ''; draw(); }
+  $('open').onclick = () => { closed = false; draw(); };
+  // The first choice is the brightness the app has now, so the names say what you will see.
+  function light() { const [r, g, b] = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g).map(Number), dark = r * .3 + g * .59 + b * .11 < 128; S[3].opts = dark ? ['Dark', 'Light'] : ['Light', 'Dark']; }
+  hf.on('theme', () => { light(); draw(); }); light();
   $('list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; cur = [...$('list').children].indexOf(b); ok(); });
   $('list').addEventListener('pointermove', (e) => { const i = [...$('list').children].indexOf(e.target.closest('button')); if (i >= 0 && i !== cur && e.pointerType === 'mouse' && (e.movementX || e.movementY)) { cur = i; mark(); } });
   addEventListener('keydown', (e) => {
+    if (closed) { if (e.key === 'Enter' && document.activeElement === document.body) { e.preventDefault(); $('open').click(); } return; }
     const n = $('list').children.length, d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
     if (d) { e.preventDefault(); cur = Math.max(0, Math.min(n - 1, cur + d)); mark(); }
     else if (e.key === 'ArrowRight' && !open) { e.preventDefault(); ok(); }
-    else if (e.key === 'Escape' || e.key === 'Backspace' || e.key === 'ArrowLeft') { e.preventDefault(); back(); }
-    else if (e.key === 'Enter' && document.activeElement === document.body) ok();
+    else if (e.key === 'Escape' || e.key === 'Backspace' || (e.key === 'ArrowLeft' && open)) { e.preventDefault(); back(); }
+    else if (e.key === 'Enter' && document.activeElement === document.body) { e.preventDefault(); ok(); }
   });
   hf.on('voice', (t) => {
     const w = t.toLowerCase(), g = (id) => S.find((s) => s.id === id);
-    const hit = /larg|big/.test(w) ? ['size', /very/.test(w) ? 2 : 1] : /small|normal/.test(w) ? ['size', 0] : /hide|no name/.test(w) ? ['names', 2] : /room/.test(w) ? ['show', 1] : /dark|light|revers/.test(w) ? ['look', 1 - g('look').v] : /(8|9|10)/.test(w) ? ['off', { 8: 0, 9: 1, 10: 2 }[w.match(/10|8|9/)[0]]] : null;
-    open = null; if (hit) { const s = g(hit[0]); s.v = hit[1]; cur = S.indexOf(s); note = `Saved. ${s.name}: ${s.opts[s.v].toLowerCase()}.`; } else note = 'Try “larger text” or “hide names”.';
+    const z = g('size').v, hit = /larg|big/.test(w) ? ['size', /very/.test(w) ? 2 : Math.min(2, z + 1)] : /small/.test(w) ? ['size', Math.max(0, z - 1)] : /normal/.test(w) ? ['size', 0] : /hide|no name/.test(w) ? ['names', 2] : /name/.test(w) ? ['names', 1] : /room/.test(w) ? ['show', 1] : /hour/.test(w) ? ['show', 2] : /time/.test(w) ? ['show', 0] : /dark|light/.test(w) ? ['look', g('look').opts.indexOf(/dark/.test(w) ? 'Dark' : 'Light')] : /(8|9|10)/.test(w) ? ['off', { 8: 0, 9: 1, 10: 2 }[w.match(/10|8|9/)[0]]] : null;
+    open = null; closed = false; if (hit) { const s = g(hit[0]), was = s.v; s.v = hit[1]; cur = S.indexOf(s); note = `${was === s.v ? 'Already so' : 'Saved'}. ${s.name}: ${s.opts[s.v].toLowerCase()}.`; } else note = 'Try “larger text” or “hide names”.';
     draw(); hf.announce(note);
   });
   if (hf.preview) { open = S[2]; cur = 1; let k = 0; setInterval(() => { if (hf.paused) return; cur = [2, 1, 0, 1][k++ % 4]; mark(); }, 1900); }

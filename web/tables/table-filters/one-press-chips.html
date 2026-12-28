@@ -37,7 +37,7 @@
     .list [data-m="status"] { color: var(--text-muted); margin-top: 2px !important; } .list [data-m="status-end"] { margin-top: 2px !important; }
     .list tbody tr { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; } .list tbody tr > :is([data-m="end"], [data-m="meta-end"], [data-m="status-end"]) { padding-left: 12px; }
   }
-  .none { padding-block: 40px; border-top: 1px solid var(--line-press); } .none .ui-empty__actions { flex-wrap: wrap; justify-content: center; } .none .ui-btn .ui-num { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .none { padding-block: 40px; border-top: 1px solid var(--line-press); } .none.ui-empty { grid-template-columns: minmax(0, 1fr); } .none .ui-empty__actions { flex-wrap: wrap; justify-content: center; max-width: 100%; } .none .ui-btn { max-width: 100%; height: auto; min-height: var(--_h); padding-block: 5px; flex-wrap: wrap; column-gap: 6px; row-gap: 0; white-space: normal; } .none .ui-btn .ui-num { color: var(--text-muted); font-weight: var(--fw-regular); }
 
   /* a list of values, a range or a date: opens under its button, and from the bottom on a phone */
   .pop { width: 288px; } .pop:popover-open { display: flex; flex-direction: column; max-height: min(440px, calc(100dvh - 16px)); overflow: hidden; }
@@ -187,7 +187,7 @@
   /** Nothing left: say which filter is to blame, and what taking it out would bring back. */
   function drawNone() {
     const l = live(), help = l.map((c) => [c, found(l.filter((x) => x !== c)).length]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 3);
-    $('#none').innerHTML = `${icon('filter')}<h3>${l.length > 1 ? `No company matches ${l.length > 2 ? `all ${l.length}` : 'both'} filters` : 'No company matches this filter'}</h3><p>${help.length ? 'Take one out and you will see:' : 'No single filter is to blame. Start again with all of them off.'}</p><div class="ui-empty__actions">${help.map(([c, n], i) => `<button class="ui-btn" data-out="${i}"><span>Without ${esc(whatText(c, 1))}</span><span class="ui-num">${many(n)}</span></button>`).join('')}${help.length > 1 || !help.length ? '<button class="ui-btn ui-btn--ghost" data-clear>Clear all</button>' : ''}</div>`;
+    $('#none').innerHTML = `${icon('filter')}<h3>${l.length > 1 ? `No company matches ${l.length > 2 ? `all ${l.length}` : 'both'} filters` : 'No company matches this filter'}</h3><p>${help.length ? (l.length > 1 ? 'Take one out and you will see:' : 'Take it out and you will see:') : 'No single filter is to blame. Start again with all of them off.'}</p><div class="ui-empty__actions">${help.map(([c, n], i) => `<button class="ui-btn" data-out="${i}"><span>Without ${esc(whatText(c, 1))}</span><span class="ui-num">${many(n)}</span></button>`).join('')}${help.length > 1 || !help.length ? '<button class="ui-btn ui-btn--ghost" data-clear>Clear all</button>' : ''}</div>`;
     $$('[data-out]', $('#none')).forEach((b) => { b.onclick = () => { drop(help[b.dataset.out][0].f); $('#count').focus({ focusVisible: false }); }; });
     $('[data-clear]', $('#none'))?.addEventListener('click', () => { clearAll(); $('#count').focus({ focusVisible: false }); });
   }
@@ -232,8 +232,8 @@
     let wait; ins.forEach((x) => { x.oninput = () => { clearTimeout(wait); wait = setTimeout(() => { write(ins.map(value)); paint(); }, 250); }; x.onchange = () => { clearTimeout(wait); let v = ins.map(value); if (v[0] != null && v[1] != null && v[0] > v[1]) { v = [v[1], v[0]]; ins.forEach((y, i) => { y.value = v[i]; }); } write(v); paint(); }; });
     paint();
   }
-  function dates(host, f = 'call', { read = () => get(f)?.v ?? '', write = (v) => put(f, v, undefined, true) } = {}) {
-    const rest = live().filter((c) => c.f !== f), pool = COMPANIES.filter((b) => any || rest.every((c) => test(b, c))), own = read() && !(read() in DATES) ? read().split('..') : ['', ''];
+  function dates(host, f = 'call', { read = () => get(f)?.v ?? '', write = (v) => put(f, v, undefined, true), from = () => F } = {}) {
+    const rest = live(from()).filter((c) => c.f !== f), pool = COMPANIES.filter((b) => any || rest.every((c) => test(b, c))), own = read() && !(read() in DATES) ? read().split('..') : ['', ''];
     host.innerHTML = `<div class="ui-listbox vals" role="listbox" aria-label="Next call" tabindex="0" autofocus>${Object.entries(DATES).map(([k, [t]]) => `<div class="ui-option" role="option" data-k="${k}"><span class="ui-option__text">${t}</span><span class="ui-option__end ui-num">${whole(pool.filter((b) => test(b, { f, op: 'is', v: k })).length)}</span>${icon('check', 'sm').replace('ui-icon ', 'ui-icon ui-option__check ')}</div>`).join('')}</div><div class="ends">${['From', 'To'].map((w, i) => `<div class="ui-field"><label class="ui-label" for="day-${i}">${w}</label><div class="ui-control ui-control--sm" data-ui-date><input class="ui-input" id="day-${i}" placeholder="${i ? '31 Jan' : '28 Dec'}" autocomplete="off"${own[i] ? ` data-value="${own[i]}"` : ''}><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" aria-label="${w}: open calendar">${icon('calendar', 'sm')}</button></div></div>`).join('')}</div>`;
     const box = $('.vals', host), ds = $$('[data-ui-date]', host), paint = () => $$('.ui-option', box).forEach((o) => o.setAttribute('aria-selected', o.dataset.k === read()));
     arrows(box, box, (o) => { write(o.getAttribute('aria-selected') === 'true' ? '' : o.dataset.k); ds.forEach((d) => d.uiSet?.('')); paint(); });
@@ -252,12 +252,18 @@
     return nav;
   }
   const editor = (host, f, o) => ({ list: ticks, number: range, date: dates })[FIELDS[f].kind](host, f, o);
+  /** Once it is open: when there are more values than fit, the last one in view is cut in half, so it is plain that the list goes on. On a phone a box with a search line keeps its height, or the line would jump away under the thumb. */
+  function steady(el) {
+    el.style.maxHeight = el.style.minHeight = ''; const list = $('.vals', el), one = list && $('.ui-option', list); if (!one) return;
+    if (list.scrollHeight > list.clientHeight + 4) { const h = one.offsetHeight, start = one.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop, cut = (((list.clientHeight - start) % h) - h / 2 + h) % h; el.style.maxHeight = `${el.offsetHeight - cut}px`; }
+    if (phone() && $('.find', el)) el.style.minHeight = `${el.offsetHeight}px`;
+  }
   /** A floating box for one field. Put data-ui-popover="p-<field>" on the button that opens it. */
   function box(f, build = (body) => editor(body, f), { title = FIELDS[f].name, id = `p-${f}`, clear = 'Clear' } = {}) {
     if ($(`#${id}`)) return; const el = document.createElement('div'); el.className = 'ui-popover ui-popover--flush pop'; el.id = id; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', title); el.setAttribute('popover', 'auto');
     el.innerHTML = `<div class="pop__head"><h2>${title}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="pop__body"></div><div class="pop__foot"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-empty>${clear}</button><button class="ui-btn ui-btn--sm" data-ui-close>Done</button></div>`;
     el.addEventListener('beforetoggle', (e) => { if (e.target === el && e.newState === 'open') build($('.pop__body', el)); });
-    el.addEventListener('toggle', (e) => { if (e.target === el && e.newState === 'closed' && F.some(blank)) { F = live(); apply({ quiet: true }); } });
+    el.addEventListener('toggle', (e) => { if (e.target === el && e.newState === 'open') steady(el); if (e.target === el && e.newState === 'closed' && F.some(blank)) { F = live(); apply({ quiet: true }); } });
     $('[data-empty]', el).onclick = () => { drop(f); ui.hide(el); };
     document.body.append(el); return el;
   }
@@ -276,7 +282,7 @@
   /* Each chip is a whole filter. Two chips about the same field replace each other. */
   const CHIPS = [
     { say: 'Owned by me', f: 'owner', op: 'is', v: ['Anna'] }, { say: 'Customers', f: 'status', op: 'is', v: ['Customer'] }, { say: 'Open deals', f: 'status', op: 'is', v: ['Lead', 'Trial'] }, { say: 'Overdue call', f: 'call', op: 'is', v: 'overdue' },
-    { say: 'Call this week', f: 'call', op: 'is', v: 'week' }, { say: 'Over £20,000', f: 'value', op: 'is', v: [20000, null] }, { say: 'Near London', f: 'city', op: 'near', v: ['London'] }, { say: 'Free plan', f: 'plan', op: 'is', v: ['Free'] },
+    { say: 'Call this week', f: 'call', op: 'is', v: 'week' }, { say: '£20,000 or more', f: 'value', op: 'is', v: [20000, null] }, { say: 'Near London', f: 'city', op: 'near', v: ['London'] }, { say: 'Free plan', f: 'plan', op: 'is', v: ['Free'] },
   ];
   const isOn = (c) => { const x = get(c.f); return !!x && x.op === c.op && JSON.stringify(x.v) === JSON.stringify(c.v); }, row1 = $('#press');
   row1.innerHTML = CHIPS.map((c, i) => `<button class="ui-btn tog" data-i="${i}" aria-pressed="false"><span>${c.say}</span><span class="end"></span></button>`).join('');
@@ -288,6 +294,8 @@
     off.hidden = !l.length; off.textContent = `Clear ${l.length}`;
   };
   begin({ some: 'owner=Anna&status=Customer', none: '', 'dead-ends': 'status=Lead,Trial&call=overdue&value=20000..&city=~London' });
+  /* A shared or saved list opens with its first chip that is on in view. After that the row keeps its order. */
+  if (phone()) { const first = $('[aria-pressed="true"]', row1); if (first && first.getBoundingClientRect().right > innerWidth) row1.scrollLeft = first.offsetLeft - row1.offsetLeft - 16; }
 })();
 </script>
 </body>

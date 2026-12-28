@@ -16,6 +16,7 @@
   h1:focus { outline: 0; }
   ul, ol { margin: 0; padding: 0; list-style: none; }
   .late { color: var(--bad); }
+  button.ui-link { min-height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
   .ui-menu__item > .ui-avatar { flex: none; }
 
   .ui-crumbs a, .ui-crumbs button, .ui-dl a, .side a.ui-link { padding-block: 2px; display: inline-block; }
@@ -36,7 +37,7 @@
   .r__t { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
   .r__wait { flex: none; display: inline-flex; align-items: center; gap: 4px; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
   .r__label { color: var(--text-muted); font-size: var(--fs-13); padding-right: 10px; white-space: nowrap; }
-  .r__due { justify-self: end; color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; font-variant-numeric: tabular-nums; } .r__due.late { color: var(--bad); }
+  .r__due { justify-self: end; padding-inline: 5px; margin-right: -5px; font-size: var(--fs-13); white-space: nowrap; font-variant-numeric: tabular-nums; } .r__due.late { color: var(--bad); } .r__due .ui-icon { opacity: 0; } .r:is(:hover, :focus-within) .r__due .ui-icon, .r__due[aria-expanded="true"] .ui-icon { opacity: 1; }
   .is-done .r__name { color: var(--text-muted); }
   .ui-menu__item > .st { flex: none; }
   .st { display: block; width: 14px; height: 14px; border: 1.5px solid var(--_c, var(--text-muted)); border-radius: 50%; padding: 1.5px; background: conic-gradient(var(--_c, var(--text-muted)) var(--p, 0%), transparent 0) content-box; } .st--later { border-style: dashed; } .st--done { padding: 0; }
@@ -44,7 +45,8 @@
   .new { display: flex; gap: var(--sp-2); padding: 6px 4px 6px 10px; border-bottom: 1px solid var(--line); } .new .ui-input { flex: 1; }
   .more { padding: 10px 12px; }
   #bulk { position: fixed; z-index: 5; left: 50%; bottom: var(--sp-5); translate: -50% 0; box-shadow: var(--shadow); padding-right: 6px; white-space: nowrap; }
-  .peek { display: grid; gap: var(--sp-5); } .peek .ui-dl { margin: 0; }
+  .peek { display: grid; gap: var(--sp-5); } .peek .ui-dl { margin: 0; } .peek dd .v { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; margin: -6px -8px; padding: 0 8px; border: 1px solid transparent; border-radius: var(--r-sm); background: none; color: inherit; text-align: left; cursor: pointer; } .peek dd .v:is(:hover, [aria-expanded="true"]) { border-color: var(--line-press); } .peek dd .v.late { color: var(--bad); }
+  .r.is-new { animation: fresh 1.8s ease-out; } @keyframes fresh { 0%, 40% { background: var(--wash-accent); } } .new .ui-input { scroll-margin-block: 60px 160px; }
   #select { display: none; }
   @media (max-width: 900px) { .r__label { display: none; } .r { grid-template-columns: 16px 24px 60px 24px minmax(0, 1fr) 0 64px 28px; } }
   @media (max-width: 640px) {
@@ -54,7 +56,8 @@
     .any .r { grid-template: "sel st name name who" auto "sel st id due who" auto / 24px 28px auto minmax(0, 1fr) 36px; }
     .r > .ui-check, .r__pr { display: none; } .any .r > .ui-check { display: block; grid-area: sel; }
     .r__st { grid-area: st; min-height: 44px; } .r__t { grid-area: name; } .r__name { height: auto; min-height: 28px; padding: 4px 0; white-space: normal; overflow: visible; }
-    .r__id { grid-area: id; } .r__due { grid-area: due; justify-self: start; } .r__wait span { display: none; } .r__who { grid-area: who; min-height: 44px; }
+    .r__id { grid-area: id; } .r__due { grid-area: due; justify-self: start; min-height: 44px; margin: -10px 0 -10px -5px; } .r__due .ui-icon { opacity: 1; } .r__wait span { display: none; } .r__who { grid-area: who; min-height: 44px; }
+    .peek dd .v { min-height: 44px; margin: 4px 0 0; padding: 0 12px; border-color: var(--line-press); }
     #bulk { left: 0; right: 0; bottom: 0; translate: 0 0; border-radius: 0; height: 60px; overflow-x: auto; } #page { padding-bottom: 96px; }
   }
 </style>
@@ -69,8 +72,8 @@
   </div>
   <div id="list" role="grid" aria-label="Tasks" aria-multiselectable="true"></div>
 </main>
-<div class="ui-bulk" id="bulk" role="toolbar" aria-label="Change the selected tasks" hidden><b data-n></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" data-fill="status" data-ui-menu="x" data-k="b-status">Status</button><button class="ui-btn ui-btn--sm" data-fill="who" data-ui-menu="x" data-k="b-who">Give to</button><button class="ui-btn ui-btn--sm" data-fill="pr" data-ui-menu="x" data-k="b-pr">Priority</button><button class="ui-btn ui-btn--sm" data-act="delete">Delete</button><button class="ui-btn ui-btn--sm ui-btn--icon" data-act="clear" aria-label="Clear the selection"><i data-ui-icon="x"></i></button></div>
-<div class="ui-popover" id="keys" popover><dl class="ui-dl ui-dl--start" style="grid-template-columns:auto auto"><dt><kbd class="ui-kbd">J</kbd> <kbd class="ui-kbd">K</kbd></dt><dd>Next, previous</dd><dt><kbd class="ui-kbd">X</kbd></dt><dd>Select</dd><dt><kbd class="ui-kbd">S</kbd></dt><dd>Status</dd><dt><kbd class="ui-kbd">A</kbd></dt><dd>Give to</dd><dt><kbd class="ui-kbd">P</kbd></dt><dd>Priority</dd><dt><kbd class="ui-kbd">C</kbd></dt><dd>New task</dd><dt><kbd class="ui-kbd">/</kbd></dt><dd>Find</dd></dl></div>
+<div class="ui-bulk" id="bulk" role="toolbar" aria-label="Change the selected tasks" hidden><b data-n></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" data-fill="status" data-ui-menu="x" data-k="b-status">Status</button><button class="ui-btn ui-btn--sm" data-fill="who" data-ui-menu="x" data-k="b-who">Give to</button><button class="ui-btn ui-btn--sm" data-fill="pr" data-ui-menu="x" data-k="b-pr">Priority</button><button class="ui-btn ui-btn--sm" data-fill="due" data-ui-menu="x" data-k="b-due">Due</button><button class="ui-btn ui-btn--sm" data-act="delete">Delete</button><button class="ui-btn ui-btn--sm ui-btn--icon" data-act="clear" aria-label="Clear the selection"><i data-ui-icon="x"></i></button></div>
+<div class="ui-popover" id="keys" popover><dl class="ui-dl ui-dl--start" style="grid-template-columns:auto auto"><dt><kbd class="ui-kbd">J</kbd> <kbd class="ui-kbd">K</kbd></dt><dd>Next, previous</dd><dt><kbd class="ui-kbd">X</kbd></dt><dd>Select</dd><dt><kbd class="ui-kbd">S</kbd></dt><dd>Status</dd><dt><kbd class="ui-kbd">A</kbd></dt><dd>Give to</dd><dt><kbd class="ui-kbd">P</kbd></dt><dd>Priority</dd><dt><kbd class="ui-kbd">D</kbd></dt><dd>Due</dd><dt><kbd class="ui-kbd">C</kbd></dt><dd>New task</dd><dt><kbd class="ui-kbd">/</kbd></dt><dd>Find</dd></dl></div>
 <dialog class="ui-dialog ui-dialog--drawer" id="peek" aria-label="Task"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="peek-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="peek-b"></div></dialog>
 <script>
 {
@@ -132,19 +135,21 @@
   if (ui.state === 'many') { const w = ['Check the photo of', 'Write the text for', 'Set the price of', 'Add the weight of'], g = ['the oak desk', 'the reading lamp', 'the office chair', 'the filing cabinet', 'the standing desk', 'the coat rack'], s = ['todo', 'later', 'todo', 'doing', 'later', 'done'], p = Object.keys(PEOPLE);
     for (let i = 0; i < 481; i++) tasks.push(T(200 + i, `${w[i % 4]} ${g[Math.floor(i / 4) % 6]}, size ${1 + Math.floor(i / 24)}`, s[i % 6], i % 5 ? p[i % 8] : '', i % 5, i % 3 ? plus(i % 60) : '', 'Content')); }
 
-  let by = ui.state === 'by-person' ? 'who' : 'status', q = '', adding = null, on = new Set(), here = null, anchor = null, picking = false, wide = new Set();
+  let by = ui.state === 'by-person' ? 'who' : 'status', q = '', adding = null, on = new Set(), here = null, anchor = null, picking = false, wide = new Set(), fresh = [], open = null;
   const shut = new Set(['status:done']);
   const GROUPS = { status: () => Object.keys(STATUS).map((k) => [k, STATUS[k][0], stMark(k)]), who: () => [...Object.keys(PEOPLE), ''].map((k) => [k, k ? full(k) : 'Nobody yet', k ? face(k) : '<span class="none"></span>']), pr: () => ['1', '2', '3', '4', '0'].map((k) => [k, PRIO[k], prMark(k)]) };
+  const late = (t) => t.due && gap(t.due) < 0 && t.status !== 'done';
   const find = (n) => tasks.find((t) => t.id === n), seen = () => $$('.r').map((r) => r.dataset.id);
-  const order = (a, b) => ((+a.pr || 9) - (+b.pr || 9)) || ((a.due || '9') < (b.due || '9') ? -1 : 1);
-  const row = (t) => `<div class="r${on.has(t.id) ? ' is-on' : ''}${t.status === 'done' ? ' is-done' : ''}" role="row" tabindex="${t.id === here ? 0 : -1}" data-id="${t.id}" data-k="r${t.id}" aria-selected="${on.has(t.id)}" aria-label="${h(`${t.id}, ${t.title}, ${STATUS[t.status][0]}, ${PRIO[t.pr]}, ${t.who ? full(t.who) : 'nobody yet'}${t.due ? `, due ${when(t.due)}` : ''}${t.waits ? `, waits for ${t.waits}` : ''}`)}">
+  const order = (a, b) => (fresh.indexOf(b.id) - fresh.indexOf(a.id)) || ((+a.pr || 9) - (+b.pr || 9)) || ((a.due || '9') < (b.due || '9') ? -1 : 1);
+  const row = (t) => `<div class="r${on.has(t.id) ? ' is-on' : ''}${t.status === 'done' ? ' is-done' : ''}${fresh.at(-1) === t.id ? ' is-new' : ''}" role="row" tabindex="${t.id === here ? 0 : -1}" data-id="${t.id}" data-k="r${t.id}" aria-selected="${on.has(t.id)}" aria-label="${h(`${t.id}, ${t.title}, ${STATUS[t.status][0]}, ${PRIO[t.pr]}, ${t.who ? full(t.who) : 'nobody yet'}${t.due ? `, due ${when(t.due)}` : ''}${t.waits ? `, waits for ${t.waits}` : ''}`)}">
     <input class="ui-check" type="checkbox" tabindex="-1" aria-label="Select ${t.id}"${on.has(t.id) ? ' checked' : ''}>
     <button class="p r__pr" tabindex="-1" data-fill="pr" data-ui-menu="x" data-id="${t.id}" data-k="p${t.id}" aria-label="Priority: ${PRIO[t.pr]}" title="${PRIO[t.pr]}">${prMark(t.pr)}</button><span class="r__id">${t.id}</span>
     <button class="p r__st" tabindex="-1" data-fill="status" data-ui-menu="x" data-id="${t.id}" data-k="s${t.id}" aria-label="Status: ${STATUS[t.status][0]}" title="${STATUS[t.status][0]}">${stMark(t.status)}</button>
     <span class="r__t"><button class="r__name ui-truncate" tabindex="-1" data-act="open">${ui.mark(t.title, q)}</button>${t.waits ? `<span class="r__wait">${icon('lock', 'sm')}<span>Waits for ${t.waits}</span></span>` : ''}</span><span class="r__label">${t.label}</span>
-    <span class="r__due${t.due && gap(t.due) < 0 && t.status !== 'done' ? ' late' : ''}">${t.due ? (gap(t.due) === 0 ? 'Today' : D.text(D.fromIso(t.due), false)) : ''}</span>
+    <button class="p r__due${late(t) ? ' late' : ''}" tabindex="-1" data-fill="due" data-ui-menu="x" data-ui-align="end" data-id="${t.id}" data-k="d${t.id}" aria-label="${t.due ? `Due ${when(t.due)}` : 'No date'}">${t.due ? (gap(t.due) === 0 ? 'Today' : D.text(D.fromIso(t.due), false)) : icon('calendar', 'sm')}</button>
     <button class="p r__who" tabindex="-1" data-fill="who" data-ui-menu="x" data-ui-align="end" data-id="${t.id}" data-k="w${t.id}" aria-label="${t.who ? `Given to ${h(full(t.who))}` : 'Nobody yet'}" title="${h(t.who ? full(t.who) : 'Nobody yet')}">${t.who ? face(t.who) : '<span class="none"></span>'}</button></div>`;
   function paint() {
+    if (adding === null) fresh = [];
     const hits = tasks.filter((t) => ui.matches(`${t.id} ${t.title} ${t.label} ${full(t.who)}`, q));
     if (!hits.some((t) => t.id === here && !shut.has(`${by}:${t[by]}`))) here = null;
     const groups = GROUPS[by]().map(([k, name, mark]) => ({ k, name, mark, rows: hits.filter((t) => String(t[by]) === k).sort(order) })).filter((g) => g.rows.length || (!q && by === 'status') || adding === g.k);
@@ -157,12 +162,13 @@
         : `<div class="ui-empty">${icon('search')}<h3>No task with “${h(q)}”</h3><p>Titles, numbers, labels and names were searched.</p><div class="ui-empty__actions"><button class="ui-btn" data-act="wipe">Clear the search</button></div></div>`;
       $('#bulk').hidden = !on.size; $('#bulk [data-n]').textContent = `${on.size} selected`;
     });
-    const i = $('.new input'); if (i && document.activeElement !== i) i.focus();
+    const i = $('.new input'); if (i && document.activeElement !== i) { i.focus({ preventScroll: true }); i.scrollIntoView({ block: 'nearest' }); }
+    if (open && $('#peek').open) keep(fillPeek);
   }
   const go = (n, focus = true) => { if (!n) return; $(`.r[data-id="${here}"]`)?.setAttribute('tabindex', -1); here = n; const r = $(`.r[data-id="${n}"]`); r?.setAttribute('tabindex', 0); if (focus) { r?.focus(); r?.scrollIntoView({ block: 'nearest' }); } };
   /* one or many: with a selection, a change to a selected row or from the bar goes to all of them */
   const targets = (n) => (!n || on.has(n) ? [...on] : [n]).map(find);
-  const WORD = { status: (v) => STATUS[v][0], pr: (v) => PRIO[v], who: (v) => (v ? full(v) : 'nobody') };
+  const WORD = { status: (v) => STATUS[v][0], pr: (v) => PRIO[v], who: (v) => (v ? full(v) : 'nobody'), due: (v) => (v ? `due ${when(v).replace(/^To/, 'to')}` : 'no date') };
   function set(list, key, v) {
     const was = list.map((t) => [t, t[key]]), all = seen(), i = all.indexOf(here); if (was.every(([, o]) => String(o) === v)) return;
     list.forEach((t) => { t[key] = v; }); paint();
@@ -173,10 +179,12 @@
   MENU.status = (n) => Object.keys(STATUS).map((k) => item('status', k, STATUS[k][0], { on: n ? find(n).status === k : false, lead: stMark(k) })).join('');
   MENU.pr = (n) => ['1', '2', '3', '4', '0'].map((k) => item('pr', k, PRIO[k], { on: n ? String(find(n).pr) === k : false, lead: prMark(k) })).join('');
   MENU.who = (n) => whoItems(n ? find(n).who : null);
-  function peek(t) {
-    $('#peek-t').textContent = t.title;
-    $('#peek-b').innerHTML = `<div class="peek"><dl class="ui-dl ui-dl--rows"><div><dt>Number</dt><dd>${t.id}</dd></div><div><dt>Status</dt><dd>${STATUS[t.status][0]}</dd></div><div><dt>Priority</dt><dd>${PRIO[t.pr]}</dd></div><div><dt>Given to</dt><dd>${h(full(t.who))}</dd></div><div><dt>Due</dt><dd>${when(t.due)}</dd></div>${t.waits ? `<div><dt>Waits for</dt><dd>${t.waits}, ${h(find(t.waits)?.title ?? '')}</dd></div>` : ''}</dl><p class="ui-muted">No description yet.</p></div>`;
-    ui.open('peek');
+  MENU.due = (n) => dayItems(n ? find(n).due : null);
+  const val = (t, key, html, extra = '') => `<button class="v${extra}" data-fill="${key}" data-ui-menu="x" data-id="${t.id}" data-k="v-${key}">${html}</button>`;
+  const peek = (t) => { open = t.id; fillPeek(); ui.open('peek'); };
+  function fillPeek() {
+    const t = find(open), w = t.waits && find(t.waits); $('#peek-t').textContent = t.title;
+    $('#peek-b').innerHTML = `<div class="peek"><dl class="ui-dl ui-dl--rows"><div><dt>Number</dt><dd>${t.id}</dd></div><div><dt>Status</dt><dd>${val(t, 'status', STATUS[t.status][0])}</dd></div><div><dt>Priority</dt><dd>${val(t, 'pr', PRIO[t.pr])}</dd></div><div><dt>Given to</dt><dd>${val(t, 'who', `${face(t.who)}${h(full(t.who))}`)}</dd></div><div><dt>Due</dt><dd>${val(t, 'due', when(t.due), late(t) ? ' late' : '')}</dd></div>${w ? `<div><dt>Waits for</dt><dd><button class="ui-link" data-act="peek" data-v="${w.id}">${w.id}, ${h(w.title)}</button><br><span class="ui-small ui-muted">${h(full(w.who))}, ${STATUS[w.status][0].toLowerCase()}, due ${when(w.due)}</span></dd></div>` : ''}</dl><p class="ui-muted">No description yet.</p></div>`;
   }
   function range(to) { const all = seen(), a = all.indexOf(anchor ?? here), b = all.indexOf(to); all.slice(Math.min(a, b), Math.max(a, b) + 1).forEach((n) => on.add(n)); }
   const toggle = (n) => { on.has(n) ? on.delete(n) : on.add(n); anchor = n; };
@@ -185,6 +193,8 @@
     const b = e.target.closest('[data-act]'), v = b?.dataset.v, a = b?.dataset.act; if (!b) return;
     if (a in WORD) set(targets(b.closest('.float').dataset.id), a, v);
     if (a === 'open') { const n = b.closest('.r').dataset.id; go(n, false); if (picking) { toggle(n); paint(); } else peek(find(n)); }
+    if (a === 'peek') { open = v; fillPeek(); $('#peek [data-ui-close]').focus({ focusVisible: false }); }
+    if (a === 'pick-day') { const n = b.closest('.float').dataset.id, l = targets(n), by = [...$$('#peek[open] [data-k="v-due"]'), ...$$(`[data-k="${n ? `d${n}` : 'b-due'}"]`)][0]; pickDay(by, l.length === 1 ? l[0].due : '', (d) => set(l, 'due', d)); }
     if (a === 'fold') { const k = `${by}:${v}`; shut.has(k) ? shut.delete(k) : shut.add(k); paint(); }
     if (a === 'more') { wide.add(v); paint(); }
     if (a === 'new') { adding = v || (by === 'status' ? 'todo' : by === 'pr' ? '0' : ''); q = ''; $('#q').value = ''; shut.delete(`${by}:${adding}`); paint(); }
@@ -196,7 +206,7 @@
   $('#by').addEventListener('ui:change', () => { by = $('#by [aria-pressed="true"]').value; adding = null; paint(); });
   $('#q').addEventListener('input', (e) => { q = e.target.value.trim(); adding = null; paint(); });
   let next = 125;
-  document.addEventListener('submit', (e) => { e.preventDefault(); const i = $('.new input'), v = i.value.trim(); if (!v) { adding = null; return paint(); } const t = T(next++, v[0].toUpperCase() + v.slice(1), 'todo', '', 0, ''); t[by] = adding; tasks.push(t); i.value = ''; paint(); ui.say(`${t.id} added`); });
+  document.addEventListener('submit', (e) => { e.preventDefault(); const i = $('.new input'), v = i.value.trim(); if (!v) { adding = null; return paint(); } const t = T(next++, v[0].toUpperCase() + v.slice(1), 'todo', '', 0, ''); t[by] = adding; tasks.push(t); fresh.push(t.id); i.value = ''; paint(); ui.say(`${t.id} added`); });
   $('#list').addEventListener('keydown', (e) => {
     if (e.target.matches('.new input')) { if (e.key === 'Escape') { adding = null; paint(); go(here); } return; }
     const r = e.target.closest('.r'); if (!r) return; const n = r.dataset.id, all = seen(), i = all.indexOf(n), key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
@@ -205,7 +215,7 @@
     const to = { ArrowDown: i + 1, j: i + 1, ArrowUp: i - 1, k: i - 1, Home: 0, End: all.length - 1 }[key];
     if (to !== undefined) { e.preventDefault(); e.stopPropagation(); const m = all[Math.max(0, Math.min(all.length - 1, to))]; if (e.shiftKey) { anchor ??= n; on.add(n); on.add(m); go(m); paint(); } else go(m); return; }
     if (key === 'ArrowRight' || key === 'ArrowLeft') { e.preventDefault(); const parts = [r, ...$$('.p, .r__name', r).filter((x) => x.offsetParent)], at = parts.indexOf(e.target); parts[Math.max(0, Math.min(parts.length - 1, at + (key === 'ArrowRight' ? 1 : -1)))].focus(); return; }
-    const menu = { s: 's', a: 'w', p: 'p' }[key]; if (menu) { e.preventDefault(); $(`[data-k="${menu}${n}"]`)?.click(); return; }
+    const menu = { s: 's', a: 'w', p: 'p', d: 'd' }[key]; if (menu) { e.preventDefault(); $(`[data-k="${menu}${n}"]`)?.click(); return; }
     if (key === 'x') { e.preventDefault(); toggle(n); paint(); }
     if (key === 'Escape' && on.size) { on.clear(); paint(); }
     if (key === 'Enter' && e.target === r) { e.preventDefault(); peek(find(n)); }

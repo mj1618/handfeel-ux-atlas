@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exceptions-only review</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { max-width: 1344px; width: 100%; margin-inline: auto; gap: var(--sp-5); } .page > * { min-width: 0; }
+  .acct { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--sp-4); } .acct b { color: var(--text); font-weight: var(--fw-medium); }
+  .sum { font-variant-numeric: tabular-nums; white-space: nowrap; } .code { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--text-muted); overflow-wrap: anywhere; }
+  .linkish { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; border-radius: 4px; } .linkish:hover { text-decoration-color: currentColor; }
+  h1:focus, h2:focus, h3:focus { outline: 0; }
+  @media (max-width: 640px) { .linkish { min-height: 44px; } .page { gap: var(--sp-4); } }
+  /* ---- this option ---- */
+  .page { gap: var(--sp-4); } .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .bar .ui-tabs { flex: 1; }
+  .work { display: grid; grid-template-columns: 380px minmax(0, 1fr); border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; min-height: 540px; }
+  .q { list-style: none; margin: 0; padding: 0; border-right: 1px solid var(--line-press); } .q li { border-bottom: 1px solid var(--line); }
+  .q button { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: center; width: 100%; min-height: 60px; padding: 8px 16px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .q button:hover { background: var(--wash-1); } .q button[aria-current=true] { background: var(--wash-accent); } .q button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .q .mk { display: grid; place-items: center; width: 20px; height: 20px; color: var(--good); } .q .mk i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-field); } .q b { font-weight: var(--fw-medium); } .q .is-done b, .q .is-done .sum { font-weight: var(--fw-regular); color: var(--text-muted); } .q small { font-size: var(--fs-13); color: var(--text-muted); } .q .t { display: grid; min-width: 0; } .q .t > * { overflow-wrap: anywhere; }
+  .d { display: grid; gap: var(--sp-5); align-content: start; padding: var(--sp-6) var(--sp-8); max-width: 680px; min-width: 0; } .d h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .d p { margin: 0; } .d .lead { color: var(--text-muted); margin-top: 4px; }
+  .ev { width: 100%; border-collapse: collapse; } .ev td { padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; } .ev tr:first-child td { border-top: 1px solid var(--line); } .ev td:first-child { width: 88px; color: var(--text-muted); } .ev td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 12px; } .ev tr.gap td { font-weight: var(--fw-strong); color: var(--text); border-bottom: 0; } .ev .code { display: block; }
+  .act { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .d .ui-field { max-width: 360px; } .back { display: none; }
+  .said { display: grid; gap: var(--sp-3); } .said > p { display: flex; gap: 8px; align-items: flex-start; } .said .ui-icon { color: var(--good); flex: none; }
+  .grp { border-bottom: 1px solid var(--line); } .grp > summary { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; cursor: pointer; list-style: none; border-radius: var(--r-sm); } .grp > summary::-webkit-details-marker { display: none; } .grp > summary > .ui-icon { color: var(--text-muted); transition: rotate var(--dur-1); } .grp[open] > summary > .ui-icon { rotate: 90deg; } .grp > summary b { font-weight: var(--fw-strong); } .grp > summary .sum { margin-left: auto; color: var(--text-muted); } .grp ul { list-style: none; margin: 0 0 var(--sp-4); padding: 0 0 0 28px; }
+  .auto { display: grid; grid-template-columns: 56px minmax(0, 1.1fr) minmax(0, 1.4fr) 110px 96px; gap: 2px var(--sp-4); align-items: center; min-height: 48px; padding: 6px 0; border-top: 1px solid var(--line); } .auto .day { color: var(--text-muted); font-size: var(--fs-13); } .auto .sum { text-align: right; } .auto .ui-btn { justify-self: end; }
+  .rulelist { width: 340px; } .rulelist .ui-choice { justify-content: space-between; } 
+  @media (max-width: 1000px) { .work { grid-template-columns: 300px minmax(0, 1fr); } .d { padding: var(--sp-5); } .auto { grid-template-columns: 52px minmax(0, 1fr) auto 96px; } .auto > :nth-child(3) { grid-column: 2; grid-row: 2; } .auto > .sum { grid-column: 3; grid-row: 1 / 3; } .auto > .ui-btn { grid-column: 4; grid-row: 1 / 3; } }
+  @media (max-width: 760px) { .work { grid-template-columns: minmax(0, 1fr); border: 0; border-radius: 0; min-height: 0; } .q { border: 0; } .q button { padding-inline: 0; min-height: 64px; } .work[data-show=list] .d, .work[data-show=one] .q { display: none; } .d { padding: 0; } .back { display: inline-flex; justify-self: start; margin-left: -10px; } .act { display: grid; } .d .ui-field { max-width: none; } .grp ul { padding: 0; } .auto { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 0; } .auto .day { display: none; } .auto > :nth-child(2) { grid-column: 1; } .auto > :nth-child(3) { grid-column: 1; grid-row: 2; } .auto > .sum { grid-column: 2; grid-row: 1; } .auto > .ui-btn { grid-column: 2; grid-row: 2; } .page:has(#tNeed:not([hidden]) > .work[data-show=one]:not([hidden])) > :is(.bar, .ui-pagehead) { display: none; } .q button { padding-inline: 4px; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">M</span>Marlow Street Bakery</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x" data-away>Home</a><a class="ui-tab" href="#x" data-away>Invoices</a><a class="ui-tab" href="#x" data-away>Bills</a><a class="ui-tab" href="#top" aria-current="page">Bank</a><a class="ui-tab" href="#x" data-away>Reports</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--3">SK</span><span>Sam</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Marlow Street Bakery</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="receipt"></i><span>Invoices</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="file"></i><span>Bills</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close aria-current="page"><i data-ui-icon="bank"></i><span>Bank</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="pie"></i><span>Reports</span></a></li></ul></div></dialog>
+<main class="ui-page page" id="top">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h1"></h1></div><div class="ui-pagehead__actions"><button class="ui-btn" type="button" data-ui-popover="rules" data-ui-align="end">What is done for me</button></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="bar"><div class="ui-tabs" role="tablist" aria-label="Show"><button class="ui-tab" role="tab" data-value="need" aria-controls="tNeed" id="bNeed">Needs you <span class="ui-tab__n" id="n1"></span></button><button class="ui-tab" role="tab" data-value="auto" aria-controls="tAuto" id="bAuto">Done for you <span class="ui-tab__n" id="n2"></span></button></div></div>
+  <div id="tNeed"><div class="work" id="work" data-show="list"><ul class="q" id="q" aria-label="Lines that need you"></ul><section class="d" id="d" aria-label="The chosen line"></section></div><div id="clear" hidden></div></div>
+  <div id="tAuto" hidden></div>
+</main>
+<div class="ui-popover rulelist" id="rules" popover aria-label="What is done for me"><div class="ui-stack"><b>Done without asking me</b><label class="ui-choice"><span>Same sum and name as a bill or invoice</span><input class="ui-switch" type="checkbox" role="switch" checked></label><label class="ui-choice"><span>Card sales, less the usual fee</span><input class="ui-switch" type="checkbox" role="switch" checked></label><label class="ui-choice"><span>Payees I always code the same way</span><input class="ui-switch" type="checkbox" role="switch" checked></label><label class="ui-choice"><span>Transfers between our accounts</span><input class="ui-switch" type="checkbox" role="switch" checked></label>
+  <div class="ui-field"><label class="ui-label" for="lim">Always ask me above</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="lim" inputmode="decimal" value="5,000.00"></div><p class="ui-help">Changes count from the next bank line on.</p></div></div></div>
+<script>
+/* ---------- The scenario: one bakery, one bank account, November 2026: 63 bank lines. Every option of this type shows the same lines. ---------- */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape;
+const D = (iso) => ui.date.fromIso(iso), day = (iso) => `${D(iso).getDate()} ${ui.date.MONTHS[D(iso).getMonth()].slice(0, 3)}`, cents = (t) => Math.round(parseFloat(String(t).replace(/[^\d.-]/g, '')) * 100) || 0;
+const N = (c) => ui.money(Math.abs(c) / 100, ''), M = (c) => ui.money(Math.abs(c) / 100), SM = (c) => (c < 0 ? ui.money(c / 100) : `+${ui.money(c / 100)}`), sum = (list, f = (x) => x.amt) => list.reduce((n, x) => n + f(x), 0), many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const nights = (a, b) => Math.round(Math.abs(D(a) - D(b)) / 864e5), apart = (a, b) => (a === b ? 'same day' : `${many(nights(a, b), 'day')} apart`);
+/* id | what | who | date | sum in cents, money out is minus | reference */
+const DOCS = Object.fromEntries(`84|Bill|Linden Street Property|11-01|-290000
+88|Bill|Millbrook Flour|11-02|-41200
+89|Bill|Goldhill Dairy|11-05|-26840
+90|Bill|Harbour Packaging|11-09|-35680
+91|Bill|Millbrook Flour|11-09|-59860
+92|Bill|Harbour Energy|11-12|-41835
+94|Bill|Millbrook Flour|11-16|-41200
+95|Bill|Goldhill Dairy|11-12|-27190
+96|Bill|Goldhill Dairy|11-19|-25520
+97|Bill|Quayside Insurance|11-20|-21650
+98|Bill|Goldhill Dairy|11-26|-26840
+99|Bill|Proofline Software|11-10|-7410
+101|Bill|Harbour Packaging|11-27|-28460
+1182|Invoice|Corner Press Cafe|10-27|48600
+1185|Invoice|North Quay Hotel|10-30|192000
+1187|Invoice|Bellbird Primary School|10-29|21450
+1188|Invoice|Corner Press Cafe|11-03|48600
+1190|Invoice|Kestrel Deli|11-02|64600
+1191|Invoice|Bellbird Primary School|11-05|19800
+1193|Invoice|Tern Catering|11-04|285000
+1196|Invoice|Corner Press Cafe|11-10|48600
+1198|Invoice|Regional Institute for Adult Education and Training|11-09|113400
+1199|Invoice|North Quay Hotel|11-13|204000
+1201|Invoice|Corner Press Cafe|11-17|48600
+1203|Invoice|Sandpiper Events|11-25|77500
+S44|Card sales|Shop, 26 Oct to 1 Nov|11-01|421840
+S45|Card sales|Shop, 2 to 8 Nov|11-08|398060
+S46|Card sales|Shop, 9 to 15 Nov|11-15|440200
+S47|Card sales|Shop, 16 to 22 Nov|11-22|412730
+S48|Card sales|Shop, 23 to 29 Nov|11-29|455120
+P21|Pay run|5 people|11-04|-394620
+P22|Pay run|5 people|11-18|-401285
+P23|Super|October|11-11|-90240
+T1|Transfer|To Tax savings 2216|11-16|-150000
+T2|Transfer|From Tax savings 2216|11-27|80000
+V1|Tax return|July to September|11-20|-128400`.split('\n').map((l) => { const [id, what, who, d, amt] = l.split('|'); const date = `2026-${d}`;
+  return [id, { id, what, who, date, amt: +amt, name: what === 'Invoice' ? `INV-${id}` : what === 'Bill' ? `Bill ${id}` : what === 'Card sales' ? 'Card sales' : what }]; }));
+const ACCOUNTS = { Money_in: ['Shop sales', 'Wholesale sales', 'Interest'], Costs: ['Bank fees', 'Equipment hire', 'Ingredients', 'Insurance', 'Kitchen equipment', 'Licences and permits', 'Office supplies', 'Packaging', 'Parking and tolls', 'Phone and internet', 'Rent', 'Repairs and maintenance', 'Software', 'Staff meals', 'Van fuel'], Other: ['Owner, private'] };
+const ALLACC = Object.values(ACCOUNTS).flat(), NOGST = ['Bank fees', 'Owner, private', 'Licences and permits', 'Shop sales', 'Interest'];
+const accOptions = (chosen, first = 'Choose an account') => `<option value="">${first}</option>` + Object.entries(ACCOUNTS).map(([g, l]) => `<optgroup label="${g.replace('_', ' ')}">${l.map((a) => `<option${a === chosen ? ' selected' : ''}>${a}</option>`).join('')}</optgroup>`).join('');
+/* day | who | what the bank writes | cents | docs, or = account | why this is suggested, or ? and what is unclear */
+const LINES = `02|Linden Street Property|LINDEN ST PROPERTY RENT NOV|-290000|84|
+02|Tapline card sales|TAPLINE SETTLEMENT 0211|415512|S44|
+02|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6240|=Van fuel|14
+03|Corner Press Cafe|CORNER PRESS CAFE INV1182|48600|1182|
+03|CityPark Garages|CITYPARK 0117 CARLTON|-1200|=Parking and tolls|9
+04|Millbrook Flour|MILLBROOK FLOUR CO|-41200|88|
+04|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-5815|=Van fuel|14
+05|North Quay Hotel|NORTH QUAY HOTEL OPS INV1185|192000|1185|
+05|Payroll|MARLOW ST BAKERY PAYROLL|-394620|P21|
+05|Tinsmith Kitchenware|TINSMITH KITCHENWARE COBURG|-3820|=Kitchen equipment|3
+05|Tinsmith Kitchenware|TINSMITH KITCHENWARE COBURG|-3820|=Kitchen equipment|?twice
+06|Goldhill Dairy|GOLDHILL DAIRY DD|-26840|89|
+06|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-7102|=Van fuel|14
+06|Cash deposit|CASH DEPOSIT BRANCH 3056|62000|=Shop sales|6
+09|Tapline card sales|TAPLINE SETTLEMENT 0911|392089|S45|
+09|Tern Catering|TERN CATERING INV1193 PART 1|150000|1193|
+09|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6490|=Van fuel|14
+10|Bellbird Primary School|BELLBIRD PRIMARY 1187 1191|41250|1187,1191|
+10|Proofline Software|PROOFLINE SOFTWARE USD 49.00|-7534|99|?currency
+10|Foreign payment fee|INTL TRANSACTION FEE|-226|=Bank fees|5
+11|Harbour Packaging|HARBOUR PACKAGING 90|-35680|90|
+11|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-5530|=Van fuel|14
+12|Kestrel Deli|KESTREL DELI INV 1190|64000|1190|?short
+12|CityPark Garages|CITYPARK 0117 CARLTON|-850|=Parking and tolls|9
+13|Super clearing house|SFCH CONTRIBUTIONS|-90240|P23|
+13|Goldhill Dairy|GOLDHILL DAIRY DD|-27190|95|
+13|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6985|=Van fuel|14
+16|Tapline card sales|TAPLINE SETTLEMENT 1611|433597|S46|
+16|Harbour Energy|HARBOUR ENERGY RETAIL DD|-41835|92|
+16|Tax savings account|TFR TO 2216 TAX SAVINGS|-150000|T1|
+16|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6000|=Van fuel|14
+17|Corner Press Cafe|CORNER PRESS CAFE|48600|1188|?which
+17|Greenline Hire|GREENLINE HIRE VIC|-13200||?new
+18|Millbrook Flour|MILLBROOK FLOUR CO|-101060|91,94|
+18|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-7341|=Van fuel|14
+19|Payroll|MARLOW ST BAKERY PAYROLL|-401285|P22|
+19|Tern Catering|TERN CATERING INV1193 PART 2|135000|1193|
+19|Alder Office Supply|ALDER OFFICE SUPPLY GEELONG|-4460|=Office supplies|4
+20|Goldhill Dairy|GOLDHILL DAIRY DD|-25520|96|
+20|CityPark Garages|CITYPARK 0117 CARLTON|-1200|=Parking and tolls|9
+20|Cash deposit|CASH DEPOSIT BRANCH 3056|58500|=Shop sales|6
+20|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-5766|=Van fuel|14
+23|Tapline card sales|TAPLINE SETTLEMENT 2311|406539|S47|
+23|Regional Institute for Adult Education and Training|REGIONAL INST ADULT ED TRNG 1198|113400|1198|
+23|Quayside Insurance|QUAYSIDE INS PREMIUM|-21650|97|
+23|Deskline Phone and Internet|DESKLINE TELECOM DD|-8900|=Phone and internet|10
+23|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6612|=Van fuel|14
+24|Corner Press Cafe|CORNER PRESS CAFE INV1201|48600|1201|
+24|MRW Holdings|TPX*MRW HOLDINGS PTY LTD|-11800||?unknown
+24|Hallam St Kiosk|HALLAM ST KIOSK|-2480||?private
+25|Riverside Refrigeration|RIVERSIDE REFRIG SERVICE|-49500||?nobill
+25|Tax Office|TAX OFFICE PAYMENTS|-128400|V1|
+25|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6175|=Van fuel|14
+26|North Quay Hotel|NORTH QUAY HOTEL OPS INV1199|204000|1199|
+26|City council|MERRI COUNCIL FOOD PERMIT|-9600|=Licences and permits|2
+26|KT Event Hire|KT EVENT HIRE PRESTON|-24000||?new
+26|Harbour Packaging|HARBOUR PACKAGING REFUND|4290|=Packaging|2
+27|Goldhill Dairy|GOLDHILL DAIRY DD|-26840|98|
+27|Tax savings account|TFR FROM 2216 TAX SAVINGS|80000|T2|
+27|CityPark Garages|CITYPARK 0117 CARLTON|-1500|=Parking and tolls|9
+27|Cloudshelf Storage|CLOUDSHELF 2TB MONTHLY|-2400|=Software|11
+30|Tapline card sales|TAPLINE SETTLEMENT 3011|448293|S48|
+30|Account fee|MONTHLY ACCOUNT FEE|-1000|=Bank fees|12`.split('\n').map((l, i) => { const [d, who, code, amt, to, why] = l.split('|');
+  return { id: `b${i + 1}`, date: `2026-11-${d}`, who, code, amt: +amt, docs: to && to[0] !== '=' ? to.split(',') : [], acc: to[0] === '=' ? to.slice(1) : '', seen: +why || 0, doubt: why[0] === '?' ? why.slice(1) : '' }; });
+const OPENING = 1248035, CLOSING = OPENING + sum(LINES), line = (id) => LINES.find((l) => l.id === id), byWho = (who, n = 0) => LINES.filter((l) => l.who === who)[n];
+const CARD = { 'Tinsmith Kitchenware': 'Tom', 'Greenline Hire': 'Ruth', 'MRW Holdings': 'Tom', 'Hallam St Kiosk': 'Ruth', 'KT Event Hire': 'Tom', 'Orchard Fuel': 'Tom', 'CityPark Garages': 'Tom' };
+const fee = (l) => (l.who === 'Tapline card sales' ? DOCS[l.docs[0]].amt - l.amt : 0);
+/** Why the software thinks so, in the words a person would use */
+function whyOf(l) {
+  if (l.acc) return l.acc === 'Shop sales' ? 'Cash deposits have always gone here' : `You chose this the last ${l.seen} times`;
+  const d = l.docs.map((x) => DOCS[x]); if (!d.length) return '';
+  if (fee(l)) return 'Week’s card sales, less the usual 1.5% fee';
+  if (l.who === 'Tern Catering') return `Bank text names ${d[0].name}, part ${l.code.slice(-1)} of 2`;
+  if (d.length > 1) return `${d.length === 2 ? 'Two' : d.length} ${d[0].what.toLowerCase()}s add up to the sum`;
+  if (d[0].what === 'Transfer') return 'Same sum in your other account, same day';
+  if (d[0].what === 'Invoice' && l.code.includes(d[0].id)) return `Same sum, and the bank text names ${d[0].name}`;
+  return `Same sum and name, ${apart(l.date, d[0].date)}`;
+}
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast('That page is not part of this demo'); } });
+
+/* ---------- This option ---------- */
+let need, answers, asked, taken, now, openGroups;
+const bankRow = (l, extra = '') => `<tr><td>Bank</td><td>${day(l.date)}${extra}<span class="code">${E(l.code)}</span></td><td>${N(l.amt)}</td></tr>`, doc = (id) => { const d = DOCS[id]; return `<tr><td>Books</td><td>${d.name}, ${day(d.date)}</td><td>${N(d.amt)}</td></tr>`; };
+const gapRow = (t, c) => `<tr class="gap"><td colspan="2">${t}</td><td>${N(c)}</td></tr>`;
+const radios = (l, list, pre) => `<div class="ui-choices" role="radiogroup" aria-label="Your answer">${list.map(([t, sub], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="an" value="${E(t)}"${i === pre ? ' checked' : ''}><span class="ui-choice__text"><span>${t}</span>${sub ? `<span class="ui-small ui-muted">${sub}</span>` : ''}</span></label>`).join('')}</div>`;
+const account = (l, pre = '') => `<div class="ui-field"><label class="ui-label" for="an">Account</label><span class="ui-select"><select id="an" name="an">${accOptions(pre)}</select></span></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="next"><span>Do the same for ${E(l.who)} from now on</span></label>`;
+/* For each doubt: the line in the list, the question, why, the proof, the answers, the button */
+const CASE = {
+  which: (l) => ({ s: 'Two invoices fit', h: `Which invoice did ${l.who} pay?`, why: 'Both are for $486.00, and the bank text names neither.', ev: bankRow(l), ask: radios(l, [['INV-1188', 'Dated 3 Nov, due 17 Nov. They usually pay the oldest first.'], ['INV-1196', 'Dated 10 Nov, due 24 Nov']], 0), go: 'Match invoice', say: (v) => `Matched to ${v}.` }),
+  short: (l) => ({ s: 'Paid $6.00 short', h: `${l.who} paid $6.00 less than the invoice`, why: 'The bank text names INV-1190, so the invoice is right.', ev: doc('1190') + bankRow(l) + gapRow('Missing', 600), ask: radios(l, [['Leave $6.00 owing', 'INV-1190 stays open'], ['Write off $6.00', 'INV-1190 is closed']]), go: 'Match payment', say: (v) => `Matched to INV-1190. ${v.startsWith('Leave') ? '$6.00 is still owing.' : '$6.00 is written off.'}` }),
+  twice: (l) => ({ s: 'Charged twice?', h: `Did ${l.who} charge you twice?`, why: 'Same shop, same sum, same day. Tom’s card.', ev: bankRow(l, ', matched to Kitchen equipment') + bankRow(l, ', this one'), ask: radios(l, [['Two purchases', 'Book this one to Kitchen equipment too'], ['Charged twice', 'Keep it aside until the money comes back']]), go: 'Save answer', who: 'Tom', say: (v) => (v === 'Two purchases' ? 'Booked to Kitchen equipment.' : 'Kept aside. A refund of $38.20 is expected.') }),
+  currency: (l) => ({ s: '$1.24 more than the bill', h: 'The exchange rate moved by $1.24', why: 'The bill is for US$49.00. The bank used a later rate than your books.', ev: doc('99') + bankRow(l) + gapRow('Difference', 124), ask: '', go: 'Match, book $1.24 as exchange difference', say: () => 'Matched to Bill 99. $1.24 is booked as exchange difference.' }),
+  nobill: (l) => ({ s: 'No bill yet', h: `There is no bill from ${l.who}`, why: 'They sent one the last 3 times. Without it you cannot claim $45.00 GST.', ev: bankRow(l), ask: radios(l, [['Ask them for the bill', 'It stays here until the bill arrives'], ['Book it without a bill', 'Repairs and maintenance, no GST']]), go: 'Save answer', say: (v) => (v.startsWith('Ask') ? 'Asked Riverside Refrigeration for the bill.' : 'Booked to Repairs and maintenance, no GST.') }),
+  new: (l) => ({ s: 'First payment to them', h: `What is ${l.who} for?`, why: `You have not paid them before. ${CARD[l.who]}’s card.`, ev: bankRow(l), ask: account(l, 'Equipment hire'), go: 'Save answer', who: CARD[l.who], say: (v) => `Booked to ${v}.` }),
+  unknown: (l) => ({ s: 'Name not known', h: `Who is ${l.who}?`, why: `No bill, invoice or earlier payment has this name. ${CARD[l.who]}’s card.`, ev: bankRow(l), ask: account(l), go: 'Save answer', who: CARD[l.who], say: (v) => `Booked to ${v}.` }),
+  private: (l) => ({ s: 'First payment to them', h: `Was ${l.who} for the bakery?`, why: `You have not paid them before. ${CARD[l.who]}’s card, a Tuesday at 6:40 pm.`, ev: bankRow(l), ask: radios(l, [['Staff meals', ''], ['Private', `${CARD[l.who]} pays it back`]]), go: 'Save answer', who: CARD[l.who], say: (v) => (v === 'Private' ? `Booked as private. ${CARD[l.who]} owes the bakery $24.80.` : `Booked to ${v}.`) }),
+  taken: (l) => ({ s: 'You took this back', h: `Where does ${l.who} belong?`, why: `It was ${l.acc ? `booked to ${l.acc}` : `matched to ${l.docs.map((x) => DOCS[x].name).join(' and ')}`} for you: ${whyOf(l).replace(/^./, (c) => c.toLowerCase())}.`, ev: bankRow(l) + l.docs.map(doc).join(''), ask: account(l, ''), go: 'Save answer', put: true, say: (v) => `Booked to ${v}.` }),
+};
+const kase = (l) => CASE[taken.has(l.id) ? 'taken' : l.doubt](l), autos = () => LINES.filter((l) => !l.doubt && !taken.has(l.id)), left = () => need.filter((l) => !answers.has(l.id));
+function head() {
+  const n = left().length, a = autos().length; $('#h1').textContent = n ? `${many(n, 'line')} ${n === 1 ? 'needs' : 'need'} you` : 'Nothing needs you'; $('#lead').textContent = `${63 - n} of 63 bank lines for November are done. Everyday account 4471.`; $('#n1').textContent = n; $('#n2').textContent = a;
+}
+function list() {
+  $('#q').innerHTML = need.map((l) => { const c = kase(l), dn = answers.has(l.id); return `<li><button type="button" data-line="${l.id}" class="${dn ? 'is-done' : ''}"${now === l.id ? ' aria-current="true"' : ''}><span class="mk">${dn ? ui.icon('check', 'sm') : '<i></i>'}</span><span class="t"><b>${dn ? E(l.who) : E(c.s)}</b><small>${dn ? E(answers.get(l.id)) : asked.has(l.id) ? `${E(l.who)}, asked ${asked.get(l.id)} today` : `${E(l.who)}, ${day(l.date)}`}</small></span><span class="sum">${ui.money(l.amt / 100, '')}</span></button></li>`; }).join('');
+}
+function one(focus) {
+  const l = line(now); $('#work').hidden = !need.length; $('#clear').hidden = !!need.length; if (!need.length) { $('#clear').innerHTML = `<div class="ui-empty"><i data-ui-art="done"></i><h3>Nothing needs you</h3><p>All 63 lines are done. Bank and books agree at ${ui.money(CLOSING / 100)}.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-goauto>Look through the lines done for you</button></div></div>`; return; }
+  const c = kase(l), nx = left().find((x) => x !== l), dn = answers.has(l.id), back = '<button class="ui-btn ui-btn--ghost back" type="button" data-back>' + ui.icon('arrow-left') + 'All lines</button>';
+  $('#d').innerHTML = `${back}<div><h2 tabindex="-1">${E(c.h)}</h2><p class="lead">${E(c.why)}</p></div><table class="ev"><tbody>${c.ev}</tbody></table>` + (dn
+    ? `<div class="said" role="status"><p>${ui.icon('check')}<span>${E(answers.get(l.id))}</span></p><div class="act"><button class="ui-btn" type="button" data-undo>Undo</button>${nx ? `<button class="ui-btn" type="button" data-line="${nx.id}">Next: ${E(nx.who)}</button>` : ''}</div>${nx ? '' : `<p>That was the last one. Bank and books agree at ${ui.money(CLOSING / 100)}.</p>`}</div>`
+    : `<form class="ui-stack" id="f">${c.ask}<p class="ui-error" id="err" hidden>${ui.icon('alert', 'sm')}<span>Choose an answer first</span></p><div class="act"><button class="ui-btn ui-btn--primary">${E(c.go)}</button>${c.put ? '<button class="ui-btn" type="button" data-put>Put it back as it was</button>' : ''}${c.who ? `<button class="ui-btn" type="button" data-ask="${c.who}"${asked.has(l.id) ? ' disabled' : ''}>${asked.has(l.id) ? `Asked ${c.who} today` : `Ask ${c.who}`}</button>` : ''}</div></form>`);
+  if (focus) $('#d h2').focus({ preventScroll: true });
+}
+const GLANCE = [['b36', 'Largest payment out'], ['b56', ''], ['b55', 'You chose this only 2 times before'], ['b57', 'You chose this only 2 times before'], ['b10', 'You chose this only 3 times before'], ['b34', 'One payment for two bills']];
+function auto() {
+  const a = autos(), g = [['Worth a glance', GLANCE.map(([id, w]) => [line(id), w]).filter(([l, w]) => w && a.includes(l))], ['Matched to a bill, invoice or pay run', a.filter((l) => l.docs.length && !fee(l) && DOCS[l.docs[0]].what !== 'Transfer').map((l) => [l])], ['Coded as you always do', a.filter((l) => l.acc).map((l) => [l])], ['Card sales, less the fee', a.filter(fee).map((l) => [l])], ['Transfers between your accounts', a.filter((l) => DOCS[l.docs[0]]?.what === 'Transfer').map((l) => [l])]];
+  $('#tAuto').innerHTML = g.map(([name, l], i) => (l.length ? `<details class="grp" data-g="${i}"${openGroups.has(i) ? ' open' : ''}><summary>${ui.icon('chevron-right', 'sm')}<span><b>${name}</b> <span class="ui-muted">${l.length}</span></span></summary><ul>${l.map(([x, w]) => `<li class="auto"><span class="day">${day(x.date)}</span><span>${E(x.who)}</span><span class="ui-two ui-two--wrap"><span>${E(x.acc || x.docs.map((d) => DOCS[d].name).join(' and '))}</span><small>${E(w || whyOf(x))}</small></span><span class="sum">${ui.money(x.amt / 100, '')}</span><button class="ui-btn ui-btn--sm" type="button" data-take="${x.id}" aria-label="Take back ${E(x.who)}, ${day(x.date)}">Take back</button></li>`).join('')}</ul></details>` : '')).join('');
+  $$('.grp').forEach((d) => { d.ontoggle = () => { d.open ? openGroups.add(+d.dataset.g) : openGroups.delete(+d.dataset.g); }; });
+}
+const draw = (focus) => { head(); list(); one(focus); auto(); };
+const pickLine = (id) => { now = id; $('#work').dataset.show = 'one'; draw(true); if (innerWidth <= 760) scrollTo(0, 0); };
+let at = 0; // the second press of a double-click must not land on what has just appeared
+document.addEventListener('submit', (e) => { e.preventDefault(); const l = line(now), c = kase(l), f = e.target, v = f.elements.an ? (f.elements.an.value ?? '') : 'ok'; if (!v) { $('#err').hidden = false; f.querySelector('input, select').focus(); return; } const nextTime = $('#next')?.checked; answers.set(l.id, c.say(v) + (nextTime ? ' The next ones are done for you.' : '')); at = performance.now(); draw(); $('[data-undo]').focus({ preventScroll: true }); });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (e.detail && performance.now() - at < 400 && b.closest('.said')) return;
+  if (d.line) pickLine(d.line);
+  if ('back' in d) { $('#work').dataset.show = 'list'; $(`#q [data-line="${now}"]`)?.focus(); }
+  if ('undo' in d) { answers.delete(now); draw(); $('#d h2').focus({ preventScroll: true }); ui.say('Undone'); }
+  if (d.ask) { const id = now; asked.set(id, d.ask); draw(true); ui.toast(`${d.ask} gets a message with this payment`, { action: 'Undo', onAction() { asked.delete(id); draw(); } }); }
+  if ('put' in d) { const l = line(now); taken.delete(l.id); need = need.filter((x) => x !== l); now = left()[0]?.id ?? need[0]?.id; $('#work').dataset.show = 'list'; draw(); ui.toast(`${l.who} is as it was`); }
+  if (d.take) { const l = line(d.take); taken.add(l.id); need = [l, ...need]; now = l.id; draw(); ui.toast(`${l.who} is under Needs you`, { action: 'Undo', onAction() { taken.delete(l.id); need = need.filter((x) => x !== l); now = need[0]?.id; draw(); } }); }
+  if ('goauto' in d) $('#bAuto').click();
+});
+$('#q').addEventListener('keydown', (e) => { if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; e.preventDefault(); const l = $$('#q button'), t = l[l.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1)]; if (!t) return; const id = t.dataset.line; if (innerWidth > 760) { now = id; list(); one(); } $(`#q [data-line="${id}"]`).focus(); });
+document.addEventListener('ui:state', (e) => { const s = e.detail.state; need = LINES.filter((l) => l.doubt).sort((a, b) => Math.abs(b.amt) - Math.abs(a.amt)); answers = new Map(); asked = new Map(); taken = new Set(); openGroups = new Set([0]); now = 'b23';
+  if (s === 'opened') openGroups.add(2); if (s === 'undone') { taken.add('b57'); need.unshift(line('b57')); now = 'b57'; } if (s === 'done') need = [];
+  $('#work').dataset.show = s === 'undone' ? 'one' : 'list'; draw(); if (s === 'settled' || s === 'opened') requestAnimationFrame(() => $('#bAuto').click()); });
+</script>
+</body>
+</html>

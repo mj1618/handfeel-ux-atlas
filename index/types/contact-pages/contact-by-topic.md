@@ -4,7 +4,7 @@
 Pick what it is about first, then get the right team, a quick answer and a form.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Firms with several teams and many messages
 - Avoid when: The same two people answer everything, or there are ten messages a week
@@ -49,7 +49,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Answer offered: a topic is chosen, the form is closed
 - Form: open under the answer, with the topic field
 - Sent: receipt with the name of the team
-- Closed: the team line says when it opens. Urgent topics stay open day and night
+- Closed now: the main number and the team line say when they open, the wait and the chat button are gone. Urgent topics stay open day and night
 
 ## Keyboard
 
@@ -59,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The list fills the screen, with the main number below it. A topic replaces title, strip and list, and All topics at the top goes back to the same row. The number is a full-width button above the answer.
+The list fills the screen, with the main number below it. A topic replaces title, strip and list, and All topics at the top goes back to the same row. The number is a full-width button above the answer. The browser’s Back does the same as All topics and does not leave the page.
 
 ## Accessibility
 
@@ -67,6 +67,7 @@ The list fills the screen, with the main number below it. A topic replaces title
 - On a computer the change is announced with team and wait. On a phone the focus moves to the heading of the topic
 - Going back puts the focus on the topic that was open
 - The receipt heading takes the focus after sending
+- On a phone the receipt heading is scrolled clear of the sticky header
 
 ## Wording
 
@@ -83,5 +84,14 @@ The list fills the screen, with the main number below it. A topic replaces title
 
 ## Also consider
 
+- [Contact form with details beside](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-form-with-details-beside.md): A short form on one side, with phone, email, hours and addresses beside it.
 - [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md): One card for each way to get in touch, with waiting time, hours and one button.
 - [FAQ with topic sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-with-topic-sidebar.md) in FAQ pages: A list of topics stays beside the questions; press one to jump to its group.
+
+## Tested by agents, not by people
+
+- Feel: Like a good receptionist: it asks one thing, then says who, how long, and often the answer.
+- Reached 8 of 10 goals, 1.4 presses on average, ease 4.9 of 7
+- Easy: Reaching the right team and being told its name; Getting an answer without writing; Changing the topic without losing what was typed
+- Hard: One more press than a plain form; A visit in person has no topic of its own; Getting a call on a later day
+- Verdict: ship

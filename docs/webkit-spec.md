@@ -58,6 +58,7 @@ index/types/<type>.md    GENERATED: the short page an agent chooses from: decide
 index/types/<type>/<option>.md    GENERATED: the full behaviour of one option, read after choosing
 index/types/<type>.json  GENERATED: everything about the type as data; the site loads it when a type is opened
 index/webkit.json, llms.txt, INDEX.md    GENERATED: everything in short
+index/by-screen.md, by-app.md, specialist.md    GENERATED: the longer lists that llms.txt links to
 ```
 
 Ids are kebab-case; a type id is unique across the index, an option id inside its type and names the idea (`magic-link-first`).

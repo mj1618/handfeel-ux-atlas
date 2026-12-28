@@ -74,6 +74,6 @@ Everything you have less everything you owe, month by month, with each part belo
 
 ## Often used with it
 
-[Transaction history pages](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md)
+[Transaction history pages](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md), [Bank reconciliation](https://mj1618.github.io/handfeel-ui-library/index/types/bank-reconciliation.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=bank-overview-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages.json

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spreadsheet coding view</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { max-width: 1344px; width: 100%; margin-inline: auto; gap: var(--sp-5); } .page > * { min-width: 0; }
+  .acct { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--sp-4); } .acct b { color: var(--text); font-weight: var(--fw-medium); }
+  .sum { font-variant-numeric: tabular-nums; white-space: nowrap; } .code { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--text-muted); overflow-wrap: anywhere; }
+  .linkish { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; border-radius: 4px; } .linkish:hover { text-decoration-color: currentColor; }
+  h1:focus, h2:focus, h3:focus { outline: 0; }
+  @media (max-width: 640px) { .linkish { min-height: 44px; } .page { gap: var(--sp-4); } }
+  /* ---- this option ---- */
+  .page { padding-bottom: 0; gap: var(--sp-4); } .ui-pagehead + .ui-toolbar { margin-top: 0; }
+  .sheet { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; }
+  .g { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: var(--fs-14); user-select: none; }
+  .g th { position: sticky; top: 0; z-index: 2; height: 36px; padding: 0; background: var(--bg); border-bottom: 1px solid var(--line-press); border-right: 1px solid var(--line); text-align: left; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } .g th > button, .g th > span { display: flex; align-items: center; gap: 4px; width: 100%; height: 36px; padding: 0 10px; } .g th > button { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; } .g th > button:hover { color: var(--text); } .g th[aria-sort]:not([aria-sort=none]) > button { color: var(--text); } .g th[aria-sort=none] .ui-icon { visibility: hidden; } .g th[aria-sort=descending] .ui-icon { transform: rotate(180deg); }
+  .g td { height: 36px; padding: 0 10px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .g td:last-child, .g th:last-child { border-right: 0; } .g tbody tr:last-child td { border-bottom: 0; }
+  .g .n { width: 44px; text-align: center; color: var(--text-muted); font-size: var(--fs-12); background: var(--bg); padding: 0; } .g .d { width: 76px; } .g .m { width: 112px; } .g .m.m { text-align: right; font-variant-numeric: tabular-nums; } .g .a { width: 232px; } .g .t { width: 92px; }
+  .g td .code { margin-left: 10px; font-size: var(--fs-12); } .g td[data-c] { cursor: cell; position: relative; overflow: visible; } .g td[data-c] > .v { display: block; overflow: hidden; text-overflow: ellipsis; } .g .hint { color: var(--text-muted); }
+  .g .rule { color: var(--text-muted); font-size: var(--fs-12); margin-left: 8px; }
+  .g tr.is-coded .n { color: var(--good); } .g .n .ui-icon { display: block; margin: 0 auto; } .g th.m > button { flex-direction: row-reverse; justify-content: flex-start; }
+  .g td.in { background: var(--wash-accent); } .g td.cur { outline: 2px solid var(--accent); outline-offset: -2px; z-index: 1; } .g td.just { animation: just 1.4s var(--ease-out); } @keyframes just { from { background: color-mix(in oklab, var(--good) 26%, var(--surface)); } }
+  .knob { position: absolute; right: -4px; bottom: -4px; width: 9px; height: 9px; padding: 0; border: 1px solid var(--surface); background: var(--accent); cursor: crosshair; z-index: 3; } .knob::after { content: ""; position: absolute; inset: -8px; }
+  .ed { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0 10px; border: 0; outline: 2px solid var(--accent); outline-offset: -2px; background: var(--surface); color: var(--text); font: inherit; z-index: 4; user-select: text; }
+  .foot { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); min-height: 64px; padding: var(--sp-3) 0; background: var(--surface); border-top: 1px solid var(--line-press); margin-top: calc(var(--sp-4) * -1); }
+  .tip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); flex: 1; min-width: 0; } .tip p { margin: 0; } .tip kbd { margin-inline: 2px; } .ok { display: flex; align-items: center; gap: var(--sp-4); margin-left: auto; }
+  .payees { list-style: none; margin: 0; padding: 0; } .payees > li { display: grid; gap: var(--sp-2); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .payees .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); } .payees .top small { font-size: var(--fs-13); color: var(--text-muted); } .payees details summary { min-height: 40px; display: flex; align-items: center; color: var(--text-muted); font-size: var(--fs-13); cursor: pointer; } .payees details div { display: flex; justify-content: space-between; min-height: 32px; align-items: center; font-size: var(--fs-13); }
+  .only-phone { display: none; }
+  @media (max-width: 1000px) { .g td .code { display: none; } .g .a { width: 180px; } }
+  @media (max-width: 760px) { .sheet, .only-desk { display: none !important; } .only-phone { display: block; } .foot { padding-bottom: var(--sp-4); margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); } .ok { width: 100%; justify-content: space-between; margin: 0; } .tip:empty { display: none; } .tip { flex: 1 0 100%; } .tip p { flex: 1 0 100%; } .payees details summary { text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">M</span>Marlow Street Bakery</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x" data-away>Home</a><a class="ui-tab" href="#x" data-away>Invoices</a><a class="ui-tab" href="#x" data-away>Bills</a><a class="ui-tab" href="#top" aria-current="page">Bank</a><a class="ui-tab" href="#x" data-away>Reports</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--3">SK</span><span>Sam</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Marlow Street Bakery</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="receipt"></i><span>Invoices</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="file"></i><span>Bills</span></a></li><li><a class="ui-nav__item" href="#top" data-ui-close aria-current="page"><i data-ui-icon="bank"></i><span>Bank</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="pie"></i><span>Reports</span></a></li></ul></div></dialog>
+<main class="ui-page page" id="top">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Code bank lines</h1></div>
+    <div class="ui-pagehead__actions only-desk"><button class="ui-btn" type="button" id="undo" disabled><i data-ui-icon="undo"></i>Undo</button><button class="ui-btn" type="button" id="fill"><i data-ui-icon="arrow-down"></i>Fill down</button><button class="ui-btn ui-btn--ghost" type="button" data-ui-popover="keys">Keys</button></div>
+    <div class="ui-pagehead__lead acct"><span>Everyday account 4471, November 2026</span><span>32 other lines match invoices and bills</span></div></header>
+  <div class="sheet" id="sheet"><table class="g" role="grid" aria-label="Bank lines to code" aria-multiselectable="true"><thead><tr id="gh"></tr></thead><tbody id="gb"></tbody></table></div>
+  <ul class="payees only-phone" id="payees"></ul>
+  <div id="empty" hidden></div>
+  <div class="foot" id="foot"><div class="tip" id="tip" role="status"></div><div class="ok"><span id="count" class="ui-muted"></span><button class="ui-btn ui-btn--primary" type="button" id="go"></button></div></div>
+</main>
+<div class="ui-popover" id="keys" popover aria-label="Keys"><dl class="ui-dl"><dt>Move</dt><dd>Arrow keys</dd><dt>Write</dt><dd>Just type, or Enter</dd><dt>Select more</dt><dd>Shift and arrows</dd><dt>Fill down</dt><dd><kbd class="ui-kbd" data-ui-kbd="mod+d"></kbd></dd><dt>Write in all selected</dt><dd><kbd class="ui-kbd" data-ui-kbd="mod+enter"></kbd></dd><dt>Copy, paste</dt><dd><kbd class="ui-kbd" data-ui-kbd="mod+c"></kbd> <kbd class="ui-kbd" data-ui-kbd="mod+v"></kbd></dd><dt>Undo</dt><dd><kbd class="ui-kbd" data-ui-kbd="mod+z"></kbd></dd></dl></div>
+<div class="ui-listbox" id="pop" role="listbox" aria-label="Accounts" popover="manual"></div>
+<script>
+/* ---------- The scenario: one bakery, one bank account, November 2026: 63 bank lines. Every option of this type shows the same lines. ---------- */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], E = ui.escape;
+const D = (iso) => ui.date.fromIso(iso), day = (iso) => `${D(iso).getDate()} ${ui.date.MONTHS[D(iso).getMonth()].slice(0, 3)}`, cents = (t) => Math.round(parseFloat(String(t).replace(/[^\d.-]/g, '')) * 100) || 0;
+const N = (c) => ui.money(Math.abs(c) / 100, ''), M = (c) => ui.money(Math.abs(c) / 100), SM = (c) => (c < 0 ? ui.money(c / 100) : `+${ui.money(c / 100)}`), sum = (list, f = (x) => x.amt) => list.reduce((n, x) => n + f(x), 0), many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const nights = (a, b) => Math.round(Math.abs(D(a) - D(b)) / 864e5), apart = (a, b) => (a === b ? 'same day' : `${many(nights(a, b), 'day')} apart`);
+/* id | what | who | date | sum in cents, money out is minus | reference */
+const DOCS = Object.fromEntries(`84|Bill|Linden Street Property|11-01|-290000
+88|Bill|Millbrook Flour|11-02|-41200
+89|Bill|Goldhill Dairy|11-05|-26840
+90|Bill|Harbour Packaging|11-09|-35680
+91|Bill|Millbrook Flour|11-09|-59860
+92|Bill|Harbour Energy|11-12|-41835
+94|Bill|Millbrook Flour|11-16|-41200
+95|Bill|Goldhill Dairy|11-12|-27190
+96|Bill|Goldhill Dairy|11-19|-25520
+97|Bill|Quayside Insurance|11-20|-21650
+98|Bill|Goldhill Dairy|11-26|-26840
+99|Bill|Proofline Software|11-10|-7410
+101|Bill|Harbour Packaging|11-27|-28460
+1182|Invoice|Corner Press Cafe|10-27|48600
+1185|Invoice|North Quay Hotel|10-30|192000
+1187|Invoice|Bellbird Primary School|10-29|21450
+1188|Invoice|Corner Press Cafe|11-03|48600
+1190|Invoice|Kestrel Deli|11-02|64600
+1191|Invoice|Bellbird Primary School|11-05|19800
+1193|Invoice|Tern Catering|11-04|285000
+1196|Invoice|Corner Press Cafe|11-10|48600
+1198|Invoice|Regional Institute for Adult Education and Training|11-09|113400
+1199|Invoice|North Quay Hotel|11-13|204000
+1201|Invoice|Corner Press Cafe|11-17|48600
+1203|Invoice|Sandpiper Events|11-25|77500
+S44|Card sales|Shop, 26 Oct to 1 Nov|11-01|421840
+S45|Card sales|Shop, 2 to 8 Nov|11-08|398060
+S46|Card sales|Shop, 9 to 15 Nov|11-15|440200
+S47|Card sales|Shop, 16 to 22 Nov|11-22|412730
+S48|Card sales|Shop, 23 to 29 Nov|11-29|455120
+P21|Pay run|5 people|11-04|-394620
+P22|Pay run|5 people|11-18|-401285
+P23|Super|October|11-11|-90240
+T1|Transfer|To Tax savings 2216|11-16|-150000
+T2|Transfer|From Tax savings 2216|11-27|80000
+V1|Tax return|July to September|11-20|-128400`.split('\n').map((l) => { const [id, what, who, d, amt] = l.split('|'); const date = `2026-${d}`;
+  return [id, { id, what, who, date, amt: +amt, name: what === 'Invoice' ? `INV-${id}` : what === 'Bill' ? `Bill ${id}` : what === 'Card sales' ? 'Card sales' : what }]; }));
+const ACCOUNTS = { Money_in: ['Shop sales', 'Wholesale sales', 'Interest'], Costs: ['Bank fees', 'Equipment hire', 'Ingredients', 'Insurance', 'Kitchen equipment', 'Licences and permits', 'Office supplies', 'Packaging', 'Parking and tolls', 'Phone and internet', 'Rent', 'Repairs and maintenance', 'Software', 'Staff meals', 'Van fuel'], Other: ['Owner, private'] };
+const ALLACC = Object.values(ACCOUNTS).flat(), NOGST = ['Bank fees', 'Owner, private', 'Licences and permits', 'Shop sales', 'Interest'];
+const accOptions = (chosen, first = 'Choose an account') => `<option value="">${first}</option>` + Object.entries(ACCOUNTS).map(([g, l]) => `<optgroup label="${g.replace('_', ' ')}">${l.map((a) => `<option${a === chosen ? ' selected' : ''}>${a}</option>`).join('')}</optgroup>`).join('');
+/* day | who | what the bank writes | cents | docs, or = account | why this is suggested, or ? and what is unclear */
+const LINES = `02|Linden Street Property|LINDEN ST PROPERTY RENT NOV|-290000|84|
+02|Tapline card sales|TAPLINE SETTLEMENT 0211|415512|S44|
+02|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6240|=Van fuel|14
+03|Corner Press Cafe|CORNER PRESS CAFE INV1182|48600|1182|
+03|CityPark Garages|CITYPARK 0117 CARLTON|-1200|=Parking and tolls|9
+04|Millbrook Flour|MILLBROOK FLOUR CO|-41200|88|
+04|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-5815|=Van fuel|14
+05|North Quay Hotel|NORTH QUAY HOTEL OPS INV1185|192000|1185|
+05|Payroll|MARLOW ST BAKERY PAYROLL|-394620|P21|
+05|Tinsmith Kitchenware|TINSMITH KITCHENWARE COBURG|-3820|=Kitchen equipment|3
+05|Tinsmith Kitchenware|TINSMITH KITCHENWARE COBURG|-3820|=Kitchen equipment|?twice
+06|Goldhill Dairy|GOLDHILL DAIRY DD|-26840|89|
+06|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-7102|=Van fuel|14
+06|Cash deposit|CASH DEPOSIT BRANCH 3056|62000|=Shop sales|6
+09|Tapline card sales|TAPLINE SETTLEMENT 0911|392089|S45|
+09|Tern Catering|TERN CATERING INV1193 PART 1|150000|1193|
+09|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6490|=Van fuel|14
+10|Bellbird Primary School|BELLBIRD PRIMARY 1187 1191|41250|1187,1191|
+10|Proofline Software|PROOFLINE SOFTWARE USD 49.00|-7534|99|?currency
+10|Foreign payment fee|INTL TRANSACTION FEE|-226|=Bank fees|5
+11|Harbour Packaging|HARBOUR PACKAGING 90|-35680|90|
+11|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-5530|=Van fuel|14
+12|Kestrel Deli|KESTREL DELI INV 1190|64000|1190|?short
+12|CityPark Garages|CITYPARK 0117 CARLTON|-850|=Parking and tolls|9
+13|Super clearing house|SFCH CONTRIBUTIONS|-90240|P23|
+13|Goldhill Dairy|GOLDHILL DAIRY DD|-27190|95|
+13|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6985|=Van fuel|14
+16|Tapline card sales|TAPLINE SETTLEMENT 1611|433597|S46|
+16|Harbour Energy|HARBOUR ENERGY RETAIL DD|-41835|92|
+16|Tax savings account|TFR TO 2216 TAX SAVINGS|-150000|T1|
+16|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6000|=Van fuel|14
+17|Corner Press Cafe|CORNER PRESS CAFE|48600|1188|?which
+17|Greenline Hire|GREENLINE HIRE VIC|-13200||?new
+18|Millbrook Flour|MILLBROOK FLOUR CO|-101060|91,94|
+18|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-7341|=Van fuel|14
+19|Payroll|MARLOW ST BAKERY PAYROLL|-401285|P22|
+19|Tern Catering|TERN CATERING INV1193 PART 2|135000|1193|
+19|Alder Office Supply|ALDER OFFICE SUPPLY GEELONG|-4460|=Office supplies|4
+20|Goldhill Dairy|GOLDHILL DAIRY DD|-25520|96|
+20|CityPark Garages|CITYPARK 0117 CARLTON|-1200|=Parking and tolls|9
+20|Cash deposit|CASH DEPOSIT BRANCH 3056|58500|=Shop sales|6
+20|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-5766|=Van fuel|14
+23|Tapline card sales|TAPLINE SETTLEMENT 2311|406539|S47|
+23|Regional Institute for Adult Education and Training|REGIONAL INST ADULT ED TRNG 1198|113400|1198|
+23|Quayside Insurance|QUAYSIDE INS PREMIUM|-21650|97|
+23|Deskline Phone and Internet|DESKLINE TELECOM DD|-8900|=Phone and internet|10
+23|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6612|=Van fuel|14
+24|Corner Press Cafe|CORNER PRESS CAFE INV1201|48600|1201|
+24|MRW Holdings|TPX*MRW HOLDINGS PTY LTD|-11800||?unknown
+24|Hallam St Kiosk|HALLAM ST KIOSK|-2480||?private
+25|Riverside Refrigeration|RIVERSIDE REFRIG SERVICE|-49500||?nobill
+25|Tax Office|TAX OFFICE PAYMENTS|-128400|V1|
+25|Orchard Fuel|ORCHARD FUEL 0417 BRUNSWICK|-6175|=Van fuel|14
+26|North Quay Hotel|NORTH QUAY HOTEL OPS INV1199|204000|1199|
+26|City council|MERRI COUNCIL FOOD PERMIT|-9600|=Licences and permits|2
+26|KT Event Hire|KT EVENT HIRE PRESTON|-24000||?new
+26|Harbour Packaging|HARBOUR PACKAGING REFUND|4290|=Packaging|2
+27|Goldhill Dairy|GOLDHILL DAIRY DD|-26840|98|
+27|Tax savings account|TFR FROM 2216 TAX SAVINGS|80000|T2|
+27|CityPark Garages|CITYPARK 0117 CARLTON|-1500|=Parking and tolls|9
+27|Cloudshelf Storage|CLOUDSHELF 2TB MONTHLY|-2400|=Software|11
+30|Tapline card sales|TAPLINE SETTLEMENT 3011|448293|S48|
+30|Account fee|MONTHLY ACCOUNT FEE|-1000|=Bank fees|12`.split('\n').map((l, i) => { const [d, who, code, amt, to, why] = l.split('|');
+  return { id: `b${i + 1}`, date: `2026-11-${d}`, who, code, amt: +amt, docs: to && to[0] !== '=' ? to.split(',') : [], acc: to[0] === '=' ? to.slice(1) : '', seen: +why || 0, doubt: why[0] === '?' ? why.slice(1) : '' }; });
+const OPENING = 1248035, CLOSING = OPENING + sum(LINES), line = (id) => LINES.find((l) => l.id === id), byWho = (who, n = 0) => LINES.filter((l) => l.who === who)[n];
+const CARD = { 'Tinsmith Kitchenware': 'Tom', 'Greenline Hire': 'Ruth', 'MRW Holdings': 'Tom', 'Hallam St Kiosk': 'Ruth', 'KT Event Hire': 'Tom', 'Orchard Fuel': 'Tom', 'CityPark Garages': 'Tom' };
+const fee = (l) => (l.who === 'Tapline card sales' ? DOCS[l.docs[0]].amt - l.amt : 0);
+/** Why the software thinks so, in the words a person would use */
+function whyOf(l) {
+  if (l.acc) return l.acc === 'Shop sales' ? 'Cash deposits have always gone here' : `You chose this the last ${l.seen} times`;
+  const d = l.docs.map((x) => DOCS[x]); if (!d.length) return '';
+  if (fee(l)) return 'Week’s card sales, less the usual 1.5% fee';
+  if (l.who === 'Tern Catering') return `Bank text names ${d[0].name}, part ${l.code.slice(-1)} of 2`;
+  if (d.length > 1) return `${d.length === 2 ? 'Two' : d.length} ${d[0].what.toLowerCase()}s add up to the sum`;
+  if (d[0].what === 'Transfer') return 'Same sum in your other account, same day';
+  if (d[0].what === 'Invoice' && l.code.includes(d[0].id)) return `Same sum, and the bank text names ${d[0].name}`;
+  return `Same sum and name, ${apart(l.date, d[0].date)}`;
+}
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast('That page is not part of this demo'); } });
+
+/* ---------- This option ---------- */
+const COLS = ['acc', 'gst', 'note'], NAMES = { acc: 'Account', gst: 'GST', note: 'Note' };
+const RULES = ['Account fee', 'Foreign payment fee', 'Deskline Phone and Internet', 'Cloudshelf Storage', 'Cash deposit'];
+let rows, sort, cur, anchor, past, clip = '', editing = null, tip = null, ruled;
+const gstFor = (acc) => (!acc ? '' : NOGST.includes(acc) ? 'None' : '10%');
+const fresh = () => { rows = LINES.filter((l) => !l.docs.length).map((l) => { const r = RULES.includes(l.who), acc = r ? l.acc : ''; return { l, acc, gst: gstFor(acc), note: '', rule: r }; }); sort = ['who', 1]; cur = { r: 0, c: 0 }; anchor = 0; past = []; tip = null; ruled = new Set(); order(); };
+const KEY = { date: (r) => r.l.date, who: (r) => r.l.who.toLowerCase(), amt: (r) => r.l.amt };
+const order = () => { const [k, d] = sort; rows.sort((a, b) => (KEY[k](a) < KEY[k](b) ? -d : KEY[k](a) > KEY[k](b) ? d : a.l.date < b.l.date ? -1 : 1)); };
+const range = () => [Math.min(anchor, cur.r), Math.max(anchor, cur.r)], snap = () => { past.push(rows.map((r) => ({ r, acc: r.acc, gst: r.gst, note: r.note, rule: r.rule }))); if (past.length > 50) past.shift(); };
+const cell = (r, c) => $(`td[data-r="${r}"][data-c="${c}"]`);
+function draw() {
+  const th = (k, name, cls) => `<th class="${cls}" scope="col" aria-sort="${sort[0] === k ? (sort[1] > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-sort="${k}">${name}${ui.icon('arrow-up', 'sm')}</button></th>`;
+  $('#gh').innerHTML = `<th class="n"><span class="ui-sr">Coded</span></th>${th('date', 'Date', 'd')}${th('who', 'Paid to or from', 'w')}${th('amt', 'Amount', 'm')}<th class="a" scope="col"><span>Account</span></th><th class="t" scope="col"><span>GST</span></th><th scope="col"><span>Note</span></th>`;
+  $('#gb').innerHTML = rows.map((x, i) => `<tr class="${x.acc ? 'is-coded' : ''}"><td class="n">${x.acc ? ui.icon('check', 'sm') + '<span class="ui-sr">Coded</span>' : i + 1}</td><td class="d">${day(x.l.date)}</td><td title="${E(x.l.who)}, ${E(x.l.code)}">${E(x.l.who)}<span class="code">${E(x.l.code)}</span></td><td class="m">${ui.money(x.l.amt / 100, '')}</td>${COLS.map((c, j) => `<td role="gridcell" data-r="${i}" data-c="${j}" tabindex="-1" aria-label="${NAMES[c]}, ${E(x.l.who)} ${M(x.l.amt)}, ${E(x[c]) || 'empty'}"><span class="v">${E(x[c])}${c === 'acc' && x.rule ? '<span class="rule">rule</span>' : ''}</span></td>`).join('')}</tr>`).join('');
+  mark(); foot(); phone();
+}
+function mark(focus) {
+  $$('.in, .cur').forEach((el) => { el.classList.remove('in', 'cur'); el.tabIndex = -1; el.removeAttribute('aria-selected'); }); $('.knob')?.remove(); if (!rows.length) return;
+  const [a, b] = range(); if (b > a) for (let i = a; i <= b; i++) { const el = cell(i, cur.c); el.classList.add('in'); el.setAttribute('aria-selected', true); }
+  const el = cell(cur.r, cur.c); el.classList.add('cur'); el.tabIndex = 0; el.setAttribute('aria-selected', true);
+  const k = document.createElement('span'); k.className = 'knob'; cell(b, cur.c).append(k); if (focus) { el.focus({ preventScroll: true }); reveal(el); }
+  if (!tip) foot();
+}
+const reveal = (el) => { const r = el.getBoundingClientRect(), bottom = innerHeight - 90, top = 60; if (r.bottom > bottom) scrollBy(0, r.bottom - bottom); else if (r.top < top) scrollBy(0, r.top - top); };
+function foot() {
+  const c = rows.filter((r) => r.acc), [a, b] = range(); $('#go').textContent = c.length ? `Reconcile ${many(c.length, 'line')}` : 'Reconcile'; $('#go').disabled = !c.length; $('#count').textContent = `${c.length} of ${rows.length} coded`; $('#undo').disabled = !past.length; $('#foot').hidden = !rows.length && !tip; $('#go').hidden = $('#count').hidden = !rows.length;
+  const t = tip; let html = '';
+  if (t?.kind === 'fill') html = `<p>${many(t.n, 'more line')} from <b>${E(t.who)}</b> ${t.n === 1 ? 'is' : 'are'} empty.</p><button class="ui-btn ui-btn--sm" type="button" data-tip="fill">Fill ${t.n === 1 ? 'it' : `all ${t.n}`} with ${E(t.acc)}</button>`;
+  else if (t?.kind === 'rule') html = `<p>Always use <b>${E(t.acc)}</b> for ${E(t.who)}?</p><button class="ui-btn ui-btn--sm" type="button" data-tip="rule">Make a rule</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-tip="no">Not now</button>`;
+  else if (t?.kind === 'said') html = `<p>${ui.icon('check', 'sm')} ${E(t.text)}</p>${t.undo ? '<button class="ui-btn ui-btn--sm" type="button" data-tip="undo">Undo</button>' : ''}`;
+  else if (b > a) html = `<p class="ui-muted">${b - a + 1} selected, ${ui.money(sum(rows.slice(a, b + 1), (r) => r.l.amt) / 100)}</p>`;
+  if ($('#tip').innerHTML !== html) $('#tip').innerHTML = html;
+}
+/** Write one value into rows a..b of a column, as one step to undo */
+function write(list, c, v) {
+  snap(); list.forEach((i) => { const x = rows[i]; x[COLS[c]] = v; if (!c) { x.gst = gstFor(v); x.rule = false; } });
+  tip = null; const x = rows[list[0]];
+  if (!c && v) { const same = rows.filter((r) => r.l.who === x.l.who), left = same.filter((r) => !r.acc).length; if (left) tip = { kind: 'fill', who: x.l.who, acc: v, n: left }; else if (same.length > 2 && !ruled.has(x.l.who) && same.every((r) => r.acc === v)) tip = { kind: 'rule', who: x.l.who, acc: v }; }
+  draw(); list.length > 1 && list.forEach((i) => cell(i, c)?.classList.add('just'));
+}
+const span = () => { const [a, b] = range(); return Array.from({ length: b - a + 1 }, (_, i) => a + i); };
+function fillDown() { let [a, b] = range(); const c = cur.c, k = COLS[c]; if (a === b) { if (!a) return; a -= 1; } const v = rows[a][k]; if (!v) { ui.toast('The first cell is empty, so there is nothing to fill'); return; } write(Array.from({ length: b - a }, (_, i) => a + 1 + i), c, v); mark(true); }
+function undo() { const p = past.pop(); if (!p) return; const gone = p.some(({ r }) => !rows.includes(r)); p.forEach(({ r, ...v }) => Object.assign(r, v)); if (gone) { rows = p.map((x) => x.r); order(); } tip = null; draw(); ui.say('Undone'); }
+/* ---- typing in a cell ---- */
+let pop = $('#pop'); const nextPop = () => { const p = pop.cloneNode(false); pop.replaceWith(p); pop = p; return p; }; // a clean list for each edit, without the listeners of the last one
+function edit(text) {
+  const { r, c } = cur, td = cell(r, c), k = COLS[c]; if (editing) return;
+  const inp = document.createElement('input'); inp.className = 'ed'; inp.value = text ?? rows[r][k]; inp.setAttribute('aria-label', `${NAMES[k]} for ${rows[r].l.who}`); inp.autocomplete = 'off'; editing = inp; td.append(inp);
+  let nav = null; const list = k === 'acc' ? ALLACC : k === 'gst' ? ['10%', 'None'] : null;
+  const fill = (all) => { const q = all ? '' : inp.value.trim(), hit = list.filter((a) => ui.matches(a, q)).sort((a, b) => b.toLowerCase().startsWith(q.toLowerCase()) - a.toLowerCase().startsWith(q.toLowerCase())); pop.innerHTML = hit.map((a) => `<div class="ui-option" role="option" data-value="${a}"><span class="ui-option__text">${ui.mark(a, q)}</span></div>`).join('') || '<p class="ui-listbox__none">No account by that name</p>'; nav.refresh(); };
+  let over = false; const close = (v, move, all) => { if (over) return; over = true; editing = null; ui.hide(pop); inp.remove(); if (v !== null && v !== rows[r][k]) write(all ? span() : [r], c, v); if (move) { const [dr, dc] = move; cur = { r: Math.max(0, Math.min(rows.length - 1, r + dr)), c: Math.max(0, Math.min(2, c + dc)) }; anchor = cur.r; mark(true); } };
+  const val = () => { if (!list) return inp.value.trim(); if (!inp.value.trim()) return ''; return nav?.active?.dataset.value ?? list.find((a) => a.toLowerCase() === inp.value.trim().toLowerCase()) ?? null; };
+  // our own keys first, in the capture phase, so the list below only sees what is left
+  inp.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); close(null, [0, 0]); } else if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); close(val(), [0, 0], true); } else if (e.key === 'Enter') { e.preventDefault(); const v = val(); if (v === null) return; close(v, [1, 0]); } else if (e.key === 'Tab') { e.preventDefault(); close(val(), [0, e.shiftKey ? -1 : 1]); } }, true);
+  if (list) { inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-controls', 'pop'); inp.setAttribute('aria-expanded', true); const p = nextPop(); nav = ui.listbox(inp, p, { pick: (o) => close(o.dataset.value, [1, 0]) }); fill(text === undefined); inp.oninput = () => fill(); if (text === undefined) { const o = $$('[role=option]', p).find((x) => x.dataset.value === rows[r][k]); if (o) nav.set(o); } ui.show(p, td, { manual: true, width: true }); }
+  inp.onblur = () => setTimeout(() => close(val(), null), 0); inp.focus(); text === undefined ? inp.select() : inp.setSelectionRange(9, 9);
+}
+/* ---- keys and pointer on the grid ---- */
+$('#gb').addEventListener('keydown', (e) => {
+  if (editing || !e.target.closest('td[data-c]')) return; const step = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+  if (step && !e.altKey) { e.preventDefault(); const far = (e.metaKey || e.ctrlKey) ? 99 : 1; cur = { r: Math.max(0, Math.min(rows.length - 1, cur.r + step[0] * far)), c: Math.max(0, Math.min(2, cur.c + step[1])) }; if (!e.shiftKey) anchor = cur.r; mark(true); return; }
+  if (ui.isKey(e, 'mod+d')) { e.preventDefault(); fillDown(); } else if (ui.isKey(e, 'mod+z')) { e.preventDefault(); undo(); mark(true); } else if (ui.isKey(e, 'mod+c')) { clip = rows[cur.r][COLS[cur.c]]; ui.say(`Copied ${clip}`); } else if (ui.isKey(e, 'mod+v')) { e.preventDefault(); if (clip && (cur.c !== 1 || /10%|None/.test(clip)) && (cur.c || ALLACC.includes(clip))) { write(span(), cur.c, clip); mark(true); } }
+  else if (e.key === 'Enter' || e.key === 'F2') { e.preventDefault(); edit(); } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); write(span(), cur.c, ''); mark(true); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); cur.r = e.key === 'Home' ? 0 : rows.length - 1; if (!e.shiftKey) anchor = cur.r; mark(true); }
+  else if (e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey && e.key !== ' ') { e.preventDefault(); edit(e.key); }
+});
+let drag = null;
+$('#gb').addEventListener('pointerdown', (e) => { const td = e.target.closest('td[data-c]'); if (!td || e.target.closest('.ed')) return; const r = +td.dataset.r, c = +td.dataset.c;
+  if (e.target.closest('.knob')) { e.preventDefault(); drag = { fill: range(), c: cur.c }; return; } const same = !e.shiftKey && cur.r === r && cur.c === c && anchor === r;
+  setTimeout(() => { if (e.shiftKey && c === cur.c) cur = { r, c }; else { cur = { r, c }; anchor = r; } if (tip?.kind === 'said') tip = null; mark(true); if (same || e.pointerType === 'touch') edit(); }, 0); drag = { c }; });
+addEventListener('pointermove', (e) => { if (!drag || !e.buttons) return; const td = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('td[data-c], tr td'); const tr = td?.parentElement, c = tr && $('td[data-c]', tr); if (!c || editing) return; const r = +c.dataset.r; if (r === cur.r && !drag.fill) return; if (drag.fill) { anchor = drag.fill[0]; cur = { r: Math.max(r, drag.fill[1]), c: drag.c }; mark(); } else if (r !== cur.r) { cur = { r, c: drag.c }; mark(); } });
+addEventListener('pointerup', () => { if (drag?.fill) { const [a, b] = drag.fill; const v = rows[a][COLS[drag.c]]; if (cur.r > b && v) { const list = Array.from({ length: cur.r - b }, (_, i) => b + 1 + i); write(list, drag.c, v); } mark(true); } drag = null; });
+/* ---- buttons ---- */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const t = tip;
+  if (b.dataset.sort) { sort = [b.dataset.sort, sort[0] === b.dataset.sort ? -sort[1] : 1]; const at = rows[cur.r]; order(); cur.r = anchor = rows.indexOf(at); draw(); $(`[data-sort="${sort[0]}"]`).focus(); }
+  if (b.dataset.tip === 'fill') { const list = rows.map((r, i) => (r.l.who === t.who && !r.acc ? i : -1)).filter((i) => i >= 0); write(list, 0, t.acc); }
+  if (b.dataset.tip === 'rule') { ruled.add(t.who); rows.forEach((r) => { if (r.l.who === t.who) r.rule = true; }); tip = { kind: 'said', text: `Rule made. New lines from ${t.who} arrive coded.` }; draw(); }
+  if (b.dataset.tip === 'undo') { undo(); empty(); }
+  if (b.dataset.tip === 'no') { ruled.add(t.who); tip = null; foot(); }
+  if (b.id === 'undo') undo(); if (b.id === 'fill') fillDown();
+  if (b.id === 'go') { snap(); const went = rows.filter((r) => r.acc); rows = rows.filter((r) => !r.acc); cur = { r: 0, c: 0 }; anchor = 0; tip = { kind: 'said', undo: true, text: `${many(went.length, 'line')} reconciled` }; draw(); empty(); }
+});
+function empty() { const none = !rows.length; $('#sheet').hidden = none; $('#payees').hidden = none; $('#empty').hidden = !none; $$('.ui-pagehead__actions').forEach((x) => { x.hidden = none; }); $('#empty').innerHTML = none ? '<div class="ui-empty"><i data-ui-art="done"></i><h3>Every line is coded</h3><p>32 more match invoices and bills. The next bank lines come in tomorrow morning.</p><div class="ui-empty__actions"><a class="ui-btn" href="#x" data-away>Go to matches</a></div></div>' : ''; }
+/* ---- phone: one question per payee ---- */
+function phone() {
+  const by = Map.groupBy ? Map.groupBy(rows, (r) => r.l.who) : rows.reduce((m, r) => m.set(r.l.who, [...(m.get(r.l.who) || []), r]), new Map());
+  $('#payees').innerHTML = [...by].map(([who, l]) => { const acc = l.every((r) => r.acc === l[0].acc) ? l[0].acc : ''; return `<li><div class="top"><b>${E(who)}</b><b class="sum">${ui.money(sum(l, (r) => r.l.amt) / 100)}</b><small>${l.length === 1 ? day(l[0].l.date) : many(l.length, 'line')}${l[0].rule ? ', by rule' : ''}</small></div><span class="ui-select"><select data-who="${E(who)}" aria-label="Account for ${E(who)}">${accOptions(acc)}</select></span>${l.length > 1 ? `<details><summary>Show the ${l.length} lines</summary>${l.map((r) => `<div><span>${day(r.l.date)}</span><span class="sum">${ui.money(r.l.amt / 100)}</span></div>`).join('')}</details>` : ''}</li>`; }).join('');
+}
+$('#payees').addEventListener('change', (e) => { const who = e.target.dataset.who; write(rows.map((r, i) => (r.l.who === who ? i : -1)).filter((i) => i >= 0), 0, e.target.value); $(`[data-who="${CSS.escape(who)}"]`)?.focus({ preventScroll: true }); });
+document.addEventListener('ui:state', (e) => { fresh(); const s = e.detail.state, fuel = rows.map((r, i) => (r.l.who === 'Orchard Fuel' ? i : -1)).filter((i) => i >= 0);
+  if (s === 'done') rows = []; empty();
+  if (s === 'default') { const i = rows.findIndex((r) => r.l.who === 'CityPark Garages'); cur.r = anchor = i; }
+  if (s === 'filled-down') { anchor = fuel[0]; cur.r = fuel.at(-1); write(fuel, 0, 'Van fuel'); tip = null; }
+  if (s === 'rule-offered') { anchor = cur.r = fuel[0]; write(fuel, 0, 'Van fuel'); }
+  draw(); if (s !== 'default' && rows.length && innerWidth > 760) scrollTo(0, 420); });
+</script>
+</body>
+</html>
