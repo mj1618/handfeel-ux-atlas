@@ -244,7 +244,9 @@ Need an icon that is missing? Draw it inline in your demo as `<svg class="ui-ico
 - Read `el.uiValue`; set quietly with `el.uiSet(value)`. An option's value is `data-value`, or its label; `data-label` overrides the label. After you change the options yourself call `el.uiRefresh()`.
 - Options from a slow search: `data-ui-remote`. You get `ui:query` with `detail.text`, put options in the listbox, call `el.uiRefresh()`.
 - `data-min`, `data-max`, `data-disabled="2026-12-25 2027-01-01"` limit a calendar; on a date box they go on the `<input>`. With `data-min`, a date typed without a year is the first one from that day on.
-- `data-text="{}%"` on an `<output for>` writes the slider's value. `ui-drop` sends `ui:files` with `detail.files`; `ui-drop--sm` is one row, `is-over` is the look while files hover.
+- **Text that cannot be read is no value.** A date or time box then has an empty `uiValue`, shows "Write it like ...", keeps the text, and sends `ui:change` with `detail.bad`. Do not fall back to another day (`box.uiValue || today`) without looking: `aria-invalid="true"` on the input means stop. The kit holds back the submit of a form and puts the focus there; a plain button has to look itself.
+- Tidying what someone typed (`1250` to `$1,250.00`)? Use `ui.write(input, text)` in a `change` listener, not `input.value =`: Ctrl+Z then still brings back what they typed.
+- `data-text="{}%"` on an `<output for>` writes the slider's value. `ui-drop` sends `ui:files` with `detail.files`; `ui-drop--sm` is one row, `is-over` is the look while files hover, `is-bad` (or `aria-invalid` on the input) after a file that cannot be used.
 - `ui-token` outside a combobox: see [Labels](#labels-and-people). `ui-token--bad` for an address that is wrong.
 
 ## Choices
@@ -499,7 +501,7 @@ Need an icon that is missing? Draw it inline in your demo as `<svg class="ui-ico
 
 - A menu holds actions, a popover holds anything else. They find their place, close on Escape and outside, and give the focus back. `data-ui-align="end"` lines up the right edges; `data-ui-anchor="id"` lines up with something larger than the button, such as its `ui-btn-group`; `ui-popover--flush` has no padding.
 - Several buttons may share one menu or popover: it moves to the button that is pressed. When the content changes while it is open, it finds its place again.
-- The focus goes to the first control of a popover, or to what has `autofocus`. If that control pays or sends something, put `autofocus` on the popover itself.
+- The focus goes to the first control of a popover, or to the chosen one when that is a radio, option or link of a set, or to what has `autofocus`. If that control pays or sends something, put `autofocus` on the popover itself.
 - `ui-menu__end` is for a time, a price or a count at the end of an item. `data-words="invoice bill"` on an item adds words that its search finds.
 - Arrow keys, Home, End, first letter, submenus (right and left) all work. Listen with a plain `click` on the item.
 - `ui-menu--sheet` and `ui-popover--sheet` come up from the bottom on a phone. Use the first for menus with 4 or more actions, the second for a calendar or a small form.
@@ -571,7 +573,7 @@ input.oninput = () => { list.innerHTML = rows(input.value); nav.refresh(); };
 ```
 
 - First run: a picture, what belongs here, the one way to start. No results: say what was searched, offer to clear it, and no picture (a 24px icon at most).
-- Under 1 second show nothing, then a skeleton in the shape of what comes, and a progress bar with numbers above 10 seconds. `ui-progress--thick`, `--warn`, `--bad` for limits.
+- `ui-spinner--sm` stands in a line of help text. Under 1 second show nothing, then a skeleton in the shape of what comes, and a progress bar with numbers above 10 seconds. `ui-progress--thick`, `--warn`, `--bad` for limits.
 
 ## Talk and code
 
@@ -620,6 +622,7 @@ Each entry in `states` after the first opens with `?state=`, and must look diffe
 | `chart(figure, spec)` | |
 | `money(1234.5)`, `money(n, '')` | `$1,234.50`, with a real minus sign |
 | `date.today() .parse(text, from) .text(d) .iso(d) .fromIso(s) .addDays(d, n) .addMonths(d, n) .MONTHS .DAYS` | days, without the time zone traps |
+| `write(input, text)` | sets a field and keeps the browser's undo |
 | `say(text)` | read out by a screen reader |
 | `emit(el, type, detail)`, `enhance(el)` | your own event; set up markup outside the page body's reach (rarely needed) |
 | `state`, `setState(name)` | demo states |

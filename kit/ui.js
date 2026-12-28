@@ -190,6 +190,32 @@
   };
   const KEYS_LONG = { up: 'arrowup', down: 'arrowdown', left: 'arrowleft', right: 'arrowright' };
 
+  /* ---- a value written back while someone types: Ctrl+Z still brings back what they typed ---- */
+  /* A script that sets input.value empties the browser's own undo, so the texts before and after are kept here. */
+  const past = new WeakMap(); // input -> { list: its texts, at: which one it shows, stale: put back and not read yet }
+  const paintField = (i) => { if (i.matches('.ui-control > input')) paintClear(i); };
+  /** Sets a field to a tidier form of what was typed. */
+  function write(input, text) {
+    text = String(text ?? ''); const was = input.value; if (was === text) return;
+    const h = past.get(input) ?? { list: [], at: -1 }; past.set(input, h);
+    if (h.list[h.at] !== was) { h.list.length = h.at + 1; h.list.push(was); } else h.list.length = h.at + 1;
+    h.list.push(text); if (h.list.length > 40) h.list.shift(); h.at = h.list.length - 1; h.stale = false;
+    input.value = text; paintField(input);
+  }
+  /** The page has put something else there: nothing from before comes back. */
+  const fresh = (input) => past.set(input, { list: [input.value], at: 0 });
+  document.addEventListener('keydown', (e) => {
+    const i = e.target, h = past.get(i); if (!h || e.isComposing) return;
+    if (e.key === 'Enter' && h.stale) { h.stale = false; i.dispatchEvent(new Event('change', { bubbles: true })); return; }
+    if (e.altKey || !(mac ? e.metaKey : e.ctrlKey) || !/^[zy]$/i.test(e.key) || i.readOnly || i.disabled) return;
+    const to = h.at + (e.shiftKey || e.key.toLowerCase() === 'y' ? 1 : -1); if (h.list[h.at] !== i.value || !(to in h.list)) return; // typed since: the browser's own undo comes first
+    e.preventDefault(); e.stopPropagation(); h.at = to; h.stale = true; i.value = h.list[to]; paintField(i);
+    i.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: e.shiftKey || /y/i.test(e.key) ? 'historyRedo' : 'historyUndo' }));
+  }, true);
+  document.addEventListener('change', (e) => { const h = past.get(e.target); if (h) h.stale = false; }, true);
+  // The browser sends no change for a text that a script put there, but it has to be read.
+  document.addEventListener('blur', (e) => { const h = past.get(e.target); if (h?.stale) { h.stale = false; e.target.dispatchEvent(new Event('change', { bubbles: true })); } }, true);
+
   /* ---- focus after a redraw: the button that opened something is often drawn again while it is open ---- */
   const canFocus = (el) => !!el?.isConnected && el.getClientRects().length > 0 && !el.disabled && !el.closest('[inert]') && !behindModal(el);
   const lost = () => !document.activeElement || document.activeElement === document.body;
@@ -275,8 +301,16 @@
     pressed = new Map();
   };
 
+  const SET = '[role=radiogroup], [role=listbox], [role=menu], [role=tablist], [role=group], fieldset, ul, ol, nav, .ui-list';
+  /** The first control, or, when that is one of a set, the chosen one of that set. */
+  function firstOf(el) {
+    const f = $$(FOCUSABLE, el).find((x) => x.offsetParent); if (!f) return null;
+    if (f.matches('input[type="radio"]')) return $$('input[type="radio"]:checked', el).find((x) => x.name === f.name && x.form === f.form && canFocus(x)) ?? f;
+    const set = f.closest(SET), box = set && el.contains(set) ? set : f.parentElement;
+    return $$(':is([role=radio], [role=menuitemradio])[aria-checked=true], [role=option][aria-selected=true], :is(a, button)[aria-current]:not([aria-current=false])', box).find((x) => x.tagName === f.tagName && canFocus(x) && x.matches('a[href], button, [tabindex]')) ?? f;
+  }
   function focusFirst(el) {
-    const f = el.hasAttribute('autofocus') ? null : $('[autofocus]', el) ?? $$(FOCUSABLE, el).find((x) => x.offsetParent);
+    const f = el.hasAttribute('autofocus') ? null : $('[autofocus]', el) ?? firstOf(el);
     if (f) f.focus({ focusVisible: false }); else { el.tabIndex = -1; el.focus({ focusVisible: false }); }
   }
   on('click', '[data-ui-popover]', (e, by) => {
@@ -519,11 +553,11 @@
     const openList = () => { if (input.disabled || input.readOnly) return; filter(); show(list, box, { width: true, manual: true }); input.setAttribute('aria-expanded', true); place(list, box, { width: true }); nav.set(opts().find((o) => !o.hidden && chosen.some((c) => c.value === value(o)) && !multi) ?? nav.all()[0]); };
     const shut = () => { hide(list); input.setAttribute('aria-expanded', false); nav.set(null); };
     const draw = () => {
-      if (!multi) { input.value = chosen[0]?.label ?? ''; return; }
+      if (!multi) { write(input, chosen[0]?.label ?? ''); return; }
       $$('.ui-token', box).forEach((t) => t.remove()); input.value = '';
       for (const c of chosen) { const t = document.createElement('span'); t.className = 'ui-token'; t.innerHTML = `${escape(c.label)}<button type="button" aria-label="Remove ${escape(c.label)}">${icon('x', 'sm')}</button>`; $('button', t).onclick = (e) => { e.stopPropagation(); commit(chosen.filter((x) => x !== c)); input.focus(); }; input.before(t); }
     };
-    const commit = (next, quiet) => { chosen = next; typed = false; draw(); el.uiValue = multi ? chosen.map((c) => c.value) : chosen[0]?.value ?? null; if (isOpen(list)) { filter(); place(list, box, { width: true }); } if (!quiet) emit(el, 'ui:change', { value: el.uiValue, chosen }); };
+    const commit = (next, quiet) => { chosen = next; typed = false; el.uiUnread?.(false); draw(); el.uiValue = multi ? chosen.map((c) => c.value) : chosen[0]?.value ?? null; if (isOpen(list)) { filter(); place(list, box, { width: true }); } if (!quiet) emit(el, 'ui:change', { value: el.uiValue, chosen }); };
     function pick(o) {
       const c = { value: value(o), label: label(o), created: 'create' in o.dataset };
       if (!multi) { commit([c]); shut(); return; }
@@ -537,10 +571,12 @@
     }, true);
     box.addEventListener('click', (e) => { if (e.target.closest('.ui-token, [data-ui-clear]')) return; const was = isOpen(list); input.focus(); if (was && e.target !== input) shut(); else openList(); if (!multi) input.select(); });
     input.addEventListener('blur', () => {
-      if (!multi && typed) { const q = input.value.trim().toLowerCase(), o = opts().find((x) => label(x).toLowerCase() === q); commit(!q ? [] : o ? [{ value: value(o), label: label(o) }] : chosen, !!q && !o); }
+      const lone = !multi && typed && el.uiUnread && input.value.trim() && !opts().some((x) => label(x).toLowerCase() === input.value.trim().toLowerCase());
+      if (lone) { chosen = []; el.uiValue = null; el.uiUnread(true); emit(el, 'ui:change', { value: null, chosen, bad: true, text: input.value }); } // a time that cannot be read
+      else if (!multi && typed) { const q = input.value.trim().toLowerCase(), o = opts().find((x) => label(x).toLowerCase() === q); commit(!q ? [] : o ? [{ value: value(o), label: label(o) }] : chosen, !!q && !o); }
       if (multi) input.value = ''; typed = false; shut();
     });
-    el.uiSet = (values) => commit([].concat(values ?? []).map((v) => { const o = opts().find((x) => value(x) === v); return { value: v, label: o ? label(o) : v }; }), true);
+    el.uiSet = (values) => commit([].concat(values ?? []).map((v) => { const o = opts().find((x) => value(x) === v); return { value: v, label: o ? label(o) : v }; }), true) ?? fresh(input);
     el.uiRefresh = () => { filter(); if (isOpen(list)) { place(list, box, { width: true }); nav.refresh(); } };
     const start = opts().filter((o) => o.getAttribute('aria-selected') === 'true').map(value); if (start.length) el.uiSet(multi ? start : start[0]);
   }
@@ -620,18 +656,36 @@
     draw();
   }
 
-  /* Date box: <div class="ui-control" data-ui-date> with an input and a button. "range" takes two days. */
-  function dateField(el) {
-    const input = $('input', el), btn = $('button', el), range = el.dataset.uiDate === 'range', pop = document.createElement('div'), field = el.closest('.ui-field');
-    pop.className = 'ui-popover'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Choose a date'); btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', false);
-    const text = (v) => { const [a, b] = v.split('/').map(fromIso); return !a ? '' : !b || iso(a) === iso(b) ? dateText(a) : `${dateText(a, a.getFullYear() !== b.getFullYear())} – ${dateText(b)}`; };
-    let error;
-    const complain = (bad) => {
-      if (bad) input.setAttribute('aria-invalid', true); else input.removeAttribute('aria-invalid');
-      if (bad && !error && field) { error = document.createElement('p'); error.className = 'ui-error'; error.innerHTML = `${icon('alert', 'sm')}<span>Write it like ${dateText(today())}</span>`; field.append(error); input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), idOf(error, 'err')].filter(Boolean).join(' ')); }
+  /** Shows or hides "Write it like ..." under a field whose text cannot be read. */
+  function complainer(el, input, like, reads) {
+    const field = el.closest('.ui-field'); let error;
+    // It goes as soon as the text can be read: if it went on leaving the field, the button being pressed would jump away.
+    input.addEventListener('input', () => { if (input.uiBad && (!input.value.trim() || reads(input.value))) show(false); });
+    const show = (bad) => {
+      if (bad) input.setAttribute('aria-invalid', true); else if (error || input.uiBad) input.removeAttribute('aria-invalid');
+      input.uiBad = bad ? input.value : '';
+      if (bad && !error && field) { error = document.createElement('p'); error.className = 'ui-error'; error.innerHTML = `${icon('alert', 'sm')}<span>Write it like ${like}</span>`; field.append(error); input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), idOf(error, 'err')].filter(Boolean).join(' ')); }
       if (error) error.hidden = !bad;
     };
-    const set = (v, quiet) => { el.uiValue = v; input.value = text(v); complain(false); if (!quiet) emit(el, 'ui:change', { value: v }); };
+    return show;
+  }
+  // No form goes off while a date or time on the screen could not be read, whatever the page would fall back to.
+  addEventListener('submit', (e) => {
+    if (e.submitter?.matches('[formnovalidate], [data-ui-close]')) return;
+    const i = $$('[data-ui-date] input, [data-ui-time] input', e.target).find((x) => x.uiBad && x.uiBad === x.value && x.getClientRects().length); if (!i) return;
+    e.preventDefault(); e.stopImmediatePropagation(); i.setAttribute('aria-invalid', true); i.focus();
+  }, true);
+
+  /* Date box: <div class="ui-control" data-ui-date> with an input and a button. "range" takes two days. */
+  function dateField(el) {
+    const input = $('input', el), btn = $('button', el), range = el.dataset.uiDate === 'range', pop = document.createElement('div');
+    pop.className = 'ui-popover'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Choose a date'); btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', false);
+    const text = (v) => { const [a, b] = v.split('/').map(fromIso); return !a ? '' : !b || iso(a) === iso(b) ? dateText(a) : `${dateText(a, a.getFullYear() !== b.getFullYear())} – ${dateText(b)}`; };
+    const parts = (t) => (range ? t.split(/\s+(?:to|–|-)\s+|\s*–\s*/) : [t]), days = (t) => parts(t).map((p) => parseDate(p, input.dataset.min));
+    const mark = complainer(el, input, dateText(today()), (t) => days(t).every(Boolean)), complain = (bad) => { mark(bad); if (!bad) input.removeAttribute('aria-invalid'); };
+    const set = (v, quiet) => { el.uiValue = v; if (quiet) { input.value = text(v); fresh(input); } else write(input, text(v)); complain(false); if (!quiet) emit(el, 'ui:change', { value: v }); };
+    // The text stays, but the day chosen before does not: a form must never save a day that is not on the screen.
+    const unread = () => { el.uiValue = ''; complain(true); emit(el, 'ui:change', { value: '', bad: true, text: input.value }); };
     btn.addEventListener('click', (e) => toggleBy(pop, btn, e, () => {
       if (!pop.firstChild) { document.body.append(pop); const c = document.createElement('div'); c.className = 'ui-cal'; Object.assign(c.dataset, { uiCalendar: '', value: el.uiValue ?? '', mode: range ? 'range' : 'day', months: range && innerWidth > 640 ? 2 : 1 }); for (const k of ['min', 'max', 'disabled']) if (input.dataset[k]) c.dataset[k] = input.dataset[k]; pop.append(c); enhance(c); c.addEventListener('ui:change', (x) => { x.stopPropagation(); if (x.detail.done) { set(range ? x.detail.value : x.detail.from); hide(pop); btn.focus(); } }); }
       else pop.firstChild.uiSet(el.uiValue);
@@ -640,7 +694,7 @@
     pop.addEventListener('toggle', (e) => e.newState === 'closed' && btn.setAttribute('aria-expanded', false));
     input.addEventListener('change', () => {
       const parts = range ? input.value.split(/\s+(?:to|–|-)\s+|\s*–\s*/) : [input.value], d = parts.map((p) => parseDate(p, input.dataset.min));
-      if (!input.value.trim()) return set(''); if (d.some((x) => !x)) return complain(true);
+      if (!input.value.trim()) return set(''); if (d.some((x) => !x)) return unread();
       if (range && parts.length === 2 && !/\d{4}/.test(parts[0])) d[0] = day(d[1].getFullYear(), d[0].getMonth(), d[0].getDate());
       set(d.sort((a, b) => a - b).map(iso).join('/'));
     });
@@ -653,7 +707,8 @@
   function timeField(el) {
     const input = $('input', el), list = $('[role="listbox"]', el), step = +el.dataset.uiTime || 30, [a, b] = [el.dataset.min, el.dataset.max].map((x) => (x ? parseTime(x) : null));
     list.innerHTML = ''; for (let m = a ?? 0; m <= (b ?? 1439); m += step) list.insertAdjacentHTML('beforeend', `<div class="ui-option" role="option">${timeText(m)}</div>`);
-    input.addEventListener('blur', () => { const m = parseTime(input.value); if (m !== null && timeText(m) !== input.value) { input.value = timeText(m); if (![...list.children].some((o) => o.textContent === input.value)) list.insertAdjacentHTML('beforeend', `<div class="ui-option" role="option" data-value="${input.value}">${input.value}</div>`); } });
+    el.uiUnread = complainer(el, input, timeText(a ?? 570), (t) => parseTime(t) !== null);
+    for (const type of ['change', 'blur']) input.addEventListener(type, () => { const m = parseTime(input.value); if (m !== null && (timeText(m) !== input.value || type === 'blur')) { write(input, timeText(m)); if (![...list.children].some((o) => o.textContent === input.value)) list.insertAdjacentHTML('beforeend', `<div class="ui-option" role="option" data-value="${input.value}">${input.value}</div>`); } });
     combo(el); if (input.dataset.value) el.uiSet(input.dataset.value);
   }
 
@@ -679,7 +734,7 @@
   on('dragover', '.ui-drop', drag(true)); on('dragleave', '.ui-drop', drag(false));
   on('drop', '.ui-drop', (e, d) => { drag(false)(e, d); if (e.dataTransfer.files.length) emit(d, 'ui:files', { files: [...e.dataTransfer.files] }); });
   on('change', '.ui-drop input[type="file"]', (e, i) => { emit(i.closest('.ui-drop'), 'ui:files', { files: [...i.files] }); i.value = ''; });
-  on('click', '[data-ui-clear]', (e, b) => { const i = b.closest('.ui-control').querySelector('input'); i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); i.focus(); });
+  on('click', '[data-ui-clear]', (e, b) => { const i = b.closest('.ui-control').querySelector('input'); write(i, ''); i.dispatchEvent(new Event('input', { bubbles: true })); i.focus(); });
   const paintClear = (i) => { const b = i.closest('.ui-control')?.querySelector('[data-ui-clear]'); if (b) b.hidden = !i.value; };
   on('input', '.ui-control input', (e, i) => paintClear(i));
   const dirty = (f, is) => { const bar = byId(f.dataset.uiDirty); if (bar) bar.hidden = !is; };
@@ -852,7 +907,7 @@
   function setState(name) { api.state = name; $$('[data-ui-when]').forEach((el) => { el.hidden = !el.dataset.uiWhen.split(' ').includes(name); }); emit(document, 'ui:state', { state: name }); }
 
   const api = window.ui = { icon, art, icons: Object.keys(ICONS), escape, mark, matches, keyText, isKey, open, close, show, hide, place, listbox, chart, toast, emit, say, enhance, setState, state: params.get('state') || 'default',
-    date: { today, parse: parseDate, text: dateText, iso, fromIso, addDays, addMonths, MONTHS, DAYS }, money: (n, sign = '$') => `${n < 0 ? '−' : ''}${sign}${Math.abs(n).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` };
+    write, date: { today, parse: parseDate, text: dateText, iso, fromIso, addDays, addMonths, MONTHS, DAYS }, money: (n, sign = '$') => `${n < 0 ? '−' : ''}${sign}${Math.abs(n).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` };
 
   function start() {
     const box = document.createElement('div'); box.hidden = true;
