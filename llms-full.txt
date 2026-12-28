@@ -1,0 +1,35 @@
+# Handfeel
+
+> An open library of 1 working UI components for 14 form factors, from watches to flight panels. Every component is one self-contained HTML file with a record of where the pattern came from and how it feels to use.
+
+Paths are relative to this file. For a component at PATH: PATH/component.json has the metadata, PATH/index.html the working demo (copy what is between the handfeel:component markers), PATH/review.json the user test.
+
+---
+
+## Crown Value Scrubber (crown-value-scrubber)
+
+Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one.
+
+A large numeral rolls like an odometer while a drum of ticks turns beside the crown. Each detent is sticky, so the value lingers on a stop and hurries between stops. Turning faster raises the gain up to a ceiling, and letting go of a hard spin glides to the next multiple of 2.5 kg. The previous value stays marked on the drum, so progress reads at a glance.
+
+- Path: components/watch/crown-value-scrubber
+- Form factors: watch. Category: input. Domains: fitness. Styles: native-ios, minimal. Input: crown, drag, tap, long-press, keyboard.
+- Origin: sourced
+- Source: Digital Crown (https://developer.apple.com/design/human-interface-guidelines/digital-crown). watchOS pickers change the displayed value as the crown turns, with haptic detents as it moves. The guidance asks for visible feedback on every turn, for change that follows the speed of the turn without becoming too fast to select from, and for a touch equivalent.
+- Source: digitalCrownRotation(detent:from:through:by:sensitivity:isContinuous:isHapticFeedbackEnabled:onChange:onIdle:) (https://developer.apple.com/documentation/swiftui/view/digitalcrownrotation(detent:from:through:by:sensitivity:iscontinuous:ishapticfeedbackenabled:onchange:onidle:)). The system API settles a value on multiples of a stride, reports offset and velocity while the crown turns, and signals when it goes idle. This demo rebuilds that detent, velocity and idle model.
+
+Use it when:
+- Setting one number from a range of roughly 20 to 200 steps on a watch
+- The likely value is close to a known one, such as last time's weight, dose or temperature
+- Fingers are wet, gloved or tired and a finger would cover the number
+
+Avoid it when:
+- Fewer than about seven options: show them as buttons or a short list
+- Entering an exact arbitrary number such as a code: use a keypad or dictation
+- The screen also scrolls: the crown can only do one of the two jobs
+
+Accessibility: The dial is a focusable vertical slider with a spoken value (24.5 kilograms, 2 over last time), arrow keys, Page Up/Down and Home/End. Plus and minus buttons give a path without crown or drag. When the dial is not focused, the value is announced once the crown rests. With reduced motion the number changes at once, with no roll, glide or kick. Known gaps: the undo offer disappears after 8 seconds, and there is no haptic feedback on the web except vibration on some Android phones during touch.
+
+Native: watchOS: digitalCrownRotation(detent:from:through:by:sensitivity:) with .low sensitivity, velocity from DigitalCrownEvent and landing logic in onIdle. Keep the system haptics. Wear OS: Modifier.rotaryScrollable with a snap behaviour, or onRotaryScrollEvent for a custom value. Draw the drum in Canvas in both.
+
+Not user-tested yet.

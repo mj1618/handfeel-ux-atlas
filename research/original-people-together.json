@@ -1,0 +1,931 @@
+{
+  "territory": "original-people-together",
+  "candidates": [
+    {
+      "id": "blind-pot",
+      "name": "Blind Pot",
+      "origin": "original",
+      "summary": "Pass one phone round to chip in for a gift: amounts show only under your finger, and the group only learns if it is covered.",
+      "description": "Each person sets the most they would happily give. The figure is on screen only while a finger is down, so nobody nearby can read it once you let go. When everyone has had a turn the pot says covered or not yet, never who gave what. Anything over the target is scaled back, so everyone pays the same share of their own ceiling.",
+      "formFactors": [
+        "phone"
+      ],
+      "category": "commerce",
+      "domains": [
+        "finance",
+        "social"
+      ],
+      "styles": [
+        "playful",
+        "organic"
+      ],
+      "interactions": [
+        "long-press",
+        "drag",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "anonymous group gift",
+        "whip-round",
+        "office collection",
+        "private contribution slider",
+        "pass the phone pot"
+      ],
+      "tags": [
+        "pass-and-play",
+        "privacy",
+        "hold-to-reveal",
+        "shared-device",
+        "group-payment"
+      ],
+      "sources": [
+        {
+          "title": "Are group contributions to the gift card anonymous?",
+          "url": "https://groupgreeting.freshdesk.com/support/solutions/articles/63000273437-are-group-contributions-to-the-gift-card-anonymous-",
+          "product": "GroupGreeting",
+          "publisher": "GroupGreeting",
+          "howUsed": "Hides each individual gift card contribution from everyone, including the card creator, while the creator can see who contributed and the running total.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: five colleagues, one leaving gift, and someone says 'so what is everyone putting in?'. The first number spoken becomes the price, and the person having a tight month pays it. Hypothesis: if you state a private ceiling instead of a public payment, and any surplus flows back in proportion, there is no anchor to match and no penalty for being generous. Making the number exist only under your finger lets privacy be felt, not promised. Closest prior art: group card and collection services that hide individual amounts (GroupGreeting is one), which work through separate links and keep the surplus. We found none that takes ceilings and scales them back, though one search is not proof. Could fail because the proportional maths needs a sentence of trust, because a group of two can always work out the other amount, and because a second lap may itself feel like pressure.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "A small group in one room is splitting a cost that should not be split evenly",
+        "People have different means and a spoken first number would anchor the rest",
+        "You need a yes or no on whether a target is reachable before anyone pays"
+      ],
+      "whenNotToUse": [
+        "Two people: the total gives the other amount away",
+        "Everyone owes a fixed share, such as an itemised bill",
+        "Anyone needs an audit trail of who paid what"
+      ],
+      "a11y": "The hold pad is a slider with a name; Space held reveals the value and arrows change it. A latch option replaces holding for people who cannot sustain a press. The amount is spoken only while revealed. Gap: a screen reader without headphones breaks the privacy, so the turn screen says so.",
+      "controls": [
+        {
+          "input": "Press and hold the coin pad",
+          "does": "Reveals your amount; release hides it"
+        },
+        {
+          "input": "Drag up or down while holding",
+          "does": "Changes your ceiling in 5 dollar steps, slow drag for 1 dollar"
+        },
+        {
+          "input": "Space held + Up/Down",
+          "does": "Same, from the keyboard"
+        },
+        {
+          "input": "Drop it in / Enter",
+          "does": "Locks your ceiling and closes the shutter for the next person"
+        }
+      ],
+      "simulates": "One person plays all five turns. No payment is taken.",
+      "portingNotes": "SwiftUI: DragGesture(minimumDistance: 0) with @GestureState so the value hides on cancel as well as on end. Compose: awaitEachGesture with pointerInput. Mark the value privacy-sensitive and block screenshots and app-switcher snapshots.",
+      "tasks": [
+        "Set your ceiling to 35 dollars and pass the phone on",
+        "Let go halfway through and check that the amount cannot be read",
+        "Finish all five turns and find out what you personally will pay",
+        "Make the pot fall short, then run a second lap"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: the staff of Marlow Street Library want to send Ines off with a weekend pottery course, target 180 dollars. Turns: Tomas, Priya, Wen, Odile, Sam. States: (1) Shutter: 'Pass to Priya', a closed ceramic lid fills the lower two thirds, with five small clay beads at the top that show turns done. (2) Priya presses the lid: it opens around the finger in 180ms and a large number appears ABOVE the thumb so the hand does not cover it. Vertical drag changes the value, about 14px per 5 dollars, with 1 dollar steps when pointer speed is under 60px per second, soft detents and a tiny scale tick on each step. Range 0 to 120; zero is allowed and worded kindly ('Sitting this one out'). (3) Release or pointercancel: the lid closes in 90ms, faster than it opened, and the number is removed from the DOM, not just hidden. The value is remembered so the next hold resumes there. (4) 'Drop it in' appears only after a first hold; the coin that falls is identical for every amount, so its size and sound leak nothing. One undo until the phone is passed. (5) Result: the pot glazes over and reads 'Covered', or 'Not there yet' without giving the shortfall. A second lap restores each ceiling privately and lets people raise it or leave it; after two laps suggest a cheaper gift. Maths: pays = ceiling * target / sum of ceilings, rounded to cents by largest remainder so the total is exact. With 60, 25, 50, 40 and 45 the sum is 220, so everyone pays 81.8 percent of their ceiling (25 becomes 20.45). Each person holds their own bead on the result screen to see only their figure. Edge cases: all zeros, exact match, one ceiling above the whole target, a phone call or tab blur mid-hold (close the lid at once), a second finger on the pad (ignore). Explain the rule in one line on the first turn: 'Say the most you would happily give. You will never pay more, and often less.' Preview: loop hold, drag, release, coin drop. Reduced motion: lid crossfades."
+    },
+    {
+      "id": "zipper-list",
+      "name": "Zipper List",
+      "origin": "original",
+      "summary": "Two people shop one list from opposite ends; each tick closes your side of the zip until you meet in the middle.",
+      "description": "The list follows the order of the aisles. You work from the top and your partner from the bottom, and each finished item pulls that side of a zip closed. Nobody has to divide the list, because the split is simply wherever you meet. Skipped items stay as open teeth and get handed to whoever is closer.",
+      "formFactors": [
+        "phone"
+      ],
+      "category": "collaboration",
+      "domains": [
+        "food",
+        "retail",
+        "productivity"
+      ],
+      "styles": [
+        "playful",
+        "minimal"
+      ],
+      "interactions": [
+        "swipe",
+        "tap",
+        "keyboard",
+        "glance"
+      ],
+      "aka": [
+        "shared grocery list",
+        "two-ended checklist",
+        "split shopping list",
+        "meet in the middle list",
+        "tag team checklist"
+      ],
+      "tags": [
+        "one-handed",
+        "real-time",
+        "no-assignment",
+        "presence",
+        "couples"
+      ],
+      "sources": [
+        {
+          "title": "Shared Grocery List Organizer",
+          "url": "https://apps.apple.com/app/id771220733",
+          "product": "Shared Grocery List Organizer",
+          "publisher": "Product Growth LLC",
+          "howUsed": "Syncs one list between people, arranges it by aisle, and suggests splitting up and marking items off so the list shows what is left.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: two of you, one supermarket, twenty minutes until pickup. Someone says 'you do that half', and you still meet at the yoghurt holding two tubs each. Hypothesis: a list sorted by aisle already contains a fair split if both people eat it from opposite ends, because a slow shopper simply meets the other one sooner. The single shrinking gap replaces assignment, chat and guesswork. It borrows from real-time shared lists and aisle sorting, both common (the listing we opened even suggests splitting up), and from two-ended work queues. We found no list that treats the two ends as the assignment. Could fail when the aisle order is wrong for the shop, when somebody naturally wanders, or when one end holds all the heavy or slow counters.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Two people share an ordered run of small tasks in one place",
+        "The split should adapt to who is faster",
+        "A quick look must answer: how much is left, and where will we meet?"
+      ],
+      "whenNotToUse": [
+        "Three or more helpers",
+        "Items need particular people or skills",
+        "The order of the list means nothing physically"
+      ],
+      "a11y": "Each row is a list item with real Got it and Skip buttons, so swiping is never required. Partner progress is announced politely and batched. Sides differ by tooth shape and label as well as colour. Gap: the zip metaphor itself is visual only.",
+      "controls": [
+        {
+          "input": "Swipe right on your current item, or tap Got it",
+          "does": "Closes one tooth on your side"
+        },
+        {
+          "input": "Swipe left, or tap Skip",
+          "does": "Leaves an open tooth to resolve later"
+        },
+        {
+          "input": "Up/Down, Enter, S",
+          "does": "Move between your items, tick, skip"
+        },
+        {
+          "input": "Undo / U",
+          "does": "Reopens your last tooth"
+        }
+      ],
+      "simulates": "The partner is simulated, ticking an item every 4 to 8 seconds and sometimes skipping one.",
+      "portingNotes": "Model as an ordered list plus two cursors and a set of gaps; sync with a CRDT or a last-writer-wins map per item so offline aisles are safe. SwiftUI swipeActions, Compose SwipeToDismissBox, Live Activity for the remaining gap.",
+      "tasks": [
+        "Tick off your next three items",
+        "Skip something that is out of stock and later resolve it",
+        "Work out where in the shop you will meet your partner",
+        "Undo a mistaken tick"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: Saturday shop at Fennimore's, 18 items in aisle order. You start at Fruit and veg, Noor starts at Freezer. Items: lemons x4, fennel, flat parsley, sourdough, tortillas, chickpeas x3, tahini, passata, rigatoni, olive oil, oat milk, feta, thick yoghurt, eggs, chicken thighs, dish soap, peas, mango sorbet. Layout: a vertical zip runs down the centre-left as SVG teeth, one pair per item, with rows to its right. Closed teeth above are yours in the accent, closed teeth below are Noor's in accent-2, and the open stretch between is the remaining work, always kept in the middle of the screen. Your current item is a tall 88px row at the top edge of the gap; Noor's current item is a slim row at the bottom edge with her initial and 'Noor is on this'. Finished rows compress to 14px stubs so the gap visibly shrinks. Physics: a swipe pulls the slider with the finger at 1:1, the teeth mesh progressively, commit past 40 percent or 500px per second, then a 220ms snap and a one-pixel recoil. A cancelled swipe unmeshes. The partner's side moves with the same motion but slower and never scrolls the list under your finger: queue remote changes while a pointer is down. Soft claim: the item at each edge is reserved for that person; if both reach the final item it shows both names and the first tick wins, the other phone reads 'Noor got it'. Skips leave an open tooth with a notch marker; when the gap reaches zero, open teeth pop out as a short 'Loose teeth' list, each given to the nearer person with a 'swap' button. When 3 items are left, show 'Meet by the dairy, aisle 5'. End: the slider clicks shut, '18 items, 11 minutes, you 10, Noor 8' with no winner language. Edge cases: Noor offline ('Last heard 2 min ago', her edge goes dashed and you may cross into it), adding an item mid-shop inserts at the right aisle, even into a closed stretch, where it opens a tooth. Preview: both ends zip toward each other, then loop."
+    },
+    {
+      "id": "take-away-table",
+      "name": "Take-Away Table",
+      "origin": "original",
+      "summary": "Lay the foldable flat between two people and take turns sweeping dinner ideas off your own edge until one is left.",
+      "description": "Seven plates sit along the fold. You take turns flicking away the ones you do not want, two, two, one, one, and the last plate wins. Plates turn to face whoever is choosing, and one save each protects a favourite. The person with the last cut alternates from night to night.",
+      "formFactors": [
+        "foldable",
+        "tablet"
+      ],
+      "category": "selection",
+      "domains": [
+        "food",
+        "social"
+      ],
+      "styles": [
+        "playful",
+        "paper"
+      ],
+      "interactions": [
+        "drag",
+        "swipe",
+        "long-press",
+        "keyboard"
+      ],
+      "aka": [
+        "dinner decider",
+        "couples decision maker",
+        "elimination picker",
+        "5-3-1 method",
+        "face to face picker"
+      ],
+      "tags": [
+        "two-sided",
+        "tabletop",
+        "turn-taking",
+        "shared-device",
+        "elimination"
+      ],
+      "sources": [],
+      "inspiration": "Moment: 'what do you feel like?' 'I don't mind.' Fifteen minutes later nobody has eaten and somebody does mind. Hypothesis: people who cannot name what they want can instantly name what they do not. Taking options away on a shared surface is quick, a bit cheeky and leaves both with fingerprints on the result. A flat foldable has a natural border, so each side gets an edge, a turn and equal reach. Closest prior art: the 5-3-1 rule, where one person lists five, the other cuts to three and the first picks, plus swipe-to-match food apps and tabletop pass-and-play games. We saw 5-3-1 described in search results but the articles would not open, so none is listed as a source. The changes here are the matching cuts, the save, the two-way orientation and the rotating last cut. Could fail if the seven starters are bad, if vetoing a partner's favourite stings, or if one person games the last cut.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Two people sit opposite each other with a short list of acceptable options",
+        "Neither has a strong first choice",
+        "The act of deciding should take under a minute and feel light"
+      ],
+      "whenNotToUse": [
+        "Options need careful comparison of price or detail",
+        "The people are not in the same place",
+        "One person has a hard constraint such as an allergy: filter those out first"
+      ],
+      "a11y": "Every plate is a button with Remove and Save actions, and turn changes are announced with the count left. Text flips fully upright for the active side. Gap: a screen reader has no idea which side of the table its user is on, so names are always spoken.",
+      "controls": [
+        {
+          "input": "Drag or flick a plate off your edge",
+          "does": "Removes it"
+        },
+        {
+          "input": "Long-press a plate",
+          "does": "Uses your one save, so it cannot be removed"
+        },
+        {
+          "input": "Left/Right, Delete, S",
+          "does": "Choose a plate, remove it, save it"
+        },
+        {
+          "input": "Hold both pads together",
+          "does": "Seals the final choice"
+        }
+      ],
+      "simulates": "One tester plays both sides. With a mouse each pad latches for three seconds so one pointer can press both.",
+      "portingNotes": "Android: WindowInfoTracker FoldingFeature for hinge bounds, and rotate the far pane 180 degrees. Track pointers by id and assign each to a side by its starting half. On a slab tablet draw the fold as a line.",
+      "tasks": [
+        "Play a full round as both people and reach one dinner",
+        "Protect a dish with a save and try to remove it anyway",
+        "Take back a removal before the other person starts",
+        "Seal the result from both sides"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: Rae and Jonah, Thursday, 7:10 pm. Plates: green curry, leftover lasagne, dumplings from Little Lantern, omelettes, fish tacos, ramen, 'just toast'. Viewport 720x800 with a horizontal fold at y=400 drawn as a faint shadow; the bottom half belongs to Rae and the top half to Jonah, whose text is rotated 180 degrees. Plates are 112px circles with simple original line drawings, spread in a loose arc over the fold. Turn pattern 2-2-1-1 leaves one. The active half brightens, and plates rotate to face that person together in 350ms, staggered 25ms. Physics: a plate has mass; it tracks the pointer 1:1, tilts slightly with velocity, and on release coasts with friction 0.94 per frame. If its centre crosses the active person's outer edge it is gone, otherwise it slides back to its slot on a spring (stiffness 220, damping 22). Dragging toward the other person's edge is blocked by rising resistance at the fold: you can only take away on your own side, so nobody shoves a rejection at the other. Removed plates peek 22px over the edge like washing-up and can be pulled back until the other person touches a plate. Save: a 450ms long-press lifts a cloche over the plate with a small ring to show progress; later attempts to drag it make it rattle and refuse. Each side has one save, and it does not use up a turn. If saves block every legal move, say so and lift the older save. With two plates left the last cutter's side shows 'Your last cut' plainly. Final plate slides to the fold, grows to 200px and turns slowly so both can read it; two 72px pads appear, both held for 700ms fills a ring from each side and seals 'Fish tacos'. Then one line: 'Next time Jonah gets the last cut.' Include 'Put them all back' and an 'Add your own' plate, limited to one swap per side before play. Turn timer: none. Preview: an autoplayed round at an easy pace."
+    },
+    {
+      "id": "bedtime-pact-rail",
+      "name": "Bedtime Pact Rail",
+      "origin": "original",
+      "summary": "Before the show starts, parent and child move two markers along real story breaks until they agree where tonight ends.",
+      "description": "The rail is marked with places the story naturally rests, not with minutes. The child's star starts late, the parent's moon starts early, and they take turns moving closer until the markers meet. Playback then ends on that beat and shows the next thing the child chose, with no autoplay.",
+      "formFactors": [
+        "tv"
+      ],
+      "category": "media",
+      "domains": [
+        "kids",
+        "video",
+        "wellbeing"
+      ],
+      "styles": [
+        "playful"
+      ],
+      "interactions": [
+        "dpad",
+        "keyboard",
+        "tap",
+        "glance"
+      ],
+      "aka": [
+        "kids TV stopping point",
+        "screen time agreement",
+        "sleep timer for children",
+        "end after this scene",
+        "viewing limit negotiation"
+      ],
+      "tags": [
+        "10-foot",
+        "negotiation",
+        "natural-breaks",
+        "no-autoplay",
+        "parent-and-child"
+      ],
+      "sources": [
+        {
+          "title": "Coco's Videos: An Empirical Investigation of Video-Player Design Features and Children's Media Use",
+          "url": "https://faculty.washington.edu/alexisr/CocosVideos.pdf",
+          "product": "Coco's Videos (research prototype)",
+          "publisher": "CHI 2018, University of Washington",
+          "howUsed": "Preschoolers plan a playlist first, get a warning one minute before it ends, then see a screen showing their next activity. In a three-week study in 24 homes, autoplaying extra videos extended viewing and reduced self-regulation, while a lock-out did not reduce viewing time.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: ten minutes before bath, a timer goes off in the middle of the chase scene and everyone cries, including the adult. Hypothesis: the fight is about being cut off and being overruled, not about minutes. If a child bargains for the end point beforehand, sees it on screen all along, and it falls where the story breathes, stopping becomes a promise they made. It borrows the plan-first idea from Coco's Videos, linked in sources, and chapter markers from ordinary players. What is new here is the two-marker negotiation over story breaks. Could fail with a very tired four-year-old, when scene breaks are far apart, or when the borrowed scene becomes a nightly habit.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "A child and an adult start a viewing session together",
+        "The content has reliable scene or episode markers",
+        "The household wants agreement rather than a lock"
+      ],
+      "whenNotToUse": [
+        "Live television or sport",
+        "A hard limit is needed when no adult is there",
+        "Children too young to follow taking turns"
+      ],
+      "a11y": "Markers differ in shape as well as colour, each step names the story moment aloud, and all text is 24px or larger. Time to stop is available in minutes for adults. Gap: a child who cannot yet read needs the spoken labels, which the demo shows as captions only.",
+      "controls": [
+        {
+          "input": "Left / Right",
+          "does": "Moves the active marker one story break"
+        },
+        {
+          "input": "Enter",
+          "does": "Ends your turn; when the markers touch, seals the pact"
+        },
+        {
+          "input": "Escape",
+          "does": "Back one step, or opens the pact while watching"
+        },
+        {
+          "input": "Down, then Enter",
+          "does": "Borrows one scene from tomorrow, once per night"
+        }
+      ],
+      "simulates": "Arrow keys are the remote. The show is an animated original scene, and its 38 minutes run in about 50 seconds.",
+      "portingNotes": "Needs scene-break metadata: chapter markers, or ad-break cue points reused as resting places. tvOS: focus engine with a custom focusable rail. Android TV: Compose for TV with a Media3 player message at the agreed position.",
+      "tasks": [
+        "As parent and child, agree on a place to stop",
+        "Find how long is left while the show is playing",
+        "Borrow one extra scene and see what it costs tomorrow",
+        "Reach the end and see what happens next"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: Wren, 6, and her dad want 'Pocket Harbour', a gentle series about a tugboat called Biscuit. Tonight's rail holds two episodes, 38 minutes, nine story breaks: 'Biscuit finds the bell', 'The fog comes in', 'Everyone is home', and so on. Screen: the still scene fills the background, with the rail across the lower third, 1100px wide. Notches are little buoys spaced by true time; the focused one grows and shows its name at 32px and '14 min, ends 7:22' at 24px. Star (child) starts at the last notch, moon (parent) at the second. The stretch between them is hatched and labelled 'still to agree'. Turns alternate. On your turn you may move one or two notches toward the other marker, or stay put once; staying twice in a row is not offered, so it always converges in under 60 seconds. Moving feels like a boat bobbing to the next buoy: 260ms ease with a 4px dip. When they share a notch the star tucks inside the moon and both press Enter: child first, then parent, each filling half a ring. Next the child picks what happens after from three big cards: bath with boats, the dinosaur book, or toast. Playback: the rail shrinks to a 6px line at the bottom with the pact marker and a tiny boat for progress; it swells for 3 seconds at the break before the last one with 'One more bit, then bath with boats'. At the pact the scene completes, the picture dims over 1.6 seconds and the chosen card takes the screen. No countdown, no next episode tile. Borrow: once a night, moves the pact one notch on and plainly takes one from tomorrow's rail, whose last buoy visibly drifts off. Edge cases: the show is paused for a loo break (pact holds, clock time updates), both start on the same notch, a long gap over 12 minutes gets a halfway pause marker labelled as such, and the parent can end early only by opening the pact, which logs 'Dad changed the plan'. Preview: markers approach, meet, and loop."
+    },
+    {
+      "id": "teach-back-handover",
+      "name": "Teach-Back Handover",
+      "origin": "original",
+      "summary": "A carer finishing a shift hands over a page; the next one fills the blanks from memory before the shift changes hands.",
+      "description": "The incoming carer reads the page, then the facts that matter lift out and leave gaps to fill. A match inks in. A mismatch shows both versions side by side and asks the two people to talk. The outgoing carer stays on duty until every critical line is settled.",
+      "formFactors": [
+        "eink",
+        "tablet"
+      ],
+      "category": "collaboration",
+      "domains": [
+        "health",
+        "wellbeing"
+      ],
+      "styles": [
+        "paper",
+        "editorial"
+      ],
+      "interactions": [
+        "tap",
+        "stylus",
+        "keyboard"
+      ],
+      "aka": [
+        "shift handover",
+        "care handoff sheet",
+        "read-back checklist",
+        "closed-loop communication",
+        "carer notes"
+      ],
+      "tags": [
+        "caregiving",
+        "error-catching",
+        "two-person",
+        "no-animation",
+        "shift-change"
+      ],
+      "sources": [],
+      "inspiration": "Moment: 2 pm in Nell's kitchen. One carer has her coat on, the other nods along, and at six nobody is sure whether the tablets were at noon or at two. Hypothesis: a tick that says 'I have read this' records politeness, while recalling the fact records transfer. Blanks aimed only at the dangerous details cost under a minute and catch the slip while both people are still in the room. It borrows from read-back and teach-back in clinical handover, including the 'synthesis by receiver' step of I-PASS; we read about those in search summaries, but the pages would not open, so none is listed as a source. We did not find this recall-the-blank format in a digital handover tool, from a brief search. Could fail by feeling like a test, by being rushed through with guesses, or by checking the wrong facts. A layout idea, not a medical device.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Responsibility for a person or process passes between two people who are both present",
+        "A few details are dangerous to get wrong",
+        "The record will be reread later in the shift"
+      ],
+      "whenNotToUse": [
+        "There is no overlap between shifts",
+        "Emergencies, where speaking face to face is faster",
+        "Long records where nobody has chosen the critical facts"
+      ],
+      "a11y": "Pure black on white by default, 20px text, and no meaning carried by grey alone. Each blank is a labelled button that opens a radio group, and mismatches are announced with both values. Gap: recall is unfair to people with memory difficulties, so a visible Look again returns to the page without penalty.",
+      "controls": [
+        {
+          "input": "Tap a blank",
+          "does": "Opens four possible answers in place"
+        },
+        {
+          "input": "Tap or circle an answer",
+          "does": "Fills the blank"
+        },
+        {
+          "input": "Tab, 1 to 4, Enter",
+          "does": "Move between blanks, choose, confirm"
+        },
+        {
+          "input": "Look again",
+          "does": "Returns to the full page; the blank is marked as re-read"
+        }
+      ],
+      "simulates": "E-paper refresh is imitated with a brief inverted flash on page changes and instant partial updates elsewhere. Any pointer stands in for the stylus.",
+      "portingNotes": "On e-ink use partial refresh for fills and one full refresh per page. Store each answer with the time and both names. Any clinical use needs proper safety review.",
+      "tasks": [
+        "Read the page and complete every blank",
+        "Get one wrong on purpose and settle it",
+        "Leave a question open for the outgoing carer",
+        "Find out who is responsible for Nell at this moment"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: Nell Abara-Finch, 84, at home. Grace is leaving at 14:00 and Tobi is arriving. Page one, 'Grace's page', six short lines in a warm human voice: 'Pain tablets went down at 12:15, so nothing more before 16:15.' 'She is steady with the frame but not on the back step.' 'Lunch was half a bowl of soup. Try the custard at four.' 'Left hearing aid is in the blue dish, charging.' 'Her sister Bea rings at five. She will want to talk.' 'She was cross about the shower. Leave it until tomorrow.' Three lines are critical, set by Grace with a heavy underline: next tablet time, back step, custard at four. Header always states 'On duty: Grace' in large type. Flow: Read, then 'Ready, take it away', a 120ms invert flash, and the same page with six blanks at the same positions so spatial memory helps. Tapping a blank opens a ruled strip directly under the line with four plausible answers, for example 12:15, 14:15, 16:15, 18:15: the wrong ones are the likely confusions, not jokes. A match prints in heavier ink with a small pen tick. A mismatch never says wrong: the line splits in two, 'Grace wrote 16:15' and 'You have 14:15', with 'We talked, keep 16:15' and 'Change it, it was 14:15'. Changing the original needs Grace's initials. Non-critical blanks can be left as an open question with a margin mark. The footer counts 'Critical: 2 of 3 settled'. Once it reaches three, two signature boxes unlock: the stylus draws real strokes, with pressure mapped to width, and a typed-initials alternative. Only after both sign does the header change to 'On duty: Tobi, since 14:03'. Afterwards the page remains as a working note, and re-read or corrected lines keep a margin mark because those are the ones to watch. No animation, no scrolling: use page turns. Touch targets 48px or more, with 600x800 portrait. Shuffle answers once per session. Edge cases: Tobi signs too early (state exactly what is missing), Grace has already left (switch to 'phone Grace', critical lines remain open and flagged), and repeated guessing (two misses on one line asks for a conversation and stops offering choices). Preview: static page with one mismatch open, no loop, in keeping with e-paper."
+    },
+    {
+      "id": "needs-along-route",
+      "name": "Needs Along the Route",
+      "origin": "original",
+      "summary": "Everyone in the car says what they need and how long they can wait; slide along the road to find the stop that suits most.",
+      "description": "Each need is a line stretching from now to the point where it becomes urgent. Slide the marker to a stop and lines light up if that place can meet them in time. The passenger does the exploring and the driver gets one plain sentence to accept.",
+      "formFactors": [
+        "car"
+      ],
+      "category": "maps-location",
+      "domains": [
+        "automotive",
+        "travel",
+        "kids"
+      ],
+      "styles": [
+        "minimal"
+      ],
+      "interactions": [
+        "drag",
+        "crown",
+        "tap",
+        "keyboard",
+        "glance"
+      ],
+      "aka": [
+        "rest stop planner",
+        "road trip stop finder",
+        "passenger requests",
+        "are we there yet",
+        "stop consolidation"
+      ],
+      "tags": [
+        "passenger-operated",
+        "driver-glance",
+        "deadlines",
+        "magnetic-snap",
+        "compromise"
+      ],
+      "sources": [
+        {
+          "title": "Pit Stop: Road Trip Exit Guide",
+          "url": "https://apps.apple.com/us/app/id6795296025",
+          "product": "Pit Stop",
+          "publisher": "Jacob Boyles",
+          "howUsed": "Lists upcoming interstate exits with the food, fuel, lodging and sights at each, and lets passengers join car games from their own phones. The listing does not mention passenger requests for stops.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: 'I need a wee.' 'Can you hold it?' Twenty minutes after that stop, someone is starving. Three stops become an extra hour, and the driver has been the switchboard for all of it. Hypothesis: a stop is a scheduling problem with deadlines, so drawing each need as a length of road makes the trade visible without anyone arguing. The passenger searches, the driver only decides. It borrows from exit guides that list what lies ahead (Pit Stop is the one we opened) and from Gantt-style deadline bars. We found no product that merges several passengers' needs into one stop, from a brief search. Could fail because 'I can wait forty minutes' is a poor estimate at age five, because amenity data is often stale, and because the driver may be tempted to read the busy half.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Several people with different deadlines share one route",
+        "A passenger can operate the screen",
+        "There are a handful of real choices ahead, not hundreds"
+      ],
+      "whenNotToUse": [
+        "A driver alone in the car",
+        "City driving with a stop on every corner",
+        "An actual emergency: go to the nearest exit"
+      ],
+      "a11y": "Stops are a slider with spoken values such as Bexley Farm Stop, 31 minutes, meets 4 of 5. Met and unmet differ by a filled or hollow end cap, not only by colour. All targets are at least 60px. Gap: adding a need by voice is not included in the demo.",
+      "controls": [
+        {
+          "input": "Drag the marker / turn the knob",
+          "does": "Moves between stops with a magnetic snap"
+        },
+        {
+          "input": "Left / Right",
+          "does": "Previous or next stop"
+        },
+        {
+          "input": "Tap a person, then drag the end of their line",
+          "does": "Changes how long they can wait"
+        },
+        {
+          "input": "Enter / Suggest",
+          "does": "Sends the stop to the driver strip, then accepts it"
+        }
+      ],
+      "simulates": "Mouse wheel and arrow keys act as the rotary knob. The car travels at roughly 20 times real speed.",
+      "portingNotes": "CarPlay and Android Auto templates do not allow custom canvases like this, so it suits a native passenger display or a paired phone, with the driver strip sent as a standard navigation suggestion.",
+      "tasks": [
+        "Find the stop that meets the most needs in time",
+        "Tell the car that Juno can only wait 20 minutes and see what changes",
+        "Suggest a stop and accept it as the driver",
+        "Find out who would be left unhappy by the last stop"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: a family heading to Lindmere Sands, arrival 16:40. Needs: Juno, 5, toilet, 40 min; Theo, 11, food, 65 min; Baby Ada, feed, 60 min; Mum, coffee, 'whenever'; the car, charge, 90 min. Stops: Harrow Hill Lay-by 14 min (toilet); Bexley Farm Stop 31 min (toilet, food, quiet room, coffee); Coldwater Services 47 min (toilet, food, fast charge, quiet room, coffee, 9 min detour); Tern Bridge Diner 72 min (food, coffee, charge). Layout at 960x540: a driver strip on the left, 250px wide, holds one sentence in 28px and one 72px Accept button; the passenger area on the right has the road as a horizontal line with stop pins at true time positions, and five need lines stacked beneath it, 44px pitch with 64px touch bands on the ends. Interaction: the vertical marker tracks the finger with a magnetic well of 34px around each stop; leaving a well takes slightly more pull than entering it. On snap, lines met by that stop fill from the person's icon to the marker in 160ms, staggered 40ms from top to bottom, and end with a solid cap; unmet ones stay hollow and give a reason in two words: 'no charger', 'too late'. The score is written as a sentence, 'Suits 4 of 5. Adds 9 min.' Note that Coldwater suits four, because Juno's 40 minutes run out first, and Bexley suits four, because it has no charger: a genuine trade-off. Offer 'Two stops: Harrow Hill, then Coldwater, suits everyone' as a quiet third choice when no single stop does. Time passes: the lines shorten, passed stops slide off to the left, and a line with under 10 minutes left pulses once a minute at most, with no alarm. Dragging the end of a line changes the deadline in 5 minute steps and recomputes live. Driver strip: before a suggestion it only shows the next manoeuvre; a suggestion replaces it with 'Bexley Farm Stop in 31 min. Suits 4 of 5.' and Accept or Not now; it withdraws itself if the exit is less than 2 minutes away. Edge cases: nobody needs anything (just the road and 'All quiet'), a missed exit, the same person with two needs, closed kitchen data shown as 'food until 15:00'. Use tokens for day and night. Preview: marker sweeps through the stops while the lines light up."
+    },
+    {
+      "id": "half-said-membrane",
+      "name": "Half-Said Membrane",
+      "origin": "original",
+      "summary": "Push a private note partway through a shared surface: others see that you have something to say before they see what.",
+      "description": "Your notes float on your side of a soft curved sheet. Push one through and everyone reads it; leave it lodged halfway and others see only its size and the topic you chose. They can invite it in, and you can still pull it back. The stretch of the sheet tells your hand how public you are about to be.",
+      "formFactors": [
+        "spatial",
+        "tablet"
+      ],
+      "category": "communication",
+      "domains": [
+        "social",
+        "wellbeing"
+      ],
+      "styles": [
+        "glass",
+        "organic"
+      ],
+      "interactions": [
+        "drag",
+        "gaze",
+        "pinch",
+        "keyboard"
+      ],
+      "aka": [
+        "private to shared transition",
+        "progressive disclosure for people",
+        "raise a hand note",
+        "shared space privacy",
+        "blurred preview sharing"
+      ],
+      "tags": [
+        "privacy",
+        "resistance",
+        "three-state",
+        "difficult-conversations",
+        "presence"
+      ],
+      "sources": [
+        {
+          "title": "Secure and Private Spatial Sharing for Mixed Reality Remote Collaboration in Enterprise Settings",
+          "url": "https://arxiv.org/html/2602.06254v1",
+          "product": "Research paper",
+          "publisher": "arXiv, JPMorganChase and University of Washington",
+          "howUsed": "Studies how to share a room in mixed reality without exposing private things, including masking or blurring elements before anything is sent and tailoring the view to each recipient.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: three siblings on a call about their mother's house. One has a worry about money and says nothing, because the only choices are silence or saying all of it. Hypothesis: in person we half-say things: a breath, a hand on a folder. A visible middle state gives software that same breath, so others can make room and the speaker keeps control. Physical resistance makes the boundary felt rather than read. It borrows from hand-raise buttons, from research on private and shared territories in groupware, and from blur used as a privacy filter, as in the paper we opened. We did not find a staged, person-controlled half-reveal, from a brief search. Could fail by adding drama ('what is that note?'), by pressuring the author to go on, or by leaking more through the topic label than intended.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Small groups talking through something sensitive",
+        "People hold private notes and choose what enters a shared space",
+        "Knowing that someone has a concern is useful in itself"
+      ],
+      "whenNotToUse": [
+        "Fast work where everything is shared by default",
+        "Large audiences",
+        "Content whose mere existence must stay secret"
+      ],
+      "a11y": "Each note has a three-step control (only me, hint, everyone), so dragging is optional, and moving to everyone always announces the audience first. State is written on the note as well as shown by depth. Gap: the resistance has no non-visual equivalent on the web.",
+      "controls": [
+        {
+          "input": "Drag a note toward the sheet",
+          "does": "Pushes it through the stages against resistance"
+        },
+        {
+          "input": "Release inside the sheet",
+          "does": "Leaves it as a hint"
+        },
+        {
+          "input": "1 / 2 / 3 on a focused note",
+          "does": "Only me, hint, everyone"
+        },
+        {
+          "input": "Hold E",
+          "does": "Shows exactly what the others can see"
+        }
+      ],
+      "simulates": "Pointer hover is gaze and pressing is a pinch. The two other people are simulated and respond to hints after a few seconds.",
+      "portingNotes": "visionOS: SharePlay with a per-participant attachment, and never transmit the text of a hint, only its size and topic. RealityKit cloth is unnecessary; a displaced mesh with three depth zones is enough.",
+      "tasks": [
+        "Let the others know you have a money concern without revealing it",
+        "Pull a hint back before anyone reads it",
+        "Share a note with everyone",
+        "Check what Eli can currently see"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: Mara (you), Eli and Dov discuss what to do with their mother's house on Tamarind Road. Mara's private notes: 'I cannot cover the roof on my own again' (topic: money), 'Could Dov live there for a year?' (idea), 'I miss her kitchen' (feeling), 'Agent valued it at 412k' (fact). Already shared: a floor plan, 'Lease ends in May', and Eli's note 'I want to keep the piano'. View: a dim room at 1200x760 with a tall translucent sheet curving across the middle in light perspective; your notes are in the near field at the bottom, larger; the shared table and two simple avatars are beyond it. Physics: outside the sheet a note follows the pointer 1:1. From the point of contact it follows at 0.45 and the sheet bulges in a smooth Gaussian around it, drawn as an SVG or canvas mesh of around 40 lines. At 70px deep it settles in a shallow well: this is the hint zone, 90px wide, with 0.6 follow. To go through you must push past a second lip at 0.3 follow, and at the top of it a line appears on the note, 'Eli and Dov will read this', before it pops free with a 260ms ripple. Releasing before the first lip springs the note back to you; releasing in the zone lodges it; releasing on the second lip falls back to a hint, never forward. So disclosure by accident is hard and withdrawal is easy. The hint as others see it: a frosted pane of the same size with the topic you chose, or no topic if you turn that off. Your copy stays readable and carries the tag 'They see: money'. After 4 to 7 seconds one of the others may 'warm' the hint: a soft glow on their side and 'Eli is making room for this', once only, with no repeated nudging. Pulling back a hint leaves nothing on the others' side; pulling back something fully shared is honest about it: 'Taken back. They have already seen it.' Hold E turns the scene round into Eli's view for as long as it is held. Edge cases: two notes lodged in the same place slide apart, Escape during a drag returns the note, a warmed hint can still be withdrawn with no message, and the window losing focus mid-push counts as release. Reduced motion: no ripple, the sheet shows three flat bands. Keep text contrast on the frosted panes at 4.5:1 by using a solid backing. Preview: a note drifts into the sheet, lodges, glows, is pulled back."
+    },
+    {
+      "id": "sentence-braid",
+      "name": "Sentence Braid",
+      "origin": "original",
+      "summary": "Two writers, two versions of one sentence: pull a thread up or down to weave the best parts of both into one line.",
+      "description": "The versions run as two strands that meet wherever the words agree. A thread shows the route your final sentence takes, and pulling it at any gap switches strand. Phrases that depend on each other are tied, so they move together. The finished sentence reads out below as you weave.",
+      "formFactors": [
+        "desktop",
+        "tablet"
+      ],
+      "category": "creation-editing",
+      "domains": [
+        "productivity",
+        "education"
+      ],
+      "styles": [
+        "editorial",
+        "swiss"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "hover",
+        "keyboard",
+        "type"
+      ],
+      "aka": [
+        "merge conflict for prose",
+        "track changes alternative",
+        "text variant picker",
+        "sentence merge",
+        "co-writing reconcile"
+      ],
+      "tags": [
+        "co-authoring",
+        "diff",
+        "direct-manipulation",
+        "live-preview",
+        "attribution"
+      ],
+      "sources": [
+        {
+          "title": "ABScribe: Rapid Exploration & Organization of Multiple Writing Variations in Human-AI Co-Writing Tasks using Large Language Models",
+          "url": "https://arxiv.org/abs/2310.00117",
+          "product": "ABScribe (research prototype)",
+          "publisher": "arXiv, Reza et al.",
+          "howUsed": "Keeps several variations of a passage next to each other inside the text so a writer can compare them in place from a popup toolbar.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: two friends write a letter to the council. Each rewrites the other's opening line, the document fills with red strikethrough, and the more tired one gives in. Hypothesis: track changes frames a merge as accepting or rejecting a person. Laying both versions side by side as equals, with one thread to steer, frames it as making a third thing, and shows how much they already agree. It borrows from word-level diff, from three-way merge tools and from interfaces that keep writing variations in place, such as ABScribe, linked in sources. The thread, the ties between dependent phrases and the equal lanes are ours, and we found no matching editor in a brief search. Could fail when the sentences share few words, when splices read as mush, or when weaving is slower than simply rewriting.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Two versions of a sentence or short passage share a good part of their wording",
+        "Both authors deserve an equal hearing",
+        "Tone matters as much as correctness"
+      ],
+      "whenNotToUse": [
+        "The versions share almost no words: choose one or rewrite",
+        "Long documents with hundreds of edits",
+        "Code, where line-based merging is safer"
+      ],
+      "a11y": "Each gap is a radio group labelled with both phrasings and their authors, and the finished sentence is a polite live region, debounced. Strands differ by position and underline style as well as colour. Gap: the crossing curves are decorative for screen readers.",
+      "controls": [
+        {
+          "input": "Drag the thread at a gap, or click a phrase",
+          "does": "Switches that part to the other version"
+        },
+        {
+          "input": "Left / Right, Up / Down",
+          "does": "Move between gaps, change strand"
+        },
+        {
+          "input": "Double-click or Enter",
+          "does": "Type your own words at that gap"
+        },
+        {
+          "input": "Cmd/Ctrl + Z",
+          "does": "Undoes the last change"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Token-level LCS plus a list of ties. In an editor such as ProseMirror, store both versions as marks on one node and commit the woven text as an ordinary edit with joint attribution.",
+      "tasks": [
+        "Make a sentence that uses Lena's opening and Osei's ending",
+        "Notice two phrases that move together and work out why",
+        "Put in a phrase of your own",
+        "Undo back to where you started"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: Lena and Osei write to the council about Quarry Lane Community Garden. Three contested sentences sit in a letter page, one open at a time, the others shown as text with a small knot in the margin. Sentence 1, Lena: 'The garden gives forty families a place to grow food, and it costs the council less than mowing the same strip of grass.' Osei: 'The garden feeds forty families through winter, and it costs the council nothing it was not already spending.' Word-level LCS yields shared knots 'The garden', 'forty families', 'and it costs the council', and gaps [gives | feeds], [a place to grow food | through winter], [less than mowing... | nothing it was not...]. The first two gaps are tied, since 'gives forty families through winter' does not work: pulling one tugs the other 80ms later along a thin visible tie. An untie button is there for people who insist. Sentence 2, Lena: 'We ask you to renew the lease for ten years so that we can plant trees.' Osei: 'We ask you to renew the lease this spring so that nobody loses a season.' Sentence 3, Lena: 'Please come and see it on a Saturday morning.' Osei: 'Please come and see it when the beans are up.' Layout at 1200x760: shared words sit on the centre line; Lena's phrases curve above and Osei's below, in 22px text. The thread is a 5px SVG path passing under the chosen words. Lay out by measuring text and give each gap the width of its longer phrase; wrap onto a second braid row if needed. Drag: grabbing the thread within 24px bends it toward the pointer as a spline with a soft limit; past the midpoint it jumps lanes with a spring (stiffness 260, damping 20) and the phrase goes from 60 percent mix to full text colour. Unchosen words must still meet 4.5:1, so use weight and underline, not fading. Result line below at 30px in the display face: only the changed phrase crossfades, over 160ms, so the eye finds it. A quiet bar shows the wording by origin, 'shared 9, Lena 6, Osei 6, new 0', labelled as words and not as a contest. Own words: a small input opens on the centre line at that gap and becomes a third route. Fix capitals and spaces before punctuation automatically. 'Settle this sentence' ties a knot and moves to the next. Edge cases: identical sentences (already agreed), nothing in common (say so, offer pick one), an insertion on one side only (the other lane shows a small loop labelled 'leave out'). Preview: the thread weaves by itself between the two, with the result updating."
+    },
+    {
+      "id": "fading-helping-hand",
+      "name": "Fading Helping Hand",
+      "origin": "original",
+      "summary": "Lend a hand with a child's game by holding a button: control blends in gently and slips away again as soon as you let go.",
+      "description": "The child is always steering. Holding the help button mixes in your stick, up to a limit, and a rope on screen shows how much of the steering is yours. Your grip tires if you hang on, so help stays short. Afterwards the game tells the child how much they did alone.",
+      "formFactors": [
+        "console"
+      ],
+      "category": "controls",
+      "domains": [
+        "games",
+        "kids",
+        "accessibility"
+      ],
+      "styles": [
+        "playful"
+      ],
+      "interactions": [
+        "gamepad",
+        "keyboard",
+        "long-press",
+        "drag"
+      ],
+      "aka": [
+        "copilot mode",
+        "shared controller",
+        "assist mode",
+        "parent assist",
+        "co-steering",
+        "blended control"
+      ],
+      "tags": [
+        "shared-control",
+        "scaffolding",
+        "two-player",
+        "input-blending",
+        "parent-and-child"
+      ],
+      "sources": [
+        {
+          "title": "This Strange Xbox Feature Lets You Use Two Controllers As One",
+          "url": "https://www.slashgear.com/1414047/xbox-feature-combine-two-controllers-copilot/",
+          "product": "Xbox Copilot",
+          "publisher": "SlashGear",
+          "howUsed": "Explains linking two controllers so both act on the same game, with a parent helping a child through a hard section as an example.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Video Game Accessibility through Shared Control for People with Upper-Limb Impairments",
+          "url": "https://arxiv.org/abs/2601.11218",
+          "product": "GamePals (research framework)",
+          "publisher": "arXiv, Ahmetovic et al.",
+          "howUsed": "A framework that lets a human or a software copilot share control of existing games, studied with 13 participants with upper-limb impairments.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: 'You do this bit!' The controller is handed over, the grown-up clears the level, and the child watches someone else play their game. Hypothesis: taking the pad is all or nothing, so make help something you lend by the second, that both can see, and that wears off by itself. The child keeps the feeling of having done it. It borrows from linked-controller features such as Xbox Copilot, from shared-control research for accessibility, both linked in sources, and from the hand on the back of a bicycle saddle. The blend, the visible rope and the tiring grip are ours; the articles we read do not mention fading. Could fail if two people pull opposite ways and it feels like mud, if a child notices and resents it, or if the limit is not enough at a truly hard spot.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "A more able player supports a less able one in continuous movement",
+        "The learner should keep the credit",
+        "Help is needed for seconds, not for whole levels"
+      ],
+      "whenNotToUse": [
+        "Menus or single-press actions, which cannot be blended",
+        "Competitive play",
+        "A player who needs constant support: offer a steady assist level with no tiring"
+      ],
+      "a11y": "Help can be a toggle rather than a hold, and the tiring grip can be switched off for players who need steady support. The share of control is written as a word (none, a little, half, most) as well as drawn. Gap: the river itself is not playable without sight.",
+      "controls": [
+        {
+          "input": "Left / Right",
+          "does": "Your stick: the way you would steer"
+        },
+        {
+          "input": "Hold E (right shoulder)",
+          "does": "Lends your hand; release to let go"
+        },
+        {
+          "input": "Q (left shoulder)",
+          "does": "Calls out encouragement, no steering"
+        },
+        {
+          "input": "Y",
+          "does": "Swaps roles, so you are the child and the helper is simulated"
+        }
+      ],
+      "simulates": "The child is simulated, with late reactions and wobble that improve with success. Arrow keys are your stick and E is the shoulder button; on touch there is a drag stick and a hold pad.",
+      "portingNotes": "Blend at the input layer: out = lerp(child, helper, grip), before any dead-zone or aim-assist processing. Unity: a custom InputProcessor over two devices. Offer the grip value to the game so it can draw the link.",
+      "tasks": [
+        "Get the boat through the narrows with as little help as possible",
+        "Hang on until your grip tires and see what happens",
+        "Let go in open water and watch who is steering",
+        "Swap roles and feel being helped"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: 'Otter Creek', where Ollie, 5, paddles a round leaf boat down a river that scrolls upward at 960x600. You are his aunt on the second pad. The river is a canvas spline with banks, stepping stones, lily gates and three narrows; a run lasts 75 seconds. Child model: aims at the channel centre with a 380ms reaction delay, noise at around 0.8Hz and an amplitude of 0.55, plus a panic oversteer near rocks. Each clean gate cuts the noise by 6 percent, each bump raises it by 4 percent for five seconds, so he really does get better. Help: grip g rises from 0 to 0.8 in 600ms, eased, while E is held, and falls to 0 over 1.4 seconds when released, so the boat is never dropped. Steering = (1-g)*child + g*helper. After 4 seconds of holding, the grip tires: the ceiling sinks to 0.35 over 2 seconds and the rope frays; letting go restores it at twice that speed. Visible link: two small paddles at the bottom of the screen, Ollie's large and yours small, joined by a rope to the boat's tiller. Rope thickness and lean show the real blend at every frame, and the word beside it reads 'Ollie', 'a little help', 'together'. When your stick opposes his by more than 1.2, the rope twangs once and the boat holds its line rather than jittering. This is the crucial feel problem, so low-pass the combined signal at 5Hz. Bumps: the boat bobs back 30px with a splash, no lives lost and no fail screen. Encouragement with Q shows a speech ripple and calms his noise by 10 percent for 3 seconds, on a 6 second cooldown: sometimes a word helps more than a hand. End card, addressed to Ollie: 'You paddled 84 percent of Otter Creek yourself', a map of the river painted in his colour with your touches as short ribbons, and 'Go again'. Minimum framing kindness: if help is above 60 percent, say 'You two made it together' without a figure. Swap roles: you steer as the child with input delayed by 200ms and the helper joins only near the narrows, so you feel the lend and release. Pause on blur or Escape. Reduced motion: no water shimmer or shake. Preview: self-running, with help fading in at one narrows and out again."
+    },
+    {
+      "id": "caught-baton",
+      "name": "Caught Baton",
+      "origin": "original",
+      "summary": "Pass the night shift to your partner with a turn of the crown, and stay on duty until they have actually caught it.",
+      "description": "Whoever is on duty holds the glowing baton. Turning the crown stretches it toward your partner, but it stays yours until they press and hold to catch it. If nobody catches, it springs back and tells you so. The person who catches sees the three things that matter.",
+      "formFactors": [
+        "watch"
+      ],
+      "category": "gesture",
+      "domains": [
+        "health",
+        "wellbeing",
+        "kids"
+      ],
+      "styles": [
+        "minimal",
+        "organic"
+      ],
+      "interactions": [
+        "crown",
+        "long-press",
+        "tap",
+        "glance"
+      ],
+      "aka": [
+        "shift handoff",
+        "on duty indicator",
+        "on-call transfer",
+        "parent night shift",
+        "acknowledged handover"
+      ],
+      "tags": [
+        "eyes-half-open",
+        "acknowledgement",
+        "two-person",
+        "elastic",
+        "night-use"
+      ],
+      "sources": [
+        {
+          "title": "Baby Tracker - RelayBaby",
+          "url": "https://apps.apple.com/app/id6773463230",
+          "product": "RelayBaby",
+          "publisher": "Ignacio Uliczki",
+          "howUsed": "The parent coming on duty reviews feeds, sleep and notes since the last takeover, then taps to say they are taking over. The one going off duty does not hand over by hand.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Baton: Shared Baby Tracker",
+          "url": "https://apps.apple.com/app/id6828061935",
+          "product": "Baton",
+          "publisher": "Kumohq Software Services LLP",
+          "howUsed": "The person on shift hands over the night with a short summary that is sent to the family. The listing does not say whether anyone must accept it.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: 3:10 am. One parent mumbles 'your turn', the other says 'mm', and both fall asleep believing the other is listening for the baby. Hypothesis: a relay baton is never in nobody's hand. If duty is an object that visibly stays with you until someone catches it, the dangerous gap disappears, and a stretchy push feels different from a message you hope was read. Shared baby trackers already do night takeovers, and one is even called Baton; both we opened are linked in sources. Acknowledged transfer is standard in on-call tools too. What is ours is the elastic push, the deliberate catch and the honest spring-back, sized for a wrist in the dark. Could fail if a sleepy catch is made without waking, if the crown is fiddly with a baby on that arm, or if the count of who does more turns into an argument.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Exactly one of two people must be responsible at any moment",
+        "The other person may be asleep or distracted",
+        "Hands are busy and the screen is seen for two seconds"
+      ],
+      "whenNotToUse": [
+        "Medical or safety-critical monitoring",
+        "Teams larger than about three",
+        "Work where shared responsibility is fine"
+      ],
+      "a11y": "Every step can be done with taps instead of the crown, holder and state are always written in words, and changes are announced. The hold is 800ms and can be replaced by a double tap. Gap: haptics carry a lot of this on a real watch, and the web demo can only show them as ripples.",
+      "controls": [
+        {
+          "input": "Wheel / Up-Down (crown)",
+          "does": "Pushes the baton toward your partner; reverse pulls it back"
+        },
+        {
+          "input": "Press and hold / Enter held",
+          "does": "Catches a baton held out to you"
+        },
+        {
+          "input": "Tap the baton",
+          "does": "Shows the last three facts of the night"
+        },
+        {
+          "input": "Escape",
+          "does": "Withdraws an offer nobody has caught"
+        }
+      ],
+      "simulates": "The mouse wheel or arrows are the crown. The partner is simulated: catches the first offer, sleeps through the second, then passes it back to you. Haptics appear as edge ripples.",
+      "portingNotes": "watchOS: digitalCrownRotation with haptic detents, WatchConnectivity or push for the transfer, a time-sensitive notification for the offer. Wear OS: rotaryScrollable. The server must hold a single owner and switch it only when the catch arrives.",
+      "tasks": [
+        "Offer the shift to Jude and confirm that he has it",
+        "Take the offer back before he catches it",
+        "Work out who is on duty when Jude does not answer",
+        "Catch the baton when it is passed to you"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: Ana (you) and Jude, baby Kit, nine weeks old, 03:10. Screen 208x248, near-black and warm in dark themes, still built from tokens. States: HOLDING: a thick glowing capsule sits low on the screen with 'You have Kit' and 'since 00:45'. PUSHING: the crown moves the baton upward toward a small notch at the top labelled 'Jude'. Eight detents; the first three are light, then the capsule stretches like warm toffee, so each detent moves it less (offset = 118 * (1 - e^(-n/4))). Stop turning before the eighth and it eases back after 900ms. At eight it holds out: 'Reaching for Jude' in the notch and, underneath, always, 'Still yours'. Ripples go out from the top edge at 1.2 second intervals. CAUGHT: the far end is gripped, the capsule snaps up out of view in 260ms, one ripple comes back down, and the screen dims to 'Jude has Kit. Sleep.' with only the time. NOT CAUGHT: after 20 seconds (8 in the demo) the baton springs back with a slight overshoot and reads 'No answer. Still yours.' with two 44px buttons, 'Try louder' and 'Ask at 04:00'. Never fail silently. INCOMING: the baton hangs from the top edge, swaying by 3 degrees; pressing and holding anywhere for 800ms closes a grip ring around it, letting go early leaves it with Jude. On catching, three facts appear one per line in 17px: 'Fed 02:40, 90 ml', 'Nappy 02:55', 'Took 25 min to settle', and then the holding state. Do not show a tally of who did more; the detail view says only 'Last long sleep: you 2h 10, Jude 3h 05', and that can be hidden. Rules: one owner at all times in the state machine, and an offer is a flag on the owner, not a third state. If both push at the same moment, the current owner's offer wins. If the connection drops while offering, show 'Cannot reach Jude. Still yours.' Edge cases: accidental crown turns inside a sleeve (the first detent needs two ticks within 400ms), the catch arrives just as you withdraw (the catch wins, and say so), quick repeated offers. Text 15px or more, targets 44px. Reduced motion: position steps without stretch or sway. Preview: push, reach, caught, incoming, loop slowly."
+    }
+  ]
+}

@@ -1,0 +1,1065 @@
+{
+ "territory": "original-uncertainty-ai",
+ "candidates": [
+  {
+   "id": "banknote-tilt-provenance",
+   "name": "Banknote Tilt Provenance",
+   "origin": "original",
+   "summary": "Tilt a photo like a banknote: the parts a machine made catch the light, the parts a camera saw stay matte.",
+   "description": "A photo looks completely normal at rest. Tilt the phone, or drag to tilt the picture, and a band of light sweeps across it. Regions recorded as generated shimmer, camera pixels stay flat like paper, and areas with no record turn grainy. Hold on a shimmering patch to read what was changed and by which tool.",
+   "formFactors": [
+    "phone",
+    "tablet"
+   ],
+   "category": "media",
+   "domains": [
+    "news",
+    "photography",
+    "social"
+   ],
+   "styles": [
+    "minimal",
+    "luxury"
+   ],
+   "interactions": [
+    "tilt",
+    "drag",
+    "tap",
+    "long-press",
+    "keyboard"
+   ],
+   "aka": [
+    "content credentials viewer",
+    "AI edit reveal",
+    "hologram photo check",
+    "provenance shimmer",
+    "synthetic region highlight",
+    "C2PA overlay"
+   ],
+   "tags": [
+    "trust",
+    "ai-edits",
+    "authenticity",
+    "reveal-on-demand",
+    "material-metaphor"
+   ],
+   "sources": [
+    {
+     "title": "How Google Photos helps you identify how photos & videos were made",
+     "url": "https://support.google.com/photos/answer/16496549?hl=en",
+     "product": "Google Photos",
+     "publisher": "Google",
+     "howUsed": "The About panel has a 'How this was made' section that summarises a file's content credentials: camera capture, AI edits, possible AI edits and non-AI edits. It describes the whole file in words and does not claim to say whether a photo is real or fake.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "Moment: a photo of your flooded high street lands in the family chat and you have ten seconds to decide whether to forward it. Today the answer sits in an info panel, in words, about the whole file. Hypothesis: people already know how to test paper money by tilting it, so a physical check that takes one wrist movement will be done where a menu will not, and it shows where the picture was altered, not only that it was. Borrows from optically variable ink on banknotes. Closest prior art: content credentials panels, and holographic tilt cards that are purely decorative. We found no product that joins the two. How it could fail: people may read 'no shimmer' as 'true', when it only means nothing was recorded; so missing records get their own unmistakable look. Sideways tilt is also hard to discover without a first hint.",
+   "differsFromSource": "",
+   "whenToUse": [
+    "Edits are regional and it matters which part changed",
+    "Photos are viewed quickly and shared onward",
+    "A signed edit history exists for at least some files"
+   ],
+   "whenNotToUse": [
+    "There is no provenance data: a shimmer based on a guess would be a false promise",
+    "Evidence review, where a permanent side-by-side and full record are needed",
+    "The viewer cannot tilt or drag and no text summary is offered"
+   ],
+   "a11y": "Plan: a text summary of regions is always reachable as a list of buttons, so nothing depends on seeing the shimmer. Arrow keys tilt. Each region has a pattern as well as a sheen. Reduced motion replaces the sweep with a static outline and hatch. Gap: the sense of discovery is mostly visual.",
+   "controls": [
+    {
+     "input": "Drag across the photo",
+     "does": "Tilt it; release and it settles flat"
+    },
+    {
+     "input": "Left / Right / Up / Down",
+     "does": "Tilt in steps"
+    },
+    {
+     "input": "Hold on a shimmering patch, or Enter on a region",
+     "does": "Open the record for that region"
+    },
+    {
+     "input": "Escape",
+     "does": "Close the record"
+    },
+    {
+     "input": "Next photo button",
+     "does": "Move to the next picture in the chat"
+    }
+   ],
+   "simulates": "Device tilt is mapped to dragging and arrow keys. On a real phone a button can request motion access and use the orientation sensor.",
+   "portingNotes": "iOS: CMMotionManager attitude relative to the pose when the photo opened, with a Metal shader masked by the region map. Android: game rotation vector sensor and AGSL RuntimeShader. Read regions from a signed C2PA manifest and never from an AI detector's score.",
+   "tasks": [
+    "Find out which part of the flood photo was added after it was taken",
+    "Read what tool made the change and when",
+    "Open the photo with no record and say what you can and cannot conclude",
+    "Decide which of the three photos you would forward"
+   ],
+   "related": [
+    "ink-authorship-notes"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: a family group chat called 'Hartwell Lot' has three photos of the fictional town of Pellbrook. (1) 'High street this morning': a wet street at dawn, drawn in layered SVG or canvas with shopfronts, a bus and puddles; the record says the deep floodwater and a floating car were generated, the rest is camera. (2) 'Gran's garden': all camera, with only a crop. (3) 'Bridge gone??': no record at all. Open on photo 1 filling the upper two thirds, sender and caption beneath, and Forward / Reply at the bottom. Render the image once, plus a mask per region. Tilt is a 2D vector from -1 to 1; the picture card rotates up to 9 degrees in perspective with slight parallax between glass and print. A diagonal band 22 percent of the width wide moves with tilt, about 1.4 card widths over the full range. Inside generated masks the band is an iridescent gradient built from accent, accent-2 and c-tokens with fine engraved line hatching; over camera pixels it is only a faint paper sheen; over unrecorded pixels it is dull static grain. At zero tilt nothing shows, but a tiny edge glint every 6 seconds suggests there is something to try. Physics: tilt follows the finger directly with no lag, then on release springs flat (stiffness about 170, damping 20, one small overshoot). When the band first crosses a generated mask, outline that mask for 300 ms so a fast tilt still registers. Holding 350 ms on a patch pins the tilt so the reading does not vanish, and raises a small card: 'Added 07:52 with Lumen Fill. Prompt: deeper water, floating car. Signed by the editing app.' Holding on camera pixels says 'Captured 07:31, unchanged'. Photo 3 must behave differently from photo 2: the whole frame turns to grain and a line says 'No record. This does not mean it is fake, or real.' Give photo 2 an equally satisfying result, a clean matte sweep and a small 'camera only, cropped' note, so absence of shimmer is a positive finding. Forwarding a photo with changes attaches a one-line summary to the message, which can be removed. Edge cases: two overlapping edits show the latest first with 'and 1 more'; pointer leaving the card; dragging versus holding (cancel hold after 8 px). Announce region results politely. Preview: loop a slow left-right tilt on photo 1."
+  },
+  {
+   "id": "widening-stale-number",
+   "name": "Widening Stale Number",
+   "origin": "original",
+   "summary": "A reading that loosens into a range as it ages, so an old number can never pass itself off as a current one.",
+   "description": "A battery-free e-paper label shows the last reading it received. As hours pass without contact, the figure stops being exact and spreads into a range built from how fast the thing can really change. Step forward to the hour you will arrive and the label answers the actual question: will there be enough?",
+   "formFactors": [
+    "eink",
+    "home"
+   ],
+   "category": "data-display",
+   "domains": [
+    "energy",
+    "travel",
+    "science"
+   ],
+   "styles": [
+    "paper",
+    "swiss"
+   ],
+   "interactions": [
+    "glance",
+    "tap",
+    "keyboard"
+   ],
+   "aka": [
+    "stale data indicator",
+    "last updated",
+    "data freshness",
+    "decaying reading",
+    "uncertainty range display",
+    "confidence decay label"
+   ],
+   "tags": [
+    "offline",
+    "honest-data",
+    "range",
+    "low-power",
+    "decision-line"
+   ],
+   "sources": [
+    {
+     "title": "Data Quality for Situational Awareness during Mass-Casualty Events",
+     "url": "https://escholarship.org/uc/item/9942j10b",
+     "product": "WIISARD command centre prototype",
+     "publisher": "University of California, San Diego",
+     "howUsed": "A disaster command display adds selectable overlays showing how stale its patient figures may be, on the argument that data quality depends on time and on how quickly the data is likely to change.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "Moment: you reach a mountain hut at dusk having trusted a sign that said there was water, and the sign was a day old. 'Updated 20 h ago' is accurate and nearly useless, because it leaves the reader to work out how wrong the number may be. Hypothesis: if the number itself loses precision at the speed the real thing changes, people will read its age without doing arithmetic and will refresh when the range stops answering their question. Borrows from error bars and from staleness overlays in emergency command rooms. Closest prior art adds an age stamp, a fade or an overlay beside a precise figure; here the precise figure is withdrawn. How it could fail: it needs an honest rate of change, and a bad one gives false comfort. Some people will want the last exact reading, so it stays visible in small type.",
+   "differsFromSource": "",
+   "whenToUse": [
+    "Readings arrive irregularly and the display may lose contact",
+    "The value drifts at a rate you can bound",
+    "Someone will make a go or no-go decision from it"
+   ],
+   "whenNotToUse": [
+    "Live, continuously refreshed data",
+    "Values that jump rather than drift",
+    "Regulated readouts that must show the last measured value at full size"
+   ],
+   "a11y": "Plan: the range is real text ('between 20 and 120 litres') with the last reading and its age in the same sentence. Black on white throughout, and nothing encoded in grey alone. Range changes are announced only when the reader steps the hour. Gap: a long range takes longer to hear than a single number.",
+   "controls": [
+    {
+     "input": "Left / Right, or the page buttons",
+     "does": "Look at an earlier or later hour"
+    },
+    {
+     "input": "Up / Down, or the people stepper",
+     "does": "Change the size of your group"
+    },
+    {
+     "input": "Enter, or Ask the tank now",
+     "does": "Request a fresh reading"
+    },
+    {
+     "input": "Home key",
+     "does": "Return to now"
+    }
+   ],
+   "simulates": "E-paper refresh is imitated with a brief inverted flash and stepped grey levels. Radio contact is simulated, including a failed attempt.",
+   "portingNotes": "Compute the range on the device from the last value, its timestamp and stored minimum and maximum rates, so it keeps widening with no network. Redraw only when the rounded range changes, which also saves power. If the clock is lost, show no number at all.",
+   "tasks": [
+    "Work out whether there will be water for four people when you arrive tonight",
+    "Find the hour at which the sign can no longer promise enough",
+    "Ask for a fresh reading and notice what changes",
+    "Find the last exact reading"
+   ],
+   "related": [
+    "leave-by-odds-crown"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: an e-paper sign at the trailhead for Corrie Lodge, a fictional unstaffed hut. Heading: 'Drinking water at the hut'. Last reading: 140 litres at 06:00. The tank empties at between 1 and 6 litres an hour and is refilled only by the warden on Friday. Now is 08:00, so the sign reads 'between 128 and 138'. Let h be hours since the reading: low = max(0, 140 - 6h), high = 140 - 1h. Check values: 8 h gives 92 to 132, 20 h gives 20 to 120, 24 h gives 0 to 116. The group needs 6 litres each overnight, so four people need 24. The verdict line follows the range: need below low = 'Enough'; need inside the range = 'Probably enough, carry some'; need above high = 'Not enough, carry all of it'. Layout: enormous numerals dominate. At h = 0 a single number sits centred. As h grows, two copies of the number part along a vertical tank gauge drawn beside them, the gap filled with coarse dither, and the ends are ticked. The digits also lose precision: exact at first, rounded to 5 after 6 hours, to 10 after 12. Always round low down and high up. Under it a small line: 'Last measured 140 at 06:00, 2 h ago'. A row of hour ticks along the bottom marks now, 'you arrive 19:30' and Friday's refill; stepping moves a marker and the main figure updates to that hour, labelled clearly 'at 19:30' so a projection is never mistaken for now. The group size stepper draws a cut line across the gauge at the litres needed; seeing the dither cross this line is the key moment. E-ink behaviour: no smooth animation. Partial updates redraw only the number area in two frames (black flash 90 ms, final 120 ms) with a faint ghost of the previous digits; every sixth update does a full-page flash. 'Ask the tank now' shows 'Calling the hut' for about 1.5 s, then alternates between success (131 litres, range snaps shut to one number, a very satisfying tightening) and failure ('No answer. Showing what we can still say.'), which leaves the range alone. Edge cases: low reaches 0, so say 'may be empty'; stepping beyond Friday shows 'refill due, not yet confirmed'; group size 1 to 12. Reduced motion removes flashes. Preview: step slowly from now to 24 h, then a fresh reading arrives."
+  },
+  {
+   "id": "spot-check-until-sure",
+   "name": "Spot-Check Until Sure",
+   "origin": "original",
+   "summary": "Check a few of the machine's answers and watch two jaws close on how many of the rest could be wrong.",
+   "description": "An AI has sorted 1,200 items and you cannot check them all. Judge random samples with one key each; the span of plausible errors narrows with every answer until it clears a limit you set by dragging. If mistakes cluster in one group, pull that group out and the rest tightens at once.",
+   "formFactors": [
+    "desktop",
+    "tablet"
+   ],
+   "category": "ai-agent",
+   "domains": [
+    "finance",
+    "productivity"
+   ],
+   "styles": [
+    "dense-pro",
+    "swiss"
+   ],
+   "interactions": [
+    "keyboard",
+    "tap",
+    "drag"
+   ],
+   "aka": [
+    "AI output review",
+    "sampling audit",
+    "acceptance sampling",
+    "quality check gauge",
+    "label verification",
+    "human in the loop review",
+    "error bound meter"
+   ],
+   "tags": [
+    "trust-calibration",
+    "review",
+    "stopping-rule",
+    "keyboard-first",
+    "statistics-made-visible"
+   ],
+   "sources": [
+    {
+     "title": "There Is No One Size Fits All Sample Size Appropriate for TAR Validation (Part II)",
+     "url": "https://aceds.org/there-is-no-one-size-fits-all-sample-size-appropriate-for-tar-validation-part-ii/",
+     "product": "Technology-assisted legal document review",
+     "publisher": "Association of Certified E-Discovery Specialists",
+     "howUsed": "Explains how legal teams choose a random sample from documents a machine set aside, then use the upper end of a confidence interval to decide whether the miss rate is acceptable. The calculation is done as a formula, not as a live control.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "Moment: a volunteer treasurer has 1,200 transactions sorted by an AI, the accounts are due tonight, and her options are to check all of them or to scroll a bit and hope. Hypothesis: people stop checking when they feel done, so tie that feeling to the evidence. Seeing the worst case shrink after each judgement gives checking a purpose, a pace and an honest end. Borrows from acceptance sampling in factories and miss-rate tests in legal review. Closest prior art keeps the statistics in a formula or report; we found no everyday control that shows the bound closing as you work. How it could fail: a bound is about counts, not cost, so one large mistake can hide in a small remainder; and people may start answering 'right' just to make the jaws close.",
+   "differsFromSource": "",
+   "whenToUse": [
+    "A large batch of similar machine decisions",
+    "Checking one item takes seconds",
+    "Some residual error is acceptable and can be stated as a number"
+   ],
+   "whenNotToUse": [
+    "A single error is unacceptable: check everything",
+    "Items differ hugely in consequence and are not split by value first",
+    "The batch is small enough to read in full"
+   ],
+   "a11y": "Plan: fully operable by keyboard, with the bound also written as a sentence and announced after each judgement. Jaws are labelled and do not rely on colour. The limit is a native-style slider with a value in items. Gap: the closing motion carries some of the reward and has no equal for screen reader users.",
+   "controls": [
+    {
+     "input": "Right arrow, or Correct",
+     "does": "Mark this one right"
+    },
+    {
+     "input": "Left arrow, or Wrong",
+     "does": "Mark it wrong and choose the right label"
+    },
+    {
+     "input": "Z",
+     "does": "Take back the last judgement"
+    },
+    {
+     "input": "Drag the limit handle, or Up / Down on it",
+     "does": "Set how many errors you can live with"
+    },
+    {
+     "input": "G, or Set group aside",
+     "does": "Pull out the group where mistakes cluster"
+    },
+    {
+     "input": "Enter",
+     "does": "Accept the rest once the limit is cleared"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "Draw samples at random from the unchecked items, not from the top of the list. Compute the interval from a Beta posterior, which stays meaningful when people decide when to stop, and name the method in help text. Store sampled ids so the check can be audited.",
+   "tasks": [
+    "Check transactions until the worst case is under your limit",
+    "Mark one wrong and see what it costs you in extra checking",
+    "Find the group where the mistakes cluster and set it aside",
+    "Undo a judgement you made too fast"
+   ],
+   "related": [
+    "guess-before-approve",
+    "ink-authorship-notes"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: Fernhill Community Orchestra, fictional; treasurer Odile is finishing the year's accounts. An assistant sorted 1,200 bank transactions into hall hire, music, travel, instruments, refreshments and donations. Left two thirds: one transaction at a time on a card (date, payee, amount, note, the assistant's label and its reason), with the next card just visible behind it. Right third: the jaws, a vertical scale from 0 to 1,200 possible errors on a compressed (square root) axis, with an upper and a lower jaw, the plausible span between them, and a draggable limit line, default 120. Maths: with n checked and e wrong, use a Beta(1+e, 1+n-e) posterior and take the 5th and 95th percentiles by numerical integration, times the batch size; label them 'probably between A and B wrong'. Sanity checks: with no errors the 95 percent upper bound is 1 - 0.05^(1/(n+1)), so 28 clean checks bring it under 10 percent (120 items), and 58 bring it under 5 percent. Begin mid-task at 14 checked, 1 wrong, so the tension is visible. Write about 60 varied transactions with ground truth hidden; cluster most errors in cash withdrawals, where the payee gives no clue. Judging right: the card slides away in 160 ms and the jaws move with a firm damped spring and a small settle; judging wrong: the card tips, a compact row of alternative labels opens (number keys 1 to 6), and the upper jaw jumps back by a visible notch, and the line 'about N more clean checks needed' is recalculated by adding hypothetical clean checks until the bound clears (from 14 checked with 1 wrong, a limit of 120 needs about 31 more; setting the faulty group aside cuts that sharply). When two wrong items share a trait, a slim suggestion appears: '2 of 2 mistakes are cash withdrawals. Set those 64 aside?' Accepting moves the group and its samples to a 'check every one' pile and shrinks the batch to 1,136, and the jaws tighten because their errors leave too. When the upper jaw passes the limit, a click-like snap locks it and Accept becomes primary, worded precisely: 'Accept 1,136. Expect up to 113 wrong.' Never say 'verified'. Guards: judgements under 400 ms three times running produce a quiet note, 'That was fast. Still reading?'; dragging the limit after checking is allowed but logged in the receipt ('limit changed from 60 to 120 after 22 checks'). Final receipt lists checks, corrections, group set aside and method. Edge cases: running out of authored samples, all wrong, undo across a set-aside. Announce concise results. Preview: autoplay clean checks closing the jaws, with one error."
+  },
+  {
+   "id": "leave-by-odds-crown",
+   "name": "Leave-By Odds Crown",
+   "origin": "original",
+   "summary": "Turn the crown to choose when to leave and watch 20 likely trips make the train or miss it.",
+   "description": "Instead of one confident departure time, the watch shows twenty equally likely journeys as dots. Turning the crown shifts when you set off, and each dot crosses the platform line with a tick as it becomes a catch or a miss. Tap when the odds suit how much this train matters.",
+   "formFactors": [
+    "watch",
+    "phone"
+   ],
+   "category": "time-scheduling",
+   "domains": [
+    "travel"
+   ],
+   "styles": [
+    "minimal",
+    "swiss"
+   ],
+   "interactions": [
+    "crown",
+    "tap",
+    "keyboard"
+   ],
+   "aka": [
+    "leave time picker",
+    "departure probability",
+    "chance of catching train",
+    "quantile dotplot",
+    "time to leave",
+    "risk dial"
+   ],
+   "tags": [
+    "one-handed",
+    "uncertainty",
+    "natural-frequencies",
+    "commute",
+    "decision"
+   ],
+   "sources": [
+    {
+     "title": "Uncertainty Displays Using Quantile Dotplots or CDFs Improve Transit Decision-Making",
+     "url": "https://idl.uw.edu/papers/uncertainty-bus",
+     "product": "Research prototype for bus arrival times",
+     "publisher": "CHI 2018, via the UW Interactive Data Lab",
+     "howUsed": "An experiment on when to go and catch a bus found that showing 50 possible outcomes as dots led to better and steadier choices than text alone or no uncertainty.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "BayesianBahn",
+     "url": "https://f-droid.org/en/packages/io.github.derweh.bayesianbahn/",
+     "product": "BayesianBahn",
+     "publisher": "F-Droid",
+     "howUsed": "A phone app for German trains that shows the probability of catching each connection, a median arrival, an 80 percent interval and a chart of the delay distribution.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "Moment: shoes on, bag half packed, the phone says 'leave at 08:10' as though the lift, the lights and the ticket gate always took the same time. A normal train and the train to a job interview get the same advice. Hypothesis: people cannot easily judge '80 percent', but they can judge sixteen dots out of twenty, and feeling each extra minute rescue another dot lets them buy exactly as much safety as they want. Borrows directly from quantile dotplots, which already have evidence behind them. What is new is making departure time the thing you turn and the dots the response. How it could fail: twenty dots are tiny on a wrist, the odds are only as good as the travel history, and an anxious person may keep turning for the last dot, which is why the cost in minutes waiting is shown beside it.",
+   "differsFromSource": "",
+   "whenToUse": [
+    "Travel time varies and the deadline is fixed",
+    "The cost of being late changes from day to day",
+    "There is enough history to estimate a spread"
+   ],
+   "whenNotToUse": [
+    "Travel time is nearly constant",
+    "There is no real data behind the dots",
+    "The person must leave immediately: say so instead"
+   ],
+   "a11y": "Plan: exposed as a slider with value text such as 'Leave 08:05, 18 of 20 trips make it, about 4 minutes to spare'. Caught and missed differ by position and by filled versus hollow, not only colour. Large time text. Gap: on a real watch the haptic tick per dot would carry a lot of this, and the web demo cannot reproduce it.",
+   "controls": [
+    {
+     "input": "Crown, wheel or Up / Down",
+     "does": "Leave a minute earlier or later"
+    },
+    {
+     "input": "Tap the time, or Enter",
+     "does": "Set the reminder for this moment"
+    },
+    {
+     "input": "Tap the train name",
+     "does": "Switch to the next train"
+    },
+    {
+     "input": "Escape",
+     "does": "Cancel the reminder"
+    }
+   ],
+   "simulates": "The digital crown is mapped to the wheel and Up / Down. Haptic ticks are shown as a small pulse on the dot that changed side.",
+   "portingNotes": "SwiftUI: digitalCrownRotation with one-minute detents and a WKInterfaceDevice click per dot crossing. Wear OS: rotaryScrollable with snap and per-item haptics. Quantiles should come from the wearer's own trips where possible and be refreshed with live delays.",
+   "tasks": [
+    "Pick a leaving time that makes the train at least 18 times out of 20",
+    "See how many trips you lose by leaving five minutes later",
+    "Set a reminder, then change your mind",
+    "Switch to the next train and compare"
+   ],
+   "related": [
+    "widening-stale-number",
+    "crown-effort-rating"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: the 08:24 to Marlow Quay, fictional; the time now is 07:52. Door-to-platform times in minutes, twenty equally likely values: 11, 11.5, 12, 12, 12.5, 13, 13, 13.5, 14, 14, 14.5, 15, 15, 16, 16, 17, 18, 19, 21, 25. A trip is caught when leave time plus duration is at or before 08:24. Check values: leaving 08:10 catches 10, 08:07 catches 16, 08:05 catches 18, 08:03 catches 19, 07:59 catches 20. Layout at 208 by 248: train name small at top, the leaving time large in the centre ('08:07'), and below it the platform line running across the screen with dots stacked in arrival order: caught dots sit above the line, filled; missed dots hang below it, hollow. Dot diameter at least 9 px with 2 px gaps, arranged as a compact dotplot. Under it one line: '16 of 20 make it', and in muted text 'typical wait 3 min'. Turning: one detent per minute, accumulating fractional wheel deltas so trackpads do not race; the whole swarm shifts with the time and any dot that crosses the line hops over it with a 180 ms springy arc and a pulse, staggered by 25 ms if several cross. Cap velocity so every crossing is seen. At the ends (now, and the last minute with any hope) the swarm stretches a few pixels and returns. Below 5 of 20 the line reads 'long shot'; at 20 of 20 it reads 'all 20, about 10 min waiting', never 'guaranteed', because the record holds only twenty trips. Tapping sets the reminder: the time shrinks into a small ring counting down, dots remain faintly visible, and Escape or tapping again returns to choosing. Live change: 20 seconds after opening, a delay notice can move the train to 08:27; keep the chosen leaving time fixed, slide the line by three minutes, let the rescued dots hop up and say 'Train now 08:27. 19 of 20.' for an 08:06 choice. If the minute hand passes the chosen time, switch to 'Leave now' with the current odds. The next train is 08:41 with the same durations. Reduced motion: dots swap sides without the arc. Preview: turn slowly from 08:12 to 08:02 and back."
+  },
+  {
+   "id": "wheel-match-handover",
+   "name": "Wheel-Match Handover",
+   "origin": "original",
+   "summary": "Take the wheel back by matching what the car is doing; control pours across only while your hands agree.",
+   "description": "The car is steering and needs you back. A ghost arc on the cluster shows where it holds the wheel. Bring your own marker onto it and control flows to you gradually; drift off and the flow pauses. You always know what share is yours, and a firm turn or the brake takes over at once.",
+   "formFactors": [
+    "car"
+   ],
+   "category": "controls",
+   "domains": [
+    "automotive"
+   ],
+   "styles": [
+    "hud",
+    "minimal"
+   ],
+   "interactions": [
+    "rotate",
+    "drag",
+    "keyboard"
+   ],
+   "aka": [
+    "takeover request",
+    "automated driving handover",
+    "transition of control",
+    "hands-on prompt",
+    "shared steering",
+    "level 3 takeback"
+   ],
+   "tags": [
+    "negotiated-autonomy",
+    "safety",
+    "authority-meter",
+    "mode-awareness",
+    "continuous-handover"
+   ],
+   "sources": [
+    {
+     "title": "Human-Machine Collaboration for Automated Vehicles via an Intelligent Two-Phase Haptic Interface",
+     "url": "https://arxiv.org/abs/2002.03597",
+     "product": "Research prototype steering system",
+     "publisher": "arXiv (Lv et al.)",
+     "howUsed": "A steering wheel applies torque that moves between guiding and assisting the driver according to their state, so manual control returns gradually. In vehicle experiments with 26 participants the authors report better takeover performance than an existing approach.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "Moment: after forty minutes of the car driving itself, a chime says take over, and in one instant all of the steering is yours, in a bend, with cold hands. The usual on-screen signal is an icon of hands on a wheel, which proves contact and not readiness. Hypothesis: agreeing with the car's steering for a moment is both a warm-up and evidence that you are tracking the road, and seeing control pour across removes the worst question in shared driving: who has it right now? Borrows from haptic shared control and from a pilot matching controls before disconnecting an autopilot. Closest prior art does this through wheel torque; the visible, pausable transfer is ours. How it could fail: it could draw the eyes to the cluster when they belong on the road, and matching costs seconds in an emergency. The override must therefore be instant, and in a real car this needs feel and sound first. It is a concept, not a validated safety system.",
+   "differsFromSource": "",
+   "whenToUse": [
+    "Planned handovers with ten seconds or more of warning",
+    "Shared control of any continuous quantity, such as a crane or camera rig",
+    "It must be plain who is in control at each moment"
+   ],
+   "whenNotToUse": [
+    "Emergency takeovers: give full control immediately",
+    "Systems without a safe fallback if the person never responds",
+    "As the only takeover cue: it needs sound and touch as well"
+   ],
+   "a11y": "Plan: the wheel is a slider with the angle and your share as value text; the share is announced at quarter steps. Ghost and hand markers differ in shape as well as colour. Large type for a glance. Gap: visual tracking is the core of the demo; a real version must work by feel.",
+   "controls": [
+    {
+     "input": "Drag around the wheel, or Left / Right",
+     "does": "Steer"
+    },
+    {
+     "input": "Hold your marker on the ghost arc",
+     "does": "Draw control to you"
+    },
+    {
+     "input": "Space, or Brake",
+     "does": "Take full control immediately"
+    },
+    {
+     "input": "Enter",
+     "does": "Offer control back to the car when the road allows"
+    }
+   ],
+   "simulates": "A steering wheel is mapped to a circular drag and to Left / Right. Wheel torque is suggested by a slight magnetic pull towards the ghost arc.",
+   "portingNotes": "A concept for a cluster or head-up display linked to steering angle, torque and driver monitoring. Any vehicle use needs full functional safety work and human factors testing. The authority-transfer pattern ports easily to web and robotics as a two-party slider with dwell.",
+   "tasks": [
+    "Take control before the motorway section ends",
+    "Drift off halfway and recover without starting again",
+    "Take over instantly without matching",
+    "Give control back to the car"
+   ],
+   "related": [
+    "ask-or-guess-line"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: the fictional Aurel 4 on the Tamsin Valley motorway; automated driving ends in 1.2 km, about 24 seconds. Screen 960 by 540: a calm dark-capable cluster. The road ahead is a simple perspective ribbon at the top, bending gently so the car's steering angle changes slowly (sum of two sines, within 14 degrees). Centre: a large wheel rim, 300 px wide. The car's angle is a wide translucent notch, the driver's is a solid marker, and the rim itself fills with the driver's colour to show share: at 40 percent, 40 percent of the rim is yours. In the centre a single plain statement: 'Car is steering', 'Sharing, 40 percent you', 'You are steering'. Speed 104 and distance remaining sit at the sides. Matching: within 4 degrees the marker and ghost join with a soft magnetic snap (a pull of up to 1.5 degrees) and control pours over in 2.4 s in total with a liquid leading edge. Between 4 and 12 degrees the flow pauses and the edge holds still. Beyond 12 degrees it drains at half speed, never resetting. Actual steering = car angle times (1 - share) plus driver angle times share, and the road view responds to this, so a poor driver visibly wanders once they hold most of it. At 100 percent the ghost dissolves outwards, the rim closes with a 200 ms pulse, and a clear 'You are steering' stays for 2 s. Override: Space, the brake button, or a wheel movement above 90 degrees per second gives 100 percent in under 100 ms, with no animation in the way. Escalation: calm at 24 s; at 12 s the ghost thickens and the text becomes an instruction, 'Bring your hands to the marker'; at 5 s a strong border and a pulsing marker; at 0 with less than full share the car does not simply let go: it says 'Stopping safely on the shoulder', slows over 5 s and offers a restart. Returning control: when the road allows, Enter lets the share pour back over 1.5 s while hands may leave. Keyboard: Left and Right rotate at 40 degrees per second with easing, and released keys hold their angle. Targets at least 60 px. Edge cases: pointer released mid-transfer (the wheel holds its angle, then flow pauses once the road moves on), window blur pauses time. Avoid alarm-red overload. Preview: loop a handover including one drift and recovery."
+  },
+  {
+   "id": "ask-or-guess-line",
+   "name": "Ask-or-Guess Line",
+   "origin": "original",
+   "summary": "Slide a line through an assistant's doubts: above it, it must ask you; below it, it may guess.",
+   "description": "Before starting an errand the assistant lists what it is unsure of, ranked by how much a wrong guess would cost. One draggable line sets how many questions it may spend on you. Everything under the line shows the guess it will make instead, and any item can be carried across.",
+   "formFactors": [
+    "phone",
+    "tablet"
+   ],
+   "category": "ai-agent",
+   "domains": [
+    "productivity",
+    "social"
+   ],
+   "styles": [
+    "minimal",
+    "playful"
+   ],
+   "interactions": [
+    "drag",
+    "tap",
+    "keyboard"
+   ],
+   "aka": [
+    "interruption budget",
+    "clarifying question limit",
+    "autonomy slider",
+    "agent permissions",
+    "delegation control",
+    "ask vs assume",
+    "clarification budget"
+   ],
+   "tags": [
+    "delegation",
+    "assumptions",
+    "interruptions",
+    "ranked-list",
+    "negotiated-autonomy"
+   ],
+   "sources": [
+    {
+     "title": "Clarification Budgets: When Your Agent Should Ask Instead of Guess",
+     "url": "https://tianpan.co/blog/2026-05-01-clarification-budgets-ask-vs-guess-agent",
+     "product": "Agent design article",
+     "publisher": "tianpan.co",
+     "howUsed": "Proposes a per-task allowance of questions with a rule for when a question is worth spending. It is described as something a product team tunes in a policy layer, not as a control for the user.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Ask Less, Ask Better: Allocating User Attention in Proactive LLM Agents with Interruption Budgets",
+     "url": "https://arxiv.org/abs/2610.24411",
+     "product": "Research on LLM agents",
+     "publisher": "arXiv",
+     "howUsed": "Limits how many clarifying questions an agent may ask. The authors report that one to three questions kept most of the task reward of unlimited asking at a much lower cost in user attention.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "Moment: you hand the planning of your father's birthday lunch to an assistant on the way into a meeting. Either it pings you nine times, or it goes silent and books a steakhouse for a table with three vegetarians. An autonomy setting of low, medium or high does not tell you which of those you will get. Hypothesis: people can judge concrete doubts far better than abstract levels of trust, so let them draw the line through the doubts themselves. Seeing the guesses in advance makes silence acceptable. Closest prior art: question budgets exist in research and in backend policy, and autonomy sliders are common; we found no control where the budget is a line through named assumptions. How it could fail: the most dangerous doubt is one the assistant does not know it has, so the list can look complete when it is not. Reading it is also work, and for a tiny errand that is worse than one question.",
+   "differsFromSource": "",
+   "whenToUse": [
+    "A delegated task with several unknowns of unequal cost",
+    "The person will be only partly available while it runs",
+    "Guesses can be stated in one short line and usually reversed"
+   ],
+   "whenNotToUse": [
+    "One or two unknowns: just ask",
+    "Irreversible or expensive steps, which should always ask",
+    "The system cannot estimate what a wrong guess would cost"
+   ],
+   "a11y": "Plan: the line is a slider ('May ask 3 of 7'), and every item has its own Ask / Guess switch, so dragging is never required. Moves are announced with the item name. Groups are real headings and lists. Gap: comparing cost bars by ear is slower than by eye.",
+   "controls": [
+    {
+     "input": "Drag the line, or Up / Down on it",
+     "does": "Allow more or fewer questions"
+    },
+    {
+     "input": "Tap an item's Ask / Guess switch",
+     "does": "Move only that item across"
+    },
+    {
+     "input": "Tap a guess",
+     "does": "Change what it will assume"
+    },
+    {
+     "input": "Start",
+     "does": "Let the assistant begin"
+    },
+    {
+     "input": "Undo on a guess",
+     "does": "Reverse it until the time shown"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI: a List with a custom divider using DragGesture and accessibilityAdjustableAction. Compose: draggable with AnchoredDraggable anchors at item boundaries. The agent must return structured unknowns: question, default guess, cost if wrong and reversible-until time.",
+   "tasks": [
+    "Allow the assistant only two questions and start it",
+    "Make sure it asks about food even with a small budget",
+    "Change one of its guesses before it begins",
+    "Answer a question that arrives, then reverse a guess it made"
+   ],
+   "related": [
+    "guess-before-approve",
+    "tripwire-dismissal",
+    "plan-approval-prompt"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: 'Dad's 70th lunch, 14 people, Sunday 9 May', handed to a fictional assistant called Errand. Seven doubts, ranked by cost if wrong: (1) Anyone who cannot eat something? guess: three vegetarians, as last year. (2) Top price per person? guess: 45. (3) Is Aunt Rosalind invited? guess: yes. (4) Is it a surprise? guess: no. (5) Lunch at 12:30 or 13:30? guess: 13:00. (6) Cake from the restaurant or yours? guess: theirs. (7) Parking needed? guess: two spaces. Each row: the doubt in plain words, a small cost weight (a stack of one to four marks with a label such as 'awkward' or 'costly', never a percentage), and below the line the guess in pencil-like italic. The line is a thick grab handle, 44 px high, reading 'Asks 3, guesses 4'. Dragging it follows the finger and the rows crossing it flip between question and guess in 220 ms with a small hinge; it settles on the nearest boundary with a spring and a pulse. As the budget falls, a sentence at the foot updates: 'Expect 3 interruptions, most likely before 11:00'. Switching one item by hand pins it: it hops the line, a pin appears, and dragging the line no longer moves it; if pinned questions exceed the budget the count rises honestly and says why. At 0: 'Will not interrupt you. Check 7 guesses at the end.' At 7: 'Will ask about everything.' One extra row sits permanently above the line and cannot be guessed: 'Paying the deposit', marked always asks. Tapping a guess opens inline choices to replace it, which also resolves the doubt completely and removes it from the ranking. Start collapses the list to a running view: a thin progress thread, questions arriving one at a time as cards with two or three answers and 'you choose', which turns it into a guess; the question counter ticks down. A slot for the honest failure: midway Errand reports a doubt it had not foreseen ('The Larch Room wants a set menu') and must either spend a remaining question or guess visibly. Finish with a ledger: asked, guessed, each guess with Undo and a time such as 'until 18:00 today'; one has expired and shows 'call to change'. Edge cases: ignoring a question for 12 s in demo time turns it into a guess with a notice; dragging outside the list; long text; undo after finishing. Reduced motion: no hinge or hop. Preview: the line drifting between 1 and 5."
+  },
+  {
+   "id": "guess-before-approve",
+   "name": "Guess Before You Approve",
+   "origin": "original",
+   "summary": "Before a risky command runs, guess how much it will touch; a bad miss stops you and shows the surprise.",
+   "description": "A terminal agent wants to do something it cannot take back. In place of a yes or no, it asks how many things you expect to change. Dial a rough guess and the real figure lands beside it. Close enough, and approval is one key. Far off, and it opens the group you did not expect.",
+   "formFactors": [
+    "terminal",
+    "desktop"
+   ],
+   "category": "ai-agent",
+   "domains": [
+    "developer",
+    "security"
+   ],
+   "styles": [
+    "retro-terminal",
+    "dense-pro"
+   ],
+   "interactions": [
+    "keyboard",
+    "type"
+   ],
+   "aka": [
+    "approval prompt",
+    "dry run",
+    "blast radius check",
+    "destructive action confirm",
+    "cognitive forcing",
+    "rubber stamp prevention",
+    "agent permission prompt"
+   ],
+   "tags": [
+    "approval-fatigue",
+    "prediction",
+    "irreversible",
+    "safety",
+    "human-in-the-loop"
+   ],
+   "sources": [
+    {
+     "title": "To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance on AI in AI-assisted Decision-making",
+     "url": "https://arxiv.org/abs/2102.09692v1",
+     "product": "Research study",
+     "publisher": "arXiv (Bucinca, Malaya, Gajos)",
+     "howUsed": "An experiment with 199 participants tested designs that make people think before accepting AI advice. They reduced overreliance compared with simple explanations, but people rated the most effective ones least favourably.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Approval fatigue is agent governance's next attack surface",
+     "url": "https://workos.com/blog/approval-fatigue-agent-governance",
+     "product": "Agent governance article",
+     "publisher": "WorkOS",
+     "howUsed": "Recommends scaling human review to impact, sending people only the exceptions and watching for falling review times as a sign that approval has become a formality.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "Moment: it is late, you have pressed y thirty times today, and the thirty-first prompt says 1,204 where you would have expected about 40. You press y. The number was on the screen; you had nothing to compare it with. Hypothesis: a two-second guess creates an expectation, and people notice broken expectations far more reliably than they read text. Borrows from cognitive forcing research, dry runs in infrastructure tools and the habit of estimating before calculating. Closest prior art: dry-run summaries and 'type the name to confirm'; both show the answer first or test typing. How it could fail: the research says people dislike being made to think, so used on every prompt it would be hated and gamed with random guesses. It must be rare, and reserved for actions that cannot be undone.",
+   "differsFromSource": "",
+   "whenToUse": [
+    "Irreversible actions with a countable effect",
+    "The person asked for the outcome and should have a rough idea of its size",
+    "Approvals are frequent enough to have become automatic"
+   ],
+   "whenNotToUse": [
+    "Routine or reversible commands: let them through or approve plainly",
+    "The person has no basis for a guess",
+    "Urgent incident response"
+   ],
+   "a11y": "Plan: a text-first interface. The dial is a slider with spoken values, results are sentences, and the comparison bars are drawn from characters with the same numbers in text. No time limit. Gap: the character bars are decorative for screen readers and are hidden from them.",
+   "controls": [
+    {
+     "input": "Left / Right, or type a number",
+     "does": "Set your guess"
+    },
+    {
+     "input": "Enter",
+     "does": "Lock the guess and reveal the real count"
+    },
+    {
+     "input": "Up / Down",
+     "does": "Move through the groups affected"
+    },
+    {
+     "input": "Space",
+     "does": "Leave a group out"
+    },
+    {
+     "input": "Y / N",
+     "does": "Approve or refuse"
+    },
+    {
+     "input": "?",
+     "does": "Say you have no idea, and see everything first"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "Works in any TUI toolkit such as Ratatui, Bubble Tea or Textual. The agent must do a real dry run before asking and return counts by group. Trigger it by policy on irreversibility, outside the model, and log guess and actual as a measure of attention.",
+   "tasks": [
+    "Guess, then find out what you did not expect to be deleted",
+    "Leave the surprising group out and approve the rest",
+    "Refuse the command and tell the agent why",
+    "Get through the harmless command without being quizzed"
+   ],
+   "related": [
+    "ask-or-guess-line",
+    "spot-check-until-sure",
+    "plan-approval-prompt"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: a fictional booking service for a climbing gym, Gritstone. You asked an agent named mole: 'remove the test accounts before launch'. Session at 960 by 600 with a believable scrollback. Beat 1: mole renames three config files; this is reversible, so it logs 'done, undo with u' and asks nothing, which proves the check is selective. Beat 2: mole wants to delete accounts matching a pattern with 'test' anywhere in the email. The prompt panel: 'This cannot be undone. Roughly how many accounts should this delete?' Below is a character-drawn logarithmic scale from 1 to 100,000 with a caret; Left and Right move by one twelfth of a decade with acceleration, digits type an exact figure, and the current guess is large, rounded to two figures. While guessing, a line shows only facts that do not leak the answer: the command, the table and 'checked 2 s ago'. Enter locks the guess with a bracket, then a 500 ms beat, then the real count runs in along the same scale and stops: 1,204. The gap between guess and real fills with a block pattern and the text 'about 30 times more than you expected' (for a guess of 40). Within a factor of 2, treat it as a match: 'You said 40, it is 38', and Y is available at once. Beyond this, Y is not disabled forever: it unlocks after opening the largest unexpected group. Groups for 1,204: 38 at the internal test domain, 1,151 customers at the fictional 'contestclimb.example' because 'contest' contains 'test', and 15 others such as 'latest.news'. Opening a group lists sample rows with last visit dates, 'visited yesterday' making the danger concrete. Space strikes out a group and the total falls live, with the real marker sliding back along the scale to meet your guess, the most satisfying moment here. Then Y runs the deletion of 38 with a progress line, and a summary: 'Deleted 38. Kept 1,166.' N opens a one-line reason and mole rewrites its pattern to match only the internal domain, and re-asks showing the new count directly, because a second quiz would be silly. '?' skips guessing, shows all groups expanded and requires each one to be opened. Edge cases: a guess of 0, guesses above the range, resizing, excluding every group (Y becomes 'nothing to do'), Escape as a safe refusal. Phrase misses without scolding. Use a blinking caret that stops with reduced motion; then the count appears without running. Never steal focus in preview, which loops guess, reveal and strike-out."
+  },
+  {
+   "id": "tug-thread-undo",
+   "name": "Tug-the-Thread Undo",
+   "origin": "original",
+   "summary": "Pull one old change out of a machine's work and see what comes with it before you let go.",
+   "description": "An assistant made eleven linked changes and only one is wrong. Take hold of that step and pull: changes that relied on it are drawn out along the same thread, while the page previews life without them. Let go early and it all springs back. Knot a step you want to keep and it stays.",
+   "formFactors": [
+    "desktop",
+    "tablet"
+   ],
+   "category": "creation-editing",
+   "domains": [
+    "productivity",
+    "music"
+   ],
+   "styles": [
+    "editorial",
+    "playful"
+   ],
+   "interactions": [
+    "drag",
+    "hover",
+    "tap",
+    "keyboard"
+   ],
+   "aka": [
+    "selective undo",
+    "cascading undo",
+    "undo with dependencies",
+    "history panel",
+    "revert one change",
+    "non-linear undo",
+    "agent rollback"
+   ],
+   "tags": [
+    "undo",
+    "dependencies",
+    "preview-before-commit",
+    "elastic",
+    "agent-review"
+   ],
+   "sources": [
+    {
+     "title": "Modeling Dependencies for Cascading Selective Undo",
+     "url": "https://cs.union.edu/~cassa/papers/CassFernandes2005.pdf",
+     "product": "Research paper",
+     "publisher": "Union College (Cass, Fernandes)",
+     "howUsed": "Looks at what undoing one earlier command should mean when later commands depend on it, and proposes modelling those dependencies so that the undo can cascade.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "System-wide selective action management (US7290002B2)",
+     "url": "https://patents.google.com/patent/US7290002B2/en",
+     "product": "Patent",
+     "publisher": "Microsoft",
+     "howUsed": "Describes a log of actions shown in causal order, where undoing one rolls back only what depended on it, with previews that do not persist until confirmed.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "Moment: an assistant rearranged your festival programme overnight. Ten changes are good; the fourth moved the choir to a day they cannot sing. Ordinary undo would throw away the seven after it, and fixing the choir by hand leaves three other events arranged around a mistake. Hypothesis: dependency is hard to read in a graph but easy to feel in a thread, so pulling one step and watching exactly which others move answers 'what else will this break?' before anything is committed. Borrows from unravelling knitting. Closest prior art: selective and cascading undo are well studied, usually as dependency graphs or lists with a preview button. The continuous pull, the spring back and the knot are ours. How it could fail: it depends on the assistant recording true dependencies; hidden ones will make the thread lie. Long chains may also become a tangle beyond about fifteen steps.",
+   "differsFromSource": "",
+   "whenToUse": [
+    "Automated or batch edits that build on one another",
+    "A person wants to remove one decision, not travel back in time",
+    "Dependencies are recorded as the changes are made"
+   ],
+   "whenNotToUse": [
+    "Independent edits: a plain list with a revert button is quicker",
+    "Hundreds of steps without grouping",
+    "Changes that already had outside effects, such as sent messages, unless clearly marked"
+   ],
+   "a11y": "Plan: every step is a button; Enter opens the same preview without dragging and lists the dependents as checkboxes to keep or remove. The preview is described in a sentence before committing. Colour is never the only sign of removal. Gap: the elastic feel that conveys dependency is lost without a pointer.",
+   "controls": [
+    {
+     "input": "Drag a step sideways",
+     "does": "Pull it out and preview the result"
+    },
+    {
+     "input": "Release early, or Escape",
+     "does": "Let everything spring back"
+    },
+    {
+     "input": "Release past the notch",
+     "does": "Take out the pulled steps"
+    },
+    {
+     "input": "Up / Down, then Right",
+     "does": "Choose a step and pull by keyboard"
+    },
+    {
+     "input": "K, or tap a dependent while pulled",
+     "does": "Knot it so it stays"
+    },
+    {
+     "input": "Cmd or Ctrl Z",
+     "does": "Put the whole pull back"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "Store each change with an inverse and the ids it read from. Web: pointer capture with a small spring simulation and SVG paths. SwiftUI: DragGesture with matchedGeometryEffect for the preview. Commit a pull as one new history entry so that it can itself be undone.",
+   "tasks": [
+    "Remove the choir's move to Saturday without losing unrelated changes",
+    "Pull a step to see what depends on it, then let it spring back",
+    "Take out a step but keep one of its dependents",
+    "Undo your undo"
+   ],
+   "related": [
+    "agent-filmstrip-scrubber",
+    "ink-authorship-notes"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: Saltmarsh Weekend, a fictional village music festival. Left, 62 percent of the width: the programme, two days by three venues (Barn, Chapel, Marquee), with about ten event blocks. Right: the thread, eleven numbered steps running down a vertical line in story order, each with a plain-language title and time. Steps: 1 Added interval between Barn sets. 2 Shortened the brass set to 40 min. 3 Moved the poetry hour to the Marquee. 4 Moved the choir to Saturday 15:00, Chapel. 5 Moved the string trio to Sunday 11:00, because the Chapel was taken (needs 4). 6 Booked the Chapel piano for Saturday (needs 4). 7 Renamed 'Open mic' to 'Open stage'. 8 Gave the trio's Sunday slot a longer sound check (needs 5). 9 Put the tea tent beside the Chapel queue (needs 4). 10 Swapped two food stalls. 11 Emailed the piano tuner (needs 6, already sent). So pulling 4 draws out 5, 6, 8 and 9, and shows 11 as snagged. Drawing: one main thread, with fine side threads linking dependents, faint at rest and brighter on hover. Pull physics: the grabbed step follows the pointer horizontally at 1:1 for 30 px, then with resistance (offset = 30 + 0.55 times the rest). Each direct dependent follows after a slack of 24 px, second-level ones after 48 px, so the chain is felt arriving in order. Independent steps do not move at all, and that stillness is the reassurance. The programme responds in proportion: affected events become outlines at their current place and solid ghosts at their former place, with fine connecting lines. A notch at 170 px, drawn as a vertical dotted line, gives a click and changes the label from 'Let go to put back' to 'Let go to take out 5 changes'. Early release springs back in about 420 ms with one overshoot. Commit: steps slide off, the thread closes the gap, events glide home, and a new entry 'Took out the choir move and 4 that relied on it' appears with Undo. Knotting: hold the pull with the pointer past the notch and it can be parked, so hands are free; the parked state shows a knot button on each dependent. Knotting 5 (trio stays on Sunday) keeps 8 as well, because 8 needs only 5; the summary falls to 'Take out 3'. If keeping something creates a clash, show it on the programme and name it, and let the person continue. Knotting 6 without 4 warns 'A piano will be in an empty Chapel'. Snagged step 11 stays on the line, taut, with 'Already sent. Taking out the booking will not unsend it. Draft a correction?', which adds a draft and sends nothing. Edge cases: pulling 7 or 10 moves only itself; pulling an already removed step is not offered; window resize while parked; vertical touch scrolling versus horizontal pull (8 px direction lock). Reduced motion: no elasticity, just a parked preview. Preview: slow pull of 4 to the notch, a pause, spring back."
+  },
+  {
+   "id": "pencil-to-ink-routine",
+   "name": "Pencil-to-Ink Routine",
+   "origin": "original",
+   "summary": "Habits a home has learned start in pencil and turn to ink as you let them stand; correct one and it fades.",
+   "description": "The house noticed a pattern and sketches it on the evening's timeline as a dashed pencil line. In pencil it asks first. Every evening you let it happen lays down more ink until it simply acts. A correction rubs some out, and you can say that a routine must stay in pencil for ever.",
+   "formFactors": [
+    "home",
+    "tablet"
+   ],
+   "category": "controls",
+   "domains": [
+    "smart-home",
+    "wellbeing"
+   ],
+   "styles": [
+    "paper",
+    "organic"
+   ],
+   "interactions": [
+    "tap",
+    "drag",
+    "glance",
+    "keyboard"
+   ],
+   "aka": [
+    "learned automation",
+    "smart home suggestion",
+    "routine confidence",
+    "earned autonomy",
+    "automation trust level",
+    "probation mode",
+    "learning schedule"
+   ],
+   "tags": [
+    "earned-trust",
+    "reversible",
+    "household",
+    "ambient",
+    "graduated-autonomy"
+   ],
+   "sources": [
+    {
+     "title": "Exploring the Design Space of User-System Communication for Smart-home Routine Assistants",
+     "url": "https://people.cs.nycu.edu.tw/~armuro/pubs/chiang-et-al-2020-chi.pdf",
+     "product": "Research study",
+     "publisher": "CHI 2020 (Chiang et al.)",
+     "howUsed": "A user-enactment study in which most participants wanted a home assistant to act without asking when confident and to ask when unsure or still learning. The authors suggest that permission-seeking can give way to acting as successful experiences build up.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "Moment: the house learned that the hall lights go off at 22:30, and does it while your mother-in-law is on the stairs. The only choices are to live with it or to hunt down and delete an automation nobody remembers making. Learned habits today are either on or off, and nobody can see how sure the house is. Hypothesis: pencil and ink is a scale of commitment everyone already understands, so people will correct a pencil line casually, and will not be startled by an inked one since they watched it form. Closest prior art: research recommends moving from asking to acting as confidence grows, and thermostats learn schedules, but we found no product that shows that progress on the routine itself. How it could fail: silence is a weak form of consent, because nobody home is not the same as nobody minding, so only evenings with someone present count. In a shared home one person's ink may be another's annoyance.",
+   "differsFromSource": "",
+   "whenToUse": [
+    "A system infers habits and will eventually act on its own",
+    "Mistakes are cheap and noticed at once",
+    "Several people share the outcome"
+   ],
+   "whenNotToUse": [
+    "Safety or security actions such as unlocking doors: keep them in pencil or leave them out",
+    "Rules a person wrote on purpose: those are ink from the start",
+    "Rare events that would take months to gather evidence"
+   ],
+   "a11y": "Plan: each routine is a labelled group whose state is written out: 'In pencil, asks first, 3 of 6 evenings'. Line style, label and icon all change together. Targets are at least 60 px. Moving a routine has minus and plus buttons as well as dragging. Gap: the drawn texture says little to low-vision users, so the text must carry it.",
+   "controls": [
+    {
+     "input": "Tap Let it",
+     "does": "Allow tonight's action and lay down ink"
+    },
+    {
+     "input": "Tap Not tonight",
+     "does": "Skip once without teaching anything"
+    },
+    {
+     "input": "Tap Wrong",
+     "does": "Rub out ink and say why"
+    },
+    {
+     "input": "Drag a routine along the evening, or Left / Right",
+     "does": "Change its time"
+    },
+    {
+     "input": "Tap Keep in pencil",
+     "does": "Always ask, however sure it gets"
+    },
+    {
+     "input": "Tap a past evening",
+     "does": "See what happened and correct it afterwards"
+    }
+   ],
+   "simulates": "Evenings pass when you answer the last routine of the night, so that two weeks of learning can be felt in a minute.",
+   "portingNotes": "Android or web smart displays: draw the line as a path with dash and opacity driven by a single confidence value stored per routine. Matter or Home Assistant can supply the actions. Count only evenings when someone was home, and keep a readable log.",
+   "tasks": [
+    "Let a pencilled routine run until it becomes ink",
+    "Skip a routine for one night without harming what it has learned",
+    "Correct last Thursday's mistake",
+    "Make sure the door lock never acts without asking"
+   ],
+   "related": [
+    "ask-or-guess-line",
+    "thermostat-ring-dial"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: the kitchen display of the Okoro-Lind household, fictional. The 800 by 480 screen is one evening drawn as a horizontal timeline from 17:00 to 23:00 on warm paper-like surface tokens, with a slow marker for now at 18:40. Four routines sit on it as hand-drawn strokes with a small icon and label: 'Kettle on' 18:45, pencil, 3 of 6 evenings. 'Heating down' 21:30, solid ink. 'Hall lights off' 22:30, half inked, 5 of 6. 'Lock back door' 22:45, kept in pencil by choice, with a small pencil badge. Ink is a value from 0 to 6: under 6 the stroke is a dashed graphite path with a solid ink stroke covering ink/6 of its length, so progress is literally drawn; at 6 it becomes a confident filled stroke. Rough strokes come from a seeded jitter so they never shimmer. When a pencil routine comes due, a card rises: 'Kettle on in 5 min? I think so because you did it on 3 weeknights.' Buttons: Let it, Not tonight, Wrong. Let it: a nib runs along the stroke for 500 ms and lays down one more sixth, with a slight pooling at the end. Not tonight: the stroke lifts and tonight is left blank, ink unchanged, and it says so ('Skipped. Nothing learned.'). Wrong: an eraser pass removes two units with crumbs that fall and fade, then offers one-tap reasons: wrong time (opens the time drag), not on these days, someone else needs it, never. 'Never' strikes it through and keeps it restorable from the log for 30 days. An inked routine that comes due just happens, with a small passing note, 'Heating down. Undo', for 8 s; Undo reverses the action and also asks whether it was only tonight. The sixth unit needs a moment of consent: 'Hall lights off has been right 6 times. Stop asking?' with Yes, ink it / Keep asking. Ink is never granted silently. If a routine moves by more than 20 minutes it drops to half ink because it is now a different claim; smaller moves keep it. Two weeks of past evenings are a row of small paper tabs; Thursday shows 'Lights went off while guests were here' and can be corrected afterwards, and Sunday is hatched, 'Nobody home, does not count'. After the last routine is answered, the page turns to the next evening in 500 ms. Edge cases: two routines at nearly the same time stack; ignoring a card does nothing and leaves ink unchanged, 'No answer, so I did not'; the lock can never exceed pencil, even after ten approvals. Readable from two metres, with body text 20 px or larger. Reduced motion: strokes change without nib or eraser. Preview: evenings pass as one stroke turns from pencil to ink, then gets one rub-out."
+  },
+  {
+   "id": "tripwire-dismissal",
+   "name": "Tripwire Dismissal",
+   "origin": "original",
+   "summary": "Dismiss a predicted fault by drawing the line that would prove you wrong; cross it and the alert returns.",
+   "description": "A model warns that a pump may fail and you think you know better. You cannot simply silence it: you set a tripwire on the live trend, a level and a deadline that would change your mind. The alert then folds onto that wire, and if the trend touches it, it comes back carrying your own reason.",
+   "formFactors": [
+    "panel",
+    "desktop"
+   ],
+   "category": "feedback-status",
+   "domains": [
+    "industrial",
+    "energy"
+   ],
+   "styles": [
+    "industrial",
+    "dense-pro"
+   ],
+   "interactions": [
+    "drag",
+    "tap",
+    "keyboard"
+   ],
+   "aka": [
+    "smart snooze",
+    "conditional alarm acknowledge",
+    "alert dismissal with condition",
+    "alarm shelving",
+    "wake me if",
+    "predictive maintenance alert",
+    "re-alarm threshold"
+   ],
+   "tags": [
+    "alarm-fatigue",
+    "disagree-with-ai",
+    "accountability",
+    "threshold",
+    "shift-handover"
+   ],
+   "sources": [
+    {
+     "title": "Smart Alert: a harbinger of adverse events in critical care settings",
+     "url": "https://www.usa.philips.com/healthcare/article/smart-alerts",
+     "product": "Philips Capsule Smart Alerts",
+     "publisher": "Philips",
+     "howUsed": "Hospital alerts that fire on patterns over time, such as a reading staying past its threshold for a set duration or several related readings breaching together, rather than on a single value. The article does not describe staff attaching a condition when they dismiss an alert.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Alarm fatigue management systems and methods (US10123729B2)",
+     "url": "https://patents.google.com/patent/US10123729",
+     "product": "Patent",
+     "publisher": "NantHealth",
+     "howUsed": "Describes changing alarm thresholds and frequency automatically from a modelled fatigue level of the person receiving them.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "Moment: at 13:10 the system says pump 3 may fail within nine hours. You greased it at noon, so the vibration should settle. Acknowledge silences it for good; snooze brings it back in thirty minutes whether or not anything has changed; and the night shift will never learn what you were thinking. Hypothesis: disagreeing with a machine should mean making a small bet. Drawing what would change your mind takes one gesture, makes silence safe, and turns a private hunch into something the next shift can read. Closest prior art: alarm shelving with a timer, delays and multi-condition alerts set up by engineers in advance. We found none where the dismissal itself is a condition drawn by the person dismissing it. How it could fail: a tired operator could set the wire absurdly high, so there must be a hard ceiling; and a fault may show itself in a signal the wire does not watch.",
+   "differsFromSource": "",
+   "whenToUse": [
+    "Predictions that an expert may reasonably dispute",
+    "A live signal exists that would settle the disagreement",
+    "Shifts hand over to one another"
+   ],
+   "whenNotToUse": [
+    "Protective trips and life-safety alarms, which must not be dismissible",
+    "No measurable signal relates to the prediction",
+    "Low-stakes notices, where a plain dismiss is enough"
+   ],
+   "a11y": "Plan: level and deadline are two labelled sliders in addition to the drag handles, and the whole condition is read back as a sentence before it is set. A returning alert uses an assertive live region. State uses shape and text as well as colour. Gap: judging the trend itself still needs sight; a text summary of its direction is provided.",
+   "controls": [
+    {
+     "input": "Drag the wire up or down, or Up / Down",
+     "does": "Set the level that brings the alert back"
+    },
+    {
+     "input": "Drag its end, or Left / Right",
+     "does": "Set the time by which it should have settled"
+    },
+    {
+     "input": "Tap a reason",
+     "does": "Attach why you disagree"
+    },
+    {
+     "input": "Enter",
+     "does": "Set the wire and fold the alert"
+    },
+    {
+     "input": "Escape",
+     "does": "Go back to the open alert"
+    },
+    {
+     "input": "Tap a folded alert",
+     "does": "Reopen it, move the wire or agree with the prediction"
+    }
+   ],
+   "simulates": "Plant time runs faster than real time, and the pump follows one of two authored outcomes.",
+   "portingNotes": "Evaluate the wire on the server or controller, never only in the browser. Keep protective limits separate and out of reach. Log the prediction, the wire, the reason and the result; over months this shows how often people and the model were each right.",
+   "tasks": [
+    "Dismiss the pump 3 warning with a condition that would bring it back",
+    "Try to set the wire above the safe ceiling",
+    "Let the trend cross the wire and read what you told yourself",
+    "Take over a wire set by the previous shift"
+   ],
+   "related": [
+    "ask-or-guess-line",
+    "spot-check-until-sure"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: Wendle Water Works, fictional, control room, 13:10, operator on the early shift. Screen 1200 by 760: a slim row of six healthy pumps, and a main area with pump 3. The alert: 'Bearing on pump 3 may fail by about 22:00. Model is 62 percent sure. Main reason: vibration rising since 09:00.' Below it a large live trend of vibration in mm/s from 09:00 to 20:00, now at 4.6 having risen from 2.8; the model's forecast is a fan continuing upwards, and a hard protective limit of 7.1 is a fixed heavy line that belongs to the plant and cannot be moved. Actions: 'Send someone' and 'I disagree'. There is no plain dismiss. 'I disagree' brings out the wire: a taut line from now to a deadline, starting at a suggested 5.2 with the deadline at 14:30, with two round 48 px handles. Vertical drag of the line sets the ceiling. The end handle sets the deadline and carries a second, lower mark, 'should be under 4.0 by then', which can also be dragged; so there are two ways to be wrong: crossing the ceiling at any time, or failing to settle by the deadline. The wire vibrates briefly when plucked or moved, like a string (decay 350 ms). A sentence stays in step: 'Stay quiet unless vibration passes 5.2, or is still above 4.0 at 14:30.' Limits: dragging above 6.4 meets growing resistance and stops, 'Any higher is too close to the plant limit'; a deadline beyond the predicted failure time is refused, 'After that the model expects it to have failed'. Setting the wire below the current value is allowed only with a note that it will trip at once. Reasons: 'Just greased', 'Sensor is unreliable', 'Known start-up noise', or a short typed one; required, one tap. On Enter the alert folds down in 300 ms and hangs from the wire as a small tag, 'Quiet until 14:30. Greased at noon. R.' Time then runs at about 1 plant minute per 0.25 s. Outcome A: vibration peaks at 4.9 and falls to 3.6 at 14:20, so at the deadline the wire goes slack and drops away: 'Settled at 3.6. You were right.' Outcome B, offered by a replay or by the second pump alert: it crosses 5.2 at 13:52; the wire snaps at the crossing point with a sharp recoil, the tag springs open at full size and leads with the person's own words: 'You said: just greased, should settle. It passed 5.2 after 42 min.' The primary action is now 'Send someone'; dismissing again is possible but the wire can only be set tighter than before. A shift strip lists active wires, including one from the night shift on pump 5, 'Known start-up noise, quiet until 13:40, M.', to adopt, tighten or remove. If the signal drops out, treat it as tripped: 'Lost the reading. A quiet wire needs a live signal.' Edge cases: two wires on one pump, resize, pausing plant time while dragging. Reduced motion: no string vibration, and the snap becomes a gap plus text. Avoid flashing above 3 per second. Preview: a wire is set, the trend rises, the wire snaps."
+  }
+ ]
+}

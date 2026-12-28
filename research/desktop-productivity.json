@@ -1,0 +1,751 @@
+{
+  "territory": "desktop-productivity",
+  "candidates": [
+    {
+      "origin": "sourced",
+      "formFactors": [
+        "desktop"
+      ],
+      "domains": [
+        "productivity"
+      ],
+      "inspiration": "",
+      "related": [],
+      "created": "2026-12-28",
+      "id": "action-panel-launcher",
+      "name": "Launcher with Action Panel",
+      "summary": "Type to find anything, press Enter for the obvious action, or Cmd/Ctrl+K to search every other action on it.",
+      "description": "A keyboard launcher with two layers. The first finds a thing; the second, opened over the selected row, lists what can be done to that thing, grouped in sections and searchable in its own right. Every action shows its shortcut, so the slow route teaches the fast one. Some actions open a sub-menu or a small inline view, such as a shortcut recorder, without leaving the panel.",
+      "category": "navigation",
+      "styles": [
+        "glass",
+        "minimal"
+      ],
+      "interactions": [
+        "keyboard",
+        "type",
+        "tap",
+        "hover"
+      ],
+      "aka": [
+        "command palette",
+        "command bar",
+        "cmd+k menu",
+        "quick launcher",
+        "spotlight search",
+        "contextual actions menu",
+        "omnibar"
+      ],
+      "tags": [
+        "keyboard-first",
+        "fuzzy-search",
+        "shortcuts",
+        "progressive-disclosure",
+        "sub-menu",
+        "hotkey-recorder"
+      ],
+      "viewport": {
+        "w": 900,
+        "h": 600
+      },
+      "sources": [
+        {
+          "title": "Action Panel | Raycast Manual",
+          "url": "https://manual.raycast.com/action-panel",
+          "product": "Raycast",
+          "publisher": "Raycast",
+          "howUsed": "Every item has a contextual action panel on Cmd/Ctrl+K. Return runs the first (primary) action without opening it. Actions sit in sections, are filtered by fuzzy search into one flat list, show their shortcuts on the right, and can open sub-menus or inline views such as a hotkey recorder. Escape steps back, and destructive actions are shown in red.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "A fictional in-page launcher with a small local catalogue rather than a system-wide window. Opening an app or file is acted out with a toast. Section names and actions are our own, and the panel is limited to one sub-menu level plus one inline recorder.",
+      "whenToUse": [
+        "Apps with many objects and many verbs, used daily by people at a keyboard",
+        "When toolbars are full but every action must stay discoverable",
+        "When you want people to learn shortcuts by using the interface"
+      ],
+      "whenNotToUse": [
+        "First-run or occasional-use products where people do not know what to type",
+        "As the only route to an action: keep a visible path too",
+        "Touch-first screens where the keyboard hides half the content"
+      ],
+      "a11y": "Expected: combobox plus listbox with aria-activedescendant for both layers, the panel as a labelled dialog that returns focus to the search field, result count announced politely, group headings exposed. Shortcut glyphs need spoken text labels.",
+      "controls": [
+        {
+          "input": "Type",
+          "does": "Filter the current layer (items or actions)"
+        },
+        {
+          "input": "Up / Down",
+          "does": "Move the selection"
+        },
+        {
+          "input": "Enter",
+          "does": "Run the primary or selected action"
+        },
+        {
+          "input": "Cmd/Ctrl + K",
+          "does": "Open or close actions for the selected item"
+        },
+        {
+          "input": "Escape",
+          "does": "Step back one level: sub-menu, panel, query"
+        },
+        {
+          "input": "Click",
+          "does": "Run an item or action; the Actions button in the footer opens the panel"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "macOS: a non-activating NSPanel with a SwiftUI List and a focused TextField; onKeyPress for navigation. Web: cmdk-style combobox with aria-activedescendant. Windows: WinUI AutoSuggestBox plus MenuFlyout. Keep the action model as data (title, section, shortcut, style, children) so palette, menus and shortcuts share one source.",
+      "tasks": [
+        "Find the 'Lantern Walk risk assessment' file and copy its path without using the mouse",
+        "Give the 'Start Focus Timer' command a new hotkey, then clear it",
+        "Pin an item as a favourite, reopen the launcher and confirm it moved to the top",
+        "Search for an action that does not exist and recover"
+      ],
+      "buildNotes": "Scenario: 'Dockhand', a launcher on the desk of an events coordinator at the fictional Pell Street Museum. About 24 items of five types: apps (Floorplan, Ledger, Postroom), commands (Start Focus Timer, Toggle Quiet Hours, Convert Units), files (Lantern Walk risk assessment.pdf, Volunteer rota week 14.sheet, Loans register), people, and calendar events (Loading dock walkthrough, 14:30, with a Join action). Each type has its own primary verb, shown live in the footer next to Enter, so moving the selection visibly changes what Enter will do. That footer label is the soul of the pattern. Empty query shows Favourites then Suggested. Fuzzy match on subsequences, scoring word starts, consecutive runs and aliases above scattered letters, and highlight the matched letters. Results must update on the same frame as the keypress: no debounce, no list animation. Selection returns to the first row when the query changes. Cmd/Ctrl+K opens the action panel anchored bottom right over the list, about 320px wide, in 120ms or less (fade plus 4px rise). The list behind dims slightly but the selected item stays legible and the panel header names it. The panel has its own search field, focused at once; the main query is preserved underneath. Unfiltered it shows the primary action first, then sections such as Favourites, Copy, Configure, Manage; once you type, sections collapse to one flat ranked list. Shortcuts sit at the right in small keycaps and really work from the root list as well as inside the panel, with a toast naming what ran. Configure opens a sub-menu that slides in horizontally; Set Hotkey replaces the panel body with a recorder: 'Press keys to assign', live keycaps as modifiers go down, a conflict message if another command owns the combination, Enter to save, a clear button. While recording, Escape cancels only the recorder. Destructive actions such as Move to Trash use --bad, sit last, and offer Undo in the toast instead of a confirm. Escape unwinds exactly one level each time: recorder, sub-menu, panel query, panel, root query; never close everything at once. Edge cases: no results (offer 'Search files for ...' fallback), item removed while its panel is open, wrap at list ends, mouse hover must not steal selection when the list scrolls under a still pointer (only react to real pointer movement), Tab stays trapped sensibly, IME composition must not trigger Enter. Show Ctrl or Cmd according to platform. Avoid browser-owned combinations. In preview mode loop: type 'lan', move down one, open the panel, filter 'cop', run Copy Path."
+    },
+    {
+      "origin": "sourced",
+      "formFactors": [
+        "desktop"
+      ],
+      "domains": [
+        "productivity"
+      ],
+      "inspiration": "",
+      "related": [],
+      "created": "2026-12-28",
+      "id": "wip-limit-kanban",
+      "name": "WIP-Limit Kanban with Split Columns",
+      "summary": "Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves.",
+      "description": "A kanban board where each stage has a work-in-progress limit and is split into Doing and Done lanes. Finishing a card parks it in Done until the next stage pulls it. Going over the limit is allowed, but the column count changes state at once, so the board argues for finishing work without blocking anyone.",
+      "category": "collaboration",
+      "styles": [
+        "minimal",
+        "dense-pro"
+      ],
+      "interactions": [
+        "drag",
+        "keyboard",
+        "tap",
+        "hover"
+      ],
+      "aka": [
+        "kanban board",
+        "task board",
+        "work in progress limit",
+        "pull system",
+        "split columns",
+        "doing done columns",
+        "agile board",
+        "card board"
+      ],
+      "tags": [
+        "drag-and-drop",
+        "soft-limit",
+        "bottleneck",
+        "workflow",
+        "definition-of-done",
+        "undo"
+      ],
+      "sources": [
+        {
+          "title": "Set Work in Progress Limits in Azure Boards",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/boards/boards/wip-limits?view=azure-devops",
+          "product": "Azure Boards",
+          "publisher": "Microsoft",
+          "howUsed": "Columns carry a soft limit: teams can exceed it, but the board highlights the column count immediately so they finish existing work before pulling more. Suggested starting point is two or three items per person in a stage.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Manage columns on your board",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/boards/boards/add-columns?view=azure-devops",
+          "product": "Azure Boards",
+          "publisher": "Microsoft",
+          "howUsed": "A stage can be split into Doing and Done. Finished work moves to Done in the same stage and waits for the next person to pull it, which makes idle work visible. Each column can hold a Definition of Done, read from an info icon.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Limit Work in Progress",
+          "url": "https://www.jetbrains.com/help/youtrack/cloud/limit-work-in-progress-kanban.html",
+          "product": "YouTrack",
+          "publisher": "JetBrains",
+          "howUsed": "Describes JetBrains teams using a limit on every active column, tuned to the number of people in that stage. A column over its limit signals a bottleneck, and people swarm on it to unload it.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Adds a live preview of the resulting count while a card is still in the air, full keyboard card moving, and undo. No swimlanes, assignment rules or settings screens; the limit is edited straight on the column header. Counting Doing and Done together against one limit is our choice.",
+      "whenToUse": [
+        "Teams with real hand-offs between stages, where work waits unseen",
+        "When you want to expose bottlenecks rather than assign blame",
+        "Rules that should advise and stay visible instead of blocking"
+      ],
+      "whenNotToUse": [
+        "Personal to-do lists with no hand-offs: the split is overhead",
+        "Work that must be strictly gated: use an enforced approval step",
+        "Hundreds of cards per stage: use a grouped list or grid"
+      ],
+      "a11y": "Expected: each lane a labelled list, cards focusable with pick-up, move and drop on the keyboard and every step announced with position and new count. Limit state shown by text and icon as well as colour. Drag always has a keyboard equivalent.",
+      "controls": [
+        {
+          "input": "Drag a card",
+          "does": "Move it between lanes or reorder it"
+        },
+        {
+          "input": "Space",
+          "does": "Pick up or drop the focused card"
+        },
+        {
+          "input": "Arrow keys",
+          "does": "Move focus, or move the held card"
+        },
+        {
+          "input": "Escape",
+          "does": "Cancel the move and return the card"
+        },
+        {
+          "input": "Click the limit number",
+          "does": "Edit that stage's limit"
+        },
+        {
+          "input": "Info icon on a stage",
+          "does": "Read its definition of done"
+        },
+        {
+          "input": "Cmd/Ctrl + Z",
+          "does": "Undo the last move"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Web: Pointer Events with a drag overlay and FLIP for siblings, or dnd-kit with custom announcements. SwiftUI: draggable and dropDestination on LazyVStack columns. Compose: dragAndDropSource and target. Store order as a sortable key per card so moves sync cleanly; compute limit state from data, never from the DOM.",
+      "tasks": [
+        "Finish the 'Clockwork owl' build so it waits for Paint without entering Paint",
+        "Push a stage over its limit, notice how you were told, then bring it back under",
+        "Move a card two stages to the right using only the keyboard, then cancel a second move halfway",
+        "Change the Paint limit from 2 to 3 and see what changes"
+      ],
+      "buildNotes": "Scenario: the prop workshop of a fictional theatre, the Marlow Playhouse, two weeks before opening 'The Winter Orchard'. Stages: Queue (no limit), Build (limit 4, split), Paint (limit 2, split), Rig and test (limit 2, split), On stage (no limit). About 15 cards: Clockwork owl, Breakaway chair x3, Snow drum, Orchard gate, Letter with wax seal, Lantern set, Collapsing ladder. Each has a maker's initials, a scene tag, and an age in days that quietly grows a tint once it has sat for five days or more. Start with Build at 4/4 and two cards idle in Build Done, Paint at 2/2: the bottleneck is Paint and the board should let you discover that. Header shows 'Paint 2/2' with a slim segmented meter, one segment per slot. States: under (muted), at limit (text 'full', --warn), over (count uses --bad, meter grows an extra segment outside its frame, small label 'over by 1'). Both lanes count toward the limit, so moving Doing to Done does NOT free a slot. That surprise is the lesson; say so in the count tooltip. Drag: start after 4px of movement so clicks survive; card lifts with shadow and tilts up to 3 degrees following horizontal velocity, settling with --ease-spring. Leave a dashed slot of the card's exact height; siblings move aside in about 160ms and the insertion point is chosen by comparing card centres, not the pointer, to avoid flicker. While hovering a stage, its count previews the future value ('3/2') before you drop, and the source shows one fewer. Dropping over the limit always succeeds: one short nudge of the header (none with reduced motion) and a polite message such as 'Paint is over by 1. Two finished cards are waiting in Build.' Never a modal. Auto-scroll a tall lane near its edges. Keyboard: Space lifts, arrows travel lanes left/right and positions up/down, live region reads 'Clockwork owl, Paint, Doing, position 2 of 3. Paint would be 3 of 2.' Escape flies the card home. Moving a card backwards is allowed. The limit is an inline stepper, 1 to 9 or none. Edge cases: drop outside the board cancels; dropping in the same place writes no undo entry; an empty lane still has a tall target with quiet text ('Nothing waiting'); pointer cancel; window blur mid-drag; touch needs a 180ms hold so lanes can still scroll. Undo at least 20 moves. Preview mode: a ghost pointer moves a card into Paint, the header tips to over, a Paint card moves to Rig, and it recovers."
+    },
+    {
+      "origin": "sourced",
+      "formFactors": [
+        "desktop"
+      ],
+      "domains": [
+        "productivity",
+        "science"
+      ],
+      "inspiration": "",
+      "related": [],
+      "created": "2026-12-28",
+      "id": "table-lens-grid",
+      "name": "Table Lens Data Grid",
+      "summary": "See 240 rows at once as thin bars, then open a lens on any of them to read the real values in place.",
+      "description": "A focus-plus-context grid. Every row stays on screen: rows out of focus shrink to pixel-thin bars and colour marks, and rows in the lens grow to readable text while keeping their place. Sorting one column makes its bars form a curve, and any related column visibly follows it. Several lenses can stay open to compare distant rows.",
+      "category": "data-display",
+      "styles": [
+        "dense-pro",
+        "swiss"
+      ],
+      "interactions": [
+        "hover",
+        "drag",
+        "scroll",
+        "keyboard",
+        "tap"
+      ],
+      "aka": [
+        "focus plus context table",
+        "fisheye table",
+        "bar table",
+        "data grid overview",
+        "degree of interest table",
+        "graphical spreadsheet",
+        "inline bar grid"
+      ],
+      "tags": [
+        "overview-plus-detail",
+        "sorting",
+        "correlation",
+        "outliers",
+        "multiple-focus",
+        "exploratory-analysis"
+      ],
+      "sources": [
+        {
+          "title": "Exploring Large Tables with the Table Lens",
+          "url": "https://chi1995.chistatic.hosting.acm.org/proceedings/videos/rr_bdy.htm",
+          "product": "Table Lens",
+          "publisher": "Xerox PARC / ACM CHI '95",
+          "howUsed": "Rao and Card shrink most of a table to graphical marks and open focal areas with full text, without bending rows or columns. Several focal areas can coexist, marks depend on the column type, and sorting reveals correlations. Demonstrated on 323 baseball players by 23 variables.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "US6085202A: Method and system for producing a table image having focus and context regions",
+          "url": "https://patents.google.com/patent/US6085202",
+          "product": "Table Lens",
+          "publisher": "Xerox (via Google Patents)",
+          "howUsed": "Sets out the lens operations: slide moves the focal area, zoom gives it more space, adjust changes how much it contains, and a combined adjust-zoom adds rows at a constant cell size, which the authors found especially useful. Also shows sorting by one column and then another to see a distribution inside each category.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "240 rows by 9 columns in one browser window. The lens follows the pointer by default and is pinned by click, where the original used mouse gestures and grab points. Focus works mainly on rows; columns can be widened one at a time. Includes a search highlight and range readout of our own.",
+      "whenToUse": [
+        "Spotting outliers, clusters and relationships in a few hundred rows before writing a query",
+        "Comparing a handful of distant records without losing the whole",
+        "Data cleaning: bad values stick out as broken bars"
+      ],
+      "whenNotToUse": [
+        "Tens of thousands of rows: aggregate first, there are not enough pixels",
+        "Tables made mostly of long text",
+        "Data-entry grids where people edit cell by cell"
+      ],
+      "a11y": "Expected: a proper grid role with row and column counts, sort state on headers, and a keyboard row cursor that carries the lens so exact values can be read and announced without a pointer. Thin bars alone are not accessible; the text in the lens is the equivalent. Known gap: spotting a pattern by shape needs a text summary.",
+      "controls": [
+        {
+          "input": "Move the pointer over rows",
+          "does": "Slide the lens"
+        },
+        {
+          "input": "Click a row",
+          "does": "Pin or unpin a lens there"
+        },
+        {
+          "input": "Click a header",
+          "does": "Sort by that column; the previous sort is kept inside ties"
+        },
+        {
+          "input": "Wheel over the grid",
+          "does": "Show more or fewer rows in the lens at the same text size"
+        },
+        {
+          "input": "Drag a pinned lens edge",
+          "does": "Change how many rows it holds"
+        },
+        {
+          "input": "Up / Down, Page Up / Down",
+          "does": "Move the lens by a row or a block"
+        },
+        {
+          "input": "Enter",
+          "does": "Pin the current row"
+        },
+        {
+          "input": "Escape",
+          "does": "Clear all pins"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Draw context rows on canvas and overlay real DOM (or native text) for focal rows only. SwiftUI: Canvas with a TimelineView for sort animation. Compose: Canvas in a custom Layout. The layout is one function mapping row index to y from a degree-of-interest array: keep it pure and share it between drawing and hit testing.",
+      "tasks": [
+        "Find the tree whose trunk girth is obviously a typing error",
+        "Sort by age and say which other column rises with it and which does not",
+        "Sort by health, then by district, and find the district with the most struggling trees",
+        "Pin the oldest and the youngest tree and compare their heights"
+      ],
+      "buildNotes": "Scenario: the street-tree survey of the fictional town of Harrowmere, 240 trees generated from a fixed seed so testers can agree on answers. Columns: Tag (text), Species (6 categories, colour ticks at a fixed offset per category so position carries it as well as --c1..--c6), District (5 categories), Planted (year), Height m, Trunk girth cm, Canopy m, Health 0-100, Last pruned (months ago). Plant truths to discover: height and girth follow age closely by species; canopy follows loosely; Health is unrelated to age but one species in the Old Quay district is collapsing; exactly one girth is ten times too large (typed 1840 for 184) and one planted year lies in the future; about 8 health values are missing and draw as a hollow gap, never as zero. The outlier would flatten all other girth bars, so clip the scale at the 99th percentile and draw the clipped bar with a broken end. Layout at 1200x760: 56px header, about 40px status line, the rest is rows. With one 9-row lens at 22px a row, the remaining 231 rows get about 2px each. Use a square degree-of-interest step with 2 or 3 rows of falloff at each lens edge so it feels like glass, and never bend columns. The key to the feel is anchoring: the row under the pointer must stay under the pointer while the lens slides. A naive layout expands around the pointer and rows run away; map pointer y proportionally to a row index over the whole grid height and position the lens so that row sits at the pointer. Slide without easing, on the same frame; ease (180ms) only when lens size changes or pins appear. Pinned lenses stay fully open with a slim accent rail and a small unpin button; allow 4, then replace the oldest with a message; merge lenses that overlap. Sorting animates all rows to new positions over about 500ms so you can watch bars settle into a curve; it must be a stable sort, so sorting Health then District gives health order inside each district, and the header shows small 1 and 2 marks for the order. Third click returns to survey order. Pinned lenses follow their trees, not their positions. In the lens show the number right-aligned over a pale bar so the graphic and symbolic views visibly are the same thing. Status line reads the focused tree in a sentence and, on header hover, min, median, max and missing count. Double-click a header to widen that column. Handle device pixel ratio, resize, touch drag as slide, and pointer leaving (lens rests at the last row). Reduced motion: sorts jump. Draw on demand only, not in a constant loop. Preview: lens glides slowly down a table sorted by height."
+    },
+    {
+      "origin": "sourced",
+      "formFactors": [
+        "desktop"
+      ],
+      "domains": [
+        "productivity",
+        "developer"
+      ],
+      "inspiration": "",
+      "related": [],
+      "created": "2026-12-28",
+      "id": "scrolling-tile-strip",
+      "name": "Scrolling Tile Strip",
+      "summary": "Tile windows in columns on an endless sideways strip, so opening one more never shrinks the ones you are using.",
+      "description": "A tiling window manager laid out as a horizontal strip wider than the screen. New windows open as a column beside the focused one and the view scrolls to reach them; existing windows keep their size. Windows can be stacked into a shared column, columns step through preset widths, and an overview zooms out to show every workspace.",
+      "category": "navigation",
+      "styles": [
+        "minimal",
+        "dense-pro"
+      ],
+      "interactions": [
+        "keyboard",
+        "drag",
+        "scroll",
+        "tap"
+      ],
+      "aka": [
+        "scrollable tiling",
+        "tiling window manager",
+        "infinite desktop strip",
+        "column layout windows",
+        "PaperWM style tiling",
+        "workspace overview",
+        "window strip"
+      ],
+      "tags": [
+        "window-management",
+        "spatial-memory",
+        "workspaces",
+        "overview",
+        "keyboard-first",
+        "no-reflow"
+      ],
+      "sources": [
+        {
+          "title": "Design Principles - niri",
+          "url": "https://niri-wm.github.io/niri/Development%3A-Design-Principles.html",
+          "product": "niri",
+          "publisher": "niri project",
+          "howUsed": "States the rules: opening a window must not resize existing ones, the focused window must not move by itself when things change to its left, and actions apply immediately without waiting for animation. The view position is remembered when a temporary window opens and restored when it closes, then forgotten once focus changes.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Getting Started - niri: main default hotkeys",
+          "url": "https://niri-wm.github.io/niri/Getting-Started.html",
+          "product": "niri",
+          "publisher": "niri project",
+          "howUsed": "Lists the default keys: arrows or HJKL focus, adding Ctrl moves the column or window, R cycles preset widths, brackets pull a window into or push it out of a neighbouring column, C centres, U and I change workspace.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Overview - niri",
+          "url": "https://niri-wm.github.io/niri/Overview.html",
+          "product": "niri",
+          "publisher": "niri project",
+          "howUsed": "A zoomed-out view of workspaces and windows, opened by key, top-left hot corner or four-finger swipe. Keyboard shortcuts keep working in it, and windows can be dragged between workspaces or into a new one.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "A tour of the niri scrolling-tiling Wayland compositor",
+          "url": "https://lwn.net/Articles/1025866/",
+          "product": "niri",
+          "publisher": "LWN.net",
+          "howUsed": "An independent tour that explains the row extending past the visible workspace and traces the idea back through PaperWM to ScrollWM.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Windows are drawn stand-ins inside a page, not real applications. Alt replaces the Super key, there is one monitor and three workspaces, and we add a thin strip map of our own at the bottom. Floating windows and tabs are left out.",
+      "whenToUse": [
+        "Wide or ultrawide screens and small laptops where splitting makes every window too narrow",
+        "Workspaces with one main document and many short-lived helpers",
+        "Multi-pane apps such as research tools and social readers that open detail beside its parent"
+      ],
+      "whenNotToUse": [
+        "When everything must be seen at once, such as monitoring walls",
+        "People who do not know there is content off screen, unless you add clear edge cues",
+        "Two-window tasks that a plain split handles"
+      ],
+      "a11y": "Expected: every pointer action has a key, focus is shown by border and title weight, moves are announced ('Tide chart, column 3 of 5'). The strip map is a labelled list of buttons. Reduced motion swaps scrolling for an instant jump with a short focus flash.",
+      "controls": [
+        {
+          "input": "Alt + Left / Right",
+          "does": "Focus the next column"
+        },
+        {
+          "input": "Alt + Up / Down",
+          "does": "Focus within a stacked column"
+        },
+        {
+          "input": "Alt + Ctrl + Arrows",
+          "does": "Move the focused column or window"
+        },
+        {
+          "input": "Alt + N",
+          "does": "Open a new window beside the focused one"
+        },
+        {
+          "input": "Alt + Q",
+          "does": "Close the focused window"
+        },
+        {
+          "input": "Alt + R",
+          "does": "Cycle column width: third, half, two thirds"
+        },
+        {
+          "input": "Alt + [ / ]",
+          "does": "Pull into or push out of the neighbouring column"
+        },
+        {
+          "input": "Alt + O, or the top-left corner",
+          "does": "Open the overview"
+        },
+        {
+          "input": "Alt + U / I",
+          "does": "Next or previous workspace"
+        },
+        {
+          "input": "Shift + wheel, or drag the strip map",
+          "does": "Scroll the view"
+        },
+        {
+          "input": "Drag a title bar",
+          "does": "Move a window"
+        }
+      ],
+      "simulates": "Three-finger touchpad swipes map to Shift+wheel or horizontal scrolling. The compositor's Super key is mapped to Alt because browsers and operating systems reserve Super.",
+      "portingNotes": "Real window management: a Wayland compositor or GNOME Shell extension. Inside an app: SwiftUI horizontal ScrollView with scrollPosition and view-aligned targets; web: absolutely positioned columns moved by one transform on the strip. Keep logical layout separate from animated position so input always hits the final layout.",
+      "tasks": [
+        "Open two temporary windows, close them, and check whether your view came back to where it was",
+        "Stack the tide chart and the messages window into one column",
+        "Find a window that is off screen and bring it into view in two different ways",
+        "Use the overview to move a window to another workspace"
+      ],
+      "buildNotes": "Scenario: the desktop of a coastal researcher writing a report on the fictional Skerrow Bay. Workspace 1: Draft report (two thirds wide), Tide chart (one third), Field photos, Terminal running a sync, Messages. Workspace 2: Survey map and Spreadsheet. Workspace 3 is empty: there is always one spare empty workspace at the bottom. Draw each window as a light but believable SVG or HTML mock-up with a slim title bar and token colours; use live details such as a slowly drawn tide curve and a ticking terminal so off-screen things feel alive. Model: workspace = array of columns, column = {width fraction, windows with height weights}. Viewport 1200x760, gaps 12px, a 28px top bar with workspace marks and clock. Rules that make it right: (1) opening inserts a column right after the focused one and scrolls by the minimum amount to show it fully; nobody else changes width. (2) If something opens, closes or resizes to the left of the focused column, adjust the view offset by the same amount in the same frame so the focused window does not move on screen. This is the detail people feel. (3) On opening, remember the view offset; closing that same window straight away restores it; any focus change forgets it. (4) Focus scrolling is lazy: do not move if the target is already fully visible. (5) Input always applies to the final state. Pressing Right five times quickly lands five columns along with one continuous spring retargeted from its current position and velocity, never a queue. Spring about 250 to 300ms, critically damped, no bounce. Widths step through 1/3, 1/2, 2/3 and wrap; Alt+Shift+R goes back. Consume stacks the window below the neighbour's last window with equal heights; expel puts it in its own column. Drag by title bar past 6px: the tile lifts, shrinks slightly, and an insertion hint shows either a vertical bar between columns or a horizontal bar within a column; holding near a screen edge scrolls the strip with speed rising by depth. Overview scales the whole vertical stack of workspaces to about 0.4 around the focused one in 250ms; click a window to go there, drag windows across, Escape leaves. All keys keep working in it. Hot corner is the 6px top-left corner, once per entry. Off-screen content needs cues: neighbours peek at the edges and the bottom strip map shows every column to scale with a viewport frame that can be dragged. Edge cases: closing the last window shows a quiet empty state ('Alt+N to open'); a lone narrow column stays left aligned; a column wider than the view; touch drag; macOS Alt+letter types symbols, so match event.code and prevent default, including Alt+Left which some browsers treat as Back. Give visible title-bar buttons for width, stack and close, because embedded frames may lose focus. New windows cycle through small fictional apps (Calculator, Notes, Tide lookup). Preview: focus glides right across four columns, a window opens, closes, and the view returns."
+    },
+    {
+      "origin": "sourced",
+      "formFactors": [
+        "desktop"
+      ],
+      "domains": [
+        "productivity"
+      ],
+      "inspiration": "",
+      "related": [],
+      "created": "2026-12-28",
+      "id": "flash-fill-column",
+      "name": "Flash Fill by Example",
+      "summary": "Type one or two examples of the result you want and the rest of the column appears in grey; press Enter to accept.",
+      "description": "A spreadsheet column that learns a text transformation from examples instead of a formula. After the first answer, typing the second shows a grey preview down the rest of the column. Enter accepts all of it as one step; correcting a wrong row gives the system a better example and it revises the others.",
+      "category": "input",
+      "styles": [
+        "minimal",
+        "dense-pro"
+      ],
+      "interactions": [
+        "type",
+        "keyboard",
+        "tap"
+      ],
+      "aka": [
+        "flash fill",
+        "programming by example",
+        "pattern fill",
+        "autofill by example",
+        "smart fill",
+        "column from examples",
+        "ghost text column"
+      ],
+      "tags": [
+        "spreadsheet",
+        "ghost-preview",
+        "inference",
+        "data-cleaning",
+        "no-formula",
+        "human-in-the-loop"
+      ],
+      "sources": [
+        {
+          "title": "Using Flash Fill in Excel",
+          "url": "https://support.microsoft.com/en-us/excel/using-flash-fill-in-excel",
+          "product": "Excel",
+          "publisher": "Microsoft",
+          "howUsed": "Type the finished value in the first row, start typing the second, and Excel previews the rest of the column; Enter accepts it. If no preview appears, Data > Flash Fill or Ctrl+E runs it by hand.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Automating String Processing in Spreadsheets using Input-Output Examples",
+          "url": "https://www.microsoft.com/en-us/research/publication/automating-string-processing-spreadsheets-using-input-output-examples/",
+          "product": "Microsoft Research publication (POPL 2011)",
+          "publisher": "Microsoft Research",
+          "howUsed": "Sumit Gulwani's paper on synthesising string programs from input-output examples in a fraction of a second. It ranks competing solutions, can detect noise, and can prompt the user about inputs that have more than one reading.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Use Excel's Flash Fill to automatically fill in data quickly",
+          "url": "https://www.journalofaccountancy.com/newsletters/extra-credit/microsoft-excel-flash-fill/",
+          "product": "Excel",
+          "publisher": "Journal of Accountancy",
+          "howUsed": "Teaching note for accountants: the suggested values appear in grey below while you type the second row, and a larger or repetitive data set may need a few typed cells before the pattern is detected.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Uses a small string-pattern engine that covers splitting, joining, initials, case and separators, not Excel's. We add marks on rows it is unsure about, a plain-language line describing the pattern it found, and re-inference when an accepted row is corrected.",
+      "whenToUse": [
+        "One-off clean-up of names, codes, dates or addresses by people who do not write formulas",
+        "Any bulk edit where showing an example is easier than describing a rule",
+        "As a preview-first model for machine suggestions: visible, grey, one key to accept, one to refuse"
+      ],
+      "whenNotToUse": [
+        "Results that must update when the source changes: use a formula",
+        "Irregular data where nobody will check the rows",
+        "Calculations: it matches text patterns, not arithmetic"
+      ],
+      "a11y": "Expected: grid role with arrow-key navigation. The preview is announced once ('38 suggestions, 2 to check. Enter accepts, Escape dismisses'), not per keystroke. Suggested, accepted and uncertain cells differ by italics, icon and text as well as colour.",
+      "controls": [
+        {
+          "input": "Type in a cell",
+          "does": "Give an example; from the second row a preview appears"
+        },
+        {
+          "input": "Enter",
+          "does": "Accept the preview, or commit the cell and move down"
+        },
+        {
+          "input": "Escape",
+          "does": "Dismiss the preview, then cancel the edit"
+        },
+        {
+          "input": "Ctrl + E, or the Fill button",
+          "does": "Fill from the examples so far"
+        },
+        {
+          "input": "Arrow keys / Tab",
+          "does": "Move between cells"
+        },
+        {
+          "input": "Double-click or F2",
+          "does": "Edit a cell"
+        },
+        {
+          "input": "Cmd/Ctrl + Z",
+          "does": "Undo the whole fill in one step"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "The interface works with any engine that returns a value and a confidence per row. Native grids: draw ghost values as placeholder text in the cell, never write them to the model until accepted, and register one undo group. The real engine idea is version-space search over substring programs; a small ranked enumerator is enough for names, codes and dates.",
+      "tasks": [
+        "Turn 'surname, first name' into a badge name for all rows with as little typing as possible",
+        "Make a column of initials plus year and find any rows that came out wrong",
+        "Refuse a suggestion and enter something else",
+        "Fix one wrong row after accepting and see what happens to the others"
+      ],
+      "buildNotes": "Scenario: registrations for the fictional Northbeck Lace and Knot Fair. A 24-row sheet: A 'Registered as' (Okafor, Adaeze / Lindqvist, Per Olof / de Wit, Marijke / O'Hanlon, Siobhan), B 'Email', C 'Arrives' (2027-03-14), then empty columns D 'Badge name', E 'Table code', F free. Row 1 of Badge name is already filled as 'Adaeze O.' so the magic is one keystroke away. Engine: tokenise each source cell into words, numbers and separators; describe a target as a concatenation of pieces, each a literal or (column, token index from start or end, transform: whole, first letter, first 3, upper, lower, title, month name, strip zeros). Enumerate programs for the first example, keep those that match every example, rank by fewer pieces, source text over literals, whole tokens over fragments, literals only for punctuation and spaces. Cap the search and keep it under 16ms for 24 rows; build a unit-like table of cases before the interface. Preview timing: compute on every keystroke from the second example on, and show the ghost only when a program agrees with what has been typed so far as a prefix; that way it snaps in at the first letter and vanishes when you diverge. Never animate ghosts row by row for more than about 200ms total; a fast top-to-bottom wash (8ms a row) sells the 'flash', and reduced motion shows them at once. The active cell shows the rest of its own value as inline ghost text too. Ghosts are --text-muted italic, committed text is --text; on accept they darken in one 120ms step and the column gets a brief accent edge. Enter accepts everything and moves below; if no ghost is showing Enter simply commits. Escape dismisses for this edit and does not nag again until the text changes. Uncertainty: if the top programs disagree on a row, or the row has a different token shape (double first names, 'de Wit', a missing email), show a small 'check' mark in the cell and list the count in the status bar with a jump button; hover or focus shows the alternative reading, one click to swap. Correcting an accepted row treats it as a new example and offers a revised preview for untouched rows only; never overwrite a cell the person typed. Status bar states the pattern in words: 'First name, space, first letter of surname, full stop'. No pattern found: say so kindly and ask for one more example. Whole fill is one undo step. Also needed: normal grid feel (type to replace, F2 to edit, arrow moves, Shift+Enter up, Tab right, sticky header), rows with blank sources stay blank. Ctrl+E on every platform, since that is the documented Excel key. Include a small Fill button for touch. Preview mode: types 'Per' in row 2, the wash runs, Enter accepts, resets."
+    },
+    {
+      "origin": "sourced",
+      "formFactors": [
+        "desktop"
+      ],
+      "domains": [
+        "developer",
+        "productivity"
+      ],
+      "inspiration": "",
+      "related": [],
+      "created": "2026-12-28",
+      "id": "next-match-multicursor",
+      "name": "Next-Match Multi-Cursor Editor",
+      "summary": "Select a word, press Cmd/Ctrl+D to add each next match, skip the ones you do not want, then type in all of them at once.",
+      "description": "A text editor where edits happen at many places together. Each press adds the next occurrence of the current word to the selection, so you see and approve every change before typing. A mistaken pick can be undone or skipped, and selected lines can be split into one cursor per line for column edits.",
+      "category": "creation-editing",
+      "styles": [
+        "dense-pro",
+        "minimal"
+      ],
+      "interactions": [
+        "keyboard",
+        "type",
+        "drag",
+        "tap"
+      ],
+      "aka": [
+        "multiple cursors",
+        "multi-cursor editing",
+        "multiple selection",
+        "quick add next",
+        "add selection to next find match",
+        "column editing",
+        "simultaneous editing",
+        "multi caret"
+      ],
+      "tags": [
+        "text-editing",
+        "batch-edit",
+        "skip-match",
+        "column-selection",
+        "soft-undo",
+        "keyboard-first"
+      ],
+      "sources": [
+        {
+          "title": "Multiple Selection with the Keyboard",
+          "url": "https://www.sublimetext.com/docs/multiple_selection_with_the_keyboard.html",
+          "product": "Sublime Text",
+          "publisher": "Sublime HQ",
+          "howUsed": "Quick Add Next (Ctrl/Cmd+D) adds the next occurrence of the current word. Quick Skip Next (Ctrl/Cmd+K, then D) passes over one. Undo Selection (Ctrl/Cmd+U) steps back. A block can be split into one selection per line, cursors can be added above or below, and Escape returns to a single selection.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Basic editing",
+          "url": "https://code.visualstudio.com/docs/editing/codebasics",
+          "product": "Visual Studio Code",
+          "publisher": "Microsoft",
+          "howUsed": "The same key selects the word at the cursor or the next occurrence of the current selection, with a chord to skip a match so unwanted ones are left out. A separate shortcut adds a selection at every occurrence.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "A small purpose-built editor with one document and light colouring. Adds visible buttons for add, skip, step back and all, a match counter, and marks in the scroll gutter, so the feature can be found without knowing the keys.",
+      "whenToUse": [
+        "Renaming or reformatting several similar lines when a blind replace-all is risky",
+        "Editors, query builders, tables and lists where people make the same small change many times",
+        "When seeing each target before the change matters"
+      ],
+      "whenNotToUse": [
+        "Renames across many files or by meaning: use a refactoring tool",
+        "Hundreds of matches: use find and replace",
+        "Audiences who write prose and never meet repeated structure"
+      ],
+      "a11y": "Expected: a labelled multi-line text control with the selection count and each added or skipped line announced. Visible buttons mirror every shortcut. Known gap: screen readers have no native idea of several carets, so extra cursors exist only through announcements.",
+      "controls": [
+        {
+          "input": "Cmd/Ctrl + D",
+          "does": "Select the word, then add the next match"
+        },
+        {
+          "input": "Cmd/Ctrl + K, then Cmd/Ctrl + D",
+          "does": "Skip this match and take the next"
+        },
+        {
+          "input": "Cmd/Ctrl + U",
+          "does": "Step back one selection"
+        },
+        {
+          "input": "Cmd/Ctrl + Shift + L",
+          "does": "Split selected lines into one cursor each"
+        },
+        {
+          "input": "Alt + click",
+          "does": "Add or remove a cursor"
+        },
+        {
+          "input": "Type, Backspace, arrows, Home / End",
+          "does": "Act at every cursor"
+        },
+        {
+          "input": "Escape",
+          "does": "Return to one cursor"
+        },
+        {
+          "input": "Cmd/Ctrl + Z",
+          "does": "Undo an edit at all cursors together"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Web: CodeMirror 6 with allowMultipleSelections, or Monaco. macOS: NSTextView supports several selected ranges but edits need care. Keep selections as a sorted list of non-overlapping {anchor, head} offsets, apply edits from the end of the document backwards, then merge overlaps. Group one keystroke at all cursors as one undo step.",
+      "tasks": [
+        "Rename every 'crate' to 'basket' except the one inside 'crate_deposit'",
+        "Add one match too many, step back, then carry on",
+        "Put quotation marks around six plain lines in as few keystrokes as you can",
+        "Return to a single cursor and undo the whole rename"
+      ],
+      "buildNotes": "Scenario: a packing file for a fictional farm-box service, 'Tansy Row', about 36 lines of a simple config-like language that nobody needs to be a programmer to read. Lines such as 'crate small holds 6', 'crate family holds 14', 'label crate family with green twine', 'crate_deposit = 4.50', and a comment 'return every crate by Friday'. Below them sit six bare lines of vegetable names (rainbow chard, pink fir apple, ...) that need quotes and a trailing comma: the split-into-lines exercise. Draw your own editor surface: a hidden textarea captures typing, paste and composition; text is laid out in a monospaced grid, with one absolutely positioned layer for selections and carets. Avoid contenteditable. Feel rules: the first Cmd/Ctrl+D with a bare caret selects the word and nothing else; the next adds the following whole-word, case-sensitive match; when the start was a hand-made selection, match any substring instead. That difference is why 'crate_deposit' is or is not hit, so show a small mode label ('whole word' or 'any text') in the status bar. After the last match, wrap to the top; when none remain say 'All 7 selected' and do nothing. Each addition scrolls its match into view only if it is outside, with a few lines of margin, and gives the new selection a 200ms ring so the eye finds it. Remaining matches show as faint outlines, chosen as solid tint, skipped with a dotted underline; the gutter at right shows marks for all three. The skip chord: after Cmd/Ctrl+K show 'waiting for D' in the status bar and time out at about 1.5s; skipping replaces the most recent selection with the next match, matching the editors' idea of passing over one. Step back removes the last addition only and never changes text. All carets blink in phase and restart solid on each key. Typing at N cursors must land within one frame, everything to the right shifting together: this synchrony is the whole pleasure. Backspace with mixed selections and carets does the right thing for each. Left or Right collapses each selection to its own edge; Home, End and word jumps work per cursor; carets that meet merge into one. Copy with N selections joins them by newline, and pasting N lines into N cursors distributes one each. Shift+arrows extend all. Undo restores text and the selections from before the edit; consecutive typing groups by a pause of about 500ms. Escape keeps the original first selection. Alt+drag for a rectangular block is a good extra. Provide a compact floating bar near the newest selection: '3 of 7', Add, Skip, Back, All, at 32px or more on desktop, without taking focus from the text. Tab must not trap the keyboard: Escape then Tab leaves the editor. Prevent the browser's bookmark and view-source keys while focused; the buttons are the fallback if a browser refuses. Handle composition (apply at all cursors on composition end), double-click to select a word, and click clears extras. Preview: select 'crate', add three, skip one, type 'basket', hold, undo, repeat."
+    }
+  ]
+}

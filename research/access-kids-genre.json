@@ -1,0 +1,752 @@
+{
+  "territory": "access-kids-genre",
+  "candidates": [
+    {
+      "id": "gliding-crosshair-switch",
+      "name": "Gliding Crosshair Switch",
+      "origin": "sourced",
+      "summary": "Reach any point on the screen with a single button: press to stop a sweeping band, press again to fine-tune it.",
+      "description": "A wide vertical band glides across the screen. One press stops it, a fine line then sweeps inside the band, and a second press fixes the horizontal position. The same two presses fix the vertical position, and a small action menu opens at the crossing. Four well-timed presses replace aiming, so someone with one reliable movement can use a dense screen such as a map.",
+      "formFactors": [
+        "phone",
+        "tablet"
+      ],
+      "category": "selection",
+      "domains": [
+        "accessibility",
+        "travel"
+      ],
+      "styles": [
+        "native-ios",
+        "minimal"
+      ],
+      "interactions": [
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "point scanning",
+        "switch control",
+        "switch access",
+        "gliding cursor",
+        "single-switch pointer",
+        "crosshair scanning",
+        "scan and select"
+      ],
+      "tags": [
+        "one-button",
+        "assistive-technology",
+        "timing",
+        "coarse-to-fine",
+        "dense-screen"
+      ],
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "sources": [
+        {
+          "title": "Use Switch Control on iPhone",
+          "url": "https://support.apple.com/en-asia/guide/iphone/use-switch-control-iph8de250c54/15.0",
+          "product": "iOS Switch Control",
+          "publisher": "Apple",
+          "howUsed": "Choosing Gliding Cursor starts point scanning. The person presses their switch when a wide vertical band is over the target, again when a fine line is over it, repeats this for the horizontal crosshair, then picks an action from the Scanner Menu.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Use Switch Control to navigate your iPhone, iPad, or iPod touch",
+          "url": "https://support.apple.com/en-ug/119835",
+          "product": "iOS Switch Control",
+          "publisher": "Apple",
+          "howUsed": "Describes point mode next to item mode, adjustable scanning speed, Auto Tap, hold duration, ignoring accidental repeat presses, and leaving the menu by pressing while its icons are dimmed.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "Point scanning only, without item scanning, gestures or head tracking. The menu is cut to four actions, and the speed control sits inside it. Sweep times and the undo-one-stage action are our own choices, not documented Apple values.",
+      "whenToUse": [
+        "The user has one dependable movement: a button, sip-and-puff, a blink or a head tap",
+        "Targets are small, irregular or not exposed as separate elements, such as map pins or a canvas",
+        "Item-by-item scanning would take too many steps on a crowded screen"
+      ],
+      "whenNotToUse": [
+        "The screen has only a few large controls: item or group scanning is quicker and needs less timing",
+        "The user cannot time a press reliably: offer step scanning with two switches",
+        "The user can point: direct touch is many times faster"
+      ],
+      "a11y": "Planned: any key or a press anywhere acts as the switch, each stage is announced, sweep speed is adjustable, and repeat presses are ignored briefly. Gap to declare: it depends on seeing a moving line, so blind switch users need item scanning with speech.",
+      "controls": [
+        {
+          "input": "Space / Enter / press anywhere",
+          "does": "The switch: stop the current sweep, or choose the highlighted action"
+        },
+        {
+          "input": "Escape",
+          "does": "Go back one stage"
+        },
+        {
+          "input": "Up / Down",
+          "does": "Make the sweep faster or slower"
+        }
+      ],
+      "simulates": "One adaptive switch is mapped to Space, Enter or a press anywhere on the screen. Pointer position is deliberately ignored.",
+      "portingNotes": "Do not rebuild this in an iOS app: support Switch Control by exposing correct accessibility elements, actions and activation points. Android has a comparable point scan in Switch Access. Build your own only for kiosks, games or custom hardware; drive the sweep from a display-linked clock and hit-test the final point with a small tolerance.",
+      "tasks": [
+        "Select the Gull Point ferry stop using only the Space bar",
+        "Stop the band in the wrong place, go back one stage and correct it",
+        "Slow the sweep down, then select the smallest pin on the map",
+        "Open the action menu and leave it without choosing anything"
+      ],
+      "buildNotes": "Scenario: Marrow Sound, a fictional island ferry app. A drawn full-screen map shows five stops (Gull Point, Tern Quay, Saltworks, Old Light, Cable Bay), a route line, a search field, zoom buttons and a bottom card with the next boat. Pins sit 30-60px apart, so the need for precision is obvious. State machine: X_BAND, X_FINE, Y_BAND, Y_FINE, MENU, then back to X_BAND. Start with X_BAND: a translucent accent band about 56px wide runs left to right, then wraps. Suggested default is 4.5s per crossing. On a press the band freezes, brightens for about 120ms, and a 2px line starts inside it, crossing in about 2.5s and ping-ponging so a miss costs little. After the second press the band collapses into one persistent vertical line, and the horizontal band starts from the top. Move linearly at constant speed: easing makes the arrival impossible to predict, which ruins the whole thing. Register on pointerdown or keydown, never on release, ignore key repeat, and ignore any press within about 250ms of the last. After the fourth press show a crosshair ring, snap to a pin within roughly 22px, name what was hit, and open the menu near the point without covering it. The menu holds Tap, Zoom in here, Slower / Faster, and Start again, highlighted one at a time for about 1.2s each. After the last item every icon dims for one beat: a press there closes the menu without acting, as in the source. If a stage completes three passes untouched, pause and show a quiet 'Press to continue' state instead of running forever. Hitting open water is a valid result: say 'Open water' and offer the menu, do not show an error. Tap on a pin updates the bottom card with the stop name and next sailing. Zoom in here doubles the map scale about the point so the next attempt is easier, a satisfying recovery. Provide a persistent label of the current stage near the bottom edge, for example 'Across: rough'. The band needs a solid edge line as well as a tint, so it survives light and dark map areas in every theme. Under reduced motion move in discrete steps of about 24px with a dwell, since the movement is essential and cannot simply be removed. In card preview run one full slow selection of Old Light on a loop. What makes it feel right: absolute predictability, an instant stop, and a soft freeze that confirms the press.",
+      "related": [],
+      "created": "2026-12-28"
+    },
+    {
+      "id": "core-word-speech-board",
+      "name": "Core Word Speech Board",
+      "origin": "sourced",
+      "summary": "Build and speak sentences by tapping picture words that never move, even as the vocabulary grows around them.",
+      "description": "A dense grid of common words fills the screen, coloured by word type. Each tap adds a word to the message strip; tapping the strip speaks it. Holding a word opens its other forms. Vocabulary steps reveal or hide words without shifting any of them, so the hand learns where each word lives.",
+      "formFactors": [
+        "tablet"
+      ],
+      "category": "communication",
+      "domains": [
+        "accessibility",
+        "kids",
+        "education"
+      ],
+      "styles": [
+        "playful",
+        "native-ios"
+      ],
+      "interactions": [
+        "tap",
+        "long-press",
+        "keyboard"
+      ],
+      "aka": [
+        "AAC board",
+        "augmentative and alternative communication",
+        "communication board",
+        "talker",
+        "speech generating device",
+        "symbol board",
+        "core vocabulary grid"
+      ],
+      "tags": [
+        "motor-memory",
+        "speech",
+        "symbols",
+        "progressive-disclosure",
+        "colour-coded"
+      ],
+      "viewport": {
+        "w": 1024,
+        "h": 768
+      },
+      "sources": [
+        {
+          "title": "Crescendo",
+          "url": "https://www.assistiveware.com/crescendo",
+          "product": "Proloquo2Go",
+          "publisher": "AssistiveWare",
+          "howUsed": "Core words keep the same place on the home page and on topic pages, which the publisher says supports learning through motor planning. Users choose from many grid sizes.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Gradually introduce core words with Progressive Language",
+          "url": "https://www.assistiveware.com/support/proloquo2go/vocabulary-grammar/introduce-core-words",
+          "product": "Proloquo2Go",
+          "publisher": "AssistiveWare",
+          "howUsed": "Language steps hide or reveal buttons without changing the grid, so learned words stay put. An Explore function temporarily shows everything that is hidden.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Find different forms of a word",
+          "url": "https://www.assistiveware.com/support/proloquo2go/basics/pop-up",
+          "product": "Proloquo2Go",
+          "publisher": "AssistiveWare",
+          "howUsed": "Tapping and holding a button with a filled top-right corner opens other forms of the word. Verb forms adapt to the pronoun before them.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Using Auto-Clear Message",
+          "url": "https://www.assistiveware.com/support/proloquo2go/alternative-access/using-auto-clear-message",
+          "product": "Proloquo2Go",
+          "publisher": "AssistiveWare",
+          "howUsed": "The message stays visible after it is spoken, and clears only when the next message button is tapped, so a listener can still catch what was said.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "About 60 original words and drawn symbols instead of a full vocabulary, four steps instead of six, two topic pages, and a short list of word forms. Uses the browser's own speech voice, with a visible word-by-word highlight when none is available.",
+      "whenToUse": [
+        "Someone needs to say new things in their own words without relying on speech",
+        "An interface is used many times a day and speed should come from muscle memory",
+        "You want to simplify a dense screen for beginners without re-teaching it later"
+      ],
+      "whenNotToUse": [
+        "The user reads and types comfortably: a keyboard with prediction may be more expressive",
+        "You need only a few fixed requests: a short choice board is simpler",
+        "Users cannot reach or tell apart small cells: use a larger grid, scanning or eye gaze"
+      ],
+      "a11y": "Planned: a labelled grid with arrow-key movement, 60px or larger cells, word type shown by border shape as well as colour, and forms reachable by keyboard. Gaps to declare: no switch scanning, eye gaze, key guard or personal voice, and speech quality depends on the browser.",
+      "controls": [
+        {
+          "input": "Tap / Enter",
+          "does": "Add a word"
+        },
+        {
+          "input": "Hold / F",
+          "does": "Open other forms of the word"
+        },
+        {
+          "input": "Tap the message / S",
+          "does": "Speak the message"
+        },
+        {
+          "input": "Backspace",
+          "does": "Remove the last word"
+        },
+        {
+          "input": "Arrow keys",
+          "does": "Move around the grid"
+        },
+        {
+          "input": "1-4",
+          "does": "Change the vocabulary step"
+        },
+        {
+          "input": "Escape",
+          "does": "Close the forms or return to the home page"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "iPad: SwiftUI LazyVGrid with fixed rows, AVSpeechSynthesizer, and Personal Voice where the user allows it. Android: Compose grid with TextToSpeech. Store each word's cell coordinates as data and never auto-flow the grid. Work with a speech-language pathologist and AAC users on the vocabulary.",
+      "tasks": [
+        "Say 'I want more help'",
+        "Change 'go' to 'went' using the held-word forms",
+        "Raise the vocabulary step and check that words you already used have not moved",
+        "Open Food, add a snack, and return to the home page"
+      ],
+      "buildNotes": "Scenario: Otis, 8, is at a Saturday pottery class and uses a fictional app called Saywell. Use original simple SVG symbols, never a commercial symbol set. Layout for 1024x768: message strip across the top (about 104px, with backspace and clear on the right), a grid of 10 columns by 6 rows below, and a slim bottom bar with Home, step control 1-4, Show all, and voice mute. Every word owns a fixed row and column in a data table. Example core: I, you, it, we, want, like, go, stop, help, more, not, that, what, where, make, look, get, put, turn, can, is, do, finished, good, bad, big, little, in, on, up, down, here, now, again, different, my. Topic folders are visibly folders: Clay, Food, Feelings. Opening a topic replaces only the outer region; core pronouns and verbs stay in the same cells, which is the main lesson of the pattern. Steps show about 12, 24, 40, then all 60 words. A hidden cell stays as a faint empty outline, never collapsed. When the step rises, new words fade in over about 220ms and nothing slides. Show all is a held or toggled peek with a bright border so nobody forgets it is on. Tapping a word responds at once on pointerdown with a pressed state, commits on release inside the cell, speaks the single word if sound is on, and adds a symbol-and-text chip to the strip. Holding for about 450ms opens a small forms panel anchored to the cell, with the base word centred: go gives go, goes, going, went, gone, will go. A filled corner marks words that have forms. If the previous word is 'I', put 'am going' first; after 'it', put 'goes' first. If the finger moves more than 10px or lifts early, treat it as a normal tap or a cancel, never both. Tapping the strip speaks the whole sentence with the current chip highlighted. If speechSynthesis has no voice or fails, still run the highlight at about 2.5 words a second and show a 'No voice on this device' note. After speaking, keep the sentence dimmed; the next word starts a fresh one, and Backspace directly after speaking restores it for editing. That restoration is our addition and prevents loss. Long sentences scroll sideways and keep the newest chip visible. Clear needs an Undo for about 5 seconds. An empty strip shows a small speech outline. Never gamify, praise or correct grammar: this is a person's voice. Colours: people yellow-ish, verbs green-ish, describing words blue-ish and nouns orange-ish, mixed from theme tokens, plus a distinct top-edge shape for each type. In preview compose 'I want more blue' on a loop, silently.",
+      "related": [],
+      "created": "2026-12-28"
+    },
+    {
+      "id": "balance-tray-algebra",
+      "name": "Balance Tray Algebra",
+      "origin": "sourced",
+      "summary": "Solve equations without seeing one: cancel picture cards and add the same card to both trays until the box is alone.",
+      "description": "Two trays hold picture cards, and one tray holds a mystery box. Drop a card on its night twin and they turn into a swirl you tap away. Add a card from your hand to one tray and the other tray demands the same card before you can continue. Over a few levels the pictures become letters and numbers, and the player finds they have been doing algebra.",
+      "formFactors": [
+        "tablet",
+        "phone"
+      ],
+      "category": "gesture",
+      "domains": [
+        "education",
+        "kids",
+        "games"
+      ],
+      "styles": [
+        "playful"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "algebra card game",
+        "equation balancing",
+        "drag and drop maths",
+        "isolate the box",
+        "both sides rule",
+        "manipulative"
+      ],
+      "tags": [
+        "learning-by-doing",
+        "rule-enforcement",
+        "fading-scaffold",
+        "undo",
+        "puzzle"
+      ],
+      "viewport": {
+        "w": 1024,
+        "h": 768
+      },
+      "sources": [
+        {
+          "title": "Enter the DragonBox: Can a Game Really Teach Third Graders Algebra?",
+          "url": "https://edsurge.com/news/2016-03-13-enter-the-dragonbox-can-a-game-really-teach-third-graders-algebra",
+          "product": "DragonBox Algebra",
+          "publisher": "EdSurge",
+          "howUsed": "The board has two halves and the player isolates a box on one of them. Day and night versions of a piece meet to form green swirls that are removed. Pieces later become numbers and variables, and stars reward fewer steps. The article also reports a study that found weak transfer to written equations.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "DragonBox+ Algebra Review",
+          "url": "https://www.148apps.com/news/dragonbox-algebra-review/",
+          "product": "DragonBox+ Algebra",
+          "publisher": "148Apps",
+          "howUsed": "The review describes picture tiles on two sides, removing a tile by adding its opposite, adding the same tile to both sides, and the box eventually becoming an X. It notes that hints are missing.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Kahoot! Algebra by DragonBox",
+          "url": "https://apps.apple.com/us/app/kahoot-algebra-by-dragonbox/id1550574178",
+          "product": "Kahoot! Algebra by DragonBox",
+          "publisher": "Kahoot! / App Store",
+          "howUsed": "Players work out the rules by experimenting with cards, which are gradually replaced by numbers and variables as the chapters progress.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "Six short original levels covering addition and cancelling only, with no fractions or multiplication. Original artwork and story. Adds unlimited undo, an on-request hint, and a replay that shows the finished moves as written equations, aimed at the transfer problem raised in the EdSurge article.",
+      "whenToUse": [
+        "Teaching a formal rule through manipulation before introducing its notation",
+        "Learners can discover a rule safely by trying it, with cheap undo",
+        "An invalid state should be shown as unfinished business instead of an error message"
+      ],
+      "whenNotToUse": [
+        "Learners need practice with written notation: this alone may not carry over",
+        "Exact numeric answers or calculation speed are the goal",
+        "The task is a one-off and nobody will invest time in learning the pieces"
+      ],
+      "a11y": "Planned: cards are named buttons that can be picked up and placed by keyboard, day and night cards differ by border and pattern as well as brightness, and each move is announced as a card and tray. Gap to declare: spatial tray layout is simplified to a list for screen readers.",
+      "controls": [
+        {
+          "input": "Drag a card",
+          "does": "Move it onto a twin, or from the hand to a tray"
+        },
+        {
+          "input": "Tap a swirl / Enter",
+          "does": "Clear it"
+        },
+        {
+          "input": "Tab and arrow keys",
+          "does": "Move between cards and trays"
+        },
+        {
+          "input": "Enter on a card, then on a target",
+          "does": "Pick up and place"
+        },
+        {
+          "input": "Z",
+          "does": "Undo"
+        },
+        {
+          "input": "H",
+          "does": "Show a hint"
+        },
+        {
+          "input": "R",
+          "does": "Restart the level"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "SwiftUI draggable and dropDestination, or a SpriteKit scene for looser motion; Compose with pointerInput. Keep the equation as a plain model (a multiset of signed terms for each side) and derive the cards from it, so undo, hints and the written replay all come free.",
+      "tasks": [
+        "Clear a card with its night twin",
+        "Add a card to one tray and discover what the other tray asks for",
+        "Finish level 4 with the fewest moves",
+        "Make a wrong move and undo it"
+      ],
+      "buildNotes": "Scenario: 'Lantern Attic'. A shy moth lives in a wooden box and opens the lid only when nothing else shares its tray. All art is original, such as beetle, teacup, acorn, key and snail cards. Do not copy the dragon or monsters. Two large trays sit side by side with a gap between them, a hand of 1-3 reusable cards runs along the bottom, and undo, hint and restart sit in a corner. Model each side as signed terms. Levels, box written as x: 1) x + beetle + night beetle = acorn, only cancel; 2) x + teacup = key, hand has night teacup; 3) x + night snail = acorn, hand has snail; 4) x + beetle + teacup = key + beetle, hand has night beetle and night teacup, par 2 additions; 5) x + a = b, hand has -a, showing letters on the same card shapes; 6) x + 3 = 7, hand has -3, ending as x = 4 when the numbers merge. Cancelling: drag a card onto its twin, which should visibly lean toward the dragged card when near. On drop, both turn into a green swirl over about 220ms. The swirl stays until tapped, then pops: that extra tap matters because it gives the learner ownership of the zero. A swirl left behind does not block progress to other moves, but the box will not open until all are gone. Adding: dropping a hand card on a tray leaves an empty, pulsing card-shaped socket in the other tray, with a tether from the first card. Until it is filled, other cards are gently locked. Trying one wiggles the socket, with no red cross and no scolding text. The hand card is reusable, and dropping it in the socket completes the move. Taking the first card back also cancels the move. Merge plain numbers by dropping one on another: 7 and -3 become 4 with a quick count. Dropping two unlike cards together makes them bump and return. A drag released nowhere springs home in about 250ms. Win: the box is alone in its tray, the lid opens, and the moth flies out for less than 1.5s and can be skipped. The other tray may hold anything. Stars: solved, no swirls left, and within par. Show them as facts, with a replay button and no punishment. The replay strip shows each step as a real equation beside a miniature of the cards. Undo is unlimited and restores one complete two-sided move at a time. A hint pulses the next useful card only, then its target on a second press. Cards should be at least 72px, lift with a shadow and slight tilt, and follow the finger 1:1. In preview loop level 2: place, answer the socket, cancel, pop, open.",
+      "related": [],
+      "created": "2026-12-28"
+    },
+    {
+      "id": "wordless-control-panel",
+      "name": "Wordless Control Panel",
+      "origin": "sourced",
+      "summary": "Set a whole computer from one small panel with no labels, then draw your own desktop pattern pixel by pixel.",
+      "description": "Every setting sits in a single black-and-white window and explains itself by picture: a slider beside a speaker, a tortoise and a hare for speed, arrows that show the gap between clicks. The pattern editor pairs an enlarged 8 by 8 grid with a live preview, and one more click spreads the pattern across the desktop behind it.",
+      "formFactors": [
+        "desktop"
+      ],
+      "category": "controls",
+      "domains": [
+        "productivity"
+      ],
+      "styles": [
+        "pixel",
+        "retro-terminal"
+      ],
+      "interactions": [
+        "tap",
+        "drag",
+        "keyboard"
+      ],
+      "aka": [
+        "1-bit control panel",
+        "desk accessory",
+        "desktop pattern editor",
+        "fat bits",
+        "retro OS settings",
+        "classic Mac style settings",
+        "pixel settings panel"
+      ],
+      "tags": [
+        "one-bit",
+        "no-text",
+        "live-preview",
+        "direct-manipulation",
+        "retro-os"
+      ],
+      "viewport": {
+        "w": 720,
+        "h": 520
+      },
+      "sources": [
+        {
+          "title": "Desk Ornaments",
+          "url": "https://www.folklore.org/Desk_Ornaments.html",
+          "product": "Macintosh Control Panel (1984)",
+          "publisher": "Folklore.org",
+          "howUsed": "Andy Hertzfeld recounts a settings panel designed by Susan Kare without any text, using a rabbit and tortoise for speed. The pattern editor offered ready-made patterns or drawing your own in enlarged pixels, and Bill Atkinson argued it would lead to ugly desktops.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "A tour of the Mac desktop: Desktop accessories",
+          "url": "https://guidebookgallery.org/articles/atourofthemacdesktop/desktopaccessories",
+          "product": "Macintosh Control Panel (1984)",
+          "publisher": "GUIdebook, from Macworld, January 1984",
+          "howUsed": "Lists what the panel sets: speaker volume, date and time, key repeat and delay, blinking rate, mouse tracking, double-click speed and the desktop pattern. Zero turns off key repeat or blinking, and the closest arrows mean the fastest double-click.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "An original layout and original pixel drawings, not a copy of the 1984 screen. Settings affect only the demo desktop. Adds tooltips, accessible names, undo in the pattern editor, and small test areas so each setting can be felt.",
+      "whenToUse": [
+        "A small, stable set of settings fits on one screen",
+        "Each setting's effect can be shown live beside or behind the control",
+        "A playful or nostalgic product wants settings people will explore"
+      ],
+      "whenNotToUse": [
+        "There are dozens of settings, or they need search",
+        "A setting has consequences that a picture cannot explain, such as privacy or billing",
+        "New users must find an option quickly by name"
+      ],
+      "a11y": "Planned: no visible text by design, so each control has a full accessible name, a value and a tooltip on hover and focus; the pixel grid moves with arrow keys. Gap to declare: people who rely on visible labels will find it slower, which is a true cost of the original idea.",
+      "controls": [
+        {
+          "input": "Click / Space",
+          "does": "Choose a setting or flip a pixel"
+        },
+        {
+          "input": "Drag on the pixel grid",
+          "does": "Draw or erase a line of pixels"
+        },
+        {
+          "input": "Drag the slider / Up-Down",
+          "does": "Change the volume"
+        },
+        {
+          "input": "Arrow keys",
+          "does": "Move within a group or around the grid"
+        },
+        {
+          "input": "[ and ]",
+          "does": "Previous or next ready-made pattern"
+        },
+        {
+          "input": "Enter on the preview",
+          "does": "Apply the pattern to the desktop"
+        },
+        {
+          "input": "Cmd/Ctrl+Z",
+          "does": "Undo a pixel stroke"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "SwiftUI Canvas or an NSImage pattern colour for the desktop; on the web an 8 by 8 canvas used as a repeating CSS background with image-rendering: pixelated. Store a pattern as eight bytes. Keep labels available to assistive technology, and offer a show-labels option in a real product.",
+      "tasks": [
+        "Draw a new pattern and put it on the desktop",
+        "Work out which control makes the text cursor stop blinking",
+        "Set the fastest double-click and test it",
+        "Go back to plain grey after making something ugly"
+      ],
+      "buildNotes": "Scenario: a fictional 1985 machine named Pebble. The viewport is a 1-bit desktop with a menu bar of three glyphs, two icons, a small open note window with a blinking cursor, and the panel in front. Draw all icons as original pixel grids in canvas or SVG; do not trace the historic rabbit, tortoise, fonts or logo. The panel is about 440x300 logical pixels, with 1px rules at 1x or 2px at 2x and hard offset shadows. Use theme tokens as ink and paper so the 1-bit look recolours, never pure greys: every tone is a dither. Sections: volume slider on a 0-7 track with a speaker; clock with time and date fields; key repeat speed 0-4 between a tortoise and a hare; delay before repeat 0-4 with a finger on a key; cursor and menu blink rate; pointer tracking 0-1; double-click gap with three pairs of arrows; and the pattern editor as the hero. Selected numbers invert to ink with paper text. Changes apply at once, with no Save. The editor has a 128px or larger grid of 8x8 fat pixels at the left and a small real-scale tile at the right, under a tiny bar with left and right arrows for stepping through about 16 built-in patterns. Pressing a pixel flips it, and that first flip decides whether the drag paints or erases, so strokes never flicker when crossing back. Interpolate fast drags so no cell is skipped. The small preview changes live, while the desktop changes only when the preview is clicked. That separate commit is the key behaviour: experiment safely, then commit with an instant full-screen repaint and no fade. Seed patterns as eight hex bytes: 50% grey AA 55 AA 55 AA 55 AA 55; light 88 00 22 00 88 00 22 00; bricks FF 80 80 80 FF 08 08 08; diagonal 11 22 44 88 11 22 44 88; dots 00 00 18 3C 3C 18 00 00; weave F0 F0 F0 F0 0F 0F 0F 0F; plus solid ink and solid paper. Desktop icon names must stay readable on any pattern by sitting on a paper-coloured plate. Edits to a built-in pattern create a working copy; stepping away and back restores the built-in. Volume gives a short beep only on release after a user gesture, and at 0 the menu bar flashes once instead. The note window's cursor obeys blink rate immediately, including 0 for steady; cap flashing under three times a second. Double-clicking the desktop test icon opens it only if the measured gap fits the setting, making the arrows meaningful: use about 700, 500 and 300ms. The panel drags by its striped title bar with an outline while moving, then lands on release, and always stays reachable. Text-free means no captions, but tooltips appear after about 600ms on hover and at once on keyboard focus. No easing anywhere: things snap. That abruptness is the period feel. In preview, a slow loop draws a small wave pattern and applies it.",
+      "related": [],
+      "created": "2026-12-28"
+    },
+    {
+      "id": "flow-pipe-tile-swap",
+      "name": "Flow Pipe Tile Swap",
+      "origin": "sourced",
+      "summary": "Swap pipe tiles to stay one step ahead of a rising fluid, steer round the alarms, and pay to skip if it goes wrong.",
+      "description": "Fluid creeps through a board of shuffled pipe pieces. Turn over hidden tiles, swap in the piece you need, and lead the flow from inlet to outlet. Filled pieces lock, so every choice narrows the route. A clear way out, such as paying or walking away, sits next to the puzzle before it starts.",
+      "formFactors": [
+        "console",
+        "tablet",
+        "desktop"
+      ],
+      "category": "gesture",
+      "domains": [
+        "games"
+      ],
+      "styles": [
+        "art-deco",
+        "luxury"
+      ],
+      "interactions": [
+        "gamepad",
+        "dpad",
+        "tap",
+        "drag",
+        "keyboard"
+      ],
+      "aka": [
+        "pipe puzzle",
+        "hacking minigame",
+        "pipe dream",
+        "pipe mania",
+        "tile swap puzzle",
+        "flow routing",
+        "lockpicking minigame"
+      ],
+      "tags": [
+        "time-pressure",
+        "tile-swap",
+        "risk-reward",
+        "skippable",
+        "minigame"
+      ],
+      "viewport": {
+        "w": 960,
+        "h": 600
+      },
+      "sources": [
+        {
+          "title": "BioShock guide: Hacking",
+          "url": "https://www.gamepressure.com/bioshock/hacking/z9d14",
+          "product": "BioShock",
+          "publisher": "gamepressure.com",
+          "howUsed": "Players rearrange tubes to carry liquid from an inlet to an outlet. Tiles that contain liquid can no longer move, and others shock the player, raise an alarm, or slow or speed the flow. Players may pay cash or use a tool to finish automatically.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "BioShock featured one of the best ever mini-games",
+          "url": "https://gamerant.com/bioshock-featured-one-of-the-best-ever-mini-games/",
+          "product": "BioShock",
+          "publisher": "Game Rant",
+          "howUsed": "Tiles are swapped on a grid to build a connected path while the water advances. Failure costs health and may alert enemies; success gives cheaper vending prices or friendly turrets.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Bioshock: Hacking",
+          "url": "https://www.wurb.com/stack/?p=1161",
+          "product": "BioShock",
+          "publisher": "The Stack (blog)",
+          "howUsed": "Explains that a screen shows the estimated difficulty first and offers backing out, an automatic tool or a bribe. The game world pauses while the puzzle runs.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Redesigning Rapture Week Seven: Hacking Prompt and Weapon Select",
+          "url": "https://journal.falmouth.ac.uk/sc247065/?p=957",
+          "product": "BioShock (student redesign)",
+          "publisher": "Samson Croucher, Falmouth University journal",
+          "howUsed": "A design student keeps the puzzle but rebuilds its opening prompt with a named target, stated outcome, clearer difficulty meter and grouped start and exit choices, and discusses the angular Art Deco styling.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "A 6 by 6 board, original deco artwork and a harmless setting. The cited pages confirm swapping, locking and hazards; the face-down tiles that must first be turned over follow the game as we know it but were not confirmed on those pages. Adds pause, a guaranteed solution and a calm mode without a timer.",
+      "whenToUse": [
+        "A game needs a short change of pace with its own rules and a clear payoff",
+        "Players should weigh skill against paying to skip",
+        "You want to teach planning ahead under gentle time pressure"
+      ],
+      "whenNotToUse": [
+        "The step is mandatory and repeated often: it soon becomes a chore",
+        "Real security or a real task is involved: a puzzle is only friction",
+        "Players cannot opt out of the time limit"
+      ],
+      "a11y": "Planned: full play by D-pad, pointer or keyboard, tiles named by shape and state, hazards shown by icon and border, plus pause and a no-timer calm mode. Gap to declare: the timed mode is not practical with a screen reader.",
+      "controls": [
+        {
+          "input": "Arrow keys / D-pad",
+          "does": "Move the selection"
+        },
+        {
+          "input": "Enter / A",
+          "does": "Turn over a tile, pick it up, or swap with the held one"
+        },
+        {
+          "input": "Escape / B",
+          "does": "Put the held tile back, or leave"
+        },
+        {
+          "input": "X (hold)",
+          "does": "Speed up the flow"
+        },
+        {
+          "input": "Y",
+          "does": "Pay to finish"
+        },
+        {
+          "input": "P",
+          "does": "Pause"
+        },
+        {
+          "input": "Click or drag",
+          "does": "Turn over, or swap two tiles"
+        }
+      ],
+      "simulates": "Gamepad face buttons A, B, X and Y are Enter, Escape, x and y. The D-pad is the arrow keys.",
+      "portingNotes": "Unity or Godot: keep the board as data and animate flow by a 0-1 fill value per tile. On touch platforms use drag with a swap preview. Generate boards by carving a valid path first and then shuffling, so each one can be solved.",
+      "tasks": [
+        "Complete the pipeline before the fluid escapes",
+        "Swap a needed corner piece into the path",
+        "Lose on purpose and see what it costs and how you retry",
+        "Speed the flow up when your route is finished"
+      ],
+      "buildNotes": "Scenario: the Marlowe Automat, a fictional 1930s hotel vending machine whose cocoa line has jammed. Success drops the price from 12 to 7 tokens and dispenses a cup. Avoid any underwater city, characters or marks from the source. Look: stepped frames, sunburst fans, chevrons and thin double rules made in SVG, with metal tones mixed from the accent tokens and a tall display face from the token stack. Three phases share one frame. 1) Prompt: target name, what success gives, a five-step difficulty meter, and Start, Pay 5 tokens, Leave. 2) Board: 6x6 tiles of about 76px in the middle, tokens and pressure gauge at the left, next actions at the right. 3) Result: success, or a burst, with Retry. Tile types: straight H/V, four elbows, blocked, alarm, slow and fast. About half start face down with a fan back. Tiles never rotate: rotation would make every tile universal and kill the scarcity. Turning one over takes one action and about 140ms. Selecting a face-up tile lifts it, and selecting another swaps both with a crossing slide of about 160ms. Selecting a face-down destination only turns it over and keeps the first tile held. Dragging does the same as a swap, with a ghost at the destination. A filled or filling tile is locked: attempts shake it by 3px, once. If the player holds a tile when the fluid enters it, cancel the hold and return it. Fluid enters the inlet pipe after a grace period of about 8s, then takes around 3.5s per tile, 6s for slow and 1.6s for fast. Holding X multiplies speed by five, but release always returns to normal at once. Draw the flow along each tile's path with stroke-dashoffset, with a bright leading edge, so the player can read how long is left. When less than 40% of the current tile remains and the next tile does not connect, outline that next cell as a warning. Entering a face-down, blocked, mismatched or off-board cell ends the attempt as a burst. Entering an alarm costs 2 tokens and ends the attempt. No attempt may leave the player stuck: retry is always free at low difficulty. Generation: carve a random simple path of 9-14 tiles from inlet to outlet, place its pieces, add spare useful tiles, shuffle only movable tiles, and keep hazards off the carved path. Check that the first cell can be fixed within the grace period. When inlet and outlet become joined, chime visually, glow the full route and offer 'Hold X to finish', which turns waiting into a victory lap. The panel must pause on Escape, on hidden tabs and in the prompt. Calm mode advances one tile only after each three swaps, removing real-time pressure. Reduced motion replaces the liquid sweep with a segmented fill. In preview begin mid-flow with four tiles filled and loop two smart swaps. What makes it feel right: tension comes from a visible, honest fluid front, never from slow input, so swaps must always accept the next press immediately.",
+      "related": [],
+      "created": "2026-12-28"
+    },
+    {
+      "id": "likeness-password-terminal",
+      "name": "Likeness Password Terminal",
+      "origin": "sourced",
+      "summary": "Find the password hidden in a wall of symbols: each wrong word tells you how many letters sit in the right place.",
+      "description": "Candidate words are buried in two columns of terminal junk, and the whole word lights up as the cursor crosses it. A wrong pick costs one of four tries but returns a likeness count to reason with. Matching bracket pairs hidden in the junk are small rewards that remove a wrong word or restore the tries.",
+      "formFactors": [
+        "terminal",
+        "desktop",
+        "console"
+      ],
+      "category": "input",
+      "domains": [
+        "games",
+        "security"
+      ],
+      "styles": [
+        "retro-terminal",
+        "pixel"
+      ],
+      "interactions": [
+        "keyboard",
+        "hover",
+        "tap",
+        "dpad"
+      ],
+      "aka": [
+        "terminal hacking minigame",
+        "password guessing game",
+        "mastermind words",
+        "bracket hunt",
+        "likeness puzzle",
+        "green screen hacking"
+      ],
+      "tags": [
+        "deduction",
+        "crt",
+        "hidden-affordance",
+        "limited-tries",
+        "word-game"
+      ],
+      "viewport": {
+        "w": 960,
+        "h": 600
+      },
+      "sources": [
+        {
+          "title": "How to hack in Fallout 4",
+          "url": "https://www.digitaltrends.com/gaming/fallout-4-how-to-hack",
+          "product": "Fallout 4",
+          "publisher": "Digital Trends",
+          "howUsed": "A jumble of symbols hides possible passwords. A wrong choice returns how many letters match in the same positions. Matching brackets restore tries or remove a wrong word, and running out forces a short wait.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Fallout 4 hacking guide",
+          "url": "https://eip.gg/fallout4/guides/hacking/",
+          "product": "Fallout 4",
+          "publisher": "EIP Gaming",
+          "howUsed": "Players get four tries, and the likeness result appears at the lower right. Bracket pairs must match, face each other and sit on one line. Harder terminals use longer words.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Fallout 76 hacking minigame guide",
+          "url": "https://kotaku.com/fallout-76-hacking-minigame-guide-1851619315",
+          "product": "Fallout 76",
+          "publisher": "Kotaku",
+          "howUsed": "Hovering over a valid bracket pair highlights the entire sequence. Choosing it either resets the tries or removes a wrong word, which can narrow the list to one or two candidates.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "An original setting, word list and screen text. Adds a marked history that can be compared letter by letter, an optional crossing-out note, and a ten-second lockout that is short enough for a demo. The odds for bracket rewards are our own.",
+      "whenToUse": [
+        "A game needs a compact deduction puzzle that suits a fictional computer",
+        "You want feedback from failure to be useful, not merely negative",
+        "Players enjoy optional secrets that reward close looking"
+      ],
+      "whenNotToUse": [
+        "Real sign-in: revealing how close a password is would be a serious security flaw",
+        "Players are not fluent in the puzzle's language or find dense letters hard to read",
+        "Fast access matters more than atmosphere"
+      ],
+      "a11y": "Planned: a complete keyboard route, a plain list of candidate words for assistive technology, likeness announced after each guess, and scan lines that never cross 4.5:1 contrast. Gap to declare: the visual hunt for brackets becomes an ordinary list in screen reader mode.",
+      "controls": [
+        {
+          "input": "Arrow keys / D-pad",
+          "does": "Move through the symbols, jumping over whole words"
+        },
+        {
+          "input": "Tab",
+          "does": "Go to the next word or bracket pair"
+        },
+        {
+          "input": "Enter / click",
+          "does": "Choose the highlighted word or pair"
+        },
+        {
+          "input": "Hover",
+          "does": "Highlight a word or pair and show it on the entry line"
+        },
+        {
+          "input": "M",
+          "does": "Mark a word as ruled out"
+        },
+        {
+          "input": "Escape",
+          "does": "Close the terminal and restart with a new password"
+        }
+      ],
+      "simulates": "A gamepad's D-pad and A button are the arrow keys and Enter.",
+      "portingNotes": "Terminal: Textual, Bubble Tea or Ratatui with reverse-video spans. Games: a monospaced text grid where each cell points to a token id. Never reuse the likeness mechanic for real authentication, where failure messages must reveal nothing.",
+      "tasks": [
+        "Open the terminal within four tries",
+        "Use one likeness result to rule out at least three words",
+        "Find a hidden bracket pair and see what it does",
+        "Run out of tries and recover"
+      ],
+      "buildNotes": "Scenario: the night keeper's console at the fictional Skerry Light weather station; unlocking it opens the foghorn schedule. Use new copy throughout: no vault, brand, mascot or original boot text. Layout on 960x600, monospace: header, tries as four solid blocks, then two columns of 16 rows. Each row has a hex address such as 0x9C40 (add 12 each row) and 12 characters. An output log at the right ends in the entry line, where the hovered item types out with a block cursor. Text comes from theme tokens; a subtle glow and scan lines are decoration that can be turned off, with no flicker. Word set for the first round, password LANTERN, letters matching in position: PATTERN 5, WESTERN 4, LASTING 3, PAINTER 1, LEATHER 2, CAVERNS 1, HUNTERS 4, MANSION 3, GARMENT 2, COUNTER 0, BANTERS 5. Calculate the score in code, never from a table. Later rounds draw from other seven-letter sets. Always choose duds with varied scores, including at least two with 0 or 1 and two with 4 or more, so an opening guess is informative. Place words in the 384-character stream with at least one junk character between them. They may wrap across rows, in which case both parts highlight together, a detail that sells the effect. Junk is drawn from !@#$%^&*+-=/\\|;:',.?_ and brackets. A bracket secret is an opening symbol followed later in the same row by its matching closer, with no letters in between. Plant 4-6 of them, and scan the generated text so accidental pairs count as well. Only the opening bracket triggers the highlight, so finding one feels like a discovery. Moving the cursor snaps between tokens: a word is one step left or right, while junk is one cell at a time. Up and Down hold the visual column. A choice: echo '>WORD', then after about 150ms 'Entry denied' and 'Likeness 3 of 7', remove one block and dim the used word without removing it. On hover over any other word, underline letters that agree with the last guess, a gentle aid that can be turned off. Each secret works once, then becomes dots. Reward: about 80% remove a remaining dud, replacing its letters with dots, and 20% refill all four tries. If no duds are left, always refill. The first removal must not leave gaps that shift the grid. At one try left, the tries line turns to the warning colour and the text says so; do not flash the screen. Correct: a short 'Exact match' line, one 400ms sweep, then a small usable foghorn schedule with a Lock button for another round. Failure: a locked screen counts down ten seconds and then offers a new password, with the old one shown so the player can learn from it. Selecting an already used word or plain junk makes a tiny cursor nudge and never spends a try. Touch: tap once to highlight and preview, tap again to confirm, because the columns are dense. Give rows at least 26px and accept taps on the nearest word within 10px. Optional key clicks are off by default. In preview move across a wrapped word, open one bracket pair and make one wrong guess, in a slow loop. What makes it feel right: a crisp whole-word snap with zero transition, and output that types fast enough to have character but never makes the player wait.",
+      "related": [],
+      "created": "2026-12-28"
+    }
+  ]
+}

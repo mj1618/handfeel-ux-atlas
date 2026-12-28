@@ -1,0 +1,64 @@
+{
+  "id": "crown-value-scrubber",
+  "name": "Crown Value Scrubber",
+  "origin": "sourced",
+  "summary": "Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one.",
+  "description": "A large numeral rolls like an odometer while a drum of ticks turns beside the crown. Each detent is sticky, so the value lingers on a stop and hurries between stops. Turning faster raises the gain up to a ceiling, and letting go of a hard spin glides to the next multiple of 2.5 kg. The previous value stays marked on the drum, so progress reads at a glance.",
+  "formFactors": ["watch"],
+  "category": "input",
+  "domains": ["fitness"],
+  "styles": ["native-ios", "minimal"],
+  "interactions": ["crown", "drag", "tap", "long-press", "keyboard"],
+  "aka": ["rotary picker", "digital crown input", "bezel dial", "number wheel", "value stepper", "weight picker"],
+  "tags": ["one-handed", "detents", "momentum", "acceleration", "undo", "odometer", "gym"],
+  "sources": [
+    {
+      "title": "Digital Crown",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/digital-crown",
+      "product": "Apple Watch",
+      "publisher": "Apple Human Interface Guidelines",
+      "howUsed": "watchOS pickers change the displayed value as the crown turns, with haptic detents as it moves. The guidance asks for visible feedback on every turn, for change that follows the speed of the turn without becoming too fast to select from, and for a touch equivalent.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "digitalCrownRotation(detent:from:through:by:sensitivity:isContinuous:isHapticFeedbackEnabled:onChange:onIdle:)",
+      "url": "https://developer.apple.com/documentation/swiftui/view/digitalcrownrotation(detent:from:through:by:sensitivity:iscontinuous:ishapticfeedbackenabled:onchange:onidle:)",
+      "product": "SwiftUI for watchOS",
+      "publisher": "Apple Developer Documentation",
+      "howUsed": "The system API settles a value on multiples of a stride, reports offset and velocity while the crown turns, and signals when it goes idle. This demo rebuilds that detent, velocity and idle model.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "differsFromSource": "The web has no crown or crown haptics, so wheel events stand in for rotation and a kick of the needle stands in for the tap. The odometer numeral, the speed ceiling, landing on round numbers after a hard spin, and the marker for last time are our additions.",
+  "whenToUse": [
+    "Setting one number from a range of roughly 20 to 200 steps on a watch",
+    "The likely value is close to a known one, such as last time's weight, dose or temperature",
+    "Fingers are wet, gloved or tired and a finger would cover the number"
+  ],
+  "whenNotToUse": [
+    "Fewer than about seven options: show them as buttons or a short list",
+    "Entering an exact arbitrary number such as a code: use a keypad or dictation",
+    "The screen also scrolls: the crown can only do one of the two jobs"
+  ],
+  "a11y": "The dial is a focusable vertical slider with a spoken value (24.5 kilograms, 2 over last time), arrow keys, Page Up/Down and Home/End. Plus and minus buttons give a path without crown or drag. When the dial is not focused, the value is announced once the crown rests. With reduced motion the number changes at once, with no roll, glide or kick. Known gaps: the undo offer disappears after 8 seconds, and there is no haptic feedback on the web except vibration on some Android phones during touch.",
+  "controls": [
+    { "input": "Wheel / crown", "does": "One detent (0.5 kg) per notch. Faster turning covers more. A hard spin glides to the next multiple of 2.5 kg" },
+    { "input": "Drag the dial", "does": "Moves the drum with the finger. Flick to glide, touch to catch it" },
+    { "input": "Minus / plus", "does": "One detent. Hold to repeat" },
+    { "input": "Arrow keys", "does": "One detent. Hold for jumps of 2.5 kg" },
+    { "input": "Page Up / Page Down, Home / End", "does": "5 kg jumps, lightest and heaviest" },
+    { "input": "Log set", "does": "Records the weight on screen and offers undo for 8 seconds" }
+  ],
+  "simulates": "Crown rotation is a wheel event: 40 px of deltaY is one detent, negative (up) increases. The haptic tap is drawn as a kick of the needle.",
+  "portingNotes": "watchOS: digitalCrownRotation(detent:from:through:by:sensitivity:) with .low sensitivity, velocity from DigitalCrownEvent and landing logic in onIdle. Keep the system haptics. Wear OS: Modifier.rotaryScrollable with a snap behaviour, or onRotaryScrollEvent for a custom value. Draw the drum in Canvas in both.",
+  "tasks": [
+    "Set the weight to exactly 24.5 kg",
+    "Get to 40 kg as fast as you can",
+    "Log the set, notice it was the wrong weight, and undo it",
+    "Say how much heavier this is than last time without touching anything"
+  ],
+  "related": [],
+  "created": "2026-12-28"
+}

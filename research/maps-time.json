@@ -1,0 +1,752 @@
+{
+  "territory": "maps-time",
+  "candidates": [
+    {
+      "id": "availability-paint-heatmap",
+      "name": "Availability Paint Heatmap",
+      "origin": "sourced",
+      "summary": "Drag across a week grid to paint when you are free and watch the group's overlap darken beside it.",
+      "description": "Two matching day-by-time grids sit side by side. On yours, press and drag to paint a block of free time; start on a painted cell and the same drag erases. The group grid re-shades as you paint, darkest where most people overlap, and pointing at any cell names who can and cannot make it. There is no save button.",
+      "formFactors": [
+        "desktop",
+        "tablet"
+      ],
+      "category": "time-scheduling",
+      "domains": [
+        "productivity",
+        "social"
+      ],
+      "styles": [
+        "dense-pro",
+        "minimal"
+      ],
+      "interactions": [
+        "drag",
+        "hover",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "when2meet grid",
+        "group availability picker",
+        "meeting poll",
+        "free/busy heatmap",
+        "schedule overlap grid",
+        "time slot paint selection"
+      ],
+      "tags": [
+        "paint-select",
+        "autosave",
+        "heatmap",
+        "group-decision",
+        "rectangular-drag"
+      ],
+      "viewport": {
+        "w": 1120,
+        "h": 720
+      },
+      "sources": [
+        {
+          "title": "When2Meet: An Easier Way to Settle on a Meeting Time",
+          "url": "https://tidbits.com/2021/01/06/when2meet-an-easier-way-to-settle-on-a-meeting-time/",
+          "product": "When2meet",
+          "publisher": "TidBITS",
+          "howUsed": "A click marks one 15-minute block and a drag in either direction marks a contiguous range; repeating it on marked blocks clears them. The matching group grid turns a darker green as more people are free, and hovering a block lists who is and is not available.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "The Ultimate Guide to When2Meet",
+          "url": "https://savvycal.com/articles/when2meet",
+          "product": "When2meet",
+          "publisher": "SavvyCal",
+          "howUsed": "Describes the pink-to-green personal grid, dragging to toggle, saving with no button (and how easily the small 'saves immediately' note is missed), live group updates, and how the same drag gets harder on a small screen.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "When2Meet Guide",
+          "url": "https://docs.codeday.org/mentor-training/when2meet-guide.html",
+          "product": "When2meet",
+          "publisher": "CodeDay",
+          "howUsed": "A mentor programme uses it to settle weekly team calls: drag to mark, drag again to clear, then read the darkest cells as full overlap and hover the paler ones to see who is free.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Uses 30-minute cells rather than 15, adds undo, a visible saved state, keyboard painting and a ranked best-times list, and pairs shade with a count so the heatmap does not rely on colour alone. The other participants are simulated.",
+      "whenToUse": [
+        "A group must find a shared slot and nobody can see everyone's calendar",
+        "Availability is patchy, so ranges are quicker to paint than to type",
+        "Seeing near misses matters as much as the perfect slot"
+      ],
+      "whenNotToUse": [
+        "One person offers fixed slots to a guest: use a booking list",
+        "Phone-first audiences, where dragging competes with scrolling and cells become tiny",
+        "More than about two weeks of dates or dozens of people"
+      ],
+      "controls": [
+        {
+          "input": "Press and drag on your grid",
+          "does": "Paint a rectangle free, or erase if you started on a free cell"
+        },
+        {
+          "input": "Click a cell",
+          "does": "Toggle one half hour"
+        },
+        {
+          "input": "Hover or focus a group cell",
+          "does": "Name who can and cannot make it"
+        },
+        {
+          "input": "Arrow keys",
+          "does": "Move the cell cursor"
+        },
+        {
+          "input": "Space or Enter",
+          "does": "Toggle the focused cell"
+        },
+        {
+          "input": "Shift + arrows",
+          "does": "Extend a painted rectangle"
+        },
+        {
+          "input": "Escape during a drag",
+          "does": "Cancel the stroke"
+        },
+        {
+          "input": "Ctrl/Cmd + Z",
+          "does": "Undo the last stroke"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Web: Pointer Events with setPointerCapture and hit testing by coordinate, not per-cell listeners; role=grid with roving tabindex. SwiftUI: DragGesture over a Grid with location-to-cell maths. Compose: detectDragGestures over a LazyLayout or Canvas. On touch, start painting only after a short hold or give scrolling its own gutter.",
+      "tasks": [
+        "Mark yourself free Tuesday 10:00 to 13:00 in one drag",
+        "Erase only 11:30 to 12:00 from that block, then undo it",
+        "Find the slot that suits the most people and name who would miss it",
+        "Paint a two-day, two-hour rectangle using only the keyboard"
+      ],
+      "buildNotes": "Scenario: the Mossgate Community Choir is fixing a one-hour sectional rehearsal. Days are Mon 11 to Fri 15 May, 09:00 to 18:00 in 30-minute rows (5 x 18 cells). Participants: Ines Okafor, Tomas Reyl, Bea Lindqvist, Dov Marchetti, Priya Nandakumar, and you. Give each other person a believable pattern (Dov only afternoons, Ines never on Wednesday, Bea before school pickup at 15:00) and arrange the data so 5 of 5 others overlap in one short window and 4 of 5 in two longer ones; your painting then decides the winner. Layout: your grid left, group grid right, same row pitch so a glance travels straight across; a shared hour gutter; best-times list below or right. Core rule: the first cell decides the mode for the entire stroke (free cell means erase, empty cell means paint), and the stroke is the RECTANGLE between the anchor and the current cell, recalculated from a snapshot on each move so shrinking the drag gives cells back. Never toggle cells as the pointer passes, which causes flicker and holes. Capture the pointer, clamp to the grid if it leaves, commit on pointerup, restore the snapshot on Escape or pointercancel. Show a small live label at the pointer such as 'Tue 10:00-13:00'. The group grid must update during the drag, not after it; colour transitions no longer than 80ms or it feels like paint drying. Shade is a color-mix of a good/accent token over surface in as many steps as there are people, and full-overlap cells get an extra non-colour mark plus the number. Pointing at a group cell splits the name list into 'Can make it' and 'Cannot' without layout shift, and outlines the twin cell on your grid. Pointing at a person highlights their hours. Autosave: a quiet 'Saved' state after each stroke, because the known failing of the original is that people look for a button. Edge cases: nobody free, your grid empty (say you have not answered yet and do not count you as unavailable), ties in best times, one-hour meetings needing two adjacent cells with the SAME people in both. Touch: use touch-action none only on the grid body so the page can still be scrolled from the gutter. It feels right when paint is glued to the pointer and a mistake costs one stroke. Preview: a slow ghost stroke paints Tuesday morning and the matching group cells deepen.",
+      "related": [],
+      "created": "2026-12-28"
+    },
+    {
+      "id": "orphan-seat-guard-map",
+      "name": "Orphan Seat Guard Map",
+      "origin": "sourced",
+      "summary": "Pick your party's seats on a kiosk map that spots a stranded single seat and offers a one-tap shuffle.",
+      "description": "A touch seat map that checks every selection for orphans: lone empty seats left between you and a taken seat or the row end. The stranded seat is flagged in place, the pay button explains why it is waiting, and a suggested shuffle slides your party over. When a gap cannot be avoided, the rule stands aside. A best-available button does the choosing for you.",
+      "formFactors": [
+        "kiosk",
+        "tablet"
+      ],
+      "category": "selection",
+      "domains": [
+        "travel",
+        "retail"
+      ],
+      "styles": [
+        "material",
+        "minimal"
+      ],
+      "interactions": [
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "seat picker",
+        "seating chart",
+        "single seat prevention",
+        "orphan seat rule",
+        "theatre seat map",
+        "best available seats",
+        "seat selection validation"
+      ],
+      "tags": [
+        "constraint-feedback",
+        "ticketing",
+        "self-service",
+        "smart-default",
+        "inline-validation"
+      ],
+      "sources": [
+        {
+          "title": "selectionValidators",
+          "url": "https://docs.seats.io/docs/renderer/config-selectionvalidators",
+          "product": "Seats.io",
+          "publisher": "Seats.io",
+          "howUsed": "The seating chart renderer re-validates on every select and deselect. By default an orphan is marked on the chart with a red exclamation mark, strict mode allows one only when the same number of seats could not be chosen without it, and lenient and super-strict modes shift that line.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Best Available",
+          "url": "https://docs.seats.io/docs/api/best-available",
+          "product": "Seats.io",
+          "publisher": "Seats.io",
+          "howUsed": "Chooses seats for the buyer by trying adjacent seats without orphans near a focal point first, then adjacent seats that may leave orphans, then nearest seats regardless of row.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Orphan Seat Rule",
+          "url": "https://help.ticketsource.com/en/article/orphan-seat-rule-12js2ck/",
+          "product": "TicketSource",
+          "publisher": "TicketSource",
+          "howUsed": "Organisers switch the rule on per event date for online bookings; when a date is nearly sold out a customer may still leave a single if nothing else in that row is available to them.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "The one-tap 'shift along' repair and the wording are ours; the documented products flag, warn or block. Price categories, accessible-seat companions and hold timers are left out.",
+      "whenToUse": [
+        "Reserved seating where stranded singles cost real revenue",
+        "A rule might block the user and the interface can show both the reason and the fix",
+        "Self-service screens with nobody there to explain"
+      ],
+      "whenNotToUse": [
+        "General admission or very low demand, where the rule is only friction",
+        "Seats that differ hugely, so that shifting by one is not equivalent",
+        "Accessible or companion seating, which should be exempt from the rule"
+      ],
+      "controls": [
+        {
+          "input": "Tap a free seat",
+          "does": "Seat the whole party from there; tap again to clear"
+        },
+        {
+          "input": "Party stepper",
+          "does": "Change party size from 1 to 6"
+        },
+        {
+          "input": "Tap 'Shift along'",
+          "does": "Move the party to the nearest arrangement with no orphan"
+        },
+        {
+          "input": "Best available",
+          "does": "Let the map choose the best block"
+        },
+        {
+          "input": "Arrow keys",
+          "does": "Move between seats"
+        },
+        {
+          "input": "Enter or Space",
+          "does": "Choose the focused seat"
+        },
+        {
+          "input": "Escape",
+          "does": "Clear the selection"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Keep the rule as a pure function over a row (array of states plus party size) and run it again on the server. SwiftUI: Canvas or Grid with accessibilityChildren. Compose: Canvas with semantics per seat. Web: buttons in a labelled grid with roving tabindex; one live region for the verdict.",
+      "tasks": [
+        "Seat a party of two in the middle of a five-seat gap and see what the map says",
+        "Accept the suggested shuffle and continue to payment",
+        "Use best available for four people",
+        "Find the gap where a stranded seat is allowed and work out why"
+      ],
+      "buildNotes": "Scenario: a lobby kiosk at the Lantern House theatre selling tonight's 'The Clockmaker's Tide', 19:30. Stage drawn as a shallow arc at top, rows A to J, up to 12 seats per row in blocks divided by two aisles, gentle curve optional. The seat hit area must be 60px or more on a 720px-wide kiosk, so 10 or fewer seats per row across, or crop to a section; do not shrink targets to fit a bigger house. States: free, taken, yours, orphan flagged, keyboard focus; each needs a shape or glyph difference as well as colour. Interaction: set party size first (default 2), then one tap places the entire party in adjacent seats, running right from the tapped seat and sliding left if it will not fit; seats settle with a 160ms staggered scale. If the block is too small, allow split picking with a clear note. RULE: for each run of contiguous selectable seats (a taken seat, an aisle or the row end is a wall), after selection a remaining run of exactly one free seat touching a selected seat is an orphan. Worked examples: gap of 5, party of 2: starting at position 1 or 4 is clean, 2 or 3 strands one. Gap of 3, party of 2: both choices strand one, so the gap is unavoidable within that block. Implement the lenient reading (allowed if no clean placement exists in that same block) and state it plainly: 'One seat left over is fine here, there is no other way to sit.' A lone seat that was already isolated before the selection is not the user's fault and must not be flagged. A party of 1 follows the same maths. On violation: the orphan seat pulses once and holds a warning mark, a panel by the total says 'This leaves seat F7 on its own' with a primary 'Shift along one' button; the pay button stays visible and focusable but aria-disabled, and pressing it moves attention to the reason rather than doing nothing. Preview the shift by ghosting the target seats before the user commits, then slide the party over about 220ms. Best available scores clean adjacent blocks by distance to a focal point about two thirds back at centre, and falls back to blocks with orphans, then to split seats, admitting it when it does. Seed the house so all cases exist: a 5-gap, a 3-gap, a pre-existing single, a nearly full row, one empty back row. Tone is a helpful usher, never a scold: no red screens, no modal. Also show view distance in words ('Row F, centre, about 11 m from the stage') and a running total in a fictional currency amount. Preview: loop pick, flag, shift.",
+      "related": [],
+      "created": "2026-12-28"
+    },
+    {
+      "id": "planisphere-star-wheel",
+      "name": "Planisphere Star Wheel",
+      "origin": "sourced",
+      "summary": "Spin a star disc until tonight's date meets the hour, then read the sky framed in the oval window.",
+      "description": "A digital version of the cardboard star finder. The star disc carries a year of dates round its rim; the fixed mask carries the hours and an oval cut to one latitude's horizon. Turning the disc to line up a date and time shows exactly which stars are up, and continuing to turn makes constellations rise in the east and set in the west.",
+      "formFactors": [
+        "tablet",
+        "desktop"
+      ],
+      "category": "controls",
+      "domains": [
+        "astronomy",
+        "education",
+        "science"
+      ],
+      "styles": [
+        "skeuomorphic",
+        "paper"
+      ],
+      "interactions": [
+        "rotate",
+        "drag",
+        "tap",
+        "keyboard",
+        "scroll"
+      ],
+      "aka": [
+        "star wheel",
+        "star finder",
+        "star chart disc",
+        "rotating sky map",
+        "volvelle",
+        "night sky calculator"
+      ],
+      "tags": [
+        "analog-computer",
+        "direct-manipulation",
+        "inertia",
+        "two-scale-alignment",
+        "learning-toy"
+      ],
+      "sources": [
+        {
+          "title": "How to use a planisphere",
+          "url": "https://www.skyatnightmagazine.com/advice/how-to-use-a-planisphere",
+          "product": "Planisphere",
+          "publisher": "BBC Sky at Night Magazine",
+          "howUsed": "Teaches lining up the hour on the upper disc with the date on the lower one, reading the oval window's edge as the horizon, and holding it so the direction you face is at the bottom. Notes that it only suits its design latitude and cannot show planets or the Moon.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Planisphere",
+          "url": "https://en.wikipedia.org/wiki/Planisphere",
+          "product": "Planisphere",
+          "publisher": "Wikipedia",
+          "howUsed": "Documents the construction: a star disc pivoted under an opaque overlay with a clear window, 24 hours on the overlay rim, calendar dates on the disc rim, useful to roughly five degrees either side of its latitude.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Planisphere: Your friend to find stars and constellations",
+          "url": "https://earthsky.org/space/why-do-i-need-a-planisphere/",
+          "product": "EarthSky planisphere",
+          "publisher": "EarthSky",
+          "howUsed": "Uses it as an outdoor star locator: turn date to time, put the direction you face at the bottom, and subtract an hour when daylight saving is in force.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Adds a settable hour pointer, a now button, tap-to-name stars and a facing control that turns the entire instrument. Carries a few dozen bright stars and simplified constellation lines for one northern latitude, and ignores longitude and the equation of time.",
+      "whenToUse": [
+        "Teaching how date and time together decide the sky",
+        "Any two cyclic scales whose alignment gives an answer",
+        "Exploration, where playing with the control is the point"
+      ],
+      "whenNotToUse": [
+        "Precise pointing or planet finding: use a live sky map",
+        "Fast entry of an exact date: offer a date field as well",
+        "Small screens where the rim scale cannot be read"
+      ],
+      "controls": [
+        {
+          "input": "Drag the disc",
+          "does": "Turn the sky; flick to let it coast"
+        },
+        {
+          "input": "Wheel or Left/Right",
+          "does": "Turn by one day"
+        },
+        {
+          "input": "Shift + Left/Right",
+          "does": "Turn by one hour of sky (about 15 days)"
+        },
+        {
+          "input": "Drag the hour pointer or Up/Down",
+          "does": "Choose the hour to read the date against"
+        },
+        {
+          "input": "Tap a star",
+          "does": "Name it and its constellation, with direction and height"
+        },
+        {
+          "input": "N, E, S, W buttons",
+          "does": "Turn the entire chart so that direction is at the bottom"
+        },
+        {
+          "input": "Tonight",
+          "does": "Spin to the scenario's current date and hour"
+        }
+      ],
+      "simulates": "The two-hand twist of a cardboard wheel is mapped to a one-pointer drag around the pivot, with wheel and arrow keys for fine turns.",
+      "portingNotes": "SwiftUI: RotationGesture or DragGesture with atan2 on a Canvas, plus accessibilityAdjustableAction. Compose: pointerInput and drawWithCache. Use an unwrapped angle accumulator, never the raw atan2 value, so crossing 180 degrees does not jump.",
+      "tasks": [
+        "Set the wheel to 28 December at 21:00 and name a bright star in the south-east",
+        "Turn the wheel until Orion sets and read what date that is at 21:00",
+        "Face north and find which constellation is lowest",
+        "Find the date when Vega is high at 22:00"
+      ],
+      "buildNotes": "Scenario: 'Fernhollow Observatory Sky Wheel, made for 40 degrees north', kept in the hands of a family on a winter holiday. Appearance: printed card, pivot rivet, letterpress scales, a dark star field from tokens (the night sky may stay dark in every theme, the card may not). SKY MATHS so the instrument tells the truth: projection is polar equidistant, radius proportional to (90 - declination), north celestial pole at the pivot, clipped at about declination -50. Hour angle H = LST - RA. Seen from below with south at the bottom and east on the LEFT: x = r sin H, y down = r cos H. Local sidereal time in degrees is about 100 + 0.9856 x (day of year - 1) + 15 x local hour (ignore longitude inside the zone). Increasing LST therefore turns the disc counter-clockwise on screen: stars rise at left, cross the bottom, set at right. Date ticks live on the disc at RA = 0.9856 x (day - 1) - 80; hour ticks live on the fixed mask at hour angle 15 x t + 180, which puts midnight at top, 18:00 at right and 06:00 at left; only the night hours 17:00 to 07:00 need labels. Check values: 28 Dec 21:00 gives LST near 51 degrees (Pleiades close to the meridian, Orion up in the south-east with Betelgeuse about 43 degrees high and Sirius low at 16); 15 Jul 22:00 gives near 262 (Scorpius low in the south, Vega about 77 degrees up in the east). The window is the altitude-zero curve: for each azimuth compute declination and hour angle for latitude 40 and project; it comes out as an egg off-centre toward the south, not a true ellipse. Label E at left and W at right on its rim. Include about 60 to 80 bright stars with approximate J2000 positions, sized by magnitude, and stick figures for Orion, Taurus, Gemini, Canis Major, Leo, Ursa Major, Cassiopeia, Cygnus, Lyra, Aquila, Scorpius, Pegasus, Bootes; label only what is inside the window. FEEL: the disc sticks to the grabbed point (accumulate the unwrapped angle change); light inertia with exponential decay, about 600ms, no inertia under reduced motion; a faint tick per day while turning slowly that merges into a blur when fast (visual only). A readout reads '28 Dec, 21:00' and updates live; when the disc turns by a full circle the year wraps with no seam. Dragging in the central 24px gives wild angles, so ignore turns starting there. Lines that leave the window fade over 8 to 10 degrees rather than popping. Facing buttons rotate mask, disc and stars together, but star labels and compass letters stay upright. Tapping a star shows name, direction in words and height in fists held at arm's length (10 degrees each). Edge cases: daylight hours chosen (dim the window and say the Sun is probably up), leap day, tapping empty sky. Offer a standard-time/summer-time switch that shifts the hour labels by one. The disc is exposed as a slider with value text such as '28 December at 21:00'. Preview: the disc turns slowly through the night, one hour of sky every two seconds.",
+      "related": [],
+      "created": "2026-12-28"
+    },
+    {
+      "id": "transit-reach-meetup-map",
+      "name": "Transit Reach and Meet-up Map",
+      "origin": "sourced",
+      "summary": "Drag a pin and a minutes slider to light up everywhere transit can take you, then overlap two people.",
+      "description": "A travel-time map. Dropping a pin lights the parts of the city reachable by walking and public transport within the chosen minutes; everything else stays dim. Move the pin or slider and islands of light bloom around each station. Add a second person and switch to the overlap to see only the places both can reach.",
+      "formFactors": [
+        "desktop",
+        "tablet"
+      ],
+      "category": "maps-location",
+      "domains": [
+        "travel",
+        "social"
+      ],
+      "styles": [
+        "swiss",
+        "dense-pro"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "keyboard",
+        "hover"
+      ],
+      "aka": [
+        "isochrone map",
+        "travel time map",
+        "reachability map",
+        "commute map",
+        "how far can I go",
+        "meet in the middle map"
+      ],
+      "tags": [
+        "live-compute",
+        "what-if",
+        "spatial-query",
+        "transit",
+        "overlap"
+      ],
+      "sources": [
+        {
+          "title": "mapnificient travel time map",
+          "url": "https://www.designboom.com/technology/mapnificient-travel-time-map/",
+          "product": "Mapnificent",
+          "publisher": "designboom",
+          "howUsed": "Start by address or by dropping a pointer, then set a slider from one minute to three hours; the area estimated from transit timetables appears as a lit bubble. Bicycle access and the longest acceptable walk to a stop are settings.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Mapnificient: Be There in 15 Minutes",
+          "url": "https://dc.urbanturf.com/articles/blog/mapnificient_be_there_in_15_minutes/2653",
+          "product": "Mapnificent",
+          "publisher": "UrbanTurf",
+          "howUsed": "A property site uses it to judge neighbourhoods by reach, and singles out the meet-up mode: plot two locations, choose the intersection, and only the area both can reach stays highlighted.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "How far can I travel in 15 minutes or 1 hour? This map shows you",
+          "url": "https://traveltime.com/blog/how-far-can-i-travel-in-15-minutes-or-1-hour",
+          "product": "TravelTime",
+          "publisher": "TravelTime",
+          "howUsed": "The pin can be dragged to reshape the area, a second shape can be layered for another person, and an intersection filter leaves only places inside both.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Runs on an invented city with fixed headways rather than real timetables. Adds the route behind any point on hover and a fairness hint for the meet-up, which are ours.",
+      "whenToUse": [
+        "The question is 'where could I go' rather than 'how do I get to X'",
+        "Choosing a home, office or meeting place by time instead of distance",
+        "Showing how unevenly a network serves a city"
+      ],
+      "whenNotToUse": [
+        "A single known destination: use a route planner",
+        "Decisions that need live disruption or exact timetable accuracy",
+        "Screens too small to see the shape and its gaps"
+      ],
+      "controls": [
+        {
+          "input": "Drag a pin",
+          "does": "Recompute reach live from the new spot"
+        },
+        {
+          "input": "Click the map",
+          "does": "Move the selected pin there"
+        },
+        {
+          "input": "Minutes slider",
+          "does": "5 to 60 minutes"
+        },
+        {
+          "input": "Hover or tap a lit place",
+          "does": "Show journey time and the lines used"
+        },
+        {
+          "input": "Add person / Overlap",
+          "does": "Compare two starts, or show only shared reach"
+        },
+        {
+          "input": "Tab, then arrow keys",
+          "does": "Nudge a pin; Shift for bigger steps"
+        },
+        {
+          "input": "[ and ]",
+          "does": "Take a minute off or add one"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Compute station times once per pin move with Dijkstra, then paint a union of walking circles into a mask; the minutes slider only redraws, it does not recompute. Real data: GTFS plus a router such as RAPTOR. MapLibre custom layer on web, MKOverlayRenderer on iOS, canvas overlay on Android.",
+      "tasks": [
+        "Find how many minutes you need before the airport lights up from the starting pin",
+        "Move the pin so that the harbour is reachable within 20 minutes",
+        "Add a second person and find a cafe both can reach in 25 minutes",
+        "Work out which line gets you to a lit island far from the pin"
+      ],
+      "buildNotes": "Scenario: the invented river city of Port Valery. Rowan lives in Tallow Hill, Amara works by Quayside; they want a cafe in the middle. Draw your own map: a river with two bridges, a harbour, a park, a faint street mesh, about 28 stations on 4 lines (Harbour, Loop, Northway, Airport Express) and 14 named places. Scale: canvas about 14 km wide. MODEL: walking 80 m per minute as the crow flies multiplied by 1.25 for streets; walk from the pin to every station within the maximum walk (default 15 min), board cost of half the line's headway (3 to 7 min), ride times per hop, transfer cost 3 min; Dijkstra over station-line nodes. Each point's time is the smaller of the direct walk and the best station arrival plus walk. River crossing on foot is only via bridges: approximating this is good, but if skipped, state it in differsFromSource and do not draw reach over water. RENDER: precompute arrival time at each station on pin move, then for the slider draw a union of circles with radius (minutes - arrival) x walking pace in a mask canvas, and use it to cut a dim veil; the reachable zone looks lit instead of painted, so the map beneath stays legible. Soft 6px edge plus a crisp contour. Budget: under 8ms per move, otherwise the bubble lags the pin and the magic goes. FEEL: the memorable moment is an island popping open round a distant express stop at a certain minute, so let new islands bloom from radius zero as the slider moves and mark that station briefly. Pin lifts 8px on grab with a shadow at the true point and settles on release; never snap to stations. Slider is a real range input with the count of places reached beside it ('9 of 14 places'). Pointing at a place draws its path with a readable breakdown: 'Walk 6, wait 4, Loop 9, walk 3: 22 min'. Two people: each has a colour and a pattern or outline style, so overlap is not colour-only. Modes: each / overlap. In overlap, list shared places sorted by the fairest split (smallest difference), and give each person's minutes. EDGE CASES: empty overlap must be useful: 'No shared place at 15 min. First one appears at 19 min' with a button that sets it. Pin dropped in the river slides to the nearest bank. Pin outside walking range of any station gives only a walking circle and says why. Maximum walk set to 5 makes pinhole islands. Announce results after the pin rests for 400ms, not on each move. Reduced motion: no bloom. Preview: the minutes slider breathes between 10 and 40.",
+      "related": [],
+      "created": "2026-12-28"
+    },
+    {
+      "id": "vanishing-disc-timer",
+      "name": "Vanishing Disc Timer",
+      "origin": "sourced",
+      "summary": "Pull a coloured disc open to the minutes you want and glance across the room as it shrinks to nothing.",
+      "description": "A one-hour visual timer. Drag the disc's edge round the dial to set it, let go and it starts. The coloured wedge is the time left, so a child or a busy cook can judge it without reading a number. It ends with a gentle finish instead of an alarm wall.",
+      "formFactors": [
+        "home",
+        "tablet"
+      ],
+      "category": "time-scheduling",
+      "domains": [
+        "education",
+        "accessibility",
+        "kids"
+      ],
+      "styles": [
+        "playful",
+        "minimal"
+      ],
+      "interactions": [
+        "drag",
+        "rotate",
+        "glance",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "visual timer",
+        "red disk timer",
+        "countdown disc",
+        "classroom timer",
+        "adhd timer",
+        "kitchen timer",
+        "pie timer"
+      ],
+      "tags": [
+        "glanceable",
+        "set-and-release",
+        "ambient",
+        "time-blindness",
+        "one-gesture"
+      ],
+      "sources": [
+        {
+          "title": "Time Timer | Visual Timers For Time Management | Countdown Timer",
+          "url": "https://timetimer.com",
+          "product": "Time Timer",
+          "publisher": "Time Timer",
+          "howUsed": "The maker's page presents a physical timer whose red disk gets smaller, vanishing clockwise as time passes, so that remaining time is seen instead of read.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Time Timer - Parents' Guide & App Review",
+          "url": "https://www.commonsensemedia.org/app-reviews/time-timer",
+          "product": "Time Timer app",
+          "publisher": "Common Sense Media",
+          "howUsed": "In the app version you swipe round the dial to set a duration, name it, and pick the finishing sound and how often it repeats. The original mode covers 60 minutes, a custom mode longer spans, and up to four timers can be kept.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Time Timer",
+          "url": "https://apps.apple.com/us/app/time-timer/id332520417",
+          "product": "Time Timer app",
+          "publisher": "Time Timer LLC",
+          "howUsed": "The store page shows the shrinking 60-minute disk as the default, with adjustable colour, sound and vibration, and quick add or subtract buttons in the paid tier.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Shows a small digital read-out on request, snaps to whole minutes, offers undo after an accidental change, and finishes with a visual ripple because the demo is silent unless sound is switched on. Uses the theme accent instead of the original's red.",
+      "whenToUse": [
+        "Time left matters more than the time of day",
+        "Viewers cannot read clocks yet, or lose track of time",
+        "A shared room needs one glanceable countdown"
+      ],
+      "whenNotToUse": [
+        "Second-level precision such as lab or sport timing",
+        "Many timers at once: use a list",
+        "Durations far beyond an hour, where movement becomes invisible"
+      ],
+      "controls": [
+        {
+          "input": "Drag round the dial",
+          "does": "Set minutes; the timer starts when you let go"
+        },
+        {
+          "input": "Tap the hub",
+          "does": "Pause or resume"
+        },
+        {
+          "input": "Up/Down or wheel",
+          "does": "Add or take off one minute"
+        },
+        {
+          "input": "Page Up/Page Down",
+          "does": "Add or take off five minutes"
+        },
+        {
+          "input": "Tap the read-out",
+          "does": "Show or hide digits"
+        },
+        {
+          "input": "Speed chip",
+          "does": "Run at 60x for the demo"
+        },
+        {
+          "input": "Escape",
+          "does": "Clear to zero, with undo"
+        }
+      ],
+      "simulates": "The physical centre knob is mapped to dragging anywhere round the dial.",
+      "portingNotes": "Store the end timestamp and derive the angle on each frame; never decrement a counter. SwiftUI: Canvas in a TimelineView plus an ActivityKit countdown. Compose: drawArc with withFrameMillis. Schedule the finish with the system alarm service so it survives sleep.",
+      "tasks": [
+        "Set 20 minutes in one gesture",
+        "While it runs, add five minutes without stopping it",
+        "From across the room (a small screenshot) judge roughly how long is left",
+        "Clear the timer by accident, then get it back"
+      ],
+      "buildNotes": "Scenario: a kitchen-counter display in the Oduya household. The current label is 'Reading time, then dinner'; quick labels are 'Pasta 11', 'Tidy-up 5', 'Screen time 30'. The dial is the hero: about 420px across on an 800x480 panel, with label and controls at the right. DIAL GEOMETRY, which is what people get wrong: zero is at 12 o'clock and the minute numbers increase COUNTER-clockwise (15 at nine o'clock, 30 at six, 45 at three). The wedge spans from zero counter-clockwise to the set minute, so when time passes its free edge travels clockwise back to zero, just like a clock hand would. Big numerals each 5, small ticks each 1. Setting: pressing anywhere on the ring moves the edge there (120ms), then it follows the pointer's angle. Track an unwrapped angle and clamp at 0 and 60: dragging past the top must STOP at the end instead of flipping from 60 to 0, with a slight rubber resistance. Snap to whole minutes with a tiny magnetic pull while dragging and mark each snap visually (the tick brightens). A bubble beside the finger shows '20 min' because the finger hides the edge; put it on the side away from the hand. On release: a short 'set' pulse and it begins; there is no start button, which is the charm of the real object. A grab under 1 minute counts as zero and does not start. While running the wedge moves smoothly but barely perceptibly (0.1 degrees per second), so a slow breathing hub dot reassures people that it is alive. Pause: wedge goes hatched and the hub shows a play glyph. Final minute: the wedge edge gets a soft glow and the read-out appears by itself; no flashing. Finish: the hub blooms outward once, card says 'Reading time is done', with 'Two more minutes' and 'Finished' buttons, and after 60s counts 'finished 1 min ago' quietly. Optional chime, off by default, only after a user turned it on. EDGE CASES: tab hidden for longer than the remainder must land on finished with the right elapsed time; changing the disc while running keeps running; undo toast for 6 seconds after a clear or a change of more than 10 minutes. Provide a 60x speed chip so testers can watch it, styled as an unobtrusive device setting. Semantics: a slider 'Minutes left' with value text '20 minutes'; announce at set, half, five minutes, one minute and done, never each second. Preview: the disc is pulled open to about 25 and then shrinks at speed.",
+      "related": [],
+      "created": "2026-12-28"
+    },
+    {
+      "id": "crosshair-forecast-map",
+      "name": "Crosshair Forecast Map",
+      "origin": "sourced",
+      "summary": "Slide a weather map under a fixed crosshair and the reading and forecast strip follow the spot beneath.",
+      "description": "On a phone the aim point stays still and the world moves. Pan the wind map with one thumb and the crosshair in the middle reads out speed, gusts and direction for whatever is under it, while an hourly strip below re-draws for that place. Scrub the strip to push the whole map forward in time, or pin a spot to compare it with the next.",
+      "formFactors": [
+        "phone",
+        "tablet"
+      ],
+      "category": "maps-location",
+      "domains": [
+        "weather",
+        "marine",
+        "travel"
+      ],
+      "styles": [
+        "glass",
+        "dense-pro"
+      ],
+      "interactions": [
+        "drag",
+        "swipe",
+        "tap",
+        "keyboard",
+        "scroll"
+      ],
+      "aka": [
+        "weather picker",
+        "map centre picker",
+        "fixed pin map",
+        "wind map",
+        "move map to choose location",
+        "forecast scrubber",
+        "reticle map"
+      ],
+      "tags": [
+        "one-thumb",
+        "no-finger-occlusion",
+        "linked-views",
+        "time-scrub",
+        "particle-field"
+      ],
+      "sources": [
+        {
+          "title": "Can't move cursor around",
+          "url": "https://community.windy.com/topic/39176/can-t-move-cursor-around",
+          "product": "Windy.com app",
+          "publisher": "Windy Community",
+          "howUsed": "A sailor and a moderator work through the phone app's behaviour: the cursor is a crosshair fixed mid-screen and the map moves beneath it. With a setting enabled the map can still be moved while the detailed forecast is open; without it, every new place means closing and reopening the forecast.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Please bring back the weather picker as before",
+          "url": "https://community.windy.com/topic/26793/please-bring-back-the-weather-picker-as-before/25",
+          "product": "Windy.com app",
+          "publisher": "Windy Community",
+          "howUsed": "The case against: people who liked a freely draggable picker object to a crosshair and read-out appearing on every map move and to passing stations opening by themselves, and ask for a way to pin a place or move the map without picking. Values were moved to the top of the screen to free map space.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Bring back the movable picker (map point selector)",
+          "url": "https://community.windy.com/topic/44139/bring-back-the-movable-picker-map-point-selector",
+          "product": "Windy.com",
+          "publisher": "Windy Community",
+          "howUsed": "Explains what the older draggable flag was good for: fine-tuning a point and comparing neighbouring places fluidly without reselecting.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Answers the documented complaints: the forecast stays linked while panning, the crosshair fades to a dot when idle, nothing opens by itself, and a pin keeps one place on screen for comparison. The coast, wind field and forecast are invented, and there is one layer and one model.",
+      "whenToUse": [
+        "Picking a precise point on a touch map where a finger would cover it",
+        "A value field varies smoothly and people want to probe it by feel",
+        "One-handed use with the read-out always in the same place"
+      ],
+      "whenNotToUse": [
+        "Pointer devices, where hovering or a draggable flag is quicker",
+        "The user must keep the map still while choosing a point",
+        "Destinations are discrete places: use markers and search"
+      ],
+      "controls": [
+        {
+          "input": "Drag the map",
+          "does": "Move the world under the crosshair; flick to glide"
+        },
+        {
+          "input": "Drag the hour strip or Left/Right",
+          "does": "Scrub 48 hours; the map follows"
+        },
+        {
+          "input": "Arrow keys with the map focused",
+          "does": "Pan the map; Shift for bigger steps"
+        },
+        {
+          "input": "Wheel, + and -",
+          "does": "Zoom around the crosshair"
+        },
+        {
+          "input": "Tap a place",
+          "does": "Glide it to the crosshair"
+        },
+        {
+          "input": "Pin button or P",
+          "does": "Keep this spot and compare it with the next"
+        },
+        {
+          "input": "Play button",
+          "does": "Run the forecast forward"
+        }
+      ],
+      "simulates": "One-thumb panning is mapped to mouse drag; zoom uses the wheel or buttons where pinch is not available.",
+      "portingNotes": "Read the centre from the camera, not from touches: MapKit onMapCameraChange(frequency: .continuous), Google Maps Compose cameraPositionState, MapLibre 'move' event. Throttle network forecasts to camera idle, but sample the already loaded grid on every frame.",
+      "tasks": [
+        "Find the wind speed at the harbour mouth for tomorrow at 09:00",
+        "Pin the harbour, then find a calmer anchorage nearby",
+        "Find the hour when the front arrives at Skerry Light",
+        "Pan the map while the forecast strip is open and confirm the strip follows"
+      ],
+      "buildNotes": "Scenario: Nadia is choosing where to anchor a small sailing boat overnight along the made-up Kestrel Sound: a mainland coast, four islands, a lighthouse called Skerry Light, Port Ansel harbour, Gull Bay and Long Reach. A cold front crosses from west to east about 26 hours in: wind veers from south-west to north-west and jumps from 12 to 28 knots along a moving line. FIELD: build wind analytically so that any point and time can be sampled instantly: a base flow, one drifting low, the front as a smooth step in distance and time, and shelter behind islands (reduce to 45 percent in the lee, depending on wind direction). That makes 'find a calmer anchorage' a genuine puzzle whose answer changes after the front. RENDER: vector coast, a low-resolution colour field (about 1/6 scale, upsampled) with a perceptually ordered ramp built from tokens and a labelled legend, plus roughly 500 short particle trails; advect in map space so they do not smear during a pan, and pause when hidden. Reduced motion: static arrows. CROSSHAIR: fixed at the centre of the VISIBLE map area, above the bottom panel, not the centre of the full screen: users of the original complain when it sits off-centre. When the panel height changes, shift the camera so the chosen place stays under the crosshair. While moving it is a full reticle with a leader line to a read-out ('18 kn, gusts 24, from SW, Gull Bay 0.8 nm'); 1.5s after rest it shrinks to a small ring. The read-out sits at a fixed place near the top so the digits do not chase the eye; tabular figures, updated each frame, arrow turned by the shortest way. PAN FEEL: one-to-one tracking, inertia with decay constant around 325ms, soft resistance at the chart's limits, and no automatic snap to places (that is what annoyed people); a light 'snap to Port Ansel?' chip can be offered within 12px but must be tapped. STRIP: 48 hourly columns of speed, gust and direction with day separators and a current-hour line; the strip scrolls beneath a fixed centre marker, repeating the still-marker, moving-world idea, which makes the demo coherent. Scrubbing updates field and read-out at once; the strip's data re-samples as the map pans (bars ease over 100ms). PIN: drops a labelled flag at the present point; the read-out then shows both spots with the difference ('9 kn calmer than Port Ansel') and the strip overlays the pinned place as a line. One pin only; pinning again replaces it with undo. EDGE CASES: crosshair over land shows 'On land, nearest water 0.3 nm'; calm wind below 1 knot shows 'variable' and no arrow; the end of the 48h strip rubber-bands and says the forecast ends; pinned flag off-screen gets an edge arrow with a distance. Hit targets 44px. The map is a focusable application region with arrow panning; announce the reading only 500ms after rest. Preview: the map drifts slowly from the harbour to the lee of an island while the numbers fall.",
+      "related": [],
+      "created": "2026-12-28"
+    }
+  ]
+}

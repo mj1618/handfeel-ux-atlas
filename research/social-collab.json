@@ -1,0 +1,805 @@
+{
+ "territory": "social-collab",
+ "candidates": [
+  {
+   "id": "hold-slide-lock-voice-note",
+   "name": "Hold, Slide, Lock Voice Recorder",
+   "origin": "sourced",
+   "summary": "Hold the mic to talk and let go to send, slide left to bin it, or slide up to lock and keep both hands free.",
+   "description": "One press on a mic button branches three ways depending on where the thumb goes. Releasing sends at once, sliding left cancels, and sliding up into a padlock converts the hold into a hands-free session with pause, draft playback, delete and send. The short path stays instant while the long path stays safe.",
+   "formFactors": [
+    "phone"
+   ],
+   "category": "communication",
+   "domains": [
+    "social"
+   ],
+   "styles": [
+    "native-ios",
+    "minimal"
+   ],
+   "interactions": [
+    "long-press",
+    "drag",
+    "tap",
+    "keyboard"
+   ],
+   "aka": [
+    "voice message",
+    "voice note recorder",
+    "push to talk",
+    "slide to cancel",
+    "swipe up to lock recording",
+    "hands-free recording",
+    "audio message"
+   ],
+   "tags": [
+    "one-handed",
+    "single-gesture",
+    "messaging",
+    "audio",
+    "waveform",
+    "branching-gesture",
+    "draft"
+   ],
+   "sources": [
+    {
+     "title": "How to send voice messages",
+     "url": "https://faq.whatsapp.com/657157755756612/?cms_platform=android",
+     "product": "WhatsApp",
+     "publisher": "WhatsApp Help Center",
+     "howUsed": "Official steps: press and hold the microphone to record and lift to send automatically, slide left while holding to cancel, or swipe up to go hands-free. In hands-free mode a pause control gives a draft to check, recording can be resumed, and a send button finishes.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "You can now preview WhatsApp voice messages before you send them",
+     "url": "https://9to5mac.com/2021/12/15/you-can-now-preview-whatsapp-voice-messages-before-you-send-them/",
+     "product": "WhatsApp for iPhone",
+     "publisher": "9to5Mac",
+     "howUsed": "Walks through the locked path on iPhone: hold, drag up until the lock engages, stop, play the draft back, and use the bin icon to throw it away.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "New Voice Message Features on WhatsApp",
+     "url": "https://about.fb.com/news/2022/03/new-voice-message-features-on-whatsapp/",
+     "product": "WhatsApp",
+     "publisher": "Meta Newsroom",
+     "howUsed": "Announces pausing and resuming a recording, a waveform to follow along, draft preview, remembered playback position, and 1.5x and 2x playback.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "WhatsApp Just Made It Easier to Record Long Voice Messages and Watch YouTube Video Links",
+     "url": "https://www.macrumors.com/2017/11/28/whatsapp-locked-audio-recording-update/",
+     "product": "WhatsApp for iPhone",
+     "publisher": "MacRumors",
+     "howUsed": "Describes the padlock that appears above the held button on the right of the chat and the upward drag that frees the finger.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Fictional chat app and people. No microphone is opened: the waveform is a synthetic speech-like signal and playback is visual. Adds a short undo after cancel and a hint after a too-short press. Distances and timings are our tuning, not published values.",
+   "whenToUse": [
+    "Quick spoken replies where most messages are under 20 seconds",
+    "One-handed use, walking or carrying something",
+    "The same control has to serve both a fast reply and a long considered one"
+   ],
+   "whenNotToUse": [
+    "Recording is the whole task, as in an interview or lecture app: use an explicit start and stop",
+    "People cannot hold and slide reliably and no tap-to-record alternative is offered",
+    "Sending by accident would be costly, such as clinical dictation"
+   ],
+   "a11y": "Plan: the mic is a real button. A tap, Enter or Space starts the locked, hands-free mode directly, so no hold or slide is ever required. State changes (recording, locked, paused, cancelled, sent) are announced; the timer itself is not announced every second. Known gap to state: the hold and slide paths are not discoverable to screen reader users.",
+   "controls": [
+    {
+     "input": "Press and hold the mic",
+     "does": "Records while held"
+    },
+    {
+     "input": "Release",
+     "does": "Sends the note"
+    },
+    {
+     "input": "Slide left while holding",
+     "does": "Cancels and bins the recording"
+    },
+    {
+     "input": "Slide up while holding",
+     "does": "Locks: recording continues hands-free"
+    },
+    {
+     "input": "Tap mic / Enter / Space",
+     "does": "Starts a locked recording without holding"
+    },
+    {
+     "input": "Locked: P or pause button",
+     "does": "Pauses to a draft; resumes when pressed again"
+    },
+    {
+     "input": "Locked: Enter / Delete",
+     "does": "Send / discard"
+    },
+    {
+     "input": "Tap play and speed chip on a sent note",
+     "does": "Plays it; cycles 1x, 1.5x, 2x"
+    }
+   ],
+   "simulates": "Microphone input is replaced by a generated speech-like level signal. Haptic ticks at lock and cancel are shown as a quick scale pulse.",
+   "portingNotes": "iOS: a LongPressGesture sequenced before a DragGesture, AVAudioRecorder with metering, UIImpactFeedbackGenerator at lock and cancel. Compose: awaitEachGesture with awaitFirstDown and axis locking, MediaRecorder maxAmplitude. Web: setPointerCapture, touch-action none on the button, MediaRecorder plus AnalyserNode.",
+   "tasks": [
+    "Send a short voice note with one press and release",
+    "Start recording, change your mind and bin it without lifting first",
+    "Record for more than ten seconds with your finger off the screen, pause, listen to the draft, then send",
+    "Play a received note at 2x and find your place again after pausing"
+   ],
+   "related": [
+    "voice-barge-in-live"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: a chat app called Pebble, conversation with Oona Marchetti about picking up a borrowed kayak from a boathouse before the tide turns. Include two earlier voice notes (0:14 unplayed, 0:41 half played) and some text bubbles so the waveform bubbles have company. Documented: hold records, lift sends, left cancels, up goes hands-free, hands-free allows pause, draft preview, resume, delete and send. All numbers below are starting points. State machine: idle > pressing (0 to about 180ms) > holding > (sent | cancelled | locked) and locked > paused > playing draft > locked or sent. On press the mic button grows from 48 to about 84px under the thumb, the text field is replaced by a red blinking dot, a tabular timer and a 'Slide to cancel' label with a shimmer moving left, and a padlock capsule rises above the button. Pick an axis after about 10px of travel and lock to it, but let the user return to the centre and pick again. Leftward: the label moves with the finger at about 0.6 speed and fades; commit at about 120px; the mic glyph then hops into a small bin whose lid opens and shuts, about 450ms, and the field returns. Upward: the capsule shortens, its shackle closes progressively with distance and it clicks shut at about 80px; the finger can then lift with no effect. Make the approach to each threshold visible, because the whole pattern depends on knowing what lifting would do right now. Real edge cases: a release under about 500ms must not send a fragment, show 'Hold to record, or tap to record hands-free' or turn that tap into locked mode (choose the latter, and be consistent); pointercancel should lock rather than send or lose audio; leaving the page while locked keeps a draft; diagonal drags go to the dominant axis; cap at a stated length. The live waveform enters from the right as 3px bars, newest beside the timer, with natural pauses rather than random noise. In locked mode show bin, waveform, pause and send in one row with 44px targets. On pause the full waveform compresses to fit and becomes scrubbable. The sent bubble grows out of the composer to its place in the thread, about 260ms. Playback speed chip appears only while playing. Undo for a cancelled recording longer than 3 seconds, for 5 seconds. Reduced motion: no hop, crossfade instead. Preview: loop hold, slide up, lock, a few seconds of waveform, send.",
+   "inspiration": ""
+  },
+  {
+   "id": "live-cursor-chat",
+   "name": "Live Cursor Chat",
+   "origin": "sourced",
+   "summary": "Press slash and type: your words appear beside your moving cursor, letter by letter, then vanish a few seconds later.",
+   "description": "On a shared canvas, slash opens an empty speech bubble attached to your pointer. Everyone sees each letter as it is typed, with no send step, and the bubble keeps following the cursor so you can point while you talk. It fades about five seconds after you stop and nothing is stored, which keeps it closer to speech than to a comment.",
+   "formFactors": [
+    "desktop"
+   ],
+   "category": "collaboration",
+   "domains": [
+    "productivity",
+    "social"
+   ],
+   "styles": [
+    "playful",
+    "minimal"
+   ],
+   "interactions": [
+    "keyboard",
+    "type",
+    "hover",
+    "drag",
+    "scroll"
+   ],
+   "aka": [
+    "cursor chat",
+    "multiplayer cursors",
+    "presence cursors",
+    "ephemeral chat",
+    "live typing bubble",
+    "pointer speech bubble",
+    "whiteboard chat"
+   ],
+   "tags": [
+    "presence",
+    "ephemeral",
+    "multiplayer",
+    "whiteboard",
+    "canvas",
+    "real-time",
+    "no-send-button"
+   ],
+   "sources": [
+    {
+     "title": "Send messages with cursor chat",
+     "url": "https://help.figma.com/hc/en-us/articles/1500004414842",
+     "product": "FigJam",
+     "publisher": "Figma Learn",
+     "howUsed": "Official guide: slash, the right-click menu or the emote wheel opens a bubble tied to the cursor. Text is visible live, lasts five seconds after typing stops, Enter clears it to start another, and no log is kept. Panning and zooming still work, and idling returns you to the select tool.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Use cursor chat in Figma Design",
+     "url": "https://help.figma.com/hc/en-us/articles/4403130802199",
+     "product": "Figma Design",
+     "publisher": "Figma Learn",
+     "howUsed": "The design-tool version, with a 52 character cap per chat, and the ways out: Esc, clicking the canvas, switching tool or opening a menu. Recommends a comment for anything that must last.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Cursor chat",
+     "url": "https://tldraw.dev/sdk-features/cursor-chat",
+     "product": "tldraw SDK",
+     "publisher": "tldraw",
+     "howUsed": "Developer documentation for a sister implementation: slash opens it, 64 character limit, the last message becomes the placeholder after Enter, a five second idle timeout while open, and a two second linger after closing.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "The other people are scripted, not networked. Takes the previous-message placeholder from tldraw and the cap and linger time from Figma. Adds a visible fade ring, a one-key way to turn a remark into a pinned comment, and movable notes on the board.",
+   "whenToUse": [
+    "Several people are on the same canvas at the same time and need to point while talking",
+    "Remarks are disposable: here, this one, nice, move it left",
+    "Voice is off, or some people cannot speak right now"
+   ],
+   "whenNotToUse": [
+    "The message matters tomorrow: use an anchored comment",
+    "Records must be kept for compliance or moderation",
+    "Touch-first screens, where there is no resting pointer to attach to"
+   ],
+   "a11y": "Plan: the bubble is a labelled text input, remote messages are gathered into one polite announcement when the person stops typing rather than per letter, and names are text as well as colour. A keyboard user can move their cursor with arrow keys when not typing. Known gap: disappearing text is hard for slow readers, so the timing must be extendable and pause while hovered.",
+   "controls": [
+    {
+     "input": "/",
+     "does": "Opens the bubble at your cursor"
+    },
+    {
+     "input": "Type",
+     "does": "Everyone sees each letter live"
+    },
+    {
+     "input": "Enter",
+     "does": "Clears this message and starts the next"
+    },
+    {
+     "input": "Esc or click the board",
+     "does": "Leaves cursor chat"
+    },
+    {
+     "input": "Move the pointer",
+     "does": "Bubble follows"
+    },
+    {
+     "input": "Wheel / drag empty board",
+     "does": "Pans the board while chatting"
+    },
+    {
+     "input": "Ctrl/Cmd + Enter",
+     "does": "Pins the remark as a comment at that spot"
+    },
+    {
+     "input": "Arrow keys (not typing)",
+     "does": "Move your cursor by keyboard"
+    }
+   ],
+   "simulates": "Three collaborators are simulated with recorded-feeling cursor paths and typing rhythms, and they react to where you point and to a few words you type.",
+   "portingNotes": "Web: presence channel (Yjs awareness, Liveblocks, PartyKit) with cursor positions in canvas space sent at 20 to 30 Hz and smoothed by a spring or spline on arrival; send message text as presence, never as a stored document. iPadOS: UIPointerInteraction or Pencil hover. Desktop native: a borderless overlay following the pointer.",
+   "tasks": [
+    "Say hello to the others without using the mouse to open anything",
+    "Point at a specific note and ask for it to be moved, while staying in the same bubble",
+    "Send three short remarks in a row",
+    "Keep one remark permanently by turning it into a comment"
+   ],
+   "related": [
+    "proximity-audio-floor"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: a shared whiteboard called Trestle where four people plan the layout of a community repair cafe: sticky notes for bike stand, soldering bench, kettle, sewing corner, tool wall, arranged on a rough floor plan. Collaborators: Ines, Bao and Rutger, each with a name tag and a token colour. Documented behaviour: slash opens, live letters with no send, about five seconds of life after the last key, Enter replaces the message, Esc or a canvas click ends it, pan and zoom keep working, limit about 52 characters. Details to tune: your own bubble tracks the pointer with zero lag, since any delay on your own cursor feels broken, while remote cursors are eased over about 90ms so 20Hz updates look smooth. The bubble grows with the text to about 260px, then wraps; it is fully rounded except the corner nearest the pointer. It flips to the other side near the right or bottom edge with about 24px hysteresis so it does not flicker. Empty state: a small bubble with the placeholder 'Say something'; after Enter the previous message becomes the dimmed placeholder, a nice reminder of what was just said. After the last keystroke hold at full opacity for about 4s, then drain a thin ring or fade over the final second, and any key brings it back instantly. Show a character count only from 12 left; at the cap, nudge the bubble 3px and refuse the letter. Do not swallow the browser's own slash when focus is in another input. IME composition must not be cleared by Enter. Scripted people should feel alive: varied typing speed of 60 to 180ms per key, an occasional typo and backspace, cursors that overshoot slightly and rest. Make them respond: if you hover a note for a second while asking 'move', 'here' or 'this', someone drags that note a little and says 'like this?'; if you type 'hi' or 'hey', two wave back at different moments. Overlapping remote bubbles need a z-order with the most recent on top. Comments, by contrast, are pins that stay, with name and time, so the ephemeral and permanent choices sit side by side. Reduced motion: remote cursors step without overshoot, fade is a simple disappearance. Preview: two remote cursors chat while a third drags a note, looping calmly. Never focus the input in preview.",
+   "inspiration": ""
+  },
+  {
+   "id": "wrist-touch-messages",
+   "name": "Wrist Touch Messages",
+   "origin": "sourced",
+   "summary": "Send a tap pattern, a sketch, a kiss, a heartbeat or a fireball from a blank watch canvas with one or two fingers.",
+   "description": "A blank black canvas with almost no buttons: how you touch it decides what you send. Taps leave rings and keep their rhythm, drawing leaves ink, a long press lights a fireball, two fingers bring up a heartbeat and dragging them down breaks it. Most messages send themselves when you stop, so it reads as a gesture more than as composing.",
+   "formFactors": [
+    "watch"
+   ],
+   "category": "communication",
+   "domains": [
+    "social",
+    "wellbeing"
+   ],
+   "styles": [
+    "native-ios",
+    "playful"
+   ],
+   "interactions": [
+    "tap",
+    "long-press",
+    "drag",
+    "keyboard"
+   ],
+   "aka": [
+    "digital touch",
+    "haptic message",
+    "send heartbeat",
+    "tap pattern message",
+    "watch sketch message",
+    "touch emoji",
+    "nonverbal messaging"
+   ],
+   "tags": [
+    "haptics",
+    "intimate",
+    "ephemeral",
+    "no-buttons",
+    "gesture-vocabulary",
+    "multi-touch",
+    "auto-send",
+    "replay"
+   ],
+   "sources": [
+    {
+     "title": "Send a Digital Touch from Apple Watch",
+     "url": "https://support.apple.com/en-am/guide/watch/apdebd0bb96c/5.0",
+     "product": "Apple Watch (Digital Touch in Messages)",
+     "publisher": "Apple Support",
+     "howUsed": "Official vocabulary: one finger draws or taps, hold for a fireball and lift to send, two-finger taps for kisses, two fingers held for a heartbeat, then dragged down for a heartbreak. A dot in the corner changes ink colour, sketches go when you stop, and the receiver taps the notification to see or feel it.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "How to send kisses, heartbeats, heartbreaks, taps, sketches, and fireballs in messages from your Apple Watch",
+     "url": "https://www.idownloadblog.com/2016/10/04/send-kisses-heartbeats-heartbreaks-taps-and-fireballs-on-apple-watch/",
+     "product": "Apple Watch (Digital Touch in Messages)",
+     "publisher": "iDownloadBlog",
+     "howUsed": "Independent walk-through showing each effect: tap positions are recorded, the heart splits as the fingers swipe down, a sketch sends itself after a few seconds or with Done, and a received touch can be opened again from the conversation.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Fictional messenger and people. The heartbeat uses a fixed simulated rate, not a sensor. Adds an auto-send ring that can be cancelled, and an on-screen two-finger toggle so a mouse or a single finger can reach every gesture. Effects are redrawn from scratch.",
+   "whenToUse": [
+    "Close relationships where a signal matters more than words",
+    "Very small screens where typing is painful",
+    "Moments when speaking or typing would be rude or impossible"
+   ],
+   "whenNotToUse": [
+    "The message must be unambiguous or searchable",
+    "Users will not learn a hidden gesture vocabulary, and there is no visible key to it",
+    "Group or work channels, where intimate effects are easy to send by mistake"
+   ],
+   "a11y": "Plan: every effect is also available from the keyboard and from a small labelled effects list, each sent message has a text equivalent such as 'Tap pattern, 4 taps', and auto-send can be stopped. No strobing: the fireball flickers softly under 3 Hz. Known gap: freehand sketching has no keyboard equivalent.",
+   "controls": [
+    {
+     "input": "Tap, or tap in a rhythm",
+     "does": "Rings appear; the pattern sends when you stop"
+    },
+    {
+     "input": "Drag",
+     "does": "Draws ink"
+    },
+    {
+     "input": "Press and hold",
+     "does": "Lights a fireball; release sends it"
+    },
+    {
+     "input": "Two-finger toggle or Shift + click",
+     "does": "Kiss"
+    },
+    {
+     "input": "Two-finger toggle or Shift + hold",
+     "does": "Heartbeat; release sends"
+    },
+    {
+     "input": "Shift + hold, then drag down",
+     "does": "Breaks the heart"
+    },
+    {
+     "input": "Colour dot",
+     "does": "Changes ink colour"
+    },
+    {
+     "input": "T / F / K / H / B keys",
+     "does": "Tap, fireball, kiss, heartbeat, heartbreak"
+    },
+    {
+     "input": "Escape",
+     "does": "Cancels before it sends"
+    }
+   ],
+   "simulates": "Two-finger touches are mapped to Shift plus pointer, or an on-screen two-finger toggle; real two-finger touch also works. Haptics are drawn as ripples along the screen edge.",
+   "portingNotes": "watchOS exposes no public API for system Digital Touch, so build your own: SwiftUI Canvas with DragGesture, WKInterfaceDevice.play for haptics, WatchConnectivity or push for delivery. watchOS gives apps limited multi-touch, so plan a visible alternative to the two-finger gestures. Wear OS: Compose pointerInput does support multiple pointers, with VibrationEffect compositions.",
+   "tasks": [
+    "Send a rhythm of four taps, then replay it and check the rhythm survived",
+    "Draw a small two-colour picture and let it send itself",
+    "Send a fireball, then start one and cancel before it goes",
+    "Send a heartbeat and then a broken heart"
+   ],
+   "related": [],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: a watch messenger called Nudge, open on Kestrel, a partner on a night shift at a bakery. The first screen is the thread with one received touch, 'Tap pattern, 02:14', that can be replayed; a touch button opens the canvas. Documented: the gesture list, the colour dot top right, Done top left for sketches, auto-send after a short pause, receiver opens and replays. All timing below is a starting point. Gesture recogniser is the heart of the build: on pointer down start a 500ms hold timer; movement over 6px cancels it and begins ink; lifting before it is a tap; two pointers within 120ms switch to the two-finger family. Tap: a ring expands from the exact touch point, 0 to 34px in 350ms, and the pattern records time and place; after 1.2s of stillness it sends. Sketch: smooth the points with quadratic midpoints, vary width a little with speed, glow slightly; auto-send 2.5s after the last stroke with a thin ring draining around the screen edge, so people see it coming; touching again refills the ring. This visible countdown fixes the main weakness of the pattern, surprise sending. Fireball: particles gather under the finger and grow over about 900ms, follow the finger, then burst upward on release. Heartbeat: a soft shape pulses with a double thump (lub 0ms, dub 180ms, period about 860ms) at the midpoint of the two fingers, with a small rate label; release sends. Dragging both fingers down more than 40px tears a jagged split that follows the distance and can be un-torn by moving back up, until release. Kiss: a stamped lip-like mark at a slightly random angle per tap, queueing several. Draw each effect as original shapes in token colours, on a true black canvas in every theme with the interface text still taken from tokens where it sits on surfaces. Sent touches fly up and shrink into the thread as a tiny looping thumbnail with 'Delivered'. Replay must reproduce the original rhythm exactly: that is where the charm is. Occasionally the contact answers with the same rhythm plus one tap. Edge cases: a second finger landing late during ink should not turn a drawing into a kiss; an empty canvas never sends; Escape or Done with nothing goes back; limit a pattern to about 10 seconds. Colour dot needs a 38px target even though it looks small. Reduced motion: no particles, a static flame that scales once. Preview: replay a tap rhythm, then a heart sketch, then a heartbeat in a slow loop.",
+   "inspiration": ""
+  },
+  {
+   "id": "drag-severity-moderation",
+   "name": "Drag-Distance Chat Moderation",
+   "origin": "sourced",
+   "summary": "Grab a chat message and drag: a little deletes it, further times the person out for longer, all the way bans them.",
+   "description": "Every message in a fast live chat has a small grip. Dragging the row sideways reveals a coloured strip whose label changes with distance, from delete, through timeouts running from seconds to two weeks, to a ban at the far end. Severity, target and duration are chosen in one motion, and pulling back before release cancels.",
+   "formFactors": [
+    "desktop"
+   ],
+   "category": "controls",
+   "domains": [
+    "social",
+    "video",
+    "games"
+   ],
+   "styles": [
+    "dense-pro",
+    "minimal"
+   ],
+   "interactions": [
+    "drag",
+    "hover",
+    "scroll",
+    "keyboard",
+    "tap"
+   ],
+   "aka": [
+    "mod slider",
+    "timeout slider",
+    "ban slider",
+    "swipe to moderate",
+    "chat moderation",
+    "slide to timeout",
+    "live chat moderator tools"
+   ],
+   "tags": [
+    "moderation",
+    "live-stream",
+    "severity-scale",
+    "time-pressure",
+    "single-gesture",
+    "power-user",
+    "non-linear-scale",
+    "undo"
+   ],
+   "sources": [
+    {
+     "title": "ModSlider.vue (SevenTV Extension)",
+     "url": "https://github.com/SevenTV/Extension/blob/master/src/site/twitch.tv/modules/chat/components/mod/ModSlider.vue",
+     "product": "7TV browser extension for Twitch chat",
+     "publisher": "SevenTV on GitHub",
+     "howUsed": "Public source of the feature, read for behaviour only: moderators get a grip on each line with a drag hint. Dragging right moves the row and shows delete, then a growing timeout, then ban; dragging left offers unban. Letting go runs the shown action, and the row eases back in about 0.3s. Broadcasters and fellow moderators cannot be targeted.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Moderation Chat",
+     "url": "https://help.7tv.app/en/articles/11095247-moderation-chat",
+     "product": "7TV browser extension for Twitch chat",
+     "publisher": "7TV Help Center",
+     "howUsed": "Help page confirming the mod slider is an optional setting that appears only in channels you moderate and is meant for acting quickly on disruptive chat.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "chat_custom_timeouts module (BetterTTV)",
+     "url": "https://github.com/night/betterttv/blob/master/src/modules/chat_custom_timeouts/index.js",
+     "product": "BetterTTV browser extension for Twitch chat",
+     "publisher": "BetterTTV on GitHub",
+     "howUsed": "An older cousin, read for behaviour only: right-clicking a name opens a tall strip with ban at the top, delete and purge at the bottom and timeouts between, growing steeply with height. Moving off the strip cancels, and holding Shift asks for a reason.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Fictional stream and chat. Adds labelled stops along the track, chat that pauses while you drag, an undo, a reason picker and a full keyboard path. The strip distances are close to 7TV's, but the scale is our own and written from scratch.",
+   "whenToUse": [
+    "Trained moderators handle fast streams where a menu costs too much time",
+    "Actions sit on one natural scale of severity",
+    "Every action is reversible or logged"
+   ],
+   "whenNotToUse": [
+    "Occasional moderators who will not learn the distances",
+    "The action is legally serious or cannot be undone: ask for confirmation and evidence",
+    "Rows already swipe for something else, such as reply"
+   ],
+   "a11y": "Plan: each message is focusable, M opens the same scale as a slider with spoken values such as 'Timeout, 10 minutes', and Enter applies it. Severity is given in words and position, not only colour. New messages are not announced one by one. Known gap: precise durations are fiddly for people with tremor, so stops and arrow-key steps matter.",
+   "controls": [
+    {
+     "input": "Drag a message's grip right",
+     "does": "Delete, then longer timeouts, then ban"
+    },
+    {
+     "input": "Drag left",
+     "does": "Lifts an existing timeout or ban"
+    },
+    {
+     "input": "Return to the start before release",
+     "does": "Cancels"
+    },
+    {
+     "input": "Shift while dragging",
+     "does": "Snaps to common durations"
+    },
+    {
+     "input": "Up / Down",
+     "does": "Moves between messages and pauses chat"
+    },
+    {
+     "input": "M, then Left / Right",
+     "does": "Opens the scale on that message and adjusts it"
+    },
+    {
+     "input": "Enter / Escape",
+     "does": "Apply / cancel"
+    },
+    {
+     "input": "Z",
+     "does": "Undoes the last action"
+    }
+   ],
+   "simulates": "The live chat, its audience and the rule breakers are scripted locally.",
+   "portingNotes": "Web: pointer capture on the grip, transform only on the dragged row, freeze list insertion while dragging. iOS: UIPanGestureRecognizer in the cell; the stock swipeActions cannot map distance to a value. Compose: AnchoredDraggable for the stops plus a continuous range between. Log every action on the server with who, what and why.",
+   "tasks": [
+    "Delete one spam message without punishing its author",
+    "Time someone out for about ten minutes in a single drag",
+    "Begin to ban someone, realise they were joking, and cancel",
+    "Undo your last action while chat keeps moving"
+   ],
+   "related": [
+    "two-stage-swipe-triage"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: you are on the mod team for a live stream on a made-up service called Lanternlive, 'Restoring a 1961 jukebox, part 4', hosted by someone called Valvewright with 3,218 watching. Left: a compact stage with a drawn jukebox scene and stream title; right or centre: a wide chat column of about 460px, plus a slim log of mod actions. Around one message every 700ms, mostly friendly and on topic ('is that the original amp?', 'the bubbles are back!!'), with a repeat spammer selling followers, someone posting spoilers, a mild rude streak and one heated but reasonable critic, so judgement is needed. Keep offensive content mild. Observed behaviour in the 7TV source: a dead zone of roughly 40px, delete to roughly 80px, timeouts from about a second rising very steeply to 14 days near 300px, ban at the end, unban about 40px to the left, 0.3s ease back, no grip on the broadcaster or other moderators. Because growth is so steep, most of the travel is under an hour and the last stretch covers days. In ours, map distance to stops at 10s, 1m, 10m, 1h, 1d, 7d, 14d with small tick marks and gentle magnetism of about 6px, so ten minutes, the usual default, is an easy wide target. The strip behind the row shows verb plus value in words: 'Delete message', 'Timeout 10 minutes', 'Ban lootdrop_77'. Colour steps through info, warn and bad tokens, with an icon as well. Ban needs a little extra resistance over the final 30px so nobody slides into it: feel it as the row lagging behind the pointer. Freeze the list while dragging, count the held messages ('14 new'), and catch up smoothly afterwards; this is the difference between usable and infuriating. After release the row returns and the message collapses to 'Message removed' with a peek link, all recent messages of a timed-out person grey out, and the log gains a line with Undo. Allow vertical drift of the pointer without cancelling. If the message scrolls out of the buffer mid-drag, keep it alive. Reason chips (Spam, Harassment, Spoiler) appear after the action and are optional, never blocking it. Grip is visible on hover and focus, always visible on touch, and its hit area is the full row height by at least 32px wide. Preview: chat flows, a ghost pointer drags one spam row to ten minutes, returns, then deletes another.",
+   "inspiration": ""
+  },
+  {
+   "id": "proximity-audio-floor",
+   "name": "Proximity Audio Floor",
+   "origin": "sourced",
+   "summary": "Walk a small avatar around a shared floor; people's video and voice fade in as you approach and out as you leave.",
+   "description": "A video call laid out as a room. Conversations are joined by walking up to them: each person's tile sharpens and grows louder as you get closer, starting a few tiles away and reaching full strength when adjacent. Private areas switch the rule from distance to membership, so a sofa corner hears itself and nobody else.",
+   "formFactors": [
+    "desktop",
+    "tablet"
+   ],
+   "category": "collaboration",
+   "domains": [
+    "social",
+    "productivity",
+    "games"
+   ],
+   "styles": [
+    "pixel",
+    "playful"
+   ],
+   "interactions": [
+    "keyboard",
+    "tap",
+    "hover"
+   ],
+   "aka": [
+    "proximity chat",
+    "spatial audio chat",
+    "virtual office",
+    "spatial video chat",
+    "walk-up conversation",
+    "virtual hangout",
+    "2D metaverse"
+   ],
+   "tags": [
+    "presence",
+    "spatial-audio",
+    "avatars",
+    "ambient-awareness",
+    "private-area",
+    "multiplayer",
+    "tile-map"
+   ],
+   "sources": [
+    {
+     "title": "Overview of Spatial Audio & Video",
+     "url": "https://support.gather.town/hc/en-us/articles/15909782743444",
+     "product": "Gather (Classic 1.0)",
+     "publisher": "Gather Help Center",
+     "howUsed": "Official explanation: audio and video get clearer as you approach someone and fade as you leave, beginning at five tiles and complete within two. Private areas connect everybody inside; quiet mode limits you to one tile; ghost and do-not-disturb modes connect you to no one.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Overview of Meeting Rooms (Private Areas)",
+     "url": "https://support.gather.town/hc/en-us/articles/15910385713684",
+     "product": "Gather (Classic 1.0)",
+     "publisher": "Gather Help Center",
+     "howUsed": "People inside a private area see and hear each other and those outside do not. Some areas can be locked, in which case a person trying to enter is held until someone inside lets them in.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "[Review] Gather.town virtual meeting site's features for team collaborations",
+     "url": "https://vulcanpost.com/750578/gather-town-review-virtual-meeting-tools-workplace-collaboration",
+     "product": "Gather",
+     "publisher": "Vulcan Post",
+     "howUsed": "A team's hands-on review: walking an avatar over to a colleague feels closer to an in-person chat, distance decides who you can hear, private spaces contain a conversation, and spotlight tiles broadcast to everyone.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Fictional place and scripted guests. Voices are optional soft synthesized murmurs plus live captions, never real audio. Adds visible hearing range, captions that blur with distance, and click-to-walk. Locking is reduced to a simple knock.",
+   "whenToUse": [
+    "Social events and hangouts where people should split into small groups by themselves",
+    "Teams that want to drop in on each other without scheduling a call",
+    "Browsing many parallel conversations, as at a poster session"
+   ],
+   "whenNotToUse": [
+    "One person presents to everyone: use a plain call or a broadcast spot",
+    "Attendees cannot be asked to learn movement controls before they can talk",
+    "Confidential talks that rely on distance alone rather than a closed room"
+   ],
+   "a11y": "Plan: a people list gives every guest, distance and conversation in text with a 'Walk to' button, so nobody has to steer. Captions carry all speech. Entering or leaving earshot is announced once, with hysteresis to avoid chatter. Known gap: the map itself conveys layout visually, and the list only approximates it.",
+   "controls": [
+    {
+     "input": "Arrow keys / WASD",
+     "does": "Walk one tile at a time; hold to keep walking"
+    },
+    {
+     "input": "Click or tap a floor tile",
+     "does": "Walk there by the shortest path"
+    },
+    {
+     "input": "Click a person or 'Walk to'",
+     "does": "Walk up beside them"
+    },
+    {
+     "input": "Q",
+     "does": "Quiet mode: only the next tile can hear you"
+    },
+    {
+     "input": "G held",
+     "does": "Ghost through people when boxed in"
+    },
+    {
+     "input": "Enter at a closed door",
+     "does": "Knock"
+    },
+    {
+     "input": "M",
+     "does": "Sound murmurs on or off (starts off)"
+    }
+   ],
+   "simulates": "Other guests, their video tiles and their speech are simulated; faces are drawn, no camera or microphone is used.",
+   "portingNotes": "Web: WebRTC through an SFU, subscribe and unsubscribe by distance, PannerNode or a plain gain curve for loudness, canvas or DOM tiles for the map. Subscribe a tile or two before the audible edge to hide connection time. Unity or Godot: attenuation curves on audio sources. Always decide privacy on the server, not by muting in the client.",
+   "tasks": [
+    "Find the group talking about the comet and stand where you can hear them clearly",
+    "Step away until their voices fade, without leaving the room",
+    "Join the private sofa corner and check that the main floor goes silent",
+    "Reach one named guest without using the arrow keys"
+   ],
+   "related": [
+    "live-cursor-chat"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: the after-hours social of a small amateur astronomy club, the Low Fell Skywatchers, on a rooftop drawn as a tile map called Rooftop Commons: telescopes, string lights, a tea urn, a sofa corner (private area), a glass-doored dome (closed, knock). Nine guests in four conversations: a comet photo gone wrong, a lost lens cap, a debate on tea, and two people quietly discussing a job move on the sofa. Documented numbers for the classic version: connection begins at five tiles, full within two, quiet mode one tile, private areas ignore distance. Use 32px tiles on a map of about 30 by 17, and original pixel-like art built from CSS or canvas rectangles in token colours; avatars about 24 by 32px with four facing directions and a two-frame walk. Movement: 140ms per tile, interpolated, input buffered by one step so turns feel crisp; holding a key walks continuously with no initial repeat delay; collisions make a tiny bump rather than nothing. Click-to-walk uses breadth-first search, shows a faint dotted path and is cancelled by any arrow key. Presence strip: a row of video tiles along the top whose opacity, blur and scale follow distance; order by nearness but only re-sort when a rank has been stable for about 600ms, otherwise tiles shuffle maddeningly. Gain is 1 within two tiles, falling smoothly to 0 at five, eased over 200ms. Drop out at 5.5 tiles, not 5, so standing on the edge does not flicker. Captions are the content: clear words up close, middle distance loses words to dots and murmur, far shows only a small speaking wave above the avatar. That partial overhearing is what makes this pattern different from a list of rooms, so write proper dialogue with 8 to 12 lines per group, looping with pauses. Private area: on entering, the rest of the floor dims, the label 'Private: 3 here' appears, everyone inside is at full strength, and all outside captions stop at once; outsiders see only that people are talking. Show your hearing range as a soft circle on the floor for a second whenever you stop. Guests react: they turn to face you when you arrive and one greets you, then the conversation goes on. A spot marked with a small lamp broadcasts to all. Being boxed in by two guests in a corridor is a classic annoyance: provide ghosting or let guests step aside after a second. Audio off until M is pressed; murmurs are filtered noise per person with stereo panning. Tablet: tap to walk, 44px list buttons. Reduced motion: avatars step without bobbing, no blur animation. Preview: the avatar strolls between two groups on a loop while the tiles fade in and out.",
+   "inspiration": ""
+  },
+  {
+   "id": "opinion-group-map",
+   "name": "Opinion Group Map",
+   "origin": "sourced",
+   "summary": "Vote agree, disagree or pass on short statements and watch your dot drift toward the people who think like you.",
+   "description": "A poll with no reply button. Statements written by participants arrive one at a time, and each vote moves you on a map where closeness means similar voting, not similar identity. Groups form out of the votes alone; tapping one shows what holds it together, and a separate view lists what every group agrees on.",
+   "formFactors": [
+    "desktop",
+    "tablet"
+   ],
+   "category": "collaboration",
+   "domains": [
+    "government",
+    "social"
+   ],
+   "styles": [
+    "swiss",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "keyboard",
+    "hover",
+    "type"
+   ],
+   "aka": [
+    "polis",
+    "wikisurvey",
+    "opinion clustering",
+    "consensus finder",
+    "deliberation tool",
+    "agree disagree pass",
+    "bridging statements",
+    "digital democracy"
+   ],
+   "tags": [
+    "poll",
+    "consensus",
+    "clustering",
+    "no-replies",
+    "civic",
+    "anti-polarisation",
+    "live-visualisation",
+    "pca"
+   ],
+   "sources": [
+    {
+     "title": "Listening at Scale with Polis",
+     "url": "https://hypha.coop/dripline/listening-at-scale-with-polis/",
+     "product": "Polis",
+     "publisher": "Hypha Worker Co-operative",
+     "howUsed": "Describes the participant's screen: one statement at a time with agree, disagree or pass, and a map below where you are a blue dot that moves after each vote into one of several grey shapes. Tapping a shape shows its shared statements, and another button shows what the majority across groups holds in common.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Polis",
+     "url": "https://compdemocracy.org/Polis",
+     "product": "Polis",
+     "publisher": "The Computational Democracy Project",
+     "howUsed": "The maker's own summary: participants add statements under 140 characters, which are shown semi-randomly to others for agree, disagree or pass, and everyone can look at the evolving picture and write new statements in response.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Opinion Groups",
+     "url": "https://compdemocracy.org/opinion-groups",
+     "product": "Polis",
+     "publisher": "The Computational Democracy Project",
+     "howUsed": "Explains the groups: people who tend to vote alike are clustered with k-means, the number of groups is picked automatically, and the result helps people find where they sit and where common ground lies.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "The simple but ingenious system Taiwan uses to crowdsource its laws",
+     "url": "https://www.technologyreview.com/2018/08/21/240284/the-simple-but-ingenious-system-taiwan-uses-to-crowdsource-its-laws/",
+     "product": "vTaiwan (using Polis)",
+     "publisher": "MIT Technology Review",
+     "howUsed": "Case study: in a debate about ride-hailing rules, two camps formed quickly, then people wrote statements designed to win votes from both sides, ending with a handful of near-unanimous points used in regulation. The lack of replies is credited with reducing trolling.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Fictional town question with a seeded population of about 180 simulated voters. Uses a small real calculation in the browser (projection plus clustering) on that data. Adds a trail of your past positions, an explanation of each move, and undo for a vote.",
+   "whenToUse": [
+    "A large group must find common ground on a contested question",
+    "You want participants to write the options, not only choose among them",
+    "Open comment threads have turned into fights"
+   ],
+   "whenNotToUse": [
+    "A binding decision or election: this shows opinion, it does not count a mandate",
+    "Fewer than a few dozen voters, where groups are noise and individuals identifiable",
+    "The answer is factual rather than a matter of preference"
+   ],
+   "a11y": "Plan: voting is three labelled buttons with keyboard shortcuts, each move is described in words ('You moved toward Group B, 64 percent agreement'), and every group has a text list of its statements, so the map is never the only route. Groups carry letters and outlines as well as colours. Known gap: the relative position of individual dots is visual only.",
+   "controls": [
+    {
+     "input": "Agree / Disagree / Pass, or A / D / P",
+     "does": "Votes and brings the next statement"
+    },
+    {
+     "input": "U",
+     "does": "Takes back the last vote"
+    },
+    {
+     "input": "Click a group, or 1 to 3",
+     "does": "Shows what that group has in common"
+    },
+    {
+     "input": "C",
+     "does": "Shows what all groups agree on"
+    },
+    {
+     "input": "Hover or focus a statement in a list",
+     "does": "Tints the map by how each person voted on it"
+    },
+    {
+     "input": "Write a statement, Enter",
+     "does": "Adds yours, up to 140 characters"
+    }
+   ],
+   "simulates": "The other participants and their votes are seeded data; your own votes are really computed into the map.",
+   "portingNotes": "Web: keep a votes matrix, do principal components and k-means in a worker, and send only coordinates and group outlines to clients. Align each new projection with the last one by sign and rotation so the map does not flip. Native: SwiftUI Canvas or Compose Canvas for dots. Polis itself is open source, so check its licence before reusing code.",
+   "tasks": [
+    "Vote on eight statements and say which group you ended up nearest to",
+    "Find out what the group you disagree with most has in common",
+    "Find one statement that nearly everyone supports",
+    "Change a vote and see whether your position moves"
+   ],
+   "related": [
+    "heatmap-outlier-explainer",
+    "draw-your-guess-chart"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: the invented harbour town of Saltreach asks 'What should happen to Quay Street on summer weekends?', run on a civic tool called Commonground. Write about 24 short statements in a natural voice, for example 'Close the street to cars from ten to six', 'Delivery vans need a guaranteed window', 'Older residents must still be dropped at their door', 'The noise after eleven is the real problem', 'Try it for one summer before deciding anything'. Seed three leanings (traders, residents, visitors and young people) with believable noise, plus 5 or 6 bridging statements that all three mostly support, so that consensus exists to be found. Documented: one statement at a time, three answers, no replies, a dot that moves after each vote, tappable group shapes with their shared statements, majority view, statements under 140 characters, k-means groups. Layout: statement card on the left at about 420px, map on the right; on tablet portrait the map sits below. Your dot starts at the centre, faint, labelled 'You, not enough votes yet', and only commits to a group after about 4 votes, because placing people from one answer is misleading. On each vote the card slides away toward its answer (180ms), the next is already waiting underneath, and your dot travels on a spring over about 500ms leaving a thin trail; other dots breathe slightly but mostly hold still. Compute honestly: precompute the principal axes on the seeded matrix, then project your partial vector with a scale-up for sparsity, so passes and unanswered statements do not drag you. Passing must feel legitimate, not lesser: same button size. Under the map, say why you moved in one line ('Agreeing with this put you nearer Group A, 81 percent of them agree'). Group outlines are soft hulls with letter and head count; selecting one dims the rest and lists its 3 or 4 most distinctive statements with small three-part bars for agree, disagree and pass per group. Never label groups by identity or as good or bad: letters only, since naming them is what this design avoids. The consensus view sorts by the lowest support across groups, not the average, which is the instructive part: a statement loved by one group and hated by another sinks. Hovering a statement recolours all dots by vote, using shape as well (filled, hollow, dash). Adding a statement: 140 counter, a gentle check for two ideas in one sentence ('contains and: split it?'), then simulated votes trickle in over ten seconds. Edge cases: out of statements shows a calm finish with your group, your two surprising votes and an invitation to write one; undo returns the card and the dot; repeated fast votes queue their animation instead of stacking. Colours from the categorical tokens with 3:1 outlines. Reduced motion: the dot jumps, the trail remains. Preview: automatic votes every two seconds with the dot drifting into a group, then the consensus list, looping.",
+   "inspiration": ""
+  }
+ ]
+}

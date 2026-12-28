@@ -1,0 +1,1066 @@
+{
+ "territory": "original-time-attention",
+ "candidates": [
+  {
+   "origin": "original",
+   "id": "did-i-stamp",
+   "name": "Did-I Stamp",
+   "summary": "Hold your wrist to stamp a routine act with a one-off picture, so later you can remember doing it, not just read that you did.",
+   "description": "A deliberate 1.6 second hold while you turn the key closes a ring and lands an unusual picture, such as a heron, on the act. Pictures do not repeat for a fortnight, so 'front door, heron' belongs to this morning only. When the doubt comes at the bus stop, one tap answers with the act, the picture and the time, then the screen lets you go.",
+   "formFactors": [
+    "watch"
+   ],
+   "category": "feedback-status",
+   "domains": [
+    "wellbeing",
+    "smart-home"
+   ],
+   "styles": [
+    "playful",
+    "minimal"
+   ],
+   "interactions": [
+    "long-press",
+    "tap",
+    "crown",
+    "glance"
+   ],
+   "aka": [
+    "did I lock the door",
+    "did I turn off the stove",
+    "reassurance log",
+    "memory stamp",
+    "routine check-off",
+    "leaving home checklist"
+   ],
+   "tags": [
+    "one-handed",
+    "memory",
+    "hold-to-confirm",
+    "routine",
+    "calm",
+    "undo"
+   ],
+   "sources": [
+    {
+     "title": "Did I Lock Up? - Checklist",
+     "url": "https://apps.apple.com/us/app/-/id6755089038",
+     "product": "Did I Lock Up?",
+     "publisher": "App Store listing",
+     "howUsed": "A large button logs a lock-up with haptic feedback and an optional note. The main screen lists the three latest with relative times such as 'Locked 10 minutes ago', with a full history behind it.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Repeated checking causes memory distrust",
+     "url": "https://dare.uva.nl/id/09781f10-f8d7-40f2-b33a-0fab9bbfe5bd",
+     "product": "Research paper",
+     "publisher": "University of Amsterdam repository",
+     "howUsed": "Not a UI. The abstract reports that repeatedly checking a virtual gas stove made recollections less vivid and detailed while actual accuracy was unaffected, which the authors link to distrust in memory.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "Moment: you are at the bus stop and cannot recall locking the door, because it was the four hundredth identical time. Hypothesis: the act is forgettable because nothing marks it, so attaching a slow gesture and a picture unique to that day gives memory something to hold, and many doubts would end before the wrist is raised. Closest prior art: several one-tap 'did I lock it' loggers with timestamps already exist. What is ours is the distinctive non-repeating picture, the hold timed to the act, and an answer screen that discourages re-checking. How it could fail: people stamp out of habit without locking, so the stamp becomes a false witness; and for someone with compulsive checking any checking tool may feed the loop. This is an untested idea, not a treatment.",
+   "whenToUse": [
+    "Short physical acts done on autopilot: door, iron, gas, garage, window",
+    "When the device cannot sense the act itself",
+    "When the person has one hand free for about two seconds"
+   ],
+   "whenNotToUse": [
+    "Medication or safety interlocks, where a false stamp could hurt someone",
+    "When a smart lock or sensor can report the real state",
+    "As a support for obsessive checking without clinical advice"
+   ],
+   "a11y": "Hold has a keyboard equivalent (hold Enter) and a no-hold alternative (press Enter twice within 3 s). Pictures have names that are announced with act and time. Ring progress is also given as text. Known gap: the picture's memory value is mostly visual; the spoken name is the fallback.",
+   "controls": [
+    {
+     "input": "Hold screen / hold Enter 1.6 s",
+     "does": "Stamp the act shown"
+    },
+    {
+     "input": "Wheel / Up-Down",
+     "does": "Move between acts"
+    },
+    {
+     "input": "Tap a stamped act",
+     "does": "Show the answer: picture and time"
+    },
+    {
+     "input": "Tap Undo / Escape within 5 s",
+     "does": "Remove the stamp just made"
+    }
+   ],
+   "simulates": "Digital crown is the wheel and Up/Down. Haptic ticks are shown as small pulses of the ring.",
+   "portingNotes": "watchOS: LongPressGesture with minimumDuration and WKInterfaceDevice haptics, digitalCrownRotation for acts, an App Intent for the Action button and a complication showing the last stamp. Wear OS: combinedClickable plus rotaryScrollable and a Tile.",
+   "tasks": [
+    "Stamp the front door as you leave",
+    "Find out whether the iron was dealt with this morning, and say how sure you are",
+    "Remove a stamp you made by accident",
+    "Say what the picture for the front door was without looking again"
+   ],
+   "related": [
+    "crown-effort-rating",
+    "edge-hugging-list-action"
+   ],
+   "buildNotes": "Scenario: Runa leaves flat 14 at 08:12 on Tuesday 14 April. Acts in crown order: Front door, Iron, Back window, Bike lock. On load the front door is unstamped, the iron was stamped at 07:51 with a lighthouse, the back window is unstamped today, the bike lock is not needed until evening and shows 'usually 17:40'. Draw 12 original one-colour SVG pictures with real character: heron, lighthouse, teapot, snail, kite, anchor, pear, owl, boot, comet, cactus, trombone. Choose by shuffle and exclude any used in the last 14 stamps for the same act; with only 12 pictures rotate the ground shape and colour (round, square, hex) as a second key so the pair stays unique. States: idle unstamped (empty dashed circle, act name, the words 'Hold as you do it'), holding, stamped, answer, not stamped. Holding: ring fills over 1600 ms with four visible ticks, the empty circle gently compresses to 0.94, and releasing early lets the ring run back in 250 ms with no scolding and no log. At completion the picture drops from 1.35 to 1.0 scale in 180 ms with a slight rotation and an ink-spread edge, then the name appears: 'Heron. 08:12.' Undo is a full-width 38 px strip for 5 s. The answer screen is the point: picture big, 'Front door, 08:12, 23 min ago', then it dims to the clock after 4 s so it does not invite staring. If the same answer is opened a third time within ten minutes, do not block it and do not lecture; show the same answer with the calm line 'Same answer as before: heron.' A missing stamp must say 'No stamp today. That does not prove it is undone.' with a choice to note 'I went back and checked'. Never show green ticks for acts the watch cannot verify; copy says 'You stamped this', never 'Locked'. Day rolls over at 04:00, not midnight, for late workers. Reduced motion: ring steps in quarters and the picture fades in. Preview loop: hold, stamp lands, answer, next act.",
+   "differsFromSource": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "original",
+   "id": "unless-i-hear-message",
+   "name": "Unless I Hear Message",
+   "summary": "Ask a question that carries its own fallback and closing time, so a friend can ignore it and nothing goes wrong.",
+   "description": "The message has two halves: what you are asking, and what you will do if nobody answers. Its edge slowly drains toward the time you set by pulling the bubble's tail. The receiver can object, swap the answer or simply leave it; when the edge runs out it folds itself into a settled line. The clock only starts once the message has actually been delivered, so silence is never mistaken for a dead phone.",
+   "formFactors": [
+    "phone"
+   ],
+   "category": "communication",
+   "domains": [
+    "social",
+    "productivity"
+   ],
+   "styles": [
+    "minimal",
+    "organic"
+   ],
+   "interactions": [
+    "tap",
+    "drag",
+    "type",
+    "keyboard",
+    "glance"
+   ],
+   "aka": [
+    "default if no reply",
+    "lazy consensus message",
+    "self-answering question",
+    "expiring question",
+    "no reply needed message",
+    "assumed yes"
+   ],
+   "tags": [
+    "low-pressure",
+    "deadline",
+    "default",
+    "chat-bubble",
+    "silence-is-ok",
+    "delivered-aware"
+   ],
+   "sources": [
+    {
+     "title": "Lazy Consensus",
+     "url": "https://community.apache.org/committers/lazyConsensus.html",
+     "product": "Apache project decision making",
+     "publisher": "The Apache Software Foundation",
+     "howUsed": "A working convention rather than a UI: announce a plan on the public list, wait usually about 72 hours, and go ahead if nobody objects. An objection moves the matter to a discussion.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "Moment: you are in the shop, the plain oat milk is gone, you text, you stand there. They see it two hours later and feel guilty. Read receipts and typing dots only add pressure. Hypothesis: if the sender states what happens on silence and when, waiting ends at a known time and ignoring becomes a legitimate answer. Borrowed from open-source lazy consensus, compressed from 72 hours to eight minutes and given a body. Searches found disappearing messages and timed polls, but no mainstream chat feature with a sender-set default outcome; that is an absence in a quick search, not proof. How it could fail: it can be used to manipulate ('unless you object I will book the expensive one'), and people may resent clocks in a chat. Hence the fallback is always spelled out, and requests that commit the receiver are the wrong use.",
+   "whenToUse": [
+    "Small decisions where the sender can act alone",
+    "When the window is shorter than the usual reply time",
+    "Couples, flatmates, small crews coordinating on the move"
+   ],
+   "whenNotToUse": [
+    "Consent, money owed or anything that binds the receiver by silence",
+    "Emotional conversations",
+    "Groups where nobody knows who should object"
+   ],
+   "a11y": "Each question is a group whose label reads the question, the fallback and the time left in words. Remaining time is announced at half and one minute only. The tail drag has a slider role with arrow keys. Known gap: a fixed closing time may be too short for people who read or reply slowly, so 'Give me longer' is always one tap.",
+   "controls": [
+    {
+     "input": "Pull the bubble's tail / Left-Right on it",
+     "does": "Set when silence counts as an answer"
+    },
+    {
+     "input": "Tap 'Say otherwise'",
+     "does": "Object and offer an alternative"
+    },
+    {
+     "input": "Tap 'Give me longer'",
+     "does": "Add 5 minutes and tell the sender"
+    },
+    {
+     "input": "Tap a settled line",
+     "does": "Unfold the original question"
+    },
+    {
+     "input": "Enter in composer",
+     "does": "Send"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI: TimelineView for the draining edge, DragGesture on the tail with sensory feedback per minute. The settlement must be decided by the server from the delivery time, not by either phone's clock. Compose: Modifier.drawWithCache for the edge.",
+   "tasks": [
+    "Work out what will happen if you do nothing about Tove's message",
+    "Stop Tove from getting the wrong paint",
+    "Send your own question that settles itself in 10 minutes",
+    "Find out what was settled earlier today and how"
+   ],
+   "related": [
+    "peek-hold-notifications"
+   ],
+   "buildNotes": "Scenario: a thread with Tove, who is at Brenning Hardware buying paint for a hallway, clock 17:24. Older settled line: 'Settled 16:50, no reply: Tove took the 6 mm screws.' Live incoming question: 'They have no Chalk White in 5 L.' Fallback half: 'Unless I hear from you by 17:36 I will get two 2.5 L tins.' Buttons under it: Say otherwise, Give me longer, That is fine. One demo minute passes every 3 seconds, and the phone's clock runs at the same rate so nothing contradicts itself. Bubble anatomy: question on top, a perforated hairline, fallback below in medium weight. The draining edge is a 3 px stroke around the bubble that shortens from the tail; neutral for most of its life, warm only in the last minute, no blinking. Settling: the top half folds down over the hairline in 320 ms, height collapses to one line, icon becomes a small closed envelope flap, thread content moves with it so the scroll position does not jump. Say otherwise opens the composer with chips suggested from context ('Wait for 5 L', 'Get Warm White') and pauses nothing: if the time runs out while you type, extend by one minute automatically and say so, because losing a race against a clock mid-sentence is unforgivable. Outgoing: composer has a small fold button; tapping it adds the 'Otherwise I will' field, which is required and may not be empty; Send stays disabled with the reason in text. The tail is a 44 px handle; pull it down to lengthen, minutes grow non-linearly (1 minute steps to 15, 5 to 60, then half hours) with the absolute time shown beside the finger. Delivery rule: outgoing state 'Not delivered yet, clock has not started' for 4 s before the edge appears; provide an airplane case where Tove's phone is unreachable and the sender sees 'Silence does not count until this arrives'. Objection after settlement: allowed, sends 'Too late to stop it?' with an honest state rather than pretending to undo. Empty and long text cases wrap to at most five lines, then expand. Reduced motion: cross-fade instead of fold. Preview loop: edge drains, bubble folds, a new question arrives.",
+   "differsFromSource": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "original",
+   "id": "concertina-deadline",
+   "name": "Concertina Deadline",
+   "summary": "Pull the days of a project like bellows: the end wall never moves, later work squeezes, and you feel when something has to go.",
+   "description": "Every stage is a fold in a paper concertina fixed to an immovable due date. Drag today's fold longer and the later ones compress in proportion to how flexible they are, pushing back harder as they near their minimum. When a fold is crushed flat it does not turn red and stay silent; it asks what to cut. Slipping becomes a trade you can feel rather than a bar that turns late.",
+   "formFactors": [
+    "tablet",
+    "desktop"
+   ],
+   "category": "time-scheduling",
+   "domains": [
+    "education",
+    "productivity"
+   ],
+   "styles": [
+    "paper",
+    "editorial"
+   ],
+   "interactions": [
+    "drag",
+    "tap",
+    "keyboard",
+    "long-press"
+   ],
+   "aka": [
+    "elastic schedule",
+    "compressing timeline",
+    "accordion gantt",
+    "deadline planner",
+    "slack visualiser",
+    "time budget bellows"
+   ],
+   "tags": [
+    "direct-manipulation",
+    "spring-physics",
+    "trade-offs",
+    "fixed-deadline",
+    "undo",
+    "planning"
+   ],
+   "sources": [
+    {
+     "title": "3 tips for adapting project plans with Timeline",
+     "url": "https://asana.com/inside-asana/asana-timeline-adapt-projects",
+     "product": "Asana Timeline",
+     "publisher": "Asana",
+     "howUsed": "Lets a team preview how changing one due date ripples through dependent work before committing. In the article's example people then choose for themselves to shorten a stage and still meet the deadline.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "Moment: Wednesday evening, the reading is not done, and the planner turns it red while leaving 'write 4,000 words' cheerfully intact on Friday. Gantt tools move bars or flag them late; they do not show that quality is what gets squeezed. Hypothesis: if lateness has resistance, people renegotiate scope early, while it is cheap. Borrows the proportional compression with floors known from elastic real-time scheduling, and the visual honesty of paper bellows. Prior art: timeline tools with ripple previews and auto-rescheduling; a quick search found none with resistance and scope cuts at the floor. How it could fail: minimums are guesses, and a pretty squeeze may make an impossible plan look feasible. So minimums are visible, editable and never crossed without a named cut.",
+   "whenToUse": [
+    "Fixed external deadline with four to eight flexible stages",
+    "Solo or small-team planning where scope can shrink",
+    "Teaching students to plan backwards"
+   ],
+   "whenNotToUse": [
+    "Projects with many parallel tracks or hard dependencies",
+    "When the deadline is the thing that can move",
+    "Work with legally fixed durations such as curing or notice periods"
+   ],
+   "a11y": "Each fold edge is a separator with aria-valuenow in half days and a text value naming what shrinks. All drags have arrow keys and an undo. Crush state is given by text and pattern, not colour alone. Known gap: resistance is only felt visually and by pointer lag; keyboard users get the same fact as text.",
+   "controls": [
+    {
+     "input": "Drag a fold edge / Left-Right on it",
+     "does": "Give a stage more or less time"
+    },
+    {
+     "input": "Tap a fold",
+     "does": "Open it to see minimum and contents"
+    },
+    {
+     "input": "Tap a cut suggestion",
+     "does": "Trade scope for days"
+    },
+    {
+     "input": "Long-press or L",
+     "does": "Pin a stage so it will not squeeze"
+    },
+    {
+     "input": "Ctrl or Cmd+Z",
+     "does": "Undo"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "SwiftUI: custom Layout with weights from a solver, DragGesture with rubber banding, UIImpactFeedbackGenerator as each fold hits its floor. On desktop use pointer capture and cursor ew-resize. Keep the solver pure so it can be unit tested.",
+   "tasks": [
+    "Give Reading two more days and say what paid for it",
+    "Protect the Proof stage from being squeezed",
+    "Make the plan fit again after a stage is crushed",
+    "Undo back to the original plan"
+   ],
+   "related": [
+    "month-duration-dial"
+   ],
+   "buildNotes": "Scenario: Ingrid's 4,000 word essay on tidal mills, due Friday 16 October 2026 at 17:00; the plan starts Monday 5 October, 12 calendar days including the weekend. Stages, natural length, minimum, stiffness: Reading 3 d, 1.5, 1; Outline 1, 0.5, 2; Draft 4, 2.5, 1.5; Revise 2, 1, 1; Proof 1, 0.5, 3; Air 1, 0, 0.2. Natural lengths total 12, minimums total 6. Air is real slack drawn as an unprinted fold that collapses first. Solver: for each unpinned stage length = natural minus lambda divided by stiffness, clamp at the minimum, iterate until the sum fits; dragging an edge pins that stage temporarily at the finger's value and solves stages to its right only, because the past cannot give time back. Snap to half days on release with a 160 ms settle. Look: each stage is a pleated paper strip in SVG, zigzag top and bottom edges whose angle steepens as it narrows, pleat shading from token mixes, the due date a solid dark wall on the right with 'Fri 16 Oct, 17:00'. Resistance: once Air is gone the pointer-to-edge ratio falls smoothly from 1.0 to about 0.35 near the floor, with a rubber-band overshoot of at most 14 px; it should feel like pushing cloth, never like lag, so the handle always moves on every pointer event. Crushed: the fold turns into a flat hatched sliver of at least 44 px touch width, its title rotates, and a slip appears above it with two concrete cuts: 'Write 3,000 words instead of 4,000: Draft minimum becomes 1.5 d', 'Skip the second read-through: Revise minimum becomes 0.5 d', plus 'Ask for an extension' which opens a draft note and moves nothing until confirmed. Cuts leave a visible torn corner so the trade is remembered. If even all minimums do not fit, the drag stops dead with the text 'Nothing left to give'. Opening a fold shows what is in it, for example Reading: 6 sources, 2 done. A 'today' marker can be dragged forward a day for the slipping scenario: unfinished work in the current fold is carried and everything right re-solves. Undo is unlimited in the session. Reduced motion removes the overshoot. Preview loop: Reading stretches slowly, Air vanishes, Draft pleats tighten, everything relaxes back.",
+   "differsFromSource": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "original",
+   "id": "ripening-question-tray",
+   "name": "Ripening Question Tray",
+   "summary": "See which of an agent's guesses has the most work resting on it, and answer that one before it gets expensive to change.",
+   "description": "The agent never stops to ask; it writes down its guess and carries on. Each open question sits in a tray and grows as work piles up on that guess, showing how many items rest on it and how long a change of mind would now take. You answer when it suits you: keep the guess with one key, or change it and see exactly what gets redone. Only an irreversible step can make a question stop the work.",
+   "formFactors": [
+    "desktop"
+   ],
+   "category": "ai-agent",
+   "domains": [
+    "productivity",
+    "travel"
+   ],
+   "styles": [
+    "minimal",
+    "editorial"
+   ],
+   "interactions": [
+    "tap",
+    "hover",
+    "keyboard",
+    "glance"
+   ],
+   "aka": [
+    "non-blocking questions",
+    "agent assumptions list",
+    "async clarification",
+    "assumption tracker",
+    "human in the loop queue",
+    "agent inbox"
+   ],
+   "tags": [
+    "interruption-cost",
+    "assumptions",
+    "batching",
+    "calm",
+    "async",
+    "rework-preview"
+   ],
+   "sources": [
+    {
+     "title": "Cursor 2.4: Clarification questions from the agent",
+     "url": "https://forum.cursor.com/t/cursor-2-4-clarification-questions-from-the-agent/149406",
+     "product": "Cursor",
+     "publisher": "Cursor community forum",
+     "howUsed": "Agents can ask clarifying questions without blocking: they keep reading files, editing and running commands, then fold in the answer when it arrives. Commenters discuss how to add extra detail to an answer without seeming to start a new request.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "Moment: you hand an agent a two-hour job and either get pinged nine times or come back to find it guessed wrong in minute four. Non-blocking questions already exist in coding agents, which is the closest prior art and solves half of it. The unsolved half is attention: which question deserves you now? Hypothesis: the true urgency of a question is the cost of changing the answer later, so show that cost growing and let people pick their moment. Borrows from fruit ripening on a windowsill and from build dependency graphs. How it could fail: the agent must know what depends on what, and a wrong estimate will mislead; and a calm tray can be ignored until rework is huge. Hence one plain-text notice when the rework passes a limit the user has set.",
+   "whenToUse": [
+    "Long agent runs with several independent judgement calls",
+    "When most guesses will be right and rework is possible",
+    "When the user is doing something else meanwhile"
+   ],
+   "whenNotToUse": [
+    "Short tasks where asking first is quicker",
+    "Irreversible or costly actions, which need real approval",
+    "When the agent cannot trace what depends on a guess"
+   ],
+   "a11y": "Tray is a list with each item labelled by question, current guess, and items resting on it. Growth is not announced; only crossing the limit is, once, politely. Full keyboard path. Known gap: relative size is a visual cue, so the same order is exposed by sorting and numbers.",
+   "controls": [
+    {
+     "input": "Up-Down",
+     "does": "Move between questions"
+    },
+    {
+     "input": "K",
+     "does": "Keep the guess"
+    },
+    {
+     "input": "1-3 or tap an option",
+     "does": "Change the answer"
+    },
+    {
+     "input": "Hover or focus a question",
+     "does": "Highlight the work resting on it"
+    },
+    {
+     "input": "Shift+K",
+     "does": "Keep all remaining guesses"
+    },
+    {
+     "input": "Z",
+     "does": "Undo the last answer"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "Needs an agent protocol that records an assumption id on each piece of output, then a graph walk for the resting count. Web: FLIP animation on a list; native: NSCollectionView or LazyVStack with matchedGeometryEffect. Send the limit notice through the system notification centre.",
+   "tasks": [
+    "Decide which question is most worth answering now and say why",
+    "Change the units and check what will be redone",
+    "Accept all the other guesses in one go",
+    "Undo your last answer"
+   ],
+   "related": [
+    "plan-approval-prompt",
+    "agent-filmstrip-scrubber"
+   ],
+   "buildNotes": "Scenario: an agent called Marlow is turning a folder of notes into a 24-page visitor guide for Skarholm, a fictional island. Left two thirds: the guide as a 6 by 4 grid of small page thumbnails that fill in one by one as work happens, one page about every 2.5 s. Right third: the tray. Opening questions and guesses: 'Distances in kilometres or miles?' guess kilometres, pages with distances 3, 5, 6, 8, 11, 14, 17, 20; 'Is the north ferry still running?' guess yes, from last year's timetable, pages 4, 6, 12; 'Name the café owners?' guess no, pages 9, 15; 'Tone: friendly or formal?' guess friendly, touches every page. Tone therefore becomes the ripest quickly, which is right. Item anatomy: question, 'Going with: kilometres', a one-line reason, a bar that lengthens with items resting, and '5 pages rest on this, about 4 min to redo'. Compute the redo time as 45 s per page and round to whole minutes, never hard-code it. Growth: height eases from 64 to at most 112 px over 400 ms when a page lands on it, with a very small settle, no pulsing. Sort by rework cost, but never reorder while the pointer is over or focus is inside the tray; show a small 'Order updated' button instead. Hover or focus lifts the dependent thumbnails and draws thin lines to them. Keep: the item presses flat into a 'Settled' stack at the bottom in 220 ms, thumbnails get no change. Change: thumbnails that depend on it turn to outline in page order at 40 ms stagger and re-enter the queue, and the header estimate updates, for example from 6 min left to 10 min left. Preview before commit: selecting an option shows 'Redo 5 pages, keep 9', confirmed with Enter. Limit: a small stepper 'Tell me when a change would cost more than 8 min'; crossing it shows one line at the top of the tray and in the title, never a modal. Blocking case: before 'Send to printer' the agent stops and says 'Waiting for you: this cannot be undone', visually distinct with a solid border. Edge cases: answering a question while its page is being written lets that page finish then redoes it; two questions touching the same page redo it once and the count says so; empty tray says 'No open guesses. 7 pages to go.' Finished state lists guesses nobody checked, so silence stays visible. Preview loop: pages fill, one item ripens, gets changed, pages rework.",
+   "differsFromSource": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "original",
+   "id": "elastic-dinner-line",
+   "name": "Elastic Dinner Line",
+   "summary": "Guests are late: pull dinner later and see which dishes stretch, which dry out, and what to do in the next minute.",
+   "description": "Each dish is a strip that ends at the table. Drag the table line and strips that have not started simply slide, while dishes already cooked stretch through a hold zone that fades from good to past its best. Every dish knows how long it can wait and what buys it more time, so one drag answers 'they are 25 minutes late' with a new set of start times and one or two real instructions.",
+   "formFactors": [
+    "home",
+    "tablet"
+   ],
+   "category": "time-scheduling",
+   "domains": [
+    "food",
+    "smart-home"
+   ],
+   "styles": [
+    "organic",
+    "minimal"
+   ],
+   "interactions": [
+    "drag",
+    "tap",
+    "keyboard",
+    "voice"
+   ],
+   "aka": [
+    "meal timing planner",
+    "multi-dish timer",
+    "kitchen hold time",
+    "serve time shifter",
+    "dinner delay",
+    "backwards cooking timeline"
+   ],
+   "tags": [
+    "messy-hands",
+    "big-targets",
+    "hold-time",
+    "replanning",
+    "glanceable",
+    "backward-schedule"
+   ],
+   "sources": [
+    {
+     "title": "MealTime",
+     "url": "https://apps.apple.com/us/app/mealtime/id1016295040",
+     "product": "MealTime",
+     "publisher": "App Store listing",
+     "howUsed": "Arranges the cooking steps of several items so they finish together, tells the cook when to start each and warns ahead, and can fit a meal to a chosen start or end time. The listing does not mention how long finished dishes can be held.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "Moment: 18:36, the chicken is out, and a text says they missed the train. Kitchen timers count to one instant and then shout; multi-dish planners already work backwards from a serving time, which is the clear prior art, but they assume the time was right. Hypothesis: food has a window, not a point, and if the window is drawn as something that stretches, a cook can replan with one floury knuckle. Borrows from elastic bands and from the pass in a restaurant kitchen. How it could fail: hold times depend on oven, pan and cut, so the windows may be wrong; and a cook mid-panic may not look at all. So the screen always leads with the next action in one sentence, and the windows are about quality only, never food safety.",
+   "whenToUse": [
+    "Home cooking with three to five dishes meeting at one time",
+    "Any set of tasks that must land together but hold differently",
+    "When the target moves after work has begun"
+   ],
+   "whenNotToUse": [
+    "Food safety decisions such as cooling and reheating limits",
+    "A single dish, where a timer is enough",
+    "Commercial kitchens with many covers"
+   ],
+   "a11y": "The table line is a slider with a text value such as 'Serve at 19:20, chicken at its limit'. The next action is a polite live region, updated on release, not during the drag. Targets are 60 px. Known gap: voice handles only serve time phrases in the demo.",
+   "controls": [
+    {
+     "input": "Drag the table line / Left-Right",
+     "does": "Move serving time by 5 minutes"
+    },
+    {
+     "input": "Tap a dish",
+     "does": "See its window and what buys more time"
+    },
+    {
+     "input": "Tap an offered fix",
+     "does": "Apply it, for example oven down to 120"
+    },
+    {
+     "input": "Say 'dinner at 7:20' or 'they are 20 minutes late'",
+     "does": "Move the line by voice"
+    },
+    {
+     "input": "Escape",
+     "does": "Put the line back"
+    }
+   ],
+   "simulates": "Voice arrives through hf.on('voice') and a visible mic button.",
+   "portingNotes": "Smart display web app or Compose with pointerInput; wake lock on while cooking. Pair with oven APIs only for suggestions the cook confirms. Schedule local alarms from the solved plan and cancel them when the line moves.",
+   "tasks": [
+    "The guests are 20 minutes late: replan dinner",
+    "Find which dish gives out first",
+    "Buy the potatoes more time",
+    "Say what you must do next and when"
+   ],
+   "related": [
+    "guided-cooking-scale-step"
+   ],
+   "buildNotes": "Scenario: Idris is cooking for five, clock 18:40, planned serving 19:00. Dishes: Roast chicken, out of the oven at 18:35, needs 10 min rest, good until 45 min after coming out, so 19:20. Potatoes, in the oven since 18:15, done 19:00, good for 10 min, or 25 min if the oven goes down to 120 C, so 19:10 or 19:25. Green beans, not started, 8 min, start is serve minus 8, no hold. Gravy, not started, 10 min, start is serve minus 10, holds 30 min. At 19:00 the starts are gravy 18:50 and beans 18:52; at 19:20 they are 19:10 and 19:12. Dragging earlier than 19:00 stops hard with 'Potatoes are not done before 19:00'. At 19:15 the potatoes are past their window by 5 min and the fix 'Turn oven down to 120: good until 19:25' is offered; at 19:25 the chicken is 5 min past, with the honest note 'Chicken will be cooling. Carve and cover it.' Derive every sentence from the model. Layout 800 by 480: top line in 28 px, the next action, for example 'Start the gravy at 18:50, in 10 min'; four strips below at 64 px height with dish drawings; a vertical table line with a 72 px plate-shaped handle carrying the time. Strips: solid while cooking, then a hold zone that thins like stretched dough, its fill moving from accent to hatched warn after the window; the sagging middle of an over-stretched strip dips up to 10 px. Not-started strips are outlines that slide whole. Drag: one to one with the finger, 5 minute detents with a light catch, a soft extra pull (about 6 px) at each dish's limit so you feel the first thing that gives out. On release strips settle in 220 ms with small stagger and the top line rewrites itself. Time runs at 1 demo minute per 2 seconds and stops while the line is dragged, with a small 'paused while you decide' note. Missed start: if serving minus cook time is already past, the line says 'Beans will be 3 min late, serve at 19:03?' with a one-tap accept. Done state: strips fold to the table and 'Everything is on the table' stays for a while. Accept clumsy touches: whole right half of the screen can start the drag, only horizontal movement counts, and a tap never moves the line. Preview loop: line pulled from 19:00 to 19:20, potatoes sag, oven fix applied, strip recovers.",
+   "differsFromSource": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "original",
+   "id": "re-ink-to-keep-list",
+   "name": "Re-ink to Keep List",
+   "summary": "Handwritten tasks wear thin each morning; trace over the ones you still mean, and the rest quietly let themselves out.",
+   "description": "A paper-like list where untouched items lose a little of their stroke with every new day. Running the pen over the words again brings them back to full black, so keeping a task costs a few seconds of thinking about it. What you do not re-ink breaks up and slips to the blotter page, where it can still be rescued for two weeks. Nothing goes red, nothing is overdue.",
+   "formFactors": [
+    "eink",
+    "tablet"
+   ],
+   "category": "creation-editing",
+   "domains": [
+    "productivity",
+    "wellbeing"
+   ],
+   "styles": [
+    "paper",
+    "minimal"
+   ],
+   "interactions": [
+    "stylus",
+    "drag",
+    "tap",
+    "keyboard"
+   ],
+   "aka": [
+    "fading to-do list",
+    "decaying tasks",
+    "trace to renew",
+    "ink over list",
+    "self-cleaning to-do",
+    "task decay"
+   ],
+   "tags": [
+    "forgetting",
+    "stylus",
+    "no-overdue",
+    "intentional-friction",
+    "daily-ritual",
+    "recoverable"
+   ],
+   "sources": [
+    {
+     "title": "Autofocus",
+     "url": "https://exist.io/blog/autofocus/",
+     "product": "Autofocus method (pen and paper)",
+     "publisher": "Exist blog",
+     "howUsed": "Describes the notebook rule this borrows from: if you stop before a task is finished you cross it out and write it again at the bottom of the list, and pages with nothing left are marked as done.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "Moment: Sunday night, 61 open tasks, and the honest ones are buried under things you wanted in March. Digital lists remember everything at the same weight and call it overdue. Hypothesis: a small physical price for keeping, tracing the words, sorts what you mean from what you once typed, and letting go needs no decision at all. Closest prior art: the Autofocus habit of rewriting unfinished tasks, and phone notes apps that delete after a set time (seen in search listings only). Ours differs in that keeping is done by tracing the original words, and fading is visible day by day. How it could fail: something important but unattractive, like a tax form, fades too; and daily tracing can turn into a chore or hurt a sore hand. So dated items can be pinned, and a hold does the same as a trace.",
+   "whenToUse": [
+    "Personal lists of soft intentions",
+    "Devices with a pen and a slow, quiet screen",
+    "A morning or evening review habit"
+   ],
+   "whenNotToUse": [
+    "Legal, medical or shared duties that must not vanish",
+    "Lists over about 12 items a page",
+    "People for whom repeated fine hand movement is painful, unless hold is the default"
+   ],
+   "a11y": "Text is real text beneath the drawn strokes; age is spoken as 'two mornings left'. Fading works by breaking strokes, not by lowering contrast, so remaining ink stays full contrast. Holding Enter or resting the pen inks without tracing. Known gap: broken strokes are harder to read for low vision at the last stage, so focus shows the solid text.",
+   "controls": [
+    {
+     "input": "Trace over the words",
+     "does": "Re-ink the item"
+    },
+    {
+     "input": "Rest the pen on an item 1 s / hold Enter",
+     "does": "Re-ink without tracing"
+    },
+    {
+     "input": "Up-Down",
+     "does": "Move between items"
+    },
+    {
+     "input": "Strike through / X",
+     "does": "Mark it done"
+    },
+    {
+     "input": "N or tap the page corner",
+     "does": "Turn to the next morning"
+    },
+    {
+     "input": "B or tap Blotter",
+     "does": "See what let itself out"
+    },
+    {
+     "input": "P or tap the pin",
+     "does": "Never fade this one"
+    }
+   ],
+   "simulates": "Pen pressure widens the stroke when available; mouse and touch use a constant width. E-ink refresh is imitated with one brief partial flash.",
+   "portingNotes": "Onyx or Supernote class devices: draw through the low-latency pen layer and re-render fading only at the daily refresh. iPad: PencilKit with a mask of the original strokes and a coverage test. Persist age in days, never pixels.",
+   "tasks": [
+    "Keep 'Write to Aunt Solveig' by tracing it",
+    "Let the shed paint go without touching it, then turn the page and check",
+    "Rescue an item from the blotter",
+    "Pin the passport renewal so it cannot fade"
+   ],
+   "related": [
+    "two-finger-hold-pen-eraser",
+    "eink-page-flip-pin"
+   ],
+   "buildNotes": "Scenario: Oskar's page for Thursday 16 April. Seven items at different ages: 'Write to Aunt Solveig' (3 mornings old), 'Renew passport' (pinned, drawn with a small nail), 'Fix the squeaky gate' (2), 'Ask Jo about the canoe' (4, last stage), 'Learn the second verse' (1), 'Paint the shed' (4, last stage), 'Buy lamp oil' (new). Five stages: whole, worn, broken, dotted, last; an untouched item advances one stage per morning and leaves after the last. Render words as single-line vector lettering of our own, a simple stroke font with slight wobble seeded per item, on canvas at 34 px x-height rows of 72 px. Ageing removes ink with a fixed seeded dash and speckle mask, so each morning removes more of the same places and never flickers; remaining marks stay full text colour, which keeps contrast and looks like dry pen. Tracing: sample the lettering path every 4 px; a point is inked when the pen passes within 16 px; draw the user's own stroke clipped to a slightly fattened letter mask so any scribble makes neat black words. At 70 percent coverage the rest fills itself in left to right in 250 ms, the item is whole again and says 'Kept'. That generosity matters: it must feel like confirming, not like a handwriting test. Partial traces are kept for the session. Rest: a pen held still for 1 s bleeds ink outward along the word. Strike: a horizontal stroke covering 60 percent of the width with low vertical spread marks it done, distinguished from tracing by straightness; if unsure prefer tracing, and show a one-line undo for 6 s. Turning the page: corner curl, a single 120 ms invert flash like e-paper, date moves on by one, ages advance, and leavers break into specks that fall 12 px and are gone in 500 ms. The footer says '2 let themselves out' and nothing more. Blotter: mirrored, faint-looking but full-contrast outlines of departed items with the date they left and a 'Bring back' button of 44 px; they stay for 14 days. New item: tap the empty line at the bottom and type, it is written out in the same lettering. Empty page text: 'Nothing you still mean. Lovely.' Reduced motion: no specks, no curl. Preview loop: one item gets traced, page turns, one leaves.",
+   "differsFromSource": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "original",
+   "id": "lull-stop-picker",
+   "name": "Lull Stop Picker",
+   "summary": "Pick a quiet moment inside the episode to stop at, with the clock time it lands on, instead of losing to 'next episode'.",
+   "description": "One press on the remote lays the rest of the episode out against the real clock and marks its lulls: scene ends where nothing is hanging. Left and right hop from lull to lull, each saying when it ends without spoiling what happens. At the chosen moment the picture settles gently instead of cutting, and next time playback begins a little earlier so you slide back in.",
+   "formFactors": [
+    "tv"
+   ],
+   "category": "media",
+   "domains": [
+    "video",
+    "wellbeing"
+   ],
+   "styles": [
+    "minimal",
+    "glass"
+   ],
+   "interactions": [
+    "dpad",
+    "keyboard",
+    "tap",
+    "glance"
+   ],
+   "aka": [
+    "stop at a good moment",
+    "tv sleep timer",
+    "bedtime stopping point",
+    "scene break timer",
+    "soft landing",
+    "anti-binge control"
+   ],
+   "tags": [
+    "10-foot",
+    "bedtime",
+    "clock-time",
+    "spoiler-safe",
+    "commitment",
+    "gentle-ending"
+   ],
+   "sources": [
+    {
+     "title": "New Netflix Android timer stops streaming after a set period",
+     "url": "https://whathifi.com/news/new-netflix-android-timer-stops-streaming-after-a-set-period",
+     "product": "Netflix for Android (test)",
+     "publisher": "What Hi-Fi?",
+     "howUsed": "Reports a test timer with 15, 30 and 45 minute options and a choice to stop when the current show finishes. When it runs out, streaming stops and the next episode does not autoplay.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Use AI-powered scene detection for more effective ad placement",
+     "url": "https://cloud.google.com/blog/topics/developers-practitioners/use-ai-powered-scene-detection-for-more-effective-ad-placement",
+     "product": "Scene change detection with Gemini",
+     "publisher": "Google Cloud",
+     "howUsed": "Explains finding natural breaks in video from picture, sound and text so that adverts can be placed where they interrupt the story least.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "Moment: 22:18, one eye closing, 38 minutes left. A sleep timer cuts someone off mid-sentence; 'end of episode' arrives on a cliffhanger built to defeat you. Hypothesis: people can stop if the stopping place is chosen early, is a satisfying one and is stated in bedtime terms, 22:41, not minutes left. Prior art: sleep timers, and scene-break detection that today mostly serves advertising; we point the same signal at the viewer's evening. How it could fail: lulls may be judged wrongly, a paused drama can feel worse than a finished one, and tired people override. So overriding is one press, but it hops to the next lull rather than switching the plan off.",
+   "whenToUse": [
+    "Long-form drama and films in the evening",
+    "When scene boundaries or chapter data exist",
+    "Shared screens with a bedtime"
+   ],
+   "whenNotToUse": [
+    "Live sport and news",
+    "Episodes under about 15 minutes, where the end is close enough",
+    "Autoplaying background viewing nobody is following"
+   ],
+   "a11y": "Lulls form a radio group whose labels give clock time and a spoiler-free note. Text is 24 px or larger and focus is shown by size and outline. The landing warning is text as well as dimming. Known gap: no audio description version of the notes.",
+   "controls": [
+    {
+     "input": "Down",
+     "does": "Open the picker over the picture"
+    },
+    {
+     "input": "Left-Right",
+     "does": "Hop between lulls"
+    },
+    {
+     "input": "Enter",
+     "does": "Stop there"
+    },
+    {
+     "input": "Up or Escape",
+     "does": "Close and keep watching"
+    },
+    {
+     "input": "Enter during the landing",
+     "does": "Go on to the next lull"
+    },
+    {
+     "input": "C",
+     "does": "Cancel the plan"
+    }
+   ],
+   "simulates": "Remote D-pad is the arrow keys, OK is Enter, Back is Escape.",
+   "portingNotes": "tvOS: a custom info panel tab with a focusable collection, AVPlayer boundary time observers for the landing. Android TV: Compose for TV with ExoPlayer messages at positions. Lull data can come from chapter marks or scene detection reviewed by an editor.",
+   "tasks": [
+    "Choose to stop as close to 22:45 as you can without passing it",
+    "Change your mind and stop one scene earlier",
+    "When it starts to land, carry on to the next lull",
+    "Cancel the plan completely"
+   ],
+   "related": [
+    "trick-play-filmstrip",
+    "immersive-focus-rail"
+   ],
+   "buildNotes": "Scenario: 'The Salt Ferry', series 1 episode 4, a fictional 52:00 drama, playing at 14:20 with the clock at 22:18:00, so 37:40 remain and it would end at 22:55:40. Lulls at 21:10, 29:45, 38:05 and 46:30, landing at about 22:24, 22:33, 22:41 and 22:50 by the clock (exactly 22:24:50, 22:33:25, 22:41:45, 22:50:10; compute them), plus the end. A saved lights-out mark sits at 22:45. The picture is an animated canvas scene: a night ferry, slow swell, a lit wheelhouse, rain that thins during lulls, so quiet passages truly look quiet. Notes are spoiler-free and about texture: 'After the harbour scene', 'A slow crossing', 'Morning, new place', 'Before the last chapter', and for the end 'Ends on a hook'. That last label is the persuasive honest touch. Picker: slides up 180 px in 220 ms, picture stays visible and playing. The remaining episode is one tension line; its height is a hand-made intensity curve, and lulls are the valleys, with a round stop sitting in each. Focus rolls along the curve like a ball, 260 ms per hop with a slight settle in the valley, which is the satisfying part. Above focus, 56 px clock time; under it the note and 'You would be up 3 min before lights out' or '5 min past lights out' in words. Default focus is the last lull before lights out. Setting: picker closes and a small moon with '22:41' stays top right for 4 s, then hides. Landing: 60 s before, a single line 'Landing in a minute'; the final 20 s dim to 35 percent, sound eases down, the scene finishes its movement and rests on a still with 'A good place to stop. 13:55 left for tomorrow.' For the 38:05 lull remaining is 13:55; compute it for others. Demo speed: after setting, run 60 times faster until 60 s before the lull with the clock moving visibly, then real time compressed to 12 s. Enter during landing brings the light back in 400 ms and moves the moon to the next lull; from the last lull that is the end, and after the end nothing autoplays. Resume starts 30 s before the stop. Edge cases: a lull less than 2 min away is skipped as default, no lulls data falls back to clock-only steps of 5 min and says so, a passed lull cannot be chosen. Preview loop: focus rolls through three valleys, sets, dims.",
+   "differsFromSource": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "original",
+   "id": "expected-recovery-silence",
+   "name": "Expected Recovery Silence",
+   "summary": "Silence an alarm by drawing how you expect the reading to recover; it stays quiet only while the plant keeps that promise.",
+   "description": "Pressing silence does not ask for a number of minutes. It opens a corridor on the live trend that you pull from the current value to where it should be, and when. While the reading stays inside, the alarm is quiet and shows itself keeping to plan; the moment it strays, the alarm returns, early, saying what was expected and what happened. A critical limit can never be silenced.",
+   "formFactors": [
+    "panel",
+    "tablet"
+   ],
+   "category": "controls",
+   "domains": [
+    "industrial",
+    "food",
+    "energy"
+   ],
+   "styles": [
+    "industrial",
+    "dense-pro"
+   ],
+   "interactions": [
+    "drag",
+    "tap",
+    "keyboard"
+   ],
+   "aka": [
+    "alarm shelving",
+    "conditional alarm silence",
+    "expected trajectory alarm",
+    "smart snooze",
+    "alarm corridor",
+    "recovery envelope"
+   ],
+   "tags": [
+    "alarm-fatigue",
+    "prediction",
+    "safety",
+    "trend",
+    "early-warning",
+    "handover"
+   ],
+   "sources": [
+    {
+     "title": "Alarm shelving and suppression",
+     "url": "https://www.winccoa.com/documentation/WinCCOA/latest/en_US/alarmshelving/topics/alarm_shelving_overview.html",
+     "product": "SIMATIC WinCC Open Architecture",
+     "publisher": "Siemens (ETM)",
+     "howUsed": "Operators can temporarily suppress single alerts at runtime. A configurable timer brings them back, shelved alerts stay active in the system and appear in an overview, and each shelving action is logged with the user.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "Moment: 03:10, a tank is too warm, you have opened the chiller and you know it will take half an hour. The horn does not know that. You silence it for 30 minutes, and if the valve has stuck you learn at minute 30. Hypothesis: the operator holds a prediction in their head; letting them draw it turns a blind timer into a watch on that prediction, and also trains judgement. Prior art: timed alarm shelving is standard practice, and predictive or adaptive alarming is an established topic; a quick search did not find operators drawing the expected recovery. How it could fail: drawing is slower than pressing a button at 3 am, people may draw absurdly wide corridors to be left alone, and processes with dead time will trip it at once. So a sensible corridor is offered ready made, width is capped, and a dead-time foot can be dragged out.",
+   "whenToUse": [
+    "Slow processes where the operator has already acted",
+    "Readings with a trend that can be anticipated",
+    "Shifts where a colleague must understand why an alarm is quiet"
+   ],
+   "whenNotToUse": [
+    "Life-critical or fast alarms without formal safety assessment",
+    "Unknown causes: do not draw a hope",
+    "Noisy signals wider than the corridor"
+   ],
+   "a11y": "Corridor handles are sliders with text values such as '20.0 degrees by 03:40'. Alarm return is an assertive live region; staying on plan is silent. States use shape and text as well as colour. Known gap: the trend itself has only a one-sentence text summary.",
+   "controls": [
+    {
+     "input": "Tap Silence / S",
+     "does": "Open the suggested corridor"
+    },
+    {
+     "input": "Drag the end handle / arrows",
+     "does": "Set target value and time"
+    },
+    {
+     "input": "Drag the edge / Shift+Up-Down",
+     "does": "Widen or narrow the corridor"
+    },
+    {
+     "input": "Drag the foot / Shift+Left-Right",
+     "does": "Allow a delay before recovery starts"
+    },
+    {
+     "input": "Enter",
+     "does": "Commit the silence"
+    },
+    {
+     "input": "Escape",
+     "does": "Cancel, alarm stays"
+    },
+    {
+     "input": "U",
+     "does": "End the silence early"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "HMI: implement as a server-side condition beside standard shelving so all stations agree, log operator, corridor and outcome. Keep the vendor's maximum shelving time and critical limits in force. Canvas or a retained trend control with draggable overlay.",
+   "tasks": [
+    "Silence the tank alarm on the expectation that it reaches 20 degrees in 30 minutes",
+    "Watch what happens when the valve sticks and say how you knew",
+    "Try to silence past the longest allowed time",
+    "End a silence early"
+   ],
+   "related": [
+    "marching-ecg-calipers",
+    "heatmap-outlier-explainer"
+   ],
+   "buildNotes": "Scenario: night shift at Hollin Beck Brewery, a fictional cider and beer maker, 03:10. Fermenter FV-04 reads 23.4 C, high limit 22.0, critical 26.0, target 20.0; the operator has just opened glycol valve V-41. Four smaller vessels sit in a quiet column on the left for context, all normal. Trend fills the rest: 40 min of past, 60 min of future, limits as labelled lines. Alarm state: vessel header with a strong slow pulse at 1 Hz (steady with reduced motion) and '23.4, 1.4 above limit'. No sound unless the user turns the horn on. Silence opens a proposal in 180 ms: centre line from now, 23.4, to 20.0 at 03:40, corridor plus or minus 0.6, dead-time foot 0. A sentence always restates it: 'Quiet while FV-04 falls to 20.0 by 03:40. Back below the limit at about 03:22.' Calculate that crossing: 3.4 degrees over 30 min is 0.113 per minute, so 1.4 takes about 12 min. Handles are 44 px or larger discs with values that follow the finger; time snaps to 1 min, value to 0.1. The corridor behaves like a stiff strip: moving the end tilts it, the edges stay parallel, and at maximum width (1.5) or maximum time (60 min) it stops with a label giving the rule, not just a refusal. A corridor that would allow the critical line is clipped there. A corridor that rises instead of falls is refused with 'That is not a recovery'. Commit: the pulse shrinks into the corridor, header becomes 'Quiet, on plan' with a small open bracket icon and the operator's initials. Run time at 1 minute per 0.8 s. Two outcomes chosen by a believable plant control, the valve V-41 position indicator: normal run follows an exponential-looking fall with only mild curvature and noise under 0.1, so it never leaves the suggested corridor; stuck run (tap the valve to stick it, or it sticks on the second attempt) flattens at minute 9 around 22.4, and leaves the upper edge just over 5 min later, at about 03:24, long before the 30 min a timer would have waited. The return: corridor edge cracks at the exit point, header alarms again with 'Expected 21.8, reading 22.4. Stopped falling at 03:19.' Generate numbers from the model. Leaving on the cool side also alerts, more softly: 'Faster than expected'. End of corridor while in normal range: closes itself with 'Recovered as expected' in the log. Sensor loss cancels the silence at once. Log strip along the bottom keeps the last three promises and how they turned out, which is what the day shift reads. Preview loop: draw, on plan, stray, return.",
+   "differsFromSource": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "original",
+   "id": "wander-ring-ticket",
+   "name": "Wander Ring Ticket",
+   "summary": "Take a number and see how far you can safely wander before your turn, with a turn-back time printed for each place.",
+   "description": "Instead of '38 minutes', the kiosk draws the wait as a ring of walkable ground around you. Turn the ring to say how long you want to linger and it tightens or grows, lighting up the benches, cafés and shops you can reach and still be back. Choose one and the ticket says the only thing you need to remember: leave there by 11:06.",
+   "formFactors": [
+    "kiosk",
+    "phone"
+   ],
+   "category": "maps-location",
+   "domains": [
+    "health",
+    "government"
+   ],
+   "styles": [
+    "swiss",
+    "minimal"
+   ],
+   "interactions": [
+    "drag",
+    "rotate",
+    "tap",
+    "keyboard"
+   ],
+   "aka": [
+    "queue ticket kiosk",
+    "virtual queue map",
+    "isochrone waiting",
+    "walk radius while waiting",
+    "take a number",
+    "return time ticket"
+   ],
+   "tags": [
+    "waiting",
+    "accessible-route",
+    "turn-back-time",
+    "big-targets",
+    "uncertainty",
+    "printed-ticket"
+   ],
+   "sources": [
+    {
+     "title": "Virtual queue",
+     "url": "https://en.wikipedia.org/wiki/Virtual_queue",
+     "product": "Virtual queuing in general",
+     "publisher": "Wikipedia",
+     "howUsed": "Describes systems that hold a person's place so they can use the wait freely, for example a ticket with a return time at theme parks, or a callback placed shortly before a caller reaches the front.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "Moment: a hospital pharmacy says 40 minutes, so everyone sits for 40 minutes under a screen, afraid of the toilet. A number of minutes does not tell you whether the café is safe. Hypothesis: people relax when freedom is given as places and a turn-back time, calculated from the earliest the call could come. Prior art: virtual queues with return times or text alerts, and reach-by-time maps; a quick search did not find the two joined at a kiosk. How it could fail: the estimate is wrong and someone misses their call; walking speeds differ wildly; and a paper ticket cannot be updated. So it plans from the early end of the estimate, keeps a buffer, offers a slower pace and promises to hold the number for ten minutes.",
+   "whenToUse": [
+    "Waits over about 20 minutes with somewhere to go nearby",
+    "Where the earliest call time can be estimated",
+    "Visitors who may not have or want a phone"
+   ],
+   "whenNotToUse": [
+    "Short or highly unpredictable queues",
+    "Emergency departments, where people must be watched",
+    "Sites with nothing within reach"
+   ],
+   "a11y": "A list view of the same places, with times, is one press away and is the default for screen readers. Pace has three settings including wheelchair and step-free routes. Ring dial is a slider with 60 px plus and minus buttons. Low-reach layout moves controls to the bottom third. Known gap: no audio jack or tactile keypad is simulated.",
+   "controls": [
+    {
+     "input": "Turn the ring handle / Left-Right",
+     "does": "Set how long you want to linger"
+    },
+    {
+     "input": "Tap a place / Tab and Enter",
+     "does": "Choose where to wait"
+    },
+    {
+     "input": "Tap pace / P",
+     "does": "Quick, easy or wheels"
+    },
+    {
+     "input": "L",
+     "does": "Switch between map and list"
+    },
+    {
+     "input": "Tap Print / Enter on it",
+     "does": "Print the ticket"
+    },
+    {
+     "input": "Escape",
+     "does": "Start again"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "Kiosk web app in a locked browser, with walking times precomputed per place and pace rather than live routing. Needs a queue service that gives an early and a late estimate. Print through the local receipt printer; offer an optional text message.",
+   "tasks": [
+    "Find somewhere to have a coffee for about 20 minutes and still be on time",
+    "Say when you must leave the café",
+    "Plan again as someone who uses a wheelchair",
+    "Print a ticket for staying right here"
+   ],
+   "related": [
+    "detent-place-sheet"
+   ],
+   "buildNotes": "Scenario: Fennmoor Infirmary outpatient pharmacy, clock 10:42, ticket B 47, estimated wait 38 min give or take 6, so called between 11:14 and 11:26. Planning uses the early end, 32 min, minus a 4 min buffer, leaving 28 usable minutes. Reach in minutes each way = (28 - linger) / 2: linger 0 gives 14, 10 gives 9, 20 gives 4. Places with easy-pace walk: Courtyard bench 2, Pear Tree café 4, flower stall 6, canal steps 9 (steps, not for wheels), library reading room 12, Saturday market 19 (outside at every pace, drawn but unlit). Turn-back time = 11:14 - 4 - walk, so the café is 11:06, the library 10:58. Pace multipliers: quick 0.8, easy 1, wheels 1.3 with step-free detours stored per place, not guessed. If one is chosen with no linger left, say it plainly: 'You could walk there and straight back'. Layout 720 by 1080: number and sentence at the top, 'You are free until about 11:10'; map in the middle, an original stylised plan with river, blocks and drawn paths; ring controls and places below, all targets at least 64 px. The ring is not a circle: it is a soft blob that follows path distances, computed from place walk times and a few hidden sample points and smoothed; it changes shape in 250 ms like a drop of water, and a place lights up with a small lift as the edge passes it. The linger dial is the ring's outer handle, but drag anywhere vertical on the map also works, 1 min steps from 0 to 28, with the value beside the finger. Colour is never the only sign: reachable places are filled with a tick and time, others are outline with 'too far today'. Choosing a place draws the path and flips the headline to 'Leave the café by 11:06'. Uncertainty: a faint second edge shows what the average estimate would allow, labelled 'probably fine, not promised'. Live queue: every 20 s the estimate shifts a little; if it shortens the ring shrinks slowly over 1 s and says why, 'Two people left the queue'. Print: a paper ticket slides out with number, place, tiny map, leave-by time in the largest type, and 'We hold B 47 for 10 minutes after we call it'. After 12 s idle ask 'Still there?', then reset, because the next person must not see the last plan. Edge cases: wait under 15 min shows only on-site places; early estimate below the buffer says 'Please stay, you are nearly up'. Reduced motion: no blob wobble. Preview loop: linger dial moves from 5 to 20, ring breathes, café chosen, ticket slides.",
+   "differsFromSource": "",
+   "created": "2026-12-28"
+  },
+  {
+   "origin": "original",
+   "id": "hands-remember-warmup",
+   "name": "Hands Remember Warm-up",
+   "summary": "Back after 47 days? Echo your own last moves in the real scene until your thumbs remember, then slide straight into the save.",
+   "description": "The game replays a ghost of your own final session, a few moves at a time, and you copy it in the place where you left off. Button prompts stay hidden and only fade in if you hesitate, so what you still know never gets explained to you. Each move you land drops out, the ones you fumble come round again, and the ghost merges with you when play resumes. It takes about a minute and can be left at any point.",
+   "formFactors": [
+    "console",
+    "desktop"
+   ],
+   "category": "onboarding-auth",
+   "domains": [
+    "games"
+   ],
+   "styles": [
+    "playful",
+    "hud"
+   ],
+   "interactions": [
+    "gamepad",
+    "dpad",
+    "keyboard",
+    "tap"
+   ],
+   "aka": [
+    "returning player tutorial",
+    "control refresher",
+    "game re-entry",
+    "muscle memory warm-up",
+    "ghost replay tutorial",
+    "welcome back flow"
+   ],
+   "tags": [
+    "resuming",
+    "ghost",
+    "adaptive-hints",
+    "practice",
+    "skippable",
+    "no-lecture"
+   ],
+   "sources": [
+    {
+     "title": "Homecoming: Exploring Returns to Long-Term Single Player Games (project page)",
+     "url": "https://ilab.ucalgary.ca/publications/chi-2021-hammad/",
+     "product": "CHI 2021 research",
+     "publisher": "University of Calgary Interactions Lab",
+     "howUsed": "The authors went back to four single-player games they had once played extensively and describe a 'pivot point', the eureka moment when a returning player reconnects. They built prototypes around that moment.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "inspiration": "Moment: you finally have an evening, load a save from November, and are dropped mid-cliff with no idea which button is grab. You die twice and go back to your phone. Recaps tell you the plot; tutorials insult you with things you know. Hypothesis: the forgotten part lives in the hands, and copying yourself wakes it quicker than reading a control list. Closest prior art: research on returning to long games, story recaps, practice modes and racing ghosts; a quick search found no game that replays the player's own inputs as a re-entry lesson. How it could fail: your last session may have been bad play, a rhythm test may feel like an exam, and slower players may be held up. So it samples your cleanest moves, has no score or fail state, and one button leaves at once.",
+   "whenToUse": [
+    "Action games with six or more context moves",
+    "Any expert tool with chords that people return to after weeks",
+    "When earlier inputs were recorded with permission"
+   ],
+   "whenNotToUse": [
+    "First-time players, who need teaching",
+    "Gaps of a few days",
+    "Turn-based or menu-driven play, where a recap is better"
+   ],
+   "a11y": "Prompts show both name and position of the button. Hesitation time can be set or prompts kept always on. Holds can be changed to toggles, and nothing depends on speed. Moves and results are announced. Known gap: the ghost's motion is visual; the announced list of moves is the alternative.",
+   "controls": [
+    {
+     "input": "Left-Right / D-pad",
+     "does": "Climb along"
+    },
+    {
+     "input": "Enter (A)",
+     "does": "Leap"
+    },
+    {
+     "input": "X",
+     "does": "Hook the line"
+    },
+    {
+     "input": "Y",
+     "does": "Brace against the wind"
+    },
+    {
+     "input": "Q / E",
+     "does": "Lean left or right"
+    },
+    {
+     "input": "Hold Escape (B) 0.8 s",
+     "does": "Skip and start playing"
+    },
+    {
+     "input": "H",
+     "does": "Keep prompts on"
+    }
+   ],
+   "simulates": "Gamepad A/B/X/Y are Enter/Escape/x/y and the shoulders are q/e.",
+   "portingNotes": "Record compact input events with context tags and keep the last clean example of each move. Unity Input System or Unreal Enhanced Input can replay them on a ghost pawn. Trigger by days away and by the number of moves, not by story progress.",
+   "tasks": [
+    "Copy the ghost through the first three moves",
+    "Wait on purpose until a prompt helps you",
+    "Get one move wrong and see how it comes back",
+    "Skip the rest and start playing"
+   ],
+   "related": [
+    "slow-time-radial-wheel"
+   ],
+   "buildNotes": "Scenario: 'Tidewrack', a fictional game about a salvager climbing wrecked ships in a gale. Save from 47 days ago, on the mast of the Oriel. Side view on canvas, 960 by 600: mast, spars, torn sail, sea below, two parallax layers, drawn with token colours mixed into a dusk palette. Opening line, small, bottom left: '47 days. Your hands first.' Then no more text. Moves from the last session, in order: right, right, leap, hook, lean left, brace, leap. The ghost is the player's silhouette in outline with a short trail; it performs one phrase of two or three moves at the original speed, stops, and looks back. You then do it. Phrases: (right, right, leap), (hook, lean left), (brace, leap). Hesitation: no prompt for 1200 ms, then the button glyph fades in beside the character over 400 ms, at the place on a small diamond that matches the pad; after 3000 ms the ghost repeats the move softly. Correct press: the character moves immediately (under 50 ms to first frame), the ghost's outline fills a little with your colour, a thin rope along the bottom gains a knot. Without a prompt the knot is drawn solid; with a prompt it is loose, and that move returns once later in another phrase. Wrong press: the character tries it and wobbles in place, no buzzer, no red, no reset, input is accepted again after 200 ms. Mashing two wrong buttons brings the prompt early. Never punish slow input; there is no beat. When no loose knots remain, or after 75 s, the ghost steps into you, the outline fills, the camera pulls out 6 percent, wind rises and you are simply playing: the same scene becomes a free little climb with three spars and a lantern to reach, so the hand-over is real and the learned moves are needed. Falling in free play swings you back on the line to the last spar. Skip: hold Escape with a ring filling 800 ms; a tap of Escape shows 'Hold to skip'. If away under 7 days, the flow does not appear: provide a small save-slot screen first with three saves (yesterday, 9 days, 47 days) so testers can see the threshold; 9 days gives a single phrase. Touch and mouse: an on-screen diamond with 60 px buttons appears after the first pointer event. Reduced motion: no camera move, trail off, wobble replaced by an outline change. Preview loop: ghost performs a phrase, player copies, knots tie.",
+   "differsFromSource": "",
+   "created": "2026-12-28"
+  }
+ ]
+}

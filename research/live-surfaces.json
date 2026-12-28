@@ -1,0 +1,791 @@
+{
+  "territory": "live-surfaces",
+  "candidates": [
+    {
+      "id": "live-activity-island",
+      "name": "Live Activity Island",
+      "origin": "sourced",
+      "summary": "Hold the camera-cutout pill to grow a live task into a control card; a second task splits off as its own bubble.",
+      "description": "A black pill around the front camera carries whatever is running now: leading info on one side of the lens, trailing info on the other. With two tasks active one stays attached and the other detaches as a small round bubble. Touch and hold either to spring it open into a rich card, act on it, then swipe it up to shrink it back, all without leaving the current screen.",
+      "formFactors": [
+        "phone"
+      ],
+      "category": "feedback-status",
+      "domains": [
+        "food",
+        "music",
+        "productivity"
+      ],
+      "styles": [
+        "native-ios",
+        "playful"
+      ],
+      "interactions": [
+        "tap",
+        "long-press",
+        "swipe",
+        "glance"
+      ],
+      "aka": [
+        "Dynamic Island",
+        "live activity",
+        "notch pill",
+        "status pill",
+        "morphing pill",
+        "camera cutout UI",
+        "compact minimal expanded",
+        "ongoing activity chip"
+      ],
+      "tags": [
+        "morphing",
+        "ambient",
+        "multitasking",
+        "background-task",
+        "spring-animation",
+        "one-handed"
+      ],
+      "viewport": {
+        "w": 390,
+        "h": 560
+      },
+      "sources": [
+        {
+          "title": "View Live Activities in the Dynamic Island on iPhone",
+          "url": "https://support.apple.com/guide/iphone/view-live-activities-in-the-dynamic-island-iph28f50d10d/ios",
+          "product": "iPhone (Dynamic Island)",
+          "publisher": "Apple",
+          "howUsed": "The user guide lists the gestures: touch and hold an activity to expand it, swipe the expanded card up to collapse it, tap to choose between two activities, and on iPhone 18 Pro models swipe across up to three.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Live Activities - Human Interface Guidelines",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/live-activities",
+          "product": "iOS Live Activities",
+          "publisher": "Apple",
+          "howUsed": "Defines the compact (leading and trailing pieces either side of the camera), minimal (one attached, others detached, circular or oval) and expanded presentations. Asks for concentric margins, a black background, at most a couple of simple controls and animations no longer than two seconds. Read through the page's own JSON content, because the page renders client-side.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "iPhone 14 Pro Users Can Switch Between Two Live Activities in Dynamic Island",
+          "url": "https://www.macrumors.com/2022/09/27/iphone-14-pro-dynamic-island-two-live-activities/",
+          "product": "iPhone 14 Pro",
+          "publisher": "MacRumors",
+          "howUsed": "Explains the split state: the system picks one activity to stay attached to the pill and shows the other as a detached circle, and either can be held to expand.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "You can swipe your way around the Dynamic Island",
+          "url": "https://www.imore.com/iphone/you-can-swipe-your-way-around-the-dynamic-island",
+          "product": "iPhone 14 Pro",
+          "publisher": "iMore",
+          "howUsed": "Records the undocumented swipes: toward the centre collapses, away from the centre expands, and the pill rubber-bands once it can go no further.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Planned: fictional activities, no real app launch (tapping shows a small in-demo app view), a maximum of two activities at once, and a home screen reduced to what is needed for context.",
+      "whenToUse": [
+        "A task with a clear start and end keeps running while the person does something else",
+        "One or two numbers answer the question most of the time and detail is needed only occasionally",
+        "The one useful action (pause, stop, call) should be reachable without switching app"
+      ],
+      "whenNotToUse": [
+        "Promotions or news with no ongoing task behind it",
+        "Sensitive details that a passer-by could read",
+        "Tasks needing several controls or text entry: open the app instead",
+        "As the only place for a control, since press-and-hold is invisible to new users"
+      ],
+      "controls": [
+        {
+          "input": "Press and hold pill or bubble (about 400 ms)",
+          "does": "Expand that activity into its card"
+        },
+        {
+          "input": "Tap attached pill",
+          "does": "Open the activity's app view"
+        },
+        {
+          "input": "Tap detached bubble",
+          "does": "Make it the attached activity"
+        },
+        {
+          "input": "Swipe up on card, tap outside, or Escape",
+          "does": "Collapse to the pill"
+        },
+        {
+          "input": "Swipe sideways out from / in to the centre",
+          "does": "Expand / collapse with rubber-banding"
+        },
+        {
+          "input": "Tab, then Enter / Space",
+          "does": "Enter opens the app view, Space expands; Tab reaches card buttons"
+        }
+      ],
+      "simulates": "Touch and hold is pointer-down for about 400 ms; haptics are shown as a tiny scale pulse. The front camera is a drawn circle inside the pill.",
+      "portingNotes": "iOS: ActivityKit with WidgetKit's DynamicIsland builder (compactLeading, compactTrailing, minimal, expanded regions) and App Intents for buttons. The system owns gestures and morphs. Android: progress-centric ongoing notifications are the nearest system surface. Web/in-app: animate one container's width, height and radius (FLIP or a spring), cross-fading contents.",
+      "tasks": [
+        "Find out how long the noodles will take without opening an app",
+        "Start a timer while the delivery is running and get the timer to be the attached activity",
+        "Expand the timer, pause it, then collapse the card again",
+        "Dismiss the finished delivery and check the pill returns to a single activity"
+      ],
+      "buildNotes": "Scenario: Tuesday evening, a phone home screen with a quiet wallpaper, clock and a dozen original app tiles. Activity A is a food order from the fictional 'Lantern Noodle Bar' (courier Imani, 11 min, two stops then one, 'Broth, extra chilli oil'). Activity B is a kitchen timer 'Soft eggs 06:30'. A tile called Timer starts B; a Music tile may swap in a playing track with an animated waveform. States: idle (pill hugging the camera only, about 126 x 37), compact (pill widens to roughly 230 px, icon leading, value trailing, camera gap always empty), split (attached pill plus a detached 37 px circle with an 8 px gap), expanded (card about 366 px wide, 150-190 px tall, radius about 44, 12 px from the edges), alert (card opens by itself for about 3 s when the courier arrives, then shrinks). The signature is that it is ONE black object changing shape: animate width, height and radius together with a slightly underdamped spring (about 450 ms, one small overshoot), and blur/fade the old content out in the first 120 ms while new content scales in from 0.9. Never cross-fade two boxes. On split, draw a gooey neck between pill and bubble for about 180 ms (SVG goo filter or a metaball path) before it snaps. During the hold, let the pill swell about 4 percent so the person senses the press is being counted; releasing early must act as a tap, moving more than 10 px must cancel the hold. A swipe up tracks the finger and the card compresses in proportion; let go under a 40 px threshold and it springs back. Rubber-band when already collapsed. Countdown digits use tabular numerals and roll individually. The camera dot must never be covered in any state: in the expanded card, leading and trailing regions sit beside it. Keep the island true black in all themes with a one-pixel keyline tinted from the active activity (token accents), so it survives on dark wallpapers; text on it is near-white. Edge cases: timer reaching zero while the other activity is expanded should not steal the card, only pulse the bubble; both activities ending returns the idle pill; starting a third replaces the oldest with a short notice. Reduced motion: 150 ms opacity change with no spring or goo. Accessibility: pill and bubble are buttons with full spoken values ('Lantern Noodle Bar, 11 minutes away, expanded'), aria-expanded, polite announcements only at milestones and never each second. Touch area extends invisibly to 44 px high although the pill is 37. Idle tip: a new user will tap first, so after the app view closes the pill gives one gentle swell. Preview: cycle compact, split, expand, collapse over about 8 s.",
+      "a11y": "To be completed by the builder from what is actually implemented; targets are in buildNotes.",
+      "related": [],
+      "created": "2026-12-28",
+      "inspiration": ""
+    },
+    {
+      "id": "peek-hold-notifications",
+      "name": "Peek and Drag Lock Screen",
+      "origin": "sourced",
+      "summary": "Hold a glowing icon on a sleeping screen to read the message, then drag it to reply, archive, open or dismiss.",
+      "description": "On an otherwise black screen only the clock and a few notification icons breathe in and out. Holding an icon lights a preview of that message for as long as the finger stays down. Without lifting, the icon can be dragged onto a target to reply, archive, open or dismiss, so reading and dealing with a message is one continuous gesture and letting go early simply returns the phone to sleep.",
+      "formFactors": [
+        "phone"
+      ],
+      "category": "gesture",
+      "domains": [
+        "productivity"
+      ],
+      "styles": [
+        "minimal"
+      ],
+      "interactions": [
+        "long-press",
+        "drag",
+        "glance",
+        "keyboard"
+      ],
+      "aka": [
+        "Peek Display",
+        "Moto Display",
+        "Active Display",
+        "always-on notifications",
+        "ambient display",
+        "hold to preview",
+        "quasimode",
+        "drag to action target"
+      ],
+      "tags": [
+        "always-on",
+        "lock-screen",
+        "low-power",
+        "privacy",
+        "single-gesture",
+        "oled",
+        "triage"
+      ],
+      "sources": [
+        {
+          "title": "See Peek Display notifications (motorola edge 30 fusion, Android 14)",
+          "url": "https://help.motorola.com/hc/7134/14/global/en-us/CGjcb705131430.html",
+          "product": "Motorola Peek Display",
+          "publisher": "Motorola",
+          "howUsed": "Official help: battery-friendly notifications fade in and out using only the pixels needed; touch and hold an icon to preview it; drag the icon up for more detail, then onto an action such as reply or archive, or onto Dismiss. Vibration on touch and requiring unlock before replying are settings, and it stays dark in a pocket, face down, on a call or in Do Not Disturb.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Motorola Moto X hands-on: First look",
+          "url": "https://www.gsmarena.com/motorola_moto_x-review-961p2.php",
+          "product": "Moto X Active Display",
+          "publisher": "GSMArena",
+          "howUsed": "Describes the 2013 original: a fraction of the AMOLED panel shows the clock and pending notifications while the phone is off, and sliding a notification icon goes straight to the app that sent it.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Moto X is one of our favorite phones: 12 tips and tricks to make the most of yours",
+          "url": "https://www.digitaltrends.com/phones/moto-x-helpful-tips-and-tricks/",
+          "product": "Moto X Active Display",
+          "publisher": "Digital Trends",
+          "howUsed": "Documents the early direction mapping: with the preview showing, swipe up to go to the notification, left or right to send the phone back to sleep, or down to unlock.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Planned: merges the newer drag-to-action targets with the original up-to-open and down-to-unlock directions. Replies are canned choices, and the wake motion is a tap or key because a web page cannot sense the phone being nudged.",
+      "whenToUse": [
+        "People check a device many times an hour just to see whether something matters",
+        "Always-on or low-power screens where every lit pixel costs battery",
+        "Reading and triage should happen without a full unlock",
+        "The preview should vanish the instant attention ends"
+      ],
+      "whenNotToUse": [
+        "Long content that needs scrolling",
+        "Users who cannot hold and drag, unless a tap or keyboard path is also offered",
+        "Shared devices where message text must never appear before unlocking",
+        "Destructive actions with no undo"
+      ],
+      "controls": [
+        {
+          "input": "Tap black screen / any key",
+          "does": "Wake the ambient view"
+        },
+        {
+          "input": "Press and hold an icon",
+          "does": "Preview that notification while held"
+        },
+        {
+          "input": "Hold and drag onto a target",
+          "does": "Reply, archive, open or dismiss"
+        },
+        {
+          "input": "Release away from targets",
+          "does": "Let go of the message and leave it pending"
+        },
+        {
+          "input": "Hold clock lock ring and drag down",
+          "does": "Unlock"
+        },
+        {
+          "input": "Left / Right, Space, then arrows, Enter, Escape",
+          "does": "Keyboard: choose icon, preview, choose target, confirm, cancel"
+        }
+      ],
+      "simulates": "Wrist and hand motion wake is a click, tap or key. Touch vibration is shown as a brief ring pulse. The screen-off state is a pure black page.",
+      "portingNotes": "Android: SystemUI or OEM ambient display work; third-party apps can approximate it with a show-when-locked activity plus NotificationListenerService. iOS has no equivalent hook. In an app or on the web use pointer capture, a hold timer around 200-300 ms, elementFromPoint or distance hit-testing for targets, and setPointerCapture so the drag survives leaving the icon.",
+      "tasks": [
+        "Wake the screen and read the message from Tobias without unlocking",
+        "Archive the parcel notification in one continuous gesture",
+        "Peek at a message, change your mind, and leave it unread",
+        "Dismiss the calendar nudge, undo it, then send a quick reply using only the keyboard"
+      ],
+      "buildNotes": "Scenario: a phone on a bedside table at 22:41. Three pending icons: chat from Tobias ('Ferry moved to 07:10. Can you bring the blue rope?'), a parcel notice from the fictional 'Pillar Post' ('Locker 14 is holding a box until Friday'), and a calendar nudge 'Tide pool walk, 08:30'. Resting state is true black (hard-coded, because the whole idea is unlit pixels) with a thin clock around 64 px and icons as 56 px outline discs about 24 px apart in the lower-middle, within thumb reach. The group fades in over about 900 ms, holds 3 s, fades out over 1.4 s, rests about 4 s and repeats; it also shifts a few pixels per cycle like burn-in protection. On pointer-down the icon ring starts filling at once and at about 220 ms the preview commits: other icons drop to 15 percent, the held disc grows to 1.25x, sender and up to three lines of text appear ABOVE the finger near the clock, never under it. Targets then bloom in an arc about 130 px away: Reply upper left, Open straight up, Archive upper right, Dismiss below. The icon follows the finger one-to-one with a faint tether back to its home; within about 48 px of a target it magnetises, the target fills with its colour and its label enlarges. The label names the consequence ('Archive parcel notice'). Release on a target: the disc is swallowed in 180 ms and the remaining icons close the gap. Release elsewhere: it springs home in 260 ms and the text goes dark immediately; that instant darkness is what makes peeking feel private and safe. Moving before the hold commits should still work as a fast drag for experts, with the preview opening as soon as travel passes 12 px. Reply: disc parks and three canned chips appear ('On it', 'Bringing it', 'Call you in 5') plus Cancel. Dismiss and archive show a 5 s 'Undo' line in the ambient style. A Private setting (small eye toggle) swaps text for 'Message from Tobias'. With nothing pending show only the clock with one tiny dot, and offer a discreet way to bring the notifications back so the demo never dead-ends. Edge cases: second finger ignored, pointercancel sends the disc home, auto-sleep never fires during a hold, new notification arriving mid-hold joins only after release. Keyboard: arrows move a visible ring among icons, Space toggles preview, arrows pick a target spatially, Enter commits, Escape backs out; announce sender, text and highlighted target politely. Reduced motion: steady dim state with no breathing or tether spring. Preview card: loop a ghost finger holding, dragging to Archive and releasing over about 7 s.",
+      "a11y": "To be completed by the builder from what is actually implemented; targets are in buildNotes.",
+      "related": [],
+      "created": "2026-12-28",
+      "inspiration": ""
+    },
+    {
+      "id": "hinge-flex-trackpad",
+      "name": "Half-Fold Trackpad",
+      "origin": "sourced",
+      "summary": "Fold the phone halfway and the app climbs to the top half while the bottom half becomes a trackpad and controls.",
+      "description": "A tall folding phone runs an app full screen until its hinge is bent. Inside the half-open range the app moves above the crease and the flat lower half turns into a control surface: a trackpad that drives a cursor, an edge scroll strip, and brightness and volume. Opening the hinge flat again hands the whole screen back with the app's place intact.",
+      "formFactors": [
+        "foldable",
+        "phone"
+      ],
+      "category": "controls",
+      "domains": [
+        "video",
+        "productivity"
+      ],
+      "styles": [
+        "material",
+        "minimal"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "scroll",
+        "keyboard"
+      ],
+      "aka": [
+        "Flex mode",
+        "Flex mode panel",
+        "tabletop posture",
+        "half-opened",
+        "laptop mode",
+        "fold-aware layout",
+        "on-screen touchpad",
+        "L mode"
+      ],
+      "tags": [
+        "hinge",
+        "posture",
+        "hands-free",
+        "split-layout",
+        "cursor",
+        "continuity"
+      ],
+      "viewport": {
+        "w": 440,
+        "h": 880
+      },
+      "sources": [
+        {
+          "title": "Use Flex mode and the touchpad on the Galaxy Z Fold6 and Z Flip6",
+          "url": "https://www.samsung.com/us/support/answer/ANS10003471/",
+          "product": "Galaxy Z Fold6 and Z Flip6",
+          "publisher": "Samsung",
+          "howUsed": "Folding halfway puts the app on the top portion and a panel on the bottom. Tapping the hand icon starts a touchpad with a cursor; the panel also offers notifications, screenshots, brightness and volume, a scroll wheel that can sit left, right or off, and it dims when idle. Unfolding ends the mode.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Use your Galaxy Z Flip8 partially folded",
+          "url": "https://www.samsung.com/us/support/answer/ANS10013198/",
+          "product": "Galaxy Z Flip8",
+          "publisher": "Samsung",
+          "howUsed": "Tells people to adjust the hinge until the app switches layout by itself, then use the lower half as a touchpad to move the pointer and tap items without touching the upper screen.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Designing for foldables",
+          "url": "https://developer.samsung.com/one-ui/largescreen-and-foldable/designing_for_foldable.html",
+          "product": "One UI",
+          "publisher": "Samsung Developer",
+          "howUsed": "Design guidance: content belongs on the raised upper half, controls on the half lying flat, the change should be automatic, and a visual transition should mark entering and leaving the mode.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Make your app fold aware",
+          "url": "https://developer.android.com/develop/ui/compose/layouts/adaptive/foldables/make-your-app-fold-aware",
+          "product": "Android / Jetpack WindowManager",
+          "publisher": "Google",
+          "howUsed": "Defines tabletop posture as a half-opened device with a horizontal hinge, and describes placing video or a viewfinder above the fold with controls below.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Planned: the hinge is bent with an on-screen handle and drawn with perspective; the angle thresholds are our own because Samsung's pages give no numbers. The trackpad is offered straight away instead of behind an icon and a settings switch.",
+      "whenToUse": [
+        "A folding device stands on a table and the upper half is awkward to touch without knocking it",
+        "Watching, calling or shooting with controls that should not cover the picture",
+        "An app with no fold-specific layout still needs a usable half-open mode"
+      ],
+      "whenNotToUse": [
+        "Reading or settings lists that lose more from halving than they gain",
+        "Text-heavy input where a keyboard needs the lower half",
+        "Vertical-hinge book posture, where left and right pages suit better"
+      ],
+      "controls": [
+        {
+          "input": "Drag the crease handle, or [ and ]",
+          "does": "Bend or open the hinge"
+        },
+        {
+          "input": "Drag on trackpad",
+          "does": "Move the cursor relatively"
+        },
+        {
+          "input": "Tap trackpad / Enter",
+          "does": "Click under the cursor"
+        },
+        {
+          "input": "Drag edge strip or two-finger drag / Wheel",
+          "does": "Scroll the upper app"
+        },
+        {
+          "input": "Arrow keys",
+          "does": "Nudge the cursor (Shift for bigger steps)"
+        },
+        {
+          "input": "Drag brightness and volume sliders",
+          "does": "Adjust the upper screen and sound level"
+        },
+        {
+          "input": "Collapse button",
+          "does": "Give the app the full screen while still folded"
+        }
+      ],
+      "simulates": "Hinge angle comes from an on-screen crease handle or the [ and ] keys, 180 degrees flat to about 80 degrees. The upper half tilts in CSS perspective to show the bend.",
+      "portingNotes": "Android: collect FoldingFeature from Jetpack WindowManager (state HALF_OPENED, orientation HORIZONTAL), or currentWindowAdaptiveInfo().windowPosture.isTabletop in Compose Material adaptive. Hinge angle itself is Sensor.TYPE_HINGE_ANGLE. Web: the Device Posture API and viewport segments, with limited support. The cursor panel is a system feature on Galaxy devices.",
+      "tasks": [
+        "Fold the phone until the layout switches by itself",
+        "Use the trackpad to pause the film and turn on captions",
+        "Scroll to the third related clip without touching the upper half",
+        "Open the phone flat and check the film is still at the same moment"
+      ],
+      "buildNotes": "Scenario: fictional video app 'Lowtide' playing a short film, 'The Kelp Forest at Dusk', drawn as a looping layered SVG or canvas scene (swaying kelp, light shafts, one passing ray), with title, captions button, save heart and a list of related clips. Flat (180 to about 150 degrees): normal portrait app, video on top, list underneath, touchable directly. Entering flex when the angle passes below about 140 and leaving above about 150, a hysteresis band so the layout never flickers near the threshold. While dragging, tilt the upper half around the crease with perspective up to a gentle 14 degrees, shade it with a gradient at the crease, and show a small live angle readout beside the handle that fades 800 ms after release. On crossing the threshold the page splits: video and essential buttons slide wholly above the crease, nothing straddles it, and the panel rises from the fold in about 320 ms; keep playback running through the switch, because continuity is the whole promise. The lower half is a dark matte trackpad with a hairline outline, right-hand scroll strip about 48 px wide with moving ridges, and a bottom row of 48 px controls: brightness, volume, screenshot flash, collapse, swap strip side. The cursor is a 22 px translucent disc that appears only on trackpad contact, moves relatively with mild acceleration (about 1.3x slow, up to 2.4x fast), clamps to the upper half, and softly snaps to within 14 px of buttons where it morphs into a rounded highlight; this makes a coarse finger feel precise. Tap means under 200 ms and under 8 px travel; show a ripple at the cursor in the upper half, not under the finger, so attention stays up there. Lifting and re-placing the finger must not jump the cursor. After 4 s idle the panel dims to about 45 percent and any touch restores it, and that waking touch also counts as the start of a drag. Direct touches on the upper half still work. Below about 85 degrees show a calm 'Almost closed' dim and pause playback. Edge cases: hinge opened in the middle of a trackpad drag cancels the drag cleanly; volume at zero shows a muted glyph; the list end rubber-bands. Accessibility: hinge handle is a role=slider with degrees and posture in aria-valuetext ('112 degrees, half open'); every upper control stays reachable by Tab as well as by cursor; announce posture changes once. Reduced motion: no tilt, cross-fade layouts. Preview: start half folded with the cursor already gliding to Pause and Captions on a loop.",
+      "a11y": "To be completed by the builder from what is actually implemented; targets are in buildNotes.",
+      "related": [],
+      "created": "2026-12-28",
+      "inspiration": ""
+    },
+    {
+      "id": "offscreen-app-canvas",
+      "name": "Off-Screen App Canvas",
+      "origin": "sourced",
+      "summary": "Three full-size apps share a canvas wider than the screen; tap the sliver at the edge to slide it into view.",
+      "description": "Instead of squeezing several apps into shrinking tiles, the screen acts as a window onto a bigger canvas. Focused apps keep a usable size while the others hang past the edge as slivers. Tapping a sliver or swiping glides the canvas over, and an overview shows all three at once for rearranging.",
+      "formFactors": [
+        "foldable",
+        "tablet"
+      ],
+      "category": "navigation",
+      "domains": [
+        "productivity",
+        "travel"
+      ],
+      "styles": [
+        "material",
+        "minimal"
+      ],
+      "interactions": [
+        "tap",
+        "swipe",
+        "drag",
+        "pinch",
+        "keyboard"
+      ],
+      "aka": [
+        "Open Canvas",
+        "off-screen multitasking",
+        "peeking split screen",
+        "sliding panes",
+        "virtual canvas",
+        "three app split",
+        "scrollable tiling"
+      ],
+      "tags": [
+        "multitasking",
+        "split-view",
+        "spatial-memory",
+        "peek",
+        "window-management",
+        "large-screen"
+      ],
+      "sources": [
+        {
+          "title": "OnePlus Open's excellent 'Open Canvas' multitasking is coming to OnePlus Pad",
+          "url": "https://9to5google.com/2023/11/02/oneplus-pad-open-canvas-coming/",
+          "product": "OnePlus Open and OnePlus Pad",
+          "publisher": "9to5Google",
+          "howUsed": "Explains that apps extend just past the screen edge: two sit side by side and a third waits off-screen, and tapping its visible edge brings it back either beside another app or across the full display.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "OnePlus Open's Open Canvas system is so good, I wrote this whole article using it",
+          "url": "https://www.tomsguide.com/features/i-tried-oneplus-open-multitasking-open-canvas",
+          "product": "OnePlus Open",
+          "publisher": "Tom's Guide",
+          "howUsed": "A full work session with up to three apps in a row or a two-plus-one layout, choosing between seeing all of them and focusing on one with only a sliver of the others left visible. Also reports trios saved to the home screen, lag and crashes.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "OnePlus Open tips and tricks",
+          "url": "https://www.guidingtech.com/oneplus-open-tips-and-tricks/",
+          "product": "OnePlus Open",
+          "publisher": "Guiding Tech",
+          "howUsed": "Setup steps: swipe two fingers down the middle to split, choose the second app, then drag a third from the taskbar. Describes the other apps as living on virtual screens beside or above the real one.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "The Open Canvas might be the best solution for multi-tasking on a foldable device",
+          "url": "https://www.t3.com/features/this-oneplus-open-feature-is-a-game-changer-for-multi-tasking",
+          "product": "OnePlus Open",
+          "publisher": "T3",
+          "howUsed": "Describes a canvas larger than the physical display where windows keep a sensible size and overhang the edge, and people swipe back and forth to bring them into view.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Planned: one horizontal row of three apps, plus an overview button beside the pinch gesture. Drag-and-drop of a snippet between apps is staged for the demo. The opened sources mention seeing all three apps at once but not the gesture for it, so the pinch is our choice, as are exact proportions and timings.",
+      "whenToUse": [
+        "Two or three tasks feed each other and each needs a realistic width",
+        "The screen is large but not large enough for three usable columns",
+        "People benefit from remembering where an app is (left, middle, right)"
+      ],
+      "whenNotToUse": [
+        "Content that must be watched all the time, since an off-screen pane can change unseen",
+        "More than about four panes, where position stops being memorable",
+        "Narrow phones where even a sliver steals needed width"
+      ],
+      "controls": [
+        {
+          "input": "Tap a sliver",
+          "does": "Glide that app into focus"
+        },
+        {
+          "input": "Swipe horizontally on the divider or bottom bar",
+          "does": "Slide the canvas, snapping to a layout"
+        },
+        {
+          "input": "Drag a divider grip",
+          "does": "Rebalance the two visible apps or push one off-screen"
+        },
+        {
+          "input": "Pinch in or press O / overview button",
+          "does": "Show all three apps, drag to reorder, tap one to return"
+        },
+        {
+          "input": "Alt+1, 2, 3 or Left / Right on the bar",
+          "does": "Focus an app by position"
+        },
+        {
+          "input": "Drag a snippet to a sliver and pause",
+          "does": "The canvas slides over so it can be dropped"
+        },
+        {
+          "input": "Escape",
+          "does": "Leave overview or cancel a drag"
+        }
+      ],
+      "simulates": "Pinch is a two-pointer gesture, with Ctrl+wheel, the O key and a button as mouse and keyboard equivalents.",
+      "portingNotes": "Android: this is OEM system behaviour. Inside one app use Compose Material adaptive's ListDetailPaneScaffold or SupportingPaneScaffold with pane expansion anchors, or a pager with fixed-width pages and content peeking. Web: a flex row moved by transform with spring snapping; keep panes mounted so state survives. Mark clipped panes inert except for one 'bring into view' button.",
+      "tasks": [
+        "Copy the cabin price from the browser into the trip notes",
+        "Bring the off-screen chat into view, reply, and go back to the notes at the same scroll position",
+        "See all three apps at once and swap the chat with the browser",
+        "Make the notes fill almost the whole screen"
+      ],
+      "buildNotes": "Scenario: planning a weekend on a fictional island, 'Hallam Skerry'. Three original mini-apps with real state: 'Fieldnotes' (editable checklist and text), 'Harbour' browser page (ferry times and a 'Net Loft cabin, 142 per night' card that can be dragged), and 'Pals' chat with Wren and Osei (typed replies, one scripted incoming message). Geometry for the 720 px screen: focused pair is two panes of about 324 px with a 12 px gutter and a third overhanging to show a 48 px sliver; single-focus gives one pane about 600 px with a 48 px sliver at each side where neighbours exist. Panes never reflow during a glide; only at rest does a pane take its new width, and with a cross-dissolve, because the calm of 'the camera moved, my windows did not' is the entire feeling. Glide about 380 ms on a critically damped spring, driven directly by the finger during swipes and projected by velocity to the closest snap state (left pair, right pair, solo left, middle, right). A sliver is a full-height button: slightly dimmed, the app's icon and name turned vertical, a live unread dot, and all inner controls inert so a tap means only 'bring this here' and can never press a hidden button. Hover brightens it and nudges it 6 px inward. Three-dot grips on dividers: drag to resize with detents at the snap states, tap to swap neighbours. Overview: panes scale together to about 0.42 in a centred row in 300 ms, names under each, drag to reorder with neighbours making way, tap to zoom back in from where it sits. Dragging the cabin card: lift with shadow after a 180 ms hold, hovering the sliver fills an edge progress for 450 ms and then the canvas glides while the card stays under the finger; dropping in the notes inserts a line with price and link plus an Undo. Preserve scroll, cursor, half-typed text and focus in every pane. An incoming chat while Pals is off-screen adds a dot and a one-line whisper on the sliver, never a forced slide. Edge cases: swiping past the ends rubber-bands; a horizontal swipe starting inside scrollable or text content must not hijack the canvas, so restrict it to the bar, dividers and slivers; a drop on empty space returns the card. Accessibility: panes are named regions, the bar at the bottom is a three-tab position map with the visible window drawn as a bracket, focus follows to the pane that arrives, and announcements read 'Pals in view, with Fieldnotes'. Reduced motion: 120 ms fade with position map highlight. Bottom map is important for learnability because it shows where the off-screen app went. Preview: loop sliver tap, glide, sliver tap back, overview.",
+      "a11y": "To be completed by the builder from what is actually implemented; targets are in buildNotes.",
+      "related": [],
+      "created": "2026-12-28",
+      "inspiration": ""
+    },
+    {
+      "id": "rear-dot-matrix-toys",
+      "name": "Rear Dot-Matrix Toys",
+      "origin": "sourced",
+      "summary": "Tap one button to cycle tiny toys on a round LED matrix; hold it to spin the bottle, shake a fortune or run a timer.",
+      "description": "A coin-sized circle of white LEDs on the back of a phone acts as a second screen with a single button. A short press moves to the next toy, a long press triggers whatever that toy does: spin a bottle, play a hand game, start a stopwatch. Low resolution and one button keep every interaction down to a few seconds with the phone face down.",
+      "formFactors": [
+        "phone"
+      ],
+      "category": "feedback-status",
+      "domains": [
+        "games",
+        "wellbeing"
+      ],
+      "styles": [
+        "pixel",
+        "minimal",
+        "playful"
+      ],
+      "interactions": [
+        "tap",
+        "long-press",
+        "tilt",
+        "glance",
+        "keyboard"
+      ],
+      "aka": [
+        "Glyph Matrix",
+        "Glyph Toys",
+        "LED matrix",
+        "rear display",
+        "second screen",
+        "dot matrix display",
+        "one-button interface",
+        "spin the bottle",
+        "magic 8 ball"
+      ],
+      "tags": [
+        "one-button",
+        "low-resolution",
+        "face-down",
+        "screen-time",
+        "party-game",
+        "led",
+        "eyes-off-main-screen"
+      ],
+      "viewport": {
+        "w": 390,
+        "h": 600
+      },
+      "sources": [
+        {
+          "title": "Glyph Matrix Developer Kit",
+          "url": "https://github.com/Nothing-Developer-Programme/GlyphMatrix-Developer-Kit",
+          "product": "Nothing Phone (3)",
+          "publisher": "Nothing",
+          "howUsed": "Developer documentation for the 25 by 25 matrix: a short press cycles toys, a long press sends the current toy a change event, and press-down and release are also reported. Toys may use the gyroscope and accelerometer, one runs at a time, and one can be the always-on toy refreshed each minute.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Nothing Phone (3) Glyph Matrix: All Features and How It Works",
+          "url": "https://gadgets.beebom.com/guides/nothing-phone-3-glyph-matrix-guide",
+          "product": "Nothing Phone (3)",
+          "publisher": "Beebom Gadgets",
+          "howUsed": "Counts 489 micro LEDs and walks through the toys: clocks, battery, bottle, rock paper scissors, 8 ball, leveller, stopwatch and camera mirror. Also covers face-down notification icons and a volume animation, and criticises the long press needed to stop the stopwatch.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Trying every mini app on the Nothing Phone (3) Glyph Matrix (in Japanese)",
+          "url": "https://k-tai.watch.impress.co.jp/docs/column/minna/2055978.html",
+          "product": "Nothing Phone (3)",
+          "publisher": "Keitai Watch (Impress)",
+          "howUsed": "Hands-on with 11 toys: a long press spins the bottle until it settles on a direction, the hand game shows READY and counts three seconds, the 8 ball answers after a shake, and the stopwatch loses accuracy because time passes during the hold.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Planned: original pixel art and six toys only. The stopwatch acts at press-down so the hold no longer costs time, addressing the complaint in two reviews. A shake is a drag or a key.",
+      "whenToUse": [
+        "A device usually lies face down but still has something small to say",
+        "One input must drive several modes without a menu",
+        "Quick shared moments such as choosing who goes first",
+        "Low-resolution hardware: badges, speakers, wearables, appliances"
+      ],
+      "whenNotToUse": [
+        "Text longer than a word or two",
+        "More than about eight modes, since cycling is one-way and slow",
+        "Precise or urgent tasks, where discovering a hidden long press costs too much",
+        "As the only alert channel: it is purely visual"
+      ],
+      "controls": [
+        {
+          "input": "Tap button / Right arrow",
+          "does": "Next toy"
+        },
+        {
+          "input": "Hold button / hold Space or Enter",
+          "does": "Trigger the current toy's action"
+        },
+        {
+          "input": "Left arrow",
+          "does": "Previous toy (demo convenience)"
+        },
+        {
+          "input": "Drag across the matrix / tilt device / arrow keys with Shift",
+          "does": "Tilt for the leveller"
+        },
+        {
+          "input": "Rub or shake the matrix, or S",
+          "does": "Shake the fortune ball"
+        }
+      ],
+      "simulates": "The rear touch button is an on-screen button. Tilt follows the pointer over the matrix, or real device orientation where the browser allows it. Shake is a quick back-and-forth drag or the S key.",
+      "portingNotes": "Nothing: build a Service with the GlyphMatrixSDK, bind it as a Glyph Toy and handle EVENT_CHANGE, action_down and action_up; draw 25 x 25 int frames. Elsewhere: any LED matrix (HUB75, MAX7219, Flipdot) plus one GPIO button with a 500 ms hold. On the web: a 25 x 25 brightness array drawn to canvas.",
+      "tasks": [
+        "Find the bottle toy and spin it to pick a person",
+        "Time roughly ten seconds with the stopwatch",
+        "Play a round of the hand game and see its throw",
+        "Balance the leveller until it shows that it is flat"
+      ],
+      "buildNotes": "Show the upper back of a fictional phone: a matte token-coloured panel with subtle screw and seam details, the round matrix large in the middle (about 300 px across) and one 72 px recessed button beneath. No logos. Render a 25 x 25 grid masked to a circle; use the rows' real circular mask so it reads as about 489 lamps, with unlit lamps faintly visible. Each lamp has 0-255 brightness; keep a float framebuffer and let lamps rise in about 30 ms and decay over about 140 ms, which gives motion a phosphor tail and makes such crude resolution feel physical. Lamps take the text or accent token on a near-black disc. Toys: (1) Clock, two stacked rows of 3 x 5 digits with a seconds dot orbiting the rim. (2) Bottle, drawn by sampling a rotated bottle shape with anti-aliasing; a hold spins it, and hold length sets strength; friction is exponential, 2.5 to 5 s, with the last half turn agonisingly slow, then a blinking rim lamp marks where it points. Pick the final angle at random up front and solve for it, so it is fair. (3) Hand game: READY scrolls, 3-2-1 with a fist bob on each beat, then a crisp rock, paper or scissors that stays 4 s. (4) Fortune: a wobbling ball; shake it, noise boils, then one short answer from original lines ('ASK SOUP', 'YEP', 'NOT YET', 'BOLD MOVE') scrolls twice then sits as its first glyph. (5) Leveller: a 3 x 3 bubble with inertia inside a ring; when within 1 degree for 400 ms the ring fills and breathes. (6) Stopwatch: minutes and seconds with a sweep around the rim; toggles at pointer-DOWN using that timestamp, and a hold of 900 ms once stopped resets. Transitions between toys are a 200 ms horizontal shove by columns, with a row of position lamps along the lower rim visible for 1 s. Button feedback: at pointer-down it sinks 2 px and a ring of rim lamps starts filling clockwise; at 500 ms the ring closes, everything flashes at 30 percent for one frame (standing in for a haptic tick) and the action fires without waiting for release. Release early is a tap. That visible filling ring is the main teaching device, because holding is otherwise undiscoverable. After tapping past an actionable toy twice without holding, the rim ring half fills by itself as a hint. Below the matrix, a tiny engraved-style caption gives the toy name for sighted users and labels the button. Edge cases: tapping during a spin abandons it and moves on; holding during a spin adds energy; a stopwatch keeps running while other toys are shown, leaving one blinking rim lamp; double-tapping must advance two toys, never swallow one. Accessibility: matrix is role=img with a live text equivalent ('Bottle points to 4 o'clock'), button label includes toy and hold action; results are announced once. No flashing above 3 Hz. Reduced motion: bottle fades between a few positions and scrolls become stepped words. Sound off by default. Preview: endless bottle spin, settle, next toy.",
+      "a11y": "To be completed by the builder from what is actually implemented; targets are in buildNotes.",
+      "related": [],
+      "created": "2026-12-28",
+      "inspiration": ""
+    },
+    {
+      "id": "breakpoint-widget-resizer",
+      "name": "Breakpoint Widget Resizer",
+      "origin": "sourced",
+      "summary": "Hold a home-screen widget, drag the dots on its outline, and watch it re-compose at every grid size.",
+      "description": "A home-screen widget is held to reveal an outline with a dot on each side. Dragging a dot stretches it across the launcher grid, and at each breakpoint the widget changes what it says, not just how large it is: a single number becomes a forecast strip, then a chart with controls. Neighbouring icons make room, and tapping outside finishes.",
+      "formFactors": [
+        "phone",
+        "tablet"
+      ],
+      "category": "data-display",
+      "domains": [
+        "weather",
+        "energy"
+      ],
+      "styles": [
+        "material"
+      ],
+      "interactions": [
+        "long-press",
+        "drag",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "resizable widget",
+        "home screen widget",
+        "app widget",
+        "responsive widget",
+        "widget resize handles",
+        "container query card",
+        "launcher grid",
+        "adaptive widget"
+      ],
+      "tags": [
+        "responsive",
+        "grid-snapping",
+        "progressive-disclosure",
+        "customisation",
+        "edit-mode",
+        "container-queries"
+      ],
+      "sources": [
+        {
+          "title": "Add apps, shortcuts and widgets to your Home screens",
+          "url": "https://support.google.com/android/answer/9450271",
+          "product": "Android home screen",
+          "publisher": "Google",
+          "howUsed": "Gives the user-side gesture: touch and hold the widget, lift, and if it can be resized an outline with dots shows on its sides; drag the dots and tap outside when done. Widgets are moved by dragging and removed by dragging them up to Remove.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Widget sizing",
+          "url": "https://developer.android.com/design/ui/mobile/guides/widgets/sizing",
+          "product": "Android widgets",
+          "publisher": "Google",
+          "howUsed": "Design guidance: use breakpoints to trigger layout changes and to include or drop supplemental content, always fill the allocated grid space edge to edge, and avoid fixed square shapes because cell sizes vary.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Provide flexible widget layouts",
+          "url": "https://developer.android.com/develop/ui/views/appwidgets/layouts",
+          "product": "Android App Widgets",
+          "publisher": "Google",
+          "howUsed": "Developer guidance: supply a small set of layouts, each valid over a range of sizes with explicit cutoff points, and support everything between the declared minimum and maximum resize dimensions.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Planned: a single page with one widget and a few icons, a live size label and undo, none of which the source describes. Icon reflow rules are simplified, and there is no widget picker.",
+      "whenToUse": [
+        "One piece of information has several useful depths and people want different ones",
+        "Personal dashboards or launchers with a visible grid",
+        "Teaching or testing how a card behaves between breakpoints"
+      ],
+      "whenNotToUse": [
+        "Everyone needs the same layout: choose it for them",
+        "Free-form canvases where snapping gets in the way",
+        "Very small screens where two or three preset sizes in a menu are quicker"
+      ],
+      "controls": [
+        {
+          "input": "Press and hold widget",
+          "does": "Enter edit mode with outline and dots"
+        },
+        {
+          "input": "Drag a side dot",
+          "does": "Resize, snapping to grid cells"
+        },
+        {
+          "input": "Drag the widget body in edit mode",
+          "does": "Move it; icons make way"
+        },
+        {
+          "input": "Tap outside / Escape",
+          "does": "Finish editing"
+        },
+        {
+          "input": "Tab to widget, E or Enter to edit, then Shift+Arrows",
+          "does": "Resize one cell at a time; arrows alone move"
+        },
+        {
+          "input": "Tap widget controls outside edit mode",
+          "does": "Use the widget itself, such as switching day or hour"
+        }
+      ],
+      "simulates": "Touch and hold is pointer-down for about 450 ms. Launcher haptics on each grid step are shown as a short tick of the outline.",
+      "portingNotes": "Android: Jetpack Glance with SizeMode.Responsive and a set of DpSize breakpoints, or RemoteViews built from a map of SizeF to layout; declare resizeMode plus min and max resize dimensions. iOS: WidgetKit families (systemSmall, systemMedium, systemLarge) are fixed sizes chosen by the user. Web: CSS container queries, which express this pattern directly.",
+      "tasks": [
+        "Make the widget as small as it will go and read the one thing it still tells you",
+        "Grow it until the hourly chart appears",
+        "Move it to the bottom of the page without losing any icons",
+        "Shrink it into a column by one side, then undo"
+      ],
+      "buildNotes": "Scenario: the home screen of someone with rooftop solar in a fictional town, 'Marrow Bay'. The widget is 'Sunroof' from an invented energy app: now 3.4 kW, clear until 15:00, battery 72 percent, best time to run the washing 12:30. A 4-column by 6-row grid, cells about 86 x 104 px, with eight original icons, a wallpaper made from token gradients, a dock and page dots. Allowed sizes run from 1x1 to 4x4. Layout families, chosen by CONTAINER size and never by a size name: 1x1 a filled sun gauge with '3.4'; 2x1 number plus one advice line; 1x2 to 1x3 a vertical battery column; 2x2 number, dial and battery; 3x1 to 4x1 a strip of the next hours; 4x2 a curve of today's output with a now marker; 4x3 or larger adds a scrubbable hour chart, battery and a 'Run washing at 12:30' toggle. Every size must answer the same question first, 'is now a good time to use power?', and priority order stays constant so nothing jumps to a new meaning. During a drag, the outline follows the finger continuously while the widget itself snaps to cells: commit when a boundary is passed by about 55 percent and release at about 45, to prevent flicker. Content transitions keep shared elements alive (the 3.4 moves and scales to its new place in about 260 ms, new parts fade in after 80 ms, leaving parts go out within 90 ms). Do not stretch text during the drag. The outline gives a small tick at each step and a pill label reads '3 x 2'; at min or max the outline rubber-bands and turns the warn colour with 'Smallest size'. Dots are 14 px visually with 44 px hit areas, outside the content; on a 1x1 widget make sure the four hit areas do not overlap, pushing them outward. Neighbouring icons step aside with a 180 ms spring, previewed live, and return if the widget shrinks again before release; if no arrangement fits, that size is refused visibly rather than dropping an icon. Holding: the widget lifts 1.03x at 450 ms, and moving more than 10 px before that cancels. Content inside is inert during edit mode, so a drag never flips the washing toggle. After finishing, show a 'Resized to 4 x 2 - Undo' chip for 5 s. Edge cases: dragging the left dot must keep the right edge anchored; a widget against the right edge can only grow left; pointercancel restores the starting size; the hour chart keeps the scrubbed hour when shrunk and regrown. Accessibility: in edit mode the widget is a group with described keys, each dot is a role=slider or button named 'Right edge, 3 columns', and changes are announced as 'Now 4 by 2, showing today's curve'. Reduced motion: instant snap with opacity only. Preview: loop 1x1, 2x2, 4x2, 4x3 and back with an unhurried ghost finger, so a gallery card shows the whole idea.",
+      "a11y": "To be completed by the builder from what is actually implemented; targets are in buildNotes.",
+      "related": [],
+      "created": "2026-12-28",
+      "inspiration": ""
+    }
+  ]
+}

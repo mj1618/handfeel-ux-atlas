@@ -1,0 +1,808 @@
+{
+ "territory": "media-music-video",
+ "candidates": [
+  {
+   "id": "tonal-range-colour-wheels",
+   "name": "Tonal Range Colour Wheels",
+   "origin": "sourced",
+   "summary": "Push shadows, midtones and highlights toward any hue on three wheels while a live scope proves what you did.",
+   "description": "Three colour rings govern overlapping bands of brightness, plus a fourth that shifts everything. Dragging anywhere inside a ring moves its indicator relative to where it was, like nudging a trackball, and a strip below sets that band's lightness. Because the bands overlap softly, corrections blend instead of posterising, and an RGB parade shows the channels separating or lining up as you work.",
+   "formFactors": [
+    "desktop",
+    "tablet"
+   ],
+   "category": "creation-editing",
+   "domains": [
+    "video",
+    "photography"
+   ],
+   "styles": [
+    "dense-pro"
+   ],
+   "interactions": [
+    "drag",
+    "double-tap",
+    "keyboard",
+    "type",
+    "hover"
+   ],
+   "aka": [
+    "lift gamma gain",
+    "colour grading wheels",
+    "color grading wheels",
+    "three-way colour corrector",
+    "color balance trackball",
+    "primaries wheels",
+    "shadows midtones highlights",
+    "RGB parade scope"
+   ],
+   "tags": [
+    "relative-drag",
+    "trackball",
+    "scope",
+    "live-preview",
+    "before-after",
+    "fine-control",
+    "numeric-entry"
+   ],
+   "sources": [
+    {
+     "title": "DaVinci Resolve 18 Reference Manual, Color section (Primaries Palette chapter), mirrored PDF",
+     "url": "https://ltbits.github.io/davinci-resolve-manuals/DR18/DR18-RM10-Color.pdf",
+     "product": "DaVinci Resolve",
+     "publisher": "Blackmagic Design",
+     "howUsed": "Dragging anywhere in a ring moves the balance indicator relative to its last position, Shift-drag jumps it to the pointer, and double-click clears the colour but keeps the contrast. The master wheel beneath darkens to the left and lightens to the right. Number fields below show the per-channel result and can be edited. Lift fades out toward white, gain fades out toward black and gamma peaks in the middle.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "DaVinci Resolve: Color",
+     "url": "https://www.blackmagicdesign.com/products/davinciresolve/color",
+     "product": "DaVinci Resolve",
+     "publisher": "Blackmagic Design",
+     "howUsed": "The product page presents the primary wheels as the first correction step: each wheel covers part of the tonal range, you drag inside it for colour and use the master dial under it for brightness. It pairs them with scopes, including a parade that reveals when one channel is stronger than the others.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Planned: one procedurally drawn still, 8-bit canvas processing, primaries only (no nodes, curves, log or HDR wheels). Adds an explicit neutral-match goal and undo so the interaction can be learned without footage.",
+   "whenToUse": [
+    "Correcting a colour cast that differs between shadows and highlights",
+    "Expert tools where small, continuous, reversible nudges matter more than exact values",
+    "Any control of hue plus strength, where a two-dimensional pad beats two sliders"
+   ],
+   "whenNotToUse": [
+    "Casual editing, where one warmth slider or a preset is enough",
+    "Choosing one exact brand colour; use a picker with values",
+    "Small touch screens that cannot fit the wheels and the picture together"
+   ],
+   "controls": [
+    {
+     "input": "Drag inside a ring",
+     "does": "Nudge the balance from where it was (relative)"
+    },
+    {
+     "input": "Shift-drag inside a ring",
+     "does": "Jump the indicator to the pointer"
+    },
+    {
+     "input": "Drag the strip under a ring",
+     "does": "Darken (left) or lighten (right) that tonal band"
+    },
+    {
+     "input": "Double-click a ring",
+     "does": "Clear its colour, keep its lightness"
+    },
+    {
+     "input": "Reset button on a ring",
+     "does": "Clear colour and lightness"
+    },
+    {
+     "input": "Arrow keys on a focused ring",
+     "does": "Move the balance; hold Shift for larger steps"
+    },
+    {
+     "input": "Double-click a number",
+     "does": "Type an exact channel value"
+    },
+    {
+     "input": "Hold the Compare button or backslash",
+     "does": "Show the original picture"
+    },
+    {
+     "input": "Ctrl/Cmd-Z, Shift-Ctrl/Cmd-Z",
+     "does": "Undo, redo"
+    }
+   ],
+   "simulates": "The trackballs and surrounding rings of a hardware grading panel: relative pointer drag stands in for the ball, the horizontal strip for the ring.",
+   "portingNotes": "macOS/iPadOS: a custom view with DragGesture accumulating deltas, plus a Metal or Core Image kernel for the maths; use SwiftUI accessibilityAdjustableAction per axis. Web: WebGL fragment shader for the image and a downsampled read-back for the scope. Store hue and strength as RGB offsets, not as pixels. MIDI or HID trackballs can feed the same delta handler.",
+   "tasks": [
+    "Remove the green cast from the shadows until the three parade traces share a floor",
+    "Warm only the highlights without tinting the dark coat",
+    "Clear the colour of the midtones wheel while keeping its brightness change",
+    "Compare against the original, then undo your last two moves"
+   ],
+   "related": [
+    "node-eq-curve",
+    "hold-step-parameter-lock"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: grading shot 14 of a fictional short film, \"The Night Ferry\", in a tool called Tallow. Draw the still on canvas: a deckhand in a dark coat under a sodium lamp, wet deck reflections, a grey lifebuoy as an obvious neutral, and dusk sky; bake in a green shadow cast and a slightly blue highlight. Layout at 1200x760: picture top left (about 640x360), RGB parade top right, four wheels in a row beneath (Lift, Gamma, Gain, Offset), each with a 150px ring, a strip, and four small numbers (Y R G B). Processing: work on a 480x270 source with typed arrays or WebGL so every pointer move repaints picture and parade within a frame. Use a plausible formula: out = pow(clamp(in * gain + lift * (1 - in)), 1 / gamma) per channel, then offset; keep lift at zero effect on white and gain at zero effect on black, because that overlap is the lesson. Convert indicator position to RGB by projecting onto three axes 120 degrees apart and subtracting the mean so pure hue moves do not change brightness. What makes it feel right: drag is RELATIVE and geared down (about 1px of indicator per 4px of pointer; Alt or Ctrl for a further quarter), so pressing near the rim never makes the picture jump. The indicator is a small hollow circle with a thin line back to centre, and stays inside the ring when clamped. Use pointer capture so a drag may leave the ring. The strip is an endless ribbed wheel: ticks scroll with the drag and it never hits an end stop visually, though the value clamps with a brief dimming. Numbers update live with tabular figures. States: a changed wheel shows a lit reset icon; a neutral wheel shows none. One undo entry per completed gesture, never per move. Compare is a hold, not a toggle, and the parade must switch with it. Edge cases: clipping, where pixels hitting 0 or 1 pile up as a bright line at the edge of the parade; mark that with the warn token. Double-click must not also start a drag. On touch, double-tap resets and vertical page panning is off within rings. The ring hues are real colours and may be hard-coded; everything else comes from tokens. Keep the area around the picture neutral in every theme so the eye is not biased. Keyboard: each ring is one focusable group using two sliders (warm/cool and green/magenta, or X/Y) with value text such as \"Lift balance: toward teal, strength 12\". A subtle target helper is welcome: a \"Neutral check\" readout for the lifebuoy showing R, G, B, turning good when they agree within 3. Preview card: loop pulling lift away from green, pausing, warming gain, then easing back."
+  },
+  {
+   "id": "node-eq-curve",
+   "name": "Node EQ Curve with Peak Grab",
+   "origin": "sourced",
+   "summary": "Sculpt sound by pulling points on a curve, or freeze the live spectrum and grab the annoying peak itself.",
+   "description": "An equaliser where the graph is the control. Pull the overall curve to create a band, drag its dot for frequency and gain, and scroll to widen or narrow it. The shape of a new band depends on where you start, so edges give shelves and cuts. Rest over the live spectrum and it freezes, labels its strongest peaks and lets you drag one down directly.",
+   "formFactors": [
+    "desktop",
+    "tablet"
+   ],
+   "category": "creation-editing",
+   "domains": [
+    "music"
+   ],
+   "styles": [
+    "dense-pro",
+    "glass"
+   ],
+   "interactions": [
+    "drag",
+    "hover",
+    "scroll",
+    "double-tap",
+    "tap",
+    "keyboard",
+    "type"
+   ],
+   "aka": [
+    "parametric EQ",
+    "equalizer curve",
+    "equaliser graph",
+    "EQ nodes",
+    "spectrum grab",
+    "frequency response editor",
+    "bell filter handles",
+    "audio filter curve"
+   ],
+   "tags": [
+    "direct-manipulation",
+    "spectrum-analyser",
+    "hover-preview",
+    "dwell",
+    "multi-select",
+    "modifier-keys",
+    "web-audio",
+    "progressive-disclosure"
+   ],
+   "viewport": {
+    "w": 1120,
+    "h": 640
+   },
+   "sources": [
+    {
+     "title": "FabFilter Pro-Q 4 online help: Display and workflow",
+     "url": "https://www.fabfilter.com/help/pro-q/using/eqdisplay",
+     "product": "Pro-Q 4",
+     "publisher": "FabFilter",
+     "howUsed": "The curve is the main control. Users drag it, click the background or double-click to add bands, and the type depends on location (cuts at the far sides, shelves at the ends, a notch low down). Dots carry frequency and gain, the wheel sets width, Shift gives fine control, Alt constrains the axis and Alt-click bypasses. Double-clicking a dot allows typed values, including note names, and the vertical range expands when a drag passes it.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "FabFilter Pro-Q 4 online help: Spectrum Grab",
+     "url": "https://www.fabfilter.com/help/pro-q/using/spectrumgrab",
+     "product": "Pro-Q 4",
+     "publisher": "FabFilter",
+     "howUsed": "Resting the pointer over the analyser for a few seconds freezes the spectrum, dims existing bands and labels the main peaks. Dragging a peak makes a bell band with an automatically chosen width, then the display returns to normal. Clicking and holding keeps the freeze on for several edits.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Planned: up to eight bands with bell, shelf, cut and notch shapes only. A synthesised loop replaces plug-in audio. Dynamic and spectral bands, stereo placement, slope menus and matching are left out. A visible Freeze button is added because dwell alone is undiscoverable and unavailable on touch.",
+   "whenToUse": [
+    "Users think in shapes and need several overlapping adjustments along one continuous axis",
+    "Live data can sit behind the control so cause and effect share one picture",
+    "Expert tools where modifier keys can replace a row of knobs"
+   ],
+   "whenNotToUse": [
+    "Consumer tone control; bass and treble sliders are quicker",
+    "Eyes-free or live-stage use, where physical knobs win",
+    "Very small screens where dots would crowd together"
+   ],
+   "controls": [
+    {
+     "input": "Drag the overall curve",
+     "does": "Create a band; shape depends on where you pull"
+    },
+    {
+     "input": "Double-click the background",
+     "does": "Create a band at that point"
+    },
+    {
+     "input": "Drag a dot",
+     "does": "Change frequency and gain"
+    },
+    {
+     "input": "Wheel over a dot, or [ and ]",
+     "does": "Narrow or widen the band"
+    },
+    {
+     "input": "Shift while dragging",
+     "does": "Fine control"
+    },
+    {
+     "input": "Alt while dragging / Alt-click",
+     "does": "Lock to one axis / bypass the band"
+    },
+    {
+     "input": "Rest on the spectrum, or press F",
+     "does": "Freeze it and label peaks to grab"
+    },
+    {
+     "input": "Tab, then arrow keys",
+     "does": "Choose a band, then move it"
+    },
+    {
+     "input": "Double-click a dot or Enter",
+     "does": "Type exact values such as 2k or A4"
+    },
+    {
+     "input": "Delete",
+     "does": "Remove selected bands"
+    },
+    {
+     "input": "Space",
+     "does": "Play or stop the loop"
+    }
+   ],
+   "simulates": "A desktop audio plug-in window. On touch, a two-finger spread on the selected dot sets width in place of the mouse wheel.",
+   "portingNotes": "JUCE: a custom Component over an AbstractFifo-fed FFT, with parameters attached for host automation. Web: BiquadFilterNode.getFrequencyResponse for each band and AnalyserNode for the spectrum. iOS: AVAudioUnitEQ plus Canvas. Always map frequency logarithmically and expose each band as grouped sliders to assistive technology.",
+   "tasks": [
+    "Find the ringing peak in the loop and pull it down by at least 6 dB",
+    "Roll off everything below about 80 Hz",
+    "Widen the presence boost without changing its frequency",
+    "Set one band to exactly A4 by typing"
+   ],
+   "related": [
+    "tonal-range-colour-wheels",
+    "loop-ring-canvas"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: a plug-in called Contour open on the channel \"Rehearsal room, snare and bass\", for a fictional band named Paper Lanterns. Synthesise the loop in Web Audio after pressing Play: a soft kick, noise snare, triangle bass, plus a deliberate resonant ring near 1.18 kHz that is plainly unpleasant and visibly pokes out of the spectrum. Provide a matching simulated spectrum so everything works silently and in preview. Start with three bands: low cut at 45 Hz, gentle -2 dB bell at 320 Hz, +3 dB high shelf at 8 kHz. Never autoplay, start at low volume, and put a limiter on the output. Display: log axis from 20 Hz to 20 kHz with labels at 50, 100, 200, 500, 1k, 2k, 5k, 10k; dB scale of 12 either way, expanding smoothly to 30 when a drag passes the edge and not shrinking until release. Paint back to front: spectrum fill in muted text, each band as a translucent area in c1 to c6, overall curve as a 3px accent line, dots 14px with a 44px hit area. Compute the curve from real biquad magnitude formulas so it matches the audio; do not fake it with splines. Creation: hovering shows a faint ghost of the band you would get; pressing the curve and moving more than 4px commits it. Zones: under 35 Hz gives a low cut, above 14 kHz a high cut, pulling the line near either end a shelf, double-click in the lowest quarter a notch, otherwise a bell. A small chip near the active dot reads frequency, nearest note, gain and Q; it must dodge the pointer and the edges. Wheel sensitivity should be exponential (about 8 percent Q per notch) and must work during a drag, because moving and shaping in one gesture is the magic. Shift divides movement by 5 without a jump when pressed midway: accumulate deltas, never recompute from the start point. Peak grab: after 1.2 s of stillness over the spectrum area and at least 24px from any dot, freeze the trace over 250 ms, dim bands to 35 percent and label the top four local maxima with 6 dB prominence; pulling a label adds a bell whose Q follows peak width. Leaving without grabbing thaws at once. A long press or the Freeze button pins the mode until background click or Escape. Do not trigger dwell during a drag or with reduced attention cues such as an open value field. Edge cases: two dots on top of each other (Tab cycles, the last used stays above), cut filters have no gain so vertical drag changes slope or Q, an eighth-band limit with a polite message, bypassed bands shown hollow, invalid typed values shaking once and restoring. With all bands deleted show a flat line that can still be pulled. Undo per gesture. Accessibility: each band is a group with sliders for frequency, gain and Q; announce on settle, not continuously. Preview card: spectrum moving calmly, freeze, the 1.2k label pulled down, thaw, reset."
+  },
+  {
+   "id": "hold-step-parameter-lock",
+   "name": "Hold-a-Step Parameter Lock",
+   "origin": "sourced",
+   "summary": "Hold one step of a beat and turn any knob: only that step changes, so a 16-step loop starts to evolve.",
+   "description": "A 16-key step sequencer where the same eight knobs have two meanings. Turn a knob alone and the whole track changes; hold a step key while turning and the value sticks to that step only. Locked steps blink, and locked values show inverted while the step is held. Conditions such as \"play on the second of every four passes\" add variation without more steps.",
+   "formFactors": [
+    "panel",
+    "desktop",
+    "tablet"
+   ],
+   "category": "controls",
+   "domains": [
+    "music"
+   ],
+   "styles": [
+    "industrial",
+    "retro-terminal"
+   ],
+   "interactions": [
+    "long-press",
+    "tap",
+    "drag",
+    "rotate",
+    "scroll",
+    "keyboard"
+   ],
+   "aka": [
+    "p-lock",
+    "parameter lock",
+    "step sequencer",
+    "drum machine grid",
+    "groovebox",
+    "per-step automation",
+    "trig conditions",
+    "conditional trigs",
+    "16-step sequencer",
+    "rotary encoder"
+   ],
+   "tags": [
+    "chorded-input",
+    "two-handed",
+    "quasi-mode",
+    "hardware",
+    "knobs",
+    "blinking-led",
+    "loop",
+    "web-audio"
+   ],
+   "viewport": {
+    "w": 1080,
+    "h": 640
+   },
+   "sources": [
+    {
+     "title": "Digitakt II User Manual (dealer-hosted PDF), section 10.8 on parameter locks and conditions",
+     "url": "https://www.analoguehaven.com/elektron/digitakt-ii/manual.pdf",
+     "product": "Digitakt II",
+     "publisher": "Elektron",
+     "howUsed": "In grid recording, the player holds the key of a placed step and turns a data knob to give that step its own value. The parameter graphic inverts and the key then blinks red for a note step or yellow for a step that carries only locks. Holding the step and pressing the knob removes one lock. Conditions such as A:B counts decide whether a step sounds on a given pass.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "10 ways to get more out of the Elektron Digitakt",
+     "url": "https://www.musicradar.com/how-to/10-ways-to-get-more-out-of-the-elektron-digitakt",
+     "product": "Digitakt",
+     "publisher": "MusicRadar (Future)",
+     "howUsed": "Presents locks as a core creative technique: locking the sample choice makes one step play different sounds, and combining steps, retrigs or locked effects with probability makes them happen only on some passes through the beat.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Planned: four synthesised tracks, one 16-step page and eight parameters. Includes note steps, lock-only steps and a short list of conditions. A latch option replaces the two-handed hold for mouse, touch and keyboard users. No sampling, song mode or presets.",
+   "whenToUse": [
+    "A shared set of controls must edit either a whole or one part, with the scope physically obvious",
+    "Performers need changes without stopping or opening an editor",
+    "Fixed grids of repeated items that need occasional exceptions"
+   ],
+   "whenNotToUse": [
+    "Users who will not be told about it; holding is invisible without a cue",
+    "Single-pointer or single-hand contexts with no latch alternative",
+    "Long, free-time automation; draw a curve instead"
+   ],
+   "controls": [
+    {
+     "input": "Tap a step",
+     "does": "Add or remove a note"
+    },
+    {
+     "input": "Shift-tap a step",
+     "does": "Add a lock-only step with no note"
+    },
+    {
+     "input": "Hold a step and drag or scroll a knob",
+     "does": "Lock that value to the step"
+    },
+    {
+     "input": "Double-tap a step or L",
+     "does": "Latch the step so one hand can edit; Escape releases"
+    },
+    {
+     "input": "Drag, scroll or arrow keys on a knob",
+     "does": "Change the whole track"
+    },
+    {
+     "input": "Click a knob while a step is held",
+     "does": "Remove that one lock"
+    },
+    {
+     "input": "Z X C V B N M , and A S D F G H J K",
+     "does": "The 16 step keys; hold them as on hardware"
+    },
+    {
+     "input": "1 to 4",
+     "does": "Choose a track"
+    },
+    {
+     "input": "Space",
+     "does": "Play or stop"
+    }
+   ],
+   "simulates": "A two-handed hardware groovebox: step keys map to two rows of the keyboard, endless encoders to wheel, vertical drag and arrow keys. Latch covers single-pointer use.",
+   "portingNotes": "On hardware, scan keys and encoders independently and decide tap versus hold on release, not on a timer alone. iPad: a UIView with isMultipleTouchEnabled so one finger holds while another turns. Web MIDI can map a real controller. Store locks sparsely, as step index to parameter map, and fall back to the track value.",
+   "tasks": [
+    "Make only the last hi-hat of the bar long and open",
+    "Raise the track filter and confirm the locked step keeps its own value",
+    "Remove one lock from a step while keeping another",
+    "Make a clap play only on every fourth pass"
+   ],
+   "related": [
+    "loop-ring-canvas",
+    "node-eq-curve"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: a groovebox called MORTAR 16 with a pattern named \"wet cement\", 112 BPM, tracks KICK, CLAP, HAT, BASS. Panel layout at 1080x640: a small monochrome screen top left showing eight parameters as mini dials with names and values (TUNE, DECAY, CUTOFF, RESO, DRIVE, PAN, DELAY, COND), eight encoders beside it in two rows of four matching the screen positions, track buttons, transport, and 16 large step keys along the bottom in two rows of eight or one of sixteen, with beats 1, 5, 9 and 13 marked. Look: powder-coated metal, engraved labels and LEDs, all colours from tokens. Engine: Web Audio with a look-ahead scheduler (25 ms timer, about 100 ms ahead) so audio timing never depends on frames; the playhead LED reads the audio clock. Synthesise voices: sine-drop kick, filtered-noise clap and hat, saw bass. Sound begins only after Play; provide volume and make the sequencer visibly run when muted. Preload a pattern with three locks so blinking is present at once. THE interaction: pressing a step does nothing audible. If released within about 220 ms with no knob moved, it toggles. If a knob moves or the time passes, it becomes a hold and release must NOT toggle the step; getting this wrong deletes notes and ruins trust. While held, the screen header changes to \"STEP 11\", dials show that step's effective values, locked ones inverted, and a thin outline appears around the encoders to signal changed scope. First movement on an unlocked parameter starts from the track value, never from zero. Holding several steps edits them together by relative change. Release returns the dials to track values over about 80 ms. Holding an empty step and turning a knob creates a lock-only step, which bends the still-sounding note without retriggering. LEDs: off, solid for a note, slow blink for note with locks, different hue plus a hollow marker for lock-only, brief flash for playhead; differ in shape as well as colour, and with reduced motion replace the blink with a static notch. COND runs through: always, 25%, 50%, 75%, 1:2, 2:2, 1:4, 2:4, 4:4, FILL, with a pass counter on screen and skipped steps showing a dim flash so the logic is visible. Encoders are endless: vertical drag 2px per unit, wheel 1 per notch, Shift for coarse; draw a dot, not a fixed pointer. Latching is essential for mouse users: after one double-tap the step stays held with a clear LATCHED tag, and Escape or tapping it again exits. Ignore keyboard auto-repeat and release all holds on window blur. Double-tap must not leave a note toggled twice by accident; the net result should equal the original state. Clear-locks and one-level-per-gesture undo make experiments safe. Accessibility: steps are toggle buttons named \"Step 11, note, 2 locks\", knobs are sliders with value text including \"locked\". Preview card: silent, playhead running, a ghost press on step 11 with CUTOFF turning and inverting."
+  },
+  {
+   "id": "loop-ring-canvas",
+   "name": "Loop Ring Canvas",
+   "origin": "sourced",
+   "summary": "Tap an empty ring, wait for the wiper, and your phrase becomes a spinning loop you can layer, merge and mix.",
+   "description": "Loops are circles, so length, position and repetition are visible at once. Tapping an empty ring arms it, and a sweeping wiper counts down to the bar where recording begins. After two bars it stops recording by itself and starts playing without a gap. Rings show state by fill, take extra layers in place, change volume with a circular finger motion and merge when dragged onto another.",
+   "formFactors": [
+    "tablet",
+    "phone"
+   ],
+   "category": "creation-editing",
+   "domains": [
+    "music"
+   ],
+   "styles": [
+    "playful",
+    "minimal"
+   ],
+   "interactions": [
+    "tap",
+    "drag",
+    "rotate",
+    "swipe",
+    "long-press",
+    "double-tap",
+    "keyboard"
+   ],
+   "aka": [
+    "live looper",
+    "loop pedal",
+    "looping station",
+    "circular waveform",
+    "donut loops",
+    "overdub looper",
+    "clip launcher",
+    "radial waveform",
+    "loop circles"
+   ],
+   "tags": [
+    "live-performance",
+    "count-in",
+    "quantised",
+    "radial",
+    "state-by-fill",
+    "multi-touch",
+    "web-audio",
+    "direct-manipulation"
+   ],
+   "sources": [
+    {
+     "title": "User Manual for Loopy Pro",
+     "url": "https://loopypro.com/manual/",
+     "product": "Loopy Pro",
+     "publisher": "A Tasty Pixel",
+     "howUsed": "Tapping starts or stops a loop or records into an empty one. A coloured wiper shows that a clip is about to play, stop or record at the next sync point; recording is orange-red, stopped is black and muted is a dimmed colour. Default gestures include two-finger tap to overdub, swipe to clear with a longer swipe skipping confirmation, a one-finger circle for volume, a two-finger twist to offset, and hold-and-drag onto another clip to merge.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Planned: records taps on four built-in synthesised pads instead of the microphone, so no permission is needed. Eight rings, one tempo and fixed gestures. No plug-ins, mixer, sequencer or custom layouts. Undo is added after clear and merge.",
+   "whenToUse": [
+    "Repeating material whose phase and length matter more than an absolute timeline",
+    "Performance, where every target must be large and every action must land on the beat",
+    "Teaching layering and rhythm to newcomers"
+   ],
+   "whenNotToUse": [
+    "Linear arrangement with verses and transitions; use a timeline",
+    "Precise waveform editing, because polar shapes distort time",
+    "Actions that must happen at once and cannot wait for a sync point"
+   ],
+   "controls": [
+    {
+     "input": "Tap an empty ring",
+     "does": "Arm it; recording begins on the next bar"
+    },
+    {
+     "input": "Tap a ring that is counting in",
+     "does": "Cancel before it starts"
+    },
+    {
+     "input": "Tap a filled ring",
+     "does": "Play or stop at the next bar"
+    },
+    {
+     "input": "Pads or keys A S D F",
+     "does": "Play sounds into the recording ring"
+    },
+    {
+     "input": "Two-finger tap, double-tap or O",
+     "does": "Add another layer"
+    },
+    {
+     "input": "Circle a finger inside the ring, wheel, or Up/Down",
+     "does": "Change volume"
+    },
+    {
+     "input": "Hold, then drag onto another ring",
+     "does": "Merge the two loops"
+    },
+    {
+     "input": "Swipe across a ring, or Delete",
+     "does": "Clear it, with undo"
+    },
+    {
+     "input": "Tab and Enter",
+     "does": "Move between rings and activate"
+    }
+   ],
+   "simulates": "A multi-touch tablet looper. Two-finger actions have double-tap, wheel and key equivalents for a single pointer.",
+   "portingNotes": "iPadOS: AVAudioEngine with a shared host-time clock, Core Animation layers for each ring, and simultaneous gesture recognisers with explicit failure rules. Android: Oboe or AAudio for latency. Compensate for input latency when writing into the loop, and quantise state changes in the audio thread, not in UI code.",
+   "tasks": [
+    "Record a two-bar pattern from the pads and hear it repeat",
+    "Add a second layer to a loop that is already playing",
+    "Cancel a recording during its count-in",
+    "Merge two rings, then undo the merge"
+   ],
+   "related": [
+    "hold-step-parameter-lock",
+    "node-eq-curve"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: an app called Hoop with a session titled \"Laundromat, 2 am\" by a fictional solo act, Odd Socks, at 96 BPM and a two-bar cycle. At 1024x768 show eight rings of about 180px in two rows, a slim top bar (tempo, bar.beat, metronome, undo) and four fat pads below (Thud, Clack, Hum, Glass). Preload three rings: a beat, a bass figure and a chord hum; leave five empty. Sound only after the first tap, and it must start gently. Store loops as timed events and synthesise with Web Audio using a look-ahead scheduler; that makes merge and overdub exact and avoids microphone permission. Drawing: each ring is a polar waveform built from its events (onset with a decay tail), start at 12 o'clock, clockwise. A fixed playhead with a rotating waveform or a rotating hand both work; choose the rotating hand and keep the shape still, because it is easier to anticipate. Longer loops keep the same diameter but get more tick marks. States must be readable at arm's length: empty is a dashed outline with a plus, counting-in is an empty ring with a wiper filling in the recording colour, recording has a solid tint with marks appearing exactly where you play, playing is a filled colour, stopping is a dimmer wiper, stopped is outline plus faint waveform, overdubbing has a double rim. Use the bad token for recording and c1 to c6 for loops, with a small icon in the centre so colour is not the only signal. Timing: the acknowledgement appears within one frame of the tap even though the change waits for the bar; that visible promise is the whole pattern. The centre counts down beats 4, 3, 2, 1. If armed with less than half a beat remaining, begin on that bar and accept notes from up to 120 ms early, wrapping them to the start. Recording stops itself after two bars and flips to playing with no gap. Tapping during the count-in cancels; tapping during the last beat should never both cancel and restart. Volume: a circular motion within the inner area after at least 25 degrees of arc, giving about 6 dB per quarter turn, with a radial level readout; do not confuse it with a swipe, so classify after 14px of travel by comparing curvature and speed. Hold for 350 ms to lift a ring; it shrinks slightly and follows the finger, the possible target swells, and dropping flows its marks into the other ring over 300 ms. If lengths differ, repeat the shorter one. Dropping in space springs home. Clear by a fast swipe through the ring: marks scatter outward and an Undo chip stays for 6 seconds. Edge cases: all rings full, a recording in which nothing was played (return to empty and say so), two rings armed for the same bar (only the latest records), tab hidden (pause clock cleanly). With reduced motion the hand steps by beat and nothing scatters. Accessibility: rings are buttons named \"Ring 4, bass, playing, volume 80 percent\" with separate menu actions for layer, clear and merge; announce \"recording\" and \"looping\" but not every count. Preview card: silent, three hands turning, a fourth ring counting in, collecting marks and starting to play."
+  },
+  {
+   "id": "focus-ring-loupe-peaking",
+   "name": "Focus Ring with Loupe and Peaking",
+   "origin": "sourced",
+   "summary": "Turn a thumb dial to pull focus; a magnifier appears only while you drag and sharp edges glow in colour.",
+   "description": "Manual focus on a phone, made to feel like a lens. Switching off autofocus transforms the controls into a ribbed dial by the thumb. While it moves, a magnified circle shows the centre of the frame, then it disappears on release. Edges that are in focus glow in a highlight colour, so you can watch the focal plane travel from a near flower to the far hills.",
+   "formFactors": [
+    "phone"
+   ],
+   "category": "controls",
+   "domains": [
+    "photography"
+   ],
+   "styles": [
+    "minimal",
+    "skeuomorphic"
+   ],
+   "interactions": [
+    "drag",
+    "swipe",
+    "tap",
+    "double-tap",
+    "keyboard",
+    "scroll"
+   ],
+   "aka": [
+    "focus peaking",
+    "manual focus dial",
+    "focus loupe",
+    "focus puller",
+    "MF assist",
+    "camera focus slider",
+    "ribbed dial",
+    "exposure swipe",
+    "lens ring"
+   ],
+   "tags": [
+    "one-handed",
+    "thumb-zone",
+    "appears-on-use",
+    "depth-of-field",
+    "live-view",
+    "haptic-detent",
+    "camera"
+   ],
+   "sources": [
+    {
+     "title": "Pro. Camera. Action. Introducing Halide Mark II",
+     "url": "https://www.lux.camera/pro-camera-action-introducing-halide-mark-ii/",
+     "product": "Halide Mark II",
+     "publisher": "Lux Optics",
+     "howUsed": "Tapping AF turns off autofocus and changes the interface to one for manual focus with focusing aids. A magnifying loupe turns on when the dial starts moving and off when the finger lifts, which the makers call intelligent activation. Toggling an icon in the dial shows a brief explanation of what it did.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Friday 5: Halide, easy-to-use manual camera controls in a beautiful package",
+     "url": "https://9to5mac.com/2017/06/02/friday-5-halide-camera-app-video/",
+     "product": "Halide",
+     "publisher": "9to5Mac",
+     "howUsed": "A hands-on review of the first version. Peaking is switched on with a button during manual focus and colours the parts of the frame that are sharp. In manual mode, swiping up or down on the viewfinder changes shutter speed, and a histogram helps to avoid clipping.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Halide launches in App Store",
+     "url": "https://www.digitaltrends.com/photography/halide-launches-in-app-store/",
+     "product": "Halide",
+     "publisher": "Digital Trends",
+     "howUsed": "Launch coverage describing an interface led by gestures for exposure and focus, one tap between automatic and manual, and peaking that marks whatever is in focus in red.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Planned: a layered illustrated scene with calculated blur replaces the camera, so no permission is needed. Vertical swipe sets exposure bias, not shutter speed. Peaking colour can be changed. RAW, lens switching, white balance and photo review are left out.",
+   "whenToUse": [
+    "Precise continuous adjustment where the thumb would hide the thing being judged",
+    "Assistive overlays that are useful only during a movement",
+    "Camera, microscope, scanner or telescope focusing"
+   ],
+   "whenNotToUse": [
+    "Quick snapshots of moving subjects; autofocus is better",
+    "Overlays the user must study after letting go; provide a way to pin them",
+    "Settings with a few named choices, where a segmented control is clearer"
+   ],
+   "controls": [
+    {
+     "input": "Tap AF",
+     "does": "Switch between automatic and manual focus"
+    },
+    {
+     "input": "Drag the dial, wheel, or Left/Right",
+     "does": "Move focus nearer or farther; Shift for fine steps"
+    },
+    {
+     "input": "Tap the loupe icon",
+     "does": "Turn the magnifier on, off or always on"
+    },
+    {
+     "input": "Tap the peaking icon",
+     "does": "Highlight sharp edges"
+    },
+    {
+     "input": "Drag up or down on the picture, or Up/Down",
+     "does": "Brighten or darken"
+    },
+    {
+     "input": "Double-tap the exposure value",
+     "does": "Return it to zero"
+    },
+    {
+     "input": "Tap the picture in AF",
+     "does": "Focus on that object"
+    },
+    {
+     "input": "Shutter button, Space or Enter",
+     "does": "Take a photo and show a sharpness result"
+    }
+   ],
+   "simulates": "A lens focus ring as a horizontal ribbed dial, with soft visual ticks in place of haptic detents.",
+   "portingNotes": "iOS: AVCaptureDevice.setFocusModeLocked(lensPosition:) with a Metal Sobel pass for peaking, a cropped preview layer for the loupe and UISelectionFeedbackGenerator for ticks. Android: Camera2 LENS_FOCUS_DISTANCE, whose unit is dioptres, so map the dial evenly in dioptres instead of metres.",
+   "tasks": [
+    "Turn off autofocus and make the middle subject sharp",
+    "Use peaking to put focus on the far lighthouse and take the photo",
+    "Lower exposure until the sky is no longer clipped, then reset it",
+    "Keep the loupe visible after lifting your finger"
+   ],
+   "related": [
+    "tonal-range-colour-wheels",
+    "magnetic-storyline"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: a camera app called Fathom at a windy coast path. Scene on canvas with five depth planes: thistle at 0.4 m with a bee, a wire fence at 1.1 m, a friend in a yellow raincoat at 2.5 m, a bench and gull at 8 m, and a lighthouse at infinity against a bright sky. Pre-render each plane sharp, create about six blur levels per plane once, and crossfade the nearest two per frame; live CSS blur on full layers will stutter. Blur follows the difference in dioptres: radius = k * abs(1/d - 1/f). Dial position is even in dioptres, so near distances get more travel; the readout says 0.40 m, 2.5 m, infinity. Add a slight breathing zoom of about 1 percent across the range and a two-pixel handheld sway, which make it believable; remove both for reduced motion. Layout at 390x844: 3:4 picture near the top, status strip with AF/MF, exposure and frame count, dial just above the shutter in the thumb arc. In AF the dial slot is quiet and shows only the AF pill; tapping it makes the ribs unfold over 220 ms and the two icons fade in. The dial is a 60px-tall strip of ribs that compress toward its edges to suggest a cylinder, with a fixed centre notch and small marks for near, macro and infinity. Drag gearing: about 3 screen widths for the full range, inertia with a short decay, and a firm rubbery stop at infinity. Slow finger speed should reduce gearing further. Loupe: a 150px circle at the picture centre with 3x content, scaling from 0.9 with a 120 ms fade when the dial has moved 3px; on release wait 450 ms, then fade, so small regrips do not flicker. It should show peaking inside too. Offer three states: auto, always, off, each confirmed by a two-second line such as \"Loupe: while focusing\". The centre reticle defaults to the raincoat; dragging the reticle is optional. Peaking: precompute edge masks per plane and show them with opacity that depends on that plane's sharpness, so the glow visibly sweeps through the scene; use accent-2 with a dark outline so it reads over bright sky. Exposure: vertical drag on the picture, 60px per third-stop from -3 to +3, with a slim scale at the edge and zebra stripes over clipped sky; ignore drags that begin mainly horizontal. Tapping the picture in AF hunts slightly past and settles in about 350 ms; in MF the tap must not change focus. Shutter: 90 ms blink, thumbnail falls into the corner, and a caption tells which subject was sharp. Edge cases: a second touch during a drag, dial already at an end, entering MF should keep the AF distance to avoid a jump. The scene has its own natural colours; controls and text use tokens on a surface backing, never directly over the picture without a plate. Accessibility: the dial is a slider with value text \"2.5 metres, raincoat in focus\", and toggles use aria-pressed. Preview card: loop a slow focus pull from thistle to lighthouse with peaking on and the loupe appearing midway."
+  },
+  {
+   "id": "magnetic-storyline",
+   "name": "Magnetic Storyline Timeline",
+   "origin": "sourced",
+   "summary": "Reorder film clips and the rest slide aside and close ranks, with titles and sound still hooked to their shot.",
+   "description": "A trackless timeline built around one main storyline. Moving, trimming or deleting a clip ripples its neighbours so there is never an accidental hole or collision. Titles, cutaways and sound effects hang from a specific clip by a small stem and travel with it. A Position tool suspends the magnetism: it overwrites what it lands on and leaves a visible gap.",
+   "formFactors": [
+    "desktop",
+    "tablet"
+   ],
+   "category": "creation-editing",
+   "domains": [
+    "video"
+   ],
+   "styles": [
+    "dense-pro"
+   ],
+   "interactions": [
+    "drag",
+    "hover",
+    "keyboard",
+    "tap",
+    "scroll"
+   ],
+   "aka": [
+    "magnetic timeline",
+    "ripple edit",
+    "video timeline",
+    "trackless timeline",
+    "non-linear editor",
+    "NLE",
+    "clip reordering",
+    "connected clips",
+    "video sequencer",
+    "overwrite edit"
+   ],
+   "tags": [
+    "ripple",
+    "attached-items",
+    "quasi-mode",
+    "drag-to-reorder",
+    "trim-handles",
+    "playhead",
+    "undo",
+    "no-collisions"
+   ],
+   "viewport": {
+    "w": 1200,
+    "h": 680
+   },
+   "sources": [
+    {
+     "title": "Intro to the Magnetic Timeline in Final Cut Pro for Mac",
+     "url": "https://support.apple.com/guide/final-cut-pro/verb8fcfc133/mac",
+     "product": "Final Cut Pro",
+     "publisher": "Apple",
+     "howUsed": "Describes a trackless design around a primary storyline. Neighbouring clips move aside or snap together when something is inserted, trimmed or moved. Pictures and titles attach above, sound attaches below, and attached items travel with their clip. The Position tool suspends this behaviour and leaves a gap clip.",
+     "accessed": "2026-12-28",
+     "verified": true
+    },
+    {
+     "title": "Arrange clips in the timeline in Final Cut Pro for Mac",
+     "url": "https://support.apple.com/guide/final-cut-pro/verc147f195/mac",
+     "product": "Final Cut Pro",
+     "publisher": "Apple",
+     "howUsed": "Gives the mechanics: an outline shows the new location during a drag and clips ripple on release. Option with Left or Right Arrow reorders by keyboard, comma and period nudge by a frame, and holding P borrows the Position tool until it is released. Dragging a clip out of the storyline connects it and closes the space behind it.",
+     "accessed": "2026-12-28",
+     "verified": true
+    }
+   ],
+   "differsFromSource": "Planned: about eight storyline clips and five attached items with illustrated thumbnails. Neighbours part during the drag, not only on release, to teach the effect. Connected storylines, slide trims, roles, compound clips and multicam are omitted.",
+   "whenToUse": [
+    "Order matters more than absolute time and empty space is nearly always a mistake",
+    "Items have dependants that must follow them, such as captions, sounds or notes",
+    "Beginners and experts share one editor and need safe rearranging"
+   ],
+   "whenNotToUse": [
+    "Work locked to absolute time, such as broadcast slots or a music score",
+    "Many equal parallel layers with no natural main line",
+    "When unseen items off-screen must not move without explicit warning"
+   ],
+   "controls": [
+    {
+     "input": "Drag a storyline clip sideways",
+     "does": "Reorder; neighbours slide to make room and close up"
+    },
+    {
+     "input": "Drag a clip up out of the storyline",
+     "does": "Attach it above; the space behind it closes"
+    },
+    {
+     "input": "Drag a clip edge",
+     "does": "Trim it; everything after ripples"
+    },
+    {
+     "input": "Hold P while dragging, or choose Position",
+     "does": "Overwrite and leave a gap instead"
+    },
+    {
+     "input": "Alt-Left / Alt-Right",
+     "does": "Move the selected clip one place"
+    },
+    {
+     "input": "Comma / period",
+     "does": "Nudge by one frame; add Shift for ten"
+    },
+    {
+     "input": "Delete / Shift-Delete",
+     "does": "Remove and close up / replace with a gap"
+    },
+    {
+     "input": "Space, or drag the ruler",
+     "does": "Play, or scrub"
+    },
+    {
+     "input": "Ctrl/Cmd-Z",
+     "does": "Undo"
+    },
+    {
+     "input": "Escape during a drag",
+     "does": "Cancel and put everything back"
+    }
+   ],
+   "simulates": "",
+   "portingNotes": "Model the storyline as an ordered list of durations and derive positions; store attached items as parent id plus offset. That makes ripple free and collisions impossible. SwiftUI: a custom Layout with matchedGeometryEffect. Web: transforms only while dragging, commit the model on drop, and use a single undo step per gesture. AVFoundation compositions can be rebuilt from the list.",
+   "tasks": [
+    "Move the final wide shot to the opening and check that its title came too",
+    "Trim two seconds off the longest clip without creating a hole",
+    "Swap a clip using the Position tool so the total length stays the same",
+    "Start moving a clip, change your mind and cancel"
+   ],
+   "related": [
+    "focus-ring-loupe-peaking",
+    "loop-ring-canvas"
+   ],
+   "created": "2026-12-28",
+   "buildNotes": "Scenario: an editor called Splicewell with a two-minute documentary, \"The Last Letterpress\", about a fictional printer named Ines Marlow. Storyline clips: Street at dawn 6s, Ines unlocks the door 5s, Hands sorting type 9s, Interview A 14s, Press rolling 8s, Interview B 11s, Ink close-up 4s, Wide of shop 7s. Attached: title \"Harbour Lane, 6:10 am\" on the first, cutaway \"Tray of ampersands\" over Interview A, a lower-third name on Interview A, press clank sound under Press rolling, and a doorbell under the door shot. Music may sit as one long attached item under the first clip. Draw thumbnails as simple SVG scenes repeated along each clip. Layout at 1200x680: viewer of about 520x290 with timecode and total duration above, tool switch and zoom in a thin bar, then ruler, attached lane above, storyline (76px tall) and sound lane beneath. The model is an ordered array; compute x from cumulative durations. This is what makes it robust. Drag: threshold 5px, then the clip lifts by 4px with a shadow and follows the pointer; the insertion index is chosen when the pointer (not the clip centre) crosses the midpoint of a neighbour, with 8px of hysteresis to prevent flutter. Neighbours and their hanging items slide over 180 ms with ease-out, retargeting smoothly if direction changes. A pale slot outline shows the landing place, and the original place closes. On release settle in 160 ms with a tiny overshoot at most; clips should feel weighted like magnets, not like jelly. Attached items keep their offset from the parent and draw a stem to its attachment point; if two overlap in time, stack them in another lane automatically, and unstack when free. While dragging a parent, its items travel semi-transparently with it. Dragging up more than 44px detaches the clip into the attached lane; crossing back inserts. When a clip with dependants is detached or deleted, use one clear rule: dependants move to the clip now at that time, with a short status message. Position mode: pointer changes, the bar turns to the warn token, neighbours stay completely still, the part to be overwritten is hatched during the drag, and the vacated span becomes a dashed \"Gap 7.0s\" clip, which can be trimmed or deleted. Holding P in mid-drag switches live without losing the grip, and releasing it switches back; this is the most instructive moment, so make the preview change instantly. Trimming: 10px edge zones widening to 24px on touch, a floating label with new length and change, limits set by available source material (handles) with a red edge when exhausted, minimum of 12 frames. Rippled items must preserve scroll position so the edge being trimmed stays under the pointer. Playhead: click ruler to move; hover shows a thin skimming line and updates the viewer without moving the real playhead; snapping to edits within 6px. Playback at real time shows a scene for whichever clip is topmost. Total duration changes flash briefly with the difference, such as \"-0:02\". Edge cases: dropping back in the same place makes no undo entry, dragging near the edges auto-scrolls, a single remaining clip, deleting everything gives an empty storyline with a prompt, very short clips hide text but remain 24px wide for grabbing. Accessibility: clips form a listbox-like horizontal list with roving focus, names such as \"Interview A, 14 seconds, position 4 of 8, 2 attached\", announce \"moved to position 1, title moved with it\". With reduced motion positions change immediately with a highlight. Preview card: loop lifting the wide shot, carrying it to the front with its stemmed title while others part, then returning."
+  }
+ ]
+}

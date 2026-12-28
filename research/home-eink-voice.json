@@ -1,0 +1,736 @@
+{
+  "territory": "home-eink-voice",
+  "candidates": [
+    {
+      "id": "thermostat-ring-dial",
+      "name": "Thermostat Ring Dial",
+      "origin": "sourced",
+      "summary": "Turn the outer ring to set a target temperature, press it in to open a small radial menu, and read the wait as time.",
+      "description": "A round wall display with one physical control: a ring that turns and pushes in. Turning changes the target at once, with a click per step; the whole face goes orange while heating, blue while cooling and black at rest. After a manual change it estimates how long the room will take to get there, which discourages overshooting the dial to heat faster. Pressing the ring opens a menu that the same turn and press operate.",
+      "formFactors": [
+        "home"
+      ],
+      "category": "controls",
+      "domains": [
+        "smart-home",
+        "energy"
+      ],
+      "styles": [
+        "minimal",
+        "skeuomorphic"
+      ],
+      "interactions": [
+        "rotate",
+        "drag",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "smart thermostat",
+        "ring thermostat",
+        "rotary thermostat",
+        "setpoint dial",
+        "jog dial",
+        "time to temperature",
+        "heat cool range control"
+      ],
+      "tags": [
+        "single-control",
+        "ambient-colour",
+        "wall-mounted",
+        "rotate-and-press",
+        "glanceable",
+        "no-touchscreen"
+      ],
+      "viewport": {
+        "w": 480,
+        "h": 480
+      },
+      "sources": [
+        {
+          "title": "Learn about Nest thermostat displays",
+          "url": "https://support.google.com/googlehome/answer/9243193?hl=en",
+          "product": "Nest Learning Thermostat",
+          "publisher": "Google",
+          "howUsed": "Documents the ring turn for target temperature, the press for the Quick View menu, orange/blue/black backgrounds, the small current-temperature number near the edge, the Eco face, and Time-to-Temperature: shown only after a manual change, in five-minute steps, with special wording under ten minutes and over two hours.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Nest thermostat temperature modes",
+          "url": "https://support.google.com/googlehome/answer/9247301?hl=en",
+          "product": "Nest Learning Thermostat, Nest Thermostat E",
+          "publisher": "Google",
+          "howUsed": "Explains Heat, Cool and Heat-Cool. Heat-Cool holds the home between a low and a high point. Modes are changed by pressing the ring, turning to Mode, pressing, turning to the mode wanted and pressing to confirm.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Nest thermostat settings",
+          "url": "https://support.google.com/googlehome/answer/9244728?hl=en",
+          "product": "Nest Learning Thermostat, Nest Thermostat E",
+          "publisher": "Google",
+          "howUsed": "Settings are scrolled by turning the ring and chosen by pressing it. A click sound on each turn can be switched off, and a PIN lock can limit who changes the temperature.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "whenToUse": [
+        "One value matters far more than all the others and is changed many times a week",
+        "Several people of different ages use a shared wall device without training",
+        "You can afford a real rotary control or a large circular touch area",
+        "The result arrives slowly, so the interface has to explain the wait"
+      ],
+      "whenNotToUse": [
+        "Exact values must be typed or jumped to in one step",
+        "The control lives on a small phone screen where a finger hides the ring",
+        "There are many equal-priority settings: a deep rotate-and-press menu gets tedious",
+        "State is shown by colour alone with no text or icon for people who cannot tell the colours apart"
+      ],
+      "controls": [
+        {
+          "input": "Wheel / Up-Down arrows",
+          "does": "Turn the ring one step (0.5 degrees), or move through the menu when it is open"
+        },
+        {
+          "input": "Drag around the ring",
+          "does": "Turn the ring continuously, one click per step"
+        },
+        {
+          "input": "Enter / click the centre face",
+          "does": "Press the ring: open the menu, or choose the highlighted item"
+        },
+        {
+          "input": "Escape",
+          "does": "Back out of the menu without changing anything"
+        }
+      ],
+      "simulates": "The rotating metal ring is the wheel, Up/Down, or a circular drag on the bezel area. Pushing the thermostat toward the wall is Enter or a click on the centre.",
+      "differsFromSource": "Room physics are sped up so heating finishes in under a minute, the menu is cut to four items, and scheduling, learning and PIN lock are left out.",
+      "portingNotes": "Embedded: read a quadrature or optical encoder and drive a haptic or audible detent per step. SwiftUI: digitalCrownRotation on watchOS, or an angular DragGesture using atan2 deltas. Compose: rotaryScrollable or pointerInput with angle accumulation. Web: role=slider with aria-valuetext such as \"21.5 degrees, heating, about 25 minutes\".",
+      "tasks": [
+        "Warm the room to 22.5 degrees and find out how long it will take",
+        "Switch to Heat-Cool and set a comfort range of 19 to 24 degrees",
+        "Put the thermostat into Eco, then get it back to heating",
+        "Overshoot the target by several degrees and correct it without going into the menu"
+      ],
+      "related": [],
+      "buildNotes": "Scenario: the hallway of a small brick terrace on a cold evening. The room is 18.5 C and the target is 20; an outside reading of 6 C can sit in the menu. Use a fictional name such as Hearthline if a name is needed. LAYOUT: fill the 480 square with a circular face and a wide outer ring, at least 48px thick, that looks turnable (brushed gradient, one subtle index notch so rotation is visible). Inside it, draw a circle of fine tick marks over about 270 degrees for 9 to 32 C. A long bold tick marks the target, a mid tick with the small number beside it marks the current room temperature, and the ticks between them are brighter, so the gap is the work to do. The very large target number is in the centre, a small caps state line sits above it (HEATING, COOLING, HOLDING, ECO) and the time estimate below. TURNING: accumulate angular delta from atan2, never jump to where the finger lands. About 9 to 12 degrees of rotation is one 0.5 step, and the notch follows the finger 1:1 while the number steps. Give a short tick pulse on each step, with an optional very soft click only after a user gesture and off by default. At the ends, let the ring rubber-band a few degrees and spring back. COLOUR: when target is above room by more than about 0.5, heating starts and the whole face eases to a warm fill in 400ms; cooling is the cool fill; idle is the plain dark or surface colour. Always pair colour with the state word and a small flame or snowflake. Derive the fills from theme tokens and check text contrast on them. TIME TO TEMPERATURE: do not recompute during the turn. Show an \"estimating\" shimmer, then about 700ms after the last step show an answer rounded to five minutes, with special copy under ten minutes and over two hours. The documented product shows this only after a manual change, so hide it when the target was restored by leaving Eco. SIMULATION: let the room drift toward the target at a visible pace (roughly 1 degree every 6 to 8 seconds), count the estimate down, then fade to the resting face when reached. Use hysteresis so it never flickers between heating and holding. MENU: a press makes the ring dip (scale 0.98 for 120ms) and the face gives way to items arranged on an arc: Mode, Eco, Units, Done. Turning moves the highlight one item per roughly 30 degrees, pressing chooses it, and 12 seconds without input returns to the main face. HEAT-COOL: show two numbers, low and high, each with its own tick; the active one is larger and underlined. The sources do not say how the real product swaps between the two, so design it honestly: tapping a number or pressing Left/Right makes it active. Keep a minimum gap of 1.5 C; when the active value hits the gap it pushes the other one along and the pushed number nudges, so the user sees why. ECO: face shows the word ECO and an original leaf drawing instead of a number. Turning the ring in Eco should leave Eco after a clear hint, not silently do nothing. EDGE CASES: fast wheel flicks need throttling so trackpads do not race; pointer leaving the window mid-drag must end cleanly; a short equipment delay (compressor protection) can show \"starts in 0:20\" when toggling heat and cool quickly. PREVIEW: slowly turn from 20 to 22, let it go warm, show the estimate, cool down, loop. FEEL TARGET: weighty, exact, one satisfying click per step and no menu needed for the daily job. A11Y: the ring is role=slider with a full aria-valuetext, announcements debounced to the settled value.",
+      "created": "2026-12-28"
+    },
+    {
+      "id": "voice-attention-ring",
+      "name": "Voice Attention Ring",
+      "origin": "sourced",
+      "summary": "Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off.",
+      "description": "A screenless assistant explains itself with one ring of LEDs. On the wake word the ring lights blue and a brighter segment points toward the speaker, then the light moves while the request is processed and pulses along with the spoken reply. Red, yellow, green, purple, orange and white are kept for muted mic, notifications, calls, do not disturb, setup and volume.",
+      "formFactors": [
+        "home"
+      ],
+      "category": "feedback-status",
+      "domains": [
+        "smart-home",
+        "accessibility"
+      ],
+      "styles": [
+        "minimal",
+        "hud"
+      ],
+      "interactions": [
+        "voice",
+        "tap",
+        "drag",
+        "keyboard",
+        "glance"
+      ],
+      "aka": [
+        "smart speaker light ring",
+        "LED ring",
+        "voice assistant states",
+        "listening indicator",
+        "attention system",
+        "wake word feedback",
+        "direction of arrival"
+      ],
+      "tags": [
+        "screenless",
+        "ambient",
+        "peripheral-vision",
+        "state-machine",
+        "privacy-indicator",
+        "barge-in"
+      ],
+      "viewport": {
+        "w": 640,
+        "h": 560
+      },
+      "sources": [
+        {
+          "title": "Light Ring Indicator Guidance",
+          "url": "https://developer.amazon.com/en-US/alexa/branding/echo-guidelines/identity-guidelines/light-ring",
+          "product": "Echo smart speakers",
+          "publisher": "Amazon",
+          "howUsed": "Defines the order listening, thinking, responding: directional blue during the utterance, alternating blue straight after, blue again while replying. Also lists secondary states such as solid red for a muted mic, pulsing yellow for a notification, green for calls, white for volume and purple for errors or do not disturb.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Light Indicators for Alexa+ on Echo Dot Max and Echo Studio (2025 release)",
+          "url": "https://digprjsurvey.amazon.com/csad/help/node/TlILBzEF42VTTsJ1Zj",
+          "product": "Echo Dot Max, Echo Studio",
+          "publisher": "Amazon",
+          "howUsed": "A later version of the language: two blue lights on the left and right widen as you speak louder, a light travels from the bottom to the top of the ring while thinking, and a light at the bottom pulses with the loudness of the reply.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "What all the color rings mean on your Amazon Echo, Echo Plus, and Echo Dot",
+          "url": "https://androidcentral.com/what-all-color-rings-mean-your-amazon-echo",
+          "product": "Echo, Echo Plus, Echo Dot",
+          "publisher": "Android Central",
+          "howUsed": "Explains that the cyan part of the blue ring points toward the person talking, that solid red means the mic is off, and that the white arc grows with volume until level 10 fills the ring and level 0 shows none.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Confused by Alexa's light rings on your Echo? Here's what the colors mean",
+          "url": "https://www.pcworld.com/article/578763/what-the-flashing-lights-on-your-amazon-echo-mean.html",
+          "product": "Echo smart speakers",
+          "publisher": "PCWorld",
+          "howUsed": "Describes the lighter blue segment facing the direction being listened to, and how to clear or answer the yellow, green, purple and orange states.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "whenToUse": [
+        "A voice device has no screen, or its screen is too far away to read",
+        "People must know at a glance whether a microphone is live",
+        "Several people talk to one device and need to see who it is hearing",
+        "A conversational UI needs a compact way to show listening, thinking and speaking"
+      ],
+      "whenNotToUse": [
+        "The message needs detail: light can say \"something is waiting\" but not what",
+        "You need more than about six states: colour codes are quickly forgotten",
+        "Users may be colour blind and there is no motion, sound or text to back the colour up",
+        "A normal progress bar or text status fits on screen"
+      ],
+      "controls": [
+        {
+          "input": "Tap the ring / Space",
+          "does": "Wake the assistant without the wake word; again while it speaks to interrupt"
+        },
+        {
+          "input": "Voice phrases or suggested phrase chips",
+          "does": "Say a request such as \"set a timer for ten minutes\""
+        },
+        {
+          "input": "Drag a person / Left-Right arrows",
+          "does": "Move the speaker around the room so the bright segment follows"
+        },
+        {
+          "input": "Mic button / M",
+          "does": "Turn the microphone off and on (solid red when off)"
+        },
+        {
+          "input": "Wheel / Up-Down arrows",
+          "does": "Change volume, shown as a white arc"
+        },
+        {
+          "input": "Escape",
+          "does": "Cancel the request"
+        }
+      ],
+      "simulates": "The far-field microphone array is simulated: requests arrive from hf voice events or tappable phrases, and direction comes from where the person token sits around the speaker. Loudness is synthesised.",
+      "differsFromSource": "Seen from above with movable people so direction can be tried by one user. Combines the older pointing segment with the newer loudness response, and adds captions that a screenless speaker does not have.",
+      "portingNotes": "Embedded: drive 12 to 24 addressable LEDs from one state machine at 60fps, with segment angle from beamformer direction-of-arrival, smoothed with a shortest-arc filter. Cut mic power in hardware when red is lit. iOS: AVAudioEngine tap for level plus a SwiftUI Canvas. Android: AudioRecord level plus Compose Canvas. Always pair with earcons and a haptic or text alternative.",
+      "tasks": [
+        "Ask for a ten minute timer from the sofa, then from the kitchen, and notice where the light points",
+        "Turn the microphone off, try to give a command, and work out why nothing happens",
+        "Interrupt a long answer part way through and ask something else",
+        "Find out what the pulsing yellow light means and clear it"
+      ],
+      "related": [],
+      "buildNotes": "Scenario: a top-down living room and kitchen, drawn in a few quiet lines (sofa, table, counter), with a round speaker in the middle at about 240px across. Two people tokens, Imani and Teo, sit around it and can be dragged on an orbit; the last one touched is the speaker. The wake word is fictional, for example \"Juniper\". A caption strip at the bottom shows what was heard and the reply, and doubles as the live region. RING: 24 LED cells on canvas or SVG with a soft glow, each cell with its own intensity eased separately so motion looks like light in diffuser plastic, not like a CSS spinner. STATE MACHINE: idle (dark), waking (all cells to base blue in about 120ms, then the bright segment slides by the shortest arc to the talker), listening (bright segment about 4 cells wide, widening with simulated loudness; if the person moves, it follows with about 150ms lag), end of speech (hold about 400ms of silence), thinking (segment releases its direction and light runs from bottom to top on both sides, meeting at the top; if it takes over about 4 seconds slow the motion and caption \"still looking\"), responding (pulse at the base that follows an irregular speech-like envelope, never a perfect sine), follow-up window (dim blue for about 5 seconds where no wake word is needed; one Amazon help page describes a ready-without-wake-word light), idle. BARGE-IN: a tap or phrase during responding must stop the reply within a frame or two and return to listening. This is the detail that makes it feel responsive. MIC OFF: solid red ring for a moment, then a steady red mic button; phrases are ignored and the caption stays silent except for a visual \"microphone is off\" on the button, so the user learns by seeing no blue. VOLUME: white arc grows clockwise from the bottom, 0 to 10, disappears 1.5 seconds after the last change and returns to the interrupted state. NOTIFICATION: a slow yellow swell every few seconds until \"what did I miss\" is asked. The demo should start with one waiting (a parcel left behind the blue gate). DO NOT DISTURB: brief purple after a reply. ERROR: a phrase it does not know gives two quick purple pulses and a useful caption with something to try. PHRASES: \"set a timer for ten minutes\" (reply, then a running timer chip), \"what did I miss\", \"is the back door locked\" (a slow one, to show thinking), \"tell me about the northern lights\" (a long answer worth interrupting), \"good night\" (lights plan plus DND). Timers should truly run. COLOURS: these hues carry meaning, so hard-coded light colours are fair, but keep every piece of text on tokens and add a tiny icon plus state word in the caption for colour-blind users. On light themes the ring needs a dark speaker body behind it so the glow reads. SOUND: off by default, optional short earcons on wake and end of speech. REDUCED MOTION: swap chases for steady fills and slow opacity changes. PREVIEW: loop wake, point left, think, answer, then wake from the right. FEEL TARGET: it turned to look at me.",
+      "created": "2026-12-28"
+    },
+    {
+      "id": "guided-cooking-scale-step",
+      "name": "Guided Cooking Step With Live Scale",
+      "origin": "sourced",
+      "summary": "Pour ingredients onto a live scale until they tick off, then turn the dial to start a step with heat and speed preset.",
+      "description": "A cooking appliance turns a recipe into a series of machine states. Each step shows a short instruction with tappable underlined parts: ingredients open a weighing screen, settings open a preset with time, temperature and speed loaded. The scale checks off an ingredient when its weight is reached, and nothing heats or spins until the cook turns the physical dial.",
+      "formFactors": [
+        "home",
+        "tablet"
+      ],
+      "category": "feedback-status",
+      "domains": [
+        "food",
+        "smart-home"
+      ],
+      "styles": [
+        "minimal",
+        "editorial"
+      ],
+      "interactions": [
+        "tap",
+        "long-press",
+        "rotate",
+        "keyboard"
+      ],
+      "aka": [
+        "guided cooking",
+        "smart cooker recipe",
+        "connected scale",
+        "recipe stepper",
+        "cook mode",
+        "smart kitchen appliance",
+        "tare scale"
+      ],
+      "tags": [
+        "hands-busy",
+        "sensor-driven",
+        "auto-check",
+        "physical-confirm",
+        "step-by-step",
+        "messy-hands"
+      ],
+      "sources": [
+        {
+          "title": "How to cook on Thermomix TM6",
+          "url": "https://cookidoo.thermomix.com/foundation/tutorials/en-US/courses/how-to-cook/cook-thermomix",
+          "product": "Thermomix TM6 with Cookidoo",
+          "publisher": "Vorwerk",
+          "howUsed": "Official tutorial. Recipe steps show underlined ingredients and settings. Tapping an ingredient opens the scale with the amount to add and a tare; tapping a setting opens the preset cooking screen; turning the speed dial starts cooking; a green arrow moves to the next step and the last step ends with Finish.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Should you buy the Thermomix TM7?",
+          "url": "https://www.choice.com.au/home-and-living/kitchen/all-in-one-kitchen-machines/articles/is-a-thermomix-really-worth-it",
+          "product": "Thermomix TM7 with Cookidoo",
+          "publisher": "CHOICE",
+          "howUsed": "Reports that when following a recipe the built-in scale senses when the right weight is in the bowl and ticks the ingredient off by itself, and warns that it cannot tell similar ingredients such as flour and sugar apart.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Thermomix TM6 review",
+          "url": "https://reviewed.com/cooking/features/thermomix-tm6-review",
+          "product": "Thermomix TM6",
+          "publisher": "Reviewed",
+          "howUsed": "The reviewer moved through recipes by tapping Next on the screen with little other effort, but found the built-in scale slower and less sensitive than a separate kitchen scale.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "whenToUse": [
+        "A physical process has a fixed order and the machine can sense progress",
+        "Hands are wet, floury or full and every saved tap counts",
+        "Starting the action has a safety cost, so a deliberate physical confirmation is right",
+        "Beginners need to succeed without understanding every setting"
+      ],
+      "whenNotToUse": [
+        "Experts improvise and would fight the sequence: give them manual mode",
+        "The sensor cannot tell what was added and a mistake would be dangerous, for example allergens",
+        "Steps can happen in any order or in parallel",
+        "The text is long-form reading rather than one action at a time"
+      ],
+      "controls": [
+        {
+          "input": "Hold the ingredient jar / hold Space",
+          "does": "Pour; hold longer for a faster flow, release to stop"
+        },
+        {
+          "input": "Tap the jar",
+          "does": "Add a small pinch"
+        },
+        {
+          "input": "T / Tare button",
+          "does": "Reset the scale to zero"
+        },
+        {
+          "input": "Turn the dial: wheel, drag or Up-Down arrows",
+          "does": "Start the preset step, change speed, or stop at zero"
+        },
+        {
+          "input": "Right arrow or Enter / Left arrow",
+          "does": "Next step / previous step"
+        }
+      ],
+      "simulates": "The bowl load cells are simulated by holding a jar to pour. The physical speed selector is an on-screen dial that also answers to the wheel and Up/Down.",
+      "differsFromSource": "Five short steps instead of a full recipe, time runs about 20 times faster while cooking, pouring is simulated with a press, and an over-pour helper that rescales the recipe is our addition.",
+      "portingNotes": "Embedded: filter the load cells (median plus a short low-pass) and tick only after the reading is stable within 1 to 2 g for about 600ms. Require a real rotary encoder or button for heat and blade start, with a lid interlock in firmware. Tablet companion: SwiftUI TabView or Compose HorizontalPager for steps with keep-screen-on, and Bluetooth weight scale service for a connected scale.",
+      "tasks": [
+        "Weigh 200 g of onion and get it to tick off without overshooting",
+        "Pour too much stock on purpose and see how the recipe copes",
+        "Start the simmering step, then lower the speed while it runs",
+        "Go back one step to check an ingredient, then return without losing the running timer"
+      ],
+      "related": [],
+      "buildNotes": "Scenario: smoky tomato and red lentil soup for four on a fictional machine called Copperpot. 800x480 landscape. STEPS: 1 weigh 200 g onion and 15 g garlic; 2 chop 5 seconds at speed 5; 3 weigh 30 g olive oil, then saute 3 minutes at 120 C on speed 1; 4 weigh 180 g red lentils, 400 g tomatoes and 600 g stock; 5 simmer 18 minutes at 100 C on speed 1, then Finish. Text is large (24px or more for the instruction) because it is read from a metre away. The step sentence contains underlined chips; tapping an ingredient chip opens the scale, tapping a setting chip opens the preset. A thin segmented progress strip shows all steps. SCALE: a wide bar or arc fills toward a target band, with a big live number and \"42 g to go\" so the cook counts down, not up. Hold the jar to pour: flow ramps over about 500ms, has slight noise, and after release 2 to 6 g still falls, so users learn to stop early. The number lags the pour by about 200ms and settles, like a real load cell. A tick appears when the weight is inside tolerance (about 3 percent or 2 g, whichever is larger) and has been stable for 600ms, never while still pouring; then the next ingredient slides in and the scale tares itself after a short pause. OVER-POUR: do not block. Offer \"Keep it\" and, for the main ingredient, \"Scale the rest to match\", which updates the later amounts and shows the changed numbers. The scale cannot know what was poured, so the ingredient name stays prominent. PRESET: three dials or tiles for time, temperature and speed, already filled in from the recipe, and a drawn physical selector with the prompt \"Turn to start\". It must need a turn, not a tap: that deliberate act is the core of the pattern. If the lid is off, turning shows a clear lid message and the dial springs back. Lid is a simple toggle. RUNNING: the timer counts down, temperature climbs from 20 C toward target with its own small gauge, the selector can change speed live, and turning to zero pauses and keeps the remaining time. Browsing other steps while it runs keeps a small running chip with the time left; tapping it returns. The next arrow becomes prominent only when the step is complete, but skipping early is allowed after a gentle confirm. End of a timed step: the screen pulses, a live region speaks, and an optional chime plays only if sound was enabled by a gesture. FINISH: a servings summary with what was really weighed. EDGE CASES: tare with weight in the bowl; lifting the bowl shows a negative or dashed reading; going back to a ticked ingredient shows it as done with an option to weigh again. PREVIEW: pour the lentils, tick, then turn the dial and start the simmer. TOUCH TARGETS 60px or more, with nothing important in the corners. FEEL TARGET: like a calm friend reading out the recipe while you pour, with real suspense in the last 20 grams.",
+      "created": "2026-12-28"
+    },
+    {
+      "id": "lamp-stacking-colour-wheel",
+      "name": "Lamp Stacking Colour Wheel",
+      "origin": "sourced",
+      "summary": "Drag lamp pins around one colour wheel, drop them on each other to stack, and move the whole stack as one light.",
+      "description": "Every lamp in a room is a pin on a shared colour wheel, so the wheel is both the picker and a map of the current mood. Dropping a pin on another stacks them. Tapping an empty spot seals the stack into one pin showing the number of lamps, which then moves as a unit; tapping a lamp in the group takes it back out.",
+      "formFactors": [
+        "phone",
+        "home"
+      ],
+      "category": "selection",
+      "domains": [
+        "smart-home"
+      ],
+      "styles": [
+        "playful",
+        "minimal"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "smart light colour picker",
+        "color picker",
+        "colour wheel",
+        "multi-light picker",
+        "light scene editor",
+        "pin grouping",
+        "hue saturation wheel"
+      ],
+      "tags": [
+        "direct-manipulation",
+        "multi-object",
+        "grouping",
+        "live-preview",
+        "scenes",
+        "colour"
+      ],
+      "viewport": {
+        "w": 390,
+        "h": 780
+      },
+      "sources": [
+        {
+          "title": "Philips Hue 4.1: Group lamps and control them together",
+          "url": "https://hueblog.com/2021/07/17/philips-hue-4-1-group-lamps-and-control-them-together/",
+          "product": "Philips Hue app 4.1",
+          "publisher": "Hueblog",
+          "howUsed": "Independent write-up of the behaviour: lamps dragged onto each other in the picker form a stack. After version 4.1, dragging that stack pulls out only the last lamp unless you first tap an empty part of the wheel, which turns it into a group pin with a lamp count that moves as one. Tapping a lamp in the group removes it. The author found the change frustrating until discovering the extra tap.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Philips Hue 3.0 Update: New Interface, New Scenes",
+          "url": "https://www.macrumors.com/2018/05/08/philips-hue-3-0-update-new-interface-new-scenes",
+          "product": "Philips Hue app 3.0",
+          "publisher": "MacRumors",
+          "howUsed": "Reports that the redesigned colour picker lets people group and ungroup the lights of a room and choose an exact colour or shade of white from the palette.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "whenToUse": [
+        "Several objects share one two-dimensional space such as colour, pan and depth, or tone",
+        "People care about the relation between items, for example two lamps slightly warmer than a third",
+        "Changes can be shown live on the real thing",
+        "Groups are temporary and made for the moment"
+      ],
+      "whenNotToUse": [
+        "More than about ten items: pins hide each other",
+        "An exact brand colour or colour temperature must be entered: add a numeric field",
+        "The user cannot see colour differences and there are no names or values",
+        "Groups should be permanent: use rooms or zones instead"
+      ],
+      "controls": [
+        {
+          "input": "Drag a pin",
+          "does": "Change that lamp or group colour live"
+        },
+        {
+          "input": "Drop a pin on another",
+          "does": "Stack the lamps"
+        },
+        {
+          "input": "Tap an empty part of the wheel",
+          "does": "Seal the open stack into one group pin with a count"
+        },
+        {
+          "input": "Tap a group pin, then a lamp",
+          "does": "Open the group and take that lamp out"
+        },
+        {
+          "input": "Tab, arrow keys",
+          "does": "Choose a pin and nudge its hue and saturation"
+        },
+        {
+          "input": "G / U",
+          "does": "Group with the nearest pin / ungroup"
+        },
+        {
+          "input": "Brightness slider",
+          "does": "Dim the selected lamp or group"
+        }
+      ],
+      "simulates": "",
+      "differsFromSource": "Adds a small room illustration that shows the light, a visible hint for the hidden seal tap, a way to fan a group open, and undo. The write-ups describe the confusion caused by the unhinted version, so ours treats that as the problem to solve.",
+      "portingNotes": "SwiftUI: Canvas or an angular plus radial gradient with DragGesture per pin and sensory feedback on snap. Compose: detectDragGestures with haptic feedback. Send lamp updates at no more than about 10 per second per lamp or as one group command, and interpolate on the lamp. Work in OKLCH or CIE xy and clamp to what each bulb can show.",
+      "tasks": [
+        "Make the floor lamp and the shelf strip the same colour and move them together to a warm orange",
+        "Take one lamp out of the group without disturbing the others",
+        "Dim only the reading lamp",
+        "Make a mess of the scene, then get back to where you started"
+      ],
+      "related": [],
+      "buildNotes": "Scenario: a living room called Attic Room with five lamps: Floor lamp, Reading lamp, Shelf strip, Paper lantern, Window globe. Evening scene named Late Record. LAYOUT: the top 35 percent is an original line-and-fill illustration of the room where each lamp throws a soft radial glow in its current colour and brightness, updated live while dragging. This is what makes the picker rewarding, so give it care: overlapping glows should mix (screen blending). Below is a colour wheel of about 330px with hue by angle and saturation by radius, pale and warm toward the centre. Under it are a brightness slider for the current selection, the selected lamp name with a colour name such as amber or dusty rose, and Undo. PINS: teardrop or round pins of 44px or more with a tiny original icon per lamp, filled with their colour and a double outline so they stay visible on any part of the wheel. On touch, lift the pin about 28px above the finger with a small loupe so the colour under it can be seen. DRAG: live and 1:1, clamped to the wheel edge (a pointer outside slides along the rim). STACKING: within about 26px of another pin, the target swells and the dragged pin snaps with a short spring; release makes an open stack, drawn as fanned cards with the last lamp on top. As in the source, dragging an OPEN stack pulls out the last lamp added. Tapping empty wheel seals it: the pins fold together and the icon flips to a count. A sealed group moves whole. Because the real write-up shows this hidden tap confuses people, show a quiet inline hint such as \"Tap the wheel to lock 2 together\" the moment an open stack appears, plus a visible Lock together button beside it for keyboard and screen reader users. OPENING A GROUP: tapping a sealed pin fans its lamps out in an arc around it; tapping one releases it, gliding to a free place about 50px away with its colour kept until it is dragged; tapping elsewhere folds the fan. A group left with one lamp becomes a normal pin. GROUP BRIGHTNESS: keep the ratio between lamps while dimming, and never drive one to zero by accident. UNDO: one step per drag, stack, seal or release, 20 levels, and Ctrl/Cmd+Z. EDGE CASES: dragging a group onto another group merges them; five lamps in one pin; pins that sit at almost the same colour without being grouped need a nudge apart so both can be grabbed; one lamp can be unreachable (Window globe switched off at the wall) and appears greyed at the side, with a reason. Offer three scene chips that animate all pins to new places over about 500ms, groups included. COLOURS: the wheel and lamp glows are real colours and are hard-coded by meaning; everything else uses tokens. A11Y: each pin is a two-axis slider with text like \"Floor lamp, amber, 62 percent saturation\"; name colours in words. PREVIEW: a pin glides over, stacks, seals, and the pair sweeps from blue to amber while the room follows. FEEL TARGET: like pushing coloured counters around a table while the room changes around you.",
+      "created": "2026-12-28"
+    },
+    {
+      "id": "eink-page-flip-pin",
+      "name": "E-ink Page Flip With Pinned Place",
+      "origin": "sourced",
+      "summary": "Skim ahead in an e-book by flips, chapters or a page grid while your real place stays pinned one tap away.",
+      "description": "The digital version of keeping a thumb in the book. Entering the mode shrinks the page and pins the place you were reading as a thumbnail at the side. You can step page by page, jump by chapter, slide along the location bar or zoom out to a grid, and either tap the pin to go back or tap the page in view to start reading there.",
+      "formFactors": [
+        "eink",
+        "tablet"
+      ],
+      "category": "navigation",
+      "domains": [
+        "education"
+      ],
+      "styles": [
+        "paper",
+        "minimal"
+      ],
+      "interactions": [
+        "swipe",
+        "tap",
+        "drag",
+        "keyboard"
+      ],
+      "aka": [
+        "page flip",
+        "book skimming",
+        "e-reader navigation",
+        "thumb in the book",
+        "page scrubber",
+        "page grid",
+        "peek and return",
+        "bookmark-free navigation"
+      ],
+      "tags": [
+        "reversible",
+        "keep-your-place",
+        "low-refresh",
+        "thumbnails",
+        "spatial-memory",
+        "reading"
+      ],
+      "sources": [
+        {
+          "title": "Navigating with Page Flip on Your Kindle Paperwhite",
+          "url": "https://dummies.com/article/technology/electronics/tablets-e-readers/kindles/navigating-with-page-flip-on-your-kindle-paperwhite-157119",
+          "product": "Kindle Paperwhite",
+          "publisher": "Dummies (Wiley)",
+          "howUsed": "Step-by-step for the e-ink device: swipe up from the bottom to open; arrowheads or swipes turn one page; a bottom pane shows chapter and location with chapter arrows and a draggable circle on a progress bar; tapping the previewed page goes there; the X returns to where you were reading.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Amazon announces Page Flip, a new way to hop, skim and jump through Kindle books",
+          "url": "https://press.aboutamazon.com/uk/2016/6/amazon-announces-page-flip-a-new-way-to-hop-skim-and-jump-through-kindle-books",
+          "product": "Kindle e-readers, Fire tablets and Kindle apps",
+          "publisher": "Amazon",
+          "howUsed": "Announcement of the redesigned version: the page being read is saved and pinned to the side automatically, one tap on it returns, and zooming out shows page thumbnails with pictures, highlights and real layout that follow font and margin settings.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Amazon made flipping through books on Kindles and tablets easier",
+          "url": "https://www.engadget.com/2016/06/28/amazon-kindle-pageflip",
+          "product": "Kindle e-readers and apps",
+          "publisher": "Engadget",
+          "howUsed": "Compares it to holding a thumb between pages. Notes that e-ink readers get a less detailed version because of refresh and touch limits, but still have the pin and the grid, plus buttons to jump between chapters.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "whenToUse": [
+        "People often leave their place for a moment to check a map, a table or an earlier scene",
+        "Exploration should be free of risk and never lose the starting point",
+        "The display is slow, so whole-page steps beat smooth scrolling",
+        "Content has a stable order and pages that can be recognised by shape"
+      ],
+      "whenNotToUse": [
+        "Content is an endless or live feed with no fixed positions",
+        "The document is a page or two long",
+        "Users want to find an exact word: give them search",
+        "Thumbnails would all look the same, for example unbroken plain text with no headings"
+      ],
+      "controls": [
+        {
+          "input": "Swipe up from the bottom / P",
+          "does": "Enter flip mode and pin the current page"
+        },
+        {
+          "input": "Swipe, side arrowheads, Left-Right arrows",
+          "does": "Move one page"
+        },
+        {
+          "input": "Chapter arrows / Shift + Left-Right",
+          "does": "Jump to the previous or next chapter"
+        },
+        {
+          "input": "Drag the circle on the location bar",
+          "does": "Skim by location"
+        },
+        {
+          "input": "Grid button / G",
+          "does": "Zoom out to nine pages, and back"
+        },
+        {
+          "input": "Tap the pinned page / Escape",
+          "does": "Return to where you were reading"
+        },
+        {
+          "input": "Tap the previewed page / Enter",
+          "does": "Start reading from here"
+        }
+      ],
+      "simulates": "The e-ink panel is imitated: 16 greys, no smooth animation, partial updates that leave faint ghosting, and an occasional full black flash that clears it.",
+      "differsFromSource": "Combines the older e-reader layout with the later pinned thumbnail. Uses a short original book, and adds an undo pin after a jump so the place you left is still reachable.",
+      "portingNotes": "E-ink Android (Boox, Kobo-class): use fast partial update (A2 or DU waveform) while flipping and one full GC16 refresh when settling. Pre-render thumbnails. On LCD tablets use UIPageViewController or Compose HorizontalPager with a shared element transition for the pinned page.",
+      "tasks": [
+        "Leave your page to find the island map, then get back to exactly where you were",
+        "Jump to the start of chapter five and start reading there",
+        "Use the grid to find the page that has a table on it",
+        "After jumping somewhere new, return to the page you came from"
+      ],
+      "related": [],
+      "buildNotes": "Scenario: write an original short novel in the public voice of a field journal, The Lamplighter of Skerry Nine, by a fictional author, about 48 pages over 7 chapters. Generate pages from a modest pool of original paragraphs so that thumbnails differ: chapter openers with a large drop cap, a hand-drawn SVG island map on page 9, a tide table on page 21, a letter set in italics on page 30, a highlighted passage on page 26. Start on page 27, mid-chapter. READING VIEW: a full serif page, margins, tiny footer with location and time left in chapter. Tap the right two thirds for next, the left edge for previous, and the top or bottom edge for tools. A small handle at the bottom edge helps mouse users find the swipe-up. FLIP MODE: the page shrinks to about 70 percent with a border, arrowheads sit at mid-height left and right, the bottom pane shows chapter title, location, chapter arrows and a location bar with chapter notches. A hollow circle marks where you are looking and a solid one marks where you were reading; the distance between them is the whole idea made visible. The pinned thumbnail appears at the lower left, or lower right when you have skimmed backwards, as the physical book would have it, with a label like \"Back to 27\". It stays put in every sub-view. GRID: nine thumbnails, 3x3, pages snapped in whole screens rather than scrolled; the page you were on is outlined; tapping a thumbnail brings that page up in the single preview, not straight into reading, so there is one clear commit step. COMMIT AND RETURN: tapping the preview commits and opens reading there; the pin then swaps to the old place and stays as a small tab for the next few page turns, so a mistaken commit is still reversible and a reader can toggle between two places. X, Escape or the pin return. E-INK FEEL: this is what sells it. Render in warm grey paper tones taken from tokens (background and text mixed), no colour, no opacity fades, no easing. Page changes swap in one or two discrete frames over 120 to 180ms: first a fast, slightly low-contrast version, then the settled one. Leave a faint ghost of the previous page (about 4 percent) that builds up over partial updates, then clear it with one inverted flash about every six turns and always on commit. While the bar circle is dragged, update only the page number and a rough block thumbnail at 6 to 8 frames a second, and render the real page when the finger rests for about 200ms. Do not smooth this out: the step-wise feel is the lesson. Touch feedback is an instant inversion of the button. Honour reduced motion by dropping the full flash and clearing ghosts silently. EDGE CASES: first and last page (arrowhead disappears), returning when already on the pinned page (pin hides), changing text size in flip mode (one Aa button with three sizes) reflows the thumbnails and keeps the pinned place by position in the text, not page number. KEYBOARD: focus must be clear in greyscale, so use thick outlines and inversion. A11Y: announce \"Page 9 of 48, chapter 2, map of Skerry Nine. Your place is kept at page 27\". PREVIEW: enter flip mode, skim back to the map, tap the pin, loop slowly. FEEL TARGET: a thumb in the pages, unhurried but never lost.",
+      "created": "2026-12-28"
+    },
+    {
+      "id": "two-finger-hold-pen-eraser",
+      "name": "Two-Finger Hold Pen Eraser and Star Marks",
+      "origin": "sourced",
+      "summary": "Write with the pen, rest two fingers to turn it into an eraser, lift to write again, and draw a star to index a page.",
+      "description": "An e-paper notebook where the non-writing hand changes what the pen does. While two fingers rest on the page the pen circles ink to erase it, and lifting them restores the previous tool with no trip to the toolbar. A five-pointed star drawn in one stroke is recognised, tidied into a symbol and listed in an index that jumps back to the page.",
+      "formFactors": [
+        "eink",
+        "tablet"
+      ],
+      "category": "gesture",
+      "domains": [
+        "productivity",
+        "education"
+      ],
+      "styles": [
+        "paper",
+        "minimal"
+      ],
+      "interactions": [
+        "stylus",
+        "long-press",
+        "drag",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "gesture eraser",
+        "quasimode eraser",
+        "two-hand pen input",
+        "lasso erase",
+        "e-ink notebook",
+        "digital paper",
+        "star recognition",
+        "handwriting tags",
+        "bimanual input"
+      ],
+      "tags": [
+        "bimanual",
+        "quasimode",
+        "no-toolbar",
+        "recognition",
+        "note-taking",
+        "low-latency-ink"
+      ],
+      "sources": [
+        {
+          "title": "Two-Finger Gesture Eraser/Lasso",
+          "url": "https://support.supernote.com/en_US/gesture-eraser",
+          "product": "Supernote e-ink notebooks",
+          "publisher": "Ratta (Supernote)",
+          "howUsed": "Official instructions: hold two fingers of the free hand on the screen, circle handwriting with the pen to erase it, lift the fingers to return to the previous tool. Fingers go down before the pen, about 18 to 55 mm apart and within 200 ms of each other, and should stay still. The corners on the free-hand side always work. Settings choose between eraser and lasso.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Using Titles, Keywords and Stars",
+          "url": "https://support.supernote.com/1759244-using-titles-keywords-and-stars",
+          "product": "Supernote e-ink notebooks",
+          "publisher": "Ratta (Supernote)",
+          "howUsed": "A star drawn in one stroke turns into a clean digital star. Stars, headings and keywords (made by lassoing handwriting) are listed in a navigation window with their pages, can be tapped or searched to jump to them, and are removed from that list.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "whenToUse": [
+        "One tool is used most of the time and another is needed for a second or two",
+        "Both hands are free and the device lies flat or is held by the other hand",
+        "Screen refresh is slow, so opening toolbars is costly",
+        "People want to tag handwritten notes without breaking the flow of writing"
+      ],
+      "whenNotToUse": [
+        "The device is used one-handed or while standing",
+        "Users may have only one hand available and no toolbar alternative exists",
+        "A light palm rest could trigger the mode and destroy work",
+        "The gesture cannot be taught: it is invisible until somebody shows it"
+      ],
+      "controls": [
+        {
+          "input": "Pen, mouse or one finger drag",
+          "does": "Write"
+        },
+        {
+          "input": "Rest two fingers, or hold the corner pad, or hold E",
+          "does": "Turn the pen into a circling eraser while held"
+        },
+        {
+          "input": "Draw a five-pointed star in one stroke",
+          "does": "Create a star mark and add it to the index"
+        },
+        {
+          "input": "Star index button / S",
+          "does": "List starred pages; choose one to jump"
+        },
+        {
+          "input": "Left / Right arrows",
+          "does": "Previous / next page"
+        },
+        {
+          "input": "Ctrl or Cmd + Z",
+          "does": "Undo, including erased ink"
+        }
+      ],
+      "simulates": "The pen is any pointer: a real stylus uses pressure, a mouse uses speed for line width. The two-finger hold works with real touch; with a mouse, hold the E key or press the on-screen corner pad, which latches when clicked.",
+      "differsFromSource": "Adds a latching corner pad and a held key so the idea works with a mouse or one hand, shows a small sign that the mode is active, and lets erasing and star removal be undone, which the source says it cannot do for stars.",
+      "portingNotes": "iPadOS: PencilKit with a two-finger UILongPressGestureRecognizer (allowedTouchTypes direct) that swaps PKCanvasView.tool. Android: split MotionEvent by TOOL_TYPE_STYLUS and TOOL_TYPE_FINGER and use the low-latency front-buffer ink library; on e-ink use the vendor raw drawing layer. Star recognition: the $1 Unistroke recogniser plus a count of five corners and self-crossings.",
+      "tasks": [
+        "Write a short word, erase only its last letter, then carry on writing without touching a toolbar",
+        "Star an important line, go to another page, and come back using the star index",
+        "Erase something by mistake and get it back",
+        "Draw a badly shaped star and see whether it is taken as ink or as a mark"
+      ],
+      "related": [],
+      "buildNotes": "Scenario: the notebook of a community theatre stage manager for a fictional play, The Salt Orchard. Three pages already hold original vector handwriting: page 1 a cue list, page 2 a prop table sketch with a small stage plan, page 3 rehearsal notes. Page 2 already has one star. Store all ink as strokes (point arrays with width) so it can be erased and undone. Make the seeded handwriting by hand as simple polylines or a small single-line stroke alphabet, not a font. LAYOUT 600x800: faint ruled or dotted paper, a very slim top bar (page title, star index, undo, page number), and a corner pad at the lower left of about 88px with two fingertip outlines. The pad is both the teaching aid and the mouse and one-hand route: press and hold for the momentary mode, click once to latch, click again to release. INK: draw at once on pointerdown and use coalesced events; width from pressure or speed; crisp near-black on paper from tokens. Ink must never lag, even though everything else imitates slow e-paper: that contrast is what makes such devices pleasant. TWO-FINGER HOLD: accept two touch pointers that land within about 200ms of each other, 60 to 260 CSS px apart, hold still within about 12px for about 120ms, and with no pen down. Then show a small sign near the fingers (\"erasing\") and change the pen cursor to a dashed loop. The fingers may land anywhere on the free-hand side; the corner always works. Extra touches or movement before activation cancel, so a palm does nothing. After activation, small finger drift is ignored. If only one finger lifts, keep the mode; when both lift, return to writing even if the erase loop is still being drawn, and finish that loop first. ERASE BY CIRCLING: the pen draws a dashed loop; on release close it and remove strokes that are mostly inside (60 percent or more of their points), so the loop does not need care. Preview by lightening the affected strokes while the loop is drawn. Remove in one step with a brief grey flash of just that rectangle, like a partial refresh. A loop that catches nothing vanishes silently. A tap while in erase mode removes the single nearest stroke. STAR: on every finished stroke in write mode test for a one-stroke pentagram: closed ends (gap under 25 percent of size), about five sharp corners, turning in a constant direction with total turning near 720 degrees, five self-crossings, size 24 to 160px. On a match, wait about 250ms, then swap the ink for a tidy solid star of the same size and place, and add it to the index with a small count bump. Near misses stay as ink and, only after two near misses, one hint appears: \"Draw the star without lifting the pen\". One undo turns the star back into the raw ink, which makes a false match harmless. INDEX: a sheet listing starred pages with a cropped mini rendering of the area round each star; tapping one jumps to the page and outlines the star for a second; a remove button is offered and can be undone. Empty state: explain how to draw one, with a slow looping pen path. KEYBOARD: holding E or the latched pad plus pointer is the main route; also give a keyboard path to erase, by moving through strokes with brackets and pressing Delete, and to add a star at the selected line. E-INK LOOK: greyscale from tokens, panels appear in one or two frames without easing, light ghosting after closing a sheet that clears on the next page turn. Stop the browser from scrolling or zooming on the canvas (touch-action none). PREVIEW: a pen path writes a word, two fingertip marks appear, a loop removes it, the marks lift, and a star is drawn and snaps tidy. FEEL TARGET: the hands divide the work, and after a minute the toolbar is forgotten.",
+      "created": "2026-12-28"
+    }
+  ]
+}

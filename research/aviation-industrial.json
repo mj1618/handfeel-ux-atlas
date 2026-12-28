@@ -1,0 +1,743 @@
+{
+  "territory": "aviation-industrial",
+  "candidates": [
+    {
+      "origin": "sourced",
+      "id": "push-pull-mode-knob",
+      "name": "Push-Pull Mode Knob",
+      "summary": "Turn a knob to dial a target, pull it to take control, push it to hand control back to the computer.",
+      "description": "Airliner autopilot knobs carry two meanings on one control: turning sets a number, while pushing or pulling decides who owns it. In managed mode the window shows three dashes and a dot; in selected mode it shows your number and no dot. Turning while managed only pre-selects a value, which reverts to dashes after a timeout unless you pull.",
+      "formFactors": [
+        "panel",
+        "desktop"
+      ],
+      "category": "input",
+      "domains": [
+        "aviation"
+      ],
+      "styles": [
+        "skeuomorphic",
+        "industrial",
+        "dense-pro"
+      ],
+      "interactions": [
+        "rotate",
+        "tap",
+        "drag",
+        "scroll",
+        "keyboard"
+      ],
+      "aka": [
+        "autopilot knob",
+        "FCU",
+        "flight control unit",
+        "managed vs selected mode",
+        "push to manage pull to select",
+        "glareshield panel",
+        "mode control panel",
+        "dual-concentric knob"
+      ],
+      "tags": [
+        "mode ownership",
+        "preselect",
+        "automation handover",
+        "timeout",
+        "rotary",
+        "authority"
+      ],
+      "viewport": {
+        "w": 1100,
+        "h": 440
+      },
+      "sources": [
+        {
+          "title": "Flight Control Unit",
+          "url": "https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/glareshield/fcu/",
+          "product": "A32NX (simulated Airbus A320 flight control unit)",
+          "publisher": "FlyByWire Simulations",
+          "howUsed": "Four glareshield knobs (speed, heading, altitude, vertical speed) share one rule: push gives that axis to the flight management system, pull uses the crew's value, turn changes the value. Managed windows show dashes plus a dot. A value turned in without pulling stays visible 45 s for heading and vertical speed, 10 s for speed. Altitude never dashes, and its outer ring switches between 100 and 1000 ft steps.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Two-part click targets replace a physical axial push and pull. The aircraft model is a simple lag, there is no flight plan editor, and most side buttons (LOC, APPR, EXPED, metric) are left out.",
+      "whenToUse": [
+        "A value can be owned by either automation or a person and the owner must be obvious",
+        "Expert users operate it repeatedly and benefit from one rule across several axes",
+        "People need to prepare a value before committing to it"
+      ],
+      "whenNotToUse": [
+        "First-time or occasional users: push versus pull has to be taught",
+        "Simple settings with no automated owner",
+        "Touch-only surfaces where axial push and pull have no physical feel, unless explicit buttons are added"
+      ],
+      "a11y": "Target behaviour: each knob is role=spinbutton with aria-valuetext such as 'Heading 240 degrees, pre-selected, managed mode active'; push and pull are also real buttons; mode changes are announced politely. Digits step once per keypress so no fine motor rotation is needed.",
+      "controls": [
+        {
+          "input": "Drag around knob / wheel / Up-Down",
+          "does": "Turn the focused knob one detent"
+        },
+        {
+          "input": "Shift + wheel, PageUp-PageDown",
+          "does": "Turn ten detents"
+        },
+        {
+          "input": "Enter, or click PULL",
+          "does": "Pull: fly the number you dialled (selected)"
+        },
+        {
+          "input": "Escape, or click PUSH",
+          "does": "Push: hand the axis back to the flight plan (managed)"
+        },
+        {
+          "input": "Click outer ring / x on the ALT knob",
+          "does": "Switch altitude step between 100 and 1000 ft"
+        },
+        {
+          "input": "Left-Right",
+          "does": "Move between knobs"
+        }
+      ],
+      "simulates": "Rotary knob = wheel, circular drag and Up/Down. Axial push and pull = split cap buttons and Escape/Enter, with a 3 px shadow and scale shift so the cap visibly sinks or rises.",
+      "portingNotes": "Physical: rotary encoder with separate push and pull contacts. SwiftUI: custom rotary DragGesture plus accessibilityAdjustableAction, with sensoryFeedback per detent. Compose: pointerInput rotation plus semantics progressBarRangeInfo. Keep the state machine (managed, preselected, selected) separate from the knob view.",
+      "tasks": [
+        "Pre-select heading 240 without changing where the aircraft is going, then make it fly that heading",
+        "Hand heading back to the flight plan and confirm from the window that the computer owns it",
+        "Dial a speed, wait without pulling, and explain what happened to your number",
+        "Climb to 24,000 ft in as few inputs as possible using the altitude step ring"
+      ],
+      "related": [
+        "azimuth-thrust-setpoint",
+        "moving-analog-indicator-bank"
+      ],
+      "buildNotes": "Scenario: fictional flight NORTHLINE 418 cruising FL180 toward waypoint TARVO, fictional aircraft type. Layout is a wide glareshield strip: four windows (SPD, HDG, ALT, V/S) above four knobs, and a slim strip on top with a mini readout of actual speed, heading tape and altitude plus a mode line, so consequences are visible. State machine per knob: MANAGED (three dashes and a filled dot) -> turn -> PRESELECT (digits shown, dot STILL lit because the computer still owns it) -> pull -> SELECTED (digits, no dot) -> push -> MANAGED. Preselect starts from the present actual value, not zero, and every detent restarts the timer: 10 s for SPD, 45 s for HDG and V/S. Show the remaining time as a very thin line under the digits (our addition) that only gets noticeable in the last third. ALT is the deliberate exception: always digits, dot only when managed. V/S pushed means level off at once: the window reads 0 and the mode line says V/S 0. Ranges: SPD 100-399 kt step 1, HDG 0-359 wrapping step 1, ALT 100-49,000 ft step 100 or 1000 through the outer ring, V/S -6000 to +6000 ft/min step 100. The page used as source confirms these ranges and timeouts. Simulated response: heading turns at about 3 deg/s by the shorter way, speed 1 kt/s, altitude follows V/S; run at 2x so it is watchable. Pushing HDG steers back to the plan heading (e.g. 087). Edge cases: pushing HDG when no plan leg exists (offer a small DIRECT/DISCO toggle in the mini strip) must be refused with a brief window flash and an announcement, not silently ignored; wrap 359 to 0 both ways; clamp hard at limits with a tiny bump. Feel: detents are everything. Use 15 degrees of drag per detent with accumulated angle, a crisp 60 ms tick rotation, no inertia, and digits that change on the same frame. Fast wheel spins accelerate to 5 per detent. Push: cap scales to .97 with its shadow collapsed for 120 ms; pull: rises 1.03 with a longer shadow. Knob shapes should differ by axis (ribbed, notched, ringed) for recognition by silhouette. Mode text is drawn, not copied. Optional soft detent click only after a user gesture and off by default. Preview loop: heading window dashes, turns to 240, waits, pulls, dot goes out, heading tape swings, then push returns to dashes.",
+      "created": "2026-12-28"
+    },
+    {
+      "origin": "sourced",
+      "id": "braking-curve-speed-dial",
+      "name": "Braking Curve Speed Dial",
+      "summary": "Drive a train by a dial whose rim shows the allowed speed shrinking ahead of a stop, and brake before it bites.",
+      "description": "The European cab-signalling speedometer wraps a coloured band around the dial that is the legal speed envelope at this instant. As a slower target nears, the band goes from grey to white to yellow and its end slides down. Drift past it and the band and needle turn orange, then red as the system brakes for you.",
+      "formFactors": [
+        "panel"
+      ],
+      "category": "feedback-status",
+      "domains": [
+        "logistics"
+      ],
+      "styles": [
+        "industrial",
+        "dense-pro",
+        "hud"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "keyboard",
+        "glance"
+      ],
+      "aka": [
+        "ETCS DMI",
+        "driver machine interface",
+        "circular speed gauge",
+        "CSG",
+        "cab signalling",
+        "speed supervision",
+        "ERTMS",
+        "train speedometer",
+        "permitted speed arc"
+      ],
+      "tags": [
+        "rail",
+        "envelope",
+        "escalation",
+        "second chance",
+        "automatic intervention",
+        "target distance"
+      ],
+      "viewport": {
+        "w": 1000,
+        "h": 720
+      },
+      "sources": [
+        {
+          "title": "ETCS control elements (CNT)",
+          "url": "https://www.era.europa.eu/assets/driver-manual/content/CNT.html",
+          "product": "ETCS Driver Machine Interface",
+          "publisher": "European Union Agency for Railways (ERA)",
+          "howUsed": "Speed area with pointer, digital speed, target speed, target distance bar and a circular speed gauge. Grey below the permitted speed, white between target and permitted speed when a target is known, yellow when braking for it is needed, orange once permitted speed is exceeded, red when the brake intervention limit is passed and the on-board unit commands the brake. Distinct information and warning sounds go with the steps.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Introduction to ETCS Braking Curves",
+          "url": "https://www.era.europa.eu/system/files/2022-11/Introduction%20to%20ETCS%20braking%20curves.pdf",
+          "product": "ETCS braking curves",
+          "publisher": "European Union Agency for Railways (ERA)",
+          "howUsed": "Explains the ordered supervision limits behind the dial: indication, permitted speed, warning, service brake intervention and emergency brake intervention, and the idea of giving the driver a second chance to brake before the system takes over.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Uses one constant-deceleration curve rather than full train data and national values, a compressed route, a single combined traction and brake lever, and a reduced planning strip. No text-message, mode or level areas. Not suitable for training.",
+      "whenToUse": [
+        "A limit changes over time or distance and people must stay close to it without crossing",
+        "The system will intervene, and should warn in clear steps first",
+        "The current value and the allowed range must be read together in a glance"
+      ],
+      "whenNotToUse": [
+        "Fixed limits, where a plain marked gauge is enough",
+        "Contexts with no automatic intervention: red would promise protection that is not there",
+        "Users who cannot act on the value"
+      ],
+      "a11y": "Target behaviour: supervision state is also written as a word next to the speed and announced on change only; the lever is a role=slider with notch names; sounds are optional and duplicated by text. Band thickness grows in overspeed so state does not depend on hue.",
+      "controls": [
+        {
+          "input": "Drag lever / Up-Down",
+          "does": "Move through notches P4 to P1, coast, B1 to B5"
+        },
+        {
+          "input": "Space or centre notch",
+          "does": "Coast"
+        },
+        {
+          "input": "b",
+          "does": "Full service brake"
+        },
+        {
+          "input": "Enter / tap Acknowledge",
+          "does": "Release the automatic brake once speed is back under the limit"
+        },
+        {
+          "input": "s",
+          "does": "Sound on or off"
+        },
+        {
+          "input": "r",
+          "does": "Restart the run"
+        }
+      ],
+      "simulates": "A combined traction and brake lever becomes a vertical slider with detents. Cab tones are synthesised with Web Audio, off until switched on.",
+      "portingNotes": "Canvas or SVG arc in any stack. SwiftUI: Canvas with trimmed arcs; Compose: drawArc. Keep the supervision limit calculation in a pure function (speed, distance to target, target speed) returning permitted, warning and intervention speeds, driven by a fixed time step.",
+      "tasks": [
+        "Run from Aldmere to the 60 km/h curve without the dial ever turning orange",
+        "Deliberately ignore the yellow band and describe each escalation step",
+        "After an automatic brake, get the train moving again",
+        "Stop within 20 m of the platform marker without intervention"
+      ],
+      "related": [
+        "moving-analog-indicator-bank",
+        "swath-lightbar-steering"
+      ],
+      "buildNotes": "Scenario: regional train 2C61, Aldmere to Vessby Harbour, fictional places. Screen: left, a vertical target distance bar with the metres above it; centre, the big dial 0-180 km/h with a digital speed in the needle hub; right, a planning strip looking 2-4 km ahead with stepped speed profile, gradient blocks and target line; far right or bottom, the lever. Route in compressed distance: line speed 140, then a 60 km/h curve at 2.2 km, back to 120, then a stop at 5.5 km. Logic: permitted speed P(d) = min(line speed, sqrt(vt^2 + 2*a*d)) with a = 0.8 m/s2 in SI units, giving about 770 m from 140 to 60 km/h. Suggested demo margins, not taken from the specification: warning at P+4 km/h, intervention at P+8, indication about 8 s before P starts to fall. States: (1) no target: band and pointer grey from 0 to P. (2) target known, no braking yet: grey 0 to target speed, white target to P. (3) indication reached: that second segment becomes yellow and P starts sliding down in real time; one info tone. (4) v > P: a thicker orange segment from P to the intervention speed, orange pointer, one short tone; past the warning speed the warning tone repeats. (5) v > intervention: segment and pointer red, brake symbol appears, lever is overridden and slides to full brake by itself; brake releases only after v < P and the driver acknowledges. These colours carry meaning set by the source, so keep the hues recognisable but tune them for contrast; the grey and white need outlines in light themes. Train physics: traction up to 0.5 m/s2 fading with speed, brake notches 0.2 to 1.0 m/s2, with 1.2 s first-order lag on brake build-up. That lag is the heart of the feel: braking at the moment you see orange must be slightly too late at high speed and fine if you act on yellow. Run at real time with a 2x option. Dial scale: give 0-100 more arc than the upper range so the critical region reads easily. Pointer moves with no easing beyond the physics; band end moves continuously, never in steps. The distance bar can be log-like below 1000 m. Edge cases: speed exactly at P is not overspeed; add 0.5 km/h hysteresis so orange does not flicker; standing still past the stop marker shows an overrun message. End of run card: count of warnings, interventions, stopping error in metres. Preview loop: approach at 140, band goes white then yellow and slides down with the needle riding just beneath it, one brief orange blip, then back.",
+      "created": "2026-12-28"
+    },
+    {
+      "origin": "sourced",
+      "id": "azimuth-thrust-setpoint",
+      "name": "Azimuth Thrust Setpoint",
+      "summary": "Swing a ship thruster to any bearing and set its power, then watch the real thruster catch up with your order.",
+      "description": "A rotating thruster has two values, direction and thrust, drawn as one figure: a power bar that pivots inside a compass ring. Orders are separate markers on the same scales. While you drag, the marker is highlighted; when the machinery arrives within a small deadband, marker and value settle into a quiet matched state.",
+      "formFactors": [
+        "panel",
+        "tablet"
+      ],
+      "category": "controls",
+      "domains": [
+        "marine"
+      ],
+      "styles": [
+        "industrial",
+        "minimal",
+        "dense-pro"
+      ],
+      "interactions": [
+        "drag",
+        "rotate",
+        "tap",
+        "scroll",
+        "keyboard"
+      ],
+      "aka": [
+        "azimuth thruster control",
+        "azipod lever",
+        "polar setpoint control",
+        "commanded vs actual",
+        "setpoint marker",
+        "vector joystick",
+        "dynamic positioning thruster"
+      ],
+      "tags": [
+        "setpoint",
+        "actual vs ordered",
+        "deadband",
+        "polar input",
+        "advice zones",
+        "two-step confirm"
+      ],
+      "viewport": {
+        "w": 1000,
+        "h": 720
+      },
+      "sources": [
+        {
+          "title": "Azimuth Thruster (component documentation)",
+          "url": "https://openbridge-storybook.web.app/iframe.html?viewMode=docs&id=instruments-azimuth-thruster--docs",
+          "product": "OpenBridge Web Components",
+          "publisher": "OpenBridge / Ocean Industries Concept Lab",
+          "howUsed": "Published instrument that draws angle on a ring and thrust, -100 to 100 percent, on a bar rotated inside it, each with its own setpoint marker. Supports advice and caution ranges on both scales, a touching state, in-command and not-in-command priority, plus loading and off states.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Setpoint system notes",
+          "url": "https://github.com/Ocean-Industries-Concept-Lab/openbridge-webcomponents/blob/develop/docs/agents/setpoint.md",
+          "product": "OpenBridge Web Components",
+          "publisher": "Ocean Industries Concept Lab",
+          "howUsed": "Describes marker states shared by all instruments: different from value, equal within a deadband, zero, and focus while the operator adjusts. A confirmed change animates over 300 ms by default and rotation takes the shorter path.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "The source is a display instrument fed by external data. This demo adds direct dragging of the markers, a simulated steering gear and motor, a small vessel view and a take-command handover. Geometry and icons are our own.",
+      "whenToUse": [
+        "A slow physical system follows an order and both must be visible",
+        "Direction and magnitude belong together as one decision",
+        "Several operator stations can hold command and only one may act"
+      ],
+      "whenNotToUse": [
+        "Instant-response settings, where showing order and actual is noise",
+        "Exact numeric entry is the main job",
+        "Very small screens: the two markers need room to separate"
+      ],
+      "a11y": "Target behaviour: bearing and thrust are two role=slider elements with value text giving ordered and actual; arrival is announced once per order; advice zones have hatching and a text label. A fine-step keyboard path covers everything the drag does.",
+      "controls": [
+        {
+          "input": "Drag the ring marker",
+          "does": "Order a new bearing"
+        },
+        {
+          "input": "Drag the bar marker",
+          "does": "Order thrust, negative is reverse"
+        },
+        {
+          "input": "Left-Right",
+          "does": "Bearing 1 degree, Shift 10 degrees"
+        },
+        {
+          "input": "Up-Down / wheel",
+          "does": "Thrust 1 percent, Shift 10 percent"
+        },
+        {
+          "input": "Enter / Escape",
+          "does": "Confirm or discard a pending order in two-step mode"
+        },
+        {
+          "input": "Space",
+          "does": "Zero thrust now"
+        },
+        {
+          "input": "c",
+          "does": "Take or release command"
+        }
+      ],
+      "simulates": "A physical azimuth lever (rotate the body, tilt the handle) is split into a ring drag for direction and a bar drag for power; wheel stands in for the handle.",
+      "portingNotes": "SwiftUI: Canvas plus two DragGestures with angle from atan2; Compose: pointerInput with drawWithCache. In production treat the ordered value as sent only after the controller echoes it. Keep angles unbounded internally so animation never goes the long way round.",
+      "tasks": [
+        "Order the thruster to 270 degrees at 40 percent and tell when it has actually got there",
+        "Move from 350 to 010 degrees and check it takes the short way",
+        "Set thrust inside the advised zone and avoid the caution zone",
+        "Try to adjust while another station has command, then take command properly"
+      ],
+      "related": [
+        "push-pull-mode-knob",
+        "manual-docking-hud"
+      ],
+      "buildNotes": "Scenario: the fictional harbour ferry MV Tern Sound holding off berth 4 in a 14 kt crosswind; Port and Starboard thrusters exist, the demo controls one large instrument with a small top-view hull drifting beside it so orders have a consequence. Main instrument: outer ring with ticks every 30 degrees and 0 at the bow, a triangular marker outside the ring for ordered angle and a notch for actual angle; inside, a rounded bar pivoted at the centre and rotated to the ACTUAL angle, filled from its midpoint towards the front for positive thrust and backwards for negative, with the ordered thrust marker riding its edge. Large text readouts below: ordered small, actual large, each pair aligned. Dynamics: steering 12 deg/s with short ease in and out, thrust 15 percent/s, both visibly slow. Deadbands from the source: 2 degrees for angle, 1 percent for thrust. Marker states: different (full-size, accent), focus while touching (slightly larger, pushed outward, outlined), equal (shrinks to about 80 percent, turns quiet), zero. While the user is touching, never show the equal state even if the values cross, or the marker flickers mid-drag. Angle handling: accumulate unwrapped angle, shortest path both for actual motion and animation. Two-step mode toggle: dragging creates a second preview marker while the old one dims to 75 percent; Confirm animates the change over 300 ms; Escape sends it back. Advice ranges on ring and bar: one advised zone (plain outline, turns filled when the value is in it) and one caution zone (hatched), with a caption such as 'wash towards quay'. Not in command: all colour drops to neutral, markers ignore drags, and an attempt gives a small shake of the command badge and the text 'Bridge wing has command'; taking command needs a 700 ms hold and starts from the current actual values so the ship never jumps. That bumpless transfer is worth getting right. Drag feel: ring uses relative angle from the grab point so it never leaps to the finger, light snapping at 15 degree multiples only within 1.5 degrees, bar drag projected onto the rotated axis even while it is turning. Hit areas at least 48 px though markers look small. Space zeroes thrust order but not bearing. Edge cases: grabbing thrust marker near the centre at 0 percent, crossing zero should catch lightly at 0 within 2 percent. Preview loop: order jumps to 60 degrees at 55 percent, bar swings and fills, marker settles, hull slides toward the berth.",
+      "created": "2026-12-28"
+    },
+    {
+      "origin": "sourced",
+      "id": "moving-analog-indicator-bank",
+      "name": "Moving Analog Indicator Bank",
+      "summary": "Scan a row of grey process bars and spot the one drifting out of its normal band before the alarm goes off.",
+      "description": "Each reading is a pointer moving along a small vertical bar that already shows the desired band, alarm ranges and interlocks. In normal running everything is grey and pointers line up inside their bands. Colour appears only for a problem, together with a shape and number for priority, so the odd one out is obvious without reading a digit.",
+      "formFactors": [
+        "panel",
+        "desktop",
+        "tablet"
+      ],
+      "category": "data-viz",
+      "domains": [
+        "industrial",
+        "energy"
+      ],
+      "styles": [
+        "dense-pro",
+        "minimal",
+        "industrial"
+      ],
+      "interactions": [
+        "glance",
+        "tap",
+        "hover",
+        "drag",
+        "keyboard"
+      ],
+      "aka": [
+        "MAI",
+        "moving analog indicator",
+        "high performance HMI",
+        "ISA-101",
+        "SCADA gauge",
+        "situational awareness display",
+        "grey scale HMI",
+        "bullet gauge",
+        "process bar with alarm limits"
+      ],
+      "tags": [
+        "situational awareness",
+        "management by exception",
+        "alarm priority",
+        "setpoint",
+        "normal band",
+        "grayscale"
+      ],
+      "viewport": {
+        "w": 1200,
+        "h": 700
+      },
+      "sources": [
+        {
+          "title": "Perspective - Moving Analog Indicator",
+          "url": "https://docs.inductiveautomation.com/docs/8.3/appendix/components/perspective-components/perspective-display-palette/perspective-moving-analog-indicator",
+          "product": "Ignition 8.3 Perspective",
+          "publisher": "Inductive Automation",
+          "howUsed": "Configurable process component: an arrow for the current value points at a segmented bar with desired range, low and high alarm levels and interlock ranges, plus a setpoint marker. An alarm range can change colour once the value is inside it. Works vertically or horizontally.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "High Performance HMI Techniques",
+          "url": "https://docs.inductiveautomation.com/docs/8.1/ignition-modules/vision/common-tasks-in-vision/high-performance-hmitechniques",
+          "product": "Ignition 8.1 Vision",
+          "publisher": "Inductive Automation",
+          "howUsed": "Recommends mostly grey operator screens where colour is reserved for abnormal states, combining moving analog indicators, sparklines and radar charts. Alarm indicators pair colour with a distinct shape and priority number, placed near the affected equipment.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Adds a live simulated plant, a numbers-only comparison mode, setpoint dragging and an early drift cue. Alarm handling is reduced to acknowledge; no shelving, historian or tag binding.",
+      "whenToUse": [
+        "Many readings must be judged as normal or not in a few seconds",
+        "Every reading has known good, alarm and trip limits",
+        "Operators monitor for hours and need calm screens"
+      ],
+      "whenNotToUse": [
+        "Limits are unknown or change without meaning",
+        "The exact number is what matters, such as billing or lab reporting",
+        "A public dashboard that needs explanation more than speed"
+      ],
+      "a11y": "Target behaviour: each indicator has role=meter with value text like '78.4 degrees, above desired band, no alarm'; new alarms go to a live region with priority first; priority shapes differ so nothing relies on hue. The bank is a roving-tabindex group.",
+      "controls": [
+        {
+          "input": "Click / Enter on an indicator",
+          "does": "Open its trend, limits and controls below the bank"
+        },
+        {
+          "input": "Left-Right",
+          "does": "Move between indicators"
+        },
+        {
+          "input": "Drag setpoint marker / Up-Down",
+          "does": "Change the setpoint of the open loop"
+        },
+        {
+          "input": "a",
+          "does": "Acknowledge the highest priority alarm"
+        },
+        {
+          "input": "n",
+          "does": "Swap between bars and numbers-only view"
+        },
+        {
+          "input": "d",
+          "does": "Inject a disturbance"
+        }
+      ],
+      "simulates": "Live plant data comes from a small in-page process model with noise, lag and coupled disturbances.",
+      "portingNotes": "SVG, Canvas or native drawing; keep one indicator under a dozen shapes so 100 can update at 2 Hz. SwiftUI: custom Gauge style. Compose: Canvas with derivedStateOf per tag. Feed limits from the alarm configuration rather than typing them twice.",
+      "tasks": [
+        "Within three seconds say which reading is closest to trouble",
+        "Inject a disturbance and act before anything reaches alarm",
+        "Switch to numbers only, find the abnormal reading, and compare the effort",
+        "Acknowledge a priority 1 alarm and check it is still visibly abnormal"
+      ],
+      "related": [
+        "braking-curve-speed-dial",
+        "push-pull-mode-knob"
+      ],
+      "buildNotes": "Scenario: Kestrel Flats district heating plant, Boiler Unit 2, night shift, fictional. Ten indicators in three labelled groups. Fuel: gas pressure 24 kPa, air to fuel ratio 1.08, flame signal 82 percent. Water: supply temperature 88 C, return temperature 54 C, flow 312 m3/h, loop pressure 6.2 bar. Stack: oxygen 3.4 percent, CO 41 ppm, stack temperature 146 C. Each vertical bar, about 26 x 260 px, is normalised so that desired bands sit at a similar height: this alignment is what makes scanning work, since a healthy unit reads as one roughly level row of pointers. Segments from bottom: low interlock, low-low, low, normal, desired band (slightly different grey), high, high-high, high interlock (hatched). Pointer is a solid triangle at the side with the number beneath; setpoint is a hollow diamond on the opposite side. Quiet state has no accent colour at all. When a value enters an alarm segment, ONLY that segment fills with --warn or --bad and a priority badge appears above: priority 1 a square, 2 a triangle, 3 an inverted triangle, each with its number and a short label. Unacknowledged badge pulses slowly (1 Hz opacity, none in reduced motion); acknowledged stops pulsing but stays until the value returns past a deadband of about 1 percent of span. A value that comes back before being acknowledged keeps a hollow badge until acknowledged. Our addition: a short ghost tail on the pointer showing where it was 60 s ago, so slow drift is visible before the limit. Detail tray for the selected indicator: 10 minute sparkline with band shading, limits as text, setpoint nudge buttons and a valve output slider with auto/manual. Process model at 2 Hz: first-order loops with noise; disturbances: fouled air filter (oxygen falls, CO climbs, stack temperature creeps up over 40 s, fix by opening the air damper), pump trip (flow drops fast, supply temperature rises, fix by starting the standby pump), pressure leak (slow). They must be recoverable if noticed in the first 20 s. Numbers-only mode shows the same data as a plain table of coloured-by-nothing digits, with a small stopwatch from disturbance to first correct selection in either mode: the comparison is the lesson. Pointer transitions 300 ms linear so motion is seen but never bouncy. Edge cases: value off scale pins the pointer at the end with a chevron; bad sensor quality shows an empty pointer outline and 'no signal', never zero; two simultaneous alarms order by priority then time. Preview loop: calm grey bank, one pointer drifts for 6 s, its segment lights with a badge, it recovers.",
+      "created": "2026-12-28"
+    },
+    {
+      "origin": "sourced",
+      "id": "swath-lightbar-steering",
+      "name": "Swath Lightbar Steering",
+      "summary": "Steer a tractor along an invisible line by keeping a row of lights centred, and paint the field without gaps.",
+      "description": "A lightbar turns sideways error into one row of lamps read in peripheral vision. The centre lamp means on line, and more lamps to one side mean further off. A setting decides whether lit lamps point where to steer or which side you drifted to, and look-ahead shows where you are about to be instead of where you are.",
+      "formFactors": [
+        "panel",
+        "tablet"
+      ],
+      "category": "maps-location",
+      "domains": [
+        "agriculture"
+      ],
+      "styles": [
+        "industrial",
+        "hud"
+      ],
+      "interactions": [
+        "drag",
+        "rotate",
+        "tap",
+        "keyboard",
+        "glance"
+      ],
+      "aka": [
+        "lightbar",
+        "GPS guidance",
+        "A-B line",
+        "path accuracy indicator",
+        "cross-track error",
+        "parallel swathing",
+        "chase or pull mode",
+        "course deviation indicator"
+      ],
+      "tags": [
+        "peripheral vision",
+        "steering",
+        "look-ahead",
+        "coverage map",
+        "overlap and skip",
+        "stimulus-response mapping"
+      ],
+      "viewport": {
+        "w": 1080,
+        "h": 680
+      },
+      "sources": [
+        {
+          "title": "Lightbar Settings",
+          "url": "https://displaysimulator.deere.com/onscreen_help/4640/current/en/autotrac_guidance/guidance_information_and_settings_lightbar_settings.htm",
+          "product": "John Deere Gen 4 4640 display (on-screen help)",
+          "publisher": "John Deere",
+          "howUsed": "Path accuracy indicator with the distance from the guidance track in its middle. Each box stands for a step size adjustable from 2.5 to 30.5 cm. The operator chooses whether left lights mean steer left or mean the machine is off to the left.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Ag Leader EZ-Guide Quick Reference Guide",
+          "url": "https://www.manualsdir.com/manuals/401105/ag-leader-ez-guide-quick-reference-guide.html",
+          "product": "Ag Leader EZ-Guide",
+          "publisher": "Trimble / Ag Leader Technology",
+          "howUsed": "Two lamp modes, chase the lights or pull them to the centre, with adjustable distance per LED, look-ahead of one to three seconds by speed, an off-swath alarm and automatic snapping to the nearest swath.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Lightbar Guidance Aids (PA-3)",
+          "url": "https://publications.ca.uky.edu/sites/publications.ca.uky.edu/files/pa3.pdf",
+          "product": "GPS lightbar guidance (extension factsheet)",
+          "publisher": "University of Kentucky Cooperative Extension",
+          "howUsed": "Explains setting an A-B line on the first pass, computing parallel passes from machine width, and lamps that grow sideways from a centre light as the error grows. Notes the bar is meant for peripheral vision above the wheel or on the hood.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Combines features from several products in one screen, uses a simple bicycle model instead of GPS, and offers a small pre-shaped field. No auto-steer, section control or satellite status.",
+      "whenToUse": [
+        "One signed error must be corrected continuously while the eyes are elsewhere",
+        "Direction matters more than the exact number",
+        "The control loop has lag that a look-ahead cue can offset"
+      ],
+      "whenNotToUse": [
+        "Errors on two or more axes at once",
+        "Occasional checks, where a number is clearer",
+        "Automatic control already closes the loop: show status instead"
+      ],
+      "a11y": "Target behaviour: error is also given as text with an arrow and a word (left or right), announced at a throttled rate when beyond the warning distance; optional stereo tones; lamps differ by position and size, not only hue. Steering works with held keys, no precise drag needed.",
+      "controls": [
+        {
+          "input": "Drag the wheel / hold Left-Right",
+          "does": "Steer; the wheel self-centres on release"
+        },
+        {
+          "input": "Up-Down",
+          "does": "Ground speed"
+        },
+        {
+          "input": "Enter / tap A then B",
+          "does": "Set the guidance line on the first pass"
+        },
+        {
+          "input": "m",
+          "does": "Switch steer-towards and off-track lamps"
+        },
+        {
+          "input": "x",
+          "does": "Change distance per lamp"
+        },
+        {
+          "input": "Space",
+          "does": "Sprayer on or off"
+        }
+      ],
+      "simulates": "Steering wheel = horizontal or circular drag and arrow keys. GPS position comes from a simple vehicle model updating the bar five times a second.",
+      "portingNotes": "The bar itself is a stateless function of error, spacing and mode, so it ports anywhere including physical LED strips. SwiftUI: HStack of shapes in a TimelineView; Compose: Row with animateColor off. Compute look-ahead from heading and speed, not by filtering the error.",
+      "tasks": [
+        "Set an A-B line and drive a second pass with average error under 20 cm",
+        "Turn look-ahead off and on, and describe the difference in weaving",
+        "Switch lamp direction mode mid-pass and note how often you steer the wrong way",
+        "Finish the field with less than 3 percent overlap"
+      ],
+      "related": [
+        "braking-curve-speed-dial",
+        "manual-docking-hud"
+      ],
+      "buildNotes": "Scenario: spraying winter barley in the 9 hectare Low Meadow on fictional Harrow Fen farm with a 24 m boom, evening light. Layout: lightbar across the top, full width; beneath it a tilted perspective view of the field ahead with the guidance line and sprayed area painted behind the tractor; bottom has a wheel, speed, and compact settings; a small top-down map in a corner. Bar: 21 lamps, centre one larger and a different shape, 10 each side; numeric error in cm in the middle below, with an arrow. On line = centre lamp only. Lamps light successively from the centre outwards; the outermost lamps change to warning colour. Default step 10 cm per lamp, choices 2.5, 5, 10, 20, 30.5. Default mode 'steer towards' (drift right, lamps light left, turn left); the alternative 'off track' lights the side you are on. Switching must show a one-line explanation because the reversal is the instructive trap. Vehicle: bicycle model, wheelbase 3 m, speed 12 km/h default (4-24), steering angle max 30 degrees with a 0.25 s actuator lag, small random side slope drift so holding straight never quite works. Displayed error = lateral error + speed * lookAhead * sin(heading error), look-ahead 0, 1, 2 or 3 s, default 1. With 0 most people weave; with 1-2 the bar goes quiet: this contrast is the point, so make it a visible toggle. Update lamps at 5 Hz like real units with an option for 2 Hz to feel the lag; the scene itself renders at 60 fps. Lamp hysteresis of 15 percent of a step prevents flicker. No fades longer than 60 ms on lamps. Flow: drive first pass, press A, press B at least 30 m later (otherwise refuse, 'line too short'), guidance lines appear every 24 m and the bar goes live. At the headland, auto-snap to the nearest line once past half the swath width and flash the new pass number. Compress the field so a pass takes about 25 s. Coverage painted to an offscreen canvas; overlap is shown darker, skips stay bare, percentages computed from the same grid. Edge cases: driving in reverse direction along the line must flip left and right correctly; leaving the field shows 'outside boundary' and dims the bar; paused when hidden. Wheel drag: relative, 270 degrees lock to lock, returns to centre at 180 deg/s on release; keyboard steering ramps so taps make tiny corrections and holds make big ones. Preview loop: tractor weaves gently toward the line, lamps walk inwards to the centre, coverage fills.",
+      "created": "2026-12-28"
+    },
+    {
+      "origin": "sourced",
+      "id": "manual-docking-hud",
+      "name": "Manual Docking HUD",
+      "summary": "Fly a capsule to a docking port by nulling the green error numbers with tiny thruster taps and lots of patience.",
+      "description": "A camera view with a docking overlay: green numbers say how far each axis is from aligned, blue numbers say how fast it is changing. Six directions of movement and three rotations are tapped, not held, and nothing slows down until you cancel it. A centre toggle on each pad swaps large and small pulses.",
+      "formFactors": [
+        "panel",
+        "tablet",
+        "spatial"
+      ],
+      "category": "controls",
+      "domains": [
+        "astronomy",
+        "science",
+        "games"
+      ],
+      "styles": [
+        "hud",
+        "minimal"
+      ],
+      "interactions": [
+        "tap",
+        "keyboard",
+        "gamepad",
+        "glance"
+      ],
+      "aka": [
+        "docking simulator",
+        "rendezvous HUD",
+        "six degrees of freedom control",
+        "6DOF pads",
+        "error and rate display",
+        "spacecraft touch controls",
+        "RCS thruster pad"
+      ],
+      "tags": [
+        "inertia",
+        "error vs rate",
+        "precision toggle",
+        "colour-coded roles",
+        "patience",
+        "nulling"
+      ],
+      "viewport": {
+        "w": 1200,
+        "h": 760
+      },
+      "sources": [
+        {
+          "title": "SPACEX - ISS Docking Simulator",
+          "url": "https://iss-sim.spacex.com/",
+          "product": "ISS Docking Simulator (Crew Dragon manual interface)",
+          "publisher": "SpaceX",
+          "howUsed": "Web simulator of the crew's manual docking interface. Rotation pad on the right, translation pad on the left, each with a precision toggle in the middle. Green figures are the corrections still needed, blue ones are rates. Docking succeeds with every green figure under 0.2 and an approach rate slower than 0.2 m/s; slow down inside 5 m.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "You can dock a SpaceX Crew Dragon at the space station in this free simulator",
+          "url": "https://www.space.com/spacex-crew-dragon-docking-simulator-online.html",
+          "product": "ISS Docking Simulator",
+          "publisher": "Space.com",
+          "howUsed": "News write-up describing the green corrections, blue rates and green diamond target on the docking adapter, and the advice to avoid large movements close to the station. Notes that real capsules normally dock by themselves with manual control as a fallback.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Fictional vehicle and station drawn in simple 3D line art, a much shorter starting range, a predicted-path marker, per-axis null buttons and an adjustable time scale. No orbital mechanics and no copied interface artwork.",
+      "whenToUse": [
+        "Controlling something with momentum, where error and rate both matter",
+        "Small discrete corrections are safer than continuous input",
+        "Training people to wait and observe before acting again"
+      ],
+      "whenNotToUse": [
+        "Systems that stop when you let go: rates would confuse",
+        "Time-critical tasks with untrained users",
+        "When automation can do the job and the person only needs to supervise"
+      ],
+      "a11y": "Target behaviour: every pulse is a labelled button with keyboard keys; an on-demand key reads all errors and rates; colour roles are backed by labels and units; time scale can be lowered. Known limit: the camera view is visual, though the numbers alone are enough to dock.",
+      "controls": [
+        {
+          "input": "W A S D / left pad",
+          "does": "Translate up, left, down, right"
+        },
+        {
+          "input": "R / F",
+          "does": "Pulse forward or back"
+        },
+        {
+          "input": "Arrow keys / right pad",
+          "does": "Pitch and yaw"
+        },
+        {
+          "input": "Q / E",
+          "does": "Roll left or right"
+        },
+        {
+          "input": "X or pad centre",
+          "does": "Toggle small and large pulses"
+        },
+        {
+          "input": "N",
+          "does": "Null rotation rates (assist)"
+        },
+        {
+          "input": "Enter",
+          "does": "Start or retry"
+        },
+        {
+          "input": "P",
+          "does": "Read out all errors and rates"
+        }
+      ],
+      "simulates": "Touchscreen pads are pointer buttons; gamepad D-pad maps to rotation and shoulders to roll. Thruster pulses are discrete velocity changes with no damping.",
+      "portingNotes": "Physics is a few lines: constant rates, integrated at a fixed step. Use SceneKit, RealityKit or three.js for the view and native buttons for pads. Fire on press, not release. Add haptic ticks per pulse, stronger for large.",
+      "tasks": [
+        "Bring roll, pitch and yaw errors under 0.2 and hold them there",
+        "Dock successfully from 40 m",
+        "Without using the assist, stop a drift you caused on purpose",
+        "Recover from a large pulse fired by mistake near the station"
+      ],
+      "related": [
+        "azimuth-thrust-setpoint",
+        "swath-lightbar-steering"
+      ],
+      "buildNotes": "Scenario: fictional capsule Lantern 3 approaching Halden Station, forward port. View: full-screen canvas starfield, slowly turning planet limb at the bottom and a simple wireframe-shaded station whose docking ring has a diamond target; draw it with a small hand-written projection (no libraries). Overlay: thin centre reticle fixed to the capsule, roll scale arc at the top, pitch at the right, yaw at the bottom, range and rate lower right, X Y Z offsets to the left of centre. Error values use --good and carry one decimal; rates use --info with units (m/s, deg/s) beneath or beside. Keep that two-colour grammar strict because it is what makes the display learnable: green is distance to right, blue is how fast. Dark sky backdrop is intrinsic to the scene, so HUD text needs its own dark translucent plates for contrast in light themes. Start: range 40 m, offsets x 3.2 y -2.1 m, roll 12, pitch -8, yaw 6 degrees, all rates 0. Suggested pulses (demo values, not from the source): small translation 0.02 m/s, large 0.10; small rotation 0.1 deg/s, large 0.5. No damping whatsoever: what you add you must remove. Translation acts in the capsule's own axes, so a yawed capsule drifts sideways, which is why the advice is rotation first. Success at contact (range at or under 0): all errors under 0.2 and closing rate slower than 0.2 m/s; else failure with the exact reason ('Pitch off by 0.6 degrees', 'Closing at 0.34 m/s'). Below 5 m a closing rate faster than 0.2 turns the rate to --bad with a SLOW text. Our additions: a small hollow marker showing where the reticle will be in 5 s at current rates, which makes inertia visible; tiny plume flashes at the screen edge for 150 ms per pulse on the side that fired; time scale 1x, 2x or 4x that drops to 1x below 5 m. Pads: circular, 64 px sectors, centre shows a large or small dot; the state must be readable at a glance because a forgotten LARGE is the classic mistake, so auto-switch to small under 10 m and say so. Holding a key repeats at most 4 times a second. Numbers update at 10 Hz with tabular figures so they stay readable, while the view moves at 60 fps. When an axis has error and rate near zero, dim that group gently: the screen gets calmer as you succeed. Edge cases: drifting past the station or beyond 80 m ends with 'lost corridor'; NULL assist fires a sequence of counter pulses rather than stopping instantly; pause when hidden. A run should take 90-150 s. Preview loop: from 12 m, numbers walking to 0.0, soft contact, then fade and restart.",
+      "created": "2026-12-28"
+    }
+  ]
+}

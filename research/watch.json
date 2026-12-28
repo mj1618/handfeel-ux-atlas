@@ -1,0 +1,702 @@
+{
+  "territory": "watch",
+  "candidates": [
+    {
+      "origin": "sourced",
+      "id": "solar-crown-time-scrubber",
+      "name": "Solar Crown Time Scrubber",
+      "summary": "Turn the crown to roll the sun through the day and read when dawn, sunset and dusk happen.",
+      "description": "A watch face that draws today's sun path as a curve crossing a horizon line. Turning the crown leaves the present and rolls the sun along the curve; the sky colour, simulated time, offset from now and name of the current light phase all follow. The real time stays pinned in a corner, so you never confuse the preview with now, and leaving the crown alone brings the sun home.",
+      "formFactors": [
+        "watch"
+      ],
+      "category": "time-scheduling",
+      "domains": [
+        "astronomy",
+        "weather"
+      ],
+      "styles": [
+        "native-ios",
+        "minimal"
+      ],
+      "interactions": [
+        "crown",
+        "tap",
+        "drag",
+        "glance"
+      ],
+      "aka": [
+        "solar graph",
+        "sun path watch face",
+        "time travel watch face",
+        "sunrise sunset scrubber",
+        "daylight curve",
+        "digital crown scrub"
+      ],
+      "tags": [
+        "crown",
+        "scrubbing",
+        "watch-face",
+        "ambient",
+        "preview-then-return",
+        "one-handed"
+      ],
+      "sources": [
+        {
+          "title": "Apple Watch Ultra faces and their features",
+          "url": "https://support.apple.com/en-ca/guide/watch-ultra/apde9218b440/watchos",
+          "product": "Solar Graph and Solar Dial watch faces",
+          "publisher": "Apple",
+          "howUsed": "The guide describes Solar Graph as showing the sun's position for your location and time of day alongside the day, date and time. Tapping the face shows the length of the day, and turning the Digital Crown then shows when sunrise and sunset occur.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Apple Watch Face-off: Astronomical faces",
+          "url": "https://sixcolors.com/post/2015/06/apple-watch-face-off-astronomical-faces/",
+          "product": "Solar watch face",
+          "publisher": "Six Colors",
+          "howUsed": "Hands-on review: a sun moves along a path from under the horizon line to above it and back. Spinning the crown adds dots on the path for sunrise, twilight and night, shows the simulated time top left and the offset bottom left, while the current time always stays top right. It also notes some people nudge the crown by accident.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "watchOS 6: The MacStories Review (watch faces page)",
+          "url": "https://www.macstories.net/stories/watchos-6-the-macstories-review/5/",
+          "product": "Solar Graph and Solar Dial watch faces",
+          "publisher": "MacStories",
+          "howUsed": "Describes spinning the crown to animate the sun through the day, the sky shifting between dark and light, and the phase names Solar Graph uses, compared with the finer astronomical, nautical and civil twilights on Solar Dial.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "One fictional location and fixed date, computed with a simplified solar formula. Automatic return delay, detent size, snapping and direct dragging of the sun are our choices, not documented source behaviour.",
+      "whenToUse": [
+        "Previewing a continuous daily cycle such as sun, tide or temperature from a glance screen",
+        "When a small screen has one obvious axis and a physical rotary input",
+        "When users want to peek ahead and get straight back to now"
+      ],
+      "whenNotToUse": [
+        "Setting a precise time or booking a slot: scrubbing is for looking, not entering",
+        "Long ranges such as weeks, where rotation becomes tedious",
+        "When a wrong reading of the preview as the present would be dangerous"
+      ],
+      "controls": [
+        {
+          "input": "Wheel / Up-Down",
+          "does": "Roll the sun 5 minutes back or forward per detent"
+        },
+        {
+          "input": "Drag the sun",
+          "does": "Scrub directly along the path"
+        },
+        {
+          "input": "Tap the face",
+          "does": "Show or hide the day length"
+        },
+        {
+          "input": "Home or Escape",
+          "does": "Return to now"
+        }
+      ],
+      "simulates": "Digital Crown rotation is mapped to the mouse wheel and Up/Down keys.",
+      "portingNotes": "SwiftUI: digitalCrownRotation with a bound offset in minutes and detent haptics, drawing in Canvas, focusable on the face. Third parties cannot ship full watch faces on watchOS, so build it as an app screen. Wear OS: rotaryScrollable or onRotaryScrollEvent, or a Watch Face Format face without the crown scrub.",
+      "tasks": [
+        "Find out what time the sun sets today",
+        "Find how long after sunset it becomes fully night",
+        "Return to the present time and say how you know you are back",
+        "Show how many hours of daylight there are today"
+      ],
+      "related": [
+        "past-future-button-timeline"
+      ],
+      "buildNotes": "Screen: a surveyor called Ines is planning a dusk bat count at Skerra Point (fictional), latitude 57.2 N, Wednesday 15 April, current time 16:40. Compute, do not hard-code, solar altitude with sin(alt)=sin(lat)sin(dec)+cos(lat)cos(dec)cos(H), dec about 9.7 degrees and solar noon at 12:00; that gives sunrise about 04:51 and sunset about 19:08 (sun centre at -0.83), civil dusk (-6) about 19:49, nautical (-12) about 20:43, astronomical (-18) about 21:50. Layout: actual time top right, always live and never scrubbed; day and date top left, replaced by the simulated time while scrubbing; signed offset such as +2 h 20 min bottom left, phase name bottom right (night, dawn, sunrise, day, sunset, dusk). The sine-like path spans 24 h, horizon as a hairline. Sun: solid glowing disc above the horizon, a hollow ring below it, and as it crosses the disc is clipped by the line so the crossing is the satisfying moment. States: resting (sun at now, no dots), scrubbing (event dots fade in within 120 ms, passed dots fill), day-length (tap toggles daylight duration), returning. Sky is interpolated from altitude, not clock time, with a narrow warm band only between roughly -6 and +4 degrees; text must keep contrast over every sky, so place text on a solid strip or switch colours by altitude. Crown: 5 minutes per detent, gentle acceleration on fast spins up to about 20 minutes, the sun eases to the target in about 90 ms so it feels weighted but never lags behind. Give a small visual tick when crossing an event dot (stands in for a haptic) and a weak magnet of one detent there so exact sunset is easy to hit. Clamp to plus or minus 24 h and show the date label change to Tomorrow when crossing midnight; the path wraps smoothly. After about 4 s idle the sun rolls back to now along the curve in 500 ms, never by a jump; with reduced motion it cross-fades. A stray single detent should be harmless: return after 1.5 s if total movement is a detent or less. Expose the scrubber as role slider with aria-valuetext such as 19:08, sunset, 2 hours 28 minutes from now. Preview card: slowly loop from mid afternoon through sunset to dusk and back.",
+      "inspiration": "",
+      "created": "2026-12-28"
+    },
+    {
+      "origin": "sourced",
+      "id": "bezel-twist-call-answer",
+      "name": "Bezel Twist to Answer",
+      "summary": "Twist the edge clockwise to answer a call or anticlockwise to reject it, without aiming at a button.",
+      "description": "An incoming call on a round watch where the two outcomes are opposite directions of one twist. As you turn, an arc fills from the top in that direction and the matching outcome takes over the screen; letting go early springs it back. The same grammar carries over to an alarm: clockwise ends it, anticlockwise defers it.",
+      "formFactors": [
+        "watch"
+      ],
+      "category": "communication",
+      "domains": [
+        "accessibility"
+      ],
+      "styles": [
+        "minimal",
+        "material"
+      ],
+      "interactions": [
+        "rotate",
+        "crown",
+        "drag",
+        "tap"
+      ],
+      "aka": [
+        "rotating bezel call screen",
+        "rotary answer decline",
+        "touch bezel gesture",
+        "twist to dismiss alarm",
+        "directional commit"
+      ],
+      "tags": [
+        "bezel",
+        "eyes-free",
+        "gloves",
+        "round-screen",
+        "commit-gesture",
+        "snap-back"
+      ],
+      "viewport": {
+        "w": 240,
+        "h": 240
+      },
+      "sources": [
+        {
+          "title": "How to use the bezel of the Galaxy Watch",
+          "url": "https://www.samsung.com/hk_en/support/mobile-devices/how-to-use-the-bezel-of-the-galaxy-watch/",
+          "product": "Galaxy Watch",
+          "publisher": "Samsung",
+          "howUsed": "Support page: turning the bezel clockwise answers a call or dismisses an alarm, and counterclockwise rejects the call or snoozes the alarm. On touch-bezel models you press lightly and swipe around the edge of the screen; the Watch4 Classic has a physical ring.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Navigate your Galaxy watch with Wear OS",
+          "url": "https://www.samsung.com/us/support/answer/ANS10003406/",
+          "product": "Galaxy Watch",
+          "publisher": "Samsung",
+          "howUsed": "Lists the same mapping for calls and alarms next to the bezel's other jobs: moving between screens, moving item to item in apps, and adjusting volume or brightness.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "[Design Story] Rethinking the Circle: Circular UX Design Story",
+          "url": "https://news.samsung.com/global/design-story-rethinking-the-circle-circular-ux-design-story",
+          "product": "Gear S2 and Gear S3",
+          "publisher": "Samsung Newsroom",
+          "howUsed": "Explains why the bezel became a control: a ring with 24 detents lets people reach apps and controls quickly without covering the display, and even without looking.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "The commit angle, the filling arc, snap-back and on-screen fallback buttons are our own design. The sources document the directions and meanings, not the animation. The call is silent and fictional.",
+      "whenToUse": [
+        "Two opposite outcomes that must be reachable in gloves, rain or without looking",
+        "Round devices with a physical ring or edge-swipe strip",
+        "Interruptions where aiming at a small target is the main problem"
+      ],
+      "whenNotToUse": [
+        "More than two outcomes, or outcomes with no natural direction",
+        "Destructive actions that cannot be recovered",
+        "As the only route: always keep visible buttons for people who cannot twist"
+      ],
+      "controls": [
+        {
+          "input": "Wheel down / Down or Right",
+          "does": "Twist one detent clockwise, towards answer or dismiss"
+        },
+        {
+          "input": "Wheel up / Up or Left",
+          "does": "Twist one detent anticlockwise, towards reject or snooze"
+        },
+        {
+          "input": "Drag around the screen edge",
+          "does": "Turn the touch bezel continuously"
+        },
+        {
+          "input": "Tap Answer or Reject",
+          "does": "Choose without twisting"
+        }
+      ],
+      "simulates": "The rotating bezel is mapped to the wheel and arrow keys, and to a circular drag in the outer band of the round screen. Haptic detents are shown as small visual ticks.",
+      "portingNotes": "Wear OS: collect onRotaryScrollEvent in Compose and accumulate signed scroll into a progress value with a timeout reset; both physical and touch bezels arrive as rotary events. Use HapticFeedback on each detent and a stronger one at commit. A crown can reuse the logic but loses the ring-to-arc spatial match.",
+      "tasks": [
+        "Answer the incoming call using only a twist",
+        "Begin rejecting the next call, change your mind and let it settle back",
+        "Snooze the alarm, then dismiss it when it returns",
+        "Answer a call without twisting"
+      ],
+      "related": [
+        "edge-hugging-list-action"
+      ],
+      "buildNotes": "Round 240 px screen filling the viewport; corners outside the circle use the page background. Scene one: Odette Marsh calling, tagged Harbour Bakery, with a drawn initials avatar, a slow ringing pulse and small Answer and Reject buttons at right and left, at least 44 px. A thin chevron near the edge hints each direction. Treat the ring as 24 detents of 15 degrees. Accumulate a signed angle: 3 detents (45 degrees) in one direction commits. From the top centre an arc grows clockwise in the good colour or anticlockwise in the bad colour, length proportional to progress; the avatar shifts and rotates a few degrees with the twist, the label of the favoured outcome gets bolder and the opposite one dims. Never rely on colour alone: show the word and icon. First detent responds within one frame; that is what makes it feel mechanical. Idle for about 700 ms before commit and progress springs back over 220 ms with slight overshoot; reversing direction subtracts first rather than jumping to the other side. At commit the arc sweeps closed to a full ring in 260 ms, then the state changes. Ignore extra rotation for 500 ms after commit, because a real flick overshoots and must not leak into the volume control on the next screen. Answered: running call timer, waveform, twist now changes volume in 10 steps with a side arc, plus an End button. Rejected: Call rejected, with a 4 second offer to send a short reply (In a meeting, Call you in 10, On my way), then the watch face. Scene two after ending or a few seconds: alarm Take the sourdough out, 06:45, clockwise dismisses, anticlockwise snoozes with Snoozed, 9 min and a fast-forwarded return in the demo. Edge cases: a missed call after about 25 s without input; diagonal drags that start in the centre do nothing; a drag must begin in the outer 34 px band; angle deltas must be unwrapped across 180 degrees. Announce the call as an alert once, announce outcomes, and do not announce each detent. Reduced motion removes the pulse and avatar movement but keeps the arc. Preview card: ringing, twist to two thirds, spring back, twist and answer, loop. A small New call control on the watch face allows replay.",
+      "inspiration": "",
+      "created": "2026-12-28"
+    },
+    {
+      "origin": "sourced",
+      "id": "past-future-button-timeline",
+      "name": "Past and Future Button Timeline",
+      "summary": "Press up to walk back through your day or down to walk ahead, from a watch face that means now.",
+      "description": "The watch face sits between two lists: up moves into what has happened, down into what comes next. Each press moves exactly one event, with big text, a time and an icon, so position is felt as a count of presses. Back always returns to now in one step.",
+      "formFactors": [
+        "watch"
+      ],
+      "category": "navigation",
+      "domains": [
+        "productivity"
+      ],
+      "styles": [
+        "pixel",
+        "playful"
+      ],
+      "interactions": [
+        "keyboard",
+        "tap",
+        "swipe",
+        "glance"
+      ],
+      "aka": [
+        "pebble timeline",
+        "pins timeline",
+        "past present future",
+        "button driven agenda",
+        "day scroller",
+        "peek next event"
+      ],
+      "tags": [
+        "physical-buttons",
+        "chronological",
+        "mental-model",
+        "e-paper",
+        "one-press-one-step"
+      ],
+      "viewport": {
+        "w": 216,
+        "h": 252
+      },
+      "sources": [
+        {
+          "title": "Core Experience Design",
+          "url": "https://developer.repebble.com/guides/design-and-interaction/core-experience/",
+          "product": "Pebble system software",
+          "publisher": "Pebble developer documentation (rePebble)",
+          "howUsed": "Describes the system's core model as a line of past, present and future on the wrist: Up from the watch face shows past events, known as pins, Down shows future ones, and Select opens the app menu.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Timeline (3.X software)",
+          "url": "https://pebble-help-legacy.rebble.io/help.getpebble.com/customer/en/portal/articles/1959913-timeline.html",
+          "product": "Pebble Time",
+          "publisher": "Pebble Support (Rebble archive)",
+          "howUsed": "Help article: Up goes to recent appointments, scores or steps; Down goes to the present first and a further press into upcoming events; Select on a pin opens details. About 24 hours each way is kept on the watch so it works while disconnected.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Pebble Time review: an underdog among smartwatches",
+          "url": "https://www.engadget.com/2015-05-27-pebble-time-review.html",
+          "product": "Pebble Time",
+          "publisher": "Engadget",
+          "howUsed": "Review of the shipped product: no touchscreen, tactile buttons that can be found by feel, repeated presses going further back or forward, and small cartoon-like animations when items appear or are removed.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Icons, layout and transition are original. Visible touch zones and swipes were added so it works without hardware buttons, and the app menu behind Select on the face is replaced by a short hint.",
+      "whenToUse": [
+        "Devices with a few physical buttons and no reliable touch",
+        "Information that is naturally ordered around now",
+        "When people check in for one or two items, not a full agenda"
+      ],
+      "whenNotToUse": [
+        "Jumping to a distant date: a press per item is too slow",
+        "Dense days with dozens of events and no grouping",
+        "Data that has no meaningful time attached"
+      ],
+      "controls": [
+        {
+          "input": "Up",
+          "does": "One event further into the past, or one step back towards now"
+        },
+        {
+          "input": "Down",
+          "does": "One event further into the future, or one step back towards now"
+        },
+        {
+          "input": "Enter or tap the event",
+          "does": "Open or close details"
+        },
+        {
+          "input": "Escape",
+          "does": "Close details, or return to the watch face"
+        },
+        {
+          "input": "Swipe or tap the upper or lower edge",
+          "does": "Same as Up and Down"
+        }
+      ],
+      "simulates": "Three right-hand buttons (Up, Select, Down) and a left Back button are mapped to Up, Enter, Down and Escape. The wheel moves one event per detent.",
+      "portingNotes": "Pebble: C window with click config provider and property animations; publish items through PebbleKit JS timeline pins. watchOS: a vertical TabView or a widget with relevance in the Smart Stack; map crown detents to items. Wear OS: a vertical pager with rotary snap, starting on a middle page for now.",
+      "tasks": [
+        "Find out what is coming up after your next event",
+        "Go back and see what happened this morning",
+        "Open details for the 17:10 train and find the platform",
+        "Get back to the watch face in one action from three events away"
+      ],
+      "related": [
+        "solar-crown-time-scrubber"
+      ],
+      "buildNotes": "Render at 216 x 252, exactly 1.5 times a 144 x 168 grid, with chunky pixel-stepped shapes, flat colour and no gradients, but crisp legible text. Scenario: Tomasz, a theatre lighting technician, Friday 14:20. Past, nearest first: 13:05 Lunch with Wren, Cafe Orlo; 11:30 Steps so far 6,214; 09:45 Rig inspection passed, bay 3; 07:12 Sunrise; yesterday 21:50 Match result Rovers 2, Tidewater 1. Future: 15:00 Focus session, Stage B; 17:10 Train to Halden, platform 4; 18:42 Sunset; 19:30 Show call, The Lantern House; tomorrow 08:00 Light rain, 11 degrees; tomorrow 10:30 Dentist, Dr Imrie. The watch face is index zero with large time, date and a tiny peek line of the next event. Past and future must feel like different places: opposite slide directions, different accent colour, and the coloured icon rail tinted differently. Selected event fills about two thirds: large time, title in bold, one subtitle line, icon in the side rail; the following event peeks at the far edge in small text. Each press advances exactly one item in about 180 ms: the old one compresses towards its edge and the next one lands with a one-frame squash, icon last. Presses must never be dropped: if a press comes mid-animation, finish instantly and start the next, so four quick presses always move four items. Holding a key repeats after 350 ms at about 6 per second. Show relative time for near items (in 40 min, 1 h ago) and a day divider card label for Yesterday and Tomorrow. At each end show a small End of what is synced card (about 24 hours each way, as in the original) with a bump rather than nothing. Escape collapses all distance back to now in one 250 ms motion, however far away. Details: scrollable card with location, notes and two actions, Remove and Mute; Remove plays a little dissolve and closes the gap, with an Undo row for 5 seconds. If every future event is removed show Nothing ahead, plus sunset as fallback. Touch zones of at least 44 px at the top and bottom edges with faint arrows. Use an aria-live region reading the event, its time and whether it is past or future. Reduced motion swaps instantly. Preview card: starts on 17:10 Train to Halden and quietly steps future, now, past, now.",
+      "inspiration": "",
+      "created": "2026-12-28"
+    },
+    {
+      "origin": "sourced",
+      "id": "green-flag-yardage-drag",
+      "name": "Drag the Flag Yardage",
+      "summary": "Drag the flag to where the hole is cut today and watch the distance to it update as you move.",
+      "description": "A close-up of a golf green on the wrist. The course map only knows the shape of the green, so the player drags the flag to today's hole position and the main distance recalculates live, between fixed front and back figures. Going back saves the position for this round and updates the hole screen.",
+      "formFactors": [
+        "watch"
+      ],
+      "category": "maps-location",
+      "domains": [
+        "sports"
+      ],
+      "styles": [
+        "dense-pro",
+        "native-ios"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "crown",
+        "keyboard"
+      ],
+      "aka": [
+        "move flag",
+        "green view",
+        "pin placement",
+        "golf rangefinder",
+        "front middle back distances",
+        "map marker adjust"
+      ],
+      "tags": [
+        "direct-manipulation",
+        "live-readout",
+        "outdoor",
+        "fat-finger-offset",
+        "clamped-drag"
+      ],
+      "sources": [
+        {
+          "title": "Approach S62 Owner's Manual: Viewing the Green",
+          "url": "https://www8.garmin.com/manuals-apac/webhelp/approachs62/EN-SG/GUID-955D57D0-523E-4E34-92B6-18995689F467-6833.html",
+          "product": "Approach S62",
+          "publisher": "Garmin",
+          "howUsed": "During a round the action button opens a Move Flag option; the player taps or drags to place the pin, the hole view distances update to match, and the position is kept only for the current round.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "quatix 7 Sapphire Owner's Manual: Moving the Flag",
+          "url": "https://www8.garmin.com/manuals/webhelp/GUID-61792F90-CAB8-4B7C-954A-1E1A080A6FB6/EN-US/GUID-6F0DED41-AC66-49BD-867C-DE0E857E2E45.html",
+          "product": "quatix 7 Sapphire",
+          "publisher": "Garmin",
+          "howUsed": "The same feature on a marine multisport watch: open View Green from the hole information screen, tap or drag the pin, press START to zoom, and press BACK to see the updated distances on the hole screen.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Distance updates live inside the green view rather than being described only on return. The magnified offset while dragging, slope shading and keyboard nudging are our additions. One fictional hole, no GPS.",
+      "whenToUse": [
+        "Correcting a map point when the user can see the truth and the system cannot",
+        "When a small spatial change alters one number the user cares about",
+        "Short, repeated adjustments outdoors on a small touchscreen"
+      ],
+      "whenNotToUse": [
+        "Placing points over a large area, which needs pan and search first",
+        "When the correct position is already known from live data",
+        "Entry that needs an exact typed coordinate"
+      ],
+      "controls": [
+        {
+          "input": "Drag or tap on the green",
+          "does": "Move the flag"
+        },
+        {
+          "input": "Arrow keys",
+          "does": "Nudge the flag by 1 m"
+        },
+        {
+          "input": "Wheel or + / -",
+          "does": "Zoom the green"
+        },
+        {
+          "input": "Escape or Done",
+          "does": "Save and return to the hole screen"
+        },
+        {
+          "input": "Enter on the hole screen",
+          "does": "Open the green"
+        }
+      ],
+      "simulates": "START and BACK hardware buttons are mapped to Enter and Escape. Crown zoom is mapped to the wheel. Player position is fixed, standing in for GPS.",
+      "portingNotes": "Garmin Connect IQ: InputDelegate onDrag and onTap with a custom drawn View, distances through Toybox.Position. watchOS: Canvas with DragGesture and digitalCrownRotation for zoom. Wear OS: Compose Canvas with detectDragGestures; consume the gesture so swipe-to-dismiss does not steal horizontal drags.",
+      "tasks": [
+        "Put the flag at the back left of the green and read the new distance",
+        "Move the flag to exactly 141 m",
+        "Zoom in and place the flag just behind the bunker",
+        "Go back and confirm the hole screen shows the new distance, then reset the flag to the centre"
+      ],
+      "related": [],
+      "buildNotes": "Scenario: Priya on hole 7, par 3, at Skerrow Links (fictional), metres. Hole screen: hole number, par, wind 14 km/h from the west with an arrow, and three stacked distances: back 158, flag 148 in very large numerals, front 139, beside a thumbnail of the hole. Enter or tapping the green opens the green view. Model everything in metres in one coordinate system: player at the origin, green centre 148 m away, an irregular closed path about 19 m deep and 24 m wide, front bunker at the left, a ridge making an upper tier at the back. Distance is the straight line from player to flag, rounded to whole metres. Front and back figures stay fixed and mark the near and far edges along the line of play, so the flag figure reads as a position between them; add a thin vertical scale with a tick that moves in step. Dragging: pick up from anywhere near the flag using relative movement so it never jumps under the finger; when touch is used, raise the flag about 30 px above the contact point and show a faint tether and a crosshair at the cup, so the target is not hidden by the finger. A tap elsewhere on the green glides the flag there in 160 ms. The cup clamps to the green outline by sliding along the edge, with the edge lighting up; it never stops dead and never goes off the green. The number must change on every whole metre in the same frame, with tabular digits so nothing jitters, plus a short tick on change. Lift: a slight drop shadow and pole tilt while moving, then plants with a tiny settle in 180 ms. Zoom has three steps centred on the flag. States: default centre (hollow flag, labelled centre), placed (solid flag, labelled today), dragging, at edge, saved. On Done show the hole screen with the flag figure counting to its new value and a dot in the thumbnail; the setting lasts for this round, so include Next hole then back to show it persisted, and Reset to centre with undo. Edge cases: drag starting off the green does nothing; swipe back must not fire during a drag; 141 m must be reachable by keyboard and by touch at zoom 2 or above. The flag is a focusable control with an accessible value such as 141 metres, 7 metres short of centre, 3 metres left. Colours: greens for turf may be fixed for meaning but use tokens for text, flag and controls, and mark the edge and bunker by shape and texture as well. Preview card: the flag drifts from centre to back left to front right with the number updating.",
+      "inspiration": "",
+      "created": "2026-12-28"
+    },
+    {
+      "origin": "sourced",
+      "id": "edge-hugging-list-action",
+      "name": "Edge-Hugging List Action",
+      "summary": "Scroll a round list and the main action swells up from the bottom curve when you reach the end.",
+      "description": "A round-screen list whose rows shrink and fade as they near the top and bottom edges, with the most important action moulded to the bottom curve. The button occupies only the space left after the last row, so scrolling to the end makes it grow and scrolling back tucks it away. It is large, impossible to miss and never covers content.",
+      "formFactors": [
+        "watch"
+      ],
+      "category": "selection",
+      "domains": [
+        "sports",
+        "fitness"
+      ],
+      "styles": [
+        "material",
+        "playful"
+      ],
+      "interactions": [
+        "scroll",
+        "crown",
+        "tap",
+        "swipe"
+      ],
+      "aka": [
+        "EdgeButton",
+        "edge hugging button",
+        "TransformingLazyColumn",
+        "ScalingLazyColumn",
+        "curved list",
+        "round watch list",
+        "bottom arc button"
+      ],
+      "tags": [
+        "round-screen",
+        "shape-morph",
+        "primary-action",
+        "rotary-scroll",
+        "scaling-list"
+      ],
+      "viewport": {
+        "w": 240,
+        "h": 240
+      },
+      "sources": [
+        {
+          "title": "EdgeButton API reference",
+          "url": "https://developer.android.com/reference/kotlin/androidx/wear/compose/material3/EdgeButton.composable",
+          "product": "Wear Compose Material 3",
+          "publisher": "Google (Android Developers)",
+          "howUsed": "Documents a full-width button anchored to the bottom that nearly follows the screen curve and holds the screen's most important action. Placed in the screen scaffold with a list, it grows and shrinks into the space left after the scrolling content. Four sizes and a disabled state exist.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Designing with personality: Introducing Material 3 Expressive for Wear OS",
+          "url": "https://android-developers.googleblog.com/2025/08/introducing-material-3-expressive-for-wear-os.html",
+          "product": "Material 3 Expressive for Wear OS",
+          "publisher": "Google (Android Developers Blog)",
+          "howUsed": "Presents the edge-hugging button and its animated entrance as a signature of round-screen design, next to lists whose items get smaller near the top and bottom edges and an automatic scroll indicator. Shows it used on an incoming call screen.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Lists with Compose for Wear OS",
+          "url": "https://developer.android.com/training/wearables/compose/lists",
+          "product": "Wear Compose",
+          "publisher": "Google (Android Developers)",
+          "howUsed": "Explains that round screens make items at the top and bottom hard to see, so items shrink and fade towards the edges. Covers optional snapping to the centre, and says to put the edge button in the scaffold slot rather than adding it as a list item.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Rebuilt from described behaviour with our own geometry and easing. The live total in the button label and skipping rows are our example, not part of the source component.",
+      "whenToUse": [
+        "A short list that ends in one clear action on a round screen",
+        "Review-then-confirm flows where the user should pass the content first",
+        "When a floating button would cover rows on a tiny display"
+      ],
+      "whenNotToUse": [
+        "Actions needed instantly before reading the list",
+        "Very long lists, where the action is too far away",
+        "Screens with two equally important actions",
+        "Rectangular screens, where the curve has nothing to hug"
+      ],
+      "controls": [
+        {
+          "input": "Wheel / Up-Down",
+          "does": "Scroll the list one row per detent"
+        },
+        {
+          "input": "Drag or swipe",
+          "does": "Scroll with momentum"
+        },
+        {
+          "input": "Tap or Enter on a row",
+          "does": "Skip or include that set"
+        },
+        {
+          "input": "Tap the edge button",
+          "does": "Start the session"
+        },
+        {
+          "input": "Escape",
+          "does": "Go back"
+        }
+      ],
+      "simulates": "A rotating side button or bezel is mapped to the wheel and Up/Down keys. Detent haptics appear as a small nudge of the scroll indicator.",
+      "portingNotes": "Wear OS: ScreenScaffold with its edgeButton slot, EdgeButton, TransformingLazyColumn and SurfaceTransformation; do not add the button as a list item. watchOS has no direct equivalent: use a bottom toolbar button or a full-width button after the list.",
+      "tasks": [
+        "Find out how many sets are in the session, then start it",
+        "Skip the butterfly set and check that the total changed",
+        "Skip every set and see what happens to the button",
+        "Scroll back to the top from the end"
+      ],
+      "related": [
+        "bezel-twist-call-answer"
+      ],
+      "buildNotes": "Round 240 px screen. Scenario: Malia at the pool, session Tuesday Threshold. Title scrolls with the list and the clock sits at the top and slides away on scroll. Rows: Warm-up 400 m easy; Drill 8 x 50 m, catch-up; Kick 4 x 50 m, board; Main 6 x 100 m, 1:45; Butterfly 4 x 25 m, full rest; Cool-down 200 m easy. These total 1,900 m. Rows are pill cards about 52 px high. Row transform is a pure function of the row centre's distance from the screen centre: full size in the middle 60 per cent, then easing to about 0.7 scale and 0.5 opacity at the rim, with width following the chord of the circle so nothing is ever cut by the edge. Anchor scale to the side facing the centre so gaps stay even, and keep it tied to scroll position, never to time. The edge button is an SVG path: flat, slightly rounded top and a bottom arc concentric with the screen with about a 4 px gap. Its height is the available space between the last row and the bottom, clamped from 0 to about 64 px; below 24 px the label is hidden, then fades in, so it seems to inflate as the list ends. Overscrolling stretches it a few pixels more and it springs back in 220 ms. The reverse is equally direct: scroll up two rows and it is gone. Label: Start 1,900 m, updating when rows are skipped; a skipped row gets struck-through text, a skip icon and dimmed fill, not just colour. All skipped: button disabled reading Nothing to swim, with a Restore all row. On first load let the button peek slightly for 600 ms then settle, so people know something is there. Scroll indicator: short curved arc on the right rim, appears on scroll, fades after 1.2 s, thumb length proportional to content. Crown: one detent moves to the next row centre with 160 ms easing and accumulates during fast spins; free drag has momentum and settles to the nearest row, except at the end, where it must rest with the button fully open. Pressing start: the button morphs outward from the bottom curve to fill the circle in 320 ms, then a 3-2-1 countdown and a running lap screen with an End control that returns to the list at the same scroll position. Dragging that begins on the button scrolls and must not fire it (cancel after 8 px). Keyboard: rows and button are real buttons in DOM order and focusing the button scrolls it fully open. Hit areas stay at least 44 px in the focus zone even though edge rows shrink; tapping a shrunken row first brings it to the centre. Reduced motion: fixed-size button and no morph. Preview card: slow scroll to the end, button swells, holds, scroll back.",
+      "inspiration": "",
+      "created": "2026-12-28"
+    },
+    {
+      "origin": "sourced",
+      "id": "dive-safety-stop-gate",
+      "name": "Dive Safety Stop Gate",
+      "summary": "Steer your ascent with the crown, hold inside the stop zone and let the countdown run to clear it.",
+      "description": "A wrist dive display with a vertical depth tape, an ascent-rate gauge and a stop timer that only runs while the diver stays in the right zone. Rise too fast and the gauge changes colour and warns; drift too shallow and the timer pauses with an instruction to descend; sink too deep and it resets. The screen says what to do next, not only what is wrong.",
+      "formFactors": [
+        "watch"
+      ],
+      "category": "feedback-status",
+      "domains": [
+        "marine",
+        "sports"
+      ],
+      "styles": [
+        "dense-pro",
+        "hud"
+      ],
+      "interactions": [
+        "crown",
+        "keyboard",
+        "glance",
+        "tap"
+      ],
+      "aka": [
+        "dive computer",
+        "safety stop timer",
+        "ascent rate indicator",
+        "depth gauge",
+        "conditional countdown",
+        "hold in zone timer"
+      ],
+      "tags": [
+        "conditional-timer",
+        "hysteresis",
+        "rate-gauge",
+        "zone-hold",
+        "corrective-alerts",
+        "safety"
+      ],
+      "sources": [
+        {
+          "title": "Descent MK2/MK2S Owner's Manual: Performing a Safety Stop",
+          "url": "https://www8.garmin.com/manuals-apac/webhelp/descentmk22s/EN-SG/GUID-CA707180-FDC3-47F5-A62C-46199FA13051-3715.html",
+          "product": "Descent MK2",
+          "publisher": "Garmin",
+          "howUsed": "After a dive of at least 11 m the diver ascends to 5 m. The screen shows a position marker rising towards the stop depth, the ceiling and a timer. The timer starts within 1 m of the ceiling, pauses with a prompt to descend if the diver goes too shallow, and resets below 11 m.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Descent G1 Series Owner's Manual: Gauge Data Screens",
+          "url": "https://www8.garmin.com/manuals/webhelp/GUID-2A58ED2A-14A3-4161-ADB5-259E1781AF1B/EN-US/GUID-7547CCC6-75A7-4D2E-B926-18C79CACE947.html",
+          "product": "Descent G1",
+          "publisher": "Garmin",
+          "howUsed": "Defines three ascent-rate bands on the gauge: good under 7.9 m per minute, moderately high from 7.9 to 10.1, and too high above 10.1, where the indicator alternates.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Descent Mk1 Owner's Manual: Dive Alerts",
+          "url": "https://www8.garmin.com/manuals/webhelp/descentmk1/EN-US/GUID-80F7A2DF-6152-44DE-991E-F8B94A097A82.html",
+          "product": "Descent Mk1",
+          "publisher": "Garmin",
+          "howUsed": "Lists alerts with cause and wording: a slow-down message after more than 5 seconds above 9.1 m per minute, a prompt to descend with depth and stop depth flashing yellow when too shallow, and a message when the stop is cleared.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Reach new depths with the Oceanic+ app and Apple Watch Ultra",
+          "url": "https://www.apple.com/newsroom/2022/11/reach-new-depths-with-the-oceanic-plus-app-and-apple-watch-ultra/",
+          "product": "Oceanic+ on Apple Watch Ultra",
+          "publisher": "Apple Newsroom",
+          "howUsed": "Shows the pattern on another product: colour-coded warnings for ascent speed and safety stops, a flashing message to slow a fast ascent, and wrist taps because sound is hard to locate underwater.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "A toy simulation, not decompression software. Time runs 6 times faster, the crown stands in for the diver's buoyancy, and the no-stop time is scripted. Thresholds combine several Descent models, whose manuals differ slightly.",
+      "whenToUse": [
+        "A countdown that only counts while a condition holds, such as holding a temperature, posture or position",
+        "When both the value and its rate of change matter",
+        "Alerts that need to name the corrective action in a few words"
+      ],
+      "whenNotToUse": [
+        "Real diving: this is a demo and must not guide a dive",
+        "Ordinary timers with no condition to satisfy",
+        "Situations where the user cannot influence the measured value"
+      ],
+      "controls": [
+        {
+          "input": "Wheel up / Up",
+          "does": "Add buoyancy: rise faster"
+        },
+        {
+          "input": "Wheel down / Down",
+          "does": "Release air: rise slower or sink"
+        },
+        {
+          "input": "Space",
+          "does": "Level off"
+        },
+        {
+          "input": "Tap the top or bottom of the depth tape",
+          "does": "Rise or sink a little"
+        },
+        {
+          "input": "Tap Dive again",
+          "does": "Restart at 18 m after surfacing"
+        }
+      ],
+      "simulates": "Vertical movement of the diver is mapped to the wheel and Up/Down keys. On a real watch it comes from the depth sensor and the crown does not control it. Haptics appear as a border pulse.",
+      "portingNotes": "watchOS: CMWaterSubmersionManager needs an entitlement and supported hardware; use WKInterfaceDevice haptics or an extended runtime session for alerts. Garmin: use the built-in dive activity. For non-dive uses, port the state machine: armed, counting, paused, reset, cleared.",
+      "tasks": [
+        "Ascend from 18 m to the stop without triggering the ascent warning",
+        "Hold the stop until it clears",
+        "Go too shallow on purpose, read the message and recover without losing the time already counted",
+        "Sink below 11 m during the stop and see what happens to the timer"
+      ],
+      "related": [],
+      "buildNotes": "Scenario: Joss is finishing a dive on the wreck of the Corrie Belle (fictional): starts at 18.0 m, max depth 24.6 m, dive time 38 min, water 14 C, no-stop time 21 min. Layout for one-second reading: current depth huge, unit small; left edge vertical tape from 0 to 20 m with a diver marker, a bracket at the 5 m stop and shaded hold zone; right edge ascent-rate gauge; lower block shows either no-stop time or, once shallower than 11 m, STOP 5 m and 3:00. Physics: run the simulated clock at 6x and use it for everything, including rate and timer, so a 3 minute stop lasts 30 real seconds. The crown sets a target vertical speed in steps of 1 m/min, limited to plus or minus 18, and actual speed eases to it over about half a real second, so there is weight and slight overshoot. Add a tiny swell of about 0.15 m and slight extra lift as it gets shallower, enough to require attention but never frustrating; Space sets target to zero. Rate gauge bands: under 7.9 m/min good, 7.9 to 10.1 caution, above 10.1 too fast with alternating blocks no faster than twice a second; smooth the reading so it does not flicker at a boundary. If faster than 9.1 for more than 5 simulated seconds, show Slow your ascent across the lower block until under 7.9 (the gap between trigger and clear prevents chatter). Stop state machine: inactive until the dive has passed 11 m; armed while ascending; counting begins at 6.0 m or shallower; after it has started it continues while between 2.6 m and about 7.4 m; shallower than 2.6 m pauses with Descend to finish stop, and depth and stop depth flash in the warning colour; between 7.4 and 11 m it pauses calmly with Return to 5 m; deeper than 11 m resets to 3:00 with Stop reset. Note that the published manuals round the upper limit differently (2 m, 3 m or 8 ft), so this demo uses 2.4 m above the ceiling. Paused time is retained and displayed steady with a pause icon, which is the instructive part. Cleared: Safety stop cleared, bracket opens on the tape, then a calm ascent to the surface; surfacing without clearing shows Stop missed in plain, non-dramatic words. Surface screen: dive time, max depth, stop completed or missed, a small depth trace of what the user just did, and Dive again. All states use words, icon and position as well as colour. Provide role timer, assertive announcements only for corrective alerts and polite ones for started, paused and cleared; never announce continuous depth, but expose it as a readable value. Pause the simulation when hidden. Reduced motion: no flashing, use a solid inverted label. Do not imply it is safe for real dives; a one-line Simulation label on the surface screen is enough. Preview card: holding at 5.2 m with 1:48 counting down, one short drift to 2.4 m that pauses it, then recovery.",
+      "inspiration": "",
+      "created": "2026-12-28"
+    }
+  ]
+}

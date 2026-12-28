@@ -1,0 +1,1050 @@
+{
+  "territory": "original-metaphor-genre",
+  "candidates": [
+    {
+      "origin": "original",
+      "id": "slide-rule-recipe-scaler",
+      "name": "Slide Rule Recipe Scaler",
+      "summary": "Slide the whole recipe until one ingredient meets what you have, then read every other amount at once.",
+      "description": "A recipe printed as flags on a sliding strip above a fixed logarithmic ruler of grams. Because both use log spacing, moving the strip multiplies everything by the same factor, so all amounts stay in proportion. Put any flag on the amount you really have and the other flags already point at their answers. Eggs click at whole numbers, because half an egg is a nuisance.",
+      "formFactors": [
+        "home",
+        "tablet"
+      ],
+      "category": "input",
+      "domains": [
+        "food"
+      ],
+      "styles": [
+        "swiss",
+        "skeuomorphic"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "scroll",
+        "keyboard"
+      ],
+      "aka": [
+        "recipe scaler",
+        "ingredient ratio slider",
+        "proportion slider",
+        "logarithmic slider",
+        "baker's slide rule",
+        "batch calculator",
+        "serving size adjuster"
+      ],
+      "tags": [
+        "proportion",
+        "log-scale",
+        "detents",
+        "one-gesture-many-values",
+        "messy-hands",
+        "kitchen"
+      ],
+      "sources": [
+        {
+          "title": "You Need A Kitchen Slide Rule",
+          "url": "https://entropicthoughts.com/kitchen-slide-rule",
+          "product": "Physical slide rule",
+          "publisher": "Entropic Thoughts",
+          "howUsed": "The author sets a real slide rule to the ratio between the baking powder a recipe wants and what is left in the tin, then reads the other scaled amounts without more arithmetic. The post also notes that a slide rule leaves you to track the decimal point yourself.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: the batter is started and there are two eggs, not three. Recipe apps scale by servings, so you must invent '2.67 servings' to get what you need. Hypothesis: scaling by any ingredient is one physical act if the recipe is a strip on a log ruler, and seeing all the amounts move together teaches proportion in a way a multiplier box cannot. Closest prior art: ordinary slide rules, slide rule simulator apps and a blog post on using a real one for baking; recipe apps with servings steppers. New here: the ingredients are the markings, decimals are printed out, and indivisible items act as detents. How it could fail: people read log rulers as linear and misjudge between ticks, so every flag must also carry its exact number; and someone who only wants to double a recipe is better served by a 2x button.",
+      "whenToUse": [
+        "Several quantities must keep a fixed ratio and any one of them can be the limit",
+        "The user knows a constraint (what is in the cupboard) rather than a multiplier",
+        "Mixing jobs beyond food: dilutions, dyes, mortar, feed"
+      ],
+      "whenNotToUse": [
+        "Only whole multiples are ever needed: use a stepper",
+        "Quantities that do not scale linearly, such as baking time; state those separately",
+        "More than about eight quantities, or values spanning over three decades"
+      ],
+      "a11y": "The strip is a slider named Batch size with aria-valuetext such as 'two thirds, 2 eggs, 160 g flour'. Each flag is a button that opens a numeric amount entry, a full alternative to dragging. A live region announces egg detents only on rest, not on each pixel. Known gap: the ruler itself is decorative to screen readers.",
+      "controls": [
+        {
+          "input": "Drag the strip",
+          "does": "Scale all ingredients together"
+        },
+        {
+          "input": "Wheel / Left-Right",
+          "does": "Change the batch by 1 percent; Shift for 10 percent"
+        },
+        {
+          "input": "Tap a flag",
+          "does": "Choose it as the limit and type the amount you have"
+        },
+        {
+          "input": "Page Up / Page Down",
+          "does": "Jump to the next whole-egg detent"
+        },
+        {
+          "input": "Home / Escape",
+          "does": "Return to the original recipe"
+        }
+      ],
+      "simulates": "Touch drag is pointer drag. A smart display's rotary dial would map to the wheel.",
+      "portingNotes": "SwiftUI: Canvas plus DragGesture, offset = pxPerDecade * log10(ratio), sensoryFeedback at detents. Compose: draggable state with a custom snap. Expose as an adjustable accessibility element with a formatted value.",
+      "tasks": [
+        "You only have 2 eggs. Find out how much flour to weigh",
+        "You have 200 g of flour. Find the matching butter amount",
+        "Go back to the recipe as written",
+        "Make the biggest batch that still fits the tin and say how you knew the limit"
+      ],
+      "related": [
+        "guided-cooking-scale-step"
+      ],
+      "buildNotes": "Scenario: Tove is making a plum and cardamom cake on a kitchen display, 800x480. Recipe at ratio 1: flour 240 g, sugar 180 g, butter 150 g, milk 90 g, eggs 3, baking powder 8 g, salt 3 g. Fixed lower ruler from 0.75 g to 750 g, 3 decades at about 240 px each (x = x0 + 240*log10(g/0.75)), numbered at 1, 2, 5, 10, 20, 50, 100, 200, 500 with fine ticks. The upper strip carries one flag per weighed ingredient at its recipe amount; dragging shifts it by 240*log10(ratio), ratio limited to 0.25 to 3 with rubber banding at the ends. Flags for flour, sugar and butter sit only 30 and 19 px apart, so give the flags four mast heights with thin stems, each label at least 44 px high and never overlapping, showing name and live number (one decimal below 10 g, whole grams above). Eggs are not on the gram ruler: a separate little window shows egg outlines filling, and ratios of 1/3, 2/3, 1, 4/3, 5/3 and so on are magnetic detents: within 6 px the strip eases in (120 ms) and the egg window ticks. Between detents the partial egg shows cut with its weight in grams (55 g per egg), not an error. Check values: at 2/3 the flags read 160, 120, 100, 60, 2 eggs, 5.3, 2.0; at 200 g flour (0.833) butter reads 125 g and eggs 2.5. Tapping a flag makes it the anchor: it gains an accent colour and pin, a small numeric pad opens, and the strip glides there in 400 ms with ease-out so the viewer sees all the others follow. A second row shows what does not scale: 'Tin holds up to 1.5x' as a hatched stop on the strip past which the flags turn to warn and the text says 'needs a second tin', and 'Bake 45 min: check from 38' that changes in words only. Inertia: release velocity decays with 0.92 per frame, capped so a flick never crosses more than a factor of 2. Undo returns to the last rested ratio. Look: Swiss instrument, ivory-like surface from tokens, one red-family hairline (use accent) at the anchor, tabular numerals. Preview loop: strip slides from 1 to 2/3, eggs click, holds, returns. Reduced motion: jumps instead of glides.",
+      "created": "2026-12-28"
+    },
+    {
+      "origin": "original",
+      "id": "slack-rope-range",
+      "name": "Slack Rope Range",
+      "summary": "See if you will reach the charger: a rope to it hangs slack when you have margin and pulls tight as you lose it.",
+      "description": "The car and its destination are two posts with a rope between them. The rope is as long as your battery can drive, so spare energy shows as sag and shortage shows as a taut, then fraying, then parted rope. Turning the knob previews a cruise speed and the rope answers at once, so you find the speed that is comfortable rather than comparing two distances in your head.",
+      "formFactors": [
+        "car"
+      ],
+      "category": "data-viz",
+      "domains": [
+        "automotive",
+        "energy"
+      ],
+      "styles": [
+        "organic",
+        "minimal"
+      ],
+      "interactions": [
+        "glance",
+        "rotate",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "range margin display",
+        "EV range gauge",
+        "distance to empty",
+        "range anxiety",
+        "arrival battery",
+        "guess-o-meter alternative",
+        "reserve indicator"
+      ],
+      "tags": [
+        "glanceable",
+        "margin-not-value",
+        "what-if",
+        "uncertainty",
+        "rotary-knob",
+        "ambient"
+      ],
+      "sources": [
+        {
+          "title": "Dashboard deep dive: Chevy Bolt",
+          "url": "https://recurrentauto.com/research/dashboard-deep-dive-chevy-bolt",
+          "product": "Chevrolet Bolt cluster",
+          "publisher": "Recurrent",
+          "howUsed": "Explains that the Bolt shows an estimated range between a maximum and a minimum drawn from recent driving. It is an example of showing uncertainty as three numbers that the driver still has to compare with the trip.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: dusk, motorway, 118 km to the charger and a dash that says 145. Is 27 enough, with a headwind? The driver subtracts, worries and repeats. Hypothesis: what matters is the margin, and people read tension in a rope without arithmetic; tying it to the speed knob turns worry into something you can act on. Closest prior art: predicted arrival charge in EV route planners, minimum and maximum range figures, eco gauges, and a 2015 CHI study of deliberately imprecise range displays (seen only as an abstract, so not listed as a source). We searched for rope or tension metaphors for range and found none. How it could fail: sag may read as 'drooping, bad' at first sight; it hides absolute numbers some drivers trust; and a moving picture near the driver must be calm enough not to become a distraction, which only a driving study could settle.",
+      "whenToUse": [
+        "A resource has to last until a known point and the margin matters more than the amount",
+        "The user can change one or two things that affect it",
+        "Glances under two seconds"
+      ],
+      "whenNotToUse": [
+        "No destination is set: there is no second post to tie to",
+        "Legal or safety readouts that need the exact figure as the main element",
+        "Comparing many routes side by side"
+      ],
+      "a11y": "A text line always states the same thing in words and numbers: 'Arrive with 8 percent. Comfortable.' State is never colour only: shape, word and number agree. The speed preview is a slider with aria-valuetext including the outcome. Known gap: the metaphor has no haptic or audio form in the demo.",
+      "controls": [
+        {
+          "input": "Wheel / Up-Down",
+          "does": "Preview cruise speed in 5 km/h steps"
+        },
+        {
+          "input": "Enter on Cabin heat",
+          "does": "Switch cabin heat on or off"
+        },
+        {
+          "input": "Left-Right",
+          "does": "Move between speed, cabin heat and charger stop"
+        },
+        {
+          "input": "Tap the middle post",
+          "does": "Hang the rope over a charger on the way"
+        },
+        {
+          "input": "Escape",
+          "does": "Drop the preview and go back to the current speed"
+        }
+      ],
+      "simulates": "The centre console rotary knob is mapped to the wheel and Up/Down; pushing it is Enter.",
+      "portingNotes": "Android Automotive OS: custom View in the cluster or a Car App Library surface where allowed; redraw only on margin changes above 0.5 percent. CarPlay templates do not allow free drawing for this, so it suits a manufacturer's own cluster. Keep motion under any local distraction guideline.",
+      "tasks": [
+        "Without reading numbers, say if this trip is comfortable",
+        "Find the fastest cruise speed that still leaves you feeling safe",
+        "Turn on the cabin heat and describe what it costs you",
+        "Set 135 km/h, then fix the trip without slowing down"
+      ],
+      "related": [
+        "ar-road-ribbon"
+      ],
+      "buildNotes": "Scenario: 960x540 centre stack, 17:48, rain, driving to Orrin Bridge Services, 118 km away; battery 44 percent of 64 kWh, so 28.2 kWh usable. Model: use in kWh per 100 km = 9.5 + 0.00083*v*v, plus 180/v when cabin heat (1.8 kW) is on. Needed energy at 110 km/h is 23.0 kWh, leaving 8 percent on arrival; at 90, 14 percent; at 120, about 4 to 5 percent; at 130, under 1 percent; at 135 it does not reach. Compute all of these live, do not hard-code. Rope geometry is honest: span S is the pixel gap between posts (about 640), rope length L = S * available / needed, and sag = sqrt(3*S*(L-S)/8), capped at 200 px so it stays on screen. Draw as a two-strand twisted rope (stroke plus dashed highlight) and solve it as a chain of 24 points with light damping, so a speed change makes it swing and settle in about 700 ms; road motion adds at most 2 px of sway. Uncertainty: a soft band behind the rope drawn from the sag for use +8 percent and -8 percent; when the band touches taut the word changes even if the rope itself still hangs. States and words: Comfortable (10 percent or more), Fine (5 to 10), Tight (2 to 5, rope straightens, a few fibres lift), Barely (0 to 2, thrums with a 1 px tremble twice then rests), Won't reach (rope parts: the car end hangs, and the gap to the post is labelled in km short, computed from needed minus available). A third post at 71 km, Tarn Hill Chargers, appears faint when the state is Tight or worse; choosing it drapes the rope over it, which makes two shorter slack spans and adds '12 min stop'. Speed preview: knob steps 80 to 135; the preview value is outlined and the actual speed remains as a small fixed mark; after 6 s without input it relaxes to the actual speed so a preview is never mistaken for the truth. Landscape is only a horizon line and two or three soft hills; day distance markers under the rope. Text at 28 px or more, targets 64 px. Colour comes from good, warn and bad tokens but redundant with shape and word. Preview loop: speed walks 110, 120, 130, back to 95. Reduced motion: no swing, rope redraws at its final shape.",
+      "created": "2026-12-28"
+    },
+    {
+      "origin": "original",
+      "id": "conductor-punch-ticket",
+      "name": "Conductor Punch Ticket",
+      "summary": "Buy a complicated ticket by punching holes in one card that shows every choice and the fare at the same time.",
+      "description": "Instead of five wizard screens, the kiosk shows one paper ticket with every option printed on it: where, how long, who, extras. Touch a cell and a punch bites a hole through it, and the fare at the foot is reprinted. Change your mind and a paper patch covers the old hole, so you can see what you altered. Tear off the stub to pay.",
+      "formFactors": [
+        "kiosk"
+      ],
+      "category": "commerce",
+      "domains": [
+        "travel",
+        "retail"
+      ],
+      "styles": [
+        "paper",
+        "editorial"
+      ],
+      "interactions": [
+        "tap",
+        "drag",
+        "keyboard"
+      ],
+      "aka": [
+        "ticket machine",
+        "single page checkout",
+        "fare selector",
+        "punch card form",
+        "transit kiosk",
+        "option matrix",
+        "one screen order form"
+      ],
+      "tags": [
+        "no-wizard",
+        "all-options-visible",
+        "reversible",
+        "group-travel",
+        "tear-to-confirm",
+        "standing-user"
+      ],
+      "sources": [
+        {
+          "title": "Cash-fare ticket, US patent 405,820",
+          "url": "https://patents.google.com/patent/US405820",
+          "product": "Railroad cash-fare ticket",
+          "publisher": "Google Patents",
+          "howUsed": "An 1889 ticket printed with columns of digits for the money paid and for the from and to stations. The conductor records one journey by punching the right digits, and perforations split it into a passenger receipt and a company report.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: a family of five at a ferry terminal machine, queue behind, on step 4 of 6 when someone says 'we need the bike too'. Wizards hide earlier answers and punish changes. Hypothesis: old conductors' tickets solved this: print every option once and mark the ones that apply. One spatial surface lets two people check it together, and a hole is a stronger 'chosen' than a tinted button. Closest prior art: 19th century punch tickets, ballot marking, sushi order slips, single-page checkouts. New here: live fare, patches as visible undo, and tearing as the commitment. How it could fail: strangers may see a wall of options and freeze, so sensible holes must be pre-punched; low vision users need larger print than a dense card allows; and with more than about 30 cells it collapses.",
+      "whenToUse": [
+        "Four to six small independent choices with few options each",
+        "People decide as a group in front of one screen",
+        "Later choices often change earlier ones"
+      ],
+      "whenNotToUse": [
+        "Choices that depend heavily on each other, such as seat plus time plus price class",
+        "Long lists such as 200 destinations: search first, then the card",
+        "Users who need one question at a time, unless you also offer a guided mode"
+      ],
+      "a11y": "Each row is a radiogroup or a set of checkboxes with real labels; holes also carry a check for screen readers and a thick ring for low vision. The fare is in a polite live region. Tearing has a plain Pay button of equal size. A 'Bigger, one row at a time' mode enlarges each row in turn. Known gap: no headphone audio guide in the demo.",
+      "controls": [
+        {
+          "input": "Tap a cell",
+          "does": "Punch it; the old hole in that row is patched"
+        },
+        {
+          "input": "Tap a hole",
+          "does": "Patch it, where a row allows none"
+        },
+        {
+          "input": "Arrow keys and Space",
+          "does": "Move within a row and punch"
+        },
+        {
+          "input": "Drag the stub down / Pay button",
+          "does": "Tear off and pay"
+        },
+        {
+          "input": "Start again",
+          "does": "Fresh card, after a two-second undo window"
+        }
+      ],
+      "simulates": "Kiosk touch is mapped to pointer events; the paper feel is visual only, no printer.",
+      "portingNotes": "Any web kiosk shell works. Native: Compose for a kiosk launcher with selectableGroup rows and a Path clip for holes. Drive a real thermal printer with the same layout so the paper matches the screen.",
+      "tasks": [
+        "Buy an all-day ticket to zone 3 for 2 adults and 3 children",
+        "Add a bike, then change to zone 2, and say what the change did to the fare",
+        "Check the whole order before paying without going back",
+        "Start over after a mistake"
+      ],
+      "related": [
+        "half-and-half-pizza-builder",
+        "ballot-contest-marker"
+      ],
+      "buildNotes": "Scenario: Saltmarsh Light Rail machine at Quayside stop, 720x1080. The card fills the screen: cream-like surface from tokens with a fine guilloche line pattern, serial number, today's date. Rows: To (zone 1 Quayside, 2 Mill Lane, 3 Harrow Sands, 4 The Point, each with a tiny line map crossing the row), For (Single, All day), Adults 0 to 6, Children 0 to 6, Extras (Bike, Dog, Late return). Cells at least 76 px high with 24 px text. Fares: single adult by zone 3.00, 4.20, 5.40, 6.60; all day 6.00, 8.50, 11.00, 13.50; children half; bike 2.00, dog free, late return 1.50 flat per ticket. Check: 2 adults plus 3 children, all day, zone 3, one bike = 22.00 + 16.50 + 2.00 = 40.50; changing to zone 2 gives 31.75. Pre-punched: zone 1, Single, 1 adult, 0 children. Punch animation: on pointer down the cell dips 1 px, on release a jaw shadow closes for 90 ms, a chad of the same shape falls with gravity (1800 px/s2, small random spin) and lands in a tray at the foot where chads slowly pile (max 40, then the oldest fade). Holes are really cut: use an SVG mask so the darker backing shows through, with a 1 px lit lower edge. Each row has its own punch shape (star, moon, leaf, key, bell), which helps a second reader match row to receipt line. Changing a choice: a small paper patch slides over the old hole in 160 ms, slightly crooked by up to 4 degrees and lighter; the option remains re-punchable, and a third change in the same row uses a fresh patch, never messy layers. The foot shows a line-by-line fare reprinted with a short dot-matrix style wipe, total at 56 px. Adults 0 with children above 0 prints 'Children need an adult on this line' beside the row and holds the stub. If everything is 0, the stub says 'Nobody is travelling yet'. The stub: a perforated line; dragging it down shows perforations parting one by one from the grabbed side, resistance until 60 percent, then it comes free and lands with 'Tap card'. Released early it settles back. The payment step is a fictional reader panel with success and declined states (declined keeps all holes). Idle for 45 s shows 'Still there?' with 15 s to answer, then a new card. Preview loop: three punches, one patch, fare changes. No sound unless a user turned it on.",
+      "created": "2026-12-28"
+    },
+    {
+      "origin": "original",
+      "id": "let-off-dial",
+      "name": "Let-Off Dial",
+      "summary": "Pick tonight's film by when it lets you off: turn an art-deco lift dial to a time and the doors open on what fits.",
+      "description": "A half-round brass floor indicator like those above old lift doors, but the floors are clock times. Move the needle to when you want to be done and the doors part to show only what ends then, counted from this minute and including breaks. Dawdle and the end times drift later in front of you.",
+      "formFactors": [
+        "tv"
+      ],
+      "category": "media",
+      "domains": [
+        "video",
+        "wellbeing"
+      ],
+      "styles": [
+        "art-deco",
+        "luxury"
+      ],
+      "interactions": [
+        "dpad",
+        "keyboard",
+        "tap"
+      ],
+      "aka": [
+        "what to watch by end time",
+        "runtime filter",
+        "ends-at picker",
+        "bedtime browser",
+        "content by duration",
+        "time budget selector"
+      ],
+      "tags": [
+        "ten-foot",
+        "backwards-planning",
+        "time-budget",
+        "bedtime",
+        "few-choices",
+        "semi-circular-dial"
+      ],
+      "sources": [
+        {
+          "title": "All I want for Christmas is a length-based search option on Netflix",
+          "url": "https://thenextweb.com/news/all-i-want-for-christmas-is-a-length-based-search-option-on-netflix",
+          "product": "Netflix (feature request)",
+          "publisher": "The Next Web",
+          "howUsed": "Opinion piece arguing that how long you have is the one thing viewers reliably know, and asking for runtime filters such as under one hour. It shows the need; the author asks for length bands, not end times.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: 20:50 on a weeknight, the sitter leaves at 23:00, and the browse screen says '2h 8m'. Everyone does the sum, badly, for each poster, for twenty minutes, while the answer changes. Hypothesis: people hold a finishing time, not a duration, so make that the first question and let it be a place on a dial. A lift indicator already means 'where will this let me out'. Closest prior art: runtime filters and requests for them, sleep timers, and the 'ends at' line in some players; we found no browser organised by end time. How it could fail: it hides taste behind time, so a great film ten minutes over is easy to miss, which is why neighbours peek at the door edges; and on quiet buckets the doors open on nothing.",
+      "whenToUse": [
+        "Content has a known length and the user has a hard stop",
+        "Couch groups who need fewer, better options",
+        "Also: podcasts for a commute, workouts before a meeting"
+      ],
+      "whenNotToUse": [
+        "Users who know what they want: search is faster",
+        "Live channels",
+        "Very large catalogues without a ranking step first: a stop should hold about five titles"
+      ],
+      "a11y": "The dial is a slider with valuetext '22:45, one title'. The doors' contents are a list with the end time spoken before the title. Focus ring is 4 px and never relies on brass colour. Text 24 px and up. Known gap: no spoken guide in the demo.",
+      "controls": [
+        {
+          "input": "Left / Right",
+          "does": "Move the needle one stop (15 minutes)"
+        },
+        {
+          "input": "Up / Down",
+          "does": "Move between titles behind the doors"
+        },
+        {
+          "input": "Enter",
+          "does": "Open details, then play"
+        },
+        {
+          "input": "Escape",
+          "does": "Close details; back to the dial"
+        },
+        {
+          "input": "x",
+          "does": "Pin your bedtime on the dial"
+        }
+      ],
+      "simulates": "TV remote D-pad is mapped to arrow keys, OK to Enter, Back to Escape.",
+      "portingNotes": "tvOS: a focusable custom control using onMoveCommand, cards with the standard focus effect. Android TV: Compose for TV with a custom key handler on the dial and TvLazyColumn behind it. Use the player's real credits-start marker to compute the let-off time.",
+      "tasks": [
+        "Find something that lets you off by 22:45",
+        "Pin 23:00 as your limit, then see what is just over it",
+        "Find two short things that fit instead of one long one",
+        "Wait or skip ahead a few minutes and explain what changed"
+      ],
+      "related": [
+        "trick-play-filmstrip",
+        "immersive-focus-rail"
+      ],
+      "buildNotes": "Scenario: 1280x720, clock starts at 20:50 and is simulated at one minute per 20 s so drift can be seen. Fictional titles with minutes: Kettle and Crane one episode 26 (21:16) or three 78 (22:08), Low Season one episode 47 (21:37) or two 94 (22:24), Postcards from Ullin 88 (22:18), The Glass Ferry 112 (22:42), Night Harvest 128 (22:58), A Quiet Auction 141 (23:11), Brass Weather 165 (23:35), The Long Cartographer 191 (00:01). A stop means 'you are free by': each title belongs to the quarter hour at or after its end, so The Glass Ferry is behind 22:45 and Night Harvest behind 23:00. The dial is a half circle, radius about 300, stops from 21:15 to 00:15, thirteen ticks with numerals in a deco display face from system fonts, fan-shaped sunburst rays behind. Stops with titles have a lit jewel; empty ones are dim but selectable, and opening one shows a tiled back wall with 'Nothing ends here. Nearest: 22:15 and 22:30' where Enter takes you to the nearest. Needle physics: spring with stiffness 140 and damping 14 so it overshoots by a degree or two; holding a direction repeats after 350 ms at 8 stops per second. Doors: two panels with chevron inlay close in 180 ms when the needle leaves, open in 320 ms after it rests for 150 ms, so quick travel does not make them clatter. Through the 40 px gap at each side of the doors you can see a sliver of the neighbouring stop's first poster, with '+15 min' on the later side. Posters are drawn in SVG as geometric deco scenes. Each row: title, 'lets you off 22:42', parts ('2 episodes'), and one honest line. Pinned bedtime: a small bell on the rim; stops past it get a hatched sector and the let-off time shows '+13 min past your bell'. Drift: when a minute passes, end times roll; when a title crosses to the next stop its card slides out toward that side with a soft notice 'The Glass Ferry now lets you off at 22:46'. Focus never jumps because of drift: hold the focused title until the user moves. Colours: brass from accent mixes, ink from text tokens. Preview loop: needle sweeps 21:45, 22:30, 22:45, doors open and rest. Reduced motion: doors crossfade.",
+      "created": "2026-12-28"
+    },
+    {
+      "origin": "original",
+      "id": "kite-string-windows",
+      "name": "Kite String Windows",
+      "summary": "Park windows overhead as kites and bring one back by tugging its string, without looking up or searching.",
+      "description": "Windows you are not using fly above your view as kites. Their strings come down to a rail at waist height, always in the same order. Look at a string to see which kite it holds, pull a little to peek, pull past the knot to land the window in front of you, and let go upward to send it back. A string that hums means its kite wants you.",
+      "formFactors": [
+        "spatial"
+      ],
+      "category": "navigation",
+      "domains": [
+        "productivity"
+      ],
+      "styles": [
+        "playful",
+        "organic"
+      ],
+      "interactions": [
+        "gaze",
+        "drag",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "window manager",
+        "task switcher",
+        "spatial dock",
+        "minimize to sky",
+        "tethered windows",
+        "window retrieval",
+        "XR multitasking"
+      ],
+      "tags": [
+        "spatial-memory",
+        "low-arm-fatigue",
+        "peek",
+        "ambient-status",
+        "tether",
+        "two-stage-pull"
+      ],
+      "sources": [
+        {
+          "title": "Tether-Handle Interaction for Retrieving Out-of-Range Objects in VR",
+          "url": "https://par.nsf.gov/servlets/purl/10465179",
+          "product": "Research prototype",
+          "publisher": "Broussard and Borst, IEEE VRW 2023",
+          "howUsed": "When an object drifts out of reach, a grabbable handle appears within reach, tied to it by a line drawn as a sagging pull cord. Pulling the handle toward yourself brings the object rapidly into the hand, so the normal grab is reused.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Balloon Selection: A Multi-Finger Technique for Accurate Low-Fatigue 3D Selections",
+          "url": "https://www.microsoft.com/en-us/research/?p=331763",
+          "product": "Research prototype",
+          "publisher": "Benko and Feiner, IEEE 3DUI 2007",
+          "howUsed": "Uses a helium balloon on a string as the model for picking 3D points above a touch table: one finger places the string, another sets the height. Supporting the hands on the table lowered errors against a tracked wand.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: three hours into a headset workday with eight windows. You either crane around a sphere of panels or open a launcher that forgets where anything was. Hypothesis: keep the big thing far and the handle near. Strings give each parked window a fixed place at resting-arm height, and a pull has natural stages (touch, peek, land) that a tap lacks. Closest prior art: tethered handles for lost objects in VR and balloon-style 3D selection (both opened), plus palm-based window managers. Ours differs in being a permanent, ordered rail with peek and status, for windows rather than stray objects. How it could fail: above about nine strings it is a harp nobody can read; pulling is slower than a tap for frequent switches; and a swaying ceiling may bother people prone to motion sickness.",
+      "whenToUse": [
+        "Five to nine long-lived windows in a headset or on a very large wall",
+        "Users return to the same few things all day",
+        "Status should be sensed at the edge of attention"
+      ],
+      "whenNotToUse": [
+        "Quick alternation between two windows: keep both open",
+        "Many short-lived windows",
+        "Users sensitive to overhead motion, unless it is still"
+      ],
+      "a11y": "Strings form a toolbar of buttons named by window and status, for example 'Load tables, needs attention'. Every pull has a key equivalent and a single-press landing. Reduced motion stops all sway. Status is given by a knot flag shape as well as movement. Known gap: no head-only dwell mode in the demo beyond hover.",
+      "controls": [
+        {
+          "input": "Hover a string",
+          "does": "Gaze: lights the string and its kite, shows its name"
+        },
+        {
+          "input": "Drag down",
+          "does": "Reel in: peek first, land past the knot"
+        },
+        {
+          "input": "Drag up / flick on a landed window's string",
+          "does": "Let it fly again"
+        },
+        {
+          "input": "Left-Right, Down, Up",
+          "does": "Choose a string, reel in or let out by a step"
+        },
+        {
+          "input": "Enter",
+          "does": "Land or release the chosen window at once"
+        },
+        {
+          "input": "Escape",
+          "does": "Release the window that landed last"
+        }
+      ],
+      "simulates": "Gaze is mapped to pointer hover, pinch and pull to press and drag.",
+      "portingNotes": "visionOS: a RealityKit volume or ImmersiveSpace for the kites with a DragGesture on string entities; the system owns real window placement, so this suits an app's own panes. Meta/OpenXR: hand grab interactable on a capsule with a one-axis transformer. Keep parked panes 25 to 40 degrees above eye level.",
+      "tasks": [
+        "Peek at the site photos without landing them",
+        "Find out which window wants your attention and deal with it",
+        "Bring the load tables next to the drawing",
+        "Clear everything back to the sky and get the last one back"
+      ],
+      "related": [
+        "gaze-expand-tab-rail",
+        "palm-up-hand-menu"
+      ],
+      "buildNotes": "Scenario: Ilse, a structural engineer checking a footbridge at Marrow Glen, 1200x760, a calm dusk workshop scene drawn in CSS with depth layers. Seven panes: Bridge drawing (landed at start), Load tables, Site photos, Client thread, River levels, Calculator, Music. The top 200 px is sky with parked panes as diamond or box kites carrying a real miniature of their content, at 0.22 scale with slight perspective; the bottom 110 px is a wooden rail with seven strings ending in distinct toggles (bead, ring, cork, loop) at least 60 px apart and 60 px high as hit areas. Order never changes on its own; dragging a toggle sideways past 40 px reorders. Strings: verlet chain of 14 points, hung from the kite bridle to the toggle; kites sway with slow noise, amplitude 6 px, period 5 to 8 s, each out of phase. Hovering brightens one string along its length within 120 ms and lowers its kite by 14 px with a name label at the rail, so eyes need not travel. Pull: vertical drag d maps to reel r = d/260 with a soft wall at r = 0.45, marked by a visible knot at the rail: before the knot the window scales from 0.22 to 0.55 and hovers half way as a peek, readable but faded at the lower edge, and release lets it rise again over 500 ms. Past the knot there is a pop (string slackens, 12 percent overshoot) and it lands at full size. Landing places: centre, left, right; a fourth landing sends up the one untouched for longest, and a small note says 'Site photos went back up' with undo for 6 s. Landed panes keep their string attached to the top edge, slack; lifting the toggle by 60 px or pressing Up twice releases them. Status: normal kites sway; a pane with new content has a tail that grows one bow per item up to five; one that needs you makes its string hum (2 px transverse wave for 600 ms every 6 s) and raises a small flag on the toggle. River levels crosses its limit 8 s after start as the demo event ('1.92 m, limit 1.80'). Panes should have real little behaviours: the calculator adds, the thread accepts a reply, photos page. Empty sky state: a few birds, and the text 'Nothing parked'. Preview loop: gaze moves over strings, one peek, one landing, one release. Reduced motion: no sway, landing is a 120 ms fade.",
+      "created": "2026-12-28"
+    },
+    {
+      "origin": "original",
+      "id": "canal-lock-handover",
+      "name": "Canal Lock Handover",
+      "summary": "Hand over a shift like a boat through a lock: the gate cannot open until both sides hold the same water.",
+      "description": "Two people share one panel. The outgoing side starts full of what they know, the incoming side starts empty. Each item told and said back opens a paddle and lets water through, weighted by how much it matters. The gate that transfers control is physically held shut by the difference in level, and it swings easily only when both sides are equal.",
+      "formFactors": [
+        "panel",
+        "desktop"
+      ],
+      "category": "collaboration",
+      "domains": [
+        "industrial",
+        "health",
+        "logistics"
+      ],
+      "styles": [
+        "industrial",
+        "skeuomorphic"
+      ],
+      "interactions": [
+        "tap",
+        "drag",
+        "long-press",
+        "keyboard"
+      ],
+      "aka": [
+        "shift handover",
+        "handoff checklist",
+        "two-person sign-off",
+        "control transfer",
+        "read-back",
+        "SBAR handover",
+        "watch change"
+      ],
+      "tags": [
+        "two-person",
+        "closed-loop",
+        "interlock",
+        "no-rubber-stamp",
+        "safety",
+        "shared-screen"
+      ],
+      "sources": [
+        {
+          "title": "Effective Shift Handover",
+          "url": "https://process.honeywell.com/content/dam/process/en/documents/document-lists/doc_asm-consortium/white-papers/July%2031%202011%20-%20Effective%20Shift%20Handover.pdf",
+          "product": "Checklist-integrated logbook (study)",
+          "publisher": "Honeywell / ASM Consortium",
+          "howUsed": "Refinery experiment comparing a checklist-structured logbook with a looser one at shift change, reporting better situation awareness with structure. Its review also favours face-to-face handover backed by written material and recalls accidents where a handover missed something.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "How to acknowledge the Shift Handover Report",
+          "url": "https://docs.innovapptive.com/2404/mrounds_user_guide/html/topics/mrounds_acknowledge_shift_handover_report.html",
+          "product": "mRounds",
+          "publisher": "Innovapptive",
+          "howUsed": "Shows the common pattern: the incoming operator opens a whole report, reviews it, and taps one acknowledge button before starting rounds.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: 05:55, one operator wants to go home, the other has just arrived, and the software offers a report with a single 'I acknowledge'. Everyone taps it. Hypothesis: make understanding a level that two people can see rise together, and make the transfer mechanically impossible while unequal. A lock gate is the rare interlock people already believe: nobody argues with water. Closest prior art: handover software with one acknowledge button, structured logbooks and nursing read-back routines. New here: per-item say-back drives a visible difference that itself is the interlock. How it could fail: tired staff may resent the ceremony and game the say-back; a poor item list makes a full lock a false comfort; and there must be a logged emergency way through, which then gets abused.",
+      "whenToUse": [
+        "Responsibility moves from one person to another and gaps are dangerous",
+        "Both people are at one screen",
+        "Five to ten items of unequal importance"
+      ],
+      "whenNotToUse": [
+        "Asynchronous handover across time zones",
+        "Emergencies needing instant transfer: use the marked bypass",
+        "Routine lists where nothing is safety-relevant"
+      ],
+      "a11y": "Everything is a list with buttons first; the lock is a view of it. Progress reads 'Difference 40 cm, 3 items left'. The gate is a button that states why it will not move. Water uses pattern and a numeric scale as well as colour. Known gap: in the demo both people share one keyboard focus.",
+      "controls": [
+        {
+          "input": "Tap an item on the left",
+          "does": "Outgoing: tell it, opens the upper paddle"
+        },
+        {
+          "input": "Choose the value on the right",
+          "does": "Incoming: say it back, water moves"
+        },
+        {
+          "input": "Ask",
+          "does": "Flag a doubt; the paddle stays shut until answered"
+        },
+        {
+          "input": "Drag the gate / hold Enter",
+          "does": "Push the gate; opens only at equal level"
+        },
+        {
+          "input": "Hold Bypass 3 s",
+          "does": "Emergency transfer, logged with what was not covered"
+        }
+      ],
+      "simulates": "A shared touch panel for two people is mapped to one pointer and keyboard.",
+      "portingNotes": "WPF/Qt or a web HMI. Keep the interlock in the control system, not only in the picture. Log who told, who answered, how many tries and times. On tablets use two separate touch regions with multi-touch.",
+      "tasks": [
+        "Try to open the gate at once and explain why it resists",
+        "Hand over the isolated pump, getting the say-back wrong once",
+        "Raise a doubt about an item and settle it",
+        "Complete the handover and find the record of it"
+      ],
+      "related": [
+        "edible-exit-confirm",
+        "plan-approval-prompt"
+      ],
+      "buildNotes": "Scenario: Carrow Point desalination plant, 1200x760, night to day, 05:52. Outgoing Dorte Vang, incoming Sam Okello (fictional). Seven items with weights in cm of water that sum to 100: Pump P-204 isolated, permit 3381 open until 10:00 (25); Chlorine dosing in manual at 1.4 mg/L (20); Tank 3 high-level alarm bypassed until calibrated (15); Intake screen B differential rising, 0.32 bar (15); Tanker due 07:30, gate 2 (10); Contractor crew of 4 on filter deck (10); Lamp out in stairwell C (5). Layout: left column items as Dorte sees them, right column Sam's say-backs, the lock in the middle as a cross-section: left basin level fixed at 100, right starts at 0, scale in cm, two gate leaves between, and seven paddle windows in the wall, sized by weight. Flow for each item: Dorte presses Tell, the full note opens on both sides for reading; pressing Told hides the key fact on the right and Sam picks it from three or four plausible values (permit until 08:00 / 10:00 / 12:00). For the lowest weights a plain 'Got it' is enough, so effort follows importance. Right: the paddle ratchets up (three clicks, 80 ms each) and the right level rises by the weight over 900 ms with a damped surface wave (1D spring columns, 40 columns, small amplitude). Wrong: the paddle drops back, the note reopens and says 'You heard 08:00. It is 10:00.', with no scolding, and the try is recorded. Ask puts a coloured float on the water with the question; Dorte writes or picks an answer, then the say-back continues. The gate: dragging the balance beam gives displacement = pull / (1 + 0.35 * difference), at most 6 px while the difference is above 0, with bubbles at the seam and the text 'Held by 40 cm: 3 items left', and those items pulse once. At 0 the water goes level, a boat labelled CONTROL lifts free, and the beam moves with light inertia; past 70 percent it carries on by itself, the boat slides across in 1.2 s, the header changes to 'Sam Okello has control 05:59', and Dorte's side becomes read only. New alarm during handover (scripted once, button in the header area for testers or at 60 s): an eighth item drips in on the left, raising the left level by 10 and re-opening a gap even if the right was full. Bypass: hold 3 s with a ring, needs a reason of a few words, transfers at once and leaves the unfinished items pinned at the top of Sam's side with the uneven water still visible. Result view: compact log with item, told, said back, tries. Undo: an item can be reopened until the gate moves. Preview loop: two items flow, the gate is pushed and resists. Numbers in tabular mono, targets 48 px or more.",
+      "created": "2026-12-28"
+    },
+    {
+      "origin": "original",
+      "id": "sanded-reply",
+      "name": "Sanded Reply",
+      "summary": "Rub the harsh parts of a message with your thumb to smooth them, while facts stay fixed like knots in wood.",
+      "description": "Your angry draft appears as rough-sawn text. Rub any phrase and it is rewritten a grade gentler with each pass, the grain visibly smoothing as it goes. Dates, amounts and names are knots: they never change. Sand too far and the wood goes thin, a warning that you are no longer asking for anything.",
+      "formFactors": [
+        "phone"
+      ],
+      "category": "ai-agent",
+      "domains": [
+        "social",
+        "wellbeing"
+      ],
+      "styles": [
+        "organic",
+        "skeuomorphic"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "double-tap",
+        "keyboard"
+      ],
+      "aka": [
+        "tone slider",
+        "tone adjuster",
+        "rewrite politely",
+        "soften message",
+        "AI text editing",
+        "message cool-down",
+        "local rewrite"
+      ],
+      "tags": [
+        "local-control",
+        "facts-locked",
+        "reversible",
+        "direct-manipulation",
+        "anger",
+        "thumb"
+      ],
+      "sources": [
+        {
+          "title": "Textoshop: Interactions Inspired by Drawing Software to Facilitate Text Editing",
+          "url": "https://arxiv.org/abs/2409.17088",
+          "product": "Textoshop (research prototype)",
+          "publisher": "Masson, Kim and Chevalier, CHI 2025",
+          "howUsed": "Treats words like pixels and tones like colours, with drawing-style tools including a tone picker, layers and boolean operations. In its study people edited text more successfully and preferred it to existing tools.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: 22:10, the builder has not come for the third time, and you have typed something you half mean. 'Make it polite' buttons flatten the whole message, including the part you needed to keep sharp. Hypothesis: tone is local, so the control should be too, and rubbing is a calming motion whose effort fits the amount of change. Seeing roughness in the letters shows where the anger is. Closest prior art: whole-message tone rewriting in writing assistants, and Textoshop's tone tools for the desktop. New here: repeated rubbing as the intensity control, facts protected as visible knots, and a warning for going too soft. How it could fail: rubbing conflicts with scrolling and text selection; rough letters are harder to read, especially with dyslexia; and people may resent software judging which words are angry.",
+      "whenToUse": [
+        "Short, emotional messages where some parts must stay firm",
+        "Machine rewriting that needs a dose and a place, not a prompt",
+        "One-handed editing"
+      ],
+      "whenNotToUse": [
+        "Long documents",
+        "Legal or medical text where every word counts: show a diff",
+        "When the user is right to be blunt: never apply it unasked"
+      ],
+      "a11y": "Each phrase is a button with a grade: 'Phrase 2 of 4, rough 3 of 3. Press Plus to soften.' Roughness is also shown by one to three notches in the margin, and a Plain text switch removes the letter distortion. Changes are announced with the new wording. Known gap: phrase splitting is prepared, not computed.",
+      "controls": [
+        {
+          "input": "Rub a phrase",
+          "does": "Soften it one grade per few strokes"
+        },
+        {
+          "input": "Double-tap a phrase",
+          "does": "Bring back the previous grade"
+        },
+        {
+          "input": "Up-Down, then + and -",
+          "does": "Choose a phrase, soften or roughen it"
+        },
+        {
+          "input": "Hold Compare",
+          "does": "See your original words"
+        },
+        {
+          "input": "Send",
+          "does": "Send, after a check if a request has been lost"
+        }
+      ],
+      "simulates": "A thumb rub is mapped to back-and-forth pointer dragging; the language model is a prepared set of rewrites.",
+      "portingNotes": "iOS: DragGesture with accumulated path length and a sensoryFeedback texture (light impacts thinning out as it smooths). Android: pointerInput with composed vibration primitives. Ask the model for all grades up front, with facts as locked tokens, so that rubbing never waits.",
+      "tasks": [
+        "Soften only the last sentence and leave the rest as it is",
+        "Check that the amount and the day have not changed",
+        "Sand one phrase too far, notice it, and bring it back",
+        "Send a message that is civil but still asks for something"
+      ],
+      "related": [
+        "reading-level-slider",
+        "ink-authorship-notes"
+      ],
+      "buildNotes": "Scenario: 390x844 chat with Pell Joinery about a garden gate. Draft, four phrases with grades 3 (as typed) to 0. P1: 'This is the third time you haven't turned up.' / 'That's the third visit that hasn't happened.' / 'We've now missed three visits.' / 'It's been a tricky one to schedule.' P2: 'You said {Thursday 9am} and nobody came, nobody rang.' / 'We agreed {Thursday 9am} and I didn't hear from anyone.' / 'I was expecting you {Thursday 9am}.' / 'I had {Thursday 9am} in my diary.' P3, the request: 'Finish the gate by {Friday} or I want my {240 deposit} back.' / 'I need the gate finished by {Friday}, or the {240 deposit} returned.' / 'Could you finish by {Friday}, or return the {240 deposit}?' / 'It would be nice to sort the gate by {Friday}, or the {240 deposit}, if you can.' P4: 'Don't ignore this one.' / 'Please reply today.' / 'Could you let me know today?' / 'Let me know when you get a chance.' Braces mark facts, drawn as knots: oval growth rings around the words, and the rub sparks nothing there (a small bump at the edge instead). Letter roughness: an SVG turbulence displacement filter with scale 5, 3, 1.2 and 0 for the grades, plus torn splinters along the baseline at grade 3; keep 4.5:1 contrast and test legibility, lowering the scale if in doubt. The background is wood grain made from stretched noise using surface tokens; it gets lighter and finer locally where rubbed. Rubbing: a grit block follows the thumb, offset above it so words stay visible. Accumulate horizontal path length over one phrase; each 260 px of travel with at least two direction changes is one grade. While travelling, the filter eases continuously toward the next grade, so there is progress before the words swap; at the threshold the words crossfade in 180 ms with dust falling and settling at the lower edge. Going straight down by more than 12 px before any reversal counts as scroll, not rubbing. Coarse, medium and fine are not offered as tools: keep one block. Too thin: at grade 0 on P3 the wood turns translucent and a line says 'The ask has gone thin. They may not see it.'; sending then asks once, with 'Send anyway' and 'Put back the ask'. Overall state is a row of four margin notches, not a score. Dust can be tapped to restore everything ('Put the shavings back'), with a second tap to redo. Double-tap on a phrase goes back one grade. Compare: press and hold shows the original with changed words underlined. After sending, the bubble goes out clean and smooth, no texture. Empty and error state: if the model were offline, the block is greyed with 'Can't smooth right now. Your words are safe.' (toggle through a small signal icon). Preview loop: a ghost thumb rubs P4 from grade 3 to 1. Reduced motion: no dust, direct swaps.",
+      "created": "2026-12-28"
+    },
+    {
+      "origin": "original",
+      "id": "type-size-day",
+      "name": "Type Size Day",
+      "summary": "Set tomorrow as a poster: the bigger a word, the longer it gets, and the page cannot hold more than a day.",
+      "description": "Tomorrow is a single sheet of big type on e-paper. Each thing you plan is a headline whose height is its hours, so making one larger squeezes its neighbours. When nothing can shrink further the page refuses, and you have to cut something. Left on the desk, it reads from across the room as what the day is about.",
+      "formFactors": [
+        "eink",
+        "tablet"
+      ],
+      "category": "time-scheduling",
+      "domains": [
+        "productivity",
+        "wellbeing"
+      ],
+      "styles": [
+        "swiss",
+        "editorial",
+        "paper"
+      ],
+      "interactions": [
+        "tap",
+        "drag",
+        "stylus",
+        "keyboard"
+      ],
+      "aka": [
+        "day planner",
+        "time blocking",
+        "typographic schedule",
+        "capacity planning",
+        "daily poster",
+        "e-paper calendar",
+        "timebox"
+      ],
+      "tags": [
+        "fixed-capacity",
+        "zero-sum",
+        "ambient",
+        "no-animation",
+        "across-the-room",
+        "overcommitment"
+      ],
+      "sources": [
+        {
+          "title": "TimeFinder: Time Blocking",
+          "url": "https://apps.apple.com/app/id1347447233",
+          "product": "TimeFinder",
+          "publisher": "App Store listing",
+          "howUsed": "A time blocking planner where a task is a block made of slots from 5 to 60 minutes, and blocks are stretched, shrunk and rearranged by dragging.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: Sunday evening, writing a list of eleven things for a Monday that has room for five. Lists have no edge, and calendars scroll, so both let you lie. Hypothesis: a page is a hard limit everybody understands, and size is the oldest way print says 'this matters'. Making the word itself the block removes the box, the colour and the label, and leaves something worth looking at all day on a screen that costs nothing to keep lit. Closest prior art: time blocking apps where block height is duration, treemaps, and letterpress posters that stretch each line to the measure. New here: a zero-sum sheet with no scroll, and the type as the only encoding. How it could fail: height-as-duration is easy but width stretching makes short words look more important than long ones; half-hour rounding annoys precise people; and e-paper refresh makes dragging feel slow.",
+      "whenToUse": [
+        "Planning a bounded day with five to nine items",
+        "Displays that stay on in a room",
+        "People who overcommit"
+      ],
+      "whenNotToUse": [
+        "Days of many short meetings",
+        "Shared calendars with exact times",
+        "When more than nine items must be visible"
+      ],
+      "a11y": "The sheet is an ordered list; each entry is a slider named by task with valuetext '3 hours, 9:00 to 12:00'. Refusals are spoken with the reason. Smallest type is 24 px. Contrast is near maximum in the default theme. Known gap: stretched letterforms may be hard for some readers, so a Plain list toggle is included.",
+      "controls": [
+        {
+          "input": "Tap a word",
+          "does": "Select it; shows times and grow or shrink handles"
+        },
+        {
+          "input": "Drag its lower edge / Up-Down",
+          "does": "Change its length by half an hour"
+        },
+        {
+          "input": "Shift + Up-Down or drag the word",
+          "does": "Move it earlier or later"
+        },
+        {
+          "input": "Tap Add",
+          "does": "Write a new line; it takes its room from white space"
+        },
+        {
+          "input": "Delete",
+          "does": "Cut it; its time becomes white space"
+        },
+        {
+          "input": "z",
+          "does": "Undo"
+        }
+      ],
+      "simulates": "Pen and touch are mapped to pointer events. Slow e-ink refresh is imitated with stepped redraws and a single flash.",
+      "portingNotes": "E-ink Android (Onyx, Boox): use partial refresh (A2 or DU mode) while adjusting and one full GC16 refresh on release. On an ESP32 e-paper panel render the sheet as a 1-bit image on a server. CSS: SVG text with textLength and lengthAdjust set to spacingAndGlyphs.",
+      "tasks": [
+        "Give the thesis one more hour and say what paid for it",
+        "Add a swim to a full afternoon",
+        "Try to overfill the morning and describe how the page answers",
+        "Say from a small, distant view of the sheet what the day is about"
+      ],
+      "related": [
+        "eink-page-flip-pin"
+      ],
+      "buildNotes": "Scenario: a doctoral student's Tuesday, 600x800 grayscale. Working window 09:00 to 18:00, 18 half-hour units; type area 720 px high, 40 px per unit, no scrolling. Content: Thesis 6 units (09:00 to 12:00), Lunch 2, Email 2, Dentist 2 pinned at 14:00, Walk 2, Groceries 2, white space 2 (17:00 to 18:00). Each row is one SVG text in a heavy system grotesque, cap height scaled to fill the row minus 6 px and stretched to the full measure with textLength, limited to a horizontal stretch between 0.45 and 1.8; outside those limits, stop stretching and set flush left. So Thesis is a wall of tall narrow capitals and Lunch a wide low line. Hairline rules between rows; times in 18 px or larger tabular figures in a narrow left column, only at the hours that begin a row. Zero-sum rules, stated here so that behaviour is predictable: pinned rows split the day into stretches; growing a row first takes white space in its own stretch, then takes one unit from the row directly below, then further below, then above, never under 1 unit; the row that paid is underlined and a line at the foot says 'Thesis +30 min, from Lunch'. If nothing can pay, the edge will not move, the sheet shows a thick rule at that edge and 'The morning is full. Cut something, or move it past the dentist.' with the two smallest candidates marked by a cut line you can tap. Shrinking makes white space right there, and white space is a real row: it can be named ('Nothing, on purpose'). Moving a row past the pin works if the other stretch can hold it; if not it is refused the same way. Add: type a word of up to 24 characters; it takes 2 units from the largest white space, or asks 'What gives?' and lists rows with their sizes. Long titles use their first two words as headline and keep the full text in the detail line. E-ink manners: no tweens at all. While dragging, redraw only at unit steps in pure black and white, at most every 250 ms; on release do one inverted flash of 120 ms and settle to grays. With reduced motion, skip the flash. Selected row: inverted, white on black, with two 48 px handles (- and +) in the row's right end, and for one-unit rows put the handles in the foot bar, since 40 px is too small. During the day, a thin triangle in the margin marks now and finished rows go to outline type; a small clock control in the foot steps time by 30 min for testing. Undo covers ten steps. Preview loop: every 3 s a stepped change, Thesis grows, Lunch shrinks, and back.",
+      "created": "2026-12-28"
+    },
+    {
+      "origin": "original",
+      "id": "load-bearing-scope-wall",
+      "name": "Load-Bearing Scope Wall",
+      "summary": "Pull a feature out of the plan and watch what falls: a wall of concrete slabs where each one rests on what it needs.",
+      "description": "The project is a wall. Each slab is a piece of work, as wide as its cost, resting on the pieces it depends on. Draw one out slowly and everything above it groans, tilts or drops before you let go, so you see the true price of a cut. Slabs with nothing on top slide out clean.",
+      "formFactors": [
+        "desktop",
+        "tablet"
+      ],
+      "category": "data-display",
+      "domains": [
+        "productivity",
+        "developer"
+      ],
+      "styles": [
+        "brutalist"
+      ],
+      "interactions": [
+        "drag",
+        "hover",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "dependency view",
+        "scope cutting",
+        "impact analysis",
+        "what breaks if removed",
+        "roadmap planning",
+        "Jenga backlog",
+        "release planning"
+      ],
+      "tags": [
+        "what-if",
+        "consequence-preview",
+        "dependencies",
+        "physics",
+        "meeting-tool",
+        "undo"
+      ],
+      "sources": [
+        {
+          "title": "Stacktower",
+          "url": "https://github.com/matzehuels/stacktower",
+          "product": "Stacktower",
+          "publisher": "matzehuels on GitHub",
+          "howUsed": "Open source tool that draws a software package's dependencies as a tower in which each block rests on what it needs, inspired by an XKCD strip. It outputs pictures with optional hover details and does not describe pulling blocks out.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: nine days over, the room asks 'can we just drop refunds?', and the tracker answers with a flat list where links are three clicks deep. Someone says yes, and finds out in week five. Hypothesis: if needing something is drawn as resting on it, everyone in the room can judge a cut without reading arrows, and a slow pull with creaks gives time to back out. Raw concrete suits it: weight is the message. Closest prior art: Stacktower, which draws package dependencies as towers but only as a picture, plus dependency graphs and many Jenga jokes about projects. New here: pulling as the question, partial failure (cracked, not fallen), and a running count against a budget. How it could fail: real dependency webs do not lie flat as a wall, so it needs a curated dozen or so items; width-as-cost and position-as-dependency compete; and the drama can make people timid about good cuts.",
+      "whenToUse": [
+        "Deciding with others what to drop from a release or an event",
+        "A dozen or two items with mostly layered dependencies",
+        "Consequences matter more than dates"
+      ],
+      "whenNotToUse": [
+        "Hundreds of tickets, or cyclic or crossing dependencies",
+        "Schedules: use a timeline",
+        "Day-to-day status tracking"
+      ],
+      "a11y": "A parallel tree list gives the same model: each item states cost, what it needs and 'Removing this drops 1 and cracks 1'. Keyboard pull shows the same preview before confirming. Cracked and fallen states have words and patterns. Reduced motion replaces falling with a fade to the rubble tray. Known gap: the relation of slab positions is not spoken, only the dependencies.",
+      "controls": [
+        {
+          "input": "Hover or focus a slab",
+          "does": "Shade everything that rests on it, show its cost"
+        },
+        {
+          "input": "Drag a slab sideways",
+          "does": "Draw it out; the wall reacts before you commit"
+        },
+        {
+          "input": "Release early",
+          "does": "It slides back, nothing changes"
+        },
+        {
+          "input": "Arrow keys",
+          "does": "Move to the slab above, below or beside"
+        },
+        {
+          "input": "Delete, then Enter",
+          "does": "Preview the pull, then commit"
+        },
+        {
+          "input": "Ctrl or Cmd + Z",
+          "does": "Rebuild the last pull"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Web: SVG or canvas with a scripted fall is steadier than a general physics engine. iPad: SpriteKit for the fall, UIKit drag with haptic ticks while drawing out. Get the graph from tracker links and lay it out in layers, warning when an item cannot touch all it needs.",
+      "tasks": [
+        "Find 9 days to cut without touching the promised items",
+        "See what losing Refunds would do, without doing it",
+        "Pull Favourites, then rebuild it",
+        "Name one slab that can go with no consequences"
+      ],
+      "related": [
+        "wip-limit-kanban",
+        "plan-approval-prompt"
+      ],
+      "buildNotes": "Scenario: ticket app for the Harbour Lights festival, 1200x760, planning meeting. Capacity 39 days, wall 48, so the header reads '9 days over' in very large type. Slabs with days, bottom up. Ground: Event data 4, Accounts 5, Payments 6. Second: Search 3 (on Event data), Favourites 2 (Event data, Accounts), Checkout 5 (Accounts, Payments), Refunds 4 (Payments). Third: Map 4 (Search), Reminders 2 (Favourites), QR tickets 3 (Checkout), Group booking 4 (Checkout, Refunds). Top: Offline tickets 3 (QR tickets), Split the bill 3 (Group booking). Hand-place the coordinates so that each slab visibly touches exactly the ones it needs; since cost widths alone will not allow that, let slab area stand for days (width set by the layout, height 44 to 96 px) and print the number large. Checkout and QR tickets carry a steel plate PROMISED and do not come out: they shift 4 px and stop with 'Promised to the harbour office'. Rules: a slab that loses all of its supports falls; one that loses some of several tilts 3 to 5 degrees, shows a crack and is marked 'needs rethinking', still counting its days; what falls takes its own dependants with it. Worked answers: Group booking out (4) drops Split the bill (3), and Reminders (2) gives exactly 9; Search out (3) drops Map (4) for 7; Refunds out cracks Group booking only; Map, Reminders, Offline tickets and Split the bill are clean. Pull: friction grows with the days resting above: slab offset = drag / (1 + 0.12 * load). From 15 percent out, dust runs from the joints and the affected slabs begin to lean in proportion; a caption by the pointer says 'Takes Split the bill with it: 7 days'. The header previews '2 days over'. Past 55 percent of its width it is free: release commits. Fall: about 600 ms with gravity 2600 px/s2, a 6 px screen shake at most, slabs break into three pieces and slide to a rubble tray on the right, listing them as cut with days. Rubble items can be dragged or activated back: the slab returns if its supports stand, else it says 'Needs Group booking first'. Undo rebuilds in reverse over 500 ms. At or under capacity, the header stands plain 'It fits' and the ground line gets thicker; no confetti. If the wall goes far under, no praise either. Look: raw concrete by layered noise with board-marked lines and form-tie holes, tokens for surface and text, one accent for the overdue figure, heavy uppercase system grotesque, no rounded corners. Copy is short and flat. Preview loop: Group booking is drawn out to 40 percent, the slabs lean, and it slides back.",
+      "created": "2026-12-28"
+    },
+    {
+      "origin": "original",
+      "id": "raft-loadout",
+      "name": "Raft Loadout",
+      "summary": "Pack for the trip on a floating raft: weight sinks it, bad placement tips it, and you feel the limit before reading it.",
+      "description": "Your inventory is a pixel raft on a river. Put things aboard with the pad and the raft dips and leans under their real weight and position. There is no separate weight bar: the waterline is the weight limit and the tilt is the balance. Loose things slide if you let it lean, so tie down what matters.",
+      "formFactors": [
+        "console"
+      ],
+      "category": "selection",
+      "domains": [
+        "games"
+      ],
+      "styles": [
+        "pixel",
+        "playful"
+      ],
+      "interactions": [
+        "gamepad",
+        "dpad",
+        "tap",
+        "drag",
+        "keyboard"
+      ],
+      "aka": [
+        "inventory management",
+        "encumbrance",
+        "loadout screen",
+        "cargo balance",
+        "weight limit UI",
+        "packing puzzle",
+        "backpack grid"
+      ],
+      "tags": [
+        "diegetic",
+        "physics",
+        "trade-offs",
+        "no-meters",
+        "gamepad-first",
+        "packing"
+      ],
+      "sources": [
+        {
+          "title": "Death Stranding How to Balance Cargo",
+          "url": "https://www.powerpyx.com/death-stranding-how-to-balance-cargo",
+          "product": "Death Stranding",
+          "publisher": "PowerPyx",
+          "howUsed": "Guide explaining that heavy loads make the character tilt, corrected with the shoulder triggers, and that a button in the equip menu arranges cargo automatically in the best place.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: a game asks you to pack before leaving and says 141/120 kg in red. You drop things until the number goes white and never think about it again. Hypothesis: if the container itself reacts, the limit becomes a place you approach rather than a rule you break, and choosing what to leave behind becomes a story. Closest prior art: grid inventories, and games where cargo weight and balance affect walking, though there the arranging is in a menu with an auto-arrange button and the effect comes later. New here: the packing screen is the physical consequence. How it could fail: it is slower than a list, so it should appear at departures and not at every pickup; experts will want numbers; and once a player finds one good layout the puzzle is over unless the cargo changes.",
+      "whenToUse": [
+        "Packing is a meaningful, occasional decision",
+        "Two limits at once: total and balance",
+        "Outside games: teaching load safety for boats, trailers or aircraft, with real figures added"
+      ],
+      "whenNotToUse": [
+        "Frequent item swaps in combat",
+        "Hundreds of items",
+        "Real loading decisions without certified numbers"
+      ],
+      "a11y": "Each cell and item is a button with weight and position in its name. After each placement the live region says 'Low on the left, 4 fingers of deck above water'. A numbers switch (y) shows kilos and degrees. Motion can be stilled: the raft then shows its settled angle at once. Known gap: finding balance without sight takes several tries.",
+      "controls": [
+        {
+          "input": "D-pad / Arrow keys",
+          "does": "Move the cursor between bank and raft cells"
+        },
+        {
+          "input": "A / Enter",
+          "does": "Pick up or put down"
+        },
+        {
+          "input": "X / x",
+          "does": "Tie down or untie the item"
+        },
+        {
+          "input": "L and R / q and e",
+          "does": "Turn an item, or jump between bank and raft"
+        },
+        {
+          "input": "Y / y",
+          "does": "Show or hide numbers"
+        },
+        {
+          "input": "B / Escape",
+          "does": "Put the held item back where it was"
+        },
+        {
+          "input": "Drag",
+          "does": "Move an item directly"
+        }
+      ],
+      "simulates": "Gamepad A, B, X, Y are mapped to Enter, Escape, x and y; shoulders to q and e; stick to arrow keys.",
+      "portingNotes": "Unity or Godot: do not use rigid bodies for the raft; a damped spring on angle and depth driven by summed mass and torque is stable and tunable. Add rumble in proportion to tilt speed. On Steam Deck keep item sprites at 48 px or more.",
+      "tasks": [
+        "Take the goat and the medicine and set off safely",
+        "Overload the raft and describe how you noticed",
+        "Level a raft that leans left without leaving anything behind",
+        "Tie down one item and show that it no longer slides"
+      ],
+      "related": [
+        "attache-grid-inventory",
+        "slow-time-radial-wheel"
+      ],
+      "buildNotes": "Scenario: Bracken, a river courier, leaves Tallow Weir for Fennick's Landing with orders for Medicine and Goat; 960x600, pixel art drawn on a 320x200 canvas scaled by 3 with smoothing off, palette taken from tokens at runtime (text as DOM or a crisp font at 16 px or more). Bank on the left with goods, river on the right with a raft of 8 columns and up to 3 rows of stacking. Items (kg, cells): water barrel 40 (2x2), goat 35 (2x2), tool chest 24 (2x1), food crate 18 (2x1), tent 12 (1x2), rope 5 (1x1), medicine 4 (1x1), lantern 3 (1x1): 141 in all against 120 before the deck is awash, so something must stay. Items need support below; nothing can go on the goat. Physics: depth target = total/120 * deck height of 24 px; torque M is the sum of mass times column offset from the centre line (-3.5 to 3.5); angle target in degrees = 0.12 * M, both reached by springs (stiffness 40, damping 6) so that putting down the barrel makes a satisfying plunge and two or three bobs. Check: the barrel on the two leftmost columns (centre -3) gives M = -120 and -14 degrees. Above 6 degrees loose items slide one cell downhill every 700 ms until they meet something or fall in with a splash; above 12 degrees for 1.5 s everything loose goes in. Nothing is lost for good: fallen goods float to the bank wet, with a 'wet' mark. Tie down: a rope over an item stops sliding, but there are only 3 ropes. While an item is held above the raft, a faint dotted waterline and deck outline show where the raft would settle, which makes it a decision and not a trial; it should appear after 250 ms so that quick players are not slowed. Raft words, always one short line: 'Rides high', 'Sits well', 'Low in the water', 'Deck awash', with 'leans left' or 'leans right'. The goat shifts its feet and looks downhill above 4 degrees, bleating as a text bubble. Set off (hold Start or the button): refused only if orders are missing or the deck is awash, with a reason; otherwise a 5 s run of rapids tests the load with angle pushes of 4 degrees left and right, and then a tally of what arrived dry. A good load is e.g. goat, medicine, food, tent, water. Undo with Escape while holding, and 'Unload all' with confirm by holding. Water: two rows of tile waves offset by time, reflecting the raft as dark pixels. Animation steps at 12 fps for sprites but physics at 60. No sound unless turned on. Preview loop: goat hovers, lands, raft bobs, rope is tied. Reduced motion: no bobbing, waves still.",
+      "created": "2026-12-28"
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crown Value Scrubber</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .cvs {
+    position: relative; display: grid; grid-template-rows: auto 1fr 38px 44px; gap: 4px;
+    width: 100%; height: 100%; min-height: 248px; padding: 14px 12px 12px;
+    background: var(--bg); color: var(--text); overflow: hidden; user-select: none; -webkit-user-select: none;
+  }
+
+  .cvs-head { padding: 0 8px; font-size: 13px; line-height: 18px; }
+  .cvs-title { display: flex; justify-content: space-between; gap: 8px; }
+  .cvs-title b { font-weight: 600; }
+  .cvs-title span { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .cvs-pips { display: flex; align-items: center; gap: 3px; height: 4px; margin-top: 3px; }
+  .cvs-pips i { flex: 1; height: 1px; border-radius: 2px; background: var(--text-muted); transition: background var(--dur-2), height var(--dur-2); }
+  .cvs-pips i.is-done { height: 4px; background: var(--accent); }
+
+  /* The dial bleeds to the right edge of the screen, right next to the crown that moves it. */
+  .cvs-dial {
+    position: relative; margin-right: -12px; border-radius: calc(var(--radius) * .75);
+    display: flex; align-items: center; cursor: ns-resize; touch-action: none; outline-offset: -3px;
+  }
+  .cvs-num {
+    display: flex; align-items: baseline; padding-left: 6px; will-change: transform;
+    font-size: 54px; line-height: 64px; font-weight: 600; letter-spacing: 0; font-variant-numeric: tabular-nums;
+  }
+  .cvs-col {
+    position: relative; width: 1ch; height: 64px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+            mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+  }
+  .cvs-col::before { content: "0"; visibility: hidden; } /* gives the column a baseline */
+  .cvs-col span { position: absolute; inset: 0; text-align: center; will-change: transform; }
+  .cvs-unit { margin-left: 5px; font-size: 14px; font-weight: 500; color: var(--text-muted); }
+
+  .cvs-drum { position: absolute; inset: 0 0 0 auto; width: 52px; overflow: hidden; pointer-events: none; }
+  .cvs-tick { position: absolute; right: 0; top: 50%; height: 2px; margin-top: -1px; border-radius: 1px 0 0 1px; background: var(--text-muted); }
+  .cvs-tick.is-last { background: var(--accent-2); height: 4px; margin-top: -2px; }
+  .cvs-mark { position: absolute; right: 25px; top: 50%; margin-top: -7px; font-size: 11px; line-height: 14px; font-weight: 500; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .cvs-needle {
+    position: absolute; right: 0; top: 50%; width: 30px; height: 4px; margin-top: -2px; border-radius: 2px 0 0 2px;
+    background: var(--accent); box-shadow: 0 0 0 2px var(--bg); transform-origin: right;
+  }
+
+  .cvs-note { display: grid; align-items: center; padding: 0 8px; font-size: 13px; color: var(--text-muted); }
+  .cvs-note i { display: inline-block; width: 10px; height: 4px; margin-right: 6px; border-radius: 1px; background: var(--accent-2); vertical-align: middle; }
+  .cvs-note b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .cvs-undo { height: 38px; margin: 0 -8px; color: var(--text); font-size: 14px; }
+
+  .cvs-row { display: grid; grid-template-columns: 44px 1fr 44px; gap: 6px; }
+  .cvs button {
+    border: 0; padding: 0; border-radius: 22px; background: var(--surface-2); color: var(--text); font-weight: 600; cursor: pointer;
+    touch-action: manipulation; transition: transform var(--dur-1) var(--ease-out), filter var(--dur-1);
+  }
+  .cvs button:active { transform: scale(.94); filter: brightness(.92); }
+  .cvs .cvs-log { background: var(--accent); color: var(--on-accent); font-size: 15px; }
+  .cvs-row svg { display: block; margin: auto; }
+  .cvs [hidden] { display: none; }
+
+  @media (prefers-reduced-motion: reduce) { .cvs *, .cvs button:active { transition: none; } .cvs button:active { transform: none; } }
+</style>
+
+<main class="cvs">
+  <header class="cvs-head">
+    <div class="cvs-title"><b>Goblet squat</b><span id="cvs-set"></span></div>
+    <div class="cvs-pips" id="cvs-pips" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </header>
+
+  <div class="cvs-dial" id="cvs-dial" role="slider" tabindex="0" aria-label="Weight" aria-orientation="vertical">
+    <div class="cvs-num" id="cvs-num" aria-hidden="true">
+      <div class="cvs-col"><span></span><span></span></div>
+      <div class="cvs-col"><span></span><span></span></div>.<div class="cvs-col"><span></span><span></span></div>
+      <div class="cvs-unit">kg</div>
+    </div>
+    <div class="cvs-drum" id="cvs-drum" aria-hidden="true"><div class="cvs-needle" id="cvs-needle"></div></div>
+  </div>
+
+  <div class="cvs-note">
+    <span id="cvs-diff"></span>
+    <button class="cvs-undo" id="cvs-undo" type="button" hidden></button>
+  </div>
+
+  <div class="cvs-row">
+    <button type="button" id="cvs-less" aria-label="Half a kilo less"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <button type="button" id="cvs-log" class="cvs-log">Log set</button>
+    <button type="button" id="cvs-more" aria-label="Half a kilo more"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M9 3v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('cvs-' + id);
+  const dial = $('dial'), num = $('num'), drum = $('drum'), needle = $('needle');
+
+  /* Everything is counted in detents. One detent = 0.5 kg. */
+  const KG = 0.5, MIN = 4, MAX = 120, ROUND = 5 /* 2.5 kg: where fast spins land */, LAST = 45, SETS = 4;
+  const PX_PER_DETENT = 40;   // crown travel, in wheel pixels
+  const TOP_SPEED = 90;       // detents per second, however hard the crown is spun
+  const STEP_ANGLE = 0.135;   // drum: radians between ticks
+
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const kg = (d) => (d * KG).toFixed(1);
+  const plain = (d) => String(d * KG);
+
+  let target = 46;            // where the crown has asked to be (fractional while turning)
+  let pos = target, vel = 0;  // where the drum is
+  let coasting = false;       // spun hard and let go: gliding to a round number
+  let bump = 0;               // rubber band past the ends
+  let pulse = 0;              // needle kick on each detent, our stand-in for a haptic tap
+  let shown = target;         // last whole detent passed
+  let raf = 0, before = 0;
+  const logged = [45];        // detents of each set done so far
+
+  /* ---- drawing ---- */
+  const cols = [...num.querySelectorAll('.cvs-col')].map((c) => [...c.children]);
+  const ticks = Array.from({ length: 23 }, () => {
+    const line = document.createElement('div'), mark = document.createElement('div');
+    line.className = 'cvs-tick'; mark.className = 'cvs-mark';
+    drum.insertBefore(line, needle); drum.insertBefore(mark, needle);
+    return { line, mark };
+  });
+  const put = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+
+  // One odometer wheel. The next digit arrives from above because bigger numbers sit higher on the drum.
+  function wheel(i, now, next, f) {
+    const [a, b] = cols[i];
+    put(a, now); put(b, next);
+    a.style.transform = `translateY(${f * 100}%)`;
+    b.style.transform = `translateY(${(f - 1) * 100}%)`;
+  }
+
+  function draw() {
+    // Detent feel: linger on each stop, hurry between them.
+    const whole = Math.floor(pos), f = pos - whole, a = f ** 2.2, warped = a / (a + (1 - f) ** 2.2);
+    const at = whole + warped;
+
+    const p = clamp(at, MIN, MAX), d = Math.floor(p), r = p - d;
+    const units = Math.floor(d / 2), carry = d % 2 ? r : 0, tenCarry = units % 10 === 9 ? carry : 0, tens = Math.floor(units / 10);
+    wheel(2, d % 2 ? '5' : '0', d % 2 ? '0' : '5', r);
+    wheel(1, String(units % 10), String((units + 1) % 10), carry);
+    wheel(0, tens ? String(tens) : '', String(tens + 1), tenCarry);
+    const lead = tens ? 1 : tenCarry; // under 10 kg the number slides left to close the empty column
+    num.style.transform = `translate(calc(${lead - 1} * 1ch), ${bump * 10}px)`;
+
+    const half = drum.clientHeight / 2;
+    ticks.forEach(({ line, mark }, i) => {
+      const n = Math.round(at) + i - 11, angle = (n - at - bump * 1.4) * STEP_ANGLE;
+      const on = n >= MIN && n <= MAX && Math.abs(angle) < 1.45;
+      line.hidden = !on;
+      const labelled = on && n % 10 === 0 && Math.abs(angle) < 1.2;
+      mark.hidden = !labelled;
+      if (!on) return;
+      const y = -Math.sin(angle) * half;
+      line.className = n === LAST ? 'cvs-tick is-last' : 'cvs-tick';
+      line.style.width = (n === LAST || n % 10 === 0 ? 20 : n % 2 === 0 ? 13 : 8) + 'px';
+      line.style.opacity = Math.cos(angle) ** 0.8;
+      line.style.transform = `translateY(${y}px) scaleY(${0.4 + 0.6 * Math.cos(angle)})`;
+      if (labelled) {
+        put(mark, String(n * KG));
+        mark.style.transform = `translateY(${y}px)`;
+        // Fades at the rim, and under the needle where the big number already says it.
+        mark.style.opacity = Math.min(clamp((1.205 - Math.abs(angle)) / 0.11, 0, 1), clamp((Math.abs(n - at) - 1.1) / 0.8, 0, 1));
+      }
+    });
+    needle.style.transform = `scale(${1 + pulse * 0.3}, ${1 + pulse * 0.6})`;
+  }
+
+  function settled() {
+    const v = Math.round(target);
+    dial.setAttribute('aria-valuenow', v * KG);
+    dial.setAttribute('aria-valuetext', `${plain(v)} kilograms, ${versus(v)}`);
+  }
+  function versus(v) { return v === LAST ? 'same as last time' : `${plain(Math.abs(v - LAST))} ${v > LAST ? 'over' : 'under'} last time`; }
+
+  function passed(v) {
+    shown = v;
+    pulse = v === LAST || v % 10 === 0 ? 1 : 0.55;
+    if (lastInput === 'touch' && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(v === LAST ? 14 : 6);
+    const diff = v - LAST;
+    $('diff').innerHTML = diff ? `<i></i><b>${diff > 0 ? '+' : '\u2212'}${plain(Math.abs(diff))}</b> on last time` : '<i></i>Same as last time';
+  }
+
+  /* ---- motion ---- */
+  function frame(now) {
+    const dt = Math.min(0.032, (now - before) / 1000 || 0.016);
+    before = now;
+    if (hf.reducedMotion) { pos = Math.round(target); vel = bump = pulse = 0; coasting = false; } else {
+      const k = coasting ? 70 : 620, c = 2 * Math.sqrt(k); // critically damped: quick, never overshoots
+      for (let i = 0; i < 4; i++) { vel += (k * (target - pos) - c * vel) * dt / 4; pos += vel * dt / 4; }
+      bump *= Math.exp(-dt * 13);
+      pulse *= Math.exp(-dt * 16);
+      if (Math.abs(target - pos) < 0.004 && Math.abs(vel) < 0.05) { pos = target; vel = 0; coasting = false; }
+      if (Math.abs(bump) < 0.01) bump = 0;
+      if (pulse < 0.02) pulse = 0;
+    }
+    const v = clamp(Math.round(pos), MIN, MAX);
+    if (v !== shown) passed(v);
+    draw();
+    raf = pos !== target || bump || pulse ? requestAnimationFrame(frame) : 0;
+    if (!raf && Number.isInteger(target)) settled();
+  }
+  const wake = () => { if (!raf) { before = performance.now(); raf = requestAnimationFrame(frame); } };
+
+  let speakTimer, lastInput = '';
+  function go(next, glide = false) {
+    const end = clamp(next, MIN, MAX);
+    if (next !== end) { bump = clamp(bump + (next - end) * -0.35, -0.9, 0.9); if (end === target) pulse = 1; }
+    target = end;
+    coasting = glide;
+    wake();
+    if (Number.isInteger(target)) settled();
+    clearTimeout(speakTimer);
+    // A focused slider speaks for itself. Otherwise say the value once the crown rests.
+    speakTimer = setTimeout(() => {
+      if (hf.preview || document.activeElement === dial || !Number.isInteger(target)) return;
+      hf.announce(`${plain(target)} kilograms${target === MAX ? ', heaviest' : target === MIN ? ', lightest' : ''}`);
+    }, 500);
+  }
+  // The number the person can see is the one that counts, even mid-glide.
+  function hold() { go(Math.round(coasting ? pos : target)); }
+  // Let go: slow turns rest on the nearest detent, hard spins glide on to a round number.
+  function release(speed) {
+    if (Math.abs(speed) < 26) return go(Math.round(target));
+    const ahead = target + clamp(speed, -TOP_SPEED, TOP_SPEED) * 0.14;
+    go(clamp((speed > 0 ? Math.ceil : Math.floor)(ahead / ROUND) * ROUND, MIN, MAX), true);
+  }
+
+  /* ---- crown (wheel) ---- */
+  let rate = 0, crownAt = 0, budget = 4, restTimer;
+  function crown(turn) { // in detents, positive is up. Browsers may merge several events into one
+    const now = performance.now(), dt = clamp((now - crownAt) / 1000, 0.004, 0.25);
+    crownAt = now;
+    lastInput = 'crown';
+    if (!turn) return;
+    if (Math.sign(turn) !== Math.sign(rate)) rate = 0;   // changing direction is always precise
+    rate += (turn / dt - rate) * (1 - Math.exp(-dt / 0.07));
+    const t = clamp((Math.abs(rate) - 12) / 24, 0, 1), gain = 1 + 3 * t * t * (3 - 2 * t);
+    budget = Math.min(4, budget + TOP_SPEED * dt);       // the speed ceiling, with room for a short burst
+    const step = Math.min(Math.abs(turn) * gain, budget);
+    budget -= step;
+    if (coasting) target = Math.round(pos);              // touching a gliding crown catches it
+    go(target + Math.sign(turn) * step);
+    clearTimeout(restTimer);
+    const speed = Math.sign(turn) * Math.min(Math.abs(rate) * gain, TOP_SPEED);
+    restTimer = setTimeout(() => { release(speed); rate = 0; }, 110);
+  }
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return; // browser zoom
+    e.preventDefault();
+    // One click of a mouse wheel is one detent, whatever distance the system gives it. Clicks come as deltaY in
+    // 100s or wheelDelta in 120s. Trackpads hit those only by chance, and then wheelDelta is three times deltaY.
+    const click = Math.abs(e.wheelDeltaY || 0), px = Math.abs(e.deltaY);
+    const turn = px % 100 === 0 ? px / 100 : click && click % 120 === 0 && click !== px * 3 ? click / 120 : px / PX_PER_DETENT;
+    crown(-Math.sign(e.deltaY) * turn);
+  }, { passive: false });
+
+  /* ---- keyboard ---- */
+  let held = 0;
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    lastInput = 'key';
+    held = e.repeat ? held + 1 : 0;
+    const now = Math.round(target);
+    const dir = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key];
+    let next;
+    if (dir && held > 14) next = (dir > 0 ? Math.floor(now / ROUND) + 1 : Math.ceil(now / ROUND) - 1) * ROUND; // held down: whole plates
+    else if (dir) next = now + dir;
+    else if (e.key === 'PageUp') next = now + 10;
+    else if (e.key === 'PageDown') next = now - 10;
+    else if (e.key === 'Home') next = MIN;
+    else if (e.key === 'End') next = MAX;
+    else return;
+    e.preventDefault();
+    clearTimeout(restTimer);
+    go(next);
+  });
+
+  /* ---- finger on the dial ---- */
+  let grab = null;
+  dial.addEventListener('pointerdown', (e) => {
+    if (e.button || grab) return;
+    lastInput = e.pointerType === 'mouse' ? 'mouse' : 'touch';
+    clearTimeout(restTimer);
+    hold();
+    dial.setPointerCapture(e.pointerId);
+    grab = { id: e.pointerId, y: e.clientY, from: target, px: Math.max(4, drum.clientHeight / 2 * STEP_ANGLE), v: 0, t: e.timeStamp, last: e.clientY };
+  });
+  dial.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== grab?.id) return;
+    const dt = (e.timeStamp - grab.t) / 1000;
+    if (dt > 0) { grab.v += ((e.clientY - grab.last) / dt - grab.v) * Math.min(1, dt / 0.04); grab.t = e.timeStamp; grab.last = e.clientY; }
+    go(grab.from + (e.clientY - grab.y) / grab.px); // the drum stays under the finger
+  });
+  const drop = (e) => {
+    if (e.pointerId !== grab?.id) return;
+    const { v, px, t } = grab;
+    grab = null;
+    release(e.type === 'pointerup' && e.timeStamp - t < 60 ? v / px : 0);
+  };
+  dial.addEventListener('pointerup', drop);
+  dial.addEventListener('pointercancel', drop);
+
+  /* ---- minus and plus: tap for one, hold to repeat ---- */
+  for (const [id, dir] of [['less', -1], ['more', 1]]) {
+    const btn = $(id);
+    let timer;
+    const step = () => go(Math.round(coasting ? pos : target) + dir);
+    const stop = () => clearTimeout(timer);
+    btn.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      lastInput = e.pointerType === 'mouse' ? 'mouse' : 'touch';
+      clearTimeout(restTimer);
+      step();
+      const again = () => { step(); timer = setTimeout(again, 85); };
+      timer = setTimeout(again, 420);
+    });
+    for (const type of ['pointerup', 'pointercancel', 'pointerleave']) btn.addEventListener(type, stop);
+    btn.addEventListener('click', (e) => { if (!e.detail) step(); }); // keyboard and assistive tech
+    btn.addEventListener('contextmenu', (e) => e.preventDefault());
+  }
+
+  /* ---- logging ---- */
+  let undoTimer;
+  const paintSets = () => {
+    const n = logged.length;
+    $('set').textContent = n < SETS ? `Set ${n + 1} of ${SETS}` : `Extra set ${n - SETS + 1}`;
+    [...$('pips').children].forEach((el, i) => el.classList.toggle('is-done', i < n));
+  };
+  function offerUndo(on) {
+    clearTimeout(undoTimer);
+    if (!on && document.activeElement === $('undo')) $('log').focus();
+    $('undo').hidden = !on;
+    $('diff').hidden = on;
+    if (on) undoTimer = setTimeout(() => offerUndo(false), 8000);
+  }
+  $('log').addEventListener('click', () => {
+    clearTimeout(restTimer);
+    hold();
+    logged.push(target);
+    paintSets();
+    $('undo').textContent = `Undo ${kg(target)} kg`;
+    offerUndo(true);
+    hf.announce(`Logged ${plain(target)} kilograms. ${$('set').textContent}.`);
+    clearTimeout(speakTimer);
+  });
+  $('undo').addEventListener('click', () => {
+    const back = logged.pop();
+    paintSets();
+    offerUndo(false);
+    go(back);
+    hf.announce(`Undone. ${$('set').textContent}.`);
+    clearTimeout(speakTimer);
+  });
+
+  /* ---- start ---- */
+  dial.setAttribute('aria-valuemin', MIN * KG);
+  dial.setAttribute('aria-valuemax', MAX * KG);
+  paintSets(); passed(target); pulse = 0; settled(); draw();
+  addEventListener('resize', draw);
+
+  /* Gallery card: a hand on the crown. Four careful clicks, a hard spin that lands on a round number, and back. */
+  if (hf.preview && !hf.reducedMotion) {
+    const spin = (n, dir, gap) => Array.from({ length: n }, () => [gap, dir]);
+    const script = [...spin(4, -1, 260), [1500, 0], ...spin(9, -1, 26), [2300, 0], ...spin(7, 1, 30), [1800, 0], ...spin(3, 1, 300), [600, 'home']];
+    let i = 0, timer;
+    const play = () => {
+      const [gap, move] = script[i % script.length];
+      timer = setTimeout(() => {
+        if (move === 'home') go(46, true); else if (move) crown(-move);
+        i++; play();
+      }, gap);
+    };
+    hf.on('pause', () => clearTimeout(timer));
+    hf.on('resume', play);
+    if (!hf.paused) play();
+  }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

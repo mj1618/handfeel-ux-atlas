@@ -1,0 +1,754 @@
+{
+  "territory": "tablet-creative",
+  "candidates": [
+    {
+      "id": "color-drop-threshold-fill",
+      "name": "Colour Drop with Threshold Scrub",
+      "origin": "sourced",
+      "summary": "Drag a colour disc onto line art, keep holding, then slide sideways to set how far the fill bleeds.",
+      "description": "The active colour is a physical disc in the corner that you drag into the drawing and release to flood an area. If you pause instead of releasing, the same touch becomes a horizontal slider for fill tolerance, with a thin bar across the top showing the percentage and the fill updating live. Choosing the colour, the target and the tolerance is one unbroken gesture, and the last tolerance is remembered.",
+      "formFactors": [
+        "tablet"
+      ],
+      "category": "creation-editing",
+      "domains": [
+        "education"
+      ],
+      "styles": [
+        "native-ios",
+        "minimal"
+      ],
+      "interactions": [
+        "drag",
+        "long-press",
+        "stylus",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "ColorDrop",
+        "flood fill",
+        "paint bucket",
+        "fill tolerance slider",
+        "drag to fill",
+        "threshold scrub"
+      ],
+      "tags": [
+        "one-gesture",
+        "live-preview",
+        "drawing",
+        "colour",
+        "canvas",
+        "hold-to-refine"
+      ],
+      "sources": [
+        {
+          "title": "Interface - Procreate Handbook (Colors)",
+          "url": "https://help.procreate.com/procreate/handbook/colors/colors-interface",
+          "product": "Procreate",
+          "publisher": "Savage Interactive",
+          "howUsed": "The Active Color disc at the top right is dragged onto the canvas to flood an area up to a boundary. Holding before release starts Threshold: a blue bar shows a percentage, dragging left lowers it and right raises it. The value is remembered, with 100% saved back as 97.6% to avoid overflow, and Continue Filling lets later taps fill more areas.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "How to fill an area using ColorDrop",
+          "url": "https://help.procreate.com/articles/zmlayd-fill-an-area-using-colordrop",
+          "product": "Procreate",
+          "publisher": "Savage Interactive",
+          "howUsed": "Help article giving the same sequence for beginners: drag the colour, hold until a thin blue bar shows above the artwork, slide left for less area or right for more, lift to commit.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "One fixed illustration instead of a full painting app, a small palette row, and a keyboard-driven target cursor. Hold time and slider travel are our own values because the source does not publish them. Hover-pen and reference-layer variants are left out.",
+      "whenToUse": [
+        "Filling or selecting regions where the right tolerance is only obvious by seeing it",
+        "Touch tools where a value follows directly from a drop, so one gesture can cover both",
+        "Expert canvases with little room for permanent sliders"
+      ],
+      "whenNotToUse": [
+        "Users must set an exact numeric tolerance repeatedly: give them a field",
+        "The action is destructive and has no undo",
+        "The hold is the only route to an essential setting and nothing on screen hints at it"
+      ],
+      "controls": [
+        {
+          "input": "Drag colour disc onto the picture, release",
+          "does": "Fill the area under the pointer at the remembered threshold"
+        },
+        {
+          "input": "Drag, then hold still",
+          "does": "Open threshold mode with a live fill preview"
+        },
+        {
+          "input": "Slide left / right while holding",
+          "does": "Lower / raise the threshold"
+        },
+        {
+          "input": "Escape while dragging, or drop back on the disc",
+          "does": "Cancel without filling"
+        },
+        {
+          "input": "Tap a swatch",
+          "does": "Set the active colour"
+        },
+        {
+          "input": "Press and hold the disc without dragging",
+          "does": "Swap to the previous colour"
+        },
+        {
+          "input": "Continue filling, then tap areas",
+          "does": "Fill more areas with the same colour"
+        },
+        {
+          "input": "Focus picture, arrow keys, Enter",
+          "does": "Move target cursor and start a fill; Left/Right adjusts threshold, Enter commits, Escape cancels"
+        },
+        {
+          "input": "Ctrl/Cmd+Z, Shift+Ctrl/Cmd+Z or two-finger tap",
+          "does": "Undo / redo"
+        }
+      ],
+      "simulates": "Apple Pencil or finger is any pointer: mouse drag, touch or pen. Pressure is not used.",
+      "portingNotes": "SwiftUI: a DragGesture whose state machine moves from carrying to scrubbing after a stationary timer; run flood fill in Metal or Accelerate off the main thread. Android: awaitPointerEventScope with a dwell timer and a scanline fill on a Bitmap in a coroutine. Compute one distance map per drop, then threshold it per frame.",
+      "tasks": [
+        "Fill the lighthouse tower with red without any colour leaking into the sky",
+        "Raise the threshold until the fill breaks through a soft pencil line, then bring it back so it does not",
+        "Start a fill, change your mind and cancel it",
+        "Fill three windows in a row with the same yellow"
+      ],
+      "buildNotes": "Scenario: a colouring page called 'Lantern Point', drawn in code on a canvas: a lighthouse with a banded tower, keeper's cottage, sea, clouds and gulls. Make the boundaries deliberately varied so the threshold matters: solid ink around the tower, soft grey pencil around clouds with antialiased edges, a pale wash gradient in the sky and one sea region divided by faint lines. A tiny real gap in one cloud is a nice trap. State machine: idle, carrying, dwelling, scrubbing, committed. On pointerdown the disc grows slightly, and after about 6px of travel a copy follows the pointer, offset up by about 30px for touch so the finger does not hide it, with a small crosshair at the true sample point. If movement stays under about 8px for about 450ms over the picture, enter scrubbing: sample point locks, the fill appears, and a 4px accent bar plus a label like 'Threshold 38%' appears at the top edge. These timings are our starting values, not sourced; tune by feel. From then on only horizontal delta matters, about 500px for the full range, relative to where the hold began so there is no jump. The feel depends on live response: on drop, run one Dijkstra or bucketed flood from the seed that stores, per pixel, the minimum tolerance needed to reach it (minimax path cost of colour distance from the seed). Each scrub frame then just compares that map with the threshold, so it stays at 60fps and spill bursts through a weak line in a visible, satisfying way. Work at about 900x600 and keep antialiased fringes from leaving white halos by blending the fill under the ink (multiply the line layer on top). Release without dwell fills immediately with a quick 200ms bloom outward from the seed, skipped under reduced motion. Remember the last threshold and clamp a stored 100 down to about 97 as the source does, to avoid flooding the page next time. If a commit covers more than about 70% of the page, show a small quiet 'Filled most of the page. Undo' pill. Continue filling is a toggle chip in the top bar after the first fill; a later tap fills, and tap-hold scrubs again. Edge cases: dropping on the bar or outside the picture springs the disc home; pointercancel cancels; filling an area with its own colour does nothing visible, so shake the disc softly and say so. At least 20 undo steps. The picture colours may be hard-coded as artwork, but all chrome uses tokens. Announce 'Filled tower, threshold 38 percent' through hf.announce; name regions through a hidden region-id map. In card preview, loop one drag, dwell, over-scrub until it leaks, pull back, commit.",
+      "a11y": "Planned, to be confirmed by the builder: keyboard target cursor and arrow-key threshold; threshold exposed as a slider and fills announced. Known gap: the picture itself is visual.",
+      "related": [],
+      "created": "2026-12-28"
+    },
+    {
+      "id": "canvas-tool-wheel",
+      "name": "On-Canvas Tool Wheel",
+      "origin": "sourced",
+      "summary": "Switch brushes, flick size, opacity and smoothing, and pick colour from one ringed dial beside your drawing.",
+      "description": "A compact dial floats over the canvas with eight tool slots on the outer ring, three brush settings on the inner ring and the current colour in the centre. Tapping a setting opens four presets and a slider, while pressing and sliding on it changes the value at once and closes on release. The centre opens a rotating colour wheel. The dial can be dragged to either side for left or right handers.",
+      "formFactors": [
+        "tablet",
+        "desktop"
+      ],
+      "category": "controls",
+      "domains": [
+        "productivity"
+      ],
+      "styles": [
+        "minimal",
+        "dense-pro"
+      ],
+      "interactions": [
+        "tap",
+        "long-press",
+        "drag",
+        "rotate",
+        "stylus",
+        "keyboard"
+      ],
+      "aka": [
+        "radial menu",
+        "tool wheel",
+        "brush dial",
+        "ring menu",
+        "pie menu",
+        "radial palette"
+      ],
+      "tags": [
+        "two-handed",
+        "left-handed",
+        "brush-controls",
+        "floating",
+        "press-and-slide",
+        "colour-wheel"
+      ],
+      "sources": [
+        {
+          "title": "Your Workspace - Concepts Manual",
+          "url": "https://concepts.app/en/manual/workspace",
+          "product": "Concepts",
+          "publisher": "TopHatch",
+          "howUsed": "The wheel has up to eight configurable tools outside, size, opacity and smoothing inside and the current colour in the middle, with undo and redo at its side. Settings have four presets and a slider, and press-hold-slide adjusts a value until the finger lifts. The wheel can be moved, scaled by pinching, or docked to an edge as a bar.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Colors - Concepts Manual",
+          "url": "https://concepts.app/en/manual/colors",
+          "product": "Concepts",
+          "publisher": "TopHatch",
+          "howUsed": "Tapping the centre dot opens a colour wheel with inner buttons for wheel type and picker. One wheel is turned by dragging and colours are set by tapping; the HSL version is three curved sliders.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Our own generated colour families replace the licensed marker range. Five tools are functional variants of one stroke engine, brushes cannot be swapped from a market, and pinch-scaling is replaced by two size settings. Docking to a bar is optional.",
+      "whenToUse": [
+        "Large canvases where travelling to a fixed toolbar breaks concentration",
+        "A small, stable set of tools with a few continuous settings each",
+        "Two-handed stylus work, with the free hand on the dial"
+      ],
+      "whenNotToUse": [
+        "There are more than about eight peer options or long text labels",
+        "First-time users who will not get to build spatial memory",
+        "Phone screens where the dial would cover the work"
+      ],
+      "controls": [
+        {
+          "input": "Draw on the canvas",
+          "does": "Stroke with the active tool; pen pressure varies width"
+        },
+        {
+          "input": "Tap an outer slot",
+          "does": "Select that tool, with its own remembered size, opacity, smoothing and colour"
+        },
+        {
+          "input": "Tap an inner setting",
+          "does": "Open four presets and a slider; tap again to close"
+        },
+        {
+          "input": "Press and slide on an inner setting",
+          "does": "Adjust immediately; closes on release"
+        },
+        {
+          "input": "Tap the centre dot",
+          "does": "Open or close the colour wheel"
+        },
+        {
+          "input": "Drag the colour wheel",
+          "does": "Turn it; tap a chip to choose"
+        },
+        {
+          "input": "Drag the dial by its rim handle",
+          "does": "Move it; near the other side it mirrors"
+        },
+        {
+          "input": "1-8, [ and ], Ctrl/Cmd+Z",
+          "does": "Choose tool, change size, undo"
+        },
+        {
+          "input": "Tab to the dial, arrow keys, Enter",
+          "does": "Move round a ring and activate; Up/Down changes an open setting; Escape closes"
+        }
+      ],
+      "simulates": "Pen pressure uses PointerEvent.pressure; mouse and finger fall back to speed-based width. The free-hand role is just a second pointer or the keyboard.",
+      "portingNotes": "SwiftUI: custom Layout or Canvas with polar hit testing, PencilKit or a Metal stroke engine beneath, and accessibilityAdjustableAction on each setting. Compose: Layout with polar placement plus pointerInput. Keep hit areas as wedges, not the small drawn icons.",
+      "tasks": [
+        "Pick the marker and make it noticeably thicker without opening a menu",
+        "Set smoothing to 100% and draw a wobbly line that becomes straight",
+        "Change the colour to a teal by turning the wheel",
+        "Move the dial to the other side of the canvas and keep drawing"
+      ],
+      "buildNotes": "Scenario: a landscape designer's site sketch titled 'Quarry Garden, sheet 3' on a faint dot grid, with a pre-drawn plan of paths, tree circles, a pond and two handwritten-looking notes. Dial about 260px across placed left of centre-top: outer ring radius 92-128 with eight 45-degree wedges (Pen, Fine liner, Marker, Pencil, Airbrush, Fill, Eraser, Nudge or Select), inner ring radius 46-88 with three 120-degree wedges, centre dot radius 34. The slot count is generous, but every tool shown must do something; if Nudge is too much, make it a dashed line. Hit-test by angle and radius so the whole wedge is the target; the 34px ring depth needs an extended outer catch margin so touches of at least 44px register. The active slot extends outward 6-8px and shows a tiny live tip in its colour. Inner wedges print live values: '4.2 pt', '80%', '35%'. Press and slide: after 200ms or 6px of movement the wedge grabs, an arc slider unrolls outside the dial, and the value follows drag distance on the vertical axis with finer steps the farther the finger is sideways; a true-size brush preview circle appears above the finger. Release closes in 120ms. A plain tap opens the same arc persistently with four preset dots; tap a preset to select it, then drag to rewrite that preset. Settings belong to each tool, so switching back restores everything. Smoothing should be honest: 0% is raw points, middle values run a filter and spline after the stroke, 100% is a straight line between start and end; animate the settling over 180ms on pointerup so the user sees what the setting did. Keep strokes as vectors for clean undo. Colour wheel: rings of about 24 hue families by 5 tones with greys inside, partly off-screen allowed; drag rotates with inertia and light friction, movement under 6px is a tap. Give chips readable names such as 'Reed 3' and announce them. Moving: grab the outer rim handle or hold the dial's gutter, spring to a safe margin, mirror undo/redo and arc direction by side. Strokes that begin on the canvas must pass beneath the dial without triggering it, and the dial fades to about 35% while a stroke runs near it. Undo and redo sit in two small satellite circles with 44px targets. Cancel a stroke on pointercancel. Use role=toolbar with radio-like slots and role=slider for settings. What makes it feel right is no dead gap between press and response and muscle memory: nothing on the rings ever reorders. Preview: loop a stroke, wedge scrub to thicker, second stroke.",
+      "a11y": "Planned, to be confirmed by the builder: toolbar and slider semantics with arrow-key movement round each ring; wedge-sized targets. Known gap: freehand drawing needs a pointer.",
+      "related": [],
+      "created": "2026-12-28"
+    },
+    {
+      "id": "squeeze-document-compare",
+      "name": "Squeeze-to-Compare Document",
+      "origin": "sourced",
+      "summary": "Pinch a long document so the middle folds away and two distant passages sit side by side, then pull out quotes.",
+      "description": "Pinching a document vertically compresses the text between your fingers into thin folded strips while the passages under the fingers stay readable. That puts page 3 against page 30 without losing order or context. The same fold can keep only highlights or search matches, and quotes dragged to the workspace stay linked to their origin.",
+      "formFactors": [
+        "tablet"
+      ],
+      "category": "gesture",
+      "domains": [
+        "education",
+        "legal",
+        "productivity"
+      ],
+      "styles": [
+        "minimal",
+        "paper"
+      ],
+      "interactions": [
+        "pinch",
+        "drag",
+        "scroll",
+        "tap",
+        "stylus",
+        "keyboard"
+      ],
+      "aka": [
+        "LiquidText pinch",
+        "accordion document",
+        "fisheye reader",
+        "document folding",
+        "collapse to highlights",
+        "focus plus context"
+      ],
+      "tags": [
+        "active-reading",
+        "long-form",
+        "excerpts",
+        "linked-notes",
+        "split-view",
+        "focus-context"
+      ],
+      "sources": [
+        {
+          "title": "LiquidText App - App Store",
+          "url": "https://apps.apple.com/ca/app/liquidtext/id922765270",
+          "product": "LiquidText",
+          "publisher": "LiquidText, Inc.",
+          "howUsed": "The maker's listing describes pinching a document to see distant pages together, collapsing text down to annotated parts or search results, pulling excerpts into a workspace and tapping an excerpt to find its source.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "LiquidText for iPad review: All you need for deep research projects",
+          "url": "https://www.macworld.com/article/228419/liquidtext-for-ipad-review-all-you-need-for-deep-research-projects.html",
+          "product": "LiquidText",
+          "publisher": "Macworld",
+          "howUsed": "The review describes documents on the left with an open workspace on the right in landscape, pinching to shrink a document so separate sections can be compared, a highlight-only view, and dragged excerpts that stay connected to the source.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "LiquidText app review",
+          "url": "https://www.whistleout.com/CellPhones/Apps/liquidtext-app-review",
+          "product": "LiquidText",
+          "publisher": "WhistleOut",
+          "howUsed": "A hands-on write-up explains the compare gesture as anchoring one page with the thumb while the other finger pinches and scrolls to a different page.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "One document and a simple workspace; no ink links, PDF import or multi-document view. We add a drag handle between two pins so the fold works with one pointer. Fold styling and thresholds are our design.",
+      "whenToUse": [
+        "Reading that requires checking one passage against another far away",
+        "Reviewing only highlights or matches while keeping document order",
+        "Large screens with room for a reading column and a workspace"
+      ],
+      "whenNotToUse": [
+        "Short texts that already fit on the screen",
+        "Pinch is needed for zoom and there is no clear way to tell them apart",
+        "Precise side-by-side comparison of two different documents: use split view"
+      ],
+      "controls": [
+        {
+          "input": "Two-finger vertical pinch on the document",
+          "does": "Fold the text between the fingers; spread to unfold"
+        },
+        {
+          "input": "Drag the squeeze handle in the margin, or Ctrl+wheel",
+          "does": "Same fold with one pointer"
+        },
+        {
+          "input": "Tap a fold strip",
+          "does": "Open that part"
+        },
+        {
+          "input": "Scroll above or below the fold",
+          "does": "Move that passage while the other stays anchored"
+        },
+        {
+          "input": "Highlights / Matches buttons",
+          "does": "Fold everything except highlights or search results"
+        },
+        {
+          "input": "Drag selected sentence to the workspace",
+          "does": "Create a linked excerpt"
+        },
+        {
+          "input": "Tap an excerpt",
+          "does": "Unfold and flash its source"
+        },
+        {
+          "input": "Tab to paragraph, P to pin, minus / plus to fold, H to highlight, E to excerpt",
+          "does": "Keyboard equivalents"
+        }
+      ],
+      "simulates": "Two-finger pinch maps to touch pointers; mouse users get a margin handle and Ctrl+wheel, which is also what trackpad pinch sends in browsers.",
+      "portingNotes": "UIKit: UICollectionView with a custom layout that scales section heights, driven by UIPinchGestureRecognizer touch locations. Compose: LazyColumn with per-item height factors and detectTransformGestures. Keep paragraphs as units and render folded ones as cheap placeholders.",
+      "tasks": [
+        "Bring section 2 and section 9 together so both can be read at once",
+        "Find the two passages that contradict each other about the opening hours",
+        "Show only the highlighted passages, then restore the full document",
+        "Pull a quote into the workspace and jump back to where it came from"
+      ],
+      "buildNotes": "Scenario: a 14-section fictional report, 'Harbour Baths Reopening Review', about a restored tidal swimming pool. Write real, readable prose of 60-110 words a section with planted contradictions: section 2 says the baths open at 6:30 and capacity is 180, section 9 says 7:00 and 150; section 4 and 12 disagree on the heater budget. Layout: document column about 560px, workspace about 420px with a light grid. Fold model: every paragraph has a fold factor 0-1. In a pinch, find the paragraphs under each finger and pin them; distribute the lost distance across those between, middle first, so folding starts far from both fingers and approaches them. Content under each finger must stay under that finger, which is the single most important thing to get right: correct scrollTop every frame after changing heights. A folding paragraph should not scale its text to mush. Down to about 60% clip its lower part under a soft shadow; below that swap to a 10-14px strip showing the section number and tiny line texture; many adjacent strips merge into one fold band labelled 'Sections 3-8, 6 folded'. Alternate shading makes it look like pleated paper. The band is a button with a 44px hit area. On release, keep the fold where the user left it, but snap completely open if under 8% was folded and snap to a neat band if more than 90% was. Spring 220ms, none under reduced motion. Two scroll regions: with a fold active, scrolling with the pointer above the band moves the upper passage and below it the lower one, consuming or releasing sections from the fold; the reader can thus walk section 9 to 10 while section 2 stays. Desktop and assistive path: a slim margin rail displays the whole document as segments with two draggable pins; bringing the pins together performs the same fold, and the rail also shows highlight and search ticks. Distinguish pinch direction: mostly vertical folds, horizontal pinch does nothing here. Highlights: tap a sentence to select it, toolbar offers Highlight and Excerpt; five highlights exist at start. 'Highlights' folds all unhighlighted sentences with an animated collapse, order intact; zero highlights shows a helpful empty state. Search 'opening' gives count and folds to matches with one line of context. Excerpts dragged to the workspace become cards with a section label and a thin line back to a margin dot when the source is visible; tap unfolds only what is needed and flashes the source for 900ms. Deletion of an excerpt has undo. Announce 'Folded 6 sections. Section 2 now next to section 9'. Folded text must leave the tab order but stay findable through the band. Preview: slowly fold and unfold sections 2 and 9.",
+      "a11y": "Planned, to be confirmed by the builder: pins, folds and excerpts all have keyboard commands; folded text is out of the tab order but reachable by its band. Known gap: spatial comparison means less to screen reader users.",
+      "related": [],
+      "created": "2026-12-28"
+    },
+    {
+      "id": "half-page-score-turn",
+      "name": "Half-Page Score Turn",
+      "origin": "sourced",
+      "summary": "Tap once to bring in the top of the next page while you finish the bottom of this one, then again to complete it.",
+      "description": "Sheet music turns in two steps. The first tap replaces only the top part with the next page, so the eye can jump up when it reaches the last bar, and the next tap completes the page. A coloured divider marks the join, can be dragged to a sensible gap between staves, and is remembered per page.",
+      "formFactors": [
+        "tablet"
+      ],
+      "category": "navigation",
+      "domains": [
+        "music"
+      ],
+      "styles": [
+        "paper",
+        "minimal"
+      ],
+      "interactions": [
+        "tap",
+        "drag",
+        "swipe",
+        "keyboard",
+        "glance"
+      ],
+      "aka": [
+        "half page turn",
+        "split page turn",
+        "look-ahead page turn",
+        "sheet music reader",
+        "score reader",
+        "music stand mode"
+      ],
+      "tags": [
+        "hands-busy",
+        "performance",
+        "read-ahead",
+        "pedal-friendly",
+        "portrait",
+        "large-targets"
+      ],
+      "viewport": {
+        "w": 768,
+        "h": 1024
+      },
+      "sources": [
+        {
+          "title": "Half-page turns",
+          "url": "https://forscore.co/kb/half-page-turns/",
+          "product": "forScore",
+          "publisher": "forScore, LLC",
+          "howUsed": "In portrait, the top of the next page shows while the bottom of the current one remains. A blue divider marks the split and can be dragged by its three-line grip; its position is stored for each page. The mode is toggled in Display Options.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Using performance mode to focus on your music",
+          "url": "https://forscore.co/kb/performance-mode/",
+          "product": "forScore",
+          "publisher": "forScore, LLC",
+          "howUsed": "Performance mode disables nearly everything except paging, enlarges the forward zone to the right two-thirds of the screen, and is left through a cross at the upper right.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "An original generated piece replaces imported PDFs. A playback cursor is added as a practice partner so the timing problem can be felt without an instrument, and both features share one screen.",
+      "whenToUse": [
+        "Continuous reading where hands are busy and a full page flip hides needed content",
+        "Portrait pages with natural horizontal breaks: scores, recipes, lyrics, procedures",
+        "Foot pedal or single-button control"
+      ],
+      "whenNotToUse": [
+        "Two full pages fit side by side",
+        "Content flows across the split with no safe gap",
+        "Casual readers who would take the mixed page for a mistake"
+      ],
+      "controls": [
+        {
+          "input": "Tap right two-thirds",
+          "does": "Next half turn"
+        },
+        {
+          "input": "Tap left third",
+          "does": "Back one half turn"
+        },
+        {
+          "input": "Swipe left / right",
+          "does": "Next / previous half turn"
+        },
+        {
+          "input": "Drag divider grip",
+          "does": "Move the split for this page; snaps between staves"
+        },
+        {
+          "input": "Right / Down / Space / PageDown, Left / Up / PageUp",
+          "does": "Forward / back, as sent by page-turn pedals"
+        },
+        {
+          "input": "Tab to divider, Up / Down",
+          "does": "Move split by one stave gap"
+        },
+        {
+          "input": "Performance toggle",
+          "does": "Hide controls and lock everything except turning"
+        },
+        {
+          "input": "Play",
+          "does": "Run the cursor through the music at a set tempo; optional quiet click"
+        }
+      ],
+      "simulates": "Bluetooth page-turn pedals normally act as keyboards, so arrow and page keys stand in for the pedal.",
+      "portingNotes": "SwiftUI: two stacked page images with a mask at the divider, state kept per page in SwiftData, plus onKeyPress for pedals. Android: two clipped page layers and onKeyEvent. Pre-render the next page so a turn never waits, and hold the screen awake.",
+      "tasks": [
+        "Play along with the cursor through three pages without losing your place",
+        "Move the split on page 2 so it does not cut through a stave, then return to confirm it was kept",
+        "Go back half a turn after turning too early",
+        "Enter performance mode, turn a page and leave again"
+      ],
+      "buildNotes": "Scenario: 'Ferry at First Light', an invented solo piano piece by the invented composer Odile Marren, four pages of six grand-staff systems each. Generate notation in SVG from a small note list: staves, bar lines, clefs drawn as own simplified paths, noteheads, stems, beams, ties, dynamics, bar numbers. It should look plausible and also be musically valid (bars add up); a simple 3/4 figure is enough. Never copy a real work. Paper fills the portrait screen with thin chrome that hides itself. State is a half-step index: page n whole, then page n+1 top over page n bottom, then page n+1 whole. So the sequence is whole 1, mixed 2/1, whole 2, mixed 3/2, and so on; last page forward gives a soft edge bump and 'End of piece', not a wrap. The mixed state must be unmistakable: a 3px accent divider with a centred three-line grip, small page tags at the right margin ('2' above, '1' below), and a faint tint or slight shadow so the new half seems to lie over the old. Motion: the incoming half wipes in under 160ms from the right, or cuts instantly under reduced motion and in performance mode. Musicians prefer speed over flourish, so no page curl. Input fires on pointerup for a tap but accept slight movement up to 14px and any duration, because players hit the screen in a hurry; debounce 180ms so a double pedal press does not skip, though a deliberate second tap after that must count. Divider: 44px grab band, moves freely, then snaps to the nearest gap between systems within 24px; show small gap marks while dragging. Save per page in memory and confirm quietly with 'Split saved for page 2'. If the split cuts a system, tint the divider warn while dragging. Dragging the divider must never turn the page. Play mode: a soft highlighted bar moves through at 72 bpm with a tempo control, ignoring which halves are visible; if it enters a bar that is not on the screen, show an edge arrow 'Bar 25 is on the next half' and count it as a missed turn, giving a small end summary such as '3 turns, 1 late'. That turns a static reader into something a tester can truly feel. The metronome click is off by default and only starts after a gesture. Performance mode hides the top bar, enlarges the forward zone, ignores divider and text, and leaves a 60px cross at top right. Offer a Whole / Half mode toggle so people can compare: in whole mode the last bar disappears as you turn. Announce 'Top of page 2 with bottom of page 1'. For screen readers give each system a brief label with bar range. Preview: play cursor plus automatic half turns.",
+      "a11y": "Planned, to be confirmed by the builder: pedal-style keys, very large turn zones and a keyboard-movable divider; state announced. Known gap: notation is described by bar range only.",
+      "related": [],
+      "created": "2026-12-28"
+    },
+    {
+      "id": "spinning-loop-reels",
+      "name": "Spinning Loop Reels",
+      "origin": "sourced",
+      "summary": "Draw flipbook loops with one hand while the other spins reels of frames, each with its own length and speed.",
+      "description": "Every animation layer is a round reel whose holes are frames. Spin the reel to scrub, draw into the hole that sits at the marker, and let several reels loop at different lengths and speeds to create patterns that drift against each other. There is no first frame and no timeline, so drawing during playback feels closer to an instrument than an editor.",
+      "formFactors": [
+        "tablet"
+      ],
+      "category": "creation-editing",
+      "domains": [
+        "video",
+        "education"
+      ],
+      "styles": [
+        "playful",
+        "minimal"
+      ],
+      "interactions": [
+        "rotate",
+        "drag",
+        "tap",
+        "stylus",
+        "keyboard"
+      ],
+      "aka": [
+        "flipbook animator",
+        "thread reels",
+        "zoetrope timeline",
+        "radial timeline",
+        "loop animation layers",
+        "frame wheel"
+      ],
+      "tags": [
+        "two-handed",
+        "animation",
+        "polyrhythm",
+        "loop",
+        "onion-skin",
+        "toy-like"
+      ],
+      "sources": [
+        {
+          "title": "Looom brings carefree animation to iPad",
+          "url": "https://9to5mac.com/2020/03/26/looom-ipad-app-review/",
+          "product": "Looom",
+          "publisher": "9to5Mac",
+          "howUsed": "The review explains layers as thread reels with a drawable frame in each hole, different frame counts and rates per reel, up to five single-colour threads in a project, one hand spinning while the other draws, and drawing during playback.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Looom App - App Store",
+          "url": "https://apps.apple.com/us/app/looom/id1454153126",
+          "product": "Looom",
+          "publisher": "IORAMA AB",
+          "howUsed": "The listing presents it as closer to playing an instrument than using software, with no first or last frame and threads that are independent in length and speed. It notes a 2020 Apple Design Award.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Three starting reels with a limit of five, a visible rim marker and explicit frame-count and speed controls. The layout, artwork and gesture details are our interpretation, not a copy of the app's screens. No file export.",
+      "whenToUse": [
+        "Short looping animation, motion sketches and teaching frame-by-frame drawing",
+        "Layered cycles where different lengths make the result richer",
+        "Playful creation where exploration matters more than exact timing"
+      ],
+      "whenNotToUse": [
+        "Linear stories with scenes, sound sync or many frames",
+        "Precise keyframe editing and easing",
+        "One-handed use on a small screen"
+      ],
+      "controls": [
+        {
+          "input": "Draw on the canvas",
+          "does": "Ink into the active reel's current frame"
+        },
+        {
+          "input": "Drag round a reel",
+          "does": "Scrub that reel frame by frame; a flick coasts"
+        },
+        {
+          "input": "Tap a reel",
+          "does": "Make it active"
+        },
+        {
+          "input": "Tap reel centre",
+          "does": "Play / pause that reel"
+        },
+        {
+          "input": "Plus / minus beside the active reel",
+          "does": "Add or remove frames, 1 to 24"
+        },
+        {
+          "input": "Speed stepper",
+          "does": "Set the reel's frames per second"
+        },
+        {
+          "input": "Space",
+          "does": "Play / pause all"
+        },
+        {
+          "input": "Left / Right, 1-5",
+          "does": "Step frame, choose reel"
+        },
+        {
+          "input": "O, Ctrl/Cmd+Z",
+          "does": "Toggle ghost frames, undo stroke"
+        }
+      ],
+      "simulates": "Two-handed use works with two touch pointers. With a mouse, playback lets one pointer draw while reels keep turning, and the wheel over a reel spins it.",
+      "portingNotes": "SwiftUI: TimelineView plus Canvas for drawing, a custom rotation from DragGesture angle and separate UITouch handling so Pencil draws while a finger spins. Compose: withFrameNanos and pointerInput split by PointerType. Store strokes as vectors per frame.",
+      "tasks": [
+        "Spin a reel by hand and stop on a particular frame",
+        "Add a moving detail by drawing on at least four frames",
+        "Draw while the animation is playing",
+        "Make two reels loop at different lengths and describe what happens"
+      ],
+      "buildNotes": "Scenario: a loop called 'Night Kettle': a steaming kettle on a stove with a cat's tail swishing beside it. Seed reels: Kettle outline (4 frames of slight boil wobble, 8 fps), Steam (9 frames, 10 fps), Tail (6 frames, 6 fps), so the reels last 0.5, 0.9 and 1 second and only line up again every 9 seconds. Generate strokes from parametric curves with some hand jitter so they look drawn. Arrange a wide canvas on top or right and reels along the left and lower edge, large active reel about 190px, others about 110px, reachable by the non-drawing hand, with a flip-side button for left handers. Each reel: a disc in its one thread colour, a ring of holes, filled if a drawing exists and hollow if empty, and a fixed marker at 12 o'clock with the current hole enlarged. Rotation maps angle to frame: 360 degrees covers the whole loop, with a light detent at each hole (ease the disc into a notch in 90ms, small tick mark brighten; no sound by default). Accumulate angular delta across the wrap so it never jumps at 180 degrees; ignore angle changes within 18px of the centre. A flick keeps velocity, decays over about 900ms and lands on a hole. If playing, touching a reel grabs it like a record: playback stops for that reel under the finger, and resumes on release. That grab-and-let-go sensation is the heart of the component. Drawing during play deposits ink in whichever frame is current: split the stroke at frame boundaries, repeating the last point so segments join; one undo removes the entire gesture across frames. When paused, one stroke stays in one frame, and optional auto-advance steps after each stroke. Ghost frames show previous and next at about 18% in cooler and warmer mixes while paused only. Stroke width uses pressure, or speed for a mouse; a line / fill switch closes shapes with a solid fill. Adding a frame inserts an empty hole after the current one, and the others slide round to make room in 220ms; removing a frame with ink offers undo rather than a warning. Limits: 1-24 frames, 5 reels; at the limit disable plus and say why. Timer: one requestAnimationFrame clock with a phase per reel, never one interval each; pause when hidden. Under reduced motion begin paused, no coasting, but still play on request. Empty reel: 'Draw to fill the first hole'. Expose each reel as role=slider with 'Steam, frame 4 of 9, 10 frames per second'. Show a small 'loops line up every 9 s' readout calculated from lengths and rates, which teaches the polyrhythm. Reel colours come from --c1 to --c5. Preview: everything playing, one reel being grabbed and released from time to time.",
+      "a11y": "Planned, to be confirmed by the builder: reels are sliders with frame and speed text; playback starts paused under reduced motion. Known gap: drawing needs a pointer.",
+      "related": [],
+      "created": "2026-12-28"
+    },
+    {
+      "id": "study-tape-recall",
+      "name": "Study Tape",
+      "origin": "sourced",
+      "summary": "Lay patterned tape over parts of your notes, try to recall what is beneath, then tap to reveal and check.",
+      "description": "Tape is a drawing tool that turns ordinary notes into a self-test. Drag over a word or label to cover it, pause at the end to snap the strip straight and pivot it, and tap to show or hide what is under it. You can write a guess on the tape; the ink vanishes with it so your answer and the real one can be compared.",
+      "formFactors": [
+        "tablet"
+      ],
+      "category": "creation-editing",
+      "domains": [
+        "education",
+        "science",
+        "productivity"
+      ],
+      "styles": [
+        "paper",
+        "playful"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "long-press",
+        "stylus",
+        "keyboard"
+      ],
+      "aka": [
+        "washi tape tool",
+        "active recall",
+        "hide and reveal notes",
+        "cloze deletion",
+        "cover and check",
+        "redaction for studying"
+      ],
+      "tags": [
+        "self-test",
+        "notes",
+        "handwriting",
+        "hold-to-straighten",
+        "revision",
+        "learning"
+      ],
+      "sources": [
+        {
+          "title": "Design at Goodnotes: The Story Behind the Tape Tool",
+          "url": "https://www.goodnotes.com/blog/the-story-behind-the-tape-tool",
+          "product": "Goodnotes",
+          "publisher": "Goodnotes",
+          "howUsed": "The product designer describes students covering labels to test themselves, freeform tape that snaps into a straight segment when you hold and can then be pivoted, and ink written on tape that vanishes temporarily when the tape is tapped.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Goodnotes Tape Tool: Tips, Tricks, and Creative uses",
+          "url": "https://www.goodnotes.com/blog/tape-tool-tips-tricks",
+          "product": "Goodnotes",
+          "publisher": "Goodnotes",
+          "howUsed": "A how-to post covering thickness and pattern choice, drawing over text or images to hide them, tapping to reveal, and writing on the tape, for both study and decoration.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "One prepared notebook page. We add show-all / hide-all, a small 'knew it / not yet' mark and a retry of missed strips, none of which are claimed for the source. Patterns are our own.",
+      "whenToUse": [
+        "Letting people turn their own notes into practice without making flashcards",
+        "Diagrams, vocabulary and worked steps where position helps memory",
+        "Progressive reveal while teaching from a tablet"
+      ],
+      "whenNotToUse": [
+        "Hiding confidential information: tape only covers, the content remains",
+        "Large card sets that need spaced scheduling",
+        "Content that is regularly edited or reflowed under the tape"
+      ],
+      "controls": [
+        {
+          "input": "Tape tool: drag",
+          "does": "Lay freeform tape"
+        },
+        {
+          "input": "Keep holding at the end of a drag",
+          "does": "Snap to a straight strip, then pivot and stretch around its start"
+        },
+        {
+          "input": "Tap tape",
+          "does": "Reveal or cover again"
+        },
+        {
+          "input": "Pen tool: write on tape",
+          "does": "Write a guess that hides with the tape"
+        },
+        {
+          "input": "Eraser: tap or drag",
+          "does": "Remove tape or ink"
+        },
+        {
+          "input": "Pattern and width chips",
+          "does": "Change the next strip"
+        },
+        {
+          "input": "Cover all / Reveal all",
+          "does": "Set every strip"
+        },
+        {
+          "input": "Tab to a strip, Enter, Delete",
+          "does": "Reveal or cover, remove"
+        },
+        {
+          "input": "Tab to a note term, T",
+          "does": "Cover that term"
+        },
+        {
+          "input": "Ctrl/Cmd+Z",
+          "does": "Undo"
+        }
+      ],
+      "simulates": "Stylus and finger are any pointer. Where the pointer type is known, the pen lays tape or writes and a finger tap reveals; mouse users get both, separated by movement.",
+      "portingNotes": "PencilKit on iPad does not offer tape, so keep it as a separate overlay layer with its own hit testing and store child ink per strip. Compose: a Canvas overlay with Path strokes and a repeating shader. Save geometry in page coordinates so zoom does not shift the cover.",
+      "tasks": [
+        "Cover the name of one part of the flower diagram",
+        "Make a perfectly straight strip across a full line of text",
+        "Write a guess on a strip, then reveal it to compare",
+        "Cover everything and test yourself on three labels"
+      ],
+      "buildNotes": "Scenario: a biology notebook page, 'Flower structure, week 6', on ruled paper with an SVG cross-section of a flower and eight leader-line labels (stigma, style, ovary, ovule, anther, filament, petal, sepal), plus a short list of definitions and a three-step pollination summary. Check the biology is correct. Use an italic display or system font for note text, not a downloaded script. At start three strips are on the page, one half-hidden with a scribbled guess. Tape is a thick path, round-trimmed to flat torn ends with a faint zigzag, 22-48px wide, filled with patterns made in SVG from the accent colours (stripes, dots, leaves, plain), opaque enough that the text below is truly unreadable in every theme; test this, since a translucent look is tempting but defeats the point. Drawing: live path with light smoothing; if the pointer remains within 5px for about 450ms while still down, morph the path into a straight segment from start to pointer over 140ms with a small widen-and-settle, and from then on the end follows the pointer so the strip pivots about its start. Snap softly to 0, 45 and 90 degrees within 3 degrees. These numbers are ours to tune. Movement under 8px and under 300ms is a tap: on existing tape it toggles, on bare paper with the tape tool it does nothing. Reveal: the strip fades to a thin dashed ghost outline in 180ms with a slight lift from the nearest end, so its position can still be tapped to cover again. Guess ink written on the tape belongs to that strip: clip ownership by the stroke's start point, fade it with the strip, and restore it exactly on cover. After reveal, a small two-button chip appears beside it, 'Knew it' and 'Not yet', which never blocks the answer and disappears if ignored. 'Not yet' strips get a tiny corner dot; 'Retry 2' covers only those. Finished state: '5 of 8 recalled', with no confetti. Overlapping strips: topmost gets the tap; if a second strip still hides text, that is correct. Eraser deletes whole strips and ink with undo. Reveal all and Cover all stagger by 25ms each, in reading order, or act at once under reduced motion. Tiny strips under 24px are still given a 44px hit area. Accessibility: covered terms must be hidden from the accessibility tree as well, otherwise a screen reader gives the answer away; expose each strip as a toggle button 'Covered label 3, pointing to the top of the pistil', and on reveal announce the term. Do not use the answer in the label. Never claim privacy. Preview: lay a strip, hold to straighten, tap to reveal, cover.",
+      "a11y": "Planned, to be confirmed by the builder: strips are toggle buttons and covered answers are removed from the accessibility tree until revealed. Known gap: freeform tape needs a pointer; terms can be covered by key.",
+      "related": [],
+      "created": "2026-12-28"
+    }
+  ]
+}

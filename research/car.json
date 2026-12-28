@@ -1,0 +1,744 @@
+{
+  "territory": "car",
+  "candidates": [
+    {
+      "origin": "sourced",
+      "id": "airflow-drag-field",
+      "name": "Airflow Drag Field",
+      "summary": "Aim cabin air by dragging glowing air waves out of a dash-wide vent; pull off-centre and the stream splits in two.",
+      "description": "A top-down cabin with one continuous vent and a stream of air per side. Drag a stream to aim it. Centred air stays a single strong stream; pushed outward or inward it becomes a mirrored pair, each visibly weaker. Hold a passenger stream to shut that side off.",
+      "formFactors": [
+        "car"
+      ],
+      "category": "controls",
+      "domains": [
+        "automotive"
+      ],
+      "styles": [
+        "minimal",
+        "organic"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "long-press",
+        "keyboard"
+      ],
+      "aka": [
+        "touchscreen air vents",
+        "HVAC vent control",
+        "air wave control",
+        "direct manipulation climate",
+        "airflow direction picker",
+        "virtual louvres"
+      ],
+      "tags": [
+        "direct-manipulation",
+        "climate",
+        "dual-zone",
+        "xy-pad",
+        "particles",
+        "parked-first"
+      ],
+      "sources": [
+        {
+          "title": "Tesla Model 3 - Climate Controls - Using the Touchscreen",
+          "url": "https://www.tmodel3.com/climate_controls-1688.html",
+          "product": "Tesla Model 3",
+          "publisher": "tmodel3.com (unofficial reproduction of the owner's manual)",
+          "howUsed": "The car aims its hidden face-level vent from the touchscreen: the driver touches the drawn air waves for a vent. Centred air is one stream, off-centre air becomes two mirrored streams, and the manual notes that split air is weaker in each direction.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "This First Look At The Tesla Model 3's Dash Controls Is Not At All Promising",
+          "url": "https://www.jalopnik.com/this-first-look-at-the-tesla-model-3s-dash-controls-is-1797857601/",
+          "product": "Tesla Model 3 (pre-release software)",
+          "publisher": "Jalopnik",
+          "howUsed": "Describes an early version, a bar with a movable oblong thumb and a separate split button, and criticises it: no tactile feedback, needs the eyes, modal, and covers other controls.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "The cabin, seats, presets, undo and passenger-heat hint are ours. The 450 ms hold to close the passenger vent is our interaction choice, not claimed from the cited pages. No sync, defrost or footwell modes.",
+      "whenToUse": [
+        "Aiming something in space where a picture explains the setting better than numbers",
+        "A screen used by a passenger or a parked driver",
+        "Two or more zones that need independent but comparable settings"
+      ],
+      "whenNotToUse": [
+        "As the only way for a driver to change airflow while moving: a drag target needs the eyes",
+        "When a few fixed positions (face, feet, screen) would do",
+        "When the hardware cannot respond quickly enough to follow the finger"
+      ],
+      "controls": [
+        {
+          "input": "Drag a stream",
+          "does": "Aim that vent left/right and up/down"
+        },
+        {
+          "input": "Drag away from vent centre",
+          "does": "Split into two mirrored streams; return to centre to merge"
+        },
+        {
+          "input": "Tap the cabin",
+          "does": "Send that side's stream there"
+        },
+        {
+          "input": "Hold a stream (450 ms)",
+          "does": "Turn that side off or on"
+        },
+        {
+          "input": "Tab, then arrows",
+          "does": "Pick a side and nudge its aim; Home centres it"
+        },
+        {
+          "input": "Enter on a focused stream",
+          "does": "Turn that side off or on"
+        },
+        {
+          "input": "Fan - / +",
+          "does": "Change fan speed 1-10"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Native head units: Compose Canvas with pointerInput and detectDragGestures on Android Automotive, writing HVAC vehicle properties through CarPropertyManager (vent aiming is usually an OEM vendor property). Throttle actuator writes to about 10 Hz and animate locally. Give a hardware or voice route to the same setting. Not possible in a CarPlay or Android Auto template app.",
+      "tasks": [
+        "Point the driver's air at the window side, away from the face",
+        "Merge a split driver stream back into one strong stream",
+        "Turn off the passenger vent, then bring it back with its old aim",
+        "Do all of the above with the keyboard only"
+      ],
+      "inspiration": "",
+      "related": [
+        "finger-count-touch-anywhere"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scene: a parked electric hatchback called the Marlow E2, 31 degrees outside, 22.0 set for driver and 23.5 for passenger, fan 4. The top of the 960x540 screen is a thin dash seen from above with a dark slot running its full width; below it two seat silhouettes drawn in soft SVG strokes with a head, chest and window zone. Two streams leave the slot. Each stream is 5-7 curved ribbons made from a cubic bezier (vent point, control point, aim point) with dashes or particles moving along it at a speed set by the fan, and fading before they land. Aim is a normalised x -1..1 and y 0..1 per side. Split logic is the heart: when |x| < 0.14 the pair collapses into one stream at centre (magnetic snap, about 180 ms spring, tiny scale pulse); beyond it, draw mirrored streams at +x and -x, each at about 55% ribbon width and opacity so the loss of strength is seen, not explained. Use hysteresis (split at 0.18, merge at 0.12) so it never flickers at the edge. Grab area is at least 72px round the aim point, and dragging either twin moves both. During a drag the ribbons lag the finger by about 80 ms, which makes it feel like air rather than a cursor; the handle itself must not lag. Show a zone word near the finger (Face, Chest, Window, Lap) that updates as the aim crosses zones, and state the result on release in a live region: 'Driver air: split, window side, chest height'. Hold for 450 ms on a stream with a filling ring to turn that side off; cancel the hold if the pointer moves more than 8px. Off state: ribbons retract into the slot over 250 ms and a quiet 'Passenger vent off' target of 60px stays so it can be reopened with the old aim. The last active side cannot leave the car with no face air silently: allow it, but show 'Face vents off' with Undo for 5 seconds. Fan 0 is not offered; minimum 1. Also include three 64px presets (On me, Around me, Windows) which animate the streams, because Jalopnik's fair criticism is that dragging demands the eyes. Temperature tints the stream from --info to --accent-2, but also label it, never colour alone. Reduced motion: replace flowing particles with static arrows whose length shows strength. Pointer capture is required; clamp aims inside each half so sides never cross. Preview: driver stream slowly sweeps centre, splits, merges on a 7 s loop."
+    },
+    {
+      "origin": "sourced",
+      "id": "hands-free-light-bar",
+      "name": "Hands-Free Driving Light Bar",
+      "summary": "Hand over steering, look away, and feel a glowing wheel bar escalate from calm green to a red takeover demand.",
+      "description": "A steering wheel carries one light bar that says who is steering: green for the car, pulsing blue for you, flashing green when your attention drifts, flashing red when you must take over. Ignore it and the car slows to a stop in its lane and locks the feature out. Colour, rhythm, icon and words change together.",
+      "formFactors": [
+        "car"
+      ],
+      "category": "feedback-status",
+      "domains": [
+        "automotive"
+      ],
+      "styles": [
+        "hud",
+        "minimal"
+      ],
+      "interactions": [
+        "tap",
+        "long-press",
+        "keyboard",
+        "hover",
+        "glance"
+      ],
+      "aka": [
+        "ADAS state indicator",
+        "driver attention alert",
+        "driver monitoring escalation",
+        "takeover request",
+        "hands-off indicator",
+        "mode awareness light"
+      ],
+      "tags": [
+        "escalation",
+        "mode-awareness",
+        "peripheral-vision",
+        "safety",
+        "handover",
+        "state-machine"
+      ],
+      "sources": [
+        {
+          "title": "Identify Warning Lights",
+          "url": "https://www.chevrolet.com/support/vehicle/dashboard-lights-signals/warning-lights",
+          "product": "Super Cruise",
+          "publisher": "Chevrolet (General Motors)",
+          "howUsed": "Lists the bar states and matching symbol: solid green while steering for you, flashing green when attention lapses, pulsing blue while you steer yourself, and flashing red with a sound when you must take over.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "How to Use Super Cruise",
+          "url": "https://www.gmc.com/support/vehicle/driving-safety/driver-assistance/how-to-use-super-cruise",
+          "product": "Super Cruise",
+          "publisher": "GMC (General Motors)",
+          "howUsed": "Explains the three alerts in order. After the last one the car steers and brakes gradually to a stop in its lane, an adviser calls, and the feature stays off until the vehicle is switched off and on again.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Super Cruise: Hands-Free Driver Assistance",
+          "url": "https://www.cadillaccanada.ca/en/supercruise",
+          "product": "Super Cruise",
+          "publisher": "Cadillac Canada (General Motors)",
+          "howUsed": "Explains the manual override: start steering and the bar pulses blue, then centre the car and wait for green before letting go.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Alert timings are compressed and invented for the demo; the cited pages give no durations. 'Eyes' is a control the user holds, not a camera. The adviser call becomes a message. Beeps are off until the user enables sound.",
+      "whenToUse": [
+        "Automation and a person share one job and it must be obvious who has it",
+        "A warning must be noticed without looking straight at it",
+        "Ignoring a request has to lead to a safe, predictable end state"
+      ],
+      "whenNotToUse": [
+        "Routine notifications: this rhythm and red should stay rare",
+        "Colour as the only signal; red and green look alike to many people",
+        "States that need detail or a choice to resolve"
+      ],
+      "controls": [
+        {
+          "input": "Assist button / A",
+          "does": "Turn hands-free on, or off again"
+        },
+        {
+          "input": "Hold 'Look away' / hold L",
+          "does": "Simulate eyes leaving the road; release to look back"
+        },
+        {
+          "input": "Drag the wheel, or Left / Right",
+          "does": "Steer yourself: bar pulses blue"
+        },
+        {
+          "input": "Release the wheel near lane centre",
+          "does": "Hand steering back after a short settle"
+        },
+        {
+          "input": "Take over / Enter",
+          "does": "Take control during a red alert"
+        },
+        {
+          "input": "Restart car / R",
+          "does": "Clear the lockout after a stop"
+        },
+        {
+          "input": "Sound",
+          "does": "Enable alert beeps"
+        }
+      ],
+      "simulates": "The driver-monitoring camera is a hold-to-look-away control; hands on the wheel are pointer drag or arrow keys; the seat pulse is a small screen-edge shake.",
+      "portingNotes": "A production version is safety-critical and belongs in the vehicle's own real-time software and LED hardware, not an app. For prototypes model it as an explicit state machine (XState, Kotlin sealed classes, Swift enum). On phones, pair with haptics: Core Haptics or VibrationEffect with a different rhythm per level.",
+      "tasks": [
+        "Turn hands-free on and let go only when it is safe to",
+        "Trigger the first alert, then recover without losing assistance",
+        "Nudge the wheel to pass a cyclist, then give steering back",
+        "Ignore every alert and find out how to get assistance back"
+      ],
+      "inspiration": "",
+      "related": [
+        "night-panel-cluster",
+        "driving-state-list"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scene: dusk on the fictional Harrow Ridge Expressway, 98 km/h, 41 min to Bexley Sound. Upper 55% is a simple canvas road in perspective with lane lines, a lead car and an ego lane ribbon; lower part is a large wheel rim with a wide light bar across its top arc (at least 260px wide, thick glow) and a small status strip with symbol, short title and one instruction. States: OFF (bar dark), READY (white symbol, button enabled), WAITING (assist requested but not centred), ACTIVE (solid green), OVERRIDE (blue pulse, 1.6 s sine), ATTENTION (green flash about 2 Hz), TAKEOVER (red flash about 3 Hz, never above 3 flashes a second), VOICE (red plus large words and optional speech-like caption), STOPPING (speed counts smoothly to 0 over 5 s with hazards), LOCKED. Demo timings: 2.5 s of looking away gives ATTENTION; 3 s more gives TAKEOVER, which disengages speed control so the car coasts; 3 s more gives VOICE; 3 s more starts STOPPING. These are invented and should live in one constants object. Key distinction that makes it instructive: during ATTENTION looking back is enough, with a 300 ms ease back to solid green; from TAKEOVER on, looking back is not enough, the user must take the wheel, and assist must be switched on again. Do not let a quick look back wipe the attention timer completely: drain it at double speed, so repeated glancing still escalates. Override: any steering while ACTIVE goes to blue at once with no confirmation, because a person must always win. On release, if the lane offset is under 15% wait 900 ms, then green; otherwise show 'Centre the car'. If the car reaches the lane edge under manual steering, nudge and show it but do not crash. LOCKED explains why and offers only Restart car, a 1.5 s hold. The state must be readable from the bar's rhythm alone with peripheral vision: solid = fine, slow swell = you have it, fast blink = act. Each state also has a distinct shape symbol (wheel, hands on wheel, eye, triangle) and text, plus an assertive live region for red states only. Reduced motion: no flashing; use solid thick bar with chunky segments and a countdown ring. Bar colours carry meaning, so map to --good, --info, --bad. Use a time-based loop, pause when hidden. Preview: loop ACTIVE, ATTENTION, look back, ACTIVE, with one blue override."
+    },
+    {
+      "origin": "sourced",
+      "id": "finger-count-touch-anywhere",
+      "name": "Finger-Count Touch Anywhere",
+      "summary": "Put two to five fingers anywhere on a blank screen and slide: the number of fingers picks the setting.",
+      "description": "A car control surface with no buttons to hit. Fingers land anywhere and the matching control appears beneath them, then vertical movement adjusts it. Finger count chooses volume, source, temperature or fan, spacing doubles the set, and each setting has its own drag sensitivity.",
+      "formFactors": [
+        "car",
+        "tablet"
+      ],
+      "category": "gesture",
+      "domains": [
+        "automotive"
+      ],
+      "styles": [
+        "minimal",
+        "playful"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "multi-touch chord control",
+        "eyes-free car UI",
+        "no-look touchscreen",
+        "multi-finger slider",
+        "chorded touch input",
+        "gesture anywhere"
+      ],
+      "tags": [
+        "eyes-free",
+        "multi-touch",
+        "muscle-memory",
+        "modeless",
+        "concept",
+        "adaptive-sensitivity"
+      ],
+      "sources": [
+        {
+          "title": "A New Car UI",
+          "url": "https://matthaeuskrenn.com/new-car-ui/",
+          "product": "A New Car UI (concept)",
+          "publisher": "Matthaeus Krenn",
+          "howUsed": "The designer's own page: the control moves to wherever the fingers land, dragging up or down adjusts it, sensitivity differs per setting, and finger count plus finger spacing reach up to eight settings.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Proposal model of touch operation UI that can operate equipment without distracting your eyes while driving",
+          "url": "https://gigazine.net/gsc_news/en/20140219-new-car-ui",
+          "product": "A New Car UI (concept)",
+          "publisher": "GIGAZINE",
+          "howUsed": "Walks through the mapping: two fingers for volume, three for audio source, four for temperature, five for air volume, with different functions when the fingers are spread apart.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "A Brilliant In-Car Touchscreen Interface You Never Need To Look At",
+          "url": "https://gizmodo.com/a-brilliant-in-car-touchscreen-interface-you-never-need-1526178299",
+          "product": "A New Car UI (concept)",
+          "publisher": "Gizmodo",
+          "howUsed": "Praises the no-look idea but notes the learning curve of remembering finger counts, and suggests a spoken name for the control when fingers land.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Mouse and keyboard users choose a virtual finger count, since they have one pointer. The spread set is partly our choice (track, station, seat heat, balance). A short undo and spoken-style caption are added.",
+      "whenToUse": [
+        "Frequent, continuous adjustments made without looking",
+        "A single large touch surface with few, stable functions",
+        "Expert users who repeat the same few actions daily"
+      ],
+      "whenNotToUse": [
+        "Shared or rental cars where nobody has learned the mapping",
+        "As the only route: some people cannot place several fingers",
+        "Surfaces where the system already owns multi-finger gestures, such as tablet app switching"
+      ],
+      "controls": [
+        {
+          "input": "2-5 fingers, slide up/down",
+          "does": "Volume, source, temperature, fan"
+        },
+        {
+          "input": "Same fingers, spread wide",
+          "does": "Second set: track, station, seat heat, balance"
+        },
+        {
+          "input": "Mouse: finger picker, then drag",
+          "does": "Drag with that many virtual fingers"
+        },
+        {
+          "input": "Keys 2-5",
+          "does": "Place that many fingers at the last position"
+        },
+        {
+          "input": "Up / Down",
+          "does": "Adjust the summoned setting"
+        },
+        {
+          "input": "S",
+          "does": "Toggle close or spread fingers"
+        },
+        {
+          "input": "Escape",
+          "does": "Lift fingers; press again within 4 s to undo"
+        }
+      ],
+      "simulates": "Multi-touch is real on touch screens. With a mouse or keyboard a small finger picker (keys 2-5) draws ghost fingertips around the pointer.",
+      "portingNotes": "iOS/iPadOS: a custom UIGestureRecognizer reading the full touch set; iPadOS reserves four and five finger gestures, so guide users or keep to three. Android: MotionEvent with ACTION_POINTER_DOWN, or Compose awaitPointerEventScope. Web: pointer events with touch-action none; count active pointerIds. Not available to CarPlay or Android Auto template apps.",
+      "tasks": [
+        "Turn the volume down to 10 without aiming at anything",
+        "Set the cabin to 21 degrees",
+        "Change source without skipping past the one you want",
+        "Reach the seat heater using spread fingers"
+      ],
+      "inspiration": "",
+      "related": [
+        "airflow-drag-field"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scene: a night drive with the fictional station Lantern FM playing 'Slow Harbour' by The Paper Oars, volume 18 of 40, source list (Radio, Phone, Drive, Podcasts), 20.5 degrees, fan 3 of 8. At rest the 960x540 screen is almost empty: large clock, song line and four quiet readouts in the corners. No visible sliders. Recognition: on first pointerdown start a 90 ms settling window that extends by 60 ms for each new finger (max 220 ms), then lock the count. One finger does nothing except a soft ripple and the hint 'Use two or more fingers'. Once locked, adding or lifting a finger must not switch the setting; people lift fingers unevenly, so keep the setting until all are up, and ignore the last 60 ms of movement to avoid a jump on release. The control blooms at the centroid within 100 ms: a tall translucent column with big value text placed above the hand (or beside it if there is less than 140px above) so fingers never cover it. Movement is centroid delta y, relative, never absolute, so nothing jumps on contact. Sensitivity per setting: volume 7px per step, temperature 22px per half degree, fan 38px, source 74px with a detent, plus a faint tick line at each step. Clamp ends with rubber-band movement and a dull end mark. Spread is measured at lock as the mean distance from centroid compared with finger count; close below about 95px, wide above about 135px, and use the nearest previous choice between them. Show which mode with ring shape: tight circle versus wide dashed ring. After lifting, the value stays 900 ms, then shrinks into its corner readout, which pulses once. Undo chip appears for 4 s in a fixed corner, 64px high. For mouse: a slim row of finger dots at the bottom edge picks 2-5 and close/spread; drag then draws ghost fingertips around the cursor in a natural arc. The row must be secondary and hidden on real multi-touch. Expose the focused setting as role=slider with aria-valuetext; announce the setting's name when fingers land, then the final value. Edge cases: pointercancel from the system must restore the starting value; palms or six or more contacts are ignored; use touch-action none. Tasks should show that the first minute is awkward and the third is fast. Preview: ghost fingers land in different places, two then four, adjusting volume and temperature on a 6 s loop."
+    },
+    {
+      "origin": "sourced",
+      "id": "night-panel-cluster",
+      "name": "Night Panel Cluster",
+      "summary": "Press one button and the dashboard goes dark except speed; other gauges wake only when something needs you.",
+      "description": "An instrument cluster with a night mode that removes information rather than just dimming it. Gauges fade and their needles rest at zero, leaving a partial speed scale. Rising revs, low fuel, high temperature or high speed bring back only the relevant gauge, then darkness returns.",
+      "formFactors": [
+        "car",
+        "panel"
+      ],
+      "category": "data-display",
+      "domains": [
+        "automotive",
+        "aviation"
+      ],
+      "styles": [
+        "skeuomorphic",
+        "minimal"
+      ],
+      "interactions": [
+        "tap",
+        "keyboard",
+        "glance"
+      ],
+      "aka": [
+        "black panel",
+        "dark cockpit",
+        "quiet dashboard",
+        "management by exception display",
+        "night mode gauges",
+        "calm instrument cluster"
+      ],
+      "tags": [
+        "calm-technology",
+        "progressive-disclosure",
+        "night-driving",
+        "gauges",
+        "alert-by-exception",
+        "attention"
+      ],
+      "sources": [
+        {
+          "title": "Night panel - Saab 2000 9-5 User Manual, page 59",
+          "url": "https://www.manualsdir.com/manuals/746406/saab-2000-9-5.html?page=59",
+          "product": "Saab 9-5 (2000)",
+          "publisher": "Saab, hosted by ManualsDir",
+          "howUsed": "Owner's manual rules: one button leaves only the speedometer lit to 140 km/h with other needles at zero. High revs, low fuel, a hot engine, warnings or speed over 135 km/h wake the relevant display; touching the audio or climate wakes it for ten seconds.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Night panel - Saab 2001 9-3 User Manual, page 73",
+          "url": "https://www.manualsdir.com/manuals/746405/saab-2001-9-3.html?page=73",
+          "product": "Saab 9-3 (2001)",
+          "publisher": "Saab, hosted by ManualsDir",
+          "howUsed": "The same mode and wake conditions documented for the smaller car, including the fuel level and speed thresholds.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Saab Night Panel - Aircraft Inspired",
+          "url": "https://www.saabplanet.com/saab-night-panel-aircraft-inspired/",
+          "product": "Saab 900 and 9-3",
+          "publisher": "SaabPlanet",
+          "howUsed": "Enthusiast account that links the idea to aviation and dates it to 1993, first appearing as Black Panel in the new-generation 900.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Speed, revs, fuel and temperature are driven by on-screen controls. A tiny lit dot confirms that dark gauges are asleep, not broken. Trip computer and gear selector are merged into one message line.",
+      "whenToUse": [
+        "Long, dim, low-event monitoring where most values are normal",
+        "Several gauges with clear thresholds for 'needs attention'",
+        "Expert users who want calm and trust the exceptions"
+      ],
+      "whenNotToUse": [
+        "Values people compare or trend continuously",
+        "When thresholds are fuzzy or sensors are unreliable: silence must be trustworthy",
+        "First-time users who may think a dark gauge has failed"
+      ],
+      "controls": [
+        {
+          "input": "Night Panel button / N",
+          "does": "Toggle the quiet display"
+        },
+        {
+          "input": "Hold accelerator / Up",
+          "does": "Raise speed and revs"
+        },
+        {
+          "input": "Hold brake / Down",
+          "does": "Slow down"
+        },
+        {
+          "input": "Fuel and temperature sliders",
+          "does": "Push a value past its wake threshold"
+        },
+        {
+          "input": "Radio knob / Left, Right",
+          "does": "Change station; radio display wakes for 10 s"
+        },
+        {
+          "input": "Gauge tap / 1-3",
+          "does": "Peek at a sleeping gauge for 3 s"
+        }
+      ],
+      "simulates": "Pedals are press-and-hold buttons or Up/Down; the drive is a small speed and gearbox model.",
+      "portingNotes": "Best owned by the cluster. Prototype with SwiftUI Canvas or Compose Canvas and a wake reason per gauge. On OLED use true black so sleeping gauges emit no light. The same exception logic suits watch always-on faces, server dashboards and bedside devices.",
+      "tasks": [
+        "Switch to the night display while driving at 90 km/h",
+        "Accelerate hard and notice which gauge comes back, then goes away",
+        "Run the fuel low and read what is left without leaving night mode",
+        "Check engine temperature although nothing is wrong"
+      ],
+      "inspiration": "",
+      "related": [
+        "hands-free-light-bar"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scene: 23:47 on Route 9 north of the fictional town of Skarvik, 88 km/h, 4 degrees outside, fuel 38 of 70 litres, coolant normal, radio on Nattradio 97.4. Three round SVG gauges at 960x540: revs left, a dominant speedometer (0-240) centre, fuel and temperature stacked right, one message line below, and a chunky physical-looking button marked with a moon and 'Night panel'. Normal mode is fully lit and rather busy on purpose, so the relief on pressing is obvious. Entering: over 700 ms the side gauges fade to about 3% while their needles sweep down to zero (450 ms, slight damping), speed marks above 140 fade, and the button's own small light comes on. Exit is faster, 250 ms, with needles sweeping up to true values; wanting information back should never be slow. Each gauge has a wakeReasons set rather than a boolean, so overlapping reasons work: revs wake above 4000 and sleep below 3400 after a 1.2 s hold; fuel wakes below 15 litres and stays; temperature wakes above 105 and sleeps below 98; full speed scale wakes above 135 and sleeps below 128; radio interaction wakes the radio line for 10 s; a user peek lasts 3 s. Hysteresis values are ours. When a gauge wakes, bring the needle to its real value before the light is fully up (120 ms head start), so the user never sees a false zero lit. Show a word for the cause beside it, such as 'Fuel low, 14 L'. Warnings always light in either mode, and an added 'Bulb failure' test button could prove it. Driving model: hold accelerator for smooth gain with four or five gear steps so revs rise and fall, coast slowly, brake quickly; keep last speed when released with mild drag. Speed numerals must stay at least 3:1 at night on --bg; use --accent for the needle and never rely on opacity for text that must be read. Sleeping gauges stay in the accessibility tree with 'asleep, normal' and are real buttons of 60px or more. Announce wakes politely and critical warnings assertively, once per wake. In light themes, 'dark' becomes a cluster panel mixed toward --text so the mode still reads as a blackout. Reduced motion: crossfade only. A slow parallax of cat's-eye reflectors along the bottom gives pace without distraction. Preview: start in night mode at 92, surge so the rev gauge blooms and fades, loop every 8 s."
+    },
+    {
+      "origin": "sourced",
+      "id": "charge-stop-balancer",
+      "name": "Charge Stop Balancer",
+      "summary": "Trade fewer long charging stops for quicker short ones, and watch the EV route, battery trace and arrival time replan.",
+      "description": "An EV trip planner whose main choice is the stopping style: quickest, fewer or fewest. The route strip and a sawtooth battery line redraw as you change style or the battery you want on arrival. Because charging slows as a battery fills, a single long stop often loses to two short ones, and the picture shows why.",
+      "formFactors": [
+        "car",
+        "tablet",
+        "phone"
+      ],
+      "category": "maps-location",
+      "domains": [
+        "automotive",
+        "energy",
+        "travel"
+      ],
+      "styles": [
+        "minimal",
+        "swiss"
+      ],
+      "interactions": [
+        "tap",
+        "drag",
+        "keyboard"
+      ],
+      "aka": [
+        "EV route planner",
+        "charging stop optimiser",
+        "state of charge planner",
+        "long distance EV routing",
+        "battery range trip plan",
+        "charging curve explorer"
+      ],
+      "tags": [
+        "ev-charging",
+        "trade-off",
+        "what-if",
+        "replanning",
+        "soc-chart",
+        "constraints"
+      ],
+      "sources": [
+        {
+          "title": "Charge stops",
+          "url": "https://abrp.featurebase.app/en/help/articles/4023913-charge-stops",
+          "product": "A Better Routeplanner (ABRP)",
+          "publisher": "Iternio / ABRP",
+          "howUsed": "The setting balances number of stops against time at each one, offering Optimal, Fewer and Fewest. It can be set globally or for a single plan.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Edit the details of a charging stop in your plan",
+          "url": "https://abrp.featurebase.app/help/articles/0210787-edit-the-details-of-a-charging-stop-in-your-plan",
+          "product": "A Better Routeplanner (ABRP)",
+          "publisher": "Iternio / ABRP",
+          "howUsed": "One stop can be changed without touching global settings, including the battery level on arrival by preset (5, 10 or 15 percent) or slider.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Charger max SoC",
+          "url": "https://abrp.featurebase.app/help/articles/9778614-charger-max-soc",
+          "product": "A Better Routeplanner (ABRP)",
+          "publisher": "Iternio / ABRP",
+          "howUsed": "Default upper charge level is 80 percent, and the planner avoids overlong charging because most cars charge much more slowly when nearly full.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "One fictional route, car and charging curve, solved in the browser. No live traffic, weather, prices or charger status. The battery trace, plan comparison and pinned previous plan are our additions.",
+      "whenToUse": [
+        "Planning with a trade-off between number of interruptions and total time",
+        "Any refuelling, battery or rest-stop plan with hard minimums",
+        "Explaining why the obvious choice is not the fastest"
+      ],
+      "whenNotToUse": [
+        "Short trips that need no stop: hide it",
+        "While the car is moving: offer only 'skip this stop' and voice",
+        "When the model cannot be trusted; false precision causes range anxiety"
+      ],
+      "controls": [
+        {
+          "input": "Quickest / Fewer / Fewest",
+          "does": "Choose the stopping style"
+        },
+        {
+          "input": "Drag the arrival battery handle, or Up / Down",
+          "does": "Set the battery wanted at the destination"
+        },
+        {
+          "input": "Arrive at chargers with 5 / 10 / 15%",
+          "does": "Set the safety margin"
+        },
+        {
+          "input": "Tap a stop",
+          "does": "See charge from, to, minutes and why it was chosen"
+        },
+        {
+          "input": "Avoid this stop",
+          "does": "Replan without it; Undo restores"
+        },
+        {
+          "input": "Left / Right on the route",
+          "does": "Move between stops"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Solve on a server or with a routing SDK that supports EV charging stops; keep only the preference UI local. Android for Cars: Navigation category templates with a row per stop. CarPlay: CPMapTemplate with CPTripPreview route choices. Tablet and phone: Swift Charts or Compose Canvas for the battery trace.",
+      "tasks": [
+        "Find the plan that arrives earliest",
+        "Get there with only one charging stop and say what it costs in minutes",
+        "Arrive with 40% battery for the next day",
+        "Avoid the Tarn Fell charger and check the new plan is still safe"
+      ],
+      "inspiration": "",
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scene: parked in Port Ellery, 612 km to Cabin at Lake Morvane, leaving 08:10 with 90% in a fictional Marlow E2. Model that has been computed and checks out: 77 kWh usable, 19 kWh per 100 km (about 4.05 km per percent), cruising average 104 km/h so 353 min driving, 5 min overhead per stop. Charging power by battery level, linearly interpolated: 0% 150 kW, 10% 175, 30% 170, 50% 130, 60% 105, 70% 80, 80% 48, 90% 25, 100% 8. That gives 10 to 80% in about 28 min, but 80 to 100% takes another 44. Chargers at km 118 Alder Junction, 205 Quay Services, 262 Tarn Fell, 331 Milldown, 402 Hollow Bridge, 468 Sable Pass, 540 Morvane South. Solve by brute force over integer percent with memoised recursion (stop index, percent, stops left): it is small and takes milliseconds; precompute cumulative charge minutes per percent. Expected results with a 10% charger margin and 10% at arrival: two stops total about 32 min stopped including overhead (km 262 charge 25 to 61, km 468 charge 10 to 46); three stops about 35; one stop about 60, charging 25 to 97 at km 262. So Quickest = 2 stops, Fewest = 1 stop and 28 min later. With 20% wanted at arrival one stop is impossible at a 10% margin: say so plainly ('One stop cannot reach the lake with 20%. Closest is two.') and show the closest feasible plan rather than an empty state. With 40% at arrival three stops (about 45 min) just beats two (about 46), a nice surprise. At a 5% margin one stop at km 331 charging 8 to 80 takes about 33 min, almost level with two; the lesson is that margin costs time. Define Fewer as minimum stops whose stopped time is no more than 15 min above best, and Fewest as minimum feasible; if two styles give the same plan, label it 'Same plan as Quickest' instead of pretending. Layout at 960x540: left 60% is a horizontal route with a battery trace above it, sloping down while driving and vertical at stops, with the danger margin shaded; right 40% has arrival time in very large type, then the three-way control with minutes and stop count written inside each option, so the trade-off is visible before choosing. On change, keep the old trace as a ghost for 1.5 s, morph to the new one in 350 ms, and count the arrival time with the difference ('+28 min'). Stops are pills whose width grows with minutes, minimum target 60px. Selecting a stop opens a small curve chart with the used portion filled, which makes the slow top end obvious. Arrival handle sits at the trace's right end: drag vertically in 5% steps, 10 to 60; debounce solving to each step, not each pixel. Avoiding a stop removes it from the solver, strikes it through and offers Undo. If nothing is feasible, name the blocking leg. Use text and shape as well as colour for low battery. Announce 'Two stops, arrive 14:35' once after settling. Preview: alternate Quickest and Fewest every 4 s."
+    },
+    {
+      "origin": "sourced",
+      "id": "driving-state-list",
+      "name": "Driving-State List",
+      "summary": "Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place.",
+      "description": "An in-car list that adapts to the vehicle. In Park you get everything: long descriptions, the full list and a keyboard. In motion, rows drop to two lines, the list is capped, typing gives way to voice, and going deep counts against a five-step budget. The selection survives every change.",
+      "formFactors": [
+        "car"
+      ],
+      "category": "selection",
+      "domains": [
+        "automotive",
+        "accessibility"
+      ],
+      "styles": [
+        "material",
+        "native-ios"
+      ],
+      "interactions": [
+        "tap",
+        "scroll",
+        "keyboard",
+        "crown",
+        "voice"
+      ],
+      "aka": [
+        "driver distraction lockout",
+        "UX restrictions",
+        "distraction optimised list",
+        "driving mode list",
+        "limited list",
+        "parked-only content",
+        "task limit"
+      ],
+      "tags": [
+        "driver-distraction",
+        "adaptive-density",
+        "context-aware",
+        "lockout",
+        "glanceable",
+        "step-budget"
+      ],
+      "sources": [
+        {
+          "title": "List template",
+          "url": "https://developers.google.com/cars/design/create-apps/apps-for-drivers/templates/list-template",
+          "product": "Android for Cars App Library",
+          "publisher": "Google Design for Driving",
+          "howUsed": "Row count depends on the vehicle but is never under six, and secondary text is cut to two lines while driving yet can run longer when parked, so important words go first.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Plan task flows",
+          "url": "https://developers.google.com/cars/design/create-apps/apps-for-drivers/plan-task-flows",
+          "product": "Android for Cars App Library",
+          "publisher": "Google Design for Driving",
+          "howUsed": "Recommends three steps or fewer and generally limits a task to five including start and end, with adaptive limits that allow more in some situations such as parked.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Car User Experience Restrictions rules",
+          "url": "https://source.android.com/docs/automotive/driver_distraction/car_uxr",
+          "product": "Android Automotive OS",
+          "publisher": "Android Open Source Project",
+          "howUsed": "Derives three states from gear and speed: parked is unrestricted, idling blocks video and setup screens, moving is fully restricted.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "CPLimitableUserInterface",
+          "url": "https://developer.apple.com/documentation/carplay/cplimitableuserinterface",
+          "product": "CarPlay",
+          "publisher": "Apple",
+          "howUsed": "CarPlay tells apps which interface types the vehicle is limiting, for example the on-screen keyboard while in motion.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Combines Google's and Apple's rules in one neutral list. The gear selector, visible step meter, exact row cap and 'Saved for when you park' shelf are ours. Real restrictions are set by each vehicle and platform.",
+      "whenToUse": [
+        "Any in-car list a driver may touch while moving",
+        "Interfaces that must shed detail when attention is scarce",
+        "Showing teams what their content looks like under driving limits"
+      ],
+      "whenNotToUse": [
+        "Passenger-only screens out of the driver's view",
+        "Hiding a safety-critical action: move it up instead",
+        "Tasks that cannot be finished in a few steps: make them parked-only"
+      ],
+      "controls": [
+        {
+          "input": "P / Idle / Drive selector, or keys p, i, d",
+          "does": "Change the vehicle state"
+        },
+        {
+          "input": "Wheel or Up / Down",
+          "does": "Move the highlight one row, like a rotary knob"
+        },
+        {
+          "input": "Tap or Enter",
+          "does": "Open a place; uses one step"
+        },
+        {
+          "input": "Escape",
+          "does": "Go back"
+        },
+        {
+          "input": "Mic button or voice",
+          "does": "Search by speaking while typing is locked"
+        },
+        {
+          "input": "Save for later",
+          "does": "Keep locked details to read when parked"
+        }
+      ],
+      "simulates": "Gear and speed come from an on-screen selector. A rotary controller is the wheel or arrow keys. Voice uses the gallery's voice event with a visible mic and sample phrases.",
+      "portingNotes": "Android: ListTemplate with ConstraintManager.getContentLimit for the row cap; mark long text and sign-in screens parked-only with ParkedOnlyOnClickListener. AAOS: CarUxRestrictionsManager. CarPlay: CPListTemplate, maximumItemCount and CPSessionConfiguration.limitedUserInterfaces. Always read the live limit, never hard-code it.",
+      "tasks": [
+        "While parked, read a cafe's full notes and find it by typing",
+        "Shift to Drive with a row selected and check you did not lose your place",
+        "While driving, find a bakery without the keyboard and start directions",
+        "Save locked details, then read them after parking"
+      ],
+      "inspiration": "",
+      "related": [
+        "charge-stop-balancer"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scene: a fictional app called Wayside listing 14 stops along the coast road to Fennick Bay: Juniper Bakehouse (sourdough, dog bowls, opens 07:00), Lowtide Coffee, Gull & Anchor, Pickle Lane Deli, Harbour Loo and Picnic Lawn and so on. Each row has icon, name, distance and minutes, and 3-5 lines of notes. Put the useful fact first in most notes, but bury it in two of them ('...cash only') to show why front-loading matters. At 960x540: left rail with back, search and mic (each 64px or more), list in the middle with rows of at least 76px, and a slim vehicle strip with a P / Idle / Drive selector and speed. States: Parked, speed 0, everything allowed. Idle, gear in D at 0 km/h, no video or setup screens; the demo keeps the list as is but disables 'Sign in to sync'. Drive, 0 to 52 km/h ramp over 1.5 s, fully restricted: at most 6 rows by relevance, 2-line text, no keyboard. Transition is the craft. Entering Drive applies at once for safety but animates 220 ms: extra lines clip upward, dropped rows fade, and the selected row keeps its screen position (measure its top before and after and correct scroll). If the selected row is outside the cap, keep it as one of the six by replacing the last one. If the keyboard is open, close it, keep the typed text as a chip, and offer 'Say it instead'; never discard input. End the list with an honest line, '8 more when parked', not a dead scroll. Leaving Drive must not flicker at traffic lights: go restricted immediately, but restore full detail only after 2 s stopped, and stay capped in Idle if it was reached from Drive; full text returns in Park. That delay is our choice. Step meter: five small pips; each push to a new screen uses one, back returns to an earlier step without adding, starting directions completes the task and resets. On step four suggest finishing; at five show only actions that end the task (Go, Call) with the reason. No limit when parked. Locked controls remain visible with a lock glyph and a short reason on tap ('Typing is available when parked') and an alternative, rather than being silently disabled. Use aria-disabled with a description, not the disabled attribute. Voice: listen to hf.on('voice') plus a mic with three sample phrases such as 'find a bakery', match on tags, highlight one result and require confirmation to go; unknown phrases say what was heard and offer two suggestions. Rotary feel: one wheel detent moves one row, accumulated delta with a 60 ms limiter, focus stops at ends without wrapping and gives a small bump. Truncate with line-clamp, and keep full text out of the accessibility tree while driving so spoken length matches. Preview: loop Parked, Drive, Parked with the same row highlighted every 7 s."
+    }
+  ]
+}

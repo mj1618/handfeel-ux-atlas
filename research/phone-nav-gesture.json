@@ -1,0 +1,715 @@
+{
+  "territory": "phone-nav-gesture",
+  "candidates": [
+    {
+      "id": "pull-action-picker",
+      "name": "Pull-Down Action Picker",
+      "origin": "sourced",
+      "summary": "Pull a page past its top, slide a little left or right, and let go to open a new tab, reload or close the tab.",
+      "description": "Ordinary pull to refresh with a second axis. Once the page is pulled past the top, the toolbar becomes three icons with a round highlight on the middle one, reload. A small sideways slide in the same touch moves the highlight to new tab on the left or close on the right; lifting runs whichever is lit.",
+      "formFactors": [
+        "phone"
+      ],
+      "category": "gesture",
+      "domains": [
+        "productivity"
+      ],
+      "styles": [
+        "material",
+        "playful"
+      ],
+      "interactions": [
+        "drag",
+        "swipe",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "pull to refresh",
+        "overscroll actions",
+        "pull down menu",
+        "swipe down to close tab",
+        "three-way pull to refresh"
+      ],
+      "tags": [
+        "one-handed",
+        "reachability",
+        "single-gesture",
+        "browser",
+        "elastic",
+        "overscroll"
+      ],
+      "sources": [
+        {
+          "title": "Chrome for iOS Gets Widget, New Gestures, 1Password Support",
+          "url": "https://www.macstories.net/ios/chrome-for-ios-gets-widget-new-gestures-1password-support/",
+          "product": "Google Chrome for iOS",
+          "publisher": "MacStories",
+          "howUsed": "Hands-on account of the 2015 iPhone release: pulling a page past its top turns the address bar into new tab, refresh and close buttons, and short sideways swipes in the same touch move a blue indicator away from refresh, the default middle choice.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "6 great Google Chrome gestures for Android and iOS",
+          "url": "https://www.pcworld.com/article/427365/6-great-google-chrome-gestures-for-android-and-ios.html",
+          "product": "Google Chrome for iOS",
+          "publisher": "PCWorld",
+          "howUsed": "Confirms the directions on iPhone: pull straight down and release to reload, drift left to open a new tab, drift right to close the current one.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "So Much Jelly: Look at This Neat Trick for Chrome Users on iOS",
+          "url": "https://www.droid-life.com/2015/06/25/so-much-jelly-look-at-this-neat-trick-for-chrome-users-on-ios/",
+          "product": "Google Chrome for iOS",
+          "publisher": "Droid Life",
+          "howUsed": "Shows how small the sideways movement is: a slight slide while pulling picks between add, refresh and close.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "Fictional browser and pages. Adds an undo toast after closing a tab and visible action labels; exact distances and the elastic stretch of the highlight are our tuning, not published values.",
+      "whenToUse": [
+        "A scrolling screen has two or three frequent whole-page actions and the toolbar sits out of thumb reach",
+        "Pull to refresh already exists and has room for neighbouring actions",
+        "The default action (straight down) is harmless and by far the most common"
+      ],
+      "whenNotToUse": [
+        "There are more than three actions, or their order has no natural left/right meaning",
+        "The surface already pans sideways, such as a map or carousel",
+        "A side action is destructive and cannot be undone"
+      ],
+      "a11y": "Plan: the same three actions as real toolbar buttons with names, a live announcement each time the armed action changes, and full keyboard operation. Known gap to state: the pull gesture itself is not discoverable to screen reader users, so the buttons must stay reachable.",
+      "controls": [
+        {
+          "input": "Drag down from the top of the page",
+          "does": "Reveals the three actions, reload armed first"
+        },
+        {
+          "input": "Slide left / right while still holding",
+          "does": "Arms new tab / close tab"
+        },
+        {
+          "input": "Release past the threshold",
+          "does": "Runs the armed action"
+        },
+        {
+          "input": "Push back up before releasing",
+          "does": "Cancels"
+        },
+        {
+          "input": "Hold ArrowDown at the top, then ArrowLeft / ArrowRight, release",
+          "does": "Keyboard version of the pull"
+        },
+        {
+          "input": "Wheel up at the top",
+          "does": "Pulls; stopping without passing the threshold cancels"
+        }
+      ],
+      "simulates": "Touch overscroll is mapped to pointer drag, so a mouse can pull the page. The haptic tick on each change of action is shown as a quick squash of the highlight.",
+      "portingNotes": "iOS: UIScrollView contentOffset below zero plus the pan gesture's horizontal translation, UISelectionFeedbackGenerator when the armed action changes. Compose: nestedScroll connection for overscroll with a pointerInput for the x axis. Web: overscroll-behavior: contain and touch-action: pan-x pan-down only while scrollTop is 0.",
+      "tasks": [
+        "Reload the page with one straight pull",
+        "Open a new tab without lifting your finger once you start pulling",
+        "Start closing the tab, change your mind, and cancel without anything happening",
+        "Close a tab by pulling, then bring it back"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: a small browser called Tern, reading a long-form page 'How the harbour seals came back' on a made-up site, saltmarshpost.example, with 4 tabs open (count shown in the toolbar). Documented behaviour: reload is the middle default; left is new tab, right is close; the address bar itself becomes the three buttons; the indicator moves during one continuous touch. Everything numeric here is a starting point to tune. State machine: idle > pulling (page follows at about 0.5 of finger travel; URL text fades between 10 and 50px while icons fade and rise) > armed (from about 72px of page travel, the round highlight pops in at scale 0.6 to 1 in 140ms on reload) > choosing > committed or cancelled. Measure sideways choice from the x position at the moment of arming, not from touch-down, otherwise a natural thumb arc picks close by accident. Switch at about 34px sideways and require roughly 12px of hysteresis to switch back so it never flickers on the boundary. The highlight should stretch like a droplet toward the finger before it snaps to the next icon in about 160ms: leading edge moves first, trailing edge catches up. That stretch is what makes it feel alive and it also previews the change before it happens. Show a one-word label under the armed icon. Dropping back above the arming distance disarms (highlight shrinks) and release then springs home with no action. On commit: reload spins the icon in place, holds a thin toolbar gap for about 900ms, then refreshes the text ('Updated just now') and settles; new tab slides the page down and away while a fresh start page with a focused-looking search field rises; close shrinks the page toward the right, reveals the previous tab and offers a 5 second Undo toast. Closing the last tab must land on an empty start page, not a blank screen. Edge cases: pull must only start when scrollTop is 0 and the first movement is mostly vertical; if the drag begins mid-page, let it scroll and convert to a pull only after reaching the top with a fresh small slop; ignore a second finger; handle pointercancel as cancel. Reduced motion: no stretch, highlight simply moves. Preview: loop a slow pull that slides left, centre, right, then lets go on reload."
+    },
+    {
+      "id": "thumb-hold-tab-dock",
+      "name": "Hold-and-Slide Thumb Button",
+      "origin": "sourced",
+      "summary": "Hold one button at the bottom of the screen, slide up to a recent tab or page action, and let go to jump there.",
+      "description": "One round button sits where the thumb rests. Holding it opens a compact two-row panel above: recent tabs on top, page actions below. Without lifting, the thumb slides to a target, which swells and names itself, and release picks it, so switching tabs is a single movement.",
+      "formFactors": [
+        "phone"
+      ],
+      "category": "navigation",
+      "domains": [
+        "productivity"
+      ],
+      "styles": [
+        "minimal",
+        "organic"
+      ],
+      "interactions": [
+        "long-press",
+        "drag",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "fast action button",
+        "FAB menu",
+        "radial menu",
+        "press and hold menu",
+        "thumb menu",
+        "one-handed browser",
+        "quick tab switcher"
+      ],
+      "tags": [
+        "one-handed",
+        "reachability",
+        "slide-to-select",
+        "tabs",
+        "thumb-zone",
+        "browser"
+      ],
+      "sources": [
+        {
+          "title": "Navigation - Opera for iOS help",
+          "url": "https://help.opera.com/en/mobileios/navigation/",
+          "product": "Opera for iOS",
+          "publisher": "Opera",
+          "howUsed": "Documents the Fast Action Button: hold to open, two rows with the three most recent tabs, a link to all tabs and a route to the main menu on top and page options such as reload below, with haptic feedback that can be turned off.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Opera introduces Opera Touch, a cool new mobile browser",
+          "url": "https://blogs.opera.com/mobile/2018/04/opera-introduces-opera-touch-a-cool-new-mobile-browser/",
+          "product": "Opera Touch",
+          "publisher": "Opera",
+          "howUsed": "Explains why it exists: Opera's own survey found 86 percent of US smartphone users prefer holding the phone in one hand, so key functions moved to a bottom button giving recent tabs, search, closing a tab and sending a page to another device.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "'Opera Touch' launches for Android, a browser designed for convenience and speed",
+          "url": "https://9to5google.com/2018/04/25/opera-touch-browser-android/",
+          "product": "Opera Touch for Android",
+          "publisher": "9to5Google",
+          "howUsed": "Launch coverage describing the button as a way to reach open tabs plus back and refresh with a swipe, using one hand.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "Original visual design and a gently arched layout instead of Opera's; adds a left/right hand switch and a latched mode so the panel works without a held drag.",
+      "whenToUse": [
+        "The app is used one-handed while standing or walking",
+        "A few destinations change with recent use, like tabs, chats or documents",
+        "Experts repeat the same jump dozens of times a day"
+      ],
+      "whenNotToUse": [
+        "First-time users must discover the function with no other route to it",
+        "More than about eight targets are needed",
+        "The bottom edge is already taken by a tab bar or by the system home gesture"
+      ],
+      "a11y": "Plan: the button is a menu button with aria-haspopup and aria-expanded; Enter or a screen reader activation opens the panel as a menu with arrow-key movement, so no hold is required. Holding and letting go on the button latches it open for tapping. Known gap to state: a quick touch tap opens search instead, so the two activations differ and the label must say so.",
+      "controls": [
+        {
+          "input": "Press and hold the round button",
+          "does": "Opens the panel"
+        },
+        {
+          "input": "Slide while holding, then release on a target",
+          "does": "Switches tab or runs the action"
+        },
+        {
+          "input": "Release on the button or empty space",
+          "does": "Empty space closes without choosing; the button itself latches the panel open for tapping"
+        },
+        {
+          "input": "Quick tap on the button",
+          "does": "Opens search on the start page"
+        },
+        {
+          "input": "Enter or Space on the button",
+          "does": "Opens the panel; arrows move, Enter chooses, Escape closes"
+        }
+      ],
+      "simulates": "Long press and slide are pointer events, so a mouse press-and-drag works. Haptic ticks are shown as a small pulse on the target.",
+      "portingNotes": "iOS: UILongPressGestureRecognizer (minimumPressDuration about 0.2) tracking .changed for hit testing, UISelectionFeedbackGenerator per target. Compose: detectDragGesturesAfterLongPress with a Popup and performHapticFeedback. Respect system gesture insets above the home indicator.",
+      "tasks": [
+        "Switch to the recipe tab in a single press, slide and release",
+        "Open the panel, decide against it, and leave without changing anything",
+        "Reload the current page using only the bottom of the screen",
+        "Do the first task again using only the keyboard"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: a browser called Nook with real-looking open tabs for someone planning dinner on the train: 'Miso leek gratin' (recipe), 'Platform changes, Line 4' (transit notice), 'Second-hand cargo bikes' (listings), plus two older tabs in the full tab grid. Draw small CSS thumbnails for each so targets are recognisable by picture, not only by text. Documented: hold opens it; two rows; top row has three most recent tabs, a tabs link and a main-menu link; options such as reload are below; haptics accompany interaction. The numbers below are suggestions. Timing: open after about 180ms of hold or immediately once the finger moves 10px upward, because waiting is what makes hold menus feel slow. The button compresses to 0.92 at touch-down so the hold is acknowledged at once, then the panel grows from the button in about 200ms with targets staggered by 20ms. Layout: bottom row (back, reload, share, close tab) roughly 70 to 90px above the button, tab row above that, so the least deliberate movement reaches the cheapest action. Keep a dead zone of about 36px around the button. Hit testing should be generous: use nearest target within about 44px rather than strict bounds, and give the current target stickiness so jitter does not flip it. The hovered target rises about 8px, grows to 1.12, and its label appears in one fixed place above the panel, never under the thumb. Release commits: a chosen tab thumbnail expands to fill the screen in about 260ms, which ties the choice to the result. Release in the dead zone right after opening latches the panel so people who prefer to tap can take their thumb away and tap a target; a later tap outside closes it. A quick tap under 180ms with no movement opens search with the field ready. Close tab needs an Undo toast; back must be visibly disabled when there is no history; with one tab left the recent row shows a dashed 'no other tabs' slot. Pointer leaving the panel far upward clears the selection. Suppress the browser context menu and text selection. Include a tiny handedness toggle in the page's menu that moves the button and mirrors the arch. Reduced motion: fade panel and cross-fade tabs. Preview: loop hold, slide across two tabs, release, expand."
+    },
+    {
+      "id": "drag-to-place-add-button",
+      "name": "Drag-to-Place Add Button",
+      "origin": "sourced",
+      "summary": "Tap plus to add at the end, or drag the plus itself into the list and drop it exactly where the new item belongs.",
+      "description": "The floating add button is also a physical thing you can pick up. As it moves over the list, rows part to show the landing slot; dropping it turns the slot into an editable row. Where you drop also sets what you make: the left margin gives a heading and a corner target sends the item to the inbox.",
+      "formFactors": [
+        "phone"
+      ],
+      "category": "creation-editing",
+      "domains": [
+        "productivity"
+      ],
+      "styles": [
+        "native-ios",
+        "minimal"
+      ],
+      "interactions": [
+        "tap",
+        "drag",
+        "type",
+        "keyboard"
+      ],
+      "aka": [
+        "magic plus button",
+        "draggable FAB",
+        "insert at position",
+        "add button drag and drop",
+        "floating action button"
+      ],
+      "tags": [
+        "direct-manipulation",
+        "list",
+        "to-do",
+        "insertion",
+        "floating-button",
+        "one-handed"
+      ],
+      "sources": [
+        {
+          "title": "Things - Features",
+          "url": "https://culturedcode.com/things/features/",
+          "product": "Things 3",
+          "publisher": "Cultured Code",
+          "howUsed": "Presents the Magic Plus: tapping creates a to-do, while dragging it inserts one at a chosen place in Today, under a project heading or on a day in Upcoming; the left margin creates a heading and a drop target sends to the Inbox.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Using Gestures - Things Support",
+          "url": "https://culturedcode.com/things/support/articles/2803582/",
+          "product": "Things 3",
+          "publisher": "Cultured Code",
+          "howUsed": "Help article giving the iPhone specifics: drop anywhere in a list to insert, drop on the bottom-left Inbox target from any list, and drag to the far left of a project to add a heading.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Friday 5: Things 3 is more than just a visual overhaul",
+          "url": "https://9to5mac.com/2017/05/19/friday-5-things-3-video-top-features/",
+          "product": "Things 3",
+          "publisher": "9to5Mac",
+          "howUsed": "Launch review showing that a tap creates in the ordinary way while dragging the button decides which list and which position the new item takes.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "One project list only, with our own artwork, content and motion. Adds live labels that name the drop result and an undo toast.",
+      "whenToUse": [
+        "Order carries meaning: plans, running orders, itineraries, outlines",
+        "Lists are long enough that adding at the end and then reordering is a chore",
+        "The same button can make related things, such as an item or a heading"
+      ],
+      "whenNotToUse": [
+        "Lists sort themselves, so position is ignored",
+        "Adding is rare or needs a full form first",
+        "The list scrolls sideways or fills the screen edge to edge with other drag targets"
+      ],
+      "a11y": "Plan: a tap adds at the end with no dragging; from the keyboard, the button enters a placement mode where arrows move the slot and the position is announced ('Between Book ferry and Pack tent'). Known gap to state: drag has no equivalent for switch users beyond that placement mode.",
+      "controls": [
+        {
+          "input": "Tap the plus",
+          "does": "Adds a new item at the end and starts typing"
+        },
+        {
+          "input": "Drag the plus over the list",
+          "does": "Opens a slot between rows"
+        },
+        {
+          "input": "Drop",
+          "does": "Creates the item there, ready to type"
+        },
+        {
+          "input": "Drop at the left margin",
+          "does": "Creates a heading"
+        },
+        {
+          "input": "Drop on the inbox target, bottom left",
+          "does": "Sends the item to the inbox"
+        },
+        {
+          "input": "Enter to save, Escape to discard",
+          "does": "Finishes or cancels the new row"
+        },
+        {
+          "input": "Shift+Enter on the plus, then Up / Down / Left",
+          "does": "Keyboard placement mode"
+        }
+      ],
+      "simulates": "Finger drag is mapped to pointer drag. Haptic ticks as the slot moves are shown by the rows' snap.",
+      "portingNotes": "iOS: UIPanGestureRecognizer on the button with a gap cell in a diffable data source, or SwiftUI DragGesture with per-row anchor preferences. Compose: pointerInput detectDragGestures over LazyColumn using layoutInfo.visibleItemsInfo, animateItem for the gap. Autoscroll near the edges.",
+      "tasks": [
+        "Add 'Buy ice' directly between two existing items",
+        "Create a new heading halfway down the list",
+        "Send a stray thought to the inbox without leaving the project",
+        "Start dragging the plus, then cancel without creating anything"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: a planner app called Tidewise showing the project 'Island weekend, 4 people' with headings 'Before Friday', 'Ferry day' and 'Camp', about 12 items such as 'Book the 07:40 ferry', 'Borrow the big stove', 'Freeze the chilli', two already ticked, one with a small date tag. Documented: tap creates a to-do, drop inserts at that place, far-left margin makes a heading, and the inbox target sits bottom left on iPhone. Suggested tuning: treat movement under 8px as a tap. At lift the button grows to about 1.08 with a deeper shadow and follows the finger 1:1, offset upward by about 30px on touch so the thumb never hides it. Rows part with a spring of about 200ms; slot height equals a real row so nothing jumps on drop. Base the slot on the button's centre against row midpoints and add about 8px of hysteresis. The slot displays what will happen in a small accent label: 'New to-do', 'New heading'. When x is within about 56px of the left edge the button morphs from a circle to a bar and the slot becomes heading-height. The inbox target fades in at the bottom left only after dragging starts, and inflates magnetically when the button is within 60px. Drop: the button flattens into the slot in about 220ms, becoming the row's checkbox and caret, while a fresh button grows back in its corner. The handover from button to row is the whole trick; do not cross-fade two unrelated things. The new row is a real focused text field; Enter saves, an empty row collapses on blur, Escape removes it. After saving, show Undo for 5 seconds. Inbox drop opens a small quick-entry card and increments an Inbox badge. Autoscroll begins within 70px of the top or bottom and speeds up with depth; keep the slot updating while scrolling. Dropping over the header or back on the corner cancels and the button springs home. Between a heading and its first item, insert under the heading. Empty project state: the slot is the whole empty area. Keyboard: placement mode as described in controls. Reduced motion: slot appears instantly, button fades into the row. Preview: loop a drag that pauses in two gaps, drops, and types 'Buy ice'."
+    },
+    {
+      "id": "two-stage-swipe-triage",
+      "name": "Two-Stage Swipe Triage",
+      "origin": "sourced",
+      "summary": "Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion.",
+      "description": "Four actions fit on one row because distance is an input as well as direction. As the row slides, the colour and icon behind it change at each threshold, so the finger can hover, read the outcome, and back out. Archive and delete finish at once; snooze and file ask one quick follow-up.",
+      "formFactors": [
+        "phone"
+      ],
+      "category": "gesture",
+      "domains": [
+        "productivity"
+      ],
+      "styles": [
+        "minimal",
+        "playful"
+      ],
+      "interactions": [
+        "swipe",
+        "drag",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "swipe actions",
+        "short swipe long swipe",
+        "swipe to archive",
+        "snooze email",
+        "inbox zero",
+        "swipe to delete",
+        "mailbox gestures"
+      ],
+      "tags": [
+        "triage",
+        "list",
+        "thresholds",
+        "inbox",
+        "batch",
+        "reversible"
+      ],
+      "sources": [
+        {
+          "title": "Mailbox for iPhone Eases Email Triage but Lacks Key Features",
+          "url": "https://tidbits.com/2013/02/22/mailbox-for-iphone-eases-email-triage-but-lacks-key-features/",
+          "product": "Mailbox",
+          "publisher": "TidBITS",
+          "howUsed": "Details all four gestures and their cues: green check for archive, red cross for delete, yellow clock for snooze and a brown list icon for filing. Reversing direction before release cancels, and tapping a message offers the same actions as buttons.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Mailbox by Orchestra: The Best Email App We've Ever Used",
+          "url": "https://www.cultofmac.com/news/mailbox-by-orchestra-the-best-email-app-weve-ever-used-review",
+          "product": "Mailbox",
+          "publisher": "Cult of Mac",
+          "howUsed": "Describes half-way versus all-the-way swipes on each side, the snooze and list choosers that appear after a left swipe, and a bar at the bottom that applies the same swipes to the entire inbox.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "A Month with Mailbox",
+          "url": "https://www.macstories.net/reviews/a-month-with-mailbox/",
+          "product": "Mailbox",
+          "publisher": "MacStories",
+          "howUsed": "Longer-term use: archive turns into delete if the swipe continues, snooze turns into list the same way, and reaching an empty inbox is rewarded with a scenic photo.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "Fictional messages; snooze and list options are reduced. Adds undo for every action, and draws an original scene for the empty inbox. Exact swipe thresholds were not published, so ours are tuned by feel.",
+      "whenToUse": [
+        "People clear a long queue many times a day: mail, approvals, reports, notifications",
+        "There are two to four verdicts and one per side is clearly the common choice",
+        "Every action can be undone"
+      ],
+      "whenNotToUse": [
+        "Rows sit inside something that already swipes sideways, or need edge-swipe back",
+        "The far action is irreversible",
+        "Use is occasional, so nobody will build the muscle memory"
+      ],
+      "a11y": "Plan: tapping a row reveals the four actions as labelled buttons, as the original did; single-key shortcuts work on the focused row; every result is announced and undoable; colours are always paired with an icon and a word. Known gap to state: the short and long distinction needs fine motor control.",
+      "controls": [
+        {
+          "input": "Short swipe right",
+          "does": "Archive"
+        },
+        {
+          "input": "Long swipe right",
+          "does": "Delete"
+        },
+        {
+          "input": "Short swipe left",
+          "does": "Snooze, then pick a time"
+        },
+        {
+          "input": "Long swipe left",
+          "does": "File to a list"
+        },
+        {
+          "input": "Reverse before letting go",
+          "does": "Cancel"
+        },
+        {
+          "input": "Tap a row",
+          "does": "Show the four actions as buttons"
+        },
+        {
+          "input": "Swipe the count bar at the bottom",
+          "does": "Apply to everything in the inbox"
+        },
+        {
+          "input": "Up / Down, then e, #, s, l; z",
+          "does": "Move; archive, delete, snooze, list; undo"
+        }
+      ],
+      "simulates": "Touch swipes are mapped to pointer drag. The haptic tick at each threshold is shown as a small icon bounce.",
+      "portingNotes": "iOS: UISwipeActionsConfiguration only supports one full-swipe action, so use a custom UIPanGestureRecognizer with UIImpactFeedbackGenerator at thresholds. Compose: AnchoredDraggable with four anchors, or a custom draggable; SwipeToDismissBox covers one action per side only.",
+      "tasks": [
+        "Archive the newsletter with one swipe",
+        "Snooze the kiln message until tomorrow morning",
+        "Start to delete a message, notice the red, and back out so it stays",
+        "Clear the whole inbox, then undo it"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: the inbox of a shared pottery studio in an app called Sift, 9 messages: 'Kiln 2 is stuck at 640 C', 'Glaze order delayed to Thursday', 'Invoice 0318 from Fernhill Clay', a newsletter, two class bookings, a landlord note. Documented: direction and distance mapping, icons and colours, reverse to cancel, tap for buttons, whole-inbox bar, scenic reward at zero. Distances are ours to tune: under about 52px does nothing (grey icon, fades in with distance), short zone from 52px to about 55 percent of row width, long zone beyond that. At each threshold the background colour floods in about 100ms from the icon side, the icon swaps with a small 1.0 to 1.2 to 1.0 bounce, and a word appears ('Archive', 'Delete'). The row tracks the finger exactly 1:1; no resistance except past 92 percent. Lock to horizontal only when dx exceeds 10px and is about 1.3 times dy, otherwise let the list scroll, and set touch-action: pan-y. Important feel rule: position at release decides, not velocity, except that a fast short flick may complete the short action and must never escalate into the long one. Commit: row flies out in the swipe direction at release speed in about 180ms, then the gap closes over 200ms while rows below glide up; allow the next swipe to start during that closing, since quick chains are the pleasure of it. Snooze and file hold the row pushed aside while a compact 2 by 3 grid or list slides up: 'Later today', 'This evening', 'Tomorrow', 'This weekend', 'Next week', 'Pick a date'; dismissing returns the row home. Tabs along the top for snoozed, inbox and archive update their counts, and swiping an archived item right puts it back. Undo toast lasts 6 seconds and restores the row to its original position with a brief highlight; several fast actions stack as 'Archived 3'. Whole-inbox bar cascades rows out 30ms apart and must require a confirm step for delete. Empty inbox: a calm drawn landscape in token colours and one line of copy. Edge cases: ignore swipes that begin within 16px of the left screen edge; second finger ignored; pointercancel returns home. Use good, bad, warn and accent-2 tokens. Reduced motion: colour still changes, rows fade instead of flying. Preview: loop a row dragged slowly through both right-hand zones, then back, then released as archive."
+    },
+    {
+      "id": "predictive-back-peek",
+      "name": "Predictive Back Peek",
+      "origin": "sourced",
+      "summary": "Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay.",
+      "description": "Back becomes something you can inspect before doing. The current screen shrinks and shifts as the thumb pulls from an edge, exposing a hint of the destination; past a commit point the contents fade through to it. Release commits, or returning to the edge restores everything as it was.",
+      "formFactors": [
+        "phone"
+      ],
+      "category": "navigation",
+      "domains": [
+        "travel"
+      ],
+      "styles": [
+        "material"
+      ],
+      "interactions": [
+        "swipe",
+        "drag",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "predictive back",
+        "back gesture",
+        "edge swipe",
+        "swipe back preview",
+        "android back animation",
+        "back to home animation"
+      ],
+      "tags": [
+        "edge-gesture",
+        "reversible",
+        "preview-before-commit",
+        "system-navigation",
+        "transition"
+      ],
+      "sources": [
+        {
+          "title": "Predictive back design",
+          "url": "https://developer.android.com/design/ui/mobile/guides/patterns/predictive-back",
+          "product": "Android",
+          "publisher": "Google",
+          "howUsed": "The design spec: preview the destination, commit or cancel on release, scale to 90 percent with an 8dp margin, fade through at 35 percent progress for full-screen surfaces, a decelerating response to finger progress, and a momentary full preview when the gesture is flung.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Add support for the predictive back gesture",
+          "url": "https://developer.android.com/guide/navigation/predictive-back-gesture",
+          "product": "Android",
+          "publisher": "Google",
+          "howUsed": "Developer guide listing the system animations (back to home, cross-activity, cross-task) and the progress and cancellation events apps receive. It says these system animations appear for apps from Android 15.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "All layers are simulated in one page, including the home screen. The arrow bubble at the edge and the commit distance are our own approximations; the spec page does not give a commit distance.",
+      "whenToUse": [
+        "Deep stacks where people lose track of what Back will do",
+        "Leaving the app or a half-finished task by accident is costly",
+        "Any custom transition on Android that should match the system"
+      ],
+      "whenNotToUse": [
+        "The edge is needed for a drawer, a slider or drawing",
+        "Back would discard input: block with a clear prompt instead of a pretty preview",
+        "Flat apps with only one level, where there is nothing to preview"
+      ],
+      "a11y": "Plan: a visible Back button in the app bar and the Escape key do the same thing with focus restored to the row that opened the screen; the new screen title is announced. Known gap to state: the preview itself is purely visual.",
+      "controls": [
+        {
+          "input": "Drag inward from the left or right edge",
+          "does": "Previews the destination"
+        },
+        {
+          "input": "Release past the commit point",
+          "does": "Goes back"
+        },
+        {
+          "input": "Return to the edge and release",
+          "does": "Stays"
+        },
+        {
+          "input": "Quick flick from the edge",
+          "does": "Goes back, with a brief flash of the preview"
+        },
+        {
+          "input": "Escape or the Back button",
+          "does": "Goes back"
+        },
+        {
+          "input": "Hold Alt+ArrowLeft",
+          "does": "Holds the preview; release to commit, Escape to cancel"
+        }
+      ],
+      "simulates": "The system edge gesture is mapped to a pointer drag starting inside a 28px strip at either side, wide enough for a mouse.",
+      "portingNotes": "Android: PredictiveBackHandler (Compose) or OnBackPressedCallback handleOnBackProgressed / handleOnBackCancelled; Material components such as bottom sheets, side sheets and search have it built in. iOS: UIPercentDrivenInteractiveTransition with a screen-edge pan. Web: no access to the system gesture; build it only in installed or embedded contexts.",
+      "tasks": [
+        "Go from a hut's details back to the list with an edge swipe",
+        "Peek at where Back leads from the list, then stay",
+        "Go back from the right edge instead of the left",
+        "Try to leave the booking form with a date entered and keep your changes"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: a mountain-hut booking app called Cairn with a real stack: phone home screen > hut list ('Stonecrop Hut, 1,940 m, 6 beds left') > hut detail (drawn ridge line, bunk availability by night) > booking form. Each level should preview differently, which is the lesson. Form to detail uses the full-screen pattern; detail to list uses the shared-element pattern, where the card detaches, floats with the finger, and returns to its row; list to home shrinks the whole app toward its icon. Documented values to use: scale 100 to 90 percent; x shift up to (width / 20) minus 8, which is about 11.5px at 390 wide; y shift up to (height / 20) minus 8 with deceleration, always leaving an 8px margin; for full-screen transitions exit scale 100 to 90, enter scale 110 to 100, exiting content fully faded at 35 percent progress and entering content fading in from there; commit interpolator cubic-bezier(.1,.1,0,1); preview progress passed through cubic-bezier(0,0,0,1) so the first few pixels answer strongly. Tuning that is ours: progress = distance / about 0.6 of screen width; commit when travel exceeds about 72px or inward velocity exceeds about 0.5px per ms at release; a small arrow bubble bulges from the edge at the finger's height, and its arrow snaps from thin to solid at the commit point so the threshold can be seen, falling back if the finger retreats. Corner radius grows from 0 to about 28px as the surface shrinks. Surface shifts away from the touched edge; destination underneath sits dimmed by about 20 percent and brightens on commit. Cancel returns in about 200ms and undoes everything including scroll position. Fling: run quickly to maximum preview (about 80ms) and then commit, so even fast users catch a glimpse. Shared element return ends with a very slight overshoot. A new gesture during a running commit should be accepted rather than ignored. Booking form with changes: resist at about 30 percent of the preview, then on release show a small 'Keep editing / Discard' prompt. From the simulated home screen, tapping the Cairn icon reopens the app where it was. Vertical scroll starting outside the edge strip must be unaffected. Reduced motion: replace scale with a cross-fade tied to progress. Preview: loop a slow edge drag on the detail screen, pause just past commit, retreat, then commit."
+    },
+    {
+      "id": "detent-place-sheet",
+      "name": "Three-Stop Map Sheet",
+      "origin": "sourced",
+      "summary": "Drag a sheet between peek, half and full height while the map behind stays live, so list and place are used together.",
+      "description": "The sheet rests only at set heights. At the lower two the map stays bright and usable, and choosing a row recentres it in the space that is left; at full height the map dims and the list takes over. One continuous drag can move between scrolling the list and moving the sheet.",
+      "formFactors": [
+        "phone"
+      ],
+      "category": "overlay",
+      "domains": [
+        "travel",
+        "sports"
+      ],
+      "styles": [
+        "native-ios",
+        "glass"
+      ],
+      "interactions": [
+        "drag",
+        "swipe",
+        "scroll",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "bottom sheet",
+        "detents",
+        "resizable sheet",
+        "half sheet",
+        "persistent bottom sheet",
+        "snap points",
+        "non-modal sheet",
+        "map drawer"
+      ],
+      "tags": [
+        "snap-points",
+        "progressive-disclosure",
+        "nonmodal",
+        "grabber",
+        "list-detail",
+        "one-handed"
+      ],
+      "sources": [
+        {
+          "title": "Customize and resize sheets in UIKit (WWDC21)",
+          "url": "https://developer.apple.com/videos/play/wwdc2021/10063/",
+          "product": "iOS",
+          "publisher": "Apple",
+          "howUsed": "Apple engineer walkthrough of detents: medium is about half height and large is full, the dimming can be removed at the smaller height so content behind stays usable, and choosing a photo animates the sheet back to medium to show the result.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Human Interface Guidelines: Sheets",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/sheets",
+          "product": "iOS",
+          "publisher": "Apple",
+          "howUsed": "Design rules: sheets rest at detents including custom ones, expand by scrolling content or dragging the grabber, a tap on the grabber cycles the heights, and nonmodal sheets such as Notes formatting let people act on the parent view.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "Applies the documented sheet behaviour to a map of swimming spots, with a third custom peek height and a sheet that never fully dismisses. The gallery's map is drawn, not live. Apple's sources do not describe this map screen; the scenario is ours.",
+      "whenToUse": [
+        "People compare a list with a spatial or visual surface behind it",
+        "The supporting content varies from a glance to deep reading",
+        "The sheet's choices change the screen behind it"
+      ],
+      "whenNotToUse": [
+        "The task needs full attention or long text entry: use a full screen",
+        "There is nothing useful to see behind the sheet",
+        "A second sheet would open on top of the first"
+      ],
+      "a11y": "Plan: the grabber is a real button that cycles heights on activation and reports the current one; arrows resize it when focused; at full height the map is inert, at lower heights both areas are reachable in order. Known gap to state: map panning needs its own keyboard controls, provided as arrow keys on the focused map.",
+      "controls": [
+        {
+          "input": "Drag the grabber or header",
+          "does": "Resizes the sheet, snapping to a stop"
+        },
+        {
+          "input": "Flick up / down",
+          "does": "Jumps to the next stop"
+        },
+        {
+          "input": "Tap the grabber",
+          "does": "Cycles the stops"
+        },
+        {
+          "input": "Scroll the list up at half height",
+          "does": "Expands the sheet first, then scrolls"
+        },
+        {
+          "input": "Pull down at the top of the list",
+          "does": "Collapses the sheet"
+        },
+        {
+          "input": "Drag the map or tap a pin",
+          "does": "Moves the map; selects a place"
+        },
+        {
+          "input": "Up / Down on the focused grabber, Escape",
+          "does": "Step the height; collapse"
+        }
+      ],
+      "simulates": "Touch drags and flicks are mapped to pointer drag with velocity measured over the last 80ms. Wheel over the list scrolls and hands over to the sheet at the ends.",
+      "portingNotes": "SwiftUI: presentationDetents([.height(120), .medium, .large], selection:) with presentationBackgroundInteraction(.enabled(upThrough: .medium)). UIKit: UISheetPresentationController detents and largestUndimmedDetentIdentifier. Compose: BottomSheetScaffold with AnchoredDraggable for a middle anchor. Web: pointer events with transform, not height.",
+      "tasks": [
+        "Find the warmest swimming spot and see it on the map without the sheet covering it",
+        "Go from reading the full list to seeing the map in one movement",
+        "Pan the map while the sheet is at half height, then pick a pin",
+        "Filter to an empty result and recover"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: an app called Saltline for sea-swimming spots around a fictional headland, drawn in SVG with bays, contour shading and 8 pins: 'Gannet Steps, 14.2 C, calm', 'Old Lido', 'Tern Cove, jellyfish seen', each with temperature, tide state and entry type. Documented behaviour: resting heights, medium at about half, no dimming at medium while dimming fades in toward large, tap on the grabber cycles, scrolling content expands the sheet, and choosing something in the sheet returns it to medium with one animation. The small peek height is a custom detent. Suggested stops: peek 132px (grabber, search field, one-line summary), half 50 percent, full leaving about 54px at the top. Move with transform only. Finger tracking is 1:1 between stops, with rubber-banding beyond the ends (extra distance times roughly 0.35, saturating). On release project the position using velocity (about 180ms ahead) and settle at the nearest stop; cap a single flick to one stop unless it is very fast. Spring about 350ms, critically damped or with a barely visible overshoot, and seed it with release velocity so there is no hitch: that continuity is what separates a good sheet from a bad one. The drag must be catchable mid-animation. Scroll handover: below full height, an upward drag on the list moves the sheet; at full height it scrolls; dragging down while scrollTop is 0 takes the sheet along in the same touch without a new press. Decide per move event, not per gesture. Dim opacity is tied to position between half and full (0 to about 0.35), not triggered at the end. The map has padding equal to the visible sheet height, so a selected pin is centred in the remaining space, and the controls (locate, layers) ride above the sheet and fade out as it approaches full. Selecting a row at full height settles the sheet to half and flies the map over about 450ms; selecting a pin at peek raises it to half and scrolls the matching row into view with a highlight. Filter chips: 'Calm', 'Warm', 'Lifeguard', 'Step-free'; combining Warm and Step-free gives an empty state with 'Clear filters'. Focusing the search field raises the sheet to full; Escape returns it to the previous stop. Edge cases: resize while dragging, second finger, text selection during drag, pins hidden under the sheet. Reduced motion: short fade or direct jump with no fly-over. Preview: loop peek to half, row highlight, map recentre, back to peek."
+    }
+  ]
+}

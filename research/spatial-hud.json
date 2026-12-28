@@ -1,0 +1,679 @@
+{
+  "territory": "spatial-hud",
+  "candidates": [
+    {
+      "id": "gaze-expand-tab-rail",
+      "name": "Gaze-Expand Tab Rail",
+      "origin": "sourced",
+      "summary": "Look at a floating strip of icons and it widens to show labels; pinch to switch the window beside it.",
+      "description": "A vertical tab strip floats just off the leading edge of a glass window and shows only symbols. Resting your gaze on it makes the whole strip grow sideways to reveal labels, on top of the content rather than pushing it. Looking never commits anything: a pinch does. Look away and it folds back to icons.",
+      "formFactors": [
+        "spatial"
+      ],
+      "category": "navigation",
+      "domains": [
+        "music",
+        "science"
+      ],
+      "styles": [
+        "glass",
+        "minimal"
+      ],
+      "interactions": [
+        "gaze",
+        "tap",
+        "hover",
+        "keyboard"
+      ],
+      "aka": [
+        "visionOS tab bar",
+        "ornament navigation",
+        "look to expand sidebar",
+        "floating tab ornament",
+        "hover-expand rail",
+        "gaze and pinch tabs"
+      ],
+      "tags": [
+        "dwell",
+        "hands-at-rest",
+        "progressive-disclosure",
+        "ornament",
+        "hover-intent"
+      ],
+      "sources": [
+        {
+          "title": "Tab bars (Human Interface Guidelines)",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/tab-bars",
+          "product": "visionOS",
+          "publisher": "Apple",
+          "howUsed": "In visionOS the tab bar is always vertical, floats at a fixed offset from the window's leading side, shows symbols at rest and expands with text labels when looked at, briefly covering content. People look at a tab and tap their fingers to open it.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Eyes (Human Interface Guidelines)",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/eyes",
+          "product": "visionOS",
+          "publisher": "Apple",
+          "howUsed": "Explains the gaze rules behind it: tab expansion uses a short delay so quick users are not held up, one part of the element should stay still while it changes, targets should be rounded, and centres should sit at least 60 points apart.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Learn basic gestures and controls on Apple Vision Pro",
+          "url": "https://support.apple.com/guide/apple-vision-pro/basic-gestures-and-controls-tan1e2a29e00/visionos",
+          "product": "Apple Vision Pro",
+          "publisher": "Apple",
+          "howUsed": "Tells owners to look at an item and then touch index finger and thumb together to select it.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Pointer position stands in for eye tracking, with a soft gaze spot and optional jitter so that targeting feels less exact than a mouse.",
+      "whenToUse": [
+        "Three to six top-level sections in a spatial window",
+        "Pointing is effortless but imprecise, and labels would crowd the resting view",
+        "Content should keep its full width"
+      ],
+      "whenNotToUse": [
+        "More than about six sections, or nested navigation",
+        "Important content or controls sit under the area the expanded rail covers",
+        "Flat touch screens, where there is no hover and the labels would never appear"
+      ],
+      "controls": [
+        {
+          "input": "Move pointer (gaze)",
+          "does": "Look at something; the rail expands after a short rest"
+        },
+        {
+          "input": "Click / tap / Enter",
+          "does": "Pinch: open the tab being looked at"
+        },
+        {
+          "input": "Up / Down",
+          "does": "Move gaze focus between tabs"
+        },
+        {
+          "input": "Escape",
+          "does": "Collapse the rail"
+        }
+      ],
+      "simulates": "Eye tracking is the pointer position; finger pinch is press and release. On touch, touch-and-hold looks and lifting pinches.",
+      "portingNotes": "SwiftUI on visionOS: TabView gives this for free. For a custom version use .ornament(attachmentAnchor:) with hoverEffect and a delayed expansion; the app never receives gaze position, only the pinch. Quest: use hover from the hand ray or gaze with an equivalent delay. Web: use hover intent plus :focus-within.",
+      "tasks": [
+        "Find the section that holds saved recordings using only icons, then confirm its label before opening it",
+        "Open Map, then Library, without the rail getting in the way of the content",
+        "Sweep across the rail to the window and check nothing changes by accident",
+        "Do the same with the keyboard only"
+      ],
+      "related": [
+        "palm-up-hand-menu",
+        "thumb-microgesture-dpad"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: 'Tidewrack', a library of coastal field recordings floating in a dim living room (draw the room as soft CSS or SVG shapes: window light, sofa, lamp). One glass window in the middle, about 860x560, large radius, thin bright top edge, plus a small transport ornament overlapping its bottom edge (play, scrub, now playing 'Shingle at Low Water, 04:12'). The tab rail floats about 20px clear of the window's left side. Tabs: Listen, Map, Library, Species, Settings, each with a genuinely different pane (a list of recordings; a drawn coastline with pins; saved items; a species grid with small spectrograms; a few toggles). REST: 68px wide pill, icons only, 60px between centres, selected tab has a filled round plate. LOOK: after roughly 120-180ms of the pointer resting inside the rail (tune by feel, the source only says short delay) the pill grows to about 210px in 260ms with ease-out. Icons must not move by a single pixel: only the right edge travels and the labels fade in 60ms later. That fixed column is what makes it feel solid. The expanded rail overlays the window with a deeper shadow; the window dims by a few percent and never reflows. The looked-at tab gets a brighter plate with a faint highlight that follows the pointer. PINCH: on press the plate scales to 0.96, on release the pane crossfades in 200ms and the rail stays open while still looked at. LOOK AWAY: wait 250-300ms before collapsing so a small slip does not flicker it; coming back cancels the timer. A fast sweep through the rail (under the delay) must not open it. A pinch before expansion should still work immediately: never make an expert wait. Show gaze as a soft 36px spot with slight smoothing (lerp about 0.25) and 1-2px drift, but take hits from the true pointer so it is not annoying; hide the spot for keyboard use. Edge cases: pressing on one tab and releasing on another cancels; focus from the keyboard expands instantly with no delay; with reduced motion, swap width with a fade. On touch, first contact expands and the tab under the finger at lift is chosen, sliding between tabs is allowed. In preview mode, loop a gaze spot drifting to the rail, expanding, picking Map, then drifting away."
+    },
+    {
+      "id": "palm-up-hand-menu",
+      "name": "Palm-Up Hand Menu",
+      "origin": "sourced",
+      "summary": "Turn your palm toward you for a three-button menu beside your hand, then pull it off to pin it in the air.",
+      "description": "A tiny menu lives beside the little-finger edge of your hand and appears only when the palm is flat, facing you and being looked at. Your other hand presses its buttons, and the menu freezes as that hand gets close so the target holds still. For longer work you grab the bar and leave the menu floating in the world, where it gains a close button.",
+      "formFactors": [
+        "spatial"
+      ],
+      "category": "overlay",
+      "domains": [
+        "industrial"
+      ],
+      "styles": [
+        "hud",
+        "glass"
+      ],
+      "interactions": [
+        "gaze",
+        "drag",
+        "tap",
+        "rotate",
+        "keyboard"
+      ],
+      "aka": [
+        "hand-locked menu",
+        "wrist menu",
+        "palm menu",
+        "HoloLens hand menu",
+        "hand-constrained UI",
+        "tear-off menu",
+        "world-lock menu"
+      ],
+      "tags": [
+        "two-handed",
+        "quick-action",
+        "tear-off",
+        "false-activation-guard",
+        "hands-busy"
+      ],
+      "sources": [
+        {
+          "title": "Hand menu - Mixed Reality",
+          "url": "https://learn.microsoft.com/en-us/windows/mixed-reality/design/hand-menu",
+          "product": "HoloLens 2",
+          "publisher": "Microsoft",
+          "howUsed": "Recommends about three buttons in a column on the ulnar side of the hand, an extra condition beyond palm-up such as a flat hand or gaze to stop false activation, freezing the menu as the other hand approaches, and world-locking larger menus with a close button. Lists tested positions that failed, such as above the fingertips or on the arm.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Hand menu - MRTK3",
+          "url": "https://learn.microsoft.com/en-us/windows/mixed-reality/mrtk-unity/mrtk3-uxcomponents/packages/uxcomponents/hand-menu",
+          "product": "Mixed Reality Toolkit 3",
+          "publisher": "Microsoft",
+          "howUsed": "Ships example menus with flat-hand and gaze options, world-locking when the hand drops, a grabbable bar to pull the menu free, and logic that reattaches it when the palm comes back into view.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "One pointer plays both hands: the left hand is posed by dragging it and turning its wrist, and the pointer becomes the right index finger. Tracking loss is only hinted at.",
+      "whenToUse": [
+        "Two to four frequent actions needed anywhere in a headset app",
+        "Hands are usually free but the view must stay clear",
+        "A quick press, with the option to pin the panel for longer work"
+      ],
+      "whenNotToUse": [
+        "Forms, long lists or anything that keeps the arm raised",
+        "People holding tools in both hands, unless voice or a fixed panel does the same job",
+        "Buttons near the wrist when the system uses that spot for its home gesture"
+      ],
+      "controls": [
+        {
+          "input": "Drag the left hand",
+          "does": "Move the hand; the menu follows with a little lag"
+        },
+        {
+          "input": "Wheel or Left / Right",
+          "does": "Turn the wrist: palm away to palm facing you"
+        },
+        {
+          "input": "Look at the palm (pointer near it)",
+          "does": "Meets the gaze condition so the menu appears"
+        },
+        {
+          "input": "Click a button, or Tab and Enter",
+          "does": "Press it with the other hand"
+        },
+        {
+          "input": "Drag the grab bar, or P",
+          "does": "Pull the menu off and pin it in the world"
+        },
+        {
+          "input": "Escape",
+          "does": "Lower the hand, or close a pinned menu"
+        }
+      ],
+      "simulates": "Hand tracking becomes a drawn left hand with a wrist angle and position; head gaze and the right fingertip are both the pointer.",
+      "portingNotes": "Unity: MRTK3 HandConstraintPalmUp with Require Flat Hand and Use Gaze Activation, ObjectManipulator for the grab bar. visionOS: AnchorEntity on the left hand plus ARKit HandTrackingProvider in an immersive space. Quest: OVRHand palm normal compared with head direction. Smooth position but freeze it when the opposite index tip comes near.",
+      "tasks": [
+        "Bring up the menu and take a snapshot of the pump",
+        "Turn the wrist while looking elsewhere and check that the menu does not pop up",
+        "Pull the menu off the hand, pin it near the gauge, then press two buttons on it",
+        "Close the pinned menu and get it back on the hand"
+      ],
+      "related": [
+        "gaze-expand-tab-rail",
+        "thumb-microgesture-dpad"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: a technician at the fictional Marrow Creek pumping station wearing AR glasses in front of pump P-07. Draw the pump, pipework and a pressure gauge in flat SVG, with a floating tag 'P-07 seal temp 71 C'. A stylised left hand (rounded shapes or outline mesh, not realistic skin) sits lower left. Menu has exactly three buttons in one column: Snapshot, Leak overlay (toggle), Log note. Each does something visible: Snapshot flashes and drops a thumbnail into a small tray, Leak overlay tints one hot flange, Log note adds a time-stamped entry. HAND: one wrist parameter from 0 (back of the hand) to 180 (palm facing you); render it with a horizontal scale flip and swap of palm and back artwork. Dragging moves the hand on a spring. ACTIVATION needs both: wrist past about 130 degrees AND gaze within roughly 220px of the palm, held for about 150ms. Show both conditions quietly, for example a thin arc on the palm that fills as the wrist turns and closes only when looked at, so users learn why nothing appeared. Use hysteresis (off below 110 degrees) so it never flickers. The menu scales in from the little-finger edge in 200ms, sits clear of the palm, and tilts slightly toward the viewer. FOLLOW: lerp about 0.18 per frame gives soft lag. FREEZE: when the pointer comes within about 70px of the menu, stop following and brighten the border: this is the detail that makes buttons hittable, so make it real. The wrist itself carries a small 'system' dot with no menu buttons near it. PRESS: button depresses in z (scale and shadow), fires on release, 60px targets. TEAR-OFF: drag the bar below the buttons; for the first 40px it resists with a stretchy tether, then it detaches with a small settle bounce, gains a Close button and a soft anchor shadow, and ignores the hand. Holding a palm-up hand and looking at it for 400ms while pinned shows a ghost outline; keep looking and the menu flies home. Dropping the hand while attached hides the menu in 150ms; do not lose the Leak overlay state. Fatigue cue: if the hand stays raised about 12 seconds, fade in a gentle hint on the grab bar suggesting to pin it. Edges: keep the menu on screen by flipping sides; Escape steps back one state at a time. Reduced motion: no lag, no bounce. Preview: loop wrist turn, menu in, press Snapshot, wrist back."
+    },
+    {
+      "id": "thumb-microgesture-dpad",
+      "name": "Thumb Microgesture D-pad",
+      "origin": "sourced",
+      "summary": "Swipe and tap your thumb on the side of your index finger to page a big screen without lifting your arm.",
+      "description": "Your own index finger becomes a tiny trackpad. A short thumb swipe sends one step in one of four directions, a thumb tap runs the current shortcut such as play or pause, and a fingertip pinch selects. Each stroke counts once, when the thumb lifts, so it feels like a TV remote you are not holding.",
+      "formFactors": [
+        "spatial",
+        "tv"
+      ],
+      "category": "gesture",
+      "domains": [
+        "video"
+      ],
+      "styles": [
+        "minimal",
+        "glass"
+      ],
+      "interactions": [
+        "swipe",
+        "tap",
+        "double-tap",
+        "pinch",
+        "dpad",
+        "keyboard"
+      ],
+      "aka": [
+        "microgestures",
+        "thumb swipe",
+        "finger D-pad",
+        "thumb-to-index gestures",
+        "hand remote",
+        "hands-down input",
+        "subtle gesture navigation"
+      ],
+      "tags": [
+        "low-effort",
+        "discrete-input",
+        "hands-at-rest",
+        "invisible-controls",
+        "needs-teaching"
+      ],
+      "sources": [
+        {
+          "title": "Microgestures design",
+          "url": "https://developers.meta.com/horizon/design/design-microgestures/",
+          "product": "Meta Horizon OS",
+          "publisher": "Meta",
+          "howUsed": "Defines thumb tap, double tap and horizontal and vertical swipes as discrete D-pad-like signals. Keeps index-finger pinch for selection and thumb tap for contextual actions like play and pause, prefers paging over continuous scrolling, and asks for a relaxed sideways hand and an animated tutorial with success feedback.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Unity microgestures",
+          "url": "https://developers.meta.com/horizon/documentation/unity/unity-microgestures/",
+          "product": "Meta XR Core SDK",
+          "publisher": "Meta",
+          "howUsed": "Describes performing each gesture: thumb hovers above the index finger, touches its middle segment, slides and lifts, in one smooth moderately quick motion. Swipes are recognised at the end of the motion.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "The hand is drawn on screen and the pointer moves its thumb. Swipe distance and time limits are ours because Meta publishes no numbers.",
+      "whenToUse": [
+        "Stepping through menus, episodes, slides or photos at a distance",
+        "Long sessions where raised arms would tire",
+        "As a shortcut layer beside gaze or ray pointing"
+      ],
+      "whenNotToUse": [
+        "Fast scrolling through hundreds of items: repeated swipes tire the thumb",
+        "Continuous values that need position control",
+        "First-run screens with no teaching, because nothing visible hints at the gesture"
+      ],
+      "controls": [
+        {
+          "input": "Drag on the finger pad",
+          "does": "Thumb swipe: one step left, right, up or down on lift"
+        },
+        {
+          "input": "Click the finger pad, or Space",
+          "does": "Thumb tap: play or pause the preview"
+        },
+        {
+          "input": "Click the fingertip, or Enter",
+          "does": "Index pinch: open the focused title"
+        },
+        {
+          "input": "Arrow keys",
+          "does": "Same as swipes"
+        },
+        {
+          "input": "Double-click the pad",
+          "does": "Thumb double tap: add to or remove from the watchlist"
+        },
+        {
+          "input": "Escape",
+          "does": "Back"
+        }
+      ],
+      "simulates": "Camera hand tracking becomes a drawn hand: dragging moves the thumb along the index finger. D-pad and arrow keys send the same events.",
+      "portingNotes": "Unity: OVRMicrogestureEventSource per hand and its GestureRecognizedEvent. OpenXR: XR_META_hand_tracking_microgestures. Unreal has a matching Meta plugin. On Android XR or visionOS no public thumb swipe event exists, so derive it from hand joints or fall back to pinch and drag. Turn it off while the user is holding or poking something.",
+      "tasks": [
+        "Move two titles right and one row down using thumb swipes only",
+        "Play and pause the preview without opening the title",
+        "Open a title with the fingertip pinch, then go back",
+        "Make a slow or tiny thumb movement and see how the hand explains why it did not count"
+      ],
+      "related": [
+        "gaze-expand-tab-rail",
+        "palm-up-hand-menu"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: 'Fernlight', a fictional film shelf on a large curved screen in a dark virtual cabin, with three rows (Continue, Slow Cinema, Night Trains) of 8 or more drawn posters: 'The Salt Ferry', 'Orchard Static', 'Nine Kilometre Bridge'. Lower third: a large relaxed right hand seen thumb-side up, drawn in clean outlines, about 420px wide, with the index finger's middle segment as a subtly lit pad at least 200x90px for touch. The thumb is a separate SVG group that follows the pointer while it is down and springs back to hover when lifted. RECOGNITION (our numbers, tune them): commit on lift, travel of at least 28px along the main axis, under 450ms, direction decided by the bigger axis with a dead zone between axes; tap is under 10px and 220ms; a second tap within 280ms is a double tap, and because a double tap exists, start the single-tap action immediately and undo it if a second arrives, so play never feels late. One stroke equals exactly one step, however long. Never follow the thumb continuously. FEEDBACK is the whole trick, since real skin gives touch but no click: while down, a short trail follows the thumb; on success a few sparks leave the thumb in the travel direction and the focused poster leans that way and moves in 180ms. If a stroke is too short, too slow or too diagonal, the trail fades grey and a one-word reason appears beside the hand ('shorter lift', 'too slow') and nothing else moves. At a row's end the poster nudges 10px and returns. Rapid strokes queue up to two steps. SHELF: keep the focused poster large (1.12 scale, bright ring) and shift the row under it, remember the column per row, wrap is off. Tap toggles a small animated preview inside the focused poster (moving CSS scenery, no sound). Pinch: the index fingertip glows, thumb and tip meet, detail sheet opens with Play and Back. TEACHING: on first use an outlined ghost thumb performs one right swipe, then disappears for good after the first success. Offer an 'invert' toggle in the detail or a corner menu because people disagree about which way content should move. Optional counter: strokes this session, with a rest nudge after about 40 quick ones. Reduced motion: no sparks or lean, use an outline flash. Preview: loop ghost thumb swiping right, right, down, tap."
+    },
+    {
+      "id": "stalked-radar-disc",
+      "name": "Stalked Radar Disc",
+      "origin": "sourced",
+      "summary": "Read a full sphere of space from a tilted disc where each contact stands on a stalk above or below you.",
+      "description": "A flat disc is drawn in perspective with your ship at its centre. Every contact has a foot on the disc giving bearing and range, and a stalk rising or dropping from it that gives height. Shape and fill carry more: solid or hollow for who is flying, square or triangle for whether weapons are out. As you turn, everything swings around you.",
+      "formFactors": [
+        "spatial",
+        "console",
+        "desktop"
+      ],
+      "category": "maps-location",
+      "domains": [
+        "games"
+      ],
+      "styles": [
+        "hud",
+        "retro-terminal"
+      ],
+      "interactions": [
+        "keyboard",
+        "gamepad",
+        "drag",
+        "tap",
+        "scroll"
+      ],
+      "aka": [
+        "3D scanner",
+        "elliptical radar",
+        "stick and dot radar",
+        "Elite scanner",
+        "space sim radar",
+        "altitude stalk radar",
+        "tactical disc"
+      ],
+      "tags": [
+        "situational-awareness",
+        "3d-on-2d",
+        "shape-coding",
+        "cockpit",
+        "1984-classic"
+      ],
+      "sources": [
+        {
+          "title": "The 3D scanner",
+          "url": "https://elite.bbcelite.com/deep_dives/the_3d_scanner.html",
+          "product": "Elite (1984)",
+          "publisher": "Mark Moxon",
+          "howUsed": "Explains the original game's scanner: it replaced a pair of flat radars very late in development. Each ship is a dot joined by a stick to an ellipse; left-right maps directly, forward distance is divided by four and height by two.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Elite Dangerous guide - beginner tips for budding pilots",
+          "url": "https://www.pcgamesn.com/elite-dangerous/elite-dangerous-guide-beginner-tips-new-players",
+          "product": "Elite Dangerous",
+          "publisher": "PCGamesN",
+          "howUsed": "Teaches new pilots to picture a pane of glass with themselves in the middle: lines going up mean the contact is above, down means below. Squares are ships, triangles have weapons deployed and hollow shapes are human players.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "The User Interface",
+          "url": "https://roguey.co.uk/elite-dangerous/help/ui/",
+          "product": "Elite Dangerous",
+          "publisher": "Roguey",
+          "howUsed": "Gives a key for the radar: player at the centre, two lines marking the field of view, solid or hollow squares and triangles for computer or human pilots with weapons stowed or out, plus a separate marker that goes hollow when the goal is behind.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Combines the 1984 projection with the modern shape code, adds a target readout, range steps and a readable text list, and leaves out combat.",
+      "whenToUse": [
+        "Awareness of things on every side, including above and below, matters more than exact coordinates",
+        "A fixed instrument in a cockpit, drone, submarine or space game",
+        "Users have time to learn it"
+      ],
+      "whenNotToUse": [
+        "Everything lies on one level: a plain radar is easier",
+        "More than about 20 contacts, when stalks tangle",
+        "Precise distance or height readings are needed without a numeric readout"
+      ],
+      "controls": [
+        {
+          "input": "Left / Right, or drag sideways",
+          "does": "Yaw the ship; contacts swing round the disc"
+        },
+        {
+          "input": "Up / Down, or drag vertically",
+          "does": "Pitch the ship"
+        },
+        {
+          "input": "T, Y button, or click a contact",
+          "does": "Target the next or chosen contact"
+        },
+        {
+          "input": "Q / E, or wheel",
+          "does": "Shorter or longer range"
+        },
+        {
+          "input": "Enter",
+          "does": "Throttle on or off"
+        },
+        {
+          "input": "Escape",
+          "does": "Clear target"
+        }
+      ],
+      "simulates": "Flight stick is drag or arrow keys; shoulder buttons are Q and E for range; target button is T or Y.",
+      "portingNotes": "Draw it as real geometry in Unity, Unreal or RealityKit so it gains true depth in VR, or project it by hand on canvas elsewhere. Keep a separate ship-space transform, do not reuse the camera. In a headset put it at lap height, like a real instrument, rather than locked to the head.",
+      "tasks": [
+        "Find the contact that is behind and below, and turn until it is ahead",
+        "Pick out the human pilot with weapons deployed",
+        "Change range so two crowded contacts separate",
+        "Target a contact and say whether it is above or below without reading the numbers"
+      ],
+      "related": [
+        "ar-road-ribbon"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: the survey tug 'Patient Heron' drifting near the fictional Calder Ring. Upper two thirds: a simple space view on canvas (stars, a banded planet, wireframe contacts, a centre reticle). Lower third: the instrument, big, about 620x260, centred, with target readout to the left and range and speed to the right. This is a component demo so make the disc the hero, not the space view. PROJECTION: keep contacts in ship space (x right, y up, z forward). Foot = (cx + x*s, cy - z*s*0.26); head = foot with y*s*0.5 taken off the vertical. The original used z/4 and y/2 on a 138x36 ellipse, so stay near those ratios. Rotate contacts by the inverse of ship yaw and pitch each frame using a proper matrix: when you pitch, contacts ahead visibly sink through the plane, which is the moment users understand it. Draw order: contacts below the plane first with dimmed stalks, then the translucent disc with three rings and two field-of-view lines, then contacts above. The foot is a tiny dash or dot, the stalk 2px, the head 11-14px. Head shapes: solid or hollow for computer or human pilot, square for weapons stowed, triangle for deployed; hostile uses the bad colour, station uses a hexagon, cargo a small box. Never rely on colour alone. When a contact deploys weapons, morph square to triangle in 200ms, pulse once and announce it. RANGE steps: 1, 2, 4, 8 km, animated in 250ms with ring labels updating. Beyond range, contacts sit on the rim as faint ticks with no stalk. Offer a log scale toggle (L) as an extra: near things spread out, far things bunch, and label it clearly. TARGET: the selected head gets corner brackets, a thicker stalk, a drop line label such as '+640 m' and a bearing, and matches brackets in the space view, or an edge arrow when off screen. About 9 contacts: 'Osprey Nine' (human, weapons stowed, high right), 'Tamsin's Folly' (human, deployed, behind and below), three freight drones in a line, 'Unlisted 44' (hostile, triangle, closing), Calder Station, two cargo canisters. Contacts drift slowly with constant velocities so it is alive but calm. Hit-testing: choose the nearest head within 24px, then cycle on repeated clicks when heads overlap. Steering: hold keys with acceleration and damping, release settles in 300ms; drag is direct. Phosphor or cockpit look comes from tokens, with accent for disc lines, no hard-coded orange. Accessibility: an off-screen list with 'Osprey Nine, ahead right, 1.2 km, 400 m above' updated once a second at most and announced only on target change. Reduced motion: no pulse. Preview: slow automatic yaw with one contact sliding from ahead to behind and target cycling every 3 seconds."
+    },
+    {
+      "id": "edible-exit-confirm",
+      "name": "Edible Exit Confirm",
+      "origin": "sourced",
+      "summary": "Quit by eating: one bite asks 'Really?' from inside the food, and the next bite takes you out.",
+      "description": "Instead of an exit dialog, a case pops open in front of you with something to eat. The first bite reveals the confirmation question laid out in the filling. Another bite means yes, putting it down means no. It turns a dull are-you-sure step into a deliberate physical act that is hard to do by mistake.",
+      "formFactors": [
+        "spatial"
+      ],
+      "category": "overlay",
+      "domains": [
+        "games"
+      ],
+      "styles": [
+        "playful"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "exit burrito",
+        "diegetic quit menu",
+        "eat to confirm",
+        "physical confirmation dialog",
+        "in-world pause menu",
+        "VR exit object"
+      ],
+      "tags": [
+        "diegetic",
+        "two-step-confirm",
+        "humour",
+        "object-as-menu",
+        "hard-to-misfire"
+      ],
+      "sources": [
+        {
+          "title": "The burrito that wraps up excellent VR design fundamentals",
+          "url": "https://www.gamedeveloper.com/design/the-burrito-that-wraps-up-excellent-vr-design-fundamentals",
+          "product": "Job Simulator",
+          "publisher": "Game Developer",
+          "howUsed": "A controller button spawns a suitcase holding a burrito that you eat to leave. The studio's head recounts dropping a button gadget and an unfurling pointer menu because neither suited a game about grabbing things, then landing on eating to confirm, with the word 'Really?' written in rice in the middle.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Owlchemy Labs Case Study: Lessons Learned from JOB to VACATION",
+          "url": "https://developers.meta.com/horizon/blog/owlchemy-labs-case-study-lessons-learned-from-job-to-vacation/",
+          "product": "Job Simulator",
+          "publisher": "Meta",
+          "howUsed": "Describes the Exit Burrito as an item players eat to reach the main menu and change jobs.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Uses a dumpling in a lunch tin rather than the burrito in a suitcase, and adds a visible way to say no, a regrow animation and a keyboard path. The exact number of bites and all timings are our reading, not documented values.",
+      "whenToUse": [
+        "Leaving, resetting or ending something in a playful hand-based world",
+        "A standard floating dialog would break the fiction",
+        "A short, memorable delay before a disruptive action is welcome"
+      ],
+      "whenNotToUse": [
+        "Emergency or comfort exits: always keep a fast system route as well",
+        "Serious tools, or a step repeated many times a day",
+        "Destructive data loss, which needs plain words about what will be lost"
+      ],
+      "controls": [
+        {
+          "input": "Click the tin, or Q",
+          "does": "Call for the exit tin and open it"
+        },
+        {
+          "input": "Drag the dumpling to your mouth",
+          "does": "Take a bite at the lower edge of the view"
+        },
+        {
+          "input": "Drop it back in the tin, or Escape",
+          "does": "Change your mind; it grows back"
+        },
+        {
+          "input": "Enter / Space with it focused",
+          "does": "Bite once"
+        }
+      ],
+      "simulates": "A tracked hand grabbing an object is pointer drag; the wearer's mouth is a zone at the bottom centre of the view.",
+      "portingNotes": "Unity XR Interaction Toolkit or Meta Interaction SDK grabbable, with a trigger volume about 12 cm across just below the head camera. visionOS: DragGesture targeted to a RealityKit entity plus a distance check to the device anchor in an immersive space. Swap meshes per bite and add a short haptic and a crunch.",
+      "tasks": [
+        "Leave the workshop on purpose",
+        "Start to leave, read the question, then change your mind and keep working",
+        "Wave the dumpling around without biting and check nothing happens",
+        "Leave using only the keyboard"
+      ],
+      "related": [
+        "palm-up-hand-menu"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: 'Night Shift at the Clock Repair', a chunky toy-like workbench in first person: a cuckoo clock with a spinning loose hand, a mug, a spring, a screwdriver. Two or three props are draggable with simple gravity so that grabbing is already the language of the room before the exit appears; the clock hand can be flicked. A small bell-pull or tin labelled HOME sits at the edge of the bench. Do not copy the original: ours is a fat steamed dumpling in a round lunch tin, own artwork throughout. STATES: idle; tin arriving (slides up and lands with a squash, 350ms); lid opens on click or after 500ms with a puff of steam and a small flag reading 'Eat to go home'; held (dumpling follows the pointer on a spring, tilts with speed, casts a shadow, and the drawn hand closes around it); near mouth; bitten once; bitten twice; leaving; cancelled. MOUTH ZONE: bottom centre of the view, about 260x130px. As the dumpling nears, it scales up as if coming toward your face and the view edges darken slightly, plus a soft lip-shaped curve at the edge so mouse users can discover the place. BITE: needs the centre to cross into the zone; bites on entry, then must leave the zone by about 60px before the next bite, so wobble never counts twice. This re-arm rule is the safety mechanism, so test it. Bite one: 60ms freeze, crumbs, scalloped bite cut with an SVG mask, camera nudge of 3px, and the cross-section shows 'REALLY?' spelled in grains of rice with the filling around it, readable at 24px or more. The dumpling drifts slightly back from the mouth by itself so users see the question. The room hushes: everything else dims about 15 percent. Bite two: the rest goes, the scene irises shut in 500ms to a small lobby card: 'Shift over. 3 clocks mended, 1 made worse', with a 'Clock back in' button that restarts the demo. CHANGE OF MIND: drop it anywhere else and it bounces; put it in the tin and it regrows with a pop, lid shuts, tin slides away. If left alone with one bite for about 10 seconds, it shuffles back into the tin itself. Letting go mid-air must never confirm. Keyboard: Q calls the tin, focus lands on the dumpling, Enter bites, announces 'Really leave? Bite again to go, Escape to stay', Enter goes. Expose role=dialog semantics with the question as its label, even though it looks like a snack. On touch, lift the object 40px above the finger. Sound is off unless the user turns on a speaker toggle; then use synthesised crunches. Reduced motion: no squash, shake or iris, only fades. Preview: loop tin open, dumpling up, first bite, 'REALLY?' held for 2 seconds, back into the tin."
+    },
+    {
+      "id": "ar-road-ribbon",
+      "name": "AR Road Ribbon HUD",
+      "origin": "sourced",
+      "summary": "Follow arrows that lie on the road ahead, fan out into your turn and tuck behind the traffic in front.",
+      "description": "Guidance is drawn as if painted on the tarmac: chevrons launch from the bottom of the windscreen, travel down the lane and settle over the junction, then fan out in the direction to go. Speed, limit and distance stay in a small fixed strip below. The arrows are hidden by vehicles in front, so they read as part of the road.",
+      "formFactors": [
+        "car",
+        "spatial"
+      ],
+      "category": "maps-location",
+      "domains": [
+        "automotive"
+      ],
+      "styles": [
+        "hud",
+        "minimal"
+      ],
+      "interactions": [
+        "glance",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "AR head-up display",
+        "augmented reality navigation",
+        "windscreen navigation",
+        "world-locked arrows",
+        "fishbone arrows",
+        "AR turn-by-turn",
+        "magic carpet route"
+      ],
+      "tags": [
+        "world-locked",
+        "occlusion",
+        "eyes-on-road",
+        "wayfinding",
+        "low-clutter"
+      ],
+      "sources": [
+        {
+          "title": "Inside the Augmented-Reality Car",
+          "url": "https://spectrum.ieee.org/augmented-reality-car-hud",
+          "product": "Mercedes EQS and Phiar / Panasonic AR HUD",
+          "publisher": "IEEE Spectrum",
+          "howUsed": "Reports blue arrows that seem painted on the road in the Mercedes EQS and street numbers that appear by buildings near the destination. Notes that Mercedes arrows can draw over cars and people, while Phiar's software lets real objects cover parts of its guidance stripe.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Mercedes S-Class dramatically expands MBUX capabilities",
+          "url": "https://www.wardsauto.com/news/archive-wards-mercedes-s-class-dramatically-expands-mbux-capabilities/794429/",
+          "product": "Mercedes-Benz S-Class",
+          "publisher": "WardsAuto",
+          "howUsed": "Covers the S-Class AR head-up display launch, quoting Mercedes on animated arrows that show where to turn and fan out for the driver to follow.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Merc's augmented reality nav: does it work?",
+          "url": "https://www.carmagazine.co.uk/car-news/tech/mercedes-augmented-reality-navigation-how-does-it-work/",
+          "product": "MBUX augmented navigation",
+          "publisher": "CAR magazine",
+          "howUsed": "Tests the camera-feed version on the centre screen: a blue chevron starts at the bottom edge, shoots toward the junction and hovers at the turn with the street name. Finds the swooping animation too slow for tight roundabouts and quick successive turns.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Blends the Mercedes fan-out arrow with the occlusion idea from Phiar, on a drawn road. Adds a missed-turn state and a plain fallback for poor positioning. Animation timings are ours.",
+      "whenToUse": [
+        "Junctions where it is hard to tell which gap or lane the instruction means",
+        "Position and heading are known well enough to line up with the road",
+        "The guidance can disappear between decisions"
+      ],
+      "whenNotToUse": [
+        "Poor position data: an arrow on the wrong road is worse than none",
+        "Long straight stretches, where permanent arrows only hide the view",
+        "As the only guidance, because glare, polarised glasses or seat position can hide it"
+      ],
+      "controls": [
+        {
+          "input": "Up / Down",
+          "does": "Drive faster or slower"
+        },
+        {
+          "input": "Left / Right",
+          "does": "Change lane, or take the turn at a junction"
+        },
+        {
+          "input": "O button",
+          "does": "Switch occlusion on or off to compare"
+        },
+        {
+          "input": "G button",
+          "does": "Simulate losing a good position fix"
+        },
+        {
+          "input": "Enter",
+          "does": "Repeat the last instruction"
+        }
+      ],
+      "simulates": "The windscreen and road are a canvas scene that drives itself; keys stand in for pedals and wheel. A real system needs no input here.",
+      "portingNotes": "Native cluster work, not CarPlay or Android Auto, which only pass turn data. Needs lane-level positioning, a calibrated optical path, eye position for parallax and object masks for occlusion. Unity or Unreal for the HMI, or a native OpenGL or Vulkan layer. Phone version: ARCore Geospatial API or ARKit geo anchors.",
+      "tasks": [
+        "Take the correct one of two closely spaced right turns by following the arrows only",
+        "Say how far the turn is and your speed after a one-second glance",
+        "Miss a turn and see how the guidance recovers",
+        "Compare occlusion on and off behind the van and say which is easier to read"
+      ],
+      "related": [
+        "stalked-radar-disc"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: dusk drive through the fictional town of Wexcombe toward 'Saltmarsh Observatory'. A canvas road in one-point perspective at 960x540, segment-based like an old racing game, with a blurred dark dashboard lip at the bottom. The car drives itself at about 40 km/h; keys only alter it. The route repeats: a straight, two right turns 45m apart (Tanner Row, then Mill Lane, which is the correct one), a roundabout or left fork, then arrival. This double turn is the reason the pattern exists, so it must be the first junction. WORLD LAYER: arrows are ground-plane polygons projected with the same camera as the road, never screen sprites. Chevron states: none while cruising; at about 180m, three chevrons launch from the bottom edge and run down the lane to the junction in 600ms with ease-out; from 120m to 30m they rest on the road in the correct lane, spaced about 6m apart, with a gentle forward shimmer at most once every 1.5s; under 60m the last one rises off the road, turns upright at the correct opening and fans into three or four wide chevrons pointing into the side road with a small street name plate 'Mill Lane'; when committed to the turn they flatten and fade behind you in 200ms. Launch must be skippable: if the next instruction is under 80m away, place chevrons immediately with no flight, because slow swooping arrows are the known complaint in tight junctions. OCCLUSION: a van drives ahead at varying distance; clip the arrows with its silhouette, leaving a thin 25 percent ghost outline through it so guidance is not lost. The toggle makes the difference obvious. Arrows are translucent (55-70 percent) with a slightly darker edge so they hold up on light and dark road, and never cover pedestrians: one crosses near the junction and the arrows break around them. FIXED STRIP, bottom centre and small: speed 41, limit 50 as a neutral circle, turn glyph with '120 m', counting down in steps of 10 below 200m and by 50 above. Steps, not a flicker of digits. Numbers at least 30px, tabular. MISSED TURN: no scolding, chevrons dissolve sideways, strip shows 'New route', new chevrons within 800ms. POOR FIX: ground arrows fade in 300ms, replaced by a fixed-screen simple arrow and 'Approximate', which returns to world-locked when the fix does. ARRIVAL: a number '14' floats by the correct building and the ribbon curls to the kerb. Speed over the limit: only the circle changes colour and weight, no flashing. Accessibility: each manoeuvre goes once to a polite live region, 'In 120 metres turn right into Mill Lane, second right'. Reduced motion: no launch or shimmer, slower camera with cross-fades between positions. On-screen buttons for the two toggles at 60px, tucked on the dash lip. Theme: arrows use accent, road and sky from bg and surface mixes so that light themes read as daytime. Preview: self-drive loop of launch, van occlusion, fan-out, turn."
+    }
+  ]
+}

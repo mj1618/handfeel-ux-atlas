@@ -1,0 +1,805 @@
+{
+  "territory": "terminal-developer",
+  "candidates": [
+    {
+      "id": "fuzzy-finder-preview",
+      "name": "Fuzzy Finder with Live Preview",
+      "origin": "sourced",
+      "summary": "Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor.",
+      "description": "A query line, a ranked result list and a split preview pane act as one instrument. Every keystroke re-filters and re-ranks the list, matched characters light up inside each row, and the pane shows the focused item's content. Space-separated terms combine, with small operators for exact, prefix, suffix, negation and OR. Several rows can be marked before committing.",
+      "formFactors": [
+        "terminal",
+        "desktop"
+      ],
+      "category": "selection",
+      "domains": [
+        "developer",
+        "productivity"
+      ],
+      "styles": [
+        "retro-terminal",
+        "dense-pro"
+      ],
+      "interactions": [
+        "type",
+        "keyboard",
+        "tap",
+        "scroll"
+      ],
+      "aka": [
+        "fzf",
+        "fuzzy search",
+        "file picker",
+        "quick open",
+        "incremental filter",
+        "command-line finder",
+        "type-ahead list"
+      ],
+      "tags": [
+        "keyboard-first",
+        "incremental-search",
+        "multi-select",
+        "split-pane",
+        "ranking",
+        "query-syntax"
+      ],
+      "sources": [
+        {
+          "title": "junegunn/fzf README",
+          "url": "https://github.com/junegunn/fzf",
+          "product": "fzf",
+          "publisher": "Junegunn Choi",
+          "howUsed": "A general-purpose command-line filter. Up and down move through matches, Enter accepts, Tab and Shift-Tab mark several rows in multi-select mode, and an optional split window runs a command on the focused line and shows its output.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "fzf: Search syntax",
+          "url": "https://junegunn.github.io/fzf/search-syntax/",
+          "product": "fzf",
+          "publisher": "Junegunn Choi",
+          "howUsed": "Documents the query language: space-separated terms are matched separately, a leading quote means exact, caret means prefix, a trailing dollar sign means suffix, an exclamation mark excludes and a bar means OR. It also explains that matches at word boundaries score higher, so acronym-like queries work well.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Planned: searches a fixed fictional file tree in memory instead of piped input, previews are pre-written text, and accepting shows the command that would run. Key choices avoid shortcuts the browser reserves.",
+      "whenToUse": [
+        "Hundreds to many thousands of items whose names users half remember",
+        "Expert, repeated picking where hands stay on the keyboard",
+        "When the name alone is ambiguous and a glance at the content settles it"
+      ],
+      "whenNotToUse": [
+        "Users who do not know what exists and need to browse by category",
+        "Short lists where a plain menu is faster",
+        "Touch-only screens, where typing covers the list with a keyboard"
+      ],
+      "controls": [
+        {
+          "input": "Type",
+          "does": "Filter and re-rank; spaces separate terms"
+        },
+        {
+          "input": "Up / Down or Ctrl-K / Ctrl-J",
+          "does": "Move the cursor through matches"
+        },
+        {
+          "input": "Tab / Shift-Tab",
+          "does": "Mark or unmark the row and move on"
+        },
+        {
+          "input": "Enter",
+          "does": "Accept the marked rows, or the focused row"
+        },
+        {
+          "input": "Escape",
+          "does": "Clear the query, then close; reopens from the prompt"
+        },
+        {
+          "input": "'word ^start end$ !not a | b",
+          "does": "Exact, prefix, suffix, exclude, or"
+        },
+        {
+          "input": "Click / double-click",
+          "does": "Focus a row / accept it"
+        },
+        {
+          "input": "Wheel over preview",
+          "does": "Scroll the preview"
+        }
+      ],
+      "simulates": "A terminal alternate screen. Keys map one to one except shortcuts the browser owns.",
+      "portingNotes": "In a shell, use fzf itself with --multi and --preview. In Rust consider the nucleo or skim matchers; in Go, Bubble Tea's list with a fuzzy matcher; in Neovim, a picker such as Telescope or fzf-lua. On the web, run scoring in a worker above roughly 20,000 rows, virtualise the list and debounce only the preview, never the filter.",
+      "tasks": [
+        "Find the retry policy test file using no more than five typed letters",
+        "List only .yaml files that are not in the staging folder",
+        "Mark three migration files and accept them together",
+        "Type a query with no matches, then recover without retyping everything"
+      ],
+      "related": [
+        "line-staging-diff",
+        "process-tree-signal-menu"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: an engineer in 'tidepool', a fictional harbour-booking service, looking for a file. Generate about 600 believable paths (services/berth-allocator/src/retry_policy.rs, infra/staging/queue.yaml, db/migrations/0042_add_tide_window.sql, docs/runbooks/lock-gate-outage.md) plus 25-30 hand-written previews; synthesise plausible previews by extension for the rest so no row ever previews as empty. Layout at 960x600: list about 45 percent, preview 55 percent, with the prompt at the bottom and best match directly above it (the classic orientation), a thin info line showing matched/total and the marked count, and a pointer in the gutter. Implement a real scorer, not a substring test: subsequence match, bonus for starting a word (after / _ - . or a camelCase hump), bonus for consecutive characters, penalty for gaps, shorter line as tie-break. Then 'rpt' must rank retry_policy_test above a path that merely contains those letters. Highlight the exact characters that scored in the accent colour. Terms are ANDed; '|' groups adjacent terms with OR; match case-insensitively unless the query has a capital. Timing makes it: filter within the same frame as the keystroke with no animation on rows; delay only the preview by about 40 ms while the cursor is held down. On every query change the cursor returns to the best match, but marks survive filtering, even marks on rows now hidden, and the counter must keep saying so. Edge cases: a lone operator such as '!' or '^' must not blank the list; zero matches shows 0/612 and an empty preview, never a modal; at the ends of the list the cursor stops rather than wrapping. In the preview, dim the line numbers and lightly tint keywords from the chart tokens. Accepting collapses the finder to a prompt line such as '$ edit <paths>' with the choice, and pressing Enter there opens it again. Tab is captured only while the query field has focus and the finder is open; after Escape closes it, Tab must behave normally so keyboard users are not trapped. Use combobox plus listbox roles with aria-activedescendant and aria-multiselectable, and announce the match count politely, throttled to pauses in typing. Avoid Ctrl-N, Ctrl-T and Ctrl-W because browsers own them. Card preview: loop typing 'rpt', pausing, moving down two rows, then clearing."
+    },
+    {
+      "id": "line-staging-diff",
+      "name": "Line-by-Line Staging Diff",
+      "origin": "sourced",
+      "summary": "Walk a diff with the keyboard and move whole hunks, or just chosen lines, into the next commit.",
+      "description": "A diff becomes a selectable list. The cursor starts by covering an entire hunk; one key moves it to the staged side and jumps to the next hunk. Switch to line mode to take a single line, or start a range and extend it. A staged view of the same file lets you reverse any choice before committing.",
+      "formFactors": [
+        "terminal",
+        "desktop"
+      ],
+      "category": "creation-editing",
+      "domains": [
+        "developer"
+      ],
+      "styles": [
+        "retro-terminal",
+        "dense-pro"
+      ],
+      "interactions": [
+        "keyboard",
+        "tap",
+        "drag",
+        "scroll"
+      ],
+      "aka": [
+        "lazygit staging panel",
+        "interactive staging",
+        "partial staging",
+        "git add -p",
+        "stage hunk",
+        "stage lines",
+        "split commit"
+      ],
+      "tags": [
+        "git",
+        "diff",
+        "range-select",
+        "two-pane",
+        "reversible",
+        "keyboard-first"
+      ],
+      "sources": [
+        {
+          "title": "jesseduffield/lazygit README: Stage hunks or individual lines",
+          "url": "https://github.com/jesseduffield/lazygit",
+          "product": "lazygit",
+          "publisher": "Jesse Duffield",
+          "howUsed": "Focusing a changed file's diff selects a whole hunk first. Space stages it and advances to the next, a switches to line-by-line selection, v selects a range, Tab flips between unstaged and staged changes, Space there unstages, and c commits without leaving the diff.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Lazygit keybindings",
+          "url": "https://github.com/jesseduffield/lazygit/blob/master/docs/keybindings/Keybindings_en.md",
+          "product": "lazygit",
+          "publisher": "Jesse Duffield",
+          "howUsed": "Lists the diff view keys: previous and next hunk on left and right, toggle hunk selection, toggle range select, toggle staged or unstaged, and discard the selected change.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Lazygit Range Select",
+          "url": "https://github.com/jesseduffield/lazygit/blob/master/docs/Range_Select.md",
+          "product": "lazygit",
+          "publisher": "Jesse Duffield",
+          "howUsed": "Explains two ways to select contiguous items: a sticky range toggled with v and grown with the arrows, and a non-sticky range grown by holding Shift with the arrows.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Planned: one screen with a short file list and a single diff pane, a simulated index rather than a real repository, and an added undo key so experiments are safe.",
+      "whenToUse": [
+        "Splitting mixed work into clean, reviewable commits",
+        "Any review where parts of a change are accepted separately, such as document edits or config changes",
+        "Expert users who repeat the action many times a day"
+      ],
+      "whenNotToUse": [
+        "People who do not think in diffs; offer whole-item checkboxes",
+        "Changes that only make sense together, where partial acceptance would break things",
+        "Small touch screens, where one-line rows are too thin to hit"
+      ],
+      "controls": [
+        {
+          "input": "Up / Down",
+          "does": "Move by hunk or by line, depending on mode"
+        },
+        {
+          "input": "Left / Right",
+          "does": "Previous / next hunk"
+        },
+        {
+          "input": "A",
+          "does": "Switch between hunk and line selection"
+        },
+        {
+          "input": "V",
+          "does": "Start or stop a sticky range"
+        },
+        {
+          "input": "Shift + Up / Down",
+          "does": "Extend a temporary range"
+        },
+        {
+          "input": "Space",
+          "does": "Stage the selection, or unstage it in the staged view"
+        },
+        {
+          "input": "Tab",
+          "does": "Flip between unstaged and staged changes"
+        },
+        {
+          "input": "C",
+          "does": "Write a message and commit what is staged"
+        },
+        {
+          "input": "Z",
+          "does": "Undo the last move"
+        },
+        {
+          "input": "Click / drag on lines",
+          "does": "Select a line / a range"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "For terminals use Bubble Tea, Ratatui or Textual. Keep the source of truth as two texts (index and working tree) and derive the diff again after each move instead of editing patch text in place. With real git, build a partial patch with recalculated hunk headers and pipe it to git apply --cached, adding --reverse to unstage. On the desktop, a Monaco or CodeMirror diff with a gutter button per line is the pointer-friendly equivalent.",
+      "tasks": [
+        "Stage the bug fix hunk but leave the debug logging behind",
+        "Stage exactly two adjacent lines out of a five-line hunk",
+        "Unstage one line you staged by mistake",
+        "Commit the fix, then confirm the leftover changes are still there"
+      ],
+      "related": [
+        "fuzzy-finder-preview",
+        "log-histogram-time-hop"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: the fictional repo 'kelp-scheduler' at the end of a messy afternoon. Three changed files; the main one, src/slots.ts, mixes a genuine off-by-one fix (slot end compared with <= instead of <), a rename, and two leftover debug lines that must not ship. Give it four hunks, and make sure one hunk holds both a good line and a debug line, because that is the moment line mode proves itself. Second file: a small test. Third: a config with a single hunk. Layout at 960x600: narrow left column with files and staged/unstaged marks, wide diff pane whose title reads 'Unstaged changes' or 'Staged changes', one-row key hint bar at the bottom that changes with the mode. Model it properly: hold three versions per file (HEAD, index, working tree) as line operations, each with an id and a staged flag, and render the two views from that. Staged additions then appear as context in the unstaged view, and a staged deletion disappears from it, just as a real index behaves. Behaviour: entering the diff selects the entire first hunk with a filled band; Space moves it and the cursor lands on the next hunk so repeated Space sweeps the file. In line mode the band shrinks to one line and Space advances to the next changed line. Context lines can be passed over, but staging one does nothing except a quiet hint. A sticky range stays until V or Escape; a Shift range vanishes on the next plain arrow. After staging the last change the pane flips to the staged side or shows a calm 'nothing left to stage' state. Timing: act on key down with no delay; a 120 ms tint on the lines that moved plus an immediate count change in the file list tells the user where they went; skip the tint for reduced motion. C with nothing staged says so instead of opening the message box. The commit box is one line, Enter commits, Escape returns with selection intact; then the last commit's message appears in the bottom bar. Never signal additions and removals with colour alone: keep the + and - column. Provide clickable equivalents in the hint bar, and make Tab flip panes only while the diff has focus, with Escape releasing it so focus can leave. Omit destructive discard, or place it behind a confirm. Card preview: stage a hunk, switch to line mode, take one line, flip to the staged view, undo, loop."
+    },
+    {
+      "id": "process-tree-signal-menu",
+      "name": "Process Tree with Signal Menu",
+      "origin": "sourced",
+      "summary": "Watch a live process list, fold it into a family tree, tag the culprits and choose exactly how to stop them.",
+      "description": "A constantly refreshing table that still lets you aim. Sort by processor or memory, turn the list into a parent-child tree, filter by name, and tag one process or a whole branch. Kill opens a menu of signals beside the list, so ending something politely and ending it by force are separate, visible choices.",
+      "formFactors": [
+        "terminal",
+        "desktop"
+      ],
+      "category": "data-display",
+      "domains": [
+        "developer",
+        "security"
+      ],
+      "styles": [
+        "retro-terminal",
+        "dense-pro"
+      ],
+      "interactions": [
+        "keyboard",
+        "tap",
+        "scroll",
+        "type"
+      ],
+      "aka": [
+        "htop",
+        "top",
+        "task manager",
+        "process monitor",
+        "activity monitor",
+        "process viewer",
+        "kill menu",
+        "system monitor"
+      ],
+      "tags": [
+        "live-data",
+        "tree-table",
+        "meters",
+        "batch-action",
+        "follow-selection",
+        "sortable"
+      ],
+      "sources": [
+        {
+          "title": "htop(1) Linux manual page",
+          "url": "https://man7.org/linux/man-pages/man1/htop.1.html",
+          "product": "htop",
+          "publisher": "man7.org, htop developers",
+          "howUsed": "Documents a live process list with tree view, collapsing branches, sort field selection, incremental search and filter, tagging a process or it with its children, a follow mode that keeps the bar on a moving process, a pause key, and a kill command that sends a signal picked from a menu to every tagged process.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "htop: an interactive process viewer",
+          "url": "https://htop.dev/",
+          "product": "htop",
+          "publisher": "htop developers",
+          "howUsed": "The project site describes it as a cross-platform, text-mode interactive process viewer that runs on Linux, the BSDs, macOS and Solaris.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Planned: a simulated machine whose processes react to signals, a reduced column set, letter keys and a clickable bottom bar in place of function keys the browser reserves, and pausing suggested while the signal menu is open.",
+      "whenToUse": [
+        "Live tables where users must act on a moving row",
+        "Operations with several strengths, where the gentle option should be the default",
+        "Hierarchies that matter sometimes and get in the way at other times"
+      ],
+      "whenNotToUse": [
+        "Consumer settings, where a plain 'Force quit' list is enough",
+        "Fleet-wide monitoring across many machines",
+        "Historical analysis; this only shows now"
+      ],
+      "controls": [
+        {
+          "input": "Up / Down",
+          "does": "Move the selection bar"
+        },
+        {
+          "input": "T",
+          "does": "Toggle tree view"
+        },
+        {
+          "input": "+ / -",
+          "does": "Expand or collapse a branch"
+        },
+        {
+          "input": "P / M / N",
+          "does": "Sort by processor, memory or PID"
+        },
+        {
+          "input": "I",
+          "does": "Invert the sort order"
+        },
+        {
+          "input": "Space",
+          "does": "Tag or untag the process"
+        },
+        {
+          "input": "C",
+          "does": "Tag the process and its children"
+        },
+        {
+          "input": "U",
+          "does": "Clear all tags"
+        },
+        {
+          "input": "\\ or bottom bar Filter",
+          "does": "Filter by name"
+        },
+        {
+          "input": "F",
+          "does": "Follow the selected process as rows move"
+        },
+        {
+          "input": "K",
+          "does": "Open the signal menu; Enter sends, Escape cancels"
+        },
+        {
+          "input": "Z",
+          "does": "Pause or resume updates"
+        },
+        {
+          "input": "Click a header / row / bar item",
+          "does": "Sort / select / run that command"
+        }
+      ],
+      "simulates": "A small fictional server: processes consume resources, respond to signals and may be restarted by their supervisor.",
+      "portingNotes": "Use Ratatui, Textual or Bubble Tea with a table widget. Track selection by process id, never by row index. On Linux read /proc and compute percentages from the difference between two samples. On the desktop, use an outline table (NSOutlineView, a WPF tree grid) and keep the refresh interval at one second or slower while the pointer is over a row.",
+      "tasks": [
+        "Find which parent process owns the runaway workers",
+        "Tag that whole branch and end it politely",
+        "Deal with the one process that ignores the polite signal",
+        "Follow a process while the list keeps re-sorting"
+      ],
+      "related": [
+        "fuzzy-finder-preview",
+        "flame-graph-zoom-search"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: 'mossgate-02', a fictional server that renders maps for a hiking app. About 45 processes under init: sshd with a session, a database with six backends, a web front with four workers, a cron job, and a tile renderer 'tilemill-sup' whose eight 'contour-worker' children are pinning the processors. Header: eight core meters drawn as text bars using bracketed blocks coloured by share (user, kernel), memory and swap bars, tasks, load average, uptime. Table columns: PID, USER, NI, RES, S, CPU%, MEM%, TIME+, Command. Simulate once every 1.5 seconds with smoothed noise; load average should lag behind. The heart of the component is aiming at a moving target. Without follow, the bar holds its screen row as rows re-sort beneath it (the hazard is real and instructive); with F, it sticks to the process and changes colour. Opening the signal menu must freeze the target: store the PID when the menu opens and show 'send to 1204 contour-worker' or 'send to 9 tagged' in the menu header. The signal menu slides in as a left column listing number and name (1 HUP, 2 INT, 9 KILL, 15 TERM, 18 CONT, 19 STOP and a few more), with 15 TERM preselected so Enter is the gentle option. Consequences must be true to life: TERM ends most processes after 300 to 900 ms; one worker is stuck in state D and ignores TERM; KILL ends it; STOP changes the state to T and drops its processor use to zero until CONT; HUP makes the database reload and stay up; killing only the workers makes the supervisor respawn them with new PIDs two seconds later, which teaches why the tree view and branch tagging exist. Killing PID 1 or another user's process prints a permission error. Offer a restart of the scenario when the culprit is gone and the meters have fallen, for instance with an unobtrusive key in the bar. In tree view draw branch lines, show + on collapsed nodes, and add the hidden children's processor use to the collapsed row only if labelled. Choosing a sort leaves tree view, as in the original. New rows tint green and dying rows tint red briefly. Filter is live, case-insensitive, and keeps showing a 'filter: contour' badge, since a forgotten filter is the classic confusion. Tagged rows need a mark as well as a colour. Use treegrid semantics, announce sent signals and their outcome, and never announce the ticking numbers. Avoid F5 and other function keys. Card preview: tree view, follow the hot branch, tag it, open the menu, meters fall, reset."
+    },
+    {
+      "id": "log-histogram-time-hop",
+      "name": "Log Histogram Time Hop",
+      "origin": "sourced",
+      "summary": "Flip between raw log lines and a histogram of the same moment, then hop straight from error to error.",
+      "description": "Two views of one log share a clock. In the line view, single keys leap to the next error, warning or search hit. One key swaps to a stacked histogram by level at the same time; zoom the bucket size in or out, pick the odd spike and swap back to land on the lines behind it. Filters hide noise in both views and always report how much they hide.",
+      "formFactors": [
+        "terminal",
+        "desktop"
+      ],
+      "category": "navigation",
+      "domains": [
+        "developer",
+        "security"
+      ],
+      "styles": [
+        "retro-terminal",
+        "dense-pro"
+      ],
+      "interactions": [
+        "keyboard",
+        "scroll",
+        "tap",
+        "type"
+      ],
+      "aka": [
+        "lnav",
+        "log viewer",
+        "log explorer",
+        "log tail",
+        "histogram view",
+        "jump to next error",
+        "log navigator"
+      ],
+      "tags": [
+        "time-sync",
+        "two-views",
+        "jump-keys",
+        "filter",
+        "zoom",
+        "scrollbar-markers"
+      ],
+      "sources": [
+        {
+          "title": "lnav documentation: User Interface",
+          "url": "https://docs.lnav.org/en/latest/ui.html",
+          "product": "lnav",
+          "publisher": "Tim Stack",
+          "howUsed": "Describes a histogram view that stacks message counts over time by level, zooms to finer or coarser time slices and can be toggled with the time kept in sync. The scroll bar marks errors, warnings, search hits and bookmarks, and a status line counts lines hidden by filters.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "lnav documentation: Hotkey Reference",
+          "url": "https://docs.lnav.org/en/latest/hotkeys.html",
+          "product": "lnav",
+          "publisher": "Tim Stack",
+          "howUsed": "Single keys jump to the next or previous error, warning, search hit or bookmark, move by minutes, hours or days, switch to the histogram with or without time sync, and zoom it.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "lnav features",
+          "url": "https://lnav.org/features",
+          "product": "lnav",
+          "publisher": "lnav project",
+          "howUsed": "Presents the histogram as a way to spot when problems happened and then return to the log lines at that time with a key press; filters show or hide lines by regular expression.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Planned: a single generated log instead of many merged files, time sync always on, simple text or regular expression filters without the SQL features, and pointer support for picking a bucket.",
+      "whenToUse": [
+        "Large, time-ordered records where problems cluster",
+        "When users alternate between overview and exact wording",
+        "Incident work, where the next problem should be one key away"
+      ],
+      "whenNotToUse": [
+        "A handful of events, where a plain list is enough",
+        "Audiences who need a conclusion, not evidence",
+        "Data without trustworthy timestamps"
+      ],
+      "controls": [
+        {
+          "input": "Up / Down, Page keys, wheel",
+          "does": "Move through lines or buckets"
+        },
+        {
+          "input": "E / Shift+E",
+          "does": "Next / previous error"
+        },
+        {
+          "input": "W / Shift+W",
+          "does": "Next / previous warning"
+        },
+        {
+          "input": "I",
+          "does": "Swap between log and histogram at the same moment"
+        },
+        {
+          "input": "Z / Shift+Z",
+          "does": "Finer / coarser time buckets in the histogram"
+        },
+        {
+          "input": "Enter or click on a bucket",
+          "does": "Open the log at that time"
+        },
+        {
+          "input": "/ then N / Shift+N",
+          "does": "Search, then next / previous hit"
+        },
+        {
+          "input": "O",
+          "does": "Add a filter that hides lines like the focused one"
+        },
+        {
+          "input": "M, U",
+          "does": "Bookmark the line, jump to the next bookmark"
+        },
+        {
+          "input": "Click the scroll bar",
+          "does": "Jump to that part of the log"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Index lines by time and level once, then answer every jump with a binary search. In a terminal, Ratatui or Bubble Tea with a virtual list is enough. On the web, virtualise rows and draw the marker scroll bar on a canvas. Store the current time as the shared state and let each view derive its position from it, instead of syncing scroll offsets.",
+      "tasks": [
+        "Reach the first error using a single key",
+        "Find the minute with the most errors and read its first line",
+        "Hide the health-check noise and check how many lines vanished",
+        "Bookmark the root cause and come back to it from the end of the log"
+      ],
+      "related": [
+        "process-tree-signal-menu",
+        "heatmap-outlier-explainer"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: overnight logs from 'Lanternfish', a fictional ferry ticketing backend, 21:00 to 03:00. Generate about 6,000 lines from a seeded generator so the story is identical each time: steady health checks every ten seconds from the load balancer (the noise worth filtering), normal bookings, a certificate warning at 23:41 that nobody noticed, the first payment timeout at 00:03, an error storm from 00:07 to 00:12 with retries, a brief recovery, a second smaller spike at 01:30 caused by the nightly backup. The root cause is the lonely warning before the storm, so hopping errors alone is not quite enough: W and the histogram reward curiosity. Line format: timestamp, level, component, message; include several multi-line stack traces that move as one message. Layout at 960x600: top status row with the current time large enough to read, a breadcrumb such as LOG > 00:07:12 > payments, the main view, the right-hand scroll bar with red and yellow marks in proportion, search ticks and bookmark ticks, and a bottom row with line position, error count, hidden count. Shared state is one timestamp plus a focused line. Pressing I must keep the moment: if the cursor is on 00:07:12, the histogram opens with the 00:07 bucket selected, and returning without moving lands on precisely the same line, not just the same bucket. If the bucket changed, land on its first error if there is one, otherwise its first line. Zoom levels: 1 hour, 30 min, 10 min, 5 min, 1 min, 10 s; zoom around the selected time so it never drifts, and re-scale bars with a visible maximum so a user knows the scale moved. Rows are time, stacked bar (errors, warnings, normal) and numbers. Jump rules: E centres the target about a third from the top and flashes its line once; hits already on screen only move the cursor, without scrolling, which is what keeps people oriented. At the last error, say 'no more errors after 01:31' and stay put; do not wrap silently. O turns the focused message into a pattern by replacing numbers and ids, previews how many lines it will hide, and adds a removable filter chip; the hidden count flashes when it changes. If a filter hides the focused line, move to the nearest visible one in time. Bad regular expressions show an inline error while keeping the last good result. Colour plus a level word, never colour alone. Virtualise the list; key repeat has to stay smooth. Use a listbox or grid with one tab stop, and announce each jump as level, time and message. Card preview: hop three errors, swap to the histogram, zoom in, pick the spike, swap back."
+    },
+    {
+      "id": "flame-graph-zoom-search",
+      "name": "Flame Graph with Zoom and Matched Share",
+      "origin": "sourced",
+      "summary": "See where a program spends its time as stacked bars, click to zoom into any frame, search to total its share.",
+      "description": "Every rectangle is a function and its width is the share of samples it appeared in; callers sit below, callees above. Click a frame to stretch it to full width and reveal names that were too narrow to print. Search highlights every matching frame, however scattered, and adds them up into one honest percentage without double counting nested matches.",
+      "formFactors": [
+        "desktop"
+      ],
+      "category": "data-viz",
+      "domains": [
+        "developer",
+        "science"
+      ],
+      "styles": [
+        "dense-pro",
+        "minimal"
+      ],
+      "interactions": [
+        "tap",
+        "hover",
+        "keyboard",
+        "type",
+        "scroll"
+      ],
+      "aka": [
+        "flamegraph",
+        "icicle graph",
+        "stack trace visualisation",
+        "CPU profile",
+        "profiler view",
+        "call stack chart",
+        "partition chart"
+      ],
+      "tags": [
+        "zoomable",
+        "hierarchy",
+        "profiling",
+        "search-total",
+        "part-to-whole",
+        "performance"
+      ],
+      "sources": [
+        {
+          "title": "Flame Graphs",
+          "url": "https://www.brendangregg.com/flamegraphs.html",
+          "product": "FlameGraph",
+          "publisher": "Brendan Gregg",
+          "howUsed": "The inventor's reference page. The horizontal axis is the population of stacks sorted alphabetically rather than time, the vertical axis is stack depth, hovering gives details in a status bar, clicking zooms horizontally to reveal hidden names, and search totals the share of stacks that include a term.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Flame Graph Search",
+          "url": "https://www.brendangregg.com/blog/2015-08-11/flame-graph-search.html",
+          "product": "FlameGraph",
+          "publisher": "Brendan Gregg",
+          "howUsed": "Introduces search: matching frames are highlighted and the matching share of samples appears at the bottom right, excluding vertical overlap, so scattered calls no longer need adding by hand.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "CPU Flame Graphs",
+          "url": "https://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html",
+          "product": "FlameGraph",
+          "publisher": "Brendan Gregg",
+          "howUsed": "Shows the graph applied to processor profiles from several systems and explains that the usual warm colours are picked at random and carry no meaning.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Planned: theme colours by module in place of random warm hues, animated zoom, a breadcrumb of ancestors, full keyboard movement between frames, and an optional upside-down layout.",
+      "whenToUse": [
+        "Part-to-whole data in a deep hierarchy: profiles, disk usage, bundle size, cost breakdowns",
+        "Finding the few wide items among thousands",
+        "When the same item recurs in many branches and its total matters"
+      ],
+      "whenNotToUse": [
+        "Showing order or duration over time; use a trace timeline",
+        "Shallow data, where a sorted bar chart is easier to read",
+        "First-time audiences without a sentence on what width means"
+      ],
+      "controls": [
+        {
+          "input": "Hover or focus a frame",
+          "does": "Show its full name, samples and share"
+        },
+        {
+          "input": "Click / Enter",
+          "does": "Zoom so the frame fills the width"
+        },
+        {
+          "input": "Click an ancestor or Escape",
+          "does": "Zoom back out one step"
+        },
+        {
+          "input": "Arrow keys",
+          "does": "Up to a callee, down to the caller, sideways to siblings"
+        },
+        {
+          "input": "/",
+          "does": "Search by text or regular expression"
+        },
+        {
+          "input": "N",
+          "does": "Step through matching frames"
+        },
+        {
+          "input": "0",
+          "does": "Reset the zoom"
+        },
+        {
+          "input": "F",
+          "does": "Flip between flame and icicle layout"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Draw on canvas above a few thousand frames and keep a hidden focusable proxy for the current one; SVG is fine below that. d3-flame-graph covers the basics on the web. Layout is a single pass over a merged tree. For SwiftUI or Compose, use a canvas with hit testing by depth and binary search on x.",
+      "tasks": [
+        "Find the widest function that is itself on the processor",
+        "Zoom into the image resizing branch and read a name that was hidden",
+        "Work out what share of all time is spent on memory allocation",
+        "Return to the full view in one action"
+      ],
+      "related": [
+        "process-tree-signal-menu",
+        "heatmap-outlier-explainer"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: a 30 second profile of 'Pigeonhole', a fictional photo-sharing server, 11,840 samples. Author the profile as folded stacks (path plus count) and derive the tree in code, so all widths are arithmetically consistent. Around 250 to 400 frames, 6 to 18 deep. Plant three discoveries: a broad handler branch where resizing looks like the obvious culprit (31 percent); a regular expression recompiled on every request, a wide plateau that should not exist (14 percent); and memory allocation, never wider than 2 percent in any one place yet appearing in thirty places and totalling about 19 percent, which only search can reveal. Rows about 20 px tall with 1 px gaps, text clipped with an ellipsis and dropped entirely below about 25 px width. Merge siblings of the same name and sort alphabetically; say so in a small axis caption, since readers assume left to right means time. Colour by module with a handful of tokens mixed gently toward the surface, using a stable hash for slight variation so neighbours separate; colour is a hint only. Zoom: the clicked frame grows to 100 percent, its ancestors also become full width and fade to about half strength (they are your way back), everything unrelated leaves. Animate x and width together for 250 to 300 ms with ease-out, and reveal labels as space appears rather than at the end; make it instant with reduced motion. Clicking a faded ancestor zooms to it. Keep a fixed status line at the bottom so the readout never covers the graph: name, samples, share of total and, when zoomed, share of the current view. Label both shares clearly since mixing them up is the classic mistake. Search is incremental; matches take the strong accent with the rest slightly muted. Total only the outermost match in each stack, so recursion or nesting never counts twice, and show 'Matched 19.2 percent of samples'; keep the total relative to the whole profile and optionally show the zoomed figure next to it. Matches too thin to see should still get a tick along the bottom edge. Edge cases: invalid regular expression keeps the previous highlight and says why; no match says 0 percent; one-sample frames get a 1 px minimum but must not push neighbours. Keyboard: a single tab stop, arrows walk the tree and remember which child you came from, focus ring drawn inside the frame, and the readout announced. If deeper than the viewport, scroll vertically and keep the base visible when starting. Touch: first tap selects and shows the readout, second tap zooms, as thin frames need that safety. Card preview: zoom into resizing, back out, search the allocator, total counts up."
+    },
+    {
+      "id": "heatmap-outlier-explainer",
+      "name": "Heatmap Outlier Explainer",
+      "origin": "sourced",
+      "summary": "Draw a box around a strange patch on a latency heatmap and see which fields make those requests different.",
+      "description": "A query builder that starts from 'that looks odd'. Drag a rectangle over any region of the heatmap; every field in the data is then compared inside the box against outside it, and small paired bar charts appear with the most different fields first. Click a value to turn it into a filter or a grouping and the query runs again.",
+      "formFactors": [
+        "desktop"
+      ],
+      "category": "data-viz",
+      "domains": [
+        "developer",
+        "science"
+      ],
+      "styles": [
+        "dense-pro",
+        "minimal"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "hover",
+        "keyboard",
+        "type"
+      ],
+      "aka": [
+        "BubbleUp",
+        "outlier analysis",
+        "brush to explain",
+        "selection vs baseline",
+        "visual query builder",
+        "anomaly explorer",
+        "observability heatmap",
+        "root cause explorer"
+      ],
+      "tags": [
+        "brushing",
+        "linked-views",
+        "small-multiples",
+        "query-builder",
+        "comparison",
+        "observability"
+      ],
+      "sources": [
+        {
+          "title": "Identify Outliers",
+          "url": "https://docs.honeycomb.io/investigate/analyze/identify-outliers/",
+          "product": "Honeycomb BubbleUp",
+          "publisher": "Honeycomb",
+          "howUsed": "Users draw a box on a heatmap to define a selection; everything else becomes the baseline. Each field gets a chart with the two groups side by side, and clicking a value offers to group by the field or to filter to, or away from, that value and run the query again. A box can filter the charts by field name.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "The Core Analysis Loop",
+          "url": "https://docs.honeycomb.io/get-started/honeycomb/core-analysis-loop",
+          "product": "Honeycomb BubbleUp",
+          "publisher": "Honeycomb",
+          "howUsed": "Places the tool in an investigation loop: see an anomaly on a heatmap, select it, and compare all dimensions inside and outside the box, with results sorted by how much they differ.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Planned: a few thousand generated events with ten fields, no written summary, token colours instead of the product's own pair, a movable and resizable box, and a keyboard way to draw it.",
+      "whenToUse": [
+        "Rich event data where the cause may be any of dozens of fields",
+        "When people can see that something is odd but cannot phrase the question",
+        "Quality, fraud, support or sensor data, not just software"
+      ],
+      "whenNotToUse": [
+        "Data with only two or three fields; show them directly",
+        "Audiences likely to read correlation as proof",
+        "Smooth data with no visible cluster, where any box gives a weak answer"
+      ],
+      "controls": [
+        {
+          "input": "Drag on the heatmap",
+          "does": "Draw a box around odd events"
+        },
+        {
+          "input": "Drag the box or its handles",
+          "does": "Move or resize it; the charts update live"
+        },
+        {
+          "input": "Arrow keys on the heatmap",
+          "does": "Move the cell cursor"
+        },
+        {
+          "input": "Shift + Arrow keys",
+          "does": "Grow a box from the cursor"
+        },
+        {
+          "input": "Hover or focus a bar",
+          "does": "Compare the share inside and outside the box"
+        },
+        {
+          "input": "Click a bar",
+          "does": "Keep only this value, exclude it, or group by the field"
+        },
+        {
+          "input": "Type in the field box",
+          "does": "Narrow the charts by field name"
+        },
+        {
+          "input": "Escape",
+          "does": "Clear the box"
+        },
+        {
+          "input": "X on a query clause",
+          "does": "Remove it and run again"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Pre-bin every field, then count inside and outside the box with typed arrays; a few hundred thousand events is fine in a worker. On a server, one grouped query per field with a conditional count does it. Rank with a bounded distance between the two distributions. d3-brush or a pointer-events rectangle handles selection; Apple Charts has chart overlays for the same gesture.",
+      "tasks": [
+        "Box the slow cluster and name the field that best explains it",
+        "Filter to that value and check that the slow cluster remains",
+        "Exclude it instead and confirm the heatmap looks healthy",
+        "Draw a box over ordinary traffic and notice how the answer changes"
+      ],
+      "related": [
+        "flame-graph-zoom-search",
+        "log-histogram-time-hop"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: 'Marrow & Rye', a fictional bakery-delivery platform, last two hours of API requests. Generate about 6,000 events with a seeded generator: time, duration (log-normal around 120 ms), endpoint, region, app_version, payment_provider, customer_tier, cart_size, cache_hit, build_id, device, trace_id. Plant one conjunction: from 14:20, checkout requests on app_version 7.3.1 paying through 'quillpay' form a separate band at 900 to 1400 ms. Region should show a mild, misleading skew, and trace_id should be nearly unique so it is a useless field the ranking must push last. Plant a second, fainter cluster (cache misses at 14:50) for explorers. Layout at 1200x760: a query bar with readable clauses (VISUALIZE heatmap of duration, WHERE, GROUP BY) shown as chips, the heatmap about 280 px tall below, then a grid of small charts. Heatmap: about 90 time columns by 36 duration rows, density as one hue from surface to accent on a square-root or log scale so sparse outliers remain visible; label the axes and give a small density key. Before any selection the lower area holds one quiet line inviting a drag, not blank space. Drag: crosshair, box appears after 4 px of movement, snaps to cells, and shows a live tag '412 events, 900 to 1380 ms'. Charts recompute as you drag, limited to one update per frame, but keep card order fixed until release, then re-sort with a 300 ms move so users see what rose; constant shuffling during the drag is unbearable. Each chart shows paired bars per value, selection and baseline, each normalised to its own group so 400 events can be compared with 5,600; that normalisation is the whole trick, so the tooltip says '94 percent of selection, 11 percent of baseline'. Rank by total variation distance, cap to the top 12 values with an 'other' bar, use histograms for numeric fields, and mark nearly unique fields as such at the end. Give the pair a pattern or outline difference as well as colour. Clicking a bar opens a small menu with three verbs (keep only, exclude, group by); choosing one adds a chip, re-runs with a short 200 ms fade, and clears the box because the population changed. Group by draws a compact table of values with count and p95 and lets a row become the selection. Everything is reversible by removing chips. Edge cases: a box with no events says 'nothing in this box'; fewer than about 20 events shows a 'small sample' note; a box in the main cluster gives low distances, and the page should say 'this selection looks like everything else' instead of pretending. Never use causal wording: 'differs most in', not 'caused by'. Keyboard: grid cursor with a visible ring and announced cell counts, Shift+arrows to box, Enter to move focus to the first chart. For touch, set touch-action none on the heatmap and use 44 px handle hit areas. Card preview: a ghost cursor boxes the cluster, charts rise into order, the top bar is picked, loop."
+    }
+  ]
+}

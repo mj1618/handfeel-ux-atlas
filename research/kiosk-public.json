@@ -1,0 +1,730 @@
+{
+  "territory": "kiosk-public",
+  "candidates": [
+    {
+      "id": "lift-destination-panel",
+      "name": "Lift Destination Panel",
+      "origin": "sourced",
+      "summary": "Type your floor in the lobby and the panel tells you which lettered lift to walk to, before you ever get in.",
+      "description": "Instead of an up/down button, a panel outside the lifts asks for your destination floor. It echoes the floor, assigns one lettered car and points you towards it, grouping people who are going to the same place. The moment of truth is a short, glanceable answer: one huge letter and one arrow.",
+      "formFactors": [
+        "kiosk"
+      ],
+      "category": "navigation",
+      "domains": [],
+      "styles": [
+        "minimal",
+        "industrial"
+      ],
+      "interactions": [
+        "tap",
+        "keyboard",
+        "glance"
+      ],
+      "aka": [
+        "destination dispatch",
+        "destination control",
+        "destination operating panel",
+        "DOP",
+        "elevator kiosk",
+        "hall call panel"
+      ],
+      "tags": [
+        "elevator",
+        "keypad",
+        "wayfinding",
+        "assignment",
+        "lobby",
+        "no-confirm"
+      ],
+      "viewport": {
+        "w": 600,
+        "h": 900
+      },
+      "sources": [
+        {
+          "title": "Call elevator using destination operating panel",
+          "url": "https://support.kone.com/office-flow/using-kone-office-flow/tutorials/call-elevator-using-destination-operating-panel.aspx",
+          "product": "KONE Office Flow destination operating panel",
+          "publisher": "KONE",
+          "howUsed": "The help article walks through choosing a floor on a touch screen (its own panel or part of a turnstile), tapping an access card if asked, reading which lift to take, remembering its identifier and waiting under the matching sign. It warns against boarding a lift assigned to someone else because the other passenger may then not fit.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Destination Dispatch Elevator Systems Benefit Passengers, Building Owners, and Design Professionals",
+          "url": "https://continuingeducation.bnpmedia.com/architect/courses/otis-elevator-company/destination-dispatch-elevator-systems-benefit-passengers-building-owners-and-design-professionals/4",
+          "product": "Otis destination dispatch fixtures",
+          "publisher": "BNP Media Continuing Education, sponsored by Otis",
+          "howUsed": "Describes panels that show each digit as it is entered, acknowledge the requested floor, then flash the assigned lift with a direction relative to the panel. An indicator inside the car shows the floors it will serve, and touchscreens carry an accessibility button.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Compass 360 Destination Dispatch System",
+          "url": "https://www.otis.com/en/nz/products-services/products/compass-360",
+          "product": "Compass 360",
+          "publisher": "Otis",
+          "howUsed": "Product page for the 7-inch touchpad and 12-inch touchscreen panels, which group passengers by destination and include an accessibility button, a speaker and room for card readers.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "Travel times are compressed, the building and lift group are fictional, and the assignment logic is a small scoring rule rather than a real dispatcher. A miniature lobby strip shows the lifts moving so you can see the consequence of your request.",
+      "whenToUse": [
+        "Many people share a pool of vehicles or rooms and the system can plan better if it knows the destination first",
+        "The answer can be reduced to one letter or number plus a direction",
+        "Access rights decide which destinations a person may choose"
+      ],
+      "whenNotToUse": [
+        "Two or three lifts in a low building, where up/down is faster to understand",
+        "Places where most visitors are first-timers and no signage or staff can explain the missing buttons inside the car",
+        "When the assignment might change after it is shown: people have already walked away"
+      ],
+      "a11y": "To implement: labelled buttons, assignment announced in full through a live region, an accessibility mode that steps through floors one at a time with larger text and a longer result hold, and direction given as text as well as an arrow.",
+      "controls": [
+        {
+          "input": "Tap digits / 0-9 keys",
+          "does": "Enter a floor; two digits combine"
+        },
+        {
+          "input": "Tap the minus key / -",
+          "does": "Basement prefix"
+        },
+        {
+          "input": "Backspace / Clear",
+          "does": "Remove the entry before it is sent"
+        },
+        {
+          "input": "Tap the accessibility key / A",
+          "does": "Switch to step-through mode"
+        },
+        {
+          "input": "Arrow Up / Down, Enter",
+          "does": "Step through and choose floors in accessibility mode"
+        },
+        {
+          "input": "Tap the card reader / C",
+          "does": "Present an access card for a restricted floor"
+        }
+      ],
+      "simulates": "The wall panel, card reader and lift bank are drawn on screen. The card tap is a button or the C key.",
+      "portingNotes": "A kiosk web app or Compose/SwiftUI full-screen view works for the interface. Real assignment comes from the lift vendor's controller, for example over a building integration API; never compute it client-side. Lock orientation, disable system gestures, and log entry-to-assignment latency.",
+      "tasks": [
+        "Go to floor 27 and say which lift to take and which way to walk",
+        "Request floor 2 without the panel mistaking it for the start of 20-something",
+        "Request floor 31, which needs an access card, and get there",
+        "Request basement 1, then immediately make a second request for a colleague going to 27"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: Marrow Quay House, a 34-storey harbourside tower at 08:52 on a weekday. Floors -2 to 34, six lifts lettered A to F: A, B, C to the left of the panel, D, E, F to the right. A few named floors give life: 2 Conference Centre, 12 Tidewell Insurance, 27 Orla & Finch Architects, 31 Harbour Trust (card only), 34 Sky Canteen, -1 Bikes and showers.\nLayout: 600x900 portrait. Top third is the display, the middle is a telephone-style keypad with keys around 120 px and a minus key, the bottom is a card reader zone and an accessibility key. A slim lobby strip shows six doors with letters, the approaching car position, and the floors each car will serve, as the indicator inside a real car does.\nStates: idle ('Where to?' and a slow breathing cue) > entering (each digit appears at once, huge, with the floor name beneath) > acknowledged > assigned > back to idle. Critical timing (these values are design suggestions, not published figures): after one digit that could start a valid two-digit floor, wait about 1100 ms with a thin countdown under the number; if the digit cannot extend to a valid floor, commit at once; a second digit commits after about 250 ms. There is no OK button, so offer Clear during the wait and explain nothing. Assignment must appear within 400 ms of commit. Show a car letter at least 260 px tall, an arrow left or right, and '27 Orla & Finch'. Hold for about 4 s, or cut short the moment someone presses a digit, because a queue is behind you.\nDispatch rule: score each car by seconds to lobby, plus a penalty for every different stop, minus a strong bonus if it already serves the requested floor. That makes the second person to 27 get the same lift, which is the satisfying discovery. Cars have capacity 8; after that the bonus vanishes. After boarding, doors close, the car leaves, stops are ticked off and it returns.\nEdge cases: floor 13 does not exist ('No floor 13 here. Highest is 34.'); 35 to 99 rejected after the second digit with the valid range; your current floor ('You are on the ground floor'); floor 31 without a card prompts 'Tap your card' with an 8 s timeout and then a polite return; repeated presses of the same floor within 2 s count as extra passengers, not errors. Out-of-service car E is greyed in the strip and never assigned.\nWhat makes it feel right: instant digit echo, a decisive snap to the letter with no spinner, and an arrow that matches the actual side of the lobby strip. What makes it feel wrong: an answer that disappears before you have read it, or a changed assignment. For the card preview, loop three requests at a calm pace: 27, 12, 27, so viewers see the grouping."
+    },
+    {
+      "id": "split-flap-departure-board",
+      "name": "Split-Flap Departure Board",
+      "origin": "sourced",
+      "summary": "Watch letters clatter round to the next departure, then tap a row to follow one train through its changes.",
+      "description": "Every character is a small stack of printed flaps that turns one way only, so a letter must pass through all those between it and the target. Changes ripple across the row and settle at different moments. The motion is a signal: you look up because something moved.",
+      "formFactors": [
+        "kiosk"
+      ],
+      "category": "data-display",
+      "domains": [
+        "travel"
+      ],
+      "styles": [
+        "skeuomorphic",
+        "industrial"
+      ],
+      "interactions": [
+        "glance",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "Solari board",
+        "flap display",
+        "flip board",
+        "Pragotron",
+        "departures board",
+        "flight information display"
+      ],
+      "tags": [
+        "signage",
+        "animation",
+        "mechanical",
+        "public-transport",
+        "retro",
+        "change-notification"
+      ],
+      "viewport": {
+        "w": 1080,
+        "h": 720
+      },
+      "sources": [
+        {
+          "title": "Split-flap display",
+          "url": "https://en.wikipedia.org/wiki/Split-flap_display",
+          "product": "Split-flap boards by Solari di Udine and Pragotron",
+          "publisher": "Wikipedia",
+          "howUsed": "Explains that each position holds a set of printed flaps, with small ones for single characters and larger ones for whole words. Lists the strengths: wide viewing angle, little or no power while static, and a flapping sound that draws attention to updates; and the weakness that a position may have to cycle through many flaps.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "An Industrial Design Classic: Gino Valle's Cifra 3 Flip Clock",
+          "url": "https://www.core77.com/posts/138912",
+          "product": "Solari board",
+          "publisher": "Core77",
+          "howUsed": "Tells how Remigio Solari's flap mechanism began as a clock and was extended with letters for railway stations, replacing hand-updated boards, and describes a crowd watching the shuffling letters resolve into times and platforms.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Reverse Engineering Solari Soft Flap Displays",
+          "url": "https://hackaday.com/2012/10/17/reverse-engineering-solari-soft-flap-displays/",
+          "product": "Solari single-character flap module",
+          "publisher": "Hackaday",
+          "howUsed": "Looks inside one module: a motor turns the flaps through the alphabet until the wanted letter arrives, an encoder reports which character is showing, and power is needed only while changing.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Beloved Amtrak split-flap sign at 30th Street Station officially leaves this weekend",
+          "url": "https://www.phillyvoice.com/30th-street-station-solari-board-amtrak-spit-flap-arrivals-departures-sign-officially-leaving/",
+          "product": "Amtrak board at 30th Street Station, Philadelphia",
+          "publisher": "PhillyVoice",
+          "howUsed": "Reports the removal of the station's Solari arrivals and departures board, a local favourite known for its clacking, in favour of video screens.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "The original is read-only. This one adds a way to follow a single service and to step time forward so changes can be seen on demand. Sound is off until you turn it on, and is synthesised.",
+      "whenToUse": [
+        "Shared displays that change every few minutes, where movement should pull eyes back at the right moment",
+        "Brand or exhibition moments where the waiting is part of the pleasure",
+        "Short, uppercase, fixed-width data"
+      ],
+      "whenNotToUse": [
+        "Data that changes every few seconds: the board would never settle",
+        "Long or mixed-case text, or languages with large character sets",
+        "Urgent alerts that must be legible at once"
+      ],
+      "a11y": "To implement: the board is a real table whose cells expose final text only, never the intermediate letters; changes to the followed service are announced once; reduced motion swaps flaps for a short crossfade; sound is opt-in.",
+      "controls": [
+        {
+          "input": "Tap a row / Arrow Up-Down + Enter",
+          "does": "Follow that service; its changes are called out"
+        },
+        {
+          "input": "Next minute button / N",
+          "does": "Advance the clock and trigger the next update"
+        },
+        {
+          "input": "Sound toggle / S",
+          "does": "Turn the flap sound on or off"
+        },
+        {
+          "input": "Escape",
+          "does": "Stop following"
+        }
+      ],
+      "simulates": "An overhead mechanical board. Flaps are drawn in CSS or canvas and the clatter is generated with Web Audio after a user gesture.",
+      "portingNotes": "Use one drawing surface for the whole board (canvas, SwiftUI Canvas, Compose Canvas or a shader) rather than a view per half-flap. Drive every cell from one clock. Keep the text model separate from the animation so assistive technology reads final values.",
+      "tasks": [
+        "Find the platform for the 14:32 to Port Ellery",
+        "Follow that train and notice when its platform changes",
+        "Advance time until the top service leaves and watch the rows move up",
+        "Turn the sound on, then off again"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: Saltmarsh Central, a fictional coastal terminus, clock at 14:27. Columns: TIME (5 cells), DESTINATION (16 cells), PLAT (2 cells), REMARKS (one wide word-flap or 12 cells). Eight rows. Destinations: PORT ELLERY, GANNET SANDS, UPPER THISTLE, KINGSMERE, FALLOW BRIDGE, COLDWATER JN, ST BRANNOCK, LINDEN PARK. Remarks: ON TIME, BOARDING, DELAYED 6, LAST CALL, CANCELLED.\nMechanism to respect: each cell has a fixed drum order, for example blank, A to Z, 0 to 9, then : . - / &. It only turns forwards. From M to L it goes almost the whole way round; from A to B is one flap. This unevenness, not a random scramble, is what makes the effect believable, so never use random characters. Suggested timing (our values, not published ones): 34 to 42 ms per flap with a fixed small per-cell speed difference of about 6 percent, and cells starting 12 to 20 ms apart from left to right. Cap worst case near 1.7 s for a 41-position drum. Each flap: the top half falls about the centre hinge, darkening slightly, and the last flap of a run lands with a tiny overshoot of 3 to 5 degrees. Hinge line, side pins and a one-pixel lower-edge stack of flaps give depth.\nBehaviour: when a service departs, its row blanks and the rows below are re-typed into the row above, so the whole board ripples, as opposed to sliding rows. Do this from the top with about 90 ms between rows. Only cells whose value differs should move. A platform change on a followed row should finish and then blink an indicator lamp at the row's edge three times. DELAYED and CANCELLED get warn and bad colours on a small lamp or word-flap, always with the word.\nInteraction: rows are focusable; following a row puts a lit edge beside it and a compact plain-language strip at the bottom: 'Following 14:32 Port Ellery, platform 4, boarding in 3 min'. The N key advances one minute with scripted events: 14:28 departure, 14:29 Port Ellery moves from platform 4 to 7, 14:30 Kingsmere delayed. If the user presses N during movement, retarget cells from their current drum position; do not queue. Loop the script after about ten minutes of fictional time.\nSound: short filtered noise ticks, one per landing flap but capped at around 40 a second with slight pitch differences, so a busy board becomes a rustle. Default off, with an obvious toggle.\nPerformance: up to about 280 cells; canvas with a dirty list is the safe route. When still, run no animation frame at all, echoing the no-power-at-rest property. In preview, advance one event every 5 s or so.\nTheme: flaps may stay darker than the surface but derive from tokens; lettering must keep 4.5:1. Real cap height should be about 34 px so it reads as a public sign."
+    },
+    {
+      "id": "ballot-contest-marker",
+      "name": "Ballot Contest Marker",
+      "origin": "sourced",
+      "summary": "Mark a multi-seat contest, hit the limit, and swap a choice without the machine ever changing your vote for you.",
+      "description": "One contest per page, with a line that counts down the choices you have left. Choosing past the limit is refused with two short sentences on how to fix it, and nothing is deselected behind your back. The review page shows unfinished contests plainly and jumps you out to fix one and straight back.",
+      "formFactors": [
+        "kiosk",
+        "tablet"
+      ],
+      "category": "selection",
+      "domains": [
+        "government",
+        "accessibility"
+      ],
+      "styles": [
+        "minimal",
+        "swiss"
+      ],
+      "interactions": [
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "electronic ballot",
+        "ballot marking device",
+        "vote for N",
+        "limited multi-select",
+        "overvote prevention",
+        "Anywhere Ballot"
+      ],
+      "tags": [
+        "max-selection",
+        "review-screen",
+        "undervote",
+        "plain-language",
+        "error-prevention",
+        "out-and-back"
+      ],
+      "sources": [
+        {
+          "title": "Anywhere Ballot design principles",
+          "url": "https://dev.civicdesign.org/wp-content/uploads/Anywhere-Ballot-Design-Principles-20150101.pdf",
+          "product": "Anywhere Ballot",
+          "publisher": "Center for Civic Design, Oxide Design Co., University of Baltimore",
+          "howUsed": "Specifies one contest per page, a live count of remaining choices, more-names buttons above and below long lists, selection shown by both colour and tick, a bottom-right primary button whose label changes, a review page that states undervotes, and out-and-back trips from review. Voters must deselect before changing, even in single-choice contests.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Selecting voter choices: a white paper for the EAC-NIST Human Factors Public Working Group",
+          "url": "https://civicdesign.org/wp-content/uploads/2015/05/Whitepaper-SelectingandDeselecting-0919.pdf",
+          "product": "Anywhere Ballot, VSAP, Hart eSlate, STAR-Vote",
+          "publisher": "Center for Civic Design and research partners",
+          "howUsed": "Compares how voting systems react when a voter exceeds the limit: silently dropping an earlier choice, greying out the rest, or refusing with a message. It argues the system must never remove a selection without the voter's direct action, and reports advice on button size, spacing and a 200 to 1000 ms debounce for people with dexterity impairments.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "A short fictional election with three contests. The full-screen modal on overvote is replaced by a message that names your current choices and lets you remove one in place, a response to the paper's own criticism that the modal hides the candidate list.",
+      "whenToUse": [
+        "Choosing up to N from a list where a silent swap would be harmful",
+        "Consequential forms that need a truthful review page",
+        "Audiences with mixed literacy and digital confidence"
+      ],
+      "whenNotToUse": [
+        "Low-stakes single choice, where a radio button that swaps at once is quicker",
+        "Expert bulk selection",
+        "As a security model for real elections: this is an interface pattern only"
+      ],
+      "a11y": "To implement: checkbox semantics with the limit described, remaining count in a live region, overvote message takes focus and returns it to the attempted candidate, targets of 76 px or more with clear gaps, a text size setting and a high-contrast setting.",
+      "controls": [
+        {
+          "input": "Tap a name / Space or Enter",
+          "does": "Mark or unmark a candidate"
+        },
+        {
+          "input": "Arrow Up / Down",
+          "does": "Move between candidates"
+        },
+        {
+          "input": "See more names buttons / Page Up, Page Down",
+          "does": "Page through a long list"
+        },
+        {
+          "input": "Next, Skip, Back / Arrow Right, Left",
+          "does": "Move between contests"
+        },
+        {
+          "input": "Tap a contest on review",
+          "does": "Go to that contest and return directly"
+        },
+        {
+          "input": "Escape",
+          "does": "Close the message or settings"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Model selection as a set with a hard maximum and return a refused result instead of mutating. In SwiftUI use custom toggles with accessibility values; in Compose use toggleable rows with state descriptions. Real voting systems must follow local certification rules, such as VVSG in the United States.",
+      "tasks": [
+        "Vote for three people for Harbour Council, then replace one of them with Ines Caldwell",
+        "Skip the Library Board contest and find out from the review page that you skipped it",
+        "Fix the skipped contest from review and get back without walking through every page",
+        "Make the text larger"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: Town of Little Merrow, fictional municipal election. Clearly fictional names with no real parties or places. Contests: (1) Harbour Council, vote for up to 3, eleven candidates, needs paging; (2) Library Board, vote for 1, four candidates; (3) Question 1, 'Shall the town keep the Saturday ferry running through winter?', Yes or No. Candidate names include Ines Caldwell, Rufus Amadi, Petra Lindqvist, Owen Tarrant, Mei Sorensen, Dov Halpern, Carys Nwosu, Bram Oduya, Lucia Penhaligon, Tomas Reyk, Edith Vance, with a neutral second line such as occupation. Add 'Write in another name' as the last row.\nFrame: persistent top bar with Settings, Help and Review your votes. Persistent bottom bar with Back, '1 of 3', and the primary button at bottom right. Primary says Skip with no marks, Next with one or more, 'Return to review' when you came from review, and 'Cast your vote' on review. Keep position fixed so only the word changes.\nCounter: 'Vote for up to 3. You have 2 choices left.' Update at once and emphasise the number with weight and a tinted highlight. At the limit say '0 choices left' and leave the other rows looking available but calm. Marked rows change fill and show a large tick at a constant position; colour alone is not enough.\nThe central moment is an overvote. Pressing a fourth name must not alter any mark. Show a pale-toned message anchored to the lower half, headed 'You already chose 3', followed by short directions: uncheck one you do not want, then choose the one you do. List the three current choices as removable buttons, including names on another page, then a Close button. After removal, the message should say '1 choice left' and offer 'Choose Ines Caldwell' as an explicit second tap; do not mark her automatically. This keeps the voter in control yet avoids a dead end. Keep the same deselect-first rule in the vote-for-one contest, because the source argues for consistency.\nInput care: ignore a second activation of the same control within 250 ms (inside the paper's 200 to 1000 ms range), so tremor or a double tap does not mark and unmark. Rows at least 84 px high with 12 px gaps. Activate on pointer up within the row, and cancel if the finger slides away. No swipe navigation.\nPaging: full-width 'See more names' buttons above and below, with a count of how many remain and how many of your choices are out of view. Keep one row overlapping between pages.\nReview: each contest is one large tappable block using the same row style as marking. Undervote text: 'You voted for 2 people. You can vote for 1 more.' and 'You did not vote in this contest.' followed by the action. Use pastel warning tint rather than alarming red. Editing slides out and back, then briefly highlights the changed block. Scroll must return to that block.\nFinal step: 'Cast your vote' needs a deliberate confirmation on the same page, then a quiet 'Your sample ballot is recorded' with a start-over control. Include a two-minute idle prompt that never casts anything. Settings: three text sizes and high contrast, applied live without losing marks. In preview, show two marks and replay the over-limit and swap sequence slowly."
+    },
+    {
+      "id": "drink-mixer-pour",
+      "name": "Drink Mixer and Pour",
+      "origin": "sourced",
+      "summary": "Pick a base drink, add a flavour, then tap to start and stop the pour, or choose a cup size that fills itself.",
+      "description": "Choosing a base brings its flavours into orbit around it, so the menu stays small although the combinations are many. The pour can be driven by hand with a start/stop button or handed over to a measured cup size. The liquid keeps rising after you decide, so timing matters.",
+      "formFactors": [
+        "kiosk"
+      ],
+      "category": "controls",
+      "domains": [
+        "food",
+        "retail"
+      ],
+      "styles": [
+        "playful"
+      ],
+      "interactions": [
+        "tap",
+        "long-press",
+        "keyboard"
+      ],
+      "aka": [
+        "soda fountain interface",
+        "Freestyle machine",
+        "beverage dispenser",
+        "custom drink builder",
+        "press to pour",
+        "smart pour"
+      ],
+      "tags": [
+        "restaurant",
+        "two-level-menu",
+        "dispense",
+        "portion-control",
+        "sold-out-state",
+        "physical-output"
+      ],
+      "sources": [
+        {
+          "title": "Coca-Cola Freestyle 8000 User Guide",
+          "url": "https://crewconnect.coca-cola.com/wp-content/uploads/2018/12/CCFS_UserGuide_8000_01.23.23.pdf",
+          "product": "Coca-Cola Freestyle 8000",
+          "publisher": "The Coca-Cola Company",
+          "howUsed": "Documents the order of brand, then flavour, then pour; an outline around the chosen flavour; greyed-out unavailable brands; a manual button that starts on the first press and stops on the second; and cup-size buttons that fill automatically.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Coca-Cola Freestyle Flex User Guide",
+          "url": "https://crewconnect.coca-cola.com/wp-content/uploads/2023/03/23.14767_CCFS_UserGuide_Flex_10.31.23.pdf",
+          "product": "Coca-Cola Freestyle Flex",
+          "publisher": "The Coca-Cola Company",
+          "howUsed": "Shows ice first, then brand, flavour and pour, along with grey unavailable brands. A separate low-reach interface uses arrow keys and returns to the normal home screen after one minute without input.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Coca-Cola Freestyle",
+          "url": "https://en.wikipedia.org/wiki/Coca-Cola_Freestyle",
+          "product": "Coca-Cola Freestyle",
+          "publisher": "Wikipedia",
+          "howUsed": "Gives the background: a touchscreen fountain launched in 2009 that blends concentrated ingredients at the moment of dispensing, with a base product that customers can supplement with flavours.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "Fictional drinks and a drawn cup replace the hardware. Pouring supports both tap-to-start/tap-to-stop, as documented for the 8000, and press-and-hold, which is our addition. The foam and overflow behaviour is our own simulation.",
+      "whenToUse": [
+        "Large combinatorial choice that can be split into a base and a modifier",
+        "Controls that drive a physical, continuous output",
+        "Self-service where people want some play without a long menu"
+      ],
+      "whenNotToUse": [
+        "Fixed products with no variants",
+        "Hazardous or expensive output, where a dead-man control should be mandatory",
+        "Queues where speed matters more than exploration"
+      ],
+      "a11y": "To implement: bases and flavours as labelled radio groups, fill level announced at quarter steps, an arrow-key path that covers the full flow, a low-reach layout that brings controls to the bottom of the screen, and sold-out stated in text.",
+      "controls": [
+        {
+          "input": "Tap a base / Arrow keys + Enter",
+          "does": "Choose a drink and reveal its flavours"
+        },
+        {
+          "input": "Tap a flavour",
+          "does": "Add or change the flavour"
+        },
+        {
+          "input": "Tap Pour / Space",
+          "does": "Start pouring; tap again to stop"
+        },
+        {
+          "input": "Press and hold Pour",
+          "does": "Pour until released"
+        },
+        {
+          "input": "Tap a cup size / 1, 2, 3",
+          "does": "Fill automatically to that measure"
+        },
+        {
+          "input": "Tap Ice / I",
+          "does": "Add ice to the cup"
+        },
+        {
+          "input": "Low reach button / L",
+          "does": "Move the controls to the bottom"
+        },
+        {
+          "input": "New cup / N",
+          "does": "Start again"
+        }
+      ],
+      "simulates": "The nozzle, cup, ice and liquid are simulated on the canvas. The screen button stands in for the dispenser's pour control.",
+      "portingNotes": "The interface should send start and stop with a watchdog: hardware stops if heartbeats cease. Use button press-state APIs (Compose interactionSource, SwiftUI DragGesture with zero distance) for hold. Animate from measured flow, not from a timer.",
+      "tasks": [
+        "Pour a Blood Orange Fizz with ginger to just under the rim, by hand",
+        "Let the machine fill a medium cup automatically, then stop it early",
+        "Try to order the drink that is unavailable and choose an alternative",
+        "Switch flavour halfway through a cup to make a two-layer mix"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: 'Fizzworks' in the fictional Pinball Diner. Eight bases, each with a distinct abstract badge and liquid colour: Copper Cola, Blood Orange Fizz, Cloudy Lemon, Garden Cucumber (still), Black Cherry, Iced Hibiscus, Tonic No. 4, Plain Sparkling. Four to six flavours each from ginger, vanilla, lime, raspberry, peach, mint, chilli. Do not echo any real soft-drink marks, shapes or signature colours.\nLayout at 720x1080: the upper part is a bubble field of bases. Selecting one pulls it to the centre at about 260 px while others shrink to a reachable strip, not vanish, so changing your mind takes one tap. Flavour bubbles bud out around it over about 280 ms with a 25 ms stagger. The chosen flavour gets a thick outline as well as a tick. 'No flavour' is always present and is the default, so Pour works immediately. The lower part is a transparent cup under a nozzle, with Pour and S, M, L beside it.\nPour behaviour: Pour is disabled until a base is chosen, and says 'Choose a drink'. A press shorter than 350 ms toggles pouring on, and the next press stops it. If held longer, releasing stops it. Label the active state 'Stop', turn it to the bad colour and keep it in the same place. Give a brief 120 ms nozzle delay and a 200 ms tail of drips after stopping, because that lag is what makes hand-pouring a skill. Flow about 9 percent of the cup per second. Foam grows at around 30 percent of the liquid rate for fizzy bases, peaks, then settles in about 2.5 s; still drinks have none. If liquid plus foam passes the rim, it runs down the side into the drip tray, pouring stops automatically and the copy is good-humoured: 'That is a full cup. Tray emptied.' No penalty screen.\nAuto-fill: S, M and L mark target lines on the cup and fill in two stages, pausing at 85 percent for the foam to drop, then topping up. The button becomes Stop throughout. If the cup is already partly full, fill only the difference. Ice drops three cubes, raises the level by displacement, and is offered first but never forced.\nMixing: the liquid model holds layers with colour and amount. Changing base or flavour halfway creates a soft gradient, and a small label records the recipe by percent: '60% Blood Orange + ginger, 40% Tonic'. Changing selection while pouring should stop the flow first.\nStates: Black Cherry is unavailable, shown greyed with 'Out today' in text; tapping it nudges and suggests Copper Cola with raspberry. One flavour runs out during use after a set number of pours to test recovery. After 60 s idle, ask 'Still thirsty?', then reset ten seconds later. Never reset while pouring.\nSafety and robustness: pointer cancel, window blur and hidden page must all stop the pour. A multi-touch second finger is ignored. Keyboard auto-repeat of Space must not toggle repeatedly. Feel comes from flow beginning quickly, a stream that thickens over the first 150 ms, bubbles rising at varied speeds and a cup that visibly gets heavier with a one-pixel settle. In preview, slowly auto-pour a medium drink and switch base every cycle. Reduced motion: level changes without splash or bubbles."
+    },
+    {
+      "id": "banknote-mix-picker",
+      "name": "Banknote Mix Picker",
+      "origin": "sourced",
+      "summary": "Choose how a cash withdrawal is made up, note by note, with the amount still to allocate always in view.",
+      "description": "After setting an amount, plus and minus buttons decide how many of each note you get. A running remainder shows what is left, and choices that cannot add up are prevented or repaired. A one-tap fast option skips the whole thing.",
+      "formFactors": [
+        "kiosk",
+        "phone"
+      ],
+      "category": "commerce",
+      "domains": [
+        "finance"
+      ],
+      "styles": [
+        "minimal"
+      ],
+      "interactions": [
+        "tap",
+        "long-press",
+        "keyboard"
+      ],
+      "aka": [
+        "bill mix",
+        "cash denominations",
+        "ATM withdrawal",
+        "custom denominations",
+        "note selector",
+        "change maker"
+      ],
+      "tags": [
+        "stepper",
+        "sum-constraint",
+        "allocation",
+        "cash-machine",
+        "fast-path",
+        "stock-limits"
+      ],
+      "sources": [
+        {
+          "title": "Choose Cash Denominations at ATM",
+          "url": "https://www.numericacu.com/articles/cash-denominations-atm",
+          "product": "Numerica Credit Union ATMs",
+          "publisher": "Numerica Credit Union",
+          "howUsed": "Lists the steps: cash withdrawal, account, amount, then set the mix of $5, $20 and $50 bills with plus and minus. The Fast Cash route skips the choice and uses the fewest bills it can.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "ATM Upgrades",
+          "url": "https://www.ctbi.com/banking/personal-banking/card-services/atm-upgrades",
+          "product": "Community Trust Bank ATMs",
+          "publisher": "Community Trust Bank",
+          "howUsed": "Introduces a Bill Mix feature with examples of several ways to make up $100, and notes that the options depend on what the particular machine has in stock.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Fast Cash ATM",
+          "url": "https://www.usbank.com/online-mobile-banking/atm/fast-cash-atm.html",
+          "product": "U.S. Bank ATMs",
+          "publisher": "U.S. Bank",
+          "howUsed": "Separates two routes: Fast Cash lets the machine decide the denominations, while the standard withdrawal is for people who want to choose their bills.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "The sources document the plus/minus mix step and the fast route. The live remainder, 'Fill the rest' shortcut, note-tray picture and repair suggestions are our additions. Card, PIN and account steps are left out.",
+      "whenToUse": [
+        "Splitting a fixed total across a few units with different values",
+        "People have a real reason to care about composition, such as tips, markets or pocket money",
+        "Stock differs from machine to machine"
+      ],
+      "whenNotToUse": [
+        "Most withdrawals, unless a fast path stays one tap away",
+        "More than about five unit types",
+        "Continuous splits, where a slider or typed percentage suits better"
+      ],
+      "a11y": "To implement: each note row is a labelled spin button with its subtotal, the remainder announced after a short pause rather than at every press, 72 px buttons, reasons given for disabled buttons, and no reliance on note colour.",
+      "controls": [
+        {
+          "input": "Tap an amount or Other amount",
+          "does": "Set the total"
+        },
+        {
+          "input": "Tap plus / minus, Arrow Right / Left",
+          "does": "Add or remove one note"
+        },
+        {
+          "input": "Hold plus / minus",
+          "does": "Repeat, speeding up"
+        },
+        {
+          "input": "Arrow Up / Down",
+          "does": "Move between notes"
+        },
+        {
+          "input": "Fill the rest / F",
+          "does": "Complete the remainder with the fewest notes"
+        },
+        {
+          "input": "Take cash / Enter",
+          "does": "Dispense when everything is allocated"
+        },
+        {
+          "input": "Escape",
+          "does": "Back to amount"
+        }
+      ],
+      "simulates": "The touchscreen of a cash machine. The note tray and dispensing slot are drawn; no card or PIN is requested.",
+      "portingNotes": "Solve the mix with bounded coin change against live cassette counts, never a simple greedy method. Use a stepper with accessibilityAdjustableAction in SwiftUI or progress semantics with setProgress in Compose. Reserve notes on the server or device controller before confirming.",
+      "tasks": [
+        "Withdraw 180 with at least six 5s for a market stall",
+        "Ask for 180 using as many 20s as possible and let the machine finish the rest",
+        "Change the total to 60 after building a mix and see what happens to it",
+        "Take a quick 40 without choosing any notes"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: fictional 'Kestrel Mutual' cash machine inside Dunmore Market Hall. Use a neutral dollar sign and made-up note artwork: 5 (sandpiper, tint c1), 20 (lighthouse, c2), 50 (kestrel, c3). Artwork should be abstract and plainly not real currency. The session opens at the withdrawal screen with a first name only, 'Hello Rowan', balance available 642. Do not draw a card, account number or PIN step.\nFlow: amount page with presets 40, 60, 100, 180, 250 and Other, plus a prominent 'Fast 40: two 20s'. Selecting an amount leads to the mix page, prefilled with the fewest-note solution so the default is already valid and Take cash is ready. This matters: most users should be able to press once and leave.\nMix page: at top, the total and a bar made of note segments in proportion to value, with any unallocated part hatched. Each row has note art, minus, count, plus and subtotal. Pressing minus on a 50 frees 50 and shows '50 left to choose'. Plus is disabled if the note exceeds the remainder; its reason appears when pressed: 'Only 15 left. Remove a 20 first.' 'Fill the rest' appears only while something remains, and must solve without changing the user's explicit counts. Take cash is replaced by '15 left to choose' until zero remains.\nConstraints: notes available 5 x 40, 20 x 60, 50 x 2, and at most 40 notes per withdrawal. Therefore 250 cannot be made from five 50s; prefill two 50s and the rest in 20s and 5s: 2 x 50, 7 x 20, 2 x 5. A small tag says 'Only two 50s in this machine'. Pressing Other and typing 37 gives nearest valid choices, 35 and 40, as two buttons. If the 5s are toggled out of stock through a hidden state or a second scenario, 30 must not be offered because 20 and 50 cannot make it. Use bounded dynamic programming that minimises notes; greedy fails with limited stock and with sums such as 60 without fives (50 + 10 is impossible while 3 x 20 works).\nChanging the total after customising: keep as much of the mix as fits, dropping the largest excess notes first, and tell the user in one line, with Undo. Undo restores the old total and mix.\nTiming and feel (suggested values): count changes on press, not release, for steppers; hold-repeat after 400 ms, then 160 ms accelerating to 70 ms, stopping at a limit with a small resistance shake. Notes slide from their stack into the tray in about 180 ms with slight random rotation, and out again when removed. The remainder number should tick, not morph. The bar and remainder must never disagree, even for one frame.\nDispensing: confirmation is not a separate page. The button becomes 'Counting your notes' for about 1.6 s, the notes fan out of the slot, then 'Take your cash' pulses with a 20 s countdown shown only in the final ten seconds. Tapping the notes ends on 'All done' with the mix summary and a new-withdrawal control. If time runs out, say the cash was taken back in and nothing was charged.\nPreview: loop from the prefilled 180, remove one 50, press plus on 5 several times, fill the rest. Reduced motion: notes appear in place."
+    },
+    {
+      "id": "draw-to-find-collection",
+      "name": "Draw to Find an Object",
+      "origin": "sourced",
+      "summary": "Draw any line on the museum table and see which object in the collection has the same curve hidden inside it.",
+      "description": "A single stroke is the search query. The table compares it with contour lines taken from collection objects, then lays the matching object under your stroke so the two shapes line up. There is no wrong drawing, only a more surprising answer.",
+      "formFactors": [
+        "kiosk",
+        "tablet"
+      ],
+      "category": "gesture",
+      "domains": [
+        "education"
+      ],
+      "styles": [
+        "editorial",
+        "minimal"
+      ],
+      "interactions": [
+        "drag",
+        "stylus",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "shape search",
+        "sketch search",
+        "line matching",
+        "gesture search",
+        "museum touch table",
+        "query by drawing"
+      ],
+      "tags": [
+        "museum",
+        "serendipity",
+        "collection-browser",
+        "pen",
+        "visual-search",
+        "no-wrong-answer"
+      ],
+      "viewport": {
+        "w": 1080,
+        "h": 720
+      },
+      "sources": [
+        {
+          "title": "Cooper Hewitt Smithsonian Design Museum",
+          "url": "https://segd.org/projects/cooper-hewitt-smithsonian-design-museum/",
+          "product": "Cooper Hewitt touch tables",
+          "publisher": "SEGD",
+          "howUsed": "The award entry describes Local Projects' custom algorithm, which takes a line drawn by a visitor and finds collection objects containing similar line work, as part of a pen-led visitor experience.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "The Interactive Digital Visitor Experience (2015-2022)",
+          "url": "https://www.cooperhewitt.org/new-experience/",
+          "product": "Collection Browser",
+          "publisher": "Cooper Hewitt, Smithsonian Design Museum",
+          "howUsed": "Describes 4K touch tables for up to six visitors, with a stream of objects down the middle, close-up viewing, related objects by theme and motif, and drawing a shape to bring up a related object.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Land Lines",
+          "url": "https://web.dev/case-studies/land-lines",
+          "product": "Land Lines",
+          "publisher": "web.dev (Google)",
+          "howUsed": "A related web experiment that matches a drawn line to lines detected in satellite images. The write-up explains using a distance measure from the dollar gesture recogniser and a vantage point tree so that nearest matches arrive quickly on a phone.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "About two dozen drawn, fictional objects replace a museum's digitised collection. The matching uses a simple resampled-stroke comparison that respects orientation, and the overlay animation that aligns object and stroke is our interpretation.",
+      "whenToUse": [
+        "Inviting people into a large visual collection without knowing what to search for",
+        "Exhibitions, inspiration libraries, pattern and type archives",
+        "When surprise is a benefit"
+      ],
+      "whenNotToUse": [
+        "Known-item search, where a name or number is quicker",
+        "Collections without distinctive outlines",
+        "Where users need to understand exactly why a result was returned"
+      ],
+      "a11y": "To implement: a keyboard route offering preset strokes (arc, wave, zigzag, spiral, straight, hook), results announced with object name and the described shape, pointer drawing that accepts any width, and reduced motion that fades rather than flies the object. Known gap: freehand drawing itself needs a pointer.",
+      "controls": [
+        {
+          "input": "Draw with finger, pen or mouse",
+          "does": "Search with the stroke"
+        },
+        {
+          "input": "Arrow Left / Right or tap a runner-up",
+          "does": "Move through the next closest matches"
+        },
+        {
+          "input": "1 to 6 keys / preset stroke chips",
+          "does": "Search with a ready-made shape"
+        },
+        {
+          "input": "Tap the object / Enter",
+          "does": "Open its label and close-up"
+        },
+        {
+          "input": "Save / S",
+          "does": "Keep it in your set"
+        },
+        {
+          "input": "Escape / Clear",
+          "does": "Return to a blank table"
+        }
+      ],
+      "simulates": "A large museum touch table and visitor pen. Mouse, finger and stylus all draw; pen pressure changes line weight where available.",
+      "portingNotes": "PencilKit or a custom gesture on iPad, Compose pointerInput with historical points on Android. Precompute contours for each object, resample to a fixed count and index them for nearest-neighbour search. Consider image embeddings as a second ranking pass, but keep the drawn line visible over the match.",
+      "tasks": [
+        "Draw a wave and find an object that shares it",
+        "Draw a shape that brings up a chair",
+        "Look at the second and third closest matches for the same stroke",
+        "Save two objects and view your set"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: The Alder Museum of Everyday Things, fictional. The table shows a calm surface with a faint central stream of tiny object silhouettes and one line of type: 'Draw a line'. Landscape 1080x720.\nCollection: 24 original SVG objects, each with one to three hand-authored contour polylines marked as searchable. Suggested set: swan-neck kettle, cantilever chair, rocking chair, umbrella handle, violin scroll, zigzag folding ruler, corkscrew, saw blade, teacup profile, tall vase, anglepoise lamp, stair section, spectacles, coat hanger, whisk, paper fan, horseshoe, bentwood stool, fish-shaped bottle opener, roof tile, trumpet, watch spring, shoehorn, crinkled jelly mould. Give each a name, year, material, invented maker and one dry sentence of label copy, for example 'Kettle, enamel on steel, 1938. The neck is long so the hand stays cool.'\nMatching: capture pointer points, including coalesced events; drop points closer than 3 px; resample to 64 equally spaced points; move the centroid to the origin; scale uniformly by path length so a flat line does not become a square. Compare average point distance forwards and reversed. Do not rotate freely as the classic dollar recogniser does: a wave on its side should find something upright. Allow about 15 degrees either way with a small penalty. Add a term for total turning so spirals do not match arcs, and treat closed strokes by testing several start points. Near-straight strokes get a straightness branch and return the ruler or the stair rail. Compute all scores at pointer up; with 24 objects and under 70 contours this takes a millisecond or so, no index needed. Show rank, not a fake percentage. If the best score is poor, say 'A loose match' instead of pretending.\nChoreography (suggested values): ink follows the pointer with no perceptible delay and slight smoothing. On release, hold 150 ms so the drawing feels heard. The stroke stays exactly where it was drawn; the winning object fades in around it, transformed so its contour sits on the stroke, over about 500 ms. Then highlight the shared contour with a travelling glint. This alignment is the magic and the explanation in one, so avoid moving the ink to a results page. After one second, the ink straightens slightly on to the real contour. Runner-ups wait along the edge as three small thumbnails, each with its own matching line emphasised.\nEdge cases: strokes under 40 px or under 5 points are taps and give a gentle hint; a very large object transform must be clamped so the object remains on the table, with the stroke shrinking along with it if necessary; scribbles with extreme turning go to the whisk or watch spring, a good joke; multi-stroke drawings within 500 ms are not combined, the newest stroke wins; drawing over a result starts a new query immediately with no clear step. Avoid showing the same object twice in a row if the second match is within about 5 percent.\nDetail and set: tapping the object enlarges it and shows the label beside it, never covering the shared line. Save drops it, with the visitor's own stroke, into a small tray; the set view shows pairs of line and object. Empty tray text: 'Nothing kept yet.' After 90 s idle, the ink fades and the table clears, but give a visible warning first.\nKeyboard users can pick six preset strokes, which draw themselves over about 600 ms and then behave exactly like hand-drawn ones. Preview loops: wave to jelly mould, hook to umbrella handle, zigzag to ruler. Theme: ink uses accent, objects use text and c1 to c6 tints on surface."
+    }
+  ]
+}

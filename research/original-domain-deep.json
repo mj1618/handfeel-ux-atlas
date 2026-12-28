@@ -1,0 +1,1103 @@
+{
+  "territory": "original-domain-deep",
+  "candidates": [
+    {
+      "id": "heard-there-flick",
+      "name": "Heard-There Flick",
+      "origin": "original",
+      "summary": "Flick from the middle of the watch toward a birdsong to log where it was, then turn the crown to say what it was.",
+      "description": "The watch face is a bullseye with you at the centre. A flick toward the sound lands a dot at that bearing and distance band before the memory fades; the species is chosen afterwards with the crown. Dots are pinned to the ground, not the screen, so when you turn your body the rings turn under you and a bird you already logged stays where it was.",
+      "formFactors": [
+        "watch"
+      ],
+      "category": "gesture",
+      "domains": [
+        "science"
+      ],
+      "styles": [
+        "organic",
+        "minimal"
+      ],
+      "interactions": [
+        "drag",
+        "crown",
+        "tap",
+        "keyboard",
+        "glance"
+      ],
+      "aka": [
+        "point count bullseye",
+        "bearing and distance logger",
+        "radial sound logger",
+        "bird survey watch"
+      ],
+      "tags": [
+        "eyes-free",
+        "one-handed",
+        "fieldwork",
+        "capture-first"
+      ],
+      "sources": [
+        {
+          "title": "Point Counts – Birds Canada Learn",
+          "url": "https://learn.birdscanada.org/additional-resources/naturecounts/naturecountsapp/point-counts/",
+          "product": "NatureCounts app",
+          "publisher": "Birds Canada",
+          "howUsed": "Observers tap a phone map where a bird was seen or heard, then enter a species code; concentric distance bands are drawn around the observer.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: a surveyor stands still for five minutes at dawn while six birds sing at once. Paper bullseyes and phone maps make her look down, find north, zoom and type a code, and she misses the next bird. Hypothesis: position is the perishable fact and pointing is the most natural way to express it, so take the direction first with one ballistic gesture and ask for the name second. Body-relative flick plus ground-fixed dots should also cut double counting. Closest prior art: paper point-count bullseye datasheets and the NatureCounts app, where you tap a north-up phone map with distance bands and then fill in a species box. We found no watch or flick version. How it could fail: people are poor at judging distance by ear, so a precise-looking dot may imply accuracy that is not there; flick length may be confused with loudness; a wrist compass near metal is unreliable.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Logging things sensed by direction while the eyes are busy",
+        "Protocols that use distance bands instead of exact coordinates",
+        "Any capture where position fades faster than identity"
+      ],
+      "whenNotToUse": [
+        "You need survey-grade coordinates",
+        "The compass cannot be trusted, for example beside a vehicle",
+        "Dense events faster than about one every two seconds"
+      ],
+      "a11y": "Every dot is also an entry in a list readable by screen reader as species, clock direction and band. Full keyboard route: aim with arrows, choose band with 1 to 3, commit with Enter. Bands differ by ring line style and dot shape as well as colour. Gap: no haptics on the web, so band detents are visual only.",
+      "controls": [
+        {
+          "input": "Drag or flick from the centre",
+          "does": "Aim; ring detents at near, middle, far; release to drop the dot"
+        },
+        {
+          "input": "Wheel / Up-Down",
+          "does": "Choose species while the dot is pending"
+        },
+        {
+          "input": "Tap the pending dot / Enter",
+          "does": "Confirm species now instead of waiting"
+        },
+        {
+          "input": "Left / Right",
+          "does": "Swing the aim by 15 degrees"
+        },
+        {
+          "input": "1, 2, 3 then Enter",
+          "does": "Drop a dot in that band at the current aim"
+        },
+        {
+          "input": "Drag the outer rim, or [ and ]",
+          "does": "Turn your body: rings and dots rotate"
+        },
+        {
+          "input": "Tap a logged dot",
+          "does": "Reopen it to change species or remove it"
+        },
+        {
+          "input": "Backspace",
+          "does": "Undo last dot"
+        }
+      ],
+      "simulates": "Crown is wheel or Up and Down. Turning the body is simulated by dragging the rim or pressing [ and ].",
+      "portingNotes": "watchOS: DragGesture from a central region plus digitalCrownRotation, CLHeading for rotation, WKHapticType.directionUp on band change. Wear OS: rotaryScrollable and the rotation vector sensor. Record heading accuracy with every dot.",
+      "tasks": [
+        "Log a wren calling from behind your left shoulder, more than 50 metres off",
+        "Turn to face it and check the dot is now straight ahead",
+        "Log the same bird again and deal with the duplicate prompt",
+        "Undo a dot you placed in the wrong band"
+      ],
+      "related": [
+        "late-pin-walkback"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Viewport 208x248. Rings at radius 34, 64 and 92 px (under 25 m, 25 to 50 m, beyond 50 m) centred at 104,118, with a small body glyph and a forward wedge at the top. The start zone is a 22 px radius circle, 44 px across. During the drag a tapered comet line runs from the centre to the finger and the band under the finger brightens; crossing a ring gives a 90 ms swell of that ring. Release rule: use final drag length for the band, clamped to the outer ring; if release speed is above 0.9 px/ms, project 80 ms ahead so a quick flick reaches the outer band. Drags under 14 px cancel. On release the dot drops with one soft bounce (220 ms) and the bottom of the face becomes the species chip, preloaded with the most likely bird not yet logged nearby; the crown moves through eight species, with a thin ring around the dot draining for 3.0 s before auto-commit. Any crown movement refills it, so indecision never commits by surprise; choosing 'Unsure' is always one notch back from the first item. Heading rotation eases with a critically damped spring at about 180 ms, and dots keep their labels upright. Duplicate rule: same species, within 25 degrees and one band of an existing dot, shows 'Same wren?' with Same / New; Same just adds a second song tick to the original dot. A thin outer arc shows five minutes with minute ticks, and each dot stores its minute; at zero the face settles into a summary: 9 birds, 6 species. Edge cases: crowded dots repel visually by up to 6 px but keep their true stored bearing; flicking during the pending state commits the pending one first. Scenario: surveyor on stop 7 of the fictional Hallow Marsh transect at 05:42, 2 min 10 s left, with a blackcap at 2 o'clock near, a song thrush far left and a chiffchaff behind already logged. Species list: wren, blackcap, chiffchaff, song thrush, robin, cuckoo, reed bunting, unsure. Use original bird silhouettes or two-letter glyphs, not photos. Preview loop: the comet flick lands, crown settles on wren, the rings turn 40 degrees, repeat after 6 s. Reduced motion: no comet or bounce, ring highlight only."
+    },
+    {
+      "id": "stagger-breath-line",
+      "name": "Stagger Breath Line",
+      "origin": "original",
+      "summary": "Place your breaths in a long held note and see whether the whole section keeps the sound alive around you.",
+      "description": "Time falls down the screen and each singer in the section is a vertical lane. Tap your lane to take a breath; the lane goes silent for a beat and the shared ribbon beside it narrows. Wait too long and your line frays. The section solves it together: the ribbon must never pinch.",
+      "formFactors": [
+        "phone"
+      ],
+      "category": "collaboration",
+      "domains": [
+        "music"
+      ],
+      "styles": [
+        "paper",
+        "organic"
+      ],
+      "interactions": [
+        "tap",
+        "drag",
+        "long-press",
+        "keyboard"
+      ],
+      "aka": [
+        "staggered breathing planner",
+        "choir breath map",
+        "section breath marks",
+        "group coverage planner"
+      ],
+      "tags": [
+        "shared-resource",
+        "coverage",
+        "rehearsal",
+        "multiplayer"
+      ],
+      "sources": [
+        {
+          "title": "Stagger breathing",
+          "url": "https://en.wikipedia.org/wiki/Stagger_breathing",
+          "product": "Technique",
+          "publisher": "Wikipedia",
+          "howUsed": "Describes singers and wind players staggering breaths so the ensemble sound has no audible gap.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Soapbox: On Choral Breathing",
+          "url": "https://helpingyouharmonise.com/choral_breathing",
+          "product": "Article",
+          "publisher": "Helping You Harmonise",
+          "howUsed": "Describes the advice to stagger breaths with neighbours and avoid obvious places, and argues against relying on it; we used it for the counter-argument.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: six altos hold one chord for ten bars. The conductor says 'stagger your breathing', everybody privately thinks the barline is a good spot, and the sound drops out in the same place every rehearsal. The usual tool is a pencil tick that nobody else can see. Hypothesis: if each singer can see the shared sound thin out at the instant they place a breath, the group will spread out by itself without a leader assigning slots. It borrows from shift-coverage charts, but drawn as one body of sound rather than a table. Prior art: stagger breathing as a taught technique and hand-marked scores; a web search found no dedicated planner. How it could fail: a good choir does this by listening, so a plan may make people sing with their eyes; and singers arrive late or absent, which breaks a fixed plan. One choral writer we read argues against staggered breathing as a habit at all.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Small groups covering a continuous duty where a gap is the failure",
+        "Rehearsal or planning, before the performance",
+        "People who each control only their own slot"
+      ],
+      "whenNotToUse": [
+        "During performance",
+        "Groups larger than about eight on a phone",
+        "Coverage where individuals are not interchangeable"
+      ],
+      "a11y": "Your lane is a listbox of breaths with labels such as 'breath at bar 5 beat 3, five voices still sounding'. Pinch points are described in text and hatched as well as coloured. Audio is optional and starts only from Play. Gap: comparing all six lanes by screen reader is slow, so a one-line summary names the thinnest moment first.",
+      "controls": [
+        {
+          "input": "Tap your lane",
+          "does": "Place a breath, snapped to the half beat"
+        },
+        {
+          "input": "Drag a breath",
+          "does": "Move it; the ribbon reshapes live"
+        },
+        {
+          "input": "Drag a breath sideways off the lane / Delete",
+          "does": "Remove it"
+        },
+        {
+          "input": "Long-press another singer's breath",
+          "does": "Ask them to move it earlier or later"
+        },
+        {
+          "input": "Up / Down",
+          "does": "Move the cursor or selected breath by half a beat"
+        },
+        {
+          "input": "Enter",
+          "does": "Place or pick up a breath"
+        },
+        {
+          "input": "Space",
+          "does": "Play or stop the section"
+        },
+        {
+          "input": "Z",
+          "does": "Undo"
+        }
+      ],
+      "simulates": "The five other singers are simulated: they react to your requests and move their own breaths with short delays.",
+      "portingNotes": "SwiftUI Canvas with a shared document over MultipeerConnectivity or a CRDT list of breath marks; Compose Canvas with pointerInput. Keep ownership rules: a person edits only their own marks. Soft haptic when the ribbon drops a voice.",
+      "tasks": [
+        "Place breaths so your own line never frays",
+        "Find the pinch at bar 5 and fix it without touching anyone else's lane",
+        "Ask Ines to move her breath and see what she answers",
+        "Play it back and listen for the gap you left"
+      ],
+      "related": [
+        "blind-dose-handshake"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Viewport 390x844. Header 64 px: 'Evening Tide, bars 41 to 50, altos' and tempo 60. The main field is 40 beats tall at 14 px a beat (560 px) with barlines and bar numbers. Left is the ribbon, 84 px wide when all six voices sound; to the right are six lanes of about 46 px, yours wider at 60 px and accented. Model: each voice has loudness 1, a breath removes it for 1 beat and it fades back over 0.5 beat; ribbon width is the smoothed sum (0.25 beat smoothing). Five of six is healthy, four turns amber, three or fewer visibly pinches and hatches. Each singer has air: yours 14 beats, others 11 to 16. The lane stroke starts 10 px thick after a breath and tapers to 2 px as air runs out; past capacity it frays into broken dashes and that voice counts as 0.4. Breaths within half a beat of a barline earn a small note, 'everyone wants this one', because that is where collisions happen, but they are allowed. Dragging a breath shows a loupe chip above the finger with bar.beat and voices remaining, and the ribbon springs with stiffness about 260, damping 24, so it feels like squeezing a hose. Requests: long-press Ines's breath, get Earlier / Later; after 700 to 1200 ms she slides it, or answers 'cannot, I run out by bar 7' when her capacity forbids it. Actually compute that answer. A quiet status line always states the worst place: 'Thinnest: bar 5 beat 1, three voices'. When there is no pinch and no fray, the ribbon takes a single slow shimmer from top to bottom and the status says 'Unbroken'; no confetti. Play runs a line down at 60 bpm and synthesises six slightly detuned oscillators through a vowel-like filter; breaths really cut that voice, so mistakes are audible. Seed state: three singers all breathe at bar 5 beat 1, and you have none placed, fraying from beat 14. Include Reset and single-level undo at minimum. Edge: two of your breaths closer than 3 beats merge with a shake; deleting your last breath is allowed and shows the frayed line honestly. Preview: your breath drags slowly off the pinch and the ribbon heals, 7 s loop, silent. Reduced motion: ribbon jumps to its new shape."
+    },
+    {
+      "id": "blind-dose-handshake",
+      "name": "Blind Dose Handshake",
+      "origin": "original",
+      "summary": "Two nurses set a pump rate from opposite sides of one tablet, blind to each other, and it only joins if they agree.",
+      "description": "The tablet lies flat between two people, each with their own right-way-up half. Both work out the rate and seal it; digits show only while a finger is on them. When both are sealed the halves slide together: matching values lock into one bar, different values refuse to meet and say so without revealing whose is which.",
+      "formFactors": [
+        "tablet"
+      ],
+      "category": "collaboration",
+      "domains": [
+        "health",
+        "security"
+      ],
+      "styles": [
+        "minimal",
+        "industrial"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "long-press",
+        "keyboard",
+        "type"
+      ],
+      "aka": [
+        "independent double check",
+        "two person verification",
+        "blind entry reconciliation",
+        "witness sign-off"
+      ],
+      "tags": [
+        "two-person",
+        "face-to-face",
+        "safety",
+        "confirmation-bias"
+      ],
+      "sources": [
+        {
+          "title": "Independent Double Checks: Worth the Effort if Used Judiciously and Properly",
+          "url": "https://home.ecri.org/blogs/ismp-alerts-and-articles-library/independent-double-checks-worth-the-effort-if-used-judiciously-and-properly",
+          "product": "ISMP guidance",
+          "publisher": "ISMP / ECRI",
+          "howUsed": "Explains that the second checker should work without knowing the first result, why that limits confirmation bias, and why checks should be used selectively.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: 3 am, an infusion needs a second check. In many systems the second nurse sees the first nurse's number and taps Agree. ISMP guidance says a double check works best when the second person does not know the first result, because people see what they expect. Hypothesis: make independence the physical shape of the control. If there is nothing to agree with until you have committed, the cheap nod is no longer available, and the moment of the halves meeting makes agreement feel earned. Prior art: paper independent double-check forms, electronic co-signatures, and blind double data entry in clinical trials. The shared-surface, seal-then-meet interaction is what we add. How it could fail: two people can agree on the same wrong number; it costs a minute; staff may say the number aloud and defeat it. This is a design demo, not a medical device.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "High-consequence values where a second opinion must be independent",
+        "Two people physically present at one surface",
+        "Counts and measures: tills, evidence bags, controlled stock"
+      ],
+      "whenNotToUse": [
+        "Routine low-risk entries, where it will become ritual",
+        "Only one person is available",
+        "Remote sign-off, where separate screens are better"
+      ],
+      "a11y": "Each side is a labelled group of four spinbuttons with typed digits, arrows and wrapping off. Results are announced once to both sides without giving values. Masking uses dots as well as blur. Gap: speech output would leak a value to the other person, so a private earpiece is needed for screen reader users.",
+      "controls": [
+        {
+          "input": "Drag a digit wheel",
+          "does": "Change that digit"
+        },
+        {
+          "input": "Touch and hold a digit",
+          "does": "See it; it masks again on release"
+        },
+        {
+          "input": "Hold Seal for half a second",
+          "does": "Commit your side"
+        },
+        {
+          "input": "Tap a sealed bar",
+          "does": "Break your seal and work it out again, before both are sealed"
+        },
+        {
+          "input": "Tab, 0-9, Up / Down",
+          "does": "Keyboard entry; near side first, then far side"
+        },
+        {
+          "input": "Both hold Reveal",
+          "does": "Show both values after a second mismatch"
+        },
+        {
+          "input": "Escape",
+          "does": "Clear your own side"
+        }
+      ],
+      "simulates": "Two people are played by one tester. On the web one pointer may operate both halves in turn; multi-touch works when present, and keyboard Enter on each Reveal button latches for 4 seconds.",
+      "portingNotes": "iPadOS: two independent UITouch regions, one rotated by 180 degrees; Android: split motion events. Never log the unsealed values. In production tie each side to a badge tap and record both attempts, not only the match.",
+      "tasks": [
+        "Work out and seal the right rate on the near side",
+        "Seal a rate that is ten times too high on the far side and see what each person learns",
+        "Recover from the mismatch until the halves join",
+        "Change your mind after sealing but before the other side seals"
+      ],
+      "related": [
+        "interpreters-cup",
+        "stagger-breath-line"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Viewport 1024x768, flat orientation. A centre strip 128 px high carries the shared facts, printed twice so each side can read it: patient 'Bed 4, R. Okafor', weight 72.4 kg, order 18 units per kg per hour of the fictional drug Velparin, bag 25,000 units in 250 mL. The correct rate is 13.0 mL per hour (72.4 x 18 = 1303.2 units, at 100 units per mL). The strip must not show the answer. The top half is rotated 180 degrees. Each half has digit wheels for hundreds, tens, ones and tenths, 88 px wide and 150 px tall, starting at blank dashes rather than zero so nothing is accidentally right; Seal is disabled until every wheel is set. Wheels use inertial drag with detents (friction 0.94 a frame, snap 140 ms) and no wrap from 0 to 9, because wraparound makes tenfold errors easier. The decimal point is large, fixed and always visible. A digit is legible only while touched or focused and then for 400 ms, after which it becomes a dot, so a glance across the table is not enough. Seal is a 500 ms hold that fills a bar; the half folds into a plain solid slab with no digits, labelled 'Sealed by Tamsin'. When both are sealed, wait 350 ms, then both slabs travel to the centre over 420 ms. Match: they close with a firm, slightly overshooting join, become one bar, and the value 13.0 mL/h appears once in both orientations with Start. Mismatch: they stop 26 px apart as though the same magnetic pole faced them, tremble once and part; text on both sides says 'Not the same. Work it out again, separately.' Give no hint of which is higher or the size of the gap. First mismatch clears both. Second mismatch offers Reveal, needing both sides held at once, and then shows both values with differing digits marked and the note 'Talk it through'. Agreement is not correctness: after a match above 30.0, show a separate caution, 'You agree. This is above the usual range for this weight', requiring one more hold. Idle for 60 s masks and clears. Preview: loop a mismatch then a match over 8 s. Reduced motion: slabs cross-fade to joined or parted states. Do not call the demo clinically validated anywhere."
+    },
+    {
+      "id": "poke-match-proofer",
+      "name": "Poke-Match Proofer",
+      "origin": "original",
+      "summary": "Poke the dough on the kitchen screen, slide until it springs back like the loaf on your bench, and get a bake time.",
+      "description": "Press the on-screen dough and it dents, then recovers at the speed and depth of a young, ready or overproofed loaf. Drag along the proof track and poke again until it behaves like the real dough beside you. You answer by matching a feel, not by choosing a word.",
+      "formFactors": [
+        "home",
+        "tablet"
+      ],
+      "category": "selection",
+      "domains": [
+        "food"
+      ],
+      "styles": [
+        "organic",
+        "playful"
+      ],
+      "interactions": [
+        "tap",
+        "long-press",
+        "drag",
+        "keyboard"
+      ],
+      "aka": [
+        "poke test simulator",
+        "match the feel picker",
+        "dough readiness selector",
+        "tactile comparison slider"
+      ],
+      "tags": [
+        "perceptual-matching",
+        "kitchen",
+        "tangible",
+        "estimation"
+      ],
+      "sources": [
+        {
+          "title": "How to Use the Dough Poke Test",
+          "url": "https://www.theperfectloaf.com/how-to-use-the-dough-poke-test/",
+          "product": "The Perfect Loaf",
+          "publisher": "The Perfect Loaf",
+          "howUsed": "Explains reading proof from how fast and how fully a finger dent recovers, and where cold, wet or wholegrain dough misleads.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: flour on your hands, dough on the bench, and the recipe says 'springs back slowly'. Slowly compared with what? Charts and videos describe the three outcomes, but the baker has to turn a feeling into a word and back again. Hypothesis: people match motion far better than they name it, so let the scale be a live physical behaviour and let them bracket it with poke, poke, adjust, poke. It borrows from optometrist A/B tests and paint chips. Prior art: the ordinary poke test and its many illustrated guides; one search result pointed to a baking community's multi-signal diagnosis tool that we did not open. We found no spring-back simulator to match against. How it could fail: a screen gives no resistance, so it matches only the visible part of the test; cold or very wet dough breaks the rule, and the time estimate could look more certain than it is.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Quality is known by feel and hard to name",
+        "The user has the real sample beside the screen",
+        "A range is a good enough answer"
+      ],
+      "whenNotToUse": [
+        "A cheap sensor can measure it directly",
+        "The user has no reference in front of them",
+        "Food-safety decisions such as whether meat is cooked"
+      ],
+      "a11y": "The track is a slider with value text such as 'springs back slowly, leaves about a third of the dent'. Every poke is also reported as recovery time and percentage left. All controls are 60 px or larger for floury knuckles. Gap: the matching itself is visual, so the text description is the non-visual equivalent, not a match.",
+      "controls": [
+        {
+          "input": "Press the dough",
+          "does": "Dent it; longer press goes deeper"
+        },
+        {
+          "input": "Release",
+          "does": "Watch it recover"
+        },
+        {
+          "input": "Drag the proof track",
+          "does": "Younger to older dough"
+        },
+        {
+          "input": "Left / Right",
+          "does": "Move the track by one step"
+        },
+        {
+          "input": "Space or Enter on the dough",
+          "does": "A standard poke"
+        },
+        {
+          "input": "Cold dough / Wet dough",
+          "does": "Correct for fridge or high-water dough"
+        },
+        {
+          "input": "That's my loaf",
+          "does": "Accept the match and get the bake window"
+        }
+      ],
+      "simulates": "Finger depth is mapped from press duration, or pointer pressure where the hardware reports it.",
+      "portingNotes": "Use a mass-spring or a masked displacement shader: Metal on iPadOS, AGSL on Android. Real pressure if the panel supports it. Pair with a soft haptic whose decay matches the recovery curve on devices that have one.",
+      "tasks": [
+        "Find dough that springs back slowly and keeps a small dent",
+        "Compare it with a clearly overproofed loaf",
+        "Say your dough came from the fridge and see how the answer changes",
+        "Set the bake reminder"
+      ],
+      "related": [
+        "kiln-cone-bender"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Viewport 800x480. Left 480 px: a round loaf in a floured cloth, lit from upper left, drawn on canvas with a height field of about 120x80 cells so the dent is truly shaded. Right 320 px: readings and actions. The proof track runs along the bottom, 68 px high, with a loaf that swells slightly from left to right. Press: a dent of radius 34 px grows to full depth in 350 ms following 1-exp(-t/120 ms); a soft pucker forms around it. Release recovery is exponential with parameters interpolated over proof p from 0 to 1: at p 0.1 tau 0.22 s and 100 percent recovery with a slight rebound; at 0.55 tau 1.9 s and 68 percent; at 0.9 tau 4.5 s and 8 percent, and the skin sags 4 px around the poke with a small bubble collapsing. Dents remain so two pokes can be compared, each with a faint ring showing the dent's original size; the last three persist, then fade over 10 s; changing the track by more than 0.08 smooths the dough in 300 ms so old and new behaviour never mix. Keep the last setting's poke as a small looping inset titled 'Before', which gives A/B matching without memory. The right panel says in plain words what just happened: 'Back in 2 seconds, a third of the dent left'. Do not print a verdict during matching; it appears only after 'That's my loaf', as a window and not a point: 'Ready in 25 to 45 min at 24 C. Poke again at 18:20' with a reminder button and 'Match again'. Cold dough toggle: explains that cold dough springs back faster and shifts the estimate older while widening the window; wet dough does the opposite for depth. If p is above 0.8 the advice is kind and useful: 'Past its peak. Bake now, or knock back and make focaccia'. Edge: rapid drumming on the dough should pile up dents believably, clamped to a maximum depth; dragging a finger across it leaves a trough. Scenario: Saturday country loaf, 78 percent water, shaped at 16:05, kitchen 24 C, screen in the fictional Hearthside kitchen display. Dough colours may be natural, text and controls use tokens. Preview: a slow poke at three places on the track, 9 s loop. Reduced motion keeps the recovery, because it is the content, but drops pucker, sag and inset looping."
+    },
+    {
+      "id": "gaze-cleared-ground",
+      "name": "Gaze-Cleared Ground",
+      "origin": "original",
+      "summary": "Searchers' glasses hatch the ground nobody has properly looked at, and the hatch lifts only where their eyes rest.",
+      "description": "A light hatch lies over unsearched forest floor. Looking at a patch long enough clears it, slower in bracken and at distance, so a quick sweep leaves streaks. Step forward too early and the holes you left are called out behind you. It records looking, not walking.",
+      "formFactors": [
+        "spatial"
+      ],
+      "category": "feedback-status",
+      "domains": [
+        "emergency"
+      ],
+      "styles": [
+        "hud",
+        "minimal"
+      ],
+      "interactions": [
+        "gaze",
+        "hover",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "search coverage overlay",
+        "seen area paint",
+        "fog of war for real ground",
+        "gaze coverage map"
+      ],
+      "tags": [
+        "coverage",
+        "attention",
+        "augmented-reality",
+        "safety"
+      ],
+      "sources": [
+        {
+          "title": "US 10,264,406 B1: Device, system and method for causing a notification device to provide an indication of a searched area",
+          "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10264406",
+          "product": "Patent",
+          "publisher": "Motorola Solutions, Inc.",
+          "howUsed": "The abstract describes sensing a user's path plus reach or hand location, deriving the area they searched, and causing a device to indicate it. We read the abstract and first figures only.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: hour four of a line search for a missing walker. The GPS track says the strip was covered, but tired eyes slid over a bracken patch. Current tools record where people walked, then someone guesses a detection probability. Hypothesis: mark the absence of looking, in place, while it can still be fixed. The reward is subtraction: good searching makes the display disappear, so the view is clearest exactly where attention was paid. It borrows from fog of war in strategy games and the satisfaction of pressure washing. Closest prior art: a Motorola Solutions patent on tracking a responder's path, reach and hand position to indicate a searched area, plus GPS track overlays. We did not find gaze used this way, though our search was brief. How it could fail: a cleared patch may create false confidence, because looking is not seeing; hatch may hide the very clue it protects; clearing might become a game that searchers play for speed.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Systematic visual inspection where a missed patch matters",
+        "Hands are busy and the area is larger than one glance",
+        "Inspection of hulls, crops, solar arrays or crime scenes"
+      ],
+      "whenNotToUse": [
+        "Fast-moving scenes where any overlay is a hazard",
+        "Eye tracking is not calibrated",
+        "Proving to a court or family that an area is empty"
+      ],
+      "a11y": "Keyboard moves a visible gaze reticle and every sector has a text state such as 'left near, bracken, half looked at'. Hatch density carries state without colour. The hatch can be thinned or hidden. Gap: a gaze-first task has no true equivalent for blind users; the live summary describes coverage only.",
+      "controls": [
+        {
+          "input": "Pointer hover",
+          "does": "Where your eyes rest"
+        },
+        {
+          "input": "Arrow keys",
+          "does": "Move the gaze reticle"
+        },
+        {
+          "input": "W or Page Up",
+          "does": "Step forward two metres"
+        },
+        {
+          "input": "S or Page Down",
+          "does": "Step back"
+        },
+        {
+          "input": "Enter / click",
+          "does": "Mark a clue at the gaze point"
+        },
+        {
+          "input": "H",
+          "does": "Thin, then hide, then restore the hatch"
+        },
+        {
+          "input": "Z",
+          "does": "Undo the last clue mark"
+        }
+      ],
+      "simulates": "Pointer hover stands in for eye tracking and a click for a pinch. Walking is a key press or the Step button.",
+      "portingNotes": "visionOS does not hand raw gaze to apps, so a real build needs enterprise eye-tracking hardware or head pose with a narrow cone. Project the coverage texture onto the scene mesh. Store dwell per cell with distance and speed, never raw eye video.",
+      "tasks": [
+        "Clear the strip in front of you well enough to step forward",
+        "Sweep quickly across the bracken and see what is left behind",
+        "Find and mark the clue",
+        "Step forward with a hole left behind, then go back and fix it"
+      ],
+      "related": [
+        "late-pin-walkback",
+        "heard-there-flick"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Viewport 1200x760, first person at standing height, horizon at y 240, dusk pine wood drawn with original layered SVG or canvas trunks, leaf litter, two bracken banks, a fallen log and a ditch. Ground is a grid from -6 to +6 m sideways and 1.5 to 14 m ahead in 0.4 m cells, projected with simple perspective (camera height 1.65 m). Each unsearched cell draws fine diagonal hatch at 30 percent accent opacity, never a solid fill, so real objects always show through. Clearing: every frame, cells within a gaze cone of about 3 degrees (roughly 46 px) gain dwell scaled by distance falloff (1 at 3 m, 0.35 at 10 m), clutter (litter 1, ditch 0.6, bracken 0.4) and gaze speed (zero above 900 px/s, because eyes in fast motion see little). A clear litter cell needs 260 ms. Hatch thins through four discrete densities, then dissolves over 180 ms with a tiny lift, a very quiet pleasure. Beyond 9 m the best state is 'glanced', a sparse dot pattern: you must come closer. Stepping translates the grid by 2 m over 500 ms. Cells passing behind the feet with less than 70 percent dwell become holes, and a small peripheral arrow appears at the correct edge: 'Gap, 2 m back, left, bracken'. Stepping is never blocked; judgement belongs to the searcher. A clue, one red wool glove half under bracken at 5.2 m right, exists in the scene at all times, drawn plainly and not highlighted by the system, because software that knew it was there would be a lie. Marking a clue places a slim pole with grid reference and 'Team told'. HUD: lane name 'Lane 3, Brackenhow Wood', team mates Idris and Mo as faint lane edges, and an honest phrase in place of a score: 'Looked at 82 percent of the near strip', with tooltip text 'Looked at is not the same as clear'. No green ticks anywhere. If the gaze stays still for 4 s or leaves the scene, clearing pauses and the reticle softens: resting eyes are not searching. Edge: resizing keeps cells; hide-hatch state still records; rapid pointer scribbling must visibly fail to clear. Preview: a scripted gaze path of saccades and fixations clears the strip in 10 s, leaves one bracken gap, then steps. Reduced motion: steps cross-fade and hatch states switch without lift."
+    },
+    {
+      "id": "late-pin-walkback",
+      "name": "Late Pin Walkback",
+      "origin": "original",
+      "summary": "Press when you notice you have passed something; the pin walks back along your track until you let go at the spot.",
+      "description": "You always mark a rock after you have driven past it. Hold the left or right half of the pad and a pin leaves the cab and travels backwards along the route you just drove, ticking every five metres. Let go when it reaches the place. Naming it can wait until you stop.",
+      "formFactors": [
+        "car"
+      ],
+      "category": "maps-location",
+      "domains": [
+        "agriculture",
+        "automotive"
+      ],
+      "styles": [
+        "industrial",
+        "minimal"
+      ],
+      "interactions": [
+        "long-press",
+        "tap",
+        "crown",
+        "keyboard",
+        "glance"
+      ],
+      "aka": [
+        "mark a hazard behind me",
+        "retroactive pin",
+        "breadcrumb pin",
+        "field obstacle marker",
+        "drop pin late"
+      ],
+      "tags": [
+        "reaction-delay",
+        "low-glance",
+        "one-press",
+        "gloves"
+      ],
+      "sources": [
+        {
+          "title": "Map markers (InCommand knowledge article)",
+          "url": "https://portal.agleader.com/community/articles/en_US/Knowledge/7013",
+          "product": "InCommand",
+          "publisher": "Ag Leader",
+          "howUsed": "Operators press an icon on a Markers tab to map a point on the go; the marker is left at the location where the icon was pressed.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: spraying wheat at 14 km/h, a boulder slides past the window. By the time a gloved hand reaches the screen, the machine is 15 metres on, and the flag lands where the machine is instead of where the rock was. At harvest it costs a cutter bar. Hypothesis: treat lateness as normal. Let one press both start and correct the mark, with hold time as the distance, along the actual path so it works round a headland turn. It borrows from instant replay and tape rewind. Closest prior art: display map markers such as Ag Leader's, where pressing an icon places a marker at the location where you pressed; road apps that report hazards. We found no hold-to-walk-back marker. How it could fail: watching the pin walk invites a long glance, so the ticks must carry it; hold-to-measure is slow for far objects; people may expect holding to mean something else.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Marking something seen from a moving vehicle",
+        "A recorded path exists and lateness is certain",
+        "Potholes, wildlife, signage and utility surveys"
+      ],
+      "whenNotToUse": [
+        "Emergency reports where any mark at once is better",
+        "Precise placement from standstill",
+        "Targets far off the path"
+      ],
+      "a11y": "The two halves are native buttons with side names; distance is announced only on release to avoid chatter. Targets are at least 200 px high. Audio ticks after first gesture, with a visual pulse equivalent. Everything works from the keyboard. Gap: hold duration is hard for some motor impairments, so a tap followed by rotary nudges reaches the same result.",
+      "controls": [
+        {
+          "input": "Hold left or right half",
+          "does": "Drop a pin on that side and walk it back along the track"
+        },
+        {
+          "input": "Release",
+          "does": "Fix the pin"
+        },
+        {
+          "input": "Quick tap",
+          "does": "Pin with a one second reaction allowance"
+        },
+        {
+          "input": "Wheel / Up-Down",
+          "does": "Nudge the last pin by one metre for 6 seconds"
+        },
+        {
+          "input": "Q or E held",
+          "does": "Keyboard: left side, right side"
+        },
+        {
+          "input": "Escape / Undo",
+          "does": "Remove the last pin"
+        },
+        {
+          "input": "Pause vehicle, then tap a pin",
+          "does": "Say what it was: rock, wet patch, nest, drain"
+        }
+      ],
+      "simulates": "Driving is simulated along a looped field track. The rotary knob is wheel or Up and Down; the shoulder buttons Q and E stand for steering-wheel paddles.",
+      "portingNotes": "Android Automotive: only as an OEM or vetted driving-optimised surface; ISOBUS terminal softkeys in tractors. Keep a ring buffer of positions with heading at 5 Hz or better, and store antenna offset. Best mapped to a physical paddle.",
+      "tasks": [
+        "Mark the rock on the right after it has passed the cab",
+        "Mark something just before a headland turn while already in the turn",
+        "Correct a pin that landed 4 metres too far back",
+        "Stop and name the two unnamed pins"
+      ],
+      "related": [
+        "heard-there-flick",
+        "gaze-cleared-ground"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Viewport 960x540. Full-bleed field map, tilted slightly, machine heading up, with the driven swath as a wide ribbon and breadcrumbs as small ticks. The bottom 210 px is split into two huge pads, 'Left' and 'Right', each with an arrow curling backwards. Vehicle moves at 14 km/h (3.9 m/s) along a boustrophedon path 24 m wide with rounded headland turns; loop it seamlessly. Objects really pass: every 9 to 14 s a drawn boulder, wet patch or lapwing nest goes by 4 to 7 m to one side, visible for about 2 s, so testers have something true to measure against. On press the pin appears beside the cab on that side, 5.5 m off the centreline; after a 180 ms grace it moves backwards over the ground at 9 m/s, easing up to 16 m/s after 1.5 s; its position is interpolated by arc length along the recorded track and offset along the local normal, so it rounds the turn properly. Every 5 m: a tick pulse and, once audio is unlocked by the press, a soft click that lowers in pitch with distance; at 25 m steps a double click. A numeral 64 px high shows metres behind. The map zooms out smoothly so machine and pin both stay visible. Release: pin plants with a 160 ms squash, brief ground ring, 'Right, 18 m back'. If a true object lies within 3 m, snap nothing and claim nothing; the demo may show the actual error in small text only when the vehicle is paused, for testing. A tap under 180 ms uses a one second allowance, about 4 m. After release the knob nudges for 6 s, shown by a thinning ring, then control returns to nothing. Limits: 200 m of history; at the end the pin stops with a dull double pulse and 'End of track'. Holding both pads or pointercancel removes the pin; never leave a half-placed one. No text entry or categories while moving: unnamed pins collect as a count, 'Name 2 when you stop'. A Stop / Drive control on the map halts the vehicle and opens four 72 px category buttons for each pin. Scenario: paddock 'Long Acre', operator Bridie, wheat at second-node stage, run 7 of 22. Preview: hold, walk back round a curve, release, 7 s loop. Reduced motion: map recentres in steps and the pin moves in 5 m jumps. The demo carries no claim of road-safety approval."
+    },
+    {
+      "id": "release-to-go-cue",
+      "name": "Release-to-Go Cue",
+      "origin": "original",
+      "summary": "Press and hold to call standby, watch each operator answer, then let go on the exact beat to fire the cue.",
+      "description": "Standby and Go become one gesture. Pressing lights standby for every department in the cue; their answers arrive while your finger is already down. Lifting it is the Go. Sliding off the button stands everyone down, so changing your mind is always possible until the last instant.",
+      "formFactors": [
+        "panel",
+        "tablet"
+      ],
+      "category": "controls",
+      "domains": [
+        "music",
+        "video"
+      ],
+      "styles": [
+        "skeuomorphic",
+        "dense-pro"
+      ],
+      "interactions": [
+        "long-press",
+        "drag",
+        "keyboard",
+        "tap"
+      ],
+      "aka": [
+        "go button",
+        "cue light controller",
+        "hold to arm release to fire",
+        "stage manager desk",
+        "dead man trigger"
+      ],
+      "tags": [
+        "timing",
+        "two-stage",
+        "live-show",
+        "cancel-late"
+      ],
+      "sources": [
+        {
+          "title": "theatre-cue-lights",
+          "url": "https://github.com/gregrs-uk/theatre-cue-lights",
+          "product": "Theatre Cue Lights (open source)",
+          "publisher": "gregrs-uk on GitHub",
+          "howUsed": "A standby makes the remote's red light flash, the operator presses to confirm ready and it turns solid, then go switches to green.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: the lead reaches for the lamp and the stage manager must call lights, sound and a fly cue on the same breath. On a usual desk, standby and go are separate presses, and the go starts with a hand travelling toward a button. Hypothesis: a finger that is already down has no travel left, so letting go should feel closer to the action, like loosing an arrow; and a held button is a truthful picture of holding people ready. It borrows from archery, camera shutters and starting blocks. Prior art: theatre cue lights with standby, operator acknowledgement and go, including an open-source Arduino build we read; generic press-and-hold components exist in AV control. We found no cue desk using release as the go. How it could fail: a flinch, a sneeze or a phone call would fire the cue; every other button in the building works on press, so the habit may clash; long standbys tire the hand.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Exact timing matters and preparation precedes it",
+        "Other people must be ready before the action",
+        "Cancelling at the last instant must be easy"
+      ],
+      "whenNotToUse": [
+        "Emergency stops or anything that must work on first contact",
+        "Actions with no waiting phase",
+        "Life-safety moves without an independent deadman held by the operator"
+      ],
+      "a11y": "One real button with states announced as Standby called, Fly ready, All ready, Gone. Space holds and releases; a latched mode replaces the hold with two presses. Department state uses word, lamp position and shape as well as colour. Gap: speech announcements lag behind the beat, so sound cues need a headset channel.",
+      "controls": [
+        {
+          "input": "Press and hold GO",
+          "does": "Call standby for this cue"
+        },
+        {
+          "input": "Release on the button",
+          "does": "Go"
+        },
+        {
+          "input": "Slide off, then release / Escape",
+          "does": "Stand down; nothing fires"
+        },
+        {
+          "input": "Slide up to the latch while holding",
+          "does": "Keep standby without a finger; next press and release goes"
+        },
+        {
+          "input": "Hold and release Space",
+          "does": "Same as the button"
+        },
+        {
+          "input": "L",
+          "does": "Latch during a hold"
+        },
+        {
+          "input": "Up / Down",
+          "does": "Choose the next cue"
+        },
+        {
+          "input": "Backspace",
+          "does": "Step back to the previous cue after a go"
+        }
+      ],
+      "simulates": "Operators in four departments are simulated and answer after realistic delays.",
+      "portingNotes": "Use pointer up inside bounds, and treat every system cancellation as stand down. On hardware, a momentary switch with a firm break point suits it. Send standby and go over OSC or MIDI Show Control; timestamp the release on the device.",
+      "tasks": [
+        "Fire cue 47 as the ship's lamp reaches full on the stage monitor",
+        "Call standby, then change your mind without firing",
+        "Try to go before Fly has answered",
+        "Hold a long standby using the latch"
+      ],
+      "related": [
+        "blind-dose-handshake",
+        "interpreters-cup"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Viewport 1200x760, dark show-control desk, tokens for all colours. Left 380 px: cue list for the invented play 'The Salt Harbour', with LX 46 'Dawn', Cue 47 'Lamp lit' (LX 47, SND 12, FLY 3), 48 'Storm', 49 'Blackout'. Top right: a small stage monitor drawn in SVG where a keeper walks to a lamp every 14 s, giving a visible beat to hit. Centre: four department strips with twin lamps and the operator's name: LX Priya, Sound Ode, Fly Marta, Automation Kit. Bottom centre: a 240 px round GO button with a deep bevel. States: idle; pressed under 250 ms counts as an accidental touch and does nothing, saying 'Hold to call standby'; standby, where the button sinks 10 px, its rim lamp fills and the strips flash; ready, lamps solid as each answers after 300 to 1600 ms (Fly is slowest and once per session replies 'Not clear' for 3 s before clearing); all ready, the rim closes into a full ring with one soft thud pulse; go, the button springs up with overshoot (stiffness 520, damping 18), a wave runs outward along the strips in under 120 ms and the cue visibly plays on the monitor. Release early: if only LX or Sound have not answered, go is allowed and logged 'Gone, Sound had not answered'. If Fly or Automation is involved and has not answered, the release does not fire anything: the button rises dead and flat, the missing strip shakes and the text says 'Held. Fly was not clear'. This asymmetry must be obvious before release: the button top shows a closed shutter until it is safe. Slide-off: once the pointer is over 28 px outside the edge, the button drains and shows 'Stand down'; coming back re-arms. Losing window focus, pointercancel, a second touch or key repeat must never count as Go; blur stands down. Latch: drag 90 px up into a notch, lifts are then ignored, and the next press-release fires; clear padlock state. The log measures release time against the visual beat, for example 'plus 0.12 s', as information without a grade. After Go, 1.2 s lockout stops a double call, and the next cue loads. Backspace selects the previous cue but does not undo what the audience saw, and the text says so. Optional sound: a dry click only after a gesture, off by default because prompt desks are silent. Preview: hold, lamps answer one by one, release, wave; 8 s loop. Reduced motion: lamps and labels change with no wave or spring."
+    },
+    {
+      "id": "kiln-cone-bender",
+      "name": "Kiln Cone Bender",
+      "origin": "original",
+      "summary": "Pull the unfired part of a kiln schedule into shape and watch three clay cones slump to show the result it will give.",
+      "description": "What has already been fired is baked solid; only the future can be dragged. As you stretch a hold or lower a peak, three predicted cones on the shelf bend or straighten, turning time and temperature into the picture potters already trust. Nothing changes in the kiln until you commit.",
+      "formFactors": [
+        "panel",
+        "home"
+      ],
+      "category": "creation-editing",
+      "domains": [
+        "industrial",
+        "science"
+      ],
+      "styles": [
+        "industrial",
+        "skeuomorphic"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "keyboard",
+        "glance"
+      ],
+      "aka": [
+        "firing schedule editor",
+        "kiln controller",
+        "ramp hold curve",
+        "heat work preview",
+        "thermal profile editor"
+      ],
+      "tags": [
+        "live-process",
+        "what-if",
+        "irreversible-past",
+        "prediction"
+      ],
+      "sources": [
+        {
+          "title": "Increase Hold Time",
+          "url": "https://help.kilncontrol.com/knowledge/increase-hold-time",
+          "product": "TAP Kiln Control",
+          "publisher": "TAP Kiln Control",
+          "howUsed": "During a firing, the hold of a step is changed by opening the edit screen from the execute screen, or from the mobile app.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Pyrometric cone",
+          "url": "https://en.wikipedia.org/wiki/Pyrometric_cone",
+          "product": "Reference",
+          "publisher": "Wikipedia",
+          "howUsed": "Explains that cones respond to time and temperature together, lean about 8 degrees at the start, bend like a tapered cantilever, and are used in threes.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: it is 22:40, the kiln is at 1,080 degrees and running slow, and there are forty mugs inside. The controller lets you edit numbers in a segment table, but a potter thinks in cones: will six be down? Hypothesis: put the outcome they judge by next to the curve they can still change, and couple them continuously, so that ten more minutes at the top has a visible weight. The hard edge between fired and unfired should make it plain what can no longer be fixed. It borrows from witness cones and from animation curve editors. Closest prior art: touchscreen kiln controllers that let you edit a hold during a firing, as TAP does through its edit screen, and firing graphs that display progress. We did not find a draggable future curve tied to predicted cones. How it could fail: a simple heat-work formula is not the user's kiln, clay or cone pack, and a lovely picture of a bent cone could be trusted over a peephole and a real one.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Adjusting a slow process that is already under way",
+        "The result depends on accumulated exposure, not only the peak",
+        "Users have a trusted physical indicator you can draw"
+      ],
+      "whenNotToUse": [
+        "No adequate model exists for the outcome",
+        "First-time programming, where a preset is safer",
+        "Fast processes with no time for a preview"
+      ],
+      "a11y": "Each future point is a focusable control with two values, temperature and time, adjustable by arrows; cone state is spoken as 'cone 6, bent to 5 o'clock, on target'. Curves differ by line style: solid, solid thin, dashed. Gap: the relationship of the curve to three cones takes several statements to convey without sight.",
+      "controls": [
+        {
+          "input": "Drag a future point",
+          "does": "Change peak temperature and timing"
+        },
+        {
+          "input": "Drag the hold bar's end",
+          "does": "Lengthen or shorten the soak"
+        },
+        {
+          "input": "Tab, then arrows",
+          "does": "Select a point; 5 degrees or 5 minutes a step, Shift for 1"
+        },
+        {
+          "input": "Double-tap the future curve / Insert",
+          "does": "Add a point"
+        },
+        {
+          "input": "Delete",
+          "does": "Remove the selected added point"
+        },
+        {
+          "input": "Hold Fire it this way",
+          "does": "Send the edit to the kiln"
+        },
+        {
+          "input": "Escape",
+          "does": "Return to the running schedule"
+        },
+        {
+          "input": "Speed control",
+          "does": "Run the clock faster"
+        }
+      ],
+      "simulates": "Kiln temperature is simulated with element lag and a power ceiling. The clock can run faster than real time.",
+      "portingNotes": "Use SwiftUI Canvas or Compose Canvas over the controller's API. Validate limits in the controller, never in the interface alone. Send a whole new schedule atomically and keep the old one until it is acknowledged.",
+      "tasks": [
+        "Make cone 6 land on target from the present slow climb",
+        "Find two different schedules that give the same cone result",
+        "Ask for a climb the kiln cannot manage and read the warning",
+        "Discard your edit, then commit a different one"
+      ],
+      "related": [
+        "poke-match-proofer",
+        "tide-gate-threader"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Viewport 1200x760. The chart takes 820 px; time 12:00 to 04:00 across, 0 to 1,300 C up. The fired part is a thick, slightly textured line that cannot be selected; at Now, 22:40 and 1,080 C, a glowing bead sits on a hard vertical edge. Ahead, the running plan is a thin line and your edit a dashed accent line with 44 px handles. Right 340 px: the kiln shelf with cones 5, 6 and 7 leaning 8 degrees at rest, seen in the warm light of a peephole. Heat-work model: W is the integral of exp(-K(1/T - 1/1516.15)) dt with T in kelvin and K = 93,870, divided by 0.1619 hours, so W = 1 for cone 6. This K was fitted by us so that 60 C/h to 1,222 C and 150 C/h to 1,243 C give the same work, using cone 6 values quoted in a search result rather than a chart we opened, so recheck against a current manufacturer's chart before anyone relies on it. Reference results: 80 C/h to 1,222 C gives 0.76; with a 10 minute hold 1.19; with 25 minutes 1.84; 80 C/h to 1,240 C with 15 minutes gives 3.0, badly over. For cones 5 and 7 divide W by 0.5 and 1.8 respectively (our rough spacing) and label the panel 'Estimate'. Bend angle: 8 degrees up to W 0.45, easing to 90 at W 1.05, then slumping flat along the shelf by 2.0. Draw each cone as a tapered cantilever whose curvature is concentrated in the lower-middle, tip touching the shelf at 90 degrees. Cones follow edits with viscous lag (critically damped, 350 ms) so they feel like softening glass, never springy. On target reads 'Cone 6 touching, cone 7 just leaning'. Kiln limits: maximum climb falls linearly from 220 C/h at 600 C to 90 C/h at 1,250 C because the elements are old. An edit steeper than this is not blocked; a second line shows what the kiln would really do and the cones follow that line, with 'Elements cannot climb this fast, expect 01:25'. Handles cannot cross Now, and pushing against it compresses and resists at a third of finger speed. The clock runs at 60x by default in the demo, with 1x, 60x and pause; as Now overtakes an edited handle it bakes into the solid line, and an uncommitted edit that has gone stale is rebased with a clear note. Commit is a 700 ms hold; undo is offered as 'Return to previous plan' while the peak is still ahead. After peak, show cooling and final cone positions against the estimate. Scenario: glaze firing 31 at the fictional Fennel Yard Studio, 40 celadon mugs, elements at 71 percent of their life. Preview: the hold bar stretches by 10 minutes and cone 6 slowly bows to the shelf, 9 s loop. Reduced motion: cones step to state."
+    },
+    {
+      "id": "interpreters-cup",
+      "name": "Interpreter's Cup",
+      "origin": "original",
+      "summary": "A cup on the witness's screen fills as they speak, so they stop before the interpreter has more than they can carry.",
+      "description": "Every word adds to the cup, and names, numbers and dates pour in faster because they are harder to hold. Near the brim it asks the speaker to finish the thought. As the interpreter speaks it drains. It never cuts anybody off; it makes an invisible limit visible to the person who can respect it.",
+      "formFactors": [
+        "tablet",
+        "kiosk"
+      ],
+      "category": "communication",
+      "domains": [
+        "legal",
+        "accessibility",
+        "government"
+      ],
+      "styles": [
+        "minimal",
+        "organic"
+      ],
+      "interactions": [
+        "voice",
+        "long-press",
+        "tap",
+        "keyboard",
+        "glance"
+      ],
+      "aka": [
+        "consecutive interpreting pacer",
+        "speaking turn meter",
+        "pause cue for speakers",
+        "segment length indicator"
+      ],
+      "tags": [
+        "turn-taking",
+        "cognitive-load",
+        "ambient",
+        "calm"
+      ],
+      "sources": [],
+      "inspiration": "Moment: a witness finally tells the difficult part and goes on for ninety seconds. The interpreter must break in or drop a detail, and either can harm the testimony. Today it depends on a hand signal and on a nervous person noticing it. Hypothesis: speakers would pace themselves if they could see the load they are placing on another person, and a cup says 'this is finite and shared' more kindly than a countdown that says 'hurry up'. Weighting numbers and names teaches why. It borrows from audio level meters and pouring for a guest. Prior art: verbal instructions and gestures; court guidance in search results mentions an interpreter asking for a moment, but those pages would not open for us, so we cite no source. We found no speaker-facing load display. How it could fail: a rising level may pressure a distressed witness or break their flow; people may look at the cup instead of the court; automatic word weighting is a crude stand-in for memory and will be worse for some languages.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Consecutive interpreting in courts, clinics and interviews",
+        "One person cannot feel the limit they impose on another",
+        "Dictation or relay with a human in the middle"
+      ],
+      "whenNotToUse": [
+        "Simultaneous interpreting",
+        "A person in acute distress, where the interpreter should manage it by hand",
+        "As a time limit or for judging the speaker"
+      ],
+      "a11y": "The state is available as text in three calm steps: Go on, Finish this thought, Pause for Leila. Announcements are off by default because speaking over a witness is worse than silence. Fill height, wording and surface shape all change, not only colour. Gap: a speaker who cannot see the screen still needs a gesture or a touch signal.",
+      "controls": [
+        {
+          "input": "Hold the speaker mic / Space",
+          "does": "Speaker talks; the cup fills"
+        },
+        {
+          "input": "Hold the interpreter mic / Enter",
+          "does": "Interpreter talks; the cup drains"
+        },
+        {
+          "input": "P",
+          "does": "Interpreter asks for a pause now"
+        },
+        {
+          "input": "Up / Down, or drag the rim mark",
+          "does": "Set how much this interpreter wants to carry"
+        },
+        {
+          "input": "U",
+          "does": "Interpreter: I lost the end; asks for the last part again"
+        },
+        {
+          "input": "Voice input",
+          "does": "Any spoken text fills the cup by its content"
+        }
+      ],
+      "simulates": "Holding a mic plays scripted testimony word by word. Text sent through hf.on('voice') is weighed the same way.",
+      "portingNotes": "Use on-device speech recognition and keep only word weights, never a transcript, unless the court orders one. Speaker labels can come from two microphones instead of diarisation. Let the interpreter control capacity from a phone or foot pedal.",
+      "tasks": [
+        "As the witness, stop at a natural point before the brim",
+        "Say a sentence full of dates and see how it differs from plain talk",
+        "As the interpreter, lower the capacity after an hour of work",
+        "Overfill the cup and recover the lost end"
+      ],
+      "related": [
+        "blind-dose-handshake",
+        "release-to-go-cue"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Viewport 1024x768, standing on the ledge of a witness box. The cup fills the centre, a wide, plain vessel about 380 px across and 420 px tall, drawn in line and wash, with a liquid surface simulated as a row of 48 springs. Words fall as small drops: plain words 1 unit, names 2, numbers 3, dates 4; function words 0.4. Default capacity is 34 units with a rim mark the interpreter can lower to 18 or raise to 50. The level rises with a 160 ms lag so it flows rather than ticks; heavier words make a larger ripple. Three states and no alarm: below 70 percent the screen says nothing beyond the speaker's name; from 70 percent the surface curves up like a full glass and 'Finish this thought' fades in over 600 ms; at 100 percent it reads 'Pause for Leila'. Past the brim, liquid slips quietly down the outside, and the amount spilled is kept as 'the end was lost' for the interpreter; the speaker is never beeped at, flashed or interrupted. Interpreter speaking drains at about the scripted speech rate and ends with a settled surface and 'Go on when you are ready'. If both hold at once, the level freezes and shows 'One at a time'. Silence for 2.5 s with something in the cup, and no interpreter speech yet, changes nothing: thinking is allowed. The bottom 120 px strip belongs to the interpreter and faces the same way for the demo: two 72 px mic buttons, Pause, Lost the end, and carry amount. No transcript appears on the public side, and none is stored; the strip can show the spilled words only for 6 s after an overflow. Script, original and undramatic: 'I closed the bakery at ten past nine, on the fourteenth of March. A grey van was outside number 26. Mr Halloran was sitting in it with the lights off. I went back in for my keys and when I came out it was gone.' The interpreter's version can be shown as neutral syllable drops and need not be fake foreign text. A second script segment is plain talk without numbers, for contrast. Reset between questions occurs when counsel taps 'Next question'. Edge: very fast text from voice input queues drops at up to 12 a second; empty voice text is ignored; capacity lowered beneath the current level goes straight to Pause without a spill. Preview: fills to the brim, the prompt fades in, drains, 10 s loop. Reduced motion: flat level bar inside the cup with no ripples or drops."
+    },
+    {
+      "id": "tide-gate-threader",
+      "name": "Tide Gate Threader",
+      "origin": "original",
+      "summary": "Slide a passage line through the day's tide gates, bridge lifts and lock times, and feel where it snags and waits.",
+      "description": "The voyage is a thread from harbour to harbour, crossing horizontal bars that open only at certain times. Slide departure and the thread runs clear through openings or catches on a closed bar, goes flat while you wait, then carries on. The good departures are found by feel, and so are the pointless early starts.",
+      "formFactors": [
+        "foldable",
+        "tablet"
+      ],
+      "category": "time-scheduling",
+      "domains": [
+        "marine",
+        "travel"
+      ],
+      "styles": [
+        "swiss",
+        "paper"
+      ],
+      "interactions": [
+        "drag",
+        "pinch",
+        "keyboard",
+        "crown"
+      ],
+      "aka": [
+        "passage planner",
+        "time-distance diagram",
+        "string chart scheduler",
+        "departure window finder",
+        "tidal gate planner"
+      ],
+      "tags": [
+        "constraints",
+        "what-if",
+        "detents",
+        "dual-pane"
+      ],
+      "sources": [
+        {
+          "title": "How to use the Departure Scheduler",
+          "url": "https://help.savvy-navvy.com/en/article/how-to-use-the-departure-scheduler-i15281/",
+          "product": "savvy navvy",
+          "publisher": "savvy navvy",
+          "howUsed": "Compares route bars for departures at 30 minute steps, showing duration, wind and time against tide; tapping one replots the route.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Tidal Harbours",
+          "url": "https://apps.apple.com/app/id6799664370",
+          "product": "Tidal Harbours",
+          "publisher": "App Store listing",
+          "howUsed": "Lists opening windows for harbours with a lock, gate or sill, with alarms and draught-based sill access.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "The Trains Visualization",
+          "url": "https://github.com/mbtaviz/mbtaviz.github.io/wiki/The-Trains-Visualization",
+          "product": "Visualizing MBTA Data",
+          "publisher": "mbtaviz",
+          "howUsed": "Uses a Marey time-distance diagram linked by hover to a map to show where every train is at a moment.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Moment: the evening before a coastal passage, with a tide table, a bridge timetable, a lock office number and a pencil. Each constraint is easy; the combination is not, and moving departure by twenty minutes means doing it all again. Hypothesis: a time-distance line makes the whole chain visible, and letting it physically snag turns constraint solving into threading a needle. Waiting should look like waiting: a flat length of thread. It borrows from Marey-style railway charts, which normally display services rather than let you push one against its obstacles. Closest prior art: savvy navvy's Departure Scheduler compares route bars at 30 minute departures, and Tidal Harbours lists access windows per harbour. We found neither a draggable passage thread nor visible snagging. How it could fail: time-distance charts puzzle many people at first; a satisfying clean run may hide thin margins; forecast speed is never real speed. It is not for navigation.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "A chain of timed openings must be met in order",
+        "Shifting the start changes everything downstream",
+        "Deliveries, tours, or theatre changeovers with fixed windows"
+      ],
+      "whenNotToUse": [
+        "One constraint only, where a list of times is quicker",
+        "Order of stops is still undecided",
+        "Live navigation"
+      ],
+      "a11y": "Departure and speed are sliders with full value text: 'Leave 08:10, arrive 13:18, no waiting, tightest margin Merle Narrows 3 minutes'. The lower pane is a real table of gates. Open, tight and closed use pattern and words as well as colour. Gap: finding clean runs by ear is slow, so a Next clean run button provides the same discovery.",
+      "controls": [
+        {
+          "input": "Drag the thread",
+          "does": "Move departure; it catches lightly at clean runs"
+        },
+        {
+          "input": "Drag the slope handle / Up-Down",
+          "does": "Change boat speed by a quarter knot"
+        },
+        {
+          "input": "Left / Right",
+          "does": "Departure by 5 minutes; Shift for 1"
+        },
+        {
+          "input": "Tap a gate row",
+          "does": "Zoom to that gate and its margin"
+        },
+        {
+          "input": "N",
+          "does": "Jump to the next clean run"
+        },
+        {
+          "input": "Pinch / wheel",
+          "does": "Zoom time"
+        },
+        {
+          "input": "Pin",
+          "does": "Keep this plan as a ghost to compare"
+        },
+        {
+          "input": "Escape",
+          "does": "Clear zoom"
+        }
+      ],
+      "simulates": "The fold is a fixed split at half height: the thread above, the figures and controls below.",
+      "portingNotes": "Use Jetpack WindowManager for the fold posture and put the drag surface on one side of the hinge. Fetch tide data from an official source and show its age. On iPadOS use a Canvas with UIKit pan and selection feedback at detents.",
+      "tasks": [
+        "Find a departure that reaches Port Ennis with no waiting",
+        "See how much earlier you arrive by leaving at 05:30 than at 07:00",
+        "Slow to 5 knots and find what breaks",
+        "Pin one plan and compare it with another"
+      ],
+      "related": [
+        "kiln-cone-bender"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Viewport 720x800 with the fold at y 400. Upper pane: time runs across from 04:00 to 20:00, distance runs downward from Saltry to Port Ennis, 28.2 nautical miles. Four gates cross it as bars with gaps where they open: Saltry marina sill at 0.4 nm, open 04:40 to 09:00 and 17:06 to 21:24; Corran swing bridge at 9.5 nm, 15 minute lifts at 07:00, 08:00, 09:30, 10:30, 11:30, 12:30, 14:00, 15:00 and 16:00; Merle Narrows at 17.0 nm, slack window 09:45 to 11:00 and 15:54 to 17:12; Ennis lock at 27.5 nm, 11:30 to 14:30. Integrate position with boat speed plus stream of 1.2 sin(2 pi (t - 4.5) / 12.4) knots, t in hours, step 30 s, so the thread curves gently. At a closed bar the thread runs flat until the next opening, then continues; if none remains that day it ends in a frayed stop: 'Lock shut until tomorrow'. We ran these numbers. At 5.5 knots, of the ten-minute departures from 04:30 to 09:00 only 08:10 runs clean, arriving about 13:18; 05:30 arrives about 11:49 and 06:40 also about 11:49, so seventy more minutes in bed cost nothing; 08:20 misses the narrows and then the lock. At 6 knots 08:10 and 08:20 are clean; at 5 knots there is no clean run in that range. Recompute these in the build and trust the code over this note. Feel: the thread follows the finger one to one, but its body lags on a 200 ms spring so it seems to have weight. Hitting a closed bar gives a 3 px pluck at the knot and a small vibration along the thread lasting 180 ms. At clean runs a detent holds for 10 px of travel and the thread goes taut and slightly brighter. Margins under 10 minutes mark the gap edge with hatch and 'tight, 3 min' (Merle Narrows on the 08:10 departure); a clean run that is tight must say tight, not perfect. Waiting time appears on the flat length: 'wait 31 min at Merle Narrows'. Lower pane: large departure and arrival times, speed stepper from 3.5 to 7 knots, a table of four gates with arrival, state and margin, plus Pin and Next clean run. Pinned ghost shows as a thin dotted thread with the difference in words: 'Leaves 1 h 10 later, arrives at the same time'. A plus or minus 10 percent speed fan can be toggled to show whether margins survive a slow day. Edge: dragging before the sill opens leaves you waiting in the marina; the drag clamps at chart ends with rubber banding. Scenario: yacht Wren, two aboard, Saturday, invented coast. Small permanent line: 'Planning sketch. Check official times.' Preview: departure slides from 07:00 to 08:10, snagging and then running clear, 8 s loop. Reduced motion: no spring or pluck, knots appear at once."
+    }
+  ]
+}

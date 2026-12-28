@@ -1,0 +1,688 @@
+{
+  "territory": "health-fitness",
+  "candidates": [
+    {
+      "id": "stroke-force-curve",
+      "name": "Stroke Force Curve",
+      "origin": "sourced",
+      "inspiration": "",
+      "related": [],
+      "created": "2026-12-28",
+      "summary": "Pull a rowing stroke and see its force drawn as a curve over your last one, so you can smooth out the bumps.",
+      "description": "Each pull plots force against drive time in the lower half of the monitor, with the previous stroke kept as a dotted ghost. A well-sequenced stroke (legs, then back, then arms) makes one broad arch; a gap between body segments shows up as a dip. It works because the correction arrives before the next stroke starts, and the only goal is a shape.",
+      "formFactors": [
+        "panel",
+        "phone"
+      ],
+      "category": "data-viz",
+      "domains": [
+        "fitness",
+        "sports"
+      ],
+      "styles": [
+        "dense-pro",
+        "industrial"
+      ],
+      "interactions": [
+        "drag",
+        "keyboard",
+        "tap"
+      ],
+      "aka": [
+        "force curve",
+        "power curve display",
+        "rowing technique graph",
+        "drive profile",
+        "stroke trace",
+        "biofeedback graph"
+      ],
+      "tags": [
+        "realtime-feedback",
+        "ghost-comparison",
+        "technique-coaching",
+        "rhythm",
+        "glanceable",
+        "rowing"
+      ],
+      "viewport": {
+        "w": 640,
+        "h": 720
+      },
+      "sources": [
+        {
+          "title": "How To Use Your PM5",
+          "url": "https://www.concept2.com/support/monitors/pm5/how-to-use",
+          "product": "Performance Monitor 5 (PM5)",
+          "publisher": "Concept2",
+          "howUsed": "The rowing machine monitor keeps workout data in the top half and redraws the force curve for each stroke in the bottom half. The guidance is to aim for a broad arch with no sharp peaks or wobbles, and to change the shape by altering the timing and emphasis of legs, back and arms.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "ErgData Feature: Enhanced Force Curve",
+          "url": "https://www.concept2.com/blog/ergdata-feature-enhanced-force-curve",
+          "product": "ErgData",
+          "publisher": "Concept2",
+          "howUsed": "The companion app draws the latest stroke as a solid line over the previous stroke as a dotted line. It can plot against drive time or drive length, and tapping one of three boxes under the curve picks a metric such as peak force, peak position, drive length, work or average force.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Live Rowing: The Force Curve Screen",
+          "url": "https://rowhero.freshdesk.com/support/solutions/articles/48001254703-the-force-curve-screen",
+          "product": "RowHero",
+          "publisher": "RowHero",
+          "howUsed": "Compares the actual curve with a dashed version that has no concave sections, turns the difference into a 0 to 10 smoothness score, marks peak force position against a target range, and counts a streak of strokes that meet both.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Planned: the rowing handle becomes a drag rail or three keys, the ghost stroke and tappable metrics come from the companion app, and the smoothness score and streak come from a third-party app. All are combined on one monitor screen. Force numbers are simulated.",
+      "whenToUse": [
+        "A repeated physical movement where the shape of the effort matters more than its total",
+        "Feedback must arrive between repetitions, a second or two apart",
+        "Coaching consistency: the last attempt is the best reference for the next one"
+      ],
+      "whenNotToUse": [
+        "Movements with no clear start and end to each repetition",
+        "Beginners who first need one instruction, not a graph to interpret",
+        "When only the total matters: a single number is quicker to read"
+      ],
+      "a11y": "Plan: every stroke also yields a short text verdict in a polite live region (for example, peak at 34 percent, dip between legs and back). Solid versus dotted line, not colour alone, separates current and previous. Known gap to record: fast stroke rates would flood a screen reader, so announcements need throttling.",
+      "controls": [
+        {
+          "input": "Drag the handle along the rail",
+          "does": "Pull a stroke; how smoothly and quickly you drag shapes the curve"
+        },
+        {
+          "input": "J, K, L (hold in sequence)",
+          "does": "Legs, back and arms; overlap them to avoid dips"
+        },
+        {
+          "input": "Tap a metric box or press 1, 2, 3",
+          "does": "Cycle that box through peak force, peak position, work, average force, drive time"
+        },
+        {
+          "input": "T",
+          "does": "Switch between force over time and force over drive length"
+        },
+        {
+          "input": "R",
+          "does": "Clear the strokes and start again"
+        }
+      ],
+      "simulates": "The rowing handle and flywheel sensor. Pointer drag speed relative to a simulated flywheel produces force; three keys stand in for legs, back and arms.",
+      "portingNotes": "Native: SwiftUI Canvas or Compose Canvas fed by a Bluetooth fitness-machine or vendor characteristic stream. Buffer one stroke, then swap current to ghost at the catch of the next. Keep the y scale stable across strokes; only grow it, never rescale per stroke, or strokes cannot be compared.",
+      "tasks": [
+        "Pull five strokes and get one with no visible dip",
+        "Produce a deliberate double-humped curve, then fix it on the next stroke",
+        "Move the peak earlier in the drive without lowering peak force much",
+        "Change one of the boxes under the curve to show peak position"
+      ],
+      "buildNotes": "Scenario: fictional monitor 'Tidewater M4', a 5,000 m steady piece by a masters rower, 2,140 m to go, pace 2:11.4 per 500 m, 22 strokes per minute. Layout: top half holds four large numerals (time, metres left, pace, rate); bottom half is the graph with three metric boxes under it and a drag rail along the bottom edge with a wooden-looking handle and a 'catch' stop at the left. Physics: keep a flywheel speed that decays on recovery. While dragging right, force = k * max(0, handle speed - flywheel speed) plus a small inertia term, low-passed at about 40 ms so mouse jitter does not look like bad technique but a genuine hesitation does. Any forward drag past about 25 percent of the rail counts as a stroke; shorter ones are ignored with a faint 'short stroke' note. The curve must grow live under the finger, not appear afterwards. At release, or the end of the rail, freeze it, fill beneath it very lightly, and mark the peak with a thin vertical line. Returning the handle left is the recovery and draws nothing; an elastic auto-return of about 900 ms suits the 1:2 drive to recovery rhythm, and grabbing it early is allowed. On the next catch the solid line becomes the dotted ghost. Keyboard: J (legs) contributes a tall early bump, K (back) a medium one, L (arms) a small late one, weighted about 60/30/10; each is a smooth bell started by keydown and sustained up to a cap while held. Gaps between them give visible dips, good overlap merges them into one arch. Smoothness = area of the curve divided by the area under its concave hull, on a 0 to 10 scale; draw the hull as a thin dashed line only after the stroke. Call 9.5 and above 'smooth' and count a streak; one bad stroke ends the streak with no scolding. Suggest one plain cue at a time, chosen by the largest dip: 'Dip after the legs: swing the back sooner', 'Peak very early: ease the catch'. Keep the time axis at 0 to 1.2 s and let the curve end where it ends. Edge cases: a stroke with zero force, a very slow drag, pointer leaving the rail (use pointer capture), rate shown as dashes after 6 s idle, pace drifting slower while idle. Preview: loop four strokes that start double-humped and gradually become one arch. Feel: weight. The handle should feel slightly heavier when the flywheel is slow and lighter when it spins; a soft whoosh is optional and off until switched on."
+    },
+    {
+      "id": "cpr-compression-coach",
+      "name": "CPR Compression Coach",
+      "origin": "sourced",
+      "inspiration": "",
+      "related": [],
+      "created": "2026-12-28",
+      "summary": "Press a steady rhythm and keep the diamond full: live depth, rate and release coaching for chest compressions.",
+      "description": "Every compression updates depth, rate and a release bar, and a single diamond fills from the inside only while depth and rate are both on target. Stop, and the diamond drains; after three seconds an idle timer starts counting. One shape answers 'am I doing this right?' so the numbers are needed only to find out why not.",
+      "formFactors": [
+        "panel"
+      ],
+      "category": "feedback-status",
+      "domains": [
+        "health",
+        "emergency"
+      ],
+      "styles": [
+        "hud",
+        "industrial"
+      ],
+      "interactions": [
+        "tap",
+        "keyboard",
+        "glance"
+      ],
+      "aka": [
+        "CPR feedback",
+        "perfusion performance indicator",
+        "compression quality meter",
+        "CPR dashboard",
+        "rhythm coach",
+        "two-condition fill gauge"
+      ],
+      "tags": [
+        "realtime-feedback",
+        "high-stress",
+        "rhythm",
+        "composite-indicator",
+        "decay",
+        "medical-device",
+        "training-simulation"
+      ],
+      "viewport": {
+        "w": 960,
+        "h": 640
+      },
+      "sources": [
+        {
+          "title": "CPR Dashboard",
+          "url": "https://www.zoll.com/en-us/about/medical-technology/cpr-dashboard",
+          "product": "CPR Dashboard on R Series and X Series defibrillators",
+          "publisher": "ZOLL Medical",
+          "howUsed": "A sensor in the electrodes measures each chest compression. The defibrillator shows numeric depth and rate that turn yellow when off guideline, a release bar that is full when the rescuer comes right off the chest, a diamond to be kept full, and an idle timer that starts after 3 seconds without compressions. The diamond empties quickly during a pause.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "ZOLL Propaq MD Rev C User Manual, page 226",
+          "url": "https://www.manualsdir.com/manuals/355919/zoll-propaq-md-rev-c.html?page=226",
+          "product": "Propaq MD monitor/defibrillator",
+          "publisher": "ZOLL Medical (manual hosted by manualsdir.com)",
+          "howUsed": "Describes the diamond starting as an outline, filling from the inside as compressions begin and filling fully only when depth and rate targets are met together. It also describes dashes when there is no signal, a release bar that fills only partly after a slow release, and an occasional prompt to release fully.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Planned: a press on the page replaces the sensor pad, with press length standing in for depth. Targets use a two-sided range (100 to 120 per minute, 2.0 to 2.4 in) where the documented manual gives minimum thresholds. The layout is original. A practice simulation, not a medical device or a training substitute.",
+      "whenToUse": [
+        "Two or more conditions must be right at once and the person cannot read several numbers",
+        "Physical, rhythmic work under stress with eyes mostly elsewhere",
+        "The cost of pausing should be visible, not just the quality of the action"
+      ],
+      "whenNotToUse": [
+        "Conditions that should be judged separately: a merged shape hides which one failed",
+        "Slow processes, where a draining shape creates false urgency",
+        "As the only feedback for people who cannot see the screen; add sound or haptics"
+      ],
+      "a11y": "Plan: state is shown by fill level, words and arrows as well as colour. A live region gives short, throttled cues ('push faster'). Metronome audio is opt-in. Known gap to record: the core task is timing-based, so an easier range or slower practice mode is needed for some motor impairments.",
+      "controls": [
+        {
+          "input": "Press and hold the chest pad, or Space",
+          "does": "Push down; a longer hold goes deeper"
+        },
+        {
+          "input": "Release",
+          "does": "Let the chest recoil; the release bar fills if you come fully off"
+        },
+        {
+          "input": "M",
+          "does": "Turn the metronome (visual pulse, plus click after consent) on or off"
+        },
+        {
+          "input": "U",
+          "does": "Switch depth between inches and centimetres"
+        },
+        {
+          "input": "R",
+          "does": "Reset the session and show the summary"
+        }
+      ],
+      "simulates": "The accelerometer pad under the rescuer's hands. Press duration maps to compression depth and release duration to chest recoil.",
+      "portingNotes": "Native: drive the diamond from a smoothed quality value updated every compression, not every frame of raw sensor data, and animate the decay on a clock. On phones or watches, CoreMotion or Android SensorManager can estimate rate reasonably, depth poorly. Pair with haptics at the target tempo.",
+      "tasks": [
+        "Fill the diamond completely and hold it full for ten seconds",
+        "Go too fast on purpose and find out from the screen what is wrong",
+        "Pause until the idle timer appears, then recover",
+        "Get the release bar to show a partial release, then correct it"
+      ],
+      "buildNotes": "Scenario: fictional device 'Meridian R2' in practice mode, manikin station 3, cycle 2 of 5, with a scrolling ECG strip showing compression artefact that follows the user's own presses. Layout: a large diamond in the centre, depth on its left and rate on its right in very large numerals with units, a vertical release bar beside depth, the ECG strip on top, a wide press pad at the bottom (at least 120 px high, the full width) drawn as a sternum pad that visibly sinks. Model: on press, depth eases toward 2.8 in with a time constant of about 130 ms, so a hold of 170 to 230 ms lands within 2.0 to 2.4 in; the pad and a small depth trace follow in real time. On release it springs back in about 180 ms; if the next press starts before the chest is back to under 0.25 in, the release bar fills only partly and 'Release fully' appears. Tune these constants by actually playing: 110 per minute is one press every 545 ms and must feel natural with the space bar and with a finger. Rate = median of the last four intervals, blank as dashes until three compressions exist. Quality = product of a depth score and a rate score, each 1 in range and falling smoothly outside; the diamond level moves toward quality with about four compressions of smoothing, so it takes roughly three seconds of good work to fill. It fills outwards from the centre as a growing inner diamond, and the outline always stays. On stopping, start draining at once and reach empty in about 3 s; at 3 s swap in the idle timer counting from 0:03 in the warning colour. The first good press hides the timer. Only one cue at a time in this order: release fully, push deeper, ease off, faster, slower, and hold a cue for at least 1.5 s so it can be read. When everything is right say nothing except a quiet 'Good compressions'; silence is part of the feel. Numerals go from good to warn colour plus an up or down arrow showing the direction to correct. After 30 compressions show a slim counter prompt (30:2 cycle) without stopping the session. Reset shows a summary: percent of time full, average rate, longest pause. Ignore key auto-repeat. If the window loses focus mid-press, treat it as a release. Reduced motion: change fill in steps. Preview: self-run at 108 per minute, fill, pause for four seconds so it drains and the timer shows, then resume. Do not present the numbers as medical advice; label the screen 'Practice'."
+    },
+    {
+      "id": "insulin-dose-calculator",
+      "name": "Explained Dose Calculator",
+      "origin": "sourced",
+      "inspiration": "",
+      "related": [],
+      "created": "2026-12-28",
+      "summary": "Enter carbs and glucose, see exactly why a dose is suggested, override it, then confirm, start and cancel delivery.",
+      "description": "Carbs and a sensor reading feed a suggested insulin dose that recalculates as you type. A breakdown sheet itemises meal, correction, insulin already active and your own change. Delivery takes a separate review screen and a Start button, then locks the app behind a progress bar with Cancel, because the action cannot be undone, only stopped.",
+      "formFactors": [
+        "phone"
+      ],
+      "category": "input",
+      "domains": [
+        "health"
+      ],
+      "styles": [
+        "native-ios",
+        "minimal"
+      ],
+      "interactions": [
+        "tap",
+        "type",
+        "keyboard"
+      ],
+      "aka": [
+        "bolus calculator",
+        "insulin dose calculator",
+        "explainable recommendation",
+        "smart bolus",
+        "review and start",
+        "insulin on board"
+      ],
+      "tags": [
+        "safety-critical",
+        "explainable",
+        "override",
+        "two-step-confirm",
+        "cancelable-progress",
+        "expiring-input",
+        "number-pad"
+      ],
+      "sources": [
+        {
+          "title": "Omnipod 5 Automated Insulin Delivery System Technical User Guide for iPhone, chapters 16 to 18",
+          "url": "https://www.omnipod.com/sites/default/files/Omnipod-5_iPhone-Technical-User-Guide_US_English.pdf",
+          "product": "Omnipod 5 App with SmartBolus Calculator",
+          "publisher": "Insulet Corporation",
+          "howUsed": "The phone app that controls a wearable insulin pump suggests a dose from carbs, glucose, trend and insulin on board. Tapping Calculations breaks the total into meal, correction, active-insulin adjustment and the user's own adjustment. The user taps Confirm, reviews, then taps Start. An immediate dose shows a progress bar, blocks other navigation and can be cancelled after a Yes confirmation. Entries go stale after 5 minutes, and doses above a maximum setting are not delivered.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Planned: delivery time is compressed to seconds, there is a single therapy profile, and the trend adjustment uses a simple fixed amount because the source does not publish its size. Extended doses, custom foods and pump modes are left out. A fictional interface demo, never to be used for dosing.",
+      "whenToUse": [
+        "A system recommends a number that a person must own and may override",
+        "The action is physical or irreversible and can only be interrupted",
+        "Inputs go out of date and acting on old ones would be harmful"
+      ],
+      "whenNotToUse": [
+        "Low-risk, easily undone actions: the review step is only friction",
+        "When you cannot explain the suggestion; a breakdown that does not add up destroys trust",
+        "As a real medical tool without clinical validation and regulatory clearance"
+      ],
+      "a11y": "Plan: a labelled number pad that also accepts typed digits, a live region for the changed total, a progress bar with a value text in units, focus moved into the sheet and back, Cancel always reachable and never last in a long tab order. Known gap to record: frequent recalculation can be noisy in screen readers.",
+      "controls": [
+        {
+          "input": "Tap Carbs, then the number pad or digit keys",
+          "does": "Enter grams of carbohydrate"
+        },
+        {
+          "input": "Tap Use sensor",
+          "does": "Bring in the current glucose value and trend"
+        },
+        {
+          "input": "Tap Calculations",
+          "does": "Open the itemised breakdown"
+        },
+        {
+          "input": "Tap the total",
+          "does": "Override the suggested dose"
+        },
+        {
+          "input": "Confirm, then Start",
+          "does": "Review, then begin delivery"
+        },
+        {
+          "input": "Cancel, then Yes / Escape",
+          "does": "Stop delivery and see how much was given"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Native: SwiftUI sheet with detents or Compose ModalBottomSheet for the breakdown, decimal arithmetic (never binary floats) for units, a monotonic clock for expiry. Delivery state must come from the pump, not a local timer, and be restored on relaunch. Consider biometric confirmation for Start.",
+      "tasks": [
+        "Get a suggested dose for 62 g of carbs using the sensor reading",
+        "Work out why the total is not simply carbs divided by the ratio",
+        "Lower the dose by half a unit, deliver it, then cancel midway and find how much was delivered",
+        "Try to deliver more than the maximum and see what happens"
+      ],
+      "buildNotes": "Scenario: fictional app 'Harbor' paired with a pump patch; the user is about to eat lentil soup and bread. Settings: target 110 mg/dL, correction factor 50, insulin-to-carb ratio 10 g per unit, maximum dose 10 U, insulin duration 4 h. Current: sensor 186 mg/dL rising slowly (an arrow angled up plus the words 'rising'), 0.90 U active from a meal dose 2 h 10 min ago. Maths as the source describes it: preliminary correction = (glucose - target) / factor = 1.52; meal = carbs / ratio = 6.20; active meal insulin comes off the correction only and never off the meal dose: 1.52 - 0.90 = 0.62; any active correction insulin left over may come off the meal part. Add a fictional trend adjustment (+0.30 rising, 0 steady, -0.30 falling). Round the final total DOWN to 0.05: 7.12 becomes 7.10. With carbs only and no glucose, active insulin is not subtracted, and the breakdown must say so. Glucose below 70 or shown as HIGH disables the calculator and explains why. All integer arithmetic in hundredths. Screens: (1) home with a glucose value, short 3-hour trend, active insulin and a large Dose button; (2) calculator with Carbs field, Glucose field with a 'Use sensor' button, large total with a small 'Adjusted for 0.90 U active' line, a Calculations link and Confirm; (3) breakdown sheet whose rows visibly sum, with a rounding row so nothing is unexplained; (4) review with Start; (5) delivery: progress bar, '3.45 of 7.10 U', only Cancel available. Deliver in 0.05 U ticks at about 12 s for the full dose. Cancel asks 'Stop delivery?' with Yes and Keep going while delivery CONTINUES behind the question, so the count keeps rising; Yes then reports the exact amount given and logs it, and active insulin increases by that amount. Override: tapping the total opens the pad; the sheet then shows a 'Your change -0.50 U' row and the total carries a 'changed by you' tag with a one-tap return to the suggestion. If carbs change after an override, drop the override and say so. Above 10 U: the total is capped, with a plain message and no scolding. Expiry: entries last 5 minutes; compress to 90 s in the demo with a quiet 'values from just now' note, then replace the button with 'Values expired, Continue' which clears them. Feel: the total rolls to its new value in about 200 ms and never lags the keypad; Confirm and Start are different colours and in slightly different places so a double tap cannot run through both; Start ignores presses for the first 400 ms. Preview: loop typing 62, Use sensor, open the breakdown, close it. Never show real brand or drug names, and put a small 'Demo, not for treatment' line in the home footer."
+    },
+    {
+      "id": "muscle-recovery-map",
+      "name": "Muscle Recovery Map",
+      "origin": "sourced",
+      "inspiration": "",
+      "related": [],
+      "created": "2026-12-28",
+      "summary": "Tap muscles on a front-and-back body figure to see what is recovered, what is tired and when it will be ready.",
+      "description": "A body silhouette is shaded muscle by muscle from logged workouts: dark means recently trained, light means nearly or fully recovered. Tapping a muscle opens its recovery percentage, time until ready and the sets that tired it. Because lifts map to several muscles, one logged exercise shades the whole chain at once.",
+      "formFactors": [
+        "phone",
+        "tablet"
+      ],
+      "category": "data-viz",
+      "domains": [
+        "fitness",
+        "health"
+      ],
+      "styles": [
+        "minimal",
+        "dense-pro"
+      ],
+      "interactions": [
+        "tap",
+        "swipe",
+        "drag",
+        "keyboard"
+      ],
+      "aka": [
+        "body heat map",
+        "muscle heatmap",
+        "body map",
+        "anatomical selector",
+        "fatigue map",
+        "recovery chart"
+      ],
+      "tags": [
+        "body-map",
+        "heatmap",
+        "svg-regions",
+        "time-scrub",
+        "direct-manipulation",
+        "front-back-flip",
+        "workout-planning"
+      ],
+      "sources": [
+        {
+          "title": "Muscle Recovery Tracker: Know What's Ready to Train",
+          "url": "https://www.jefit.com/features/muscle-recovery",
+          "product": "JEFIT Muscle Recovery chart",
+          "publisher": "JEFIT",
+          "howUsed": "A full-body map in the workout-logging app shades each muscle dark when recently trained and light when recovered, with a recovery rate and recovery time for each. It is calculated from how hard and how long ago each muscle was trained; one compound lift updates several muscles.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "BodyMap: See Which Muscles Your Workout Trains",
+          "url": "https://www.jefit.com/features/bodymap",
+          "product": "JEFIT BodyMap",
+          "publisher": "JEFIT",
+          "howUsed": "A companion silhouette shows how a workout's focus is split across muscle groups in percentages. Tapping a group breaks it into individual muscles, and tapping a neglected one lets the user add an exercise for it to that day.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Planned: recovery and exercise picking, two separate features in the source, are joined on one map. A 'look ahead' time scrubber and the flip gesture are our additions. The recovery formula is a simple fictional model.",
+      "whenToUse": [
+        "Data that belongs to a part of the body: training, injury, pain, physiotherapy, massage",
+        "People know where something is but not its name",
+        "Choosing several body areas at once with an overview of balance"
+      ],
+      "whenNotToUse": [
+        "Very fine structures that cannot get a comfortable touch target",
+        "When exact ranking matters: a sorted list is faster to compare",
+        "As medical assessment; shading suggests more certainty than a model from workout logs has"
+      ],
+      "a11y": "Plan: every muscle is a real button with name and state ('Quadriceps, 38 percent recovered, ready in 1 day 6 hours'), reachable by arrow keys in head-to-toe order, plus an equivalent sorted list. Shade is backed by a hatch pattern under 50 percent. Known gap to record: small muscles need enlarged invisible hit areas.",
+      "controls": [
+        {
+          "input": "Tap a muscle",
+          "does": "Select it and open its detail"
+        },
+        {
+          "input": "Swipe the figure, or F",
+          "does": "Turn between front and back"
+        },
+        {
+          "input": "Drag the time slider, or Left / Right",
+          "does": "Look ahead up to three days"
+        },
+        {
+          "input": "Up / Down",
+          "does": "Move to the next muscle"
+        },
+        {
+          "input": "Tap Add exercise",
+          "does": "Add a lift and see its effect on the map"
+        },
+        {
+          "input": "Tap Undo",
+          "does": "Remove the last added lift"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Native: SwiftUI Path shapes with contentShape for larger hit areas, or Compose Canvas with path containment tests; expose each region as an accessibility element. Keep region paths in one normalised coordinate space so front, back and body variants share data. Animate fill, not geometry.",
+      "tasks": [
+        "Find the least recovered muscle and when it will be ready",
+        "Turn the figure round and check the hamstrings",
+        "Find how soon every leg muscle will be above 80 percent",
+        "Add a deadlift and see which muscles change, then undo it"
+      ],
+      "buildNotes": "Scenario: fictional app 'Plainlift'. It is Thursday 7:10 am; yesterday evening was leg day (back squat 5x5, Romanian deadlift 3x8, calf raise 4x12) and Monday was a push day (bench press, overhead press, dips). So quads, glutes and hamstrings are dark, chest and triceps nearly clear, back and biceps fully ready. Figure: original, neutral, ungendered silhouette drawn as SVG with about 11 front regions (neck/traps, front delts, chest, biceps, forearms, abs, obliques, adductors, quads, shins) and about 10 back regions (traps, rear delts, lats, mid back, lower back, triceps, glutes, hamstrings, calves), left and right acting as one. Simple rounded shapes with 2 px gaps read better than realistic anatomy. Shade: one accent hue mixed toward the surface by fatigue, so it recolours with any theme; under 50 percent also gets diagonal hatching. No red/green. Model: fatigue per muscle = sum of set load times exercise weight (squat: quads 1.0, glutes 0.7, lower back 0.4, hamstrings 0.3), decaying over a muscle-specific 36 to 84 h window; recovered = 100 minus that. Layout at 390 wide: header with 'Ready today: Back, Biceps, Shoulders' as a plain sentence, the figure about 430 px tall in the middle, a time slider beneath labelled Now, Tonight, Fri, Sat, Sun, and a bottom card for the selected muscle. Tapping: hit area is the shape grown by about 10 px, nearest centre wins; the region outlines, a thin leader line runs to a label, and the card swaps content in about 200 ms without changing height. Card content: percentage, 'Ready Friday, about 4 pm', the sets responsible ('Back squat 5x5, yesterday 6:40 pm'). Tapping blank space deselects and shows the overall summary. Scrubbing time lightens the whole body continuously, which is the delightful bit, so update at frame rate and tick the slider lightly each time a muscle crosses 80 percent, briefly outlining it. Flip: a horizontal swipe or button squeezes the figure's width to zero and back in about 260 ms with the other side; selection persists if the muscle is on both sides, otherwise a small dot on the turn button shows that it is on the other side. Adding a lift: choose from three suggestions for the selected muscle; the affected regions darken in sequence, main muscle first, and Undo restores them. If the muscle is under 50 percent still allow it, and say 'Still recovering, expect weaker sets'. Empty state: with no logs the figure is an outline and the card asks for a first workout. Reduced motion: cross-fade the flip. Preview: slowly scrub Now to Saturday and back while the shading breathes."
+    },
+    {
+      "id": "crown-effort-rating",
+      "name": "Crown Effort Rating",
+      "origin": "sourced",
+      "inspiration": "",
+      "related": [],
+      "created": "2026-12-28",
+      "summary": "Turn the crown after a workout to rate how hard it felt from 1 to 10, starting from the watch's own estimate.",
+      "description": "When a workout ends, the watch proposes an effort score and the wearer turns the crown to correct it, then taps to save. Ten rising bars, a word and a colour change together, so the rating can be made from feel without reading the number. Starting from an estimate makes agreeing free and disagreeing a flick.",
+      "formFactors": [
+        "watch"
+      ],
+      "category": "input",
+      "domains": [
+        "fitness",
+        "health"
+      ],
+      "styles": [
+        "native-ios",
+        "minimal"
+      ],
+      "interactions": [
+        "crown",
+        "tap",
+        "swipe"
+      ],
+      "aka": [
+        "RPE picker",
+        "rate of perceived exertion",
+        "effort slider",
+        "exertion scale",
+        "post-workout rating",
+        "crown rating"
+      ],
+      "tags": [
+        "one-handed",
+        "sweaty-hands",
+        "smart-default",
+        "subjective-input",
+        "detents",
+        "haptic",
+        "skip-allowed"
+      ],
+      "sources": [
+        {
+          "title": "Start a workout on Apple Watch",
+          "url": "https://support.apple.com/guide/watch/start-a-workout-apdd16e8761a/watchos",
+          "product": "Workout app on Apple Watch",
+          "publisher": "Apple",
+          "howUsed": "After ending a workout the wearer turns the Digital Crown to indicate effort and taps to accept. Cardio workouts arrive with an estimate based on heart rate, VO2 max and personal data. The rating can be changed later from the workout summary or with a slider on the phone.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Apple's New Training Load & Vitals App: After 30 Days of Usage",
+          "url": "https://www.dcrainmaker.com/2024/07/apples-training-load-vitals-watchos11.html",
+          "product": "Apple Watch effort rating and training load",
+          "publisher": "DC Rainmaker",
+          "howUsed": "Hands-on review: the rating runs from 1 to 10, starts as an estimate from the session's average heart rate, can be adjusted at the end or days later, and is multiplied by duration to produce training load. The prompt after each workout is optional.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Planned: bar shapes, wording for each level and the small training-load preview are our own. The estimate is scripted, and the crown is a mouse wheel or arrow keys.",
+      "whenToUse": [
+        "Collecting a subjective score at the moment it is freshest",
+        "Wet, gloved or shaky fingers that make small targets unreliable",
+        "The system has a decent guess and only needs correcting"
+      ],
+      "whenNotToUse": [
+        "Precise values: use a numeric field or a finer crown scrubber",
+        "Surveys where a prefilled answer would bias the result",
+        "Several ratings in a row; one is a favour, five is a form"
+      ],
+      "a11y": "Plan: a slider role with value text such as '7 of 10, hard', announced once turning settles. Bar height and wording carry the value, not colour alone. Tap targets of at least 38 px plus taps on the bars as an alternative to the crown. Known gap to record: no real haptics on the web.",
+      "controls": [
+        {
+          "input": "Wheel or Up / Down",
+          "does": "Raise or lower effort by one"
+        },
+        {
+          "input": "Tap or drag across the bars",
+          "does": "Jump to that level"
+        },
+        {
+          "input": "Tap the tick or Enter",
+          "does": "Save the rating"
+        },
+        {
+          "input": "Tap Skip or Escape",
+          "does": "Leave it unrated"
+        },
+        {
+          "input": "Tap the effort row in the summary",
+          "does": "Change the rating later"
+        }
+      ],
+      "simulates": "The Digital Crown maps to wheel and arrow keys. Haptic detents are shown as a tiny visual tick.",
+      "portingNotes": "SwiftUI: digitalCrownRotation with from 1, through 10, by 1, sensitivity low and haptic feedback on, writing HealthKit's workout effort score. Wear OS: rotaryScrollable with snap behaviour and Health Services. Store the estimate and the user's answer separately.",
+      "tasks": [
+        "Accept the suggested rating",
+        "Change the rating to 9 using only the crown",
+        "Save, then change your mind from the summary",
+        "Skip rating and check what the summary shows"
+      ],
+      "buildNotes": "Scenario: a wet 48-minute hill run just ended, 8.3 km, average heart rate 154, on a fictional watch app. Screen one, a brief 'Run ended' moment of about 600 ms, then the rating screen: title 'Effort', ten vertical bars rising left to right across the lower half, a large numeral and one word above them, and a tick button top right at a 38 px minimum. Skip sits quietly at top left. Start at the estimate of 6, marked with a small notch under bar 6 and the word 'Estimated'; the notch stays put when the user moves away, so there is always a way back, and the word changes to 'You: 8'. Words: 1 to 3 easy, 4 to 6 moderate, 7 to 8 hard, 9 to 10 all out, with colour stepping through token colours (good, accent, warn, bad) and all bars up to the value filled. Crown: accumulate wheel delta, about 40 px per step, with a short cooldown so one trackpad flick moves two or three steps at most, never the whole range. Discard the leftover delta after 250 ms idle. At the ends, 1 and 10, the bars squash by 2 px and spring back rather than doing nothing. Each step: the new bar overshoots slightly in height (about 140 ms with the spring easing) and the numeral changes at once with no roll; it should feel like a click, not a slide. Input during an animation must never be dropped. Tapping anywhere in a bar's full-height column selects it; dragging scrubs across. Saving: the bars fall into one small chip that lands in the summary's Effort row in about 350 ms, and a line shows the consequence, '48 min at 8, load above your usual'. The summary scrolls with the same wheel, so make sure the wheel changes the rating only on the rating screen. Tapping the Effort row reopens it with the saved value, the estimate notch still visible, and changes the load line on save. Skipped: the row reads 'Not rated, add', with no nagging. A second scenario by reload or tapping 'Next' in the summary: a 35-minute strength session has no estimate, so it opens empty with dashes and 'Turn to rate', the tick disabled until the first turn, and the first upward turn landing on 5 rather than 1. Reduced motion: no overshoot or falling. Preview: drift 6, 7, 8, pause, 7, 6 in calm steps. Numerals need tabular width so nothing shifts between 9 and 10."
+    },
+    {
+      "id": "marching-ecg-calipers",
+      "name": "Marching ECG Calipers",
+      "origin": "sourced",
+      "inspiration": "",
+      "related": [],
+      "created": "2026-12-28",
+      "summary": "Drag calipers onto a heart tracing, calibrate them, then march the interval across the strip to spot a late beat.",
+      "description": "A pair of on-screen calipers measures time on an ECG: drag the crossbar to move the pair, drag a leg to stretch it, nudge with arrow keys. Turn on marching and the same interval repeats across the whole strip, so any beat that is early, late or missing visibly falls off the lines. It turns an arithmetic job into a visual one.",
+      "formFactors": [
+        "desktop",
+        "tablet"
+      ],
+      "category": "data-viz",
+      "domains": [
+        "health",
+        "science"
+      ],
+      "styles": [
+        "dense-pro",
+        "paper"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "keyboard",
+        "long-press"
+      ],
+      "aka": [
+        "ECG calipers",
+        "EKG ruler",
+        "interval measurement tool",
+        "on-canvas ruler",
+        "rhythm marcher",
+        "repeat guides",
+        "electronic calipers"
+      ],
+      "tags": [
+        "measurement",
+        "direct-manipulation",
+        "precision",
+        "calibration",
+        "context-menu",
+        "nudge-keys",
+        "specialist-tool"
+      ],
+      "sources": [
+        {
+          "title": "EP Calipers help: Calipers",
+          "url": "https://raw.githubusercontent.com/mannd/epcalipers-windows/master/epcalipers-windows-help/English.lproj/pgs/calipers.org",
+          "product": "EP Calipers for Windows",
+          "publisher": "EP Studios",
+          "howUsed": "A tool for measuring ECG images. Dragging the crossbar moves a caliper whole, dragging one sidebar stretches it while the other stays fixed, a click selects and a double click deletes. A context menu turns a time caliper into a marching one whose lines repeat at equal spacing on both sides, for checking rhythm regularity. Arrow keys nudge a chosen part, with a finer step on Control.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "EP Calipers help: Making measurements",
+          "url": "https://github.com/mannd/epcalipers-windows/blob/master/epcalipers-windows-help/English.lproj/pgs/measurements.org",
+          "product": "EP Calipers for Windows",
+          "publisher": "EP Studios",
+          "howUsed": "Readings are in arbitrary units until the user stretches a caliper over a known interval and enters its value. After that, readings can switch between interval and heart rate, and a mean rate can be worked out across several beats.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "EP Calipers on the App Store",
+          "url": "https://apps.apple.com/us/app/ep-calipers/id982313078",
+          "product": "EP Calipers for iPhone and iPad",
+          "publisher": "EP Studios",
+          "howUsed": "The mobile version measures photographed or PDF ECGs by touch. Its listing covers marching calipers for assessing regularity, and calipers that hold their place on the image through scroll, zoom and rotation. In a review reply the developer agrees that double tap to delete is hard to discover.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "differsFromSource": "Planned: a generated tracing replaces imported images, only time calipers are included, and calibration uses the grid's one-second mark. Delete becomes a visible button with undo, because the developer acknowledged that double tap to delete is hard to find. Teaching demo only, not diagnostic.",
+      "whenToUse": [
+        "Measuring on top of an image or plot where the eye finds the edges better than software",
+        "Checking whether something repeats evenly: beats, frames, fence posts, layout rhythm",
+        "Experts who already know the physical tool"
+      ],
+      "whenNotToUse": [
+        "Clean signal data where automatic detection is reliable; offer its result first",
+        "Tiny touch screens without a loupe or nudge controls",
+        "Anyone unsure what interval to measure; the tool gives no guidance on that"
+      ],
+      "a11y": "Plan: each leg and the crossbar are focusable sliders with values in milliseconds, nudged by arrow keys with a finer step. The reading is text next to the bar and announced when movement ends. Selection uses thickness as well as colour. Known gap to record: finding the peaks in the tracing is inherently visual.",
+      "controls": [
+        {
+          "input": "Drag the crossbar",
+          "does": "Move the whole caliper"
+        },
+        {
+          "input": "Drag a leg",
+          "does": "Stretch or narrow it; the other leg stays put"
+        },
+        {
+          "input": "Left / Right, with Shift for a finer step",
+          "does": "Nudge the focused part"
+        },
+        {
+          "input": "M",
+          "does": "Turn marching on or off"
+        },
+        {
+          "input": "Right-click or long-press",
+          "does": "Open the caliper menu"
+        },
+        {
+          "input": "C",
+          "does": "Calibrate against the one-second mark"
+        },
+        {
+          "input": "B",
+          "does": "Switch between milliseconds and beats per minute"
+        },
+        {
+          "input": "Delete, then Ctrl/Cmd+Z",
+          "does": "Remove a caliper and bring it back"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Native: draw over a zoomable image view and store caliper positions in image coordinates, not screen coordinates, so zoom and rotation cannot shift them. iPad: Apple Pencil hover and a loupe help precision. On the web, use an SVG overlay with hit strokes at least 24 px wide for a pointer and 44 px for touch.",
+      "tasks": [
+        "Calibrate the caliper, then measure the time between two tall peaks",
+        "Turn on marching and find the beat that does not fit",
+        "Read the heart rate instead of the interval",
+        "Nudge one leg into exact position using only the keyboard"
+      ],
+      "buildNotes": "Scenario: fictional teaching app 'Stripwise', case 14 'Skipped a step?', a rhythm strip from an invented 58-year-old, recorded at 25 mm/s. Canvas: ECG paper grid tinted from theme tokens (small squares 40 ms, large squares 200 ms), about 7 seconds visible, two leads stacked. Generate the tracing procedurally: P wave, narrow QRS and T wave as summed Gaussians at a base RR of 820 ms with about 6 ms jitter and slight baseline wander. Beat 6 arrives 260 ms early with a slightly different P wave, and the pause after it leaves the following beats out of step with the earlier grid, which is what marching reveals. A second case, chosen from a small case list, hides regular P waves marching straight through dropped QRS complexes (P every 760 ms, every third beat not conducted); a third is irregular throughout, so no spacing fits. Caliper: two full-height legs and a crossbar at about 40 percent height, with the reading in a small pill just above the bar that flips below or moves sideways rather than covering a peak or leaving the canvas. Uncalibrated it reads '214 pt' and the ms/bpm switch is disabled with the reason. Calibrate: a prompt asks the user to stretch across the marked 1-second bracket, then Set; reject spans under 20 px. After that show '820 ms' or '73 bpm'. Handling: hit area 24 px each side of a leg, legs win over the bar where they overlap; cursor changes to ew-resize or grab; dragging one leg past the other swaps them without a jump; keep the grab offset so nothing jumps on pointer down; clamp the whole pair at the canvas edges. While dragging a leg show a round 3x loupe above the pointer, which matters most on touch. Do NOT snap to peaks by default, since judging the peak is the skill; holding Alt can snap, with a slight pull. Marching: thin repeated lines spread outward from both legs with a 25 ms stagger per line, all moving live as either leg is dragged; stretching by 1 ms moves the tenth line by 10 ms, and that magnification is the magic, so render at frame rate. Lines fade slightly with distance but stay visible to the edge. Below about 24 px spacing stop drawing them and say 'Too narrow to march'. An optional, off-by-default 'Check' button marks which peaks fall within 40 ms of a line, as a reveal for learners. Allow up to three calipers, only one selected; unselected ones thin and muted. Arrow keys nudge 4 ms, Shift 1 ms, and repeat while held. Right-click or 500 ms long-press opens the menu: Marching, Colour, Mean over beats, Delete. Mean asks for the number of intervals and divides. Delete shows an Undo toast for 6 s. Preview: caliper slides to the first pair of peaks, stretches to fit, marches out, and beat 6 pulses gently as it misses its line. Small footer text: 'Teaching example, not for diagnosis'."
+    }
+  ]
+}

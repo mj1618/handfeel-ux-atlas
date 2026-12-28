@@ -1,0 +1,686 @@
+{
+  "territory": "dataviz-finance",
+  "candidates": [
+    {
+      "id": "price-ladder-order-entry",
+      "name": "Price Ladder Order Entry",
+      "origin": "sourced",
+      "summary": "Click a price level to place an order, drag it to reprice it, and watch the market climb a ladder that stays still.",
+      "description": "A vertical column of prices with buy depth on one side and sell depth on the other. Quantity is set once, then a single click in a row both picks the price and sends the limit order. Working orders sit in the rows where they rest and can be dragged to a new price or cancelled in place. Because the price column holds still while the market moves through it, the row under the pointer does not change price at the moment of the click.",
+      "formFactors": [
+        "desktop"
+      ],
+      "category": "controls",
+      "domains": [
+        "finance"
+      ],
+      "styles": [
+        "dense-pro"
+      ],
+      "interactions": [
+        "tap",
+        "drag",
+        "scroll",
+        "keyboard",
+        "hover"
+      ],
+      "aka": [
+        "DOM",
+        "depth of market",
+        "DOM trader",
+        "trading ladder",
+        "order book ladder",
+        "one-click trading",
+        "price ladder"
+      ],
+      "tags": [
+        "real-time",
+        "one-click",
+        "order-book",
+        "high-density",
+        "expert-tool"
+      ],
+      "viewport": {
+        "w": 460,
+        "h": 760
+      },
+      "sources": [
+        {
+          "title": "DOM Trader",
+          "url": "https://help.quantower.com/quantower/trading-panels/dom-trader",
+          "product": "Quantower DOM Trader",
+          "publisher": "Quantower",
+          "howUsed": "Shows buy and sell order counts at price levels around the market. With a quantity set, a left click in the left column places a buy limit and in the right column a sell limit; Shift-click places a stop. Orders can be dragged, changed or cancelled in the panel.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Modifying and Cancelling Orders on DOMTrader, Split DOMTrader, and HOT",
+          "url": "https://help.cqg.com/cqgic/25/Documents/modifyingandcancellingordersondomtraderandsplitdomtrader.htm",
+          "product": "CQG DOMTrader",
+          "publisher": "CQG",
+          "howUsed": "Working orders are repriced by dragging them to another price, cancelled by right-clicking them, by cancel-buys, cancel-sells and cancel-all buttons, or by dragging the order cell off the window.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "US7567929B2: Click based trading with intuitive grid display of market depth and price consolidation",
+          "url": "https://patents.google.com/patent/US7567929",
+          "product": "Mercury display (price ladder)",
+          "publisher": "Trading Technologies (via Google Patents)",
+          "howUsed": "Describes bid and ask quantities moving against a static price column, a click in the bid or ask column sending an order at that row's price with a preset quantity, and one-click deletion of orders at a level. Explains that traders are more likely to get the price they meant because prices do not move on screen.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "What is ladder trading?",
+          "url": "https://www.kraken.com/learn/what-is-ladder-trading",
+          "product": "Kraken Learn",
+          "publisher": "Kraken",
+          "howUsed": "Explains the ladder for crypto traders: orders at each price level in one compact view, credited to Trading Technologies' MD Trader, with speed and efficiency over order tickets as the main benefit.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "Fictional instrument and simulated feed. No account selection, order types beyond limit, or exchange confirmation.",
+      "whenToUse": [
+        "Experts repeatedly place and adjust orders at exact price levels under time pressure",
+        "Position in a queue or range matters as much as the number itself"
+      ],
+      "whenNotToUse": [
+        "Occasional or first-time investors, who need a ticket with a review step",
+        "Touch-only screens where rows cannot be made big enough to hit safely",
+        "Thinly traded instruments where most rows would be empty"
+      ],
+      "a11y": "Planned: grid semantics with a row cursor, orders announced by side, size and price, side shown by column and letter as well as colour, a pause control for the live market.",
+      "controls": [
+        {
+          "input": "Click in Bid / Ask column",
+          "does": "Place a buy / sell limit order at that price for the preset quantity"
+        },
+        {
+          "input": "Drag a working order chip",
+          "does": "Move the order to another price; drop outside the ladder to cancel"
+        },
+        {
+          "input": "Right-click or x on a chip",
+          "does": "Cancel that order"
+        },
+        {
+          "input": "Quantity keys 1 / 5 / 10 / 25",
+          "does": "Set the size of the next order"
+        },
+        {
+          "input": "Wheel",
+          "does": "Scroll the ladder; the market no longer has to be centred"
+        },
+        {
+          "input": "Up / Down, B / S, Delete, C",
+          "does": "Move the row cursor, buy or sell at the cursor, cancel at the cursor, recentre"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Desktop native: virtualised grid with fixed row recycling (WPF, Qt, AG Grid or canvas). Batch feed updates to one paint per frame and hit-test against the price at pointer-down, never the row index after an update. Keep a confirm option for new users.",
+      "tasks": [
+        "Place a buy for 5 at three ticks below the best bid",
+        "Drag that order up one tick, then cancel it by dragging it off the ladder",
+        "Scroll away from the market, then recentre and explain where the last trade was",
+        "Buy at the market by clicking above the best ask, and read your position and profit or loss"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Build a tall narrow ladder about 460 x 760 with a fictional instrument, 'Juniper Copper Mar' (JCH), tick 0.05, around 412.35. Columns left to right: My orders, Bid size, Price, Ask size, My orders (or one Work column split by side). About 25 rows at 24px. Bid cells use --c1 or --good tint, ask cells --bad tint, each with a horizontal depth bar behind the number; the last traded price cell is inverted with the last trade size. THE KEY RULE: the price column is static. A seeded random walk moves the inside market up and down through the rows. Only recentre when the user asks (C key or a button) or, as an option, when the inside market gets within 3 rows of the edge, and never while the pointer is pressed or an order is being dragged. When the market leaves the visible window show an arrow chip at the top or bottom edge with the current price; clicking it recentres with a 200ms slide. Feed: 4 to 8 depth changes a second with occasional bursts; changed cells flash a tint for about 150ms and fade (no flash under reduced motion). Clicking places an order at the price under the pointer AT POINTER-DOWN. The chip appears immediately in a 'pending' outline for about 120ms, then solid with 'B 5'. Orders fill when the market trades through them: the chip pops, position and average price update in the footer, open P/L ticks, and the average-price row gets a marker. A buy clicked at or above the best ask fills at once at the market: show it as an immediate fill, not a resting order. Dragging lifts the chip, highlights the target row, prints the new price beside the pointer, and leaves a ghost in the original row; Escape restores it. If the original order fills mid-drag, drop the drag and announce 'Filled before move'. Dragging outside turns the chip into 'Release to cancel'. Hovering a bid or ask cell previews the action in words, e.g. 'Buy 5 @ 412.20', which is what prevents wrong-side mistakes. Include Cancel buys, Cancel all, Cancel sells, and a Flatten button; provide a pause-market toggle so testers and keyboard users can think. Multiple orders at one price stack as '10 (2)'. It should feel hard and instant: no easing on order placement. Use a visible 'Simulated market' label in the footer. In preview, loop: an order appears, the market walks down into it, it fills. Keep the numbers tabular and right-aligned, and never let digits shift column width."
+    },
+    {
+      "id": "two-finger-range-compare",
+      "name": "Two-Finger Range Compare",
+      "origin": "sourced",
+      "summary": "Hold the price chart with one finger to read a moment; add a second finger to read the change between two dates.",
+      "description": "A line chart that answers two questions with one gesture family. One finger held on the chart shows the value at that moment. Adding a second finger turns the pair into the ends of a range, and the header switches from a price to the gain or loss between them. Lift one finger to drop back to a single point, lift both to return to the live figure.",
+      "formFactors": [
+        "phone",
+        "tablet"
+      ],
+      "category": "data-viz",
+      "domains": [
+        "finance"
+      ],
+      "styles": [
+        "native-ios",
+        "minimal"
+      ],
+      "interactions": [
+        "long-press",
+        "drag",
+        "keyboard",
+        "tap"
+      ],
+      "aka": [
+        "chart scrubbing",
+        "dual-touch chart",
+        "range delta",
+        "two-finger scrub",
+        "stock chart inspector",
+        "crosshair compare"
+      ],
+      "tags": [
+        "multi-touch",
+        "scrubbing",
+        "line-chart",
+        "comparison",
+        "gesture"
+      ],
+      "sources": [
+        {
+          "title": "Check stocks on iPhone",
+          "url": "https://support.apple.com/guide/iphone/check-stocks-iph1ac0b1bc/ios",
+          "product": "Stocks for iPhone",
+          "publisher": "Apple",
+          "howUsed": "Apple's iPhone User Guide says to touch and hold the chart with one finger to see the value for a specific date or time, and with two fingers to see the difference in value over time. Time range options sit above the chart.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "Adds a visible Compare mode, a mouse equivalent and keyboard control, none of which the source describes. Company and prices are fictional. Fading, snapping and colour details are our design.",
+      "whenToUse": [
+        "People ask 'how much did it change between then and then' on a small screen",
+        "A dense time series where a permanent range control would crowd the chart"
+      ],
+      "whenNotToUse": [
+        "The comparison is the main task: use visible range handles, since a two-finger hold is hard to discover",
+        "One-handed use on the move",
+        "The chart sits in a horizontally swiping pager that would steal the drag"
+      ],
+      "a11y": "Planned: the chart is a focusable slider-like control with value text for date and price, comparison announced on a short debounce, visible Compare button as an alternative to the multi-touch gesture.",
+      "controls": [
+        {
+          "input": "Hold and drag on the chart",
+          "does": "Read the value at one moment"
+        },
+        {
+          "input": "Second finger, or Shift + drag, or the Compare button",
+          "does": "Anchor one end and move the other to read the change"
+        },
+        {
+          "input": "Left / Right",
+          "does": "Move the active marker one point; with Shift, ten points"
+        },
+        {
+          "input": "Space",
+          "does": "Drop or lift the second marker"
+        },
+        {
+          "input": "Escape",
+          "does": "Clear the markers"
+        },
+        {
+          "input": "Range buttons 1D to 5Y",
+          "does": "Change the time span"
+        }
+      ],
+      "simulates": "Two-finger touch works directly on touch screens. With a mouse, hold Shift while dragging to anchor the first point where you pressed and move the second; a visible Compare button does the same for touch users with one free hand.",
+      "portingNotes": "SwiftUI Charts: chartOverlay with a UIKit gesture recogniser that tracks two touches, plus UISelectionFeedbackGenerator on each new data point. Compose: pointerInput with awaitPointerEventScope reading all pressed pointers. Lock the parent scroll view once the hold is recognised.",
+      "tasks": [
+        "Find the price on a specific past date in the 1Y view",
+        "Measure the rise from the lowest point of the year to today",
+        "Measure a range that lost value and check that the colour and sign agree",
+        "Do the same comparison using only the keyboard"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Phone screen for a fictional investing app, 'Lanternfish', holding 'Oriel Tidal Energy (ORTE)', price 84.16, with a header (name, big price, change today), range buttons 1D 1W 1M 3M 1Y 5Y, the chart at roughly 390 x 300, then a stats list below that stays put. Generate deterministic seeded series per range, consistent with one another (the last point is always 84.16) and with weekend gaps skipped; include an obvious story, e.g. a sharp fall in March after a storm and a slow recovery. One finger: after a hold of about 120ms (or immediately on horizontal movement over 6px) a vertical rule snaps to the nearest data point with a dot on the line; the header swaps to that point's price and its date replaces 'Today'. The rest of the line to the right of the marker fades to about 35 percent. Two fingers: both rules show, only the segment between them stays full strength with a gradient fill below it, and the header becomes the difference: '+12.40 (+18.2%)' with 'Mar 14 to Jun 2' beneath. Order the ends by TIME, not by which finger landed first, so crossing fingers does not flip the sign. Colour and sign follow the direction: use --good and --bad AND an arrow glyph. Lifting one finger keeps the remaining finger as a single marker without a jump; lifting both returns to the live header after a 180ms ease. Fingers cover the data, so all readouts live in the header, never in a bubble under the finger, and the header must not change height between states (reserve two lines, tabular figures). Snap ticks: show a tiny 1-frame pulse on the dot as each new point is crossed to stand in for haptics. Vertical movement at the start should be left to page scroll: use touch-action: pan-y and claim the pointer only once horizontal intent or the hold is recognised. Edge cases: both fingers on the same point shows 0.00 (0.0%) in neutral colour; a finger sliding off the chart clamps to the first or last point; changing range while markers are down clears them. The Compare button (44px) leaves two draggable handles on the chart so the feature can be found without knowing the gesture; once a person has used it, a one-line hint 'Tip: hold with two fingers' may appear once. In preview, animate one marker sweeping, then a second one appearing and stretching the range."
+    },
+    {
+      "id": "draw-your-guess-chart",
+      "name": "Draw Your Guess Chart",
+      "origin": "sourced",
+      "summary": "Sketch the line you think is true, then watch the real one draw itself and see where you were wrong.",
+      "description": "An empty chart gives you the axes, the question and one true point, and asks you to draw the rest. Only when your line spans the full range does the reveal unlock. The real curve then draws over your guess, the gap between them is shaded, and a sentence names your biggest miss. Committing to a guess first makes the answer stick.",
+      "formFactors": [
+        "tablet",
+        "desktop",
+        "phone"
+      ],
+      "category": "data-viz",
+      "domains": [
+        "finance",
+        "education"
+      ],
+      "styles": [
+        "editorial",
+        "paper"
+      ],
+      "interactions": [
+        "drag",
+        "stylus",
+        "keyboard",
+        "tap"
+      ],
+      "aka": [
+        "you draw it",
+        "draw the line chart",
+        "prediction chart",
+        "guess the trend",
+        "elicitation chart",
+        "sketch your prior"
+      ],
+      "tags": [
+        "learning",
+        "storytelling",
+        "drawing",
+        "reveal",
+        "misconceptions"
+      ],
+      "sources": [
+        {
+          "title": "The Upshot, Inequality (Online Journalism Awards entry)",
+          "url": "https://awards.journalists.org/entries/the-upshot-inequality/",
+          "product": "You Draw It, The Upshot",
+          "publisher": "The New York Times (entry hosted by the Online News Association)",
+          "howUsed": "The entry explains that the true relationship between family income and college attendance looked too straight to be interesting at a glance, so readers were invited to draw their own version first. It reports that hundreds of thousands did and many were wrong.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Interactive: What impact does family income have on a child's chance of going to college?",
+          "url": "https://www.ngpf.org/blog/interactive/interactive-what-impact-does-family-income-have-on-a-childs-chance-of-going-to-college/",
+          "product": "You Draw It, The Upshot (used in class)",
+          "publisher": "Next Gen Personal Finance",
+          "howUsed": "Describes the interaction for teachers: students draw their answer on a chart, the line must pass through one given point, then they see it against reality and against other readers, with an analysis of where they were furthest off.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Chances of going to college based on parent's income",
+          "url": "https://www.r-bloggers.com/2015/05/chances-of-going-to-college-based-on-parents-income/",
+          "product": "You Draw It, The Upshot",
+          "publisher": "Decision Science News, via R-bloggers",
+          "howUsed": "Notes that after guessing, readers could see other people's guesses in shades of red alongside the actual line, and discusses why the straight-line result surprised people.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "Uses two maths-based money questions rather than the college attendance data, compares you with your own earlier attempts rather than other readers, and allows keyboard drawing. The original article could not be opened by the researcher (access blocked), so behaviour is taken from the three pages cited.",
+      "whenToUse": [
+        "The audience probably holds a wrong belief that the data corrects",
+        "Teaching the shape of a relationship: compounding, repayment, risk"
+      ],
+      "whenNotToUse": [
+        "People came for the number and want it now",
+        "Noisy data with no memorable shape",
+        "The topic is sensitive and being told you were wrong would sting"
+      ],
+      "a11y": "Planned: each x step is adjustable by keyboard with spoken value text, reveal result given as a sentence in a live region, lines told apart by dash and label as well as colour.",
+      "controls": [
+        {
+          "input": "Drag across the chart",
+          "does": "Draw the guess; draw again over any part to correct it"
+        },
+        {
+          "input": "Left / Right then Up / Down",
+          "does": "Pick a point on the line and raise or lower it"
+        },
+        {
+          "input": "Show me",
+          "does": "Reveal the true curve once the line is complete"
+        },
+        {
+          "input": "Undo / Start again",
+          "does": "Remove the last stroke / clear the guess"
+        },
+        {
+          "input": "Next question",
+          "does": "Move to the second chart"
+        }
+      ],
+      "simulates": "Works with an Apple Pencil or any stylus as well as a finger or mouse. Pressure is ignored on purpose, so the line stays an even weight.",
+      "portingNotes": "SwiftUI: Canvas with DragGesture sampled into fixed x buckets. Compose: Canvas with pointerInput. Web: SVG path rebuilt from one value per bucket. Store the guess as an array of values, not as raw points, so scoring and resize are trivial.",
+      "tasks": [
+        "Draw a guess for the savings question and reveal the answer",
+        "Redraw only the right-hand half of your line before revealing",
+        "Complete the second question using only the keyboard",
+        "Say in your own words what the result told you about your guess"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Tablet page in an editorial style for a fictional publication, 'The Plain Ledger'. Use maths, not survey figures, so the 'truth' is really true. Question 1: 'You put away $200 a month from age 25, earning 6% a year. Draw the balance until you are 65.' x is age 25 to 65, y is $0 to $500k. The truth is monthly compounding at 0.5%: FV = 200 * ((1.005^n - 1) / 0.005), which gives about $398,000 at 65 against $96,000 paid in. Question 2: 'A $400,000 home loan at 6% over 30 years. Draw what is still owed.' Balance = L * (1.005^360 - 1.005^k) / (1.005^360 - 1); half is still owed at about year 21, which surprises people. State the assumptions in a footnote (steady rate, no fees or tax). Compute the curves in code and check these numbers. Before drawing: axes, light grid, the known point as a filled dot with its label (Q1 starts at age 25, $0; Q2 at year 0, $400,000), a softly pulsing 'Draw from here' cue at that dot, and a disabled Show me button whose label says what is missing, e.g. 'Finish your line to age 65'. Drawing: divide x into about 40 buckets, write the y at the pointer into the current bucket, and interpolate across any buckets skipped by a fast drag. Dragging backwards overwrites. The line cannot leave the known point. Starting a stroke in the middle leaves a dashed gap to fill; allow it but keep the button locked and mark the gap. Show a live value label that follows the end of the line but sits ABOVE the finger, e.g. 'Age 52: $140k'. Snap the last bucket when the pointer is within 12px of the right edge, or finishing will be fiddly. The reveal: lock the guess, dim it a little, draw the true curve left to right over about 1.4s with an ease-in-out, fill the area between the two with a light tint as it passes, then place a bracket at the largest gap with a sentence: 'At 65 you were $212,000 too low'. If the average error is under 5 percent of the axis range, praise it plainly; do not mock bad guesses. Under reduced motion, crossfade in 200ms. After the reveal offer 'Try again', which keeps the earlier guess as a faint ghost line so people can compare their own attempts. Do NOT show other readers' guesses: this demo has none and inventing them would be false. Then add one takeaway, e.g. 'More than half of the final balance arrives in the last ten years' ONLY after checking it in code (balance at 55 is about $201,000, so it is roughly half: word it accordingly). Keyboard: Left and Right walk the buckets, Up and Down set values in $10k steps (Shift for $50k), and entering a new bucket starts from the previous value so holding Right draws a flat line. The feel to aim for is a felt-tip on paper: no lag, no smoothing while the pointer is down, and a light smoothing pass on release that never moves a point more than a few pixels. Preview: a hand-drawn-looking guess appears, then the true curve sweeps past it, on loop."
+    },
+    {
+      "id": "linked-brush-histograms",
+      "name": "Linked Brush Histograms",
+      "origin": "sourced",
+      "summary": "Drag a window across any histogram and every other chart instantly redraws for just those records.",
+      "description": "Several small histograms describe the same set of records from different angles. Brush a range on one and the rest refilter while you are still dragging, along with a running count and a list of matching records. Dragging the window itself, rather than redrawing it, is where patterns show up: slide it and watch the other shapes change.",
+      "formFactors": [
+        "desktop",
+        "tablet"
+      ],
+      "category": "data-viz",
+      "domains": [
+        "finance",
+        "retail",
+        "science"
+      ],
+      "styles": [
+        "swiss",
+        "dense-pro"
+      ],
+      "interactions": [
+        "drag",
+        "hover",
+        "keyboard",
+        "tap"
+      ],
+      "aka": [
+        "crossfilter",
+        "cross-filtering",
+        "brushing and linking",
+        "coordinated views",
+        "linked brushing",
+        "faceted histograms",
+        "dynamic queries"
+      ],
+      "tags": [
+        "exploration",
+        "analytics",
+        "filtering",
+        "multivariate",
+        "direct-manipulation"
+      ],
+      "sources": [
+        {
+          "title": "Crossfilter: Fast Multidimensional Filtering for Coordinated Views",
+          "url": "https://square.github.io/crossfilter/",
+          "product": "Crossfilter (built for Square Register analytics)",
+          "publisher": "Square",
+          "howUsed": "Square built the library so merchants could slice their payment history fluidly. The demo covers nearly a quarter-million flights: click and drag on any of the time of day, delay, distance or date charts to filter by it, with a table of the eighty latest matching flights beneath. It targets under 30ms per interaction.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Cross-Filter Flights (200k)",
+          "url": "https://idl.uw.edu/mosaic/examples/flights-200k.html",
+          "product": "Mosaic vgplot",
+          "publisher": "University of Washington Interactive Data Lab",
+          "howUsed": "A modern version of the same idea: three histograms of delay, departure time and distance for over 200,000 flights, each with a horizontal interval brush that feeds one shared cross-filter selection.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "Uses generated bakery payments rather than flight records and a far smaller data set. Adds an unfiltered outline, plain-language ranges, planted patterns and keyboard brushing.",
+      "whenToUse": [
+        "Analysts are looking for relationships and do not yet know the question",
+        "Records have three to six numeric or time dimensions"
+      ],
+      "whenNotToUse": [
+        "People need one known answer: use a plain filter form or a query",
+        "Data sets so large that a drag cannot refresh in real time",
+        "Small phones, where only one chart fits on screen and the linking cannot be seen"
+      ],
+      "a11y": "Planned: each range exposed as a pair of sliders with spoken values, counts announced after the drag settles, filtered state shown by outline as well as colour.",
+      "controls": [
+        {
+          "input": "Drag on an empty part of a chart",
+          "does": "Create a range filter"
+        },
+        {
+          "input": "Drag the window / its edge handles",
+          "does": "Slide the range / resize it"
+        },
+        {
+          "input": "Click outside the window, or Reset",
+          "does": "Clear that chart's filter"
+        },
+        {
+          "input": "Tab to a chart, then Left / Right",
+          "does": "Move the range one bin; Shift + arrows resizes it"
+        },
+        {
+          "input": "Escape / Reset all",
+          "does": "Clear the focused filter / all filters"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Web: typed arrays with a bitmask per filter, or crossfilter2, Mosaic with DuckDB, or Vega-Lite selection crossfilter. SwiftUI Charts: chartXSelection(range:) feeding a shared filter model. Update only the records entering or leaving the range.",
+      "tasks": [
+        "Find out what time of day the refunds cluster",
+        "Slide a one-hour window through the day and describe how the payment size changes",
+        "Combine two filters, then clear just one of them",
+        "Narrow to a single unusual day and open one of its payments"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Desktop analytics screen for a fictional bakery group, 'Tern & Rye', with 6,000 to 12,000 seeded payments over 90 days. Four charts: Time of day (24 to 48 bins), Payment size ($0 to $80, long tail with a clamped last bin labelled '80+'), Tip percent, and Date (90 daily bars, wide, along the bottom). Header: '1,284 of 9,640 payments' plus total value, both updating live; under it a table of the most recent 40 matches grouped by day. PLANT PATTERNS worth finding: a breakfast rush of small coffees at 7 to 9, bigger orders on Saturday mornings, near-zero tips before 8am, a card reader outage on one Tuesday leaving a hole from 11:00 to 13:00, and a burst of refunds late in the afternoon of one Friday (show refunds in their own colour within the bars so task 1 can be done). THE KEY RULE: a chart is filtered by every brush EXCEPT its own, so its own bars outside the window stay visible but go grey, while the others rescale their bar heights. Behind each filtered chart keep a faint outline of the unfiltered shape so change can be judged; keep the y scale fixed during a drag and offer a 'Rescale' toggle, because axes that jump under the pointer ruin comparison. Brush details: crosshair cursor on empty areas, grab on the window, ew-resize on 10px-wide handles with a visible grip; dragging a handle past the other end swaps them; a drag under 4px counts as a click and clears; the window clamps at the axis ends while keeping its width; snap to bins on release with a 120ms ease, but follow the pointer freely during the drag. Print the range in words above each chart, '7:00 to 9:30 am', with a Reset link that appears only when a filter is on. Performance: hold values in typed arrays, keep a per-record bitmask, update only records that enter or leave the range since the last frame, one update per animation frame, and aim for under 16ms. That immediacy is the entire point, so do not animate bars during the drag. Empty state: if filters leave nothing, keep the outlines, show 0 and 'No payments match' with a button to undo the last filter. Touch: use touch-action none on plots and 44px handles on coarse pointers. Preview: a window glides slowly across Time of day while the others ripple."
+    },
+    {
+      "id": "risk-reward-position-box",
+      "name": "Risk and Reward Position Box",
+      "origin": "sourced",
+      "summary": "Drag target, entry and stop on a candlestick chart and see position size, payoff ratio and end balance update.",
+      "description": "Two stacked boxes sit on the chart, one from entry to target and one from entry to stop. Dragging any edge recalculates the reward-to-risk ratio, the profit and loss in money, and how many units you could hold while risking only a fixed share of the account. Moving the stop closer does not raise the risk, it raises the size, which people understand far faster by dragging than from the formula.",
+      "formFactors": [
+        "desktop",
+        "tablet"
+      ],
+      "category": "data-viz",
+      "domains": [
+        "finance"
+      ],
+      "styles": [
+        "dense-pro"
+      ],
+      "interactions": [
+        "drag",
+        "keyboard",
+        "tap",
+        "hover"
+      ],
+      "aka": [
+        "long position tool",
+        "short position tool",
+        "risk reward tool",
+        "R:R box",
+        "position size calculator",
+        "stop loss and take profit handles"
+      ],
+      "tags": [
+        "candlestick",
+        "what-if",
+        "direct-manipulation",
+        "calculator",
+        "annotation"
+      ],
+      "sources": [
+        {
+          "title": "How to use long and short position drawing tools",
+          "url": "https://www.tradingview.com/support/solutions/43000475660-how-to-use-long-and-short-position-drawing-tools/",
+          "product": "TradingView Supercharts",
+          "publisher": "TradingView",
+          "howUsed": "Estimates how a long or short trade would turn out without placing it. You enter account size and risk, as an amount or percentage; tags show position size, account balance at the target and at the stop, levels in price, percent and ticks, and the risk/reward ratio. The page gives the formulas.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Long position drawing tool",
+          "url": "https://www.tradingview.com/support/solutions/43000517002-long-position-drawing-tool/",
+          "product": "TradingView Supercharts",
+          "publisher": "TradingView",
+          "howUsed": "Describes setting an entry with a green profit zone and a red loss zone on either side, both adjustable by hand to change the ratio, with inputs for account size, risk, leverage and levels, and an option to keep the stats always visible.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "Adds play-forward, magnet snapping, clamped edges and a plain explanation when size is limited by the balance. Leverage, lot size and point value are left out. Prices are fictional and nothing is advice.",
+      "whenToUse": [
+        "Planning a trade before committing, on the same chart that informs it",
+        "Teaching how stop distance, size and risk relate"
+      ],
+      "whenNotToUse": [
+        "The product must not appear to suggest trades",
+        "Very small charts where the three edges would sit within a finger's width",
+        "Instruments whose payoff is not linear, such as options"
+      ],
+      "a11y": "Planned: target, entry and stop as labelled vertical sliders with price, distance and ratio in the value text; outcome in a live region; direction shown in words.",
+      "controls": [
+        {
+          "input": "Drag the target / stop edge",
+          "does": "Change where profit or loss would be taken"
+        },
+        {
+          "input": "Drag the entry line",
+          "does": "Move the entry while target and stop stay put"
+        },
+        {
+          "input": "Drag inside the box",
+          "does": "Move the whole plan, keeping the distances"
+        },
+        {
+          "input": "Drag the right edge",
+          "does": "Change how long the plan spans"
+        },
+        {
+          "input": "Tab, then Up / Down",
+          "does": "Choose an edge and move it one tick; Shift for ten"
+        },
+        {
+          "input": "Long / Short, Risk %",
+          "does": "Flip the direction, or set the share of the account at risk"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "Web: a drawing layer over a canvas chart, with series primitives in Lightweight Charts. iOS and Android: Canvas overlay with 44pt invisible hit strips around each edge. Keep all arithmetic in integer ticks and format at the last moment.",
+      "tasks": [
+        "Set up a plan that risks 1% and pays at least three times the risk",
+        "Move the stop closer and explain why the quantity changed while the loss in dollars did not",
+        "Flip the plan to short and place the stop on the correct side",
+        "Scroll the bars forward and find out whether the target or the stop was hit first"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Chart screen for a fictional charting app, 'Kestrel Charts', with 'Bramblewood Paper Co. (BRPC)' in 90 seeded daily candles and a price axis on the right. Start with a long plan: account $25,000, risk 1% = $250, entry 48.20, stop 46.95 (1.25 away), target 51.95 (3.75 away), so quantity 200, ratio 3.0, profit $750, loss $250, balance $25,750 or $24,750. Formulas: qty = floor(risk / |entry - stop|), further limited by what the account can buy (account / entry, no leverage); ratio = |target - entry| / |entry - stop|. When the buying-power limit is what holds the size down, say so: 'Size limited by account balance', and show the smaller real loss. Three tags: target tag above the upper box (+3.75, +7.78%, balance), centre tag on the entry line (Qty 200, Ratio 3.0), stop tag below the lower box (-1.25, -2.59%, balance). The profit box is a --good tint at about 18 percent and the loss box a --bad tint, with icons and words so colour is not the only signal; box HEIGHTS show the ratio directly, so do not distort them. Hit areas: 12px strips for a mouse and 44px for coarse pointers around each edge, and handles as small squares visible on hover, focus or selection. If two edges are close together, choose the nearest and prefer stop and target over entry. Drag snaps to the 0.05 tick; the matching price-axis label sticks to the axis and highlights; a dotted line runs out to the axis. Hold Alt, or toggle Magnet, to snap to candle highs and lows within 8px. Crossing rules: a long plan's stop must stay at least one tick below entry and its target one tick above; clamp and give a 90ms resistance nudge instead of letting the box turn inside out. Dragging the entry should be stopped by the same limits. Flipping long to short mirrors the distances around entry with a 220ms transition. Tick the numbers with no easing; people are reading them. A thin meter by the ratio marks 1:1, 2:1 and 3:1 in neutral language, never as advice. The fun part: 'Play forward' reveals 20 further candles at about 250ms each and ends on whichever level is touched first, writing 'Stopped out on day 7: -$250'. If one candle spans both levels, count the stop first and say that this is the cautious assumption. Allow rewind and retry from the same point. Undo covers every drag. A small 'Practice only, fictional prices' note belongs in the footer. In preview, the stop edge slides up and down slowly while quantity and ratio change."
+    },
+    {
+      "id": "cover-overspending-sheet",
+      "name": "Cover Overspending Sheet",
+      "origin": "sourced",
+      "summary": "Fix a budget that went negative by sliding money out of other categories until the gap closes.",
+      "description": "One category has gone over. Tapping the banner opens a sheet that asks where the money should come from. Pick a category and it offers exactly what is missing, or all it has; a slider or keypad adjusts the amount. If that is not enough, add another source. Every amount shows what it does to both sides, and the red figure turns green when the gap reaches zero.",
+      "formFactors": [
+        "phone"
+      ],
+      "category": "input",
+      "domains": [
+        "finance",
+        "wellbeing"
+      ],
+      "styles": [
+        "playful",
+        "minimal"
+      ],
+      "interactions": [
+        "tap",
+        "drag",
+        "type",
+        "keyboard"
+      ],
+      "aka": [
+        "move money",
+        "envelope budgeting",
+        "rob Peter to pay Paul",
+        "reallocate budget",
+        "zero-based budget",
+        "cover overspent category"
+      ],
+      "tags": [
+        "budgeting",
+        "allocation",
+        "bottom-sheet",
+        "slider",
+        "recovery"
+      ],
+      "sources": [
+        {
+          "title": "Handling Overspending in YNAB",
+          "url": "https://support.ynab.com/en_us/overspending-in-ynab-a-guide-ryWoxEyi",
+          "product": "YNAB for iPhone",
+          "publisher": "YNAB",
+          "howUsed": "A banner counts the overspent categories. On iPhone you choose one, choose the category to cover it from, and the app proposes the missing amount; a slider adjusts it and tapping the number opens a keypad. Select Another adds more sources until the gap is covered. Red marks cash overspending and yellow marks credit.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Moving Money in Your Plan",
+          "url": "https://support.ynab.com/en_us/moving-money-in-your-plan-ryyCKbBJi",
+          "product": "YNAB",
+          "publisher": "YNAB",
+          "howUsed": "Documents moving money in either direction between categories with a slider or keypad on iPhone, and a Recent Moves window that lists past moves so people can see how their priorities shifted.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Fewer Taps to Get Back on Track",
+          "url": "https://www.ynab.com/whats-new/fewer-taps-to-get-back-on-track",
+          "product": "YNAB for iPhone",
+          "publisher": "YNAB",
+          "howUsed": "October 2024 release note: moving money between categories became one continuous step on iPhone, with fewer taps, and the category turning green is described as the payoff.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "",
+      "differsFromSource": "Fictional app and amounts. Adds a magnetic stop at the exact gap, partial covering and one-tap undo. Credit overspending and using future months' money are left out.",
+      "whenToUse": [
+        "A fixed total is split into pots and one pot runs over",
+        "The fix is a trade-off that the person, not the software, should decide"
+      ],
+      "whenNotToUse": [
+        "Nothing needs to give: a simple top-up is enough",
+        "Dozens of pots with tiny balances, where a table is quicker",
+        "Moving real money between bank accounts, which needs its own confirmation step"
+      ],
+      "a11y": "Planned: sliders with money value text such as '38 dollars 40 of 46 dollars 10', status in words as well as colour, live announcement when covered, focus trapped in and returned from the sheet.",
+      "controls": [
+        {
+          "input": "Tap the overspent banner",
+          "does": "Open the list of categories to fix"
+        },
+        {
+          "input": "Tap a category",
+          "does": "Use it as a source; it fills the missing amount"
+        },
+        {
+          "input": "Drag the slider / Left and Right",
+          "does": "Change the amount by $1; Shift or Page keys by $10"
+        },
+        {
+          "input": "Tap the amount",
+          "does": "Type an exact figure"
+        },
+        {
+          "input": "Add another",
+          "does": "Bring in a second source"
+        },
+        {
+          "input": "Done / Undo",
+          "does": "Apply the move / put it all back"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "SwiftUI: sheet with medium and large detents, Slider with sensoryFeedback at zero and at the source's limit. Compose: ModalBottomSheet with Material Slider. Store money as integer cents and record each move so it can be undone.",
+      "tasks": [
+        "Cover the Groceries overspend from a single category",
+        "Cover the larger Car Repairs overspend using two or more categories",
+        "Move an exact amount that includes cents",
+        "Undo a move after pressing Done and check that both balances return"
+      ],
+      "related": [],
+      "created": "2026-12-28",
+      "buildNotes": "Phone screen for a fictional budgeting app, 'Pockets', in late November. Plan list with groups and an Available pill on each row. Starting data: Groceries -$38.40 (over), Car Repairs -$212.00 (over), Eating Out $46.10, Holiday Gifts $180.00, Clothes $64.25, Weekend Trip $320.00, Pet Care $22.75, Rent $0.00 (paid). Banner at the top: '2 categories overspent. Cover $250.40'. Tapping it opens a sheet with the overspent categories; choosing one goes to the cover step. Cover step layout, top to bottom: the category and a large figure of what is still missing, a horizontal gap bar that fills as sources are added, the source rows, 'Add another', and Done. Choosing a source pre-fills min(gap, source available). Each source row reads 'Eating Out  $46.10 to $7.70' with its slider and a tappable amount. THE KEY RULE: totals always balance. A slider's maximum is the smaller of what the source has and what is still missing plus its own current amount, so you can never overfill; when it hits the source's limit show 'That is everything in Eating Out'. Sliders move in whole dollars but have a magnetic stop at the exact gap amount including cents (within about 10px), because that is the value people want; the thumb settles there with a small pop and the big figure turns from --bad to --good, with the word 'Covered' and a tick. This moment is the reward, so make it crisp: 220ms spring, a brief ring on the pill, then still. Reduced motion: colour and tick only. With two sources, lowering the first reopens the gap; do NOT silently change the other source, just show the new gap and pulse 'Add another'. Partial cover is allowed: Done becomes 'Cover $100.00, leave $112.00'. The source picker sorts by most available, dims those at zero with 'Nothing left', and shows overspent ones as unavailable with the reason. The keypad accepts cents-first entry (type 3840 for $38.40), clamps to the maximum and says why. After Done, the sheet closes, both pills in the list count to their new values over 300ms, and a snackbar offers Undo for 8 seconds; a Recent moves list keeps every move with Undo as well. When everything is covered the banner changes to a calm 'All covered' and then collapses. Copy should be free of blame: 'Plans change' rather than 'You overspent'. Drag down or press Escape to dismiss; if amounts were changed, keep the draft for reopening instead of asking a question. Sheet needs focus trap and focus return. Preview: the slider glides to the covered point, pill turns green, resets."
+    }
+  ]
+}

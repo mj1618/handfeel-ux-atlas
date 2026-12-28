@@ -1,0 +1,1073 @@
+{
+  "territory": "original-hands-body",
+  "candidates": [
+    {
+      "id": "hold-count-timer",
+      "name": "Hold-and-Count Timer",
+      "origin": "original",
+      "summary": "Hold anywhere on the watch, count one bump per minute, let go to start the timer. No looking needed.",
+      "description": "The whole face is one button. While you hold it, the watch bumps once per minute added, with a heavier bump at every fifth, so you count along and lift at the right one. It then plays your number back in the same rhythm, and a short grace period lets you trim or cancel before the timer runs.",
+      "formFactors": [
+        "watch"
+      ],
+      "category": "time-scheduling",
+      "domains": [
+        "food",
+        "accessibility"
+      ],
+      "styles": [
+        "minimal",
+        "playful"
+      ],
+      "interactions": [
+        "long-press",
+        "tap",
+        "swipe",
+        "crown",
+        "keyboard"
+      ],
+      "aka": [
+        "eyes-free timer",
+        "haptic timer",
+        "press and hold duration",
+        "counting input",
+        "blind timer",
+        "buzz count"
+      ],
+      "tags": [
+        "eyes-free",
+        "one-handed",
+        "haptics",
+        "wet-hands",
+        "grace-period"
+      ],
+      "sources": [
+        {
+          "title": "Tell time with haptic feedback on Apple Watch",
+          "url": "https://support.apple.com/guide/watch/apd2c755c294",
+          "product": "Apple Watch Taptic Time",
+          "publisher": "Apple",
+          "howUsed": "Reads the time out as taps on the wrist, with long taps for tens and short taps for ones. It is output only: the wearer counts, but does not set anything this way.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Problem: at the stove, eyes on the pan and one wet finger free, setting six minutes means looking at tiny digits or talking over an extractor fan. Hypothesis: people already count under their breath, so if holding produces an even beat with an accent every five, a small number can be entered by rhythm alone and the finger never has to find a target. Closest prior art is Apple Taptic Time, which reads the time out as long and short taps; this reverses that idea and uses the count as input. Hold-to-increment buttons are also common, but they accelerate, which destroys counting. It could fail because counting past about twelve is tedious, being interrupted loses your place, and a beat that is slightly too fast makes everyone overshoot by one.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Durations of 1 to about 15 units that are set often",
+        "Eyes or the other hand are busy and speech is awkward",
+        "Close enough is fine and one unit wrong is easy to correct"
+      ],
+      "whenNotToUse": [
+        "Long or precise durations: use a crown or number entry",
+        "Devices without a crisp haptic motor",
+        "Doses, parking meters or anything where a miscount causes harm"
+      ],
+      "a11y": "Build as one button with an accessible name and a slider-style alternative on the arrow keys. Milestones are announced at every fifth minute and on release, not on each bump. Shape, size and rhythm carry the accent as well as colour. Known gap: people who cannot sustain contact need the crown or tap alternative.",
+      "controls": [
+        {
+          "input": "Press and hold the face / hold Space",
+          "does": "Add one minute per bump"
+        },
+        {
+          "input": "Release",
+          "does": "Set the count and hear it played back"
+        },
+        {
+          "input": "Tap during the grace period",
+          "does": "Take one minute off"
+        },
+        {
+          "input": "Wheel / Up and Down",
+          "does": "Trim by one minute"
+        },
+        {
+          "input": "Swipe left / Escape",
+          "does": "Cancel"
+        }
+      ],
+      "simulates": "Haptic bumps are shown as a push through the whole face plus a ring pulse, with navigator.vibrate where supported and optional low clicks after the user turns sound on. The crown is the wheel or Up and Down.",
+      "portingNotes": "watchOS: a DragGesture with minimum distance 0 for down and up, WKInterfaceDevice play(.click) for minutes and a stronger type for fives, plus a WKExtendedRuntimeSession. Wear OS: pointerInput with VibrationEffect.Composition primitives (tick and thud). Schedule beats from the press timestamp so they never drift.",
+      "tasks": [
+        "Set six minutes while looking away from the watch",
+        "Set a timer one minute too long, then correct it before it starts",
+        "Start holding, change your mind and leave no timer running",
+        "Work out how long you set from the playback alone"
+      ],
+      "related": [
+        "crown-value-scrubber",
+        "wrist-marble-reply",
+        "rim-ride-selector"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: Odile is frying dumplings with her left hand on the pan lid. The idle face says 'Hold to count' with the last use below it: 'Dumplings, 6 min'. Contact under 300 ms does nothing but wobble the face, so sleeves do not start timers. After 300 ms the first bump lands, then one every 380 ms; every fifth bump is heavier and is followed by a 560 ms gap, like a bar line. Test this beat carefully, because it is the component. Visual: a large numeral in the centre and beads that drop onto a ring at the edge, with fives as wider beads. On each bump the face compresses to 0.97 and springs back in 140 ms, and a heavy bump goes to 0.93 with a double ring. The numeral must change exactly on the bump. Lift detection: a release within 90 ms after a bump should count the previous number, because human lift lags the decision, and this forgiveness window should be a named constant. On release show 'Six minutes' and play the number back at double speed (one heavy, one light), while a 2.5 s grace arc drains around the edge. A tap in that window removes one and restarts the arc, the wheel trims either way, and swipe left cancels with the beads falling off the ring. At zero, cancel rather than start. The running state has a draining bead ring, remaining time, and hold again to add minutes by the same count. When finished, use a slow double thump and 'Done, 6 min'; any touch stops it. After 15, bumps become five minutes each, announced with a triple bump and a changed bead shape, capped at 60. Edge cases: pointercancel and lost capture count as cancel, never set; suppress the context menu and key repeat; keep time from timestamps so a hidden tab resumes correctly. Reduced motion: no compression, just bead and numeral changes. For the demo, speed the countdown up with a small on-face '60x' chip if needed. Preview: loop a hold to six, playback, a few seconds running, then reset."
+    },
+    {
+      "id": "wrist-marble-reply",
+      "name": "Wrist Marble Reply",
+      "origin": "original",
+      "summary": "Tip your wrist to roll a marble into the reply you want. Let it settle to send, or tip it back out.",
+      "description": "An incoming message arrives with a marble resting in a shallow dish and three pockets around it, each holding a short reply. Tilting the wrist rolls the marble over a small lip into a pocket, and it has to rest there before anything is sent. The other hand is never needed.",
+      "formFactors": [
+        "watch"
+      ],
+      "category": "communication",
+      "domains": [
+        "social",
+        "accessibility"
+      ],
+      "styles": [
+        "skeuomorphic",
+        "playful"
+      ],
+      "interactions": [
+        "tilt",
+        "tap",
+        "drag",
+        "keyboard"
+      ],
+      "aka": [
+        "tilt to reply",
+        "ball maze reply",
+        "wrist tilt menu",
+        "hands-free quick reply",
+        "gravity menu",
+        "one-handed watch reply"
+      ],
+      "tags": [
+        "one-handed",
+        "no-touch",
+        "physics",
+        "dwell",
+        "undo"
+      ],
+      "sources": [
+        {
+          "title": "Exploring Tilt for No-Touch, Wrist-Only Interactions on Smartwatches",
+          "url": "https://www.microsoft.com/en-us/research/?p=340445",
+          "product": "ObjectPoint research prototype",
+          "publisher": "Microsoft Research (MobileHCI 2016)",
+          "howUsed": "Compares a pointer locked to the tilt angle with a pointer that behaves like a physical object. Menu selection was quicker and more accurate with the physical one.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Problem: a watch is worn on one hand and operated with the other, so it is useless exactly when that other hand has a dog lead, a pram or a shopping bag. Hypothesis: a rolling object gives tilt what it usually lacks, which is visible momentum, resistance and a resting place, so people can feel how near they are to choosing and can back out. Prior art is real: Tim Paek (MobileHCI 2016) found a pointer with physics beat one locked to the tilt angle for watch menus. What is new here is the lip, the settle time and the tip-back-out undo, which turn a pointer into a commit gesture. It could fail while walking, where arm swing feeds the marble constant noise, and tipping the wrist far enough can turn the screen out of view.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Two to four short choices with the other hand occupied",
+        "Low-stakes replies that can be taken back",
+        "Standing or seated moments, or a slow walk"
+      ],
+      "whenNotToUse": [
+        "More than four choices, or long text",
+        "Running, cycling or rough transport",
+        "Anything irreversible such as payment"
+      ],
+      "a11y": "Pockets are real buttons in reading order and can be tapped or chosen with arrow keys and Enter, with no tilt required. The settling and sent states are announced once each. Known gap: tilt is unusable with limited wrist rotation, so the tap route must stay equally visible.",
+      "controls": [
+        {
+          "input": "Drag from the centre / hold arrow keys",
+          "does": "Tilt the wrist in that direction"
+        },
+        {
+          "input": "Rest in a pocket",
+          "does": "Start sending that reply"
+        },
+        {
+          "input": "Tilt away while the ring fills",
+          "does": "Roll the marble out and stop the send"
+        },
+        {
+          "input": "Tap a pocket",
+          "does": "Choose it directly"
+        },
+        {
+          "input": "Escape",
+          "does": "Return the marble to the dish"
+        }
+      ],
+      "simulates": "Wrist tilt is mapped to dragging away from the centre of the screen (distance is angle, up to 22 degrees) or to holding arrow keys. DeviceOrientation can be offered on a phone after a tap.",
+      "portingNotes": "watchOS: CMMotionManager device motion at 50 Hz, with gravity relative to the pose captured when the message appeared. Wear OS: TYPE_GAME_ROTATION_VECTOR. Always zero to the current pose, never to true level, and ignore the first 400 ms while the arm is still coming up.",
+      "tasks": [
+        "Reply that you will be ten minutes, using tilt only",
+        "Roll into the wrong pocket and get out before it sends",
+        "Choose a reply by tapping instead",
+        "Let the message sit without replying by accident"
+      ],
+      "related": [
+        "hold-count-timer",
+        "tilt-sand-switch",
+        "bezel-twist-call-answer"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: Tobias is walking a strong young dog called Pepper. A message from Ines reads 'Table is ready, are you close?' in two lines at the top. Below is a round dish drawn as a soft depression, with three pockets at left, right and bottom labelled '10 min', 'Nearly there' and 'Order for me'. Labels sit beside the pocket mouths where the marble cannot cover them, at least 15 px bold. Physics: acceleration proportional to the sine of the tilt, rolling friction so the marble stops within 700 ms on the level, a 3 degree dead zone, and restitution around 0.25 against walls. Each pocket has a lip that needs either about 9 degrees of sustained tilt or some speed. Draw this as a raised rim that brightens as the marble presses against it. Inside a pocket a gentle spring holds the marble, and leaving needs about 12 degrees the other way. Settling: after 250 ms inside with speed below a threshold, a ring fills for 900 ms and the pocket label grows. Leaving the pocket empties the ring faster than it filled. On completion the marble sinks flush with a heavy bump, the text becomes 'Sent to Ines' and a 3 s take-back window opens in which tilting away pops the marble out and withdraws the reply. The marble highlight must move with tilt so it reads as a sphere, and its shadow should give depth. Bumps: a light tick at the lip and a solid one at the bottom of the pocket. Provide a simulated walking wobble (key W) that adds a 1.8 Hz sway of 4 degrees, and tune it so the marble rocks but does not escape the dish. After 20 s with no movement, fade to 'Reply later' without sending. Edge cases: a second message arriving mid-roll queues as a dot and never moves the pockets; pointer release returns tilt to level with a 200 ms ease, like relaxing the wrist. Reduced motion: replace rolling with a highlight that moves to the leaning pocket while keeping the same dwell. Keyboard: arrow keys tilt while held, Tab reaches the pockets as buttons. Preview: loop rolling toward one pocket, hesitating at the lip, then settling in another."
+    },
+    {
+      "id": "relay-carry-reorder",
+      "name": "Relay Carry",
+      "origin": "original",
+      "summary": "Pick up a list item, let go, and stroke the list past it with short thumb flicks. Tap to set it down.",
+      "description": "Once lifted, a card stays held in the thumb zone even after your finger leaves the glass. Each stroke moves the list underneath the card like a conveyor, and a gap follows the card to show where it would land. A long move becomes several easy strokes, with no holding and no waiting for edge scrolling.",
+      "formFactors": [
+        "phone"
+      ],
+      "category": "creation-editing",
+      "domains": [
+        "productivity",
+        "accessibility",
+        "education"
+      ],
+      "styles": [
+        "minimal",
+        "native-ios"
+      ],
+      "interactions": [
+        "long-press",
+        "drag",
+        "swipe",
+        "tap",
+        "keyboard"
+      ],
+      "aka": [
+        "reorder list",
+        "drag lock",
+        "sticky drag",
+        "move item in long list",
+        "clutched drag",
+        "pick up and place",
+        "sortable list"
+      ],
+      "tags": [
+        "one-handed",
+        "thumb-zone",
+        "long-list",
+        "undo",
+        "low-strain"
+      ],
+      "sources": [
+        {
+          "title": "Change Accessibility Mouse & Trackpad preferences on Mac",
+          "url": "https://support.apple.com/en-nz/guide/mac-help/unac899/10.14/mac",
+          "product": "macOS drag lock",
+          "publisher": "Apple",
+          "howUsed": "An accessibility option that keeps a dragged item attached after the finger leaves the trackpad, until a single tap ends the drag.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Problem: moving item 21 to place 3 on a phone means pressing hard, dragging to the top edge and holding still while the list crawls, then overshooting. One slip drops it in the wrong place, and it hurts with arthritis or a thumb in a splint. Hypothesis: separate holding from moving. If the item stays put near the thumb and the list travels instead, distance is covered by the scrolling strokes people already do well, and lifting the finger becomes a rest instead of a mistake. Closest prior art is macOS drag lock, which keeps a drag alive between trackpad strokes; moving the list and not the item is our change. It could fail because letting go normally means drop, so people may think they have finished while the card is still held, and an accidental lift now needs an explicit exit.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Reordering lists longer than one screen on a phone",
+        "People who tire or slip during sustained drags",
+        "One-handed use where the top of the screen is out of reach"
+      ],
+      "whenNotToUse": [
+        "Lists of five or six items, where a plain drag is quicker",
+        "Free placement in two dimensions",
+        "Interfaces where a held state could be forgotten and block other work"
+      ],
+      "a11y": "Each row has a Move button that starts the same held mode from the keyboard or a screen reader. Position is announced as place and neighbours, throttled while moving. Set down and Put back are real buttons. Known gap: the held mode is unusual and needs a visible label every time.",
+      "controls": [
+        {
+          "input": "Press and hold a row, or its grip",
+          "does": "Lift the item"
+        },
+        {
+          "input": "Stroke up or down anywhere",
+          "does": "Move the list under the held item"
+        },
+        {
+          "input": "Tap the held card / Enter",
+          "does": "Set it down"
+        },
+        {
+          "input": "Put back / Escape",
+          "does": "Return it to where it came from"
+        },
+        {
+          "input": "Up and Down / Page Up and Page Down",
+          "does": "Move by one place or by six"
+        }
+      ],
+      "simulates": "",
+      "portingNotes": "iOS: do not use the system drag session; lift a snapshot above a UICollectionView and update an ordered snapshot as content offset changes. Compose: LazyColumn with an overlay item and a scroll-derived target index. Give the held card its own accessibility actions for move up, move down, set down and put back.",
+      "tasks": [
+        "Move the last act to third place using only short strokes",
+        "Lift an item, take your finger off for a few seconds, then carry on",
+        "Pick up the wrong item and put it back exactly where it was",
+        "Set an item down one place off and correct it"
+      ],
+      "related": [
+        "two-stage-swipe-triage",
+        "drag-to-place-add-button",
+        "hand-height-band"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: the running order for the Larkmoor Primary winter concert, 24 acts, edited one-handed backstage by a teacher holding a clipboard. Rows have a place number, act name, performer count and duration ('Year 2 recorders, 14 children, 3 min', 'Piano solo: Amara', 'Staff ukulele surprise'), with an 'Interval' divider that also moves. Finish time in the header updates live. Lift: a 320 ms press on the row, or an immediate lift from the grip. The card rises with a small scale and shadow and springs to a fixed carry position about 62% down the screen, while the list shifts beneath it so the gap starts exactly at its original place. On finger-up the card must visibly not drop: it bobs once, and a bar below reads 'Holding: Piano solo, tap to set down' with a Put back button. While holding, dragging anywhere scrolls the list 1:1, a flick coasts with friction and then snaps so that a gap is centred under the card within 180 ms. Rows part and close around the card with a 160 ms slide, with a tick for each row passed (navigator.vibrate(4) where available). Place numbers renumber live, and the card shows the place it would take in large type, '21 to 9', plus the names above and below. At the ends, allow the first and last gap to reach the card by adding padding, and rubber-band beyond. Setting down: tap the card and it drops 6 px into the gap with a firm settle and a 1.2 s highlight, followed by an Undo bar for 6 s. Tapping another row while holding must not open it; nudge the card instead and pulse the bar. After 12 s idle, the card breathes gently to remind you it is held, and it never times out by itself. Leaving the screen puts the item back and says so. Edge cases: distinguish an ordinary scroll from a lift with an 8 px slop; a second finger is ignored; rows with two-line titles have different heights, so compute the gap from real offsets. Keyboard: Space lifts, arrows move, Enter sets, Escape returns. Reduced motion: no bob or parting animation, only a gap line. Preview: loop lifting a low item, three strokes with visible pauses, then a set-down near the top."
+    },
+    {
+      "id": "tilt-sand-switch",
+      "name": "Tilt Sand Switch",
+      "origin": "original",
+      "summary": "Lean the phone left or right to run one of two timers. Sand piles up on the side you lean toward.",
+      "description": "Two chambers share one stream of sand. Leaning the phone sends the stream to that side and its timer runs; laying it level pauses both. The piles show the balance between the two sides at a glance, without reading numbers or pressing anything.",
+      "formFactors": [
+        "phone"
+      ],
+      "category": "time-scheduling",
+      "domains": [
+        "health",
+        "kids",
+        "wellbeing"
+      ],
+      "styles": [
+        "organic",
+        "playful"
+      ],
+      "interactions": [
+        "tilt",
+        "tap",
+        "drag",
+        "keyboard",
+        "glance"
+      ],
+      "aka": [
+        "two-sided timer",
+        "nursing timer",
+        "left right timer",
+        "hourglass timer",
+        "tilt timer",
+        "split timer",
+        "fair turns timer"
+      ],
+      "tags": [
+        "one-handed",
+        "dark-room",
+        "eyes-free",
+        "physics",
+        "hysteresis"
+      ],
+      "sources": [
+        {
+          "title": "Physical Time Tracker",
+          "url": "https://early.app/tracker",
+          "product": "EARLY Tracker (formerly Timeular)",
+          "publisher": "EARLY",
+          "howUsed": "A desk object with an activity assigned to each side. Turning a different side up switches the running timer, and docking it pauses.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Problem: feeding a baby at three in the morning, one arm is full, the room is dark and you need to know how long each side has had. Existing trackers want a tap on a small Left or Right button and a memory of which one was last. Hypothesis: body side and phone side can be the same thing, so leaning the phone is an answer you give without thinking, and unequal piles of sand are easier to judge half-asleep than two clocks. Prior art: the EARLY tracker switches timers when a die is turned, and tilting hourglass apps exist; a two-chamber balance driven by lean, with level as pause, is our addition. It could fail when the phone is laid on an uneven blanket and quietly times the wrong side, or when a screen has to stay lit to work.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Two alternating activities where the balance matters, such as sides, turns or two clients",
+        "Dark or one-handed situations",
+        "Approximate minutes are enough"
+      ],
+      "whenNotToUse": [
+        "More than two timers",
+        "A phone that will be pocketed or used for something else meanwhile",
+        "Records that need exact clinical timing"
+      ],
+      "a11y": "Left, Pause and Right are real buttons with pressed states and work without any tilt. Changes of side are announced with that side's total. Pile heights are backed by text. Known gap: tilt needs a steady hand, so a lock keeps the current side whatever the angle.",
+      "controls": [
+        {
+          "input": "Drag left or right / hold Left or Right arrow",
+          "does": "Lean the phone"
+        },
+        {
+          "input": "Release / Down arrow",
+          "does": "Return to level and pause"
+        },
+        {
+          "input": "Left and Right buttons",
+          "does": "Start a side without tilting"
+        },
+        {
+          "input": "Lock / L",
+          "does": "Keep the current side while the phone moves"
+        },
+        {
+          "input": "Finish / Enter",
+          "does": "End the session and see the split"
+        }
+      ],
+      "simulates": "Phone lean is mapped to a horizontal drag or the arrow keys, up to 35 degrees each way, and it stays where you leave it until you return to level. On a real phone DeviceOrientation can be enabled from a button.",
+      "portingNotes": "iOS: CMMotionManager gravity projected on the screen plane, sampled at 20 Hz to save power, plus a Live Activity for the lock screen. Android: TYPE_GRAVITY sensor and a foreground service. Store intervals with timestamps rather than a running counter.",
+      "tasks": [
+        "Run the left side, switch to the right and then pause, without pressing a button",
+        "Say which side has had more time without reading the numbers",
+        "Lock the current side, wobble the phone and check nothing switches",
+        "Finish the session and fix a side that was recorded wrongly"
+      ],
+      "related": [
+        "wrist-marble-reply",
+        "ache-flag-arc",
+        "hold-count-timer"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: 03:12, a feed for a baby called Wren. Very dim screen: background near the theme's darkest surface, sand in accent and accent-2 at low glare. The top line says 'Last time ended on the left. Start right?'. The main stage is a tall glass with a small reservoir at the top centre and two chambers below, separated by a central wall. Sand: use a cellular grain simulation on a canvas (about 4 px grains, capped near 6000 and run at 60 fps) or a heightfield with a 32 degree angle of repose; the surface must slope with the phone, and small avalanches when you change lean are where the pleasure is. One minute adds a fixed layer, with faint five-minute marks on the glass, so height equals time. Real grain flow is slow, so let the demo run at 30 times speed and show a '30x' chip. Switching has hysteresis: engage at 12 degrees held for 500 ms, release below 6 degrees held for 700 ms. During that wait the stream swings toward the new side and thins, so the change is seen coming. A brief lean in the other direction must not record anything under 3 s; it is absorbed into the previous side. Level pauses: the stream stops, one last grain falls and the numbers dim. Feedback at a change of side: one bump for left, two for right, and a side label that brightens for 1.5 s then fades. Large numerals, '7 min' and '4 min', sit under the chambers. If the phone lies perfectly flat, face up, hold the last state for 5 s, then pause and say 'Lying flat, paused'. Lock shows a pinned stream and ignores tilt. Finish lets the glass tip over and empties into a summary: a two-colour bar in time order (R 7, L 4, R 2), each segment tappable to swap its side or delete it, because half-asleep mistakes are certain. Undo is offered for 8 s. Empty state: no sand and a gently rocking phone outline. When it is hidden, time continues from timestamps and the sand catches up with a quick fill. Reduced motion: flat fill levels with a tilted surface line and no grains. Preview: slow automatic lean left, level, then right, with sand already uneven."
+    },
+    {
+      "id": "ache-flag-arc",
+      "name": "Ache Flag Arc",
+      "origin": "original",
+      "summary": "Raise your arm with the phone in hand and squeeze where it hurts. The arc remembers the painful stretch.",
+      "description": "The phone measures the angle as the arm lifts and draws it as an arc around a simple figure. Squeezing anywhere marks pain at that exact angle, and holding on paints a zone until the pain passes. Today is drawn over a pale trace of last week, so progress shows as pain starting later rather than as one bigger number.",
+      "formFactors": [
+        "phone"
+      ],
+      "category": "data-viz",
+      "domains": [
+        "health",
+        "fitness"
+      ],
+      "styles": [
+        "organic",
+        "swiss"
+      ],
+      "interactions": [
+        "tilt",
+        "long-press",
+        "drag",
+        "keyboard"
+      ],
+      "aka": [
+        "range of motion tracker",
+        "painful arc",
+        "goniometer",
+        "physio progress chart",
+        "pain marker",
+        "rehab arc",
+        "shoulder mobility"
+      ],
+      "tags": [
+        "eyes-free",
+        "whole-screen-target",
+        "rehab",
+        "compare-over-time",
+        "body-map"
+      ],
+      "sources": [
+        {
+          "title": "GetMyROM",
+          "url": "https://apps.apple.com/ca/app/getmyrom/id438534405",
+          "product": "GetMyROM",
+          "publisher": "App Store listing",
+          "howUsed": "Uses the phone as an inclinometer to store start angle, stop angle and total range for a chosen joint and motion. The listing describes notes but no marking of pain at an angle.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Problem: a physiotherapist asks where it hurts and the patient says somewhere about here, days later. Angle apps record how far the arm got, then ask for a pain score on a form, which loses the useful fact: the angle where it started and where it eased. Hypothesis: marking pain during the movement, with a squeeze that needs no aim, gives a truer record than remembering it, and drawing it as a zone on an arc makes improvement visible even when the total range has not changed. Prior art: inclinometer apps such as GetMyROM store start and stop angles; we found none that paints pain along the sweep. It could fail because gripping harder may itself change shoulder tension, people react late so the zone is shifted, and the display could be mistaken for medical advice.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Guided recovery exercises where the location of pain within a movement matters",
+        "Repeated short sessions compared over weeks",
+        "Moments when the user cannot look at the screen"
+      ],
+      "whenNotToUse": [
+        "Diagnosis, or deciding whether to push through pain",
+        "Movements in which the phone cannot be held safely",
+        "Fast sports motion, where reaction time blurs the angle"
+      ],
+      "a11y": "The arc has a text equivalent listing range and pain zones, updated after each lift. Keyboard users can raise, lower and mark. Zones use hatching and a thicker band as well as colour. Known gap: spoken guidance is represented by captions and a live region in the demo.",
+      "controls": [
+        {
+          "input": "Drag up or down / Up and Down arrows",
+          "does": "Raise or lower the arm"
+        },
+        {
+          "input": "Slide into the ache side while dragging / hold Space",
+          "does": "Squeeze: mark pain at this angle"
+        },
+        {
+          "input": "Lower to the start",
+          "does": "Finish the lift and save it"
+        },
+        {
+          "input": "Tap a zone",
+          "does": "Adjust its ends or remove it"
+        },
+        {
+          "input": "Last week",
+          "does": "Show or hide the earlier trace"
+        }
+      ],
+      "simulates": "Arm angle is mapped to the height of a dragged pointer. Squeezing is mapped to moving that same pointer into a wide ache lane on the right, or to Space, so a single mouse or finger can do both at once.",
+      "portingNotes": "iOS: CMMotionManager attitude projected on the plane of movement calibrated from the first 20 degrees, and a full-screen press or volume button to mark. Android: rotation vector sensor. Offer a wrist strap warning, spoken angles, and export of raw angle and time pairs for the clinician.",
+      "tasks": [
+        "Do one lift and mark pain between roughly 70 and 110 degrees",
+        "Compare where pain begins today with last week",
+        "Remove a mark that you made by accident",
+        "Record a second lift in which nothing hurts"
+      ],
+      "related": [
+        "tilt-sand-switch",
+        "crown-effort-rating",
+        "muscle-recovery-map"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: Marisol is in week six after a stiff shoulder and does three side lifts each morning. The header reads 'Side lift, right arm' and 'Lift 2 of 3'. The stage shows a simple line-drawn torso with one arm; the arm rotates about the shoulder from 0 (down) to 180 (overhead) and its hand drives an arc of radius about 150 px. Last week is a pale outer band with its pain zone hatched from 62 to 104 and its highest reach at 128. Today draws just inside it as the arm moves, thick and rounded, with speed shown by faint tick density. Interaction: the lower 40% of the screen is one large pad, split into 'Easy' on the left (60%) and 'It hurts' on the right (40%), with no hard line but a deepening texture. Finger height sets the arm angle through a critically damped follow (about 90 ms) so it feels like a limb with weight. Crossing into the ache side plants a small flag at the angle about 150 ms earlier, a named reaction-time constant, and a pulsing band grows while the squeeze lasts. Leaving it ends the band with a second notch. Pain on the way up and on the way down are stored separately and drawn on two thin sub-lanes, since they often differ. Large numerals show the current angle; captions stand in for speech every 30 degrees ('Sixty') and at last week's pain onset ('Last week it began here'), which is information and never encouragement to push. Lowering below 12 degrees for 400 ms ends the lift, and the arc folds into a small history row of three thumbnails. The summary uses plain sentences: 'Pain began at 78 degrees, 16 later than last week. Highest reach 131.' Tapping a zone shows two 44 px end handles, a delete button and undo. Edge cases: a lift under 25 degrees is ignored with a message; zones closer than 5 degrees merge; losing the pointer mid-air freezes the arm for 1 s, then lets it sink slowly; no pain at all says 'No pain marked', without confetti. Footer: 'A record to share with your physio, not advice'. Reduced motion: the arm steps directly to its angle. Keyboard: arrows move 3 degrees and repeat smoothly, Space marks while held. Preview: loop one slow lift with a zone painted over the ghost trace."
+    },
+    {
+      "id": "rough-road-slider",
+      "name": "Rough-Road Slider",
+      "origin": "original",
+      "summary": "A temperature slider that swaps 25 fine notches for 5 big ones as the road gets rougher.",
+      "description": "The car knows how much it is shaking, so the control does too. On smooth tarmac the slider offers half degrees; on gravel its notches merge into a few wide, named pockets that a bouncing finger can still hit. The set value never changes when the notches do, and nothing regroups while you are touching it.",
+      "formFactors": [
+        "car",
+        "panel"
+      ],
+      "category": "controls",
+      "domains": [
+        "automotive",
+        "accessibility"
+      ],
+      "styles": [
+        "industrial",
+        "minimal"
+      ],
+      "interactions": [
+        "drag",
+        "tap",
+        "rotate",
+        "keyboard"
+      ],
+      "aka": [
+        "adaptive slider",
+        "vibration-aware control",
+        "climate slider",
+        "motion-adaptive target",
+        "coarse and fine slider",
+        "bumpy road touch"
+      ],
+      "tags": [
+        "motion-aware",
+        "large-targets",
+        "detents",
+        "glanceable",
+        "jitter-filter"
+      ],
+      "sources": [
+        {
+          "title": "FITS: Ensuring Safe and Effective Touchscreen Use in Moving Vehicles",
+          "url": "https://arxiv.org/abs/2412.18649",
+          "product": "FITS research project",
+          "publisher": "Daan M. Pool and Yasemin Vardar (arXiv)",
+          "howUsed": "Describes how vehicle vibration and acceleration disturb finger movement and cause wrong touches, and proposes screens that predict and correct the disturbed movement.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Problem: on a washboard track a finger aimed at 21.5 lands on 24, and the driver looks down again to repair it. Bigger buttons all the time would waste space on the smooth road where fine control is wanted. Hypothesis: precision should follow what the hand can manage at that moment, and merging notches into named pockets is easier to understand than hidden correction because you can see what you are going to get. Prior art: research such as FITS aims to predict and correct disturbed touches, and patents tune touch timing to road condition; both work out of sight, while this changes the visible notches. It could fail because a control that changes shape breaks habit, drivers may be annoyed that 21.5 is unavailable on gravel, and a road that alternates would make it flicker without strong damping.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Continuous settings used in moving vehicles, boats or machinery",
+        "Settings where a coarse value is acceptable for a while",
+        "A reliable vibration signal is available"
+      ],
+      "whenNotToUse": [
+        "Values that must be exact at any moment",
+        "Controls used by feel, where a fixed layout matters more",
+        "Functions that should have a physical knob, such as volume or demist"
+      ],
+      "a11y": "A native-style slider role with the step and spoken pocket name updated when the notches change. The arrow keys follow the current notches and Shift reaches half degrees at any time. A Fine button holds the precise scale on demand. Known gap: regrouping is announced, which could be chatty on mixed roads.",
+      "controls": [
+        {
+          "input": "Drag or tap the slider",
+          "does": "Set temperature to the nearest notch"
+        },
+        {
+          "input": "Left and Right / wheel",
+          "does": "Move one notch"
+        },
+        {
+          "input": "1, 2, 3 or tap the road chip",
+          "does": "Simulate smooth, patchy or rough road"
+        },
+        {
+          "input": "Hold Fine / Shift plus arrows",
+          "does": "Use half degrees on any road"
+        },
+        {
+          "input": "Undo / Escape",
+          "does": "Return to the previous temperature"
+        }
+      ],
+      "simulates": "Road vibration is simulated: choosing a rougher surface shakes the picture slightly and adds random offset to the pointer position before the slider sees it. A rotary knob maps to the wheel.",
+      "portingNotes": "Android Automotive: a custom Compose control fed by vehicle speed and an accelerometer band-pass around 2 to 20 Hz. CarPlay templates do not allow custom sliders, so this belongs to native head units. Keep raw touches and vibration in the same clock so that the lift can be filtered.",
+      "tasks": [
+        "Set 21.5 degrees on a smooth road",
+        "Switch to a rough road and set something slightly warmer in one try",
+        "Change the road while a finger is on the slider and see that nothing jumps",
+        "Get an exact half degree on a rough road"
+      ],
+      "related": [
+        "rim-ride-selector",
+        "spray-gate-heading",
+        "thermostat-ring-dial"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: the climate strip of a fictional utility car, the Tarn 4, on a mountain road at dusk. The 960x540 screen shows a quiet map-like road ribbon at the top with speed '46' and a road chip ('Smooth', 'Patchy', 'Gravel'), and the slider fills the lower half at 120 px or more in height. Range is 16 to 28. Smooth: 25 stops of 0.5. Patchy: 7 stops of 2. Gravel: 5 pockets named Cold, Cool, Mild, Warm, Hot at 16, 19, 22, 25 and 28, each about 170 px wide. Regrouping is the signature moment: over 450 ms, neighbouring notches slide together and fuse like droplets while the value marker stays exactly where it was. If the set value is 21.5 on gravel, it stays 21.5, drawn as a pin inside the Mild pocket, and is only replaced when the driver picks something. Damping: go coarser after 0.6 s above the threshold, go finer only after 4 s below it, and never regroup while a pointer is down or within 1 s after. Pointer handling: jitter is added as band-limited noise (up to 34 px on gravel at 9 Hz); the slider uses a 120 ms median and, on lift, the median from 180 to 40 ms before release, because the finger jerks as it leaves. Show a soft halo where the raw finger is and a solid marker at the filtered value, so the steadiness can be seen. Each notch gives a click: short and light on the fine scale, slower and heavier on the coarse one, with the thumb falling into the pocket through a spring. Pockets have 14 px of sticky overlap so a value on the border does not chatter. Large value text of 56 px or more says '22' and 'Mild'. The Fine button (60 px or larger) magnifies the region around the current value to half degrees while held or for 5 s after a tap, for a passenger. Undo is offered for 5 s after each change. Edge cases: the vibration sensor missing means stay on 7 stops with no message; tapping far away jumps directly without passing through values; two touches use the first only. Reduced motion: crossfade between scales and no screen shake, although pointer noise remains. Preview: loop road changes with the notches fusing and separating, and one change of temperature on gravel."
+    },
+    {
+      "id": "rim-ride-selector",
+      "name": "Rim Ride",
+      "origin": "original",
+      "summary": "Ride a finger down the edge of the car screen to pick a setting, pull inward to grab it, then slide to adjust.",
+      "description": "The hard edge of the display becomes a rail that a finger can find without looking. Moving along it names each function in a fixed order, pulling inward takes hold of the one just named, and moving up or down changes it. It is one unbroken stroke, and lifting off while still on the edge does nothing.",
+      "formFactors": [
+        "car"
+      ],
+      "category": "gesture",
+      "domains": [
+        "automotive",
+        "accessibility"
+      ],
+      "styles": [
+        "minimal",
+        "hud"
+      ],
+      "interactions": [
+        "drag",
+        "swipe",
+        "keyboard"
+      ],
+      "aka": [
+        "edge rail",
+        "bezel gesture",
+        "eyes-free car menu",
+        "edge slider",
+        "one-stroke control",
+        "blind touch control",
+        "bezel swipe"
+      ],
+      "tags": [
+        "eyes-free",
+        "one-stroke",
+        "safe-to-abandon",
+        "fixed-order",
+        "tactile-edge"
+      ],
+      "sources": [
+        {
+          "title": "I Feel it in my Fingers: Haptic Guidance on Touch Surfaces",
+          "url": "https://www.mmi.ifi.lmu.de/pubdb/publications/pub/ruemelin2014tei/ruemelin2014tei.pdf",
+          "product": "In-vehicle research prototype",
+          "publisher": "TU Munich and LMU Munich (TEI 2014)",
+          "howUsed": "A tablet with a raised silicone border for eyes-free use in a car. Each finger is a function, and dragging a button over the edge selects it, which was faster than double tapping in their 12-person study.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Experimental Analysis of Touch-Screen Gesture Designs in Mobile Environments",
+          "url": "https://research.google.com/pubs/archive/37157.pdf",
+          "product": "Bezel gesture research",
+          "publisher": "Brown University, Google Research, Microsoft Research (CHI 2011)",
+          "howUsed": "Studies touch gestures against soft buttons when the user is moving or distracted, arguing that gestures can be made with reduced visual attention.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "pieTouch: A Direct Touch Gesture Interface for Interacting with In-Vehicle Information Systems",
+          "url": "https://www.medien.informatik.uni-muenchen.de/pubdb/publications/pub/ecker2009mobilehci/ecker2009mobilehci.pdf",
+          "product": "pieTouch research prototype",
+          "publisher": "BMW Group Research and LMU Munich (MobileHCI 2009)",
+          "howUsed": "Pie menus act as a picture of the gesture so that drivers can operate an in-car screen almost without looking.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Problem: a flat car screen gives the hand nothing to hold, so turning the fan down at night needs one look to find the button and another to check it. Hypothesis: every screen already has one thing you can feel, its rim. If the finger rides that rim, only distance along it has to be learned, and splitting one stroke into along to choose and inward to change makes the two steps feel different to the hand. Prior art is close: the TEI 2014 prototype selected functions by dragging over a raised border, BMW pieTouch used near-blind pie gestures, and bezel swipes are well studied. Joining rail, grab and adjustment in a single reversible stroke is our combination. It could fail on screens whose glass runs flush into the dashboard with no rim, in cars where the driver sits on the other side, or if people simply never discover it.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Four to six settings adjusted often while driving",
+        "Screens with a raised or recessed physical edge",
+        "Together with ordinary visible controls, as a shortcut"
+      ],
+      "whenNotToUse": [
+        "As the only way to reach a function",
+        "Flush glass with no edge to feel",
+        "Long or changing lists, which cannot be learned by distance"
+      ],
+      "a11y": "Each rail stop is also a focusable slider: Up and Down pick, Right takes hold, Up and Down change, Left or Escape lets go. The name and value are announced at each stop. Known gap: real eyes-free use depends on speech and vibration that a browser demo can only approximate.",
+      "controls": [
+        {
+          "input": "Slide along the edge / Up and Down",
+          "does": "Hear and see each setting in order"
+        },
+        {
+          "input": "Pull inward / Right arrow or Enter",
+          "does": "Take hold of the current setting"
+        },
+        {
+          "input": "Slide up or down while holding / Up and Down",
+          "does": "Change its value"
+        },
+        {
+          "input": "Return to the edge / Left arrow or Escape",
+          "does": "Let go and keep riding"
+        },
+        {
+          "input": "Lift on the edge",
+          "does": "Finish without changing anything"
+        }
+      ],
+      "simulates": "The feel of the physical rim is shown by the rail lighting under the finger and by soft clicks once sound is turned on. Spoken names appear as large text and in a live region.",
+      "portingNotes": "Needs access to raw touches at the display edge, so native Android Automotive or a custom head unit. Clamp to the edge generously, about 12 mm, because the finger pad rolls over the rim. Speak names with the car voice ducking the music, and cut speech off when the next stop is reached.",
+      "tasks": [
+        "Turn the fan down two steps without lifting your finger",
+        "Ride past three settings and lift without changing anything",
+        "Change the temperature, then the volume, in the same stroke",
+        "Do the first task again while looking away from the control"
+      ],
+      "related": [
+        "rough-road-slider",
+        "hold-count-timer",
+        "spray-gate-heading"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: a night drive home in the rain in a right-hand or left-hand drive car, with the driver side switchable by a small setting that mirrors the layout. The 960x540 screen shows calm navigation (abstract road, 'Left in 400 m, Quarry Lane') with music in one corner ('Slow Harbour, The Paper Lanterns'), all of which keeps working as background. Along the driver's edge is a 72 px rail with five stops in fixed order from the top: Volume, Temperature, Fan, Seat heat, Map zoom. At rest it is only five faint notches. On touch within the rail, the first stop is named but not grabbed, and a large label (44 px or more) slides out beside the finger with the current value: 'Fan, 3 of 7'. Stops use 20% hysteresis and a click each; the middle stop has a double click as a landmark. Moving fast skips the names and shows only the last. Pulling inward more than 56 px with motion at least 1.4 times more horizontal than vertical grabs: the notch stretches like taffy from the rail to the finger, snaps with a heavier click and becomes a vertical scale centred on the finger, so the adjustment is relative and never jumps. 44 px of travel is one step, up is more, and at the limits the scale rubber-bands with a dull thud. Values apply live and visibly: map zoom scales the map, volume moves the music bars, seat heat glows. Returning to within 36 px of the rail lets go with a soft click, keeps the change and resumes riding at that height. Lifting while holding also keeps it. A quick shake left-right-left while holding, or Escape, restores the value from the start of the grab, and an 'Undo fan' chip of 60 px stays for 5 s. Edge cases: a diagonal pull in the first 56 px must not flip to the neighbour stop, so freeze the stop once inward motion passes 16 px; pointer capture must survive leaving the window at the edge; touches that begin elsewhere and run to the edge do not start the rail. Without hover or touch for 6 s, notches dim again. For discovery, tapping the rail shows the five names for 3 s. Reduced motion: no stretching, just a connecting line. Preview: loop a ghost fingertip riding down to Fan, pulling in, lowering it by two and returning."
+    },
+    {
+      "id": "settling-keypad",
+      "name": "Settling Keypad",
+      "origin": "original",
+      "summary": "Keys fill while your finger rests and shakes on them. The clear winner locks in, a tie asks you which.",
+      "description": "Rather than trusting the one point where a finger lands, the keypad treats the whole touch as a vote. Keys near the finger fill in proportion to the time spent on them, and the leader locks with a click once it is clearly ahead. If two are too close to call, those two return as very large keys with one simple question.",
+      "formFactors": [
+        "kiosk",
+        "panel"
+      ],
+      "category": "input",
+      "domains": [
+        "accessibility",
+        "health",
+        "retail"
+      ],
+      "styles": [
+        "industrial",
+        "minimal"
+      ],
+      "interactions": [
+        "tap",
+        "drag",
+        "long-press",
+        "keyboard"
+      ],
+      "aka": [
+        "tremor-friendly keypad",
+        "accessible number pad",
+        "forgiving keypad",
+        "probabilistic touch keypad",
+        "shaky hands input",
+        "number entry kiosk",
+        "essential tremor"
+      ],
+      "tags": [
+        "tremor",
+        "gloves",
+        "large-targets",
+        "error-prevention",
+        "disambiguation"
+      ],
+      "sources": [
+        {
+          "title": "Touchscreen Input for Users with Hand Tremor",
+          "url": "https://hci.rwth-aachen.de/swabbing",
+          "product": "Swabbing research prototype",
+          "publisher": "RWTH Aachen University",
+          "howUsed": "The user slides toward a target at the screen edge instead of tapping it. A regression over all the touch points smooths the shake and works out which target was meant.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Problem: collecting a prescription from a locker with an essential tremor. The finger lands on 5, skids to 8, bounces and types 8 8 5, and three wrong codes lock the door while people wait behind. Common fixes, such as a hold delay or ignoring repeats, are settings on a personal phone and slow everybody down on a shared machine. Hypothesis: a shaking finger is a noisy signal with an honest average, so summing all of it finds the intended key, and showing the sum as rising fill lets the person steer. Steady users give an instant clear vote and notice nothing. Prior art: Swabbing at RWTH Aachen smooths a slide toward edge targets with a regression; this keeps the ordinary keypad and adds visible evidence and the either-or question. It could fail if the filling distracts or shames, if the question comes up so often that it is slower than correcting, or if the tremor is larger than the keys.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Shared number entry used by the public, including gloved or shaking hands",
+        "Codes of 4 to 10 digits where errors are costly",
+        "Large displays with room for generous keys"
+      ],
+      "whenNotToUse": [
+        "Secret PINs in view of others: fills and enlarged keys reveal digits",
+        "Fast professional number entry",
+        "Very small screens"
+      ],
+      "a11y": "Digits are native buttons and hardware number keys work. Accepted digits and either-or questions are announced, and focus moves to the question. Fill is shown as height plus an outline, not colour alone. Known gap: whether the filter suits real tremor must be tested with people who have one.",
+      "controls": [
+        {
+          "input": "Touch a key, steady or not",
+          "does": "Vote for keys under the finger"
+        },
+        {
+          "input": "Lift when one key leads",
+          "does": "Enter that digit"
+        },
+        {
+          "input": "Choose one of two large keys",
+          "does": "Settle a close call"
+        },
+        {
+          "input": "Backspace button or key",
+          "does": "Remove the last digit"
+        },
+        {
+          "input": "T",
+          "does": "Switch simulated tremor on or off"
+        },
+        {
+          "input": "Number keys / Enter",
+          "does": "Type directly and confirm"
+        }
+      ],
+      "simulates": "Pressing T adds a 5 Hz shake and occasional skips and double bounces to the pointer, so people with steady hands can judge the behaviour. It is an approximation, not a model of any condition.",
+      "portingNotes": "iOS: collect coalesced touches; Android: historical MotionEvent points. Work in millimetres, not pixels. Run the same vote on the lift-off tail, and keep a record of ambiguous pairs to tune key spacing. Do not store individual touch traces, as they could reveal a health condition.",
+      "tasks": [
+        "Enter the code 4 7 1 9 0 2 with simulated tremor on",
+        "Touch the border between two keys and answer the question",
+        "Enter the same code quickly with a steady hand",
+        "Correct one wrong digit in the middle of the code"
+      ],
+      "related": [
+        "hand-height-band",
+        "spray-gate-heading",
+        "ballot-contest-marker"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: the parcel-style medicine locker outside the fictional Bramble Street Pharmacy. The 720x1080 screen shows 'Enter your 6 digit collection code', six large boxes, a 3 by 4 keypad with keys of about 190x130 px and 14 px gaps, Delete and Help. Name on success: 'Thank you. Door 12 is open.' The code is 471902. Voting: while the pointer is down, each sample adds weight to nearby keys from a gaussian around the point (sigma about 45 px), weighted by elapsed time and with the first 30 ms counted half, because landings skid. Shares are normalised and shown as liquid rising inside each key; ignore anything below 12% so only one to three keys ever show fill. Decision rules, all named constants: a clean tap (spread under 18 px, leader above 80%) commits on lift with no visible filling, taking no longer than a normal key. If contact lasts beyond 260 ms with the leader above 68%, the key locks: it clicks, its rim closes, and further sliding is ignored until the finger lifts. Lifting with the leader under 58%, or a lead of less than 15 points, asks 'Did you mean 5 or 8?', where the two keys grow to about 300x260 px side by side in the same left-right or top-bottom relation, with 'Neither' beneath. The rest of the pad fades and touches are ignored for 350 ms so a bounce cannot answer the question. New contacts within 220 ms and 90 px of a lift are treated as the same press and merged, but a deliberate repeat such as 7 7 must work: accept it if the gap is above 220 ms. Sound off by default, with a click option. When the digit lands, the liquid drops from the key and pops up in its box. Never colour the hesitation red or mention tremor on screen. A box can be tapped to replace that digit only. A wrong complete code says 'That code does not match. Check digit by digit' and keeps the digits for editing, with no lockout countdown in the demo. Idle for 45 s asks 'Still there?' before clearing. Simulated tremor: 5 Hz sway of 26 px with noise, 8% skid on landing and 10% double bounce. Compare honestly: a tiny staff-only count of corrections is not needed. Multi-touch: use the centroid of contacts within 120 px, otherwise the first one. Reduced motion: fill in steps, with no liquid wobble. Preview: loop a trembling touch filling 4 and 5, 4 locking in, then one either-or question."
+    },
+    {
+      "id": "hand-height-band",
+      "name": "Hand-Height Band",
+      "origin": "original",
+      "summary": "Touch the kiosk wherever your hand is comfortable, and every button gathers into a band at that height.",
+      "description": "The start screen asks for one thing: touch anywhere. That point decides where all controls will live for the whole visit, and on which side the main button sits. The rest of the tall display is left to do what height is good for, showing large information that needs no reaching.",
+      "formFactors": [
+        "kiosk"
+      ],
+      "category": "commerce",
+      "domains": [
+        "travel",
+        "accessibility",
+        "retail"
+      ],
+      "styles": [
+        "swiss",
+        "minimal"
+      ],
+      "interactions": [
+        "tap",
+        "drag",
+        "keyboard"
+      ],
+      "aka": [
+        "reachable kiosk",
+        "adjustable height interface",
+        "wheelchair mode",
+        "easy reach",
+        "reach band",
+        "low reach kiosk",
+        "ticket machine"
+      ],
+      "tags": [
+        "reachability",
+        "first-touch-setup",
+        "no-mode-switch",
+        "handedness",
+        "public"
+      ],
+      "sources": [
+        {
+          "title": "Use accessibility features on Square Kiosk",
+          "url": "https://squareup.com/help/us/en/article/8706-use-accessibility-features-on-square-kiosk",
+          "product": "Square Kiosk Easy reach",
+          "publisher": "Square",
+          "howUsed": "A customer passes the idle screen, taps an accessibility icon and switches on Easy reach, which puts all interactive elements within reach for that order and resets afterwards.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Kiosk Accessibility at Bite",
+          "url": "https://www.getbite.com/accessibility",
+          "product": "Bite kiosk reduced height mode",
+          "publisher": "Bite",
+          "howUsed": "Lowers the active menu area so that every touch target falls inside the reach limit, for the whole ordering flow. Operators enable it for each location.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Problem: a tall ticket screen puts Pay above the reach of a wheelchair user, a child or someone holding a toddler, and the button that fixes this is an icon to be found, understood and pressed in front of a queue. Hypothesis: the first touch already contains the answer. If touching where it is comfortable is simply how everybody begins, the layout fits each body without anybody declaring a disability, and tall people stop stooping too. Prior art: Square Kiosk has an Easy reach switch and Bite can lower its menu for a location; both are a mode with one lowered position. Here it is continuous, sets the side as well, and is the normal path for everyone. It could fail if people touch the start screen carelessly and get an odd height, if a parent starts for a child, or if regular users dislike buttons that are somewhere new each time.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Tall touchscreens used standing, seated and by children",
+        "Short public tasks with few choices per step",
+        "Displays with height to spare above or below the controls"
+      ],
+      "whenNotToUse": [
+        "Small or already low screens",
+        "Expert terminals where fixed positions build speed",
+        "Hardware that places the card reader or printer out of reach anyway"
+      ],
+      "a11y": "Band position can be set by touch, by the grip or by arrow keys, and is announced as low, middle or high. All steps fit in the band with targets of 60 px or more, and focus order follows it. Known gap: blind users still need audio guidance and a physical keypad, which this does not replace.",
+      "controls": [
+        {
+          "input": "Touch anywhere on the start screen",
+          "does": "Place the band at that height and side"
+        },
+        {
+          "input": "Drag the side grip / Page Up and Page Down",
+          "does": "Move the band later"
+        },
+        {
+          "input": "Tap choices in the band / Tab and Enter",
+          "does": "Choose the ferry, tickets and payment"
+        },
+        {
+          "input": "Back / Escape",
+          "does": "Go back one step"
+        },
+        {
+          "input": "Start over",
+          "does": "Clear everything for the next person"
+        }
+      ],
+      "simulates": "The full height of the kiosk is the viewport, so the lower quarter stands for a seated or child height reach.",
+      "portingNotes": "Web kiosks: a single CSS custom property for band centre, with content above and below laid out by container queries. Clamp to the measured reach range of the actual installation, in millimetres from the floor, and store nothing between sessions.",
+      "tasks": [
+        "Buy two adult tickets with your hand near the bottom of the screen",
+        "Start at the top left and check that the main button follows your side",
+        "Halfway through, move the controls lower without losing your choices",
+        "Finish, then confirm the next visitor starts fresh"
+      ],
+      "related": [
+        "settling-keypad",
+        "relay-carry-reorder",
+        "lift-destination-panel"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: the quay ticket machine for Osprey Point Ferries, 720x1080. The start screen shows a slow, wide seascape made of tokens-coloured bands and one line of large type: 'Touch the screen where your hand is comfortable'. Below the line, faint ripples appear at random heights, as low as 90% of the way down, to show that anywhere is allowed. On touch, a ring grows under the finger, then the seascape parts: a 380 px band unfolds from that exact height in 420 ms with its centre at the hand (clamped so that the whole band stays on screen), and the horizon line moves up or down to meet it. The other area becomes display only: next departures, the island's name in huge type, a running total and a drawn boat, readable by the companion standing behind. It must look clearly untouchable: no borders, no button shapes; tapping it makes the band glow once and nudge toward the tap, instead of doing nothing. Flow in the band: 1) choose a crossing, with three large cards (Osprey Point 10:40, Little Skerry 11:15, Harbour loop 12:00, one sold out), 2) tickets, with steppers for Adult 8.40, Child 4.20 and Dog free, 3) summary and 'Pay 21.00', 4) simulated card tap, 5) 'Tickets printing below, have a good crossing'. The primary button sits on the side of the first touch, or full width if the touch was within the middle 30%. A 60 px grip on the same side has up and down arrows; dragging it moves the band 1:1 with light friction and the display area reflows continuously above and below; content that no longer fits drops by priority, never overlaps. Accidental starts: contact under 80 ms or bigger than a palm is ignored, and for the first 4 s a quiet 'Move controls' label sits by the grip. When the band is at the very bottom, all display content goes above it, and at the top all goes below. Keyboard: Enter on the start screen uses the middle, Page Up and Page Down move the band in 90 px steps. Idle: after 40 s ask 'Still there?' inside the band with a 15 s ring, then reset fully, including height. Reset must be visible, with the band folding back into the horizon. Edge cases: total zero disables pay with an explanation; a sold-out crossing explains why and offers the next. Prices are examples in a fictional currency with no symbol. Reduced motion: crossfade into place. Preview: loop a low start, one selection, reset, then a high start."
+    },
+    {
+      "id": "spray-gate-heading",
+      "name": "Spray-Gate Heading",
+      "origin": "original",
+      "summary": "Steer the autopilot by sweeping across upright slats. Raindrops land and trickle down, so they are ignored.",
+      "description": "Course is changed by brushing a finger sideways over a row of slats, one degree for each slat crossed after the first three. Rain can touch a slat, but it falls and runs downward, so it does not cross several in a row. The control stays live in weather that normally forces a touchscreen to be locked.",
+      "formFactors": [
+        "panel"
+      ],
+      "category": "controls",
+      "domains": [
+        "marine",
+        "industrial"
+      ],
+      "styles": [
+        "industrial",
+        "hud"
+      ],
+      "interactions": [
+        "swipe",
+        "drag",
+        "keyboard",
+        "rotate"
+      ],
+      "aka": [
+        "rainproof touch control",
+        "wet screen control",
+        "autopilot heading adjust",
+        "crossing gesture",
+        "swipe gate",
+        "water rejection",
+        "course change control"
+      ],
+      "tags": [
+        "wet-hands",
+        "gloves",
+        "crossing-based",
+        "false-touch-rejection",
+        "safety"
+      ],
+      "sources": [
+        {
+          "title": "RainCheck: Overcoming Capacitive Interference Caused by Rainwater on Smartphones",
+          "url": "https://faculty.washington.edu/wobbrock/pubs/icmi-18.02.pdf",
+          "product": "RainCheck research prototype",
+          "publisher": "University of Washington (ICMI 2018)",
+          "howUsed": "Filters touches caused by water and resolves ambiguous ones with swipes instead of taps. The poster reports 75.7% fewer errors with water on the screen.",
+          "accessed": "2026-12-28",
+          "verified": true
+        },
+        {
+          "title": "Activating touchlock",
+          "url": "https://docs.raymarine.com/81406/en-US/latest/ActivatingTouchlock-9BF85F13.html",
+          "product": "Raymarine touchlock",
+          "publisher": "Raymarine",
+          "howUsed": "Turns the touchscreen off in rough weather because rain can register as touches. It is unlocked by a swipe over the power area or by the power button.",
+          "accessed": "2026-12-28",
+          "verified": true
+        }
+      ],
+      "inspiration": "Problem: spray hits a chart display, phantom taps zoom the map or alter course, so skippers lock the touchscreen and lose the control just when the weather needs it. Hypothesis: do not try to tell water from skin by signal alone; choose a movement water does not make. Drops arrive as points and run down, while a hand can easily brush across, so counting ordered sideways crossings rejects rain by design and also suits cold, gloved hands that cannot aim. Prior art: RainCheck (ICMI 2018) resolves wet touches with swipes, and Raymarine recommends touchlock in rain. Using ordered slats as both the filter and the unit of change is our step. It could fail when wind drives water sideways or a sleeve wipes the glass, and a wet film can break one stroke into pieces. A real boat still needs physical buttons for this.",
+      "differsFromSource": "",
+      "whenToUse": [
+        "Stepped values on screens exposed to rain, spray or washdown",
+        "Gloved or cold hands that brush better than they point",
+        "Alongside hardware buttons, as the on-screen route"
+      ],
+      "whenNotToUse": [
+        "Emergency stop or standby: that must be a physical button",
+        "Dry desks, where plus and minus buttons are quicker",
+        "Values with a large range that need many sweeps"
+      ],
+      "a11y": "Exposed as a slider with one degree steps, and arrow keys apply the same preview and commit. Port and starboard differ by word, direction and position as well as by colour. Changes are announced once, when they settle. Known gap: the sweep needs lateral arm movement, so plus and minus keys remain necessary.",
+      "controls": [
+        {
+          "input": "Sweep right across the slats",
+          "does": "Turn to starboard, one degree per slat"
+        },
+        {
+          "input": "Sweep left across the slats",
+          "does": "Turn to port"
+        },
+        {
+          "input": "Sweep back before letting go",
+          "does": "Reduce the change"
+        },
+        {
+          "input": "Left and Right / wheel",
+          "does": "Change by one degree"
+        },
+        {
+          "input": "Hold / Escape",
+          "does": "Keep the present course and drop the change"
+        },
+        {
+          "input": "R",
+          "does": "Cycle dry, rain and heavy spray"
+        }
+      ],
+      "simulates": "Rain is simulated: drops appear on the glass, produce real phantom touches for the component to judge, and run downward. Two on-screen counters show drops ignored and course changes made.",
+      "portingNotes": "Qt or native marine displays: consume the full contact list with area and movement direction, and rate-limit the command sent to the autopilot. Join contacts broken by a water film if they resume within 90 ms along the predicted path. Test at sea with salt water, which behaves differently from tap water.",
+      "tasks": [
+        "Turn 8 degrees to starboard during heavy spray",
+        "Start a turn to port, then cancel before the boat follows",
+        "Tap and press the slats randomly and check the course stays put",
+        "Make a correction of exactly one degree"
+      ],
+      "related": [
+        "rough-road-slider",
+        "rim-ride-selector",
+        "settling-keypad"
+      ],
+      "created": "2026-12-28",
+      "buildNotes": "Scenario: the yacht Kittiwake Rose, short-handed off a fictional headland, at 04:20 with a south-westerly rising. The 1200x760 panel shows a heading tape along the top (current 247, target 247, smooth and thick numerals), a heading-up view of the sea with a boat outline and a wake that bends as she turns, and small readings for speed 6.2 kn, wind 21 kn and depth 34 m. The lower 300 px holds the slat field: about 17 upright slats spaced 62 px, slightly rounded and lit from one side so they read as something to run a finger along. Crossing logic: a contact must cross three neighbouring slats in one direction within 900 ms, with horizontal travel at least 1.5 times vertical; those three light up one, two, three as priming. After that every further slat is one degree, and reversing direction takes degrees away one by one. For fine work, a primed finger that pauses for 300 ms switches to 1 degree per 62 px of any speed. Provide small plus and minus 1 buttons only as crossing pads, a pair of short rails with three slats that need a full brush, so that exactly one degree is easy. Slats deflect like reeds or piano keys as the finger passes, spring back in 260 ms with a small overshoot, and give a tick; this ripple is the satisfaction, so make it lag by position rather than animate all together. The maximum in one stroke is 14 degrees, with more by sweeping again. On lift the target shows 'Turn to 255, starboard 8' with a 1.8 s arc before the helm takes it. Another sweep adds and restarts the arc, and Hold (a wide pad that needs its own short sweep, or Escape) drops it. The boat then turns at about 3 degrees a second and the wake follows. Rain: drops of varied size land across the panel, about 2 a second in rain and 14 in heavy spray. Each produces a synthetic contact lasting 60 to 900 ms, and some merge and run down at a slight angle to the vessel's heel. When one touches a slat, the slat shivers but stays dark, and the counter 'Drops ignored: 38' rises. Make the filter genuinely judge these contacts rather than hiding them. Occasionally inject a wind-driven streak that crosses two slats, showing how near it gets. Finger strokes should also be interrupted at random for up to 90 ms in heavy spray and be joined correctly. Edge cases: a turn beyond 30 degrees in total asks for a second sweep to confirm; a palm wipe (contact wider than 120 px or several slats at once) is read as cleaning, shows 'Wiping, ignored for 2 s' and pauses input; heading wraps correctly through 000. A permanent note reads 'Standby is on the red button below the screen'. Night-friendly: rely on tokens and avoid large bright areas. Reduced motion: slats change brightness and do not bend, and the rain is sparse and static. Preview: loop rain falling with ignored drops, then one ghost sweep of 8 degrees and the boat turning."
+    }
+  ]
+}
