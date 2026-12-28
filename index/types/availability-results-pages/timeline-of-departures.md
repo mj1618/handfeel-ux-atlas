@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Work trips, connections and events with a fixed hour, and days with many changes of plane
 - Avoid when: People compare prices, or most use is on a phone
 - Gains: Early, late, long and broken journeys are seen without reading; The line at an hour sorts out what is too late, and says how much time is left over; A night on the way cannot be missed
-- Costs: Price is one small column, and the cheapest is not marked; Short journeys become thin bars on a long day; Towns with different clocks need two scales; Fewer people know it, so a list must be one press away
+- Costs: Price is one small column, and the bars say nothing about it; Short journeys become thin bars on a long day; Towns with different clocks need two scales; Fewer people know it, so a list must be one press away
 - Seen in: Hipmunk (flights as bars on a time grid, with handles for earliest and latest; closed since)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/timeline-of-departures.html (add `?state=arrive-by`, `?state=overnight`, `?state=none`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/timeline-of-departures.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/timeline-of-departures-phone.jpg)
@@ -18,9 +18,9 @@ Rebuild it with the product's own components.
 
 1. The search stays on top and can be changed in place: from, swap, to, day, be there by, travellers. There is no search button on a wide screen; each change applies at once
 2. Heading with the route, then one line: day, one way, number of flights, “Prices are totals for 2 travellers, taxes included”
-3. Filters in one row: “Direct only”, “With 23 kg bag” (changes every price to the first fare that includes it), “Times and airlines” with the number of filters in use. “Order” at the right: departure, arrival, price
+3. Filters in one row: “Direct only”, “With 23 kg bag” and “Refundable” (each changes every price to the first fare that includes it), “Times and airlines” with the number of filters in use. “Order” at the right: departure, arrival, price
 4. A scale of hours that stays in view, 6 am to midnight, a label every three hours
-5. One row per flight: times, airline and length at the left (190 px); the bar on the scale; total and fare at the right (128 px)
+5. One row per flight: times, airline and length at the left (190 px); the bar on the scale; total and fare at the right (128 px), and “Cheapest” on the lowest
 6. A bar for each flight with its length inside when it fits; a dotted line for the wait between two, with the name of the place when there is room
 7. With an hour to be there: a handle on the scale with the time, a line down through all rows, and two headings, “6 flights arrive by 2:00 pm” and “8 flights arrive later”
 8. “Show the next morning too”, when a flight arrives after midnight
@@ -66,7 +66,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Change”, which opens the fields under it. Each row has times and total on one line and the bar under them over the full width; lengths leave the bars and stand beside the airline. Labels every six hours. The handle has a 44 px target.
+The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Change”, which opens the fields under it. “Be there by” stays outside the fold, because it is what this page is for. Each row has times and total on one line and the bar under them over the full width; lengths leave the bars and stand beside the airline. Labels every six hours. The handle has a 44 px target.
 
 ## Accessibility
 

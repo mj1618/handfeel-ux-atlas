@@ -31,12 +31,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Version history (`version-history`)
 
-Pick an earlier version from a list, see what changed, and restore all or one paragraph. Best for: Documents, pages, designs and templates that people edit over days or weeks. Avoid when: The question is about one field of a record, or each change needs a yes or no.
+Pick an earlier version from a list, see what changed, and restore all or one paragraph. Best for: Documents, pages, designs and templates that people edit over days or weeks. Avoid when: The question is about one field of a record, or each change needs a yes or no. Take change-history/restore-previous-version when it is a record with fields, such as a product or a set-up; this one when it is a document of running text.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/version-history.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/version-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/version-history-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/version-history.html)
 
 ### 2. Track changes (`track-changes`)
 
-Added and removed words stand in the text; one bar on top accepts or rejects each in turn. Best for: Contracts, policies, articles and reports where people agree on exact words. Avoid when: Most sentences are rewritten, or the reader only needs to know what matters.
+Added and removed words stand in the text; one bar on top accepts or rejects each in turn. Best for: Contracts, policies, articles and reports where people agree on exact words. Avoid when: Most sentences are rewritten, or the reader only needs to know what matters. Take comments/suggested-edits when readers send a few corrections to a page with one owner; this one when several people work on the exact words of a whole document.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/track-changes.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/track-changes.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/track-changes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/track-changes.html)
 
 ### 3. Select and request a change (`select-and-request-change`)
@@ -56,7 +56,7 @@ Changes as a short list by topic, old and new value side by side, money first. B
 
 ### 6. Side-by-side diff (`side-by-side-diff`)
 
-Old version left, new version right, line by line, with unchanged lines folded away. Best for: Code, price lists, settings, translations and other text made of lines. Avoid when: Long flowing paragraphs, or readers who have never seen a diff.
+Old version left, new version right, line by line, with unchanged lines folded away. Best for: Code, price lists, settings, translations and other text made of lines. Avoid when: Long flowing paragraphs, or readers who have never seen a diff. Same UX as code-blocks/code-diff. Open that one, unless you want to choose any two versions, comment on a line or see where lines moved.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/side-by-side-diff.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/side-by-side-diff.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/previews/side-by-side-diff-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/versions-suggestions/side-by-side-diff.html)
 
 ## Pitfalls

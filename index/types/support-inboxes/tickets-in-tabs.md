@@ -4,7 +4,7 @@
 Each ticket opens in its own tab, with its draft kept and a dot when the customer writes.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People with two to six live chats at once, and long cases that are open all day.
 - Avoid when: Tickets are answered one after the other. Tabs then only need tidying.
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. At the end "5 more", with a dot when one of the hidden ones has something new.
 4. Ticket, left, 296 px: who has it, status, topic, then customer, order and earlier tickets.
 5. Ticket, right: subject, number, channel, time left, messages, answer box.
-6. All tickets: a table with name, subject, topic, "Open in a tab" and time left.
+6. All tickets: a search field over the tickets of everybody, then a table with name, subject, topic, "Open in a tab" and time left.
 
 ## Flow
 
@@ -39,6 +39,8 @@ Rebuild it with the product's own components. Not tested yet.
 - A new message never brings its tab to the front. If you are in that ticket and at the end of the conversation, it scrolls along. If you have scrolled up, it stays.
 - The menu has "Close the answered ones", which closes everything that no longer needs a reply.
 - Reply and Note are two buttons on top of the box. Note turns the whole box to the note colour with a dashed edge, says "Only the team sees this. Daniel does not.", and the blue Send button is replaced by a plain "Add note". Each keeps its own draft.
+- Search covers names, order numbers, subjects and all messages, also of tickets that belong to somebody else. The title becomes "10 found", and Enter opens the first one.
+- A second press on Send within 0.7 seconds is ignored.
 
 ## States
 
@@ -55,6 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Left and right on the tabs: the one beside it
 - Delete on a tab: close it
 - Ctrl or Cmd + Enter: send
+- /: search, on "All tickets"
 
 ## On a phone
 
@@ -84,3 +87,12 @@ No strip. A bar holds a list button and the name of the open ticket with the num
 - [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md): Switch between sections of the same page or record.
 - Alternative to [Full ticket page](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/full-ticket-page.md) in Help desk pages: One case fills the page: open tasks on top, then the whole history, with details beside it.
 - Alternative to [Live chat console](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/live-chat-console.md) in Help desk pages: Up to four chats side by side, each with its own reply box and a clock for who waits.
+
+## Tested by agents, not by people
+
+- Feel: Like browser tabs. Going back and forth between two people is the calmest here, and nothing gets lost.
+- Reached 10 of 12 goals, 3.6 presses on average, ease 5.3 of 7
+- Easy: The words stand where they were, and the tab says Draft; A new message shows on its tab without pulling you away; Alt with a number switches tabs while you write
+- Hard: You do not see who waits longest unless you go to All tickets; On a phone the tabs become a menu, so each change costs two presses
+- Still open: In a chat, the message "Sent" covers the text that was just sent for a few seconds
+- Verdict: ship

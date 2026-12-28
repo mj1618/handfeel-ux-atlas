@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Documents, pages, designs and templates that people edit over days or weeks.
-- Avoid when: The question is about one field of a record, or each change needs a yes or no.
+- Avoid when: The question is about one field of a record, or each change needs a yes or no. Take change-history/restore-previous-version when it is a record with fields, such as a product or a set-up; this one when it is a document of running text.
 - Gains: Nobody is afraid to edit, because every state can come back; Works by itself: people do nothing until they need it; One lost paragraph comes back without losing later work
 - Costs: People must guess the right version from times and names; Every version, or every step, has to be stored; Changes are already in the text, so nobody approves them
 - Seen in: Google Docs version history, Figma version history, Dropbox version history

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grading workspace</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { overflow-wrap: anywhere; }
+  .desk { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 376px; height: 100dvh; } .desk > * { min-width: 0; min-height: 0; }
+  .head { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px 12px; min-height: 56px; padding: 8px 20px 8px 12px; border-bottom: 1px solid var(--line); } .head h1 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .head .title { min-width: 0; flex: 1; } .head .title p { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .turn { display: flex; align-items: center; gap: 4px; min-width: 0; } #who { min-width: 0; max-width: 250px; } #who span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .turn .n { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; margin-left: 8px; } .head .end { flex: 1; display: flex; justify-content: flex-end; gap: 8px; }
+  .work { overflow-y: auto; background: var(--bg); padding: 24px 32px 48px; } .sheet { position: relative; display: grid; grid-template-columns: minmax(0, 620px) 224px; gap: 24px; justify-content: center; } .sheet.is-plain { grid-template-columns: minmax(0, 620px); }
+  .paper { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px 36px 36px; } .paper header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--line); } .paper header p { margin: 0; font-size: var(--fs-13); color: var(--text-muted); } .paper header .late { color: var(--warn); font-weight: var(--fw-medium); }
+  .para { position: relative; margin: 0 -8px 8px; padding: 4px 36px 4px 8px; border-radius: var(--r-md); font-size: 16px; line-height: 27px; } .para:hover, .para:focus-within { background: var(--wash-1); } .para .add { position: absolute; right: 2px; top: 3px; } @media (hover: hover) { .para .add { opacity: 0; } .para:hover .add, .para .add:focus-visible { opacity: 1; } }
+  .hl { background: color-mix(in oklab, var(--warn) 20%, var(--surface)); border-radius: 2px; padding: 1px 0; color: inherit; font-weight: inherit; text-decoration: none; } .hl.is-on { background: color-mix(in oklab, var(--warn) 38%, var(--surface)); }
+  .notes { position: relative; } .note { position: absolute; left: 0; right: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); font-size: var(--fs-13); line-height: 19px; } .note.is-on { border-color: var(--text-muted); } .note p { margin: 0; padding-right: 24px; } .note .ui-btn { position: absolute; top: 4px; right: 4px; }
+  .task { max-width: 868px; margin: 0 auto 16px; } .task summary { cursor: pointer; font-weight: var(--fw-medium); padding: 4px 0; width: fit-content; } .task p { margin: 4px 0 0; max-width: 70ch; }
+  .marks { display: flex; flex-direction: column; border-left: 1px solid var(--line); } .marks .in { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 20px; } .marks fieldset { border: 0; border-bottom: 1px solid var(--line); margin: 0; padding: 14px 0 14px; min-width: 0; } .marks legend { float: left; width: 100%; padding: 0; display: flex; justify-content: space-between; font-weight: var(--fw-strong); margin-bottom: 8px; } .marks legend span { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); }
+  .levels { clear: both; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; } .level { position: relative; display: block; padding: 6px 4px; text-align: center; border-left: 1px solid var(--line); cursor: pointer; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .level:first-child { border-left: 0; } .level b { display: block; font-size: var(--fs-14); line-height: 20px; color: var(--text); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .level input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .level:hover { background: var(--wash-1); } .level:has(:checked) { background: var(--primary); color: var(--on-primary); } .level:has(:checked) b { color: inherit; } .level:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -4px; } .level:has(:checked:focus-visible) { outline-color: var(--on-primary); }
+  .marks fieldset.is-next .levels { border-color: var(--accent); } .marks fieldset.is-missing .levels { border-color: var(--bad); } .marks fieldset .say { clear: both; margin: 6px 0 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .is-missing .say { color: var(--bad); }
+  .lateline { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); } .lateline p { margin: 0; } .marks .ui-field { margin-top: 16px; }
+  .foot { padding: 12px 20px 16px; border-top: 1px solid var(--line); } .foot .sum { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 10px; } .foot .sum b { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .foot .sum b small { font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-muted); } .foot .keys { margin: 8px 0 0; text-align: center; font-size: var(--fs-13); color: var(--text-muted); }
+  .end { min-width: 0; } .done { grid-column: 1 / -1; overflow-y: auto; padding: 40px 32px 64px; } .done > div { max-width: 640px; margin: 0 auto; } .done h2 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; font-weight: var(--fw-strong); } .done h2:focus { outline: none; } .done .lead { margin: 6px 0 20px; color: var(--text-muted); }
+  .bars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: end; margin: 32px 0 0; padding: 0; list-style: none; } .bars li { display: grid; gap: 4px; text-align: center; font-size: var(--fs-13); color: var(--text-muted); } .bars b { color: var(--text); font-weight: var(--fw-medium); } .bars i { display: block; background: var(--c1); border-radius: 3px 3px 0 0; min-height: 2px; }
+  #desk.is-done #prev, #desk.is-done #next, .tomarks { display: none; } .all { width: 100%; margin-top: 32px; border-collapse: collapse; } .all th, .all td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); } .all td:last-child, .all th:last-child { text-align: right; padding-right: 0; } .all thead th { font-size: var(--fs-13); color: var(--text-muted); } .all button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; }
+  #note { width: 340px; max-width: 100%; } #note .bank { list-style: none; margin: 12px 0 0; padding: 8px 0 0; border-top: 1px solid var(--line); } #note .bank button { display: block; width: 100%; padding: 7px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; font-size: var(--fs-13); line-height: 19px; text-align: left; cursor: pointer; } #note .bank button:hover { background: var(--wash-1); }
+  #whom { max-height: min(520px, 80dvh); overflow-y: auto; } .phonetabs { display: none; }
+  @media (max-width: 1240px) { .sheet { grid-template-columns: minmax(0, 620px); } .notes { height: auto !important; } .note { position: relative; top: auto !important; margin-bottom: 8px; } }
+  @media (max-width: 860px) {
+    .desk { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); } .head { flex-wrap: wrap; padding: 8px 12px; } .head .title { flex: 1 1 60%; } .head .end { flex: none; } .turn { order: 3; flex: 1 1 100%; } #who { flex: 1; max-width: none; justify-content: space-between; } .turn .n { display: none; }
+    .phonetabs { display: flex; margin: 0; padding: 0 16px; } .tomarks { display: block; margin-top: 16px; } .desk[data-show="work"] .marks, .desk[data-show="marks"] .work { display: none; } .work { padding: 16px 12px 32px; } .paper { padding: 16px 18px 20px; } .marks { border: 0; } .marks .in { padding: 0 16px 20px; } .foot { padding: 10px 16px 14px; } .foot .keys { display: none; } .level { padding-block: 8px; } .done { padding: 24px 16px 48px; } #note { width: 100%; } #note .bank button { min-height: 44px; } .desk.is-done .phonetabs, .desk.is-done .turn { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="desk" id="desk" data-show="work">
+  <header class="head">
+    <a class="ui-btn ui-btn--ghost ui-btn--icon" href="#gradebook" aria-label="Back to the gradebook"><i data-ui-icon="chevron-left"></i></a>
+    <div class="title"><h1>Answer a complaint</h1><p id="far" role="status"></p></div>
+    <div class="turn" id="turn"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" data-ui-tip="Student before" data-ui-tip-key="p"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn" id="who" data-ui-menu="whom"><span id="who-n"></span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" data-ui-tip="Next student" data-ui-tip-key="n"><i data-ui-icon="chevron-right"></i></button><span class="n" id="n"></span></div>
+    <div class="end"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" aria-label="More"><i data-ui-icon="more"></i></button></div>
+  </header>
+  <div class="ui-tabs phonetabs" role="tablist" aria-label="Show" id="ptabs"><button class="ui-tab" role="tab" data-value="work">Letter</button><button class="ui-tab" role="tab" data-value="marks">Marks</button></div>
+  <section class="work" id="work" aria-label="Work"></section>
+  <section class="marks" id="marks" aria-label="Marks"></section>
+</div>
+<div class="ui-menu" id="whom" popover aria-label="Student"></div>
+<div class="ui-menu" id="more" popover><button class="ui-menu__item" role="menuitemcheckbox" aria-checked="false" id="hide"><i data-ui-icon="check"></i><span>Hide names while marking</span></button><button class="ui-menu__item" id="overview"><i data-ui-icon="list"></i><span>All marks and release</span></button></div>
+<div class="ui-popover ui-popover--sheet" id="note" popover aria-label="Comment"></div>
+<dialog class="ui-dialog" id="release" aria-labelledby="rel-h"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rel-h">Release 19 marks?</h2></div><div class="ui-dialog__body"><p>19 students see their mark and your comments, and get an email. You cannot take this back. The 3 who handed in nothing see “Missing”.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="go">Release 19 marks</button></div></dialog>
+<script>
+  // Marlow Street College, Business writing, teacher Helen Marsh, Monday 28 December 2026. 22 students, 19 letters came in, 12 are marked.
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], el = (id) => document.getElementById(id);
+  const { icon, escape: esc } = ui, st = ui.state, phone = matchMedia('(max-width: 860px)');
+  const LEVEL = [[2, 'Not yet'], [3, 'Partly'], [4, 'Good'], [5, 'Very good']];
+  const CRIT = [['Does the job', ['The customer still does not know what happens now.', 'One of the two problems is left open.', 'Both problems are answered.', 'Both are answered, with a day for each.']], ['Tone', ['Cold, or blames the customer.', 'Polite, but stiff.', 'Kind and direct.', 'She would write back to say thank you.']], ['Order', ['You have to look for the answer.', 'The answer comes in the middle.', 'The answer is near the top.', 'The first lines say it all.']], ['Spelling and grammar', ['Mistakes get in the way.', 'Several mistakes.', 'One or two slips.', 'Ready to send.']]];
+  const BANK = ['Say this first.', 'Give the day.', 'Say sorry once, then say what you will do.', 'Who can she call? Add a name and a number.', 'Shorter: cut this sentence in two.'];
+  // letters: paragraphs. Those that are marked already are put together from parts, the seven to mark are written out
+  const OPEN = ['I am sorry that your desk came nine days late and that one leg is scratched.', 'Thank you for telling us about your desk. It should have been with you on 1 December, in one piece.', 'You waited nine days too long, and then the leg was scratched. I am sorry.', 'We got your message about the desk. It was late because the courier lost it for a week.'];
+  const FIX = ['A new leg leaves us today and is with you on Wednesday. You change it with the key in the bag.', 'We will send a new leg this week. Please keep the old one until it is there.', 'On Friday between 9 and 12 a fitter comes and changes the leg. You do not have to be a carpenter for this.', 'You can have a new leg, or $60 back if you keep the desk as it is. Tell me which you like better.'];
+  const PAY = ['The delivery fee of $45 is on its way back to your card.', 'For the delay we return the delivery fee of $45.', 'You also get the delivery fee back. It takes three to five days.'];
+  const made = (i, n) => ['Dear Ms Field,', OPEN[i % 4], FIX[(i * 3 + 1) % 4], PAY[i % 3], `${['Kind regards', 'Best wishes', 'Yours sincerely'][i % 3]}, ${n}`];
+  const W = { // i: name, day, letter, levels already given
+    'Aaliyah Brooks': [[2, 2, 2, 2]], 'Abena Asante': [[2, 1, 2, 1]], 'Ben Carter': [[2, 2, 2, 1]], 'Carmen Delgado Ruiz': [[1, 1, 0, 1]], 'Daniel O’Rourke': [[3, 2, 3, 2]], 'Elif Yıldız': [[2, 2, 2, 2]], 'Farid Rahimi': [[1, 2, 1, 1]], 'Grace Tan': [[3, 3, 3, 2]],
+    'Hugo Lefèvre': [null, 'Tue 22 Dec, 9:40 pm', ['Dear Ms Field,', 'The warehouse was very busy in December and the courier had a new system, and this is why your desk arrived later than it was planned to arrive.', 'About the leg: you can send us a photo, and then we will look if we can replace it.', 'We hope to see you again soon in our shop.', 'Hugo Lefèvre'], 2],
+    'Isabella Montgomery-Fairweather': [[3, 2, 2, 2]], 'Jonas Weber': [[2, 2, 1, 2]], 'Kavya Nair': [[3, 3, 3, 3]], 'Liam Doyle': 0,
+    'Maya Lindqvist': [null, 'Sat 19 Dec, 4:12 pm', ['Dear Ms Field,', 'Your desk came nine days late, and one leg was scratched. I am sorry about both.', 'A new leg leaves us today and is with you on Wednesday. You can change it with the key in the bag, and it takes about five minutes. If you would rather have somebody do it for you, call me and I will send a fitter on Friday.', 'I have also returned the delivery fee of $45 to your card.', 'Maya Lindqvist, (03) 5550 0161']],
+    'Minh Tran': [null, 'Sun 20 Dec, 11:52 pm', ['Hello Rosa,', 'Good news first: a new leg is on its way and arrives on Thursday.', 'The desk was nine days late. That is our fault, and the delivery fee of $45 goes back to your card today.', 'If the new leg does not fit, call me on (03) 5550 0162 and I come by.', 'Minh']],
+    'Noor Haidari': [null, 'Fri 18 Dec, 8:05 am', ['Dear Ms Field,', 'I am so sorry. I am really very sorry for the trouble, and we are all sorry here that this happened with your new desk.', 'We will send you a new leg as soon as it is possible.', 'Sorry again for everything.', 'Noor Haidari']],
+    'Oliver Bennett': [[2, 1, 1, 2]],
+    'Priya Raman': [null, 'Sun 20 Dec, 6:31 pm', ['Dear Ms Field,', 'We are in receipt of your message regarding the desk. The delay of nine days was caused by an error at our courier.', 'I am sorry for the wait and for the scratched leg. A new leg will be with you on Wednesday, and I have asked for the delivery fee of $45 to be returned to your card.', 'You do not need to send the old leg back.', 'Kind regards, Priya Raman']],
+    'Ruth Okonkwo': [null, 'Thu 17 Dec, 7:20 pm', ['Dear Ms Field,', 'You get a new leg on Wednesday and your $45 delivery fee back today.', 'I am sorry that the desk was nine days late and arrived with a scratch. Neither should have happened.', 'A fitter can change the leg for you on Wednesday between 5 and 7 pm. If that does not suit you, call me on (03) 5550 0163 and we find another time.', 'Ruth Okonkwo']],
+    'Sam Whitlock': 0, 'Tomasz Zieliński': 0,
+    'Wei Zhang': [null, 'Sun 20 Dec, 10:15 pm', ['Dear Ms Field,', 'Thank you for your message. The desk was late because our courier had a problem, and for the scratched leg we can offer you a new one which will be sent this week.', 'The delivery fee are returned to your card.', 'Best wishes, Wei Zhang']] };
+  const S = Object.entries(W).map(([n, w], i) => w ? { i, n, at: w[1] ?? `${['Fri 18', 'Sat 19', 'Sun 20'][i % 3]} Dec, ${3 + i % 7}:${10 + i * 2} pm`, text: w[2] ?? made(i, n), late: w[3] ?? 0, waive: false, m: w[0] ? w[0].slice() : [null, null, null, null], notes: [], say: '', saved: !!w[0] } : { i, n, none: true });
+  const by = (n) => S.find((s) => s.n === n), sent = S.filter((s) => !s.none);
+  const spot = (s, words, say) => { const p = s.text.findIndex((t) => t.includes(words)), a = s.text[p].indexOf(words); s.notes.push({ p, a, b: a + words.length, say }); };
+  spot(by('Priya Raman'), 'We are in receipt of your message', 'Nobody talks like this. “Thank you for your message” does the same job.');
+  spot(by('Carmen Delgado Ruiz'), 'It was late because the courier lost it for a week.', 'Say sorry before you explain.'); by('Priya Raman').m = [3, null, null, null]; by('Carmen Delgado Ruiz').say = 'You explain well what went wrong. Next time start with what she gets, and when.';
+  const FILL = { 'Hugo Lefèvre': [0, 1, 0, 2], 'Maya Lindqvist': [3, 3, 1, 2], 'Minh Tran': [3, 3, 3, 2], 'Noor Haidari': [1, 1, 1, 3], 'Priya Raman': [3, 1, 1, 3], 'Ruth Okonkwo': [3, 3, 3, 3], 'Wei Zhang': [1, 2, 2, 1] };
+  let cur = by('Priya Raman'), hide = st === 'names-hidden', over = false, released = false, plan = false, on = -1;
+  if (st === 'late-work') cur = by('Hugo Lefèvre'); if (st === 'nothing-handed-in') cur = by('Liam Doyle');
+  if (st === 'all-marked' || st === 'released') { for (const n in FILL) Object.assign(by(n), { m: FILL[n], saved: true }); over = true; released = st === 'released'; }
+  const name = (s) => hide ? `Student ${s.i + 1}` : s.n, first = (s) => hide ? 'this student' : s.n.split(' ')[0], done = () => sent.filter((s) => s.saved).length;
+  const raw = (s) => s.m.reduce((a, l) => a + (l == null ? 0 : LEVEL[l][0]), 0), off = (s) => s.late && !s.waive ? s.late : 0, total = (s) => Math.max(0, raw(s) - off(s)), full = (s) => s.m.every((l) => l != null);
+
+  function drawHead() {
+    el('far').textContent = released ? 'Released today at 10:42 am' : plan ? '19 of 19 marked. They go out on Wed 30 Dec, 9:00 am' : `${done()} of 19 marked. Held back until you release them`; el('who-n').textContent = over ? 'All marks' : name(cur); el('n').textContent = over ? '' : `${cur.i + 1} of 22`; el('hide').setAttribute('aria-checked', hide);
+    const item = (s) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${s === cur && !over}" data-s="${s.i}">${icon('check')}<span>${name(s)}</span><span class="ui-menu__end">${s.none ? '' : s.saved ? total(s) : s.late ? `${s.late} days late` : ''}</span></button>`;
+    el('whom').innerHTML = [['To mark', sent.filter((s) => !s.saved)], ['Marked', sent.filter((s) => s.saved)], ['Nothing handed in', S.filter((s) => s.none)]].filter(([, l]) => l.length).map(([t, l]) => `<div class="ui-menu__label">${t}, ${l.length}</div>${l.map(item).join('')}`).join('');
+  }
+  const para = (s, t, p) => { let h = '', at = 0; s.notes.map((n, k) => ({ ...n, k })).filter((n) => n.p === p).sort((x, y) => x.a - y.a).forEach((n) => { if (n.a < at) return; h += `${esc(t.slice(at, n.a))}<mark class="hl ${n.k === on ? 'is-on' : ''}" data-k="${n.k}">${esc(t.slice(n.a, n.b))}</mark>`; at = n.b; }); return h + esc(t.slice(at)); };
+  const hidden = (s, t) => hide ? t.replaceAll(s.n, '[name]').replace(new RegExp(`^${s.n.split(' ')[0]}$`), '[name]') : t;
+  function drawWork() {
+    const s = cur;
+    if (s.none) { el('work').innerHTML = `<div class="ui-empty" style="margin-top:48px"><i data-ui-icon="file"></i><h3>Nothing from ${name(s)}</h3><p>It was due on Sunday 20 December. It counts as 0 until something comes in, and still can until Sunday 10 January.</p><div class="ui-empty__actions"><button class="ui-btn" data-a="write">Write to ${first(s)}</button><button class="ui-btn" data-a="time">Give more time</button></div></div>`; ui.enhance(el('work')); return; }
+    const words = s.text.join(' ').split(/\s+/).length;
+    el('work').innerHTML = `<details class="task"><summary>The task</summary><p>Rosa Field bought a desk. It came nine days late, and one leg is scratched. Answer her in no more than 150 words. You may offer a new leg, a fitter, and the delivery fee of $45.</p></details>
+      <div class="sheet ${s.notes.length ? '' : 'is-plain'}" id="sheet"><article class="paper" id="paper" aria-label="Letter by ${name(s)}"><header><p>${s.late ? `<span class="late">${s.late} days late.</span> ` : ''}Handed in ${s.at}</p><p>${words} words</p></header>${s.text.map((t, p) => `<div class="para" data-p="${p}"><span class="t">${para(s, hidden(s, t), p)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm add" data-add="${p}" aria-label="Comment on this part">${icon('chat', 'sm')}</button></div>`).join('')}</article>
+      ${s.notes.length ? `<div class="notes" id="notes" aria-label="Comments">${s.notes.map((n, k) => `<div class="note ${k === on ? 'is-on' : ''}" data-k="${k}"><p>${esc(n.say)}</p><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-del="${k}" aria-label="Delete comment">${icon('x', 'sm')}</button></div>`).join('')}</div>` : ''}</div><button class="ui-btn ui-btn--primary ui-btn--block tomarks" data-a="tomarks">Give points</button>`;
+    place();
+  }
+  // each comment stands beside its words, and moves down when the one above needs the room
+  function place() { const box = el('notes'); if (!box) return; const top = el('sheet').getBoundingClientRect().top; let free = 0; cur.notes.map((n, k) => [k, $(`.hl[data-k="${k}"]`)?.getBoundingClientRect().top - top || 0]).sort((a, b) => a[1] - b[1]).forEach(([k, y]) => { const n = $(`.note[data-k="${k}"]`), t = Math.max(free, y - 10); n.style.top = `${t}px`; free = t + n.offsetHeight + 8; }); box.style.height = `${free}px`; }
+  function drawMarks() {
+    const s = cur, box = el('marks'); if (s.none) { box.innerHTML = `<div class="in"><p class="ui-muted">There is nothing to mark.</p></div><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--block" data-a="next">Next to mark</button></div>`; return; }
+    box.innerHTML = `<div class="in" id="in">${CRIT.map(([t, d], c) => `<fieldset data-c="${c}"><legend>${t}<span class="ui-num" id="p${c}"></span></legend><div class="levels">${LEVEL.map(([n, w], l) => `<label class="level"><input type="radio" name="c${c}" value="${l}" ${s.m[c] === l ? 'checked' : ''} aria-describedby="s${c}"><b>${n}</b>${w}</label>`).join('')}</div><p class="say" id="s${c}"></p></fieldset>`).join('')}
+      ${s.late ? `<div class="lateline"><p><b id="lt">${s.late} points off</b><br><span class="ui-small ui-muted">${s.late} days late, one point a day</span></p><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="waive" ${s.waive ? '' : 'checked'}><span class="ui-sr">Take points off for being late</span></label></div>` : ''}
+      <div class="ui-field"><label class="ui-label" for="say">To ${first(s)} <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="say" rows="3" placeholder="One thing that went well, one thing for next time">${esc(s.say)}</textarea></div></div>
+      <div class="foot"><p class="sum"><span class="ui-small ui-muted" id="state"></span><b class="ui-num" id="sum"></b></p><button class="ui-btn ui-btn--primary ui-btn--block" data-a="save" id="save"></button><p class="keys">Keys 1 to 4 give points, ${ui.keyText('mod+enter')} goes on</p></div>`;
+    drawSum();
+  }
+  function drawSum() {
+    const s = cur, nx = s.m.indexOf(null); CRIT.forEach(([, d], c) => { const l = s.m[c]; el(`p${c}`).textContent = l == null ? '' : `${LEVEL[l][0]} of 5`; el(`s${c}`).textContent = l == null ? '' : d[l]; const f = $(`[data-c="${c}"]`); f.classList.toggle('is-next', c === nx); if (l != null) f.classList.remove('is-missing'); });
+    el('sum').innerHTML = `${full(s) || raw(s) ? total(s) : '0'} <small>of 20</small>`; el('state').textContent = nx < 0 ? (off(s) ? `${raw(s)} minus ${off(s)} for being late` : '') : `${s.m.filter((l) => l == null).length} of 4 still open`;
+    if (el('lt')) el('lt').textContent = s.waive ? 'No points off' : `${s.late} points off`; const more = sent.some((x) => !x.saved && x !== s); el('save').textContent = more ? 'Save and next student' : 'Save and finish';
+  }
+  function drawOver() {
+    const l = sent.slice().sort((a, b) => total(b) - total(a)), left = sent.filter((s) => !s.saved).length, G = [['under 10', 0, 9], ['10 to 12', 10, 12], ['13 to 15', 13, 15], ['16 to 18', 16, 18], ['19, 20', 19, 20]].map(([t, a, b]) => [t, l.filter((s) => s.saved && total(s) >= a && total(s) <= b).length]), top = Math.max(...G.map((g) => g[1]));
+    el('done').innerHTML = `<div><h2 tabindex="-1" id="dh">${released ? 'The marks are out' : left ? `${left} still to mark` : 'All 19 letters are marked'}</h2><p class="lead">${released ? '19 students got an email today at 10:42 am. Questions about a mark come to your messages.' : left ? 'You can release when every letter has its marks.' : plan ? 'They go out on Wednesday 30 December at 9:00 am. Until then you can still change every mark.' : 'Nobody sees a mark until you release them. You told the class: Wednesday 30 December.'}</p>${released ? '<div class="ui-row"><a class="ui-btn ui-btn--primary" href="#gradebook">To the gradebook</a></div>' : left ? '<button class="ui-btn ui-btn--primary" data-a="next">Go on marking</button>' : `<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-ui-dialog="release">Release 19 marks now</button><button class="ui-btn" data-a="wed">${plan ? 'Do not send them on Wednesday' : 'Release on Wednesday, 9:00 am'}</button></div>`}
+      <ul class="bars" aria-label="How many got how many points">${G.map(([t, n]) => `<li><b>${n}</b><i style="height:${top ? Math.round(n / top * 88) : 0}px"></i>${t}</li>`).join('')}</ul>
+      <table class="all"><thead><tr><th>Student</th><th>Comments</th><th>Mark, of 20</th></tr></thead><tbody>${l.map((s) => `<tr><td><button data-s="${s.i}">${name(s)}</button></td><td class="ui-muted">${s.notes.length + (s.say ? 1 : 0) || 'None'}</td><td class="ui-num">${s.saved ? total(s) : 'To mark'}</td></tr>`).join('')}${S.filter((s) => s.none).map((s) => `<tr><td><button data-s="${s.i}">${name(s)}</button></td><td class="ui-muted">None</td><td style="color:var(--bad)">Missing</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  function draw(focus) {
+    drawHead(); el('desk').classList.toggle('is-done', over); el('done')?.remove(); el('work').hidden = el('marks').hidden = over; el('work').style.display = el('marks').style.display = over ? 'none' : '';
+    if (over) { el('desk').insertAdjacentHTML('beforeend', '<section class="done" id="done" aria-label="All marks"></section>'); drawOver(); if (focus) el('dh').focus({ preventScroll: true }); return; }
+    on = -1; drawWork(); drawMarks(); el('work').scrollTop = 0; if (focus && !phone.matches) $('[name="c0"]:checked, [name="c0"]')?.focus({ preventScroll: true });
+  }
+  function open(s, focus = true) { cur = s; over = false; draw(focus); if (phone.matches) tab('work'); }
+  const tab = (v) => { el('desk').dataset.show = v; $$('#ptabs .ui-tab').forEach((t) => t.setAttribute('aria-selected', t.dataset.value === v)); if (v === 'work') place(); };
+  let lock = 0;
+  function save() {
+    if (cur.none || Date.now() < lock) return; const miss = cur.m.indexOf(null);
+    if (miss >= 0) { cur.m.forEach((l, c) => { if (l == null) { $(`[data-c="${c}"]`).classList.add('is-missing'); el(`s${c}`).textContent = 'Give points here first.'; } }); if (phone.matches) tab('marks'); $(`[name="c${miss}"]`).focus(); ui.say(`${CRIT[miss][0]} has no points yet`); return; }
+    cur.saved = true; lock = Date.now() + 500; const was = cur, l = sent.filter((s) => !s.saved), nx = l.find((s) => s.i > cur.i) ?? l[0]; if (nx) open(nx); else { over = true; draw(true); } ui.toast(`${name(was)}: ${total(was)} of 20, held back`, { ms: 4000, replace: true });
+  }
+  // a comment on chosen words, or on a whole part of the letter
+  let target;
+  function comment(t, at) {
+    target = t; el('note').innerHTML = `<div class="ui-field"><label class="ui-label" for="nt">Comment on “${esc(cut(t))}”</label><textarea class="ui-textarea" id="nt" rows="3" autofocus></textarea></div><div class="ui-row" style="margin-top:8px"><button class="ui-btn ui-btn--primary ui-btn--sm" data-a="add">Add comment</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-close>Cancel</button></div><ul class="bank" aria-label="Your saved comments">${BANK.map((b, i) => `<li><button data-bank="${i}">${b}</button></li>`).join('')}</ul>`; ui.show(el('note'), at, { align: 'start' }); el('nt').focus(); }
+  const cut = (t) => { const x = hidden(cur, cur.text[t.p]).slice(t.a, t.b); return x.length > 40 ? `${x.slice(0, 38).trim()}...` : x; };
+  function add(say) { if (!say.trim()) return el('nt').focus(); cur.notes.push({ ...target, say: say.trim() }); ui.hide(el('note')); const y = el('work').scrollTop; on = cur.notes.length - 1; drawWork(); el('work').scrollTop = y; ui.say('Comment added'); }
+  el('work').addEventListener('mouseup', () => setTimeout(() => { const s = getSelection(); if (!s.rangeCount || s.isCollapsed) return; const r = s.getRangeAt(0), a = r.startContainer.parentElement?.closest('.t'), b = r.endContainer.parentElement?.closest('.t'); if (!a || a !== b) return; const pre = document.createRange(); pre.selectNodeContents(a); pre.setEnd(r.startContainer, r.startOffset); const from = pre.toString().length, len = r.toString().trimEnd().length; if (len) comment({ p: +a.parentNode.dataset.p, a: from, b: from + len }, a.parentNode); }));
+  const light = (k) => { on = k; $$('.hl, .note').forEach((x) => x.classList.toggle('is-on', +x.dataset.k === k)); };
+  document.addEventListener('mouseover', (e) => { const h = e.target.closest?.('.hl, .note'); if (h) light(+h.dataset.k); });
+  const ACTS = { save, tomarks: () => { tab('marks'); el('in').scrollTop = 0; }, add: () => add(el('nt').value), next: () => { const l = sent.filter((s) => !s.saved), n = l.find((s) => s.i > cur.i) ?? l[0]; if (n) open(n); else { over = true; draw(true); } }, write: () => ui.toast(`A message to ${name(cur)} opens, with the task and the last day in it`), time: () => ui.toast(`${name(cur)} has until Sunday 10 January, without points off`), wed: () => { plan = !plan; draw(true); } };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) { const h = e.target.closest('.hl'); if (h) light(+h.dataset.k); return; }
+    if (b.dataset.s) { if (b.closest('.ui-menu')) ui.hide(el('whom')); open(S[+b.dataset.s]); } else if (b.dataset.add) { const p = +b.dataset.add; comment({ p, a: 0, b: cur.text[p].length }, b); } else if (b.dataset.bank) add(BANK[+b.dataset.bank]);
+    else if (b.dataset.del) { const k = +b.dataset.del, [n] = cur.notes.splice(k, 1), s = cur; drawWork(); ui.toast('Comment deleted', { action: 'Undo', onAction() { s.notes.splice(k, 0, n); if (cur === s) drawWork(); } }); }
+    else if (b.id === 'prev' || b.id === 'next') step(b.id === 'prev' ? -1 : 1, b); else if (b.id === 'hide') { hide = !hide; ui.hide(el('more')); draw(); } else if (b.id === 'overview') { ui.hide(el('more')); over = true; draw(true); } else ACTS[b.dataset.a]?.();
+  });
+  function step(d, keep) { if (over) return; cur = S[(cur.i + d + 22) % 22]; draw(!keep); }
+  document.addEventListener('change', (e) => { if (/^c\d$/.test(e.target.name)) { cur.m[+e.target.name[1]] = +e.target.value; drawSum(); if (cur.saved) { ui.say(`Saved, ${total(cur)} of 20`); drawHead(); } } if (e.target.id === 'waive') { cur.waive = !e.target.checked; drawSum(); drawHead(); } });
+  document.addEventListener('input', (e) => { if (e.target.id === 'say') cur.say = e.target.value; });
+  document.addEventListener('keydown', (e) => {
+    if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); if (e.target.id === 'nt') add(e.target.value); else if (!over) save(); return; }
+    if (over || e.metaKey || e.ctrlKey || e.altKey || e.target.matches('textarea, input:not([type=radio])') || $('dialog[open], .ui-menu:popover-open, .ui-popover:popover-open')) return;
+    if (/^[1-4]$/.test(e.key) && !cur.none) { e.preventDefault(); const f = e.target.closest?.('fieldset'), c = f ? +f.dataset.c : Math.max(0, cur.m.indexOf(null)), r = $$(`[name="c${c}"]`)[+e.key - 1]; r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); if (c < 3) ($(`[name="c${c + 1}"]:checked`) ?? $(`[name="c${c + 1}"]`)).focus(); else el('save').focus(); }
+    if (e.key === 'n') step(1); if (e.key === 'p') step(-1);
+  });
+  el('release').addEventListener('close', () => { if (el('release').returnValue === 'go') { released = true; draw(true); } });
+  el('ptabs').addEventListener('ui:change', (e) => tab(e.detail.value)); addEventListener('resize', place);
+  draw(); if (st === 'commenting') queueMicrotask(() => { spot(cur, 'was caused by an error at our courier', ''); const n = cur.notes.pop(); comment({ p: n.p, a: n.a, b: n.b }, $(`[data-p="${n.p}"]`)); });
+</script>
+</body>
+</html>

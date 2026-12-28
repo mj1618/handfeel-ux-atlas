@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Code, price lists, settings, translations and other text made of lines.
-- Avoid when: Long flowing paragraphs, or readers who have never seen a diff.
+- Avoid when: Long flowing paragraphs, or readers who have never seen a diff. Same UX as code-blocks/code-diff. Open that one, unless you want to choose any two versions, comment on a line or see where lines moved.
 - Gains: Any two versions can be compared, with or without tracking; Five changes in 300 lines are found at once; Comments sit on the exact line
 - Costs: Needs a wide screen, half of it repeats the other half; Line breaks in prose make small changes look large; Shows differences, but does not settle them
 - Seen in: GitHub pull requests, Visual Studio Code diff editor
@@ -92,5 +92,5 @@ Always one column, with old and new line under each other and both numbers at th
 - [Two-item comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/two-with-a-swipe.md) in Comparisons: Two stay on screen; swipe or press a name to change either one.
 - [Version history](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/version-history.md): Pick an earlier version from a list, see what changed, and restore all or one paragraph.
 - [Track changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/track-changes.md): Added and removed words stand in the text; one bar on top accepts or rejects each in turn.
+- [Code diff](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks/code-diff.md) in Code blocks and snippets: Removed lines in red, added lines in green, in one column or side by side.
 - Alternative to [Two-sided performance review](https://mj1618.github.io/handfeel-ui-library/index/types/hiring/two-sided-performance-review.md) in Hiring and performance reviews: Employee and manager answer the same questions, then see both answers side by side.
-- Alternative to [Code diff](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks/code-diff.md) in Code blocks and snippets: Removed lines in red, added lines in green, in one column or side by side.

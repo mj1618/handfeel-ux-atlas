@@ -22,7 +22,7 @@
   .tile__pic::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 9%, transparent); }
   .tile:hover .tile__pic::after { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 34%, transparent); }
   .tile[aria-selected="true"] .tile__pic { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--accent); }
-  .tile:focus-visible { outline: 2px solid var(--text); outline-offset: 7px; }
+  .tile:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; } .tile[aria-selected="true"]:focus-visible { outline-offset: 7px; }
   .tick { position: absolute; top: 0; left: 0; z-index: 1; width: 40px; height: 40px; display: grid; place-items: center; opacity: 0; }
   .tick span { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); color: transparent; box-shadow: 0 0 0 1.5px var(--line-field); }
   .tick svg { width: 14px; height: 14px; stroke-width: 2.4; }
@@ -67,7 +67,7 @@
   @media (max-width: 859px) {
     .see { width: 100vw; height: 100dvh; margin: 0; border-radius: 0; max-width: none; } .see__in { display: block; overflow: auto; } .see__head { height: 56px; position: sticky; top: 0; z-index: 2; background: var(--surface-float); padding-left: var(--sp-4); }
     .see__stage { padding: 0; height: auto; min-height: 120px; } .see__stage img { height: auto; max-height: 48dvh; } .see__side { border: 0; padding: var(--sp-5) var(--sp-4) var(--sp-10); overflow: visible; }
-    .pickbar { left: 0; right: 0; bottom: 0; translate: none; height: auto; min-height: 60px; border-radius: 0; padding: 6px 8px 6px 12px; gap: 2px; } .pickbar b { margin-right: auto; } .pickbar .ui-bulk__sep { display: none; } .pickbar .ui-btn { flex-direction: column; gap: 2px; height: 48px; padding: 0 8px; font-size: var(--fs-12); }
+    .pickbar { left: 0; right: 0; bottom: 0; translate: none; height: auto; min-height: 60px; border-radius: 0; padding: 6px 8px 6px 12px; gap: 2px; } .pickbar b { margin-right: auto; } .pickbar .ui-bulk__sep { display: none; } #bar-off:not([hidden]) ~ [data-do="album"] { display: none; } .pickbar .ui-btn { flex-direction: column; gap: 2px; height: 48px; padding: 0 8px; font-size: var(--fs-12); }
     .tray { right: 16px; bottom: 16px; }
     .desk { display: none !important; }
   }
@@ -326,16 +326,38 @@
     { id: 'sofas', name: 'Sofas in every colour', about: '', when: '2026-11-12', files: latest((f) => has('Sofas and tables')(f) && /sofa/i.test(f.says), 40) },
   ];
   const albumsOf = (f) => albums.filter((a) => a.files.has(f));
-  const hayOf = (f) => f.hay || (f.hay = [f.name, f.file, f.alt || '', f.says, f.subjects.filter((s) => f.kind === 'Graphic' || !/ and /.test(s)).join(' '), f.colours.join(' '), f.kind, PEOPLE[f.by]].join(' ').toLowerCase());
+  const hayOf = (f) => f.hay || (f.hay = [f.name, f.file, f.alt || '', f.says, f.subjects.filter((s) => f.kind === 'Graphic' || !/ and /.test(s)).join(' '), f.colours.join(' '), f.kind, PEOPLE[f.by]].join(' ').toLowerCase().replace(/^.*$/s, (t) => ` ${t} ${t.replace(/[-_.,\/]+/g, ' ')}`));
   /* other words for the same thing, and "green sofa" means a sofa that is green, not a sofa near something green */
-  const AKA = { couch: 'sofa', settee: 'sofa', armchair: 'chair', seat: 'chair', cup: 'mug', pillow: 'cushion', throw: 'blanket', dish: 'bowl', photo: 'photo', film: 'video', movie: 'video', clip: 'video', gray: 'grey', beige: 'beige', orange: 'terracotta' };
+  const AKA = { couch: 'sofa', settee: 'sofa', armchair: 'chair', seat: 'chair', cup: 'mug', pillow: 'cushion', throw: 'blanket', dish: 'bowl', pitcher: 'jug', carafe: 'jug', twig: 'branch', pot: 'pot|vase', movie: 'video', film: 'video', clip: 'video', gray: 'grey', orange: 'terracotta' };
+  const SKIP = new Set('a an the of with and on in at from for by our some picture image shot pic'.split(' '));
   const HUES = new Set([...Object.values(COLOUR), ...Object.values(TONEWORD)].map((c) => c.toLowerCase()));
-  const wordsOf = (q) => q.toLowerCase().trim().split(/\s+/).filter(Boolean).map((w) => { const x = w.length > 3 ? w.replace(/(ch|sh|x)es$/, '$1').replace(/(?<!s)s$/, '') : w; return AKA[x] || x; });
+  /* a day, a month or a year becomes one word that starts with @ and is compared with the day the picture was taken. A day without a year is the last one there was */
+  const MONTHWORD = MON.map((m) => m.toLowerCase()).map((m) => `${m.slice(0, 3)}(?:${m.slice(3)})?`).join('|') + '|sept';
+  const WHEN = new RegExp(`\\s(?:(\\d{1,2})(?:st|nd|rd|th)?\\s+)?(${MONTHWORD})(?:\\s+(\\d{1,2})(?:st|nd|rd|th)?(?=\\s))?(?:\\s+(20\\d\\d))?(?=\\s)|\\s(20\\d\\d)(?=\\s)`, 'g'), two = (x) => String(x).padStart(2, '0');
+  const wordsOf = (q) => {
+    const days = [], text = ` ${q.toLowerCase().replace(/[,“”"]/g, ' ')} `.replace(WHEN, (x, d, m, d2, y, only) => { const md = only || `${two(MON.findIndex((n) => n.toLowerCase().startsWith(m.slice(0, 3))) + 1)}-${d || d2 ? two(d || d2) : '..'}`; days.push(only ? `@${only}-..-..` : `@${y || (d || d2 ? +TODAY.slice(0, 4) - (md > TODAY.slice(5)) : '....')}-${md}`); return ' '; })
+      .replace(/\b(?:dark|navy) blue\b/g, 'navy').replace(/\b(?:hanging|ceiling|overhead)\b(?: (?:lamp|light)s?\b)?/g, 'pendant');
+    const l = text.trim().split(/\s+/).filter((w) => w && !SKIP.has(w)).map((w) => { const x = w.length > 3 ? w.replace(/(ch|sh|x)es$/, '$1').replace(/(?<!s)s$/, '') : w; return AKA[x] || x; });
+    return [...l.filter((w, i) => !(/^(dark|light|pale|bright|deep)$/.test(w) && HUES.has(l[i + 1]))), ...days];
+  };
+  const begins = (text, w) => w.split('|').some((x) => text.startsWith(x) || text.includes(` ${x}`)); // from the start of a word: pot is not teapot
   const found = (f, words) => words.every((w, i) => {
+    if (w[0] === '@') { for (let k = 0; k < 10; k++) if (w[k + 1] !== '.' && w[k + 1] !== f.day[k]) return false; return true; }
     const next = words[i + 1];
-    if (next && HUES.has(w) && Object.values(WORD).some((x) => x.includes(next))) return (f.alt || '').toLowerCase().includes(`${w} ${next}`) || (f.spec.things || []).some(([k, t]) => WORD[k]?.includes(next) && (COLOUR[t].toLowerCase() === w || TONEWORD[t] === w));
-    return hayOf(f).includes(w);
+    if (next && HUES.has(w) && Object.values(WORD).some((x) => begins(x, next))) return next.split('|').some((n) => (f.alt || '').toLowerCase().includes(`${w} ${n}`)) || (f.spec.things || []).some(([k, t]) => begins(WORD[k] || '', next) && (COLOUR[t].toLowerCase() === w || TONEWORD[t] === w));
+    return begins(hayOf(f), w);
   });
+  /* nothing found: the same words spelled right, or with one word less, and how many files each gives */
+  const apart = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) { d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); } return d[a.length][b.length]; };
+  const KNOWN = [...new Set([...Object.values(WORD), ...Object.values(TONEWORD), ...Object.values(COLOUR), ...Object.keys(AKA), ...Object.values(PEOPLE), ...MON].join(' ').toLowerCase().split(' '))].filter((w) => w.length > 2);
+  function triesFor(q, ok = () => true) {
+    const raw = q.trim().split(/\s+/).filter(Boolean).slice(0, 6), count = (t) => { const w = wordsOf(t); return w.length ? files.reduce((a, f) => a + (ok(f) && found(f, w) ? 1 : 0), 0) : 0; }, tries = new Set();
+    const right = raw.map((w) => { if (w.length < 4 || w.length > 14 || count(w)) return w; const [d, best] = KNOWN.map((k) => [apart(w.toLowerCase(), k), k]).sort((a, b) => a[0] - b[0])[0]; return d <= (w.length > 5 ? 2 : 1) ? best : w; });
+    if (right.join() !== raw.join()) tries.add(right.join(' ')); if (raw.length > 1) right.forEach((_, i) => tries.add(right.filter((_, k) => k !== i).join(' ')));
+    return [...tries].map((t) => [t, count(t)]).filter(([, n]) => n).slice(0, 3);
+  }
+  const triesHtml = (l) => l.map(([t, n]) => `<button class="ui-btn" data-try="${esc(t)}">“${esc(t.length > 28 ? t.slice(0, 27) + '…' : t)}”: ${num(n)}</button>`).join('');
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-try]'), box = $('#q'); if (!b || !box) return; box.value = b.dataset.try; box.dispatchEvent(new Event('input', { bubbles: true })); box.focus(); });
 
   /* ---- a tile ---- */
   const picks = new Set(); let VIEW = null;
@@ -381,10 +403,12 @@
     return { focus, get cursor() { return items[cursor]; }, find: (f) => items.indexOf(f), only, set(list) { items = list; cursor = Math.min(cursor, Math.max(0, list.length - 1)); }, tabstop() { const c = cells(); if (!c.some((x) => x.tabIndex === 0) && c[0]) { const me = c.find((x) => +x.dataset.id === items[cursor]?.id) || c.find((x) => x.getBoundingClientRect().top > 60) || c[0]; me.tabIndex = 0; } },
       draw(list, html, keep) { const before = items[cursor], had = el.contains(document.activeElement); items = list; el.innerHTML = html; const i = keep || had ? Math.max(0, items.indexOf(before)) : 0; cursor = i; focus(i, had); if (!$('.tile[tabindex="0"]', el)) { const t = $('.tile', el); if (t) t.tabIndex = 0; } } };
   }
+  /* the licence is over and the picture is still on a page */
+  const overdue = (l) => l.filter((f) => f.used.length && rightOf(f).key === 'ended');
   /* something was chosen or let go: repaint ticks and the bar */
   function picked() {
     $$('.tile').forEach((t) => t.setAttribute('aria-selected', String([...picks].some((f) => f.id === +t.dataset.id)))); document.body.classList.toggle('is-picking', picks.size > (VIEW.single ? 1 : 0));
-    const show = picks.size > 0 && !(VIEW.single && !matchMedia('(max-width: 859px)').matches); bar.hidden = !show; $('#bar-n').textContent = `${num(picks.size)} chosen`; bar.setAttribute('aria-label', `${picks.size} chosen`);
+    const show = picks.size > 0 && !(VIEW.single && !matchMedia('(max-width: 859px)').matches); bar.hidden = !show; $('#bar-n').textContent = `${num(picks.size)} chosen`; bar.setAttribute('aria-label', `${picks.size} chosen`); $('#bar-off').hidden = !overdue([...picks]).length;
     VIEW.picked?.(); if (picks.size > 1 || !VIEW.single) ui.say(`${picks.size} chosen`);
   }
 
@@ -409,7 +433,7 @@
   /* the facts are drawn again after every change: the focus stays on the same button, or the first one if that is gone */
   function changed(keep = true) {
     const e = document.activeElement, box = e?.closest?.('#see-s, #side'), key = e && (e.id ? `#${e.id}` : e.dataset?.do ? `[data-do="${e.dataset.do}"]` : null);
-    VIEW.refresh(keep); if (seeing && viewer.open) drawViewer();
+    VIEW.refresh(keep); if (seeing && viewer.open && !e?.matches?.('#see-s [data-alt]')) drawViewer(); // a description being typed is not drawn again
     if (box && !box.contains(document.activeElement)) ((key && $(`${key}:not(:disabled)`, box)) || $('button:not(:disabled)', box))?.focus({ preventScroll: true });
   }
   function removeNow(list) {
@@ -440,7 +464,7 @@
     else if (what === 'clear') { picks.clear(); picked(); } else if (what === 'upload') ui.open('up');
     else if (what === 'page') { e.preventDefault(); ui.toast('This would open the page in the editor'); }
     else if (what === 'renew') { const was = f.rights.until; f.rights.until = addDays(TODAY, 365); changed(); ui.toast(`Free to use until ${dayText(f.rights.until)}`, { action: 'Undo', onAction() { f.rights.until = was; changed(); } }); }
-    else if (what === 'take-off') { const was = f.used; f.used = []; f.hay = null; changed(); ui.toast(`Taken off ${many(was.length, 'page')}. The pages show no picture there now`, { action: 'Undo', onAction() { f.used = was; f.hay = null; changed(); } }); }
+    else if (what === 'take-off') { const was = (box ? list : overdue(list)).map((x) => [x, x.used]), n = was.reduce((a, [, u]) => a + u.length, 0); was.forEach(([x]) => { x.used = []; }); changed(); picked(); if (!box) $$('.pickbar button, #side button').find((x) => x.offsetParent)?.focus({ preventScroll: true }); ui.toast(`${was.length > 1 ? `${was.length} files taken` : 'Taken'} off ${many(n, 'page')}. The pages show no picture there now`, { action: 'Undo', onAction() { was.forEach(([x, u]) => { x.used = u; }); changed(); picked(); } }); }
     else if (what === 'un-album') { const a = albums.find((x) => x.id === b.dataset.album); a.files.delete(f); f.hay = null; changed(); ui.toast(`Taken out of “${a.name}”`, { action: 'Undo', onAction() { a.files.add(f); f.hay = null; changed(); } }); }
     else if (what === 'pair') { if (viewer.open) { seeing = { list: [f, f.pair], at: 1 }; drawViewer(); } else see(f.pair, [f, f.pair]); }
     else if (what === 'nav') ui.open('nav');
@@ -448,9 +472,10 @@
 
   /* ---- one file, large ---- */
   let seeing = null;
-  function see(f, list) { seeing = { list: list.slice(), at: list.indexOf(f) }; drawViewer(); if (!viewer.open) ui.open('see'); }
+  function see(f, list) { seeing = { list: list.slice(), at: list.indexOf(f) }; drawViewer(); if (!viewer.open) ui.open('see'); toTop(); }
+  const toTop = () => { $('.see__in').scrollTop = $('#see-s').scrollTop = 0; };
   function drawViewer() { const f = seeing.list[seeing.at]; if (!f) return; $('#see-n').textContent = `${num(seeing.at + 1)} of ${num(seeing.list.length)}`; $('#see-p').innerHTML = VIEW.stage?.(f) || `<img src="${pic(f)}" alt="${esc(f.alt || f.name)}">${f.kind === 'Video' ? `<span class="flag">${ui.icon('play')}Video, ${clock(f.secs)}</span>` : ''}`; $('#see-s').innerHTML = VIEW.side?.(f) || facts(f, { primary: true, key: 'see' }); $('#see-prev').disabled = seeing.at === 0; $('#see-next').disabled = seeing.at === seeing.list.length - 1; viewer.setAttribute('aria-label', f.name); }
-  const go = (d) => { const area = $('#see-s [data-alt]'); if (area) saveAlt(area); const to = seeing.at + d; if (to < 0 || to >= seeing.list.length) return; seeing.at = to; drawViewer(); $('#see-s').scrollTop = 0; ui.say(seeing.list[to].name); };
+  const go = (d) => { const area = $('#see-s [data-alt]'); if (area) saveAlt(area); const to = seeing.at + d; if (to < 0 || to >= seeing.list.length) return; seeing.at = to; drawViewer(); toTop(); ui.say(seeing.list[to].name); };
 
   /* ---- uploads ---- */
   let ups = [];
@@ -476,7 +501,7 @@
   const NAV = [['Orders', 'inbox'], ['Products', 'tag'], ['Customers', 'users'], ['Pages', 'file'], ['Media', 'image']], leaf = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 16.500C4 12.500 5 5.500 10 2.500c5 3 6 10 0 14ZM10 18.500V8"/></svg>';
   document.body.insertAdjacentHTML('afterbegin', `<header class="ui-navbar"><a class="ui-navbar__brand brand" href="#home">${leaf}Fern Lane</a><nav class="ui-navbar__links" aria-label="Main">${NAV.map(([n]) => `<a class="ui-tab" href="#${n.toLowerCase()}" ${n === 'Media' ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--3" role="img" aria-label="Signed in as Priya">PR</span></div></header>
     <div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Media</span><button class="ui-btn ui-btn--primary" data-do="upload"><i data-ui-icon="upload"></i>Upload</button></div>`);
-  document.body.insertAdjacentHTML('beforeend', `<div class="ui-bulk pickbar" id="bar" role="region" hidden><b id="bar-n"></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" data-do="album"><i data-ui-icon="folder-plus"></i>Album</button><button class="ui-btn ui-btn--sm" data-do="download"><i data-ui-icon="download"></i>Download</button><button class="ui-btn ui-btn--sm" data-do="bin"><i data-ui-icon="trash"></i>Bin</button><button class="ui-btn ui-btn--sm ui-btn--icon" data-do="clear" aria-label="Choose nothing"><i data-ui-icon="x"></i></button></div>
+  document.body.insertAdjacentHTML('beforeend', `<div class="ui-bulk pickbar" id="bar" role="region" hidden><b id="bar-n"></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="bar-off" data-do="take-off" hidden><i data-ui-icon="x-circle"></i>Take ended off pages</button><button class="ui-btn ui-btn--sm" data-do="album"><i data-ui-icon="folder-plus"></i>Album</button><button class="ui-btn ui-btn--sm" data-do="download"><i data-ui-icon="download"></i>Download</button><button class="ui-btn ui-btn--sm" data-do="bin"><i data-ui-icon="trash"></i>Bin</button><button class="ui-btn ui-btn--sm ui-btn--icon" data-do="clear" aria-label="Choose nothing"><i data-ui-icon="x"></i></button></div>
     <dialog class="ui-dialog see" id="see"><div class="see__in"><div class="see__head"><span class="sum" id="see-n"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="see-prev" aria-label="Picture before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="see-next" aria-label="Next picture"><i data-ui-icon="chevron-right"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close" autofocus><i data-ui-icon="x"></i></button></div><div class="see__stage" id="see-p"></div><div class="see__side" id="see-s"></div></div></dialog>
     <dialog class="ui-dialog ui-dialog--sm" id="ask" aria-labelledby="ask-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2></div><div class="ui-dialog__body ui-stack ui-stack--sm" id="ask-b"></div><div class="ui-dialog__foot" id="ask-f"></div></dialog>
     <dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="alb" aria-labelledby="alb-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="alb-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="alb" id="alb-l"></div><form class="ui-row" id="alb-f"><input class="ui-input" id="alb-new" aria-label="Name of a new album" placeholder="New album"><button class="ui-btn">Create</button></form></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="alb-ok">Save</button></div></dialog>
@@ -539,15 +564,15 @@
   start({
     refresh(keep) {
       place(); words = wordsOf(q.value); const some = files.length > 0, { tally, hits } = count(words); commonFor(words); list = hits;
-      if (words.length) { const inName = (f) => words.every((w) => f.name.toLowerCase().includes(w)); list = [...hits.filter(inName), ...hits.filter((f) => !inName(f))]; }
+      if (words.length) { const inName = (f) => words.every((w) => w[0] === '@' || f.name.toLowerCase().includes(w)); list = [...hits.filter(inName), ...hits.filter((f) => !inName(f))]; }
       const part = list.slice(0, shown), W = $('#wall').clientWidth || $('.hits').clientWidth, hand = innerWidth < 860;
       g.draw(part, justify(part, W, hand ? 128 : 168, hand ? 8 : 10).map(([f, w, h]) => tile(f, { w, h, name: true })).join(''), keep); drawFilters(tally);
       const chips = GROUPS.flatMap((x) => [...on[x.id]].map((v) => [x, v])), what = !words.length && !chips.length ? many(files.length, 'file') : `${num(list.length)} of ${many(files.length, 'file')}`;
       $('#chips').innerHTML = `<span class="sum" role="status">${what}</span>${chips.map(([x, v]) => `<span class="ui-chip"><button type="button" data-off="${esc(v)}" data-g="${x.id}" aria-label="Remove filter ${x.name}: ${esc(v)}">${x.id === 'right' ? `Use: <b>${v}</b>` : `<b>${v}</b>`}${ui.icon('x', 'sm')}</button></span>`).join('')}${chips.length > 1 ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" id="clear">Clear filters</button>' : ''}`;
       $('#sheet-ok').textContent = `Show ${many(list.length, 'file')}`; $('#open-f span').textContent = chips.length ? `Filters ${chips.length}` : 'Filters';
       $('#more').hidden = list.length <= shown; $('#next').textContent = `Show ${Math.min(60, list.length - shown)} more`; $('#of').textContent = `${num(part.length)} of ${num(list.length)} shown`;
-      let help = ''; if (some && !list.length) { const tries = chips.map(([x, v]) => { on[x.id].delete(v); const n = count(words).hits.length; on[x.id].add(v); return [n, x, v]; }).sort((a, b) => b[0] - a[0]).filter(([n]) => n); const noWord = words.length ? count([]).hits.length : 0;
-        help = `<div class="ui-empty none"><h2 class="ui-heading">No file fits all of this</h2><p>${tries.length || noWord ? 'One thing less, and there are some:' : 'Check the spelling, or use another word. Names, descriptions, colours and file names are searched.'}</p><div class="ui-empty__actions">${tries.slice(0, 3).map(([n, x, v]) => `<button class="ui-btn" data-off="${esc(v)}" data-g="${x.id}">Without “${v}”: ${num(n)}</button>`).join('')}${noWord ? `<button class="ui-btn" data-word="1">Without “${esc(q.value.trim().length > 32 ? q.value.trim().slice(0, 30).trim() + '…' : q.value.trim())}”: ${num(noWord)}</button>` : ''}</div></div>`; }
+      let help = ''; if (some && !list.length) { const tries = chips.map(([x, v]) => { on[x.id].delete(v); const n = count(words).hits.length; on[x.id].add(v); return [n, x, v]; }).sort((a, b) => b[0] - a[0]).filter(([n]) => n); const noWord = words.length ? count([]).hits.length : 0, near = triesFor(q.value, (f) => GROUPS.every((x) => !on[x.id].size || x.of(f).some((v) => on[x.id].has(v))));
+        help = `<div class="ui-empty none"><h2 class="ui-heading">No file fits all of this</h2><p>${near.length && !tries.length ? 'These words find some:' : tries.length || noWord ? 'One thing less, and there are some:' : 'Check the spelling, or use another word. Names, descriptions, colours and file names are searched.'}</p><div class="ui-empty__actions">${triesHtml(near)}${tries.slice(0, 3).map(([n, x, v]) => `<button class="ui-btn" data-off="${esc(v)}" data-g="${x.id}">Without “${v}”: ${num(n)}</button>`).join('')}${noWord && !near.length ? `<button class="ui-btn" data-word="1">Without “${esc(q.value.trim().length > 32 ? q.value.trim().slice(0, 30).trim() + '…' : q.value.trim())}”: ${num(noWord)}</button>` : ''}</div></div>`; }
       $('#none').innerHTML = some ? help : FIRSTUSE; $('#main').classList.toggle('is-first', !some); [$('#top'), $('#left'), $('#chips')].forEach((x) => { x.hidden = !some; });
       if (some) history.replaceState(null, '', `${location.pathname}${location.search}${words.length || chips.length ? `#q=${encodeURIComponent(q.value.trim())}${chips.map(([x, v]) => `&${x.id}=${encodeURIComponent(v)}`).join('')}` : ''}`);
     }, closed(f) { const i = f ? g.find(f) : -1; if (i >= 0) g.focus(i); } });

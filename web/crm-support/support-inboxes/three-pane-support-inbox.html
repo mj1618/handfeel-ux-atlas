@@ -73,7 +73,7 @@
   .rows { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
   .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; width: 100%; padding: 10px var(--sp-4) 11px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
   .row:hover { background: var(--wash-1); } .row[aria-current="true"] { background: var(--wash-accent); box-shadow: inset 3px 0 var(--accent); } .row:focus-visible { outline-offset: -2px; }
-  .row b { font-weight: var(--fw-strong); } .row .left { justify-self: end; font-size: var(--fs-13); line-height: 20px; } .row .end { justify-self: end; min-height: 20px; display: flex; align-items: center; } .row .sub { color: var(--text-muted); }
+  .row b { font-weight: var(--fw-strong); } .row .left { justify-self: end; font-size: var(--fs-13); line-height: 20px; } .row .end { justify-self: end; min-height: 20px; display: flex; align-items: center; } .row .sub { color: var(--text-muted); } .row .sub:has(+ .end:empty) { grid-column: 1 / -1; } .row .end:empty { display: none; }
   .none { padding: var(--sp-6) var(--sp-4); color: var(--text-muted); }
   .talk { display: flex; flex-direction: column; }
   .talkhead { display: flex; align-items: flex-start; gap: var(--sp-3); padding: var(--sp-4) var(--sp-6); border-bottom: 1px solid var(--line); } .talkhead h2 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); overflow-wrap: anywhere; text-wrap: pretty; }
@@ -281,7 +281,7 @@
     ['Address changed', (t) => `Hello ${t.first},\n\nI have changed the address on your order ${t.x.order?.[0] ?? ''}. The new one is on the label.\n\nPriya`],
   ];
   const DO = { waiting: 'Send and wait for reply', solved: 'Send and solve', open: 'Send and keep open' };
-  let boxes = 0;
+  let boxes = 0, sentAt = 0; // sentAt: the second press of a double press is not an empty answer
   /** host: where it goes. on.send(text, status), on.note(text). before(): return false to stop the sending. labels: other words for the three ways to send. */
   function answerBox(host, t, { send, note, before = () => true, labels = DO }) {
     const id = `box${++boxes}`;
@@ -303,10 +303,11 @@
     $('.ui-segment', form).addEventListener('ui:change', (e) => { mode(e.detail.value); area.focus(); });
     const go = (status) => {
       const text = area.value.trim();
+      if (!text && Date.now() - sentAt < 700) return;
       if (!text) return wrong(t.mode === 'note' ? 'Write the note first.' : 'Write a reply first.');
       if (t.mode === 'note') { t.draft.note = ''; note(text); return; }
       if (!before(status)) return;
-      t.draft.reply = ''; send(text, status);
+      t.draft.reply = ''; sentAt = Date.now(); send(text, status);
     };
     form.addEventListener('submit', (e) => { e.preventDefault(); go('waiting'); });
     form.addEventListener('click', (e) => {
@@ -417,7 +418,7 @@
     if (b.dataset.view) { view = b.dataset.view; find.value = ''; $('#viewname').textContent = VIEWS[view][0]; if (open) open.keep = undefined; drawList(); rows.scrollTop = 0; }
     if ('back' in b.dataset) list();
     if ('all' in b.dataset) { open.all = true; drawThread(false); }
-    if (b.dataset.who !== undefined && b.closest('#m-assign')) { const t = open, old = t.owner; t.owner = b.dataset.who; t.keep = view; t.at = leftOf(t); drawHead(); drawList(); ui.toast(t.owner === ME ? 'Now yours' : t.owner ? `Assigned to ${TEAM[t.owner].name}` : 'Nobody has it now', { action: 'Undo', onAction() { t.owner = old; if (open === t) drawHead(); drawList(); } }); }
+    if (b.dataset.who !== undefined && b.closest('#m-assign')) { const t = open, old = t.owner; t.owner = b.dataset.who; t.keep = view; t.at = leftOf(t); drawHead(); drawList(); $('#assign').focus({ preventScroll: true }); ui.toast(t.owner === ME ? 'Now yours' : t.owner ? `Assigned to ${TEAM[t.owner].name}` : 'Nobody has it now', { action: 'Undo', onAction() { t.owner = old; if (open === t) drawHead(); drawList(); } }); }
     if (b.dataset.act === 'solve') put((t) => { t.status = 'solved'; t.owner ||= ME; }, 'Marked as solved. Nothing was sent.');
     if (b.dataset.act === 'spam') put((t) => { t.gone = true; }, `Spam. ${open.name} cannot write to you any more.`);
     if (b.dataset.stopDo === 'drop') { open.draft.reply = ''; done(`${TEAM[open.owner].short}’s answer stands. Yours was not sent.`, () => {}); $('[data-undo]')?.remove(); }

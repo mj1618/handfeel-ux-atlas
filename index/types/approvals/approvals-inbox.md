@@ -3,7 +3,7 @@
 
 All requests in a list, the open one beside it. Answer, and the next one opens.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Managers and finance people who answer several requests a day, of different kinds: money, leave, access, documents.
@@ -95,6 +95,7 @@ First only the list. A press opens the request on the full screen, with All requ
 ## Also consider
 
 - [Approve, reject or ask](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/yes-no-or-ask.md): One request on one page, with the proof beside three buttons: Approve, Ask, Reject.
+- [Changes since last approval](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/changes-since-last-approval.md): A repeat request shows only what differs from the last yes. If nothing does, it is one line.
 - [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
 - [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - [Notification inbox page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/inbox-to-work-through.md) in Notification centres: A list with the open item beside it. Mark each one Done or Later.

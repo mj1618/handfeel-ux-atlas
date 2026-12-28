@@ -10,10 +10,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ## Choose
 
 - If many sellers or airlines, and people want a good answer fast: **Results list with Best, Cheapest, Fastest** (`results-list-with-best-cheapest-fastest`). Three ready answers with price and length, and the whole list under them. Start here when in doubt; one row at a time shows its other fares.
-- If one seller with several rates: hotel rooms, one airline, car classes: **Fare and room rate table** (`room-and-rate-table`). What each rate includes is said once, and every price is in view. The cheapest refundable one is marked, not hunted for.
+- If one seller with several rates: hotel rooms, one airline, car classes: **Fare and room rate table** (`room-and-rate-table`). What each rate includes is said once and every price is in view, so people see what a bag or a refund adds before they decide.
 - If the day is open and the price decides: **Price calendar** (`flexible-dates-price-calendar`). The only one here that shows prices of other days before you go there. Offer it beside a list, not in place of it.
-- If trains, buses or ferries that leave all day: **Departure list with ticket panel** (`departure-list-with-ticket-panel`). People think “after ten”. Time order, earlier and later, tickets beside it without leaving the list.
-- If people must be somewhere at a fixed hour: **Timeline of departures** (`timeline-of-departures`). The line at that hour shows what is in time and how much is left over.
+- If trains, buses or ferries that leave all day: **Departure list with ticket panel** (`departure-list-with-ticket-panel`). People think “after ten”. Time order, earlier and later, and the tickets stay beside the list.
+- If people must be somewhere at a fixed hour: **Timeline of departures** (`timeline-of-departures`). The line at that hour shows what is in time and how many minutes are left over.
 - If where it is matters more than when, as with hotels in a city: **Split map and list** (`map-search-pages/split-map-and-list`). Choose the place on a map first, then its room on a rate table.
 
 ## Compare

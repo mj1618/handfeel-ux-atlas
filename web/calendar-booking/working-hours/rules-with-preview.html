@@ -122,8 +122,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const t = times(now), was = times(saved), n = count(t), old = count(was), d = n - old, days = wk();
     for (const f of [...FIELDS, { k: 'compact', off: false }]) { const e = $(`#e-${f.k}`);
       if (f.k === 'step') { e.textContent = `A ${SERVICES[svc].len}-minute visit can start at ${[0, 1, 2].map((i) => hm(540 + i * now.step)).join(', ')}…`; continue; }
-      const free = { ...now, [f.k]: f.off }, hid = now[f.k] === f.off ? 0 : count(times(free)) - n;
-      e.innerHTML = f.k === 'compact' && !now.compact ? 'Offers only times next to other visits' : now[f.k] === f.off ? '&nbsp;' : hid ? `Hides <b>${one(hid, 'time')}</b> ${where()}` : `Hides nothing ${where()}`; }
+      const free = { ...now, [f.k]: f.off }, hid = now[f.k] === f.off ? 0 : count(times(free)) - n; let near = ''; if (f.k === 'notice' && now.notice && !hid && weekNo) { const w = weekNo; weekNo = 0; const h = count(times(free)) - count(times(now)); weekNo = w; if (h) near = `, <b>${one(h, 'time')}</b> this week`; }
+      e.innerHTML = f.k === 'compact' && !now.compact ? 'Offers only times next to other visits' : now[f.k] === f.off ? '&nbsp;' : hid ? `Hides <b>${one(hid, 'time')}</b> ${where()}` : `Hides nothing ${where()}${near}`; }
     $('#week').textContent = `${days[0].getDate()}${days[0].getMonth() === days[6].getMonth() ? '' : ` ${mon(days[0])}`} – ${days[6].getDate()} ${mon(days[6])}`; $('#prev').setAttribute('aria-disabled', weekNo === 0); $('#next').setAttribute('aria-disabled', weekNo === 8);
     const change = d ? `${Math.abs(d)} ${d < 0 ? 'fewer' : 'more'} than now` : ''; const sum = `<b>${n ? one(n, 'time') : 'No times'} ${where()}</b>${change ? ` <span class="delta">${change}</span>` : ''}`; if ($('#sum').innerHTML !== sum) $('#sum').innerHTML = sum;
     const blame = [...FIELDS.filter((f) => f.off !== undefined), { k: 'compact', off: false, label: 'Keep days without holes' }].map((f) => [f, count(times({ ...now, [f.k]: f.off }))]).sort((a, b) => b[1] - a[1])[0];

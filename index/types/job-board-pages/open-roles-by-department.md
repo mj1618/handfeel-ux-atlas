@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: One company with 5 to 100 open jobs, whose visitors know roughly what they do.
 - Avoid when: There are hundreds of jobs or many employers, or most jobs sit in one department.
 - Gains: Complete in one look: no search, no page two; Pay, hours and closing date line up, so rows compare; Works with 5 jobs as well as with 80; Next to no upkeep: a job needs a team and four facts
-- Costs: Reading ten jobs means ten times open and back; People must know the team: a designer sits under Technology here, not under Design; Says nothing about what it is like to work there; Nothing brings a visitor back except an email alert
+- Costs: Reading ten jobs means ten times open and back; People must know the team: a designer sits under Technology here, not under Design; Says nothing about what it is like to work there; Only an email alert brings a visitor back, and it knows town, hours and team but not the time of day
 - Seen in: Linear, Figma, GitLab
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/open-roles-by-department.html (add `?state=place-chosen`, `?state=none-open`, `?state=job-open`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/open-roles-by-department.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/open-roles-by-department-phone.jpg)
@@ -98,8 +98,8 @@ The index becomes a strip of team names that scrolls sideways and stays under th
 
 ## Tested by agents, not by people
 
-- Feel: One long, calm page. Everything is there, and the place, hours and pay line up so well that most rows need no opening.
-- Reached 10 of 10 goals, 2.4 presses on average, ease 5.9 of 7
-- Easy: The part-time job for school days stands in the first section, one press away; A press on Technology shows four jobs, and the row already says "Carrow or from home"; Back returns to the same row
-- Hard: Putting two aside took six presses: open, save, back, open, save, My jobs; On a phone the strip has to be pushed sideways before Technology shows
+- Feel: Calm and complete. Place, hours and pay stand in columns, so most jobs are ruled out without opening them.
+- Reached 8 of 10 goals, 3.8 presses on average, ease 4.8 of 7
+- Easy: The driver job was two presses away: its team, then the row; Back returns to the same row, also with the back button of the browser; The town chosen in the list is already set in the application
+- Hard: Putting two aside took six presses; The email alert takes town, full or part time, and team, but not "evenings", so it also brings other jobs; A job page says 10 pm to 6 am and nothing about what that is like
 - Verdict: ship

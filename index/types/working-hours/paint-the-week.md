@@ -4,12 +4,12 @@
 Drag over a grid of the week to open hours, and drag over open hours to close them.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Patchy weeks: tutors, volunteers, part-time staff, support cover.
 - Avoid when: Hours are regular, or most of them need odd minutes.
 - Gains: The shape of the week is visible at a glance; One stroke sets several days; Works with a finger, with the whole week on a phone
-- Costs: Half-hour steps; exact minutes need the small form; Drawing has to be found out, so it needs a line of text; Much work to build well: strokes, keys, undo
+- Costs: Half-hour steps, whole hours on a phone; anything finer needs the small form, day by day; Drawing has to be found out, so it needs a line of text; Much work to build well: strokes, keys, undo
 - Seen in: Zendesk, Preply, Cafetalk
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/paint-the-week.html (add `?state=drawing`, `?state=booked-outside`, `?state=exact-times`, `?state=closed-all-week`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/paint-the-week.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/paint-the-week-phone.jpg)
@@ -29,7 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Press on closed time and drag: the frame grows over days and hours, and the label says what will happen. Let go to open it.
 2. Start on open time instead, and the same stroke closes.
 3. A single press opens or closes half an hour.
-4. Press the times on a block to type exact minutes, or close the whole stretch.
+4. Press the times on a block to type exact minutes, or close the whole stretch. Done closes the form.
 5. Press a day at the top to copy it to Monday to Friday or to every day, or to close it.
 6. Save hours or Discard.
 
@@ -39,6 +39,9 @@ Rebuild it with the product's own components. Not tested yet.
 - A stroke is always a rectangle: the same hours on every day it covers.
 - Stretches that touch become one. Closing the middle makes two.
 - Exact minutes from the form are kept when something is drawn next to them.
+- In the form, a closing time before the opening time is on the next day: "Closes at 12:30 am on Saturday." It is drawn in both days.
+- A time that cannot be read keeps the form open. If the form is left anyway, a message says that the day was not changed.
+- While the form is open, a press on empty grid only closes the form. It draws nothing.
 - The label counts visits that would be left in closed time. They stay booked.
 - Each stroke is one step in Undo.
 - "Show nights" shows all 24 hours. A night is drawn in both days.
@@ -87,3 +90,12 @@ All seven days stay side by side, one hour in each cell, so the week fits on one
 - [Weekly hours form](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/rows-per-day.md): Seven rows with opening and closing times, breaks, and copy to other days.
 - [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
 - [Jobs by weekly availability](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/jobs-by-weekly-availability.md) in Job board and careers pages: Tick when you are free, and see each job’s shifts against your week.
+
+## Tested by agents, not by people
+
+- Feel: Quick with a mouse: one stroke over four mornings and they all open earlier.
+- Reached 6 of 14 goals, 1.9 presses on average, ease 2.9 of 7
+- Easy: Four days in one stroke: 2 presses with Save; The visit left in closed time appears as a dashed box with its name; Every stroke can be undone
+- Hard: On a phone a cell is one hour, so half past seven took 13 presses; Past midnight needs the form behind the times on a block, which one has to find
+- Still open: On a phone, half hours can only be typed, one day after the other; The day menu copies to Monday to Friday or to every day, not to chosen days
+- Verdict: ship-with-caveats

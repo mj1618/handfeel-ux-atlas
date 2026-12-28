@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone field with country code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1000px; margin: 0 auto; padding: 40px 24px; }
+  .sheet { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 32px 56px; }
+  .try { min-height: 440px; } /* room for the open list, so it covers nothing */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 40px 32px; align-content: start; }
+  .cap { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .one { max-width: 440px; margin: 0 auto; display: grid; gap: 20px; }
+  .done { margin: 0; display: flex; gap: 6px; min-height: 20px; } .done .ui-icon { color: var(--good); flex: none; margin-top: 2px; }
+  @media (max-width: 860px) { .sheet { grid-template-columns: minmax(0, 1fr); } .try { min-height: 0; } }
+  @media (max-width: 640px) { .stage { padding: 24px 16px; } .sheet, .grid { gap: 32px; } .one > .ui-btn { --_h: var(--h-xl); font-size: var(--fs-16); } }
+
+  /* One box: the country with its code in front, the number behind it */
+  .tel { --edge: calc(var(--r-md) - 1px); }
+  .tel > input { font-variant-numeric: tabular-nums; min-width: 0; }
+  .tel__cc { display: flex; align-items: center; gap: 6px; flex: none; align-self: stretch; margin-left: -11px; padding: 0 8px 0 11px; border: 0; border-right: 1px solid var(--line); border-radius: var(--edge) 0 0 var(--edge); background: var(--bg); color: var(--text); font: inherit; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; }
+  .tel__cc:hover, .tel__cc[aria-expanded="true"] { background: var(--wash-2); }
+  .tel__cc:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .tel__cc .ui-icon { color: var(--text-muted); }
+  .tel__iso { color: var(--text-muted); }
+  .msg { min-height: 20px; }
+  .msg .ui-icon { flex: none; margin-top: 2px; } .msg.is-ok { display: flex; gap: 6px; } .msg.is-ok .ui-icon { color: var(--good); }
+  .msg .ui-btn { position: relative; height: 20px; font-size: var(--fs-13); margin-left: 6px; } .msg .ui-btn::before { content: ""; position: absolute; inset: -4px -4px; }
+  @media (max-width: 640px) { .msg .ui-btn::before { inset: -12px -6px; } }
+
+  /* The list: beside the field on a wide screen, the whole screen on a phone */
+  .pick { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+  #pop[popover] { position: fixed; inset: auto; width: 320px; max-width: calc(100vw - 16px); margin: 0; padding: 0; border: 0; border-radius: var(--r-lg); background: var(--surface-float); color: var(--text); box-shadow: 0 0 0 1px var(--edge, var(--line)), var(--shadow); overflow: hidden; }
+  #pop:popover-open { display: flex; }
+  .pick__find { display: flex; align-items: center; gap: 8px; flex: none; height: 44px; padding: 0 4px 0 12px; border-bottom: 1px solid var(--line); }
+  .pick__find > .ui-icon { color: var(--text-muted); flex: none; }
+  .pick__find input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--text); font: inherit; appearance: none; }
+  .pick__find input::placeholder { color: var(--text-muted); opacity: 1; } .pick__find input::-webkit-search-cancel-button { display: none; }
+  .pick .ui-listbox { flex: 1; min-height: 0; background: var(--surface-float); }
+  .pick [role="group"] { background: inherit; }
+  .pick .ui-option__text { overflow-wrap: anywhere; } .pick .ui-option__end { font-variant-numeric: tabular-nums; }
+  .pick .ui-option__check { margin-left: 0; }
+  .pick__back { display: none; }
+  @media (max-width: 640px) {
+    .pick__find { height: 60px; padding: 0 4px; } .pick__find input { font-size: 16px; } .pick__find > .ui-icon { display: none; } .pick__back { display: inline-flex; }
+    .pick .ui-option { min-height: 48px; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="sheet" data-ui-when="default forms-and-states searching no-matches">
+  <section class="try"><h2 class="cap">Press the code to change the country</h2><div class="ui-field" data-tel="try" data-country="AU"></div></section>
+  <div class="grid">
+    <section><h2 class="cap">Filled in</h2><div class="ui-field" data-tel="full" data-country="AU" data-value="0491 570 006"></div></section>
+    <section><h2 class="cap">Pasted as +64 21 123 4567</h2><div class="ui-field" data-tel="plus" data-country="AU" data-value="+64 21 123 4567"></div></section>
+    <section><h2 class="cap">Error</h2><div class="ui-field" data-tel="bad" data-country="GB" data-value="07700 90012"></div></section>
+    <section><h2 class="cap">Country not known</h2><div class="ui-field" data-tel="none"></div></section>
+  </div>
+</div>
+
+<form class="one" data-ui-when="in-a-form with-errors" hidden novalidate aria-label="New customer">
+  <div class="ui-field"><label class="ui-label" for="n-name">Full name</label><input class="ui-input" id="n-name" autocomplete="name" spellcheck="false" aria-describedby="n-name-m"><p class="ui-help" id="n-name-m">As it should appear on invoices.</p></div>
+  <div class="ui-field" data-tel="n-phone" data-country="AU"></div>
+  <button class="ui-btn ui-btn--primary ui-btn--lg">Add customer</button>
+  <p class="done" id="done"></p>
+</form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), esc = ui.escape;
+
+/* ---- Countries. A real build takes codes, lengths and grouping from a phone number library. ---- */
+const CODES = 'AF93 AL355 DZ213 AS1684 AD376 AO244 AI1264 AG1268 AR54 AM374 AW297 AU61 AT43 AZ994 BS1242 BH973 BD880 BB1246 BY375 BE32 BZ501 BJ229 BM1441 BT975 BO591 BA387 BW267 BR55 IO246 VG1284 BN673 BG359 BF226 BI257 KH855 CM237 CA1 CV238 KY1345 CF236 TD235 CL56 CN86 CO57 KM269 CG242 CD243 CK682 CR506 CI225 HR385 CU53 CW599 CY357 CZ420 DK45 DJ253 DM1767 DO1809 EC593 EG20 SV503 GQ240 ER291 EE372 SZ268 ET251 FK500 FO298 FJ679 FI358 FR33 GF594 PF689 GA241 GM220 GE995 DE49 GH233 GI350 GR30 GL299 GD1473 GP590 GU1671 GT502 GN224 GW245 GY592 HT509 HN504 HK852 HU36 IS354 IN91 ID62 IR98 IQ964 IE353 IL972 IT39 JM1876 JP81 JO962 KZ7 KE254 KI686 XK383 KW965 KG996 LA856 LV371 LB961 LS266 LR231 LY218 LI423 LT370 LU352 MO853 MG261 MW265 MY60 MV960 ML223 MT356 MH692 MQ596 MR222 MU230 MX52 FM691 MD373 MC377 MN976 ME382 MS1664 MA212 MZ258 MM95 NA264 NR674 NP977 NL31 NC687 NZ64 NI505 NE227 NG234 NU683 NF672 KP850 MK389 MP1670 NO47 OM968 PK92 PW680 PS970 PA507 PG675 PY595 PE51 PH63 PL48 PT351 PR1787 QA974 RE262 RO40 RU7 RW250 WS685 SM378 ST239 SA966 SN221 RS381 SC248 SL232 SG65 SX1721 SK421 SI386 SB677 SO252 ZA27 KR82 SS211 ES34 LK94 SH290 KN1869 LC1758 PM508 VC1784 SD249 SR597 SE46 CH41 SY963 TW886 TJ992 TZ255 TH66 TL670 TG228 TK690 TO676 TT1868 TN216 TR90 TM993 TC1649 TV688 VI1340 UG256 UA380 AE971 GB44 US1 UY598 UZ998 VU678 VE58 VN84 WF681 YE967 ZM260 ZW263';
+/* n: digits without the first 0. trunk: what people put in front at home. p: how it is grouped, first match wins. */
+const RULES = {
+  AU: { n: [9, 9], trunk: '0', eg: '0491570006', start: /^[2-578]/, also: /^(1[38]00\d{6}|13[1-9]\d{3})$/, p: [[/^1[38]00/, '#### ### ###'], [/^13/, '## ## ##'], [/^[45]/, '### ### ###'], [/^/, '# #### ####']] },
+  NZ: { n: [8, 10], trunk: '0', eg: '0211234567', start: /^[2-9]/, p: [[/^2/, '## ### ####'], [/^/, '# ### ####']] },
+  GB: { n: [10, 10], trunk: '0', eg: '07700900123', start: /^[1-35789]/, p: [[/^2/, '## #### ####'], [/^[38]/, '### ### ####'], [/^/, '#### ######']] },
+  US: { n: [10, 10], trunk: '1', eg: '2015550123', start: /^[2-9]/, p: [[/^/, '###-###-####']] },
+  CA: { n: [10, 10], trunk: '1', eg: '5062345678', start: /^[2-9]/, p: [[/^/, '###-###-####']] },
+  IE: { n: [7, 9], trunk: '0', eg: '0850123456', p: [[/^1/, '# ### ####'], [/^/, '## ### ####']] },
+  FR: { n: [9, 9], trunk: '0', eg: '0639980123', start: /^[1-9]/, p: [[/^/, '# ## ## ## ##']] },
+  DE: { n: [6, 11], trunk: '0', eg: '01713920012', p: [[/^1/, '### ########'], [/^/, '### ########']] },
+  NL: { n: [9, 9], trunk: '0', eg: '0612345678', p: [[/^6/, '# ########'], [/^/, '## #######']] },
+  BE: { n: [8, 9], trunk: '0', eg: '0470123456', p: [[/^4/, '### ## ## ##'], [/^/, '# ### ## ##']] },
+  ES: { n: [9, 9], eg: '612345678', p: [[/^/, '### ## ## ##']] },
+  IT: { n: [6, 11], eg: '3123456789', p: [[/^0[26]/, '## #### #####'], [/^/, '### ### #####']] },
+  PT: { n: [9, 9], eg: '912345678', p: [[/^/, '### ### ###']] },
+  CH: { n: [9, 9], trunk: '0', eg: '0781234567', p: [[/^/, '## ### ## ##']] },
+  SE: { n: [7, 9], trunk: '0', eg: '0701234567', p: [[/^7/, '## ### ## ##'], [/^/, '## ### ####']] },
+  PL: { n: [9, 9], eg: '512345678', p: [[/^/, '### ### ###']] },
+  IN: { n: [10, 10], trunk: '0', eg: '8123456789', p: [[/^/, '##### #####']] },
+  SG: { n: [8, 8], eg: '81234567', p: [[/^/, '#### ####']] },
+  HK: { n: [8, 8], eg: '51234567', p: [[/^/, '#### ####']] },
+  JP: { n: [9, 10], trunk: '0', eg: '09012345678', p: [[/^[5-9]0/, '##-####-####'], [/^/, '#-####-####']] },
+  ZA: { n: [9, 9], trunk: '0', eg: '0711234567', p: [[/^/, '## ### ####']] },
+  AE: { n: [8, 9], trunk: '0', eg: '0501234567', p: [[/^5/, '## ### ####'], [/^/, '# ### ####']] },
+  MY: { n: [8, 10], trunk: '0', eg: '0123456789', p: [[/^1/, '##-### ####'], [/^/, '#-#### ####']] },
+  FJ: { n: [7, 7], eg: '7012345', p: [[/^/, '### ####']] },
+};
+const ALSO = { GB: 'uk britain england scotland wales northern ireland', US: 'usa america', NL: 'holland', AE: 'uae emirates dubai', TR: 'turkey türkiye', CZ: 'czech republic czechia', KR: 'south korea', KP: 'north korea', CI: 'ivory coast', MM: 'burma myanmar', SZ: 'swaziland eswatini', CD: 'congo kinshasa', CG: 'congo brazzaville', DE: 'deutschland', ES: 'españa', CH: 'swiss schweiz suisse', MK: 'macedonia' };
+const CANADA = new Set('204 226 236 249 250 263 289 306 343 354 365 367 368 382 387 403 416 418 428 431 437 438 450 468 474 506 514 519 548 579 581 584 587 604 613 639 647 672 683 705 709 742 753 778 780 782 807 819 825 867 873 879 902 905 942'.split(' '));
+const NAMES = new Intl.DisplayNames(['en'], { type: 'region' }), KEEPS_0 = new Set(['IT', 'SM', 'CI', 'GA', 'CG']);
+const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const ALL = CODES.split(' ').map((c) => { const iso = c.slice(0, 2), dial = c.slice(2), name = NAMES.of(iso).replace(/^Hong Kong.*/, 'Hong Kong').replace(/^Macao.*/, 'Macao').replace(/^Myanmar.*/, 'Myanmar').replace(/ \(.*\)/, ''); return { iso, dial, name, code: dial.length === 4 && dial[0] === '1' ? `+1 ${dial.slice(1)}` : `+${dial}`, words: ` ${fold(`${name} ${ALSO[iso] ?? ''}`).replace(/[^a-z0-9]+/g, ' ')}`, rule: RULES[iso] ?? (dial.length === 4 && dial[0] === '1' ? { n: [7, 7], p: [[/^/, '###-####']] } : { n: [4, 15 - dial.length], trunk: KEEPS_0.has(iso) ? '' : '0', plain: true, p: [] }) }; }).sort((a, b) => a.name.localeCompare(b.name, 'en'));
+const by = (iso) => ALL.find((c) => c.iso === iso) ?? null;
+const OFTEN = ['AU', 'NZ', 'GB', 'US'].map(by);
+const inThe = (c) => (/^(United|Netherlands|Philippines|Bahamas|Maldives|Falkland|Cook|Marshall|Solomon|Czech)/.test(c.name) && c.name !== 'Czechia' ? `the ${c.name}` : c.name);
+
+/* ---- Reading ---- */
+const digits = (s) => s.replace(/\D/g, '');
+/** The country a number after + belongs to. The one that is chosen now wins when two share a code. */
+function owner(d, now) {
+  if (d[0] === '1' && !ALL.some((c) => c.dial.length === 4 && d.startsWith(c.dial))) { const area = d.slice(1, 4); return area.length === 3 ? by(CANADA.has(area) ? 'CA' : 'US') : now?.dial === '1' ? now : by('US'); }
+  if (d[0] === '7') return by(/^7[67]/.test(d) ? 'KZ' : 'RU');
+  return [4, 3, 2].map((n) => ALL.find((c) => c.dial.length === n && c.dial === d.slice(0, n))).find(Boolean) ?? null;
+}
+/** Splits a text into { plus, country, d (digits as typed, without the country code), ext, letters } */
+function split(text, now) {
+  let s = text.normalize('NFKC').trim().replace(/^tel:/i, ''), ext = '';
+  s = s.replace(/[,;\s]*(?:extension|ext\.?|x|#)\s*(\d{1,6})$/i, (_, e) => { ext = ` ext. ${e}`; return ''; });
+  const letters = s.match(/\p{L}+/u)?.[0], out = now?.iso === 'AU' ? /^\s*\(?(\+|0011|00)/ : now?.dial === '1' ? /^\s*\(?(\+|011|00)/ : /^\s*\(?(\+|00)/;
+  if (!out.test(s)) return { country: now, d: digits(s), ext, letters };
+  const d = digits(s.replace(out, '').replace(/\(0\)/, '')), country = owner(d, now);
+  return { plus: true, country, d: country ? d.slice(country.dial.length) : d, ext, letters };
+}
+/** Digits without what is only dialled at home: 0491 becomes 491 */
+const bare = (c, d) => (c.rule.trunk && d.startsWith(c.rule.trunk) && !(c.rule.also?.test(d)) ? d.slice(c.rule.trunk.length) : d);
+/** Digits in groups. A digit is never added or taken away here. */
+function group(c, d) {
+  if (!c || c.rule.plain) return d; const b = bare(c, d), front = d.slice(0, d.length - b.length), p = c.rule.p.find(([r]) => r.test(b))?.[1] ?? '';
+  let out = '', i = 0; for (const ch of p) { if (i >= b.length) break; out += ch === '#' ? b[i++] : ch; } out += b.slice(i);
+  return front === '1' ? `1${b ? '-' : ''}${out}` : front + out;
+}
+const count = ([a, b], more) => (a === b ? `${a + more}` : `${a + more} to ${b + more}`);
+/** What is the matter with it, or '' */
+function wrong(p, raw) {
+  if (/@/.test(raw)) return 'This looks like an email address. Enter a phone number.';
+  if (p.letters) return raw.match(/\p{L}+/gu).length > 2 ? 'Leave only the phone number here.' : `Leave only the number here, without “${esc(p.letters)}”.`;
+  if (p.plus && !p.country) return p.d ? `No country has the code +${p.d.slice(0, 3)}. Check the digits after the +.` : 'Add the country code after the +, such as +61.';
+  if (!p.country) return 'Choose the country, or start with + and its code.';
+  if (!p.d) return p.plus ? `Add the number after ${p.country.code}.` : 'Enter a phone number.';
+  const c = p.country, b = bare(c, p.d), [min, max] = c.rule.n, more = p.d.length - b.length; if (c.rule.also?.test(p.d)) return '';
+  const has = `This has ${p.d.length} ${p.d.length === 1 ? 'digit' : 'digits'}.`;
+  if (b.length < min || b.length > max) return c.rule.plain ? `${has} That is too ${b.length < min ? 'short' : 'long'} for a phone number.` : `${has} Numbers in ${inThe(c)} have ${count(c.rule.n, more)}.${b.length > max ? ' Is the country right?' : ''}`;
+  return c.rule.start && !c.rule.start.test(b) ? `No number in ${inThe(c)} starts with ${p.d.slice(0, 2)}. Is the country right?` : '';
+}
+const full = (p) => `${p.country.code} ${group(p.country, bare(p.country, p.d))}${p.ext}`;
+
+/* Pressing something else leaves the field too. The press lands first, then the answer is shown, so nothing moves under the pointer. */
+let down = false; addEventListener('pointerdown', () => { down = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const landed = (then) => (down ? addEventListener('pointerup', () => setTimeout(then, 30), { once: true }) : then());
+
+/* ---- The field ---- */
+function tel(box) {
+  const id = box.dataset.tel;
+  box.innerHTML = `<label class="ui-label" for="${id}">Phone</label><div class="ui-control tel"><button type="button" class="tel__cc" id="${id}-cc" aria-haspopup="dialog" aria-expanded="false"></button><input class="ui-input" id="${id}" type="tel" autocomplete="tel" aria-describedby="${id}-m"></div><p class="ui-help msg" id="${id}-m"></p>`;
+  const el = $('input', box), cc = $('.tel__cc', box), msg = $('.msg', box), wrap = $('.tel', box);
+  let country = null, shown = '', calm = { country: null, text: '' }, was = null, home = calm; // calm: what stood here before this visit. home: the last text without a +. was: what Undo brings back, once a + has changed the country
+  const draw = (kind, html) => { const next = kind + html; if (next === shown) return; shown = next; msg.className = `${kind === 'bad' ? 'ui-error' : 'ui-help'} msg${kind === 'ok' ? ' is-ok' : ''}`; msg.innerHTML = kind === 'bad' ? `${ui.icon('alert', 'sm')}<span>${html}</span>` : kind === 'ok' ? `${ui.icon('check', 'sm')}<span>${html}</span>` : html; if (kind === 'bad') el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); };
+  const hint = () => draw('hint', !country ? 'Choose the country, or start with +' : country.rule.eg ? `Such as ${group(country, country.rule.eg)}` : `The number without ${country.code}`);
+  function setCountry(c, quiet) {
+    if (c === country && cc.firstChild) return; country = c;
+    cc.innerHTML = `${c ? `<span class="tel__iso">${c.iso}</span><span>${c.code}</span>` : `${ui.icon('globe', 'sm')}<span>Country</span>`}${ui.icon('chevron-down', 'sm')}`;
+    cc.setAttribute('aria-label', c ? `Country: ${c.name}, ${c.code}` : 'Country: not chosen');
+    if (!quiet && c) ui.say(`Country is now ${c.name}, ${c.code}`);
+  }
+  /** Reads what is in the box: moves a country code into the button, groups the digits, says what it understood. */
+  function read(quiet, raw = el.value.trim()) {
+    if (!raw) { if (el.value) el.value = ''; hint(); return null; }
+    let p = split(raw, country);
+    // The country's own code typed without a +: 61 491 570 006
+    if (!p.plus && p.country && wrong(p, raw) && p.d.startsWith(p.country.dial)) { const q = { ...p, d: p.d.slice(p.country.dial.length) }; if (!wrong(q, raw)) p = q; }
+    if (p.plus && p.country && p.country !== country) { was ??= home; setCountry(p.country, true); }
+    const error = wrong(p, raw); if (error) { put(p.country && !p.letters && p.d && p.plus ? group(p.country, p.d) + p.ext : raw); calm = { country, text: el.value }; draw('bad', error); if (!quiet) ui.say(error); return null; }
+    put(group(p.country, p.d) + p.ext); calm = { country, text: el.value };
+    if (was && was.country !== country) { draw('ok', `Changed to ${esc(country.name)}<button type="button" class="ui-btn ui-btn--link" data-undo>Undo</button>`); if (!quiet) ui.say(`Country changed to ${country.name}. ${full(p)}`); }
+    else { draw('ok', `Full number: <span class="ui-num">${full(p)}</span>`); if (!quiet) ui.say(`Full number ${full(p)}`); }
+    return full(p);
+  }
+  const put = (text) => { if (text !== el.value) (document.activeElement === el ? ui.write(el, text) : (el.value = text)); };
+  let writing = false;
+  /* Spaces come in front of the next digit while the caret is at the end. A digit in the middle moves nothing. */
+  el.addEventListener('beforeinput', (e) => {
+    if (writing || e.inputType !== 'insertText' || !/^\d$/.test(e.data ?? '') || !e.cancelable || el.selectionStart !== el.value.length) return;
+    const p = split(el.value + e.data, country), next = p.plus ? (p.country ? `+${p.country.dial}${p.d && ` ${group(p.country, p.d)}`}` : '') : group(country, p.d);
+    if (p.letters || p.ext || !next.startsWith(el.value) || next === el.value + e.data) return;
+    e.preventDefault(); writing = true; document.execCommand('insertText', false, next.slice(el.value.length)); writing = false;
+  });
+  el.addEventListener('input', (e) => {
+    if (e.inputType === 'historyUndo' && was && el.value === was.text) { setCountry(was.country); was = null; } // Ctrl+Z brings the country back too
+    const v = el.value.trim(), p = split(v, country);
+    if (p.plus && p.country && p.country !== country) { was ??= home; setCountry(p.country); }
+    if (v && !p.plus && !was) home = { country, text: el.value };
+    if (!el.hasAttribute('aria-invalid') || !v || !wrong(p, v)) hint(); // emptied: the old reason no longer fits
+  });
+  el.addEventListener('focus', () => { calm = home = { country, text: el.value }; was = null; });
+  /* A paste that fills the whole box is read at once, in one step, so one Ctrl+Z takes it back */
+  el.addEventListener('paste', (e) => { const t = e.clipboardData?.getData('text').trim(); if (!t || (el.value && el.selectionEnd - el.selectionStart < el.value.length)) return; e.preventDefault(); if (el.value) home = { country, text: el.value }; was = null; read(false, t); });
+  el.addEventListener('blur', () => landed(() => { if (document.activeElement !== el) read(); }));
+  el.addEventListener('change', () => { if (document.activeElement !== el) read(); }); // the browser filled it in
+  el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) read(); });
+  msg.addEventListener('click', (e) => { if (!e.target.closest('[data-undo]')) return; const w = was; if (!w) return; el.focus(); ui.write(el, w.text); setCountry(w.country); calm = w; hint(); });
+  const me = { el, cc, wrap, get country() { return country; }, read, must: () => { const n = read(true); if (!el.value.trim()) draw('bad', 'Enter a phone number.'); return n; },
+    choose(c) { setCountry(c); el.focus(); if (el.value.trim()) { const p = split(el.value, c); put(group(c, p.plus ? bare(c, p.d) : p.d) + p.ext); read(); } else hint(); } };
+  cc.addEventListener('click', (e) => { if (e.detail > 1) return; if (list.field === me) list.shut(); else list.open(me); });
+  cc.addEventListener('keydown', (e) => { if (/^Arrow(Down|Up)$/.test(e.key)) { e.preventDefault(); list.open(me); } else if (/^[\p{L}\d+]$/u.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); list.open(me, e.key); } });
+  setCountry(box.dataset.country ? by(box.dataset.country) : null, true); hint();
+  if (box.dataset.value) { el.value = box.dataset.value; read(true); }
+  return me;
+}
+
+/* ---- One list for the whole page ---- */
+const list = (() => {
+  document.body.insertAdjacentHTML('beforeend', `<div id="pop" popover="manual" role="dialog" aria-label="Choose the country"></div><dialog class="ui-dialog ui-dialog--command" id="whole" aria-label="Choose the country"></dialog>`);
+  const pop = $('#pop'), whole = $('#whole'), pick = document.createElement('div'); pick.className = 'pick';
+  pick.innerHTML = `<div class="pick__find"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon pick__back" aria-label="Back">${ui.icon('arrow-left')}</button>${ui.icon('search', 'sm')}<input type="search" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="codes" aria-label="Find a country" placeholder="Country or code" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-wipe tabindex="-1" aria-label="Clear" hidden>${ui.icon('x', 'sm')}</button></div><div class="ui-listbox" role="listbox" id="codes" aria-label="Countries"></div>`;
+  pop.append(pick);
+  const text = $('input', pick), rows = $('#codes'), wipe = $('[data-wipe]', pick), narrow = matchMedia('(max-width: 640px)');
+  let field = null, speak;
+  const nav = ui.listbox(text, rows, { pick: (o) => { const f = field; shut(true); f.choose(by(o.dataset.iso)); } });
+  const row = (c, g) => `<div class="ui-option" role="option" id="c-${g}-${c.iso}" data-iso="${c.iso}" aria-selected="${c === field.country}"><span class="ui-option__text">${esc(c.name)}</span><span class="ui-option__end">${c.code}</span>${ui.icon('check', 'sm').replace('class="', 'class="ui-option__check ')}</div>`;
+  const block = (label, items, g) => `<div role="group" aria-label="${label}"><div class="ui-listbox__label" aria-hidden="true">${label}</div>${items.map((c) => row(c, g)).join('')}</div>`;
+  function find(q) {
+    const d = digits(q); if (d && !/\p{L}/u.test(q)) return ALL.filter((c) => c.dial.startsWith(d)).sort((a, b) => (a.dial !== d) - (b.dial !== d) || OFTEN.includes(b) - OFTEN.includes(a));
+    const w = fold(q).split(/[^a-z0-9]+/).filter(Boolean), whole = w.join(' '), score = (c) => (c.iso.toLowerCase() === whole ? 0 : c.words.startsWith(` ${whole}`) ? 1 : 2);
+    return w.length ? ALL.filter((c) => c.iso.toLowerCase() === whole || w.every((x) => c.words.includes(` ${x}`))).sort((a, b) => score(a) - score(b) || OFTEN.includes(b) - OFTEN.includes(a)) : [];
+  }
+  function draw() {
+    const q = text.value.trim(); wipe.hidden = !text.value; clearTimeout(speak);
+    if (!q) { rows.innerHTML = block('Often used', OFTEN, 'o') + block('All countries', ALL, 'a'); nav.refresh(); const on = $('[aria-selected="true"]', rows); if (on) nav.set(on); return; }
+    const hits = find(q); rows.innerHTML = hits.length ? hits.map((c) => row(c, 'f')).join('') : `<p class="ui-listbox__none">No country matches “${esc(q)}”. Try its code, such as +64.</p>`; nav.refresh();
+    speak = setTimeout(() => ui.say(hits.length ? `${hits.length} ${hits.length === 1 ? 'country' : 'countries'}` : 'No country matches. Try its code.'), 500);
+  }
+  function place() { if (!field || narrow.matches) return; const b = field.wrap.getBoundingClientRect(), under = innerHeight - b.bottom - 12, over = b.top - 12, up = under < 260 && over > under, h = Math.min(340, up ? over : Math.max(under, 200)); pop.style.height = up ? `${h}px` : ''; pop.style.maxHeight = `${h}px`; /* above the field it keeps its height, or the search box would move while typing */ pop.style.left = `${Math.max(8, Math.min(b.left, innerWidth - 328))}px`; pop.style.top = `${up ? b.top - 4 - h : b.bottom + 4}px`; }
+  function open(f, q = '', quiet) {
+    if (field) shut(true); field = f; f.cc.setAttribute('aria-expanded', true); text.value = q;
+    if (narrow.matches) { whole.append(pick); ui.open('whole', f.cc); } else { pop.append(pick); pop.showPopover(); place(); }
+    draw(); if (!quiet) text.focus({ preventScroll: true });
+  }
+  function shut(quiet) { const f = field; if (!f) return; field = null; clearTimeout(speak); f.cc.setAttribute('aria-expanded', false); if (whole.open) ui.close('whole'); else if (pop.matches(':popover-open')) pop.hidePopover(); if (!quiet) f.cc.focus({ preventScroll: true }); }
+  text.addEventListener('input', draw);
+  wipe.addEventListener('pointerdown', (e) => e.preventDefault()); wipe.onclick = () => { text.value = ''; draw(); text.focus(); };
+  $('.pick__back', pick).onclick = () => shut();
+  text.addEventListener('keydown', (e) => { if (e.key === 'Tab' && !whole.open) { const f = field; shut(true); if (e.shiftKey) { e.preventDefault(); f.cc.focus(); } else { e.preventDefault(); f.el.focus(); } } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && field) { e.preventDefault(); shut(); } });
+  document.addEventListener('pointerdown', (e) => { if (field && !whole.open && !pop.contains(e.target) && !field.cc.contains(e.target)) shut(true); });
+  whole.addEventListener('close', () => { if (field) { field.cc.setAttribute('aria-expanded', false); field = null; } });
+  addEventListener('resize', place); addEventListener('scroll', (e) => { if (!pop.contains(e.target)) place(); }, true); narrow.addEventListener('change', () => shut(true));
+  return { open, shut, get field() { return field; }, narrow };
+})();
+
+const fields = Object.fromEntries([...document.querySelectorAll('[data-tel]')].map((b) => [b.dataset.tel, tel(b)]));
+
+/* ---- The form ---- */
+const form = $('form'), done = $('#done'), nameBox = $('#n-name'), nameMsg = $('#n-name-m'), phone = fields['n-phone'];
+const nameOk = () => { const ok = !!nameBox.value.trim(); nameMsg.className = ok ? 'ui-help' : 'ui-error'; nameMsg.innerHTML = ok ? 'As it should appear on invoices.' : `${ui.icon('alert', 'sm')}<span>Enter the name of the customer.</span>`; if (ok) nameBox.removeAttribute('aria-invalid'); else nameBox.setAttribute('aria-invalid', 'true'); return ok; };
+nameBox.oninput = () => { if (nameBox.hasAttribute('aria-invalid')) nameOk(); };
+form.oninput = () => { done.textContent = ''; };
+form.onsubmit = (e) => {
+  e.preventDefault(); const ok = nameOk(); const number = phone.must();
+  if (!ok) return nameBox.focus(); if (!number) return phone.el.focus();
+  const says = `${nameBox.value.trim()} was added with ${number}.`; done.innerHTML = `${ui.icon('check-circle', 'sm')}<span>${esc(says)}</span>`; ui.say(says);
+};
+
+/* ---- Demo states ---- */
+addEventListener('DOMContentLoaded', () => {
+  if (ui.state === 'with-errors') { nameBox.value = 'Priya Raghunathan'; phone.el.value = '07700 900123'; phone.read(true); }
+  const q = { default: '', 'forms-and-states': '', searching: 'united', 'no-matches': 'zealnd' }[ui.state];
+  if (q !== undefined && (q || !list.narrow.matches)) list.open(fields.try, q, !q); // on a phone the list is a screen of its own, so there it waits for a press
+});
+</script>
+</body>
+</html>

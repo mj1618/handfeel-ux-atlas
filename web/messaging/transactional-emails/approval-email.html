@@ -64,6 +64,7 @@
   .site .brand { margin-bottom: var(--sp-6); } .site h2 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.016em; text-wrap: balance; } .site p { text-wrap: pretty; overflow-wrap: anywhere; } .site b { font-weight: var(--fw-strong); }
   .site form { display: grid; gap: var(--sp-5); margin-top: var(--sp-5); } .site form .ui-btn--primary { justify-self: start; }
   .answer { display: grid; gap: var(--sp-3); padding: var(--sp-5) var(--sp-6) var(--sp-6); border-top: 1px solid var(--line); } .answer .ui-textarea { min-height: 132px; } .answer__row { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .answer a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
   .sent { white-space: pre-line; overflow-wrap: anywhere; }
 
   @media (max-width: 640px) {
@@ -74,7 +75,7 @@
     .mbtn { display: block; padding: 13px 16px; } .mbtns { display: grid; } .foot a { padding: 12px 0; }
     .plain { padding: var(--sp-4); } .site { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .site form .ui-btn--primary { justify-self: stretch; }
     .line { grid-template-columns: 8px minmax(0, 1fr) auto; padding: 12px var(--sp-4); } .line__sub { grid-column: 2 / -1; display: grid; } .line__sub > * { overflow: hidden; text-overflow: ellipsis; } .line time { grid-column: 3; grid-row: 1; }
-    .answer { padding: var(--sp-4); }
+    .answer { padding: var(--sp-4); } .answer a { display: inline-block; padding-block: 12px; margin-block: -12px; } .addr span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   }
 
   /* Only this option */
@@ -102,9 +103,9 @@ const END = '\n\n--\nNorthside Office Supplies\n14 Ferrier Lane, Geelong VIC 322
 const US = { from: 'Northside Office Supplies', addr: 'approvals@northside.example' };
 const two = (a, b, wa = 'Approve', wb = 'Decline') => `<div class="mbtns">${button(a, wa)}${button(b, wb, true)}</div><p class="soft">Each button opens a page where you confirm. Nothing happens before that.</p>`;
 const MAILS = [
-  { ...US, id: 'order', time: 'Today, 1:20 pm', subject: 'Approve $2,876.00? Theo Marsh, 4 standing desks', preview: 'Needed by Wed 30 December. $1,244.00 of the December budget would be left.',
+  { ...US, id: 'order', time: 'Thu 24 Dec, 1:20 pm', short: '24 Dec', subject: 'Approve $2,876.00? Theo Marsh, 4 standing desks', preview: 'Needed by Wed 30 December. $1,244.00 of the December budget would be left.',
     html: sheet(`<h2>Theo Marsh asks you to approve $2,876.00</h2>${facts([['For', '4 standing desks, oak, 140 cm, at $719.00'], ['Why', '“The reception desks at Ocean Grove are too low since the new screens came. Two people have back pain.”'], ['Where', 'Ocean Grove practice'], ['Budget', '$4,120.00 left for December. <b>$1,244.00 after this</b>'], ['Answer by', 'Wed 30 December, 5 pm. After that the price of $719.00 ends']])}${two('approve', 'decline')}<p>Need to know more? ${link('ask', 'Ask Theo a question')}.</p>`, 'You get this because orders over $500 need your yes. Do not forward it: the buttons are for you.'),
-    text: `THEO MARSH ASKS YOU TO APPROVE $2,876.00\n\nFor: 4 standing desks, oak, 140 cm, at $719.00\nWhy: "The reception desks at Ocean Grove are too low since the new screens came. Two people have back pain."\nWhere: Ocean Grove practice\nBudget: $4,120.00 left for December, $1,244.00 after this\nAnswer by: Wed 30 December, 5 pm\n\nApprove:\nhttps://northside.example/approve\n\nDecline:\nhttps://northside.example/decline\n\nAsk Theo a question:\nhttps://northside.example/ask\n\nEach link opens a page where you confirm. Nothing happens before that.${END}` },
+    text: `THEO MARSH ASKS YOU TO APPROVE $2,876.00\n\nFor: 4 standing desks, oak, 140 cm, at $719.00\nWhy: "The reception desks at Ocean Grove are too low since the new screens came. Two people have back pain."\nWhere: Ocean Grove practice\nBudget: $4,120.00 left for December, $1,244.00 after this\nAnswer by: Wed 30 December, 5 pm. After that the price of $719.00 ends\n\nApprove:\nhttps://northside.example/approve\n\nDecline:\nhttps://northside.example/decline\n\nAsk Theo a question:\nhttps://northside.example/ask\n\nEach link opens a page where you confirm. Nothing happens before that.${END}` },
   { ...US, id: 'access', time: 'Today, 10:02 am', subject: 'Let Joel Pratt order for Merrin Dental Group?', preview: 'He asks to join as a buyer. His address ends in merrindental.example.',
     html: sheet(`<h2>Joel Pratt wants to order for Merrin Dental Group</h2>${facts([['Address', 'joel.pratt@merrindental.example, confirmed today'], ['Asks for', 'Buyer. Orders over $500 still come to you'], ['He wrote', '“I start at Ocean Grove on 4 January and take over the supplies from Theo.”'], ['Answer by', 'No date. He can look around, but not order']])}${two('let-in', 'keep-out', 'Let him in', 'Decline')}`, 'You get this because you look after the account of Merrin Dental Group.'),
     text: `JOEL PRATT WANTS TO ORDER FOR MERRIN DENTAL GROUP\n\nAddress: joel.pratt@merrindental.example, confirmed today\nAsks for: buyer. Orders over $500 still come to you\nHe wrote: "I start at Ocean Grove on 4 January and take over the supplies from Theo."\n\nLet him in:\nhttps://northside.example/let-in\n\nDecline:\nhttps://northside.example/keep-out${END}` },
@@ -114,9 +115,9 @@ const MAILS = [
 ];
 let answer = '';
 const told = (what) => `You answered at 2:31 pm. ${what}`;
-const answered = (s) => { $('#undo', s)?.addEventListener('click', () => { answer = ''; go('approve'); }); };
+const answered = (s) => { $('#undo', s)?.addEventListener('click', () => { const yes = answer === 'yes' && $('#undo', s).textContent === 'Take it back'; answer = ''; if (!yes) return go('approve'); paint(done('You took it back', 'Nothing is ordered. Theo has been told that you have not decided yet. You have until Wednesday 30 December, 5 pm.', '<div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" data-go="approve">Approve after all</button><button class="ui-btn" type="button" data-go="decline">Decline</button></div>'), null, true); }); };
 const finish = (kind, why) => { answer = kind; const s = kind === 'yes' ? done('You approved $2,876.00', 'Theo has been told, and the four desks are ordered. You can take it back until 5 pm today.', '<button class="ui-btn" type="button" id="undo">Take it back</button>') : done('You declined the order', `Theo has been told${why ? `: “${esc(why)}”` : ''}. Nothing was ordered or paid.`, '<button class="ui-btn" type="button" id="undo">Decide again</button>'); paint(s, answered, true); };
-const already = () => done(answer === 'yes' ? 'You already approved this' : 'You already declined this', told(answer === 'yes' ? 'The four desks are ordered.' : 'Nothing was ordered.'), '<button class="ui-btn" type="button" id="undo">Decide again</button>');
+const already = () => done(answer === 'yes' ? 'You already approved this' : 'You already declined this', told(answer === 'yes' ? 'The four desks are ordered. You can take it back until 5 pm today.' : 'Nothing was ordered.'), `<button class="ui-btn" type="button" id="undo">${answer === 'yes' ? 'Take it back' : 'Decide again'}</button>`);
 const PAGES = {
   approve: { url: 'orders/20431/approve', html: () => (answer ? already() : `<h2>Approve this order?</h2><p class="big">$2,876.00</p><p>4 standing desks for Ocean Grove, asked for by Theo Marsh. $1,244.00 of the December budget is left after this.</p><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="y">Approve $2,876.00</button><p class="other">Not this time? <a class="ui-link" href="#decline" data-go="decline">Decline instead</a></p>`), ready: (s) => { if (answer) return answered(s); $('#y', s).onclick = () => finish('yes'); } },
   decline: { url: 'orders/20431/decline', html: () => (answer ? already() : `<h2>Decline this order?</h2><p>4 standing desks for $2,876.00, asked for by Theo Marsh.</p><form novalidate><div class="ui-field"><label class="ui-label" for="wy">What should Theo know? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="wy"></textarea></div><button class="ui-btn ui-btn--primary ui-btn--xl">Decline the order</button></form><p class="other">Changed your mind? <a class="ui-link" href="#approve" data-go="approve">Approve instead</a></p>`), ready: (s) => { if (answer) return answered(s); $('form', s).onsubmit = (e) => { e.preventDefault(); finish('no', $('#wy').value.trim()); }; } },
@@ -132,6 +133,7 @@ const OTHERS = [
   { id: 'roster', from: 'Ines Carrow', av: 'IC', addr: 'ines.carrow@merrindental.example', time: 'Thu 24 Dec', subject: 'Front desk roster for January', preview: 'Here is the first draft. Can you look at the second week?', text: 'Hi Dana,\n\nHere is the first draft for January. Can you look at the second week? Two people have asked for the same Thursday.\n\nInes' },
   { id: 'plumber', from: 'Bay Street Plumbing', av: 'BP', addr: 'jobs@baystreet.example', time: 'Wed 23 Dec', subject: 'Visit on 6 January confirmed', preview: 'We come between 7 and 8 am, before your first patient.', text: 'Hello,\n\nWe come on Wednesday 6 January between 7 and 8 am, before your first patient.\n\nBay Street Plumbing' },
 ];
+const kept = {}; /* what was written or sent under an email, as a mail program keeps it */
 const seen = new Set(), now = { mail: null, look: 'sent', view: 'mail' };
 const LOOKS = [['sent', 'As designed'], ['dark', 'Dark, forced by the reader'], ['no-pics', 'Pictures off'], ['text', 'Plain text']].filter(([k]) => !(DEMO.looks && !DEMO.looks.includes(k)));
 const byId = (id) => [...MAILS, ...OTHERS].find((m) => m.id === id);
@@ -146,7 +148,7 @@ function arrive() { scrollTo(0, 0); $('h1, h2', win)?.focus({ preventScroll: tru
 const MONTHS = ' Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec';
 const at = ({ time }) => { const d = time.match(/(\d+) ([A-Z][a-z]{2})/), h = time.match(/(\d+):(\d+) (am|pm)/); return (d ? MONTHS.indexOf(d[2]) * 1e4 + d[1] * 1e4 / 40 : 1e6) + (h ? (h[1] % 12 + (h[3] === 'pm' ? 12 : 0)) * 6 + h[2] / 10 : 0); };
 function inbox(quiet) {
-  show('inbox', `<div class="bar"><h1 class="bar__title" tabindex="-1">Inbox</h1></div><ul class="inbox">${[...MAILS.filter((m) => !m.later), ...OTHERS].sort((a, b) => at(b) - at(a)).map((m) => `<li><button class="line${seen.has(m.id) || OTHERS.includes(m) ? '' : ' is-new'}" type="button" data-open="${m.id}"><span class="line__dot">${seen.has(m.id) || OTHERS.includes(m) ? '' : '<span class="ui-sr">Unread</span>'}</span><span class="line__from">${esc(m.from)}</span><span class="line__sub"><b>${esc(m.subject)}</b> <span>${esc(m.preview)}</span></span><time>${m.short || m.time.replace('Today, ', '')}</time></button></li>`).join('')}</ul>`);
+  show('inbox', `<div class="bar"><h1 class="bar__title" tabindex="-1">Inbox</h1></div><ul class="inbox">${[...MAILS.filter((m) => !m.later), ...OTHERS].sort((a, b) => at(b) - at(a)).map((m) => `<li><button class="line${seen.has(m.id) || OTHERS.includes(m) ? '' : ' is-new'}" type="button" data-open="${m.id}"><span class="line__dot">${seen.has(m.id) || OTHERS.includes(m) ? '' : '<span class="ui-sr">Unread</span>'}</span><span class="line__from">${esc(m.from)}</span><span class="line__sub"><b>${esc(m.subject)}</b> <span>${esc(m.preview)}</span></span><time>${(m.short || m.time).replace('Today, ', '').replace(/^[A-Z][a-z]{2} (?=\d)/, '')}</time></button></li>`).join('')}</ul>`);
   if (!quiet) arrive();
 }
 
@@ -165,6 +167,7 @@ function open(id, quiet) {
     ${m.file ? `<div class="files"><button class="ui-btn ui-btn--sm" type="button" data-go="${m.file.page}"><i data-ui-icon="paperclip sm"></i>${esc(m.file.name)}<span class="ui-muted">${m.file.size}</span></button></div>` : ''}
     <div class="area">${body(m)}</div><div id="answer"></div>${OTHERS.includes(m) ? '' : DEMO.below || ''}`);
   document.querySelectorAll('#looks [data-look]').forEach((b) => b.setAttribute('aria-checked', b.dataset.look === now.look));
+  const k = kept[id]; if (k) { if (k.sent) replied(k.sent, true); else reply(k.draft, true); }
   if (!quiet) arrive();
 }
 function look(name) { now.look = name; $('.area', win).innerHTML = body(now.mail); document.querySelectorAll('#looks [data-look]').forEach((b) => b.setAttribute('aria-checked', b.dataset.look === name)); }
@@ -172,32 +175,36 @@ function look(name) { now.look = name; $('.area', win).innerHTML = body(now.mail
 function go(id, quiet) {
   const p = PAGES[id]; now.page = id;
   show('page', `<div class="bar"><button class="ui-btn ui-btn--ghost" type="button" data-back><i data-ui-icon="arrow-left"></i>Email</button><div class="addr"><i data-ui-icon="lock sm"></i><span>northside.example/${p.url || id}</span></div></div><div class="site" id="site"></div>`);
-  paint(p.html(), p.ready); if (!quiet) arrive();
+  paint(p.html(), p.ready); if (!quiet) { arrive(); $('[data-first]', win)?.focus({ preventScroll: true }); }
 }
 /* Draws the page again after an answer, and puts the focus on its title. */
-function paint(html, ready, focus) { const s = $('#site'); s.innerHTML = `${BRAND}${html}`; s.querySelectorAll('h2').forEach((h) => { h.tabIndex = -1; }); ready?.(s); if (focus) { scrollTo(0, 0); $('h2', s)?.focus({ preventScroll: true }); } }
+function paint(html, ready, focus) { const s = $('#site'); now.drawn = performance.now(); s.innerHTML = `${BRAND}${html}`; s.querySelectorAll('h2').forEach((h) => { h.tabIndex = -1; }); ready?.(s); if (focus) { scrollTo(0, 0); ($('[data-first]', s) || $('h2', s))?.focus({ preventScroll: true }); } }
 const done = (title, text, more = '') => `<h2>${title}</h2><p>${text}</p>${more}`;
 const problem = (input, words) => { input.setAttribute('aria-invalid', 'true'); const e = document.getElementById(`${input.id}-e`); e.hidden = false; e.lastElementChild.textContent = words; input.focus(); };
 const errorLine = (id) => `<p class="ui-error" id="${id}-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>`;
-const arriveMail = (m) => { const i = MAILS.findIndex((x) => x.id === m.id); if (i >= 0) MAILS.splice(i, 1); seen.delete(m.id); MAILS.unshift(m); };
+/* The email it replaces stays in the inbox, as in real life. */
+const arriveMail = (m, change = (x) => x) => { const i = MAILS.findIndex((x) => x.id === m.id); if (i >= 0) { const id = `${m.id}-${MAILS.length}`; seen.add(id); MAILS[i] = { ...change(MAILS[i]), id }; } seen.delete(m.id); MAILS.unshift(m); };
 
 function reply(text, quiet) {
   const m = now.mail, box = $('#answer');
   box.innerHTML = `<form class="answer" data-ui-foot><label class="ui-label" for="reply">Reply to ${esc(m.replyTo || m.from)}</label><textarea class="ui-textarea" id="reply" aria-describedby="reply-e"></textarea>${errorLine('reply')}<div class="answer__row"><button class="ui-btn ui-btn--primary">Send</button><button class="ui-btn" type="button" data-drop>Discard</button></div></form>`;
-  const f = $('#reply'); f.value = text ?? m.draft ?? ''; if (!quiet) { f.focus(); f.setSelectionRange(0, 0); box.scrollIntoView({ block: 'nearest' }); }
+  const f = $('#reply'); f.value = text ?? m.draft ?? ''; f.oninput = () => { kept[m.id] = { draft: f.value }; }; if (!quiet) { f.focus(); f.setSelectionRange(0, 0); box.scrollIntoView({ block: 'nearest' }); }
   $('form', box).onsubmit = (e) => { e.preventDefault(); const own = (m.draft ? f.value.replace(m.draft.trim(), '') : f.value).trim(); if (!own) return problem(f, 'Write your answer first.'); replied(own); };
 }
 function replied(text, quiet) {
+  kept[now.mail.id] = { sent: text };
   const m = now.mail, box = $('#answer'), after = (DEMO.afterReply || (() => '<p class="ui-muted">It goes to our service team, who can see this email. They answer from Monday to Friday, 8 am to 5 pm.</p>'))(m, text);
   box.innerHTML = `<div class="answer"><h2 class="ui-strong" tabindex="-1">You replied, 2:31 pm</h2><p class="sent">${esc(text)}</p>${after}</div>`;
   if (!quiet) { $('h2', box).focus({ preventScroll: true }); box.scrollIntoView({ block: 'nearest' }); }
 }
 
+/* The second half of a double press must not land on what the first one opened. */
+document.addEventListener('click', (e) => { if (e.detail > 1 && performance.now() - now.drawn < 500) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-go], [data-open], [data-inbox], [data-back], [data-reply], [data-drop], [data-look]'); if (!t) return;
   if (t.matches('a')) e.preventDefault();
   if (t.dataset.go) go(t.dataset.go); else if (t.dataset.open) { now.look = 'sent'; open(t.dataset.open); } else if (t.dataset.look) look(t.dataset.look);
-  else if ('inbox' in t.dataset) inbox(); else if ('back' in t.dataset) open(now.mail.id); else if ('reply' in t.dataset) { if (!$('#reply')) reply(); else $('#reply').focus(); } else { $('#answer').innerHTML = ''; $('[data-reply]').focus(); }
+  else if ('inbox' in t.dataset) inbox(); else if ('back' in t.dataset) open(now.mail.id); else if ('reply' in t.dataset) { if (!$('#reply')) reply(); else $('#reply').focus(); } else { delete kept[now.mail.id]; $('#answer').innerHTML = ''; $('[data-reply]').focus(); }
 });
 document.getElementById('looks').innerHTML = LOOKS.map(([k, w]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === 'sent'}" data-look="${k}"><i data-ui-icon="check"></i><span>${w}</span></button>`).join('');
 

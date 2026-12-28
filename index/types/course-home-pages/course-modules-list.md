@@ -86,6 +86,7 @@ Up to 860 px one line stands under the course name on every tab: "13 of 29 lesso
 - [Continue where you left off](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/continue-where-you-left-off.md): The next lesson fills the top with one large button. Everything else is short below it.
 - [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md): Let people skim what there is and open only what they need.
 - [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md): Find the exact piece I need, copy it, and get back to work.
+- Alternative to [Course player with outline](https://mj1618.github.io/handfeel-ui-library/index/types/education-screen/course-player-with-outline.md) in Education screens: The course at the left, one step in the middle, and one button that finishes it and opens the next.
 - Alternative to [Series page with episodes](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/show-page-with-episodes.md) in Video and audio pages: The series is the page. Press play on any episode and it plays in a bar at the foot.
 - Alternative to [Skill path with levels](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/skill-path-with-levels.md): Lessons are stops on one path. Each opens the next, and a check opens the next level.
 

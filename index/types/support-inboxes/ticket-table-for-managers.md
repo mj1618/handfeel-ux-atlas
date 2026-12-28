@@ -4,12 +4,12 @@
 All open tickets in a table, with each person’s load beside it, to share out the work.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Team leads who check a few times a day what is late and who has too much.
-- Avoid when: People open the page to answer. They need the conversation, not twelve columns.
+- Avoid when: People answer all day. The panel covers the table each time, so a list beside the conversation is quicker.
 - Gains: Late tickets and overloaded people are visible in one look; Many tickets move with two presses; The figures on top are also the filters; Work of somebody who is away does not lie there unseen
-- Costs: Nobody can answer from here; Load counts tickets, not how hard they are; It can feel like being watched. Show the team the same page; On a phone each ticket takes four lines
+- Costs: Answering is one by one, in a panel that covers part of the table; Load counts tickets, not how hard they are; It can feel like being watched. Show the team the same page; On a phone each ticket takes four lines
 - Seen in: Intercom (table layout), HubSpot (help desk, table layout), Gorgias (views with bulk actions)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/ticket-table-for-managers.html (add `?state=late`, `?state=by-person`, `?state=reassigned`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/ticket-table-for-managers.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/ticket-table-for-managers-phone.jpg)
@@ -22,7 +22,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. Search, and Group by: Time left, Person, Topic.
 5. Table: tick, ticket (name over subject), topic, who has it, last message, time left. Group rows carry a count and "3 late".
 6. Dark bar at the bottom while something is ticked: "4 selected", Assign, Share out, close.
-7. Panel from the right when you press a name: facts and the whole conversation, read only, with one button to assign.
+7. Panel from the right when you press a name: who has it (a menu), time left, the whole conversation, customer and order, and the answer box with Reply and Note at the bottom.
 
 ## Flow
 
@@ -31,6 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Assign: a menu with everybody’s load. One press moves all of them.
 4. Share out: a small panel lists the people with a tick box and shows the result before you do it, "Malik 3 → 6". Take somebody out and the figures change at once.
 5. The names change in the table and stand in bold, and a message says "Shared out: 3 to Malik, 1 to Priya", with Undo.
+6. To answer one yourself, press the name, write, press "Send and wait for reply". The panel closes, the figures go down by one, and a message offers Undo.
 
 ## Behaviour
 
@@ -41,6 +42,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Ticks last while a ticket is in view. Filtering it away takes the tick off, so nothing moves unseen.
 - Shift and a press ticks everything in between. The box in the head ticks all rows of the table.
 - Undo is offered for 10 seconds and brings back the filter too.
+- A half-written reply stays with its ticket when the panel closes, and the row says "Draft". Adding a note keeps the panel and the reply open.
+- A second press on Send within 0.7 seconds is ignored.
 
 ## States
 
@@ -57,6 +60,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Enter on a name: open the panel
 - Escape: tick nothing, or close the panel
 - Left and right: move between the figures
+- Ctrl or Cmd + Enter: send
 
 ## On a phone
 
@@ -90,3 +94,12 @@ The people become a menu at the top right. Rows turn into cards: tick, name, sub
 - Alternative to [Support manager dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/support-manager-dashboard.md) in Help desk pages: Who waits too long, what everybody writes about, and who has too much, with a button for each.
 - Alternative to [Linked incident tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/linked-incident-tickets.md): Tickets about the same fault are linked, and one answer goes to all of them.
 - Alternative to [Data request desk](https://mj1618.github.io/handfeel-ui-library/index/types/privacy-choices/data-request-desk.md) in Privacy settings and data requests: Staff side: requests sorted by legal date, each with identity check, search and reply.
+
+## Tested by agents, not by people
+
+- Feel: A clear view over everybody’s work. Moving four tickets is as quick as moving one. Answering feels like a side job.
+- Reached 10 of 12 goals, 3.5 presses on average, ease 4.9 of 7
+- Easy: Late tickets and who has too many are seen at once; Share out shows before and after for each person; The longest waiting ticket of the whole team is on top, also when it belongs to somebody who is away
+- Hard: The panel covers part of the table and closes after each answer; Ticked tickets cannot be answered together
+- Still open: At 390 px the focus is lost after several tickets were assigned together
+- Verdict: ship

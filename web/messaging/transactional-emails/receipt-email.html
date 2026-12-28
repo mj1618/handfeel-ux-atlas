@@ -64,6 +64,7 @@
   .site .brand { margin-bottom: var(--sp-6); } .site h2 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.016em; text-wrap: balance; } .site p { text-wrap: pretty; overflow-wrap: anywhere; } .site b { font-weight: var(--fw-strong); }
   .site form { display: grid; gap: var(--sp-5); margin-top: var(--sp-5); } .site form .ui-btn--primary { justify-self: start; }
   .answer { display: grid; gap: var(--sp-3); padding: var(--sp-5) var(--sp-6) var(--sp-6); border-top: 1px solid var(--line); } .answer .ui-textarea { min-height: 132px; } .answer__row { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .answer a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
   .sent { white-space: pre-line; overflow-wrap: anywhere; }
 
   @media (max-width: 640px) {
@@ -74,7 +75,7 @@
     .mbtn { display: block; padding: 13px 16px; } .mbtns { display: grid; } .foot a { padding: 12px 0; }
     .plain { padding: var(--sp-4); } .site { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .site form .ui-btn--primary { justify-self: stretch; }
     .line { grid-template-columns: 8px minmax(0, 1fr) auto; padding: 12px var(--sp-4); } .line__sub { grid-column: 2 / -1; display: grid; } .line__sub > * { overflow: hidden; text-overflow: ellipsis; } .line time { grid-column: 3; grid-row: 1; }
-    .answer { padding: var(--sp-4); }
+    .answer { padding: var(--sp-4); } .answer a { display: inline-block; padding-block: 12px; margin-block: -12px; } .addr span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   }
 
   /* Only this option */
@@ -110,18 +111,25 @@ const LONG = [...ITEMS, ['Lever arch file, A4, blue', 24, 6.4], ['Ballpoint pens
 const sum = (items) => Math.round(items.reduce((n, [, q, p]) => n + q * p, 0) * 100) / 100;
 const lines = (items) => { const total = sum(items); return `<table class="lines"><thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Amount</th></tr></thead><tbody>${items.map(([a, q, p]) => `<tr><td>${a}<small>${m2(p)} each</small></td><td>${q}</td><td>${m2(q * p)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="2">Delivery</td><td>Free</td></tr><tr><td colspan="2">GST, included</td><td>${m2(GST(total))}</td></tr><tr class="sum"><td colspan="2">Total paid</td><td>${m2(total)}</td></tr></tfoot></table>`; };
 const linesText = (items) => `${items.map(([a, q, p]) => `${q} x ${a}\n${m2(p)} each, ${m2(q * p)}`).join('\n\n')}\n\n----------------\nDelivery: free\nGST, included: ${m2(GST(sum(items)))}\nTOTAL PAID: ${m2(sum(items))}\n----------------`;
-const record = (number, date) => facts([['Receipt number', number], ['Date paid', date], ['Paid with', 'Card ending 4471'], ['Billed to', `${esc(billed.name)}<br>ABN ${esc(billed.abn)}`], ['Delivered to', '3 Bellarine Street<br>Geelong VIC 3220'], ['Sold by', 'Northside Office Supplies Pty Ltd<br>ABN 98 765 432 109']]);
+const FIRST = { ...billed };
+const record = (number, date, to = billed) => facts([['Receipt number', number], ['Date paid', date], ['Paid with', 'Card ending 4471'], ['Billed to', `${esc(to.name)}<br>ABN ${esc(to.abn)}`], ['Delivered to', '3 Bellarine Street<br>Geelong VIC 3220'], ['Sold by', 'Northside Office Supplies Pty Ltd<br>ABN 98 765 432 109']]);
 const receipt = (o) => ({ ...US, id: o.id, time: o.time, short: o.short, subject: `Receipt ${o.number}: ${m2(sum(o.items))} paid`, preview: o.preview, file: { name: `receipt-${o.number}.pdf`, size: o.size, page: o.pdf || 'pdf' },
   html: sheet(`<h2>${m2(sum(o.items))} paid. Nothing left to do.</h2><p>${o.lead}</p>${lines(o.items)}<h3 style="margin-top:28px">Tax invoice and receipt</h3>${record(o.number, o.date)}<p class="soft">Wrong name or ABN? ${link('correct', 'Correct this receipt')}. Everything else is in your ${link('order', 'order')}.</p>`, 'You get this because an order was paid on your account. Keep it for your books.'),
-  text: `${m2(sum(o.items))} PAID. NOTHING LEFT TO DO.\n\n${o.lead}\n\n${linesText(o.items)}\n\nTAX INVOICE AND RECEIPT\nReceipt number: ${o.number}\nDate paid: ${o.date}\nPaid with: card ending 4471\nBilled to: ${billed.name}\nABN ${billed.abn}\nDelivered to: 3 Bellarine Street, Geelong VIC 3220\n\nWrong name or ABN? Correct this receipt:\nhttps://northside.example/correct${END}` });
+  text: `${m2(sum(o.items))} PAID. NOTHING LEFT TO DO.\n\n${o.lead}\n\n${linesText(o.items)}\n\nTAX INVOICE AND RECEIPT\nReceipt number: ${o.number}\nDate paid: ${o.date}\nPaid with: card ending 4471\nBilled to: ${billed.name}\nABN ${billed.abn}\nDelivered to: 3 Bellarine Street, Geelong VIC 3220\nSold by: Northside Office Supplies Pty Ltd\nABN 98 765 432 109\n\nWrong name or ABN? Correct this receipt:\nhttps://northside.example/correct${END}` });
 const main = () => receipt({ id: 'receipt', number: billed.number, items: ITEMS, time: billed.number === 'R-20418' ? 'Wed 23 Dec, 11:26 am' : 'Today, 2:33 pm', short: billed.number === 'R-20418' ? '23 Dec' : '2:33 pm', date: 'Wednesday 23 December 2026', size: '48 KB', preview: '4 items, card ending 4471. Arrives Monday 28 December.', lead: billed.number === 'R-20418' ? 'Thank you, Dana. Order 20418 arrives on Monday 28 December.' : `This replaces receipt R-20418 for order 20418. Only the name and ABN are different.` });
+const BACK = `<table class="lines"><thead><tr><th scope="col">Returned</th><th scope="col">Qty</th><th scope="col">Amount</th></tr></thead><tbody><tr><td>Harlow task chair, black<small>$289.00 each</small></td><td>1</td><td>$289.00</td></tr></tbody><tfoot><tr><td colspan="2">GST, included</td><td>$26.27</td></tr><tr class="sum"><td colspan="2">Refunded</td><td>$289.00</td></tr></tfoot></table>`;
+const BACK_FACTS = facts([['Credit note', 'C-20377'], ['Refunded to', 'Card ending 4471'], ['Belongs to', 'Receipt R-20377, 9 December 2026'], ['Paid before', '$578.00, so $289.00 remains'], ['Billed to', 'Merrin Dental Group<br>ABN 12 345 678 901']]);
 const MAILS = [main(),
-  { ...US, id: 'refund', time: 'Fri 18 Dec, 3:10 pm', short: '18 Dec', subject: 'Refund of $289.00 on its way to your card', preview: 'One Harlow task chair, order 20377. With you by Wed 30 December.', file: { name: 'credit-note-C-20377.pdf', size: '31 KB', page: 'order' },
-    html: sheet(`<h2>$289.00 is on its way back to you</h2><p>For the chair you returned. We sent the money today. Your bank usually shows it by Wednesday 30 December.</p><table class="lines"><thead><tr><th scope="col">Returned</th><th scope="col">Qty</th><th scope="col">Amount</th></tr></thead><tbody><tr><td>Harlow task chair, black<small>$289.00 each</small></td><td>1</td><td>$289.00</td></tr></tbody><tfoot><tr><td colspan="2">GST, included</td><td>$26.27</td></tr><tr class="sum"><td colspan="2">Refunded</td><td>$289.00</td></tr></tfoot></table>${facts([['Credit note', 'C-20377'], ['Refunded to', 'Card ending 4471'], ['Belongs to', 'Receipt R-20377, 9 December 2026'], ['Paid before', '$578.00, so $289.00 remains'], ['Billed to', 'Merrin Dental Group<br>ABN 12 345 678 901']])}<p class="soft">Not there on 30 December? Reply to this email, and we give you the number your bank needs.</p>`, 'You get this because money went back to your card.'),
-    text: `$289.00 IS ON ITS WAY BACK TO YOU\n\nFor the chair you returned. Your bank usually shows it by Wednesday 30 December.\n\n1 x Harlow task chair, black\n\nREFUNDED: $289.00\nGST, included: $26.27\n\nCredit note: C-20377\nRefunded to: card ending 4471\nBelongs to: receipt R-20377, 9 December 2026${END}` },
-  receipt({ id: 'long', number: 'R-20311', items: LONG, time: 'Tue 1 Dec, 9:02 am', short: '1 Dec', date: 'Tuesday 1 December 2026', size: '71 KB', pdf: 'order', preview: '24 items, card ending 4471. Delivered to Bellarine Street.', lead: 'Thank you, Dana. Order 20311 has 24 different items. All of them are listed here.' })];
+  { ...US, id: 'refund', time: 'Fri 18 Dec, 3:10 pm', short: '18 Dec', subject: 'Refund of $289.00 on its way to your card', preview: 'One Harlow task chair, order 20377. With you by Wed 30 December.', file: { name: 'credit-note-C-20377.pdf', size: '31 KB', page: 'pdf-refund' },
+    html: sheet(`<h2>$289.00 is on its way back to you</h2><p>For the chair you returned. We sent the money today. Your bank usually shows it by Wednesday 30 December.</p>${BACK}${BACK_FACTS}<p class="soft">Not there on 30 December? Reply to this email, and we give you the number your bank needs.</p>`, 'You get this because money went back to your card.'),
+    text: `$289.00 IS ON ITS WAY BACK TO YOU\n\nFor the chair you returned. Your bank usually shows it by Wednesday 30 December.\n\n1 x Harlow task chair, black\n\nREFUNDED: $289.00\nGST, included: $26.27\n\nCredit note: C-20377\nRefunded to: card ending 4471\nBelongs to: receipt R-20377, 9 December 2026\nPaid before: $578.00, so $289.00 remains\nBilled to: Merrin Dental Group\nABN 12 345 678 901\n\nNot there on 30 December? Reply to this email, and we give you the number your bank needs.${END}` },
+  receipt({ id: 'long', number: 'R-20311', items: LONG, time: 'Tue 1 Dec, 9:02 am', short: '1 Dec', date: 'Tuesday 1 December 2026', size: '71 KB', pdf: 'pdf-long', preview: '24 items, card ending 4471. Delivered to Bellarine Street.', lead: 'Thank you, Dana. Order 20311 has 24 different items. All of them are listed here.' })];
+const file = (title, number, table, rows) => `<article class="ui-paper"><div class="ui-spread"><h2>${title}</h2><b class="ui-num">${number}</b></div>${table}${rows}</article><div class="paper-print ui-noprint"><button class="ui-btn" type="button" onclick="print()"><i data-ui-icon="printer"></i>Print</button></div>`;
+const wide = (s) => { s.classList.add('is-wide', 'paper-back'); };
 const PAGES = {
-  pdf: { url: `receipts/r-20418.pdf`, html: () => `<article class="ui-paper"><div class="ui-spread"><h2>Tax invoice and receipt</h2><b class="ui-num">${billed.number}</b></div>${lines(ITEMS)}${record(billed.number, 'Wednesday 23 December 2026')}</article><div class="paper-print ui-noprint"><button class="ui-btn" type="button" onclick="print()"><i data-ui-icon="printer"></i>Print</button></div>`, ready: (s) => { s.classList.add('is-wide', 'paper-back'); } },
+  pdf: { url: `receipts/r-20418.pdf`, html: () => { const to = now.mail.id === 'receipt' ? billed : FIRST; return file('Tax invoice and receipt', to.number, lines(ITEMS), record(to.number, 'Wednesday 23 December 2026', to)); }, ready: wide },
+  'pdf-long': { url: 'receipts/r-20311.pdf', html: () => file('Tax invoice and receipt', 'R-20311', lines(LONG), record('R-20311', 'Tuesday 1 December 2026')), ready: wide },
+  'pdf-refund': { url: 'receipts/c-20377.pdf', html: () => file('Credit note', 'C-20377', BACK, BACK_FACTS), ready: wide },
   order: { url: 'orders', html: () => `<h2>Your order</h2><p>The items, the delivery and returns are here. The email already had everything your books need.</p>${facts([['Bought by', 'Dana Whitlock'], ['Pays', 'Card ending 4471'], ['Returns', 'Open until 30 days after delivery']])}` },
   correct: { html: () => `<h2>Correct receipt ${billed.number}</h2><p>Items and amounts stay as they are. The old receipt is marked as replaced.</p><form novalidate><div class="ui-field"><label class="ui-label" for="cn">Business name</label><input class="ui-input ui-input--xl" id="cn" value="${esc(billed.name)}" autocomplete="organization" aria-describedby="cn-e">${errorLine('cn')}</div><div class="ui-field"><label class="ui-label" for="abn">ABN</label><input class="ui-input ui-input--xl" id="abn" inputmode="numeric" value="${esc(billed.abn)}" aria-describedby="abn-e">${errorLine('abn')}</div><button class="ui-btn ui-btn--primary ui-btn--xl">Send the corrected receipt</button></form>`,
     ready: (s) => { $('form', s).onsubmit = (e) => { e.preventDefault(); const n = $('#cn'), a = $('#abn'), digits = a.value.replace(/\D/g, ''); [n, a].forEach((i) => { i.removeAttribute('aria-invalid'); document.getElementById(`${i.id}-e`).hidden = true; }); if (!n.value.trim()) return problem(n, 'Type the name for the receipt.'); if (digits.length !== 11) return problem(a, `An ABN has 11 digits. This has ${digits.length}.`);
@@ -134,6 +142,7 @@ const OTHERS = [
   { id: 'roster', from: 'Ines Carrow', av: 'IC', addr: 'ines.carrow@merrindental.example', time: 'Thu 24 Dec', subject: 'Front desk roster for January', preview: 'Here is the first draft. Can you look at the second week?', text: 'Hi Dana,\n\nHere is the first draft for January. Can you look at the second week? Two people have asked for the same Thursday.\n\nInes' },
   { id: 'plumber', from: 'Bay Street Plumbing', av: 'BP', addr: 'jobs@baystreet.example', time: 'Wed 23 Dec', subject: 'Visit on 6 January confirmed', preview: 'We come between 7 and 8 am, before your first patient.', text: 'Hello,\n\nWe come on Wednesday 6 January between 7 and 8 am, before your first patient.\n\nBay Street Plumbing' },
 ];
+const kept = {}; /* what was written or sent under an email, as a mail program keeps it */
 const seen = new Set(), now = { mail: null, look: 'sent', view: 'mail' };
 const LOOKS = [['sent', 'As designed'], ['dark', 'Dark, forced by the reader'], ['no-pics', 'Pictures off'], ['text', 'Plain text']].filter(([k]) => !(DEMO.looks && !DEMO.looks.includes(k)));
 const byId = (id) => [...MAILS, ...OTHERS].find((m) => m.id === id);
@@ -148,7 +157,7 @@ function arrive() { scrollTo(0, 0); $('h1, h2', win)?.focus({ preventScroll: tru
 const MONTHS = ' Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec';
 const at = ({ time }) => { const d = time.match(/(\d+) ([A-Z][a-z]{2})/), h = time.match(/(\d+):(\d+) (am|pm)/); return (d ? MONTHS.indexOf(d[2]) * 1e4 + d[1] * 1e4 / 40 : 1e6) + (h ? (h[1] % 12 + (h[3] === 'pm' ? 12 : 0)) * 6 + h[2] / 10 : 0); };
 function inbox(quiet) {
-  show('inbox', `<div class="bar"><h1 class="bar__title" tabindex="-1">Inbox</h1></div><ul class="inbox">${[...MAILS.filter((m) => !m.later), ...OTHERS].sort((a, b) => at(b) - at(a)).map((m) => `<li><button class="line${seen.has(m.id) || OTHERS.includes(m) ? '' : ' is-new'}" type="button" data-open="${m.id}"><span class="line__dot">${seen.has(m.id) || OTHERS.includes(m) ? '' : '<span class="ui-sr">Unread</span>'}</span><span class="line__from">${esc(m.from)}</span><span class="line__sub"><b>${esc(m.subject)}</b> <span>${esc(m.preview)}</span></span><time>${m.short || m.time.replace('Today, ', '')}</time></button></li>`).join('')}</ul>`);
+  show('inbox', `<div class="bar"><h1 class="bar__title" tabindex="-1">Inbox</h1></div><ul class="inbox">${[...MAILS.filter((m) => !m.later), ...OTHERS].sort((a, b) => at(b) - at(a)).map((m) => `<li><button class="line${seen.has(m.id) || OTHERS.includes(m) ? '' : ' is-new'}" type="button" data-open="${m.id}"><span class="line__dot">${seen.has(m.id) || OTHERS.includes(m) ? '' : '<span class="ui-sr">Unread</span>'}</span><span class="line__from">${esc(m.from)}</span><span class="line__sub"><b>${esc(m.subject)}</b> <span>${esc(m.preview)}</span></span><time>${(m.short || m.time).replace('Today, ', '').replace(/^[A-Z][a-z]{2} (?=\d)/, '')}</time></button></li>`).join('')}</ul>`);
   if (!quiet) arrive();
 }
 
@@ -167,6 +176,7 @@ function open(id, quiet) {
     ${m.file ? `<div class="files"><button class="ui-btn ui-btn--sm" type="button" data-go="${m.file.page}"><i data-ui-icon="paperclip sm"></i>${esc(m.file.name)}<span class="ui-muted">${m.file.size}</span></button></div>` : ''}
     <div class="area">${body(m)}</div><div id="answer"></div>${OTHERS.includes(m) ? '' : DEMO.below || ''}`);
   document.querySelectorAll('#looks [data-look]').forEach((b) => b.setAttribute('aria-checked', b.dataset.look === now.look));
+  const k = kept[id]; if (k) { if (k.sent) replied(k.sent, true); else reply(k.draft, true); }
   if (!quiet) arrive();
 }
 function look(name) { now.look = name; $('.area', win).innerHTML = body(now.mail); document.querySelectorAll('#looks [data-look]').forEach((b) => b.setAttribute('aria-checked', b.dataset.look === name)); }
@@ -174,32 +184,36 @@ function look(name) { now.look = name; $('.area', win).innerHTML = body(now.mail
 function go(id, quiet) {
   const p = PAGES[id]; now.page = id;
   show('page', `<div class="bar"><button class="ui-btn ui-btn--ghost" type="button" data-back><i data-ui-icon="arrow-left"></i>Email</button><div class="addr"><i data-ui-icon="lock sm"></i><span>northside.example/${p.url || id}</span></div></div><div class="site" id="site"></div>`);
-  paint(p.html(), p.ready); if (!quiet) arrive();
+  paint(p.html(), p.ready); if (!quiet) { arrive(); $('[data-first]', win)?.focus({ preventScroll: true }); }
 }
 /* Draws the page again after an answer, and puts the focus on its title. */
-function paint(html, ready, focus) { const s = $('#site'); s.innerHTML = `${BRAND}${html}`; s.querySelectorAll('h2').forEach((h) => { h.tabIndex = -1; }); ready?.(s); if (focus) { scrollTo(0, 0); $('h2', s)?.focus({ preventScroll: true }); } }
+function paint(html, ready, focus) { const s = $('#site'); now.drawn = performance.now(); s.innerHTML = `${BRAND}${html}`; s.querySelectorAll('h2').forEach((h) => { h.tabIndex = -1; }); ready?.(s); if (focus) { scrollTo(0, 0); ($('[data-first]', s) || $('h2', s))?.focus({ preventScroll: true }); } }
 const done = (title, text, more = '') => `<h2>${title}</h2><p>${text}</p>${more}`;
 const problem = (input, words) => { input.setAttribute('aria-invalid', 'true'); const e = document.getElementById(`${input.id}-e`); e.hidden = false; e.lastElementChild.textContent = words; input.focus(); };
 const errorLine = (id) => `<p class="ui-error" id="${id}-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>`;
-const arriveMail = (m) => { const i = MAILS.findIndex((x) => x.id === m.id); if (i >= 0) MAILS.splice(i, 1); seen.delete(m.id); MAILS.unshift(m); };
+/* The email it replaces stays in the inbox, as in real life. */
+const arriveMail = (m, change = (x) => x) => { const i = MAILS.findIndex((x) => x.id === m.id); if (i >= 0) { const id = `${m.id}-${MAILS.length}`; seen.add(id); MAILS[i] = { ...change(MAILS[i]), id }; } seen.delete(m.id); MAILS.unshift(m); };
 
 function reply(text, quiet) {
   const m = now.mail, box = $('#answer');
   box.innerHTML = `<form class="answer" data-ui-foot><label class="ui-label" for="reply">Reply to ${esc(m.replyTo || m.from)}</label><textarea class="ui-textarea" id="reply" aria-describedby="reply-e"></textarea>${errorLine('reply')}<div class="answer__row"><button class="ui-btn ui-btn--primary">Send</button><button class="ui-btn" type="button" data-drop>Discard</button></div></form>`;
-  const f = $('#reply'); f.value = text ?? m.draft ?? ''; if (!quiet) { f.focus(); f.setSelectionRange(0, 0); box.scrollIntoView({ block: 'nearest' }); }
+  const f = $('#reply'); f.value = text ?? m.draft ?? ''; f.oninput = () => { kept[m.id] = { draft: f.value }; }; if (!quiet) { f.focus(); f.setSelectionRange(0, 0); box.scrollIntoView({ block: 'nearest' }); }
   $('form', box).onsubmit = (e) => { e.preventDefault(); const own = (m.draft ? f.value.replace(m.draft.trim(), '') : f.value).trim(); if (!own) return problem(f, 'Write your answer first.'); replied(own); };
 }
 function replied(text, quiet) {
+  kept[now.mail.id] = { sent: text };
   const m = now.mail, box = $('#answer'), after = (DEMO.afterReply || (() => '<p class="ui-muted">It goes to our service team, who can see this email. They answer from Monday to Friday, 8 am to 5 pm.</p>'))(m, text);
   box.innerHTML = `<div class="answer"><h2 class="ui-strong" tabindex="-1">You replied, 2:31 pm</h2><p class="sent">${esc(text)}</p>${after}</div>`;
   if (!quiet) { $('h2', box).focus({ preventScroll: true }); box.scrollIntoView({ block: 'nearest' }); }
 }
 
+/* The second half of a double press must not land on what the first one opened. */
+document.addEventListener('click', (e) => { if (e.detail > 1 && performance.now() - now.drawn < 500) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-go], [data-open], [data-inbox], [data-back], [data-reply], [data-drop], [data-look]'); if (!t) return;
   if (t.matches('a')) e.preventDefault();
   if (t.dataset.go) go(t.dataset.go); else if (t.dataset.open) { now.look = 'sent'; open(t.dataset.open); } else if (t.dataset.look) look(t.dataset.look);
-  else if ('inbox' in t.dataset) inbox(); else if ('back' in t.dataset) open(now.mail.id); else if ('reply' in t.dataset) { if (!$('#reply')) reply(); else $('#reply').focus(); } else { $('#answer').innerHTML = ''; $('[data-reply]').focus(); }
+  else if ('inbox' in t.dataset) inbox(); else if ('back' in t.dataset) open(now.mail.id); else if ('reply' in t.dataset) { if (!$('#reply')) reply(); else $('#reply').focus(); } else { delete kept[now.mail.id]; $('#answer').innerHTML = ''; $('[data-reply]').focus(); }
 });
 document.getElementById('looks').innerHTML = LOOKS.map(([k, w]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === 'sent'}" data-look="${k}"><i data-ui-icon="check"></i><span>${w}</span></button>`).join('');
 

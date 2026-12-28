@@ -4,7 +4,7 @@
 Let someone type text, with help and clear errors.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 99 of 100, which is how likely a normal product needs this. Also called: input, text box, text input, textarea, form field, input group, prefix and suffix, password field, character counter, inline edit, click to edit, input mask, floating label, username check, username availability, autosize textarea, canned response.
+8 options, most useful first. Usefulness 99 of 100, which is how likely a normal product needs this. Also called: input, text box, text input, textarea, form field, input group, prefix and suffix, password field, character counter, inline edit, click to edit, input mask, floating label, username check, username availability, autosize textarea, canned response, phone input, international phone number, country code picker, dial code.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -12,7 +12,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If it is an ordinary question on a form: **Text field** (`hint-then-error`). Everybody knows it, and the label stays visible. A floating label saves only 6 to 14 px per field.
 - If the answer is longer than a line, or has a limit: **Textarea with counter** (`grows-and-counts`). A long paste stays whole and can be shortened on the spot.
 - If people mostly read the value and change it now and then: **Inline edit** (`edits-in-place`). One press and Enter instead of a trip to an edit page.
-- If it has a fixed shape that everybody writes differently, such as a phone number: **Auto-formatting field** (`tidies-what-you-type`). Accept every form, then show what you understood. Masks fight with paste and autofill.
+- If it has a fixed shape that everybody writes differently, such as an invoice number or a phone number in one country: **Auto-formatting field** (`tidies-what-you-type`). Accept every form, then show what you understood. Masks fight with paste and autofill.
+- If phone numbers come from several countries, and you call or text them: **Phone field with country code** (`phone-with-country-code`). A country is found by name, and a wrong one is corrected in 2 presses. For one country, or a public service, keep one plain box.
 - If only the server knows whether the answer will do: **Live availability check** (`checks-while-you-type`). People hear that a name is taken while they are still choosing.
 - If the same message is written many times a day: **Textarea with templates** (`filled-from-a-template`). Filling blanks is faster than typing, and a forgotten blank cannot be sent.
 - If your design system already uses floating labels, and the form is short with well-known fields: **Floating label** (`floating-label`). In the test it matched the plain field on four goals. Reading back was worse: labels are small, and long ones are cut off.
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Inline edit | Beside the text | On Enter or leaving | Kept, with Undo | Records, one change | Medium |
 | Auto-formatting field | Above the box | After you leave the box | Rewritten, with Undo | Phone numbers and codes | High: rules per kind |
 | Live availability check | Above the box | After a pause of 0.4 s | Only wrong characters changed | Names that must be free | High: needs a server |
+| Phone field with country code | Above the box | While typing, and on leaving | Digits kept, code moved out | Phone numbers from several countries | High: rules per country |
 | Floating label | Inside, then at the top | After you leave the box | Kept exactly | Short labels, few fields | Low |
 | Textarea with templates | Above the box | When you send | Yours once inserted | Messages you repeat | Medium |
 
@@ -56,12 +58,17 @@ Type or paste it any way you like. When you leave the box, it is written neatly.
 Pause typing and the field says "free" or "taken", and offers free ones. Best for: Answers that must be free or must exist: usernames, web addresses, workspace names, coupon codes. Avoid when: The rule can be told in a hint, or the answer would reveal who has an account, as with email addresses at sign-up. In the test: Being told no costs nothing, because the way out stands right under it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/checks-while-you-type.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/checks-while-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/checks-while-you-type-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/checks-while-you-type.html)
 
-### 6. Floating label (`floating-label`)
+### 6. Phone field with country code (`phone-with-country-code`)
+
+A country menu with its dial code sits in front of the number. Typing + changes it. Best for: Contacts, sign-ups, deliveries and text messages in products with customers in several countries. Avoid when: Nearly all numbers are from one country, or the form is a public service: one plain box that accepts any format is easier. In the test: Like an ordinary box with one extra button. Paste anything with a + and it sorts itself out. The full number below is the proof.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/phone-with-country-code.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/phone-with-country-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/phone-with-country-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/phone-with-country-code.html)
+
+### 7. Floating label (`floating-label`)
 
 The label sits in the empty box and moves to its top edge when you type. Best for: Short forms with well-known fields, such as sign-in, or a design system that already works this way. Avoid when: Labels are long, forms are long, or many people use the form once. The label above the box is easier to read. In the test: The same as a plain field once you type. Before that, empty and filled boxes look alike at a glance.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/floating-label.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/floating-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/floating-label-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/floating-label.html)
 
-### 7. Textarea with templates (`filled-from-a-template`)
+### 8. Textarea with templates (`filled-from-a-template`)
 
 Pick a ready-made text, then press Tab to jump from blank to blank. Best for: The same kind of message written many times a day: replies, reminders, visit reports, handovers. Avoid when: Every text is different, or all of it is known. Then send it without asking for any typing. In the test: Most of the message is there before you start. The gaps ask, you answer, and none can slip through.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/filled-from-a-template.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/filled-from-a-template.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/filled-from-a-template-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/filled-from-a-template.html)
@@ -79,15 +86,18 @@ Pick a ready-made text, then press Tab to jump from blank to blank. Best for: Th
 - A country code added silently to a phone number
 - A failed server check shown as if the answer were wrong
 - Boxes all of one width, so a postcode looks as if a sentence were expected
+- A flag as the only sign of the country: many look alike, and Windows shows letters instead of flag emoji
+- Emptying the phone number when the country is changed
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Every goal was done at 1280 and 390 px on the final version. Presses count clicks, taps and named keys, not typed letters. For the third goal they count from the slip on; the fourth is read from the screen without a press. The long text was 334 characters, pasted from the clipboard. Second round, by a fresh tester., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Every goal was done at 1280 and 390 px on the final version. Presses count clicks, taps and named keys, not typed letters. For the third goal they count from the slip on; the fourth is read from the screen without a press. The long text was 334 characters, pasted from the clipboard. Second round, by a fresh tester. Third round, by another fresh tester: the phone field was added and did all goals at both widths. The last three goals came with it and were also done on its two nearest neighbours, the plain field and the auto-formatting field. In that round the long text was 358 characters, a paste counts as a press, and the seventh goal counts from the wrong number on., 2026-12-28. Tests were done by agents, not by people.
 
 - Best for Nearly every field on a form: **Text field**. 3 presses to a finished form, 4 with a mistake in it, and labels that can always be read. It lost only on long text: one line of 334 characters was in sight.
 - Best for Text of more than a line, or with a limit: **Textarea with counter**. Fewest presses to mend a refusal: 3. A paste of 334 characters stayed whole and in sight, with the 154 too many marked.
 - Best for Changing one value on a record: **Inline edit**. 2 presses to change and save, and 1 to take it back, on a phone too. It was also the easiest to read back.
-- Best for Phone numbers, codes and web addresses: **Auto-formatting field**. +61 (0)491-570.006 went in as it was and was read back as "Australian mobile". A code with 5 digits was told that it needs 4.
+- Best for Phone numbers of one country, codes and web addresses: **Auto-formatting field**. +61 (0)491-570.006 went in as it was and was read back as "Australian mobile". A code with 5 digits was told that it needs 4.
+- Best for Phone numbers from several countries: **Phone field with country code**. The only one of the three that took a number from a country whose code was not known: 3 presses. A wrong country was corrected in 2, with the digits kept. For a pasted number with its code, the auto-formatting field did as well.
 - Best for Names that must be free: **Live availability check**. From a taken name to a saved one in 2 presses after typing, because free names are offered on the spot.
 - Best for Messages that are sent again and again: **Textarea with templates**. A complete refund message took 5 presses and 6 typed characters, and one with a gap could not be sent.
 - Best for A design system that already uses it: **Floating label**. It matched the plain field on four goals and was worse at reading back, where labels are small and long ones cut off. Its gain is height: 6 px a field at 1280, 14 px at 390.
@@ -98,14 +108,18 @@ Goals:
 3. Think better of it: return to what stood there a moment ago.
 4. Look the page over later and tell which answer is for what.
 5. Hard: drop in a long passage copied from elsewhere, and lose none of it.
+6. Take down how to ring a customer overseas, copied from their email, and be sure a call would get through.
+7. It was put down as if the customer lived here. Correct that and keep the rest.
+8. Hard: a customer from a nation you have never dealt with gives only the local digits. Take them down so that anybody can ring them.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Text field | 5/5 | 2.2 | 5/5 | 5.6 | 4/5 | 1.8 | 4/5 | 5 | 0 |
+| Text field | 5/8 | 2.6 | 8/8 | 4.4 | 4/8 | 2.4 | 7/8 | 4 | 4 |
 | Textarea with counter | 5/5 | 2.4 | 5/5 | 6.4 | 4/5 | 1.8 | 4/5 | 5.8 | 0 |
 | Inline edit | 5/5 | 2.2 | 5/5 | 6.6 | 5/5 | 2.2 | 5/5 | 6.6 | 0 |
-| Auto-formatting field | 5/5 | 2.2 | 5/5 | 5.6 | 5/5 | 2.2 | 5/5 | 5.6 | 0 |
+| Auto-formatting field | 7/8 | 2.5 | 8/8 | 5.1 | 7/8 | 2.5 | 8/8 | 5.1 | 2 |
 | Live availability check | 4/5 | 1.8 | 5/5 | 5.8 | 3/5 | 1.4 | 4/5 | 5.2 | 0 |
+| Phone field with country code | 8/8 | 2.1 | 8/8 | 6 | 8/8 | 2.1 | 8/8 | 5.9 | 0 |
 | Floating label | 5/5 | 2.4 | 5/5 | 5.2 | 4/5 | 2 | 4/5 | 4.6 | 0 |
 | Textarea with templates | 5/5 | 2.6 | 5/5 | 6.4 | 5/5 | 2.8 | 5/5 | 6.2 | 0 |
 

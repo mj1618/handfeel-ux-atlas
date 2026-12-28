@@ -75,7 +75,6 @@ Conditions first, then the trial with every second month named. The result of th
 - phone: The offer comes after the approval as a sheet with one suggested limit. Trial and list open on demand.
 - watch: Only the bills outside a rule arrive here. See [Confirm and undo on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/component.json): Swipe a row away and tap Undo in its place, or answer one full-screen question when other people are affected. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/confirmations-on-watch/)
 - voice: Ask what was approved this month. Rules are not made by voice.
-- Equivalent to [Forward to the person who pays](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/approve-then-pay.md) in Pay an invoice online: Check the invoice, add a note, and send it to a colleague who pays.
 
 ## Also consider
 
@@ -84,6 +83,7 @@ Conditions first, then the trial with every second month named. The result of th
 - [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
 - Alternative to [Bill capture with document view](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md): The bill is on the left, the fields read from it are on the right, ready to check.
+- Alternative to [Changes since last approval](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/changes-since-last-approval.md) in Approvals: A repeat request shows only what differs from the last yes. If nothing does, it is one line.
 - Alternative to [Approval thresholds](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/limits-decide-who.md) in Approvals: Set who must approve up to which amount, and try the limits on an example.
 
 ## Tested by agents, not by people

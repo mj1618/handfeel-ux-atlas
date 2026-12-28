@@ -77,6 +77,7 @@ The same page. The bar has two lines, with "Mark as seen" filling the rest of th
 - [Record history panel](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/record-history-panel.md): A panel beside the record lists each save: who, when, and every old and new value.
 - [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md): Show people what is new, and take them to it.
 - [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
+- Alternative to [Changes since last approval](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/changes-since-last-approval.md) in Approvals: A repeat request shows only what differs from the last yes. If nothing does, it is one line.
 
 ## Tested by agents, not by people
 

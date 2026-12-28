@@ -164,6 +164,7 @@ body { background: var(--surface); }
     <div class="filters" role="group" aria-label="Filters">
       <button class="ui-btn" type="button" id="f-direct" aria-pressed="false"><i data-ui-icon="check sm"></i>Direct only</button>
       <button class="ui-btn" type="button" id="f-bag" aria-pressed="false"><i data-ui-icon="check sm"></i><span><span class="wide">With </span>23 kg bag</span></button>
+      <button class="ui-btn" type="button" id="f-refund" aria-pressed="false"><i data-ui-icon="check sm"></i>Refundable</button>
       <button class="ui-btn" type="button" data-ui-popover="more-f"><span id="f-more-t"><span class="wide">Times and airlines</span><span class="slim">More</span></span><i data-ui-icon="chevron-down sm"></i></button>
       <span class="is-end"><label class="ui-small ui-muted" for="sort">Order</label><span class="ui-select"><select id="sort"><option value="best">Best</option><option value="cheapest">Cheapest</option><option value="fastest">Fastest</option><option value="dep">Earliest departure</option><option value="arr">Earliest arrival</option></select></span></span>
     </div>
@@ -212,7 +213,7 @@ const BASE = [
   ['SL 817', 'S', 735, 1030, 89, 0, { no: 'SL 1321', arr: 830, dep: 955 }], ['CR 589', 'C', 750, 860, 158, { flex: 4 }], ['BX 25', 'B', 880, 995, 134],
   ['CR 593', 'C', 975, 1085, 205, { basic: 2, standard: 2, flex: 2 }], ['SL 1419', 'S', 1050, 1165, 146], ['CR 597', 'C', 1130, 1240, 176, { basic: 0, standard: 4 }],
   ['BX 455', 'B', 1175, 1895, 119, 0, { no: 'BX 71', arr: 1270, dep: 1820 }], ['BX 29', 'B', 1220, 1335, 118]];
-const S = { from: 'syd', to: 'hba', date: DAY, pax: 2, direct: false, bag: false, part: 'any', air: new Set('BCS'), waiting: new Set(), busy: false };
+const S = { from: 'syd', to: 'hba', date: DAY, pax: 2, direct: false, bag: false, refund: false, part: 'any', air: new Set('BCS'), waiting: new Set(), busy: false };
 const PARTS = { any: ['Any time', 0, 9999], morning: ['Before noon', 0, 719], afternoon: ['Noon to 5 pm', 720, 1019], evening: ['After 5 pm', 1020, 9999] };
 
 const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 13; h = Math.imul(h, 1540483477); return ((h ^ (h >>> 15)) >>> 0) / 4294967296; };
@@ -249,7 +250,9 @@ function flights(iso, from = S.from, to = S.to) {
   });
   cache.set(key, out); return out;
 }
-const low = (f, pax = S.pax) => { const x = FARES.slice(S.bag ? 1 : 0).find((k) => f.left[k.id] >= pax); return x ? { ...x, each: f.price[x.id], total: f.price[x.id] * pax } : null; };
+/* the filters set the first fare that counts */
+const floor = () => (S.refund ? 2 : S.bag ? 1 : 0);
+const low = (f, pax = S.pax) => { const x = FARES.slice(floor()).find((k) => f.left[k.id] >= pax); return x ? { ...x, each: f.price[x.id], total: f.price[x.id] * pax } : null; };
 const passes = (f) => (!S.direct || !f.via) && S.air.has(f.air) && f.dep >= PARTS[S.part][1] && f.dep <= PARTS[S.part][2];
 const shown = (iso = S.date) => flights(iso).filter((f) => passes(f) && low(f) && !S.waiting.has(f.air));
 const lowest = (iso) => shown(iso).reduce((m, f) => Math.min(m, low(f).total), Infinity);
@@ -312,11 +315,11 @@ function drawFlight(note = '') {
 
 function filterCount() { return (S.part !== 'any') + (S.air.size < 3); }
 function drawFilters() {
-  const n = filterCount(); $('#f-direct').setAttribute('aria-pressed', S.direct); $('#f-bag').setAttribute('aria-pressed', S.bag);
+  const n = filterCount(); $('#f-direct').setAttribute('aria-pressed', S.direct); $('#f-bag').setAttribute('aria-pressed', S.bag); $('#f-refund').setAttribute('aria-pressed', S.refund);
   $('#f-more-t').innerHTML = `<span class="wide">Times and airlines</span><span class="slim">More</span>${n ? ` (${n})` : ''}`;
   $$('[name=part]').forEach((r) => { r.checked = r.value === S.part; }); $$('[name=air]').forEach((r) => { r.checked = S.air.has(r.value); });
 }
-function clearFilters() { S.direct = S.bag = false; S.part = 'any'; S.air = new Set('BCS'); refresh(); }
+function clearFilters() { S.direct = S.bag = S.refund = false; S.part = 'any'; S.air = new Set('BCS'); refresh(); }
 function near(iso) {
   const days = []; for (let n = 1; days.length < 4 && n < 9; n++) for (const k of [-n, n]) { const d = step(iso, k); if (days.length < 4 && lowest(d) < Infinity) days.push(d); }
   return `<div class="near">${days.sort().map((d) => `<button type="button" data-day="${d}"><small>${shortDay(d)}</small><b class="ui-num">${cash(lowest(d))}</b></button>`).join('')}</div>`;
@@ -359,7 +362,7 @@ function wire() {
   const date = $('#date'); if (date) date.closest('[data-ui-date]').addEventListener('ui:change', (e) => { if (e.detail.value && e.detail.value !== S.date) { S.date = e.detail.value; load(); } });
   form.onsubmit = (e) => { e.preventDefault(); form.classList.remove('is-open'); $('.search__sum').setAttribute('aria-expanded', 'false'); $('.search__sum').focus(); };
   $('.search__sum').onclick = () => { const on = form.classList.toggle('is-open'); $('.search__sum').setAttribute('aria-expanded', on); };
-  $('#f-direct').onclick = () => { S.direct = !S.direct; refresh(); say(); }; $('#f-bag').onclick = () => { S.bag = !S.bag; refresh(); say(); };
+  $('#f-direct').onclick = () => { S.direct = !S.direct; refresh(); say(); }; $('#f-bag').onclick = () => { S.bag = !S.bag; refresh(); say(); }; $('#f-refund').onclick = () => { S.refund = !S.refund; refresh(); say(); };
   $$('[name=part]').forEach((r) => { r.onchange = () => { S.part = r.value; refresh(); say(); }; });
   $$('[name=air]').forEach((r) => { r.onchange = () => { r.checked ? S.air.add(r.value) : S.air.delete(r.value); refresh(); say(); }; });
   function say() { ui.say(plural(shown().length, 'flight')); }

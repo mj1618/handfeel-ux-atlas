@@ -4,7 +4,7 @@
 A list of single days that differ from the week, with the visits already booked on them.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Public holidays, training, closing early, and one person being away.
 - Avoid when: The change is for good. Then the weekly hours have to change.
@@ -40,8 +40,9 @@ Rebuild it with the product's own components. Not tested yet.
 - The form shows the visits as soon as the day and hours are known, and again after each change. Visits inside the new hours are not listed.
 - Neither answer about the visits is chosen beforehand. Saving without one shows an error.
 - No visit is ever moved or cancelled by closing a day.
+- Undo after texts were sent takes back the day, not the texts, and says so.
 - A day that already has special hours: "Replaces Staff training: 12 – 3 pm", under the date, before saving.
-- For one person: the others can still be booked, and the row says "The clinic stays open".
+- For one person the two answers read "Away all day" and "Works other hours". The others can still be booked, and the row says "The clinic stays open".
 - Several days: a first and a last day, shown as "15 – 19 Feb" with the number of days.
 - The reason is shown to patients on the booking page. It can be empty.
 
@@ -88,3 +89,12 @@ Each day becomes a block: date, reason, hours, usual hours, with the menu at the
 - [Weekly hours form](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/rows-per-day.md): Seven rows with opening and closing times, breaks, and copy to other days.
 - [Team shifts table](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/shifts-by-person.md): People down, days across: press a cell to change a shift, for one day or every week.
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
+
+## Tested by agents, not by people
+
+- Feel: Closing a holiday and telling the patients is one step. It asks the one question that matters.
+- Reached 4 of 14 goals, 1.3 presses on average, ease 2.6 of 7
+- Easy: The holiday is already in the list: closing it and texting three patients is 3 presses; The visits stand in the form by name, and the button says what will happen; Works the same way for one person who is away
+- Hard: A day for one person takes 6 presses; Texts cannot be taken back; Undo says so only afterwards
+- Still open: A holiday can only be answered for this year; there is no answer for every year
+- Verdict: ship

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradebook table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p { overflow-wrap: anywhere; }
+  .app { display: flex; flex-direction: column; height: 100dvh; } .app > * { flex: none; }
+  .top { padding: 20px 32px 12px; } .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.01em; font-weight: var(--fw-strong); } .top .ui-spread { align-items: flex-end; } .top p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 16px; } .tools .ui-control { width: 220px; } .tools .saved { margin-left: auto; }
+  .app > .book { flex: 1; min-height: 0; overflow: auto; border-top: 1px solid var(--line); outline-offset: -2px; }
+  .grid { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 980px; font-variant-numeric: tabular-nums; }
+  .grid th, .grid td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); background: var(--surface); padding: 0 12px; height: 40px; text-align: right; font-weight: var(--fw-regular); white-space: nowrap; }
+  .grid thead th { position: sticky; top: 0; z-index: 2; vertical-align: top; padding: 0; height: auto; background: var(--bg); border-bottom-color: var(--line-press); } .grid tfoot th, .grid tfoot td { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line-press); border-bottom: 0; color: var(--text-muted); z-index: 1; }
+  .grid th:first-child { position: sticky; left: 0; z-index: 1; text-align: left; width: 230px; min-width: 190px; max-width: 270px; padding-left: 32px; white-space: normal; line-height: 18px; } .grid thead th:first-child, .grid tfoot th:first-child { z-index: 3; } .grid thead th:first-child { padding: 12px 12px 12px 32px; font-size: var(--fs-13); color: var(--text-muted); } .grid td:last-child, .grid th:last-child { border-right: 0; padding-right: 32px; } .grid thead th:last-child { padding: 12px 32px 12px 12px; } .grid td.sum { font-weight: var(--fw-strong); } .grid td.sum.is-low { color: var(--bad); }
+  .col { display: block; width: 100%; height: 100%; min-height: 78px; padding: 10px 12px; border: 0; background: none; color: inherit; font: inherit; text-align: right; cursor: pointer; white-space: normal; } .col:hover { background: var(--wash-1); } .col:focus-visible { outline-offset: -2px; } .col b { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-strong); text-wrap: balance; } .col small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .col .ui-icon, .psum .ui-icon { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
+  .grid td[data-c] { cursor: cell; position: relative; min-width: 104px; } .grid td[data-c]:hover { background: color-mix(in oklab, var(--text) 4%, var(--surface)); } .grid td[data-c]:focus { outline: 2px solid var(--accent); outline-offset: -2px; } .grid td.is-on { background: var(--wash-accent); }
+  .v-hand { color: var(--accent); font-weight: var(--fw-medium); } .v-miss { color: var(--bad); } .v-none { color: var(--text-muted); } .v-late::before { content: "Late "; color: var(--warn); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .grid td input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0 12px; border: 0; background: var(--surface); color: inherit; font: inherit; font-variant-numeric: tabular-nums; text-align: right; outline: 2px solid var(--accent); outline-offset: -2px; } .grid td input[aria-invalid="true"] { outline-color: var(--bad); }
+  .cellbar { display: flex; align-items: center; gap: 8px 16px; min-height: 64px; padding: 10px 32px; border-top: 1px solid var(--line-press); background: var(--surface); } .cellbar p { margin: 0; } .cellbar .what { flex: 1; min-width: 0; } .cellbar .is-bad { color: var(--bad); }
+  .plist { list-style: none; margin: 0; padding: 0 0 24px; } .plist li { display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 0 12px; align-items: center; padding: 8px 16px; border-bottom: 1px solid var(--line); } .plist .ui-error { grid-column: 1 / -1; margin-top: 6px; } .plist .ui-input { text-align: right; } .plist .ui-two small.v-miss { color: var(--bad); }
+  .pick { display: none; } .rows { display: grid; gap: 16px; } .rows fieldset { border: 0; margin: 0; padding: 0; }
+  .menuwords { padding: 6px 12px 8px; margin: 0; max-width: 260px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  @media (max-width: 860px) {
+    .app { height: auto; min-height: 100dvh; } .top { position: sticky; top: 0; z-index: 3; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); } .top .lead, .tools .ui-control, .tools .saved, .cellbar, .tools .ui-segment { display: none; } .pick { display: flex; gap: 8px; flex: 1 1 100%; min-width: 0; } .pick .ui-select { flex: 1; min-width: 0; } .tools { margin-top: 8px; } .app > .book { overflow: visible; border: 0; padding-bottom: 72px; } .psum { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 16px; margin: 0; color: var(--text-muted); font-size: var(--fs-13); border-bottom: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">M</span>Marlow Street College</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#classes">Classes</a><a class="ui-tab" href="#gradebook" aria-current="page">Gradebook</a><a class="ui-tab" href="#marking">To mark</a><a class="ui-tab" href="#messages">Messages</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--2" role="img" aria-label="Helen Marsh, you">HM</span></div>
+</header>
+<div class="top">
+  <div class="ui-spread"><div><h1>Business writing</h1><p class="lead" id="lead"></p></div><div class="ui-row"><button class="ui-btn" data-a="write" id="write"><i data-ui-icon="mail"></i>Write to students</button></div></div>
+  <div class="tools">
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" placeholder="Find a student" aria-label="Find a student"></div>
+    <span class="ui-segment" role="group" aria-label="Show" id="show"></span>
+    <span class="saved ui-small ui-muted" id="saved" role="status">Every change is saved</span>
+    <div class="pick"><span class="ui-select"><select id="which" aria-label="Assignment"></select></span><button class="ui-btn ui-btn--icon ui-btn--lg" id="pmenu" data-col="" aria-label="More for this assignment"><i data-ui-icon="more"></i></button></div>
+  </div>
+</div>
+<div class="book" id="book" role="region" aria-label="Marks" tabindex="-1"></div>
+<div class="cellbar" id="cellbar" data-ui-foot></div>
+</div>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#classes"><i data-ui-icon="users"></i><span>Classes</span></a><a href="#gradebook" aria-current="page"><i data-ui-icon="grid"></i><span>Gradebook</span></a><a href="#marking"><i data-ui-icon="edit"></i><span>To mark</span></a><a href="#messages"><i data-ui-icon="chat"></i><span>Messages</span></a></nav>
+<div class="ui-menu ui-menu--sheet" id="colmenu" popover></div>
+<dialog class="ui-dialog" id="release" aria-labelledby="release-h"></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="letter" aria-labelledby="letter-h" data-ui-strict><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="letter-h">Write to students</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body rows"><fieldset class="ui-choices" id="who"></fieldset><div class="ui-field"><label class="ui-label" for="text">Message</label><textarea class="ui-textarea" id="text" rows="6" aria-describedby="text-h"></textarea><p class="ui-help" id="text-h">Each student gets a message of their own and does not see who else got one.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="sendit"></button></div></dialog>
+<script>
+  // Marlow Street College, Business writing, teacher Helen Marsh, Monday 28 December 2026 at 10:40 am. 22 students, six things that count, 100 points in all.
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], el = (id) => document.getElementById(id);
+  const { icon, escape: esc } = ui, st = ui.state, phone = matchMedia('(max-width: 860px)');
+  const NAMES = ['Aaliyah Brooks', 'Abena Asante', 'Ben Carter', 'Carmen Delgado Ruiz', 'Daniel O’Rourke', 'Elif Yıldız', 'Farid Rahimi', 'Grace Tan', 'Hugo Lefèvre', 'Isabella Montgomery-Fairweather', 'Jonas Weber', 'Kavya Nair', 'Liam Doyle', 'Maya Lindqvist', 'Minh Tran', 'Noor Haidari', 'Oliver Bennett', 'Priya Raman', 'Ruth Okonkwo', 'Sam Whitlock', 'Tomasz Zieliński', 'Wei Zhang'];
+  // state of a column: released, held (marks are in, students do not see them), open (still running), ahead
+  const COLS = [{ t: 'Quiz: plain words', of: 10, s: 'released', on: 'Mon 30 Nov', auto: 1 }, { t: 'Ask for a quote', of: 20, s: 'released', on: 'Mon 14 Dec' }, { t: 'Mid-course test', of: 15, s: 'held' }, { t: 'Answer a complaint', of: 20, s: 'held' }, { t: 'Quiz: short reports', of: 10, s: 'open', due: 'Sun 3 Jan', auto: 1 }, { t: 'One-page report', of: 25, s: 'open', due: 'Sun 10 Jan' }];
+  // a number is a mark; H handed in, not marked; M missing, counts as 0; E excused, does not count; '' nothing yet. L = late
+  const M = 'M', E = 'E', H = 'H', _ = '';
+  const V = [[9, 7, 8, 6, 10, 9, 8, 10, 7, 9, 8, 10, 8, 8, 9, 7, 8, 9, 10, M, 8, 9], [17, 14, 15, 12, 18, 16, 15, 19, 13, 18, 16, 19, 15, 16, 17, 14, 15, 18, 20, 8, M, 17], [13, 10, 11, 9, 14, 12, 11, 14, 10, 13, 12, 15, 11, 12, 13, 11, E, 14, 15, 5, M, 13], [16, 14, 15, 11, 18, 16, 13, 19, H, 17, 15, 20, M, H, H, H, 14, H, H, M, M, H], [8, _, _, _, 9, 8, _, 9, _, _, _, 10, _, _, _, _, _, _, 10, _, _, _], Array(22).fill(_)];
+  const LATE = new Set(['19-1', '8-3', '3-1']); // student-column, handed in after the due date
+  let rows = NAMES.map((n, i) => ({ i, n, v: V.map((c) => c[i]) })), filter = 'all', q = '', at = [0, 3], undo = [], editing = null;
+  if (st === 'new-class') { rows = rows.map((r) => ({ ...r, v: r.v.map(() => _) })); COLS.forEach((c, i) => { c.s = 'open'; c.due = ['Sun 10 Jan', 'Sun 17 Jan', 'Thu 28 Jan', 'Sun 31 Jan', 'Sun 7 Feb', 'Sun 14 Feb'][i]; }); LATE.clear(); }
+  if (st === 'released') { const m = [9, 17, 19, 14, 16, 20, 14]; let k = 0; rows.forEach((r) => { if (r.v[3] === H) r.v[3] = m[k++]; }); COLS[2].s = COLS[3].s = 'released'; COLS[2].on = COLS[3].on = 'today'; }
+  if (st === 'missing-work') { filter = 'missing'; at = [12, 3]; }
+  const num = (v) => typeof v === 'number', count = (c, f) => rows.filter((r) => f(r.v[c])).length;
+  const soFar = (r) => { let a = 0, b = 0; r.v.forEach((v, c) => { if (num(v)) { a += v; b += COLS[c].of; } else if (v === M) b += COLS[c].of; }); return b ? a / b * 100 : null; };
+  const FILTERS = { all: ['All', () => true], hand: ['To mark', (r) => r.v.includes(H)], missing: ['Missing work', (r) => r.v.includes(M)], low: ['Under 50%', (r) => soFar(r) != null && soFar(r) < 50] };
+  const shown = () => rows.filter((r) => FILTERS[filter][1](r) && ui.matches(r.n, q));
+  const first = (n) => n.split(' ')[0], key = (r, c) => `${r.i}-${c}`;
+  const cell = (r, c) => { const v = r.v[c], late = LATE.has(key(r, c)) ? ' v-late' : ''; return num(v) ? `<span class="v${late}">${v}</span>` : v === H ? `<span class="v-hand${late}">To mark</span>` : v === M ? '<span class="v-miss">Missing</span>' : v === E ? '<span class="v-none">Excused</span>' : '<span class="ui-sr">Nothing yet</span>'; };
+  const stand = (c) => { const k = COLS[c], h = count(c, (v) => v === H); return k.s === 'released' ? 'Released' : k.s === 'held' ? `${icon('eye-off')}${h ? `Held back, ${h} to mark` : 'Held back'}` : `Due ${k.due}`; };
+  const avg = (c) => { const l = rows.map((r) => r.v[c]).filter(num); return l.length ? (l.reduce((a, b) => a + b, 0) / l.length).toFixed(1) : ''; };
+  const pc = (r) => { const s = soFar(r); return s == null ? '' : `${Math.round(s)}%`; };
+  function drawTools() {
+    el('show').innerHTML = Object.entries(FILTERS).map(([k, [n, f]]) => `<button aria-pressed="${k === filter}" data-value="${k}">${n} ${rows.filter(f).length}</button>`).join('');
+    el('lead').textContent = `Thursday group, 22 students. ${st === 'new-class' ? 'Nothing handed in yet.' : `${rows.reduce((s, r) => s + r.v.filter((v) => v === H).length, 0)} pieces of work to mark.`}`;
+  }
+  function draw() {
+    drawTools(); const list = shown(); el('which').innerHTML = COLS.map((c, i) => `<option value="${i}" ${i === at[1] ? 'selected' : ''}>${c.t}</option>`).join('');
+    if (!list.length) { el('book').innerHTML = `<div class="ui-empty"><h3>${q ? `No student called “${esc(q)}”` : 'Nobody here'}</h3><p>${q ? 'Look for a part of the name.' : 'No student fits this filter.'}</p><div class="ui-empty__actions"><button class="ui-btn" data-a="all">Show all 22</button></div></div>`; el('cellbar').innerHTML = ''; return; }
+    if (!list.some((r) => r.i === at[0])) at[0] = list[0].i;
+    if (phone.matches) return drawPhone(list);
+    el('book').innerHTML = `<table class="grid" role="grid" aria-label="Marks" aria-describedby="keys"><thead><tr><th scope="col">Student</th>${COLS.map((k, c) => `<th scope="col"><button class="col" data-col="${c}" aria-haspopup="menu"><b>${k.t}</b><small>of ${k.of}</small><small>${stand(c)}</small></button></th>`).join('')}<th scope="col"><b class="ui-small ui-strong">So far</b></th></tr></thead>
+      <tbody>${list.map((r) => `<tr data-r="${r.i}"><th scope="row">${r.n}</th>${COLS.map((k, c) => `<td data-c="${c}" role="gridcell" tabindex="${r.i === at[0] && c === at[1] ? 0 : -1}" class="${r.i === at[0] && c === at[1] ? 'is-on' : ''}">${cell(r, c)}</td>`).join('')}<td class="sum ${soFar(r) < 50 && soFar(r) != null ? 'is-low' : ''}">${pc(r)}</td></tr>`).join('')}</tbody>
+      <tfoot><tr><th scope="row">Average</th>${COLS.map((k, c) => `<td>${avg(c)}</td>`).join('')}<td></td></tr></tfoot></table><p class="ui-sr" id="keys">Arrow keys move. Type a mark, Enter saves and goes down. M is missing, E is excused.</p>`;
+    drawBar();
+  }
+  const row = (i) => rows.find((r) => r.i === i), td = (i = at[0], c = at[1]) => $(`tr[data-r="${i}"] td[data-c="${c}"]`);
+  function story(r, c) { const v = r.v[c], k = COLS[c], late = LATE.has(key(r, c)); if (v === M) return `Nothing handed in${k.due ? '' : ', counts as 0'}`; if (v === E) return 'Excused, does not count'; if (v === _) return k.due ? `Due ${k.due}` : 'Nothing handed in'; const when = c === 3 ? (late ? 'Handed in Tue 22 Dec, 2 days late' : 'Handed in in time') : late ? 'Handed in late' : k.auto ? 'Marked automatically' : 'Handed in in time'; return v === H ? `${when}. No mark yet` : `${v} of ${k.of}. ${when}${k.s === 'held' ? `. ${first(r.n)} cannot see it yet` : ''}`; }
+  function drawBar(err) {
+    const r = row(at[0]), c = at[1], v = r.v[c];
+    el('cellbar').innerHTML = `<div class="what"><p class="ui-strong">${r.n}, ${COLS[c].t}</p><p class="ui-small ${err ? 'is-bad' : 'ui-muted'}" ${err ? 'role="alert"' : ''}>${err || story(r, c)}</p></div>${v === H || num(v) ? '<a class="ui-btn" href="#work">Open the work</a>' : ''}${v === M ? '<button class="ui-btn" data-a="time">Give more time</button>' : ''}<button class="ui-btn ui-btn--ghost" data-a="${v === E ? 'unexcuse' : 'excuse'}">${v === E ? 'Not excused after all' : 'Excuse'}</button><span class="ui-small ui-muted">${ui.keyText('enter')} saves, M missing, E excused</span>`;
+  }
+  // change one mark without drawing the table again: the cell, the sum of the row, the average and the counts
+  function patch(r, c) { const t = td(r.i, c); if (t) { t.innerHTML = cell(r, c); const s = t.parentNode.lastElementChild; s.textContent = pc(r); s.classList.toggle('is-low', soFar(r) != null && soFar(r) < 50); $$('tfoot td')[c].textContent = avg(c); $(`.col[data-col="${c}"] small:last-child`).innerHTML = stand(c); } drawTools(); }
+  function put(r, c, v, note = true) { const was = r.v[c]; if (was === v) return; undo.push([r.i, c, was]); r.v[c] = v; patch(r, c); if (note) { el('saved').textContent = `Saved: ${first(r.n)}, ${num(v) ? v : { M: 'missing', E: 'excused', H: 'to mark', '': 'no mark' }[v]}`; } }
+  function read(s, of) { s = s.trim().toLowerCase().replace(',', '.'); if (!s) return { v: _ }; if ('missing'.startsWith(s)) return { v: M }; if ('excused'.startsWith(s)) return { v: E }; if (!/^\d+(\.5|\.0)?$/.test(s)) return { err: `Write a number up to ${of}, half points are fine. Or M for missing, E for excused.` }; return +s > of ? { err: `${s} is more than the ${of} points there are.` } : { v: +s }; }
+  function select(i, c, focus = true) { const o = td(); o?.classList.remove('is-on'); o?.setAttribute('tabindex', -1); at = [i, c]; const n = td(); if (!n) return; n.classList.add('is-on'); n.tabIndex = 0; if (focus) { n.focus({ preventScroll: true }); reveal(n); } el('which').value = c; drawBar(); }
+  function reveal(n) { const b = el('book'), r = n.getBoundingClientRect(), k = b.getBoundingClientRect(), hh = $('thead', b).offsetHeight, w = $('tbody th', b).offsetWidth; if (r.top < k.top + hh) b.scrollTop -= k.top + hh - r.top; if (r.bottom > k.bottom - 48) b.scrollTop += r.bottom - k.bottom + 48; if (r.left < k.left + w) b.scrollLeft -= k.left + w - r.left; if (r.right > k.right) b.scrollLeft += r.right - k.right; }
+  function step(dy, dx) { const l = shown(), y = l.findIndex((r) => r.i === at[0]); select(l[Math.max(0, Math.min(l.length - 1, y + dy))].i, Math.max(0, Math.min(COLS.length - 1, at[1] + dx))); }
+  function edit(start) { const t = td(), r = row(at[0]), c = at[1], v = r.v[c]; if (editing) return; const inp = document.createElement('input'); inp.inputMode = 'decimal'; inp.setAttribute('aria-label', `${r.n}, ${COLS[c].t}, of ${COLS[c].of}`); inp.value = start ?? (num(v) ? v : ''); t.append(inp); editing = inp; inp.focus(); if (start == null) inp.select(); }
+  function leave(save) { const inp = editing; if (!inp) return true; const r = row(at[0]), c = at[1], empty = inp.value.trim() === ''; if (save && !(empty && !num(r.v[c]))) { const { v, err } = read(inp.value, COLS[c].of); if (err) { inp.setAttribute('aria-invalid', 'true'); drawBar(err); return false; } editing = null; inp.remove(); put(r, c, v === _ && (c === 3 || c === 2) ? H : v); } else { editing = null; inp.remove(); } drawBar(); return true; }
+  function drawPhone(list) {
+    const c = at[1], k = COLS[c]; el('book').innerHTML = `<div class="psum"><span id="ps">${stand(c)}${avg(c) ? `. Average ${avg(c)} of ${k.of}` : ''}</span><span class="ui-select ui-select--sm" style="flex:none;width:168px"><select id="pshow" aria-label="Show">${Object.entries(FILTERS).map(([n, [w, f]]) => `<option value="${n}" ${n === filter ? 'selected' : ''}>${w} ${rows.filter(f).length}</option>`).join('')}</select></span></div><ul class="plist">${list.map((r) => { const v = r.v[c]; return `<li data-r="${r.i}"><span class="ui-two ui-two--wrap"><span id="n${r.i}">${r.n}</span><small class="${v === M ? 'v-miss' : ''}">${num(v) ? `So far ${pc(r)}` : v === H ? (LATE.has(key(r, c)) ? 'To mark, 2 days late' : 'To mark') : v === M ? 'Missing' : v === E ? 'Excused' : 'Nothing yet'}</small></span><input class="ui-input" inputmode="decimal" enterkeyhint="next" value="${num(v) ? v : ''}" placeholder="of ${k.of}" aria-labelledby="n${r.i}"></li>`; }).join('')}</ul>`;
+  }
+  function openCol(c, by) {
+    const k = COLS[c], miss = count(c, (v) => v === M || v === _), marked = count(c, num); at[1] = c;
+    el('colmenu').innerHTML = `<div class="ui-menu__label">${k.t}</div>${k.s === 'released' ? `<p class="menuwords">Released ${k.on}. A change you make here is seen at once.</p>` : k.s === 'held' ? `<button class="ui-menu__item" data-a="release">${icon('eye')}<span>Release marks</span><span class="ui-menu__end">${marked}</span></button>` : `<p class="menuwords">Runs until ${k.due}.</p>`}${k.auto ? '' : `<button class="ui-menu__item" data-a="desk">${icon('edit')}<span>Open the marking desk</span></button>`}${miss ? `<button class="ui-menu__item" data-a="writecol">${icon('mail')}<span>Write to who is missing</span><span class="ui-menu__end">${miss}</span></button>` : ''}`;
+    ui.show(el('colmenu'), by, { align: 'end' }); }
+  function release() {
+    const c = at[1], k = COLS[c], n = count(c, num), h = count(c, (v) => v === H);
+    el('release').innerHTML = `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="release-h">Release marks for “${k.t}”?</h2></div><div class="ui-dialog__body rows"><p style="margin:0">${n} students see their mark and your comments, and get an email.${h ? ` ${h} are not marked yet. They see “Not marked yet”, and their marks go out as you enter them.` : ''} You cannot take this back.</p><fieldset class="ui-choices"><legend>When</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="when" value="now" ${h ? '' : 'checked'}><span>Now</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="when" value="wed" ${h ? 'checked' : ''}><span>On Wednesday 30 December, 9:00 am, as you told the class</span></label></fieldset></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="go" id="go"></button></div>`;
+    const words = () => { el('go').textContent = $('[name=when]:checked').value === 'now' ? `Release ${n} marks` : 'Release on Wednesday'; }; $$('[name=when]').forEach((r) => { r.onchange = words; }); words(); ui.enhance(el('release')); ui.open('release'); }
+  el('release').addEventListener('close', () => { if (el('release').returnValue !== 'go') return; const c = at[1], k = COLS[c]; if ($('[name=when]:checked').value === 'now') { k.s = 'released'; k.on = 'today'; ui.toast(`Marks for “${k.t}” are released`); } else { k.plan = 1; ui.toast(`“${k.t}” is released on Wednesday 30 December, 9:00 am`); } draw(); });
+  let people = [];
+  function letter(c) {
+    const miss = (i) => rows.filter((r) => r.v[i] === M || (COLS[i].s === 'open' && r.v[i] === _)), OPT = [[`Have not handed in “${COLS[c].t}”`, miss(c)], ['Have missing work of any kind', rows.filter(FILTERS.missing[1])], ['Are under 50% so far', rows.filter(FILTERS.low[1])], ['Everybody in the class', rows]];
+    el('who').innerHTML = `<legend>To those who</legend>${OPT.map(([n, l], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="${i}" ${l.length ? '' : 'disabled'}><span class="ui-choice__text"><span>${n}</span><span class="ui-small ui-muted">${l.length > 4 ? `${l.length} students` : l.length ? l.map((r) => r.n).join(', ') : 'Nobody'}</span></span></label>`).join('')}`;
+    const f = OPT.findIndex(([, l]) => l.length); $$('[name=who]')[f].checked = true; $$('[name=who]')[f].autofocus = true; people = OPT[f][1]; const words = () => { el('sendit').textContent = `Send to ${people.length} ${people.length === 1 ? 'student' : 'students'}`; };
+    $$('[name=who]').forEach((r) => { r.onchange = () => { people = OPT[+r.value][1]; words(); }; }); words();
+    el('text').value = COLS[c].s === 'open' ? `Hello [first name],\n\n“${COLS[c].t}” is due on ${COLS[c].due}. Write to me if something is unclear.\n\nHelen` : `Hello [first name],\n\nI have not got “${COLS[c].t}” from you yet. You can still hand it in until Sunday 10 January, with one point off for each day late. Do you need help with it?\n\nHelen`; ui.open('letter'); }
+  el('sendit').onclick = () => { if (!el('text').value.trim()) { el('text').focus(); return; } ui.close('letter'); ui.toast(`Sent to ${people.length > 3 ? `${people.length} students` : people.map((r) => first(r.n)).join(' and ').replace(/ and (?=.* and )/g, ', ')}`); };
+  const ACTS = { all() { filter = 'all'; q = ''; el('find').value = ''; draw(); }, write: () => letter(at[1]), writecol: () => letter(at[1]), release, desk: () => ui.toast('Opens the grading workspace with the first one to mark'),
+    excuse: () => { put(row(at[0]), at[1], E); drawBar(); td()?.focus(); }, unexcuse: () => { const u = undo.findLast((x) => x[0] === at[0] && x[1] === at[1]); put(row(at[0]), at[1], u ? u[2] : M); drawBar(); td()?.focus(); }, time: () => { const r = row(at[0]); put(r, at[1], _, false); drawBar(); td()?.focus(); ui.toast(`${first(r.n)} has until Sunday 10 January, without points off`, { action: 'Undo', onAction: back }); } };
+  function back() { const u = undo.pop(); if (!u) return; const r = row(u[0]); r.v[u[1]] = u[2]; patch(r, u[1]); if (phone.matches) draw(); else select(u[0], u[1]); el('saved').textContent = `Back to what it was: ${first(r.n)}`; }
+  document.addEventListener('click', (e) => { const b = e.target.closest('button, a'); if (!b) return; if (b.id === 'pmenu') openCol(at[1], b); else if (b.dataset.col) { if (leave(true)) openCol(+b.dataset.col, b); } else if (b.dataset.a) { if (b.closest('.ui-menu')) ui.hide(el('colmenu')); ACTS[b.dataset.a](); } });
+  const book = el('book');
+  book.addEventListener('mousedown', (e) => { const t = e.target.closest('td[data-c]'); if (!t || e.target === editing) return; if (!leave(true)) { e.preventDefault(); editing.focus(); return; } e.preventDefault(); select(+t.parentNode.dataset.r, +t.dataset.c); });
+  book.addEventListener('dblclick', (e) => { if (e.target.closest('td[data-c]')) edit(); });
+  book.addEventListener('focusout', (e) => { if (e.target === editing && !e.relatedTarget?.closest?.('.grid')) setTimeout(() => { if (editing && document.activeElement !== editing && !leave(true)) editing.focus(); }); });
+  book.addEventListener('keydown', (e) => {
+    if (phone.matches) { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); const l = $$('.plist input'); (l[l.indexOf(e.target) + 1] ?? e.target).focus(); } return; }
+    if (editing) { if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); if (leave(true)) e.key === 'Enter' ? step(e.shiftKey ? -1 : 1, 0) : step(0, e.shiftKey ? -1 : 1); } else if (e.key === 'Escape') { e.preventDefault(); leave(false); td().focus(); } return; }
+    if (!e.target.matches('td[data-c]')) return; if (ui.isKey(e, 'mod+z')) { e.preventDefault(); return back(); } if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const mv = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1], Home: [0, -9], End: [0, 9], PageUp: [-10, 0], PageDown: [10, 0] }[e.key]; if (mv) { e.preventDefault(); return step(...mv); }
+    if (/^\d$/.test(e.key)) { e.preventDefault(); edit(e.key); } else if (e.key === 'Enter' || e.key === 'F2') { e.preventDefault(); edit(); } else if (/^[me]$/i.test(e.key)) { put(row(at[0]), at[1], e.key.toUpperCase()); drawBar(); } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); if (num(row(at[0]).v[at[1]])) { put(row(at[0]), at[1], COLS[at[1]].s === 'open' ? _ : H); drawBar(); } } });
+  book.addEventListener('change', (e) => { if (!phone.matches) return; if (e.target.id === 'pshow') { filter = e.target.value; draw(); el('pshow').focus(); return; } const li = e.target.closest('li'), r = row(+li.dataset.r), c = at[1]; $('.ui-error', li)?.remove(); e.target.removeAttribute('aria-invalid'); const { v, err } = read(e.target.value, COLS[c].of); if (err) { e.target.setAttribute('aria-invalid', 'true'); li.insertAdjacentHTML('beforeend', `<p class="ui-error" role="alert">${icon('alert', 'sm')}<span>${err}</span></p>`); return; } put(r, c, v === _ && COLS[c].s === 'held' ? H : v); if (!num(v)) e.target.value = ''; $('small', li).textContent = num(v) ? `Saved. So far ${pc(r)}` : v === M ? 'Missing' : v === E ? 'Excused' : 'No mark'; el('ps').innerHTML = `${stand(c)}. Average ${avg(c)} of ${COLS[c].of}`; });
+  el('show').addEventListener('ui:change', (e) => { filter = e.detail.value; draw(); $(`#show [data-value="${filter}"]`).focus(); });
+  el('find').addEventListener('input', (e) => { q = e.target.value; draw(); });
+  el('which').addEventListener('change', (e) => { at[1] = +e.target.value; draw(); });
+  phone.addEventListener('change', () => { editing = null; draw(); });
+  draw(); if (st === 'release-marks') queueMicrotask(release); if (st === 'write-to-missing') queueMicrotask(() => letter(3));
+</script>
+</body>
+</html>

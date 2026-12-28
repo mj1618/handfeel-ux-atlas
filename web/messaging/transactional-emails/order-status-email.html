@@ -64,6 +64,7 @@
   .site .brand { margin-bottom: var(--sp-6); } .site h2 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.016em; text-wrap: balance; } .site p { text-wrap: pretty; overflow-wrap: anywhere; } .site b { font-weight: var(--fw-strong); }
   .site form { display: grid; gap: var(--sp-5); margin-top: var(--sp-5); } .site form .ui-btn--primary { justify-self: start; }
   .answer { display: grid; gap: var(--sp-3); padding: var(--sp-5) var(--sp-6) var(--sp-6); border-top: 1px solid var(--line); } .answer .ui-textarea { min-height: 132px; } .answer__row { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .answer a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
   .sent { white-space: pre-line; overflow-wrap: anywhere; }
 
   @media (max-width: 640px) {
@@ -74,7 +75,7 @@
     .mbtn { display: block; padding: 13px 16px; } .mbtns { display: grid; } .foot a { padding: 12px 0; }
     .plain { padding: var(--sp-4); } .site { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .site form .ui-btn--primary { justify-self: stretch; }
     .line { grid-template-columns: 8px minmax(0, 1fr) auto; padding: 12px var(--sp-4); } .line__sub { grid-column: 2 / -1; display: grid; } .line__sub > * { overflow: hidden; text-overflow: ellipsis; } .line time { grid-column: 3; grid-row: 1; }
-    .answer { padding: var(--sp-4); }
+    .answer { padding: var(--sp-4); } .answer a { display: inline-block; padding-block: 12px; margin-block: -12px; } .addr span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   }
 
   /* Only this option */
@@ -103,18 +104,18 @@ const END = '\n\n--\nNorthside Office Supplies\n14 Ferrier Lane, Geelong VIC 322
 const US = { from: 'Northside Office Supplies', addr: 'orders@northside.example' };
 const STEPS = ['Ordered', 'Packed', 'On its way', 'Delivered'];
 const way = (at, dates, steps = STEPS) => `<table class="way"><tbody>${steps.map((s, i) => `<tr${i === at ? ' class="is-now"' : ''}><td>${i < at || (i === at && at === 3) ? 'Done' : i === at ? 'Now' : 'Next'}</td><td>${s}</td><td>${dates[i]}</td></tr>`).join('')}</tbody></table>`;
-const wayText = (at, dates, steps = STEPS) => steps.map((s, i) => `${i < at || (i === at && at === 3) ? '[done]' : i === at ? '[NOW] ' : '[next]'} ${s}, ${dates[i]}`).join('\n');
+const wayText = (at, dates, steps = STEPS) => steps.map((s, i) => `${i < at || (i === at && at === 3) ? '[done]' : i === at ? '[NOW] ' : '[next]'} ${s}, ${dates[i].replace(/<s>(.*?)<\/s><br><b>(.*?)<\/b>/, '$2 (was $1)')}`).join('\n');
 const why = 'You get this because you placed this order. One email per stage, nothing else.';
 const stage = (o) => ({ ...US, id: o.id, time: o.time, short: o.short, subject: o.subject, preview: o.preview,
   html: sheet(`<h2>${o.title}</h2><p>${o.next}</p>${o.picture || ''}${way(o.at, o.dates, o.steps)}${o.more || ''}<div class="mbtns">${button(o.page || 'track', o.button || 'See where it is')}</div><p class="soft">Order ${o.order}, ${o.what}. To 3 Bellarine Street, Geelong.${o.carrier ? ` ${o.carrier}` : ''}</p>`, why),
-  text: `${o.title.toUpperCase()}\n\n${o.next}\n\n${wayText(o.at, o.dates, o.steps)}\n\n${o.button || 'See where it is'}:\nhttps://northside.example/${o.page || 'track'}\n\nOrder ${o.order}, ${o.what}. To 3 Bellarine Street, Geelong.${END}` });
+  text: `${o.title.toUpperCase()}\n\n${o.next}\n\n${wayText(o.at, o.dates, o.steps)}\n\n${o.button || 'See where it is'}:\nhttps://northside.example/${o.page || 'track'}\n\nOrder ${o.order}, ${o.what}. To 3 Bellarine Street, Geelong.${o.carrier ? ` ${o.carrier}` : ''}${END}` });
 const DOOR = '<svg class="door" viewBox="0 0 520 220" role="img" aria-label="Photo: boxes beside the glass door of the practice"><rect width="520" height="220" fill="var(--surface-2)"/><rect y="176" width="520" height="44" fill="color-mix(in oklab, var(--text) 16%, var(--surface))"/><rect x="300" y="18" width="116" height="158" rx="3" fill="color-mix(in oklab, var(--c1) 24%, var(--surface))" stroke="color-mix(in oklab, var(--text) 45%, var(--surface))" stroke-width="5"/><path d="M400 92v26" stroke="color-mix(in oklab, var(--text) 60%, var(--surface))" stroke-width="5" stroke-linecap="round"/><path d="M322 52l44-20M322 78l74-34" stroke="var(--surface)" stroke-width="5" opacity=".7"/><rect x="104" y="112" width="104" height="78" rx="2" fill="color-mix(in oklab, var(--c4) 52%, var(--surface))"/><path d="M104 112h104v16H104z" fill="color-mix(in oklab, var(--c4) 66%, var(--surface))"/><path d="M148 112h16v78h-16z" fill="color-mix(in oklab, var(--c4) 34%, var(--surface))"/><rect x="216" y="134" width="74" height="56" rx="2" fill="color-mix(in oklab, var(--c4) 46%, var(--surface))"/><path d="M247 134h12v56h-12z" fill="color-mix(in oklab, var(--c4) 30%, var(--surface))"/></svg><div class="door__alt">Photo: boxes beside the glass door of the practice</div>';
 const O = { order: '20418', what: '21 items', carrier: 'Carrier: Coastal Freight, number CF 4482 1907.' };
 const MAILS = [
   stage({ ...O, id: 'way', at: 2, time: 'Today, 7:40 am', subject: 'Arrives today, 1 to 5 pm: order 20418', preview: 'On its way with Coastal Freight. Somebody has to sign.', title: 'Your order arrives today, between 1 and 5 pm', next: 'Somebody at the front desk has to sign for it. There is nothing else to do.', dates: ['Wed 23 Dec', 'Thu 24 Dec', 'Today, 7:35 am', 'Today, 1 to 5 pm'] }),
-  stage({ order: '20397', what: '4 waiting-room chairs', id: 'late', at: 1, time: 'Today, 9:15 am', subject: 'Late: order 20397 now arrives Mon 4 January', preview: 'It was planned for tomorrow. The maker sent the chairs too late.', title: 'Your chairs arrive on Monday 4 January, not tomorrow', next: 'The maker sent them to us six days late. We are sorry. If you do nothing, we deliver on 4 January.', steps: ['Ordered', 'Coming from the maker', 'On its way to you', 'Delivered'], dates: ['Mon 14 Dec', 'Until Thu 31 Dec', 'Mon 4 Jan', '<s>Tue 29 Dec</s><br><b>Mon 4 Jan</b>'], button: 'Keep or cancel the order', page: 'late' }),
+  stage({ order: '20397', what: '4 waiting-room chairs', id: 'late', at: 1, time: 'Today, 7:15 am', subject: 'Late: order 20397 now arrives Mon 4 January', preview: 'It was planned for tomorrow. The maker sent the chairs too late.', title: 'Your chairs arrive on Monday 4 January, not tomorrow', next: 'The maker sent them to us six days late. We are sorry. If you do nothing, we deliver on 4 January.', steps: ['Ordered', 'Coming from the maker', 'On its way to you', 'Delivered'], dates: ['Mon 14 Dec', 'Until Thu 31 Dec', 'Mon 4 Jan', '<s>Tue 29 Dec</s><br><b>Mon 4 Jan</b>'], button: 'Keep or cancel the order', page: 'late' }),
   stage({ ...O, id: 'packed', at: 1, time: 'Thu 24 Dec, 4:12 pm', short: '24 Dec', subject: 'Packed: order 20418 arrives Mon 28 December', preview: 'It leaves us on Monday morning. Nothing for you to do.', title: 'Packed. It arrives on Monday 28 December', next: 'It leaves us on Monday morning. We write again when it is on the van, with the hours.', dates: ['Wed 23 Dec', 'Thu 24 Dec, 4:05 pm', 'Mon 28 Dec', 'Mon 28 Dec'], carrier: '' }),
-  stage({ ...O, id: 'delivered', later: true, at: 3, time: 'Today, 2:04 pm', subject: 'Delivered: order 20418, signed by I. Carrow', preview: 'All 21 items, left at the front door of the practice.', title: 'Delivered today at 2:04 pm', next: 'Ines Carrow signed for all 21 items. Is something missing or broken? Tell us by 27 January.', picture: DOOR, dates: ['Wed 23 Dec', 'Thu 24 Dec', 'Today, 7:35 am', 'Today, 2:04 pm'], button: 'Report a problem', page: 'problem' }),
+  stage({ ...O, id: 'delivered', at: 3, time: 'Today, 2:04 pm', subject: 'Delivered: order 20418, signed by I. Carrow', preview: 'All 21 items, beside the front door of the practice.', title: 'Delivered today at 2:04 pm', next: 'Ines Carrow signed for all 21 items. Is something missing or broken? Tell us by 27 January.', picture: DOOR, dates: ['Wed 23 Dec', 'Thu 24 Dec', 'Today, 7:35 am', 'Today, 2:04 pm'], button: 'Report a problem', page: 'problem' }),
 ];
 const PAGES = {
   track: { url: 'orders/20418', html: () => { const old = now.mail.id === 'way' || now.mail.id === 'packed'; return `${old ? `<div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Delivered since that email</p><p>Your email is from ${now.mail.time.replace('Today, ', '')}. This page is from now.</p></div></div>` : ''}<h2>Delivered today at 2:04 pm</h2><p>Ines Carrow signed for all 21 items.</p><ol class="ui-timeline"><li class="is-done"><span>Ordered</span><time>Wed 23 Dec, 11:26 am</time></li><li class="is-done"><span>Packed</span><time>Thu 24 Dec, 4:05 pm</time></li><li class="is-done"><span>On its way</span><time>Today, 7:35 am</time></li><li class="is-now"><b>Delivered</b><time>Today, 2:04 pm</time></li></ol><button class="ui-btn" type="button" data-go="problem">Report a problem</button>`; } },
@@ -124,14 +125,13 @@ const PAGES = {
     ready: (s) => { $('form', s).onsubmit = (e) => { e.preventDefault(); const w = new FormData(e.target).get('p'); paint(done('We have your report', `“${w}”, order 20418. We answer by email before 5 pm tomorrow.`), null, true); }; } },
 };
 const DEMO = { states: { default: {}, packed: { mail: 'packed' }, late: { mail: 'late' }, delivered: { mail: 'delivered' }, 'old-email-opened': { page: 'track' }, 'pictures-off': { mail: 'delivered' } } };
-/* The delivery happened after the first email was opened: once you have followed its link, the last email is there too. */
-document.addEventListener('click', (e) => { if (e.target.closest('[data-go="track"]')) MAILS.find((m) => m.id === 'delivered').later = false; }, true);
 
 /* ---- The mail program and the browser around it. A real product builds none of this. ---- */
 const OTHERS = [
   { id: 'roster', from: 'Ines Carrow', av: 'IC', addr: 'ines.carrow@merrindental.example', time: 'Thu 24 Dec', subject: 'Front desk roster for January', preview: 'Here is the first draft. Can you look at the second week?', text: 'Hi Dana,\n\nHere is the first draft for January. Can you look at the second week? Two people have asked for the same Thursday.\n\nInes' },
   { id: 'plumber', from: 'Bay Street Plumbing', av: 'BP', addr: 'jobs@baystreet.example', time: 'Wed 23 Dec', subject: 'Visit on 6 January confirmed', preview: 'We come between 7 and 8 am, before your first patient.', text: 'Hello,\n\nWe come on Wednesday 6 January between 7 and 8 am, before your first patient.\n\nBay Street Plumbing' },
 ];
+const kept = {}; /* what was written or sent under an email, as a mail program keeps it */
 const seen = new Set(), now = { mail: null, look: 'sent', view: 'mail' };
 const LOOKS = [['sent', 'As designed'], ['dark', 'Dark, forced by the reader'], ['no-pics', 'Pictures off'], ['text', 'Plain text']].filter(([k]) => !(DEMO.looks && !DEMO.looks.includes(k)));
 const byId = (id) => [...MAILS, ...OTHERS].find((m) => m.id === id);
@@ -146,7 +146,7 @@ function arrive() { scrollTo(0, 0); $('h1, h2', win)?.focus({ preventScroll: tru
 const MONTHS = ' Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec';
 const at = ({ time }) => { const d = time.match(/(\d+) ([A-Z][a-z]{2})/), h = time.match(/(\d+):(\d+) (am|pm)/); return (d ? MONTHS.indexOf(d[2]) * 1e4 + d[1] * 1e4 / 40 : 1e6) + (h ? (h[1] % 12 + (h[3] === 'pm' ? 12 : 0)) * 6 + h[2] / 10 : 0); };
 function inbox(quiet) {
-  show('inbox', `<div class="bar"><h1 class="bar__title" tabindex="-1">Inbox</h1></div><ul class="inbox">${[...MAILS.filter((m) => !m.later), ...OTHERS].sort((a, b) => at(b) - at(a)).map((m) => `<li><button class="line${seen.has(m.id) || OTHERS.includes(m) ? '' : ' is-new'}" type="button" data-open="${m.id}"><span class="line__dot">${seen.has(m.id) || OTHERS.includes(m) ? '' : '<span class="ui-sr">Unread</span>'}</span><span class="line__from">${esc(m.from)}</span><span class="line__sub"><b>${esc(m.subject)}</b> <span>${esc(m.preview)}</span></span><time>${m.short || m.time.replace('Today, ', '')}</time></button></li>`).join('')}</ul>`);
+  show('inbox', `<div class="bar"><h1 class="bar__title" tabindex="-1">Inbox</h1></div><ul class="inbox">${[...MAILS.filter((m) => !m.later), ...OTHERS].sort((a, b) => at(b) - at(a)).map((m) => `<li><button class="line${seen.has(m.id) || OTHERS.includes(m) ? '' : ' is-new'}" type="button" data-open="${m.id}"><span class="line__dot">${seen.has(m.id) || OTHERS.includes(m) ? '' : '<span class="ui-sr">Unread</span>'}</span><span class="line__from">${esc(m.from)}</span><span class="line__sub"><b>${esc(m.subject)}</b> <span>${esc(m.preview)}</span></span><time>${(m.short || m.time).replace('Today, ', '').replace(/^[A-Z][a-z]{2} (?=\d)/, '')}</time></button></li>`).join('')}</ul>`);
   if (!quiet) arrive();
 }
 
@@ -165,6 +165,7 @@ function open(id, quiet) {
     ${m.file ? `<div class="files"><button class="ui-btn ui-btn--sm" type="button" data-go="${m.file.page}"><i data-ui-icon="paperclip sm"></i>${esc(m.file.name)}<span class="ui-muted">${m.file.size}</span></button></div>` : ''}
     <div class="area">${body(m)}</div><div id="answer"></div>${OTHERS.includes(m) ? '' : DEMO.below || ''}`);
   document.querySelectorAll('#looks [data-look]').forEach((b) => b.setAttribute('aria-checked', b.dataset.look === now.look));
+  const k = kept[id]; if (k) { if (k.sent) replied(k.sent, true); else reply(k.draft, true); }
   if (!quiet) arrive();
 }
 function look(name) { now.look = name; $('.area', win).innerHTML = body(now.mail); document.querySelectorAll('#looks [data-look]').forEach((b) => b.setAttribute('aria-checked', b.dataset.look === name)); }
@@ -172,32 +173,36 @@ function look(name) { now.look = name; $('.area', win).innerHTML = body(now.mail
 function go(id, quiet) {
   const p = PAGES[id]; now.page = id;
   show('page', `<div class="bar"><button class="ui-btn ui-btn--ghost" type="button" data-back><i data-ui-icon="arrow-left"></i>Email</button><div class="addr"><i data-ui-icon="lock sm"></i><span>northside.example/${p.url || id}</span></div></div><div class="site" id="site"></div>`);
-  paint(p.html(), p.ready); if (!quiet) arrive();
+  paint(p.html(), p.ready); if (!quiet) { arrive(); $('[data-first]', win)?.focus({ preventScroll: true }); }
 }
 /* Draws the page again after an answer, and puts the focus on its title. */
-function paint(html, ready, focus) { const s = $('#site'); s.innerHTML = `${BRAND}${html}`; s.querySelectorAll('h2').forEach((h) => { h.tabIndex = -1; }); ready?.(s); if (focus) { scrollTo(0, 0); $('h2', s)?.focus({ preventScroll: true }); } }
+function paint(html, ready, focus) { const s = $('#site'); now.drawn = performance.now(); s.innerHTML = `${BRAND}${html}`; s.querySelectorAll('h2').forEach((h) => { h.tabIndex = -1; }); ready?.(s); if (focus) { scrollTo(0, 0); ($('[data-first]', s) || $('h2', s))?.focus({ preventScroll: true }); } }
 const done = (title, text, more = '') => `<h2>${title}</h2><p>${text}</p>${more}`;
 const problem = (input, words) => { input.setAttribute('aria-invalid', 'true'); const e = document.getElementById(`${input.id}-e`); e.hidden = false; e.lastElementChild.textContent = words; input.focus(); };
 const errorLine = (id) => `<p class="ui-error" id="${id}-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>`;
-const arriveMail = (m) => { const i = MAILS.findIndex((x) => x.id === m.id); if (i >= 0) MAILS.splice(i, 1); seen.delete(m.id); MAILS.unshift(m); };
+/* The email it replaces stays in the inbox, as in real life. */
+const arriveMail = (m, change = (x) => x) => { const i = MAILS.findIndex((x) => x.id === m.id); if (i >= 0) { const id = `${m.id}-${MAILS.length}`; seen.add(id); MAILS[i] = { ...change(MAILS[i]), id }; } seen.delete(m.id); MAILS.unshift(m); };
 
 function reply(text, quiet) {
   const m = now.mail, box = $('#answer');
   box.innerHTML = `<form class="answer" data-ui-foot><label class="ui-label" for="reply">Reply to ${esc(m.replyTo || m.from)}</label><textarea class="ui-textarea" id="reply" aria-describedby="reply-e"></textarea>${errorLine('reply')}<div class="answer__row"><button class="ui-btn ui-btn--primary">Send</button><button class="ui-btn" type="button" data-drop>Discard</button></div></form>`;
-  const f = $('#reply'); f.value = text ?? m.draft ?? ''; if (!quiet) { f.focus(); f.setSelectionRange(0, 0); box.scrollIntoView({ block: 'nearest' }); }
+  const f = $('#reply'); f.value = text ?? m.draft ?? ''; f.oninput = () => { kept[m.id] = { draft: f.value }; }; if (!quiet) { f.focus(); f.setSelectionRange(0, 0); box.scrollIntoView({ block: 'nearest' }); }
   $('form', box).onsubmit = (e) => { e.preventDefault(); const own = (m.draft ? f.value.replace(m.draft.trim(), '') : f.value).trim(); if (!own) return problem(f, 'Write your answer first.'); replied(own); };
 }
 function replied(text, quiet) {
+  kept[now.mail.id] = { sent: text };
   const m = now.mail, box = $('#answer'), after = (DEMO.afterReply || (() => '<p class="ui-muted">It goes to our service team, who can see this email. They answer from Monday to Friday, 8 am to 5 pm.</p>'))(m, text);
   box.innerHTML = `<div class="answer"><h2 class="ui-strong" tabindex="-1">You replied, 2:31 pm</h2><p class="sent">${esc(text)}</p>${after}</div>`;
   if (!quiet) { $('h2', box).focus({ preventScroll: true }); box.scrollIntoView({ block: 'nearest' }); }
 }
 
+/* The second half of a double press must not land on what the first one opened. */
+document.addEventListener('click', (e) => { if (e.detail > 1 && performance.now() - now.drawn < 500) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-go], [data-open], [data-inbox], [data-back], [data-reply], [data-drop], [data-look]'); if (!t) return;
   if (t.matches('a')) e.preventDefault();
   if (t.dataset.go) go(t.dataset.go); else if (t.dataset.open) { now.look = 'sent'; open(t.dataset.open); } else if (t.dataset.look) look(t.dataset.look);
-  else if ('inbox' in t.dataset) inbox(); else if ('back' in t.dataset) open(now.mail.id); else if ('reply' in t.dataset) { if (!$('#reply')) reply(); else $('#reply').focus(); } else { $('#answer').innerHTML = ''; $('[data-reply]').focus(); }
+  else if ('inbox' in t.dataset) inbox(); else if ('back' in t.dataset) open(now.mail.id); else if ('reply' in t.dataset) { if (!$('#reply')) reply(); else $('#reply').focus(); } else { delete kept[now.mail.id]; $('#answer').innerHTML = ''; $('[data-reply]').focus(); }
 });
 document.getElementById('looks').innerHTML = LOOKS.map(([k, w]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === 'sent'}" data-look="${k}"><i data-ui-icon="check"></i><span>${w}</span></button>`).join('');
 

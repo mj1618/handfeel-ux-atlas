@@ -4,7 +4,7 @@
 Drop photos in. Each becomes a filled-in draft that you correct and put on sale.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Second-hand, handmade and small shops that add many different things and take the photos anyway.
 - Avoid when: A supplier already sends exact data, or a wrong detail is dangerous: medicine, parts, food.
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Large photo with all photos of this round below it
-2. Fields beside it: name, category, colour, material, price, description
+2. Fields beside it: name, category, colour, material, price, stock, description
 3. Suggested values on a tint, each with where it comes from: the photo, or the label in it
 4. What a photo cannot show, as a question with a few answers and "Leave out"
 5. Price: empty, with what similar products sell for and a button that takes the middle
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The price is never filled in by itself
 - A photo that is too dark: says so, offers another photo, and lets you fill in the fields
 - Skip keeps the product for later. Each step can be undone, which also returns to that photo
+- Stock starts at 1, because most things sold from a photo are single pieces
 
 ## States
 
@@ -59,7 +60,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The photo on top, small photos in a row that scrolls, the fields below, and the three buttons fixed at the bottom. The first button takes a photo.
+The photo on top, small photos in a row that scrolls, the fields below, and the three buttons fixed at the bottom. At the start one button chooses the photos.
 
 ## Accessibility
 
@@ -88,3 +89,12 @@ The photo on top, small photos in a row that scrolls, the fields below, and the 
 - [Step-by-step product form](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/category-first-steps.md): Choose the category first. It decides which details the next steps ask for.
 - [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md): Let someone add files, see that they arrived, and fix the ones that did not.
 - Alternative to [Image slots with crop](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
+
+## Tested by agents, not by people
+
+- Feel: Correcting instead of writing. It says what it does not know, which makes the rest easier to believe.
+- Reached 4 of 12 goals, 1.6 presses on average, ease 2.7 of 7
+- Easy: Name, category, colour and text of the cap were filled in; the material, a price and the count were left; A photo it cannot read says why and offers another way; "Put on sale, next" opens the next one, so six go in one round
+- Hard: Every suggestion still has to be read, and wrong ones look as good as right ones; No sizes: one photo, one product
+- Still open: The reading is played back from prepared answers, so the quality of real recognition was not tested
+- Verdict: ship-with-caveats

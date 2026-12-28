@@ -73,9 +73,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const outside = (week) => VISITS.filter((v) => !week[v.d].some(([a, b]) => v.m >= a && v.m + v.len <= b));
 
   /* ---- This option ---- */
+  /* While a finger or the mouse is down nothing moves, so a press lands where it was aimed even when leaving a field adds a line above it */
+  let held = 0, due = null, rest; for (const t of ['pointerdown', 'mousedown']) addEventListener(t, () => { held = 1; clearTimeout(rest); }, true);
+  for (const t of ['pointerup', 'pointercancel', 'mouseup']) addEventListener(t, () => { clearTimeout(rest); rest = setTimeout(() => { held = 0; const f = due; due = null; f?.(); }, 40); }, true);
+  const calm = (f) => { if (held) due = f; else f(); };
+  /* A new field is marked, so that typing replaces the time in it */
+  const mark = (x) => { x.focus(); setTimeout(() => x.select()); };
+  /* Enter takes a typed time at once. It never saves the form around it. */
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.defaultPrevented && e.target.closest?.('[data-ui-time]')) { e.preventDefault(); e.target.blur(); e.target.focus({ preventScroll: true }); } });
   let saved, week, kept, from = 0;
   const box = $('#days'), copyBox = $('#copy');
-  const field = (d, i, side, m) => `<div class="ui-combo" data-ui-time="30" data-side="${side}" data-i="${i}"><div class="ui-control"><input class="ui-input" aria-label="${DAYS[d]}, ${i ? `stretch ${i + 1}, ` : ''}${side ? 'closes' : 'opens'}" aria-describedby="note-${d}" data-value="${clock(m % DAY)}"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div>`;
+  const field = (d, i, side, m) => `<div class="ui-combo" data-ui-time="30" data-side="${side}" data-i="${i}"><div class="ui-control"><input class="ui-input" aria-label="${DAYS[d]}, ${i ? `stretch ${i + 1}, ` : ''}${side ? 'closes' : 'opens'}" aria-describedby="note-${d}" aria-errormessage="note-${d}" data-value="${clock(m % DAY)}"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div>`;
   const row = (d) => { const l = week[d], open = l.length > 0;
     return `<label class="day__name"><input class="ui-check" type="checkbox" data-open ${open ? 'checked' : ''} aria-label="${DAYS[d]}, open"><span>${DAYS[d]}</span></label>
       ${open ? `<div class="day__times">${l.map(([a, b], i) => `<div class="pair">${field(d, i, 0, a)}<span>to</span>${field(d, i, 1, b)}<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-drop="${i}" aria-label="Remove ${span([a, b])} on ${DAYS[d]}" ${l.length < 2 ? 'hidden' : ''}>${icon('x', 'sm')}</button></div>`).join('')}</div>` : '<p class="day__shut">Closed</p>'}
@@ -83,7 +91,11 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="note" id="note-${d}" hidden></div>`; };
   function draw(d) { const el = box.children[d]; el.innerHTML = row(d); el.classList.toggle('is-shut', !week[d].length); }
   /* What is wrong or worth knowing about a day, without touching its fields */
+  /* A time that is missing or cannot be read is never swapped for the one before: what was typed stays, and saving waits. */
+  const gapOf = (d) => $$('.pair .ui-combo', box.children[d]).find((c) => c.uiValue === null);
+  const waits = (d) => { const c = gapOf(d); if (c) { notes(); $('input', c).focus(); } return !!c; };
   function check(d) {
+    const gap = gapOf(d); if (gap) return { bad: 1, gap, text: $('input', gap).value.trim() ? 'Write the time like 9:00 am.' : 'Choose a time.' };
     const l = week[d], n = DAYS[(d + 1) % 7], next = week[(d + 1) % 7];
     for (const [i, [a, b]] of l.entries()) {
       if (a === b) return { bad: 1, i, text: `Opens and closes at ${at(a)}. Choose a later closing time.` };
@@ -101,29 +113,29 @@ document.addEventListener('DOMContentLoaded', () => {
       el.hidden = !c; el.className = `note${c?.bad ? ' is-bad' : c?.warn || c?.odd ? ' is-warn' : ''}`;
       const html = c ? `<span>${c.bad || c.warn || c.odd ? icon('alert', 'sm') : icon('moon', 'sm')}<span>${esc(c.text)}</span></span>${c.fix ? `<button class="ui-link" type="button" data-fix>${c.fix}</button>` : ''}` : '';
       if (el.dataset.was !== html) { el.innerHTML = html; el.dataset.was = html; if (c && !c.quiet && notes.live) say(c.text); }
-      $$('.pair input', box.children[d]).forEach((x) => { const i = +x.closest('.ui-combo').dataset.i; c?.bad && i === c.i ? x.setAttribute('aria-invalid', true) : x.removeAttribute('aria-invalid'); }); });
+      $$('.pair input', box.children[d]).forEach((x) => { const i = +x.closest('.ui-combo').dataset.i; c?.bad && (c.gap ? c.gap.contains(x) : i === c.i) ? x.setAttribute('aria-invalid', true) : x.removeAttribute('aria-invalid'); }); });
     const n = week.filter((l) => l.length).length; $('#total').textContent = n ? `Open ${hours(long(week.flat()))} a week, on ${one(n, 'day')}.` : 'Closed all week. Nobody can book.';
-    const out = outside(week).length; $('#bar').hidden = !changed.length;
+    const out = outside(week).length; $('#bar').hidden = !changed.length && !bad;
     $('#bar-text').textContent = bad ? `Fix ${DAYS.filter((_, d) => check(d)?.bad).join(' and ')} before saving` : `${changed.length > 3 ? one(changed.length, 'day') : and(changed)} changed`;
     return bad;
   }
   const all = () => { box.innerHTML = DAYS.map((n, d) => `<div class="day" role="group" aria-label="${n}" data-d="${d}"></div>`).join(''); DAYS.forEach((_, d) => draw(d)); notes(); };
   const dayAt = (t) => +t.closest('.day').dataset.d;
-  box.addEventListener('ui:change', (e) => { const c = e.target.closest('.ui-combo'), d = dayAt(c), s = week[d][+c.dataset.i], m = mins(c.uiValue); if (m === null) { c.uiSet(clock(s[+c.dataset.side] % DAY)); return; }
-    const end = c.dataset.side === '1' ? m : s[1] % DAY; if (c.dataset.side === '0') s[0] = m; s[1] = end < s[0] || (end === 0 && s[0] === 0) ? end + DAY : end; notes(); });
+  box.addEventListener('ui:change', (e) => { const c = e.target.closest('.ui-combo'), d = dayAt(c), s = week[d][+c.dataset.i], m = mins(c.uiValue); if (m === null) { calm(notes); return; }
+    const end = c.dataset.side === '1' ? m : s[1] % DAY; if (c.dataset.side === '0') s[0] = m; s[1] = end < s[0] || (end === 0 && s[0] === 0) ? end + DAY : end; calm(notes); });
   box.addEventListener('change', (e) => { if (!('open' in e.target.dataset)) return; const d = dayAt(e.target); if (e.target.checked) week[d] = kept[d] ?? [[540, 1020]]; else { kept[d] = week[d]; week[d] = []; } draw(d); notes(); $('[data-open]', box.children[d]).focus(); });
-  box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = dayAt(b), s = b.dataset;
-    if ('add' in s) { const last = week[d].at(-1), a = last ? Math.min(last[1] + 60, 1380) : 540; week[d] = [...week[d], [a, last ? Math.min(a + 180, DAY) : 1020]]; draw(d); notes(); $$('.pair', box.children[d]).at(-1).querySelector('input').focus(); }
+  box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = dayAt(b), s = b.dataset; if (('add' in s || s.drop) && gapOf(d)?.dataset.i !== s.drop && waits(d)) return;
+    if ('add' in s) { const last = week[d].at(-1), a = last ? Math.min(last[1] + 60, 1380) : 540; week[d] = [...week[d], [a, last ? Math.min(a + 180, DAY) : 1020]]; draw(d); notes(); mark($$('.pair', box.children[d]).at(-1).querySelector('input')); }
     if (s.drop) { const was = week[d][+s.drop]; week[d] = week[d].filter((_, i) => i !== +s.drop); draw(d); notes(); $('[data-add]', box.children[d]).focus(); say(`${span(was)} removed`); }
     if ('fix' in s) { check(d).run(); draw(d); notes(); $('.pair input', box.children[d]).focus({ preventScroll: true }); } });
   /* Copy a day */
   function fillCopy(d) { from = d;
-    copyBox.innerHTML = `<h2 id="copy-h">Copy ${DAYS[d]} to</h2><p class="ui-small ui-muted">${spans(week[d])}</p><div class="ui-choices">${DAYS.map((n, i) => (i === d ? '' : `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${i}"><span>${n}<small>${week[i].length ? spans(week[i]) : 'Closed'}</small></span></label>`)).join('')}</div>
+    copyBox.innerHTML = `<h2 id="copy-h">Copy ${DAYS[d]} to</h2><p class="ui-small ui-muted">${gapOf(d) ? 'One time cannot be read yet' : spans(week[d])}</p><div class="ui-choices">${DAYS.map((n, i) => (i === d ? '' : `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${i}"><span>${n}<small>${week[i].length ? spans(week[i]) : 'Closed'}</small></span></label>`)).join('')}</div>
       <div class="ui-row"><button class="ui-btn ui-btn--sm" type="button" data-pick="5">Mon to Fri</button><button class="ui-btn ui-btn--sm" type="button" data-pick="7">Every day</button><button class="ui-btn ui-btn--soft ui-btn--sm" type="button" id="do-copy" style="margin-left:auto">Copy</button></div>`; }
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-ui-popover="copy"]'); if (b) fillCopy(dayAt(b)); }, true);
   copyBox.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.pick) $$('.ui-check', copyBox).forEach((c) => { c.checked = +c.value < +b.dataset.pick; });
-    if (b.id === 'do-copy') { const to = $$('.ui-check:checked', copyBox).map((c) => +c.value); if (!to.length) { $('.ui-check', copyBox).focus(); say('Choose at least one day'); return; }
+    if (b.id === 'do-copy') { const to = $$('.ui-check:checked', copyBox).map((c) => +c.value); if (!to.length) { $('.ui-check', copyBox).focus(); say('Choose at least one day'); return; } if (gapOf(from)) { ui.hide(copyBox); waits(from); return; }
       const was = copy(week); to.forEach((d) => { week[d] = copy(week[from]); }); ui.hide(copyBox); to.forEach(draw); notes(); $('[data-ui-popover]', box.children[from]).focus();
       ui.toast(`${DAYS[from]} copied to ${to.length > 3 ? one(to.length, 'day') : and(to.map((d) => DAYS[d]))}`, { action: 'Undo', onAction() { week = was; all(); } }); } });
   $('#discard').onclick = () => { week = copy(saved); all(); $('[data-open]').focus(); ui.toast('Changes discarded'); };

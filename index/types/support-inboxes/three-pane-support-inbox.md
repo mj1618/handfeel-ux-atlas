@@ -4,12 +4,12 @@
 Waiting tickets at the left, the conversation in the middle, customer and order at the right.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams of 2 to 30 who answer email, forms and chat for most of the day.
 - Avoid when: There are only a few messages a day, or the window is narrow because the inbox sits inside another page.
 - Gains: The next ticket, the conversation and the order are on one screen; The list by time left shows who has waited longest; Everybody who has used email understands it; A second answer to the same customer is stopped before it goes out
-- Costs: People can still pick the easy tickets first; Three columns need about 1,160 px; One conversation at a time: a lookup elsewhere means leaving it; A manager cannot see how the work is spread
+- Costs: People can still pick the easy tickets first; Three columns need about 1,160 px; One conversation at a time: a lookup elsewhere means leaving it; A manager cannot see how the work is spread; Many tickets about one fault are found by search, but answered one by one
 - Seen in: Intercom (Inbox), HubSpot (help desk, split layout), Help Scout (folder and conversation)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/three-pane-support-inbox.html (add `?state=note`, `?state=new-reply`, `?state=empty`, `?state=error`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/three-pane-support-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/three-pane-support-inbox-phone.jpg)
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - More than 8 messages: the first and the last three are shown, with "Show 9 messages in between".
 - Drafts are kept per ticket. Undo after sending brings the text back into the box. The Next button ignores presses for half a second, so a double press cannot skip a ticket.
 - Search covers names, order numbers, subjects and all messages in every view. Enter opens the first result.
+- A second press on Send within 0.7 seconds is ignored.
 
 ## States
 
@@ -93,3 +94,12 @@ One pane at a time: list, then conversation with a back arrow. Customer and orde
 - Alternative to [Ticket table for managers](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/ticket-table-for-managers.md): All open tickets in a table, with each person’s load beside it, to share out the work.
 - Alternative to [Three-pane agent workspace](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/three-pane-agent-workspace.md) in Help desk pages: Queue, conversation and order side by side; an exchange or refund goes out with the reply.
 - Alternative to [Question-by-question reply](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/question-by-question-reply.md): A long message is split into its questions, and each one gets its own answer.
+
+## Tested by agents, not by people
+
+- Feel: Like email with the order beside it. You read, write and press Next, and never wonder where you are.
+- Reached 10 of 12 goals, 3.3 presses on average, ease 5.4 of 7
+- Easy: The longest waiting ticket is open on arrival, and one button leads to the next; Order, price and earlier tickets are in sight without a press at 1280 px; A half-written reply is kept, and the list says Draft in red; If a colleague answered first, the reply is held back and the screen says who and what to do
+- Hard: Eleven people with the same fault mean eleven answers; After a search, Next leads to the main list and not to the next search result
+- Still open: Searching for a word finds every message that has it, so "twice" also brought four tickets about something else
+- Verdict: ship

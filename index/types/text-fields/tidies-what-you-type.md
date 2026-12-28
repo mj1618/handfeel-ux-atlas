@@ -3,13 +3,13 @@
 
 Type or paste it any way you like. When you leave the box, it is written neatly.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Phone numbers, invoice, tax and bank numbers, web addresses: a known shape that people write in ten ways.
 - Avoid when: The exact text matters (passwords, names, free text), or you cannot tell the kind with certainty.
 - Gains: Every way of writing it is accepted, also from a letter or an email signature; Reading it back catches a wrong country or a missing digit; What is stored is clean, so search and dialling work
-- Costs: Text that changes by itself can worry people, so it must be explained and be reversible; Each kind of number needs its own rules, kept up to date; Real but unusual numbers must still get through
+- Costs: Text that changes by itself can worry people, so it must be explained and be reversible; Each kind of number needs its own rules, kept up to date; Real but unusual numbers must still get through; A phone number typed without + is always read as a home number
 - Seen in: intl-tel-input (formats international numbers as they are typed), GOV.UK advises to accept any format, and warns that a country code added by the form confused people
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/tidies-what-you-type.html (add `?state=as-typed`, `?state=cannot-be-read`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/tidies-what-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/tidies-what-you-type-phone.jpg)
@@ -85,13 +85,14 @@ Telephone keyboard for the number. The result takes the place of the hint under 
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
 - [Address and place fields](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.md): Let someone give a correct address with little typing.
 - [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
+- [Phone field with country code](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/phone-with-country-code.md): A country menu with its dial code sits in front of the number. Typing + changes it.
 - Alternative to [Currency input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/typed-money.md) in Number, money and slider fields: Type or paste an amount any way; it is formatted as money when you leave.
 - Alternative to [Type or paste hours](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/typed-hours.md) in Opening hours and booking rules: Write the hours in one text, as on a door sign, and check the week it makes.
 
 ## Tested by agents, not by people
 
 - Feel: You stop thinking about spaces and brackets. Seeing your own words beside the result keeps it trustworthy.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 5.6 of 7
+- Reached 14 of 16 goals, 2.5 presses on average, ease 5.1 of 7
 - Easy: Entering a number in any form; Learning that a digit is missing or extra
-- Hard: Checking a very long web address; Reaching Undo by keyboard: Shift+Tab, because it appears after Tab has moved on
+- Hard: Checking a very long web address; Reaching Undo by keyboard: Shift+Tab, because it appears after Tab has moved on; A phone number from abroad when you do not know the country code
 - Verdict: ship

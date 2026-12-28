@@ -4,7 +4,7 @@
 Choose the category first. It decides which details the next steps ask for.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Marketplaces and shops with rules per category: sizes for shoes, energy labels for lamps.
 - Avoid when: The same people add products every day, or every product needs the same few fields.
@@ -35,10 +35,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Next checks the step. When something is missing, "Fill in later" appears beside it and goes on anyway. The column then says how many are missing
 - Finished steps can be opened in any order, later ones only after the ones before
-- Changing the category keeps the answers both have, and lists what no longer applies, with a way back
+- A chosen category that no longer fits a changed name is let go, unless you picked it from the full list the answers both have, and lists what no longer applies, with a way back
 - What you earn follows the price
 - Sending is off while something needed is missing. Each gap is a link
 - Everything is kept as a draft from the first step
+- Changing the category keeps the answers both have, and lists what no longer applies, with a way back
 
 ## States
 
@@ -66,10 +67,10 @@ One step per screen, "Step 2 of 5" with a bar on top, and Back and Next fixed at
 
 ## Wording
 
-- "Needs 5 details, fee 12%"
+- "Needs 3 details, fee 12%"
 - "Fill in later"
-- "You get $30.77"
-- Say why a detail is asked when it is not obvious
+- "You receive" over the amount after fee and tax
+- "Add the percentages, such as 100% organic cotton." rather than "Invalid"
 
 ## The same job elsewhere
 
@@ -84,3 +85,12 @@ One step per screen, "Step 2 of 5" with a bar on top, and Back and Next fixed at
 - [Duplicate and edit the differences](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/copy-and-change.md): Copy a similar product, then see what must differ and what still fits the old one.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - Alternative to [Product from photo](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/photo-first.md): Drop photos in. Each becomes a filled-in draft that you correct and put on sale.
+
+## Tested by agents, not by people
+
+- Feel: Patient and safe, but slow. Nobody can forget a detail, and the fee is clear before anything is sent.
+- Reached 4 of 10 goals, 7.4 presses on average, ease 2.4 of 7
+- Easy: Only the details this category needs: three for a cap, six for a T-shirt; What you receive after fee and tax is worked out while you type; "Fill in later" lets you go on, and the column remembers how many are missing
+- Hard: 19 presses for a cap that took 5 in the quick row; The closest category is suggested but still has to be pressed
+- Still open: Slow for people who add products every day
+- Verdict: ship-with-caveats

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course player with outline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, li { overflow-wrap: anywhere; } h1, h2, h3 { text-wrap: balance; }
+  .player { display: grid; grid-template: 56px minmax(0, 1fr) / 312px minmax(0, 1fr); height: 100dvh; } .player > * { min-width: 0; min-height: 0; }
+  .head { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 0 20px 0 12px; border-bottom: 1px solid var(--line); }
+  .head .home { font-weight: var(--fw-strong); min-width: 0; } .head .far { margin-left: auto; display: flex; align-items: center; gap: 12px; flex: none; } .head progress { width: 120px; }
+  .text .ui-choice { line-height: 20px; }
+  .side .due { position: sticky; top: 0; z-index: 1; background: var(--bg); } .side .due:hover { background: color-mix(in oklab, var(--text) 5%, var(--bg)); }
+  .side { border-right: 1px solid var(--line); background: var(--bg); overflow-y: auto; }
+  .due { display: block; width: 100%; padding: 14px 20px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .due:hover { background: var(--wash-1); } .due span, .due b { display: block; } .due b { font-weight: var(--fw-strong); }
+  .due:focus-visible, .it:focus-visible { outline-offset: -2px; }
+  .outline { padding-bottom: 24px; } .outline details { border-bottom: 1px solid var(--line); } .outline details[open] { padding-bottom: 8px; } .outline summary { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 44px; padding: 8px 20px; font-weight: var(--fw-strong); cursor: pointer; list-style: none; } .outline summary::-webkit-details-marker { display: none; } .outline summary:hover { background: var(--wash-1); } .outline summary:focus-visible { outline-offset: -2px; } .outline summary .ui-icon { width: 16px; height: 16px; justify-self: center; color: var(--text-muted); } .outline details[open] summary .ui-icon { transform: rotate(90deg); } .outline summary span { font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
+  .outline ol { list-style: none; margin: 0; padding: 0; }
+  .it { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; width: 100%; padding: 7px 20px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .it:hover { background: var(--wash-1); } .it[aria-current] { background: var(--wash-accent); box-shadow: inset 2px 0 var(--accent); } .it[aria-current] b { font-weight: var(--fw-strong); }
+  .it b, .it small { display: block; } .it b { font-weight: var(--fw-regular); line-height: 20px; } .it small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .it small.is-late { color: var(--bad); } .it .ui-icon { margin-top: 2px; width: 16px; height: 16px; color: var(--text-muted); justify-self: center; } .it.is-done .ui-icon { color: var(--good); }
+  .body { display: flex; flex-direction: column; } .scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 40px 40px 56px; } .read { max-width: 680px; margin: 0 auto; }
+  .read h1 { margin: 0; font-size: 28px; line-height: 36px; letter-spacing: -.015em; font-weight: var(--fw-strong); } .read h1:focus { outline: none; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; margin: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); }
+  .lead { margin: 10px 0 0; font-size: 17px; line-height: 27px; color: var(--text-muted); }
+  .text { font-size: 16px; line-height: 27px; margin-top: 28px; } .text h2 { margin: 32px 0 8px; font-size: 19px; line-height: 27px; font-weight: var(--fw-strong); } .text p { margin: 0 0 16px; } .text ul, .text ol { margin: 0 0 16px; padding-left: 22px; } .text li { margin-bottom: 6px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 24px; } .two > div { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); } .two h3 { display: flex; gap: 6px; align-items: center; margin: 0 0 6px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); } .two p { margin: 0; font-size: 15px; line-height: 24px; } .two .ui-icon { width: 16px; height: 16px; } .no .ui-icon { color: var(--bad); } .yes .ui-icon { color: var(--good); }
+  .box { margin-top: 32px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .box > h2 { margin: 0 0 4px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .box > p { margin: 0 0 12px; }
+  .pick { border: 0; margin: 0; padding: 0; min-width: 0; } .pick legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-medium); } .pick .ui-choice { padding-block: 8px; } .pick + .pick { margin-top: 28px; }
+  .say { display: flex; gap: 8px; margin: 8px 0 0; } .say .ui-icon { flex: none; margin-top: 2px; width: 16px; height: 16px; } .say.is-yes .ui-icon { color: var(--good); } .say.is-no .ui-icon { color: var(--bad); }
+  .film { position: relative; margin-top: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .slide { aspect-ratio: 16 / 9; display: grid; place-items: center; padding: 24px; background: var(--surface-2); text-align: center; font-size: clamp(18px, 3vw, 28px); line-height: 1.35; font-weight: var(--fw-strong); text-wrap: balance; } .film__bar { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-top: 1px solid var(--line); } .film__bar progress { flex: 1; min-width: 0; }
+  .crit { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .crit li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); } .crit small { grid-column: 1 / -1; font-size: var(--fs-14); line-height: 21px; color: var(--text-muted); }
+  .part { margin-top: 28px; } .part > h2 { margin: 0 0 8px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; } .part > h2 small { font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); }
+  .mine { white-space: pre-line; padding: 20px 24px; border: 1px solid var(--line); border-radius: var(--r-lg); line-height: 23px; }
+  .tip { display: flex; gap: 12px; margin-top: 20px; padding: 14px 16px; border-radius: var(--r-lg); background: var(--wash-accent); } .tip p { margin: 0; } .tip .ui-icon { flex: none; color: var(--accent); }
+  #draft { min-height: 240px; font-size: 15px; line-height: 24px; } .under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 6px 0 0; font-size: var(--fs-13); color: var(--text-muted); }
+  .note { margin: 0 0 28px; } .asked { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .foot { flex: none; display: flex; align-items: center; gap: 8px; padding: 12px 40px; border-top: 1px solid var(--line); background: var(--surface); } .foot .sp { flex: 1; } .foot .toc { display: none; }
+  .big { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .big small { font-size: var(--fs-16); font-weight: var(--fw-regular); color: var(--text-muted); letter-spacing: 0; }
+  @media (max-width: 860px) {
+    .player { grid-template: 56px minmax(0, 1fr) / minmax(0, 1fr); } .side { display: none; } .head { padding: 0 16px 0 4px; } .head progress { display: none; }
+    .scroll { padding: 20px 16px 32px; } .read h1 { font-size: 24px; line-height: 31px; } .two { grid-template-columns: minmax(0, 1fr); gap: 12px; } .box { padding: 16px; } .mine { padding: 16px; }
+    .foot { padding: 10px 12px; } .foot .toc { display: inline-flex; } .foot .prev, .foot .sp { display: none; } .foot .go { flex: 1; min-width: 0; } .foot .go span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #toc .ui-dialog__body { padding: 0; } #toc .it { padding-block: 11px; }
+  }
+</style>
+</head>
+<body>
+<div class="player">
+  <header class="head">
+    <a class="ui-btn ui-btn--ghost ui-btn--icon" href="#course" aria-label="Back to the course page"><i data-ui-icon="chevron-left"></i></a>
+    <span class="home ui-truncate">Business writing</span>
+    <span class="far"><progress class="ui-progress" id="bar" max="16" value="10" aria-label="Lessons done"></progress><span class="ui-small ui-num" id="far"></span><span class="ui-avatar ui-avatar--sm ui-avatar--4" role="img" aria-label="Maya Lindqvist, you">ML</span></span>
+  </header>
+  <aside class="side" id="side" aria-label="Course outline"></aside>
+  <main class="body">
+    <div class="scroll" id="scroll" tabindex="0" role="region" aria-label="Lesson"><article class="read" id="read"></article></div>
+    <div class="foot" id="foot" data-ui-foot></div>
+  </main>
+</div>
+<dialog class="ui-dialog ui-dialog--sheet" id="toc" aria-label="Course outline"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Course outline</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="toc-in"></div></dialog>
+<div class="ui-popover ui-popover--sheet" id="ask" popover aria-label="Ask Helen"><div class="ui-stack ui-stack--sm"><div class="ui-field"><label class="ui-label" for="q">Your question to Helen</label><textarea class="ui-textarea" id="q" rows="4" aria-describedby="q-h"></textarea><p class="ui-help" id="q-h">She sees which lesson it is about, and usually answers within a day.</p></div><div><button class="ui-btn ui-btn--primary" id="q-send">Send question</button></div></div></div>
+<dialog class="ui-dialog" id="handin"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Hand in your report?</h2></div><div class="ui-dialog__body"><p id="handin-t"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep writing</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Hand in</button></div></dialog>
+<script>
+  // Marlow Street College, evening classes. Business writing, online, 22 people, teacher Helen Marsh.
+  // Every page of this type shows the same course on Monday 28 December 2026 at 10:40 am. This one is seen by Maya, a student.
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], el = (id) => document.getElementById(id);
+  const { icon, escape: esc } = ui, st = ui.state;
+  const KIND = { read: ['file', 'Reading'], film: ['video', 'Video'], quiz: ['list-check', 'Quiz'], test: ['clock', 'Test'], work: ['edit', 'Assignment'] };
+  const T = (n, title, kind, min, s, more = {}) => ({ n, title, kind, min, s, ...more });
+  // s: done, open, waiting (handed in, no mark yet), marked, late
+  const COURSE = [
+    ['Plain words', [T(1, 'Short sentences', 'film', 6, 'done'), T(2, 'Words people know', 'read', 5, 'done'), T(3, 'Quiz: plain words', 'quiz', 8, 'marked', { mark: '8 of 10' })]],
+    ['Emails that get an answer', [T(4, 'One email, one question', 'read', 6, 'done'), T(5, 'Subject lines people open', 'film', 5, 'done'), T(6, 'Ask for a quote', 'work', 40, 'marked', { mark: '16 of 20' })]],
+    ['Difficult messages', [T(7, 'Say no and stay kind', 'read', 7, 'done'), T(8, 'What an angry customer needs', 'read', 8, 'done'), T(9, 'Mid-course test', 'test', 30, 'waiting'), T(10, 'Answer a complaint', 'work', 45, 'waiting')]],
+    ['Short reports', [T(11, 'Start with the result', 'read', 8, 'open'), T(12, 'Put figures in a table', 'film', 5, 'open'), T(13, 'Quiz: short reports', 'quiz', 10, 'open', { due: 'Sun 3 Jan' }), T(14, 'One-page report', 'work', 60, 'open', { due: 'Sun 10 Jan' })]],
+    ['Check and send', [T(15, 'Read it as a stranger', 'read', 5, 'open'), T(16, 'A check list before you send', 'read', 4, 'open')]]];
+  const ALL = COURSE.flatMap((m) => m[1]), item = (n) => ALL[n - 1];
+  if (st === 'behind') { for (const n of [7, 8]) item(n).s = 'open'; Object.assign(item(9), { s: 'late', due: 'Thu 17 Dec' }); Object.assign(item(10), { s: 'late', due: 'Sun 20 Dec' }); }
+  let now = { quiz: 13, 'quiz-result': 13, assignment: 14, 'waiting-for-marks': 10, feedback: 6, behind: 7 }[st] ?? 11;
+  const isDone = (t) => ['done', 'waiting', 'marked'].includes(t.s);
+  const asked = {}; // questions to the teacher, by lesson
+  asked[8] = [['Is it all right to say sorry when it was not our fault?', 'Yes. Say sorry for the trouble it caused, not for a mistake you did not make.']];
+
+  const LESSONS = {
+    1: ['After this lesson you can cut a long sentence in two without losing anything.', 'Full stops are free. Use more of them.', '<p>Most long sentences are two or three short ones, tied together with “and”, “which” or “as well as”. Cut them there. Then read the result aloud: where you run out of breath, there is one more to cut.</p><p>Aim for about 15 words. One long sentence between short ones is fine.</p>'],
+    2: ['After this lesson you can swap office words for words people say.', '', '<p>Nobody says “we are in receipt of your correspondence”. They say “we got your letter”. If you would not say it across a table, do not write it.</p><h2>Swaps that always work</h2><ul><li>“Prior to” becomes “before”.</li><li>“In the event that” becomes “if”.</li><li>“Commence” becomes “start”.</li></ul>'],
+    4: ['After this lesson your emails ask for one thing, and get it.', '', '<p>An email with three questions gets an answer to one of them, usually the easiest. Send one question, and say by when you need the answer.</p><p>If you must ask more, number the questions. People then answer by number.</p>'],
+    5: ['After this lesson you can write a subject line that says what you need.', '“Invoice 2046: please confirm by Friday”', '<p>The subject line decides when your email is read. Name the thing and the action: “Invoice 2046: please confirm by Friday”. “Question” or “Hello” say nothing.</p>'],
+    7: ['After this lesson you can turn something down and keep the customer.', '', '<p>Say no in the first two lines. A long run-up makes people hope, and then the no hurts more.</p><h2>No, because, instead</h2><ol><li>Say no in plain words: “We cannot take the desk back after 90 days.”</li><li>Give one reason, not four.</li><li>Offer what you can do: “We can send you a new top at cost price.”</li></ol><p>End there. Do not say sorry a second time.</p>'],
+    8: ['After this lesson you can calm an angry message in five lines.', '', '<p>Somebody who complains wants three things: to be heard, to know what happens now, and to know when. Give them in that order.</p><h2>The five lines</h2><ol><li>Say what went wrong, in their words.</li><li>Say sorry for it once.</li><li>Say what you will do.</li><li>Say on which day.</li><li>Give a name and a way to reach you.</li></ol>'],
+    11: ['After this lesson you can write a first line that a busy reader can act on.', '', `<p>Most people read the first two lines of a report and then decide whether to go on. So the first line has to carry the answer: what you found, and what should happen now.</p><h2>Put the answer before the work</h2><p>We tend to write in the order in which we did things: what we were asked, what we looked at and, at the very end, what we found. The reader needs it the other way round.</p><div class="two"><div class="no"><h3>${icon('x')}In the order of the work</h3><p>In November we were asked to look at delivery times. We compared three couriers over four weeks and spoke to the warehouse.</p></div><div class="yes"><h3>${icon('check')}In the order of the reader</h3><p>Change to the second courier from 1 February. It takes two days instead of four and costs $310 less a month.</p></div></div><h2>Three questions the first line answers</h2><ul><li>What is the result?</li><li>What should the reader do?</li><li>By when?</li></ul><p>If one of them has no answer yet, say so. “We need two more weeks” is a result too.</p>`],
+    12: ['After this lesson you know when a table beats a paragraph.', 'Three figures or more: make a table', '<p>Two figures fit in a sentence. From three on, the eye wants a table. Put what you compare in the rows, and what you compare it by in the columns.</p><p>Give the row that matters most the first place, not the alphabet.</p>'],
+    15: ['After this lesson you find your own mistakes before others do.', '', '<p>Wait an hour, or a night. Then read your text as somebody who knows nothing about it: a new colleague, or the customer’s partner.</p><p>Read it aloud. Where you stumble, the reader stumbles too.</p>'],
+    16: ['After this lesson you have a list to go through before you press Send.', '', '<ul><li>Is the result in the first line?</li><li>Does everybody know what to do, and by when?</li><li>Are names, dates and amounts right?</li><li>Is what you attached really attached?</li></ul>'] };
+  const QUIZ = [
+    ['Which first line fits a report about late deliveries?', ['We were asked to look into late deliveries.', 'One delivery in five is late, and changing courier would halve that.', 'Deliveries are important to our customers.'], 1, 'It gives the result and what to do about it.', 11],
+    ['Where do you describe how you worked?', ['After the result', 'In the first line', 'In the subject line'], 0, 'People who trust the result often skip the method.', 11],
+    ['You compare four couriers by price and speed. What helps most?', ['A longer paragraph', 'A table with four rows', 'One chart per courier'], 1, 'Four things and two figures each: that is a small table.', 12],
+    ['Which heading tells you most?', ['Results', 'Costs fall by $310 a month', 'Further information'], 1, 'A heading that is a finding can be read on its own.', 11],
+    ['The result is bad news. Where does it go?', ['At the end, after the reasons', 'In an attachment', 'In the first line, as always'], 2, 'Bad news that is hidden looks worse when it is found.', 11]];
+  const answers = {}; let quizDone = false, tries = 2, tried = null;
+  if (st === 'quiz') Object.assign(answers, { 0: 1, 1: 0 });
+  if (st === 'quiz-result') { Object.assign(answers, { 0: 1, 1: 0, 2: 1, 3: 0, 4: 2 }); quizDone = true; tries = 1; item(13).s = 'marked'; item(13).mark = '8 of 10'; for (const n of [11, 12]) item(n).s = 'done'; }
+  if (['quiz', 'assignment'].includes(st)) for (const n of [11, 12]) item(n).s = 'done';
+  if (st === 'assignment') item(14).draft = 'Move the Thursday class to the large room from 14 January.\n\nThe small room holds 16 people, and 22 have signed up. On three of the last four Thursdays people stood at the back. The large room is free on Thursdays until June.', item(14).saved = '10:31 am';
+  const CRITERIA = [['Does the job', 'The reader knows what to do after the first two lines.'], ['Tone', 'Polite and direct, nothing stiff.'], ['Order', 'The most important thing comes first.'], ['Spelling and grammar', 'Clean enough to send.'], ['Fits on a page', 'No more than 250 words, one table at most.']];
+
+  const mark = (t) => { const [ic, w] = t.s === 'waiting' ? ['clock', 'Handed in'] : isDone(t) ? ['check-circle', 'Done'] : t.s === 'late' ? ['alert', 'Late'] : [KIND[t.kind][0], 'Not done']; return `${icon(ic)}<span class="ui-sr">${w}. </span>`; };
+  const sub = (t) => t.s === 'marked' ? t.mark : t.s === 'waiting' ? (t.handed ? 'Handed in today' : 'Handed in, marks on Wed 30 Dec') : t.s === 'late' ? `Late, was due ${t.due}` : `${KIND[t.kind][1]}, ${t.due ? `due ${t.due}` : `${t.min} min`}`;
+  // finished parts are folded; the part with the open lesson is always unfolded
+  const unfolded = new Set();
+  function drawOutline() {
+    const part = COURSE.findIndex((m) => m[1].some((t) => t.n === now)); if (part !== drawOutline.part) { unfolded.add(part); drawOutline.part = part; }
+    const next = ALL.find((t) => t.due && !isDone(t) && t.kind !== 'test');
+    const html = `${next ? `<button class="due" data-n="${next.n}"><span class="ui-small ui-muted">Due next</span><b>${next.title}</b><span class="ui-small ${next.s === 'late' ? 'is-late' : 'ui-muted'}" ${next.s === 'late' ? 'style="color:var(--bad)"' : ''}>${next.s === 'late' ? `Late, was due ${next.due}` : `${next.due}, 11:59 pm`}</span></button>` : ''}
+      <nav class="outline" aria-label="Lessons">${COURSE.map(([name, list], i) => `<details data-m="${i}" ${unfolded.has(i) ? 'open' : ''}><summary>${icon('chevron-right')}${name}<span>${list.filter(isDone).length} of ${list.length}</span></summary><ol>${list.map((t) => `<li><button class="it ${isDone(t) ? 'is-done' : ''}" data-n="${t.n}" ${t.n === now ? 'aria-current="page"' : ''}><span>${mark(t)}</span><span><b>${t.n}. ${t.title}</b><small class="${t.s === 'late' ? 'is-late' : ''}">${sub(t)}</small></span></button></li>`).join('')}</ol></details>`).join('')}</nav>`;
+    el('side').innerHTML = html; el('toc-in').innerHTML = html;
+    const done = ALL.filter(isDone).length; el('bar').value = done; el('far').textContent = `${done} of 16 done`;
+  }
+  const head = (t, lead) => `<p class="meta"><span>${KIND[t.kind][1]}, ${t.min} min</span>${t.s === 'done' ? '<button class="ui-link" data-a="undone">Done. Mark as not done</button>' : ''}<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-popover="ask" style="margin:-4px -8px -4px auto">${icon('chat', 'sm')}Ask Helen</button></p><h1 id="h" tabindex="-1">${t.title}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}`;
+  const questions = (t) => asked[t.n] ? `<section class="asked"><h2 class="ui-small ui-strong" style="margin:0 0 12px">Your ${asked[t.n].length > 1 ? 'questions' : 'question'} to Helen</h2>${asked[t.n].map(([q, a]) => `<div class="ui-comment"><span class="ui-avatar ui-avatar--4" aria-hidden="true">ML</span><div class="ui-comment__head"><b>You</b></div><p class="ui-comment__body">${esc(q)}</p></div>${a ? `<div class="ui-comment"><span class="ui-avatar ui-avatar--2" aria-hidden="true">HM</span><div class="ui-comment__head"><b>Helen Marsh</b></div><p class="ui-comment__body">${a}</p></div>` : '<p class="ui-small ui-muted" style="margin:8px 0 0">Sent. The answer comes here and by email.</p>'}`).join('')}</section>` : '';
+  function lesson(t) {
+    const [lead, slide, text] = LESSONS[t.n], behind = st === 'behind' && t.n === 7;
+    return (behind ? `<div class="ui-alert ui-alert--warn note"><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">You are about a week behind</p><p>Two lessons of 15 minutes, then “Answer a complaint”, which still counts until Sunday 10 January, with one point off for each day late. Start with this lesson.</p></div><button class="ui-btn ui-btn--sm" data-ui-popover="ask" data-fill="Can I have more time for “Answer a complaint”? I need until ">Ask for more time</button></div>` : '')
+      + head(t, lead) + (t.kind === 'film' ? `<div class="film"><div class="slide">${slide}</div><div class="film__bar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-a="play" aria-label="Play">${icon('play')}</button><progress class="ui-progress" id="film" max="${t.min * 60}" value="0" aria-label="Played"></progress><span class="ui-small ui-num ui-muted" id="film-t">0:00 of ${t.min}:00</span></div></div>` : '')
+      + `<div class="text">${t.kind === 'film' ? '<h2 style="margin-top:0">In short</h2>' : ''}${text}</div>`
+      + (t.n === 11 ? `<section class="box" id="try"><h2>Try it</h2><fieldset class="pick"><legend>You looked at the phone bill for the office. Which first line is best?</legend>${['The phone bill was checked for the period from July to November.', 'We pay $84 a month for three lines nobody uses. Please agree to cancel them by Friday.', 'There are several findings about the phone bill, set out below.'].map((o, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="try" value="${i}"><span>${o}</span></label>`).join('')}</fieldset><div id="try-say" role="status"></div></section>` : '') + questions(t);
+  }
+  function quiz(t) {
+    if (t.n === 3) return head(t) + `<p class="big" style="margin:16px 0 0">8 <small>of 10. Your better try counts, and it was the second one.</small></p><div class="part"><h2>Look at this once more</h2><p style="margin:0"><button class="ui-link" data-n="2">2. Words people know</button>, for the one question you missed.</p></div>`;
+    const right = QUIZ.filter((q, i) => answers[i] === q[2]).length;
+    const top = quizDone ? `<p class="big" style="margin:16px 0 0">${right * 2} <small>of 10. ${right === 5 ? 'Everything right.' : tries ? 'You can try once more until Sun 3 Jan. The better try counts.' : 'This was your second try. The better one counts.'}</small></p>${tries && right < 5 ? '<p style="margin:12px 0 0"><button class="ui-btn" data-a="again">Try again</button></p>' : ''}` : `<p class="lead">5 questions, no clock. ${tries === 2 ? 'You have two tries' : 'This is your second try'}, and the better one counts. Due Sunday 3 January.</p>`;
+    return head(t) + top + `<form class="text" id="quiz" style="font-size:15px;line-height:24px">${QUIZ.map(([q, opts, ok, why, from], i) => `<fieldset class="pick" id="q${i}" ${quizDone ? 'disabled' : ''}><legend>${i + 1}. ${q}</legend>${opts.map((o, k) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="a${i}" value="${k}" ${answers[i] === k ? 'checked' : ''}><span>${o}${quizDone && k === ok && answers[i] !== ok ? ' <b>(right answer)</b>' : ''}</span></label>`).join('')}</fieldset>${quizDone ? `<p class="say ${answers[i] === ok ? 'is-yes' : 'is-no'}" style="margin-bottom:28px">${icon(answers[i] === ok ? 'check' : 'x')}<span>${answers[i] === ok ? 'Right.' : 'Not right.'} ${why}${answers[i] === ok ? '' : ` <button type="button" class="ui-link" data-n="${from}">Read “${item(from).title}” again</button>`}</span></p>` : ''}`).join('')}</form>` + questions(t);
+  }
+  const LETTER = 'Dear Ms Field,\n\nYour desk came nine days late, and one leg was scratched. I am sorry about both.\n\nA new leg leaves us today and is with you on Wednesday. You can change it with the key in the bag, and it takes about five minutes. If you would rather have somebody do it for you, call me and I will send a fitter on Friday.\n\nI have also returned the delivery fee of $45 to your card.\n\nMaya Lindqvist\n(03) 5550 0161';
+  const words = (s) => (s.trim().match(/\S+/g) || []).length;
+  function work(t) {
+    if (t.n === 6) return head(t) + `<p class="big" style="margin:16px 0 0">16 <small>of 20. Marked by Helen on Mon 14 Dec.</small></p>
+      <div class="tip">${icon('bulb')}<p><b>For next time</b><br>Say what you need, and by when, in the first two lines. I had to look for the date.</p></div>
+      <div class="part"><h2>How the mark was made</h2><ul class="crit"><li><b>Does the job</b><span class="ui-num">4 of 5</span><small>Everything the supplier needs is there: size, colour, how many.</small></li><li><b>Tone</b><span class="ui-num">5 of 5</span><small>Friendly and short. Just right.</small></li><li><b>Order</b><span class="ui-num">3 of 5</span><small>The date by which you need the quote stands in the last line.</small></li><li><b>Spelling and grammar</b><span class="ui-num">4 of 5</span><small>“Quote” is the noun you want, not “quotation of price”.</small></li></ul></div>` + questions(t);
+    if (t.handed) return head(t) + `<div class="ui-alert ui-alert--good" style="margin-top:20px"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Handed in today at ${t.handed}</p><p>You can take it back and change it until Sunday 10 January, 11:59 pm.</p></div><button class="ui-btn ui-btn--sm" data-a="back">Take it back</button></div><div class="part"><h2>What you handed in <small>${words(t.draft)} words</small></h2><div class="mine">${esc(t.draft)}</div></div>` + questions(t);
+    if (t.s === 'waiting' && t.n === 10) return head(t) + `<div class="ui-alert ui-alert--info" style="margin-top:20px"><i data-ui-icon="clock"></i><div class="ui-alert__body"><p class="ui-alert__title">Handed in on Sat 19 Dec, 4:12 pm. No mark yet</p><p>Helen gives everybody their marks at the same time, on Wednesday 30 December. You get an email.</p></div></div><div class="part"><h2>What you handed in <small>${words(LETTER)} words</small></h2><div class="mine">${esc(LETTER)}</div></div>` + questions(t);
+    if (t.kind === 'test') return head(t) + (t.s === 'late' ? `<p class="lead">You missed the test on Thursday 17 December. It can be taken once more on Thursday 7 January, 6:30 pm.</p>` : `<div class="ui-alert ui-alert--info" style="margin-top:20px"><i data-ui-icon="clock"></i><div class="ui-alert__body"><p class="ui-alert__title">Handed in on Thu 17 Dec, 7:04 pm. No mark yet</p><p>Everybody gets their marks on Wednesday 30 December, with the questions and your answers.</p></div></div>`) + questions(t);
+    const late = t.n === 10, task = late ? 'Rosa Field bought a desk. It came nine days late, and one leg is scratched. Answer her in no more than 150 words.' : 'Your office has a problem that costs money or time. Write one page to the person who can decide: what you found, what should happen and by when.';
+    return head(t, task) + `<div class="tip">${icon('bulb')}<p><b>From Helen’s last feedback</b><br>Say what you need, and by when, in the first two lines. <button class="ui-link" data-n="6">Ask for a quote, 16 of 20</button></p></div>
+      <div class="part"><h2><label for="draft">Your ${late ? 'answer' : 'report'}</label></h2><textarea class="ui-textarea" id="draft" aria-describedby="under">${esc(t.draft ?? '')}</textarea><p class="under" id="under"><span id="saved"></span><span class="ui-num" id="count"></span></p><p class="ui-error" id="draft-e" hidden></p></div>
+      <details class="part" open><summary class="ui-strong" style="cursor:pointer;margin-bottom:8px">What counts, 5 points each</summary><ul class="crit">${CRITERIA.slice(0, late ? 4 : 5).map(([a, b]) => `<li><b>${a}</b><span></span><small>${b}</small></li>`).join('')}</ul></details>` + questions(t);
+  }
+  const limit = () => now === 10 ? 150 : 250;
+  function counts() { const t = item(now), n = words(t.draft ?? ''); el('count').textContent = `${n} of ${limit()} words`; el('count').style.color = n > limit() ? 'var(--bad)' : ''; el('saved').textContent = t.saved ? `Saved ${t.saved}` : 'Saved as you write'; }
+  function drawFoot() {
+    const t = item(now), next = item(now + 1); let go = '';
+    if (!isDone(t) && t.kind === 'quiz') go = `<button class="ui-btn ui-btn--primary go" data-a="hand-quiz"><span>Hand in the quiz</span></button>`;
+    else if (!isDone(t) && t.kind === 'work') go = `<button class="ui-btn ui-btn--primary go" data-a="hand"><span>Hand in</span></button>`;
+    else if (!isDone(t) && t.kind !== 'test') go = `<button class="ui-btn ui-btn--primary go" data-a="done"><span>${next ? 'Done, next lesson' : 'Done'}</span>${next ? icon('arrow-right') : ''}</button>`;
+    else if (next) go = `<button class="ui-btn ui-btn--primary go" data-n="${next.n}"><span>Next: ${next.title}</span>${icon('arrow-right')}</button>`;
+    el('foot').innerHTML = `<button class="ui-btn toc" data-ui-dialog="toc">${icon('list')}Outline</button>${now > 1 ? `<button class="ui-btn ui-btn--ghost prev" data-n="${now - 1}">${icon('arrow-left')}Back to ${now - 1}</button>` : ''}<span class="sp"></span>${go}`;
+  }
+  let timer;
+  function draw(focus) {
+    clearInterval(timer); const t = item(now); drawOutline(); drawFoot();
+    el('read').innerHTML = t.kind === 'quiz' ? quiz(t) : t.kind === 'read' || t.kind === 'film' ? lesson(t) : work(t);
+    ui.enhance(el('read')); if (el('draft')) counts();
+    if (focus) { el('scroll').scrollTop = 0; el('h').focus({ preventScroll: true }); }
+    $('#side [aria-current]')?.scrollIntoView({ block: 'nearest' });
+  }
+  function go(n) { now = n; if (el('toc').open) ui.close('toc'); draw(true); }
+  const clock = () => '10:42 am';
+  const ACTS = {
+    done() { const t = item(now); t.s = 'done'; if (now < 16) go(now + 1); else { draw(); ui.toast('That was the last lesson'); } },
+    undone() { item(now).s = 'open'; draw(); $('[data-a="done"]').focus(); },
+    play(b) { const p = el('film'), t = item(now); if (timer) { clearInterval(timer); timer = 0; b.innerHTML = icon('play'); b.setAttribute('aria-label', 'Play'); return; } b.innerHTML = icon('pause'); b.setAttribute('aria-label', 'Pause'); timer = setInterval(() => { p.value += 1; const v = Math.floor(p.value); el('film-t').textContent = `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')} of ${t.min}:00`; if (p.value >= p.max) clearInterval(timer); }, 1000); },
+    'hand-quiz'() {
+      const open = QUIZ.map((_, i) => i).filter((i) => answers[i] == null); $$('.miss').forEach((m) => m.remove());
+      if (open.length) { for (const i of open) el(`q${i}`).insertAdjacentHTML('beforeend', `<p class="ui-error miss">${icon('alert', 'sm')}<span>Pick an answer</span></p>`); $(`#q${open[0]} input`).focus(); el(`q${open[0]}`).scrollIntoView({ block: 'center' }); ui.say(`${open.length} questions have no answer yet`); return; }
+      quizDone = true; tries--; const t = item(now), p = QUIZ.filter((q, i) => answers[i] === q[2]).length * 2; tried = Math.max(tried ?? 0, p); t.s = 'marked'; t.mark = `${tried} of 10`; draw(true); },
+    again() { quizDone = false; for (const k in answers) delete answers[k]; item(now).s = 'open'; draw(true); },
+    hand() { const e = el('draft-e'), n = words(item(now).draft ?? ''); if (!n || n > limit()) { e.hidden = false; e.innerHTML = `${icon('alert', 'sm')}<span>${n ? `Take out ${n - limit()} words. The limit is ${limit()}.` : 'Write something first.'}</span>`; el('draft').setAttribute('aria-invalid', 'true'); el('draft').focus(); return; } el('handin-t').textContent = `${n} words, for Helen Marsh. You can take it back until Sunday 10 January, 11:59 pm.`; ui.open('handin'); },
+    back() { const t = item(now); t.s = t.was; delete t.handed; draw(); el('draft').focus(); ui.toast('Your text is back. Hand it in again when it is ready.'); } };
+  el('handin').addEventListener('close', () => { if (el('handin').returnValue !== 'yes') return; const t = item(now); t.was = t.s; t.s = 'waiting'; t.handed = clock(); draw(true); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-n], [data-a], [data-fill]'); if (!b) return; if (b.dataset.fill) { if (!el('q').value) el('q').value = b.dataset.fill; } else if (b.dataset.n) go(+b.dataset.n); else ACTS[b.dataset.a](b); });
+  document.addEventListener('change', (e) => {
+    if (e.target.name === 'try') { const ok = e.target.value === '1'; el('try-say').innerHTML = `<p class="say ${ok ? 'is-yes' : 'is-no'}">${icon(ok ? 'check' : 'x')}<span>${ok ? 'Yes. The result, what to do, and by when, in two sentences.' : 'This says what you did, not what you found. Look for the line you could act on.'}</span></p>`; }
+    if (/^a\d$/.test(e.target.name)) { answers[e.target.name.slice(1)] = +e.target.value; $('.miss', e.target.closest('fieldset'))?.remove(); } });
+  document.addEventListener('input', (e) => { if (e.target.id !== 'draft') return; item(now).draft = e.target.value; item(now).saved = clock(); counts(); el('draft-e').hidden = true; el('draft').removeAttribute('aria-invalid'); });
+  document.addEventListener('toggle', (e) => { const m = e.target.dataset?.m; if (m != null) unfolded[e.target.open ? 'add' : 'delete'](+m); }, true);
+  document.addEventListener('submit', (e) => e.preventDefault());
+  el('q-send').onclick = () => { const v = el('q').value.trim(); if (!v) return el('q').focus(); (asked[now] ??= []).push([v, '']); el('q').value = ''; ui.hide(el('ask')); draw(); ui.toast('Sent to Helen'); };
+  draw();
+</script>
+</body>
+</html>

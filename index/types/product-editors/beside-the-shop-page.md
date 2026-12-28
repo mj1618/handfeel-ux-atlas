@@ -4,7 +4,7 @@
 The form on the left, the shop page on the right. It changes while you type.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Small shops and brands where one person writes, crops pictures and cares how the page looks.
 - Avoid when: Stock and price work, very many versions, or shops where a feed fills the page.
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Switch to the list to see whether the name fits
 3. Move the middle point until the picture is right everywhere
 4. Compare with the shop as it is now
-5. Publish
+5. Save. Shoppers see it at once
 
 ## Behaviour
 
@@ -48,7 +48,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Arrow keys move the middle point, with Shift in larger steps
+- Arrow keys move the middle point, with Shift four times as far
 - Arrow keys change the view in the switch
 - The preview is one stop in the tab order after the form
 
@@ -60,7 +60,7 @@ Two tabs, Edit and Preview, with the same page behind both. Save stays at the bo
 
 - The preview is a named region, so it can be skipped
 - Pressing a part of the preview is a shortcut. The fields do the same without it
-- Notes about cut text are written, not only shown
+- Notes about cut text are written, and read out only when they change
 
 ## Wording
 
@@ -80,3 +80,12 @@ Two tabs, Edit and Preview, with the same page behind both. Save stays at the bo
 - [Two-column product editor](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/page-with-side-facts.md): What shoppers see on the left. Status, places to sell and grouping on the right.
 - [Invoice form with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors/form-beside-the-paper.md) in Invoice editors: Fill in a short form on the left and watch the finished invoice on the right.
 - [Choose by placement and size](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/choose-by-placement.md) in Media library pages: First say where the picture will go; then see only those that fit, as they will be cut.
+
+## Tested by agents, not by people
+
+- Feel: Reassuring. You see the cut name and the cropped picture at once, and "Not in the shop yet" takes the fear out of trying.
+- Reached 6 of 10 goals, 1.4 presses on average, ease 4.3 of 7
+- Easy: The only option that shows the product on a phone, one press away; The point in the picture decides what stays in view, and every frame follows; Compares with the shop as it is now without leaving the form
+- Hard: The form has room for five fields, so it needs a page for the rest; The change in the preview is far from the field you type in
+- Still open: No sizes, colours or stock: use it as a mode of the product page, not instead of it
+- Verdict: ship-with-caveats

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade by question</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, li { overflow-wrap: anywhere; }
+  .desk { display: grid; grid-template: auto minmax(0, 1fr) / 280px minmax(0, 1fr); height: 100dvh; } .desk > * { min-width: 0; min-height: 0; }
+  .head { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 20px 8px 12px; border-bottom: 1px solid var(--line); } .head h1 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .head p { margin: 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .head > div { min-width: 0; flex: 1; }
+  .qs { border-right: 1px solid var(--line); background: var(--bg); overflow-y: auto; } .qs ol { list-style: none; margin: 0; padding: 0; }
+  .q { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px 8px; width: 100%; padding: 12px 20px 12px 16px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .q:hover { background: var(--wash-1); } .q[aria-current] { background: var(--wash-accent); box-shadow: inset 2px 0 var(--accent); } .q:focus-visible { outline-offset: -2px; } .q b { font-weight: var(--fw-medium); } .q[aria-current] b { font-weight: var(--fw-strong); } .q small { grid-column: 2; font-size: var(--fs-13); color: var(--text-muted); display: flex; align-items: center; gap: 4px; } .q small .ui-icon { width: 16px; height: 16px; color: var(--good); }
+  .main { display: flex; flex-direction: column; } .scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 28px 32px 40px; } .in { max-width: 860px; margin: 0 auto; }
+  .ask h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.01em; font-weight: var(--fw-strong); } .ask h2:focus { outline: none; } .ask .n { margin: 0 0 2px; font-size: var(--fs-13); color: var(--text-muted); } .model { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; margin: 14px 0 0; } .model dt { color: var(--text-muted); } .model dd { margin: 0; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 28px 0 10px; } .bar h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .bar p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .g { border: 1px solid var(--line); border-radius: var(--r-lg); margin-bottom: 12px; } .g.is-next { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .g__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px; align-items: center; padding: 14px 16px; }
+  .g__what p { margin: 0; } .g__what p[id] { font-size: 16px; line-height: 24px; } .g__what .acts { display: flex; flex-wrap: wrap; gap: 0 4px; margin: 4px 0 -4px -8px; } .g__what .ui-btn .ui-icon { transition: transform var(--dur-1); } .g__what .ui-btn[aria-expanded="true"] .ui-icon { transform: rotate(90deg); }
+  .pts { display: flex; border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; } .pt { position: relative; display: grid; place-items: center; min-width: 44px; height: 40px; padding: 0 8px; border-left: 1px solid var(--line); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; cursor: pointer; } .pt:first-child { border-left: 0; } .pt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .pt:hover { background: var(--wash-1); } .pt:has(:checked) { background: var(--primary); color: var(--on-primary); } .pt:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -4px; } .pt:has(:checked:focus-visible) { outline-color: var(--on-primary); }
+  .g ul { list-style: none; margin: 0; padding: 0 16px 4px; } .g li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; min-height: 44px; padding: 6px 0; border-top: 1px solid var(--line); } .g li p { margin: 0; } .g li p small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .g__say { padding: 0 16px 14px; } .g__say:empty { display: none; } .g__say p { margin: 0; display: flex; gap: 8px; align-items: center; font-size: var(--fs-13); color: var(--text-muted); } .g__say p > span { min-width: 0; } .g__say .ui-field { margin: 0; } .g__say form { display: flex; gap: 8px; } .g__say form .ui-input { flex: 1; min-width: 0; }
+  .foot { display: flex; align-items: center; gap: 8px 16px; padding: 12px 32px; border-top: 1px solid var(--line); background: var(--surface); } .foot p { margin: 0; flex: 1; min-width: 0; font-size: var(--fs-13); color: var(--text-muted); }
+  .end { max-width: 640px; margin: 0 auto; } .end h2 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; font-weight: var(--fw-strong); } .end h2:focus { outline: none; } .end .lead { margin: 6px 0 20px; color: var(--text-muted); } .end table { width: 100%; margin-top: 32px; border-collapse: collapse; } .end th, .end td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); vertical-align: top; } .end th { font-size: var(--fs-13); color: var(--text-muted); } .end td:last-child, .end th:last-child { text-align: right; padding-right: 0; white-space: nowrap; } .end td progress { width: 100px; margin-top: 6px; }
+  .phoneq { display: none; }
+  @media (max-width: 860px) {
+    .desk { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); } .qs { display: none; } .phoneq { display: block; padding: 8px 16px; border-bottom: 1px solid var(--line); } .desk.is-end .phoneq { display: none; } .scroll { padding: 16px 16px 32px; } .ask h2 { font-size: 18px; line-height: 26px; } .model { grid-template-columns: minmax(0, 1fr); gap: 0; } .model dd + dt { margin-top: 8px; } .bar { margin-top: 20px; }
+    .g__top { grid-template-columns: minmax(0, 1fr); padding: 12px 14px; } .pt { flex: 1; height: 44px; } .g ul { padding-inline: 14px; } .g__say { padding: 0 14px 12px; } .foot { padding: 10px 16px; } .foot .keys { display: none; } .foot .ui-btn { flex: none; }
+  }
+</style>
+</head>
+<body>
+<div class="desk" id="desk">
+  <header class="head"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#gradebook" aria-label="Back to the gradebook"><i data-ui-icon="chevron-left"></i></a><div><h1>Mid-course test</h1><p id="far" role="status"></p></div><button class="ui-btn ui-btn--toggle" id="names" aria-pressed="false">Show names</button></header>
+  <div class="phoneq"><span class="ui-select"><select id="pick" aria-label="Question"></select></span></div>
+  <nav class="qs" aria-label="Questions"><ol id="qs"></ol></nav>
+  <main class="main"><div class="scroll" id="scroll"><div class="in" id="in"></div></div><div class="foot" id="foot" data-ui-foot></div></main>
+</div>
+<div class="ui-menu ui-menu--sheet" id="move" popover></div>
+<dialog class="ui-dialog" id="release" aria-labelledby="rel-h"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rel-h">Release the marks of this test?</h2></div><div class="ui-dialog__body"><p>20 students see their mark, their answers and your comments, and get an email. You cannot take this back.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="go">Release 20 marks</button></div></dialog>
+<script>
+  // Marlow Street College, Business writing, teacher Helen Marsh. The mid-course test has five questions of 3 points; 20 of 22 students sat it.
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], el = (id) => document.getElementById(id);
+  const { icon, escape: esc } = ui, st = ui.state;
+  const NAMES = ['Aaliyah Brooks', 'Abena Asante', 'Ben Carter', 'Carmen Delgado Ruiz', 'Daniel O’Rourke', 'Elif Yıldız', 'Farid Rahimi', 'Grace Tan', 'Hugo Lefèvre', 'Isabella Montgomery-Fairweather', 'Jonas Weber', 'Kavya Nair', 'Liam Doyle', 'Maya Lindqvist', 'Minh Tran', 'Noor Haidari', 'Priya Raman', 'Ruth Okonkwo', 'Sam Whitlock', 'Wei Zhang'];
+  // a group: how it is written most often, then other ways it was written, then whose answers they are, and the points when they are given
+  const Q = [
+    { short: 'Plain English', ask: 'Write this in plain English: “We are in receipt of your letter dated 3 December.”', model: 'We have received your letter of 3 December.', rule: '3 for short and complete, 2 when the date is missing, 0 to 1 when it is still office talk.', g: [
+      ['We have received your letter of 3 December.', ['We got your letter of 3 December.', 'We have your letter from 3 December.'], [0, 4, 5, 7, 9, 11, 13, 14, 17]], ['Thank you for your letter of 3 December.', ['Thanks for your letter dated 3 December.'], [1, 2, 10, 16]], ['We got your letter.', ['Thank you for your letter.', 'We received your letter.'], [6, 12, 15, 19]], ['We are in receipt of your letter.', ['Your letter dated 3 December is received by us.'], [3, 8]], ['Letter 3 December ok', [], [18]]] },
+    { short: 'Subject line', ask: 'An invoice has no GST number. Write the subject line of an email that asks for a new one by Friday.', model: 'Invoice 2046: please add the GST number by Friday', rule: 'One point each for the invoice, what you need, and the day.', g: [
+      ['Invoice 2046: please add the GST number by Friday', ['Please send invoice 2046 again with GST number by Friday', 'GST number missing on invoice 2046, new one needed by Friday'], [0, 4, 7, 11, 14, 16, 17]], ['GST number missing on invoice 2046', ['Invoice 2046 has no GST number', 'Missing GST number, invoice 2046'], [1, 2, 5, 9, 13, 19]], ['Please send a new invoice by Friday', ['New invoice needed by Friday'], [6, 10, 15]], ['Question about invoice', ['Invoice', 'Your invoice'], [3, 8, 12]], ['URGENT!!!', [], [18]]] },
+    { short: 'Say no', ask: 'A customer wants to return a lamp after 90 days. You take things back for 30 days. Say no in two sentences.', model: 'We cannot take the lamp back, because it is more than 30 days. If something is broken, we will repair it.', rule: '1 for a clear no, 1 for the reason, 1 for something you can do.', g: [
+      ['We cannot take the lamp back after 90 days, because our limit is 30. If it is broken, we can repair it for you.', ['The lamp cannot come back after 90 days, as we take things back for 30. We are happy to repair it if it does not work.', 'I am afraid it is too late for a return, which is possible for 30 days. If the lamp has a fault, send it to us and we repair it.'], [0, 4, 7, 9, 11, 13, 17]], ['We cannot take the lamp back, because it is more than 30 days. We are sorry about this.', ['Sorry, returns are only possible for 30 days. Your 90 days are too long.', 'Our limit is 30 days, so we cannot take it back. Thank you for understanding.'], [1, 2, 5, 10, 14, 19]], ['We will see what we can do. Normally it is 30 days.', ['Usually we take things back for 30 days, but maybe there is a way.'], [6, 15, 16]], ['No.', ['Not possible.', 'No, sorry.'], [3, 8, 18]], ['You can bring the lamp back and we give you a voucher.', [], [12]]] },
+    { short: 'Two things', ask: 'Name two things that belong in every answer to a complaint.', model: 'What you will do, and on which day.', rule: '3 for two good ones, 1 for one.', g: [
+      ['What happens now, and when', ['What we will do and by which day', 'The solution and the date'], [0, 1, 4, 5, 7, 9, 11, 14, 16, 17]], ['Saying sorry, and what we do about it', ['An apology and a solution'], [2, 10, 13, 19]], ['Saying sorry', ['An apology', 'Sorry and being polite'], [3, 6, 8, 12, 15]], ['', [], [18]]] },
+    { short: 'Who did it', ask: 'Turn this round so that it says who did it: “The parcel was sent to the wrong address.”', model: 'We sent the parcel to the wrong address.', rule: '3 when the doer comes first, 1 when it is there at the end.', g: [
+      ['We sent the parcel to the wrong address.', ['We sent your parcel to a wrong address.', 'Our warehouse sent the parcel to the wrong address.'], [0, 1, 2, 4, 5, 7, 9, 10, 11, 13, 14, 16, 17, 19]], ['The parcel was sent to the wrong address by us.', ['The parcel was sent by our warehouse to the wrong address.'], [3, 6, 15]], ['Somebody sent the parcel to the wrong address.', [], [8]], ['The parcel went to the wrong address.', ['The parcel has gone to the wrong address.'], [12, 18]]] }];
+  Q.forEach((q) => { q.g = q.g.map(([main, more, who]) => ({ ans: who.map((w, k) => ({ w, t: more.length ? [main, ...more][k % (more.length + 1)] : main })).sort((a, b) => (a.t !== main) - (b.t !== main) || a.t.localeCompare(b.t)), p: null, say: '' })); });
+  const give = (q, pts) => q.g.forEach((g, i) => { g.p = pts[i] ?? null; });
+  give(Q[0], [3, 3, 2, 1, 0]); give(Q[1], [3, 2, 2, 1, 0]); give(Q[2], [3, 2]); Q[0].g[3].say = 'Nobody says this at a counter. Write what you would say.';
+  let cur = 2, open = new Set(), names = false, end = false, released = false, plan = false;
+  if (st === 'group-open') open.add(1);
+  if (st === 'question-done') give(Q[2], [3, 2, 1, 1, 0]);
+  if (st === 'nothing-alike') { const NO = ['We cannot take the lamp back', 'I am afraid the lamp cannot come back', 'It is too late to return the lamp', 'Sorry, a return is no longer possible', 'Unfortunately we have to say no'], WHY = [', because 90 days have passed and our limit is 30.', ': we take things back for 30 days, and you had 90.', ' after 90 days. If it is broken, send it to us and we repair it.', '. You can have another lamp for half the price.']; Q[2].g = NAMES.map((_, w) => ({ ans: [{ w, t: NO[w % 5] + WHY[(w * 3 + (w / 5 | 0)) % 4] }], p: null, say: '' })); Q[2].single = true; }
+  if (st === 'all-marked' || st === 'released') { give(Q[2], [3, 2, 1, 1, 0]); give(Q[3], [3, 3, 1, 0]); give(Q[4], [3, 1, 2, 0]); end = true; released = st === 'released'; }
+  const left = (q) => q.g.filter((g) => g.p == null && g.ans.length), marked = (q) => q.g.filter((g) => g.p != null).reduce((s, g) => s + g.ans.length, 0), all = () => Q.every((q) => !left(q).length);
+  const who = (w) => names ? NAMES[w] : `Student ${((w * 7) % 20) + 1}`, main = (g) => { const n = {}; g.ans.forEach((a) => { n[a.t] = (n[a.t] ?? 0) + 1; }); return g.head ?? (g.head = Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0] ?? ''); };
+  Q.forEach((q) => q.g.forEach(main));
+  const people = (n) => `${n} ${n === 1 ? 'student' : 'students'}`, words = (t) => t ? esc(t) : '<span class="ui-muted">No answer</span>';
+  function drawHead() {
+    const n = Q.reduce((s, q) => s + marked(q), 0); el('far').textContent = released ? 'Released today at 10:42 am' : plan ? 'All marked. The marks go out on Wed 30 Dec, 9:00 am' : `${n} of 100 answers marked. Held back until you release them`;
+    el('qs').innerHTML = Q.map((q, i) => `<li><button class="q" data-q="${i}" ${i === cur && !end ? 'aria-current="true"' : ''}><span class="ui-num">${i + 1}.</span><b>${q.short}</b><small>${left(q).length ? `${marked(q)} of 20 marked` : `${icon('check')}All marked`}</small></button></li>`).join('');
+    el('pick').innerHTML = Q.map((q, i) => `<option value="${i}" ${i === cur ? 'selected' : ''}>${i + 1}. ${q.short}, ${left(q).length ? `${marked(q)} of 20` : 'done'}</option>`).join('');
+  }
+  const group = (g, i, q) => `<section class="g" data-g="${i}" aria-labelledby="t${i}"><div class="g__top"><div class="g__what"><p id="t${i}">${words(main(g))}</p>${q.single ? `<p class="ui-small ui-muted">${who(g.ans[0].w)}</p>` : ''}<div class="acts">${q.single ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--fold" data-open="${i}" aria-expanded="${open.has(i)}" aria-controls="l${i}">${icon('chevron-right', 'sm')}${people(g.ans.length)}</button>`}<button class="ui-btn ui-btn--ghost ui-btn--sm" data-say="${i}" ${g.say ? 'hidden' : ''}>${icon('chat', 'sm')}Comment</button></div></div>
+      <div class="pts" role="radiogroup" aria-label="Points for ${people(g.ans.length)}">${[0, 1, 2, 3].map((p) => `<label class="pt"><input type="radio" name="g${i}" value="${p}" ${g.p === p ? 'checked' : ''} aria-label="${p} of 3 points">${p}</label>`).join('')}</div></div>
+      <ul id="l${i}" ${open.has(i) ? '' : 'hidden'}>${g.ans.map((a, k) => `<li><p>${words(a.t)}<small>${who(a.w)}</small></p><button class="ui-btn ui-btn--ghost ui-btn--sm" data-move="${i}-${k}">Move</button></li>`).join('')}</ul><div class="g__say" id="c${i}">${say(g, i)}</div></section>`;
+  const say = (g, i) => g.say ? `<p>${icon('chat', 'sm')}<span>${esc(g.say)}</span><button class="ui-link" data-say="${i}">Change</button></p>` : '';
+  function draw(focus) {
+    drawHead(); el('desk').classList.toggle('is-end', end); el('names').hidden = end; if (end) return drawEnd(focus); const q = Q[cur], n = q.g.length;
+    el('in').innerHTML = `<header class="ask"><p class="n">Question ${cur + 1} of 5, 3 points</p><h2 id="h" tabindex="-1">${q.ask}</h2><dl class="model"><dt>Good answer</dt><dd>${q.model}</dd><dt>Points</dt><dd>${q.rule}</dd></dl></header>
+      <div class="bar"><h3>${q.single ? '20 answers, no two alike' : `20 answers in ${n} groups`}</h3><p>${q.single ? 'These answers are too different to group. Mark them one by one.' : 'Put together because they say the same. Open a group to check.'}</p></div>${q.g.map((g, i) => group(g, i, q)).join('')}`;
+    ring(); if (focus) { el('scroll').scrollTop = 0; el('h').focus({ preventScroll: true }); }
+  }
+  // the first group without points has the ring; the footer says what is left. Nothing else is drawn again when points are given
+  function ring() {
+    const q = Q[cur], nx = q.g.findIndex((g) => g.p == null), l = left(q); $$('.g').forEach((x, i) => x.classList.toggle('is-next', i === nx)); const go = [...Q.keys()].map((k) => (cur + 1 + k) % 5).find((k) => left(Q[k]).length && k !== cur);
+    el('foot').innerHTML = `<p>${l.length ? q.single ? `${l.length} ${l.length > 1 ? 'answers' : 'answer'} left` : `${people(l.reduce((s, g) => s + g.ans.length, 0))} in ${l.length} ${l.length > 1 ? 'groups' : 'group'} left` : 'Every answer to this question has its points'}<span class="keys">${l.length ? '. Keys 0 to 3 give points and go on' : ''}</span></p><button class="ui-btn ${l.length ? '' : 'ui-btn--primary'}" data-a="next">${go == null ? (l.length ? 'Overview' : 'Finish') : `Question ${go + 1}`}${icon('arrow-right')}</button>`; el('foot').dataset.go = go ?? 'end';
+  }
+  function drawEnd(focus) {
+    const avg = (q) => q.g.reduce((s, g) => s + (g.p ?? 0) * g.ans.length, 0) / 20, open = Q.reduce((s, q) => s + 20 - marked(q), 0), low = Q.map((q, i) => [avg(q), i]).sort((a, b) => a[0] - b[0])[0][1];
+    el('in').innerHTML = `<div class="end"><h2 id="h" tabindex="-1">${released ? 'The marks are out' : open ? `${open} answers still to mark` : 'All five questions are marked'}</h2><p class="lead">${released ? '20 students got an email today at 10:42 am.' : open ? 'You can release the marks when every answer has its points.' : plan ? 'The marks go out on Wednesday 30 December at 9:00 am. Until then you can change every one.' : 'Nobody sees a mark until you release them. You told the class: Wednesday 30 December.'}</p>${released ? '<a class="ui-btn ui-btn--primary" href="#gradebook">To the gradebook</a>' : open ? '<button class="ui-btn ui-btn--primary" data-a="back">Go on marking</button>' : `<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" data-ui-dialog="release">Release 20 marks now</button><button class="ui-btn" data-a="wed">${plan ? 'Do not send them on Wednesday' : 'Release on Wednesday, 9:00 am'}</button></div>`}
+      <table><thead><tr><th>Question</th><th>Average, of 3</th></tr></thead><tbody>${Q.map((q, i) => `<tr><td><button class="ui-link" data-q="${i}">${i + 1}. ${q.short}</button>${i === low && !open ? '<br><span class="ui-small ui-muted">The hardest one. Worth ten minutes in the next class.</span>' : ''}</td><td class="ui-num">${left(q).length ? `${20 - marked(q)} to mark` : `${avg(q).toFixed(1)}<br><progress class="ui-progress" max="3" value="${avg(q)}" aria-hidden="true"></progress>`}</td></tr>`).join('')}</tbody></table></div>`;
+    el('foot').hidden = true; if (focus) { el('scroll').scrollTop = 0; el('h').focus({ preventScroll: true }); }
+  }
+  function go(i) { end = i === 'end'; if (!end) { cur = +i; el('foot').hidden = false; } open.clear(); draw(true); }
+  function points(i, p, key) {
+    const q = Q[cur], g = q.g[i]; g.p = p; drawHead(); ring(); const l = left(q); ui.say(`${p} ${p === 1 ? 'point' : 'points'} for ${people(g.ans.length)}. ${l.length ? `${l.length} left` : 'Question done'}`);
+    if (key) { const nx = q.g.findIndex((x) => x.p == null); if (nx >= 0) { $(`[name="g${nx}"]`).focus({ preventScroll: true }); $(`[data-g="${nx}"]`).scrollIntoView({ block: 'nearest' }); } else $('#foot [data-a]').focus(); }
+  }
+  let moving;
+  function moveMenu(i, k, by) { moving = [i, k]; const q = Q[cur]; el('move').innerHTML = `<div class="ui-menu__label">Move this answer to</div>${q.g.map((g, j) => j === i ? '' : `<button class="ui-menu__item" data-to="${j}"><span>${g.head ? esc(g.head.length > 44 ? `${g.head.slice(0, 42).trim()}...` : g.head) : 'No answer'}</span><span class="ui-menu__end">${g.p == null ? '' : `${g.p} of 3`}</span></button>`).join('')}${q.g[i].ans.length > 1 ? '<div class="ui-menu__sep"></div><button class="ui-menu__item" data-to="new"><span>A group of its own</span></button>' : ''}`; ui.show(el('move'), by, { align: 'end' }); }
+  function move(to) {
+    const q = Q[cur], [i, k] = moving, before = q.g.map((g) => ({ ...g, ans: g.ans.slice() })), was = new Set(open); const [a] = q.g[i].ans.splice(k, 1); let t = to === 'new' ? { ans: [], p: null, say: '', head: a.t } : q.g[+to]; if (to === 'new') q.g.splice(i + 1, 0, t); t.ans.push(a);
+    const keep = [...open].map((x) => before[x]?.head); q.g = q.g.filter((g) => g.ans.length); open = new Set(q.g.map((g, x) => keep.includes(g.head) ? x : -1).filter((x) => x >= 0)); draw(); const at = q.g.indexOf(t); $(`[data-g="${at}"] [name]`)?.focus({ preventScroll: true });
+    ui.toast(to === 'new' ? 'The answer has a group of its own' : `Moved${t.p == null ? '' : `, and gets ${t.p} of 3`}`, { action: 'Undo', onAction() { q.g = before; open = was; draw(); $(`[data-move="${i}-${k}"]`)?.focus(); } });
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.q != null) go(d.q); else if (d.open != null) { const i = +d.open, on = !open.has(i); open[on ? 'add' : 'delete'](i); b.setAttribute('aria-expanded', on); el(`l${i}`).hidden = !on; } else if (d.move) moveMenu(...d.move.split('-').map(Number), b); else if (d.to != null) { ui.hide(el('move')); move(d.to); }
+    else if (d.say != null) { const i = +d.say, g = Q[cur].g[i]; el(`c${i}`).innerHTML = `<form data-f="${i}"><input class="ui-input" aria-label="Comment to ${people(g.ans.length)}" placeholder="${g.ans.length > 1 ? `To all ${g.ans.length}: what should they do next time?` : 'What to do next time?'}" value="${esc(g.say).replaceAll('"', '&quot;')}"><button class="ui-btn ui-btn--lg">Save</button></form>`; $('input', el(`c${i}`)).focus(); }
+    else if (d.a === 'next') go(el('foot').dataset.go); else if (d.a === 'back') go(Q.findIndex((q) => left(q).length)); else if (d.a === 'wed') { plan = !plan; draw(true); }
+  });
+  const endSay = (i, v) => { const g = Q[cur].g[i]; if (v != null) g.say = v.trim(); el(`c${i}`).innerHTML = say(g, i); $(`.acts [data-say="${i}"]`).hidden = !!g.say; $(`[data-say="${i}"]:not([hidden])`).focus(); };
+  document.addEventListener('submit', (e) => { const i = e.target.dataset?.f; if (i == null) return; e.preventDefault(); endSay(+i, $('input', e.target).value); });
+  document.addEventListener('change', (e) => { if (e.target.id === 'pick') go(e.target.value); else if (/^g\d+$/.test(e.target.name)) points(+e.target.name.slice(1), +e.target.value); });
+  document.addEventListener('keydown', (e) => {
+    const f = e.target.closest?.('form[data-f]'); if (f) { if (e.key === 'Escape') { e.preventDefault(); endSay(+f.dataset.f); } return; }
+    if (end || e.metaKey || e.ctrlKey || e.altKey || e.target.matches('select') || $('dialog[open], .ui-menu:popover-open') || !/^[0-3]$/.test(e.key)) return; e.preventDefault();
+    const s = e.target.closest?.('.g'), nx = Q[cur].g.findIndex((g) => g.p == null), i = s ? +s.dataset.g : nx; if (i < 0) return; $$(`[name="g${i}"]`)[+e.key].checked = true; points(i, +e.key, true);
+  });
+  el('names').addEventListener('click', () => { names = !names; el('names').setAttribute('aria-pressed', names); draw(); });
+  el('release').addEventListener('close', () => { if (el('release').returnValue === 'go') { released = true; draw(true); } });
+  draw(); if (st === 'group-open') $('[data-g="1"]').scrollIntoView({ block: 'start' }); if (st === 'question-done' && innerWidth < 760) $('[data-g="4"]').scrollIntoView({ block: 'end' });
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 Write the hours in one text, as on a door sign, and check the week it makes.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: First set-up, when the hours already stand on a website, a map or a sign.
 - Avoid when: People change one day now and then. A form is safer for that.
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. While it is empty: three examples that fill the box
 4. Right: "What patients will see", seven rows with a bar over 24 hours and the times in words
 5. A small line in a row: what it was before, "Not mentioned", or "Written twice, the last one counts"
-6. Under the week: how many days differ from now, and Save hours
+6. Under the week: visits booked outside the new hours, how many days differ from now, and Save hours. Without a difference there is no button
 
 ## Flow
 
@@ -84,3 +84,12 @@ The text on top, the questions under it, then the week without bars. Save hours 
 - [AI command bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/ask-bar.md) in Launchers and command menus: Type what you want in plain words, check the proposed changes, confirm.
 - [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
 - [Auto-formatting field](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/tidies-what-you-type.md) in Text fields: Type or paste it any way you like. When you leave the box, it is written neatly.
+
+## Tested by agents, not by people
+
+- Feel: Fast when you know what to write. The week beside the text shows how it was understood.
+- Reached 6 of 14 goals, 0.9 presses on average, ease 2.9 of 7
+- Easy: “Fri 8am-12:30am” is understood and shown as ending on Saturday; A line added at the end wins, and the week says so; Three changes are one text and one Save
+- Hard: Nothing on a filled page says which forms are understood; A day that is forgotten becomes closed; a small “Not mentioned” is the only sign
+- Still open: A forgotten day is saved as closed without a question
+- Verdict: ship-with-caveats

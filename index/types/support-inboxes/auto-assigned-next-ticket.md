@@ -4,12 +4,12 @@
 No list to choose from: the most urgent ticket opens by itself, then the next one.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Large teams with many similar tickets, new agents, and shifts with a promised reply time.
 - Avoid when: Specialists follow their own cases for days, or a team of three talks across the table anyway.
 - Gains: Nobody picks the easy ones, so nobody waits because a case is unpleasant; No time goes into choosing; Two people never get the same ticket; The same on a phone as at a desk
-- Costs: No overview: you do not see what is coming; Agents have less say, and some dislike it; The rules for the order have to be right; Finding one certain ticket needs a search somewhere else
+- Costs: No overview: you do not see what is coming; Agents have less say, and some dislike it; The rules for the order have to be right; You cannot open a certain ticket, or leave one half written to help somebody else
 - Seen in: Zendesk (Guided mode and the Play button)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/auto-assigned-next-ticket.html (add `?state=pass-on`, `?state=pause`, `?state=done`, `?state=idle`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/auto-assigned-next-ticket.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/auto-assigned-next-ticket-phone.jpg)
@@ -85,3 +85,12 @@ Its best form next to the desk: one ticket fills the screen, the reason stands o
 - [Work queues and triage](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - Alternative to [Three-pane agent workspace](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/three-pane-agent-workspace.md) in Help desk pages: Queue, conversation and order side by side; an exchange or refund goes out with the reply.
 - Alternative to [Record page with previous and next](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/through-the-list.md) in Record pages and their headers: A bar with Previous, Next and "7 of 23" walks through the list you came from.
+
+## Tested by agents, not by people
+
+- Feel: Restful: one customer, one box, then the next. You also feel that somebody else decides.
+- Reached 6 of 12 goals, 1.1 presses on average, ease 3.6 of 7
+- Easy: Nothing to choose: write, send, and the next most urgent one is there; One line says why this ticket comes now; The phone version works the same way
+- Hard: No way to help a certain person first; You cannot see how many are waiting
+- Still open: A team also needs a search or a list somewhere, for the customer who calls about an old ticket
+- Verdict: ship-with-caveats

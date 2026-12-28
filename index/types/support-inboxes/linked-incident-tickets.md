@@ -4,12 +4,12 @@
 Tickets about the same fault are linked, and one answer goes to all of them.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Outages, wrong charges, a late courier: one cause and many people who write.
 - Avoid when: The cases only sound alike and each needs its own look.
 - Gains: Ten or a thousand people get an answer in the time of one; Everybody hears the same facts; Each email still has the right name, order and amount; Later reports get the same answer with one press
-- Costs: A wrongly linked ticket gets a wrong answer; A mistake in the text reaches everybody; A second question in a ticket is easily lost; It is no inbox: it needs one of the others around it
+- Costs: A wrongly linked ticket gets a wrong answer; A mistake in the text reaches everybody; A second question in a ticket is easily lost; It is no inbox: no other tickets, no passing on. It needs one of the others around it
 - Seen in: Zendesk (problem and incident tickets), Intercom (tracker tickets)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/linked-incident-tickets.html (add `?state=suspected`, `?state=answered`, `?state=cannot-fill`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/linked-incident-tickets.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/linked-incident-tickets-phone.jpg)
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Three or more tickets with the same words, the same kind of order and the same day set off the suggestion.
 2. Check the ticks. The one that differs is not ticked and says why: "Different: ordered on 4 and on 19 December".
-3. Link them. Nobody is told yet.
+3. Press "Link 11 tickets", which stays in sight under a long list. Nobody is told yet.
 4. Write the answer once and page through a few customers at the right.
 5. Press "Send to 10 and solve". For 10 seconds the box says "Sending to 10 customers" with Stop. Then "Sent to 10 customers. 9 tickets are solved. Still open: Joel Simmons."
 6. A new report turns up at the right. "Link and send" links it and sends the same answer.
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A ticket belongs to one incident only. Taken out, it is an ordinary ticket again.
 - Linking, taking out and "Not the same" can be undone. "Not the same" is remembered, and the ticket is not suggested here again.
 - A new message from a customer opens only that ticket again.
+- A ticket that differs keeps its warning after it is linked: "Check: two orders on different days".
 
 ## States
 
@@ -83,3 +84,12 @@ Two views with a switch: Answer, and "Tickets 10, 2 to check". The preview stand
 - [Service status pages](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages.md): Find out whether the problem is on their side or mine, and when it will work again.
 - [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - Alternative to [Support manager dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/help-desk-screen/support-manager-dashboard.md) in Help desk pages: Who waits too long, what everybody writes about, and who has too much, with a button for each.
+
+## Tested by agents, not by people
+
+- Feel: A big relief for one bad morning: eleven people answered at once, each with the right name and amount.
+- Reached 4 of 12 goals, 1.1 presses on average, ease 2.6 of 7
+- Easy: The finished email can be read as each customer gets it; Ten seconds to stop after sending; A ticket that asks something else as well stays open, and the screen says so before you send
+- Hard: It does one job. Everything else needs an inbox around it; Whether a ticket belongs is a judgement: one that sounded the same was about December
+- Still open: It only works as part of another inbox, which the demo does not show
+- Verdict: ship-with-caveats

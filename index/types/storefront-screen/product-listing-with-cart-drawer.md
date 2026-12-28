@@ -103,9 +103,9 @@ Two columns. Filters open as a sheet from the bottom with "Show 6 products" as i
 - [Quick add from the list](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
 - [Full cart page](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
 - [Added-to-cart popup](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/added-popup.md) in Shopping carts: A small note under the cart button shows what was added, then goes away.
+- Alternative to [Cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
 - Alternative to [One-page shop with checkout](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/one-page-shop-with-checkout.md): Products, delivery day, address and card are on one page. No basket, one Pay button.
 - Alternative to [Build your own box](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/build-your-own-box.md): Choose a box size and fill its places. The price is fixed from the start.
-- Alternative to [Shopping list to basket](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/shopping-list-to-basket.md): Paste a list in your own words. Each line becomes a product; correct what is wrong.
 
 ## Tested by agents, not by people
 

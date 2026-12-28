@@ -116,13 +116,16 @@ body { background: var(--surface); }
 .dep small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
 @media (min-width: 1024px) { .one { display: none !important; } } @media (max-width: 1023px) { .two { display: none !important; } }
 .dep__p { text-align: right; min-width: 92px; }
-.dayhead { margin: 0; padding: var(--sp-4) var(--sp-3) var(--sp-2); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-strong); border-bottom: 1px solid var(--line-press); }
-.dayhead:first-child { padding-top: var(--sp-2); }
+.dayhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--sp-3); padding: var(--sp-3) var(--sp-3) var(--sp-1); font-size: var(--fs-13); line-height: 18px; border-bottom: 1px solid var(--line-press); }
+.nolater { margin: var(--sp-3) 0 0; padding: 0 var(--sp-3); color: var(--text-muted); }
+.dayhead h2 { margin: 0; font-size: inherit; line-height: 28px; font-weight: var(--fw-strong); } .dayhead button { min-height: 28px; font-size: inherit; }
+.dayhead:first-child { padding-top: var(--sp-1); }
+@media (max-width: 639px) { .dayhead button { min-height: 44px; } }
 .step { width: 100%; margin: var(--sp-2) 0; }
 .panel { position: sticky; top: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); background: var(--surface); }
 .panel h2 { font-size: var(--fs-20); line-height: var(--lh-20); margin: 0; outline: none; }
 .panel > p { margin: 2px 0 var(--sp-4); color: var(--text-muted); }
-.panel .legs { margin-bottom: var(--sp-4); }
+.panel .legs { margin: var(--sp-5) 0 var(--sp-4); }
 .panel .ui-alert { margin-bottom: var(--sp-4); }
 .panel .sum { position: sticky; bottom: 0; z-index: 2; width: auto; margin: var(--sp-4) calc(var(--sp-5) * -1) calc(var(--sp-5) * -1); padding: var(--sp-3) var(--sp-5) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); border-radius: 0 0 var(--r-lg) var(--r-lg); }
 @media (min-width: 860px) and (max-height: 719px) { .panel { max-height: calc(100vh - 32px); overflow: auto; } }
@@ -164,6 +167,7 @@ body { background: var(--surface); }
     <div class="filters" role="group" aria-label="Filters">
       <button class="ui-btn" type="button" id="f-direct" aria-pressed="false"><i data-ui-icon="check sm"></i>Direct only</button>
       <button class="ui-btn" type="button" id="f-bag" aria-pressed="false"><i data-ui-icon="check sm"></i><span><span class="wide">With </span>23 kg bag</span></button>
+      <button class="ui-btn" type="button" id="f-refund" aria-pressed="false"><i data-ui-icon="check sm"></i>Refundable</button>
       <button class="ui-btn" type="button" data-ui-popover="more-f"><span id="f-more-t"><span class="wide">Times and airlines</span><span class="slim">More</span></span><i data-ui-icon="chevron-down sm"></i></button>
       
     </div>
@@ -212,7 +216,7 @@ const BASE = [
   ['SL 817', 'S', 735, 1030, 89, 0, { no: 'SL 1321', arr: 830, dep: 955 }], ['CR 589', 'C', 750, 860, 158, { flex: 4 }], ['BX 25', 'B', 880, 995, 134],
   ['CR 593', 'C', 975, 1085, 205, { basic: 2, standard: 2, flex: 2 }], ['SL 1419', 'S', 1050, 1165, 146], ['CR 597', 'C', 1130, 1240, 176, { basic: 0, standard: 4 }],
   ['BX 455', 'B', 1175, 1895, 119, 0, { no: 'BX 71', arr: 1270, dep: 1820 }], ['BX 29', 'B', 1220, 1335, 118]];
-const S = { from: 'syd', to: 'hba', date: DAY, pax: 2, direct: false, bag: false, part: 'any', air: new Set('BCS'), waiting: new Set(), busy: false };
+const S = { from: 'syd', to: 'hba', date: DAY, pax: 2, direct: false, bag: false, refund: false, part: 'any', air: new Set('BCS'), waiting: new Set(), busy: false };
 const PARTS = { any: ['Any time', 0, 9999], morning: ['Before noon', 0, 719], afternoon: ['Noon to 5 pm', 720, 1019], evening: ['After 5 pm', 1020, 9999] };
 
 const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 13; h = Math.imul(h, 1540483477); return ((h ^ (h >>> 15)) >>> 0) / 4294967296; };
@@ -249,7 +253,9 @@ function flights(iso, from = S.from, to = S.to) {
   });
   cache.set(key, out); return out;
 }
-const low = (f, pax = S.pax) => { const x = FARES.slice(S.bag ? 1 : 0).find((k) => f.left[k.id] >= pax); return x ? { ...x, each: f.price[x.id], total: f.price[x.id] * pax } : null; };
+/* the filters set the first fare that counts */
+const floor = () => (S.refund ? 2 : S.bag ? 1 : 0);
+const low = (f, pax = S.pax) => { const x = FARES.slice(floor()).find((k) => f.left[k.id] >= pax); return x ? { ...x, each: f.price[x.id], total: f.price[x.id] * pax } : null; };
 const passes = (f) => (!S.direct || !f.via) && S.air.has(f.air) && f.dep >= PARTS[S.part][1] && f.dep <= PARTS[S.part][2];
 const shown = (iso = S.date) => flights(iso).filter((f) => passes(f) && low(f) && !S.waiting.has(f.air));
 const lowest = (iso) => shown(iso).reduce((m, f) => Math.min(m, low(f).total), Infinity);
@@ -312,11 +318,11 @@ function drawFlight(note = '') {
 
 function filterCount() { return (S.part !== 'any') + (S.air.size < 3); }
 function drawFilters() {
-  const n = filterCount(); $('#f-direct').setAttribute('aria-pressed', S.direct); $('#f-bag').setAttribute('aria-pressed', S.bag);
+  const n = filterCount(); $('#f-direct').setAttribute('aria-pressed', S.direct); $('#f-bag').setAttribute('aria-pressed', S.bag); $('#f-refund').setAttribute('aria-pressed', S.refund);
   $('#f-more-t').innerHTML = `<span class="wide">Times and airlines</span><span class="slim">More</span>${n ? ` (${n})` : ''}`;
   $$('[name=part]').forEach((r) => { r.checked = r.value === S.part; }); $$('[name=air]').forEach((r) => { r.checked = S.air.has(r.value); });
 }
-function clearFilters() { S.direct = S.bag = false; S.part = 'any'; S.air = new Set('BCS'); refresh(); }
+function clearFilters() { S.direct = S.bag = S.refund = false; S.part = 'any'; S.air = new Set('BCS'); refresh(); }
 function near(iso) {
   const days = []; for (let n = 1; days.length < 4 && n < 9; n++) for (const k of [-n, n]) { const d = step(iso, k); if (days.length < 4 && lowest(d) < Infinity) days.push(d); }
   return `<div class="near">${days.sort().map((d) => `<button type="button" data-day="${d}"><small>${shortDay(d)}</small><b class="ui-num">${cash(lowest(d))}</b></button>`).join('')}</div>`;
@@ -359,7 +365,7 @@ function wire() {
   const date = $('#date'); if (date) date.closest('[data-ui-date]').addEventListener('ui:change', (e) => { if (e.detail.value && e.detail.value !== S.date) { S.date = e.detail.value; load(); } });
   form.onsubmit = (e) => { e.preventDefault(); form.classList.remove('is-open'); $('.search__sum').setAttribute('aria-expanded', 'false'); $('.search__sum').focus(); };
   $('.search__sum').onclick = () => { const on = form.classList.toggle('is-open'); $('.search__sum').setAttribute('aria-expanded', on); };
-  $('#f-direct').onclick = () => { S.direct = !S.direct; refresh(); say(); }; $('#f-bag').onclick = () => { S.bag = !S.bag; refresh(); say(); };
+  $('#f-direct').onclick = () => { S.direct = !S.direct; refresh(); say(); }; $('#f-bag').onclick = () => { S.bag = !S.bag; refresh(); say(); }; $('#f-refund').onclick = () => { S.refund = !S.refund; refresh(); say(); };
   $$('[name=part]').forEach((r) => { r.onchange = () => { S.part = r.value; refresh(); say(); }; });
   $$('[name=air]').forEach((r) => { r.onchange = () => { r.checked ? S.air.add(r.value) : S.air.delete(r.value); refresh(); say(); }; });
   function say() { ui.say(plural(shown().length, 'flight')); }
@@ -384,12 +390,12 @@ const summary = () => `${shortDay(S.date)}${after ? ` after ${clock(after)}` : '
 const pool = () => days.flatMap((d) => [...shown(d)].sort(ORDER.dep));
 const less = (n) => (n <= 6 ? n : 5);
 const wide = () => innerWidth >= 860;
-function reset() { days = [S.date]; const p = pool(), i = p.findIndex((f) => f.dep >= after); lo = i < 0 ? Math.max(0, p.length - 5) : Math.min(i, Math.max(0, p.length - 5)); hi = lo + 6; sel = (i < 0 ? p.at(-1) : p[i]) ?? null; }
+function reset() { days = [S.date]; const p = pool(), i = p.findIndex((f) => f.dep >= after); lo = i < 0 ? Math.max(0, p.length - 5) : i; hi = lo + 6; sel = (i < 0 ? p.at(-1) : p[i]) ?? null; }
 function draw() {
-  const key = [S.date, S.from, S.to, after, S.direct, S.bag, S.part, [...S.air], S.pax, S.waiting.size].join(); if (key !== view) { const was = sel; reset(); view = key; const still = was && pool().slice(lo, hi).find((f) => f.no === was.no && f.iso === was.iso); if (still) sel = still; }
+  const key = [S.date, S.from, S.to, after, S.direct, S.bag, S.refund, S.part, [...S.air], S.pax, S.waiting.size].join(); if (key !== view) { const was = sel; reset(); view = key; const still = was && pool().slice(lo, hi).find((f) => f.no === was.no && f.iso === was.iso); if (still) sel = still; }
   const all = pool(), part = all.slice(lo, hi); hi = Math.min(hi, all.length);
-  const cheap = Object.fromEntries(days.map((d) => [d, lowest(d)])); let day = '', html = '';
-  part.forEach((f) => { if (f.iso !== day) { html += `${day ? '</ul>' : ''}<h2 class="dayhead">${longDay(f.iso)}</h2><ul class="deps">`; day = f.iso; } const p = low(f);
+  const cheap = Object.fromEntries(days.map((d) => [d, lowest(d)])); let day = '', html = all.length && !all.some((f) => f.dep >= after) ? `<p class="nolater">No flight here leaves after ${clock(after)}. These are the last ones of the day.</p>` : '';
+  part.forEach((f) => { if (f.iso !== day) { const best = shown(f.iso).find((x) => low(x).total === cheap[f.iso]); html += `${day ? '</ul>' : ''}<div class="dayhead"><h2>${longDay(f.iso)}</h2>${part.some((x) => x.iso === f.iso && low(x).total === cheap[f.iso]) ? '' : `<button class="ui-link" type="button" data-best="${best.no}" data-iso="${f.iso}">Cheapest: ${cash(cheap[f.iso])} at ${clock(best.dep)}</button>`}</div><ul class="deps">`; day = f.iso; } const p = low(f);
     html += `<li><button class="dep" type="button" data-no="${f.no}" data-iso="${f.iso}" ${f === sel ? 'aria-current="true"' : ''}><span><b>${times(f)}</b>${plus(f.arr)}<small>${AIR[f.air].name} ${f.no}</small></span><span class="dep__w"><small class="two">${span(f.dur)}</small><small class="two">${stops(f)}</small><small class="one">${span(f.dur)}, ${stopsIn(f)}</small></span><span class="dep__p"><b>${cash(p.total)}</b><small>${p.total === cheap[f.iso] ? 'Cheapest' : seatsLeft(f, p.id) || p.name}</small></span></button></li>`; });
   byId('deps').innerHTML = html + '</ul>';
   const e = byId('earlier'), l = byId('later'), last = step(days.at(-1), 1); e.disabled = !lo; $('span', e).textContent = lo ? `Show ${plural(less(lo), 'earlier flight')}` : 'No earlier flights that day';
@@ -398,13 +404,13 @@ function draw() {
 }
 function panel(note = '') {
   const el = byId('panel'), f = sel; if (!f) { el.innerHTML = ''; return; }
-  const has = (k) => f.left[k] >= S.pax, any = FARES.some((k) => has(k.id)), min = S.bag ? 'standard' : 'basic';
-  let id = has(fare) && !(S.bag && fare === 'basic') ? fare : low(f)?.id ?? min;
-  el.innerHTML = `<button class="ui-btn ui-btn--ghost panel__back" type="button"><i data-ui-icon="arrow-left"></i>All departures</button><h2 tabindex="-1">${clock(f.dep)} to ${clock(f.arr)}${f.arr >= 1440 ? ', next day' : ''}</h2><p>${longDay(f.iso)}, ${span(f.dur)}, ${stopsIn(f)}</p>${note}${legs(f)}${fareList(f, any ? id : '', 'ticket')}
+  const has = (k) => f.left[k] >= S.pax, any = FARES.some((k) => has(k.id)), min = floor();
+  let id = has(fare) && FARES.findIndex((k) => k.id === fare) >= min ? fare : low(f)?.id ?? FARES[min].id;
+  el.innerHTML = `<button class="ui-btn ui-btn--ghost panel__back" type="button"><i data-ui-icon="arrow-left"></i>All departures</button><h2 tabindex="-1">${clock(f.dep)} to ${clock(f.arr)}${f.arr >= 1440 ? ', next day' : ''}</h2><p>${longDay(f.iso)}, ${span(f.dur)}, ${stopsIn(f)}</p>${note}${fareList(f, any ? id : '', 'ticket')}${legs(f)}
     <div class="sum">${any ? `<span class="sum__t"><b>${cash(f.price[id] * S.pax)}</b><small>Total for ${people()}</small></span><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="go3"><span>Continue</span></button>` : '<span class="ui-muted">Choose another departure.</span>'}</div>`;
   $('.panel__back').onclick = () => history.back();
   $$('[name=ticket]', el).forEach((r) => { r.onchange = () => { fare = id = r.value; $('.sum__t b', el).textContent = cash(f.price[id] * S.pax); }; });
-  const go = byId('go3'); if (go) go.onclick = () => hold(f, id, go, (...a) => { const gone = !low(f); if (!gone) draw(); else { view = [S.date, S.from, S.to, after, S.direct, S.bag, S.part, [...S.air], S.pax, S.waiting.size].join(); draw(); } panel(alertHtml(...a)); (byId('go3') ?? $('h2', el)).focus({ preventScroll: true }); });
+  const go = byId('go3'); if (go) go.onclick = () => hold(f, id, go, (...a) => { const gone = !low(f); if (!gone) draw(); else { view = [S.date, S.from, S.to, after, S.direct, S.bag, S.refund, S.part, [...S.air], S.pax, S.waiting.size].join(); draw(); } panel(alertHtml(...a)); (byId('go3') ?? $('h2', el)).focus({ preventScroll: true }); });
 }
 let listY = 0;
 function detail(on) {
@@ -412,11 +418,13 @@ function detail(on) {
   (on ? $('#panel h2') : $('.dep[aria-current]'))?.focus({ preventScroll: true });
 }
 function choose(f, focus) { sel = f; draw(); if (focus) $('.dep[aria-current]').focus(); }
+/* brings a departure outside the part in view into the list and chooses it */
+function showFlight(f) { const i = pool().indexOf(f); if (i < lo) lo = i; if (i >= hi) hi = i + 1; choose(f, true); $('.dep[aria-current]').scrollIntoView({ block: 'nearest' }); ui.say(`${times(f)}, ${cash(low(f).total)}`); detail(true); }
 function showChanged(f, note) { if (!pool().slice(lo, hi).includes(f)) lo = pool().indexOf(f); sel = f; draw(); panel(note); detail(true); }
 function init() {
   byId('after').innerHTML = `<option value="0">Any time</option>${Array.from({ length: 15 }, (_, i) => 360 + i * 60).map((m) => `<option value="${m}">${clock(m)}</option>`).join('')}`;
   if (ui.state === 'last-of-the-day') after = 1140; byId('after').value = after; byId('after').onchange = (e) => { after = +e.target.value; refresh(); };
-  byId('deps').onclick = (e) => { const b = e.target.closest('.dep'); if (!b) return; choose(flights(b.dataset.iso).find((f) => f.no === b.dataset.no), true); detail(true); };
+  byId('deps').onclick = (e) => { const c = e.target.closest('[data-best]'); if (c) return showFlight(flights(c.dataset.iso).find((f) => f.no === c.dataset.best)); const b = e.target.closest('.dep'); if (!b) return; choose(flights(b.dataset.iso).find((f) => f.no === b.dataset.no), true); detail(true); };
   byId('deps').onkeydown = (e) => { const n = { ArrowDown: 1, ArrowUp: -1 }[e.key], b = e.target.closest('.dep'); if (!n || !b) return; e.preventDefault(); const all = pool(), i = all.findIndex((f) => f.no === b.dataset.no && f.iso === b.dataset.iso) + n; if (i < 0 || i >= all.length) return; if (i < lo) lo = i; if (i >= hi) hi = i + 1; choose(all[i], true); };
   byId('earlier').onclick = () => { const h = document.documentElement.scrollHeight, y = scrollY; lo -= less(lo); draw(); if (y > 0) scrollTo(0, y + document.documentElement.scrollHeight - h); if (!lo) $('.dep').focus({ preventScroll: true }); };
   byId('later').onclick = () => { if (hi >= pool().length) { if (step(days.at(-1), 1) > LAST) return; days.push(step(days.at(-1), 1)); if (!shown(days.at(-1)).length) days.push(step(days.at(-1), 1)); } const rest = pool().length - hi; hi += less(rest); draw(); };

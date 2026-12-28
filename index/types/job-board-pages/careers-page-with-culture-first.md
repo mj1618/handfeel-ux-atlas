@@ -97,8 +97,8 @@ One column. The four people stay as two by two under the button. The good and th
 
 ## Tested by agents, not by people
 
-- Feel: The only one that says what the work is like. As a way to find a job it costs one more press each time.
-- Reached 10 of 10 goals, 3.2 presses on average, ease 5.2 of 7
-- Easy: "See 39 open jobs" is in the first screen, and a bar keeps it in reach further down; A working day leads straight to that job
-- Hard: Every search for a job starts with the jump, then a team has to be opened; The email alert sits under the last team, so it is found late; The page is more than five screens long on a phone
+- Feel: The only one that answers what the work is like. For everything else the jobs are one jump further away.
+- Reached 10 of 10 goals, 4.4 presses on average, ease 4.8 of 7
+- Easy: A whole night in the warehouse, hour by hour, after one press; The colleague says "it is not for everybody", and the hard parts stand beside the good ones; A button to the jobs is always in view until the jobs are
+- Hard: Every search starts with the jump, then a team has to be opened; The email alert is under the last team, at the very end of the page; The list of hard parts is about shops and weekends. For nights there is only the day and the quote
 - Verdict: ship

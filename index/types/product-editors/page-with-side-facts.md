@@ -4,12 +4,12 @@
 What shoppers see on the left. Status, places to sell and grouping on the right.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Any shop. The page people come back to for every later change, with 1 to about 100 versions per product.
 - Avoid when: Many products need the same small change, or a marketplace asks different fields for each category.
 - Gains: Everything about one product on one page, in any order; Whether it is on sale stays beside the text, so nobody publishes by accident; The same page adds and edits, so there is one thing to learn
-- Costs: Long. A new user sees forty fields for a mug; Versions get little room, so many prices at once are slow; You leave the page to see how it looks in the shop
+- Costs: Long. A new user sees forty fields for a mug; Versions get little room: one price for all twelve colours of a size meant opening each colour; You leave the page to see how it looks in the shop
 - Seen in: Shopify, BigCommerce
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/page-with-side-facts.html (add `?state=new`, `?state=price-changed`, `?state=errors`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/page-with-side-facts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/page-with-side-facts-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Main column, in this order: name and description, pictures, price, sizes and colours, search result
 3. Pictures: the first is large and is the main picture, the others small, then an empty tile to add
 4. Price: price, earlier price, cost, and one line that says what is left after tax and cost
-5. Sizes and colours: one box with tags for each option, then a table grouped by colour with price and stock
+5. A product with one version has a stock field. With sizes and colours: one box with tags for each option, then a table grouped by colour with price and stock
 6. Side column: status, where it is sold, category, collections, supplier
 
 ## Flow
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Type a name. A draft can be saved from there
 2. Add pictures by dropping them, then drag the best one to the front
 3. Type sizes and colours as tags. The versions appear below by themselves
-4. Open a colour to give one size another price or stock
+4. Press anywhere on a colour to open it, and give one size another price or stock
 5. Set the status to On sale. The button then says "Save and put on sale"
 6. Save. A message confirms, with Undo
 
@@ -37,12 +37,15 @@ Rebuild it with the product's own components. Not tested yet.
 - A draft needs only a name. A product on sale needs a price too. A missing picture is a hint, never a wall
 - The earlier price has to be higher than the price
 - The margin line follows each key: "You keep $23.05, 65%"
-- Changing the price of a product that is on sale says from when shoppers see it
-- Removing a size or colour removes its versions, says how many, and can be undone
+- Changing the price of a product that is on sale says that the new price shows as soon as you save
+- Removing a size or colour says that its versions go when you save, with Undo
 - The first four colours are shown, then "Show 8 more"
 - A place that needs more, such as three pictures, says so beside its name and stays off
 - More menu: Duplicate and Archive. Archive replaces delete, because old orders still point to the product
 - Leaving with changes asks: save, throw away, or stay
+- When the price changes, versions with a price of their own are named: "10 versions keep their own price of $42.00", with a button that gives all of them the new one
+- A number field selects its content when you enter it, so typing replaces the old number
+- A wrong price or count of a version stays as typed, its colour opens, and Save waits
 
 ## States
 
@@ -51,7 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 - New: empty, status Draft, only name and description need attention
 - Price changed while on sale: a note under the price
 - Errors: a list on top that links to each field, and a message at the field
-- Sold out: said beside the name
+- Sold out: a count beside the colour, "2 sold out"
 
 ## Keyboard
 
@@ -95,3 +98,12 @@ One column. Status comes first, then name, pictures, price and versions. A bar w
 - Alternative to [Two-column edit page](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/two-column-edit-page.md) in Form layouts: Main fields in a wide column, status, dates and owner in a narrow one beside it.
 - Alternative to [Step-by-step product form](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/category-first-steps.md): Choose the category first. It decides which details the next steps ask for.
 - Alternative to [Duplicate and edit the differences](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/copy-and-change.md): Copy a similar product, then see what must differ and what still fits the old one.
+
+## Tested by agents, not by people
+
+- Feel: Familiar and calm. Everything has its place, and the side column answers "is it on sale". On a phone it is a very long page.
+- Reached 10 of 13 goals, 8.5 presses on average, ease 4.4 of 7
+- Easy: A new product goes from empty to on sale on one page, in any order; "10 versions keep their own price of $42.00" stops a price change that is only half done; The error list on top leads to each field, and the message is at the field too
+- Hard: One price for one size took 38 presses; Seeing the product as a shopper sees it means leaving the page; A duplicate keeps the old text and shows nothing about it
+- Still open: No way to set the stock of all versions at once on this page; Removing a colour says it goes when you save, but not how many versions or how much stock go with it
+- Verdict: ship

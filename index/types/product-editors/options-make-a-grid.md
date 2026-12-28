@@ -4,11 +4,11 @@
 Sizes across, colours down. Type one number in every version you selected.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Clothes, shoes and anything with two options and more than about 15 versions, when prices or stock change.
 - Avoid when: Products with one version, or versions that differ in many facts at once: use a flat list then.
-- Gains: 72 versions fit on one screen, with totals; One size or colour is changed in a single step; Gaps, zeros and odd prices stand out
+- Gains: 69 versions fit on one screen, with totals; One size or colour is changed in a single step; Gaps, zeros and odd prices stand out
 - Costs: Shows one fact at a time: stock, or price, or on sale; A third option needs tabs, and more than three does not fit; Selecting and typing has to be learned, although spreadsheet users know it
 - Seen in: BigCommerce, WooCommerce, Shopify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/options-make-a-grid.html (add `?state=line-selected`, `?state=three-options`, `?state=new-colour`, `?state=errors`)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Switch over the table: Stock, Price, On sale
 2. Table with sizes as columns, colours with a swatch as rows, totals at the end in the stock view
 3. Buttons to add a size, a colour, or a third option
-4. Bar for the selection: how many versions, Set, Add or Take away, codes, on or off sale
+4. Bar for the selection: what is selected and how many, Set, Add or Take away, Apply, and a menu for codes and on or off sale
 5. Save bar with the number of changed versions
 
 ## Flow
@@ -33,13 +33,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Adding a colour makes a version for each size. The new line is selected and copies the usual price
+- Adding a colour makes a version for each size. The new line is selected and copies the price of its neighbours
 - Combinations that are not made are hatched, say "Not made", and can be pressed to make them
-- Off sale is struck through. Zero stock is red. Changed and not saved is tinted
+- Off sale is struck through. Zero stock is red. Changed and not saved is tinted, only in the view whose number changed
 - Price can be set, raised or lowered in percent for the selection
 - A third option shows as tabs above the table, with a switch to change all of them together
 - A wrong value stays where it was typed. Save is refused and "Show me" goes to it
-- Stock codes and barcodes open in a list, because they never fit in a cell. The same code twice is refused
+- Stock code and barcode open in a small window for one version, because they never fit in a cell. A barcode another version has is refused
 - Undo goes back one step at a time, also after a change to 12 cells
 
 ## States
@@ -60,20 +60,20 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-No table. Colours are folded groups with one row per size, and a switch turns that into sizes with one row per colour. Each group has a box that fills all its versions.
+No table. Colours are folded groups with one row per size, and a switch turns that into sizes with one row per colour. Each group has a box that fills all its versions, and one box above fills the whole product.
 
 ## Accessibility
 
-- A real grid with row and column headings
+- A real table with row and column headings and one field per cell
 - Each cell is named with colour, size and what the number is
 - Selecting says how many versions, politely
 - Every sign has a word or a line through it, not only a colour
 
 ## Wording
 
-- "12 versions selected"
+- "Size XL: 12 versions"
 - "Not made" instead of an empty cell
-- "Lower %" rather than a minus sign in a box
+- "Lower by %" rather than a minus sign in a box
 
 ## The same job elsewhere
 
@@ -89,3 +89,12 @@ No table. Colours are folded groups with one row per size, and a switch turns th
 - [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - [Variant order table](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
 - Alternative to [Duplicate and edit the differences](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/copy-and-change.md): Copy a similar product, then see what must differ and what still fits the old one.
+
+## Tested by agents, not by people
+
+- Feel: Like a small spreadsheet that knows what a size is. Twelve prices change in one go, and the tint shows which.
+- Reached 8 of 12 goals, 2.5 presses on average, ease 4.6 of 7
+- Easy: One size in all colours: 4 presses, against 38 on the page; Sold out, not made and not on sale look different and each has a word; Arrow keys, Shift for a block, one Undo for the whole block
+- Hard: That a heading selects its line has to be read once; Price and stock are never seen together
+- Still open: It needs the page beside it for everything that is not price, stock or on sale
+- Verdict: ship

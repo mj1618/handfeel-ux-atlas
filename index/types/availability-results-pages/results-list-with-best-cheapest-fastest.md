@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Flights, long-distance trains, ferries and car hire from several sellers, on a day that is fixed
 - Avoid when: One seller with a handful of rooms or rates, or departures every half hour
 - Gains: Most people find an answer in the first rows; The price of speed and the price of saving are seen before choosing; Works the same for 5 and for 400 results; Everybody knows it from flight search
-- Costs: “Best” is your opinion and has to be explained; Other fares are behind the row: finding the cheapest refundable one means opening flight after flight; Two departures an hour apart can be far from each other in the list; Says nothing about other days; pair it with a price calendar
+- Costs: “Best” is your opinion and has to be explained; Shows one fare for each flight: without filters for a bag and a refund, people open flight after flight to compare; Two departures an hour apart can be far from each other in the list; Says nothing about other days; pair it with a price calendar
 - Seen in: Google Flights (Best and Cheapest tabs, then sorting), Hipmunk (an order that weighs price, length and stops)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/results-list-with-best-cheapest-fastest.html (add `?state=cheapest`, `?state=filtered`, `?state=many`, `?state=loading`, `?state=price-changed`, `?state=none`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/results-list-with-best-cheapest-fastest.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/results-list-with-best-cheapest-fastest-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. The search stays on top and can be changed in place: from, swap, to, day, travellers. There is no search button on a wide screen; each change applies at once
 2. Heading with the route, then one line: day, one way, number of flights, “Prices are totals for 2 travellers, taxes included”
-3. Filters in one row: “Direct only”, “With 23 kg bag” (changes every price to the first fare that includes it), “Times and airlines” with the number of filters in use. At the right end “Order”, a select with Best, Cheapest, Fastest, Earliest departure, Earliest arrival
+3. Filters in one row: “Direct only”, “With 23 kg bag” and “Refundable” (each changes every price to the first fare that includes it), “Times and airlines” with the number of filters in use. At the right end “Order”, a select with Best, Cheapest, Fastest, Earliest departure, Earliest arrival
 4. Three tiles of the same width: name, total of its first flight, its length. The one in use is tinted with a line under it
 5. One sentence about the order in use
 6. The list, one row per flight: airline mark; times with airline and number under them; length, a line with a dot for each stop, “Direct” or the stop and the wait; a tag; total with fare name and price each; an arrow

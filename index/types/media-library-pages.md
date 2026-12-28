@@ -9,23 +9,23 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If up to a few thousand files, looked after by the people who upload them: **Thumbnail grid with details panel** (`thumbnail-grid-with-details-panel`). Licence, places and description are one press away, with the grid still in view. This is the safe start.
-- If more than a few thousand files, and people know what the picture should show: **Faceted media search** (`faceted-media-search`). Each tick cuts the list: Very wide alone leaves 295 of 18,720. It needs good labels on every file.
-- If work comes as campaigns, clients or ranges, or people outside need a set: **Albums and collections** (`albums-and-collections`). Somebody has already chosen, and the set has a link with an end date. It cannot list ended licences.
-- If people remember when it was taken: building sites, events, claims, personal photos: **Photo timeline by date** (`photo-timeline-by-date`). A whole day downloads in two presses, the fewest of all, and nobody has to file anything.
-- If the library works, but it is full of copies, ended licences and missing descriptions: **Media clean-up list** (`media-clean-up-list`). The four ended licences came first and were off their pages in four presses. A second page, never the only one.
-- If every place has a fixed size, and pictures often turn out too small or badly cut: **Choose by placement and size** (`choose-by-placement`). The only one that showed size, cut and licence for the days on show before the picture was placed.
+- If up to a few thousand files, looked after by the people who upload them: **Thumbnail grid with details panel** (`thumbnail-grid-with-details-panel`). It reached all five test goals. Licence and places are one press away, with the grid still in view. The safe start.
+- If more than a few thousand files, and people know what the picture should show: **Faceted media search** (`faceted-media-search`). Each tick cuts the list: Very wide leaves 295 of 18,720, Has ended exactly the four to act on. It needs good labels.
+- If work comes as campaigns, clients or ranges, or people outside need a set: **Albums and collections** (`albums-and-collections`). Somebody has already chosen, and the set goes out as a link with an end date. Its search covers the files in no album.
+- If people remember when it was taken: building sites, events, claims, personal photos: **Photo timeline by date** (`photo-timeline-by-date`). A whole day downloads in two presses, against four or more elsewhere, and nobody has to file anything.
+- If the library works, but it is full of copies, ended licences and missing descriptions: **Media clean-up list** (`media-clean-up-list`). The four ended licences came first and were off their pages in four presses, with nothing to choose. A second page, never the only one.
+- If every place has a fixed size, and pictures often turn out too small or badly cut: **Choose by placement and size** (`choose-by-placement`). The only one that proved size, cut and licence for the days on show before the picture was placed.
 
 ## Compare
 
 | Option | You start from | Pictures on the first desktop screen | Finding one of 18,720 | Work to keep it up | Licence is checked | Works with poor labels | Downloading one day of pictures |
 |---|---|---|---|---|---|---|---|
-| Thumbnail grid with details panel | The newest files | 12, with the facts beside | Search, or scroll | None | On the tile, or a filter | Yes, by eye | By eye, 5 presses |
-| Faceted media search | Words and ticks | 12 | A few ticks | Labels on every file | As a filter | No | By eye, 6 presses |
-| Albums and collections | A named set | 8 albums, then 17 pictures | If someone filed it | Someone has to file | On the tile; no list | Yes | By eye, unless filed already |
-| Photo timeline by date | A month | 9 to 20 | If you know the month | None, dates come along | On the tile; no list | Yes | 2 presses |
+| Thumbnail grid with details panel | The newest files | 12, with the facts beside | Search, or scroll | None | On the tile, or a filter | Yes, by eye | Type the day, 4 presses |
+| Faceted media search | Words and ticks | 12 | Words, then a few ticks | Labels on every file | As a filter: ended alone | No | Type the day, 4 presses |
+| Albums and collections | A named set | 8 albums, then 17 pictures | Its album, or search | Someone has to file | On the tile, or a filter | Yes | Type the day, 4 presses |
+| Photo timeline by date | A month | 9 to 20 | Month, words or a date | None, dates come along | On the tile, or a filter | Yes | 2 presses |
 | Media clean-up list | What is wrong | 3 jobs | Not its job | Minutes a week | First, with the fix | It repairs them | Not its job |
-| Choose by placement and size | Where it will go | 6, each shown as cut | Place, then a word | A list of places | Before you see it | Partly: size always works | Not possible, no dates shown |
+| Choose by placement and size | Where it will go | 6, each shown as cut | Place, then a word | A list of places | Before you see it | Partly: size always works | 7 presses, among the left out |
 
 ## Options
 
@@ -72,6 +72,7 @@ New idea, not seen in a product yet. First say where the picture will go; then s
 - A press on a chosen set opens a picture and loses the choice.
 - A new upload that cannot be seen because the list is sorted by name or filtered.
 - One folder per year, per shop and per person. People then look in three places and upload it again.
+- Search that knows only the words of whoever wrote the label. People type couch, dark blue lamp or August 2024; all three have to work.
 
 ## Test results
 

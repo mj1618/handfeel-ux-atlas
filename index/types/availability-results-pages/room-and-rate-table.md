@@ -42,6 +42,8 @@ Rebuild it with the product's own components.
 - Seats are shown only when four or fewer are left: “3 left”. A fare with fewer seats than travellers counts as sold out
 - Order by a column: rows without that rate go to the end
 - The choice stays through filters and ordering while its row is still there
+- When the bar comes up over the price that was pressed, the page moves up until that price is in view
+- “Continue” ignores a press in the first 0.4 seconds, so a double press low on the page does not hold a price
 - Rooms: the number of guests changes the breakfast price and which rooms fit. Rooms that are too small go to the end with one line instead of prices: “Too small for 4. Two of these cost $756 or more.”
 - Rooms are ordered as the hotel sells them, simplest first
 - More than four rates: show the three most bought and put the rest behind “All rates” in the row

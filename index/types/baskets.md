@@ -38,7 +38,7 @@ All lines on one page, with delivery, discount code and total beside them. Best 
 
 ### 2. Cart drawer (`drawer-after-adding`)
 
-Adding slides the whole cart in from the side, over the page you were on. Best for: Shops where people add two to ten things in one visit and like to see the sum grow. Avoid when: People add many things in a row, as with groceries or office refills: closing it each time is tiring. Use the popup. In the test: Quick proof that it worked, with the sum beside it. After the fifth add, closing it gets tiring.
+Adding slides the whole cart in from the side, over the page you were on. Best for: Shops where people add two to ten things in one visit and like to see the sum grow. Avoid when: People add many things in a row, as with groceries or office refills: closing it each time is tiring. Use the popup. Take storefront-screen/product-listing-with-cart-drawer when you need the product page around it too; this one when you only need the cart. In the test: Quick proof that it worked, with the sum beside it. After the fifth add, closing it gets tiring.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/drawer-after-adding.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/drawer-after-adding.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/previews/drawer-after-adding-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/baskets/drawer-after-adding.html)
 
 ### 3. Added-to-cart popup (`added-popup`)

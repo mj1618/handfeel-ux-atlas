@@ -7,7 +7,7 @@ One of 6 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contracts, policies, articles and reports where people agree on exact words.
-- Avoid when: Most sentences are rewritten, or the reader only needs to know what matters.
+- Avoid when: Most sentences are rewritten, or the reader only needs to know what matters. Take comments/suggested-edits when readers send a few corrections to a page with one owner; this one when several people work on the exact words of a whole document.
 - Gains: Each change is judged in its own sentence; The buttons never move, so ten changes take ten presses; People can go on writing while changes are open
 - Costs: Many changes make the text hard to read; A small comma asks for as much attention as a new price; Typing, undo and marks together are hard to build well
 - Seen in: Microsoft Word track changes, Google Docs suggesting mode

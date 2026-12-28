@@ -84,6 +84,7 @@ Up to 860 px one line stands under the course name on every tab: "13 of 29 lesso
 - [Week-by-week course plan](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/week-by-week-course-plan.md): Pick a week and see what to do before class, in class and after. It opens on this week.
 - [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md): Write down what has to be done, know what is next, and get it done.
 - [My work today](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
+- Alternative to [Student home with week planner](https://mj1618.github.io/handfeel-ui-library/index/types/education-screen/student-home-with-week-planner.md) in Education screens: All courses in one week. Drag each task to the day you will do it; due dates stay put.
 
 ## Tested by agents, not by people
 

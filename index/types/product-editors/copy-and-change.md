@@ -4,13 +4,13 @@
 Copy a similar product, then see what must differ and what still fits the old one.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Shop systems copy nearly every field and open the copy as an ordinary form, so old names, codes and hidden data go on sale unnoticed. Here the copy opens as a comparison sorted by risk. Words of the old name that are left in the new text are shown in their sentence with one press to replace them, and a detail that contradicts the new name is pointed out. In our search we found no product that does this.
 
 - Best for: Ranges: the same shirt with long sleeves, next season, another flavour or pack size.
 - Avoid when: Only the colour or size differs. Then it is a version of the same product, not a new one.
-- Gains: Finds the old name in the new text before a customer does; Three things to fill in instead of forty; The original stays in view to compare with
+- Gains: Finds the old name in the new text before a customer does; Name, pictures and stock to fill in, instead of forty fields; The original stays in view to compare with
 - Costs: Finds words, not meaning: "short sleeves" in a sentence can slip through; Needs a good product to copy from; Slower than a plain Duplicate for people who check everything anyway
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/copy-and-change.html (add `?state=just-copied`, `?state=ready`, `?state=on-sale`, `?state=choose-product`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/copy-and-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/copy-and-change-phone.jpg)
@@ -18,12 +18,12 @@ A new idea of this library, not seen in a product yet. Shop systems copy nearly 
 ## Anatomy
 
 1. Three columns: the field, the value of the original, the new value
-2. Group 1, has to be new: name, pictures, stock code. These start empty
+2. Group 1, has to be new: name, pictures, stock code, stock. These start empty
 3. Group 2, look at these: price, description, search text, sleeve, colours. These are copied
 4. Group 3, the same: material, washing, supplier and more, as short lines with Change
 5. Under a field: the sentence with the old word marked, and Replace or "It is right"
-6. Counter: "3 to fill in, 1 to look at"
-7. One line that says what was not copied: stock, barcodes, reviews, sale prices
+6. Counter: "3 to fill in, 2 to look at", then "Ready"
+7. One line that says what was not copied: barcodes, reviews and sale prices
 
 ## Flow
 
@@ -37,21 +37,21 @@ A new idea of this library, not seen in a product yet. Shop systems copy nearly 
 ## Behaviour
 
 - The words to look for are those in the old name that are not in the new one
-- They are found in every copied text and while you type
+- They are found in every copied text and while you type, also in the short lines: "100% cotton canvas" on a corduroy cap
 - Replace changes all of them in that text, keeps capitals, and can be undone
 - A detail that contradicts the name is flagged: "long-sleeve" with Sleeve: Short
 - The same price has to be confirmed once, because it is the most common thing people forget
 - Something that has to be new stops the sale. Something to look at only asks: Show me, or put on sale anyway
 - A draft needs only a name
 - The original is never changed
-- Stock starts at zero
+- Stock is never copied. One number fills every version, or "None yet" says it is on purpose
 
 ## States
 
-- Just copied: three to fill in
+- Just copied: name, pictures and code to fill in
 - Old words left: marked sentences
 - Ready: counter says Ready
-- On sale: status changes, with Undo. From then on there is only Save, and it is off until something changes
+- On sale: status changes, with Undo, and says so when there is no stock. From then on there is only Save, and it is off until something changes
 - Choose the product to copy: search with a list
 
 ## Keyboard
@@ -75,7 +75,7 @@ One column. The original value stands small above each field, and long texts of 
 - "Still says “T-shirt”"
 - "The new name says long sleeves, but this was copied as short."
 - "It is right" instead of "Ignore"
-- "Not copied: stock, barcodes, reviews and sale prices."
+- "Not copied: barcodes, reviews and sale prices."
 
 ## The same job elsewhere
 
@@ -91,3 +91,12 @@ One column. The original value stands small above each field, and long texts of 
 - [Variant matrix editor](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/options-make-a-grid.md): Sizes across, colours down. Type one number in every version you selected.
 - Alternative to [Step-by-step product form](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/category-first-steps.md): Choose the category first. It decides which details the next steps ask for.
 - Alternative to [Product from photo](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/photo-first.md): Drop photos in. Each becomes a filled-in draft that you correct and put on sale.
+
+## Tested by agents, not by people
+
+- Feel: Like a colleague reading over your shoulder. For a close relative it is quick; for a different thing it is work.
+- Reached 6 of 12 goals, 4.2 presses on average, ease 3.2 of 7
+- Easy: A long-sleeved version of the T-shirt was on sale after 8 presses, with no old word left; "Short sleeve" under a long-sleeved name was pointed out; One number for the stock of all versions
+- Hard: It finds words, not facts: the weight and country of the tote bag stayed on the cap without a remark; Little help when nothing alike exists
+- Still open: Parcel weight, supplier and country are never questioned; Colours copied from a product that comes in other colours have to be noticed by the person
+- Verdict: ship

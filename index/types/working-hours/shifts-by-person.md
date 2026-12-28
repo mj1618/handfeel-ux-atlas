@@ -4,12 +4,12 @@
 People down, days across: press a cell to change a shift, for one day or every week.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Clinics, salons and support teams where 3 to 30 people work different days.
 - Avoid when: One person, or everybody works the same hours.
 - Gains: The whole team and its gaps on one screen; Every second week and single days are visible in the cell; Rooms fit in as rows of their own
-- Costs: Needs a wide screen, so a phone shows one person; Each change needs the answer: this day or every week; The most rules behind it: patterns, exceptions, leave, opening hours
+- Costs: Needs a wide screen, so a phone shows one person; Each change needs the answer: this day or every week; Shorter hours for the whole business mean one change per person; The most rules behind it: patterns, exceptions, leave, opening hours
 - Seen in: Square, Fresha, Zenoti
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/shifts-by-person.html (add `?state=edit-shift`, `?state=second-week`, `?state=nobody-to-book`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/shifts-by-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/shifts-by-person-phone.jpg)
@@ -37,9 +37,10 @@ Rebuild it with the product's own components. Not tested yet.
 - Leave is always for the date only.
 - An exception wins over the pattern. The pattern goes on the week after.
 - Every second week: the same day in the weeks between is off, unless it has a shift of its own.
-- A person can be booked only when their shift and the opening hours overlap.
+- A person can be booked only when their shift and the opening hours overlap. A shift outside them is saved, and the form says "The clinic is closed 7:30 – 8 am. Patients cannot book then."
+- Special hours count here too: on a short day the head shows them, and the last row goes by them.
 - The last row counts only people who take bookings, not reception or rooms.
-- Visits outside a shorter shift are counted in the form: "They stay booked until you move them."
+- Visits outside a shorter shift are counted in the form and again in the message: "1 visit outside stays booked".
 - Public holidays close the whole column and cannot be edited here.
 - Hours per person are for the week that is shown.
 
@@ -89,3 +90,12 @@ One person at a time: a menu with the names, then seven rows with date and hours
 - [Special hours and holidays](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/days-that-differ.md): A list of single days that differ from the week, with the visits already booked on them.
 - [Calendars](https://mj1618.github.io/handfeel-ui-library/index/types/calendars.md): See what is on which day, find a gap, and move things.
 - Alternative to [Weekly roster grid](https://mj1618.github.io/handfeel-ui-library/index/types/rosters/weekly-roster-grid.md) in Shift rosters: A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
+
+## Tested by agents, not by people
+
+- Feel: The whole team at a glance. A cell opens a small form, and the last row shows holes in cover.
+- Reached 2 of 14 goals, 2 presses on average, ease 2.3 of 7
+- Easy: A day off for one person: press the cell, Off, only this day, Save; Several days get the same shift in one go; A shift outside the opening hours is explained in the form
+- Hard: A change starts as “Every Tuesday”; one day only is a menu away; Shorter hours for everybody must be done person by person; On a phone the table is gone: one person at a time
+- Still open: “Every week” is preset, so a single day off can be saved for every week by mistake. The message and Undo are the only net
+- Verdict: ship

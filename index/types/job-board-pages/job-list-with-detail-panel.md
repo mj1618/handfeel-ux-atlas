@@ -99,8 +99,8 @@ Two pages. The list takes the whole width, with "Email me" beside the number of 
 
 ## Tested by agents, not by people
 
-- Feel: The quickest way through many jobs at a desk: press, read, press the next. Nothing is ever left behind.
-- Reached 10 of 10 goals, 2.1 presses on average, ease 6.7 of 7
-- Easy: Two jobs put aside in four presses, without going back; Typing "programmer" opens the developer job at once; Arrow keys, Home, End, Enter and Escape all did what the page says
-- Hard: On a phone it is two pages, and the arrows at the top are the only trace of the panel; The first job is open before anybody chose it
+- Feel: The quickest at a desk. Type a word and the right job is already open beside the list.
+- Reached 8 of 10 goals, 3.5 presses on average, ease 5.7 of 7
+- Easy: Typing "van" opened the delivery driver with one press in all; Two jobs put aside without going back once; The alert repeats the typed words and the town
+- Hard: The first job is open before anybody asked for it; The time of day can only be typed as a word, there is no choice for it; A job page says 10 pm to 6 am and nothing about what that is like
 - Verdict: ship

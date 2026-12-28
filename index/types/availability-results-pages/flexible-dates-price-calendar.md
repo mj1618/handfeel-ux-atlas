@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. The search stays on top and can be changed in place: from, swap, to, month, travellers. There is no search button on a wide screen; each change applies at once
 2. Heading with the route, then “One way, any day in February. Prices are totals for 2 travellers, taxes included.”
-3. Filters in one row: “Direct only”, “With 23 kg bag” (changes every price to the first fare that includes it), “Times and airlines” with the number of filters in use
+3. Filters in one row: “Direct only”, “With 23 kg bag” and “Refundable” (each changes every price to the first fare that includes it), “Times and airlines” with the number of filters in use
 4. Left, about two thirds: a row of six months, each with its lowest price
 5. The month as a grid, Monday first. Each day has its number and its lowest total. The cheapest fifth of the month is tinted and bold
 6. Right, 370 px: before a day is chosen, “Cheapest days in February”, six days with their price

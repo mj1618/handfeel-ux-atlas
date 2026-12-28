@@ -3,7 +3,7 @@
 
 Let a business say when it is open and when people can book.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: availability settings, business hours, working hours, store hours, weekly schedule, special hours, holiday closures, date overrides, booking rules, buffer time, minimum notice, staff shifts, rota, availability troubleshooter.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -25,7 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Special hours and holidays | A list of dates | Not for this | Yes | Clinic or one person | Good | Medium: visits to move |
 | Team shifts table | A table of people and days | One shift, tick more days | Yes | Yes, with gaps in cover | Fair: one person at a time | High: patterns and exceptions |
 | Booking rules with live preview | Rules beside real times | Not for this | By fixed steps | Same rules for all | Fair: rules, then times | High: needs the slot engine |
-| Paintable availability grid | A grid you draw on | One stroke | In a small form | One schedule at a time | Good: the week fits | High: dragging and keys |
+| Paintable availability grid | A grid you draw on | One stroke | In a small form | One schedule at a time | Good, but hour steps only | High: dragging and keys |
 | Availability troubleshooter | One time and its reasons | Not for this | Yes | One person at a time | Good | High: a reason per rule |
 | Type or paste hours | One text | Six to ten characters | Yes | One schedule at a time | Good for pasting | Medium: reading the text |
 
@@ -33,37 +33,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Weekly hours form (`rows-per-day`)
 
-Seven rows with opening and closing times, breaks, and copy to other days. Best for: Any business with a regular week, and people who set their hours once a year. Avoid when: Every day has several short stretches, or many people work different days.
+Seven rows with opening and closing times, breaks, and copy to other days. Best for: Any business with a regular week, and people who set their hours once a year. Avoid when: Every day has several short stretches, or many people work different days. In the test: Plain and safe. Type a time, press Save, and a line tells you who is booked outside the new hours.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/rows-per-day.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/rows-per-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/rows-per-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/rows-per-day.html)
 
 ### 2. Special hours and holidays (`days-that-differ`)
 
-A list of single days that differ from the week, with the visits already booked on them. Best for: Public holidays, training, closing early, and one person being away. Avoid when: The change is for good. Then the weekly hours have to change.
+A list of single days that differ from the week, with the visits already booked on them. Best for: Public holidays, training, closing early, and one person being away. Avoid when: The change is for good. Then the weekly hours have to change. In the test: Closing a holiday and telling the patients is one step. It asks the one question that matters.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/days-that-differ.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/days-that-differ.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/days-that-differ-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/days-that-differ.html)
 
 ### 3. Team shifts table (`shifts-by-person`)
 
-People down, days across: press a cell to change a shift, for one day or every week. Best for: Clinics, salons and support teams where 3 to 30 people work different days. Avoid when: One person, or everybody works the same hours.
+People down, days across: press a cell to change a shift, for one day or every week. Best for: Clinics, salons and support teams where 3 to 30 people work different days. Avoid when: One person, or everybody works the same hours. In the test: The whole team at a glance. A cell opens a small form, and the last row shows holes in cover.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/shifts-by-person.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/shifts-by-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/shifts-by-person-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/shifts-by-person.html)
 
 ### 4. Booking rules with live preview (`rules-with-preview`)
 
-Change notice, gaps or limits and see at once which times patients lose or gain. Best for: Booking products with notice, buffers and limits that work on each other. Avoid when: There is one rule only. Then a field with a sentence under it is enough.
+Change notice, gaps or limits and see at once which times patients lose or gain. Best for: Booking products with notice, buffers and limits that work on each other. Avoid when: There is one rule only. Then a field with a sentence under it is enough. In the test: You see the price of a rule at once: 12 times fewer next week, each one struck through.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/rules-with-preview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/rules-with-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/rules-with-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/rules-with-preview.html)
 
 ### 5. Paintable availability grid (`paint-the-week`)
 
-Drag over a grid of the week to open hours, and drag over open hours to close them. Best for: Patchy weeks: tutors, volunteers, part-time staff, support cover. Avoid when: Hours are regular, or most of them need odd minutes.
+Drag over a grid of the week to open hours, and drag over open hours to close them. Best for: Patchy weeks: tutors, volunteers, part-time staff, support cover. Avoid when: Hours are regular, or most of them need odd minutes. In the test: Quick with a mouse: one stroke over four mornings and they all open earlier.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/paint-the-week.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/paint-the-week.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/paint-the-week-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/paint-the-week.html)
 
 ### 6. Availability troubleshooter (`why-not-this-time`)
 
-Press a time and see every rule that closes it, each with a control to change it. Best for: Products with many rules, people and rooms, and their support team. Avoid when: Opening hours are the only rule. The week already gives the answer.
+Press a time and see every rule that closes it, each with a control to change it. Best for: Products with many rules, people and rooms, and their support team. Avoid when: Opening hours are the only rule. The week already gives the answer. In the test: It answers in words: Nadia is there until three, and the room is taken. Then it lets one patient in.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/why-not-this-time.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/why-not-this-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/why-not-this-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/why-not-this-time.html)
 
 ### 7. Type or paste hours (`typed-hours`)
 
-Write the hours in one text, as on a door sign, and check the week it makes. Best for: First set-up, when the hours already stand on a website, a map or a sign. Avoid when: People change one day now and then. A form is safer for that.
+Write the hours in one text, as on a door sign, and check the week it makes. Best for: First set-up, when the hours already stand on a website, a map or a sign. Avoid when: People change one day now and then. A form is safer for that. In the test: Fast when you know what to write. The week beside the text shows how it was understood.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/typed-hours.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/typed-hours.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/typed-hours-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/typed-hours.html)
 
 ## Pitfalls
@@ -78,6 +78,37 @@ Write the hours in one text, as on a door sign, and check the week it makes. Bes
 - Two owners for the same hours: the clinic and each person. Say that both must be open.
 - A drag grid as the only way. Keys and typed times have to do the same.
 - Opening hours that do not reach the booking page, the website footer or the reminder emails.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for The one page every booking product needs: **Weekly hours form**. A change to one day was 2 presses at both sizes, and even half past midnight went in without help.
+- Best for Holidays and other single days: **Special hours and holidays**. Closing Australia Day and texting three patients was 3 presses. No weekly page could do it.
+- Best for A team with different days: **Team shifts table**. One day off was 5 presses, and gaps in cover showed at once. It does not replace the opening hours.
+- Best for Several days at once, with a mouse: **Paintable availability grid**. Four earlier mornings were 2 presses, against 7 in the weekly form. On a phone it was the other way round: 13 against 7.
+- Best for Notice and gaps between visits: **Booking rules with live preview**. 5 presses, and it showed the 12 times a week that the change costs before saving.
+- Best for A patient who cannot book a time: **Availability troubleshooter**. Named both reasons and let one patient in with 1 press, without touching the rules.
+- Best for First set-up from a website or a sign: **Type or paste hours**. A whole new week was one text and Save. Keep the form for later changes.
+
+Goals:
+1. From now on we knock off an hour early on Wednesdays.
+2. The first four weekdays should all begin at half past seven.
+3. We shut on Tuesday 26 January, that once, and somebody has to tell those who are coming.
+4. Nobody may turn up with less than a day of warning, and I want half an hour to breathe between two people.
+5. Hard: a client swears she cannot get in at 3 on Thursday 7 January. Find out why and let her in, without changing anything for the others.
+6. Hard: on Fridays we now carry on until half past midnight.
+7. One of the physios is not coming in on Tuesday 5 January, and only then.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Weekly hours form | 3/7 | 1.6 | 3/7 | 3.3 | 3/7 | 1.6 | 3/7 | 3.1 | 0 |
+| Special hours and holidays | 2/7 | 1.3 | 2/7 | 2.6 | 2/7 | 1.3 | 2/7 | 2.6 | 0 |
+| Team shifts table | 1/7 | 2.3 | 3/7 | 2.6 | 1/7 | 1.7 | 2/7 | 2 | 0 |
+| Booking rules with live preview | 1/7 | 0.7 | 1/7 | 1.7 | 1/7 | 0.7 | 1/7 | 1.6 | 0 |
+| Paintable availability grid | 3/7 | 1 | 3/7 | 3.3 | 3/7 | 2.7 | 3/7 | 2.6 | 0 |
+| Availability troubleshooter | 1/7 | 0.1 | 1/7 | 1.9 | 1/7 | 0.3 | 1/7 | 1.7 | 0 |
+| Type or paste hours | 3/7 | 0.9 | 3/7 | 3.1 | 3/7 | 0.9 | 3/7 | 2.7 | 0 |
 
 ## Often used with it
 

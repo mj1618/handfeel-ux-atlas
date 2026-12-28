@@ -56,6 +56,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - mail-inbox (message centre; messages page): sidebars, bulk-actions, stacked-lists
 - social-feeds (Feed pages; timeline): phone-navigation, stacked-lists, loading
 - discussion-pages (thread page; forum topic): message-composers, comments
+- education-screen (LMS page; learning management system): course-home-pages, lesson-pages, quizzes, editable-grids, triage-queues, comments, file-viewers, status-trackers
 - forum-home-pages (discussion board; community page): message-threads, search-boxes
 
 ## Projects

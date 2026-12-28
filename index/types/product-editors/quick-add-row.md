@@ -4,7 +4,7 @@
 A row above the product list. Type a name and a price, press Enter, type the next.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/product-editors.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Starting a shop, a delivery with new goods, or a till: many simple products now, details later.
 - Avoid when: Each product needs its own text, pictures and options before anybody may see it.
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. List of products with category, state, stock and price
 3. Heading "Added now" over the new ones, with one button that puts them on sale
 4. State column that says what a draft still needs
-5. Drawer with the main fields, opened by pressing a name
+5. Drawer with the main fields, opened by pressing anywhere on its line
 
 ## Flow
 
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Everything starts as a draft, so a typing mistake is never on sale
 - 39 becomes 39.00 when you leave the field
 - A name that exists already: says so with its price and stock, offers to open it, and the button becomes "Add anyway"
-- Pasting several lines opens a small table to check them, with name, price and stock taken from the columns
+- Pasting several lines opens a small table to check them, with name, price and stock taken from the columns. When all are right the focus is on "Add all", so Enter finishes
 - A pasted line with a wrong price stays as it was typed, with the reason. Nothing is added until it is right
 - Putting on sale skips those without a price and says how many have no picture
 - Adding, deleting and putting on sale can be undone
@@ -53,7 +53,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Enter in any field adds and returns to the name
 - Tab goes through picture, name, price, stock, category, Add
-- Escape closes the drawer and returns to the product
+- In the drawer Enter saves. Escape closes it and returns to the product
 
 ## On a phone
 
@@ -62,7 +62,7 @@ The row becomes a small form of three lines over the list. After Add the cursor 
 ## Accessibility
 
 - The row is a form with visible labels, not placeholders
-- Adding is said aloud, and the focus is always in the name afterwards
+- Adding is said aloud, and the focus is back in the name afterwards
 - The warning about an existing name is tied to the name field
 
 ## Wording
@@ -85,3 +85,12 @@ The row becomes a small form of three lines over the list. After Add the cursor 
 - [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
 - [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
 - Alternative to [Two-column product editor](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/page-with-side-facts.md): What shoppers see on the left. Status, places to sell and grouping on the right.
+
+## Tested by agents, not by people
+
+- Feel: Quick and light. The cursor is back in the name before you think about it, and nothing goes on sale by mistake.
+- Reached 8 of 12 goals, 2.5 presses on average, ease 4.5 of 7
+- Easy: Five products from a supplier list went in with 3 presses; Each draft says what it still needs: picture, text or price; A name that exists already is said before you add it twice
+- Hard: A draft that "needs text" goes on sale without being asked about it; Versions cannot be seen or made here
+- Still open: "Put all on sale" says how many have no picture only afterwards, with Undo
+- Verdict: ship

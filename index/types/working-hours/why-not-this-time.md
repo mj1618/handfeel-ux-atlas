@@ -4,12 +4,12 @@
 Press a time and see every rule that closes it, each with a control to change it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products with many rules, people and rooms, and their support team.
 - Avoid when: Opening hours are the only rule. The week already gives the answer.
 - Gains: Answers the most common support question by itself; All reasons at once, so nobody fixes one and finds the next; The change is made where the reason is
-- Costs: Every rule must be able to explain itself; Changing a rule here changes it for all days; Used now and then, so it must be linked from where the question comes up
+- Costs: Every rule must be able to explain itself; Changing a rule here changes it for everybody, so it also needs a one-time offer; Used now and then, so it must be linked from where the question comes up
 - Seen in: Calendly, Cal.com
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/why-not-this-time.html (add `?state=fixed`, `?state=offered`, `?state=closed-day`, `?state=too-soon`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/why-not-this-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/working-hours/previews/why-not-this-time-phone.jpg)
@@ -21,7 +21,8 @@ Rebuild it with the product's own components. Not tested yet.
 3. Left: all start times of the day. Each says "Offered" or its first reason, "and 1 more"
 4. Right: "Thu 7 Jan, 3 pm is not offered", with service, person and how many rules close it
 5. One row for each rule: its name, the fact behind it, a link to its page, and a control
-6. The closest offered times as buttons, then the checks that passed, folded
+6. A button to offer the time once, for one patient
+7. The closest offered times as buttons, then the checks that passed, folded
 
 ## Flow
 
@@ -30,7 +31,8 @@ Rebuild it with the product's own components. Not tested yet.
 3. Change the gap in the row. The answer, the list and the days are worked out again.
 4. A green line says what changed and what else it does: "Opens 16 times in the next 4 weeks", with Undo.
 5. When nothing closes the time any more, the title says "is offered".
-6. Or take one of the closest offered times instead.
+6. For one patient only: "Offer 3 pm this once" opens this time and leaves the rules alone.
+7. Or take one of the closest offered times instead.
 
 ## Behaviour
 
@@ -40,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Facts have names and times: who, until when, which room. No codes.
 - A reason that no rule can change, such as another visit, has no control and says what would help.
 - Changes count at once. Undo takes back the last one.
+- "This once" is there only when nothing but rules or a room is in the way, not for a closed day, a day off, the past or another visit. If the room is taken, the message says "without the gym room".
 - Another time, day, service or person clears the green lines. The changes stay.
 - It opens on the time that was pressed when it comes from the booking page or the calendar.
 
@@ -86,3 +89,12 @@ Days show weekday and date, with the arrows under them. The answer opens under t
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - [Date and time fields](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md): Let someone enter a date, a time or a length, and see what was understood.
 - Alternative to [Inline calendar with availability](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
+
+## Tested by agents, not by people
+
+- Feel: It answers in words: Nadia is there until three, and the room is taken. Then it lets one patient in.
+- Reached 2 of 14 goals, 0.2 presses on average, ease 1.8 of 7
+- Easy: Both reasons at once, with names and times; One press offers the time once and leaves the rules alone; The closest offered times are buttons
+- Hard: The controls beside the reasons change the rule for everybody; On a phone the asked time may be a screen down
+- Still open: Of several changes only the last one can be undone at a time
+- Verdict: ship

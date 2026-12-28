@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student home with week planner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, b { overflow-wrap: anywhere; }
+  .page { max-width: 1360px; margin: 0 auto; padding: 24px 32px 56px; }
+  .hello { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; } .hello h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; font-weight: var(--fw-strong); } .hello p { margin: 2px 0 0; color: var(--text-muted); }
+  .next { display: flex; align-items: center; gap: 16px; } .next .ui-two b { font-weight: var(--fw-strong); } .next .ui-two { text-align: right; }
+  .weekbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 28px 0 12px; } .weekbar h2, .low h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; min-height: 392px; }
+  .day { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 0 8px 12px; border-left: 1px solid var(--line); } .day:first-child { border-left: 0; } .day.is-today { background: var(--wash-accent); }
+  .day > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 8px; padding: 10px 4px 6px; } .day h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .is-today h3 { font-weight: var(--fw-strong); } .day header span { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
+  .day.is-over { box-shadow: inset 0 0 0 2px var(--accent); } .day.is-shut { background: var(--surface-2); } .day.is-shut > * { visibility: hidden; } .day.is-shut > header { visibility: visible; } .day.is-shut header span { white-space: normal; }
+  .task { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 4px; padding: 8px 8px 8px 6px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); } .task:has(.name:hover) { border-color: var(--text-muted); }
+  .tick { display: grid; place-items: center; width: 24px; height: 24px; margin: -2px 0 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-muted); cursor: pointer; position: relative; z-index: 1; } .tick .ui-icon { width: 18px; height: 18px; } .tick[aria-pressed="true"] { color: var(--good); } .tick:hover { background: var(--wash-2); } .tick--no { cursor: default; } .tick--no:hover { background: none; }
+  .name { padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: 20px; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .name::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-md); } .name:focus-visible { outline: none; } .name:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .task p { grid-column: 2; margin: 2px 0 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .task p.due { color: var(--text); font-weight: var(--fw-medium); } .task p.is-now { color: var(--warn); } .task p.is-late { color: var(--bad); }
+  .task.is-done { background: none; border-color: var(--line); } .task.is-done .name { font-weight: var(--fw-regular); color: var(--text-muted); text-decoration: line-through; } .task.is-ghost { position: fixed; z-index: 50; pointer-events: none; box-shadow: var(--shadow); rotate: 1.5deg; } .task.is-lifted { visibility: hidden; }
+  .dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--c, var(--c1)); }
+  .fixed { padding: 6px 8px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .fixed b { display: block; font-weight: var(--fw-medium); color: var(--text); }
+  .dueline { margin-top: auto; padding: 8px 4px 0; border-top: 1px dashed var(--line-press); font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .dueline b { display: block; color: var(--text); font-weight: var(--fw-medium); }
+  .low { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; margin-top: 36px; } .low > * { min-width: 0; } .low ul { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line); } .low li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); } .low li p { margin: 0; } .low li a.ui-link { display: inline-block; padding: 3px 0; } .low li .far { display: flex; align-items: center; gap: 12px; } .far progress { width: 96px; }
+  .late { margin-top: 24px; padding: 16px 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .late header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: center; } .late h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .late header p { margin: 0; color: var(--text-muted); } .late ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0 32px; } .late li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); } .late li > span:last-child { flex: none; color: var(--bad); font-size: var(--fs-13); }
+  #plan { width: 300px; max-width: 100%; } #plan .top { padding: 16px 16px 12px; border-bottom: 1px solid var(--line); } #plan .top h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } #plan .top p { margin: 2px 0 12px; font-size: var(--fs-13); color: var(--text-muted); } #plan .days { padding: 8px; max-height: 330px; overflow-y: auto; } #plan .days h4 { margin: 0; padding: 4px 8px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
+  .pickday { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 100%; min-height: 36px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .pickday:hover { background: var(--wash-1); } .pickday:focus-visible { outline-offset: -2px; } .pickday small { font-size: var(--fs-13); color: var(--text-muted); } .pickday .ui-icon { width: 16px; height: 16px; visibility: hidden; } .pickday[aria-pressed="true"] { font-weight: var(--fw-strong); } .pickday[aria-pressed="true"] .ui-icon { visibility: visible; }
+  @media (max-width: 1080px) and (min-width: 861px) { .page { padding-inline: 20px; } .day { padding-inline: 5px; } .task { grid-template-columns: minmax(0, 1fr); padding: 8px; } .task p { grid-column: 1; } .tick { margin: 0 0 4px -4px; } }
+  @media (max-width: 860px) {
+    .page { padding: 16px 16px 96px; } .hello { display: block; } .next { margin-top: 16px; padding: 12px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); justify-content: space-between; } .next .ui-two { text-align: left; }
+    .week { display: block; border: 0; min-height: 0; border-radius: 0; margin: 0 -16px; } .day { border-left: 0; border-top: 1px solid var(--line); padding: 0 16px 14px; } .day > header { padding: 12px 0 2px; } .day.is-empty { padding-bottom: 8px; } .day.is-empty > header { padding-bottom: 4px; }
+    .task { padding: 10px 12px 10px 4px; grid-template-columns: 44px minmax(0, 1fr); gap: 0; } .tick { width: 44px; height: 44px; margin: -10px 0 -12px; } .name { font-size: 15px; } .fixed { padding: 4px 0; } .dueline { margin-top: 0; padding: 8px 0 0; }
+    .low { grid-template-columns: minmax(0, 1fr); gap: 28px; } .pickday { min-height: 44px; } #plan { width: 100%; } .late { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">M</span>Marlow Street College</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#home" aria-current="page">Home</a><a class="ui-tab" href="#courses">Courses</a><a class="ui-tab" href="#marks">Marks</a><a class="ui-tab" href="#messages">Messages</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--4" role="img" aria-label="Maya Lindqvist, you">ML</span></div>
+</header>
+<main class="page">
+  <header class="hello" id="hello"></header>
+  <div class="ui-alert ui-alert--good" id="mark" hidden style="margin-top:24px"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Your mark for “Answer a complaint” is here: 17 of 20</p><p>Helen Marsh: “Clear and kind. You could give the day first.”</p></div><a class="ui-btn ui-btn--sm" href="#feedback">Read the feedback</a></div>
+  <section class="late" id="late" hidden aria-labelledby="late-h"></section>
+  <div class="weekbar" id="weekbar"><h2 id="span"></h2><span class="ui-segment" role="group" aria-label="Week" id="which"><button aria-pressed="true" data-value="0">This week</button><button aria-pressed="false" data-value="1">Next week</button></span></div>
+  <section class="week" id="week" aria-label="Your week"></section>
+  <div id="none" hidden></div>
+  <div class="low"><section><h2>New for you</h2><ul id="news"></ul></section><section><h2>Your courses</h2><ul id="courses"></ul></section></div>
+</main>
+<nav class="ui-tabbar" aria-label="Main on a phone"><a href="#home" aria-current="page"><i data-ui-icon="home"></i><span>Home</span></a><a href="#courses"><i data-ui-icon="layers"></i><span>Courses</span></a><a href="#marks"><i data-ui-icon="check-circle"></i><span>Marks</span></a><a href="#messages"><i data-ui-icon="chat"></i><span>Messages</span></a></nav>
+<div class="ui-popover ui-popover--sheet ui-popover--flush" id="plan" popover aria-label="Plan this"></div>
+<script>
+  // Marlow Street College, evening classes, on Monday 28 December 2026 at 10:40 am. Maya takes three courses next to her job.
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], el = (id) => document.getElementById(id);
+  const { icon } = ui, D = ui.date, st = ui.state, TODAY = D.today(), iso = D.iso, day = (n) => iso(D.addDays(TODAY, n));
+  const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], short = (s) => { const d = D.fromIso(s); return `${WD[d.getDay()]} ${d.getDate()}${d.getMonth() !== TODAY.getMonth() ? ' Jan' : ''}`; }, wd = (s) => WD[D.fromIso(s).getDay()];
+  const COURSES = { writing: ['Business writing', 'Helen Marsh', 10, 16, 1, 'Writing'], sheets: ['Spreadsheets for work', 'Omar Haddad', 8, 24, 2, 'Spreadsheets'], spanish: ['Spanish for beginners', 'Lucía Romero', 21, 40, 3, 'Spanish'] };
+  // due and on are days from today; a task without due can wait. hand: must be handed in, so it cannot just be ticked
+  const t = (id, c, title, kind, min, on, due, more = {}) => ({ id, c, title, kind, min, on: day(on), due: due == null ? null : day(due), ...more });
+  let TASKS = [
+    t('w11', 'writing', 'Start with the result', 'Reading', 8, 0), t('s1', 'sheets', 'Averages and totals', 'Exercise', 20, 0, 2), t('e1', 'spanish', '20 words: at the table', 'Words', 10, 0),
+    t('w12', 'writing', 'Put figures in a table', 'Video', 5, 1), t('s2', 'sheets', 'Quiz: formulas', 'Quiz', 10, 2, 2, { hand: 1 }), t('e2', 'spanish', 'Listening: in the café', 'Listening', 12, 3),
+    t('w13', 'writing', 'Quiz: short reports', 'Quiz', 10, 5, 6, { hand: 1 }), t('s3', 'sheets', 'Sales by month', 'Assignment', 45, 5, 6, { hand: 1 }),
+    t('e3', 'spanish', 'Introduce yourself', 'Recording', 15, 7, 8, { hand: 1 }), t('w14', 'writing', 'One-page report', 'Assignment', 60, 9, 13, { hand: 1 }), t('s4', 'sheets', 'Charts people can read', 'Video', 9, 10), t('e4', 'spanish', '20 words: in town', 'Words', 10, 11)];
+  const FIXED = [[1, 'spanish', 'Spanish class', '6:30 to 7:45 pm, online'], [2, 'writing', 'Marks come', 'Answer a complaint'], [4, '', 'New Year’s Day', 'No classes'], [7, 'sheets', 'Spreadsheets class', '6:00 to 7:30 pm, Room 4'], [8, 'spanish', 'Spanish class', '6:30 to 7:45 pm, online']];
+  let LATE = st === 'behind' ? [t('l1', 'spanish', 'Numbers to 100', 'Words', 10, 0, -9), t('l2', 'writing', 'Answer a complaint', 'Assignment', 45, 0, -8, { hand: 1, until: 'Sun 10 Jan' }), t('l3', 'sheets', 'Sort and filter', 'Exercise', 15, 0, -7), t('l4', 'sheets', 'Quiz: cells and sheets', 'Quiz', 10, 0, -5, { hand: 1, until: 'Sun 3 Jan' })] : [];
+  const NEWS = [['Omar Haddad answered you', '“Yes, use SUMIF there. Lesson 9 shows it.”', 'Today, 8:15 am'], ['Words of the week', 'Lucía added 20 words: at the table', 'Sun 27 Dec']];
+  if (st === 'marks-in') { FIXED.splice(1, 1); el('mark').hidden = false; }
+  if (st === 'behind') { COURSES.writing[2] = 6; COURSES.sheets[2] = 5; COURSES.spanish[2] = 18; FIXED.splice(1, 1); }
+  if (st === 'week-done') TASKS.forEach((x) => { if (x.on <= day(6)) x.done = true; });
+  let week = 0;
+  const at = (d) => TASKS.filter((x) => x.on === d), mins = (d) => at(d).filter((x) => !x.done).reduce((s, x) => s + x.min, 0), hm = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+  const isLate = (x) => x.due && x.due < iso(TODAY);
+  const dueText = (x) => !x.due ? '' : isLate(x) ? `<p class="due is-late">Late since ${short(x.due)}</p>` : x.due === iso(TODAY) ? '<p class="due is-now">Due today</p>' : x.due === x.on ? '<p class="due">Due this day</p>' : `<p class="due">Due ${short(x.due)}</p>`;
+  const dot = (c) => `<span class="dot" style="--c:var(--c${COURSES[c][4]})" aria-hidden="true"></span>`;
+  const card = (x) => `<div class="task ${x.done ? 'is-done' : ''}" data-id="${x.id}">${x.hand ? `<span class="tick tick--no" ${x.done ? 'style="color:var(--good)"' : ''}>${icon(x.done ? 'check-circle' : 'edit')}</span>` : `<button class="tick" data-tick="${x.id}" aria-pressed="${!!x.done}" aria-label="${x.title}, done">${icon(x.done ? 'check-circle' : 'circle')}</button>`}<button class="name" data-open="${x.id}" aria-haspopup="dialog">${x.title}</button><p>${dot(x.c)}${COURSES[x.c][5]}</p><p>${x.kind}, ${hm(x.min)}</p>${x.done ? '' : dueText(x)}</div>`;
+  const nextUp = () => TASKS.filter((x) => !x.done && x.on >= iso(TODAY)).sort((a, b) => a.on.localeCompare(b.on))[0];
+  function drawTop() {
+    const n = at(iso(TODAY)).filter((x) => !x.done), x = nextUp(), first = st === 'first-day';
+    el('hello').innerHTML = `<div><h1>Monday 28 December</h1><p>${first ? 'Your courses start next week.' : n.length ? `${n.length} ${n.length > 1 ? 'things' : 'thing'} for today, ${hm(mins(iso(TODAY)))} in all` : 'Nothing left for today'}</p></div>${!first && x ? `<div class="next"><span class="ui-two ui-two--wrap"><b>${x.title}</b><small>${COURSES[x.c][0]}, ${hm(x.min)}${x.on === iso(TODAY) ? '' : `, planned for ${short(x.on)}`}</small></span><a class="ui-btn ui-btn--primary ui-btn--lg" href="#${x.id}">Start</a></div>` : ''}`;
+  }
+  function draw() {
+    drawTop(); const from = week * 7, days = [...Array(7)].map((_, i) => day(from + i));
+    el('span').textContent = week ? '4 to 10 January' : '28 December to 3 January';
+    el('week').innerHTML = days.map((d, i) => {
+      const list = at(d), fix = FIXED.filter((f) => f[0] === from + i), due = TASKS.filter((x) => x.due === d && x.on !== d && !x.done), m = mins(d), empty = !list.length && !fix.length && !due.length;
+      return `<section class="day ${d === iso(TODAY) ? 'is-today' : ''} ${empty ? 'is-empty' : ''}" data-day="${d}" aria-label="${short(d)}"><header><h3>${d === iso(TODAY) ? 'Today' : short(d)}</h3><span>${m ? hm(m) : list.length ? 'Done' : empty ? 'Free' : ''}</span></header>${fix.map((f) => `<div class="fixed"><b>${f[2]}</b>${f[3]}</div>`).join('')}${list.map(card).join('')}${due.length ? `<div class="dueline">Due by 11:59 pm${due.map((x) => `<b>${x.title}</b>`).join('')}</div>` : ''}</section>`; }).join('');
+    const L = el('late'); L.hidden = !LATE.length; if (LATE.length) L.innerHTML = `<header><div><h2 id="late-h">${LATE.length} things are late</h2><p>${hm(LATE.reduce((s, x) => s + x.min, 0))} in all. Everything here still counts.</p></div><button class="ui-btn" data-a="spread">Spread them over my free days</button></header><ul>${LATE.map((x) => `<li><span class="ui-two ui-two--wrap"><span>${x.title}</span><small>${COURSES[x.c][0]}, ${hm(x.min)}${x.until ? `, counts until ${x.until}` : ''}</small></span><span>${short(x.due)} Dec</span></li>`).join('')}</ul>`;
+  }
+  // a late task goes to the first day with room: no more than 45 minutes a day, never on a class day or a holiday; one long task may have an empty day to itself
+  function spread() {
+    const before = LATE.slice(), was = TASKS.slice(); const names = [];
+    for (const x of LATE) for (let i = 0; i < 14; i++) { const d = day(i), m = mins(d); if (FIXED.some((f) => f[0] === i && f[3] !== 'Answer a complaint')) continue; if (m + x.min <= 45 || !m) { x.on = d; TASKS.push(x); names.push(d); break; } }
+    LATE = []; week = 0; draw(); const n = names.filter((d) => d <= day(6)).length;
+    ui.toast(`${before.length} late things planned, ${n === before.length ? 'all this week' : `${n} of them this week`}, at most 45 minutes on each day`, { action: 'Undo', ms: 10000, onAction() { LATE = before; TASKS = was; draw(); $('[data-a="spread"]').focus(); } }); $('.task .name')?.focus();
+  }
+  const last = (x) => isLate(x) ? day(13) : x.due ?? day(13);
+  function move(x, d, focus = true) {
+    if (d === x.on) return; if (d > last(x)) return ui.toast(`${x.title} is due on ${short(x.due)}. Pick that day or an earlier one.`, { kind: 'warn' });
+    const from = x.on; x.on = d; const w = d > day(6) ? 1 : 0; const gone = w !== week; draw(); if (focus && !gone) $(`[data-open="${x.id}"]`)?.focus();
+    ui.toast(`${x.title} moved to ${d === iso(TODAY) ? 'today' : short(d)}`, { action: 'Undo', onAction() { x.on = from; draw(); $(`[data-open="${x.id}"]`)?.focus(); } });
+  }
+  function openPlan(x, by) {
+    const days = [...Array(14)].map((_, i) => day(i)).filter((d) => d <= last(x));
+    el('plan').innerHTML = `<div class="top"><h3>${x.title}</h3><p>${COURSES[x.c][0]}. ${x.kind}, ${hm(x.min)}. ${x.due ? (isLate(x) ? `Late since ${short(x.due)}${x.until ? `, counts until ${x.until}` : ''}` : `Due ${short(x.due)}, 11:59 pm`) : 'No due date'}</p><div class="ui-row">${x.done ? '' : `<a class="ui-btn" href="#${x.id}" autofocus>Start</a>`}${x.hand ? (x.done ? '<span class="ui-small ui-muted">Handed in</span>' : '') : `<button class="ui-btn ui-btn--ghost" data-tick="${x.id}">${x.done ? 'Not done after all' : 'Mark as done'}</button>`}</div></div>${x.done ? '' : `<div class="days"><h4>When will you do it?</h4>${days.map((d) => { const f = FIXED.find((k) => day(k[0]) === d && /class$/i.test(k[2])); return `<button class="pickday" data-to="${d}" data-id="${x.id}" aria-pressed="${d === x.on}">${icon('check')}<span>${d === iso(TODAY) ? 'Today' : short(d)}</span><small>${[mins(d) ? hm(mins(d)) : '', f ? 'class' : ''].filter(Boolean).join(' and ') || 'free'}</small></button>`; }).join('')}</div>`}`;
+    ui.show(el('plan'), by, { align: 'start' });
+  }
+  const by = (id) => TASKS.find((x) => x.id === id);
+  let dragged = 0;
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button, a'); if (!b) return;
+    if (b.dataset.tick) { const x = by(b.dataset.tick), pop = b.closest('#plan'); x.done = !x.done; if (pop) ui.hide(pop); draw(); (pop ? $(`[data-open="${x.id}"]`) : $(`.task [data-tick="${x.id}"]`))?.focus(); if (x.done && !mins(iso(TODAY)) && x.on === iso(TODAY)) ui.toast('Today is done'); }
+    else if (b.dataset.open) { if (Date.now() - dragged > 250) openPlan(by(b.dataset.open), b); }
+    else if (b.dataset.to) { ui.hide(el('plan')); move(by(b.dataset.id), b.dataset.to); }
+    else if (b.dataset.a === 'spread') spread(); else if (b.dataset.a === 'next') { week = 1; showWeek(); }
+  });
+  function showWeek() { $$('#which button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === week)); el('none').hidden = true; el('week').hidden = false; draw(); }
+  el('which').addEventListener('ui:change', (e) => { week = +e.detail.value; el('none').hidden = true; el('week').hidden = false; draw(); });
+  // with a mouse a card can be dragged to another day; a finger scrolls, and picks the day in the sheet
+  document.addEventListener('pointerdown', (e) => {
+    const c = e.target.closest('.task'); if (!c || e.pointerType !== 'mouse' || e.button || e.target.closest('.tick') || innerWidth <= 860) return; const x = by(c.dataset.id); if (x.done) return;
+    const r = c.getBoundingClientRect(), sx = e.clientX, sy = e.clientY; let ghost, over;
+    const mv = (ev) => { if (!ghost) { if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return; ghost = c.cloneNode(true); ghost.classList.add('is-ghost'); ghost.style.width = `${r.width}px`; document.body.append(ghost); c.classList.add('is-lifted'); $$('.day').forEach((d) => { if (d.dataset.day > last(x)) { d.classList.add('is-shut'); $('header span', d).textContent = `Due ${short(x.due)}`; } }); }
+      ghost.style.left = `${r.left + ev.clientX - sx}px`; ghost.style.top = `${r.top + ev.clientY - sy}px`; over?.classList.remove('is-over'); over = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.day:not(.is-shut)'); over?.classList.add('is-over'); };
+    const end = (drop) => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', stop); removeEventListener('keydown', esc, true); if (!ghost) return; ghost.remove(); dragged = Date.now(); if (drop && over && over.dataset.day !== x.on) move(x, over.dataset.day); else draw(); };
+    const up = () => end(true), stop = () => end(false), esc = (k) => { if (k.key === 'Escape') { k.preventDefault(); end(false); } };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', stop); addEventListener('keydown', esc, true); e.preventDefault(); $('.name', c).focus();
+  });
+  document.addEventListener('keydown', (e) => { const n = e.target.closest?.('.name'); if (!n || !e.altKey || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return; e.preventDefault(); const x = by(n.dataset.open), d = iso(D.addDays(D.fromIso(x.on), e.key === 'ArrowLeft' ? -1 : 1)); if (d >= day(week * 7) && d <= day(week * 7 + 6) && !x.done) move(x, d); });
+  el('news').innerHTML = NEWS.map(([a, b, c, d]) => `<li><span><p class="ui-strong">${a}</p><p class="ui-small ui-muted">${b}</p></span>${d ? `<a class="ui-btn ui-btn--sm" href="#feedback">${d}</a>` : `<span class="ui-small ui-muted">${c}</span>`}</li>`).join('');
+  el('courses').innerHTML = Object.values(COURSES).map(([a, b, n, m, c]) => `<li><span><p><a class="ui-link ui-link--quiet ui-strong" href="#course"><span class="dot" style="--c:var(--c${c})" aria-hidden="true"></span>${a}</a></p><p class="ui-small ui-muted">${b}</p></span><span class="far">${st === 'first-day' ? '' : `<progress class="ui-progress" max="${m}" value="${n}" aria-label="${a}, lessons done"></progress>`}<span class="ui-small ui-num">${st === 'first-day' ? `Starts ${['Mon 4', 'Mon 4', 'Tue 5'][c - 1]} Jan` : `${n} of ${m}`}</span></span></li>`).join('');
+  if (st === 'first-day') { TASKS = []; el('news').innerHTML = '<li><span><p class="ui-strong">Welcome, Maya</p><p class="ui-small ui-muted">Try the sound and camera before your first online class.</p></span><a class="ui-btn ui-btn--sm" href="#test">Try them now</a></li>'; }
+  draw();
+  if (st === 'first-day' || st === 'week-done') {
+    el('week').hidden = true; if (st === 'first-day') el('weekbar').hidden = true; el('none').hidden = false;
+    el('none').innerHTML = st === 'first-day' ? '<div class="ui-empty"><i data-ui-art="calendar"></i><h3>Nothing to do until Monday 4 January</h3><p>Lessons, assignments and classes of all three courses turn up here, each on its day.</p></div>' : '<div class="ui-empty"><i data-ui-art="done"></i><h3>Everything for this week is done</h3><p>Next is “Introduce yourself” for Spanish, due on Tuesday 5 January.</p><div class="ui-empty__actions"><button class="ui-btn" data-a="next">See next week</button></div></div>'; ui.enhance(el('none'));
+  }
+</script>
+</body>
+</html>

@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Shops where people add two to ten things in one visit and like to see the sum grow.
-- Avoid when: People add many things in a row, as with groceries or office refills: closing it each time is tiring. Use the popup.
+- Avoid when: People add many things in a row, as with groceries or office refills: closing it each time is tiring. Use the popup. Take storefront-screen/product-listing-with-cart-drawer when you need the product page around it too; this one when you only need the cart.
 - Gains: Nobody doubts that it worked, or what it costs so far; Numbers can be changed on the spot; Closing it leads back to exactly the same place
 - Costs: Covers the shop after every add, and has to be closed; Little room: no codes, no postcode, and nothing can be put aside for later; Needs careful focus and Back button handling
 - Seen in: Shopify themes (cart type Drawer), WooCommerce Mini-Cart block
@@ -85,6 +85,7 @@ Fills the screen. The foot with total and Checkout stays at the thumb. Keep shop
 - [Full cart page](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/page-to-check.md): All lines on one page, with delivery, discount code and total beside them.
 - [Quick add from the list](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/buy-from-the-list.md) in Product lists and shop filters: Choose version, pack and quantity on the card. The basket stays open beside it.
 - [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
+- [Product listing with cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-listing-with-cart-drawer.md) in Storefront: finding and buying: Filter a grid of products. Add one, and the basket slides in with the total.
 - Alternative to [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
 - Alternative to [Basket add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/basket-add-ons.md) in Related products and add-ons: Up to three small extras under a line in the basket, each added with one press.
 - Alternative to [Product tiles with cart](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/product-tiles-with-cart.md) in Point of sale and till screens: Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below.

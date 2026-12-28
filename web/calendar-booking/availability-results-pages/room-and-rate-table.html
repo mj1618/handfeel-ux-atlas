@@ -423,7 +423,7 @@ function draw(list) {
   drawPick(); rove();
 }
 /* one tab stop for all prices, so that Continue is the next one */
-let at = null;
+let at = null, came = 0;
 function rove() {
   const all = $$('.fare', byId('cells')), is = (o) => o && all.find((b) => b.dataset.no === o.row && b.dataset.fare === o.id), on = is(at) ?? is(sel) ?? all[0];
   all.forEach((b) => { b.tabIndex = b === on ? 0 : -1; });
@@ -436,10 +436,12 @@ function drawPick(note = '') {
   const el = byId('pick'); let what, price, who, id = sel?.id;
   if (sel && rooms) { const r = ROOMS.find((x) => x.id === sel.row); if (r.sleeps < S.pax) sel = null; else [what, price, who] = [`${r.name}, ${RATES.find((k) => k.id === id).name.toLowerCase()}`, rate(r, id), `2 nights, ${guests()}`]; }
   else if (sel) { const f = shown().find((x) => x.no === sel.row); if (!f || f.left[id] < S.pax) { if (!note) sel = null; } else [what, price, who] = [`${times(f)}, ${FARES.find((k) => k.id === id).name}`, f.price[id] * S.pax, people()]; }
+  if (el.hidden && (sel || note)) came = performance.now();
   el.hidden = !sel && !note; byId('note').innerHTML = note; if (el.hidden) return;
   $('.sum', el).innerHTML = price ? `<span class="sum__w"><b>${what}</b><small>${rooms ? RATES.find((k) => k.id === id).line : fareLine(flights(S.date).find((x) => x.no === sel.row), id)}</small></span><span class="sum__p"><b>${cash(price)}</b><small>${who}</small></span><button class="ui-btn ui-btn--primary ui-btn--lg" id="go2" type="button"><span>Continue</span></button>` : '';
   const go = byId('go2'); if (!go) { sel = null; return; }
   go.onclick = async () => {
+    if (performance.now() - came < 400) return; /* the bar came up under a second press on a price */
     if (rooms) return holdRoom(go, what, price);
     const f = flights(S.date).find((x) => x.no === sel.row); hold(f, sel.id, go, (...a) => { refresh(); const keep = f.left[id] >= S.pax; if (!keep) sel = { row: f.no, id }; drawPick(alertHtml(...a)); (byId('go2') ?? byId('note')).focus({ preventScroll: true }); });
   };
@@ -451,8 +453,10 @@ async function holdRoom(go, what, price) {
   stepIn(() => { done.hidden = true; $('#results').hidden = $('#search').hidden = false; refresh(); scrollTo(0, y); byId('go2').focus({ preventScroll: true }); });
 }
 function showChanged(f, note) { sel = { row: f.no, id: 'basic' }; refresh(); drawPick(note); }
+/* the bar may not cover the price that was just pressed */
+function clear() { const b = $('.fare[aria-pressed="true"]'), gap = b ? b.getBoundingClientRect().bottom + 16 - byId('pick').getBoundingClientRect().top : 0; if (gap > 0) scrollBy({ top: gap, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 function init() {
-  byId('cells').onclick = (e) => { const b = e.target.closest('.fare'); if (!b) return; const same = sel && sel.row === b.dataset.no && sel.id === b.dataset.fare; sel = same ? null : { row: b.dataset.no, id: b.dataset.fare }; refresh(); $(`.fare[data-no="${b.dataset.no}"][data-fare="${b.dataset.fare}"]`)?.focus({ preventScroll: true }); if (sel) ui.say(`Chosen: ${[...$('.sum__w', byId('pick')).children].map((x) => x.textContent).join('. ')}. ${$('.sum__p b', byId('pick')).textContent}`); };
+  byId('cells').onclick = (e) => { const b = e.target.closest('.fare'); if (!b) return; const same = sel && sel.row === b.dataset.no && sel.id === b.dataset.fare; sel = same ? null : { row: b.dataset.no, id: b.dataset.fare }; refresh(); $(`.fare[data-no="${b.dataset.no}"][data-fare="${b.dataset.fare}"]`)?.focus({ preventScroll: true }); if (sel) clear(); if (sel) ui.say(`Chosen: ${[...$('.sum__w', byId('pick')).children].map((x) => x.textContent).join('. ')}. ${$('.sum__p b', byId('pick')).textContent}`); };
   byId('cells').onkeydown = (e) => { const b = e.target.closest('.fare'), n = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (!b || !n) return; e.preventDefault();
     const td = b.parentElement; let tr = td.parentElement, i = td.cellIndex; for (let k = 0; k < 20; k++) { tr = n[0] < 0 ? tr.previousElementSibling : n[0] ? tr.nextElementSibling : tr; i += n[1]; const x = tr?.cells[i]; if (!x) return; const to = $('.fare', x); if (to) return to.focus(); } };
   byId('cells').addEventListener('focusin', (e) => { const b = e.target.closest('.fare'); if (b) { at = { row: b.dataset.no, id: b.dataset.fare }; rove(); } });

@@ -9,14 +9,14 @@ Rebuild it with the product's own components.
 - Best for: Pictures that belong to a day: building progress, events, field reports, insurance claims, personal photos
 - Avoid when: Most files are product shots or logos. The day they were made says nothing about them
 - Gains: No upkeep at all: the camera has written the date; Ten years are one drag, and any month is two presses; A whole shoot is chosen with one press on its day
-- Costs: You must know roughly when it was; Ten nearly equal pictures of one morning stand side by side; Wrong camera dates and scans end up in the wrong place; No way to list the files whose licence has ended
+- Costs: You must know roughly when it was; Ten nearly equal pictures of one morning stand side by side; Wrong camera dates and scans end up in the wrong place
 - Seen in: Google Photos, Apple Photos, Immich
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/photo-timeline-by-date.html (add `?state=jumped`, `?state=day-selected`, `?state=no-match`, `?state=first-use`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/photo-timeline-by-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/photo-timeline-by-date-phone.jpg)
 
 ## Anatomy
 
-1. A head that stays at the top: the month in view as a large button ("December 2026"), the number of files, search, a menu Everything, and Upload
+1. A head that stays at the top: the month in view as a large button ("December 2026"), the number of files, search, a menu Everything with the kinds of file and Licence ending or ended, and Upload
 2. Days, newest first. Each has a circle, "Wed 23 Dec" and its number of files, then its pictures in rows of one height, whole, 6 px apart
 3. Short days share a line. A new month always starts on a new line
 4. On the right a rail over the full height with the years, placed by how much there is in them, and a handle
@@ -36,25 +36,28 @@ Rebuild it with the product's own components.
 
 - The order is by the day taken, not by the day uploaded.
 - The rail is measured in length of the page, not in time, so a year with many pictures has more room. Year labels that would touch are left out.
-- While dragging, the handle catches the start of a month when it is near.
+- A press on the rail goes to the start of the month there. While dragging, the handle catches the start of a month when it is near.
 - Only the days within about one screen of the window are on the page. The height of all days is worked out first from the sizes of the pictures, so the scroll bar is right and nothing moves when they load.
-- A day whose pictures are partly chosen shows a half mark. Pressing it takes the rest as well; pressing again lets go of all.
+- A day whose pictures are partly chosen shows a half mark. Pressing it takes the rest as well; pressing again lets go of all. A quick double press counts as one.
 - Dates: Today, then "Wed 23 Dec", with the year in earlier years.
-- A search keeps the days and the rail, with only the hits. The years on the rail then show when there were any.
-- Search answers 0.15 s after the last key. It looks in names, descriptions, subjects, colours, photographer and file names; every word has to be found, in any order, and a plural finds the singular. A colour before a thing belongs to that thing: "green sofa" finds sofas that are green, not a yellow one by a green wall. Everyday other words work too: couch finds sofa, cup finds mug.
+- A search keeps the days and the rail, with only the hits. It stays at the month in view, or goes to the nearest older one with a hit; emptied again, it is back there. The years on the rail then show when there were any.
+- Search answers 0.15 s after the last key. It looks in names, descriptions, subjects, colours, photographer and file names; every word has to be found, in any order, from the start of a word, so "pot" does not find a teapot. A plural finds the singular. A colour before a thing belongs to that thing: "green sofa" finds sofas that are green, not a yellow one by a green wall. Everyday other words work too: couch finds sofa, dark blue finds navy, hanging light finds pendant.
+- Search knows dates as well: "22 Dec" is the last one there was, "August 2024" is that month, "2019" that year, also together with other words.
 - Choose several: press the circle in the corner of a picture, or Shift and press for a stretch. A bar then says "3 chosen" with Album, Download, Bin and Choose nothing.
 - May it be used is one line in words: "Free to use", "Web only", "Until 14 Jan 2027, 17 more days" or "Do not use: ended 30 Nov 2026". From 60 days before the end the tile shows "Ends 14 Jan"; after it, "Ended 30 Nov" in the bad colour. Both then offer Mark as renewed and Take off 2 pages.
+- Several chosen, and the licence of some has ended: "Take ended off pages" clears only those from their pages, in one press, with Undo. The ones still allowed stay where they are.
 - Move to bin: a file that is on no page goes at once, with Undo for the time of the message, and stays in the bin for 30 days. If it is on a page, ask first, name the pages, and offer to move only the ones not in use.
 - A download of several leaves out files whose licence has ended and says how many. For one such file, warn and offer Download anyway.
 - The description is saved when the field is left, and the word Saved stands beside its label.
 - Uploads run in a tray at the bottom right while work goes on. Per file: progress, then "Added. Describe it". The same picture again asks: Use the one here, or Keep both. A file over the limit says its size and the limit.
+- Nothing found: up to three searches that do find something, each a button with its number: the word spelled right ("armchair": 836), or the same words with one left out.
 
 ## States
 
 - Default: the newest days
 - Jumped: another month, with the head and the rail in step
 - A day chosen
-- Nothing found: "Nothing for “armchiar” in any year" and Show everything. The rail is gone, and the month button says All years.
+- Nothing found: "Nothing for “armchiar” in any year", the nearest searches that find something, and Show everything. The rail is gone, and the month button says All years.
 - First use: "No pictures yet. Photos, videos and logos for your pages, newsletters and posts are kept here." with one button, Upload the first ones. Search, filters and counts are hidden until there is a file.
 
 ## Keyboard
@@ -88,6 +91,7 @@ The head has two lines: month and count, then search and the menu. The rail is o
 - The rail is a vertical slider whose spoken value is "March 2023, 214 files"
 - Each day is a group named with its full date and number of files; the circle is a button with pressed, not pressed or mixed
 - Everything the rail does can be done with the month button, without dragging
+- With the keyboard the ring is on the handle of the rail, not round the whole rail over the pictures
 
 ## Wording
 

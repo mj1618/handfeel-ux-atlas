@@ -3,25 +3,25 @@
 
 Let a support team answer the right customer next, with the order and history at hand.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 64 of 100, which is how likely a normal product needs this. Also called: help desk, ticket queue, shared inbox, agent workspace, ticketing system, support console, customer service inbox, case management, service desk.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+6 options, most useful first. Usefulness 64 of 100, which is how likely a normal product needs this. Also called: help desk, ticket queue, shared inbox, agent workspace, ticketing system, support console, customer service inbox, case management, service desk, helpdesk, ticket management, customer support dashboard.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If a team answers customers all day and nothing special is said: **Three-pane support inbox** (`three-pane-support-inbox`). List, conversation and customer are all in sight. It is the safe default, and people know it from email.
-- If somebody has to see what is late and move work between people: **Ticket table for managers** (`ticket-table-for-managers`). Load per person stands beside the tickets, and several can be moved at once. Offer it next to an answering screen.
+- If somebody has to see what is late and move work between people: **Ticket table for managers** (`ticket-table-for-managers`). Load per person stands beside the tickets, and several can be moved at once. One ticket can be answered in a panel at the side.
 - If people hold several live chats at once, or look things up in between: **Ticket workspace with tabs** (`tickets-in-tabs`). Each ticket keeps its draft and its place, and a tab says when the customer has written.
-- If many tickets arrive for the same fault, such as an outage or a wrong bill: **Linked incident tickets** (`linked-incident-tickets`). One answer goes to everybody with their own name, order and amount. Add it to any inbox.
+- If many tickets arrive for the same fault, such as an outage or a wrong bill: **Linked incident tickets** (`linked-incident-tickets`). One answer goes to everybody with their own name, order and amount. The others can only answer one by one. Add it to any inbox.
 - If large team, similar tickets, and easy ones get picked first: **Auto-assigned next ticket** (`auto-assigned-next-ticket`). The most urgent ticket opens by itself. Passing it on needs a reason.
-- If customers often ask three or four things in one message: **Question-by-question reply** (`question-by-question-reply`). No question can be forgotten, and one can go to a colleague while the others are answered.
+- If customers often ask three or four things in one message: **Question-by-question reply** (`question-by-question-reply`). An open question shows before you send, and one can go to a colleague while the others are answered. Put it inside another inbox.
 
 ## Compare
 
 | Option | Who chooses the next ticket | Tickets in view | Answering one ticket | Working on several at once | Sharing out work | On a phone |
 |---|---|---|---|---|---|---|
 | Three-pane support inbox | You, from a list by time left | 9 or 10 beside the conversation | Best: no page change | Weak: one open at a time | One by one | List, then conversation |
-| Ticket table for managers | The manager | 10 to 12, plus load per person | Read only | Many selected together | Best: select, assign, share out | Cards, with a bar below |
+| Ticket table for managers | The manager | 10 to 12, plus load per person | In a side panel | Many selected together | Best: select, assign, share out | Cards, with a bar below |
 | Ticket workspace with tabs | You, from the first tab | Open ones as tabs, list one press away | Good, facts at the left | Best: draft and place are kept | One by one | Tabs become a menu |
 | Linked incident tickets | Does not apply | All with the same fault | One text, or a personal one | Best: one answer for all | One owner for all | Answer and tickets as two views |
 | Auto-assigned next ticket | The system, by time left | One | Best: nothing else on screen | Not possible | By itself, by rules | Best: one thing per screen |
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Three-pane support inbox (`three-pane-support-inbox`)
 
-Waiting tickets at the left, the conversation in the middle, customer and order at the right. Best for: Teams of 2 to 30 who answer email, forms and chat for most of the day. Avoid when: There are only a few messages a day, or the window is narrow because the inbox sits inside another page.
+Waiting tickets at the left, the conversation in the middle, customer and order at the right. Best for: Teams of 2 to 30 who answer email, forms and chat for most of the day. Avoid when: There are only a few messages a day, or the window is narrow because the inbox sits inside another page. In the test: Like email with the order beside it. You read, write and press Next, and never wonder where you are.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/three-pane-support-inbox.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/three-pane-support-inbox.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/three-pane-support-inbox-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/three-pane-support-inbox.html)
 
 ### 2. Ticket table for managers (`ticket-table-for-managers`)
 
-All open tickets in a table, with each person’s load beside it, to share out the work. Best for: Team leads who check a few times a day what is late and who has too much. Avoid when: People open the page to answer. They need the conversation, not twelve columns.
+All open tickets in a table, with each person’s load beside it, to share out the work. Best for: Team leads who check a few times a day what is late and who has too much. Avoid when: People answer all day. The panel covers the table each time, so a list beside the conversation is quicker. In the test: A clear view over everybody’s work. Moving four tickets is as quick as moving one. Answering feels like a side job.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/ticket-table-for-managers.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/ticket-table-for-managers.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/ticket-table-for-managers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/ticket-table-for-managers.html)
 
 ### 3. Ticket workspace with tabs (`tickets-in-tabs`)
 
-Each ticket opens in its own tab, with its draft kept and a dot when the customer writes. Best for: People with two to six live chats at once, and long cases that are open all day. Avoid when: Tickets are answered one after the other. Tabs then only need tidying.
+Each ticket opens in its own tab, with its draft kept and a dot when the customer writes. Best for: People with two to six live chats at once, and long cases that are open all day. Avoid when: Tickets are answered one after the other. Tabs then only need tidying. In the test: Like browser tabs. Going back and forth between two people is the calmest here, and nothing gets lost.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/tickets-in-tabs.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/tickets-in-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/tickets-in-tabs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/tickets-in-tabs.html)
 
 ### 4. Linked incident tickets (`linked-incident-tickets`)
 
-Tickets about the same fault are linked, and one answer goes to all of them. Best for: Outages, wrong charges, a late courier: one cause and many people who write. Avoid when: The cases only sound alike and each needs its own look.
+Tickets about the same fault are linked, and one answer goes to all of them. Best for: Outages, wrong charges, a late courier: one cause and many people who write. Avoid when: The cases only sound alike and each needs its own look. In the test: A big relief for one bad morning: eleven people answered at once, each with the right name and amount.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/linked-incident-tickets.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/linked-incident-tickets.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/linked-incident-tickets-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/linked-incident-tickets.html)
 
 ### 5. Auto-assigned next ticket (`auto-assigned-next-ticket`)
 
-No list to choose from: the most urgent ticket opens by itself, then the next one. Best for: Large teams with many similar tickets, new agents, and shifts with a promised reply time. Avoid when: Specialists follow their own cases for days, or a team of three talks across the table anyway.
+No list to choose from: the most urgent ticket opens by itself, then the next one. Best for: Large teams with many similar tickets, new agents, and shifts with a promised reply time. Avoid when: Specialists follow their own cases for days, or a team of three talks across the table anyway. In the test: Restful: one customer, one box, then the next. You also feel that somebody else decides.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/auto-assigned-next-ticket.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/auto-assigned-next-ticket.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/auto-assigned-next-ticket-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/auto-assigned-next-ticket.html)
 
 ### 6. Question-by-question reply (`question-by-question-reply`)
 
-New idea, not seen in a product yet. A long message is split into its questions, and each one gets its own answer. Best for: Shops, agencies, property and travel, where people write once with four things in it. Avoid when: Chat, or tickets with one question. The rows only add presses there.
+New idea, not seen in a product yet. A long message is split into its questions, and each one gets its own answer. Best for: Shops, agencies, property and travel, where people write once with four things in it. Avoid when: Chat, or tickets with one question. The rows only add presses there. In the test: Like ticking off a list. The email builds itself beside it, and you cannot overlook the open question.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/question-by-question-reply.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/question-by-question-reply.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/question-by-question-reply-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/question-by-question-reply.html)
 
 ## Pitfalls
@@ -70,6 +70,34 @@ New idea, not seen in a product yet. A long message is split into its questions,
 - After the chat robot hands over, the customer has to explain it all again. Show what the robot wrote.
 - Closing a ticket tells nobody that a new message opens it again, so people keep tickets open to be safe.
 - Red everywhere. Only late is red. Less than an hour is amber. Everything else is grey.
+
+## Test results
+
+agent-driven browser session, same goals on every option. Presses count from the opened page and leave out typed letters. Goals whose flow was changed by a fix were done again on the final version., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A team that answers customers all day: **Three-pane support inbox**. Five of the six goals worked at both widths, with the order in sight, two presses to the most urgent person, and no tabs or panels to open first.
+- Best for Seeing what is late and sharing out the work: **Ticket table for managers**. It showed the person waiting longest in the whole team, and four tickets of somebody away moved with three presses.
+- Best for Several live chats at once: **Ticket workspace with tabs**. Leaving a half-written reply and coming back was easiest here, and a new message showed on its tab.
+- Best for One fault and many people who write: **Linked incident tickets**. The only one that answered everybody at once: eleven people with five presses, each with their own order and amount. Add it to an inbox.
+- Best for Many similar tickets and no time to choose: **Auto-assigned next ticket**. Two presses per customer and nothing to decide, the same on a phone. Do not choose it if people have to go back and forth.
+- Best for Messages with three or four questions: **Question-by-question reply**. It took as many presses as a note and a reply, but it kept track of the open question until the answer had gone out.
+
+Goals:
+1. Get back to the person we have kept hanging the longest.
+2. Before I say anything: what did they buy, what did they pay, and have we let them down before?
+3. This one is not for me. Let somebody else at work deal with it.
+4. I am halfway through writing and another person is more urgent. Help them, then come back to my words.
+5. Lots of shoppers had money taken two times. Let every one of them know, without missing any.
+6. Someone wants four things at once. I can deal with three, and need a workmate for the last.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Three-pane support inbox | 5/6 | 2.8 | 5/6 | 5.7 | 5/6 | 3.7 | 5/6 | 5.2 | 0 |
+| Ticket table for managers | 5/6 | 3.5 | 5/6 | 5.3 | 5/6 | 3.5 | 5/6 | 4.5 | 0 |
+| Ticket workspace with tabs | 5/6 | 3.2 | 5/6 | 5.7 | 5/6 | 4 | 5/6 | 4.8 | 0 |
+| Linked incident tickets | 2/6 | 1 | 2/6 | 2.7 | 2/6 | 1.2 | 2/6 | 2.5 | 0 |
+| Auto-assigned next ticket | 3/6 | 1 | 3/6 | 3.7 | 3/6 | 1.2 | 3/6 | 3.5 | 0 |
+| Question-by-question reply | 2/6 | 1.2 | 2/6 | 2.8 | 2/6 | 1.2 | 2/6 | 2.8 | 0 |
 
 ## Often used with it
 

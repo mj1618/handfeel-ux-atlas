@@ -41,20 +41,23 @@ Rebuild it with the product's own components.
 - Files where the words are in the name come first, then those where they are elsewhere; inside both, the newest first.
 - Search and ticks are kept in the address. Back from another page brings them back.
 - A new question starts at the top and lets go of chosen pictures.
-- Search answers 0.15 s after the last key. It looks in names, descriptions, subjects, colours, photographer and file names; every word has to be found, in any order, and a plural finds the singular. A colour before a thing belongs to that thing: "green sofa" finds sofas that are green, not a yellow one by a green wall. Everyday other words work too: couch finds sofa, cup finds mug.
+- Search answers 0.15 s after the last key. It looks in names, descriptions, subjects, colours, photographer and file names; every word has to be found, in any order, from the start of a word, so "pot" does not find a teapot. A plural finds the singular. A colour before a thing belongs to that thing: "green sofa" finds sofas that are green, not a yellow one by a green wall. Everyday other words work too: couch finds sofa, dark blue finds navy, hanging light finds pendant.
+- Search knows dates as well: "22 Dec" is the last one there was, "August 2024" is that month, "2019" that year, also together with other words.
 - Choose several: press the circle in the corner of a picture, or Shift and press for a stretch. A bar then says "3 chosen" with Album, Download, Bin and Choose nothing.
 - May it be used is one line in words: "Free to use", "Web only", "Until 14 Jan 2027, 17 more days" or "Do not use: ended 30 Nov 2026". From 60 days before the end the tile shows "Ends 14 Jan"; after it, "Ended 30 Nov" in the bad colour. Both then offer Mark as renewed and Take off 2 pages.
+- Several chosen, and the licence of some has ended: "Take ended off pages" clears only those from their pages, in one press, with Undo. The ones still allowed stay where they are.
 - Move to bin: a file that is on no page goes at once, with Undo for the time of the message, and stays in the bin for 30 days. If it is on a page, ask first, name the pages, and offer to move only the ones not in use.
 - A download of several leaves out files whose licence has ended and says how many. For one such file, warn and offer Download anyway.
 - The description is saved when the field is left, and the word Saved stands beside its label.
 - Uploads run in a tray at the bottom right while work goes on. Per file: progress, then "Added. Describe it". The same picture again asks: Use the one here, or Keep both. A file over the limit says its size and the limit.
 - When nothing fits, a long search is shortened inside the button that takes it away.
+- Nothing found: up to three searches that do find something, each a button with its number: the word spelled right ("armchair": 836), or the same words with one left out.
 
 ## States
 
 - Default: everything, newest first, with counts for the whole library
 - Filtered: chips and "232 of 18,720 files"
-- Nothing fits: "No file fits all of this. One thing less, and there are some:" and up to three buttons such as "Without “Very wide”: 166", the best first
+- Nothing fits: "No file fits all of this", and up to three ways out with their numbers: other words such as "“lamp green”: 293", or one tick less such as "Without “Very wide”: 166"
 - Several chosen: the bar at the bottom
 - First use: "No pictures yet. Photos, videos and logos for your pages, newsletters and posts are kept here." with one button, Upload the first ones. Search, filters and counts are hidden until there is a file.
 

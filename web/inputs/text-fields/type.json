@@ -3,7 +3,7 @@
   "name": "Text fields",
   "section": "inputs",
   "job": "Let someone type text, with help and clear errors.",
-  "summary": "Seven ways: plain field, textarea, inline edit, auto-format, live check, floating label, templates.",
+  "summary": "Eight ways: plain, textarea, inline edit, auto-format, phone with country, live check, floating label, templates.",
   "usefulness": 99,
   "aka": [
     "input",
@@ -22,7 +22,11 @@
     "username check",
     "username availability",
     "autosize textarea",
-    "canned response"
+    "canned response",
+    "phone input",
+    "international phone number",
+    "country code picker",
+    "dial code"
   ],
   "tags": [
     "form",
@@ -46,9 +50,14 @@
       "because": "One press and Enter instead of a trip to an edit page."
     },
     {
-      "if": "It has a fixed shape that everybody writes differently, such as a phone number",
+      "if": "It has a fixed shape that everybody writes differently, such as an invoice number or a phone number in one country",
       "use": "tidies-what-you-type",
       "because": "Accept every form, then show what you understood. Masks fight with paste and autofill."
+    },
+    {
+      "if": "Phone numbers come from several countries, and you call or text them",
+      "use": "phone-with-country-code",
+      "because": "A country is found by name, and a wrong one is corrected in 2 presses. For one country, or a public service, keep one plain box."
     },
     {
       "if": "Only the server knows whether the answer will do",
@@ -103,6 +112,13 @@
         "Phone numbers and codes",
         "High: rules per kind"
       ],
+      "phone-with-country-code": [
+        "Above the box",
+        "While typing, and on leaving",
+        "Digits kept, code moved out",
+        "Phone numbers from several countries",
+        "High: rules per country"
+      ],
       "checks-while-you-type": [
         "Above the box",
         "After a pause of 0.4 s",
@@ -136,7 +152,8 @@
     "A caution in amber that informs and does not block",
     "Formatting while typing instead of on leaving: only where the length is fixed, such as card numbers",
     "Save and Cancel as words under the box for inline edit, or no buttons at all",
-    "Counter that stays silent until the last fifth of the limit"
+    "Counter that stays silent until the last fifth of the limit",
+    "A flag beside the country code, as decoration only"
   ],
   "pitfalls": [
     "A placeholder as the label or the hint: it is gone with the first key, just when it is needed",
@@ -149,7 +166,9 @@
     "Read-only shown as disabled: it can no longer be read well, focused or copied",
     "A country code added silently to a phone number",
     "A failed server check shown as if the answer were wrong",
-    "Boxes all of one width, so a postcode looks as if a sentence were expected"
+    "Boxes all of one width, so a postcode looks as if a sentence were expected",
+    "A flag as the only sign of the country: many look alike, and Windows shows letters instead of flag emoji",
+    "Emptying the phone number when the country is changed"
   ],
   "usedIn": [
     "form-layouts",
@@ -276,6 +295,46 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/field-sizing",
       "publisher": "MDN",
       "howUsed": "How a text box can size itself to its content without a script.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "International Telephone Input",
+      "url": "https://intl-tel-input.com/",
+      "publisher": "intl-tel-input",
+      "howUsed": "Country list searched by name or dial code, a guessed country, an example number per country, formatting while typing, and errors that name the reason.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Telephone input",
+      "url": "https://design.va.gov/components/form/telephone-input",
+      "publisher": "U.S. Department of Veterans Affairs",
+      "howUsed": "Country box and number box as one component, full country names with their code, a check against the chosen country, flags hidden from screen readers.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Phone number",
+      "url": "https://playbook.ebay.com/design-system/components/phone-number",
+      "publisher": "eBay",
+      "howUsed": "A pasted country code leaves the number and updates the country, one line of help below, and a full-screen country list on small screens.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Phone inputs and you",
+      "url": "https://evilmartians.com/chronicles/phone-inputs-and-you-the-designers-essential-ui-guide",
+      "publisher": "Evil Martians",
+      "howUsed": "Country beside its code in the list, an example that follows the country, and a number that stays when the country is changed.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "InputPhone",
+      "url": "https://developer.semrush.com/intergalactic/components/input-phone/input-phone",
+      "publisher": "Semrush",
+      "howUsed": "A pasted country code changes the country. No format where the rules of a country are not certain.",
       "accessed": "2026-12-28",
       "verified": true
     }
@@ -629,7 +688,8 @@
         "costs": [
           "Text that changes by itself can worry people, so it must be explained and be reversible",
           "Each kind of number needs its own rules, kept up to date",
-          "Real but unusual numbers must still get through"
+          "Real but unusual numbers must still get through",
+          "A phone number typed without + is always read as a home number"
         ]
       },
       "seenIn": [
@@ -708,7 +768,8 @@
         "hint-then-error",
         "number-fields",
         "address-fields",
-        "comboboxes"
+        "comboboxes",
+        "phone-with-country-code"
       ],
       "states": [
         "tidied",
@@ -821,6 +882,143 @@
         "four-answers",
         "try-it",
         "taken-on-save"
+      ],
+      "height": 560,
+      "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "phone-with-country-code",
+      "name": "Phone field with country code",
+      "usefulness": 66,
+      "idea": "A country menu with its dial code sits in front of the number. Typing + changes it.",
+      "bestFor": "Contacts, sign-ups, deliveries and text messages in products with customers in several countries.",
+      "avoidWhen": "Nearly all numbers are from one country, or the form is a public service: one plain box that accepts any format is easier.",
+      "tradeoffs": {
+        "gains": [
+          "The country is in sight, and one press on the code corrects it. The digits stay",
+          "A code nobody remembers is found by the name of the country",
+          "The example, the grouping and the check follow the country",
+          "Every number is stored in full, ready to call or text from anywhere"
+        ],
+        "costs": [
+          "Public service guidance prefers one plain box, and warns that a number that is rewritten confuses some people",
+          "Two controls and a list of more than 200 countries for one answer, and one more Tab stop",
+          "A wrong first country is not always noticed: 021 123 4567 from New Zealand also passes as Australian",
+          "Rules for each country go out of date: take them from a maintained library"
+        ]
+      },
+      "seenIn": [
+        "intl-tel-input (country list with search, example number, formatting while typing)",
+        "eBay (its design system updates the country when a number with a code is pasted)",
+        "U.S. Department of Veterans Affairs (country box and number box, checked together)",
+        "GOV.UK takes the other view: one box, any format, no masks, no rewriting"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Label: \"Phone\", tied to the number, not to the country",
+          "One box with two parts. In front, a button on a light grey ground: country letters in grey, dial code, small arrow (\"AU +61\"). Behind a hairline, the number",
+          "One line below, which holds one thing at a time: the example (\"Such as 0491 570 006\"), the full number, the note that the country changed with Undo, or the error",
+          "The list: a search box, a group \"Often used\" with four countries, then \"All countries\" from A to Z. Each row has the full name, the code on the right and a tick on the chosen one",
+          "No flags are needed. If you add them, keep the letters or the name beside them"
+        ],
+        "flow": [
+          "The country is already set, and the line below shows an example from that country",
+          "Type the number. Spaces appear by themselves as the groups fill",
+          "On leaving the box, a tick and \"Full number: +61 491 570 006\" show what will be stored",
+          "Other country, by the list: press the code, type \"zeal\" or \"64\", press Enter. The list closes, the focus goes to the number, and the example changes",
+          "Other country, by typing: start with + and the code. The button changes as soon as the code is complete. On leaving, the code moves out of the box into the button, and the line says \"Changed to New Zealand\" with Undo",
+          "A pasted number with + does the same at once"
+        ],
+        "behaviour": [
+          "First country: that of the address on the record, else that of the account, else that of the browser. When none is known, the button says \"Country\" with a globe and nothing is guessed",
+          "The first 0 may be typed or left out. The box keeps what was typed, and the full number leaves the 0 out where that country does. Italy keeps its 0",
+          "Grouping only puts a space or hyphen in front of the next digit, and only while the caret is at the end. A change in the middle moves nothing until the box is left. No digit is ever added or removed while typing",
+          "Any form is accepted: spaces, dots, brackets, \"tel:\", (0) after a country code, and 00 or the local prefix for calls abroad (0011 in Australia, 011 in North America). An extension stays as \"ext. 12\"",
+          "The code of the chosen country typed without + is understood: 61 491 570 006 with Australia chosen",
+          "Countries that share a code are told apart by the next digits: +1 416 is Canada, +1 876 is Jamaica, +7 7 is Kazakhstan",
+          "Changing the country in the list never empties the box. The same digits are grouped and checked again for the new country",
+          "Checked on leaving, on Enter and on a change of country, never on the first keys. An error goes on the key that mends it, or when the box is emptied",
+          "The check covers the length and the first digits. It proves the form, not that the number exists: only a code sent to it does",
+          "Undo beside \"Changed to ...\", and Ctrl+Z after a paste, bring back both the country and the number that stood there just before, also one typed a moment ago",
+          "Search: every word typed must start a word of the name or of another name people use (UK, USA, Holland). Digits search the codes. Exact matches come first, then the often used countries",
+          "Where the rules of a country are not certain: no grouping, no example, only a check for 4 to 15 digits with the code",
+          "Store one text with + and digits only (+61491570006). Shown again, it sets the country and the grouping by itself",
+          "Codes, lengths and grouping come from a maintained library, and the server checks again with the same one"
+        ],
+        "states": [
+          "Empty: example of the chosen country, or \"The number without +93\" where there is none",
+          "Country not known: \"Choose the country, or start with +\"",
+          "Being typed: the example stays below",
+          "Filled in: tick and full number",
+          "Country changed by the number: tick, \"Changed to New Zealand\" and Undo",
+          "Error: red box and the reason. The number stays as typed",
+          "List open: the chosen country is highlighted",
+          "List with a search: only the matches, the first one highlighted",
+          "No match: \"No country matches “zealnd”. Try its code, such as +64.\""
+        ],
+        "keyboard": [
+          "Tab: country button, then number",
+          "Enter, Space, Up or Down on the button: opens the list. A letter, a digit or + opens it with that already typed",
+          "In the list, Up and Down move and Enter chooses. The focus goes to the number",
+          "Escape: closes the list without a change, focus back on the button",
+          "Tab in the list: closes it without a change and goes to the number",
+          "Enter in the number: checks it, then submits the form"
+        ],
+        "phone": "The box takes the full width and brings the telephone keyboard, which has a +. The list fills the whole screen, with Back and the search box at the top and rows 48 px high, because a small list would sit under the keyboard. After a choice the number has the focus again.",
+        "a11y": [
+          "The button is named \"Country: Australia, +61\" and says that it opens a dialog. The letters alone would mean little",
+          "The search box is a combobox that points at the highlighted option while the focus stays in it. The number of matches is announced when typing stops",
+          "A change of country is announced: \"Country is now New Zealand, +64\". So are the full number and each error",
+          "The line below is tied to the number with aria-describedby, and aria-invalid is set with an error",
+          "type=\"tel\" and autocomplete=\"tel\" on the number, so the browser can fill in the whole number with its code",
+          "The example stands below the box, not in it, so it does not vanish or look like an answer"
+        ],
+        "copy": [
+          "Count and compare: \"This has 10 digits. Numbers in the United Kingdom have 11.\"",
+          "When the country may be the mistake, ask: \"Is the country right?\"",
+          "One or two words among the digits are named: \"Leave only the number here, without “mob”.\" For a whole pasted letter: \"Leave only the phone number here.\"",
+          "Say \"country\" and show the code. \"Dial code\" and \"E.164\" mean nothing to most people",
+          "Never \"Invalid phone number\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "text-fields-on-phone",
+          "how": "The same box with the telephone keyboard. The number of this phone or a contact is offered above the keys"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The same box, with the list beside it as on a desktop and the number keys on the screen"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "text-fields-on-kiosk",
+          "how": "The country as a large button above a number pad, with the four most common countries shown at once"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Asks for the country only when the number does not fit the caller's own, then reads the full number back in groups"
+        }
+      ],
+      "alternatives": [
+        "tidies-what-you-type",
+        "hint-then-error",
+        "comboboxes/filter-as-you-type",
+        "address-fields"
+      ],
+      "states": [
+        "forms-and-states",
+        "searching",
+        "no-matches",
+        "in-a-form",
+        "with-errors"
       ],
       "height": 560,
       "width": "container",

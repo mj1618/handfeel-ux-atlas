@@ -124,7 +124,7 @@ function writer({ label, placeholder = '', send = 'Comment', value = '', draft =
   input.addEventListener('input', () => { form.classList.remove('is-idle'); check(); people(); }); input.addEventListener('focus', () => form.classList.remove('is-idle')); input.addEventListener('blur', () => ui.hide(list));
   const stop = () => { if (idle) { input.value = ''; check(); form.classList.add('is-idle'); input.blur(); } onCancel?.(); };
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (list.matches(':popover-open')) { refused = true; ui.hide(list); } else stop(); }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (list.matches(':popover-open')) { refused = true; ui.hide(list); } else if (input.value.trim() && input.value !== value && (!draft || draft === 'new' || draft === 'pin')) input.blur(); else stop(); } // Escape never throws words away, Cancel does
     else if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); form.requestSubmit(); }
   });
   form.addEventListener('click', (e) => {

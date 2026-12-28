@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: The media page of a shop or website: up to a few thousand files, one to ten people, newest files used most
 - Avoid when: There are tens of thousands of files and people look for old ones. Use filters at the side
 - Gains: Licence, places and description can be read without leaving the grid; Looking after files is quick: press, write the description, press the next; Everybody knows it, and it works from the first file
-- Costs: The panel takes more than a quarter of the width, so fewer pictures fit; Only one menu of filters: "green, wide, for print" is not possible; Old files are far down unless the search finds them
+- Costs: The panel takes more than a quarter of the width, so fewer pictures fit; Only one menu of filters: "green, wide, for print" is not possible; Old files are far down unless somebody types what is in them, or the date
 - Seen in: WordPress, Shopify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/thumbnail-grid-with-details-panel.html (add `?state=none-chosen`, `?state=many-chosen`, `?state=uploading`, `?state=no-match`, `?state=first-use`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/thumbnail-grid-with-details-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/thumbnail-grid-with-details-panel-phone.jpg)
@@ -39,12 +39,15 @@ Rebuild it with the product's own components.
 - Order: newest first by the day it was taken; new uploads come first, whatever the date. Other orders: oldest, name, largest file.
 - A new search or filter starts at the top and lets go of the choice, so nobody acts on what cannot be seen.
 - Show 60 more adds below, nothing above moves, and the focus goes to the first new tile.
-- Search answers 0.15 s after the last key. It looks in names, descriptions, subjects, colours, photographer and file names; every word has to be found, in any order, and a plural finds the singular. A colour before a thing belongs to that thing: "green sofa" finds sofas that are green, not a yellow one by a green wall. Everyday other words work too: couch finds sofa, cup finds mug.
+- Search answers 0.15 s after the last key. It looks in names, descriptions, subjects, colours, photographer and file names; every word has to be found, in any order, from the start of a word, so "pot" does not find a teapot. A plural finds the singular. A colour before a thing belongs to that thing: "green sofa" finds sofas that are green, not a yellow one by a green wall. Everyday other words work too: couch finds sofa, dark blue finds navy, hanging light finds pendant.
+- Search knows dates as well: "22 Dec" is the last one there was, "August 2024" is that month, "2019" that year, also together with other words.
 - May it be used is one line in words: "Free to use", "Web only", "Until 14 Jan 2027, 17 more days" or "Do not use: ended 30 Nov 2026". From 60 days before the end the tile shows "Ends 14 Jan"; after it, "Ended 30 Nov" in the bad colour. Both then offer Mark as renewed and Take off 2 pages.
+- Several chosen, and the licence of some has ended: the panel offers "Take the 4 ended off 5 pages". One press, with Undo, and the ones still allowed stay on their pages. On a phone the bar has the same.
 - Move to bin: a file that is on no page goes at once, with Undo for the time of the message, and stays in the bin for 30 days. If it is on a page, ask first, name the pages, and offer to move only the ones not in use.
 - A download of several leaves out files whose licence has ended and says how many. For one such file, warn and offer Download anyway.
 - The description is saved when the field is left, and the word Saved stands beside its label.
 - Uploads run in a tray at the bottom right while work goes on. Per file: progress, then "Added. Describe it". The same picture again asks: Use the one here, or Keep both. A file over the limit says its size and the limit.
+- Nothing found: up to three searches that do find something, each a button with its number: the word spelled right ("armchair": 836), or the same words with one left out.
 
 ## States
 
@@ -52,7 +55,7 @@ Rebuild it with the product's own components.
 - One chosen: the full facts
 - Several chosen: the summary
 - Uploading: the tray; each finished file appears as the first tile with No description
-- Nothing found: "Nothing for “armchiar”", where it looked, and Show everything
+- Nothing found: "Nothing for “armchiar”", where it looked, the nearest searches that find something, and Show everything
 - First use: "No pictures yet. Photos, videos and logos for your pages, newsletters and posts are kept here." with one button, Upload the first ones. Search, filters and counts are hidden until there is a file.
 - The same picture twice: the panel says so and offers to show the other one
 

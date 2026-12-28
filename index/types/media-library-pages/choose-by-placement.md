@@ -11,7 +11,7 @@ A new idea of this library, not seen in a product yet. Other libraries ask what 
 - Best for: Shops, newsletters and catalogues with fixed picture places and several people who fill them
 - Avoid when: Pictures are used at any size, or the page crops by itself around the subject
 - Gains: No picture turns out too small or badly cut after it has been placed; Licences are checked against the days it will be shown, not only today; The cut is made in the same step, and the original stays whole
-- Costs: One question before the first answer; Somebody has to keep the list of places right; Pictures that would work with a little editing are left out; A known picture that does not fit is only found behind the reasons at the end
+- Costs: One question before the first answer; Somebody has to keep the list of places right; Pictures that would work with a little editing are left out; A known picture that does not fit is only found behind the reasons at the end, one press more
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/choose-by-placement.html (add `?state=print`, `?state=left-out`, `?state=nothing-fits`, `?state=one-open`, `?state=first-use`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/choose-by-placement.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/choose-by-placement-phone.jpg)
 
@@ -22,7 +22,7 @@ A new idea of this library, not seen in a product yet. Other libraries ask what 
 3. Below: In the picture (a search, optional) and On show (from and to)
 4. Results in up to three groups: Fits as it is, Up to a quarter cut off, Up to half cut off
 5. Each picture is whole, with the part that would be cut off in a pale tone and a line at the cut. Below: name, and "20% cut off"
-6. At the end: "8,359 left out" and the reasons as buttons, each with its number
+6. At the end: "11,374 left out" and the reasons as buttons, each with its number
 7. One file large: the same frame, now to be moved, and beside it the checks and "Use as homepage banner"
 
 ## Flow
@@ -45,19 +45,22 @@ A new idea of this library, not seen in a product yet. Other libraries ask what 
 - The reasons for leaving out are buttons: press one to see those pictures. Nobody has to wonder where a file has gone.
 - A change of place, dates or words starts at the top.
 - Another size takes width, height and For print, between 50 and 20,000 pixels.
-- Search answers 0.15 s after the last key. It looks in names, descriptions, subjects, colours, photographer and file names; every word has to be found, in any order, and a plural finds the singular. A colour before a thing belongs to that thing: "green sofa" finds sofas that are green, not a yellow one by a green wall. Everyday other words work too: couch finds sofa, cup finds mug.
+- Search answers 0.15 s after the last key. It looks in names, descriptions, subjects, colours, photographer and file names; every word has to be found, in any order, from the start of a word, so "pot" does not find a teapot. A plural finds the singular. A colour before a thing belongs to that thing: "green sofa" finds sofas that are green, not a yellow one by a green wall. Everyday other words work too: couch finds sofa, dark blue finds navy, hanging light finds pendant.
+- Search knows dates as well: "22 Dec" is the last one there was, "August 2024" is that month, "2019" that year, also together with other words.
 - Choose several: press the circle in the corner of a picture, or Shift and press for a stretch. A bar then says "3 chosen" with Album, Download, Bin and Choose nothing.
 - May it be used is one line in words: "Free to use", "Web only", "Until 14 Jan 2027, 17 more days" or "Do not use: ended 30 Nov 2026". From 60 days before the end the tile shows "Ends 14 Jan"; after it, "Ended 30 Nov" in the bad colour. Both then offer Mark as renewed and Take off 2 pages.
+- Several chosen, and the licence of some has ended: "Take ended off pages" clears only those from their pages, in one press, with Undo. The ones still allowed stay where they are.
 - Move to bin: a file that is on no page goes at once, with Undo for the time of the message, and stays in the bin for 30 days. If it is on a page, ask first, name the pages, and offer to move only the ones not in use.
 - The description is saved when the field is left, and the word Saved stands beside its label.
 - Uploads run in a tray at the bottom right while work goes on. Per file: progress, then "Added. Describe it". The same picture again asks: Use the one here, or Keep both. A file over the limit says its size and the limit.
+- Nothing found: up to three searches that do find something, each a button with its number: the word spelled right ("armchair": 836), or the same words with one left out.
 
 ## States
 
 - Default: Homepage banner for the next two months
 - Print: a tall page, which needs large pictures and print rights
 - Left out: the pictures behind one reason
-- Nothing fits: "No picture with “lamp” fits 9,000 × 3,000", the size of the largest picture there is, and Any picture that fits
+- Nothing fits: "No picture with “lamp” fits 9,000 × 3,000", the size of the largest picture there is, the nearest searches that find something, and Any picture that fits
 - One open: the frame and the checks
 - First use: "No pictures yet. Photos, videos and logos for your pages, newsletters and posts are kept here." with one button, Upload the first ones. Search, filters and counts are hidden until there is a file.
 

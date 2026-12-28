@@ -22,7 +22,7 @@
   .tile__pic::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 9%, transparent); }
   .tile:hover .tile__pic::after { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 34%, transparent); }
   .tile[aria-selected="true"] .tile__pic { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--accent); }
-  .tile:focus-visible { outline: 2px solid var(--text); outline-offset: 7px; }
+  .tile:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; } .tile[aria-selected="true"]:focus-visible { outline-offset: 7px; }
   .tick { position: absolute; top: 0; left: 0; z-index: 1; width: 40px; height: 40px; display: grid; place-items: center; opacity: 0; }
   .tick span { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); color: transparent; box-shadow: 0 0 0 1.5px var(--line-field); }
   .tick svg { width: 14px; height: 14px; stroke-width: 2.4; }
@@ -67,7 +67,7 @@
   @media (max-width: 859px) {
     .see { width: 100vw; height: 100dvh; margin: 0; border-radius: 0; max-width: none; } .see__in { display: block; overflow: auto; } .see__head { height: 56px; position: sticky; top: 0; z-index: 2; background: var(--surface-float); padding-left: var(--sp-4); }
     .see__stage { padding: 0; height: auto; min-height: 120px; } .see__stage img { height: auto; max-height: 48dvh; } .see__side { border: 0; padding: var(--sp-5) var(--sp-4) var(--sp-10); overflow: visible; }
-    .pickbar { left: 0; right: 0; bottom: 0; translate: none; height: auto; min-height: 60px; border-radius: 0; padding: 6px 8px 6px 12px; gap: 2px; } .pickbar b { margin-right: auto; } .pickbar .ui-bulk__sep { display: none; } .pickbar .ui-btn { flex-direction: column; gap: 2px; height: 48px; padding: 0 8px; font-size: var(--fs-12); }
+    .pickbar { left: 0; right: 0; bottom: 0; translate: none; height: auto; min-height: 60px; border-radius: 0; padding: 6px 8px 6px 12px; gap: 2px; } .pickbar b { margin-right: auto; } .pickbar .ui-bulk__sep { display: none; } #bar-off:not([hidden]) ~ [data-do="album"] { display: none; } .pickbar .ui-btn { flex-direction: column; gap: 2px; height: 48px; padding: 0 8px; font-size: var(--fs-12); }
     .tray { right: 16px; bottom: 16px; }
     .desk { display: none !important; }
   }
@@ -80,19 +80,20 @@
   .album:hover .cover { box-shadow: 0 0 0 1px var(--line-field); }
   .album b { display: block; margin-top: 10px; font-weight: var(--fw-strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .album small { display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .album small svg { flex: none; }
   .page .ui-toolbar .ui-control { max-width: 340px; } .about { margin: 0; max-width: 68ch; }
-  #share-b { padding-top: var(--sp-2); }
-  .shareline { display: flex; align-items: center; gap: 8px; } .shareline svg { flex: none; color: var(--text-muted); }
+  #share-b { padding-top: var(--sp-4); }
+  .shareline { display: flex; align-items: flex-start; gap: 8px; } .shareline svg { flex: none; margin-top: 2px; color: var(--text-muted); }
   #wall { --row-gap: 14px 10px; }
   .choose { height: min(56dvh, 460px); overflow: auto; margin: 0 -5px; padding: 6px 5px; }
-  @media (max-width: 859px) { .in-album .ui-pagehead__title { flex: 0 0 100%; } .page { padding: var(--sp-4) var(--sp-4) 88px; } .albums { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) 12px; } .page .ui-toolbar .ui-control { max-width: none; flex: 1; } #wall { --row-gap: 14px 8px; } }
+  @media (max-width: 859px) { .in-album .ui-pagehead__title { flex: 0 0 100%; } .in-album .ui-pagehead__actions [data-ui-menu] { order: 3; } .in-album .ui-pagehead__actions .ui-btn--primary { order: -1; } .page { padding: var(--sp-4) var(--sp-4) 88px; } .albums { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) 12px; } .page .ui-toolbar .ui-control { max-width: none; flex: 1; } #wall { --row-gap: 14px 8px; } }
 </style>
 </head>
 <body>
 <main class="page" id="main"></main>
+<div class="ui-menu ui-menu--sheet" id="m-show" popover></div>
 <div class="ui-menu ui-menu--sheet" id="m-album" popover><button class="ui-menu__item" id="do-name"><i data-ui-icon="edit"></i><span>Rename</span></button><button class="ui-menu__item" id="do-down"><i data-ui-icon="download"></i><span>Download all</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" id="do-del"><i data-ui-icon="trash"></i><span>Delete album, keep the files</span></button></div>
 <dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="name" aria-labelledby="name-t"><button class="ui-sheet__grip" type="button"></button><form id="name-f"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="name-t"></h2></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="name-i">Name</label><input class="ui-input" id="name-i" maxlength="60" autofocus aria-describedby="name-e"><p class="ui-error" id="name-e" hidden></p></div><div class="ui-field"><label class="ui-label" for="name-a">What is it for? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="name-a"></textarea></div></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="name-ok"></button></div></form></dialog>
 <dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="share" aria-labelledby="share-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="share-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="share-b"></div></dialog>
-<dialog class="ui-dialog ui-dialog--lg" id="more-in" aria-labelledby="more-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="more-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--sm"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="mq" aria-label="Find pictures to add" placeholder="What is in the picture"></div><p class="sum" id="mn" role="status"></p><div class="choose"><ul class="rows tiles" id="mw" aria-label="Files to add" role="listbox" aria-multiselectable="true"></ul></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="mok"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--lg" id="more-in" aria-labelledby="more-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="more-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--sm"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="mq" aria-label="Find pictures to add" placeholder="Thing, colour or date"></div><p class="sum" id="mn" role="status"></p><div class="choose"><ul class="rows tiles" id="mw" aria-label="Files to add" role="listbox" aria-multiselectable="true"></ul></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="mok"></button></div></dialog>
 <script>
   const TONE = { sand: [34, 36, 72], clay: [16, 44, 52], sage: [105, 15, 56], night: [215, 30, 27], cream: [42, 38, 87], sky: [209, 36, 60], mustard: [41, 62, 54], rose: [9, 42, 72], oak: [31, 42, 60], walnut: [23, 34, 35], coal: [220, 8, 27], chalk: [40, 14, 92], leaf: [128, 24, 36], brass: [42, 45, 52] };
   const tint = ([h, s, l], by = 0) => `hsl(${h} ${s}% ${Math.max(3, Math.min(98, l + by))}%)`;
@@ -322,16 +323,38 @@
     { id: 'sofas', name: 'Sofas in every colour', about: '', when: '2026-11-12', files: latest((f) => has('Sofas and tables')(f) && /sofa/i.test(f.says), 40) },
   ];
   const albumsOf = (f) => albums.filter((a) => a.files.has(f));
-  const hayOf = (f) => f.hay || (f.hay = [f.name, f.file, f.alt || '', f.says, f.subjects.filter((s) => f.kind === 'Graphic' || !/ and /.test(s)).join(' '), f.colours.join(' '), f.kind, PEOPLE[f.by]].join(' ').toLowerCase());
+  const hayOf = (f) => f.hay || (f.hay = [f.name, f.file, f.alt || '', f.says, f.subjects.filter((s) => f.kind === 'Graphic' || !/ and /.test(s)).join(' '), f.colours.join(' '), f.kind, PEOPLE[f.by]].join(' ').toLowerCase().replace(/^.*$/s, (t) => ` ${t} ${t.replace(/[-_.,\/]+/g, ' ')}`));
   /* other words for the same thing, and "green sofa" means a sofa that is green, not a sofa near something green */
-  const AKA = { couch: 'sofa', settee: 'sofa', armchair: 'chair', seat: 'chair', cup: 'mug', pillow: 'cushion', throw: 'blanket', dish: 'bowl', photo: 'photo', film: 'video', movie: 'video', clip: 'video', gray: 'grey', beige: 'beige', orange: 'terracotta' };
+  const AKA = { couch: 'sofa', settee: 'sofa', armchair: 'chair', seat: 'chair', cup: 'mug', pillow: 'cushion', throw: 'blanket', dish: 'bowl', pitcher: 'jug', carafe: 'jug', twig: 'branch', pot: 'pot|vase', movie: 'video', film: 'video', clip: 'video', gray: 'grey', orange: 'terracotta' };
+  const SKIP = new Set('a an the of with and on in at from for by our some picture image shot pic'.split(' '));
   const HUES = new Set([...Object.values(COLOUR), ...Object.values(TONEWORD)].map((c) => c.toLowerCase()));
-  const wordsOf = (q) => q.toLowerCase().trim().split(/\s+/).filter(Boolean).map((w) => { const x = w.length > 3 ? w.replace(/(ch|sh|x)es$/, '$1').replace(/(?<!s)s$/, '') : w; return AKA[x] || x; });
+  /* a day, a month or a year becomes one word that starts with @ and is compared with the day the picture was taken. A day without a year is the last one there was */
+  const MONTHWORD = MON.map((m) => m.toLowerCase()).map((m) => `${m.slice(0, 3)}(?:${m.slice(3)})?`).join('|') + '|sept';
+  const WHEN = new RegExp(`\\s(?:(\\d{1,2})(?:st|nd|rd|th)?\\s+)?(${MONTHWORD})(?:\\s+(\\d{1,2})(?:st|nd|rd|th)?(?=\\s))?(?:\\s+(20\\d\\d))?(?=\\s)|\\s(20\\d\\d)(?=\\s)`, 'g'), two = (x) => String(x).padStart(2, '0');
+  const wordsOf = (q) => {
+    const days = [], text = ` ${q.toLowerCase().replace(/[,“”"]/g, ' ')} `.replace(WHEN, (x, d, m, d2, y, only) => { const md = only || `${two(MON.findIndex((n) => n.toLowerCase().startsWith(m.slice(0, 3))) + 1)}-${d || d2 ? two(d || d2) : '..'}`; days.push(only ? `@${only}-..-..` : `@${y || (d || d2 ? +TODAY.slice(0, 4) - (md > TODAY.slice(5)) : '....')}-${md}`); return ' '; })
+      .replace(/\b(?:dark|navy) blue\b/g, 'navy').replace(/\b(?:hanging|ceiling|overhead)\b(?: (?:lamp|light)s?\b)?/g, 'pendant');
+    const l = text.trim().split(/\s+/).filter((w) => w && !SKIP.has(w)).map((w) => { const x = w.length > 3 ? w.replace(/(ch|sh|x)es$/, '$1').replace(/(?<!s)s$/, '') : w; return AKA[x] || x; });
+    return [...l.filter((w, i) => !(/^(dark|light|pale|bright|deep)$/.test(w) && HUES.has(l[i + 1]))), ...days];
+  };
+  const begins = (text, w) => w.split('|').some((x) => text.startsWith(x) || text.includes(` ${x}`)); // from the start of a word: pot is not teapot
   const found = (f, words) => words.every((w, i) => {
+    if (w[0] === '@') { for (let k = 0; k < 10; k++) if (w[k + 1] !== '.' && w[k + 1] !== f.day[k]) return false; return true; }
     const next = words[i + 1];
-    if (next && HUES.has(w) && Object.values(WORD).some((x) => x.includes(next))) return (f.alt || '').toLowerCase().includes(`${w} ${next}`) || (f.spec.things || []).some(([k, t]) => WORD[k]?.includes(next) && (COLOUR[t].toLowerCase() === w || TONEWORD[t] === w));
-    return hayOf(f).includes(w);
+    if (next && HUES.has(w) && Object.values(WORD).some((x) => begins(x, next))) return next.split('|').some((n) => (f.alt || '').toLowerCase().includes(`${w} ${n}`)) || (f.spec.things || []).some(([k, t]) => begins(WORD[k] || '', next) && (COLOUR[t].toLowerCase() === w || TONEWORD[t] === w));
+    return begins(hayOf(f), w);
   });
+  /* nothing found: the same words spelled right, or with one word less, and how many files each gives */
+  const apart = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) { d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); } return d[a.length][b.length]; };
+  const KNOWN = [...new Set([...Object.values(WORD), ...Object.values(TONEWORD), ...Object.values(COLOUR), ...Object.keys(AKA), ...Object.values(PEOPLE), ...MON].join(' ').toLowerCase().split(' '))].filter((w) => w.length > 2);
+  function triesFor(q, ok = () => true) {
+    const raw = q.trim().split(/\s+/).filter(Boolean).slice(0, 6), count = (t) => { const w = wordsOf(t); return w.length ? files.reduce((a, f) => a + (ok(f) && found(f, w) ? 1 : 0), 0) : 0; }, tries = new Set();
+    const right = raw.map((w) => { if (w.length < 4 || w.length > 14 || count(w)) return w; const [d, best] = KNOWN.map((k) => [apart(w.toLowerCase(), k), k]).sort((a, b) => a[0] - b[0])[0]; return d <= (w.length > 5 ? 2 : 1) ? best : w; });
+    if (right.join() !== raw.join()) tries.add(right.join(' ')); if (raw.length > 1) right.forEach((_, i) => tries.add(right.filter((_, k) => k !== i).join(' ')));
+    return [...tries].map((t) => [t, count(t)]).filter(([, n]) => n).slice(0, 3);
+  }
+  const triesHtml = (l) => l.map(([t, n]) => `<button class="ui-btn" data-try="${esc(t)}">“${esc(t.length > 28 ? t.slice(0, 27) + '…' : t)}”: ${num(n)}</button>`).join('');
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-try]'), box = $('#q'); if (!b || !box) return; box.value = b.dataset.try; box.dispatchEvent(new Event('input', { bubbles: true })); box.focus(); });
 
   /* ---- a tile ---- */
   const picks = new Set(); let VIEW = null;
@@ -377,10 +400,12 @@
     return { focus, get cursor() { return items[cursor]; }, find: (f) => items.indexOf(f), only, set(list) { items = list; cursor = Math.min(cursor, Math.max(0, list.length - 1)); }, tabstop() { const c = cells(); if (!c.some((x) => x.tabIndex === 0) && c[0]) { const me = c.find((x) => +x.dataset.id === items[cursor]?.id) || c.find((x) => x.getBoundingClientRect().top > 60) || c[0]; me.tabIndex = 0; } },
       draw(list, html, keep) { const before = items[cursor], had = el.contains(document.activeElement); items = list; el.innerHTML = html; const i = keep || had ? Math.max(0, items.indexOf(before)) : 0; cursor = i; focus(i, had); if (!$('.tile[tabindex="0"]', el)) { const t = $('.tile', el); if (t) t.tabIndex = 0; } } };
   }
+  /* the licence is over and the picture is still on a page */
+  const overdue = (l) => l.filter((f) => f.used.length && rightOf(f).key === 'ended');
   /* something was chosen or let go: repaint ticks and the bar */
   function picked() {
     $$('.tile').forEach((t) => t.setAttribute('aria-selected', String([...picks].some((f) => f.id === +t.dataset.id)))); document.body.classList.toggle('is-picking', picks.size > (VIEW.single ? 1 : 0));
-    const show = picks.size > 0 && !(VIEW.single && !matchMedia('(max-width: 859px)').matches); bar.hidden = !show; $('#bar-n').textContent = `${num(picks.size)} chosen`; bar.setAttribute('aria-label', `${picks.size} chosen`);
+    const show = picks.size > 0 && !(VIEW.single && !matchMedia('(max-width: 859px)').matches); bar.hidden = !show; $('#bar-n').textContent = `${num(picks.size)} chosen`; bar.setAttribute('aria-label', `${picks.size} chosen`); $('#bar-off').hidden = !overdue([...picks]).length;
     VIEW.picked?.(); if (picks.size > 1 || !VIEW.single) ui.say(`${picks.size} chosen`);
   }
 
@@ -405,7 +430,7 @@
   /* the facts are drawn again after every change: the focus stays on the same button, or the first one if that is gone */
   function changed(keep = true) {
     const e = document.activeElement, box = e?.closest?.('#see-s, #side'), key = e && (e.id ? `#${e.id}` : e.dataset?.do ? `[data-do="${e.dataset.do}"]` : null);
-    VIEW.refresh(keep); if (seeing && viewer.open) drawViewer();
+    VIEW.refresh(keep); if (seeing && viewer.open && !e?.matches?.('#see-s [data-alt]')) drawViewer(); // a description being typed is not drawn again
     if (box && !box.contains(document.activeElement)) ((key && $(`${key}:not(:disabled)`, box)) || $('button:not(:disabled)', box))?.focus({ preventScroll: true });
   }
   function removeNow(list) {
@@ -436,7 +461,7 @@
     else if (what === 'clear') { picks.clear(); picked(); } else if (what === 'upload') ui.open('up');
     else if (what === 'page') { e.preventDefault(); ui.toast('This would open the page in the editor'); }
     else if (what === 'renew') { const was = f.rights.until; f.rights.until = addDays(TODAY, 365); changed(); ui.toast(`Free to use until ${dayText(f.rights.until)}`, { action: 'Undo', onAction() { f.rights.until = was; changed(); } }); }
-    else if (what === 'take-off') { const was = f.used; f.used = []; f.hay = null; changed(); ui.toast(`Taken off ${many(was.length, 'page')}. The pages show no picture there now`, { action: 'Undo', onAction() { f.used = was; f.hay = null; changed(); } }); }
+    else if (what === 'take-off') { const was = (box ? list : overdue(list)).map((x) => [x, x.used]), n = was.reduce((a, [, u]) => a + u.length, 0); was.forEach(([x]) => { x.used = []; }); changed(); picked(); if (!box) $$('.pickbar button, #side button').find((x) => x.offsetParent)?.focus({ preventScroll: true }); ui.toast(`${was.length > 1 ? `${was.length} files taken` : 'Taken'} off ${many(n, 'page')}. The pages show no picture there now`, { action: 'Undo', onAction() { was.forEach(([x, u]) => { x.used = u; }); changed(); picked(); } }); }
     else if (what === 'un-album') { const a = albums.find((x) => x.id === b.dataset.album); a.files.delete(f); f.hay = null; changed(); ui.toast(`Taken out of “${a.name}”`, { action: 'Undo', onAction() { a.files.add(f); f.hay = null; changed(); } }); }
     else if (what === 'pair') { if (viewer.open) { seeing = { list: [f, f.pair], at: 1 }; drawViewer(); } else see(f.pair, [f, f.pair]); }
     else if (what === 'nav') ui.open('nav');
@@ -444,9 +469,10 @@
 
   /* ---- one file, large ---- */
   let seeing = null;
-  function see(f, list) { seeing = { list: list.slice(), at: list.indexOf(f) }; drawViewer(); if (!viewer.open) ui.open('see'); }
+  function see(f, list) { seeing = { list: list.slice(), at: list.indexOf(f) }; drawViewer(); if (!viewer.open) ui.open('see'); toTop(); }
+  const toTop = () => { $('.see__in').scrollTop = $('#see-s').scrollTop = 0; };
   function drawViewer() { const f = seeing.list[seeing.at]; if (!f) return; $('#see-n').textContent = `${num(seeing.at + 1)} of ${num(seeing.list.length)}`; $('#see-p').innerHTML = VIEW.stage?.(f) || `<img src="${pic(f)}" alt="${esc(f.alt || f.name)}">${f.kind === 'Video' ? `<span class="flag">${ui.icon('play')}Video, ${clock(f.secs)}</span>` : ''}`; $('#see-s').innerHTML = VIEW.side?.(f) || facts(f, { primary: true, key: 'see' }); $('#see-prev').disabled = seeing.at === 0; $('#see-next').disabled = seeing.at === seeing.list.length - 1; viewer.setAttribute('aria-label', f.name); }
-  const go = (d) => { const area = $('#see-s [data-alt]'); if (area) saveAlt(area); const to = seeing.at + d; if (to < 0 || to >= seeing.list.length) return; seeing.at = to; drawViewer(); $('#see-s').scrollTop = 0; ui.say(seeing.list[to].name); };
+  const go = (d) => { const area = $('#see-s [data-alt]'); if (area) saveAlt(area); const to = seeing.at + d; if (to < 0 || to >= seeing.list.length) return; seeing.at = to; drawViewer(); toTop(); ui.say(seeing.list[to].name); };
 
   /* ---- uploads ---- */
   let ups = [];
@@ -472,7 +498,7 @@
   const NAV = [['Orders', 'inbox'], ['Products', 'tag'], ['Customers', 'users'], ['Pages', 'file'], ['Media', 'image']], leaf = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 16.500C4 12.500 5 5.500 10 2.500c5 3 6 10 0 14ZM10 18.500V8"/></svg>';
   document.body.insertAdjacentHTML('afterbegin', `<header class="ui-navbar"><a class="ui-navbar__brand brand" href="#home">${leaf}Fern Lane</a><nav class="ui-navbar__links" aria-label="Main">${NAV.map(([n]) => `<a class="ui-tab" href="#${n.toLowerCase()}" ${n === 'Media' ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--3" role="img" aria-label="Signed in as Priya">PR</span></div></header>
     <div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Media</span><button class="ui-btn ui-btn--primary" data-do="upload"><i data-ui-icon="upload"></i>Upload</button></div>`);
-  document.body.insertAdjacentHTML('beforeend', `<div class="ui-bulk pickbar" id="bar" role="region" hidden><b id="bar-n"></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" data-do="album"><i data-ui-icon="folder-plus"></i>Album</button><button class="ui-btn ui-btn--sm" data-do="download"><i data-ui-icon="download"></i>Download</button><button class="ui-btn ui-btn--sm" data-do="bin"><i data-ui-icon="trash"></i>Bin</button><button class="ui-btn ui-btn--sm ui-btn--icon" data-do="clear" aria-label="Choose nothing"><i data-ui-icon="x"></i></button></div>
+  document.body.insertAdjacentHTML('beforeend', `<div class="ui-bulk pickbar" id="bar" role="region" hidden><b id="bar-n"></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="bar-off" data-do="take-off" hidden><i data-ui-icon="x-circle"></i>Take ended off pages</button><button class="ui-btn ui-btn--sm" data-do="album"><i data-ui-icon="folder-plus"></i>Album</button><button class="ui-btn ui-btn--sm" data-do="download"><i data-ui-icon="download"></i>Download</button><button class="ui-btn ui-btn--sm" data-do="bin"><i data-ui-icon="trash"></i>Bin</button><button class="ui-btn ui-btn--sm ui-btn--icon" data-do="clear" aria-label="Choose nothing"><i data-ui-icon="x"></i></button></div>
     <dialog class="ui-dialog see" id="see"><div class="see__in"><div class="see__head"><span class="sum" id="see-n"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="see-prev" aria-label="Picture before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="see-next" aria-label="Next picture"><i data-ui-icon="chevron-right"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close" autofocus><i data-ui-icon="x"></i></button></div><div class="see__stage" id="see-p"></div><div class="see__side" id="see-s"></div></div></dialog>
     <dialog class="ui-dialog ui-dialog--sm" id="ask" aria-labelledby="ask-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2></div><div class="ui-dialog__body ui-stack ui-stack--sm" id="ask-b"></div><div class="ui-dialog__foot" id="ask-f"></div></dialog>
     <dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="alb" aria-labelledby="alb-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="alb-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="alb" id="alb-l"></div><form class="ui-row" id="alb-f"><input class="ui-input" id="alb-new" aria-label="Name of a new album" placeholder="New album"><button class="ui-btn">Create</button></form></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="alb-ok">Save</button></div></dialog>
@@ -508,20 +534,23 @@
     if (open) $$('.tile', el).forEach((t, i) => { const also = albumsOf(part[i]).filter((a) => a !== open).length; t.insertAdjacentHTML('beforeend', `<span class="tile__sub">${also ? `Also in ${many(also, 'other album')}` : 'Only here'}</span>`); });
     $('#more').hidden = list.length <= shown; $('#next').textContent = `Show ${Math.min(60, list.length - shown)} more`; $('#of').textContent = `${num(part.length)} of ${num(list.length)} shown`; $('#next').onclick = () => { const at = shown; shown += 60; VIEW.refresh(true); g.focus(at); };
   }
+  const SHOW = { all: ['Everything', () => true], photo: ['Photos', (f) => f.kind === 'Photo'], film: ['Videos', (f) => f.kind === 'Video'], graphic: ['Logos and graphics', (f) => f.kind === 'Graphic'], right: ['Licence ending or ended', (f) => !!rightOf(f).tone] }; let kind = 'all';
+  const drawShow = () => { $('#m-show').innerHTML = Object.entries(SHOW).map(([k, [label]]) => `${k === 'right' ? '<div class="ui-menu__sep"></div>' : ''}<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === kind}" data-v="${k}"><i data-ui-icon="check"></i><span>${label}</span></button>`).join(''); };
+  drawShow(); $('#m-show').onclick = (e) => { const b = e.target.closest('[data-v]'); if (b) { kind = b.dataset.v; shown = 60; picks.clear(); results(); picked(); } };
   function drawIndex() {
     const lo = loose().length, words = wordsOf(query), hitA = query ? albums.filter((a) => ui.matches(a.name + ' ' + a.about, query)) : albums;
     main.innerHTML = `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Media</h1></div><div class="ui-pagehead__actions">${uploadBtn}<button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="folder-plus"></i>New album</button></div></header>
       <nav class="ui-tabs" aria-label="Media"><a class="ui-tab" href="#albums" ${tab === 'albums' ? 'aria-current="page"' : ''}>Albums <span class="ui-tab__n">${albums.length}</span></a><a class="ui-tab" href="#all" ${tab === 'all' ? 'aria-current="page"' : ''}>All files <span class="ui-tab__n">${num(files.length)}</span></a><a class="ui-tab" href="#loose" ${tab === 'loose' ? 'aria-current="page"' : ''}>Not in an album <span class="ui-tab__n">${num(lo)}</span></a></nav>
-      <div class="ui-toolbar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="${tab === 'albums' ? 'Find an album or a picture' : 'Search files'}" placeholder="${tab === 'albums' ? 'Find an album or a picture' : 'What is in the picture'}" data-ui-key="/" value="${esc(query)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear ${query ? '' : 'hidden'} aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div><div id="res" class="ui-stack ui-stack--lg"></div>`;
+      <div class="ui-toolbar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="${tab === 'albums' ? 'Find an album or a picture' : 'Search files'}" placeholder="${tab === 'albums' ? 'Find an album or a picture' : 'Thing, colour or date'}" data-ui-key="/" value="${esc(query)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear ${query ? '' : 'hidden'} aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>${tab === 'albums' ? '' : `<button class="ui-btn" data-ui-menu="m-show"><span data-ui-label>${SHOW[kind][0]}</span><i data-ui-icon="chevron-down sm"></i></button>`}</div><div id="res" class="ui-stack ui-stack--lg"></div>`;
     $('#new').onclick = () => naming(null); $('#q').addEventListener('input', debounce(() => { query = $('#q').value; shown = 60; results(); }));
     results();
   }
   function results(keep) {
-    const el = $('#res'), words = wordsOf(query), base = tab === 'loose' ? loose() : files, hitA = query ? albums.filter((a) => ui.matches(a.name + ' ' + a.about, query)) : albums; list = query ? base.filter((f) => found(f, words)) : base;
+    const el = $('#res'), words = wordsOf(query), base = tab === 'loose' ? loose() : files, hitA = query ? albums.filter((a) => ui.matches(a.name + ' ' + a.about, query)) : albums; const part = tab === 'albums' ? base : base.filter(SHOW[kind][1]); list = query ? part.filter((f) => found(f, words)) : part;
     if (tab === 'albums' && !albums.length) { el.innerHTML = `<div class="ui-empty none"><i data-ui-art="files"></i><h2 class="ui-title">No albums yet</h2><p>An album keeps the pictures of one campaign, customer or range together. A picture can be in several, and is only stored once.</p><div class="ui-empty__actions"><button class="ui-btn" id="new2">Make the first album</button></div></div>`; $('#new2').onclick = () => naming(null); return; }
-    if (tab === 'albums') { el.innerHTML = `${hitA.length ? `<ul class="albums">${hitA.map(card).join('')}</ul>` : ''}${query && list.length ? `<div class="ui-heading"><h2>Pictures</h2><span class="sum" role="status">${num(list.length)}</span></div>${wall('Pictures found')}` : ''}`; if (query) fill(keep); }
-    else { el.innerHTML = list.length ? `${query ? `<p class="sum" role="status">${num(list.length)} of ${num(base.length)} files</p>` : ''}${wall('Files')}` : ''; fill(keep); }
-    if (query && !list.length && !(tab === 'albums' && hitA.length)) { el.innerHTML = `<div class="ui-empty none"><h3>Nothing for “${esc(query.trim())}”</h3><p>Names of albums, and names, descriptions and colours of files were searched.</p><div class="ui-empty__actions"><button class="ui-btn" id="clr">Clear the search</button></div></div>`; $('#clr').onclick = () => { query = ''; drawIndex(); $('#q').focus(); }; }
+    if (tab === 'albums') { el.innerHTML = `${hitA.length ? `<ul class="albums">${hitA.map(card).join('')}</ul>` : ''}${query && list.length ? `<div class="ui-heading"><h2>Pictures</h2><span class="sum" role="status">${many(list.length, 'file')}</span></div>${wall('Pictures found')}` : ''}`; if (query) fill(keep); }
+    else { el.innerHTML = list.length ? `${query || kind !== 'all' ? `<p class="sum" role="status">${num(list.length)} of ${num(base.length)} files</p>` : ''}${wall('Files')}` : ''; fill(keep); }
+    if ((query || (kind !== 'all' && tab !== 'albums')) && !list.length && !(tab === 'albums' && hitA.length)) { el.innerHTML = `<div class="ui-empty none"><h3>Nothing for “${esc(query.trim() || SHOW[kind][0])}”</h3><p>${tab === 'albums' ? 'Names of albums, and names' : 'Names'}, descriptions, colours and dates of files were searched${tab === 'albums' || kind === 'all' ? '' : `, only in “${SHOW[kind][0]}”`}.</p><div class="ui-empty__actions">${triesHtml(triesFor(query, tab === 'albums' ? undefined : SHOW[kind][1]))}<button class="ui-btn" id="clr">Show everything</button></div></div>`; $('#clr').onclick = () => { query = ''; kind = 'all'; drawShow(); drawIndex(); $('#q').focus(); }; }
   }
   function drawAlbum(keep) {
     const a = open; list = sorted(a); const bad = list.filter((f) => rightOf(f).tone);
@@ -546,7 +575,7 @@
       <div class="ui-field"><label class="ui-label" for="sh-end">Stops working on <span class="ui-label__hint">Optional</span></label><div class="ui-control" data-ui-date id="sh-d"><input class="ui-input" id="sh-end" ${s.until ? `data-value="${s.until}"` : ''} data-min="2026-12-29" placeholder="Never"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
       ${bad ? `<p class="ui-small ui-muted">${many(bad, 'file')} left out of the link: the licence has ended.</p>` : ''}` : ''}`;
     $('#sh-on').onchange = (e) => { if (e.target.checked) a.shared = { who: 'Anyone with the link', until: addDays(TODAY, 30) }; else { const was = a.shared; a.shared = null; ui.toast('The link no longer works', { action: 'Undo', onAction() { a.shared = was; VIEW.refresh(true); } }); } sharing(); VIEW.refresh(true); $('#sh-on').focus(); };
-    if (s) { $('#sh-dl').onchange = (e) => { s.nodown = !e.target.checked; }; $('#sh-add').onchange = (e) => { s.add = e.target.checked; VIEW.refresh(true); }; $('#sh-d').addEventListener('ui:change', (e) => { s.until = e.detail.value || null; VIEW.refresh(true); }); }
+    if (s) { $('#sh-dl').onchange = (e) => { s.nodown = !e.target.checked; }; $('#sh-add').onchange = (e) => { s.add = e.target.checked; VIEW.refresh(true); }; $('#sh-d').addEventListener('ui:change', (e) => { if (e.detail.bad) return; s.until = e.detail.value || null; VIEW.refresh(true); }); }
     if (!$('#share').open) ui.open('share');
   }
   /* add pictures that are already in the library */
@@ -561,8 +590,9 @@
   /* taking out of the open album stands first in the bar */
   $('#bar-n').insertAdjacentHTML('afterend', '<button class="ui-btn ui-btn--sm" id="take-out"><i data-ui-icon="minus"></i>Take out</button>');
   $('#take-out').onclick = () => { const a = open, l = [...picks]; l.forEach((f) => { a.files.delete(f); f.hay = null; }); picks.clear(); picked(); VIEW.refresh(true); ui.toast(`${many(l.length, 'file')} taken out of “${a.name}”. ${l.length === 1 ? 'It stays' : 'They stay'} in the library`, { action: 'Undo', onAction() { l.forEach((f) => a.files.add(f)); VIEW.refresh(true); } }); };
+  $('.ui-topbar [data-do="upload"]').classList.remove('ui-btn--primary');
   const last = {};
-  function route() { const h = location.hash.slice(1), was = open; last[was ? was.id : tab] = scrollY; const a = h.startsWith('album=') && albums.find((x) => x.id === h.slice(6)); open = a || null; if (!a) tab = h === 'all' || h === 'loose' ? h : 'albums'; else query = ''; shown = 60; picks.clear(); VIEW.refresh(); picked(); if (was && !a) { scrollTo(0, last[tab] || 0); $(`.album[href="#album=${was.id}"]`)?.focus({ preventScroll: true }); } else scrollTo(0, 0); }
+  function route() { const h = location.hash.slice(1), was = open; last[was ? was.id : tab] = scrollY; const a = h.startsWith('album=') && albums.find((x) => x.id === h.slice(6)); open = a || null; if (!a) { tab = h === 'all' || h === 'loose' ? h : 'albums'; if (tab === 'albums' && kind !== 'all') { kind = 'all'; drawShow(); } } else query = ''; shown = 60; picks.clear(); VIEW.refresh(); picked(); if (was && !a) { scrollTo(0, last[tab] || 0); $(`.album[href="#album=${was.id}"]`)?.focus({ preventScroll: true }); } else scrollTo(0, 0); }
   addEventListener('hashchange', () => { if (/^#(album=|albums|all|loose|$)/.test(location.hash || '#')) route(); });
   start({ refresh(keep) { const y = scrollY; $('#take-out').hidden = !open || !!open.rule; files.length ? (open ? drawAlbum(keep) : keep && $('#res') ? (query || tab !== 'albums' ? results(true) : drawIndex()) : drawIndex()) : (main.innerHTML = FIRSTUSE); if (keep) scrollTo(0, y); if (open) files.filter((f) => f.fresh && !f.landed).forEach((f) => { f.landed = true; if (!open.rule) { open.files.add(f); drawAlbum(true); } }); }, closed(f) { const i = f && g ? g.find(f) : -1; if (i >= 0) g.focus(i); } });
   if (ui.state === 'default' && location.hash.length > 1) route();

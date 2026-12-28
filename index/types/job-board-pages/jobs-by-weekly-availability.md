@@ -10,7 +10,7 @@ A new idea of this library, not seen in a product yet. Job sites filter by words
 
 - Best for: Shift work in shops, care, warehouses and cafés, for people with a week that is partly taken.
 - Avoid when: Most jobs are Monday to Friday, or shifts are not known before somebody starts.
-- Gains: Starts with what decides: can I be there?; Shifts line up under each other, so jobs compare at a glance; Nearly right is shown too, with the one day that is in the way; Money for the week, so 16 and 38 hours can be compared
+- Gains: Starts with what decides: can I be there?; Shifts line up under each other, so jobs compare at a glance; Nearly right is shown too, with the one day that is in the way; Money for the week, so 16 and 38 hours can be compared; With no match, the email alert already knows the free times
 - Costs: Every job needs true shift times, and somebody to keep them true; Ignores what people can do: to find a developer job you open a long list; Four parts of the day are coarse; a shift can run an hour over; Office jobs all look the same
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/jobs-by-weekly-availability.html (add `?state=nothing-chosen`, `?state=school-hours`, `?state=no-fit`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/jobs-by-weekly-availability.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/jobs-by-weekly-availability-phone.jpg)
@@ -43,7 +43,7 @@ A new idea of this library, not seen in a product yet. Job sites filter by words
 - Order: highest pay for the week first, at the lower end, before tax. Pay that is not stated comes last
 - Press the name of a day to fill or clear its morning, afternoon and evening
 - Jobs done from home fit every town
-- The free times are kept for the next visit on this device, and are not sent with an application
+- Keep the free times for the next visit on this device, and do not send them with an application. The demo keeps them until the page is loaded again
 - One job in many towns is one entry: "11 towns", or two names with "or". With a town chosen it shows that town. The town is picked again in the application form, already set to the right one
 - Pay is shown in the unit it is paid in, as a range, plus "About $600 a week before tax, at the lower end" on the job. For comparing, a year is divided by 52 weeks of 38 hours
 - Applied jobs show "Applied 14 Dec" and saved ones "Saved" in the list. "My jobs" at the top right lists both, with the date an answer is due
@@ -62,8 +62,8 @@ A new idea of this library, not seen in a product yet. Job sites filter by words
 
 ## Keyboard
 
-- Tab: the grid is one stop, then quick fills, Near, Within, rows
-- Arrow keys in the grid: move by day and by part
+- Tab: the grid with the names of the days is one stop, then quick fills, Near, Within, rows
+- Arrow keys in the grid: move by day and by part. Up from the morning goes to the name of the day
 - Space or Enter: free or not free
 - Enter on the name of a day: the whole day
 - Browser Back: from the job to the same place in the list
@@ -105,9 +105,9 @@ Grid first, full width, cells 46 px high. Tap, or drag sideways; up and down sti
 
 ## Tested by agents, not by people
 
-- Feel: The week does the sorting. "School hours" left three jobs that truly fit. For one trade it is the wrong tool.
-- Reached 10 of 10 goals, 2.9 presses on average, ease 5.3 of 7
-- Easy: One press on School hours turned 34 jobs near by into three; The days of each job are readable without opening it, on a phone too; "Thursday does not fit" says exactly what is in the way
-- Hard: It knows nothing of skills: the developer job was in an A to Z list under the results; Three signs for a shift have to be learned from the key
-- Still open: The idea in newIdea held up for the goal about hours only. On the other four goals it was as quick as the others or slower
+- Feel: The one page that proves a job fits the week. For one trade it is the slow way round.
+- Reached 8 of 10 goals, 5 presses on average, ease 4.5 of 7
+- Easy: School hours and Carrow left four jobs, each with its shifts on the days; With no evening job in Port Lindley it said so, showed one that misses by a day, and offered the email there; The whole grid works with the arrow keys
+- Hard: The driver job was in a long A to Z list under the results; The key has three signs for a shift, and they need reading once; The alert knows the free times but not "shops"
+- Still open: The idea in newIdea held up for the two goals about time, the class hours and the evening alert. On the other three it was no quicker than the others
 - Verdict: ship-with-caveats

@@ -24,39 +24,39 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Job list with detail panel | A list and one whole job | Best: the list never leaves | Best: type it, it opens | Fair: search, town, hours | 15 to 1,000 | Little | Two pages, with next and back |
 | Job search with filters | Search, filters, sorted results | Slow: open, back, open | Best: type it, or other words | Good, if you know your limits | 50 and up, best for thousands | Pay, hours and place, always | Good: filters in a sheet |
 | Careers page, culture first | People who work there | Slow, and the jobs are low | Two presses, after the jump | Town only, but honest expectations | 0 to 50 | Stories, survey and pictures | Long scroll, button stays |
-| Matched jobs feed | Jobs with reasons | Good: reasons first, text later | Poor, if your profile differs | Best, once it knows you | 40 and up | Profiles, facts and fair rules | Good: one card at a time |
+| Matched jobs feed | Jobs with reasons | Good: reasons first, text later | Poor, if your profile differs | Best, for the wishes it asks | 40 and up | Profiles, facts and fair rules | Good: one card at a time |
 | Jobs by weekly availability | Your week, then matching shifts | Fair: shifts compare at a glance | Poor: a long A to Z | Best for shifts, ignores skills | 15 to 300 | Real shift times for every job | Good: tap the grid, then list |
 
 ## Options
 
 ### 1. Open roles by department (`open-roles-by-department`)
 
-One page with every open job, in rows under the name of its team. Best for: One company with 5 to 100 open jobs, whose visitors know roughly what they do. Avoid when: There are hundreds of jobs or many employers, or most jobs sit in one department. In the test: One long, calm page. Everything is there, and the place, hours and pay line up so well that most rows need no opening.
+One page with every open job, in rows under the name of its team. Best for: One company with 5 to 100 open jobs, whose visitors know roughly what they do. Avoid when: There are hundreds of jobs or many employers, or most jobs sit in one department. In the test: Calm and complete. Place, hours and pay stand in columns, so most jobs are ruled out without opening them.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/open-roles-by-department.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/open-roles-by-department.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/open-roles-by-department-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/open-roles-by-department.html)
 
 ### 2. Job list with detail panel (`job-list-with-detail-panel`)
 
-Jobs in a list at the left. Press one and all of it opens at the right. Best for: Reading and comparing many jobs in one sitting at a desk. Avoid when: There are fewer than about 15 jobs, or nearly everybody comes on a phone. In the test: The quickest way through many jobs at a desk: press, read, press the next. Nothing is ever left behind.
+Jobs in a list at the left. Press one and all of it opens at the right. Best for: Reading and comparing many jobs in one sitting at a desk. Avoid when: There are fewer than about 15 jobs, or nearly everybody comes on a phone. In the test: The quickest at a desk. Type a word and the right job is already open beside the list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/job-list-with-detail-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/job-list-with-detail-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/job-list-with-detail-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/job-list-with-detail-panel.html)
 
 ### 3. Job search with filters (`job-search-with-filters`)
 
-Search by word and town, then tick pay, hours and team to shorten the list. Best for: Boards with hundreds or thousands of jobs, and people who know their limits. Avoid when: There are fewer than about 50 jobs, or pay and hours are missing on many of them. In the test: Heavy for 39 jobs and right for thousands. The counts take the guessing out of every filter.
+Search by word and town, then tick pay, hours and team to shorten the list. Best for: Boards with hundreds or thousands of jobs, and people who know their limits. Avoid when: There are fewer than about 50 jobs, or pay and hours are missing on many of them. In the test: A lot of controls for 39 jobs, but every one says beforehand what it leaves over.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/job-search-with-filters.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/job-search-with-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/job-search-with-filters-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/job-search-with-filters.html)
 
 ### 4. Careers page, culture first (`careers-page-with-culture-first`)
 
-Shows the people, a working day and the hard parts first, then the open jobs. Best for: Employers people do not know, and work that many leave in the first months. Avoid when: Visitors come back often, compare many employers, or you have nothing specific to say. In the test: The only one that says what the work is like. As a way to find a job it costs one more press each time.
+Shows the people, a working day and the hard parts first, then the open jobs. Best for: Employers people do not know, and work that many leave in the first months. Avoid when: Visitors come back often, compare many employers, or you have nothing specific to say. In the test: The only one that answers what the work is like. For everything else the jobs are one jump further away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/careers-page-with-culture-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/careers-page-with-culture-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/careers-page-with-culture-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/careers-page-with-culture-first.html)
 
 ### 5. Matched jobs feed (`matched-jobs-feed`)
 
-Jobs picked for you, each with what fits and what does not. Best for: People who come back, on boards that know what they want and can do. Avoid when: It is a first visit without a profile, there are few jobs, or you cannot say why a job was picked. In the test: Pleasant when the profile is right: the reasons replace reading. Somebody who wants something else is almost lost.
+Jobs picked for you, each with what fits and what does not. Best for: People who come back, on boards that know what they want and can do. Avoid when: It is a first visit without a profile, there are few jobs, or you cannot say why a job was picked. In the test: Pleasant when it is about you. For your brother, or for nights, it is the wrong page.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/matched-jobs-feed.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/matched-jobs-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/matched-jobs-feed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/matched-jobs-feed.html)
 
 ### 6. Jobs by weekly availability (`jobs-by-weekly-availability`)
 
-New idea, not seen in a product yet. Tick when you are free, and see each job’s shifts against your week. Best for: Shift work in shops, care, warehouses and cafés, for people with a week that is partly taken. Avoid when: Most jobs are Monday to Friday, or shifts are not known before somebody starts. In the test: The week does the sorting. "School hours" left three jobs that truly fit. For one trade it is the wrong tool.
+New idea, not seen in a product yet. Tick when you are free, and see each job’s shifts against your week. Best for: Shift work in shops, care, warehouses and cafés, for people with a week that is partly taken. Avoid when: Most jobs are Monday to Friday, or shifts are not known before somebody starts. In the test: The one page that proves a job fits the week. For one trade it is the slow way round.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/jobs-by-weekly-availability.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/jobs-by-weekly-availability.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/jobs-by-weekly-availability-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/jobs-by-weekly-availability.html)
 
 ## Pitfalls
@@ -75,30 +75,30 @@ New idea, not seen in a product yet. Tick when you are free, and see each job’
 
 ## Test results
 
-agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, not typed letters or scrolling. Places were pressed by position in the first round and by name in the last., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, two for a dropdown, and not typing, Enter or scrolling. The hard goal counts as reached when an email alert is on for the town, even if it could not be narrowed to evenings or shops, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for One company with up to about a hundred jobs: **Open roles by department**. Every goal reached without a wrong turn, one press to a job or a team, and no search or profile to keep up. The safe default.
-- Best for Reading and comparing many jobs at a desk: **Job list with detail panel**. Two jobs put aside in four presses at 1280 px, against six on the department page and seven on the culture page.
-- Best for Hundreds of jobs or many employers: **Job search with filters**. Pay, hours, time of day and team are filters, and each shows how many jobs it leaves. Two jobs were saved in three presses, and the alert keeps the whole search.
-- Best for Shift work around school, care or a second job: **Jobs by weekly availability**. School hours cut 34 jobs near by to three, and each shows its days. On the other pages the days are only in the job itself, or in a coarse filter.
-- Best for People who come back and have told you what they want: **Matched jobs feed**. The right job was the second card, with its reasons. Looking for anything outside the profile was the hardest goal of the whole test, ease 2 of 7 on a phone.
-- Best for An employer people do not know yet: **Careers page, culture first**. It alone shows a working day and the hard parts. It pays for that with one more press on nearly every goal, so use it when trust is the problem and not search.
+- Best for One company with up to about a hundred jobs: **Open roles by department**. Two presses to any job by its team, no wrong turn on any goal, and nothing to keep up. The safe default.
+- Best for Reading and comparing many jobs at a desk: **Job list with detail panel**. One word typed opened the right job. Two jobs were put aside in four presses, against six on the department page and seven on the culture page.
+- Best for Hundreds of jobs or many employers: **Job search with filters**. The only one that turned "shops, evenings, near Port Lindley" into an exact alert. Two jobs saved in three presses.
+- Best for An employer people do not know, or work that is not for everybody: **Careers page, culture first**. The only option that answered what working nights is like, after one press. It costs one press more than the department page on nearly every other goal.
+- Best for People who come back and have told you what they want: **Matched jobs feed**. The right job was the second card, with reasons. A job outside the profile was found only under the jobs left out, ease 2 of 7 on a phone.
+- Best for Shift work around school, care or a second job: **Jobs by weekly availability**. School hours and a town left four jobs that truly fit, with their days in view. Elsewhere the days are only in the job itself or behind a coarse filter.
 
 Goals:
-1. I have a few hours a week while the kids are in class, near Millbrook. Is there anything, and what would they want from me?
-2. That one. Send them my details, and be sure it arrived.
-3. I write software. Do they need somebody, and could I do it from my couch?
-4. Put two aside and get back to them later.
-5. Hard: nothing suits today. Have them tell me when something turns up, without looking every week.
+1. My kids are in class from nine to three. Get me in for something in Carrow that suits that.
+2. My brother drives vans. What must he already have, and what would he take home?
+3. Two of these sound all right. Put both aside, then come back to them.
+4. Could I cope with working while everyone sleeps? Tell me what is rough about it.
+5. Hard: I live in Port Lindley and want evening work in a shop there. If there is none, have them tell me when one turns up.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Open roles by department | 5/5 | 2.4 | 5/5 | 6 | 5/5 | 2.4 | 5/5 | 5.8 | 0 |
-| Job list with detail panel | 5/5 | 2 | 5/5 | 6.8 | 5/5 | 2.2 | 5/5 | 6.6 | 0 |
-| Job search with filters | 5/5 | 2 | 5/5 | 6.8 | 5/5 | 2 | 5/5 | 6.6 | 0 |
-| Careers page, culture first | 5/5 | 3.2 | 5/5 | 5.2 | 5/5 | 3.2 | 5/5 | 5.2 | 0 |
-| Matched jobs feed | 5/5 | 2 | 5/5 | 6 | 5/5 | 2 | 5/5 | 5.6 | 0 |
-| Jobs by weekly availability | 5/5 | 2.8 | 5/5 | 5.4 | 5/5 | 3 | 5/5 | 5.2 | 0 |
+| Open roles by department | 4/5 | 3.8 | 5/5 | 4.8 | 4/5 | 3.8 | 5/5 | 4.8 | 0 |
+| Job list with detail panel | 4/5 | 3.2 | 5/5 | 5.8 | 4/5 | 3.8 | 5/5 | 5.6 | 0 |
+| Job search with filters | 4/5 | 3.6 | 5/5 | 5.6 | 4/5 | 4.4 | 5/5 | 5.4 | 0 |
+| Careers page, culture first | 5/5 | 4.4 | 5/5 | 4.8 | 5/5 | 4.4 | 5/5 | 4.8 | 0 |
+| Matched jobs feed | 4/5 | 3.4 | 4/5 | 4.4 | 4/5 | 4 | 5/5 | 4 | 1 |
+| Jobs by weekly availability | 4/5 | 5 | 5/5 | 4.6 | 4/5 | 5 | 5/5 | 4.4 | 1 |
 
 ## Often used with it
 

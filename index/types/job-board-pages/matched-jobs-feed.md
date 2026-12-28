@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: People who come back, on boards that know what they want and can do.
 - Avoid when: It is a first visit without a profile, there are few jobs, or you cannot say why a job was picked.
 - Gains: No searching: 15 of 39 jobs, best fit first; What is missing is said before anybody writes an application; "Not for me" makes the next list better; The jobs left out are listed too, with the reason
-- Costs: Needs a profile before it can do anything; A wrong rule keeps good jobs away from somebody who never finds out why; Every job must have facts that can be checked; Cards are tall: on a phone the jobs that were left out start six screens down
+- Costs: Needs a profile before it can do anything; Knows only the wishes it asks for: no way to say "evenings", not even in the email alert; A wrong rule keeps good jobs away from somebody who never finds out why; Every job must have facts that can be checked; Cards are tall: on a phone the jobs that were left out start six screens down
 - Seen in: LinkedIn, Welcome to the Jungle
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/matched-jobs-feed.html (add `?state=not-for-me`, `?state=none-today`, `?state=nothing-fits`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/matched-jobs-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/matched-jobs-feed-phone.jpg)
@@ -38,6 +38,7 @@ Rebuild it with the product's own components.
 - Must fit, or the job is left out: distance, hours, pay, nights, Sundays. May be missing, one at most: a skill, or stated pay
 - Only what can be checked counts in "Fits 5 of 6". Questions for the person are shown but never counted
 - Order: fewest things missing, then most things that fit, then newest
+- A change at the right counts at once. The fields themselves stay as they are and are never drawn again, so typing the first letters of a town picks it
 - Pay fits when the upper end reaches the limit. The card says "Up to $28.20" then, and "From $30.20" when the whole range does
 - "Not for me" takes the job out for good. The line stays where the card was until the next change, with Undo, so nothing jumps under the pointer
 - Reasons: too far, pay is too low, wrong hours, not my kind of work. Each may offer one change to what you want, and changes nothing by itself
@@ -68,13 +69,13 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-"Email me new ones" stays beside the title. What you want becomes one line, "Millbrook, 20 km, 15 to 30 hours, $28", with Change, which opens a sheet. The reasons stand in one column. Buttons share one row: Read, bookmark, Not for me.
+"Email me new ones" stays beside the title. What you want becomes one line, "Millbrook, 20 km, 15 to 30 hours, $28", with Change, which opens a sheet. "Fits 5 of 6" goes under the pay, so a long title keeps the whole width. The reasons stand in one column. Buttons share one row: Read, bookmark, Not for me.
 
 ## Accessibility
 
 - Cards are an ordered list with an h2 each
 - Reasons carry words, not only a sign: "Not in your profile: two years in payroll"
-- The number of jobs is a live region
+- The number of jobs is a live region. It is read again when the jobs changed and the number did not
 - No swiping needed: the buttons do everything
 - Opening a job moves the focus to its title
 - Save is a button with aria-pressed and the job in its name: "Save Forklift operator"
@@ -104,9 +105,9 @@ Rebuild it with the product's own components.
 
 ## Tested by agents, not by people
 
-- Feel: Pleasant when the profile is right: the reasons replace reading. Somebody who wants something else is almost lost.
-- Reached 10 of 10 goals, 2 presses on average, ease 5.8 of 7
-- Easy: The fitting job was the second card, with five reasons and one open question; Saving is on the card
-- Hard: A full-time developer job was only in the list of jobs left out, behind 15 cards; The "Is this you?" lines are questions that cannot be answered on the card; The result depends on a profile that was already filled in
-- Still open: "Is this you?" cannot be answered, so the same question comes back on the next card
+- Feel: Pleasant when it is about you. For your brother, or for nights, it is the wrong page.
+- Reached 8 of 10 goals, 3.7 presses on average, ease 4.2 of 7
+- Easy: The school-hours job was the second card, with its reasons; Save is on every card: two put aside in three presses
+- Hard: The driver job was only under "More or fewer hours than you want", behind 15 cards; "Nights are fine" brought no night job, because it is too far away; it was under "Too far away"; The alert is for "what you want", and evenings or shops cannot be said there
+- Still open: "Is this you?" cannot be answered on the card, so the same question comes back on the next one
 - Verdict: ship-with-caveats

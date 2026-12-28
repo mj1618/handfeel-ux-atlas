@@ -102,6 +102,7 @@ The card is the screen, without a frame. The buttons stay at the bottom, 48 px h
 - [Quiz with instant feedback](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/instant-feedback-quiz.md) in Quizzes and tests: One question at a time. Press Check and see at once if you were right, and why.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - [Product tours, hints and what’s new](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours.md): Show someone how to do something in the product, at the moment it helps them.
+- Alternative to [Course player with outline](https://mj1618.github.io/handfeel-ui-library/index/types/education-screen/course-player-with-outline.md) in Education screens: The course at the left, one step in the middle, and one button that finishes it and opens the next.
 - Alternative to [Flashcards](https://mj1618.github.io/handfeel-ui-library/index/types/quizzes/flashcards.md) in Quizzes and tests: See a question, recall it, turn the card, say if you knew it. It returns when due.
 
 ## Tested by agents, not by people

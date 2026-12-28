@@ -20,6 +20,7 @@
   .req { max-width: 1040px; margin-inline: auto; width: 100%; gap: var(--sp-6); }
   .top { display: grid; gap: var(--sp-3); } .top__title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; } .by { display: flex; align-items: center; gap: 10px; min-width: 0; } .by > span:last-child { min-width: 0; }
   .cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-6) 56px; align-items: start; }
+  .cols > section { grid-column: 1; grid-row: 1; } .cols > .panel { grid-column: 2; grid-row: 1; }
   .sum { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); } .sum b { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
   .bar { display: flex; gap: 2px; height: 8px; margin: 8px 0 6px; } .bar i { flex: var(--v) 1 0; border-radius: 2px; background: var(--line); } .bar .is-spent { background: var(--line-field); } .bar .is-this { background: var(--primary); }
   .file { justify-self: start; margin-top: var(--sp-4); }
@@ -33,7 +34,7 @@
   .diff { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .diff th { font-weight: var(--fw-regular); color: var(--text-muted); text-align: right; font-size: var(--fs-13); } .diff th:first-child { text-align: left; font-size: inherit; } .diff td { text-align: right; } .diff td:last-child { font-weight: var(--fw-strong); } .diff :is(th, td) { padding: 8px 0 8px 12px; border-bottom: 1px solid var(--line); } .diff :is(th, td):first-child { padding-left: 0; }
   .ui-paper { padding: var(--sp-6); } .ui-paper table { width: 100%; border-collapse: collapse; margin: 20px 0; } .ui-paper :is(td, th) { padding: 8px 0; text-align: left; border-bottom: 1px solid var(--line); font-weight: var(--fw-regular); } .ui-paper :is(td, th):last-child { text-align: right; font-variant-numeric: tabular-nums; }
   @media (max-width: 860px) {
-    .cols { grid-template-columns: minmax(0, 1fr); } .req { padding-bottom: 136px; } html { scroll-padding-bottom: 136px; }
+    .cols { grid-template-columns: minmax(0, 1fr); } .cols > :is(section, .panel) { grid-column: auto; grid-row: auto; } .req { padding-bottom: 136px; } html { scroll-padding-bottom: 136px; }
     .acts.is-main { position: fixed; z-index: 5; inset: auto 0 0 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
     .panel { padding: var(--sp-4); }
   }
@@ -72,8 +73,8 @@
           <label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="We do not need it now"><span>We do not need it now</span></label>
           <label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="Choose another supplier"><span>Choose another supplier</span></label>
           <label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="Another reason"><span>Another reason</span></label></fieldset>
-        <div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint" id="note-h">Optional</span></label><textarea class="ui-textarea" id="note" rows="2" aria-describedby="no-e"></textarea></div>
         <p class="ui-error" id="no-e" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+        <div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint" id="note-h">Optional</span></label><textarea class="ui-textarea" id="note" rows="2" aria-describedby="note-e"></textarea><p class="ui-error" id="note-e" role="alert" hidden><i data-ui-icon="alert sm"></i><span>Write the reason</span></p></div>
         <div class="ui-row"><button class="ui-btn ui-btn--danger">Reject request</button><button class="ui-btn ui-btn--ghost" type="button" data-back>Cancel</button></div>
       </form>
       <div class="acts" id="acts"></div>
@@ -130,11 +131,13 @@ function draw(focus) {
   $('#badge').innerHTML = `<span class="ui-status ${STATUS[badge] || ''}">${badge}</span>`;
   $('#title').textContent = `${st.qty} office chairs`; $('#what').textContent = `${st.qty} task chairs, black, $349.00 each`; $('#sum').textContent = money(total); $('#left').innerHTML = `<b class="ui-num">${money(4890 - total)}</b> left after this`; $('#bar-this').style.setProperty('--v', total); $('#bar-left').style.setProperty('--v', 4890 - total);
   $('#pq').textContent = st.qty; $('#ps').textContent = $('#pt').textContent = money(total, '');
+  /* once something happened, the card comes before the facts: on a phone it would be below the fold */
+  const cols = $('.cols'), card = $('.panel'), news = st.mode !== 'waiting'; if (news !== (cols.firstElementChild === card)) news ? cols.prepend(card) : cols.append(card);
   const own = st.mode === 'own' || st.own; $('#who-f').className = 'ui-avatar ui-avatar--' + (own ? 4 : 2); $('#who-f').textContent = own ? 'DB' : 'MB'; $('#who-n').textContent = own ? 'You' : 'Marcus Bell'; $('#who-s').textContent = own ? 'Operations manager, asked today at 9:12 am' : 'Office manager, asked today at 9:12 am';
   $('#diff').hidden = st.mode !== 'changed' || !!st.form;
   if (st.mode === 'changed') $('#diff').innerHTML = `<table class="diff"><thead><tr><td></td><th scope="col">You approved</th><th scope="col">Now</th></tr></thead><tbody><tr><th scope="row">Chairs</th><td>10</td><td>12</td></tr><tr><th scope="row">Total</th><td>3,490.00</td><td>4,188.00</td></tr><tr><th scope="row">Difference</th><td></td><td>+698.00</td></tr></tbody></table><p class="fine" style="margin-top:12px">Marcus wrote: “Two people from the warehouse move up as well.”</p>`;
   talk();
-  if (focus) { const h = $('#say h2'); if (h) { h.focus({ preventScroll: true }); if (innerWidth <= 860) $('.panel').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }
+  if (focus) { const h = $('#say h2'); if (h) { h.focus({ preventScroll: true }); if (innerWidth <= 860) news ? scrollTo({ top: 0, behavior: 'smooth' }) : card.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }
 }
 const go = (next) => { prev = st; st = { ...st, form: '', ...next }; pressed = Date.now(); draw(true); };
 const form = (f) => { st.form = f; draw(); const el = f === 'ask' ? $('#q') : $('#no input'); if (f) { el.focus({ preventScroll: true }); $('#' + f).scrollIntoView({ block: 'center' }); } };
@@ -149,15 +152,18 @@ $('#acts').addEventListener('click', (e) => { const b = e.target.closest('[data-
 $('#acts').addEventListener('keydown', () => { pressed = 0; });
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-back], [data-q], [data-to]'); if (!b) return;
   if ('back' in b.dataset) { const f = st.form; form(''); $(`#acts [data-do=${f}]`)?.focus({ preventScroll: true }); }
-  if (b.dataset.q) { const t = $('#q'); t.value = b.dataset.q; $('#q-e').hidden = true; t.removeAttribute('aria-invalid'); t.focus(); }
+  if (b.dataset.q) { const t = $('#q'); const had = t.value.trim(); if (!had.includes(b.dataset.q)) t.value = had ? `${had} ${b.dataset.q}` : b.dataset.q; $('#q-e').hidden = true; t.removeAttribute('aria-invalid'); t.focus(); }
   if (b.dataset.to) go({ mode: 'passed', to: b.dataset.to });
 });
 $('#ask').addEventListener('submit', (e) => { e.preventDefault(); const t = $('#q'), v = t.value.trim(); $('#q-e').hidden = !!v; t.toggleAttribute('aria-invalid', !v); if (!v) { t.setAttribute('aria-invalid', 'true'); t.focus(); return; }
   t.value = ''; const back = st.mode; go({ mode: back === 'changed' ? 'changed' : 'asked', talk: [...st.talk, { p: 'you', at: 'just now', t: v }] }); ui.toast('Question sent to Marcus');
   timer = setTimeout(() => { if (!/asked|changed/.test(st.mode)) return; const a = (ANSWERS.find(([r]) => r.test(v)) || [0, 'I do not know yet. I will ask Corliss and write it here this afternoon.'])[1]; st.talk = [...st.talk, { p: 'marcus', at: 'just now', t: a }]; if (st.mode === 'asked') st.mode = 'answered'; draw(); ui.say('Marcus answered: ' + a); }, 5000); });
-$('#no').addEventListener('submit', (e) => { e.preventDefault(); const why = $('[name=why]:checked'), note = $('#note').value.trim(), other = why && why.value === 'Another reason'; const bad = !why ? 'Choose a reason' : other && !note ? 'Write the reason in the note' : ''; $('#no-e').hidden = !bad; $('#no-e span').textContent = bad; if (bad) { (why ? $('#note') : $('#no input')).focus(); return; }
+$('#no').addEventListener('submit', (e) => { e.preventDefault(); const why = $('[name=why]:checked'), note = $('#note').value.trim(), other = why && why.value === 'Another reason'; const bad = !why || (other && !note); $('#no-e').hidden = !!why; $('#no-e span').textContent = 'Choose a reason'; $('#note-e').hidden = !why || !bad; $('#note').toggleAttribute('aria-invalid', false); if (why && bad) $('#note').setAttribute('aria-invalid', 'true'); if (bad) { (why ? $('#note') : $('#no input')).focus(); return; }
   clearTimeout(timer); go({ mode: 'declined', why: other ? note : why.value, note: other ? '' : note }); });
-$('#no').addEventListener('change', () => { const w = $('[name=why]:checked'); $('#note-h').textContent = w && w.value === 'Another reason' ? '' : 'Optional'; $('#no-e').hidden = true; });
+$('#no').addEventListener('change', () => { const w = $('[name=why]:checked'); $('#note-h').textContent = w && w.value === 'Another reason' ? '' : 'Optional'; $('#no-e').hidden = $('#note-e').hidden = true; $('#note').removeAttribute('aria-invalid'); });
+$('#note').addEventListener('input', () => { $('#note-e').hidden = true; $('#note').removeAttribute('aria-invalid'); });
+/* Escape leaves a form and gives the focus back to the button that opened it; the words stay */
+$('.panel').addEventListener('keydown', (e) => { if (e.key === 'Escape' && st.form && !e.defaultPrevented) { e.preventDefault(); $(`#${st.form} [data-back]`).click(); } });
 const load = () => { clearTimeout(timer); prev = null; st = (START[ui.state] || START.waiting)(); draw(); };
 load(); document.addEventListener('ui:state', load);
 </script>

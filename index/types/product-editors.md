@@ -3,7 +3,7 @@
 
 Add a product, with its pictures, price and versions, and keep it right.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 66 of 100, which is how likely a normal product needs this. Also called: product form, add product, edit product, new item, variant editor, variant matrix, SKU matrix, size and colour grid, listing editor, create listing, item editor, catalogue editor, product options, duplicate product, quick add product, product from photo.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -33,37 +33,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Two-column product editor (`page-with-side-facts`)
 
-What shoppers see on the left. Status, places to sell and grouping on the right. Best for: Any shop. The page people come back to for every later change, with 1 to about 100 versions per product. Avoid when: Many products need the same small change, or a marketplace asks different fields for each category.
+What shoppers see on the left. Status, places to sell and grouping on the right. Best for: Any shop. The page people come back to for every later change, with 1 to about 100 versions per product. Avoid when: Many products need the same small change, or a marketplace asks different fields for each category. In the test: Familiar and calm. Everything has its place, and the side column answers "is it on sale". On a phone it is a very long page.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/page-with-side-facts.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/page-with-side-facts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/page-with-side-facts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/page-with-side-facts.html)
 
 ### 2. Variant matrix editor (`options-make-a-grid`)
 
-Sizes across, colours down. Type one number in every version you selected. Best for: Clothes, shoes and anything with two options and more than about 15 versions, when prices or stock change. Avoid when: Products with one version, or versions that differ in many facts at once: use a flat list then.
+Sizes across, colours down. Type one number in every version you selected. Best for: Clothes, shoes and anything with two options and more than about 15 versions, when prices or stock change. Avoid when: Products with one version, or versions that differ in many facts at once: use a flat list then. In the test: Like a small spreadsheet that knows what a size is. Twelve prices change in one go, and the tint shows which.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/options-make-a-grid.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/options-make-a-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/options-make-a-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/options-make-a-grid.html)
 
 ### 3. Quick add product (`quick-add-row`)
 
-A row above the product list. Type a name and a price, press Enter, type the next. Best for: Starting a shop, a delivery with new goods, or a till: many simple products now, details later. Avoid when: Each product needs its own text, pictures and options before anybody may see it.
+A row above the product list. Type a name and a price, press Enter, type the next. Best for: Starting a shop, a delivery with new goods, or a till: many simple products now, details later. Avoid when: Each product needs its own text, pictures and options before anybody may see it. In the test: Quick and light. The cursor is back in the name before you think about it, and nothing goes on sale by mistake.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/quick-add-row.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/quick-add-row.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/quick-add-row-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/quick-add-row.html)
 
 ### 4. Product editor with live preview (`beside-the-shop-page`)
 
-The form on the left, the shop page on the right. It changes while you type. Best for: Small shops and brands where one person writes, crops pictures and cares how the page looks. Avoid when: Stock and price work, very many versions, or shops where a feed fills the page.
+The form on the left, the shop page on the right. It changes while you type. Best for: Small shops and brands where one person writes, crops pictures and cares how the page looks. Avoid when: Stock and price work, very many versions, or shops where a feed fills the page. In the test: Reassuring. You see the cut name and the cropped picture at once, and "Not in the shop yet" takes the fear out of trying.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/beside-the-shop-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/beside-the-shop-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/beside-the-shop-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/beside-the-shop-page.html)
 
 ### 5. Step-by-step product form (`category-first-steps`)
 
-Choose the category first. It decides which details the next steps ask for. Best for: Marketplaces and shops with rules per category: sizes for shoes, energy labels for lamps. Avoid when: The same people add products every day, or every product needs the same few fields.
+Choose the category first. It decides which details the next steps ask for. Best for: Marketplaces and shops with rules per category: sizes for shoes, energy labels for lamps. Avoid when: The same people add products every day, or every product needs the same few fields. In the test: Patient and safe, but slow. Nobody can forget a detail, and the fee is clear before anything is sent.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/category-first-steps.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/category-first-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/category-first-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/category-first-steps.html)
 
 ### 6. Product from photo (`photo-first`)
 
-Drop photos in. Each becomes a filled-in draft that you correct and put on sale. Best for: Second-hand, handmade and small shops that add many different things and take the photos anyway. Avoid when: A supplier already sends exact data, or a wrong detail is dangerous: medicine, parts, food.
+Drop photos in. Each becomes a filled-in draft that you correct and put on sale. Best for: Second-hand, handmade and small shops that add many different things and take the photos anyway. Avoid when: A supplier already sends exact data, or a wrong detail is dangerous: medicine, parts, food. In the test: Correcting instead of writing. It says what it does not know, which makes the rest easier to believe.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/photo-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/photo-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/photo-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/photo-first.html)
 
 ### 7. Duplicate and edit the differences (`copy-and-change`)
 
-New idea, not seen in a product yet. Copy a similar product, then see what must differ and what still fits the old one. Best for: Ranges: the same shirt with long sleeves, next season, another flavour or pack size. Avoid when: Only the colour or size differs. Then it is a version of the same product, not a new one.
+New idea, not seen in a product yet. Copy a similar product, then see what must differ and what still fits the old one. Best for: Ranges: the same shirt with long sleeves, next season, another flavour or pack size. Avoid when: Only the colour or size differs. Then it is a version of the same product, not a new one. In the test: Like a colleague reading over your shoulder. For a close relative it is quick; for a different thing it is work.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/copy-and-change.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/copy-and-change.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/previews/copy-and-change-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/commerce-admin/product-editors/copy-and-change.html)
 
 ## Pitfalls
@@ -79,6 +79,38 @@ New idea, not seen in a product yet. Copy a similar product, then see what must 
 - A copy that keeps the old stock, barcode or sale price.
 - Filling in suggestions without saying where they come from.
 - Dragging as the only way to order pictures.
+
+## Test results
+
+agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, and Enter or paste where it takes an answer; choosing from a list counts as two; typed letters, keys that select text and scrolling are not counted. After repairs the goals were done again by the same agent, who knew the way by then, so wrong turns are low. A goal an option has no place for is recorded as not reached., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One editor for an ordinary shop: **Two-column product editor**. Reached adding, repricing, one count and the repair, with 3 to 6 presses each. Its weak spots, many versions and the phone view, are what the grid and the preview add
+- Best for Prices or stock across many sizes and colours: **Variant matrix editor**. 4 presses for one price in twelve colours, 38 on the page. One count took 3, without scrolling
+- Best for Many simple products that must be in the system today: **Quick add product**. A cap in 5 presses, five pasted hats in 3. Drafts say what they still need
+- Best for Checking words and pictures as shoppers see them, before they do: **Product editor with live preview**. The only option where the phone view could be checked, in 1 press at a desk and 2 on a phone
+- Best for A product that is nearly the same as one you have: **Duplicate and edit the differences**. 8 presses for a long-sleeved top, stock included. The plain Duplicate on the page left the old words in and wanted a count for each of 69 versions
+- Best for Marketplaces, where strangers list and each category has its rules: **Step-by-step product form**. 19 presses for a cap, but it asked for exactly the three details caps need and showed the fee first
+- Best for Single, different things that are photographed anyway: **Product from photo**. 5 presses for a cap with name, category, colour and text already written, and a clear way out when a photo fails
+
+Goals:
+1. A new cap came in: 29 dollars, 20 pieces. Make it something customers can buy.
+2. The T-shirt costs customers 45 from today. Change it and be sure that is what they pay.
+3. There are 40 medium dark blue ones on the shelf. Put that right.
+4. Check how it looks to a customer holding a phone, before anybody sees it.
+5. Something is still missing or wrong with this item. Find out what, put it right, get it out. (hard case)
+6. A long-sleeved version of the T-shirt has come in, 12 of each. Put it up without describing it all again. (tried on copy and page)
+7. Every extra-large one sells for 41 from now on. (tried on grid and page)
+8. Five new hats from the supplier's list; get them all in. (tried on quick row and photo)
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Two-column product editor | 5/7 | 8 | 6/7 | 4.4 | 5/6 | 9 | 5/6 | 4.3 | 0 |
+| Variant matrix editor | 4/6 | 2.5 | 4/6 | 4.7 | 4/6 | 2.5 | 4/6 | 4.5 | 0 |
+| Quick add product | 4/6 | 2.5 | 4/6 | 4.7 | 4/6 | 2.5 | 4/6 | 4.3 | 0 |
+| Product editor with live preview | 3/5 | 1 | 3/5 | 4.4 | 3/5 | 1.8 | 3/5 | 4.2 | 0 |
+| Step-by-step product form | 2/5 | 7.4 | 2/5 | 2.4 | 2/5 | 7.4 | 2/5 | 2.4 | 2 |
+| Product from photo | 2/6 | 1.5 | 2/6 | 2.7 | 2/6 | 1.7 | 2/6 | 2.7 | 1 |
+| Duplicate and edit the differences | 3/6 | 4.2 | 3/6 | 3.2 | 3/6 | 4.2 | 3/6 | 3.2 | 2 |
 
 ## Often used with it
 

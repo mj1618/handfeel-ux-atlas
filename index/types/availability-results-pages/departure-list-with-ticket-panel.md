@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Trains, coaches, ferries and shuttles that run all day, and people who travel the same way often
 - Avoid when: Prices differ widely between sellers and price is what people look for
 - Gains: The page opens at the hour people asked for; Tickets and total are there without opening anything; Trying the next departure takes one press or one arrow key; The kind of ticket is remembered, so its price can be compared from one departure to the next
-- Costs: The cheapest may be outside the part of the day in view; The first departure is chosen for people, who may not notice; The panel takes 40 percent of the width
+- Costs: The cheapest may be outside the part of the day in view, so its link has to be there; The first departure is chosen for people, who may not notice; The panel takes 40 percent of the width
 - Seen in: Deutsche Bahn (connections around a time with Earlier and Later, best price marked)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/departure-list-with-ticket-panel.html (add `?state=last-of-the-day`, `?state=loading`, `?state=price-changed`, `?state=none`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/departure-list-with-ticket-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/departure-list-with-ticket-panel-phone.jpg)
@@ -18,10 +18,10 @@ Rebuild it with the product's own components.
 
 1. The search stays on top and can be changed in place: from, swap, to, day, leaving after, travellers. There is no search button on a wide screen; each change applies at once
 2. Heading with the route, then one line: day, one way, number of flights, “Prices are totals for 2 travellers, taxes included”
-3. Filters in one row: “Direct only”, “With 23 kg bag” (changes every price to the first fare that includes it), “Times and airlines” with the number of filters in use
-4. Left: a button “Show 5 earlier flights”, a heading with the day, the departures, a button “Show 3 later flights”
+3. Filters in one row: “Direct only”, “With 23 kg bag” and “Refundable” (each changes every price to the first fare that includes it), “Times and airlines” with the number of filters in use
+4. Left: a button “Show 5 earlier flights”, a heading with the day, the departures, a button “Show 3 later flights”. When the cheapest of the day is not in view, the heading has a link to it: “Cheapest: $408 at 9:05 am”
 5. A departure: times, airline and number, length and stops, lowest total, and under it “Cheapest”, “2 left” or the name of the fare
-6. Right, 440 px, a box that stays in view: times, day, length; the journey step by step; the fares as a list with one choice; total and “Continue”, which stick to the bottom of the window when the journey is long
+6. Right, 440 px, a box that stays in view: times, day, length and stops; the fares as a list with one choice; the journey step by step under them, so a long journey never pushes the fares out of view; total and “Continue”, which stick to the bottom of the window
 
 ## Flow
 
@@ -38,7 +38,9 @@ Rebuild it with the product's own components.
 - Always in order of departure. There is no other order; the cheapest is marked instead
 - A later departure that arrives first keeps its place in the order
 - Six at first, five more with each press; six or fewer left come all at once
-- If fewer than five leave after the hour asked, the last five of the day are shown, and the first one after that hour is still the chosen one
+- The list never starts before the hour asked. If two leave after it, two are shown, and the button for the next day follows
+- If nothing leaves after that hour, the last five of the day are shown and a line says so
+- The link to the cheapest adds the departures up to it, chooses it, and on a phone opens its ticket
 - If the remembered ticket is sold out on a departure, the cheapest one that is left is chosen there
 - Seats are shown only when four or fewer are left: “3 left”. A fare with fewer seats than travellers counts as sold out
 - A new hour, day or filter starts the list again, and the chosen departure is kept when it is still in view
@@ -49,7 +51,7 @@ Rebuild it with the product's own components.
 - From 10 am (default)
 - Last of the day (?state=last-of-the-day): the next day can be added
 - Slow source (?state=loading): the flights that are here can be used. A line says which airline is missing. When it answers, the line says how many flights and from what price, with “Show them”. Rows never move by themselves
-- Dearer (?state=price-changed): a notice in the panel above the journey with the old and the new total, “It was $224. It is now $268 for 2 travellers.” The button stays; pressing it again accepts the new price
+- Dearer (?state=price-changed): a notice in the panel above the fares with the old and the new total, “It was $224. It is now $268 for 2 travellers.” The button stays; pressing it again accepts the new price
 - Sold while choosing: “This flight has just sold out. Nothing was charged.” The flight leaves the list and the rest of the page stays as it was
 - No flights that day (?state=none): says so with the reason, and four buttons for the nearest days with their lowest total
 - Nothing fits the filters: says how many flights there are without them, and “Clear the filters”

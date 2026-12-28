@@ -4,21 +4,21 @@
 A long message is split into its questions, and each one gets its own answer.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Inboxes treat a message as one thing to answer, so the third question is forgotten and the customer writes again. Splitting a ticket makes several tickets, and AI review checks a finished draft on request. Here each question is a row with its own answer, colleague or date, and the ticket stays open until all are done. It fails if the questions are found wrongly, so people can remove, add and mark them, and with one question it is an ordinary reply.
 
 - Best for: Shops, agencies, property and travel, where people write once with four things in it.
 - Avoid when: Chat, or tickets with one question. The rows only add presses there.
-- Gains: A question without an answer is visible before you send; A colleague gets one question, not the whole ticket; What is ready goes out now, and the rest has a date; The customer finds each answer under their own words
-- Costs: Slower than one text when there is only one question; The questions have to be found well, by a person or by software; The email reads like a list, not like a letter; New to everybody: it needs a minute to understand
+- Gains: A question without an answer is visible before you send, and sending asks about it; A colleague gets one question, not the whole ticket; What is ready goes out now, and the rest has a date; The customer finds each answer under their own words
+- Costs: Slower than one text when there is only one question; The questions have to be found well, by a person or by software; The email reads like a list, not like a letter; New to everybody: it needs a minute to understand; No fewer presses than a note and a reply. What it saves is remembering the open question
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/question-by-question-reply.html (add `?state=asked`, `?state=part-sent`, `?state=all-ready`, `?state=one-question`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/question-by-question-reply.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/support-inboxes/previews/question-by-question-reply-phone.jpg)
 
 ## Anatomy
 
 1. Title: subject, number, customer, order, time left.
-2. Message at the left, 320 px, with each question marked and numbered where it stands.
+2. Message at the left, 320 px, with each question marked and numbered where it stands. Under it "Customer and order", which opens and closes.
 3. Questions in the middle: number, the question in the customer’s own words, a text field, and three small buttons: Saved answer, Ask a colleague, Answer later. A cross takes it off the list. At the end "Add a question".
 4. Foot: "2 of 4 ready, 1 with a colleague", and the send button that says what it will do: "Send 2 answers, keep 2 open" or "Send all 4 and solve".
 5. At the right, 340 px, "What Sofia gets": the email as it will go out, each question quoted above its answer.
@@ -38,7 +38,7 @@ A new idea of this library, not seen in a product yet. Inboxes treat a message a
 - A sentence that asks for something counts as a question, with or without a question mark.
 - Ready means: there is an answer, and it is not with a colleague.
 - Typing an answer takes a date off again. "Answer it myself" takes the question back from a colleague.
-- The three small buttons go away as soon as there is an answer.
+- "Ask a colleague" and "Answer later" go away while there is an answer, but their place stays, so nothing moves while you type. "Saved answer" stays.
 - A promise is written to the customer once, not again with the next email.
 - The ticket is solved when the last answer goes out. There is no other way to solve it.
 - Undo for 10 seconds brings back the rows with their answers.
@@ -60,7 +60,7 @@ A new idea of this library, not seen in a product yet. Inboxes treat a message a
 
 ## On a phone
 
-Everything in one column: message with the numbers on top, then the questions, the foot stays at the bottom. The email opens from "Preview" as a sheet.
+Everything in one column: message with the numbers on top, "Customer and order" closed, then the questions. The foot stays at the bottom. The email opens from "Preview" as a sheet.
 
 ## Accessibility
 
@@ -85,3 +85,12 @@ Everything in one column: message with the numbers on top, then the questions, t
 - [Three-pane support inbox](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes/three-pane-support-inbox.md): Waiting tickets at the left, the conversation in the middle, customer and order at the right.
 - [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md): Let someone write a message to the right person and send it without regret.
 - [Conversations and threads](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
+
+## Tested by agents, not by people
+
+- Feel: Like ticking off a list. The email builds itself beside it, and you cannot overlook the open question.
+- Reached 4 of 12 goals, 1.2 presses on average, ease 2.8 of 7
+- Easy: One question went to a colleague, and the answer came back into its row; The send button counts: three answers go, one stays open; Sending with open questions asks first and offers a promise with a date
+- Hard: The email reads like a list; It depends on the questions being found well. The demo only shows messages where they were
+- Still open: It is a way to answer, not an inbox: it needs one of the others for the list
+- Verdict: ship-with-caveats

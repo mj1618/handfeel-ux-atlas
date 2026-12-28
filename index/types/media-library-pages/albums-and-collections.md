@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Teams that work in campaigns, clients or ranges, and send picture sets to printers, press or shops
 - Avoid when: Nobody has time to put files into sets. The covers then grow old while the new files are in no album
 - Gains: The choice is made once and used by everybody; A set can be shared by link, with an end date, without an account; One file can be in several albums and is stored once
-- Costs: One more step before the first picture; It is only as good as the filing: here 14,885 of 18,720 files are in no album; Similar names pile up: Winter, Winter sale, Winter final; No way to list the files whose licence has ended
+- Costs: One more step before the first picture; It is only as good as the filing: here 14,885 of 18,720 files are in no album; Similar names pile up: Winter, Winter sale, Winter final
 - Seen in: Acquia DAM, Cloudinary
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/albums-and-collections.html (add `?state=album-open`, `?state=shared`, `?state=empty-album`, `?state=no-albums`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/albums-and-collections.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/albums-and-collections-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. Head: Media, Upload, and New album as the filled button
 2. Three tabs with counts: Albums 12, All files 18,720, Not in an album 14,885
-3. Search: "Find an album or a picture"
+3. Search: "Find an album or a picture". On All files and Not in an album there is also a menu Everything with Photos, Videos, Logos and graphics, and Licence ending or ended
 4. Album cards in four columns: a cover of one large and two small pictures, the name, the number of files, and with whom it is shared
 5. Inside an album: the way back (Albums / Winter sale 2026), name, number of files, a line on what it is for; More, Share, Add pictures
 6. If it is shared, a line says with whom and until when, with Change
@@ -46,13 +46,16 @@ Rebuild it with the product's own components.
 - Upload while an album is open puts the new files into that album.
 - The search on the first tab finds albums by name and purpose, and pictures below them.
 - Not in an album is a list to work through: choose several there and press Album.
-- Search answers 0.15 s after the last key. It looks in names, descriptions, subjects, colours, photographer and file names; every word has to be found, in any order, and a plural finds the singular. A colour before a thing belongs to that thing: "green sofa" finds sofas that are green, not a yellow one by a green wall. Everyday other words work too: couch finds sofa, cup finds mug.
+- Search answers 0.15 s after the last key. It looks in names, descriptions, subjects, colours, photographer and file names; every word has to be found, in any order, from the start of a word, so "pot" does not find a teapot. A plural finds the singular. A colour before a thing belongs to that thing: "green sofa" finds sofas that are green, not a yellow one by a green wall. Everyday other words work too: couch finds sofa, dark blue finds navy, hanging light finds pendant.
+- Search knows dates as well: "22 Dec" is the last one there was, "August 2024" is that month, "2019" that year, also together with other words.
 - Choose several: press the circle in the corner of a picture, or Shift and press for a stretch. A bar then says "3 chosen" with Album, Download, Bin and Choose nothing.
 - May it be used is one line in words: "Free to use", "Web only", "Until 14 Jan 2027, 17 more days" or "Do not use: ended 30 Nov 2026". From 60 days before the end the tile shows "Ends 14 Jan"; after it, "Ended 30 Nov" in the bad colour. Both then offer Mark as renewed and Take off 2 pages.
+- Several chosen, and the licence of some has ended: "Take ended off pages" clears only those from their pages, in one press, with Undo. The ones still allowed stay where they are.
 - Move to bin: a file that is on no page goes at once, with Undo for the time of the message, and stays in the bin for 30 days. If it is on a page, ask first, name the pages, and offer to move only the ones not in use.
 - A download of several leaves out files whose licence has ended and says how many. For one such file, warn and offer Download anyway.
 - The description is saved when the field is left, and the word Saved stands beside its label.
 - Uploads run in a tray at the bottom right while work goes on. Per file: progress, then "Added. Describe it". The same picture again asks: Use the one here, or Keep both. A file over the limit says its size and the limit.
+- Nothing found: up to three searches that do find something, each a button with its number: the word spelled right ("armchair": 836), or the same words with one left out.
 
 ## States
 
@@ -61,11 +64,11 @@ Rebuild it with the product's own components.
 - Shared: the line in the head and the share window
 - Empty album: "This album is empty. Add pictures that are here already, or upload new ones."
 - No albums yet: what an album is for, and Make the first album. All files still works.
-- Nothing found: what was searched, and Clear the search
+- Nothing found: what was searched, the nearest searches that find something, and Show everything
 
 ## Keyboard
 
-- Tab: head, tabs, search, then the albums one by one
+- Tab: head, tabs, search, the menu, then the albums one by one
 - Enter on an album: open it
 - Browser Back: return to the albums, focus on the one you left
 - Arrow keys: move between pictures, also up and down by position
@@ -80,7 +83,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Album covers in two columns, and the tabs scroll sideways. Inside an album the name has a line of its own, with More, Share and Add pictures below it. Share is a sheet from the bottom. The three actions for chosen files are in a bar at the bottom.
+Album covers in two columns, and the tabs scroll sideways. Inside an album the name has a line of its own, with Add pictures, Share and More below it. Share is a sheet from the bottom. Upload in the top bar is a plain button, so New album or Add pictures is the only filled one. The actions for chosen files are in a bar at the bottom.
 
 ## Accessibility
 

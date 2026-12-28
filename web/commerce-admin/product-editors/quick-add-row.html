@@ -48,6 +48,7 @@ body { background: var(--surface); }
   @media (max-width: 860px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-10); } .add__row { grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); } .add__row .f-name { grid-column: 2 / -1; } .add__row .f-cat { grid-column: 1 / 3; } .add__row .f-price { grid-column: 1 / 3; } .add__row .ui-btn { width: 100%; } .add .hint { display: none; } }
   @media (max-width: 640px) { .unit { display: inline; } }
   @media (max-width: 480px) { .prow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; } .prow > :first-child { grid-column: 1 / -1; } .prow--h { display: none; } .prow + .prow { border-top: 1px solid var(--line); padding-top: 10px; } }
+  #rows tr[data-id] { cursor: pointer; }
 </style>
 </head>
 <body>
@@ -144,7 +145,7 @@ const CATS = ['T-shirts', 'Long-sleeve tops', 'Hoodies', 'Hats', 'Bags', 'Kitche
   by('name').addEventListener('paste', (e) => { const t = e.clipboardData.getData('text'); if (!/\n./.test(t.trim())) return; e.preventDefault(); take(t); });
 
   /* ---- many at once: name, price and stock in columns, with a tab, a semicolon or a comma between them ---- */
-  function take(t) { pasted = t.trim().split(/\r?\n/).filter((l) => l.trim()).map((l) => { const c = l.split(/\t|;|,(?=\s*\$?[\d.]*\s*(?:,|$))/).map((x) => x.trim()); return { name: c[0] || '', price: c[1] || '', stock: c[2] || '' }; }); if (/name|product/i.test(pasted[0]?.name) && isNaN(num(pasted[0].price))) pasted.shift(); drawPaste(); by('add').hidden = true; by('paste').hidden = false; $('h2', by('paste')).focus(); }
+  function take(t) { pasted = t.trim().split(/\r?\n/).filter((l) => l.trim()).map((l) => { const c = l.split(/\t|;|,(?=\s*\$?[\d.]*\s*(?:,|$))/).map((x) => x.trim()); return { name: c[0] || '', price: c[1] || '', stock: c[2] || '' }; }); if (/name|product/i.test(pasted[0]?.name) && isNaN(num(pasted[0].price))) pasted.shift(); drawPaste(); by('add').hidden = true; by('paste').hidden = false; (pasted.some(fault) ? $('h2', by('paste')) : by('padd')).focus(); }
   const fault = (r) => (!r.name.trim() ? ['name', 'Type a name, or remove this row.'] : r.price.trim() && isNaN(num(r.price)) ? ['price', `“${r.price}” is not a price. Type it like 39.00.`] : r.stock.trim() && (isNaN(num(r.stock)) || num(r.stock) % 1) ? ['stock', `“${r.stock}” is not a whole number.`] : null);
   const warnOf = (r) => { const t = twin(r.name); return t ? `You already have “${t.name}”. This adds a second one.` : ''; };
   function drawPaste() {
@@ -159,7 +160,10 @@ const CATS = ['T-shirts', 'Long-sleeve tops', 'Hoodies', 'Hats', 'Bags', 'Kitche
     by('sell').hidden = x.live; by('keep').className = `ui-btn ${x.live ? 'ui-btn--primary' : ''}`; ui.open('more', $(`[data-open="${id}"]`)); }
   function store(sell) { const x = editing, p = by('d-price').value.trim(), s = by('d-stock').value.trim(), e = by('d-e'), n = by('d-name').value.trim(), say = !n ? ['d-name', 'Give it a name.'] : p && isNaN(num(p)) ? ['d-price', `“${p}” is not a price. Type it like 39.00.`] : sell && !p ? ['d-price', 'Add a price before it goes on sale, or 0 if it is free.'] : s && (isNaN(num(s)) || num(s) % 1) ? ['d-stock', `“${s}” is not a whole number.`] : null;
     e.hidden = !say; if (say) { $('span', e).textContent = say[1]; by(say[0]).focus(); return; } Object.assign(x, { name: n, price: p ? num(p) : null, stock: s ? num(s) : null, desc: by('d-desc').value.trim() }); if (sell) x.live = true; ui.close('more'); draw([x.id]); $(`[data-open="${x.id}"]`)?.focus(); ui.toast(sell ? `${x.name} is on sale` : 'Saved'); }
-  document.addEventListener('click', (e) => { const b = (s) => e.target.closest(s); let x;
+  by('more').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); store(false); } });
+  /* Typing replaces the number that is there: "24" never becomes "4024". */
+  document.addEventListener('focusin', (e) => { if (e.target.matches('.ui-input--num')) e.target.select(); });
+  document.addEventListener('click', (e) => { const b = (s) => e.target.closest(s); let x = b('tr[data-id]'); if (x && !b('button')) return openOne(+x.dataset.id);
     if (b('#shot')) { shot = shot ? null : [DRAW[by('cat').value], COLOURS[(seq * 5 + 6) % 12].id]; drawShot(); by('name').focus(); } else if ((x = b('[data-open]'))) openOne(+x.dataset.open);
     else if (b('#all')) { const xs = list.filter((y) => y.now && !y.live && y.price !== null); xs.forEach((y) => (y.live = true)); draw(); by('name').focus({ preventScroll: true }); const bare = xs.filter((y) => !y.art).length; ui.toast(`${plural(xs.length, 'product')} on sale${bare ? `, ${bare} without a picture` : ''}`, { action: 'Undo', onAction() { xs.forEach((y) => (y.live = false)); draw(); } }); }
     else if ((x = b('[data-drop]'))) { pasted.splice(+x.dataset.drop, 1); if (!pasted.length) endPaste(); else { drawPaste(); $('h2', by('paste')).focus(); } } else if (b('#pno')) endPaste();

@@ -3,7 +3,7 @@
 
 The question says what happens, and when, if nobody answers in time.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small choices that must not hold up work and can still be changed afterwards: dates, rooms, versions, wording.

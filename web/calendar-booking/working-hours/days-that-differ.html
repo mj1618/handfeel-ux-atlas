@@ -57,8 +57,8 @@
     <div class="two"><div class="ui-field"><label class="ui-label" for="who">Who</label><span class="ui-select"><select id="who"><option value="all">Whole clinic</option><option value="h">Hannah Reid only</option><option value="t">Tom Achterberg only</option></select></span></div>
       <div class="ui-field"><label class="ui-label" for="why">Reason <span class="ui-label__hint">Patients see it</span></label><input class="ui-input" id="why" placeholder="Staff training" maxlength="60"></div></div>
     <fieldset class="ui-choices"><legend>Hours</legend>
-      <label class="ui-choice"><input class="ui-radio" type="radio" name="kind" value="shut"><span>Closed all day</span></label>
-      <label class="ui-choice"><input class="ui-radio" type="radio" name="kind" value="open"><span>Open at other hours</span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="kind" value="shut"><span id="shut-t">Closed all day</span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="kind" value="open"><span id="open-t">Open at other hours</span></label>
       <div class="pairs" id="pairs" hidden></div><p class="ui-error" id="hours-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><p class="usual" id="usual"></p></fieldset>
     <section class="hit" id="hit" aria-labelledby="hit-h" hidden><h3 id="hit-h"></h3><ul id="hit-list"></ul>
       <div class="ui-choices" role="radiogroup" aria-label="What happens to these visits" id="fate"><label class="ui-choice"><input class="ui-radio" type="radio" name="fate" value="text"><span id="fate-text"></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="fate" value="keep"><span id="fate-keep"></span></label></div>
@@ -89,9 +89,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const outside = (week) => VISITS.filter((v) => !week[v.d].some(([a, b]) => v.m >= a && v.m + v.len <= b));
 
   /* ---- This option ---- */
+  /* While a finger or the mouse is down nothing moves, so a press lands where it was aimed even when leaving a field adds a line above it */
+  let held = 0, due = null, rest; for (const t of ['pointerdown', 'mousedown']) addEventListener(t, () => { held = 1; clearTimeout(rest); }, true);
+  for (const t of ['pointerup', 'pointercancel', 'mouseup']) addEventListener(t, () => { clearTimeout(rest); rest = setTimeout(() => { held = 0; const f = due; due = null; f?.(); }, 40); }, true);
+  const calm = (f) => { if (held) due = f; else f(); };
+  /* A new field is marked, so that typing replaces the time in it */
+  const mark = (x) => { x.focus(); setTimeout(() => x.select()); };
+  /* Enter takes a typed time at once. It never saves the form around it. */
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.defaultPrevented && e.target.closest?.('[data-ui-time]')) { e.preventDefault(); e.target.blur(); e.target.focus({ preventScroll: true }); } });
   const WHO = { all: 'Whole clinic', h: 'Hannah Reid', t: 'Tom Achterberg' };
   const HOLIDAYS = [['2027-01-26', 'Australia Day'], ['2027-03-08', 'Labour Day'], ['2027-03-26', 'Good Friday'], ['2027-03-29', 'Easter Monday']];
-  const BOOKED = { '2027-01-14': [[840, 'Samuel Oduya', 'Follow-up visit', 't']], '2027-01-26': [[510, 'Grace Adeyemi', 'First visit', 'h'], [630, 'Farah Aziz', 'Follow-up visit', 't'], [855, 'Alexandra Papadopoulos-Wright', 'Follow-up visit', 'h']], '2027-02-16': [[600, 'Leo Marchetti', 'Follow-up visit', 't']], '2027-03-08': [[555, 'Nadia Costa', 'Follow-up visit', 'h']] };
+  const BOOKED = { '2027-01-05': [[540, 'Ingrid Solheim', 'First visit', 'h'], [960, 'Samuel Oduya', 'Follow-up visit', 't']], '2027-01-14': [[840, 'Samuel Oduya', 'Follow-up visit', 't']], '2027-01-26': [[510, 'Grace Adeyemi', 'First visit', 'h'], [630, 'Farah Aziz', 'Follow-up visit', 't'], [855, 'Alexandra Papadopoulos-Wright', 'Follow-up visit', 'h']], '2027-02-16': [[600, 'Leo Marchetti', 'Follow-up visit', 't']], '2027-03-08': [[555, 'Nadia Costa', 'Follow-up visit', 'h']] };
   const START = [{ from: '2026-12-28', name: 'Boxing Day holiday', hours: [[540, 780]] }, { from: '2026-12-31', name: 'New Year’s Eve', hours: [[480, 720]] }, { from: '2027-01-01', name: 'New Year’s Day', hours: [] }, { from: '2027-01-22', name: 'Staff training', hours: [[720, 900]] }, { from: '2027-02-15', to: '2027-02-19', name: 'Annual leave', hours: [], who: 't' }];
   const PAST = [{ from: '2026-12-25', name: 'Christmas Day', hours: [] }, { from: '2026-12-26', name: 'Boxing Day', hours: [] }, { from: '2026-11-03', name: 'Melbourne Cup Day', hours: [] }];
   let list, asked, id = 0, editing, picked, fresh, pairs;
@@ -112,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#gone').hidden = !past.length; $('#past').innerHTML = past.map((e) => row(e, true)).join('');
   }
   let past = PAST;
-  const put = (e, text, back) => { e.id ??= ++id; fresh = e.id; list = list.filter((x) => x.id !== e.id && x !== back.replaced).concat(e); draw(); ui.toast(text, { action: 'Undo', onAction() { list = back.list; asked = back.asked; fresh = null; draw(); } }); $(`#list [data-id="${e.id}"]`)?.scrollIntoView({ block: 'nearest' }); };
+  const put = (e, text, back) => { e.id ??= ++id; fresh = e.id; list = list.filter((x) => x.id !== e.id && x !== back.replaced).concat(e); draw(); ui.toast(text, { action: 'Undo', onAction() { list = back.list; asked = back.asked; fresh = null; draw(); if (e.fate === 'text') ui.toast(`${dates(e)} is back as it was. The texts have already gone out.`, { kind: 'warn' }); } }); $(`#list [data-id="${e.id}"]`)?.scrollIntoView({ block: 'center' }); };
   const snap = () => ({ list: list.slice(), asked: new Set(asked) });
   $('#asks').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; const { x, n } = b.closest('li').dataset, e = { from: x, name: n, hours: [] }, at = $$('#asks li').indexOf(b.closest('li'));
     if (b.dataset.do === 'other') return edit({ ...e, hours: [[540, 780]] }, b); if (b.dataset.do === 'shut' && hit(e).length) return edit(e, b);
@@ -131,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $$('[name="kind"]').forEach((r) => { r.checked = !!e?.from && (r.value === 'open') === !!e.hours.length; }); $$('[name="fate"]').forEach((r) => { r.checked = r.value === e?.fate; }); $$('.ui-error', $('#form')).forEach((x) => { x.hidden = true; }); drawPairs(); live(); ui.open('dlg', by); if (!e) $('#day').focus(); }
   function live() {
     const e = now(), open = kind() === 'open', v = e.from && kind() ? hit(e) : [], some = v.length;
-    $('#pairs').hidden = !open; $('#usual').textContent = e.from && !e.to ? `Usually ${usual(e.from).length ? spans(usual(e.from)) : 'closed'} on ${D.DAYS[d8(e.from).getDay()]}s.` : ''; $('#hit').hidden = !some;
+    $('#shut-t').textContent = e.who === 'all' ? 'Closed all day' : 'Away all day'; $('#open-t').textContent = e.who === 'all' ? 'Open at other hours' : 'Works other hours'; $('#pairs').hidden = !open; $('#usual').textContent = e.from && !e.to ? `Usually ${usual(e.from).length ? spans(usual(e.from)) : 'closed'} on ${D.DAYS[d8(e.from).getDay()]}s.` : ''; $('#hit').hidden = !some;
     $('#hit-h').innerHTML = `${icon('alert')}<span>${one(some, 'visit')} ${some === 1 ? 'is' : 'are'} booked ${open ? 'outside these hours' : e.to ? 'on these days' : 'on this day'}</span>`;
     const html = v.map(([x, m, n, what, who]) => `<li><span>${at(m)}</span><span>${esc(n)}<small>${e.to ? `${dayText(d8(x))}. ` : ''}${what} with ${WHO[who]}</small></span></li>`).join(''); if ($('#hit-list').innerHTML !== html) $('#hit-list').innerHTML = html;
     $('#fate-keep').textContent = `Keep ${some === 1 ? 'it' : 'them'} booked. I will see to it`; $('#fate-text').textContent = some === 1 ? 'Text the patient a link to choose another time' : `Text all ${some} a link to choose another time`;
@@ -141,11 +149,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (taken) { de.hidden = false; de.style.color = 'var(--text-muted)'; $('span', de).textContent = `Replaces ${taken.name || 'what is there'}: ${taken.hours.length ? spans(taken.hours) : 'closed'}`; } else if (de.style.color) { de.hidden = true; de.style.color = ''; }
   }
   $('#form').addEventListener('change', (ev) => { if (ev.target.id === 'more') { $('#last-f').hidden = !ev.target.checked; if (ev.target.checked) $('#last').focus(); } if (ev.target.name === 'kind') $('#hours-e').hidden = true; if (ev.target.name === 'fate') $('#fate-e').hidden = true; live(); });
-  $('#form').addEventListener('ui:change', (ev) => { const c = ev.target.closest('.ui-combo'); if (c) { const m = mins(c.uiValue), p = pairs[+c.dataset.i]; if (m === null) return c.uiSet(clock(p[+c.dataset.side] % DAY)); p[+c.dataset.side] = m; $('#hours-e').hidden = true; } else if (ev.detail.value) { $('#day-e').hidden = true; $('#last-e').hidden = true; } live(); });
-  $('#pairs').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; if (b.id === 'plus') { const a = Math.min(pairs.at(-1)[1] + 60, 1320); pairs.push([a, a + 120]); } else if (b.dataset.cut) pairs.splice(+b.dataset.cut, 1); else return; drawPairs(); live(); $$('.pair input').at(-2).focus(); });
+  /* A time that is missing or cannot be read is never swapped for the one before: what was typed stays, and the next step waits. */
+  const noTime = (c) => { const x = $('input', c), p = $('#hours-e'); x.setAttribute('aria-invalid', true); x.setAttribute('aria-describedby', p.id); p.hidden = false; p.lastElementChild.textContent = x.value.trim() ? 'Write it like 9:00 am' : 'Choose a time'; x.addEventListener('input', () => { p.hidden = true; }, { once: true }); return x; };
+  const waits = (skip) => { const c = $$('#pairs .ui-combo').find((x) => x.dataset.i !== skip && x.uiValue === null); if (c) noTime(c).focus(); return !!c; };
+  $('#form').addEventListener('ui:change', (ev) => { const c = ev.target.closest('.ui-combo'); if (c) { const m = mins(c.uiValue), p = pairs[+c.dataset.i]; if (m === null) { noTime(c); return; } p[+c.dataset.side] = m; $('input', c).removeAttribute('aria-invalid'); $('#hours-e').hidden = true; } else if (ev.detail.value) { $('#day-e').hidden = true; $('#last-e').hidden = true; } calm(live); });
+  $('#pairs').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b || ((b.id === 'plus' || b.dataset.cut) && waits(b.dataset.cut))) return; if (b.id === 'plus') { const a = Math.min(pairs.at(-1)[1] + 60, 1320); pairs.push([a, a + 120]); } else if (b.dataset.cut) pairs.splice(+b.dataset.cut, 1); else return; drawPairs(); live(); mark($$('.pair input').at(-2)); });
   const fail = (box, focus, text) => { if (text) $('span', box).textContent = text; box.style.color = ''; box.hidden = false; focus.focus(); };
-  $('#form').onsubmit = (ev) => { ev.preventDefault(); const e = now();
+  $('#form').onsubmit = (ev) => { ev.preventDefault(); live(); const e = now();
     if (!e.from) return fail($('#day-e'), $('#day'), 'Choose the day.'); if ($('#more').checked && !(e.to > e.from)) return fail($('#last-e'), $('#last')); if (!kind()) return fail($('#hours-e'), $('[name="kind"]'), 'Choose closed or other hours.');
+    if (kind() === 'open' && waits()) return;
     const bad = e.hours.findIndex(([a, b], i) => b <= a || e.hours.some(([x, y], j) => j < i && a < y && b > x)); if (bad >= 0) return fail($('#hours-e'), $$('.pair')[bad].querySelector('input'), e.hours[bad][1] <= e.hours[bad][0] ? 'Closing time must be after opening time.' : 'These hours overlap.');
     const v = hit(e); if (v.length && !fate()) return fail($('#fate-e'), $('[name="fate"]')); if (v.length) e.fate = fate();
     const back = { ...snap(), replaced: editing.over }; e.hours.sort((a, b) => a[0] - b[0]); ui.close('dlg'); put(e, `${dates(e)}: ${e.hours.length ? spans(e.hours) : e.who === 'all' ? 'closed' : `${WHO[e.who]} away`}${e.fate === 'text' ? `. ${one(v.length, 'text')} sent` : ''}`, back); };

@@ -81,7 +81,7 @@
   .own { display: inline-flex; align-items: center; gap: 6px; }
   .bulkwrap { position: absolute; z-index: 4; left: calc(236px + (100% - 236px) / 2); bottom: 20px; translate: -50% 0; max-width: calc(100% - 24px); } .bulkwrap .ui-bulk { box-shadow: var(--shadow); white-space: nowrap; }
   #share { width: 336px; } .plan { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; } .plan li { display: flex; align-items: center; gap: 10px; min-height: 40px; } .plan .ui-choice { flex: 1; min-width: 0; align-items: center; } .plan output { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  #peek .ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; } #peek .thread { max-width: none; }
+  #peek .ui-dl { align-items: center; } #peek .ui-dialog__body { display: grid; gap: var(--sp-5); align-content: start; } #peek .thread { max-width: none; }
   @media (max-width: 1040px) { .c-last, td[data-m="meta-end"] { display: none; } }
   @media (max-width: 860px) { .lead { grid-template-columns: minmax(0, 1fr); } .people { display: none; } .work { padding: var(--sp-4) var(--sp-4) 104px; } .bulkwrap { left: 50%; bottom: 16px; } .tools .ui-control { flex: 1 1 100%; } #grp { display: none; } tr.is-on > td { background: none; } tr.is-on { background: var(--wash-accent); } }
   @media (max-width: 640px) { #share { width: 100vw; } }
@@ -271,7 +271,7 @@
     ['Address changed', (t) => `Hello ${t.first},\n\nI have changed the address on your order ${t.x.order?.[0] ?? ''}. The new one is on the label.\n\nPriya`],
   ];
   const DO = { waiting: 'Send and wait for reply', solved: 'Send and solve', open: 'Send and keep open' };
-  let boxes = 0;
+  let boxes = 0, sentAt = 0; // sentAt: the second press of a double press is not an empty answer
   /** host: where it goes. on.send(text, status), on.note(text). before(): return false to stop the sending. labels: other words for the three ways to send. */
   function answerBox(host, t, { send, note, before = () => true, labels = DO }) {
     const id = `box${++boxes}`;
@@ -293,10 +293,11 @@
     $('.ui-segment', form).addEventListener('ui:change', (e) => { mode(e.detail.value); area.focus(); });
     const go = (status) => {
       const text = area.value.trim();
+      if (!text && Date.now() - sentAt < 700) return;
       if (!text) return wrong(t.mode === 'note' ? 'Write the note first.' : 'Write a reply first.');
       if (t.mode === 'note') { t.draft.note = ''; note(text); return; }
       if (!before(status)) return;
-      t.draft.reply = ''; send(text, status);
+      t.draft.reply = ''; sentAt = Date.now(); send(text, status);
     };
     form.addEventListener('submit', (e) => { e.preventDefault(); go('waiting'); });
     form.addEventListener('click', (e) => {
@@ -343,7 +344,7 @@
       : `<div class="ui-empty">${icon('search')}<h3>${find.value.trim() ? `Nothing found for “${esc(find.value.trim())}”` : 'No tickets here'}</h3><p>${find.value.trim() ? 'Search covers the name, the order number and the subject.' : 'Nobody is waiting in this group.'}</p><div class="ui-empty__actions"><button class="ui-btn" type="button" id="clear">Show all open tickets</button></div></div>`;
     side(); bulk();
   }
-  const rowHtml = (t) => `<tr data-no="${t.no}" class="${on.has(t.no) ? 'is-on' : ''} ${moved.has(t.no) ? 'is-new' : ''}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" ${on.has(t.no) ? 'checked' : ''} aria-label="Select ${esc(t.name)}"></td><td data-m="title"><button class="name ui-truncate" type="button" data-open="${t.no}">${esc(t.name)}</button><small class="ui-two__sub ui-muted ui-truncate" style="display:block">${esc(t.subject)}</small></td><td data-m="meta">${t.topic}</td><td data-m="status">${t.owner ? `<span class="own">${who(t.owner)}${TEAM[t.owner].short}</span>` : '<span class="ui-badge">Nobody</span>'}</td><td data-m="meta-end" class="ui-muted ui-num">${when(t.ago)}</td><td class="is-num" data-m="end">${leftHtml(t)}</td></tr>`;
+  const rowHtml = (t) => `<tr data-no="${t.no}" class="${on.has(t.no) ? 'is-on' : ''} ${moved.has(t.no) ? 'is-new' : ''}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" ${on.has(t.no) ? 'checked' : ''} aria-label="Select ${esc(t.name)}"></td><td data-m="title"><button class="name ui-truncate" type="button" data-open="${t.no}">${esc(t.name)}</button><small class="ui-two__sub ui-muted ui-truncate" style="display:block">${t.draft.reply ? '<span class="tone-bad">Draft</span> ' : ''}${esc(t.subject)}</small></td><td data-m="meta">${t.topic}</td><td data-m="status">${t.owner ? `<span class="own">${who(t.owner)}${TEAM[t.owner].short}</span>` : '<span class="ui-badge">Nobody</span>'}</td><td data-m="meta-end" class="ui-muted ui-num">${when(t.ago)}</td><td class="is-num" data-m="end">${leftHtml(t)}</td></tr>`;
   function side() {
     const most = Math.max(...Object.keys(TEAM).map(load), 1), cell = (k) => { const l = tickets.filter((t) => needsUs(t) && t.owner === k), late = l.filter((t) => leftOf(t) < 0).length; return { n: l.length, late }; };
     const every = tickets.filter(needsUs);
@@ -389,9 +390,16 @@
   }
   function peek(no) {
     const t = get(no);
-    $('#peek').innerHTML = `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="peek-t">${esc(t.subject)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--start"><dt>Ticket</dt><dd class="ui-num">#${t.no}, ${t.topic.toLowerCase()}</dd><dt>Who has it</dt><dd>${t.owner ? TEAM[t.owner].name : 'Nobody'}</dd><dt>Time left</dt><dd>${leftHtml(t)}</dd>${t.x.order ? `<dt>Order</dt><dd class="ui-num">${t.x.order[0]}. ${t.x.order[3]}</dd>` : ''}</dl><hr class="ui-divider"><div class="thread">${threadHtml({ ...t, all: true })}</div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" type="button" id="peek-assign" data-ui-menu="m-assign" data-no="${t.no}">${t.owner ? 'Give to somebody else' : 'Assign'}</button></div>`;
-    ui.open('peek');
+    $('#peek').innerHTML = `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="peek-t">${esc(t.subject)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--start"><dt>Ticket</dt><dd class="ui-num">#${t.no}, ${t.topic.toLowerCase()}</dd><dt>Who has it</dt><dd><button class="ui-btn ui-btn--sm" type="button" id="peek-assign" data-ui-menu="m-assign" data-no="${t.no}">${t.owner ? `${who(t.owner)}<span>${TEAM[t.owner].name}</span>` : `${icon('user-plus', 'sm')}<span>Assign</span>`}${icon('chevron-down', 'sm')}</button></dd><dt>Time left</dt><dd>${leftHtml(t)}</dd></dl><hr class="ui-divider"><div class="thread">${threadHtml({ ...t, all: true })}</div><hr class="ui-divider"><div class="facts">${factsHtml(t)}</div></div><div class="ui-dialog__foot" style="display: block"><div id="peek-b"></div></div>`;
+    assignMenu($('#m-assign'), t.owner); $('#m-assign').dataset.one = t.no;
+    answerBox($('#peek-b'), t, {
+      send(text, status) { const back = answer(t, text, status); ui.close('peek'); draw(); ui.toast(`Sent to ${t.name}`, { action: 'Undo', ms: 10000, onAction() { back(); draw(); } }); },
+      note(text) { addNote(t, text); t.mode = 'reply'; peek(no); $('#peek textarea').focus(); $('#peek .thread').lastElementChild?.scrollIntoView({ block: 'nearest' }); ui.toast('Note added. Only the team sees it.'); }, // the panel stays: a reply may be half written
+    });
+    if (!$('#peek').open) ui.open('peek');
   }
+  /* the menu to assign serves the open ticket or the ticked ones. A draft stays with the ticket */
+  $('#peek').addEventListener('close', () => { delete $('#m-assign').dataset.one; const no = document.activeElement?.dataset?.open; draw(); if (no) $(`[data-open="${no}"]`)?.focus({ preventScroll: true }); });
   $('#figs').innerHTML = Object.entries(PICK).map(([k, [n]]) => `<button class="ui-fig" role="tab" data-value="${k}" aria-controls="table" aria-selected="${k === pick}"><b></b><span>${n}</span></button>`).join('');
   $('#figs').addEventListener('ui:change', (e) => { if (e.detail.value !== pick) { pick = e.detail.value; draw(); } });
   $('#group').addEventListener('ui:change', (e) => { group = e.detail.value; draw(); });
@@ -406,10 +414,8 @@
     if (b.id === 'clear') { find.value = ''; person = null; pick = 'all'; $$('#figs .ui-fig').forEach((f) => f.setAttribute('aria-selected', f.dataset.value === 'all')); draw(); }
     if (b.id === 'b-none') { on.clear(); bulk(); $('#every')?.focus({ preventScroll: true }); }
     if (b.id === 'b-share') drawShare();
-    if (b.id === 'b-assign') delete $('#m-assign').dataset.one;
-    if (b.id === 'peek-assign') { $('#m-assign').dataset.one = b.dataset.no; assignMenu($('#m-assign'), get(b.dataset.no).owner); }
     if (b.dataset.who !== undefined && b.closest('#m-assign')) {
-      const one = $('#m-assign').dataset.one, k = b.dataset.who, nos = one ? [+one] : [...on]; delete $('#m-assign').dataset.one;
+      const one = $('#m-assign').dataset.one, k = b.dataset.who, nos = one ? [+one] : [...on];
       if (one) ui.close('peek');
       move(new Map(nos.map((no) => [no, k])), `${nos.length === 1 ? get(nos[0]).name : `${nos.length} tickets`} ${k ? `given to ${TEAM[k].short}` : 'without anybody'}`);
     }

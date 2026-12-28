@@ -88,6 +88,7 @@ Days are stacked as headings with their bars, cards become rows, and the menu co
 - [Tasks grouped by due date](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
 - [Sprint planning from backlog](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/what-fits-in.md) in Task lists and task pages: Move tasks from the backlog into the next two weeks until the days are full.
 - [Assignee picker with availability](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/who-is-free.md) in Search and pick fields: People listed with status and workload, best choice suggested first.
+- Alternative to [Student home with week planner](https://mj1618.github.io/handfeel-ui-library/index/types/education-screen/student-home-with-week-planner.md) in Education screens: All courses in one week. Drag each task to the day you will do it; due dates stay put.
 - Alternative to [HR deadline list](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen/hr-deadline-list.md) in HR screens: Every certificate, contract and probation that ends, by date, with what happens if nobody acts.
 
 ## Tested by agents, not by people

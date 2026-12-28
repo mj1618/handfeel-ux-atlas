@@ -64,6 +64,7 @@
   .site .brand { margin-bottom: var(--sp-6); } .site h2 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.016em; text-wrap: balance; } .site p { text-wrap: pretty; overflow-wrap: anywhere; } .site b { font-weight: var(--fw-strong); }
   .site form { display: grid; gap: var(--sp-5); margin-top: var(--sp-5); } .site form .ui-btn--primary { justify-self: start; }
   .answer { display: grid; gap: var(--sp-3); padding: var(--sp-5) var(--sp-6) var(--sp-6); border-top: 1px solid var(--line); } .answer .ui-textarea { min-height: 132px; } .answer__row { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .answer a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
   .sent { white-space: pre-line; overflow-wrap: anywhere; }
 
   @media (max-width: 640px) {
@@ -74,13 +75,14 @@
     .mbtn { display: block; padding: 13px 16px; } .mbtns { display: grid; } .foot a { padding: 12px 0; }
     .plain { padding: var(--sp-4); } .site { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .site form .ui-btn--primary { justify-self: stretch; }
     .line { grid-template-columns: 8px minmax(0, 1fr) auto; padding: 12px var(--sp-4); } .line__sub { grid-column: 2 / -1; display: grid; } .line__sub > * { overflow: hidden; text-overflow: ellipsis; } .line time { grid-column: 3; grid-row: 1; }
-    .answer { padding: var(--sp-4); }
+    .answer { padding: var(--sp-4); } .answer a { display: inline-block; padding-block: 12px; margin-block: -12px; } .addr span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   }
 
   /* Only this option */
   .group { padding-top: 4px; } .group h3 { padding-bottom: 8px; border-bottom: 1px solid var(--line); } .group + .group { margin-top: 26px !important; }
   .group ul { margin: 0; padding: 0; list-style: none; } .group li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 22px; } .group li span { display: block; color: var(--text-muted); font-size: 14px; line-height: 21px; }
   .group li a { display: inline-block; padding: 2px 0; font-weight: var(--fw-strong); }
+  .each { margin: 0; padding: 0; list-style: none; } .each li { padding: 8px 0; border-top: 1px solid var(--line); }
   .wait { padding: 16px 20px 6px; border-radius: 6px; background: var(--surface-2); } .wait li:last-child { border-bottom: 0; }
   @media (max-width: 640px) { .group li { padding: 2px 0 10px; } .group li a { padding: 11px 0; } .wait { margin-inline: -8px; padding: 14px 14px 4px; } }
 </style>
@@ -107,24 +109,33 @@ const group = (title, rows, cls = '') => `<div class="group ${cls}"><h3>${title}
 const groupText = (title, rows) => `${title.toUpperCase()}\n${rows.map(([w, s, p]) => `* ${w}\n  ${s}${p ? `\n  https://northside.example/${p}` : ''}`).join('\n')}`;
 const often = `You get this on Mondays at 8 am, only if something happened.</p><p>${link('often', 'Daily, less often or never')}`;
 const WAIT = [['Approve $2,876.00 for 4 standing desks', 'Theo asked on Thursday. Answer by Wed 30 December', 'desks'], ['Pay $486.20, or the standing order stops', 'Your card was declined this morning. Stops on Mon 4 January', 'pay'], ['Keep or cancel the late chairs', 'Order 20397 comes six days late. Kept if you say nothing', 'late']];
-const NEWS = [['Order 20418, paper, chairs, toner and towels', [['It arrives today, between 1 and 5 pm', 'Packed on Thursday, on the van since 7:35 am', 'order']]], ['Order 20409, door signs', [['Delivered on Wednesday', 'Before that: packed, and 3 comments by Theo and Ines', 'signs']]], ['Your account', [['Joel Pratt asked to join', 'He starts at Ocean Grove on 4 January', 'joel'], ['Refund of $289.00 sent to your card', 'For the returned chair, order 20377', 'refund']]]];
+const NEWS = [['Order 20418, paper, chairs, toner and towels', [['It arrives today, between 1 and 5 pm', 'Packed on Thursday, on the van since 7:35 am', 'order']]], ['Order 20409, door signs', [['Delivered on Wednesday', 'Before that: packed, and 3 comments by Theo and Ines', 'signs']]], ['Your account', [['Ines Carrow can approve orders too', 'Up to $5,000.00, since Thursday', 'ines'], ['Receipt for order 20418 is ready', '$1,387.65, paid on Wednesday', 'receipt']]]];
 const digest = (o) => ({ ...US, id: o.id, time: o.time, short: o.short, subject: o.subject, preview: o.preview,
   html: sheet(`<h2>${o.title}</h2><p>${o.lead}</p>${o.wait.length ? group(`Waiting for you (${o.wait.length})`, o.wait, 'wait') : ''}${o.news.map(([t, r]) => group(t, r)).join('')}${o.rest ? `<p class="soft">${o.rest}</p>` : ''}`, often),
   text: `${o.title.toUpperCase()}\n${o.lead}\n\n${[...(o.wait.length ? [groupText(`Waiting for you (${o.wait.length})`, o.wait)] : []), ...o.news.map(([t, r]) => groupText(t, r))].join('\n\n')}\n\nDaily, less often or never:\nhttps://northside.example/often${END}` });
-const MANY = [['Merrin, Bellarine Street', [['9 orders placed, $4,318.20', '7 delivered, 2 on their way', 'order'], ['12 comments on 4 orders', 'Most on order 20362, reception chairs', 'signs']]], ['Merrin, Ocean Grove', [['6 orders placed, $1,902.75', 'All delivered', 'order'], ['1 order came back', 'Order 20377, one chair', 'refund']]], ['Merrin, Torquay', [['4 orders placed, $688.10', '3 delivered, 1 packed', 'order']]]];
+const MANY = [['Merrin, Bellarine Street', [['9 orders placed, $4,318.20', '7 delivered, 2 on their way', 'bellarine'], ['11 comments on 4 orders', 'Most on order 20362, reception chairs', 'comments']]], ['Merrin, Ocean Grove', [['6 orders placed, $1,902.75', 'All delivered', 'grove'], ['1 order came back', 'Order 20338, one chair', 'returned']]], ['Merrin, Torquay', [['4 orders placed, $688.10', '3 delivered, 1 packed', 'torquay']]]];
 const MAILS = [
   digest({ id: 'week', time: 'Today, 8:00 am', subject: '3 things wait for you, and 4 updates', preview: 'Approve $2,876.00, pay $486.20, decide about the late chairs.', title: '3 things wait for you at Northside', lead: 'Your week from Monday 21 to Sunday 27 December, with this morning.', wait: WAIT, news: NEWS }),
-  digest({ id: 'quiet', time: 'Mon 21 Dec, 8:00 am', short: '21 Dec', subject: 'Nothing waits for you, 2 updates', preview: 'Order 20402 was delivered, and the November receipts are ready.', title: 'Nothing waits for you', lead: 'Your week from Monday 14 to Sunday 20 December.', wait: [], news: [['Order 20402, printer paper', [['Delivered on Friday', 'Left with the front desk', 'order']]], ['Your account', [['Receipts for November are ready', '11 receipts, $3,204.60', 'refund']]]] }),
+  digest({ id: 'quiet', time: 'Mon 21 Dec, 8:00 am', short: '21 Dec', subject: 'Nothing waits for you, 2 updates', preview: 'Order 20402 was delivered, and the November receipts are ready.', title: 'Nothing waits for you', lead: 'Your week from Monday 14 to Sunday 20 December.', wait: [], news: [['Order 20402, printer paper', [['Delivered on Friday', 'Left with the front desk', 'paper']]], ['Your account', [['Receipts for November are ready', '11 receipts, $3,204.60', 'november']]]] }),
   digest({ id: 'busy', time: 'Mon 7 Dec, 8:00 am', short: '7 Dec', subject: '5 things wait for you, and 48 updates', preview: 'First: approve $1,140.00 by today, 5 pm. Two people wait since Tuesday.', title: '5 things wait for you at Northside', lead: 'Your week from Monday 30 November to Sunday 6 December. The most urgent is on top.', wait: [['Approve $1,140.00 for a label printer', 'Ines asked on Tuesday. Today is the last day', 'answered'], ['Approve $655.00 for waiting-room lamps', 'Theo asked on Tuesday. Answer by Wed 9 December', 'answered'], ['Answer Theo about order 20362', '“Do the chairs need arms?” Since Friday', 'answered'], ['Confirm the address in Torquay', 'The carrier did not find the door. Since Friday', 'answered'], ['Choose who gets the receipts', 'The old address bounced. Since Sunday', 'answered']], news: MANY, rest: `Counted together because there were 48. ${link('all', 'See all 48 one by one')}.` }),
 ];
 const page = (url, title, text, more) => ({ url, html: () => done(title, text, more) });
+const did = {};
+/* The 48 one by one: placed, then what happened to each. */
+const each = (place) => { const [from, placed, later, talk, back] = { 'Merrin, Bellarine Street': [20361, 9, 7, 11, 0], 'Merrin, Ocean Grove': [20340, 6, 6, 0, 1], 'Merrin, Torquay': [20350, 4, 4, 0, 0] }[place]; const n = (k) => Array.from({ length: k }, (_, i) => from + i);
+  return [...n(placed).map((o) => `Order ${o} placed`), ...n(later).map((o, i) => `Order ${o} ${place.endsWith('Torquay') && i === 3 ? 'packed' : 'delivered'}`), ...Array.from({ length: talk }, (_, i) => `${['Theo', 'Ines'][i % 2]} commented on order ${i < 7 ? 20362 : 20363 + i % 3}`), ...(back ? ['Order 20338 came back, one chair'] : [])]; };
 const PAGES = {
   desks: page('orders/20431', 'Already approved', 'Ines approved the four desks at 9:40 am today, after this email went out. There is nothing left to do.'),
   answered: page('waiting', 'Nothing waits any more', 'You answered all five on Monday 7 December. This page is from now, the email is three weeks old.'),
-  pay: page('pay/s-118', 'Pay $486.20', 'Then the standing order leaves on Monday 4 January as planned. Your card ending 4471 was declined this morning.', '<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" onclick="paint(done(\'Paid\', \'Nothing stops. The receipt comes by email.\'), null, true)">Pay with the card ending 8802</button>'),
-  late: page('orders/20397', 'Your chairs arrive on Monday 4 January', 'Planned was tomorrow. If you do nothing, the order stays.', '<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" onclick="paint(done(\'We keep your order\', \'It arrives on Monday 4 January.\'), null, true)">Keep the order</button><button class="ui-btn ui-btn--lg" type="button" onclick="paint(done(\'Order cancelled\', \'$636.00 goes back to your card.\'), null, true)">Cancel and get $636.00 back</button></div>'),
+  /* Once done, the link in the email says so instead of asking again. */
+  pay: { url: 'pay/s-118', html: () => (did.pay ? done('Nothing is open', 'You paid $486.20 today. The standing order leaves on Monday 4 January.') : done('Pay $486.20', 'Then the standing order leaves on Monday 4 January as planned. Your card ending 4471 was declined this morning.', '<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="py">Pay with the card ending 8802</button>')), ready: (s) => { if (!did.pay) $('#py', s).onclick = () => { did.pay = true; paint(done('Paid', 'Nothing stops. The receipt comes by email.'), null, true); }; } },
+  late: { url: 'orders/20397', html: () => (did.late ? done(did.late, 'You answered today at 2:31 pm. There is nothing left to do.') : done('Your chairs arrive on Monday 4 January', 'Planned was tomorrow. If you do nothing, the order stays.', '<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="kp">Keep the order</button><button class="ui-btn ui-btn--lg" type="button" id="cn">Cancel and get $636.00 back</button></div>')),
+    ready: (s) => { if (did.late) return; $('#kp', s).onclick = () => { did.late = 'We keep your order'; paint(done(did.late, 'It arrives on Monday 4 January.'), null, true); }; $('#cn', s).onclick = () => { did.late = 'The order is cancelled'; paint(done(did.late, '$636.00 goes back to your card.', '<button class="ui-btn" type="button" id="un">Undo</button>'), (el) => { $('#un', el).onclick = () => { did.late = ''; go('late'); }; }, true); }; } },
   order: page('orders/20418', 'Delivered today at 2:04 pm', 'Order 20418. The email from this morning said “arrives today”. This page is from now.'),
-  signs: page('orders/20409', 'Order 20409, door signs', 'Delivered on Wednesday 23 December. 3 comments.'), joel: page('people', 'Joel Pratt asked to join', 'You find his request under People, with the buttons to let him in or decline.'), refund: page('receipts', 'Refund of $289.00', 'Sent on Friday 18 December to the card ending 4471.'), all: page('activity', '48 updates, 30 November to 6 December', 'Every update on its own line, newest first, with a filter for each practice.'),
+  signs: page('orders/20409', 'Order 20409, door signs', 'Delivered on Wednesday 23 December. 3 comments.'), ines: page('people/ines-carrow', 'Ines Carrow', 'Buyer, and approves orders up to $5,000.00 since Thursday 24 December. Theo Marsh gave her this right.'), receipt: page('receipts/r-20418', 'Receipt R-20418', '$1,387.65 for order 20418, paid on Wednesday 23 December with the card ending 4471.'), returned: page('orders/20338', 'Order 20338 came back', 'One chair. The refund went to the card ending 4471 on Friday 4 December.'), paper: page('orders/20402', 'Delivered on Friday 18 December', 'Order 20402, printer paper. Left with the front desk.'), november: page('receipts/november', 'Receipts for November', '11 receipts, $3,204.60 in all. Open one, or take them all as one PDF.'),
+  bellarine: page('orders/bellarine-street', '9 orders for Bellarine Street', 'Placed from 30 November to 6 December, $4,318.20 in all. Every one has been delivered since.'), grove: page('orders/ocean-grove', '6 orders for Ocean Grove', 'Placed from 30 November to 6 December, $1,902.75 in all. Every one has been delivered.'), torquay: page('orders/torquay', '4 orders for Torquay', 'Placed from 30 November to 6 December, $688.10 in all. Every one has been delivered since.'),
+  comments: page('comments/bellarine-street', '11 comments on 4 orders', '7 on order 20362, reception chairs. 4 on three other orders.'),
+  all: { url: 'activity', html: () => `<h2>48 updates, 30 November to 6 December</h2>${MANY.map(([place, rows]) => `<h3 class="ui-heading">${place}</h3><ul class="each">${each(place).map((w) => `<li>${w}</li>`).join('')}</ul>`).join('')}` },
   often: { url: 'emails', html: () => `<h2>How often do you want this email?</h2><p>For dana.whitlock@merrindental.example. You do not have to sign in.</p><form><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How often">${[['Every Monday', 'What waits, and what happened', 1], ['Every working day', 'At 8 am, if something happened'], ['Only when something waits for you', 'At most once a day, without the updates'], ['Never', 'Order news, receipts and payment warnings still come']].map(([a, b, c]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="o" value="${a}"${c ? ' checked' : ''}><span class="ui-choice__text"><span>${a}</span><span class="ui-small ui-muted">${b}</span></span></label>`).join('')}</div><button class="ui-btn ui-btn--primary ui-btn--xl">Save</button></form>`, ready: (s) => { $('form', s).onsubmit = (e) => { e.preventDefault(); paint(done(`Saved: ${new FormData(e.target).get('o').toLowerCase()}`, 'It counts from the next email on.', '<button class="ui-btn" type="button" data-go="often">Change it again</button>'), null, true); }; } },
 };
 const DEMO = { states: { default: {}, 'quiet-week': { mail: 'quiet' }, 'busy-week': { mail: 'busy' }, 'how-often': { page: 'often' }, 'already-done': { page: 'desks' } } };
@@ -134,6 +145,7 @@ const OTHERS = [
   { id: 'roster', from: 'Ines Carrow', av: 'IC', addr: 'ines.carrow@merrindental.example', time: 'Thu 24 Dec', subject: 'Front desk roster for January', preview: 'Here is the first draft. Can you look at the second week?', text: 'Hi Dana,\n\nHere is the first draft for January. Can you look at the second week? Two people have asked for the same Thursday.\n\nInes' },
   { id: 'plumber', from: 'Bay Street Plumbing', av: 'BP', addr: 'jobs@baystreet.example', time: 'Wed 23 Dec', subject: 'Visit on 6 January confirmed', preview: 'We come between 7 and 8 am, before your first patient.', text: 'Hello,\n\nWe come on Wednesday 6 January between 7 and 8 am, before your first patient.\n\nBay Street Plumbing' },
 ];
+const kept = {}; /* what was written or sent under an email, as a mail program keeps it */
 const seen = new Set(), now = { mail: null, look: 'sent', view: 'mail' };
 const LOOKS = [['sent', 'As designed'], ['dark', 'Dark, forced by the reader'], ['no-pics', 'Pictures off'], ['text', 'Plain text']].filter(([k]) => !(DEMO.looks && !DEMO.looks.includes(k)));
 const byId = (id) => [...MAILS, ...OTHERS].find((m) => m.id === id);
@@ -148,7 +160,7 @@ function arrive() { scrollTo(0, 0); $('h1, h2', win)?.focus({ preventScroll: tru
 const MONTHS = ' Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec';
 const at = ({ time }) => { const d = time.match(/(\d+) ([A-Z][a-z]{2})/), h = time.match(/(\d+):(\d+) (am|pm)/); return (d ? MONTHS.indexOf(d[2]) * 1e4 + d[1] * 1e4 / 40 : 1e6) + (h ? (h[1] % 12 + (h[3] === 'pm' ? 12 : 0)) * 6 + h[2] / 10 : 0); };
 function inbox(quiet) {
-  show('inbox', `<div class="bar"><h1 class="bar__title" tabindex="-1">Inbox</h1></div><ul class="inbox">${[...MAILS.filter((m) => !m.later), ...OTHERS].sort((a, b) => at(b) - at(a)).map((m) => `<li><button class="line${seen.has(m.id) || OTHERS.includes(m) ? '' : ' is-new'}" type="button" data-open="${m.id}"><span class="line__dot">${seen.has(m.id) || OTHERS.includes(m) ? '' : '<span class="ui-sr">Unread</span>'}</span><span class="line__from">${esc(m.from)}</span><span class="line__sub"><b>${esc(m.subject)}</b> <span>${esc(m.preview)}</span></span><time>${m.short || m.time.replace('Today, ', '')}</time></button></li>`).join('')}</ul>`);
+  show('inbox', `<div class="bar"><h1 class="bar__title" tabindex="-1">Inbox</h1></div><ul class="inbox">${[...MAILS.filter((m) => !m.later), ...OTHERS].sort((a, b) => at(b) - at(a)).map((m) => `<li><button class="line${seen.has(m.id) || OTHERS.includes(m) ? '' : ' is-new'}" type="button" data-open="${m.id}"><span class="line__dot">${seen.has(m.id) || OTHERS.includes(m) ? '' : '<span class="ui-sr">Unread</span>'}</span><span class="line__from">${esc(m.from)}</span><span class="line__sub"><b>${esc(m.subject)}</b> <span>${esc(m.preview)}</span></span><time>${(m.short || m.time).replace('Today, ', '').replace(/^[A-Z][a-z]{2} (?=\d)/, '')}</time></button></li>`).join('')}</ul>`);
   if (!quiet) arrive();
 }
 
@@ -167,6 +179,7 @@ function open(id, quiet) {
     ${m.file ? `<div class="files"><button class="ui-btn ui-btn--sm" type="button" data-go="${m.file.page}"><i data-ui-icon="paperclip sm"></i>${esc(m.file.name)}<span class="ui-muted">${m.file.size}</span></button></div>` : ''}
     <div class="area">${body(m)}</div><div id="answer"></div>${OTHERS.includes(m) ? '' : DEMO.below || ''}`);
   document.querySelectorAll('#looks [data-look]').forEach((b) => b.setAttribute('aria-checked', b.dataset.look === now.look));
+  const k = kept[id]; if (k) { if (k.sent) replied(k.sent, true); else reply(k.draft, true); }
   if (!quiet) arrive();
 }
 function look(name) { now.look = name; $('.area', win).innerHTML = body(now.mail); document.querySelectorAll('#looks [data-look]').forEach((b) => b.setAttribute('aria-checked', b.dataset.look === name)); }
@@ -174,32 +187,36 @@ function look(name) { now.look = name; $('.area', win).innerHTML = body(now.mail
 function go(id, quiet) {
   const p = PAGES[id]; now.page = id;
   show('page', `<div class="bar"><button class="ui-btn ui-btn--ghost" type="button" data-back><i data-ui-icon="arrow-left"></i>Email</button><div class="addr"><i data-ui-icon="lock sm"></i><span>northside.example/${p.url || id}</span></div></div><div class="site" id="site"></div>`);
-  paint(p.html(), p.ready); if (!quiet) arrive();
+  paint(p.html(), p.ready); if (!quiet) { arrive(); $('[data-first]', win)?.focus({ preventScroll: true }); }
 }
 /* Draws the page again after an answer, and puts the focus on its title. */
-function paint(html, ready, focus) { const s = $('#site'); s.innerHTML = `${BRAND}${html}`; s.querySelectorAll('h2').forEach((h) => { h.tabIndex = -1; }); ready?.(s); if (focus) { scrollTo(0, 0); $('h2', s)?.focus({ preventScroll: true }); } }
+function paint(html, ready, focus) { const s = $('#site'); now.drawn = performance.now(); s.innerHTML = `${BRAND}${html}`; s.querySelectorAll('h2').forEach((h) => { h.tabIndex = -1; }); ready?.(s); if (focus) { scrollTo(0, 0); ($('[data-first]', s) || $('h2', s))?.focus({ preventScroll: true }); } }
 const done = (title, text, more = '') => `<h2>${title}</h2><p>${text}</p>${more}`;
 const problem = (input, words) => { input.setAttribute('aria-invalid', 'true'); const e = document.getElementById(`${input.id}-e`); e.hidden = false; e.lastElementChild.textContent = words; input.focus(); };
 const errorLine = (id) => `<p class="ui-error" id="${id}-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>`;
-const arriveMail = (m) => { const i = MAILS.findIndex((x) => x.id === m.id); if (i >= 0) MAILS.splice(i, 1); seen.delete(m.id); MAILS.unshift(m); };
+/* The email it replaces stays in the inbox, as in real life. */
+const arriveMail = (m, change = (x) => x) => { const i = MAILS.findIndex((x) => x.id === m.id); if (i >= 0) { const id = `${m.id}-${MAILS.length}`; seen.add(id); MAILS[i] = { ...change(MAILS[i]), id }; } seen.delete(m.id); MAILS.unshift(m); };
 
 function reply(text, quiet) {
   const m = now.mail, box = $('#answer');
   box.innerHTML = `<form class="answer" data-ui-foot><label class="ui-label" for="reply">Reply to ${esc(m.replyTo || m.from)}</label><textarea class="ui-textarea" id="reply" aria-describedby="reply-e"></textarea>${errorLine('reply')}<div class="answer__row"><button class="ui-btn ui-btn--primary">Send</button><button class="ui-btn" type="button" data-drop>Discard</button></div></form>`;
-  const f = $('#reply'); f.value = text ?? m.draft ?? ''; if (!quiet) { f.focus(); f.setSelectionRange(0, 0); box.scrollIntoView({ block: 'nearest' }); }
+  const f = $('#reply'); f.value = text ?? m.draft ?? ''; f.oninput = () => { kept[m.id] = { draft: f.value }; }; if (!quiet) { f.focus(); f.setSelectionRange(0, 0); box.scrollIntoView({ block: 'nearest' }); }
   $('form', box).onsubmit = (e) => { e.preventDefault(); const own = (m.draft ? f.value.replace(m.draft.trim(), '') : f.value).trim(); if (!own) return problem(f, 'Write your answer first.'); replied(own); };
 }
 function replied(text, quiet) {
+  kept[now.mail.id] = { sent: text };
   const m = now.mail, box = $('#answer'), after = (DEMO.afterReply || (() => '<p class="ui-muted">It goes to our service team, who can see this email. They answer from Monday to Friday, 8 am to 5 pm.</p>'))(m, text);
   box.innerHTML = `<div class="answer"><h2 class="ui-strong" tabindex="-1">You replied, 2:31 pm</h2><p class="sent">${esc(text)}</p>${after}</div>`;
   if (!quiet) { $('h2', box).focus({ preventScroll: true }); box.scrollIntoView({ block: 'nearest' }); }
 }
 
+/* The second half of a double press must not land on what the first one opened. */
+document.addEventListener('click', (e) => { if (e.detail > 1 && performance.now() - now.drawn < 500) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-go], [data-open], [data-inbox], [data-back], [data-reply], [data-drop], [data-look]'); if (!t) return;
   if (t.matches('a')) e.preventDefault();
   if (t.dataset.go) go(t.dataset.go); else if (t.dataset.open) { now.look = 'sent'; open(t.dataset.open); } else if (t.dataset.look) look(t.dataset.look);
-  else if ('inbox' in t.dataset) inbox(); else if ('back' in t.dataset) open(now.mail.id); else if ('reply' in t.dataset) { if (!$('#reply')) reply(); else $('#reply').focus(); } else { $('#answer').innerHTML = ''; $('[data-reply]').focus(); }
+  else if ('inbox' in t.dataset) inbox(); else if ('back' in t.dataset) open(now.mail.id); else if ('reply' in t.dataset) { if (!$('#reply')) reply(); else $('#reply').focus(); } else { delete kept[now.mail.id]; $('#answer').innerHTML = ''; $('[data-reply]').focus(); }
 });
 document.getElementById('looks').innerHTML = LOOKS.map(([k, w]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === 'sent'}" data-look="${k}"><i data-ui-icon="check"></i><span>${w}</span></button>`).join('');
 

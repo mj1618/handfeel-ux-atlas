@@ -4,7 +4,7 @@
 Seven rows with opening and closing times, breaks, and copy to other days.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Any business with a regular week, and people who set their hours once a year.
 - Avoid when: Every day has several short stretches, or many people work different days.
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Untick a day to close it. Tick it again and its old hours come back. A day that had none starts with 9 am to 5 pm.
 2. Press a time: a list opens at the chosen time. Or type 9, 930 or 5:30pm and leave the field.
-3. Plus adds a stretch that starts an hour after the last one and lasts three hours. The focus goes to its first field.
+3. Plus adds a stretch that starts an hour after the last one and lasts three hours. The focus goes to its first field with the time marked, so typing replaces it.
 4. Copy opens a small panel "Copy Monday to" with the other six days and their hours now. "Mon to Fri" and "Every day" tick several. Copy replaces those days.
 5. The save bar says which days changed. Save hours, or Discard.
 
@@ -39,7 +39,8 @@ Rebuild it with the product's own components. Not tested yet.
 - A closing time before the opening time is on the next day. Under the row: "Closes at 1 am on Saturday."
 - More than 14 hours because of that is probably a slip: "That is 20 hours, until 5 am on Thursday." with the link "Close at 5 pm". It can still be saved.
 - Overlapping stretches are an error with the link "Join them". So are equal times and a night that runs into the hours of the next day.
-- Hours are checked when a time is chosen or a field is left, not while typing. Save goes to the first wrong field.
+- Hours are checked when a time is chosen, with Enter, or when a field is left, not while typing. Save goes to the first wrong field.
+- A warning that appears because a field was left waits until the press is over. Otherwise it pushes Save away from under the pointer and the press is lost.
 - Shorter hours: visits that now lie outside are named with day and time, "They stay booked". Nothing is cancelled.
 - Midnight to midnight is "Open 24 hours".
 - Saving sorts the stretches of a day. The message has an Undo.
@@ -91,3 +92,11 @@ The day, the plus and the copy button share a line, with the time fields under i
 - [Team shifts table](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/shifts-by-person.md): People down, days across: press a cell to change a shift, for one day or every week.
 - [Do not disturb schedule](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/quiet-times.md) in Notification preferences: Set the days and hours notifications may arrive; the rest waits.
 - Alternative to [Special hours and holidays](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/days-that-differ.md): A list of single days that differ from the week, with the visits already booked on them.
+
+## Tested by agents, not by people
+
+- Feel: Plain and safe. Type a time, press Save, and a line tells you who is booked outside the new hours.
+- Reached 6 of 14 goals, 1.6 presses on average, ease 3.2 of 7
+- Easy: One day is a field and Save: 2 presses, nothing to learn; Until 12:30 am works, and a 16.5-hour day gets a question with a one-press fix; Names the visit that now lies outside, with day and time
+- Hard: Four equal days are 7 presses: copy ticks one day at a time; On a phone the week is about two screens, and the save bar appears only after the field is left; Special hours are only a link
+- Verdict: ship

@@ -3,7 +3,7 @@
 
 Press a place on the drawing to comment there, then approve that version or request changes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Designs, plans, web pages, adverts, contracts and reports that go through two or more versions.
@@ -92,3 +92,4 @@ The document first at full width, then reviewers and comments below it. The two 
 - [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and put it back if needed.
 - [Comparisons](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 - [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
+- Alternative to [Grading workspace](https://mj1618.github.io/handfeel-ui-library/index/types/education-screen/grading-workspace.md) in Education screens: One student's work beside the criteria. Give points, comment on the words, go to the next.

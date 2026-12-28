@@ -75,6 +75,7 @@
   :is(.tab, .home):hover { background: var(--wash-2); } :is(.tab.is-on, .home[aria-selected="true"]) { background: var(--surface); border-color: var(--line-press); } .tab.is-on b { font-weight: var(--fw-strong); }
   .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); } .tab small.is-news { color: var(--accent); font-weight: var(--fw-medium); }
   #main { display: grid; } #main[data-front="list"] > .ticket, #main[data-front="ticket"] > .listpage { display: none; } #main > * { min-width: 0; min-height: 0; }
+  .listfind { max-width: 320px; } .norow { color: var(--text-muted); }
   .listpage { overflow-y: auto; padding: var(--sp-5) var(--sp-8) var(--sp-10); display: grid; gap: var(--sp-4); align-content: start; } .listpage > * { min-width: 0; } .listpage .ui-table { table-layout: fixed; } .c-topic { width: 160px; } .c-open { width: 150px; } .c-left { width: 150px; }
   .name { display: block; min-height: 24px; max-width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .name:hover { text-decoration: underline; }
   .ticket { display: grid; grid-template-columns: 296px minmax(0, 1fr); } .ticket > * { min-width: 0; min-height: 0; }
@@ -86,7 +87,7 @@
   @media (max-width: 980px) { .ticket { grid-template-columns: minmax(0, 1fr); } .side { display: none; } #showside { display: inline-flex; } }
   @media (max-width: 860px) {
     .strip { display: none; } .phonebar { display: flex; flex: none; gap: 6px; padding: 8px 12px 8px 6px; border-bottom: 1px solid var(--line); background: var(--surface-2); } .phonebar .grow { justify-content: space-between; min-width: 0; } #phonename { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .listpage { padding: var(--sp-4) var(--sp-4) var(--sp-10); } .talkhead { padding: 10px 8px 10px 16px; } .talkhead h2 { font-size: var(--fs-16); line-height: 22px; } .talkbody { padding: var(--sp-4); } .talkfoot { padding: 0 var(--sp-3) var(--sp-3); }
+    .listpage { padding: var(--sp-4) var(--sp-4) var(--sp-10); } .listfind { max-width: none; } .talkhead { padding: 10px 8px 10px 16px; } .talkhead h2 { font-size: var(--fs-16); line-height: 22px; } .talkbody { padding: var(--sp-4); } .talkfoot { padding: 0 var(--sp-3) var(--sp-3); }
     .cmp:not(.is-open) .cmp__foot { display: none; } .cmp:not(.is-open) textarea { min-height: 44px; height: 44px; }
   }
 </style>
@@ -103,6 +104,7 @@
 <main id="main" data-front="ticket">
   <section class="listpage" id="listpage" role="tabpanel" aria-label="All tickets">
     <div class="ui-spread"><h1 class="ui-title" tabindex="-1" id="listtitle">Mine and unassigned</h1><span class="ui-small ui-muted">Each ticket opens in its own tab</span></div>
+    <div class="ui-control ui-control--sm listfind"><i data-ui-icon="search sm"></i><input class="ui-input" id="find" type="search" placeholder="Name, order or words" aria-label="Search all tickets" data-ui-key="/"></div>
     <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Ticket</th><th class="c-topic">Topic</th><th class="c-open">Tab</th><th class="is-num c-left">Time left</th></tr></thead><tbody id="rows"></tbody></table></div>
   </section>
   <section class="ticket" id="ticket" role="tabpanel" aria-labelledby="subject">
@@ -276,7 +278,7 @@
     ['Address changed', (t) => `Hello ${t.first},\n\nI have changed the address on your order ${t.x.order?.[0] ?? ''}. The new one is on the label.\n\nPriya`],
   ];
   const DO = { waiting: 'Send and wait for reply', solved: 'Send and solve', open: 'Send and keep open' };
-  let boxes = 0;
+  let boxes = 0, sentAt = 0; // sentAt: the second press of a double press is not an empty answer
   /** host: where it goes. on.send(text, status), on.note(text). before(): return false to stop the sending. labels: other words for the three ways to send. */
   function answerBox(host, t, { send, note, before = () => true, labels = DO }) {
     const id = `box${++boxes}`;
@@ -298,10 +300,11 @@
     $('.ui-segment', form).addEventListener('ui:change', (e) => { mode(e.detail.value); area.focus(); });
     const go = (status) => {
       const text = area.value.trim();
+      if (!text && Date.now() - sentAt < 700) return;
       if (!text) return wrong(t.mode === 'note' ? 'Write the note first.' : 'Write a reply first.');
       if (t.mode === 'note') { t.draft.note = ''; note(text); return; }
       if (!before(status)) return;
-      t.draft.reply = ''; send(text, status);
+      t.draft.reply = ''; sentAt = Date.now(); send(text, status);
     };
     form.addEventListener('submit', (e) => { e.preventDefault(); go('waiting'); });
     form.addEventListener('click', (e) => {
@@ -332,6 +335,9 @@
   const phone = matchMedia('(max-width: 860px)');
   const place = new Map(); // where each conversation was scrolled to
   const pick = () => tickets.filter((t) => needsUs(t) && (t.owner === ME || !t.owner)).sort(byTime);
+  const words = (t) => `${t.no} ${t.name} ${t.subject} ${t.topic} ${t.x.order?.[0] ?? ''} ${t.msgs.map((m) => m.text.join(' ')).join(' ')}`;
+  /* searching looks at everybody’s tickets, not only at yours */
+  const listed = () => { const q = $('#find').value.trim(); return q ? tickets.filter((t) => !t.gone && ui.matches(words(t), q)).sort(byTime) : pick(); };
   const news = (t) => t.news ? `${t.news} new ${t.news === 1 ? 'message' : 'messages'}` : '';
   const line = (t) => t.news ? `<small class="is-news"><span class="dot"></span>${news(t)}</small>` : t.draft.reply || t.draft.note ? `<small>${icon('edit', 'sm')}Draft</small>` : t.status !== 'open' ? `<small>${t.status === 'solved' ? 'Solved' : 'Waiting for customer'}</small>` : `<small><span class="ui-truncate">${esc(t.subject)}</span></small>`;
   /* how many tabs fit; the rest go into the menu at the end, but the one in front is always in sight */
@@ -345,7 +351,7 @@
     $('#m-tabs').innerHTML = `<div class="ui-menu__label">${tabs.length} open</div>${tabs.map((t) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${t === now}" data-tab="${t.no}">${icon('check')}<span class="ui-two"><span>${esc(t.name)}</span><small>${t.news ? `<b class="tone-bad" style="color: var(--accent)">${news(t)}</b>` : t.draft.reply || t.draft.note ? 'Draft' : esc(t.subject)}</small></span></button>`).join('')}${tabs.length ? `<div class="ui-menu__sep"></div><button class="ui-menu__item" type="button" data-shutdone>${icon('x')}<span>Close the answered ones</span></button>` : ''}`;
     $('#main').dataset.front = now ? 'ticket' : 'list'; $('#listpage').hidden = !!now; $('#ticket').hidden = !now;
     const other = tabs.filter((t) => t !== now && t.news).length;
-    $('#phonename').innerHTML = `${other ? '<span class="dot"></span>' : ''}<span class="ui-truncate">${now ? esc(now.name) : 'All tickets'}</span><span class="ui-count">${tabs.length}</span>`;
+    $('#phonename').innerHTML = `<span class="ui-truncate">${now ? esc(now.name) : 'All tickets'}</span><span class="ui-count">${tabs.length}</span>${other ? '<span class="dot"></span>' : ''}`;
     $('#phonetabs').setAttribute('aria-label', `${now ? now.name : 'All tickets'}. ${tabs.length} open${other ? `, ${other} with something new` : ''}`);
     if (keep) ($(keep === 'home' ? '#home' : `#tabs [data-tab="${keep}"]`) ?? $('#tabs [aria-selected="true"]'))?.focus({ preventScroll: true });
   }
@@ -397,7 +403,9 @@
     ui.toast(draft ? `Closed ${t.name}. Your draft is kept.` : `Closed ${t.name}`, { action: 'Open again', onAction() { tabs.splice(i, 0, t); go(t.no); } });
   }
   function drawList() {
-    $('#rows').innerHTML = pick().map((t) => `<tr><td data-m="title"><button class="name ui-truncate" type="button" data-row="${t.no}">${esc(t.name)}</button><small class="ui-two__sub ui-muted ui-truncate" style="display: block">${esc(t.subject)}</small></td><td data-m="meta">${t.topic}</td><td data-m="status">${tabs.includes(t) ? '<span class="ui-badge">Open in a tab</span>' : t.draft.reply || t.draft.note ? '<span class="ui-badge">Draft</span>' : ''}</td><td class="is-num" data-m="end">${leftHtml(t)}</td></tr>`).join('');
+    const q = $('#find').value.trim(), list = listed();
+    $('#listtitle').textContent = q ? `${list.length} found` : 'Mine and unassigned';
+    $('#rows').innerHTML = !list.length ? `<tr><td class="norow" colspan="4" data-m="title">${q ? `Nothing found for “${esc(q)}”.` : 'Everybody has an answer.'}</td></tr>` : list.map((t) => `<tr><td data-m="title"><button class="name ui-truncate" type="button" data-row="${t.no}">${esc(t.name)}</button><small class="ui-two__sub ui-muted ui-truncate" style="display: block">${esc(t.subject)}</small></td><td data-m="meta">${t.topic}</td><td data-m="status">${tabs.includes(t) ? '<span class="ui-badge">Open in a tab</span>' : t.draft.reply || t.draft.note ? '<span class="ui-badge">Draft</span>' : ''}</td><td class="is-num" data-m="end">${leftHtml(t)}</td></tr>`).join('');
   }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
@@ -407,7 +415,7 @@
     if (b.id === 'home' || b.id === 'phonehome') go(null);
     if ('all' in b.dataset) { now.all = true; const y = $('#body').scrollTop; drawThread(); $('#body').scrollTop = y; }
     if ('shutdone' in b.dataset) { const gone = tabs.filter((t) => t.status !== 'open'); if (!gone.length) return ui.toast('Every open ticket still needs a reply'); tabs = tabs.filter((t) => t.status === 'open'); if (!tabs.includes(now)) go(tabs[0]?.no ?? null); else drawTabs(); ui.toast(`Closed ${gone.length} answered ${gone.length === 1 ? 'ticket' : 'tickets'}`); }
-    if (b.dataset.who !== undefined && b.closest('#m-assign')) { const t = now, old = t.owner; t.owner = b.dataset.who; drawSide(); ui.toast(t.owner ? `Given to ${TEAM[t.owner].name}` : 'Nobody has it now', { action: 'Undo', onAction() { t.owner = old; if (now === t) drawSide(); } }); }
+    if (b.dataset.who !== undefined && b.closest('#m-assign')) { const t = now, old = t.owner; t.owner = b.dataset.who; drawSide(); $($('#sidedlg').open ? '#sidedlgbody button' : '#side button').focus({ preventScroll: true }); ui.toast(t.owner ? `Given to ${TEAM[t.owner].name}` : 'Nobody has it now', { action: 'Undo', onAction() { t.owner = old; if (now === t) drawSide(); } }); }
   });
   document.addEventListener('auxclick', (e) => { const b = e.target.closest('.tab [data-tab], [data-row]'); if (b && e.button === 1) { e.preventDefault(); if (b.dataset.tab) shut(b.dataset.tab); else go(b.dataset.row, { behind: true }); } });
   document.addEventListener('change', (e) => { if (e.target.matches('[data-status]')) { now.status = e.target.value; if (now.status === 'open' && now.due === null) now.due = 480; drawMeta(); drawThread(); drawTabs(); if (!$('form', $('#foot'))) drawFoot(); } if (e.target.matches('[data-topic]')) now.topic = e.target.value; });
@@ -429,6 +437,8 @@
     if (now === t) { const box = $('#body'), low = box.scrollHeight - box.scrollTop - box.clientHeight < 60; drawThread(); drawMeta(); if (low) bottom(); } else { t.news = (t.news ?? 0) + 1; ui.say(`${t.name}: new message`); }
     drawTabs(); if (!now) drawList();
   }
+  $('#find').addEventListener('input', drawList);
+  $('#find').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const t = listed()[0]; if (t) go(t.no); } if (e.key === 'Escape') { $('#find').value = ''; drawList(); } });
   addEventListener('resize', drawTabs);
   document.addEventListener('ui:state', () => {
     const s = ui.state, start = [4812, 4824, 4821, 4779].map(get);

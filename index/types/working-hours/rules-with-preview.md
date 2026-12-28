@@ -4,7 +4,7 @@
 Change notice, gaps or limits and see at once which times patients lose or gain.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/working-hours.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Booking products with notice, buffers and limits that work on each other.
 - Avoid when: There is one rule only. Then a field with a sentence under it is enough.
@@ -34,6 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Each effect is the difference between all rules and all rules without this one.
+- Notice mostly bites in the first days, so its line also counts this week: "Hides nothing next week, 3 times this week".
 - A gap applies before and after a visit. It is not shown to patients.
 - Notice counts from the start of the visit back to now, in hours, also over closed days.
 - A time is offered when at least one person is free for the whole visit.
@@ -85,3 +86,12 @@ The rules come first. A bar at the bottom always has the number of times and a b
 - [Availability troubleshooter](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/why-not-this-time.md): Press a time and see every rule that closes it, each with a control to change it.
 - [Rule and condition builders](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders.md): Let someone say which records a rule applies to, and what then happens.
 - [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md): Let someone find a setting, change it, and see that it was saved.
+
+## Tested by agents, not by people
+
+- Feel: You see the price of a rule at once: 12 times fewer next week, each one struck through.
+- Reached 2 of 14 goals, 0.7 presses on average, ease 1.6 of 7
+- Easy: Two menus and Save, with the lost times shown before saving; Each rule says what it hides; Undo after saving brings the times back
+- Hard: A day of notice hides nothing next week, which first looks as if it does nothing; On a phone the rules and the times are two views
+- Still open: The preview shows one service and one week at a time
+- Verdict: ship

@@ -60,7 +60,7 @@
   .short { display: none; }
   @media (max-width: 960px) { .wrap { grid-template-columns: minmax(0, 1fr); max-width: 720px; gap: var(--sp-5); } .you { display: none; } .hello, .feed, .others { grid-column: 1; }
     .short { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); width: 100%; margin-top: var(--sp-3); padding: 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; min-height: 48px; } .short b { font-weight: var(--fw-medium); white-space: nowrap; } #sheet .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); } #sheet .form { display: grid; gap: var(--sp-5); } }
-  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; } .card { padding: var(--sp-4); gap: var(--sp-3); } .why { grid-template-columns: minmax(0, 1fr); } .do .ui-btn { flex: 1 1 40%; } .do .off { margin: 0; } .do .ui-btn.save { flex: 0 0 48px; order: 2; } .do .read { order: 1; } .do .off { order: 3; } .gone { padding: var(--sp-3) var(--sp-2) var(--sp-3) var(--sp-4); } }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; } .card { padding: var(--sp-4); gap: var(--sp-3); } .card > header { grid-template-columns: minmax(0, 1fr); } .card .fit { order: 1; margin-top: 4px; } .why { grid-template-columns: minmax(0, 1fr); } .do .ui-btn { flex: 1 1 40%; } .do .off { margin: 0; } .do .ui-btn.save { flex: 0 0 48px; order: 2; } .do .read { order: 1; } .do .off { order: 3; } .gone { padding: var(--sp-3) var(--sp-2) var(--sp-3) var(--sp-4); } }
 </style>
 </head>
 <body>
@@ -365,6 +365,9 @@ function others(list) {
 function loosen() { const n = picked().length, tries = [['Look within 40 km', { far: 40 }], ['Take up to 40 hours a week', { hi: 40 }], ['Take less than 15 hours too', { lo: 0 }], ['Accept $25 an hour', { pay: 25 }], ['Nights are fine', { nights: true }], ['Sundays are fine', { sundays: true }]].filter(([, o]) => Object.entries(o).some(([k, v]) => k === 'pay' || k === 'lo' ? want[k] > v : want[k] !== v && !(k === 'far' && want.far > v)));
   return tries.map(([t, o]) => { const keep = { ...want }; Object.assign(want, o); const m = picked().length; want = keep; return [t, o, m - n]; }).filter((x) => x[2] > 0).sort((a, b) => b[2] - a[2]).slice(0, 3); }
 let ways = [];
+/* the form is drawn once and then only its values change: a field that is drawn again while somebody types in it loses what was typed */
+$('#form-s').innerHTML = form('s-'); $('#form-m').innerHTML = form('m-');
+const fill = () => $$('[data-w]').forEach((el) => { const v = want[el.dataset.w]; if (el.type === 'checkbox') el.checked = v; else if (el.value !== String(v)) el.value = v; });
 window.redraw = () => {
   const f = document.activeElement?.id, list = quietDay ? [] : picked(), live = list.filter(({ j }) => !dropped[j.id]);
   $('#hello').textContent = live.length ? `${plural(live.length, 'job')} for you` : quietDay ? 'Nothing new for you today' : 'No job fits right now';
@@ -372,12 +375,12 @@ window.redraw = () => {
   ways = live.length ? [] : loosen();
   $('#feed').innerHTML = list.map(card).join('') + (live.length ? '' : `<li class="quiet"><p>${quietDay ? 'The last new job that fits opened on Tue 22 Dec. Jobs usually open on Mondays and Tuesdays.' : 'Nothing is close enough to what you want.'}</p>${ways.length ? `<h2>What would bring more</h2><ul>${ways.map(([t, , n], i) => `<li><button type="button" data-way="${i}"><span>${t}</span><span>${plural(n, 'more job')}</span></button></li>`).join('')}</ul>` : ''}<p><button type="button" class="ui-btn" data-alert="jobs that fit what you want"><i data-ui-icon="${mine.alert ? 'check' : 'mail'}"></i>${mine.alert ? 'Email alert is on' : 'Email me when one fits'}</button></p></li>`);
   $('#bell').hidden = !live.length; $('#bell').dataset.alert = 'jobs that fit what you want'; $('#bell').innerHTML = `<i data-ui-icon="${mine.alert ? 'check' : 'mail'}"></i>${mine.alert ? 'Email alert is on' : 'Email me new ones'}`;
-  $('#others').innerHTML = others(list); $('#form-s').innerHTML = form('s-'); $('#form-m').innerHTML = form('m-'); $('#sheet-go').textContent = live.length ? `Show ${plural(live.length, 'job')}` : 'Close';
+  $('#others').innerHTML = others(list); fill(); $('#sheet-go').textContent = live.length ? `Show ${plural(live.length, 'job')}` : 'Close';
   $('#edit').innerHTML = `<span class="ui-truncate">${want.town}, ${want.far} km, ${want.lo} to ${want.hi} hours, $${want.pay}</span><b>Change</b>`;
   if (f && !current) document.getElementById(f)?.focus({ preventScroll: true });
 };
 const set = (o) => { quietDay = false; for (const k in dropped) dropped[k].here = false; Object.assign(want, o); if (want.lo > want.hi) want['lo' in o ? 'hi' : 'lo'] = 'lo' in o ? [15, 20, 25, 30, 35, 40].find((n) => n >= want.lo) : 0; redraw(); };
-document.addEventListener('change', (e) => { const k = e.target.dataset.w; if (k) set({ [k]: e.target.type === 'checkbox' ? e.target.checked : k === 'town' ? e.target.value : +e.target.value }); });
+document.addEventListener('change', (e) => { const k = e.target.dataset.w; if (!k) return; const was = $('#hello').textContent; set({ [k]: e.target.type === 'checkbox' ? e.target.checked : k === 'town' ? e.target.value : +e.target.value }); if ($('#hello').textContent === was) ui.say(was); /* the same number, but other jobs */ });
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-drop],[data-why],[data-undo],[data-offer],[data-way],#edit'); if (!b) return; const d = b.dataset, id = b.closest('[data-id]')?.dataset.id, say = () => $(`[data-id="${id}"] p`)?.focus({ preventScroll: true });
   if (b.id === 'edit') ui.open('sheet', b);
   else if (d.drop) { dropped[d.drop] = { here: true }; redraw(); $(`[data-id="${d.drop}"] p`).focus({ preventScroll: true }); }
